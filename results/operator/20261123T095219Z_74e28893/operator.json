@@ -1,0 +1,51 @@
+{
+  "action": "gazebo",
+  "profile": "raised_centered",
+  "physics_step_s": 0.002,
+  "pixi_manifest_sha256": "033021e8dee8005fe93dd2ef446719bfaedace2396764ec9d914ffb85dd7a6a3",
+  "pixi_lock_sha256": "915e55cb4473cf64e868ba1b1efc99e444df234a4aa1b0b437f6b2d412b2fb25",
+  "runs": [
+    {
+      "python_args": [
+        "gazebo_bridge/mission.py",
+        "--profile",
+        "raised_centered",
+        "--policy",
+        "nominal",
+        "--step",
+        "0.002",
+        "--out",
+        "results/operator/20261123T095219Z_74e28893/nominal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "python_args": [
+        "gazebo_bridge/mission.py",
+        "--profile",
+        "raised_centered",
+        "--policy",
+        "conservative",
+        "--step",
+        "0.002",
+        "--out",
+        "results/operator/20261123T095219Z_74e28893/conservative"
+      ],
+      "exit_code": 0
+    },
+    {
+      "python_args": [
+        "gazebo_bridge/mission.py",
+        "--profile",
+        "raised_centered",
+        "--policy",
+        "adaptive",
+        "--step",
+        "0.002",
+        "--out",
+        "results/operator/20261123T095219Z_74e28893/adaptive"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

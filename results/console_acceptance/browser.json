@@ -1,0 +1,25 @@
+{
+  "started_utc": "2026-11-23T09:52:18.725Z",
+  "finished_utc": "2026-11-23T09:52:37.628Z",
+  "browser": "Chrome/157.0.8103.80",
+  "node": "v24.22.3",
+  "platform": "win32-x64",
+  "records": {
+    "route": "operator/20261123T095219Z_4721a62e",
+    "gazebo": "operator/20261123T095219Z_74e28893/raised_centered__2000us__c40dfc0bdae2",
+    "search": "operator/20261123T095228Z_17fc829d",
+    "replay": "operator/20261123T095228Z_31bfa32d",
+    "supervision": "operator/20261123T095229Z_93e05e8a"
+  },
+  "checks": [
+    "Executed selected raised/centered payload and inspected three policies and a recorded speed trace",
+    "Displayed the planar XY path and inspected the last recorded sample",
+    "Downloaded route ZIP with the adaptive trace and operator provenance",
+    "Ran three Gazebo/DART policies via Pixi, inspected independently measured poses and wheel gap, and downloaded world, trace and mission evidence",
+    "Executed seed 7 with seven fixed and two sampled cases; inspected recorded collision-reduction attempts",
+    "Re-executed reduced scenario and observed an adaptive collision with all three policy summaries retained",
+    "Executed the host-loopback fault trial and selected a fault tick to inspect state and command correlation",
+    "Verified mobile viewport width, reset to the low/centered profile, preserved search evidence and checked browser exceptions"
+  ],
+  "route_zip_sha256": "9610a336ebcd301f9eb2e2ee8149f693bd69c26f34a085d3d3cd4981c055d78a"
+}

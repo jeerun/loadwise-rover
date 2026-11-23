@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-23T09:45:58.851Z",
+  "finished_utc": "2026-11-23T09:46:01.408Z",
+  "browser": "Chrome/157.0.8103.80",
+  "node": "v24.22.3",
+  "platform": "win32-x64",
+  "records": {
+    "route": "operator/20261123T094559Z_e578c537",
+    "search": "operator/20261123T094600Z_86bc73ec",
+    "replay": "operator/20261123T094600Z_51bcaae8"
+  },
+  "checks": [
+    "Executed selected raised/centered payload and inspected three policies and a recorded speed trace",
+    "Displayed the planar XY path and inspected the last recorded sample",
+    "Downloaded route ZIP with the adaptive trace and operator provenance",
+    "Executed seed 7 with seven fixed and two sampled cases; inspected recorded collision-reduction attempts",
+    "Re-executed reduced scenario and observed an adaptive collision with all three policy summaries retained",
+    "Verified mobile viewport width, reset to the low/centered profile, preserved search evidence and checked browser exceptions"
+  ],
+  "route_zip_sha256": "68b24abbb90609614ac0f015a8d90c9d58c602520e6b7cae3921509bf25fbb76"
+}

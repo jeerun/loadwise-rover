@@ -21,3 +21,4 @@ jobs:
       - run: python runtime/integration.py --out build/ci-faults
       - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
       - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
+      - run: python operator_ui/check_api.py

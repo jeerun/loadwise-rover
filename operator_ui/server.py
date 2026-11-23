@@ -1,0 +1,410 @@
+"""Local-only operator console for recorded and freshly executed host experiments."""
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import secrets
+import subprocess
+import sys
+import threading
+import zipfile
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+from uuid import uuid4
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from sim.parameters import PROFILES, parameters
+from operator_ui import gazebo_records, rollover_records
+
+STATIC = Path(__file__).with_name("static")
+RESULTS = ROOT / "results"
+POLICIES = ("adaptive", "conservative", "nominal")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def checked_child(folder, name):
+    path = (folder / name).resolve()
+    if not path.is_relative_to(folder.resolve()) or not path.is_file():
+        raise ValueError("Requested evidence file is unavailable.")
+    return path
+
+
+def controller(name):
+    return ROOT / "build" / (name + (".exe" if os.name == "nt" else ""))
+
+
+def catalog():
+    records = gazebo_records.groups(RESULTS)
+    for filename, kind in (("route.json", "route"), ("campaign.json", "campaign"),
+                           ("integration.json", "runtime")):
+        for path in sorted(RESULTS.rglob(filename)):
+            # Only direct experiment evidence. References to files must also stay inside it.
+            if not path.resolve().is_relative_to(RESULTS.resolve()):
+                continue
+            key = path.parent.relative_to(RESULTS).as_posix()
+            if key == "." or key.startswith(".") or key in records:
+                continue
+            entry = {"id": key, "kind": kind, "archive": key in {"starter_run", "starter_replay"}}
+            if kind in ("route", "campaign"):
+                try:
+                    manifest = read_json(path)
+                except (OSError, ValueError):
+                    continue
+                if kind == "campaign" and not (
+                        isinstance(manifest.get("scenario_ids"), list) and isinstance(manifest.get("runs"), list)):
+                    continue
+            if kind == "route":
+                entry.update(profile=manifest.get("profile"), scenario=manifest.get("case"), engine="planar")
+            records[key] = entry
+    return records
+
+
+def load_record(key):
+    entry = catalog().get(key)
+    if not entry:
+        raise ValueError("Select an available experiment.")
+    path = RESULTS / key
+    if entry["kind"] == "route":
+        if entry.get("engine") in ("gazebo", "udp"):
+            path = RESULTS
+            manifest = gazebo_records.manifest(RESULTS, entry)
+        else:
+            manifest = read_json(checked_child(path, "route.json"))
+        cases = [manifest["profile"]]
+        metrics = {cases[0]: manifest["policies"]}
+        reduction = None
+    elif entry["kind"] == "runtime":
+        manifest = read_json(checked_child(path, "integration.json"))
+        cases = [manifest["profile"]]
+        metrics = {cases[0]: [{"policy": manifest["policy"], "trace": manifest["trace"]}]}
+        reduction = None
+        entry.update(events=manifest["events"], checks=manifest["checks"],
+                     rejected=manifest["rejected_commands"], runtime_mode=manifest["mode"],
+                     run_id=manifest["run_id"])
+    else:
+        manifest = read_json(checked_child(path, "campaign.json"))
+        cases = manifest["scenario_ids"]
+        metrics = {case: [r for r in manifest["runs"] if r["scenario_id"] == case] for case in cases}
+        reduction = manifest.get("reduction")
+    return path, dict(entry, cases=cases, metrics=metrics, reduction=reduction,
+                      parameters=manifest.get("parameters"), model=manifest.get("model"),
+                      seed=manifest.get("seed"), dt_s=manifest.get("dt_s"))
+
+
+def load_trace(key, case, policy):
+    path, record = load_record(key)
+    if case not in record["cases"] or policy not in POLICIES:
+        raise ValueError("Unknown scenario or policy.")
+    row = next(r for r in record["metrics"][case] if r.get("mode", r.get("policy")) == policy)
+    name = row.get("trace_csv", row.get("trace"))
+    if not name:
+        return []
+    with checked_child(path, name.replace("\\", "/")).open(encoding="utf-8", newline="") as f:
+        samples = list(csv.DictReader(f))
+    if record["kind"] == "runtime":
+        for sample in samples:
+            sample.update(time_s=float(sample["sim_ms"]) / 1000, requested_speed_mps=sample["target_mps"])
+    return samples
+
+
+def matched_loads(key):
+    path, record = load_record(key)
+    if record["kind"] != "route":
+        return []
+    if record.get("engine") in ("gazebo", "udp"):
+        matches = {}
+        for item in gazebo_records.groups(RESULTS).values():
+            if item["family"] != record["family"]:
+                continue
+            manifest = gazebo_records.manifest(RESULTS, item)
+            p = manifest["parameters"]
+            if (p["mass_kg"], p["payload_mass_kg"]) == (record["parameters"]["mass_kg"], record["parameters"]["payload_mass_kg"]):
+                matches[item["profile"]] = {"profile": item["profile"], "com_m": p["com_m"],
+                                            "policies": manifest["policies"], "record": item["id"]}
+        selected = record["profile"]
+        matches[selected] = {"profile": selected, "com_m": record["parameters"]["com_m"],
+                             "policies": record["metrics"][selected], "record": key}
+        return [matches[p] for p in PROFILES if p in matches]
+    reference = read_json(path / "route.json")
+    required = ("case", "schema", "route", "dt_s", "delay_s", "model", "source_sha256",
+                "binary_sha256", "host", "python", "seed")
+    if any(field not in reference for field in required):
+        return []
+    matches = {}
+    for item in catalog().values():
+        if item["kind"] != "route" or item.get("engine") in ("gazebo", "udp"):
+            continue
+        candidate = read_json(checked_child(RESULTS / item["id"], "route.json"))
+        if (all(candidate.get(k) == reference[k] for k in required)
+                and candidate["parameters"]["mass_kg"] == reference["parameters"]["mass_kg"]
+                and candidate["parameters"]["payload_mass_kg"] == reference["parameters"]["payload_mass_kg"]):
+            matches[candidate["profile"]] = {
+                "profile": candidate["profile"], "com_m": candidate["parameters"]["com_m"],
+                "policies": candidate["policies"], "record": item["id"]}
+    matches[reference["profile"]] = {"profile": reference["profile"], "com_m": reference["parameters"]["com_m"],
+                                     "policies": reference["policies"], "record": key}
+    return [matches[p] for p in PROFILES if p in matches]
+
+
+def evidence_zip(key):
+    path, record = load_record(key)
+    names = {"operator.json", "report.md"}
+    if record.get("engine") in ("gazebo", "udp"):
+        names = set()
+        for folder in record["members"].values():
+            names.update(folder+"/"+name for name in ("mission.json", "trace.csv", "world.sdf", "packets.csv.gz"))
+            names.add((Path(folder).parent/"operator.json").as_posix())
+    elif record["kind"] == "campaign":
+        names.update(("campaign.json", "scenarios.json", "reduction.json", "reduced_scenario.json",
+                      "traces/reduced_failure.csv", "provenance.json"))
+    elif record["kind"] == "runtime":
+        names.add("integration.json")
+    else:
+        names.add("route.json")
+    for metrics in record["metrics"].values():
+        for row in metrics:
+            name = row.get("trace_csv", row.get("trace"))
+            if name:
+                names.add(name.replace("\\", "/"))
+    bundle = io.BytesIO()
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in sorted(names):
+            if (path / name).is_file():
+                z.write(checked_child(path, name), arcname=name)
+    return bundle.getvalue()
+
+
+def seed_and_count(data):
+    seed, cases = data.get("seed"), data.get("cases")
+    if type(seed) is not int or not 0 <= seed <= 2**32 - 1 or type(cases) is not int or not 0 <= cases <= 100:
+        raise ValueError("Use an integer seed from 0 to 4294967295 and 0–100 additional cases.")
+    return seed, cases
+
+
+def git_output(args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                              check=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def execute(data, gazebo_runtime=None):
+    action = data.get("action")
+    parent = None
+    key = f"operator/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{uuid4().hex[:8]}"
+    output = (RESULTS / key).relative_to(ROOT)
+    if action in ("rollover_search", "rollover_replay"):
+        parent = data.get("record") if action == "rollover_replay" else None
+        if action == "rollover_replay" and not parent:
+            raise ValueError("Select a recorded search.")
+        rollover_records.run(ROOT, RESULTS, output, gazebo_runtime, parent, checked_child)
+        return {"record": key}
+    if action in ("gazebo", "udp"):
+        profile, step = data.get("profile"), data.get("step")
+        network = action == "udp"
+        if not gazebo_runtime or not controller("route_governord" if network else "route_governor").is_file():
+            raise ValueError("Install the Gazebo environment and build the host route governor.")
+        scenario = data.get("scenario", "ordinary")
+        if (profile not in PROFILES or step not in (0.001, 0.002) or network and step != 0.002
+                or scenario not in (("ordinary", "producer-loss") if network else ("ordinary",))):
+            raise ValueError("Choose a declared payload and supported physics step.")
+        gazebo_records.run_triplet(ROOT, ROOT / output, profile, step, gazebo_runtime, network, scenario)
+        expected = {f"{key}/{p}" for p in (("adaptive",) if scenario == "producer-loss" else POLICIES)}
+        group = next((r for r in gazebo_records.groups(RESULTS).values()
+                      if set(r["members"].values()) == expected), None)
+        if group is None:
+            raise ValueError(f"Saved Gazebo records under results/{key}. Their provenance differs across policies.")
+        return {"record": group["id"]}
+    if action == "route":
+        profile = data.get("profile")
+        if profile not in PROFILES:
+            raise ValueError("Select a declared payload profile.")
+        case = data.get("scenario", "ordinary")
+        if case not in ("ordinary", "late_stop"):
+            raise ValueError("Select an available route scenario.")
+        executable = controller("route_governor")
+        args = ["sim/run_route.py", "--profile", profile, "--case", case, "--out", output.as_posix()]
+        source_paths = [ROOT / p for p in ("sim/profiles.json", "sim/parameters.py",
+                                           "sim/run_route.py", "src/route_governor.cpp", "include/guardianlab/route_control.hpp")]
+    elif action == "supervise":
+        executable = controller("governord")
+        args = ["runtime/integration.py", "--out", output.as_posix(), "--binary",
+                executable.relative_to(ROOT).as_posix()]
+        source_paths = [ROOT / p for p in ("runtime/integration.py", "runtime/governord.cpp",
+                                           "runtime/protocol.hpp", "runtime/session.hpp", "include/guardianlab/governor.hpp",
+                                           "src/governor.cpp")]
+    elif action in ("search", "replay", "replay_all"):
+        executable = controller("governor_cli")
+        args = ["bench/run_campaign.py", "--controller", executable.relative_to(ROOT).as_posix(),
+                "--output", output.as_posix()]
+        if action == "search":
+            seed, cases = seed_and_count(data)
+            args.extend(["--seed", str(seed), "--cases", str(cases)])
+        else:
+            parent = data.get("record")
+            path, record = load_record(parent)
+            if record["kind"] != "campaign":
+                raise ValueError("Select a 1-D campaign to replay.")
+            name = "reduced_scenario.json" if action == "replay" else "scenarios.json"
+            replay = checked_child(path, name)
+            args.extend(["--replay", replay.relative_to(ROOT).as_posix(), "--dt", str(record["dt_s"]),
+                         "--seed", str(record["seed"]), "--no-reduce"])
+        source_paths = [ROOT / p for p in ("bench/run_campaign.py", "src/governor.cpp", "src/governor_cli.cpp",
+                                           "include/guardianlab/governor.hpp")]
+    else:
+        raise ValueError("Unknown experiment action.")
+    if not executable.is_file():
+        raise ValueError(f"Build {executable.name} using the project setup instructions first.")
+    (ROOT / output.parent).mkdir(exist_ok=True, parents=True)
+    metadata = {"action": action, "parent_record": parent, "started_utc": datetime.now(timezone.utc).isoformat(),
+                "command": ["python", *args], "environment": platform.platform(),
+                "python": platform.python_version(), "git_revision": git_output(["rev-parse", "HEAD"]),
+                "git_source_status": git_output(["status", "--porcelain", "--",
+                                                 *(p.relative_to(ROOT).as_posix() for p in source_paths)]),
+                "source_sha256": {p.relative_to(ROOT).as_posix(): sha256(p) for p in source_paths if p.is_file()},
+                "controller_sha256": sha256(executable)}
+    result = subprocess.run([sys.executable, *args], cwd=ROOT, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", timeout=600)
+    metadata.update(exit_code=result.returncode, finished_utc=datetime.now(timezone.utc).isoformat())
+    (ROOT / output).mkdir(exist_ok=True)
+    (ROOT / output / "operator.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    # A completed runtime trial can return nonzero on a failed acceptance check.
+    # Keep that trace available so the operator can inspect each failing condition.
+    if result.returncode and not (action == "supervise" and (ROOT / output / "integration.json").is_file()):
+        raise ValueError(f"Experiment failed ({key}). {(result.stderr or result.stdout)[-1500:]}")
+    return {"record": key}
+
+
+class Console(ThreadingHTTPServer):
+    def __init__(self, address, pixi=None, pixi_manifest=None):
+        super().__init__(address, Handler)
+        self.token = secrets.token_urlsafe(24)
+        self.busy = threading.Lock()
+        self.gazebo = gazebo_records.find_runtime(pixi, pixi_manifest)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, format_string, *args):
+        pass
+
+    def reply(self, body, content_type="application/json", status=200, filename=None):
+        if content_type == "application/json":
+            body = json.dumps(body, allow_nan=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def allowed(self):
+        port = self.server.server_port
+        return self.headers.get("Host") in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
+    def do_GET(self):
+        if not self.allowed():
+            return self.reply({"error": "Use the local console address."}, status=403)
+        url = urlsplit(self.path)
+        query = parse_qs(url.query)
+        try:
+            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js"):
+                files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
+                         "/rollover": ("rollover.html", "text/html; charset=utf-8"),
+                         "/rollover.js": ("rollover.js", "text/javascript"),
+                         "/style.css": ("style.css", "text/css")}
+                name, mime = files[url.path]
+                return self.reply((STATIC / name).read_bytes(), mime)
+            if url.path == "/api/catalog":
+                return self.reply({"records": list(catalog().values()), "token": self.server.token,
+                                   "profile_parameters": {p: parameters(p) for p in PROFILES},
+                                   "gazebo_ready": self.server.gazebo is not None and controller("route_governor").is_file(),
+                                   "udp_ready": self.server.gazebo is not None and controller("route_governord").is_file(),
+                                   "supervisor_ready": controller("governord").is_file(),
+                                   "route_ready": controller("route_governor").is_file(),
+                                   "campaign_ready": controller("governor_cli").is_file()})
+            key = query.get("record", [""])[0]
+            if url.path == "/api/rollovers":
+                return self.reply({"records": list(rollover_records.catalog(RESULTS)),
+                                   "token": self.server.token, "ready": self.server.gazebo is not None})
+            if url.path == "/api/rollover":
+                return self.reply(rollover_records.read(RESULTS, key)[1])
+            if url.path == "/api/rollover_trace":
+                return self.reply(rollover_records.trace(RESULTS, key, query.get("trial", [""])[0], checked_child))
+            if url.path == "/api/export_rollover":
+                name = re.sub(r"[^a-zA-Z0-9_-]", "_", key)
+                return self.reply(rollover_records.export(RESULTS, key, checked_child), "application/zip", filename=f"{name}.zip")
+            if url.path == "/api/record":
+                return self.reply(load_record(key)[1])
+            if url.path == "/api/matched":
+                return self.reply(matched_loads(key))
+            if url.path == "/api/trace":
+                return self.reply(load_trace(key, query.get("case", [""])[0], query.get("policy", [""])[0]))
+            if url.path == "/api/reduction":
+                path, _ = load_record(key)
+                return self.reply(read_json(checked_child(path, "reduction.json")))
+            if url.path == "/api/export":
+                name = re.sub(r"[^a-zA-Z0-9_-]", "_", key)
+                return self.reply(evidence_zip(key), "application/zip", filename=f"{name}.zip")
+            return self.reply({"error": "Page unavailable."}, status=404)
+        except (OSError, ValueError, KeyError, StopIteration) as err:
+            return self.reply({"error": str(err) or "Invalid evidence record."}, status=400)
+
+    def do_POST(self):
+        if not self.allowed() or self.headers.get("X-Console-Token") != self.server.token:
+            return self.reply({"error": "Open the local console and retry."}, status=403)
+        if urlsplit(self.path).path != "/api/run":
+            return self.reply({"error": "Unknown action."}, status=404)
+        if not self.server.busy.acquire(blocking=False):
+            return self.reply({"error": "Another experiment is running."}, status=409)
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 4096:
+                raise ValueError("Experiment request is too large or empty.")
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict):
+                raise ValueError("Experiment request must be a JSON object.")
+            return self.reply(execute(data, self.server.gazebo))
+        except (OSError, ValueError, subprocess.SubprocessError) as err:
+            return self.reply({"error": str(err)}, status=HTTPStatus.BAD_REQUEST)
+        finally:
+            self.server.busy.release()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", default=8765, type=int)
+    parser.add_argument("--pixi", type=Path, help="Installed pixi executable")
+    parser.add_argument("--pixi-manifest", type=Path, help="Manifest for an installed Gazebo environment")
+    args = parser.parse_args()
+    with Console(("127.0.0.1", args.port), args.pixi, args.pixi_manifest) as server:
+        print(f"LoadWise Rover console at http://127.0.0.1:{server.server_port}/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            return
+
+
+if __name__ == "__main__":
+    main()
