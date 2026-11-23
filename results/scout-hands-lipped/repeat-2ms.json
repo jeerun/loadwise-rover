@@ -1,0 +1,33 @@
+{
+  "reason": "The initial native Gazebo process returned exit code 1 after producing and closing all six verified records. Repeated the same inputs in a new process, which exited 0. The canonical run is the repeat.",
+  "attempts": [
+    {
+      "run_id": "hands-55226ead3b813712",
+      "exit_code": 1,
+      "measured_terminal_outcome": "held",
+      "raw_sha256": {
+        "world.sdf": "2d156c7bf43d75b1934c1123b272a44a19bd4bc8a8b79bd2be020f18f3e437f6",
+        "trace.csv": "6e2ca8dc9b17470b8506a9680b2148c19e78e61524bab08806dc1113756496e3",
+        "poses.json.gz": "7df782b7674e79d899e220522476ef0c8f766a10997da785c3698384232e6ec9",
+        "contacts.json": "48f7b07373afc512f9b9c63e13aa50884e0985b16b4c0aaec4864acbd9094baf",
+        "contact-packets.json.gz": "fe7cc94ac4f15f3e462f08252c4284a7d98d900293e3cdfae869e08c4b29a2a0"
+      },
+      "minimum_shelf_gap_m": 0.024493509852845985,
+      "dual_contact_samples": 101
+    },
+    {
+      "run_id": "hands-4c5fdf941b3c0dc1",
+      "exit_code": 0,
+      "measured_terminal_outcome": "held",
+      "raw_sha256": {
+        "world.sdf": "2d156c7bf43d75b1934c1123b272a44a19bd4bc8a8b79bd2be020f18f3e437f6",
+        "trace.csv": "2293322d0e436a47416602ee4827cfc486c24e1b768ac4a48ffff8007c6671cb",
+        "poses.json.gz": "6a7395ce7fcc750b78a581e115e954d9f23758280e588076eeb9c863bb8b8f4e",
+        "contacts.json": "9b2d0e6013306a9a5ca08957661d274e20c699cc1e5f4956681a2130b68169b5",
+        "contact-packets.json.gz": "be3968fa78bc14f4d977d6a1ce4520c92582da7db16ccd8f93e28845127c0f75"
+      },
+      "minimum_shelf_gap_m": 0.024493509854724795,
+      "dual_contact_samples": 101
+    }
+  ]
+}

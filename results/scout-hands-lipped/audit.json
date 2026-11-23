@@ -1,0 +1,166 @@
+{
+  "schema": "loadwise-two-hand-audit/1",
+  "plan_sha256": "90190a88fd5490de436175a541a8061968c0abb1ad90ea97af8dda37e1ab240e",
+  "runs": {
+    "both-2ms": {
+      "run_id": "hands-4c5fdf941b3c0dc1",
+      "case": "both",
+      "step_s": 0.002,
+      "held": true,
+      "checks": {
+        "both_pads": true,
+        "only_pad_contacts": true,
+        "shelf_lowered": true,
+        "sample_off_shelf": true,
+        "sample_off_floor": true,
+        "between_pads": true,
+        "body_upright": true
+      },
+      "sample_mass_kg": 0.002,
+      "proof_samples": 101,
+      "dual_contact_samples": 101,
+      "dual_contact_fraction": 1.0,
+      "observed_during_proof": [
+        "balance_scout::pad_l::face",
+        "balance_scout::pad_l::ledge",
+        "balance_scout::pad_r::face",
+        "balance_scout::pad_r::ledge"
+      ],
+      "min_shelf_drop_m": 0.026000240450286947,
+      "min_sample_to_shelf_gap_m": 0.024493509854724795,
+      "min_sample_to_floor_m": 0.04649326940443785,
+      "max_sample_to_pad_midpoint_m": 0.014928259410621172,
+      "max_abs_pitch_deg": 9.483505244460085,
+      "min_body_floor_m": 0.021684239805112387,
+      "pad_close_travel_m": [
+        0.021489594057777367,
+        0.021502374052070262
+      ],
+      "arm_reach_travel_m": [
+        0.03452576425825326,
+        0.03451905980514008
+      ],
+      "proof_object_world_displacement_m": 0.004165714786037942,
+      "first_simultaneous_contact_s": 2.71,
+      "decoded_messages": 3949
+    },
+    "both-1ms": {
+      "run_id": "hands-893e3b977848a5d5",
+      "case": "both",
+      "step_s": 0.001,
+      "held": true,
+      "checks": {
+        "both_pads": true,
+        "only_pad_contacts": true,
+        "shelf_lowered": true,
+        "sample_off_shelf": true,
+        "sample_off_floor": true,
+        "between_pads": true,
+        "body_upright": true
+      },
+      "sample_mass_kg": 0.002,
+      "proof_samples": 101,
+      "dual_contact_samples": 101,
+      "dual_contact_fraction": 1.0,
+      "observed_during_proof": [
+        "balance_scout::pad_l::face",
+        "balance_scout::pad_r::face"
+      ],
+      "min_shelf_drop_m": 0.026000421663198853,
+      "min_sample_to_shelf_gap_m": 0.024817016268426008,
+      "min_sample_to_floor_m": 0.046816594605227156,
+      "max_sample_to_pad_midpoint_m": 0.013752046764235365,
+      "max_abs_pitch_deg": 8.238997476682561,
+      "min_body_floor_m": 0.022513199471436422,
+      "pad_close_travel_m": [
+        0.018245422551315265,
+        0.01799437270729783
+      ],
+      "arm_reach_travel_m": [
+        0.034520127184144996,
+        0.034520199132279605
+      ],
+      "proof_object_world_displacement_m": 0.004839846977725324,
+      "first_simultaneous_contact_s": 2.708,
+      "decoded_messages": 7878
+    },
+    "open-2ms": {
+      "run_id": "hands-33053807be8ba5cb",
+      "case": "open",
+      "step_s": 0.002,
+      "held": false,
+      "checks": {
+        "both_pads": false,
+        "only_pad_contacts": false,
+        "shelf_lowered": true,
+        "sample_off_shelf": false,
+        "sample_off_floor": false,
+        "between_pads": false,
+        "body_upright": true
+      },
+      "sample_mass_kg": 0.002,
+      "proof_samples": 101,
+      "dual_contact_samples": 0,
+      "dual_contact_fraction": 0.0,
+      "observed_during_proof": [
+        "test_fixture::shelf::support"
+      ],
+      "min_shelf_drop_m": 0.027509368179382425,
+      "min_sample_to_shelf_gap_m": -3.2422706672252666e-08,
+      "min_sample_to_floor_m": 0.020490599397910904,
+      "max_sample_to_pad_midpoint_m": 0.035178243029210673,
+      "max_abs_pitch_deg": 7.078705736000833,
+      "min_body_floor_m": 0.023202926836517465,
+      "pad_close_travel_m": [
+        0.000648689752448025,
+        0.0006486788792615497
+      ],
+      "arm_reach_travel_m": [
+        0.0344088334031774,
+        0.03440863154760315
+      ],
+      "proof_object_world_displacement_m": 0.0,
+      "first_simultaneous_contact_s": null,
+      "decoded_messages": 3994
+    },
+    "open-1ms": {
+      "run_id": "hands-9b963d51b301d2a0",
+      "case": "open",
+      "step_s": 0.001,
+      "held": false,
+      "checks": {
+        "both_pads": false,
+        "only_pad_contacts": false,
+        "shelf_lowered": true,
+        "sample_off_shelf": false,
+        "sample_off_floor": false,
+        "between_pads": false,
+        "body_upright": true
+      },
+      "sample_mass_kg": 0.002,
+      "proof_samples": 101,
+      "dual_contact_samples": 0,
+      "dual_contact_fraction": 0.0,
+      "observed_during_proof": [
+        "test_fixture::shelf::support"
+      ],
+      "min_shelf_drop_m": 0.02750958292661193,
+      "min_sample_to_shelf_gap_m": -8.09544244140259e-09,
+      "min_sample_to_floor_m": 0.02049040897794563,
+      "max_sample_to_pad_midpoint_m": 0.035178221913021605,
+      "max_abs_pitch_deg": 7.090336643791775,
+      "min_body_floor_m": 0.0232302531564856,
+      "pad_close_travel_m": [
+        0.0005950760440086555,
+        0.0005950858284241732
+      ],
+      "arm_reach_travel_m": [
+        0.03438345206415729,
+        0.034386641551823485
+      ],
+      "proof_object_world_displacement_m": 0.0,
+      "first_simultaneous_contact_s": null,
+      "decoded_messages": 7987
+    }
+  }
+}
