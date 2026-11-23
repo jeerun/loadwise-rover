@@ -1,0 +1,43 @@
+{
+  "schema": "loadwise-pick-place/1",
+  "case": "both",
+  "step_s": 0.002,
+  "run_id": "place-0297bdd552b719d4",
+  "samples": 1850,
+  "measured_by": "host Gazebo Sim 8 / DART",
+  "producer": "Windows host",
+  "python": "3.14.10",
+  "source_revision": "a1205c2b57f34bfc6519c52897b8dadc10c1796e",
+  "gains_total_torque": [
+    -0.05330053998512271,
+    -0.04388725388875111,
+    -0.11639228515834758,
+    -0.007583281439904103
+  ],
+  "plan_sha256": "00db313742e1dcac8d48f8664b1daf5c083da2bc3c9b9b8f131af2fa1aa69c6e",
+  "base_plan_sha256": "f4b65173612259604ab99046cdde74ba75012c71c6fde64ea03eb3115a692915",
+  "hands_plan_sha256": "90190a88fd5490de436175a541a8061968c0abb1ad90ea97af8dda37e1ab240e",
+  "source_sha256_lf": {
+    "sim/scout_place.py": "c7b6a5361dadcb1f783daec84d031a809d12da63f621b6728c4ce0a7dd3a24e7",
+    "gazebo_bridge/scout_place_trial.py": "ca1f4dde402e0ba65081e31142c611e0df9156a3b7d8c353548685ecfd8aa76a",
+    "sim/scout_hand_tips.py": "4215816dc7b9e06938f572e9dd391002ef1d7c99b8e4cfc4561c28a1d7d92e3c",
+    "sim/scout_hands.py": "07fd851167e15272d3066f183298d3677ece7960f0f45e50ec432dae0fe11145",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "gazebo_bridge/hands_trial.py": "e69812a8a3ade866e85dd90a06da9340087ad511c499246d33ca74b3dd5ab351",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/scout_retreat_trial.py": "548d901070cb5c74f4d96ebc5c39fbbd061bd0cc2869e4f2a90db5d20b9ae110"
+  },
+  "artifact_sha256": {
+    "world.sdf": "2c69bd65d1aee8db36bba04188cf007b023ffa9551c065f454c5530f60f34069",
+    "trace.csv": "2557a3a091b85c80745ff57bc6d819052c9c54cb595238f0e076cddb0f6eaf16",
+    "poses.json.gz": "6da80a18c2e7bdb4aece23c9b45e691012fabe2c2a8eece14940f0f2ccc7d9c6",
+    "contacts.json": "289aa00cb1fb4deea574bdbe057ad29d51c69ec3f2d20bbcbe0c42db2bccfc1e",
+    "contact-packets.json.gz": "55b81946467a3121cbf18048b1a4d231bf36a341337fc80b9c88322289305a10"
+  }
+}

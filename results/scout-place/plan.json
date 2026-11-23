@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-fixed-place-plan/1",
+  "registration": "Frozen before first placement execution. Preserve both outcomes, two independent integration steps and open-wrist controls.",
+  "base_plans": ["results/balance-scout/plan.json","results/scout-hands-lipped/plan.json"],
+  "steps_s": [0.002,0.001], "control_period_s": 0.01, "horizon_s": 18.50,
+  "cases": ["both","open"],
+  "source": {"x_m": 0.079,"top_m": 0.120,"size_m": [0.026,0.011,0.005]},
+  "receiver": {"x_m": 0.225,"top_m": 0.120,"size_m": [0.085,0.042,0.005]},
+  "carriage": {"mass_each_kg": 0.0012,"size_m": [0.012,0.006,0.008],"maximum_m": 0.110,"level_m": 0.072,
+    "lift_m": 0.026,"preload_n": 0.0343,"stiffness_npm": 18.0,"damping_nspm": 0.23,"max_force_n": 0.16,
+    "lower_below_level_m": 0.005},
+  "travel_m": 0.130,
+  "times_s": {"raise":1.30,"reach":2.30,"grasp":3.55,"lift":4.60,"lift_end":5.60,"transfer":6.80,"transfer_end":10.80,
+    "lower":12.00,"lower_end":13.00,"release":13.60,"withdraw":14.30,"withdraw_end":15.50,"settle":16.00},
+  "windows_s": {"initial":[0.45,1.20],"lift_proof":[5.70,6.55],"carry_proof":[7.50,10.10],"placed_proof":[16.5,18.4],"lift_motion":[4.6,5.6]},
+  "acceptance": {
+    "min_upward_sample_motion_m":0.014,"min_lift_clearance_m":0.012,"min_bilateral_evidence_fraction":0.85,
+    "contact_event_max_age_s":0.012,"min_transfer_x_m":0.085,"min_final_receiver_evidence_fraction":0.90,
+    "max_placed_center_speed_mps":0.018,"max_placed_drift_m":0.008,"max_placed_gap_abs_m":0.0015,
+    "min_withdrawn_pad_separation_m":0.006,"max_abs_scout_pitch_deg":22.0,"min_shell_floor_gap_m":0.002
+  },
+  "scope":"A loose 2 g sample, two actual telescoping and independently lifting lipped hands, free-pitch 2-wheel base. Both support surfaces remain fixed throughout. No fixed object joints, injected poses or body forces, native QNX or hardware. Raised static cantilever fixtures permit the chassis to pass beneath the source support. Both cases use the same trajectory, lift, open/withdraw timing and 100 Hz wheel feedback. Only commanded wrist closure differs. Report signed world axle speed separately from joint encoder rates; a symmetric wheel pair may both turn in the direction opposite to a prior instant."
+}

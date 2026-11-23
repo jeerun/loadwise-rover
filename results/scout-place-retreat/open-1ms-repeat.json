@@ -1,0 +1,27 @@
+{
+  "reason": "The first process printed final diagnostics and closed its complete archive before returning exit 1. Repeated from the same inputs in a new process. The canonical open control is the exit-zero repeat.",
+  "attempts": [
+    {
+      "run_id": "place-918f90eac48f5eee",
+      "exit_code": 1,
+      "raw_sha256": {
+        "world.sdf": "4d2e758a5d483a479c10660971ebf70a2356b7a90bbefe732eeba060da7b8c9a",
+        "trace.csv": "16f3d9bf28aa33fa3040b4fe9b53a557d3dd7209bd92561a165ccd2966304e9e",
+        "poses.json.gz": "108fe50bdc20073b773e7d3dd30f33e905abf40cde522f9a9493cd5b673f5c98",
+        "contacts.json": "f0622ef1909cea19c6daa82ac888f91a762c6ebd2a8a2cdd9a735a8755e05db0",
+        "contact-packets.json.gz": "2f841f031a96d2107a049c6d4021ed96f09b4355008df0d3fdf420fe5b3bb83a"
+      }
+    },
+    {
+      "run_id": "place-93a4172708b402ad",
+      "exit_code": 0,
+      "raw_sha256": {
+        "world.sdf": "4d2e758a5d483a479c10660971ebf70a2356b7a90bbefe732eeba060da7b8c9a",
+        "trace.csv": "16f3d9bf28aa33fa3040b4fe9b53a557d3dd7209bd92561a165ccd2966304e9e",
+        "poses.json.gz": "1585cdccd23b32acd7a9e7b7a84058f7afc5adcaf55a4e6ad3e76bdb3daea4c7",
+        "contacts.json": "f0622ef1909cea19c6daa82ac888f91a762c6ebd2a8a2cdd9a735a8755e05db0",
+        "contact-packets.json.gz": "2f841f031a96d2107a049c6d4021ed96f09b4355008df0d3fdf420fe5b3bb83a"
+      }
+    }
+  ]
+}

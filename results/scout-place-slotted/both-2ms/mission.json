@@ -1,0 +1,45 @@
+{
+  "schema": "loadwise-pick-place/1",
+  "case": "both",
+  "step_s": 0.002,
+  "run_id": "place-8eaf2f41ec31465b",
+  "samples": 1850,
+  "measured_by": "host Gazebo Sim 8 / DART",
+  "producer": "Windows host",
+  "python": "3.14.10",
+  "source_revision": "a1205c2b57f34bfc6519c52897b8dadc10c1796e",
+  "gains_total_torque": [
+    -0.05330053998512271,
+    -0.04388725388875111,
+    -0.11639228515834758,
+    -0.007583281439904103
+  ],
+  "plan_sha256": "be5bdedbe4c5e74388fa9e3ea1896a05a5da0606620f2186895b4b9381767f4d",
+  "base_plan_sha256": "f4b65173612259604ab99046cdde74ba75012c71c6fde64ea03eb3115a692915",
+  "hands_plan_sha256": "90190a88fd5490de436175a541a8061968c0abb1ad90ea97af8dda37e1ab240e",
+  "source_sha256_lf": {
+    "sim/scout_place.py": "c7b6a5361dadcb1f783daec84d031a809d12da63f621b6728c4ce0a7dd3a24e7",
+    "gazebo_bridge/scout_place_trial.py": "a2cd443eb8903c5e61cc619bc645a6f042d93b609247674e054928b8cb2c89e8",
+    "sim/scout_hand_tips.py": "4215816dc7b9e06938f572e9dd391002ef1d7c99b8e4cfc4561c28a1d7d92e3c",
+    "sim/scout_hands.py": "07fd851167e15272d3066f183298d3677ece7960f0f45e50ec432dae0fe11145",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "gazebo_bridge/hands_trial.py": "e69812a8a3ade866e85dd90a06da9340087ad511c499246d33ca74b3dd5ab351",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "sim/scout_place_slotted.py": "1c2f49b2e70697ac93daf18a374e7f0091f9183a54eb34562eea587ba23803b4",
+    "gazebo_bridge/scout_slotted_trial.py": "4b8ecc93d17a1dfa46c8ce1a938e08c3a59e02ff7a6ceb4bd970662e964933df",
+    "gazebo_bridge/scout_retreat_trial.py": "548d901070cb5c74f4d96ebc5c39fbbd061bd0cc2869e4f2a90db5d20b9ae110"
+  },
+  "artifact_sha256": {
+    "world.sdf": "c2dec1a886d2cadd0fbe8b437d47046cfaa2f9d3020f7fe2e79d1c4bafb82316",
+    "trace.csv": "5be681aaf799ba89d73ae8dd662d8a2543b35bfd7683306e987d7238d10be2c6",
+    "poses.json.gz": "55af3631c197ba14766c6ad9f45532994d2ac1892834fb561549dfe56f28e0e9",
+    "contacts.json": "7751b68479708cf4dc4da07aee216b90310d5764b8e8723e2dc5e92b4771ba93",
+    "contact-packets.json.gz": "ea28a4c66cd505119a3cb111185d037e15b07ab7ff495e77d420c6d9aeb4f9f7"
+  }
+}
