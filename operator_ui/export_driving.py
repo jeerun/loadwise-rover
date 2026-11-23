@@ -1,7 +1,5 @@
 """Pack the playable browser driving practice into one offline HTML file."""
 import argparse
-import base64
-import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,9 +19,6 @@ def artifact():
         if "</script" in code.lower() or marker not in page:
             raise ValueError("Unexpected script boundary: "+name)
         page=page.replace(marker,"<script>\n"+code+"\n</script>")
-    assets={name:"data:image/jpeg;base64,"+base64.b64encode((STATIC/name).read_bytes()).decode()
-            for name in ("warehouse-floor.jpg","warehouse-yard.jpg")}
-    page=page.replace("</head>","<script>window.LoadWiseYardAssets="+json.dumps(assets,separators=(",",":"))+";</script></head>")
     return page.encode("utf-8")
 
 

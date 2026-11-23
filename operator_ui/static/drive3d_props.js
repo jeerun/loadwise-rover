@@ -299,6 +299,151 @@
     }
   }
 
+  function dispatchYard(m,sign) {
+    // The apron continues through the portal. All buildings, containers and distant works
+    // share the rover's world coordinates and receive the renderer's directional light.
+    const box=(x,y,z,l,w,h,c)=>m.block([x,y,z],[l,w,h],c);
+    const beam=(a,b,w,c)=>m.beam(a,b,w,c);
+    const pipe=(x,y,z,r,h,c,n=10,top=r)=>m.cylinder([x,y,z],r,h,"z",c,n,top);
+    const plate=(x,y,l,w,c)=>box(x,y,ground+.016,l,w,.012,c);
+    const feature=(name,build)=>m.feature?m.feature(name,build):build();
+
+    // Box-profile door returns and the thickness of the roof are visible from a lateral camera.
+    for(const side of [-1,1]){
+      box(17.80,side*3.125,1.65,1.00,.10,3.34,"657c79");
+      for(const x of [17.39,17.78,18.15])box(x,side*3.054,1.65,.039,.048,3.31,"8e9c90");
+      box(18.23,side*3.15,1.65,.095,.23,3.34,"536e6b");
+      box(17.76,side*3.19,.19,1.06,.14,.40,"ac995b");
+    }
+    box(17.79,0,3.46,1.03,6.29,.20,"687d75");
+    box(17.93,0,3.347,.38,2.42,.035,"d9c696");
+
+    // Asphalt, painted sweeps, loading slots and an across-apron trench drain.
+    box(27.70,-.42,ground+.004,19.45,20.50,.016,"7e8b83");
+    for(const side of [-1,1]){
+      plate(23.47,side*2.43,9.86,.073,"c1ae70");
+      for(const x of [21.0,25.4,29.8]) {
+        plate(x,side*5.25,.055,3.78,"d0c7a4");
+        plate(x+.40,side*3.39,.86,.053,"d0c7a4");
+      }
+    }
+    for(let i=0;i<6;i++)plate(19.40+i*1.84,-.13,.78,.065,"c5c5aa");
+    plate(18.70,.01,.125,6.06,"455b58");
+    for(let j=-15;j<=15;j++)plate(18.70,j*.19,.16,.036,"848e80");
+    function bollard(x,y){
+      plate(x,y,.35,.35,"64736a");pipe(x,y,.40,.086,.82,"d5aa43",10);
+      pipe(x,y,.56,.087,.109,"505f55",10);pipe(x,y,.746,.087,.064,"ece0ac",10);
+      pipe(x,y,.827,.077,.046,"d6ac51",10,.036);
+    }
+    feature("apron-bollard",()=>bollard(20.40,-1.72));
+    for(const [x,y] of [[20.4,-3.12],[23.82,2.63],[23.82,3.82]])bollard(x,y);
+
+    function freightBox(x,y,z,l,w,h,body,rib) {
+      box(x,y,z+h/2,l,w,h,body);
+      for(const side of [-1,1]){
+        for(let a=-l/2+.27;a<l/2-.20;a+=.38)
+          box(x+a,y+side*w/2,z+h*.51,.065,.052,h*.87,rib);
+        for(const height of [.08,h-.08])box(x,y+side*w/2,z+height,l+.07,.095,.106,rib);
+        box(x-l/2-.019,y+side*w*.24,z+h*.51,.028,w*.45,h-.23,body);
+        for(const i of [.15,.33]){
+          box(x-l/2-.065,y+side*w*i,z+h*.52,.048,.043,h*.86,"a3a797");
+          box(x-l/2-.091,y+side*w*i,z+h*.45,.06,.18,.041,"889188");
+        }
+        for(const yy of [-1,1])for(const zz of [.084,h-.084])
+          box(x+side*l/2,y+yy*w/2,z+zz,.156,.149,.155,rib);
+      }
+      box(x-l/2-.084,y+w*.29,z+.58,.009,.27,.126,"d6c49c");
+    }
+    freightBox(22.74,-5.96,ground+.03,5.90,2.37,2.51,"788c7d","667f74");
+    freightBox(25.16,-8.39,ground+.03,6.0,2.36,2.53,"ae765b","99664c");
+    freightBox(25.14,-8.38,ground+2.56,5.97,2.34,2.48,"768e91","647c81");
+    freightBox(33.67,-6.51,ground+.03,5.92,2.38,2.52,"987354","84664c");
+    // A small flatbed belongs to the handling area, with two low timber boxes and a tow eye.
+    for(const x of [23.24,24.64])for(const y of [-3.47,-2.78]){
+      m.cylinder([x,y,.166],.20,.104,"y","3e4c46",12);
+      m.cylinder([x,y,.166],.089,.116,"y","939b8b",10);
+    }
+    box(23.94,-3.13,.39,2.07,.92,.18,"a47b48");
+    for(const x of [23.52,24.32]){
+      box(x,-3.13,.71,.70,.73,.50,"b79867");
+      for(const side of [-1,1])box(x+side*.28,-3.13,.71,.047,.75,.51,"8f724f");
+    }
+    for(const y of [-3.47,-2.80])beam([22.91,y,.39],[22.30,-3.13,.21],.044,"838c74");
+    box(22.26,-3.13,.211,.13,.10,.033,"69786d");
+
+    // Dispatch workshop: north lights with vertical glass on the short face of each tooth.
+    const faceX=29.15, wallY=3.78, width=6.04;
+    box(34.22,wallY,1.73,10.12,width,3.58,"929e8f");
+    box(faceX-.052,wallY,.35,.10,width+.10,.78,"788a7e");
+    for(let y=.89;y<6.78;y+=.35)box(faceX-.045,y,1.79,.047,.029,3.39,"879586");
+    for(let k=0;k<3;k++) {
+      const start=faceX+k*3.37,end=start+3.37,lo=3.52,hi=4.48;
+      m.quad([start,.68,lo],[end,.68,hi],[end,6.88,hi],[start,6.88,lo],"6a8381");
+      m.quad([end,.68,lo],[end,6.88,lo],[end,6.88,hi],[end,.68,hi],"7d9999");
+      for(const y of [.69,6.87])m.quad([start,y,lo],[end,y,hi],[end,y,lo],[start,y,lo],"839789");
+      for(let y=.73;y<6.88;y+=.78)box(end+.02,y,4.01,.06,.062,.90,"626f63");
+      box(end,3.78,4.49,.136,6.29,.096,"657a71");
+      beam([start,.66,lo],[end,.66,hi],.096,"71877c");
+    }
+    for(const y of [2.25,5.17]){
+      box(faceX-.086,y,1.42,.105,2.04,2.90,"536b63");
+      box(faceX-.145,y,1.392,.034,1.84,2.65,"7c8980");
+      for(let z=.1;z<2.73;z+=.20)box(faceX-.175,y,z,.032,1.82,.039,"96a091");
+      for(const s of [-1,1])box(faceX-.26,y+s*.86,.20,.21,.16,.38,"465551");
+    }
+    for(const y of [1.08,3.83,6.53])beam([27.87,y,2.99],[29.05,y,2.28],.085,"67766a");
+    box(28.46,wallY,3.05,1.39,6.15,.132,"b6b6a1");
+    box(27.78,wallY,3.02,.09,6.22,.17,"777e6d");
+    feature("warehouse-sign",()=>{
+      box(28.990,1.38,3.313,.115,1.25,.40,"475d56");
+      sign(m,[28.921,1.38,3.313],[0,-.605,0],[0,0,.182],0);
+    });
+    pallet(m,27.29,5.71,"boxes",.07);
+    pallet(m,27.38,6.63,"tote",-.06);
+
+    // An open loading canopy cuts a distinct silhouette across the farther end of the drive.
+    feature("dispatch-canopy",()=>{
+      for(const x of [36.68,40.53])for(const y of [-3.5,1.53]){
+        box(x,y,1.61,.12,.14,3.29,"526c69");
+        box(x,y,.12,.40,.40,.36,"899386");
+        for(const side of [-1,1])beam([x,y,2.48],[x,y+side*.48,3.22],.082,"77877a");
+      }
+      box(38.60,-.98,3.35,4.38,5.58,.17,"768d87");
+      box(36.45,-.98,3.30,.15,5.64,.24,"536e6b");
+      box(36.36,-.98,3.28,.048,5.43,.071,"c1ae7b");
+    });
+    pallet(m,38.76,-2.31,"boxes",.09);
+    // Two ground-supported raw-material silos, ladders and a shared transfer gallery.
+    for(const [x,y,h] of [[46.35,-4.80,6.78],[47.10,-8.63,6.25]]) {
+      box(x,y,.16,3.33,3.34,.45,"99a398");
+      pipe(x,y,h*.5+.33,1.45,h,"aab4a8",18);
+      for(const zz of [1.30,2.85,4.38,5.89])pipe(x,y,zz,1.459,.065,"8fa09b",18);
+      pipe(x,y,h+.62,1.48,.60,"93a29b",18,.24);
+      pipe(x,y,h+.94,.19,.12,"869891",12);
+      for(const yy of [-.20,.20])box(x-1.46,y+yy,h*.50+.54,.059,.048,h+.16,"778a80");
+      for(let zz=.6;zz<h+.45;zz+=.43)box(x-1.47,y,zz,.062,.42,.044,"83958b");
+    }
+    beam([46.35,-4.80,6.30],[47.10,-8.63,6.30],.22,"86988e");
+    // The lane ends at a distant service court; its low rear building leaves a band of open sky.
+    box(52.0,2.65,1.32,3.78,9.1,2.79,"979e8c");
+    box(52.0,2.65,2.77,4.04,9.32,.16,"84968a");
+    for(const y of [-.68,1.05,2.79,4.53,6.26]){
+      box(50.07,y,1.74,.078,1.25,.69,"7d9390");
+      box(50.004,y,1.74,.035,.045,.70,"a7ad9d");
+    }
+    for(const x of [43.6,49.1]){
+      for(const y of [-1.9,-.38])box(x,y,1.79,.125,.12,3.67,"819386");
+      box(x,-1.14,3.61,.19,1.83,.12,"7a8b7f");
+    }
+    for(const y of [-1.50,-.72])beam([43.3,y,3.77],[49.44,y,3.77],.18,"96a399");
+    // Pole lights at three different depths break up the roof line without filling the sky.
+    for(const [x,y,h] of [[21.84,6.91,4.7],[31.45,-4.24,5.7],[43.0,3.24,6.0]]){
+      box(x,y,.13,.34,.37,.4,"9da396");pipe(x,y,h/2,.068,h,"778a83",8,.044);
+      beam([x,y,h-.40],[x,y-.65,h],.067,"8b9990");
+      box(x,y-.68,h-.01,.27,.34,.11,"657a74");box(x,y-.68,h-.072,.18,.24,.023,"ddd8ba");
+    }
+  }
+
   window.LoadWiseYardProps=(mesh,sign)=>{
     deliveryTruck(mesh,sign,2.82,4.16);
     receivingBays(mesh,sign);
@@ -306,5 +451,6 @@
       [6.43,-3.42,"empty",.05],[10.48,3.61,"boxes",-.05],[11.69,3.58,"tote",.02],[-.61,4.70,"empty",.04]])
       pallet(mesh,x,y,kind,angle);
     perimeter(mesh);
+    dispatchYard(mesh,sign);
   };
 })();

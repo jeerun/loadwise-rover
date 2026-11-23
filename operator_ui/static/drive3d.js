@@ -3,7 +3,7 @@
   const {Run, goals, terrain, obstacles, hit, clamp}=LoadWisePractice;
   const $=id=>document.getElementById(id);
   const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set(), autoKeys=new Set(["forward"]);
-  const camera={mode:"Chase",pan:0,tilt:0,distance:2.25};
+  const camera={mode:"Chase",pan:0,tilt:0,distance:2.25,slide:0};
   const cameraOrder=["Chase","Cockpit","Orbit"], input={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
   let running=false,auto=true,snapshot={people:walker.people,tracks:[],path:[],action:"clear"};
   let previous=0,acc=0,rendered=0,iterations=0,touchId=null,peopleContacts=0,actionLog=new Set(),maxStroke=0,minStroke=0;
@@ -18,13 +18,13 @@
       auto,running,camera:{...camera,eye:renderer.lastEye},action:snapshot.action,actionLog:[...actionLog],conflictId:snapshot.conflictId,
       people:snapshot.people.map(p=>({id:p.id,x:p.x,y:p.y,yaw:p.yaw,gait:p.gait,visible:p.visible})),
       visibleTracks:snapshot.tracks.length,minPedestrianClearance:distanceToPeople,simulationSteps:iterations,
-    renderedFrames:rendered,loadedTextures:Object.keys(renderer.textures).sort(),directionalShadows:renderer.shadowOK,
+      renderedFrames:rendered,yardTriangles:renderer.yard.n/3,directionalShadows:renderer.shadowOK,
       glVersion:renderer.gl.getParameter(renderer.gl.VERSION)};
   }
-  window.drive3d={state};
+  window.drive3d={state,probeScene:()=>renderer.probeScene()};
   function message(s,duration=1600){uiNotice=s;noticeUntil=performance.now()+duration;}
   function choose(mode){
-    camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=2.25;
+    camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=2.25;camera.slide=0;
     for(const b of document.querySelectorAll("[data-camera]"))b.setAttribute("aria-pressed",String(b.dataset.camera===mode));
   }
   function takeControl(){
@@ -135,7 +135,12 @@
   yard.addEventListener("pointerdown",e=>{yard.focus({preventScroll:true});yard.setPointerCapture(e.pointerId);pointer={x:e.clientX,y:e.clientY};});
   yard.addEventListener("pointermove",e=>{
     if(!pointer)return;
-    camera.pan-=(e.clientX-pointer.x)*.007;camera.tilt=clamp(camera.tilt+(pointer.y-e.clientY)*.005,-.75,.94);
+    if(e.shiftKey){
+      const limit=camera.mode==="Cockpit"?.14:.9;
+      camera.slide=clamp(camera.slide+(e.clientX-pointer.x)*.005,-limit,limit);
+    }else{
+      camera.pan-=(e.clientX-pointer.x)*.007;camera.tilt=clamp(camera.tilt+(pointer.y-e.clientY)*.005,-.75,.94);
+    }
     pointer={x:e.clientX,y:e.clientY};
   });
   for(const event of ["pointerup","pointercancel","lostpointercapture"])yard.addEventListener(event,()=>pointer=null);

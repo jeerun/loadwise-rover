@@ -2,9 +2,9 @@
 
 [Play the 30-second captioned MP4](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Interactive yard](../../submission/Drive-3D.html)
 
-The film follows one automated practice delivery, then resets the yard for a manual braking demonstration. All frames come from the shipped browser simulation. Each of the 360 source samples invokes the game's normal animation callback, which advances the physical state in 1/120 s steps. Chrome receives ordinary pointer and keyboard events. The recorder reads the public game state to check the resulting vehicle movement, view and controller behavior.
+The film follows one automated practice delivery, then resets the yard for a manual braking demonstration. All frames come from the shipped browser simulation. The loading bay, the yard beyond its door, the trailers and the people use real-time 3-D geometry. Each of the 360 source samples invokes the game's normal animation callback, which advances the physical state in 1/120 s steps. Chrome receives ordinary pointer and keyboard events. The recorder checks the vehicle state and records the initial and final camera position for each shot.
 
-FFmpeg 9.1 decoded the full H.264 stream with error checking enabled. FFprobe counted 720 frames at 24 fps and an exact duration of 30 seconds. The output measures 1280 × 820 pixels, including its caption strip, and occupies 8,501,004 bytes. [Cover image from the chase-camera scene at 14.42 seconds](capture-cover.jpg)
+FFmpeg 9.1 decoded the full H.264 stream with error checking enabled. FFprobe counted 720 frames at 24 fps and an exact duration of 30 seconds. The output measures 1280 × 820 pixels, including its caption strip, and occupies 9,132,569 bytes. At 16.50 seconds the chase camera shows the vehicle yielding to a pedestrian with the loading yard visible through the doorway. [Frame from the film](capture-cover.jpg)
 
 | Film time | Driver action and observed condition |
 | --- | --- |

@@ -10,6 +10,7 @@ Open [Drive-3D.html](../../submission/Drive-3D.html) in a WebGL-capable browser.
 | Space | Apply the service brake |
 | C | Cycle chase, cockpit and orbit views |
 | Drag the scene | Look around in any view |
+| Shift + drag | Slide the exterior camera sideways, or lean inside the cockpit |
 | Scroll | Zoom the exterior camera |
 | R | Return to the start with automatic delivery waiting |
 
@@ -17,7 +18,7 @@ Pass the first barrier on its left at x = 3 m and the second on its right at x =
 
 The practice vehicle integrates a finite acceleration, steering-rate, braking and bicycle-turn model at 120 fixed simulation steps per second. Its collision footprint extends from 0.39 m behind the reference point to 0.65 m ahead and spans 0.51 m across. The two carriers use the team's 680 mm axle spacing. Their bounded extension responds to the surface heights of a 7% ascent and descent. This model provides immediate steering, camera and route practice. It approximates tire and suspension response and does not simulate a physical rollover. Native QNX commands and Gazebo rigid-body validation are available in the measured trials. [Paired native ascent and descent](../../submission/Grade-Drive.html) · [Observed rollover and takeover](../../submission/Takeover-Replay.html)
 
-The site is rendered as a perspective 3D scene with a depth buffer, an original yellow lift vehicle, rotating wheels, a driver dashboard, articulated workers, physical-scale gate boxes, fixed road geometry, shipping containers, a parked truck and yard hardware. A static shadow map and projected moving silhouettes anchor the objects to the floor. The photographic concrete tile and distant doorway plate are embedded assets. [Art provenance](art.json)
+The same perspective camera renders the forklift, its moving wheels and carriers, the two workers, solid gates, shipping containers, parked truck and dispatch buildings. The receiving door opens onto an exterior with bollards, roller shutters, a canopy and silos. The GPU shades the sky from the viewing direction and generates concrete grain, tire wear and damp areas in world coordinates. Light casts static shadows from the buildings and moving silhouettes from people and the vehicle. A small canvas draws lettering, glass and panel graphics for the meshes. [Art provenance](art.json)
 
 ## Reproduce
 
@@ -34,4 +35,8 @@ The exporter rebuilds the offline HTML when invoked without `--check`. The brows
 node operator_ui/check_driving_game.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" submission/Drive-3D.html build/driving-browser-qa
 ```
 
-The archived receipt binds its interactive mission outcomes and camera captures to the exact HTML SHA-256. [Browser observations](browser.json) · [Deterministic pedestrian comparison](pedestrians.json) · [Chase](chase.png) · [Cockpit](cockpit.png) · [Orbit](orbit.png) · [Mobile](mobile.png)
+The browser also audits texture uploads and image requests. After auto delivery, real pointer input slides the camera across the doorway. An offscreen depth pass draws the actual yard, vehicle and workers, then counts visible pixels from the doorway lintel and individual meshes beyond it. The receipt records their world bounds, projected centroids at both camera positions, and displacement relative to the lintel in a 384-pixel-wide view. The displayed film and screenshots use the normal materials. [Browser observations](browser.json) · [Deterministic pedestrian comparison](pedestrians.json)
+
+Chrome 157 loaded the 35,012-triangle static yard with zero image requests. With a 0.86 m sideways camera shift, the lintel moved 20.67 pixels and the dispatch canopy moved 5.42 pixels. Automatic delivery finished all four checkpoints in 19.21 simulated seconds with zero contacts and a closest pedestrian clearance of 0.224 m. A separate keyboard-driven delivery finished all four in 26.13 simulated seconds with zero contacts. In the deliberate collision run the rover reached Gate A at x = 2.15 m, stopped, and reversed away.
+
+[Chase](chase.png) · [Cockpit](cockpit.png) · [Orbit](orbit.png) · [Dispatch apron](dock-apron.png) · [Manual delivery close-up](manual-close.png) · [Mobile touch controls](mobile.png)

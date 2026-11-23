@@ -10,6 +10,8 @@ import {withBrowser,until} from "./chromium.mjs";
 const [python,chrome,html="submission/Drive-3D.html",out="results/driving-game"]=process.argv.slice(2);
 if(!chrome)throw Error("Pass Python and a Chromium binary");
 const sha=data=>createHash("sha256").update(data).digest("hex");
+const artifact=await readFile(html);
+assert.doesNotMatch(artifact.toString(),/data:image|<img\b|new\s+Image\s*\(|drawImage\s*\(|\.(?:jpg|jpeg|png|webp)\b/i);
 await mkdir(out,{recursive:true});
 await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   await cdp("Network.enable");
@@ -17,9 +19,15 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   await cdp("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   const resize=(width,height,mobile)=>cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
   await resize(1280,800,false);
+  await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+    window.textureSources=[];const upload=WebGLRenderingContext.prototype.texImage2D;
+    WebGLRenderingContext.prototype.texImage2D=function(...args){
+      if(args.length===6)window.textureSources.push(args[5]?.constructor?.name);
+      return upload.apply(this,args);
+    };`});
   await cdp("Page.navigate",{url:pathToFileURL(path.resolve(html)).href});
   const current=()=>evaluate("drive3d.state()");
-  await until(()=>evaluate("Boolean(window.drive3d) && drive3d.state().renderedFrames>2 && drive3d.state().loadedTextures.length===2"),"Offline WebGL scene",12000);
+  await until(()=>evaluate("Boolean(window.drive3d) && drive3d.state().renderedFrames>2 && drive3d.state().yardTriangles>1000"),"Offline WebGL scene",16000);
   const has=async(fn,label,timeout=15000)=>until(async()=>{const s=await current();return fn(s)?s:null;},label,timeout);
   const press=(code,down)=>cdp("Input.dispatchKeyEvent",{type:down?"rawKeyDown":"keyUp",code,key:({Space:" ",ArrowUp:"ArrowUp",ArrowDown:"ArrowDown"})[code]||code.slice(-1).toLowerCase(),
     windowsVirtualKeyCode:code==="Space"?32:code==="ArrowUp"?38:code==="ArrowDown"?40:code.charCodeAt(code.length-1)});
@@ -48,6 +56,26 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   assert.ok(delivered.actionLog.some(k=>k==="left"||k==="right")&&delivered.actionLog.includes("brake"));
   assert.ok(delivered.maxY>.60&&delivered.minY<-.60&&delivered.maxStroke>.018&&delivered.minStroke<-.018);
   assert.ok(delivered.minPedestrianClearance>0&&Math.abs(delivered.x-11)<.25);
+  const choose=mode=>evaluate("document.querySelector('[data-camera="+mode+"]').click()");
+  async function drag(dx,dy,shift=false){
+    const modifiers=shift?8:0;
+    await cdp("Input.dispatchMouseEvent",{type:"mousePressed",x:550,y:370,button:"left",buttons:1,clickCount:1,modifiers});
+    await cdp("Input.dispatchMouseEvent",{type:"mouseMoved",x:550+dx,y:370+dy,buttons:1,modifiers});
+    await cdp("Input.dispatchMouseEvent",{type:"mouseReleased",x:550+dx,y:370+dy,button:"left",buttons:0,modifiers});
+    await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))");
+  }
+  await choose("Chase");await drag(61,49);
+  await drag(-86,0,true);const left=await evaluate("drive3d.probeScene()");
+  await drag(172,0,true);const right=await evaluate("drive3d.probeScene()");
+  function featureShift(id){
+    const a=left.features.find(f=>f.name===id),b=right.features.find(f=>f.name===id);
+    return a?.visible_pixels&&b?.visible_pixels?b.u-a.u:null;
+  }
+  const candidates=["apron-bollard","warehouse-sign","dispatch-canopy"].map(name=>[name,featureShift(name)]).filter(row=>row[1]!==null);
+  const doorShift=featureShift("door-lintel");
+  const relative=Object.fromEntries(candidates.map(([name,delta])=>[name,delta-doorShift]));
+  assert.ok(doorShift!==null&&candidates.length>=1&&Object.values(relative).some(v=>Math.abs(v)>1),JSON.stringify({left,right,relative}));
+  await snap("dock-apron");
   // Forward with no steering hits the first solid, then backs away under independent control.
   await key("KeyR");await press("KeyW",true);
   const collision=await has(s=>!s.auto&&s.contacts>0,"Actual W drives into the A barrier");
@@ -100,6 +128,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   }
   await keyboard([]);
   assert.ok(keyboardFinish?.delivered&&!keyboardFinish.auto&&keyboardFinish.contacts===0,"Manual keys should finish all gates and dock");
+  await choose("Orbit");await drag(-47,17);await cdp("Input.dispatchMouseEvent",{type:"mouseWheel",x:650,y:355,deltaX:0,deltaY:-250});
+  await snap("manual-close");
   await key("KeyR");assert.equal((await current()).contacts,0);
   await resize(390,844,true);await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});
   const xy=await evaluate("(()=>{const b=document.querySelector('[data-key=forward]').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}})()");
@@ -109,9 +139,13 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
   await snap("mobile");
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name)).length"),0);
+  assert.deepEqual(await evaluate("window.textureSources"),["HTMLCanvasElement"]);
+  assert.deepEqual(await evaluate("performance.getEntriesByType('resource').filter(e=>e.initiatorType==='img').map(e=>e.name)"),[]);
   assert.deepEqual(exceptions,[]);
-  const report={schema:"loadwise-driving-browser/1",browser:info.product,renderer:initial.glVersion,html_sha256:sha(await readFile(html)),
-    offline:true,http_requests:0,textures:initial.loadedTextures,static_shadow_map:initial.directionalShadows,
+  const report={schema:"loadwise-driving-browser/2",browser:info.product,renderer:initial.glVersion,html_sha256:sha(artifact),
+    offline:true,http_requests:0,image_requests:0,texture_sources:["HTMLCanvasElement (code-drawn signage and glazing)"],
+    yard_triangles:initial.yardTriangles,static_shadow_map:initial.directionalShadows,
+    doorway_parallax:{method:"GPU object IDs after a depth prepass; actual Shift-drag camera translation in metres, visible centroid changes in pixels",left,right,relative_to_door_px:relative},
     auto:{duration_sim_s:delivered.elapsed,contacts:delivered.contacts,pedestrian_contacts:delivered.peopleContacts,
       closest_pedestrian_m:delivered.minPedestrianClearance,checkpoints:delivered.checkpoint,actions:delivered.actionLog,
       max_left_m:delivered.maxY,max_right_m:delivered.minY,front_stroke_range_m:[delivered.minStroke,delivered.maxStroke]},

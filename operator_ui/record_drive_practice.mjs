@@ -10,10 +10,13 @@ import {until,withBrowser} from "./chromium.mjs";
 const [python,chrome,out,expected]=process.argv.slice(2);
 if(!expected)throw Error("Pass Python, Chrome, a fresh capture folder, and a frozen HTML SHA-256 (or --rehearse).");
 const source="submission/Drive-3D.html",hash=b=>createHash("sha256").update(b).digest("hex");
-const htmlHash=hash(await readFile(source)),rehearsal=expected==="--rehearse",fps=12;
+const html=await readFile(source),htmlHash=hash(html),rehearsal=expected==="--rehearse",fps=12;
 if(!rehearsal)assert.equal(expected,htmlHash,"The recording requires the frozen playable build");
+const rasterImages=html.toString("utf8").match(/data:image\/(?:jpeg|png|webp|avif|gif|bmp)[;,]/gi)||[];
+assert.equal(rasterImages.length,0,"The filmed yard must use the geometry-only renderer");
 await mkdir(out,{recursive:false});
 const capture={scenes:[],clip_index:[],evidence:{source,html_sha256:htmlHash,offline:true,
+  embedded_raster_images:rasterImages.length,
   capture_fps:fps,physics_owner:"Browser practice yard",clock:"One browser animation callback every 1/12 s. The game performs all fixed-step updates.",
   input_log:[],rehearsal}},states=[];
 await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
@@ -61,7 +64,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
     const summary=s=>({x_m:s.x,y_m:s.y,yaw_rad:s.yaw,elapsed_s:s.elapsed,speed_mps:s.speed,checkpoints:s.checkpoint,
       delivered:s.delivered,contacts:s.contacts,pedestrian_contacts:s.peopleContacts,auto:s.auto});
     capture.scenes.push({seconds,caption,frames});
-    capture.clip_index.push({source,kind:"playable-browser-controls",camera:samples[0].camera.mode,first:summary(samples[0]),
+    capture.clip_index.push({source,kind:"playable-browser-controls",camera:samples[0].camera.mode,
+      first_camera_eye_m:samples[0].camera.eye,last_camera_eye_m:samples.at(-1).camera.eye,first:summary(samples[0]),
       last:summary(samples.at(-1)),min_speed_mps:Math.min(...samples.map(s=>s.speed)),max_speed_mps:Math.max(...samples.map(s=>s.speed)),
       observed_actions:[...new Set(samples.map(s=>s.action))],min_axle_stroke_m:Math.min(...samples.map(s=>s.frontStroke)),
       max_axle_stroke_m:Math.max(...samples.map(s=>s.frontStroke))});
