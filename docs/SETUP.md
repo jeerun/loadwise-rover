@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+Open `submission/Rack-Decision.html` or `submission/Forklift-Replay.html` in Chrome or Edge for offline evaluation. The console exposes the same workflows at `/rack` and `/forklift`. Recorded missions open immediately. The [pickup runbook](FORKLIFT.md) covers new Gazebo and native trials.
+
 **Offline judge replay.** Open the extracted [Takeover-Replay.html](../submission/Takeover-Replay.html) directly in a current desktop Chrome or Edge. Choose a prediction and reveal it. The source checkout also serves the same page at `/takeover`.
 
 **Recorded 3D replay.** From the source root, run `python operator_ui/server.py` and open `/robot` on the printed loopback address. Select the raised-offset nominal run, pause or scrub to 2.640 s, then select raised-offset adaptive to see its docking. Recorded playback uses the checked-in poses and Python standard library.

@@ -26,6 +26,16 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 EXPANDED = (
+    "submission/Rack-Decision.html", "submission/Forklift-Replay.html", "submission/Forklift-Pickup.mp4",
+    "submission/Forklift-Pickup.json", "submission/forklift-lift.gif", "docs/FORKLIFT.md",
+    "results/rack_decision/browser.json", "results/rack_decision/preview.png",
+    "results/forklift/cad.json", "results/forklift/browser.json", "results/forklift/preview.png",
+    "results/forklift_trials/audit.json", "results/forklift_trials/README.md",
+    "results/forklift_trials/load-jig/report.json",
+    *(f"cad/step/forklift_{height}.step" for height in ("low","high")),
+    *(f"results/forklift/qnx-{height}/{name}" for height in ("low","high")
+      for name in ("mission.json","world.sdf","trace.csv","commands.json.gz","poses.json.gz",
+                   "native-session/native.json","native-session/interactions.jsonl.gz")),
     "submission/Takeover-Replay.html", "submission/takeover-preview.gif",
     "results/takeover/README.md", "results/takeover/plan.json", "results/takeover/search.json",
     "results/takeover/pair.json", "results/takeover/verification.json",
@@ -190,6 +200,31 @@ def verify(path):
               and offline["http_requests"] == 0 and offline["middle_outcome"] == "line_crossing"
               and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
               "Packaged takeover replay or film does not match its verified experiment")
+        files = manifest["files"]
+        rack = json.loads(outer.read("results/rack_decision/browser.json"))
+        fork = json.loads(outer.read("results/forklift/browser.json"))
+        check(rack["html_sha256"] == files["submission/Rack-Decision.html"]["sha256"]
+              and len(rack["selected_pairs"]) == 9, "Packaged rack page differs from the offline test")
+        check(fork["html_sha256"] == files["submission/Forklift-Replay.html"]["sha256"]
+              and fork["http_requests"] == 0 and fork["screenshot_sha256"] == files["results/forklift/preview.png"]["sha256"],
+              "Packaged fork replay differs from browser verification")
+        clip = json.loads(outer.read("submission/Forklift-Pickup.json"))
+        check(clip["sha256"] == files["submission/Forklift-Pickup.mp4"]["sha256"]
+              and clip["evidence"]["html_sha256"] == fork["html_sha256"]
+              and clip["preview"]["sha256"] == files["submission/forklift-lift.gif"]["sha256"]
+              and abs(video_duration(outer.read("submission/Forklift-Pickup.mp4"))-21.0) <= .05,
+              "Fork film evidence or duration differs")
+        fork_cad = json.loads(outer.read("results/forklift/cad.json"))["profiles"]
+        for height in ("low", "high"):
+            directory = "results/forklift/qnx-"+height+"/"
+            mission = json.loads(outer.read(directory+"mission.json"))
+            native = json.loads(outer.read(directory+"native-session/native.json"))
+            check(mission["passed"] and mission["outcome"] == "docked" and native["status"] == "passed"
+                  and mission["run_id"] == native["run_id"] == fork["trials"][height]["run_id"]
+                  and all(files[directory+name]["sha256"] == digest for name,digest in native["physical_artifact_sha256"].items())
+                  and native["interactions_sha256"] == files[directory+"native-session/interactions.jsonl.gz"]["sha256"]
+                  and fork_cad[height]["sha256"] == files["cad/step/forklift_"+height+".step"]["sha256"],
+                  "Fork assets differ from the native drive or CAD receipt: "+height)
         cad = json.loads(outer.read("results/cad_step/roundtrip.json"))["profiles"]
         for profile in PROFILES:
             check(cad[profile]["sha256"] == manifest["files"][f"cad/step/{profile}.step"]["sha256"],

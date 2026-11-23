@@ -1,0 +1,287 @@
+{
+  "schema": "loadwise-forklift-independent-audit/1",
+  "method": "Independent enumeration of eight rotated box corners from SDF release geometry at 50 Hz. Gap uses the highest tine vertex in pallet coordinates.",
+  "runs": [
+    {
+      "run_id": "fork-f7c5e8d04fc5683e",
+      "folder": "results/forklift_trials/trial01-low-2ms",
+      "producer": "host-cpp-lockstep",
+      "height": "low",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          5.82
+        ],
+        "carry": [
+          5.84,
+          17.36
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769403566031508,
+      "independent_corner_vs_source_max_error_m": 2.7755575615628914e-17,
+      "max_lift_drift_m": 0.001450904441259393,
+      "max_lift_base_speed_mps": 0.012226547938850625,
+      "terminal_time_s": 17.36,
+      "min_true_runner_clearance_m": 0.11798110389983209,
+      "max_true_runner_clearance_m": 0.11810360220896014,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.047999024416352454,
+      "tine_top_to_deck_underside_range_m": [
+        -2.749030373755401e-07,
+        -6.220180068239323e-08
+      ],
+      "min_carry_effort_n": -126.48607356241999,
+      "stop_speed_mps": 0.0280671513962247,
+      "terminal_heading_deg": 90.00321214723783
+    },
+    {
+      "run_id": "fork-800a82a5e2ad7a9f",
+      "folder": "results/forklift_trials/trial02-high-2ms",
+      "producer": "host-cpp-lockstep",
+      "height": "high",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          7.88
+        ],
+        "carry": [
+          7.9,
+          19.52
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769403566031508,
+      "independent_corner_vs_source_max_error_m": 5.551115123125783e-17,
+      "max_lift_drift_m": 0.001450904441259393,
+      "max_lift_base_speed_mps": 0.012226547938850625,
+      "terminal_time_s": 19.52,
+      "min_true_runner_clearance_m": 0.4279813245932173,
+      "max_true_runner_clearance_m": 0.4281023598895435,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.047999024013087366,
+      "tine_top_to_deck_underside_range_m": [
+        -7.152765731099908e-08,
+        -6.027813582998309e-08
+      ],
+      "min_carry_effort_n": -86.6326261838,
+      "stop_speed_mps": 0.028090871037875213,
+      "terminal_heading_deg": 90.00321354666814
+    },
+    {
+      "run_id": "fork-a8cc74916827d429",
+      "folder": "results/forklift_trials/trial03-low-1ms",
+      "producer": "host-cpp-lockstep",
+      "height": "low",
+      "step_s": 0.001,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          5.82
+        ],
+        "carry": [
+          5.84,
+          17.36
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769489244761364,
+      "independent_corner_vs_source_max_error_m": 2.7755575615628914e-17,
+      "max_lift_drift_m": 0.0014596628352442353,
+      "max_lift_base_speed_mps": 0.012192738382121036,
+      "terminal_time_s": 17.36,
+      "min_true_runner_clearance_m": 0.11798066990928567,
+      "max_true_runner_clearance_m": 0.11810635526777628,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.04799963411540312,
+      "tine_top_to_deck_underside_range_m": [
+        -1.815098119029024e-08,
+        -1.5192671856678608e-08
+      ],
+      "min_carry_effort_n": -126.48607356241999,
+      "stop_speed_mps": 0.027952879737978092,
+      "terminal_heading_deg": 90.00315135778975
+    },
+    {
+      "run_id": "fork-d75512be546e5d68",
+      "folder": "results/forklift_trials/trial04-high-1ms",
+      "producer": "host-cpp-lockstep",
+      "height": "high",
+      "step_s": 0.001,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          7.88
+        ],
+        "carry": [
+          7.9,
+          19.52
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769489244761364,
+      "independent_corner_vs_source_max_error_m": 5.551115123125783e-17,
+      "max_lift_drift_m": 0.0014604900575216906,
+      "max_lift_base_speed_mps": 0.012192738382121036,
+      "terminal_time_s": 19.52,
+      "min_true_runner_clearance_m": 0.42798094534021935,
+      "max_true_runner_clearance_m": 0.42810471912597864,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.04799963391725756,
+      "tine_top_to_deck_underside_range_m": [
+        -1.793400747351903e-08,
+        -1.5000812564336385e-08
+      ],
+      "min_carry_effort_n": -86.6326261838,
+      "stop_speed_mps": 0.02792089016016255,
+      "terminal_heading_deg": 90.00315030167063
+    },
+    {
+      "run_id": "fork-253655bba21659e0",
+      "folder": "results/forklift_trials/trial05-lift-disabled",
+      "producer": "host-cpp-lockstep",
+      "height": "low",
+      "step_s": 0.002,
+      "outcome": "pickup_unconfirmed",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          10.36
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769403566031508,
+      "independent_corner_vs_source_max_error_m": 3.970546349593338e-18,
+      "max_lift_drift_m": 0.0015682682716192664,
+      "max_lift_base_speed_mps": 0.012226547938850625,
+      "terminal_time_s": 10.36,
+      "max_runner_height_m": 3.9205938419622786e-05
+    },
+    {
+      "run_id": "fork-02a86d3849884de9",
+      "folder": "results/forklift/qnx-low",
+      "producer": "qnx-lockstep",
+      "height": "low",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          5.82
+        ],
+        "carry": [
+          5.84,
+          17.36
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769403566031508,
+      "independent_corner_vs_source_max_error_m": 2.7755575615628914e-17,
+      "max_lift_drift_m": 0.001450904441259393,
+      "max_lift_base_speed_mps": 0.012226547938850625,
+      "terminal_time_s": 17.36,
+      "min_true_runner_clearance_m": 0.11798110389983209,
+      "max_true_runner_clearance_m": 0.11810360220896014,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.047999024416352454,
+      "tine_top_to_deck_underside_range_m": [
+        -2.749030373755401e-07,
+        -6.220180068239323e-08
+      ],
+      "min_carry_effort_n": -126.48607356241999,
+      "stop_speed_mps": 0.0280671513962247,
+      "terminal_heading_deg": 90.00321214723783
+    },
+    {
+      "run_id": "fork-404d8e551c819d46",
+      "folder": "results/forklift/qnx-high",
+      "producer": "qnx-lockstep",
+      "height": "high",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "phase_sample_intervals_s": {
+        "settle": [
+          0.02,
+          0.48
+        ],
+        "insert": [
+          0.5,
+          4.32
+        ],
+        "lift": [
+          4.34,
+          7.88
+        ],
+        "carry": [
+          7.9,
+          19.52
+        ]
+      },
+      "initial_tine_tip_to_pallet_m": 0.11769403566031508,
+      "independent_corner_vs_source_max_error_m": 5.551115123125783e-17,
+      "max_lift_drift_m": 0.001450904441259393,
+      "max_lift_base_speed_mps": 0.012226547938850625,
+      "terminal_time_s": 19.52,
+      "min_true_runner_clearance_m": 0.4279813245932173,
+      "max_true_runner_clearance_m": 0.4281023598895435,
+      "smallest_tine_deck_overlap_m": 0.44,
+      "smallest_tine_to_runner_side_gap_m": 0.047999024013087366,
+      "tine_top_to_deck_underside_range_m": [
+        -7.152765731099908e-08,
+        -6.027813582998309e-08
+      ],
+      "min_carry_effort_n": -86.6326261838,
+      "stop_speed_mps": 0.028090871037875213,
+      "terminal_heading_deg": 90.00321354666814
+    }
+  ],
+  "verified": true
+}

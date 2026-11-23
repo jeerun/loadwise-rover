@@ -49,3 +49,7 @@ The front-page comparison figure projects canonical profile geometry at one scal
 | SHA-256 | `eea6ffb0eac8c783a0647d9ee03ce211c5d7459d27f6b98c6ce53ad25a34e708` |
 | Source | 17 scenes, 200 real Chrome frames from the operator console. Includes QNX program output, actual native motion, producer-loss braking and freshly executed collision replay. English project captions and Microsoft Zira Desktop speech; FFmpeg 9.1 encoding. |
 | Verification | Full video and audio decode succeeded. Extracted frames were inspected for legible two-line captions and QNX/host attribution. Owner editorial, rights and second-device review precede external publication. [Media receipt](../results/console_acceptance/native/video.json) · [Recording recipe](OPERATOR.md#native-judge-candidate) |
+
+## Pallet handling media
+
+The supplemental [21-second narrated clip](../submission/Forklift-Pickup.mp4) and [lift animation](../submission/forklift-lift.gif) use team-generated Gazebo shapes, seven recorded link transforms and the English Windows speech voice. Open CASCADE generated two additional colored STEP assemblies from the experimental geometry. Each media scene identifies its source run, poses and simulation interval. [Clip receipt](../submission/Forklift-Pickup.json) · [CAD round trip](../results/forklift/cad.json)

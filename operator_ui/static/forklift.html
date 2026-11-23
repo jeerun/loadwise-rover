@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Pallet pickup &amp; carry · LoadWise Rover</title><style>{{FORK_STYLE}}</style></head>
+<body><header class="masthead"><span class="wordmark"><b class="brandmark" aria-hidden="true">≋</b>LoadWise Rover</span><span class="header-note">Gazebo motion replay</span></header>
+<main><section class="intro"><div><p class="eyebrow">Free-pallet experiment</p><h1>Pallet pickup <em>&amp;</em> carry</h1><p>Follow the tines under a 30 kg load, then watch the free pallet through a loaded turn.</p></div>
+<fieldset class="height-selector"><legend>Carriage travel</legend><div class="segmented"><button data-profile="low" aria-pressed="false">Low <small>140 mm</small></button><button data-profile="high" aria-pressed="true">High <small>450 mm</small></button></div></fieldset></section>
+<div class="workspace"><section class="viewer" aria-label="Recorded three-dimensional simulation"><div class="stage"><canvas id="scene" aria-label="Recorded world poses of the forklift, carriage, wheels and loaded pallet"></canvas>
+<div class="view-label"><i></i><span>Measured link poses</span></div><div class="camera-controls" role="group" aria-label="Camera"><button data-camera="follow" aria-pressed="true">Follow</button><button data-camera="detail" aria-pressed="false">Side</button><button data-camera="route" aria-pressed="false">Route</button></div></div>
+<div class="transport"><div class="scrub-row"><button id="play" type="button">Play mission</button><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Recorded simulation frame"><output id="time" for="scrub">—</output></div>
+<nav class="markers" aria-label="Jump to measured events"><button data-event="insert">Insert</button><button data-event="lift">Lift</button><button data-event="carry">Carry</button><button data-event="turn">Turn</button><button data-event="dock">Dock</button></nav></div></section>
+<aside class="instruments" aria-label="Selected frame measurements"><div class="telemetry-head"><span class="eyebrow">Mission telemetry</span><strong id="phase">Loading</strong></div><p id="phase-copy" class="phase-copy">Reading embedded records…</p>
+<dl class="metrics"><div><dt>Pallet ground clearance</dt><dd><span id="clearance">—</span> <small>mm</small></dd></div><div><dt>Carriage travel</dt><dd><span id="carriage">—</span> <small>mm</small></dd></div><div><dt>Measured rover speed</dt><dd><span id="speed">—</span> <small>m/s</small></dd></div></dl>
+<div class="decision"><div class="eyebrow" id="drive">Drive controller</div><p><code id="reason">—</code><span id="target">—</span></p></div></aside></div>
+<details id="evidence"><summary>Run record and model limits</summary><div class="details-body"><p id="scope"></p><p class="mono" id="run-id"></p><a id="download" download>Download this run’s evidence</a></div></details><p id="error" role="alert"></p>
+</main><script type="application/octet-stream" id="fork-data">{{FORK_DATA}}</script><script type="module">{{FORK_RENDERER}}
+{{FORK_CONTROLS}}</script></body></html>

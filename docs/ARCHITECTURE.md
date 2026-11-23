@@ -1,5 +1,7 @@
 # Execution architecture
 
+In the fork experiment, a host phase controller verifies pallet insertion and drives a force-limited prismatic joint. Speed and steering requests execute on the QNX guest through the synchronous adapter. Gazebo steps the free pallet, floor, tines and wheeled rover. [Responsibilities and measurements](FORKLIFT.md)
+
 In the takeover experiment, the same C++ route executable runs natively on the guest. A persistent, authenticated SSH process accepts a speed or steering request and flushes the reply. Gazebo advances in lockstep. Nominal and adaptive trials use identical control timing and the 80 ms simulated speed-command queue. The regular LW2 mission uses the separate pulse-driven service. [Experiment plan](../results/takeover/plan.json) · [Audited physical prefixes and target output](../results/takeover-native/README.md)
 
 The 3D playback reads the trial’s SDF and the world position and quaternion of each recorded link. It associates physical samples with their control ticks and displays speed, roll and the actuator reason. The host exports all nine transforms every 2 ms. [Pose schema and validation](../results/robot_motion/README.md)

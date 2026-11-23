@@ -2,6 +2,7 @@
 
 | Decision | Rationale and consequence |
 |---|---|
+| Add a counterbalanced fork experiment and keep the rack decision as the primary engineering comparison | A physically separate free pallet gives the loading sequence a measurable support test. The fork changes mass, COM and timing, so the 89 kg handling results have a separate dataset. The original three-profile rack campaign supplies the 48 kg mission comparisons. |
 | Preserve GuardianLab v0.1 | The MIT starter has an existing numerical suite, an independent plant, six reason codes and historical counterexamples. New route and wire interfaces are separately versioned. |
 | Run physics on Windows and target a generated QNX x86-64 guest | The platform matrix supports Windows SDP with VirtualBox. Ubuntu QEMU and self-hosted QNX have distinct prerequisites. |
 | Fix geometry and admit three rigid 30 kg loads | Holding mass constant isolates the height and offset changes. Profiles are declared design parameters. Contact geometry, inertia and independent forces are checked. |

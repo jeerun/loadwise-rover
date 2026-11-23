@@ -1,0 +1,85 @@
+{
+  "schema": "loadwise-forklift-load-jig/1",
+  "source_sha256_lf": "f03322f55cc7a0edbc424f475f38f4de84e68d2e9ff2a8be2398fb9f0c8ee264",
+  "fixture": "Same positioned finite wheel model and feedback controller. Only initial pallet lateral offset changes.",
+  "force_measurement": "Mean bounded applied prismatic effort after velocity settles; loaded minus tare projected along lift axis.",
+  "passed": true,
+  "results": [
+    {
+      "step_s": 0.002,
+      "aligned": {
+        "lateral_offset_m": 0.0,
+        "step_s": 0.002,
+        "steady_observations": 51,
+        "mean_actuator_force_n": 382.4591650449847,
+        "max_fork_speed_mps": 7.24745286345696e-06,
+        "max_height_error_m": 6.849916310308624e-06,
+        "runner_height_range_m": [
+          0.11799257983757283,
+          0.11799715658780283
+        ],
+        "trace_sha256": "fce8697ceb69b837c603685b020738e5696013d12d803bc3667e47a11e3b85fa"
+      },
+      "missed": {
+        "lateral_offset_m": 0.65,
+        "step_s": 0.002,
+        "steady_observations": 51,
+        "mean_actuator_force_n": 58.83991095021372,
+        "max_fork_speed_mps": 2.7802740667631776e-06,
+        "max_height_error_m": 2.613192235711992e-06,
+        "runner_height_range_m": [
+          -2.0661580377168143e-08,
+          3.920593841962028e-05
+        ],
+        "trace_sha256": "11591bebcda1d57e7041c092597cdd448598c71247252e1cdb6cf12bcef5bb47"
+      },
+      "loaded_minus_tare_n": 323.61925409477095,
+      "indicated_load_kg": 32.99998002322617,
+      "checks": {
+        "both_carriages_reach_selected_height": true,
+        "both_carriages_quiet": true,
+        "aligned_load_clears_floor": true,
+        "missed_load_stays_on_floor": true,
+        "measured_effort_delta_matches_weight": true
+      }
+    },
+    {
+      "step_s": 0.001,
+      "aligned": {
+        "lateral_offset_m": 0.0,
+        "step_s": 0.001,
+        "steady_observations": 51,
+        "mean_actuator_force_n": 382.45916609577637,
+        "max_fork_speed_mps": 7.2079561646287704e-06,
+        "max_height_error_m": 6.812632758090853e-06,
+        "runner_height_range_m": [
+          0.11799280562812106,
+          0.11799681723929256
+        ],
+        "trace_sha256": "dbd04ceb97604f316742a874f5dc56aab992b02be040083f926f8fd7a89bdfc5"
+      },
+      "missed": {
+        "lateral_offset_m": 0.65,
+        "step_s": 0.001,
+        "steady_observations": 51,
+        "mean_actuator_force_n": 58.83991091933332,
+        "max_fork_speed_mps": 2.7730766164919818e-06,
+        "max_height_error_m": 2.606430160090323e-06,
+        "runner_height_range_m": [
+          -5.161141160281435e-09,
+          -5.161141160281435e-09
+        ],
+        "trace_sha256": "fac7dcc9d5ed62160f79a890bb1b228f43fc81422d4b4363e581df5a23c8f3ad"
+      },
+      "loaded_minus_tare_n": 323.61925517644306,
+      "indicated_load_kg": 32.99998013352604,
+      "checks": {
+        "both_carriages_reach_selected_height": true,
+        "both_carriages_quiet": true,
+        "aligned_load_clears_floor": true,
+        "missed_load_stays_on_floor": true,
+        "measured_effort_delta_matches_weight": true
+      }
+    }
+  ]
+}

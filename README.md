@@ -1,5 +1,11 @@
 # LoadWise Rover
 
+**Where would you put a 30 kg box if the rover had six seconds to deliver it?** Open [Rack Decision](submission/Rack-Decision.html) in desktop Chrome or Edge. Pick the rack and set a delivery budget. Read the measured fixed and adaptive QNX drives side by side, jump to the first turn intervention and export the evidence. In this three-block campaign the low and raised centered racks each docked within six simulation seconds on all three adaptive runs. The offset rack missed this budget in every governed run. [Download the standalone decision tool](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Rack-Decision.html)
+
+**Watch the robot collect its load.** In a separate experiment, a counterbalanced rover slides two tines into a free pallet, lifts the same 30 kg cargo and carries it around a 90° turn. The free pallet rides on contact with the moving forks. Choose low or high lift and scrub the Gazebo poses. [Download the standalone pickup replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Forklift-Replay.html) · [Pickup film](submission/Forklift-Pickup.mp4) · [Forklift CAD and measured results](docs/FORKLIFT.md)
+
+[![The fork carriage lifts a free pallet in the recorded high-lift run](submission/forklift-lift.gif)](submission/Forklift-Pickup.mp4)
+
 **When should QNX take over a loaded rover entering a turn?** Predict what will happen, then play the same 30 kg delivery side by side. At a 2 ms physics step, changing the switch time across two control periods produced three outcomes. At 2.04 s the rover docked. At 2.06 s it crossed the docking line upright. At 2.08 s it rolled past 63°. Timing is measured from departure.
 
 [Watch the English film](submission/LoadWise-Rover.mp4) · [Download the offline interactive replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Takeover-Replay.html) · [Open the four STEP assemblies](cad/step) · [Judge entry](submission/ENTRY.md)

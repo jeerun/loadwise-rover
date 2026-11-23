@@ -26,6 +26,9 @@ jobs:
       - run: python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture runtime.test_expiry_latch
       - run: python gazebo_bridge/takeover_check.py
       - run: python runtime/takeover_verify.py
+      - run: python -m unittest -v operator_ui.test_rack_records
+      - run: python operator_ui/export_rack.py --check
+      - run: python gazebo_bridge/check_forklift.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |

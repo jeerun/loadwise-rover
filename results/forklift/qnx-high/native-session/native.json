@@ -1,0 +1,53 @@
+{
+  "schema": "loadwise-forklift-native/1",
+  "run_id": "fork-404d8e551c819d46",
+  "status": "passed",
+  "started_utc": "2026-11-23T13:08:53+00:00",
+  "interface": "LWROUTE1/LWSTEER1 synchronous SSH stdio",
+  "transport": "One verified QNX executable per trial; one outstanding request. The host waits for each reply before calculating finite actuation or advancing Gazebo.",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "05243948a19e933c5e8e62a45fe381169c2e30a6468caa062ca0c28178af5ce1",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "route_governor_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "route_source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "remote_executable": "./route_governor",
+  "scenario": "Free pallet pickup and carry",
+  "height": "high",
+  "lift_owner": "Gazebo host finite-force carriage controller",
+  "physical_artifact_sha256": {
+    "mission.json": "0ae57ee7c6997258dccc55d4d8ed6092e2b1a84196a107849fa7a2a62e4fb46f",
+    "trace.csv": "f981cb665e0e729b08c55648b91ae434d109ce17405d99b50240d8251435f8a9",
+    "commands.json.gz": "27a98befc610116d3b1702b6a0a046c628984b60740ea6d3ad7d18608fd0ed62",
+    "poses.json.gz": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+    "world.sdf": "0945de8cafe6b889091b3ba432f296b096782e22e307a88b0b893798a29b9b09"
+  },
+  "command_audit": {
+    "matched_all": true,
+    "exact_matched_requests_and_replies": 1952,
+    "control_ticks": 976,
+    "control_order": "LWROUTE1 then LWSTEER1 per tick, beginning tick 0"
+  },
+  "interactions_sha256": "34ab349df50c14756cef7cb420b95dcd1aed8da625ed57c49c2b158cf9d5470e",
+  "ssh_remote_exit": 0,
+  "finished_utc": "2026-11-23T13:08:59+00:00",
+  "response_count": 1952,
+  "response_counts": {
+    "LWROUTE1 adaptive": 976,
+    "LWSTEER1 adaptive": 976
+  },
+  "host_roundtrip_ms": {
+    "p50": 0.7783,
+    "p95": 1.0993,
+    "max": 1.6113
+  }
+}
