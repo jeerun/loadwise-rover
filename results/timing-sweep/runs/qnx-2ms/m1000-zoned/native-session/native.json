@@ -1,0 +1,66 @@
+{
+  "schema": "loadwise-crossing-native/1",
+  "run_id": "cross-a28680179d5efc62",
+  "status": "passed",
+  "started_utc": "2026-11-23T14:22:42+00:00",
+  "interface": "LWROUTE1/LWSTEER1 synchronous SSH stdio",
+  "transport": "One verified QNX executable per trial; one outstanding request. The host waits for each reply before calculating finite actuation or advancing Gazebo.",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "05243948a19e933c5e8e62a45fe381169c2e30a6468caa062ca0c28178af5ce1",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "route_governor_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "route_source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "remote_executable": "./route_governor",
+  "scenario": "late",
+  "observation_owner": "Gazebo host",
+  "drive_owner": "QNX route_governor",
+  "blind_strategy": "zoned",
+  "zone_owner": "Host route planner",
+  "physical_artifact_sha256": {
+    "mission.json": "07a8496f3b9b773999dc38d728c479781eda8ceb07ed0f4b0869ddd4468b37cf",
+    "trace.csv": "2984f4165c0458004cd4c8bffa27bec3fc6c8ab3c854b52c78c0d9b998d22f9a",
+    "commands.json.gz": "3f08f3a773c8c736620e71fb4c93661e75578bee339c9c85f9e17a3eff997855",
+    "poses.json.gz": "5a80d57fd7dfb4ee5e9828561c5d6e8aa7b0748e4f0f55543442bcf689703862",
+    "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+  },
+  "command_audit": {
+    "matched_all": true,
+    "exact_matched_requests_and_replies": 2542,
+    "control_ticks": 1271,
+    "control_order": "LWROUTE1 then LWSTEER1 per tick, beginning tick 0"
+  },
+  "crossing_artifact_sha256": {
+    "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5",
+    "trace.csv": "2984f4165c0458004cd4c8bffa27bec3fc6c8ab3c854b52c78c0d9b998d22f9a",
+    "commands.json.gz": "3f08f3a773c8c736620e71fb4c93661e75578bee339c9c85f9e17a3eff997855",
+    "poses.json.gz": "5a80d57fd7dfb4ee5e9828561c5d6e8aa7b0748e4f0f55543442bcf689703862",
+    "contacts.json": "4fbbae2d37c007bd950deba1f9a42ae76d573ea9d2e04c1c4016418dbf1c6b42"
+  },
+  "physical_outcome": "docked",
+  "timing_offset_s": -1.0,
+  "cart_start_s": 7.119999999999999,
+  "timing_plan_sha256": "8e94a6c9ab579ffba03dc8ff2e2c0b3e8345c5a0f913ce40e6729f4ce85713ee",
+  "interactions_sha256": "a251870d057928c4c12fd282d33168a8b8dcdf63de57f4b735cb81834811984d",
+  "ssh_remote_exit": 0,
+  "finished_utc": "2026-11-23T14:22:50+00:00",
+  "response_count": 2542,
+  "response_counts": {
+    "LWROUTE1 adaptive": 1271,
+    "LWSTEER1 adaptive": 1271
+  },
+  "host_roundtrip_ms": {
+    "p50": 0.7677,
+    "p95": 1.0978,
+    "max": 1.6648
+  }
+}

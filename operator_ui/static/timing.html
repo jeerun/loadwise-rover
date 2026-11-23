@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Crossing timing · LoadWise Rover</title><style>{{STYLE}}</style></head><body>
+<header class="mast"><div class="wrap"><div class="identity"><i aria-hidden="true"></i><b>LoadWise Rover</b></div><span class="product">GuardianLab</span><button id="export" disabled>Export comparison <span aria-hidden="true">↗</span></button></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Crossing timing</h1><p>How late can a cart enter the aisle while a loaded forklift is approaching?</p></div>
+<dl class="spec"><div><dt>Payload</dt><dd>30 kg</dd></div><div><dt>Sight range</dt><dd>0.45 m</dd></div><div><dt>Brake delay</dt><dd>80 ms</dd></div></dl></div>
+<section class="bench" aria-label="Crossing comparison"><aside class="ledger"><h2>Cart departure</h2><p class="intro">Choose a timing and approach for <strong id="slot-copy">Replay A</strong>.</p>
+<div class="slots" role="group" aria-label="Assign trial to replay"><button data-slot="A" aria-pressed="true">A</button><button data-slot="B" aria-pressed="false">B</button></div>
+<table id="grid"><caption class="sr">Field results from the 2 ms host runs. Choose a trial for the active replay.</caption><thead><tr><th scope="col">Offset</th><th scope="col">Normal</th><th scope="col">Mapped</th></tr></thead><tbody></tbody></table>
+<p class="grid-note">Offset from the reference cart start at <span id="reference">8.12</span> s. Negative starts earlier.</p>
+<button id="late-case" hidden></button>
+<div class="source"><label for="source">Replay source</label><select id="source"></select><p id="source-note"></p></div>
+</aside><div class="recordings"><div class="sectionhead"><h2>Paired replay</h2><div class="cameras" role="group" aria-label="View"><button data-view="follow" aria-pressed="true">Fork view</button><button data-view="route" aria-pressed="false">Whole route</button></div></div>
+<div class="pair">{{PANELS}}</div>
+<div class="transport"><button id="play" disabled>▶ Play</button><button id="back" aria-label="Previous 20 millisecond sample">−</button><button id="next" aria-label="Next 20 millisecond sample">+</button><input id="time" aria-label="Shared simulation clock" type="range" min="0.02" max="30" step="0.02" value="0.02"><output for="time" id="clock">—</output></div>
+<div class="signal-head"><h3>Measured speed</h3><span>m/s · simulation seconds</span></div><canvas id="signal" aria-label="Measured speeds for replay A and replay B over the shared simulation clock"></canvas>
+</div></section>
+<section class="evidence"><div class="sectionhead"><h2>Event record</h2><span class="units">Gazebo simulation time</span></div><div class="witness-pair" id="witness"></div></section>
+<details class="notes"><summary>Method and source records</summary><p>Every trial starts from reset. The 89 kg loaded assembly carries a 30 kg box; the cart follows the same rail. The mapped planner requests at most 0.40 m/s in the blind approach. The ordinary transport request is 0.85 m/s. The matrix reports the 2 ms host grid. Selected offsets also have independent native QNX and finer-step host recordings.</p><p>Each drawing uses SDF geometry and Gazebo link poses at 20 ms intervals. A solver contact can fall between poses. The 120 mm reserve measures longitudinal gap during the approach when the footprints overlap laterally. Sampled clearance and solver contact are separate observations. A completed trial holds its final frame on the shared clock.</p><p>Playback coordinates are rounded to six decimal places. The exported JSON identifies the two runs, source folders, witness times and original recording digests.</p><p id="ids"></p></details>
+<p role="status" aria-live="polite" id="message"></p><noscript>This replay requires JavaScript to read the embedded measurements.</noscript>
+</main><script type="application/octet-stream" id="records">{{DATA}}</script><script type="module">{{JS}}</script></body></html>

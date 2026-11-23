@@ -1,0 +1,1208 @@
+{
+  "schema": "loadwise-timing-sweep-audit/1",
+  "plan_sha256": "8e94a6c9ab579ffba03dc8ff2e2c0b3e8345c5a0f913ce40e6729f4ce85713ee",
+  "offsets_s": [
+    -5.0,
+    -2.5,
+    -1.0,
+    0.0,
+    1.0,
+    2.5,
+    5.0
+  ],
+  "selected_offsets_s": [
+    -2.5,
+    -1.0
+  ],
+  "runs": {
+    "runs/host-2ms/m5000-ordinary": {
+      "folder": "runs/host-2ms/m5000-ordinary",
+      "run_id": "cross-e6bb57e7fa37cc0c",
+      "offset_s": -5.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 19.52,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": null,
+        "reply_s": null,
+        "applied_brake_s": null,
+        "stopped_s": null,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 19.52,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        4.88,
+        7.82
+      ],
+      "rover_lane_interval_s": [
+        10.64,
+        12.86
+      ],
+      "first_cart_displacement_over_1mm_s": 3.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "9af3c18a4d82a585dd9225344924f8b1dfc14a4dd5b3515f58bce82dfc8432fc",
+      "mission_sha256": "db52b210559d4a590c52e5fed514f7ff23a14836a017873c1bfefbf1e84b342b"
+    },
+    "runs/host-2ms/m5000-zoned": {
+      "folder": "runs/host-2ms/m5000-zoned",
+      "run_id": "cross-7d1f41d48b44548e",
+      "offset_s": -5.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 23.32,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": null,
+        "reply_s": null,
+        "applied_brake_s": null,
+        "stopped_s": null,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 23.32,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 16.68
+      },
+      "cart_lane_interval_s": [
+        4.88,
+        7.82
+      ],
+      "rover_lane_interval_s": [
+        11.62,
+        16.34
+      ],
+      "first_cart_displacement_over_1mm_s": 3.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "40676cddb79b1c126c3ea2cb161866b632930cbb7c90ce79366bad45f0a57fe4",
+      "mission_sha256": "909b5a977ddf3a7005665a2443a7c2cd35281e042c39394aae5fcd9214f9cd60"
+    },
+    "runs/host-2ms/m2500-ordinary": {
+      "folder": "runs/host-2ms/m2500-ordinary",
+      "run_id": "cross-8423296057283a0a",
+      "offset_s": -2.5,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 20.7,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.38771653,
+      "stop_during_occupancy": false,
+      "overlap_samples": 4,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.12,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 20.7,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        14.04
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "d856e3d4ffb48ac8cf0c9538cffd955bef50cc500adf2ee1b85d070a17bfacb9",
+      "mission_sha256": "3b8775cdd93f2dcb7469f3a87176f5edefa09984b5183b27f44ad61865669b82"
+    },
+    "runs/host-2ms/m2500-zoned": {
+      "folder": "runs/host-2ms/m2500-zoned",
+      "run_id": "cross-022c9ba76dbc1675",
+      "offset_s": -2.5,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 23.92,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 23.92,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 17.28
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        12.22,
+        16.92
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "6f7b38b7e75b494060cb5f023a368a233200c5cf60c2cda8976734c18731e0f9",
+      "mission_sha256": "df3700e55217059eec5025246e0dd1e2d6cad6bfeb50073e997146182a66fcba"
+    },
+    "runs/host-2ms/m1000-ordinary": {
+      "folder": "runs/host-2ms/m1000-ordinary",
+      "run_id": "cross-b40a51056f07d831",
+      "offset_s": -1.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "docked",
+      "terminal_s": 22.22,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": -0.00048169,
+      "stop_during_occupancy": true,
+      "overlap_samples": 79,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_left"
+          ],
+          "sim_s": 11.036,
+          "last_s": 11.118,
+          "count": 42
+        }
+      ],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.04,
+        "overlap_stop_s": 11.04,
+        "pose_confirmed_overlap_stop_s": 11.06,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": 11.036,
+        "breach_s": 10.58,
+        "docked_s": 22.22,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        15.54
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "04853986f2a937d9170520c3684bebf016204d47b64701414024001ab425e971",
+      "mission_sha256": "721965eb16c8d589db89423d8611c18243d3f41aa09536daa6eff56934d07936"
+    },
+    "runs/host-2ms/m1000-zoned": {
+      "folder": "runs/host-2ms/m1000-zoned",
+      "run_id": "cross-0ee6737f2968fec9",
+      "offset_s": -1.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "yielded",
+      "physical_terminal": "docked",
+      "terminal_s": 25.42,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.21943443,
+      "stop_during_occupancy": true,
+      "overlap_samples": 60,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": 11.36,
+        "pose_confirmed_overlap_stop_s": 11.38,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 25.42,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 18.78
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        13.72,
+        18.44
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "d86452d70a71bb5891649e36ee9e9391ef207498b869e6786934c2b1558af8e2",
+      "mission_sha256": "0352d7666428f823ff8fe80d1d14f49870eb08ebf7af26d84171fb9c04487cc3"
+    },
+    "runs/host-2ms/z0000-ordinary": {
+      "folder": "runs/host-2ms/z0000-ordinary",
+      "run_id": "cross-53e724fe78e76f1d",
+      "offset_s": 0.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "docked",
+      "terminal_s": 23.22,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 4.849e-05,
+      "stop_during_occupancy": true,
+      "overlap_samples": 129,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_left"
+          ],
+          "sim_s": 11.036,
+          "last_s": 11.036,
+          "count": 1
+        },
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_right"
+          ],
+          "sim_s": 11.036,
+          "last_s": 11.038,
+          "count": 2
+        }
+      ],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.04,
+        "overlap_stop_s": 11.04,
+        "pose_confirmed_overlap_stop_s": 11.06,
+        "release_s": 13.92,
+        "resumed_s": 14.04,
+        "contact_s": 11.036,
+        "breach_s": 10.58,
+        "docked_s": 23.22,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        9.88,
+        12.82
+      ],
+      "rover_lane_interval_s": [
+        14.04,
+        16.56
+      ],
+      "first_cart_displacement_over_1mm_s": 8.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "d2dc0e3fb84352683d3eddf34ff1888295cb7ad40f2e54d93739a1df855b8068",
+      "mission_sha256": "8af6de5db04b20d09c81fcc262be18ce0407481a82c1290e322dff39242f47f3"
+    },
+    "runs/host-2ms/z0000-zoned": {
+      "folder": "runs/host-2ms/z0000-zoned",
+      "run_id": "cross-e3f149fa31108f40",
+      "offset_s": 0.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "yielded",
+      "physical_terminal": "docked",
+      "terminal_s": 26.42,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.21927868,
+      "stop_during_occupancy": true,
+      "overlap_samples": 110,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": 11.36,
+        "pose_confirmed_overlap_stop_s": 11.38,
+        "release_s": 13.92,
+        "resumed_s": 14.04,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 26.42,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 19.78
+      },
+      "cart_lane_interval_s": [
+        9.88,
+        12.82
+      ],
+      "rover_lane_interval_s": [
+        14.72,
+        19.44
+      ],
+      "first_cart_displacement_over_1mm_s": 8.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "aac11b7151333db587cf8ac746fb38f0a8303a7f93e3befd31b4357185810d9b",
+      "mission_sha256": "6aa2cea8e0ca79e14efe9fddf3a17175af648f5c9bad3a800d9d98f6ddcc0739"
+    },
+    "runs/host-2ms/p1000-ordinary": {
+      "folder": "runs/host-2ms/p1000-ordinary",
+      "run_id": "cross-a8a9a85d990873e0",
+      "offset_s": 1.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "timeout",
+      "terminal_s": 35.0,
+      "docked": false,
+      "retained_load": true,
+      "min_approach_gap_m": -0.00653356,
+      "stop_during_occupancy": true,
+      "overlap_samples": 1201,
+      "minimum_runner_clearance_m": 0.42797507,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_right"
+          ],
+          "sim_s": 11.216,
+          "last_s": 35.0,
+          "count": 11893
+        }
+      ],
+      "contact_events_after_terminal_excluded": 3,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.12,
+        "overlap_stop_s": 11.12,
+        "pose_confirmed_overlap_stop_s": 11.14,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": 11.216,
+        "breach_s": 11.0,
+        "docked_s": null,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        10.88,
+        null
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        null
+      ],
+      "first_cart_displacement_over_1mm_s": 9.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "87b61998605a8ba55d545b15ca3fe35e7bf1fe35b1a872404d12c420393eeb15",
+      "mission_sha256": "6d8292fd7c753990d7905457862dc63076945dd89dbf003052e32ed841f18028"
+    },
+    "runs/host-2ms/p1000-zoned": {
+      "folder": "runs/host-2ms/p1000-zoned",
+      "run_id": "cross-d88b05d30ac06a52",
+      "offset_s": 1.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "yielded",
+      "physical_terminal": "docked",
+      "terminal_s": 27.42,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.21927765,
+      "stop_during_occupancy": true,
+      "overlap_samples": 135,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": 11.36,
+        "pose_confirmed_overlap_stop_s": 11.38,
+        "release_s": 14.92,
+        "resumed_s": 15.04,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 27.42,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 20.78
+      },
+      "cart_lane_interval_s": [
+        10.88,
+        13.82
+      ],
+      "rover_lane_interval_s": [
+        15.72,
+        20.44
+      ],
+      "first_cart_displacement_over_1mm_s": 9.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "4c4ed86741e13c57e89acc59fd7e3ef4593db95a2dc27f9bae5c39255275f739",
+      "mission_sha256": "7ec3e411f76136cc453e97065b5e8b5afc71d2336210c333bb6dabb16e4184db"
+    },
+    "runs/host-2ms/p2500-ordinary": {
+      "folder": "runs/host-2ms/p2500-ordinary",
+      "run_id": "cross-720a9624776d2ac3",
+      "offset_s": 2.5,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "timeout",
+      "terminal_s": 35.0,
+      "docked": false,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42794349,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::wheel_fr::tire"
+          ],
+          "sim_s": 12.404,
+          "last_s": 35.0,
+          "count": 11299
+        }
+      ],
+      "contact_events_after_terminal_excluded": 25,
+      "events": {
+        "detected_s": 11.38,
+        "reply_s": 11.38,
+        "applied_brake_s": 11.46,
+        "stopped_s": 12.38,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": 12.404,
+        "breach_s": null,
+        "docked_s": null,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        12.38,
+        null
+      ],
+      "rover_lane_interval_s": [
+        10.64,
+        null
+      ],
+      "first_cart_displacement_over_1mm_s": 10.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "2b96833c43202c3d485f0ce6758fb12fdc55c3c0546d964733e214471f8b95d1",
+      "mission_sha256": "c4e2f793341e8d17d63be5534927c3e5118883e59333e1e10243fbce96b2c8db"
+    },
+    "runs/host-2ms/p2500-zoned": {
+      "folder": "runs/host-2ms/p2500-zoned",
+      "run_id": "cross-427c0899fd34dc69",
+      "offset_s": 2.5,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "timeout",
+      "terminal_s": 35.0,
+      "docked": false,
+      "retained_load": true,
+      "min_approach_gap_m": -0.02555316,
+      "stop_during_occupancy": true,
+      "overlap_samples": 1126,
+      "minimum_runner_clearance_m": 0.42796632,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_right"
+          ],
+          "sim_s": 12.716,
+          "last_s": 35.0,
+          "count": 11143
+        }
+      ],
+      "contact_events_after_terminal_excluded": 3,
+      "events": {
+        "detected_s": 11.38,
+        "reply_s": 11.38,
+        "applied_brake_s": 11.46,
+        "stopped_s": 11.92,
+        "overlap_stop_s": 12.5,
+        "pose_confirmed_overlap_stop_s": 12.52,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": 12.716,
+        "breach_s": 12.5,
+        "docked_s": null,
+        "zone_entry_s": 9.44,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        12.38,
+        null
+      ],
+      "rover_lane_interval_s": [
+        11.68,
+        null
+      ],
+      "first_cart_displacement_over_1mm_s": 10.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "dc3902ee838cca3799f809a23446b315dae3d591191831eb26057c8beca4cabe",
+      "mission_sha256": "895803934b6dd898d249358709573d11404adc913e174d6b730aac0ff0974aad"
+    },
+    "runs/host-2ms/p5000-ordinary": {
+      "folder": "runs/host-2ms/p5000-ordinary",
+      "run_id": "cross-5e18d3b9d062d2d4",
+      "offset_s": 5.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "passed_before_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 19.52,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": null,
+        "reply_s": null,
+        "applied_brake_s": null,
+        "stopped_s": null,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 19.52,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        14.88,
+        17.82
+      ],
+      "rover_lane_interval_s": [
+        10.64,
+        12.86
+      ],
+      "first_cart_displacement_over_1mm_s": 13.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "8924769e03ded3fd2495e82606df71e08767334eb20e58fbe6aa9b06cb35a77d",
+      "mission_sha256": "1af711ffa8b719d86fba001631d67532b86dbeb0e83a52a13dbc4350dd408daa"
+    },
+    "runs/host-2ms/p5000-zoned": {
+      "folder": "runs/host-2ms/p5000-zoned",
+      "run_id": "cross-384da9bd92b094b9",
+      "offset_s": 5.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "timeout",
+      "terminal_s": 35.0,
+      "docked": false,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.4279444,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::wheel_fr::tire"
+          ],
+          "sim_s": 14.904,
+          "last_s": 35.0,
+          "count": 10049
+        }
+      ],
+      "contact_events_after_terminal_excluded": 25,
+      "events": {
+        "detected_s": 13.88,
+        "reply_s": 13.88,
+        "applied_brake_s": 13.96,
+        "stopped_s": 14.42,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": null,
+        "resumed_s": null,
+        "contact_s": 14.904,
+        "breach_s": null,
+        "docked_s": null,
+        "zone_entry_s": 9.44,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        14.88,
+        null
+      ],
+      "rover_lane_interval_s": [
+        11.62,
+        null
+      ],
+      "first_cart_displacement_over_1mm_s": 13.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "f47a834c95ed6d409fc7bf785a417df88e6bc0ed5d1ed90e35ecde78be51be67",
+      "mission_sha256": "03c22bde1bd1e00fbf9550d06241b5644534d1f6f3c13a7bbc53ca38ff8edca3"
+    },
+    "runs/host-1ms/m2500-ordinary": {
+      "folder": "runs/host-1ms/m2500-ordinary",
+      "run_id": "cross-023aaa9bc45d44d2",
+      "offset_s": -2.5,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.001,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 20.7,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.3880906,
+      "stop_during_occupancy": false,
+      "overlap_samples": 4,
+      "minimum_runner_clearance_m": 0.42798095,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.12,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 20.7,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        14.04
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "d102410f981f4c1150ec5e3c83ca0e76ea62432999f2b64f829b8a81e470cd65",
+      "mission_sha256": "52d895565bb1e182fc801c67885e9c4e1d12ac14a5c4fa11b9370481463414ae"
+    },
+    "runs/host-1ms/m2500-zoned": {
+      "folder": "runs/host-1ms/m2500-zoned",
+      "run_id": "cross-d50523132953f0a2",
+      "offset_s": -2.5,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.001,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 23.92,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798095,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 23.92,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 17.28
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        12.22,
+        16.92
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "c7b9d23112885c0239b7110dd9f1550ca24ec042555d8b6c0bb40b8bc3a31ac8",
+      "mission_sha256": "7b42fc2b1207e9b5e8b6c4e98c25c9349712007875e834a5125f08b51d13e6cb"
+    },
+    "runs/host-1ms/m1000-ordinary": {
+      "folder": "runs/host-1ms/m1000-ordinary",
+      "run_id": "cross-f28930d48fd75f73",
+      "offset_s": -1.0,
+      "policy": "ordinary",
+      "backend": "host",
+      "step_s": 0.001,
+      "classification": "contact",
+      "physical_terminal": "docked",
+      "terminal_s": 22.22,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": -0.00046192,
+      "stop_during_occupancy": true,
+      "overlap_samples": 79,
+      "minimum_runner_clearance_m": 0.42792259,
+      "native_reply_count": 0,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_left"
+          ],
+          "sim_s": 11.035,
+          "last_s": 11.164,
+          "count": 130
+        }
+      ],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.04,
+        "overlap_stop_s": 11.04,
+        "pose_confirmed_overlap_stop_s": 11.06,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": 11.035,
+        "breach_s": 10.58,
+        "docked_s": 22.22,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        15.54
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "77ff412014a7834e9731ed0cc1fe2c2c4ade927b6498e0ebd761144ceabf198a",
+      "mission_sha256": "5d2da31fe2e0a3fb43b6d8c95f0065c8d647c124464b5d82401eff9003938496"
+    },
+    "runs/host-1ms/m1000-zoned": {
+      "folder": "runs/host-1ms/m1000-zoned",
+      "run_id": "cross-a6b41ed7edd03150",
+      "offset_s": -1.0,
+      "policy": "zoned",
+      "backend": "host",
+      "step_s": 0.001,
+      "classification": "yielded",
+      "physical_terminal": "docked",
+      "terminal_s": 25.42,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.21931476,
+      "stop_during_occupancy": true,
+      "overlap_samples": 60,
+      "minimum_runner_clearance_m": 0.42798095,
+      "native_reply_count": 0,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": 11.36,
+        "pose_confirmed_overlap_stop_s": 11.38,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 25.42,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 18.78
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        13.72,
+        18.44
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+      "poses_sha256": "b468ff9e0a6e8eedcf83d8b0126a031e7b12b0fb652f4cdb7a378c6f5f936b5b",
+      "mission_sha256": "d9ea81c316f6aa249b4e37d847d480fa57b87c7a145b00b63fc3c2b407c1a2e1"
+    },
+    "runs/qnx-2ms/m2500-ordinary": {
+      "folder": "runs/qnx-2ms/m2500-ordinary",
+      "run_id": "cross-15e01494c450865d",
+      "offset_s": -2.5,
+      "policy": "ordinary",
+      "backend": "qnx",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 20.7,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.38771653,
+      "stop_during_occupancy": false,
+      "overlap_samples": 4,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 2070,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.12,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 20.7,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        14.04
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+      "poses_sha256": "0fcabb0549544a91e78dd7c884fbc95490198768d931aa3f5e00c8c99fde19ff",
+      "mission_sha256": "f7173cb72434f0e7f9e24360e6b21ce68cf343fd34380ff1f85cda3014cfb479"
+    },
+    "runs/qnx-2ms/m2500-zoned": {
+      "folder": "runs/qnx-2ms/m2500-zoned",
+      "run_id": "cross-12ecc2dd625f198f",
+      "offset_s": -2.5,
+      "policy": "zoned",
+      "backend": "qnx",
+      "step_s": 0.002,
+      "classification": "passed_after_cart",
+      "physical_terminal": "docked",
+      "terminal_s": 23.92,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": null,
+      "stop_during_occupancy": false,
+      "overlap_samples": 0,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 2392,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": null,
+        "pose_confirmed_overlap_stop_s": null,
+        "release_s": 11.42,
+        "resumed_s": 11.54,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 23.92,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 17.28
+      },
+      "cart_lane_interval_s": [
+        7.38,
+        10.32
+      ],
+      "rover_lane_interval_s": [
+        12.22,
+        16.92
+      ],
+      "first_cart_displacement_over_1mm_s": 5.7,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+      "poses_sha256": "8b568c7124611de07b89acd8fb06ab391b4e2356db75143cef29dcb771000c9d",
+      "mission_sha256": "8c4f28dfe5afb95f1e4c3ffcbca3b75a2458d3f455ea4f9ab29b15af31215f21"
+    },
+    "runs/qnx-2ms/m1000-ordinary": {
+      "folder": "runs/qnx-2ms/m1000-ordinary",
+      "run_id": "cross-14ccfb56e7bbc232",
+      "offset_s": -1.0,
+      "policy": "ordinary",
+      "backend": "qnx",
+      "step_s": 0.002,
+      "classification": "contact",
+      "physical_terminal": "docked",
+      "terminal_s": 22.22,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": -0.00048169,
+      "stop_during_occupancy": true,
+      "overlap_samples": 79,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 2222,
+      "contacts": [
+        {
+          "links": [
+            "cross_cart::cart::cart_body",
+            "rover::fork::tine_left"
+          ],
+          "sim_s": 11.036,
+          "last_s": 11.118,
+          "count": 42
+        }
+      ],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.12,
+        "reply_s": 10.12,
+        "applied_brake_s": 10.2,
+        "stopped_s": 11.04,
+        "overlap_stop_s": 11.04,
+        "pose_confirmed_overlap_stop_s": 11.06,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": 11.036,
+        "breach_s": 10.58,
+        "docked_s": 22.22,
+        "zone_entry_s": null,
+        "restored_request_s": null
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        11.04,
+        15.54
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+      "poses_sha256": "d3ff7dfb7fbd4de527f7c59b63d8a83737bed66d73848a946822942b41337a4c",
+      "mission_sha256": "66eb46e87b0807efe48f81375788a50ab1f3cc04da4703a7ad7547a41976d61d"
+    },
+    "runs/qnx-2ms/m1000-zoned": {
+      "folder": "runs/qnx-2ms/m1000-zoned",
+      "run_id": "cross-a28680179d5efc62",
+      "offset_s": -1.0,
+      "policy": "zoned",
+      "backend": "qnx",
+      "step_s": 0.002,
+      "classification": "yielded",
+      "physical_terminal": "docked",
+      "terminal_s": 25.42,
+      "docked": true,
+      "retained_load": true,
+      "min_approach_gap_m": 0.21943443,
+      "stop_during_occupancy": true,
+      "overlap_samples": 60,
+      "minimum_runner_clearance_m": 0.42798132,
+      "native_reply_count": 2542,
+      "contacts": [],
+      "contact_events_after_terminal_excluded": 0,
+      "events": {
+        "detected_s": 10.5,
+        "reply_s": 10.6,
+        "applied_brake_s": 10.68,
+        "stopped_s": 11.36,
+        "overlap_stop_s": 11.36,
+        "pose_confirmed_overlap_stop_s": 11.38,
+        "release_s": 12.92,
+        "resumed_s": 13.04,
+        "contact_s": null,
+        "breach_s": null,
+        "docked_s": 25.42,
+        "zone_entry_s": 9.44,
+        "restored_request_s": 18.78
+      },
+      "cart_lane_interval_s": [
+        8.88,
+        11.82
+      ],
+      "rover_lane_interval_s": [
+        13.72,
+        18.44
+      ],
+      "first_cart_displacement_over_1mm_s": 7.2,
+      "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+      "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+      "poses_sha256": "5a80d57fd7dfb4ee5e9828561c5d6e8aa7b0748e4f0f55543442bcf689703862",
+      "mission_sha256": "07a8496f3b9b773999dc38d728c479781eda8ceb07ed0f4b0869ddd4468b37cf"
+    }
+  },
+  "repeats": [
+    {
+      "offset_s": -2.5,
+      "policy": "ordinary",
+      "classifications": [
+        "passed_after_cart",
+        "passed_after_cart",
+        "passed_after_cart"
+      ],
+      "all_agree": true
+    },
+    {
+      "offset_s": -2.5,
+      "policy": "zoned",
+      "classifications": [
+        "passed_after_cart",
+        "passed_after_cart",
+        "passed_after_cart"
+      ],
+      "all_agree": true
+    },
+    {
+      "offset_s": -1.0,
+      "policy": "ordinary",
+      "classifications": [
+        "contact",
+        "contact",
+        "contact"
+      ],
+      "all_agree": true
+    },
+    {
+      "offset_s": -1.0,
+      "policy": "zoned",
+      "classifications": [
+        "yielded",
+        "yielded",
+        "yielded"
+      ],
+      "all_agree": true
+    }
+  ],
+  "classification_probes": 7,
+  "falsified_cart_telemetry_rejected": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "loadwise-crossing-timing-plan/1",
+  "question": "Does the mapped approach continue to preserve the declared crossing reserve, avoid physical contact and deliver the same pallet when only the cart departure changes?",
+  "original_start_s": 8.12,
+  "offsets_s": [-5.0, -2.5, -1.0, 0.0, 1.0, 2.5, 5.0],
+  "predeclaration": "Six unseen schedules and the original zero-offset reference. The offsets straddle the loaded approach, with two additional extremes that can put the cart ahead of or behind the vehicle. Each policy starts from its own reset. There is no adaptive search, speed tuning or randomized seed.",
+  "strategies": ["ordinary", "zoned"],
+  "fixed": {
+    "visibility_m": 0.45,
+    "ordinary_transport_mps": 0.85,
+    "mapped_cap_mps": 0.40,
+    "mapped_route_interval_m": [0.95, 4.00],
+    "mass_kg": 89.0,
+    "cargo_kg": 30.0,
+    "lift_m": 0.45,
+    "forward_reserve_m": 0.12,
+    "stop_threshold_mps": 0.03,
+    "control_period_s": 0.02,
+    "speed_queue_s": 0.08,
+    "rearm_clear_samples": 5
+  },
+  "inputs": ["results/crossing/plan.json", "results/blind-corner/plan.json"],
+  "physics": "The rail position reference begins at original_start_s + offset. The reference velocity, force limits and independent cart mechanics do not change. The rover sees the measured cart through the original limited-range geometry model. It does not receive the offset or future rail trajectory.",
+  "primary": "New 2 ms Gazebo Sim 8/DART trials, two policies at each of seven offsets, with the host-compiled C++ governor.",
+  "terminal": "Observe beyond the first infringement of the 120 mm forward reserve. End at physical docking, passing the dock line, rollover, pallet loss or 35 simulation seconds. Continue to collect positive cart-body solver contacts through the terminal sample; contacts between the cart and chassis, wheels, tines or cargo count. Physical docking may occur after a failure.",
+  "classification": "First test named cart contact, then a signed forward reserve breach during straight-ahead lateral overlap, then failure to deliver the retained pallet. Among successful trips distinguish genuine stopped yield (stopped while held during physical overlap inside range, observed clearance, rearm, renewed motion and docking) from the cart passing before, the rover passing before, or other unclassified/moving clearance. Keep uncertain order explicit. A missing positive contact report alone cannot establish a successful yield.",
+  "selection": "Using 2 ms host results only, compare the six adjacent increasing-offset pairs. Maximize, in order: number of policies changing between the failure group (contact, reserve breach, incomplete) and the success group, number of policies changing outcome class, both offsets nonzero, smaller offset difference, then earlier left offset. The selected two offsets retain both policies.",
+  "repeats": "At the two selected offsets run both policies once on the verified QNX 8 x86_64 guest at 2 ms physics, and once using the host governor at 1 ms. Record every disagreement. Host and guest run different builds of the same C++ source.",
+  "scope": "One cart follows one guided straight path on a flat simulated aisle. The range model uses known geometry and the two policies use the same high lift. Simulation timing and these seven samples do not establish a safe interval for hardware."
+}
