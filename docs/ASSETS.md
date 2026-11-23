@@ -25,12 +25,24 @@ The host baseline builds from the repository. The physics demonstrations use gen
 
 For future original CAD or final video, the asset owner records the upload version, digest, measured units/scale if applicable, actual team access URL, intended local path and permitted use here. Exchange code through Git branches and pull requests. Keep the working tree outside Drive, iCloud and OneDrive sync folders. Public video and source release require owner instruction.
 
-## Private QNX demonstration candidate
+## Native judge cut and original rehearsal
+
+The front-page comparison figure projects canonical profile geometry at one scale and plots all nine measured within-block differences. The generator reads the checked-in profile parameters and comparison records. The integration role maintains this locally generated PNG alongside the underlying data. [Figure](../results/qnx_curved_replicates/payload-tradeoff.png) · [Generator](../gazebo_bridge/plot_tradeoff.py) · [Measurements](../results/qnx_curved_replicates/comparison.json)
+
+| Preferred private artifact | Version 2 |
+|---|---|
+| Owner / access | Integration and experiments role. Project owner controls distribution. On the producing workstation at `assets/local/loadwise-rover-judges.mp4`. A shared asset-store URL awaits owner selection. |
+| SHA-256 / bytes | `8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d`, 3,922,334 bytes |
+| Streams | 161.000 seconds, 1280×820 H.264 at 24 fps, narrated English mono AAC with burned-in captions |
+| Provenance | 17 scenes with 165 Chrome source frames from the local operator console and checked-in scientific figure. Native program output, 18 governed curved missions, selective producer termination and a fresh host replay. Microsoft Zira Desktop narration and FFmpeg 9.1 encoding. |
+| Verification | Full A/V decode and 3,864 decoded frames verified. Scientific figure, motion trace, captions, producer identity and loss attribution inspected on representative frames. [V2 receipt and exact sources](../results/console_acceptance/native/judges-v2.json) · [Regeneration](OPERATOR.md#native-judge-candidate) |
+
+### Original native rehearsal
 
 | Field | Recorded value |
 |---|---|
-| Owner / version | Integration and experiments role, native candidate 1, 2026-11-23. Project owner controls access and publication. |
-| Local path / access | `assets/local/loadwise-qnx-demo.mp4`, on the producing workstation under the Git-ignored asset directory. Remote asset-store URL pending owner selection. The source scripts can regenerate the clip from the tracked runs. |
+| Owner / version | Integration and experiments role, original native rehearsal, 2026-11-23. Project owner controls access and publication. |
+| Local path / access | `assets/local/loadwise-qnx-demo.mp4`, on the producing workstation under the Git-ignored asset directory. Remote asset-store URL pending owner selection. The original receipt identifies its inputs and captions. |
 | Streams / size | 162.000 seconds, 1280×820 H.264 at 24 fps, English mono AAC, 3,894,941 bytes |
 | SHA-256 | `eea6ffb0eac8c783a0647d9ee03ce211c5d7459d27f6b98c6ce53ad25a34e708` |
 | Source | 17 scenes, 200 real Chrome frames from the operator console. Includes QNX program output, actual native motion, producer-loss braking and freshly executed collision replay. English project captions and Microsoft Zira Desktop speech; FFmpeg 9.1 encoding. |

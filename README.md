@@ -33,7 +33,7 @@ For new wheel-torque simulations, stop the console with Ctrl+C, install the pinn
 .\.venv\Scripts\python.exe operator_ui/server.py
 ```
 
-To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:42 English demo and evidence](docs/DEMO.md)
+To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:41 English demo and evidence](docs/DEMO.md)
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_demo.py

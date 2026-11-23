@@ -112,9 +112,11 @@ Encoding uses FFmpeg's image concat input, H.264, a caption band and AAC. Omit `
 
 ## Native judge candidate
 
-The first native cut is `assets/local/loadwise-qnx-demo.mp4`, 162.000 s, H.264 1280×820 at 24 fps with English mono AAC narration and burned-in captions. It uses 200 real Chrome frames across 17 scenes. The renderer decoded the full file and the team inspected extracted frames for caption bounds and producer attribution. Its SHA-256 is `eea6ffb0eac8c783a0647d9ee03ce211c5d7459d27f6b98c6ce53ad25a34e708`. [Video manifest, captions and evidence IDs](../results/console_acceptance/native/video.json) · [Scene list](DEMO.md)
+The preferred native judge cut is `assets/local/loadwise-rover-judges.mp4`, 161.000 seconds, H.264 1280×820 at 24 fps with English mono AAC narration and burned-in captions. It uses 165 captured frames across 17 scenes. The rendered file decoded successfully across all 3,864 video frames and the complete audio track. Representative frames were inspected for readable captions, all three geometries, all nine paired time differences, the offset slowdown, QNX identity and INFEASIBLE sample counts. Its SHA-256 is `8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d`. [V2 media receipt](../results/console_acceptance/native/judges-v2.json) · [Scene list](DEMO.md)
 
-The following workflow was exercised on the recording workstation using the installed Gazebo environment's FFmpeg. Choose fresh destinations. The native mode requires a verified guest-controlled dock; it discovers the correlated curved and producer-loss trials in the supplied checkout and executes a fresh reduced-case replay. Each MP4 remains a local, owner-reviewed release candidate.
+The `--native` renderer begins with the three-block experiment plan and checks each native receipt against the recorded comparison. The three ordinary profiles each require all three policies in a common controller family. The dock and producer-loss trials must resolve to the same native suite. The local browser displays original sections of the measured figure and executes one fresh host-side collision replay. No guest access is required to regenerate the video from the verified records. Choose fresh output paths.
+
+The original 162-second native rehearsal remains at `assets/local/loadwise-qnx-demo.mp4`. It combined direct-Gazebo opening comparisons with native guest scenes. [Original native rehearsal manifest](../results/console_acceptance/native/video.json)
 
 ```powershell
 $encoder = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/.pixi/envs/default/Library/bin/ffmpeg.exe'

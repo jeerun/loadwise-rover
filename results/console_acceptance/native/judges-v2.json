@@ -1,0 +1,168 @@
+{
+  "filename": "loadwise-rover-judges.mp4",
+  "bytes": 3922334,
+  "sha256": "8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "161.000000",
+      "size": "3922334"
+    }
+  },
+  "evidence": {
+    "low_centered": "qnx_curved/low_centered__2000us__3964859a6d9c",
+    "raised_centered": "qnx_curved/raised_centered__2000us__354e4c781182",
+    "raised_offset": "qnx_curved/raised_offset__2000us__cdc0280aa6dc",
+    "native_suite": "qnx_native/trial04/proof.json",
+    "native_dock": "qnx_native/trial04/dock",
+    "native_gazebo": "qnx_curved/raised_centered__2000us__354e4c781182",
+    "native_loss": "qnx_curved/raised_offset__2000us__454cd2a8b8b0",
+    "scientific_figure": {
+      "figure": "qnx_curved_replicates/payload-tradeoff.png",
+      "figure_sha256": "64f4c7daf221dd6e9f03a8da1fc7db8a5a08a45f955f220c2c0efc16cddb250d",
+      "comparison": "qnx_curved_replicates/comparison.json",
+      "comparison_sha256": "efec336dbcf21f24a6a17ec9a9277c99ead3147e732af10e6d0ee699c30d0d1d",
+      "plan_sha256": "306e44021c495f27cc7ff4e8a91d9ed9ff83e9632105fcd1f1a74c131656b6d5",
+      "suite_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+      "route_binary_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487"
+    },
+    "replay": "operator/20261123T113526Z_3346f200",
+    "search": "operator/20261123T095228Z_17fc829d"
+  },
+  "captions": [
+    "An engineer changed this cargo rack. Can the same rover carry the same 30 kilogram load through a turn and still dock?",
+    "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The offset rack shifts it 0.081 meters to the right.",
+    "Gazebo runs the four-wheel plant on Windows. QNX 8.0.0 runs the motion governor on this separate x86-64 guest.",
+    "The QNX process governs speed, turning curvature and acceleration. On the host, bounded wheel torques move the rover along the measured path.",
+    "The nominal ablation rolls the raised, centered load at 2.72 simulated seconds. Its peak roll reaches 62.0 degrees.",
+    "QNX slows the rover before the turn. In this run the adaptive policy docks in 5.98 seconds. The fixed conservative policy takes 6.60.",
+    "All eighteen governed missions docked. Across three paired blocks, adaptive saved a median of 1.66 seconds on the low load and 0.62 on the raised, centered load.",
+    "The offset rack gave no consistent gain. Adaptive was 0.06 seconds faster in two blocks and 0.08 seconds slower in the third.",
+    "Each completed mission still recorded 20 to 48 infeasible command samples. The report retains those alongside independent roll, clearance and docking measurements.",
+    "A QNX server stalled after receiving a request. Its reply-blocked client timed out after 101 guest milliseconds.",
+    "In a separate straight-line test, QNX stopped 0.326 meters from the obstacle. A matching Windows governor stopped at 0.322 meters.",
+    "We terminated the moving QNX producer. The host expired its command 77 milliseconds after the stop request and braked the rover to rest.",
+    "GuardianLab tests the straight line braking model. Seven fixed cases and two seeded samples use identical initial conditions and faults across policies.",
+    "A delayed command can outlive the reaction budget while the plant continues accelerating. The campaign keeps the collision and its trace.",
+    "The reducer removes events or halves their magnitudes. It accepts a change only when physical collision persists. Every attempted change remains visible.",
+    "Replay executes all three policies from the reduced scenario and original time step. The adaptive collision persists in this fresh run.",
+    "Download the evidence to inspect the target receipt, deployed governor digest, exact session and physical trace. Each run preserves its measured outcome."
+  ],
+  "version": 2,
+  "captured_utc": "2026-11-23T11:35:32.613Z",
+  "source_frames": 165,
+  "scenes": [
+    {
+      "seconds": 8,
+      "source_frames": 1
+    },
+    {
+      "seconds": 12,
+      "source_frames": 1
+    },
+    {
+      "seconds": 8,
+      "source_frames": 1
+    },
+    {
+      "seconds": 9,
+      "source_frames": 36
+    },
+    {
+      "seconds": 9,
+      "source_frames": 1
+    },
+    {
+      "seconds": 10,
+      "source_frames": 40
+    },
+    {
+      "seconds": 12,
+      "source_frames": 1
+    },
+    {
+      "seconds": 10,
+      "source_frames": 1
+    },
+    {
+      "seconds": 10,
+      "source_frames": 1
+    },
+    {
+      "seconds": 8,
+      "source_frames": 1
+    },
+    {
+      "seconds": 9,
+      "source_frames": 36
+    },
+    {
+      "seconds": 10,
+      "source_frames": 40
+    },
+    {
+      "seconds": 8,
+      "source_frames": 1
+    },
+    {
+      "seconds": 10,
+      "source_frames": 1
+    },
+    {
+      "seconds": 10,
+      "source_frames": 1
+    },
+    {
+      "seconds": 9,
+      "source_frames": 1
+    },
+    {
+      "seconds": 9,
+      "source_frames": 1
+    }
+  ],
+  "verification": {
+    "full_audio_video_ffmpeg_decode_exit": 0,
+    "decoded_video": {
+      "avg_frame_rate": "24/1",
+      "nb_read_frames": "3864",
+      "side_data_list": [
+        {}
+      ]
+    },
+    "inspected_frame_seconds": [
+      3,
+      14,
+      41,
+      61,
+      74,
+      84,
+      110,
+      159
+    ],
+    "checked": "Native controller labels, same-scale geometry, all nine chart values, offset sign reversal, INFEASIBLE, independent expiry, caption legibility, export"
+  },
+  "render_source_sha256_lf": {
+    "operator_ui/record_demo.mjs": "9f2b0bfc0b27d8c3dec6742bee0bdd78f7d5a0848252fb29cea88446085cff5e",
+    "operator_ui/native_demo.mjs": "ecac40d87b104f122fefcfbb29d912e75cc388f30dd081884cd4c841e7fa1f34",
+    "operator_ui/encode_demo.py": "140cba81ec12eb55800d93cb5b7c90f1c1a85ea5e30c2d56c8ffc9bb20f0de9a",
+    "operator_ui/narrate.ps1": "69da6ef05a0409ddcafd2d8461c1c5aa25db81aae3ecafb3c060484b31fc96eb"
+  }
+}

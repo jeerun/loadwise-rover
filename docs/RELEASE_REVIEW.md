@@ -17,11 +17,15 @@ The scan found zero private-key blocks, recognized provider secrets, embedded UR
 
 ## Submission preparation
 
+The final media review selected the 161-second English cut `loadwise-rover-judges.mp4`. It uses one correlated QNX campaign for the opening policy comparisons, shows every paired time difference and retains the offset case where adaptive took longer. The 162-second first cut remains as a rehearsal. The final video remains local pending owner rights review and publication instructions. [Preferred video receipt](../results/console_acceptance/native/judges-v2.json) · [Review and playback](DEMO.md)
+
 The project owner can prepare a local ZIP from a reviewed commit with the following command. Run it from that Git checkout and choose a fresh output filename in an existing directory. The packager exports committed project files, checks the ZIP's CRCs and embedded source revision, and executes the native-evidence verifier from an independent extraction. The ZIP carries no Git author history. An eventual public repository can start at a reviewed snapshot using an owner-approved public identity. When rebuilding from such a new Git history, record its own build revision and preserve the original receipts for comparison.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/package_source.py build/review-source.zip
 ```
+
+For the local handoff, the generated source archive is stored under `assets/local/loadwise-rover-source.zip`. Its source commit and SHA-256 are recorded in the adjacent `loadwise-handoff.json` after final private-main verification. An owner-approved public repository and YouTube URL are still required for the actual entry.
 
 The official rules checked on November 23 list December 15, 2026 at 19:00 UTC as the deadline. The team representative selects Robotics & Medical, supplies the English description, and provides a public repository with a detectable open-source license, functional assets, build/run instructions, actual QNX version, target and toolchain. Judges need free access through the end of judging on January 29. Keep the tested VirtualBox target named explicitly and preserve the SDK entitlement instructions. Include the GuardianLab starter attribution and distinguish the hackathon additions. [Official rules, sections 1, 3–4](https://qnx.devpost.com/rules) · [Native proof](QNX_INTEGRATION_GATE.md) · [MIT license](../LICENSE)
 

@@ -2,6 +2,10 @@
 
 On November 23, 2026, the team cloned `https://github.com/jeerun/loadwise-rover.git` over HTTPS into new temporary directories. The initial checkout contained no `.venv`, `build/` or local video. Git's untracked-inclusive status was empty. The clones used no Git object alternates.
 
+## Native build and execution from private main
+
+The November 23 handoff rebuilt and deployed the QNX binaries and closed the loop from a new clone at `7887f18`. It also checked the Windows host tools, seeded replay, Chrome evidence views and the physics bootstrap. Raw inputs, compiler transcript, guest outputs, per-tick traces, packet capture and the final clean Git status are preserved. [Integrated clean-clone handoff](native-candidate/README.md)
+
 ## Verified published Windows workflow
 
 **PASS at `d5a1b43d5025e4bf13301faff1899033df4f3c29`**, the remote `main` commit containing the team README, setup instructions and operator console. A new verifier changed its own working directory to this fresh clone, removed inherited Python environment overrides, resolved the clone's interpreter by absolute path, and asserted both `sys.executable` and `sys.prefix` inside the new checkout-local venv. All commands exited zero.
@@ -31,6 +35,3 @@ The test machine had working user-level GitHub access, LLVM-MinGW and the pinned
 The initial harness set the child working directory to the clone while passing a relative Python executable from a parent process running in the development checkout. On Windows, one nested test command exposed that interpreter path. The clone supplied the experiment scripts, compiled binaries, worlds and traces. We retain those measurements and use the explicit-interpreter rerun for self-contained onboarding verification. A second preliminary checkout exercised the published PowerShell 5.1 scripts. Transcripts replace local profile and checkout paths with placeholders. [Initial transcript](commands.json) · [Preliminary published-docs run](published-docs.json)
 
 New teammates still need their own GitHub repository access. The QNX target owner also needs individually authorized myQNX entitlement, the installed SDP target toolchain, a bootable image and actual guest access. The fresh-clone runs executed on Windows. The video is an optional ignored local asset, regenerable from the tracked operator sources. [Team onboarding](../../docs/TEAM_ONBOARDING.md) · [Setup](../../docs/SETUP.md) · [QNX runtime](../../docs/QNX_RUNTIME.md)
-# Native build and execution from private main
-
-The November 23 handoff rebuilt and deployed the QNX binaries and closed the loop from a new clone at `7887f18`. It also checked the Windows host tools, seeded replay, Chrome evidence views and the physics bootstrap. Raw inputs, compiler transcript, guest outputs, per-tick traces, packet capture and the final clean Git status are preserved. [Integrated clean-clone handoff](native-candidate/README.md)
