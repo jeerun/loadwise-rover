@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+[Open the single page](LoadWise-Rover.html). The four-wheel cargo rover opens first with **Drive** and **QNX replay**. The two-wheel scout and the recorded [QNX results](LoadWise-Rover.html#qnx-results) are the other two tabs.
+
 [Drive the yard](Drive-3D.html) for a hands-on introduction to the load, slope and crossing decisions. Then open the [native chicane experiment](Chicane-Challenge.html) to follow the 80 ms command-to-wheel delay, recorded vehicle motion and first solver contact.
 
 [Compare ascent and descent](Grade-Drive.html) to see the same QNX executable reverse the direction of axle travel as the grade changes. The cargo and controller settings stay fixed.
@@ -55,6 +57,17 @@ The comparison advances Gazebo after receiving native C++ decisions over a persi
 Two native processes separate incoming observations from the final motion decision. Neutrino message passing carries validated state. A 20 ms monotonic timer pulse wakes the governor, which issues speed, signed curvature and longitudinal acceleration. The Windows host applies finite actuator torque and checks the command lease on every 2 ms Gazebo step. The host can brake even if the whole command-producing guest freezes.
 
 The controller runs on QNX OS 8.0.0 x86-64 in VirtualBox 7.2.22. The Windows x64 build uses QNX SDP 8.0.6 and q++ / GCC 12.2.0. A QNX server deliberately stalled after receiving a request. Its reply-blocked client returned ETIMEDOUT in 101 guest milliseconds. Terminating the moving native governor in a separate route run triggered independent host expiry after 77.23 ms. The robot stopped upright and missed the delivery.
+
+## Evidence of QNX use
+
+Reviewers can verify the QNX connection in four places.
+
+- **QNX-specific code.** `runtime/governord.cpp` creates its channel with `ChannelCreate` and connects with `ConnectAttach`. It passes state with `MsgSend`, `MsgReceive` and `MsgReply`. It arms a 20 ms `CLOCK_MONOTONIC` timer with `SIGEV_PULSE_INIT`, `timer_create` and `timer_settime`, bounds blocking with `TimerTimeout`, requests `SCHED_RR` through `sched_setscheduler` and supervises its receiver with `waitpid`. `runtime/reply_probe.cpp` stalls a server after receive to measure the timeout.
+- **Toolchain and build.** `runtime/build.py --qnx-target gcc_ntox86_64` calls q++ / GCC 12.2.0 from the QNX SDP with `-Vgcc_ntox86_64 -D_QNX_SOURCE`. The compiler transcript bound to the native proof is `results/qnx_crossbuild/native-check-fix/compiler.txt`.
+- **Target image.** `docs/QNX_VM_WINDOWS.md` generates the x86_64 guest with `mkqnximage --type=vbox --arch=x86_64`.
+- **Output on QNX 8.0.0.** `results/robot_motion/target-screen.json` holds the guest terminal capture. `results/qnx_native/trial04/proof.json` holds the 26-step native proof: 195 checks, the 101 ms ETIMEDOUT, 4 docking checks and 15 fault checks.
+
+The [single page](LoadWise-Rover.html#qnx-results) shows the same evidence with line numbers and digests. The two-wheel scout's balance controller runs on the simulation host.
 
 ## What the engineer learns
 

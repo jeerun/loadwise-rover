@@ -33,8 +33,9 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/leveling-native-1ms/", "results/leveling-climb/", "results/leveling-climb-native/",
               "results/leveling-climb-native-1ms/", "cad/leveling/", "results/chicane/", "results/driving-game/",
               "results/balance-scout/", "results/scout-transfer/", "results/scout-hands/", "results/scout-hands-lipped/", "results/scout-place/", "results/scout-place-retreat/", "results/scout-place-slotted/", "results/scout-place-pocket/", "results/scout-righting/",
-              "results/scout-live/", "results/scout-combined/", "results/scout-floor-course/")
+              "results/scout-live/", "results/scout-combined/", "results/scout-floor-course/", "results/rover-site/")
 EXPANDED = (
+    "submission/LoadWise-Rover.html",
     "submission/Scout-Factory.html", "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
     "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",
@@ -343,6 +344,12 @@ def verify(path):
         check(desk["html_sha256"] == files["submission/Simulation-Desk.html"]["sha256"]
               and "offline" in desk["checks"] and desk["exported_rows"] == 880,
               "Simulation desk differs from its offline trace test")
+        site = json.loads(outer.read("results/rover-site/browser.json"))
+        check(site["html_sha256"] == files["submission/LoadWise-Rover.html"]["sha256"] and site["http_requests"] == 0
+              and set(site["viewports"]) == {"desktop", "mobile"}
+              and all(files["submission/" + name]["sha256"] == digest for name, digest in site["embedded_pages"].items())
+              and all(files[f"results/rover-site/{name}.jpg"]["sha256"] == digest for name, digest in site["screenshots_sha256"].items()),
+              "Single-page site differs from its desktop and phone browser check")
         tested_game = json.loads(outer.read("results/driving-game/browser.json"))
         check(tested_game["image_requests"] == 0 and tested_game["yard_triangles"] > 1000
               and tested_game["doorway_parallax"]["relative_to_door_px"],

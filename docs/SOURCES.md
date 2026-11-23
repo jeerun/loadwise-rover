@@ -161,6 +161,18 @@ Sources reviewed on 2026-11-23. Both studies show earlier uses of counterfactual
 - Hart and Knoll (2020) initialized three copies of a highway merge in the same state, then had one neighboring vehicle decelerate, maintain speed or accelerate. Figure 3 illustrates how changing that driver's behavior changes what the merging policy encounters. [Author paper, Fig. 3](https://mediatum.ub.tum.de/doc/1579020/1579020.pdf)
 - Scanlon, Kusano, Engström and Victor compared an automated driver's response with a modeled attentive driver's response in reconstructed traffic conflicts. Their reference driver inherited the automated driver's behavior leading up to the conflict, which allowed the researchers to compare the evasive responses. [Waymo research paper](https://waymo.com/research/collision-avoidance-effectiveness-of-an-automated/)
 
+## Rules recheck for the single page · 2026-11-23
+
+Read in a browser on 2026-11-23. An automated fetch of the same address returned HTTP 403. The organizer can change these terms. [Official rules](https://qnx.devpost.com/rules)
+
+- **Project.** A working software project that runs on or targets QNX 8.0, on any target hardware QNX supports, including QEMU. Robotics & Medical covers real-time applications where timing, safety or reliability is critical.
+- **Repository.** Public on GitHub, GitLab or Bitbucket, with an open source license visible in the About section. It has to show that the project genuinely builds for or runs on QNX 8.0. Build and run instructions state the QNX version, the target and the toolchain.
+- **Evidence of QNX use.** The description explains how the project uses QNX and identifies the relevant files, functions, output or demonstration. QNX-specific source and APIs, toolchains, build files, system images and a demonstration on QNX 8.0 are given as examples.
+- **Film.** Under three minutes, public on YouTube, showing the project functioning on the device it was built for, without third-party trademarks or copyrighted music.
+- **Judging.** A pass or fail first stage, then four equally weighted criteria: technological implementation, design, potential impact, and innovation and AI creativity. The design criterion asks for a complete, coherent product experience.
+- **Bonus prizes.** Best use of QNX-specific technologies names native message passing, resource managers, microkernel architecture, startup and boot customization, real-time services and security policies. Best codelab or tutorial needs the address of a tutorial written during the submission period that teaches a task on or for QNX 8.0. A project can win one overall prize, one bonus prize and the community choice prize.
+- **Dates.** Submissions close December 15, 2026 at 14:00 Eastern. Judging and community voting run January 15–29, 2027. Winners are announced on or around February 4, 2027. The project has to stay available for testing until judging ends.
+
 ## Two-wheel balancing
 
 Reviewed on 2026-11-23. The underactuated cart-pole provides the reference for local feedback around an upright equilibrium. The scout uses a rolling axle and a finite wheel-motor reaction on its freely pitching chassis. Its own model parameters determine its pole-placement gains. [MIT Underactuated Robotics, cart-pole dynamics](https://underactuated.mit.edu/acrobot.html) · [Team derivation and measurements](../results/balance-scout/README.md)

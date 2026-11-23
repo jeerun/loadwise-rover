@@ -1,0 +1,320 @@
+// One page for both vehicles. Each demonstration is the unmodified standalone page, started on demand
+// in its own frame. The QNX results are drawn from receipts that the exporter read from the repository.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const read = id => JSON.parse($(id).textContent);
+  const manifest = read("hub-manifest"), results = read("hub-results-data");
+  const VIEWS = {
+    drive: {tab: "cargo", route: "cargo/drive", title: "Cargo Rover · Drive", loading: "Opening the 3D transfer yard"},
+    replay: {tab: "cargo", route: "cargo/qnx", title: "Cargo Rover · QNX replay", loading: "Loading the recorded QNX and Gazebo runs"},
+    scout: {tab: "scout", route: "scout", title: "Scout", loading: "Loading the recorded Gazebo factory runs"},
+    results: {tab: "results", route: "qnx-results", title: "QNX results", loading: ""}
+  };
+  const ROUTES = {cargo: null, "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
+    qnx: "replay", replay: "replay", scout: "scout", "qnx-results": "results", results: "results", evidence: "results"};
+  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Factory.html": "scout"};
+  // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
+  const TRIM = {
+    drive: "header .brand{display:none}@media(max-width:600px){body{grid-template-rows:42px minmax(0,1fr) 30px}header{display:flex;padding:0 8px;gap:6px}.simulation-tools{gap:5px}.top-actions button{padding:6px 4px}}",
+    replay: "body>header{display:none}main{padding-top:16px}#scout{display:none}",
+    scout: "body>header{display:none}main{padding-top:12px}@media(max-width:650px){main{padding-top:8px}}"
+  };
+  const frames = {drive: $("frame-drive"), replay: $("frame-replay"), scout: $("frame-scout")};
+  const ready = {drive: false, replay: false, scout: false, results: false};
+  const tabs = [...document.querySelectorAll("[data-tab]")], modes = [...document.querySelectorAll("#hub-modes [data-view]")];
+  const DRIVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR"]);
+  let current = null, cargoView = "drive", switches = 0, byPointer = false;
+
+  const number = (value, digits = 0) => Number(value).toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === false || value == null) continue;
+      if (key === "class") node.className = value; else if (key === "text") node.textContent = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value); else node.setAttribute(key, value === true ? "" : value);
+    }
+    for (const child of children.flat(Infinity)) if (child != null && child !== false) node.append(child);
+    return node;
+  }
+
+  function note(view) {
+    const replay = manifest.replay, target = $("hub-note");
+    const parts = {
+      drive: [["model", "Practice model"], "You drive a browser model of the loaded rover. It is not a Gazebo or QNX measurement. Switch to ",
+        el("b", {text: "QNX replay"}), " for the measured runs."],
+      replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
+        el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
+      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs. Press ", el("b", {text: "Watch balance"}), " for the 2D side view, then ",
+        el("b", {text: "Watch fall"}), " for the recovery. The balance controller ran on the simulation host. QNX governs the four-wheel rover."]
+    }[view];
+    target.replaceChildren();
+    if (!parts) return;
+    const [[kind, label], ...rest] = parts;
+    target.append(el("span", {class: "tag " + kind, text: label}), ...rest);
+  }
+
+  function decorate(view, html) {
+    const head = html.indexOf("</head>");
+    if (head < 0) throw Error("Embedded page has no head: " + view);
+    let page = html.slice(0, head) + '<style id="hub-trim">' + TRIM[view] + "</style>" + html.slice(head);
+    if (view === "replay") {
+      const body = page.lastIndexOf("</body>");
+      page = page.slice(0, body) + "<script>" + read("hub-side-view") + "<\/script>" + page.slice(body);
+    }
+    return page;
+  }
+
+  function wire(view) {
+    const frame = frames[view], doc = frame.contentDocument;
+    doc.documentElement.dataset.hub = view;
+    // Links between the standalone pages become switches on this page. Everything else opens beside it.
+    doc.addEventListener("click", event => {
+      const link = event.target.closest?.("a[href]");
+      if (!link || link.hasAttribute("download")) return;
+      const raw = link.getAttribute("href");
+      if (!raw || raw.startsWith("#") || /^(blob|data|javascript):/i.test(raw)) return;
+      event.preventDefault();
+      const sibling = SIBLINGS[raw.split(/[?#]/)[0].split("/").pop()];
+      if (sibling) show(sibling);
+      else window.open(new URL(raw, location.href).href, "_blank", "noopener");
+    }, true);
+  }
+
+  function suspend(view) {
+    if (!ready[view] || !frames[view]) return;
+    const win = frames[view].contentWindow, doc = frames[view].contentDocument;
+    try {
+      if (view === "drive") win.dispatchEvent(new win.Event("blur"));
+      else if (view === "replay" && win.simDesk?.state().playing) doc.getElementById("play").click();
+      else if (view === "scout" && doc.body.dataset.status === "running") win.scoutFloorRecording?.request("pause", "POST", {});
+    } catch (error) { console.warn("Could not pause " + view, error); }
+  }
+
+  function open(view) {
+    const frame = frames[view], loading = $("hub-loading");
+    if (ready[view] || frame.dataset.loading) return;
+    frame.dataset.loading = "1";
+    loading.hidden = false;
+    frame.addEventListener("load", () => {
+      delete frame.dataset.loading;
+      ready[view] = true;
+      wire(view);
+      if (current === view) { loading.hidden = true; focus(view); }
+    }, {once: true});
+    // Let the bar and the loading line paint before a large recording is parsed. A timer, not an
+    // animation frame, so a page opened in a background tab still starts.
+    setTimeout(() => { frame.srcdoc = decorate(view, read("hub-page-" + view)); }, 30);
+  }
+
+  function focus(view) {
+    // A mouse switch hands the keyboard to the yard. A keyboard switch keeps focus on the bar.
+    if (view === "drive" && byPointer) try { frames.drive.contentWindow.focus(); } catch { /* The first click inside does the same. */ }
+  }
+
+  function show(view, options = {}) {
+    if (!VIEWS[view]) view = "drive";
+    if (view === current) return;
+    const previous = current, info = VIEWS[view];
+    byPointer = Boolean(options.pointer);
+    if (previous) suspend(previous);
+    current = view;
+    if (info.tab === "cargo") cargoView = view;
+    if (previous) switches++;
+    document.body.dataset.view = view;
+    document.body.dataset.vehicle = info.tab;
+    for (const tab of tabs) {
+      const selected = tab.dataset.tab === info.tab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    $("hub-stage").setAttribute("aria-labelledby", "tab-" + info.tab);
+    for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    for (const [name, frame] of Object.entries(frames)) frame.hidden = name !== view;
+    $("panel-results").hidden = view !== "results";
+    $("hub-loading-text").textContent = info.loading;
+    $("hub-loading").hidden = view === "results" || ready[view];
+    note(view);
+    document.title = info.title + " · LoadWise Rover";
+    if (view === "results") renderResults();
+    else { open(view); if (ready[view]) focus(view); }
+    // A file:// page may not rewrite its own address, so the first view keeps the address it was opened with.
+    if (!options.fromHash && previous && location.hash.slice(1) !== info.route) location.hash = info.route;
+  }
+
+  function resolve() {
+    const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/\/+$/, "");
+    if (!key) return "drive";
+    return Object.hasOwn(ROUTES, key) ? ROUTES[key] || cargoView : null;
+  }
+
+  // ---- QNX results ---------------------------------------------------------------------------
+  const source = record => el("p", {class: "source"}, "Record · ", el("a", {href: "../" + record.path, target: "_blank", rel: "noopener", text: record.path}),
+    " · SHA-256 " + record.sha256.slice(0, 16) + "…");
+  const seconds = value => number(value, 2) + " s";
+  function terminal(commands) {
+    const pre = el("pre", {class: "term", tabindex: "0", "aria-label": "Captured QNX guest terminal output"});
+    for (const item of commands) {
+      pre.append(el("span", {class: "lbl", text: "# " + item.label + "\n"}), el("span", {class: "cmd", text: "$ " + item.command + "\n"}),
+        document.createTextNode(item.output.replace(/\s+$/, "") + "\n"),
+        el("span", {class: item.exit_code === 0 ? "ok" : "", text: "exit " + item.exit_code + "\n\n"}));
+    }
+    return pre;
+  }
+  function table(head, rows, numeric = []) {
+    return el("div", {class: "scroll"}, el("table", {},
+      el("thead", {}, el("tr", {}, head.map((name, i) => el("th", {scope: "col", class: numeric.includes(i) ? "num" : null, text: name})))),
+      el("tbody", {}, rows.map(row => el("tr", {}, row.map((cell, i) => {
+        const attrs = {class: numeric.includes(i) ? "num" : null};
+        return cell instanceof Node ? el(i ? "td" : "th", {...attrs, scope: i ? null : "row"}, cell) : el(i ? "td" : "th", {...attrs, scope: i ? null : "row", text: cell});
+      }))))));
+  }
+  function outcome(run) {
+    if (!run) return "—";
+    const text = run.outcome === "docked" ? "Docked " + seconds(run.terminal_sim_s) : run.outcome === "rollover"
+      ? "Rollover " + seconds(run.terminal_sim_s) + " · " + number(run.roll_deg, 1) + "°" : run.outcome + " " + seconds(run.terminal_sim_s);
+    return el("span", {class: run.outcome === "docked" ? "docked" : "rolled", text});
+  }
+
+  function renderResults() {
+    if (ready.results) return;
+    ready.results = true;
+    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build;
+    const panel = $("panel-results"), site = name => r.apis.flatMap(group => group.calls).find(call => call.name === name).where.split(":")[1];
+    // The hackathon asks entrants to point at the files, functions and output that show the QNX connection.
+    const verify = [
+      ["QNX-specific source and APIs", [el("code", {text: r.api_sources[0].path}), " · MsgSend line " + site("MsgSend") + ", MsgReceive " + site("MsgReceive") +
+        ", TimerTimeout " + site("TimerTimeout") + ", timer_create " + site("timer_create") + ", sched_setscheduler " + site("sched_setscheduler")]],
+      ["Toolchain and build files", [el("code", {text: "runtime/build.py --qnx-target gcc_ntox86_64"}), " · recorded q++ / GCC " + p.compiler_version + " log in ", el("code", {text: b.records[2].path})]],
+      ["System image", ["x86_64 guest generated with ", el("code", {text: "mkqnximage --type=vbox"}), " · ", el("code", {text: b.records[0].path})]],
+      ["Running on QNX " + p.guest.release, ["Guest terminal capture, " + number(s.checks_total) + " native checks and " + number(c.replies) + " replayed replies on this page"]]
+    ];
+    const tiles = [
+      [p.guest.system + " " + p.guest.release, "Guest operating system, " + p.guest.processor, "uname on the running target"],
+      [number(s.checks_total), "Native checks passed on the guest", s.checks_breakdown.join(" + ")],
+      [m.governed_docked + " / " + m.governed_planned, "QNX-governed missions docked", "Three loads · three blocks · Gazebo"],
+      [number(c.replies), "Exact QNX replies in the chicane replay", number(c.early.replies) + " early + " + number(c.late.replies) + " late"],
+      [number(s.reply_timeout_ms) + " ms", "Reply-blocked client returned ETIMEDOUT", "Neutrino TimerTimeout"],
+      [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
+    ];
+    panel.append(
+      el("p", {class: "kicker", text: "Recorded results · QNX Global Hackathon"}),
+      el("h1", {text: "What ran on QNX"}),
+      el("p", {class: "lede", text: "The four-wheel cargo rover's motion governor is a C++17 program cross-built with the QNX SDP and executed on a QNX OS " +
+        p.guest.release + " " + p.guest.processor + " guest. Gazebo supplied the physics on the Windows host. Every number below is read from a receipt in this repository."}),
+      el("ul", {class: "tiles"}, tiles.map(([value, label, detail]) => el("li", {}, el("strong", {text: value}), el("span", {text: label}), el("small", {text: detail})))),
+      el("section", {class: "card verify"}, el("h2", {text: "Where to verify it"}),
+        el("dl", {class: "facts"}, verify.map(([name, where]) => [el("dt", {text: name}), el("dd", {}, where)]))),
+
+      el("div", {class: "pair"},
+        el("section", {class: "card"}, el("h2", {text: "Guest terminal"}),
+          el("p", {class: "why", text: r.terminal.capture + ". Captured " + r.terminal.started_utc.replace("T", " ").replace("+00:00", " UTC") + "."}),
+          terminal(r.terminal.commands), source(r.terminal.record)),
+        el("section", {class: "card"}, el("h2", {text: "Toolchain and target"}),
+          el("p", {class: "why", text: "Measured by the preflight on the development host before the native proof."}),
+          el("dl", {class: "facts"},
+            el("dt", {text: "Target"}), el("dd", {text: p.guest.system + " " + p.guest.release + " · " + p.guest.machine + " · " + p.guest.processor}),
+            el("dt", {text: "Compiler"}), el("dd", {text: "q++ / GCC " + p.compiler_version + " from the QNX SDP"}),
+            el("dt", {text: "SDP targets"}), el("dd", {text: p.targets.join(", ")}),
+            el("dt", {text: "Software Center"}), el("dd", {text: p.software_center_version}),
+            el("dt", {text: "Virtual machine"}), el("dd", {text: "VirtualBox " + p.virtualbox_version + " · " + p.profile}),
+            el("dt", {text: "Host"}), el("dd", {text: p.host_os + " " + p.host_arch}),
+            el("dt", {text: "Build revision"}), el("dd", {}, el("code", {text: s.build_revision.slice(0, 12)}))),
+          source(p.record),
+          el("h2", {text: "Governor process on the guest", style: "margin-top:16px"}),
+          el("p", {class: "why", text: "pidin on the running route governor: one thread blocked in RECEIVE and a monotonic " + number(loss.timer_period_us / 1000) + " ms pulse timer."}),
+          el("pre", {class: "term raw", tabindex: "0", "aria-label": "pidin output for the governor and receiver processes", text: loss.pidin.trim()}), source(loss.native_record))),
+
+      el("section", {class: "card"}, el("h2", {text: "QNX-specific code a reviewer can open"}),
+        el("p", {class: "why", text: "Two native processes exchange validated state by synchronous Neutrino message passing. A monotonic timer pulse wakes the governor and every blocking call is bounded. Counts are code lines in the sources that were built for the guest."}),
+        table(["QNX service", "Calls and flags in the source", "First call site"], r.apis.map(group => [group.title,
+          group.calls.map(call => call.name + " ×" + call.count).join(" · "), el("code", {text: group.calls[0].where})])),
+        el("p", {class: "source", text: "Sources · " + r.api_sources.map(item => item.path + " " + item.sha256.slice(0, 12) + "…").join(" · ")})),
+
+      el("section", {class: "card"}, el("h2", {text: "Build and run on QNX 8.0"}),
+        el("p", {class: "why", text: "QNX version: QNX OS " + p.guest.release + ", built with the QNX SDP 8.0. Target: an " + p.guest.processor + " VirtualBox guest generated by mkqnximage. Toolchain: q++ / GCC " + p.compiler_version + " with the gcc_ntox86_64 target."}),
+        el("pre", {class: "term raw", tabindex: "0", "aria-label": "Documented QNX image and build commands with the recorded compiler invocations"},
+          el("span", {class: "lbl", text: "# Generate and boot the guest image · docs/QNX_VM_WINDOWS.md\n"}), el("span", {class: "cmd", text: b.image_command + "\n"}),
+          el("span", {class: "lbl", text: "# Cross-build the native executables · docs/QNX_RUNTIME.md\n"}), el("span", {class: "cmd", text: b.compile_command + "\n"}),
+          el("span", {class: "lbl", text: "# Recorded compiler invocations for the two governor daemons\n"}), document.createTextNode(b.invocations.join("\n") + "\n")),
+        b.records.map(source)),
+
+      el("section", {class: "card"}, el("h2", {text: "Native suite on the guest"}),
+        el("p", {class: "why", text: "Run " + s.run_id + " · status " + s.status + " · " + s.steps + " recorded steps. Each executable was uploaded, read back and matched by SHA-256 before it ran."}),
+        table(["Step", "Command on the guest", "Captured output"], s.items.map(item => [item.label, el("code", {text: item.command}), el("code", {text: item.stdout})])),
+        el("h2", {text: "Closed loop with a finite plant", style: "margin-top:16px"}),
+        el("p", {class: "why", text: "Docking: " + s.dock.passed + " of " + s.dock.total + " checks, final clearance " + number(s.dock.final_clearance_m, 3) + " m. Fault handling: " + s.faults.passed + " of " + s.faults.total + " checks."}),
+        el("ul", {class: "checks"}, [...s.dock.names, ...s.faults.names].map(name => el("li", {text: name}))),
+        source(s.record)),
+
+      el("section", {class: "card"}, el("h2", {text: "QNX in the loop with Gazebo"}),
+        el("p", {class: "why", text: "The same 30 kg box in three rack positions. QNX issued the final speed, curvature and acceleration. Gazebo Sim 8 / DART measured the motion with a " + number(m.step_s * 1000) + " ms physics step. Times are simulated seconds. Block 1 is shown."}),
+        table(["30 kg cargo", "Fixed conservative", "Adaptive", "Nominal ablation"],
+          m.table.map(row => [row.label, outcome(row.conservative), outcome(row.adaptive), outcome(row.nominal)])),
+        el("p", {class: "why", style: "margin-top:10px", text: "Across three blocks both governed policies docked " + m.governed_docked + " of " + m.governed_planned + " missions. Median paired time saved by adaptation: " +
+          m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
+        source(m.record)),
+
+      el("div", {class: "pair"},
+        el("section", {class: "card"}, el("h2", {text: "Chicane replay"}),
+          el("p", {class: "why", text: "Interface " + c.interface + ". The host waited for each QNX reply before it advanced Gazebo."}),
+          table(["Run", "QNX replies", "Round trip p50 / p95 / max", "Measured result"], ["early", "late"].map(key => [key === "early" ? "Early turn" : "Late turn",
+            number(c[key].replies), c[key].roundtrip_ms.map(v => number(v, 2)).join(" / ") + " ms", c[key].result]), [1]),
+          el("button", {type: "button", class: "go", text: "Open the QNX replay →", onclick: () => show("replay", {user: true})}),
+          source(c.early.record), source(c.late.record)),
+        el("section", {class: "card"}, el("h2", {text: "When the controller disappears"}),
+          el("dl", {class: "facts"},
+            el("dt", {text: "Governor killed"}), el("dd", {text: "Moving at " + number(loss.kill_speed_mps, 2) + " m/s on the curved route. The host brake engaged " + number(loss.expiry_after_stop_request_ms, 2) + " ms after the stop request and the rover stopped upright at " + seconds(loss.stop_s) + ". The delivery stayed incomplete."}),
+            el("dt", {text: "Timer period"}), el("dd", {text: "Governor period p50 " + loss.period_ms.p50 + " ms, p95 " + loss.period_ms.p95 + " ms, max " + loss.period_ms.max + " ms over " + loss.commands + " commands."}),
+            el("dt", {text: "Whole guest paused"}), el("dd", {text: "VirtualBox held the guest for " + number(freeze.pause_s, 3) + " s. " + freeze.passed + " of " + freeze.total + " checks passed: the host stopped the rover, received no new decisions and required fresh authorization after resume."})),
+          source(loss.record), source(freeze.record))),
+
+      el("section", {class: "card"}, el("h2", {text: "Why a real-time operating system here"}),
+        el("p", {class: "why", text: "A loaded rover that receives a late command is worse off than one that receives none. Each point below is a measured behavior of this build on one virtual machine."}),
+        el("ul", {class: "checks"},
+          el("li", {text: "A motion command is a lease of " + loss.command_ttl_ms + " ms. When the governor died, the host braked " + number(loss.expiry_after_stop_request_ms, 1) + " ms after the stop request without waiting for the guest."}),
+          el("li", {text: "A client that sends to a stalled server gets control back. TimerTimeout returned ETIMEDOUT after " + s.reply_timeout_ms + " ms."}),
+          el("li", {text: "The governor wakes on a " + number(loss.timer_period_us / 1000) + " ms monotonic pulse. Measured period: p50 " + loss.period_ms.p50 + " ms, p95 " + loss.period_ms.p95 + " ms, max " + loss.period_ms.max + " ms."}),
+          el("li", {text: "Receiver and governor are separate processes. Losing the receiver stops its governor, and a restored input needs fresh authorization before the rover moves."}))),
+
+      el("section", {class: "card scope"}, el("h2", {text: "Scope of these results"}),
+        el("p", {class: "why", style: "margin:0", text: "QNX results apply to the four-wheel cargo rover with three declared rigid loads on the recorded routes. The two-wheel scout's balance controller ran on the simulation host. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
+
+      el("section", {class: "card"}, el("h2", {text: "More recorded QNX experiments"}),
+        el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder."}),
+        el("ul", {class: "more"}, r.more.map(item => el("li", {}, el("a", {href: item.file, target: "_blank", rel: "noopener", text: item.title}), " · " + item.note))),
+        el("h2", {text: "Receipts read for this page", style: "margin-top:16px"}),
+        el("div", {class: "scroll"}, el("table", {class: "receipts"}, el("tbody", {}, r.receipts.map(item => el("tr", {},
+          el("th", {scope: "row"}, el("a", {href: "../" + item.path, target: "_blank", rel: "noopener", text: item.path})), el("td", {text: item.sha256})))))),
+        el("p", {class: "source", text: "Embedded demonstrations · " + manifest.pages.map(page => page.file + " " + page.sha256.slice(0, 12) + "…").join(" · ")}))
+    );
+  }
+
+  // ---- Wiring --------------------------------------------------------------------------------
+  for (const tab of tabs) tab.addEventListener("click", event =>
+    show(tab.dataset.tab === "cargo" ? cargoView : tab.dataset.tab, {user: true, pointer: event.detail > 0}));
+  for (const button of modes) button.addEventListener("click", event => show(button.dataset.view, {user: true, pointer: event.detail > 0}));
+  // Before the first click inside the yard, the page itself has the keyboard. Pass the driving keys through.
+  for (const type of ["keydown", "keyup"]) addEventListener(type, event => {
+    if (current !== "drive" || !ready.drive || event.target !== document.body || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!DRIVE_KEYS.has(event.code) && event.key !== "?") return;
+    const win = frames.drive.contentWindow;
+    const copy = new win.KeyboardEvent(type, {key: event.key, code: event.code, repeat: event.repeat, bubbles: true, cancelable: true});
+    win.dispatchEvent(copy);
+    if (copy.defaultPrevented) event.preventDefault();
+  });
+  document.querySelector(".hub-tabs").addEventListener("keydown", event => {
+    const step = {ArrowRight: 1, ArrowLeft: -1}[event.key], index = tabs.indexOf(document.activeElement);
+    if (!step || index < 0) return;
+    event.preventDefault();
+    const next = tabs[(index + step + tabs.length) % tabs.length];
+    next.focus(); next.click();
+  });
+  addEventListener("hashchange", () => { const view = resolve(); if (view) show(view, {fromHash: true}); });
+  Object.defineProperty(window, "loadwiseHub", {value: Object.freeze({
+    show: view => show(view, {user: true}),
+    state: () => ({view: current, vehicle: VIEWS[current].tab, route: VIEWS[current].route, ready: {...ready}, switches,
+      visible: Object.entries(frames).filter(([, frame]) => !frame.hidden).map(([name]) => name)})
+  })});
+  show(resolve() || "drive", {fromHash: true});
+})();

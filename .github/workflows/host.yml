@@ -92,6 +92,7 @@ jobs:
       - run: node operator_ui/check_decision_forks.cjs --check
       - run: node operator_ui/check_pedestrians.cjs
       - run: python operator_ui/export_driving.py --check
+      - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |

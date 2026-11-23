@@ -1,6 +1,6 @@
 # Submission handoff
 
-**Start here.** Extract the private kit, play [the 2 min 45 s field report](LoadWise-Field-Report.mp4), and open the [five-minute reviewer sheet](REVIEW.md). The team can distribute the private GitHub link to authorized collaborators. Public video upload, release visibility and event submission await the project owner.
+**Start here.** Extract the private kit and open [LoadWise-Rover.html](LoadWise-Rover.html). One page holds the four-wheel cargo rover, the two-wheel scout and the recorded QNX results. Then play [the 2 min 45 s field report](LoadWise-Field-Report.mp4), and open the [five-minute reviewer sheet](REVIEW.md). The team can distribute the private GitHub link to authorized collaborators. Public video upload, release visibility and event submission await the project owner.
 
 Start a team rehearsal with the [84-second field test](Blind-Corner-Field-Test.mp4). It follows pickup, the QNX guest, a blind-aisle collision and a matched recovery. For an interactive review open [Blind Corner Challenge](Blind-Corner.html) locally and choose a control policy before revealing the measured outcome. Both the field test and the longer engineering film are private video candidates. The team representative selects one for publication. [Matched experiment](../results/blind-corner/README.md)
 

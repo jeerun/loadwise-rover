@@ -1,0 +1,306 @@
+"""Assemble the single-page LoadWise Rover site from the audited standalone pages and native QNX receipts."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+STATIC = ROOT / "operator_ui/static"
+OUTPUT = ROOT / "submission/LoadWise-Rover.html"
+# The site embeds these files byte for byte. Their own browser receipts stay valid.
+PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scout": "Scout-Factory.html"}
+API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp")
+API_GROUPS = (
+    ("Synchronous message passing", ("MsgSend", "MsgReceive", "MsgReply", "MsgError")),
+    ("Channels and connections", ("ChannelCreate", "ConnectAttach", "_NTO_CHF_FIXED_PRIORITY", "_NTO_SIDE_CHANNEL")),
+    ("Timer pulse on the monotonic clock", ("timer_create", "timer_settime", "SIGEV_PULSE_INIT", "CLOCK_MONOTONIC")),
+    ("Bounded blocking", ("TimerTimeout", "_NTO_TIMEOUT_SEND", "_NTO_TIMEOUT_REPLY")),
+    ("Scheduling and supervision", ("sched_setscheduler", "waitpid")),
+)
+SUITE = (("hello", "Native executable"), ("legacy_decisions", "Braking decisions"), ("starter_124_checks", "Starter governor checks"),
+         ("lw1_checks", "LW1 protocol checks"), ("lw2_checks", "LW2 route checks"), ("route_and_steering", "Route and steering cases"),
+         ("reply_after_receive", "Server stalls after receive"), ("receiver_supervision", "Receiver supervision"))
+PROFILES = (("low_centered", "Low, centered"), ("raised_centered", "Raised, centered"), ("raised_offset", "Raised, offset right"))
+MORE = (("Takeover-Replay.html", "Control takeover", "six native runs, 20 ms apart: dock, line crossing, rollover"),
+        ("Rack-Decision.html", "Rack decision", "nine matched native policy pairs against a time budget"),
+        ("Aisle-Crossing.html", "Aisle crossing", "three native trips past a crossing cart"),
+        ("Blind-Corner.html", "Blind corner", "four native trials at a 0.45 m visibility limit"),
+        ("Grade-Drive.html", "Uphill and downhill", "one QNX executable commands both axles on 7% grades"),
+        ("Downhill-Drive.html", "Rolling downhill", "two QNX axle-reference runs on a fixed grade"),
+        ("Forklift-Replay.html", "Pallet pickup", "two QNX lockstep drives with a free pallet"),
+        ("Chicane-Challenge.html", "Chicane challenge", "chase view of the chicane runs under QNX and host control"))
+RECEIPT = ROOT / "results/rover-site/browser.json"
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class Receipts:
+    """Read repository records and remember exactly which bytes informed the page."""
+
+    def __init__(self):
+        self.used = {}
+
+    def raw(self, path):
+        data = (ROOT / path).read_bytes()
+        self.used[path] = sha(data)
+        return data
+
+    def json(self, path):
+        return json.loads(self.raw(path))
+
+    def record(self, path):
+        return {"path": path, "sha256": self.used[path]}
+
+
+def humanize(name):
+    words = name.replace("_", " ")
+    return words[0].upper() + words[1:]
+
+
+def platform(receipts):
+    path = "results/qnx_preflight/commissioned.json"
+    data = receipts.json(path)
+    guest = data["guest"]
+    check(guest["status"] == "qnx8_x86_64_identified" and data["sdp"]["status"] == "x86_64_target_enumerated"
+          and data["ready_to_attempt_native_proof"] is True, "Preflight does not identify a commissioned QNX 8 guest")
+    return {"guest": {"system": "QNX", "release": guest["release"], "machine": guest["machine"], "processor": guest["arch"]},
+            "compiler_version": data["sdp"]["compiler_version"], "targets": data["sdp"]["targets"],
+            "software_center_version": data["software_center"]["version"], "virtualbox_version": data["virtualbox"]["version"],
+            "profile": data["profile"], "host_os": data["host_os"], "host_arch": data["host_arch"],
+            "measured_utc": data["measured_utc"], "record": receipts.record(path)}
+
+
+def suite(receipts):
+    path = "results/qnx_native/trial04/proof.json"
+    data = receipts.json(path)
+    steps = {step["step"]: step for step in data["steps"]}
+    check(data["status"] == "passed" and data["native_suite"] == "passed" and all(step["exit"] == 0 for step in data["steps"]),
+          "Native proof did not pass every step")
+    check(data["local_bundle_sha256"] == data["guest_roundtrip_sha256"], "Guest executables differ from the built bundle")
+    items = []
+    for key, label in SUITE:
+        step = steps[key]
+        check(step["observations_match"] is True, "Unmatched native observation: " + key)
+        lines = step["stdout"].strip().splitlines()
+        shown = lines[-1] if key in ("receiver_supervision",) else " | ".join(lines)
+        items.append({"key": key, "label": label, "command": data["guest_test_commands"][key], "stdout": shown})
+    counts = [int(re.match(r"(?:C\+\+ governor: )?(\d+) ", steps[key]["stdout"]).group(1))
+              for key in ("starter_124_checks", "lw1_checks", "lw2_checks")]
+    timeout = re.search(r"errno=(\d+) ETIMEDOUT=(\d+) elapsed_ms=(\d+)", steps["reply_after_receive"]["stdout"])
+    check(timeout and timeout.group(1) == timeout.group(2), "Reply probe did not return ETIMEDOUT")
+    groups = {}
+    for name in ("dock", "faults"):
+        checks = data[name]["checks"]
+        check(all(value is True for value in checks.values()), "Failed native plant check: " + name)
+        groups[name] = {"passed": sum(checks.values()), "total": len(checks), "names": [humanize(key) for key in checks],
+                        "final_clearance_m": data[name]["final_clearance_m"]}
+    return {"run_id": data["run_id"], "status": data["status"], "steps": len(data["steps"]), "build_revision": data["build_revision_declared"],
+            "build_log_sha256": data["owner_build_log_sha256"],
+            "guest": data["guest_identity"], "items": items, "checks_total": sum(counts),
+            "checks_breakdown": [str(n) for n in counts], "reply_timeout_ms": int(timeout.group(3)),
+            "dock": groups["dock"], "faults": groups["faults"], "record": receipts.record(path)}
+
+
+def terminal(receipts, proof_sha):
+    path = "results/robot_motion/target-screen.json"
+    data = receipts.json(path)
+    check(data["proof_sha256"] == proof_sha and all(c["exit_code"] == 0 for c in data["commands"]),
+          "Terminal capture is not bound to the native proof")
+    return {"capture": data["capture"], "started_utc": data["started_utc"], "guest": data["guest_identity"],
+            "commands": [{k: c[k] for k in ("label", "command", "output", "exit_code")} for c in data["commands"]],
+            "record": receipts.record(path)}
+
+
+def missions(receipts):
+    path = "results/qnx_curved_replicates/comparison.json"
+    data = receipts.json(path)
+    runs = [o for o in data["outcomes"] if o["scenario"] == "mission"]
+    check(all(o["verified"] is True and o["native_status"] == "passed" for o in data["outcomes"]), "Unverified native mission")
+    governed = [o for o in runs if o["policy"] in ("conservative", "adaptive")]
+    first = {(o["profile"], o["policy"]): o for o in runs if o["block"] == 1}
+    keep = ("outcome", "terminal_sim_s", "roll_deg", "run_id")
+    table = [{"profile": key, "label": label, **{policy: {k: first[key, policy][k] for k in keep}
+                                                  for policy in ("conservative", "adaptive", "nominal")}} for key, label in PROFILES]
+    paired = [{"profile": key, "label": label, "median_s": data["by_profile"][key]["paired_adaptive_minus_fixed_s"]["median"],
+               "minimum_s": data["by_profile"][key]["paired_adaptive_minus_fixed_s"]["minimum"],
+               "maximum_s": data["by_profile"][key]["paired_adaptive_minus_fixed_s"]["maximum"]} for key, label in PROFILES]
+    steps = {o["step_s"] for o in runs}
+    check(len(steps) == 1, "Mixed physics steps in the mission comparison")
+    return {"governed_planned": len(governed), "governed_docked": sum(o["outcome"] == "docked" for o in governed),
+            "nominal_rollovers": sum(o["outcome"] == "rollover" for o in runs if o["policy"] == "nominal"),
+            "blocks": len({o["block"] for o in runs}), "step_s": steps.pop(), "table": table, "paired": paired,
+            "record": receipts.record(path)}
+
+
+def chicane(receipts, proof_sha):
+    result = {}
+    for case in ("early", "late"):
+        folder = f"results/chicane/qnx-{case}-2ms/"
+        native = receipts.json(folder + "native-session/native.json")
+        mission = receipts.json(folder + "mission.json")
+        audit = native["command_audit"]
+        check(native["status"] == "passed" and native["proof_sha256"] == proof_sha and audit["matched_all"] is True
+              and audit["exact_matched_requests_and_replies"] == native["response_count"] and mission["producer"] == "QNX x86_64"
+              and native["run_id"] == mission["run_id"], "Chicane trial is not a verified native run: " + case)
+        events = mission["events"]
+        outcome = (f"Docked at {events['docked_s']:.2f} s, no barrier contact" if mission["terminal_cause"] == "docked" else
+                   f"Front-right tire contacted barrier A at {events['contact_s']:.3f} s, then stalled")
+        if case == "late":
+            check(mission["contact_pairs"] == ["block_a::barrier::body | rover::wheel_fr::tire"], "Unexpected late contact pair")
+        timing = native["host_roundtrip_ms"]
+        result[case] = {"run_id": native["run_id"], "replies": native["response_count"], "result": outcome,
+                        "roundtrip_ms": [timing["p50"], timing["p95"], timing["max"]], "record": receipts.record(folder + "native-session/native.json")}
+        result["interface"] = native["interface"]
+        result["drive_owner"] = native["drive_owner"]
+    result["replies"] = result["early"]["replies"] + result["late"]["replies"]
+    return result
+
+
+def producer_loss(receipts, proof_sha):
+    folder = "results/qnx_curved/raised_offset_adaptive_producer-loss/"
+    mission = receipts.json(folder + "mission.json")
+    native = receipts.json(folder + "native.json")
+    check(native["status"] == "passed" and native["proof_sha256"] == proof_sha and native["run_id"] == mission["run_id"]
+          and all(mission["torque_checks"].values()) and mission["terminal"]["reason"] == "HOST_EXPIRED"
+          and mission["terminal"]["rollover"] is False and mission["completed"] is False, "Producer-loss trial changed")
+    timer = re.search(r"MONO\s+\S+\s+(\d+)/(\d+)\s+\d+\s+PULSE", native["pidin"]["stdout"])
+    check(timer is not None and "RECEIVE" in native["pidin"]["stdout"], "Governor timer or receive state missing from pidin")
+    period = native["packet_timing"]["governor_elapsed_period_ms"]
+    return {"run_id": mission["run_id"], "expiry_after_stop_request_ms": mission["expiry_after_stop_request_ms"],
+            "command_ttl_ms": mission["command_ttl_ms"], "kill_speed_mps": mission["termination"][0]["speed_mps"],
+            "stop_s": mission["terminal"]["time_s"], "pidin": native["pidin"]["stdout"], "timer_period_us": int(timer.group(2)),
+            "period_ms": period, "commands": native["packet_timing"]["unique_commands"],
+            "record": receipts.record(folder + "mission.json"), "native_record": receipts.record(folder + "native.json")}
+
+
+def freeze(receipts, proof_sha):
+    folder = "results/qnx_freeze/trial02/"
+    data = receipts.json(folder + "freeze.json")
+    window = receipts.json(folder + "pause_window.json")
+    check(data["status"] == "passed" and data["proof_sha256"] == proof_sha and all(data["checks"].values())
+          and window["status"] == "completed", "Whole-guest pause trial changed")
+    return {"run_id": data["run_id"], "pause_s": window["resume_request_host_s"] - window["pause_confirmed_host_s"],
+            "passed": sum(data["checks"].values()), "total": len(data["checks"]),
+            "names": [humanize(key) for key in data["checks"]], "record": receipts.record(folder + "freeze.json")}
+
+
+def apis(receipts):
+    """Count each QNX call or flag in code, not comments, and remember where a reviewer finds the first one."""
+    code = {path: [line.split("//")[0] for line in receipts.raw(path).decode("utf-8").splitlines()] for path in API_SOURCES}
+    groups = []
+    for title, names in API_GROUPS:
+        calls = []
+        for name in names:
+            pattern = re.compile(r"\b" + re.escape(name) + r"\b")
+            sites = [f"{path}:{number}" for path, lines in code.items() for number, line in enumerate(lines, 1) if pattern.search(line)]
+            check(sites, "A listed QNX service is no longer in the governor sources: " + name)
+            calls.append({"name": name, "count": len(sites), "where": sites[0]})
+        groups.append({"title": title, "calls": calls})
+    return groups, [receipts.record(path) for path in API_SOURCES]
+
+
+def build(receipts, build_log_sha):
+    """Quote the documented image and compile commands and the compiler invocations recorded for them."""
+    paths = ("docs/QNX_VM_WINDOWS.md", "docs/QNX_RUNTIME.md", "results/qnx_crossbuild/native-check-fix/compiler.txt")
+    vm, runtime, log = (receipts.raw(path).decode("utf-8") for path in paths)
+    compile_command = r".venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64"
+    image = next((line.strip() for line in vm.splitlines() if line.startswith("mkqnximage --type=vbox --arch=x86_64")), None)
+    check(receipts.used[paths[2]] == build_log_sha, "Compiler transcript is not the one bound to the native proof")
+    check(image and compile_command in runtime and "Version:  12.2.0" in log, "Documented QNX build commands changed")
+    invocations = [line[2:].strip() for line in log.splitlines() if line.startswith("+ ") and "-Vgcc_ntox86_64" in line
+                   and line.rstrip().endswith(("\\governord", "\\route_governord"))]
+    check(len(invocations) == 2 and all("-D_QNX_SOURCE" in line and "runtime/governord.cpp" in line for line in invocations),
+          "Recorded governor compile lines changed")
+    return {"image_command": image, "compile_command": compile_command, "invocations": invocations,
+            "records": [receipts.record(path) for path in paths]}
+
+
+def results():
+    receipts = Receipts()
+    native = suite(receipts)
+    proof_sha = native["record"]["sha256"]
+    target = platform(receipts)
+    check(target["guest"] == native["guest"], "Preflight and proof identify different guests")
+    groups, sources = apis(receipts)
+    data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
+            "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
+            "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
+            "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}
+    data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]
+    return data
+
+
+def replay_summary(html, chicane_results):
+    packed = re.search(r'<script id="records" type="application/octet-stream">(.*?)</script>', html, re.S).group(1)
+    desk = json.loads(gzip.decompress(base64.b64decode(packed)))
+    runs = desk["runs"]
+    check(desk["native"] is True and all(runs[k]["native"]["replies"] == chicane_results[k]["replies"]
+                                         and runs[k]["run_id"] == chicane_results[k]["run_id"] for k in ("early", "late")),
+          "The embedded replay and the native receipts describe different runs")
+    guest = runs["early"]["native"]["guest"]
+    return {"guest": f"{guest['system']} {guest['release']} {guest['processor']}", "replies": chicane_results["replies"],
+            "early_run": runs["early"]["run_id"], "late_run": runs["late"]["run_id"]}
+
+
+def embed(value):
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
+
+
+def render():
+    evidence = results()
+    pages, blocks = [], []
+    for key, name in PAGES.items():
+        data = (ROOT / "submission" / name).read_bytes()
+        text = data.decode("utf-8")
+        check(text.count("</head>") >= 1 and "</body>" in text, "Unexpected page structure: " + name)
+        pages.append({"view": key, "file": name, "sha256": sha(data), "bytes": len(data)})
+        blocks.append(f'<script type="application/json" id="hub-page-{key}">{embed(text)}</script>')
+        if key == "replay":
+            summary = replay_summary(text, evidence["chicane"])
+    side = (STATIC / "rover_hub_side.js").read_text(encoding="utf-8")
+    script = (STATIC / "rover_hub.js").read_text(encoding="utf-8")
+    check("</script" not in side.lower() and "</script" not in script.lower(), "Unexpected script boundary in the site sources")
+    manifest = {"schema": "loadwise-rover-site/1", "pages": pages, "replay": summary}
+    values = {"STYLE": (STATIC / "rover_hub.css").read_text(encoding="utf-8"), "MANIFEST": embed(manifest),
+              "RESULTS": embed(evidence), "SIDE": embed(side), "PAGES": "\n".join(blocks), "SCRIPT": script}
+    template = (STATIC / "rover_hub.html").read_text(encoding="utf-8")
+    check(sorted(re.findall(r"\{\{([A-Z]+)\}\}", template)) == sorted(values), "Template markers differ from the site parts")
+    # One pass over the template: embedded pages are never rescanned for markers.
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda match: values[match.group(1)], template).encode("utf-8")
+
+
+def browser_receipt(data):
+    """The committed desktop and phone browser check must describe exactly this build of the page."""
+    receipt = json.loads(RECEIPT.read_bytes())
+    check(receipt["html_sha256"] == sha(data) and receipt["http_requests"] == 0 and set(receipt["viewports"]) == {"desktop", "mobile"},
+          "The browser check describes a different build: rerun operator_ui/check_rover_hub.mjs")
+    for name, digest in receipt["screenshots_sha256"].items():
+        check(sha((RECEIPT.parent / (name + ".jpg")).read_bytes()) == digest, "Changed site screenshot: " + name)
+    return receipt
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    data = render()
+    if args.check:
+        if not OUTPUT.is_file() or OUTPUT.read_bytes() != data:
+            raise SystemExit("Regenerate the single-page site: python operator_ui/export_rover_hub.py")
+        try:
+            browser_receipt(data)
+        except (OSError, ValueError, KeyError) as error:
+            raise SystemExit(str(error))
+    else:
+        OUTPUT.write_bytes(data)
+    print(f"{OUTPUT.name}  {len(data):,} bytes  {sha(data)}")
