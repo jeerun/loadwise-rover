@@ -35,6 +35,26 @@ mkqnximage --getip
 
 Collect the guest's uname -a and ifconfig output at its console. Verify the architecture agrees with the installed compiler target. Record the image generator version, VM settings, actual address and bounded run ID with the experiment. A network address from an example cannot identify this guest.
 
+## Windows target preflight
+
+The generic host preflight in scripts/host.py builds a portable compiler probe. Run runtime/qnx_preflight.py alongside it to inspect the Windows cross-development route. The preflight displays only versions, architectures, counts and status. Its default run sends no guest network traffic. On this machine QNX Software Center 2.0.4 answered its offline CLI version query and completed its local profile query. VBoxManage 7.2.22 answered its version query. It reported zero running VMs at the time of the receipt. Neither an installed SDP environment nor a running QNX target was verified. [Latest preflight](../results/qnx_preflight/windows.json) · [Negative checks](../results/qnx_preflight/negative_checks.json)
+
+```powershell
+.\.venv\Scripts\python.exe runtime/qnx_preflight.py --out build/qnx-preflight.json
+```
+
+The preflight checks the documented QSC CLI installation, PATH, and the local Software Center profile inventory when available. It asks qnxsoftwarecenter_clt for its version and installations in offline mode. It searches for qnxsdp-env.bat in sourced SDP roots, discovered profile directories, compiler ancestors and standard qnx8* install locations. Multiple detected installations require an explicit selection. Entitlement is a separate myQNX user action. The preflight does not query license keys, account records or activation material. [QSC command-line reference](https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html)
+
+For a nondefault SDP location, supply --sdk with the actual installed directory from Software Center or its qnxsdp-env.bat. The program sources that batch file in a fresh cmd process, verifies that the resolved q++.exe resides below the selected SDP, and requires gcc_ntox86_64 in the actual compiler target listing. The following target-specific arguments await a real installation. Use the actual guest address obtained from its console or mkqnximage. Supply --guest-user only for an authorized account whose host key is already trusted in the local SSH client.
+
+```powershell
+.\.venv\Scripts\python.exe runtime/qnx_preflight.py --sdk 'ACTUAL_SDP_ROOT' --guest ACTUAL_GUEST_IPV4 --guest-user ACTUAL_GUEST_USER --require-ready --out build/qnx-preflight.json
+```
+
+An address alone permits one bounded TCP connection to the specified SSH port. An open port yields tcp_reachable_identity_unverified. The additional account argument enables a noninteractive uname identity query using strict host-key checking. The selected target must report QNX 8.x and x86_64. The --require-ready option returns exit code 1 until the selected compiler target, VirtualBox CLI and compatible guest identity all verify. Exit code 0 authorizes the next proof attempt. A successful native Hello, compiler and governor outputs, and the actuation trace still establish the actual execution evidence.
+
+Five Windows checks exercised a nonexistent SDP environment, repeat output, protection of unrelated files, a guest account supplied without an address, and a loopback listener before and after closure. The local listener verified connectivity and could never qualify as QNX. The recorded JSON contains no usernames, absolute install paths, guest addresses or VM IDs.
+
 ## Native proof runbook
 
 **Pending target verification.** In the same environment, run these commands from the repository root after confirming gcc_ntox86_64 is listed. The builder passes -std=c++17 -D_QNX_SOURCE to q++, explicitly selects the requested target, and links the UDP executable with libsocket. It compiles Hello, the legacy CLI, protocol checks, the timeout fixture, route_governor, governord, route_governord and route_checks. It also copies the route CLI input corpus. [QNX compiler target and feature flags](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)

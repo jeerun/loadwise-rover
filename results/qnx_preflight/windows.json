@@ -1,0 +1,30 @@
+{
+  "kind": "loadwise.qnx-preflight",
+  "schema": 1,
+  "measured_utc": "2026-11-23T10:28:45.466265+00:00",
+  "host_os": "Windows",
+  "host_arch": "AMD64",
+  "profile": "Windows SDP to generated x86-64 VirtualBox guest",
+  "software_center": {
+    "status": "version_verified",
+    "version": "2.0.4",
+    "profile_query_succeeded": true
+  },
+  "entitlement": "not_queried",
+  "sdp": {
+    "status": "environment_script_missing",
+    "discovery": "not_discovered",
+    "targets": []
+  },
+  "virtualbox": {
+    "status": "cli_verified",
+    "version": "7.2.22",
+    "running_vm_count": 0
+  },
+  "guest": {
+    "status": "address_not_supplied",
+    "network_probe": false
+  },
+  "ready_to_attempt_native_proof": false,
+  "governor_execution": "not_tested"
+}
