@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "frame": "x forward, y left, z up; origin on floor beneath geometric center",
+  "gravity_mps2": 9.80665,
+  "friction_mu": 0.9,
+  "drive_force_n": 120.0,
+  "brake_force_n": 200.0,
+  "contact_half_length_m": 0.34,
+  "contact_half_width_m": 0.22,
+  "wheel_radius_m": 0.08,
+  "base": {"mass_kg": 18.0, "dimensions_m": [0.64, 0.4, 0.14], "center_m": [0.0, 0.0, 0.19]},
+  "payload": {"mass_kg": 30.0, "dimensions_m": [0.38, 0.25, 0.16]},
+  "profiles": {
+    "empty": null,
+    "low_centered": [0.0, 0.0, 0.34],
+    "raised_centered": [0.0, 0.0, 0.96],
+    "raised_offset": [0.0, -0.13, 0.96]
+  }
+}

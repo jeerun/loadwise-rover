@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "profile": "raised_offset",
+  "case": "ordinary",
+  "parameters": {
+    "profile": "raised_offset",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      -0.08125,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.3499,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        1.126125
+      ],
+      [
+        0.0,
+        1.126125,
+        1.5617750000000001
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "policies": [
+    {
+      "policy": "nominal",
+      "completed": true,
+      "elapsed_s": 4.04,
+      "collision": false,
+      "min_margin_m": -0.5761760558155087,
+      "infeasible_steps": 0,
+      "intervention_steps": 0,
+      "stopping_clearance_m": 0.0965923598577394,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "nominal.csv"
+    },
+    {
+      "policy": "conservative",
+      "completed": true,
+      "elapsed_s": 6.12,
+      "collision": false,
+      "min_margin_m": 0.06806249999994654,
+      "infeasible_steps": 52,
+      "intervention_steps": 200,
+      "stopping_clearance_m": 0.1423840016109228,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "conservative.csv"
+    },
+    {
+      "policy": "adaptive",
+      "completed": true,
+      "elapsed_s": 6.12,
+      "collision": false,
+      "min_margin_m": 0.06806249999994654,
+      "infeasible_steps": 52,
+      "intervention_steps": 200,
+      "stopping_clearance_m": 0.1423840016109228,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "adaptive.csv"
+    }
+  ],
+  "schema": "LWROUTE1",
+  "model": "Finite planar path-coordinate plant; contact, slip and attitude are unobserved",
+  "dt_s": 0.02,
+  "delay_s": 0.08,
+  "clock": "simulation seconds",
+  "seed": null,
+  "source_revision": "38d51e460a95815c3ed6b5819335200fc48ca0d0",
+  "source_sha256": {
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "4abd041e4f1ccf48e26d57f2330e8b561361c90433b19def09c592ab5cbdc772",
+    "src/route_governor.cpp": "00923eadcbbad387130207363af7f3d45afc2864d972f7117f7e5134e5785e35"
+  },
+  "binary_sha256": "54cd38632112b393c9295d24e6c1385f1155f770f739206a910c45a53f74b4f3",
+  "python": "3.14.5",
+  "host": "Windows AMD64",
+  "route": {
+    "turn_start_m": 4.5,
+    "turn_end_m": 5.992256510455151,
+    "radius_m": 0.95,
+    "end_m": 9.192256510455152
+  }
+}

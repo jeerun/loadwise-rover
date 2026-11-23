@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "profile": "raised_centered",
+  "case": "ordinary",
+  "parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "policies": [
+    {
+      "policy": "nominal",
+      "completed": true,
+      "elapsed_s": 4.04,
+      "collision": false,
+      "min_margin_m": -0.49492605581550864,
+      "infeasible_steps": 0,
+      "intervention_steps": 0,
+      "stopping_clearance_m": 0.0965923598577394,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "nominal.csv"
+    },
+    {
+      "policy": "conservative",
+      "completed": true,
+      "elapsed_s": 6.12,
+      "collision": false,
+      "min_margin_m": 0.13849999999974888,
+      "infeasible_steps": 27,
+      "intervention_steps": 200,
+      "stopping_clearance_m": 0.14226170825864237,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "conservative.csv"
+    },
+    {
+      "policy": "adaptive",
+      "completed": true,
+      "elapsed_s": 5.58,
+      "collision": false,
+      "min_margin_m": 0.0965000000001986,
+      "infeasible_steps": 27,
+      "intervention_steps": 174,
+      "stopping_clearance_m": 0.14198666750762,
+      "contact_loss": null,
+      "slip": null,
+      "rollover": null,
+      "trace": "adaptive.csv"
+    }
+  ],
+  "schema": "LWROUTE1",
+  "model": "Finite planar path-coordinate plant; contact, slip and attitude are unobserved",
+  "dt_s": 0.02,
+  "delay_s": 0.08,
+  "clock": "simulation seconds",
+  "seed": null,
+  "source_revision": "826463361ce957793607bcb70d267cfb73de4b3c",
+  "source_sha256": {
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "fd119295e937b13d11dc7dbbb927f2bf5aa989812d5fb508b728170953c0d53b",
+    "src/route_governor.cpp": "a94ae6ea82c939dd0281f06e6e9ca88a2e1baff8d06af39b51e29d026d5de66c"
+  },
+  "binary_sha256": "f7890b3364be2fe884803697d57c58aefd5a8dedd17e414863976031c13d21fa",
+  "python": "3.14.5",
+  "host": "Windows AMD64",
+  "route": {
+    "turn_start_m": 4.5,
+    "turn_end_m": 5.992256510455151,
+    "radius_m": 0.95,
+    "end_m": 9.192256510455152
+  }
+}

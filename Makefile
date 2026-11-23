@@ -4,7 +4,7 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Wpedantic
 
 .PHONY: all test test-cpp test-bench clean
 
-all: build/governor_cli
+all: build/governor_cli build/route_governor
 
 build:
 	mkdir -p build
@@ -14,6 +14,9 @@ build/governor_cli: src/governor.cpp src/governor_cli.cpp include/guardianlab/go
 
 build/governor_tests: src/governor.cpp tests/governor_tests.cpp include/guardianlab/governor.hpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/governor.cpp tests/governor_tests.cpp -o $@
+
+build/route_governor: src/route_governor.cpp | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
 test-cpp: build/governor_cli build/governor_tests
 	./build/governor_tests
