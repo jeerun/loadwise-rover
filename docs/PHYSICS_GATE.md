@@ -1,8 +1,8 @@
 # LoadWise Rover: 48-hour physics gate
 
-## Current status and purpose
+## Gate criteria set at kickoff
 
-The current GuardianLab starter contains a portable C++ braking governor and an executed, simplified one-dimensional Python experiment. **It has no tipping model, 3-D robot, Gazebo integration, or QNX implementation.** Passing its existing tests does not pass this gate.
+The supplied GuardianLab baseline contained a portable C++ braking governor and a simplified one-dimensional experiment. The following criteria were set before evaluating three-dimensional motion. The executed review appears below.
 
 LoadWise Rover is the proposed robot project; GuardianLab is its proposed failure-search and replay workbench. This gate decides whether payload stability can become a committed feature within the remaining competition time. It is an engineering sanity check, not safety certification or proof of hardware behavior.
 
@@ -117,7 +117,7 @@ Compare a fixed conservative controller using the worst declared payload profile
 
 ## Gate review on 23 November 2026
 
-The starter description above records the starting state. The **host physics component passed** for the declared flat, rigid, three-profile model with its selected solver and steering settings. The overall 48-hour decision remains open pending a correlated native QNX run. The original kickoff and decision clock still apply.
+The **physics component passed** for the declared flat, rigid, three-profile model with its selected solver and steering settings. The native QNX gate also passed on November 23. The integrated decision commits this restricted demonstration within the original 48-hour window. [Native gate](QNX_INTEGRATION_GATE.md) · [22 native Gazebo missions and fault trials](../results/qnx_curved_replicates/report.md)
 
 | Criterion | Observed evidence | Scope |
 |---|---|---|
@@ -125,6 +125,6 @@ The starter description above records the starting state. The **host physics com
 | Quasi-static stability and slip | Signed COM pulls unloaded the supported edge close to the predicted force at both timesteps. Under the softer contact setting the initial solver instead drifted 2 cm on four low-profile trials. Four NoSlip postprocessing iterations restored all 24 dry-floor classifications across both compliance settings, and all 12 low-friction positive controls still slid. | Independent MuJoCo normals, position and orientation. Solver parameters affect sustained slip. |
 | Moving response | Six gentle Gazebo turns tracked 0.90 m/s and approximately 0.625/m. Six straight braking trials consumed 0.49–0.55 m. The high-speed maneuver rolled both raised configurations at both timesteps. The low configuration stayed upright. | Finite spin and steering torques in Gazebo DART. Wheel-to-ground gaps and surface velocities measure separation and slip. Moving-wheel normal forces were not instrumented. |
 | Discretization and replay | Initial coarse steering had large tracking error. Replacing the derivative gain using wheel/knuckle inertia and holding acceptance criteria fixed brought the 1 and 2 ms gentle curves into agreement. Two decisive 1 ms traces repeated byte-for-byte on this installation. | Post-roll trajectories differ between steps. The stable classification applies to the specified maneuver. |
-| Routing and producer loss | All six governed route policies docked in the final nine-row Windows LW2 matrix. The nominal low run docked with negative analytic margin, and the nominal raised runs rolled. Killing the moving command producer triggered finite host braking and mission incompletion. | The network matrix used a 2 ms physical step and a Windows producer. QNX execution and guest behavior remain open. |
+| Routing and producer loss | All six governed combinations docked on the Windows loopback service and each docked three times with the native QNX service. Both raised nominal cases rolled in the native matrix. Killing the moving guest governor triggered finite host braking and mission incompletion. | Native LW2 matrix uses Gazebo at 2 ms, packet-correlated QNX decisions and a 100 ms command lease. Individual risk flags and independent physical observations remain available. |
 
 No hardware floor, real cargo sensor, calibrated tire compound, arbitrary CAD distribution or collision contact with a wall was measured. The docking boundary is a virtual line. Individual metric failures, solver changes, preregistered tolerances, raw traces and assumptions remain available in the component records. [Mechanics and criteria](MECHANICS.md) · [Automated component checks](../results/physics_setup/gate-check.json) · [Actual network missions](NETWORK_MISSION.md)

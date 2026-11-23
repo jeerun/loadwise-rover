@@ -1,0 +1,198 @@
+{
+  "schema": "loadwise-native-block-plan/1",
+  "created_utc": "2026-11-23T11:08:54+00:00",
+  "base_campaign_sha256": "b95a85be0b155859aeef9d570821d5b2e0cd4b07b2ac52c0c3a86312302da7c8",
+  "script_source_sha256": "3703bf28cc5502fe06afd09958117cbb08e1828ccba5de415f4bf9bfb140bbc3",
+  "worker_source_sha256": "cde3052f39c164b926c0908c3563b7560049f0a76f90f6f59be548e7dd6d7c8d",
+  "proof": {
+    "sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+    "producer_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "identity": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc",
+      "processor": "x86_64"
+    }
+  },
+  "geometry": "Same profile SDF SHA-256 across all verified runs; 2 ms Gazebo step, 20 ms control",
+  "response": "Dock without terminal-line crossing or rollover. Finite braking, freshness and torque checks must pass.",
+  "outcome": "All recorded. Paired delta only for two verified same-block dockings; within one sample is |delta| <= 0.02 s",
+  "order": [
+    {
+      "block": 1,
+      "order": 1,
+      "scenario": "mission",
+      "profile": "low_centered",
+      "policy": "nominal",
+      "directory": "../qnx_curved/low_centered_nominal_mission"
+    },
+    {
+      "block": 1,
+      "order": 2,
+      "scenario": "mission",
+      "profile": "low_centered",
+      "policy": "conservative",
+      "directory": "../qnx_curved/low_centered_conservative_mission"
+    },
+    {
+      "block": 1,
+      "order": 3,
+      "scenario": "mission",
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "directory": "../qnx_curved/low_centered_adaptive_mission"
+    },
+    {
+      "block": 1,
+      "order": 4,
+      "scenario": "mission",
+      "profile": "raised_centered",
+      "policy": "nominal",
+      "directory": "../qnx_curved/raised_centered_nominal_mission"
+    },
+    {
+      "block": 1,
+      "order": 5,
+      "scenario": "mission",
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "directory": "../qnx_curved/raised_centered_conservative_mission"
+    },
+    {
+      "block": 1,
+      "order": 6,
+      "scenario": "mission",
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "directory": "../qnx_curved/raised_centered_adaptive_mission"
+    },
+    {
+      "block": 1,
+      "order": 7,
+      "scenario": "mission",
+      "profile": "raised_offset",
+      "policy": "nominal",
+      "directory": "../qnx_curved/raised_offset_nominal_mission"
+    },
+    {
+      "block": 1,
+      "order": 8,
+      "scenario": "mission",
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "directory": "../qnx_curved/raised_offset_conservative_mission"
+    },
+    {
+      "block": 1,
+      "order": 9,
+      "scenario": "mission",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "directory": "../qnx_curved/raised_offset_adaptive_mission"
+    },
+    {
+      "block": 1,
+      "order": 10,
+      "scenario": "producer-loss",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "directory": "../qnx_curved/raised_offset_adaptive_producer-loss"
+    },
+    {
+      "block": 2,
+      "order": 1,
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b2_01_raised_centered_adaptive"
+    },
+    {
+      "block": 2,
+      "order": 2,
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b2_02_raised_centered_conservative"
+    },
+    {
+      "block": 2,
+      "order": 3,
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b2_03_raised_offset_conservative"
+    },
+    {
+      "block": 2,
+      "order": 4,
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b2_04_raised_offset_adaptive"
+    },
+    {
+      "block": 2,
+      "order": 5,
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b2_05_low_centered_adaptive"
+    },
+    {
+      "block": 2,
+      "order": 6,
+      "profile": "low_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b2_06_low_centered_conservative"
+    },
+    {
+      "block": 3,
+      "order": 1,
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b3_01_raised_offset_adaptive"
+    },
+    {
+      "block": 3,
+      "order": 2,
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b3_02_raised_offset_conservative"
+    },
+    {
+      "block": 3,
+      "order": 3,
+      "profile": "low_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b3_03_low_centered_conservative"
+    },
+    {
+      "block": 3,
+      "order": 4,
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b3_04_low_centered_adaptive"
+    },
+    {
+      "block": 3,
+      "order": 5,
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "directory": "b3_05_raised_centered_adaptive"
+    },
+    {
+      "block": 3,
+      "order": 6,
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "directory": "b3_06_raised_centered_conservative"
+    }
+  ]
+}

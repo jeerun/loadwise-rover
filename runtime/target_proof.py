@@ -157,6 +157,10 @@ class Proof:
         self.report = dict(schema="loadwise-target-proof/1", run_id=self.run_id, started_utc=utc(),
                            expected_arch=args.arch, build_revision_declared=args.source_revision,
                            remote_directory=self.dir, status="in_progress", steps=[])
+        self.report["timing"] = {"guest_period_requested_ms": 20, "host_lease_ms": 100,
+                                 "stale_threshold_ms": 180, "reply_probe_requested_ms": 100,
+                                 "reply_probe_guest_acceptance_ms": [80, 500],
+                                 "scope": "Observed virtual guest intervals; host elapsed times include transport."}
         if args.qnx_ssh_sha2:
             self.report["ssh_cipher_mac"] = ["aes256-ctr", "hmac-sha2-256-etm@openssh.com"]
 
@@ -378,6 +382,10 @@ class Proof:
         except (OSError, ProofFailure, ValueError, KeyError) as exc:
             self.report["status"] = "failed"
             self.report["failure"] = str(exc) if isinstance(exc, ProofFailure) else type(exc).__name__
+        except Exception as exc:
+            self.report["status"] = "failed"
+            self.report["failure"] = "unexpected_host_" + type(exc).__name__
+            raise
         finally:
             self.report["finished_utc"] = utc()
             self.save()

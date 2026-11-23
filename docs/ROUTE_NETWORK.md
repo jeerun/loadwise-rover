@@ -30,14 +30,16 @@ $manifest = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/pixi.toml'
 
 Each run records measured Gazebo position, orientation, wheel separation and slip, the applied wheel effort, the original tracker request, the governed curvature, reason and state/command sequence. These are real-time-paced experiments. Scheduler variation and solver response can change the result of a replay. Read mission.json and trace.csv together with the optional wire journal. The nominal option is the speed/turn ablation and still uses the same transport, expiry and actuator dynamics. [Executed Gazebo runs](../results/gazebo_network/) · [Regression build](../results/route_net_regression/windows-build-final.txt)
 
-**Guest route pending native proof.** From the installed SDP environment on the Windows host, run the native bundle build in the [target runbook](QNX_RUNTIME.md). Transfer the route_governord executable and route_checks to the verified QNX guest. Run route_checks, then launch the service there, supplying its actual IPv4 address and a unique identifier. The port below is a chosen unprivileged port. The argument in capitals must be replaced with a verified value.
+**Native route verified.** QNX 8.0.0 x86-64 executed the route protocol checks and supplied the final command to Gazebo through the periodic pulse adapter. The correlated campaign captured both target PIDs, the 20,000 µs monotonic pulse timer, the guest binary hash, UDP commands and independently measured wheel-driven motion. The native harness automates a matched matrix and supervised process termination. [Native execution and binary proof](../results/qnx_native/trial04/proof.json) · [Native launch commands and measurements](NETWORK_MISSION.md) · [Target build](QNX_RUNTIME.md)
+
+For manual operation, substitute an actual guest IPv4 address and unique run ID in this example. Port 47911 is a user-selected unprivileged example.
 
 ```sh
 ./route_checks
 ./route_governord ACTUAL_GUEST_IPV4 47911 UNIQUE_RUN_ID adaptive
 ```
 
-On the host, append --external ACTUAL_GUEST_IPV4:47911 --run-id UNIQUE_RUN_ID to the corresponding network_mission.py command above. Use the same policy string on each endpoint. Capture the guest console output, binary and source revision, uname output, process listing, and a correlated host packet capture before qualifying the target. For a native producer-loss claim, capture actual guest service termination or a VM freeze during the moving trial. Reproducing the route with a separate host process demonstrates the bridge and dynamics only.
+On the host, append `--external ACTUAL_GUEST_IPV4:47911 --run-id UNIQUE_RUN_ID` to the corresponding network_mission.py command above. Use the same policy string on each endpoint. The automated campaign also correlates the guest binary, identity and source revision to every physical trial. During the moving producer-loss trial the guest supervisor observed exit status 143, and the host actuator stopped the rover under its own lease. [Exit and ownership](../results/qnx_curved/raised_offset_adaptive_producer-loss/native.json) · [Expired command and stopping trace](../results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json)
 
 
 The first low/centered nominal run retained 24 command-format rejections near the varying speed cap. That trial crossed the virtual line. LW2 now round-trips floating-point fields with 17 significant digits, clips numerical cap drift back to the requested cap and tests stop delivery for invalid nominal values. The corrected nominal replay reached the dock with zero format rejections. Consult the run-specific binary digest and traces when comparing results.

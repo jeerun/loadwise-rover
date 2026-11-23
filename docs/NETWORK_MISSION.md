@@ -1,13 +1,13 @@
 # Curved Gazebo mission over LW2
 
-Gazebo reports the current wheel-driven rover state to a separately scheduled C++ producer using real UDP. The producer resolves the declared profile and returns governed speed, signed curvature, drive/brake limits and signed acceleration. On Windows, the executable uses its host periodic adapter. A QNX native build of the same service uses the QNX scheduling and IPC path described in the runtime documentation. The checked-in network missions used Windows loopback. [Wire specification](ROUTE_NETWORK.md) · [Target proof sequence](QNX_RUNTIME.md)
+Gazebo reports the current wheel-driven rover state to a separately scheduled C++ producer using real UDP. The producer resolves the declared profile and returns governed speed, signed curvature, drive/brake limits and signed acceleration. On Windows, the executable uses its host periodic adapter. A QNX native build of the same service uses the QNX scheduling and IPC path described in the runtime documentation. The repository contains Windows loopback runs and a QNX 8.0.0 x86-64 guest controlling the same physical mission over LW2. [Wire specification](ROUTE_NETWORK.md) · [Target proof sequence](QNX_RUNTIME.md)
 
 ## Verified Windows commands
 
 From the checkout after host and optional physics bootstrap, start a fresh process for each trial. Choose a new or empty trial directory. Local mode launches a dedicated producer on a dynamically assigned loopback port, pins the run ID, and stops this process on completion. The policy, profile and route remain fixed for a run.
 
 ```powershell
-py route_net/build.py
+.\.venv\Scripts\python.exe route_net/build.py
 $px = "$env:LOCALAPPDATA\pixi\bin\pixi.exe"
 $mf = "$env:LOCALAPPDATA\LoadWise\gazebo-harmonic\pixi.toml"
 & $px run --locked --manifest-path $mf python gazebo_bridge/network_mission.py --policy adaptive --profile raised_offset --capture-packets --out build/network-demo/mission
@@ -33,5 +33,34 @@ Report generation also verifies the compressed capture checksums and joins each 
 
 ## External QNX target
 
-The external option was tested against a separately launched Windows producer at its actual bound loopback port. Raised centered docked in 5.92 simulated seconds. Native QNX execution from this workstation is pending. First complete the QNX native build, target identity and IPC checks. Start `route_governord` on the **target** with its real assigned IPv4 interface, an available UDP port, the agreed run ID and policy. Give the bridge that endpoint with `--external` and the same `--run-id` and policy. External mode never starts a local producer, and the process-termination scenario only operates on a child created by the local harness. Correlate target launch output, executable checksum, captured datagrams and host traces by run ID before promoting the execution status. [External process receipt](../results/gazebo_network/external_loopback/external_launch.json) · [Native setup and evidence requirements](QNX_INTEGRATION_GATE.md)
+The first external-endpoint rehearsal used a separately launched Windows producer. Raised centered docked in 5.92 simulated seconds. The subsequent QNX 8.0.0 x86-64 matrix ran nine fresh profile/policy missions and a producer-loss trial. All six fixed/adaptive ordinary runs and low nominal docked. Both raised nominal configurations rolled over. For low, raised centered and raised offset, adaptive minus fixed elapsed mission times in this first block were −1.68 s, −0.62 s and −0.06 s. The native producer-loss request was issued at 2.682 m/s. Its supervisor observed SIGTERM exit status 143. On the host clock, acknowledgment arrived 5.22 ms after the request and independent expiry occurred 77.23 ms after request dispatch. The rover met the finite stop predicate at 3.08 simulated seconds and did not dock. [Original rehearsal](../results/gazebo_network/external_loopback/external_launch.json) · [QNX matrix and packet cadence](../results/qnx_curved/report.md) · [Native loss receipt](../results/qnx_curved/raised_offset_adaptive_producer-loss/native.json) · [Finite stop trace](../results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json)
+
+### Native campaign with independent producer loss
+
+Use the trusted SSH account and host-key pin for the QNX 8 guest that generated a successful `runtime/target_proof.py` receipt. The original deployed directory must still exist in the guest. The launcher downloads the current route executable to a temporary host directory before each trial and requires its SHA-256 and the live guest identity to match that receipt. Each trial runs a new Gazebo process and maintains a separate UDP session.
+
+```powershell
+$nativeReplay = Join-Path 'build' ('native-curve-' + [Guid]::NewGuid().ToString('N'))
+& $px run --locked --manifest-path $mf python gazebo_bridge/native_campaign.py --proof $proofJson --guest $guestIPv4 --user $guestAccount --identity-file $identity --known-hosts $knownHosts --out $nativeReplay --include-loss
+```
+
+Supply an unused output directory. The default matrix covers all three loaded profiles and all three policies. Add `--profile low_centered --policy adaptive` for one ordinary case. Use `--loss-only` for a single raised-offset adaptive termination experiment. A complete trial includes `native.json`, the exact native READY line with both process IDs, hashes of the proof, deployed executable, world, trace, mission and packet capture, an exit record, and a positive-command-to-state packet audit. Each result records the physical terminal outcome separately from whether the integration checks passed.
+
+The launch uses QNX `on -s` to create a separate group for this trial, with job control disabled in the supervising shell. The shell reports its immediate producer child's PID and the host cross-checks it with the daemon's own READY line. The same private SSH session carries a stop request bound to that child and run. The supervisor signals its group, waits for the child and reports the actual wait status. A 50 s guest watchdog covers a stalled host. The producer-loss case requests termination during a fresh commanded sample above 0.5 m/s. The host keeps advancing physics and independently expiring the command while SSH confirmation travels back. `expiry_after_stop_request_ms` uses the host request timestamp. The native receipt records the separate stop-request-to-confirmation interval on the same clock. [QNX on utility](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/o/on.html)
+
+Each trial also captures the two READY processes' thread states and the governor's timer with numeric `pidin -p` selectors. The first matrix observed a 20,000 µs monotonic pulse timer. Across its ten runs the observed per-trial median consecutive-command period was 20–21 ms on the producer clock. The per-trial 95th percentiles were 24–29 ms. These intervals use received consecutive sequence IDs and integer-millisecond command stamps. The same receipts separately summarize host receipt intervals and count missing sequence IDs in each observed range. [QNX pidin utility](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/pidin.html) · [Timing table](../results/qnx_curved/report.md)
+
+### Repeated governed comparisons
+
+After the first full native campaign, run two further blocks against the same image and verified target proof. Supply a new output directory for each experiment. These commands use the PowerShell variables from the campaign command above.
+
+```powershell
+$repeatOut = Join-Path 'build' ('native-repeats-' + [Guid]::NewGuid().ToString('N'))
+& $px run --locked --manifest-path $mf python gazebo_bridge/native_replicates.py run --base $nativeReplay --proof $proofJson --guest $guestIPv4 --user $guestAccount --identity-file $identity --known-hosts $knownHosts --out $repeatOut
+.\.venv\Scripts\python.exe gazebo_bridge/native_replicates.py report --out results/qnx_curved_replicates
+```
+
+The original experiment visits low, raised centered, and raised offset profiles. The added blocks rotate all three profile positions and reverse policy order within selected pairs. Every profile runs both fixed-first and adaptive-first pairs. The driver records the order and rule for one-control-sample differences before starting the 12 extra missions. It keeps every outcome, checks the original SHA-256 of each physical trace and native receipt binding, and reports paired times only for verified dockings with matching model bytes. The offline report can be regenerated without a guest.
+
+All 18 governed missions docked. Adaptive finished sooner in all three low-centered pairs (1.62–1.68 s) and all three raised-centered pairs (0.58–0.62 s). For raised offset it finished 0.06 s sooner twice and 0.08 s later once. The report preserves the two nominal rollovers and the incomplete fault stop from the original block. Regenerating the report from the 22 bound records on Windows produced identical Markdown and JSON bytes. [Ordered observations and matched comparisons](../results/qnx_curved_replicates/report.md) · [Preregistered order](../results/qnx_curved_replicates/plan.json) · [Machine-readable results](../results/qnx_curved_replicates/comparison.json)
 

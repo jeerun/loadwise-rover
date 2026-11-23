@@ -1,0 +1,75 @@
+{
+  "schema": "loadwise-native-route-campaign/1",
+  "trials": [
+    {
+      "profile": "low_centered",
+      "policy": "nominal",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "low_centered_nominal_mission"
+    },
+    {
+      "profile": "low_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "low_centered_conservative_mission"
+    },
+    {
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "low_centered_adaptive_mission"
+    },
+    {
+      "profile": "raised_centered",
+      "policy": "nominal",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_centered_nominal_mission"
+    },
+    {
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_centered_conservative_mission"
+    },
+    {
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_centered_adaptive_mission"
+    },
+    {
+      "profile": "raised_offset",
+      "policy": "nominal",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_offset_nominal_mission"
+    },
+    {
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_offset_conservative_mission"
+    },
+    {
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "scenario": "mission",
+      "returncode": 0,
+      "directory": "raised_offset_adaptive_mission"
+    },
+    {
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "scenario": "producer-loss",
+      "returncode": 0,
+      "directory": "raised_offset_adaptive_producer-loss"
+    }
+  ]
+}

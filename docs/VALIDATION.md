@@ -58,9 +58,9 @@ The replay verifies a reproducible adverse example in the simplified model. It d
 - Envelope violations and collisions are separate outcomes. Completion requires reaching the goal and slowing to the declared stopping tolerance; remaining stationary before the goal fails.
 - No uncertainty campaign validates friction, noisy sensors, incorrect payload metadata or three-dimensional contact behavior yet.
 
-## Next verification that changes the project claim
+## Integrated checks beyond the original starter
 
-Use `QNX_INTEGRATION_GATE.md` for actual target execution and `PHYSICS_GATE.md` for three-dimensional stability. Preserve these host results as a foundation, then publish a separately labeled integrated campaign. A successful compile alone cannot validate robot dynamics or a QNX runtime demonstration.
+The project now has a guest-executed native proof, a finite QNX/host braking loop, a QNX-controlled Gazebo curve and a separately evaluated three-dimensional physics gate. The one-dimensional starter's collisions refer to the modeled obstacle in that plant. Gazebo's docking boundary is a virtual line and its rollover classification uses measured absolute roll or pitch of at least 60°. [Native integration](QNX_INTEGRATION_GATE.md) · [Flat-ground physics criteria](PHYSICS_GATE.md)
 
 ## Windows execution and fresh-clone physics checks on 23 November 2026
 
@@ -74,6 +74,10 @@ pwsh.exe -NoProfile -File sim/bootstrap_physics.ps1
 .\build\physics-env\Scripts\python sim/contact_trials.py --noslip-iterations 4 --out build/fresh-contact
 ```
 
-The clone's `sys.prefix` was under its own `build/physics-env` and differed from `sys.base_prefix`. Its new contact run passed 8/8 rest checks, 12/12 signed pulls and 6/6 timestep comparisons. On that Windows checkout SHA-256 recomputation matched all 21 world/model files and 13 physical trial CSVs with a direct digest in their run manifests. A separate check against the Git index after LW2 and operator integration reproduced all 49 declared world/model digests, 26 direct trace digests and seven compressed packet digests present at that point. This covers the captured artifact bytes and the tested local installation. Native QNX access and execution still require target-specific receipts.
+The clone's `sys.prefix` was under its own `build/physics-env` and differed from `sys.base_prefix`. Its new contact run passed 8/8 rest checks, 12/12 signed pulls and 6/6 timestep comparisons. On that Windows checkout SHA-256 recomputation matched all 21 world/model files and 13 physical trial CSVs with a direct digest in their run manifests. A separate check against the Git index after LW2 and operator integration reproduced all 49 declared world/model digests, 26 direct trace digests and seven compressed packet digests present at that point. This covers the captured artifact bytes and the tested local installation. The later target-specific execution is recorded separately in the native integration gate.
 
 A second independent clone fetched the unmodified fix commit `7dc910fb72025ff0fa283e6ddb4e65e3783ecf3a` from the private remote. It began without a build directory. Windows PowerShell 5.1 installed the pinned wheels into that clone's environment, returned `3.10.0 0.002` from MuJoCo, and Gazebo 8.10.0 initialized its generated world with the flat physics profile before completing the finite server invocation. Git status remained clean.
+
+## Native route and physical outcomes
+
+All 22 QNX/Gazebo records matched the native proof, per-trial ELF verification and raw trace, mission, world and wire-capture digests. Eighteen governed missions docked across three ordered blocks. The measured minimum analytic margin across those eighteen was 0.063 m. Their controllers still issued 20–48 speed-governor infeasibility indications per mission and up to 75 steering-request infeasibility indications. These counts describe decisions and constrained requests. Docking, the virtual boundary and independently observed attitude supply the physical outcomes. The two raised nominal trials crossed the 60° criterion. The incomplete producer-loss trial reached the independent expiry-and-stop predicate. [All 22 outcomes and individual differences](../results/qnx_curved_replicates/comparison.json) · [Independent producer termination](../results/qnx_curved/raised_offset_adaptive_producer-loss/native.json)

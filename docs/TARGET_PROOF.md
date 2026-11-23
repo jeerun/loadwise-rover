@@ -16,11 +16,11 @@ From a sourced SDP cmd.exe, build the optional tenth executable alongside runtim
 q++ -Vgcc_ntox86_64 -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Iinclude src/governor.cpp tests/governor_tests.cpp -o build/gcc_ntox86_64/governor_tests
 ~~~
 
-Use the following PowerShell command with the verified guest. Set the shell variables to the verified guest address, authorized account and per-image known_hosts file. A custom SSH port or existing private key can be selected with --ssh-port or --identity-file. The build directory comes from runtime/build.py --qnx-target. Run from the repository root with a fresh output path.
+Use the following PowerShell command with the verified guest. Set the shell variables to the verified guest address, authorized account, existing OpenSSH identity path and per-image known_hosts file. A custom SSH port or existing private key can be selected with --ssh-port or --identity-file. The build directory comes from runtime/build.py --qnx-target. Run from the repository root with a fresh output path.
 
 ~~~powershell
 $builtRevision = "8be76ca62501e6b13e21f93643dcc7fd6b871168"
-.\.venv\Scripts\python.exe runtime/target_proof.py --guest $guestIPv4 --user $guestAccount --arch x86_64 --bundle build/gcc_ntox86_64 --source-revision $builtRevision --known-hosts $imageKnownHosts --qnx-ssh-sha2 --build-log results/qnx_crossbuild/native-check-fix/compiler.txt --out results/native-repeat-001 --starter-suite --dock --faults
+.\.venv\Scripts\python.exe runtime/target_proof.py --guest $guestIPv4 --user $guestAccount --arch x86_64 --bundle build/gcc_ntox86_64 --source-revision $builtRevision --identity-file $identity --known-hosts $imageKnownHosts --qnx-ssh-sha2 --build-log results/qnx_crossbuild/native-check-fix/compiler.txt --out results/native-repeat-001 --starter-suite --dock --faults
 ~~~
 
 Supply the actual build revision and transcript for future builds. --known-hosts selects a per-image file whose entry must match this IP and SSH port. The runner checks the matching public-key entry offline and disables global known_hosts fallback on all transfers and sessions. Omitting the option selects the default trusted OpenSSH files. Omit --build-log if the transcript is retained separately. Select aarch64 only for a matching gcc_ntoaarch64le build and verified ARM64 guest. The project currently targets an x86-64 VirtualBox guest. The runner requires an existing trusted host-key entry for the supplied IP and port. If an SSH key has changed, the target owner must confirm it against the guest console through their normal SSH setup.
@@ -41,10 +41,22 @@ Open proof.json even when the process exits nonzero. It records each completed s
 
 ## Verification available before guest access
 
-On Windows, the following offline tests passed. They reject an incompatible executable before any subprocess, a non-QNX identity before remote directory creation, a mismatched architecture or release, sensitive transport diagnostics and incorrect reference outputs. Two additional pinning tests reject missing/empty files and a wrong-port entry, then verify that the actual OpenSSH configuration selects a supplied file whose path includes spaces. The decimal regression accepts a one-ULP difference in the CLEAR nominal and rejects a three-ULP difference or a nonzero stop command. Eight tests passed.
+On Windows, the following offline tests passed. They reject an incompatible executable before any subprocess, a non-QNX identity before remote directory creation, a mismatched architecture or release, sensitive transport diagnostics and incorrect reference outputs. Two additional pinning tests reject missing/empty files and a wrong-port entry, then verify that the actual OpenSSH configuration selects a supplied file whose path includes spaces. The decimal regression accepts a one-ULP difference in the CLEAR nominal and rejects a three-ULP difference or a nonzero stop command. The recorder also finalizes unexpected host exceptions before propagating them, preserving the exception class and finish time in the receipt. Nine offline tests passed.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m unittest -v runtime.test_target_proof
 ~~~
 
-The actual Windows host governor and route CLI matched the runner's six legacy cases and six reference route/steering decisions. An empty bundle returned exit 1 before issuing any command. Reusing its output directory returned exit 2 and preserved the receipt. Windows OpenSSH's offline configuration expansion accepted strict host-key checking and batch mode. Guest execution and target docking use separate native trial receipts.
+The actual Windows host governor and route CLI matched the runner's six legacy cases and six reference route/steering decisions. An empty bundle returned exit 1 before issuing any command. Reusing its output directory returned exit 2 and preserved the receipt. Windows OpenSSH's offline configuration expansion accepted strict host-key checking and batch mode. Trial04 records actual native execution, docking and fault qualification. [Full gate with retained attempts](QNX_INTEGRATION_GATE.md) · [Guest and closed-loop receipt](../results/qnx_native/trial04/proof.json)
+
+## Dedicated VM freeze fixture
+
+Run this only in the target owner's exclusive session. Supply the precise UUID of the dedicated project VM. The program verifies the authenticated QNX identity and deployed route_governord SHA-256 against the prior proof, then matches the Ethernet address of the guest's IPv4 interface to that exact registered running VM. The receipt records successful identity checks and omits network and machine identifiers. The QNX networking guide documents the address fields used for the match. [QNX interface example](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/start_io-sock.html)
+
+~~~powershell
+.\.venv\Scripts\python.exe runtime/freeze_fixture.py --vm-uuid $projectVmUuid --proof results/qnx_native/trial04/proof.json --guest $guestIPv4 --user $guestAccount --identity-file $identity --known-hosts $imageKnownHosts --out results/qnx_freeze/repeat01
+~~~
+
+The LW2 service operates a straight, finite 1-D host model on a 20 ms step. Once the rover is moving, a separate host process calls VBoxManage controlvm pause and verifies the paused state. After 1.2 seconds it resumes the same VM in a finally block and checks that it is running. The parent process independently checks restoration on exit. The host actuator and UDP sender keep running throughout. Seven predicates require continued state sends, expiry with positive measured speed, finite braking to rest while paused, no newer guest decision during that expiry, a renewed authorization requirement after resume, and restored motion with a fresh generation. The trace, packet journal, pause-window times and verified guest process receipt allow independent review. VM freeze timings use the host monotonic clock. [Oracle VirtualBox command reference](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/vboxmanage.html)
+
+Offline unit checks exercise a mismatched VM UUID or network interface, an already-paused machine and restoration after an ambiguous pause result. A host power loss can interrupt the fixture and its cleanup process. If they report an unverified final state, the target owner can inspect the same UUID and issue the documented controlvm resume command if it is still paused.
