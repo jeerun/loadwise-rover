@@ -1,5 +1,14 @@
 # Join the LoadWise Rover team
 
+The complete two-hand factory candidate is on `feat/factory-grasp-and-carry` in [pull request 43](https://github.com/jeerun/loadwise-rover/pull/43). From an existing clone, fetch the branch and switch to it to run or review the candidate.
+
+```sh
+git fetch origin feat/factory-grasp-and-carry
+git switch feat/factory-grasp-and-carry
+```
+
+A clean private HTTPS clone at `ae149cea78d2d59e62644f5fc4bdbb94defb6eeb` verified the sealed factory HTML, both factory and hands browser evidence, the calibration, four handling cells and six weighed payload cells. Six checks passed under CPython 3.12.10 with the source tree still clean. This repeat used a separate folder on the same Windows workstation.
+
 For a first look, open the [recorded factory](../submission/Scout-Factory.html), select **Pick, carry & place** and compare the 2 g and 8 g specimens. Use **Hands** to follow the physical wrists. Switch to **Trolley · evade** and **Trolley · hold course** to inspect wheel-only crossing. To run new worlds, follow [Windows Gazebo setup](SETUP.md#live-two-wheel-scout-on-windows). The separate **Live two-wheel pickup** bench uses nearby fixed stands. [Factory controls and footage](../results/scout-live/README.md)
 
 To review the compact factory scout, open `submission/Scout-Transfer.html` from your clone. Follow the inspection trip out and back through the same gap. Watch a full fall with the recovery levers enabled, then with wheels alone. Each replay draws from an archived host Gazebo run. Open `submission/Simulation-Desk.html` for the four-wheel native QNX steering comparison. [Two-wheel measurements](../results/balance-scout/README.md) · [Self-righting tests](../results/scout-righting/README.md)

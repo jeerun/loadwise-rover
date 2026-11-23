@@ -2,6 +2,9 @@
 
 ## Compact scout fixtures
 
+The factory's **Pick, carry & place** configuration has two torque-driven wheels, a free chassis and six prismatic arm joints. The stand measures the named specimen-to-table contact wrenches before pickup. Both the displayed estimate and the 100 Hz actuator record use simulation timestamps. The selected 2, 4 or 8 g mass sets the specimen's inertia and mass. The balancing loop uses the same gains and wheel limits for all three cases. The 3D renderer consumes link poses from Gazebo. The offline file reads the same fields from sealed journals. [Weighing and transfer architecture](../results/scout-live/README.md) · [Source-table calibration](../results/scout-live/scale-calibration/README.md)
+
+
 The inspection scout has a free rigid body above one transverse axle and two independent torque-driven wheels. At 100 Hz the host controller reads simulated axle position, velocity, pitch and pitch rate. It calculates symmetric wheel torques using pole placement. Each world advances independently under DART. A parked loaded rover supplies the clearance constraint for dispatch. The recovery fixture adds two hinged ground-contact levers. The grasp fixture uses two extendable arms and independent pads. Each configuration has an explicit SDF and separate evidence. The four-wheel chicane uses native QNX steering; scout experiments use host control. [Balance and dispatch](../results/balance-scout/README.md) · [Recovery](../results/scout-righting/README.md) · [Two-hand fixture](../results/scout-hands/)
 
 The static scout viewer reads measured link poses, contacts and events embedded at export time. It can play from disk. The separate local factory desk can also launch two fresh Gazebo worlds from the loopback operator server, record the controller for each, and export the paired evidence. [Recorded operator launch](../results/chicane/simulation-desk/local-launch.json)
