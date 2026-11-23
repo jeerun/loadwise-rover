@@ -1,0 +1,71 @@
+{
+  "schema": "loadwise-scout-mission/1",
+  "run_id": "scout-c2f64946d49ef8b7",
+  "engine": "Gazebo Sim 8 / DART",
+  "producer": "Windows host Python",
+  "python": "3.14.10",
+  "case": "forced",
+  "step_s": 0.002,
+  "outcome": "stalled",
+  "passed": false,
+  "events": {
+    "release_s": 0.8,
+    "exit_cradle_s": 2.58,
+    "enter_station_s": null,
+    "leave_station_s": null,
+    "return_cradle_s": null,
+    "docked_s": null,
+    "refused_s": null,
+    "first_wall_contact_s": 4.97
+  },
+  "samples": 307,
+  "min_corridor_gap_m": -0.014000000000000012,
+  "peak_mother_translation_m": 5.058984683287664e-17,
+  "peak_scout_tilt_deg": 0.5398513253758164,
+  "named_contacts": 1232,
+  "contact_pairs": [
+    "north_wall::machine::housing | scout::wheel_l::tire",
+    "scout::wheel_r::tire | south_wall::machine::housing"
+  ],
+  "terminal": {
+    "time_s": 6.140000000000001,
+    "phase": "outbound",
+    "scout_x_m": 1.046183337116725,
+    "scout_y_m": 2.335227819040641e-19,
+    "scout_z_m": 0.04799962621972333,
+    "scout_yaw_rad": 5.105287343571707e-19,
+    "scout_roll_deg": 1.2171914471357862e-15,
+    "scout_pitch_deg": -0.00011843573829658397,
+    "speed_mps": 3.8041440514388816e-06,
+    "mother_x_m": -2.3229346528246277e-17,
+    "mother_y_m": 1.1152363772695282e-18,
+    "mother_yaw_rad": 5.799816626280108e-18,
+    "desired_mps": 0.26,
+    "left_torque_nm": 0.0115,
+    "right_torque_nm": 0.0115,
+    "left_omega_radps": -5.6851124100365524e-05,
+    "right_omega_radps": -5.6851124099921435e-05
+  },
+  "plan_sha256": "c61cb368022cc2f339025b1f58f3958b9bfad71941ba3a1d873f82bdcdc3cf51",
+  "artifact_sha256": {
+    "trace.csv": "704f44dd406c6e53ffbd901b66aa05ba1feda97bff8eccd229f5443a5c94502b",
+    "world.sdf": "e781526deecf4842eea3312a9834357ad27d47c22dd2e287e31bdbafc1023dfd",
+    "poses.json.gz": "76e87e4fbe9f6d3752f1bad72506454d517114d0bb8e946ebd309b0ec100a08b",
+    "contacts.json": "e9610490c3ca882ec4d021122bbab618c8c08cbb99a83ae13f04c15f1e272633",
+    "contact-packets.json.gz": "cd3b313a05699295a390a51f0c88c5662d0f957da6596f23ea84113cacdc9329"
+  },
+  "source_sha256_lf": {
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "gazebo_bridge/scout_trial.py": "043fdc6669269a905f12a73f4419127e40a1b478d6cb6d23c113be386619bd7f",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7"
+  },
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6"
+}

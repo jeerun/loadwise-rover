@@ -1,0 +1,15 @@
+{
+  "schema": "loadwise-balance-plan/1",
+  "purpose": "Measure recovery from identical forward pitch and subsequent forward/reverse/stop tracking in Gazebo. Freeze mechanics, feedback and acceptance before first integration.",
+  "cases": ["active", "off"],
+  "physics_step_s": [0.002,0.001],
+  "control_period_s": 0.01,
+  "horizon_s": 10.5,
+  "geometry": {"body_size_m":[0.076,0.128,0.066],"body_mass_kg":0.32,"com_above_axle_m":0.037,"wheel_radius_m":0.024,"wheel_mass_each_kg":0.025,"wheel_track_m":0.16,"tire_friction_mu":0.80,"initial_gap_m":0.00015,"gravity_mps2":9.81},
+  "disturbance": {"initial_pitch_deg":7,"initial_velocity_mps":0,"initial_pitch_rate_radps":0},
+  "controller": {"type":"Full-state pole placement for linearized rolling inverted pendulum; symmetric wheel joint torques only.","poles_per_s":[-2.6,-3.3,-13.0,-17.0],"per_wheel_torque_limit_nm":0.022,"producer":"Windows host at 100 Hz, zero-order hold to next sample"},
+  "trajectory":{"outbound_start_s":1.50,"outbound_end_s":4.50,"return_start_s":5.50,"return_end_s":8.50,"station_x_m":0.30,"interpolation":"quintic minimum-jerk position, analytic velocity"},
+  "acceptance":{"fall_pitch_deg":35,"recovery_window_s":[1.0,1.50],"recovery_rms_pitch_deg":2.0,"station_window_s":[5.1,5.5],"station_max_abs_x_error_m":0.035,"final_window_s":[9.9,10.5],"final_max_abs_x_m":0.020,"final_max_abs_speed_mps":0.025,"final_rms_pitch_deg":1.2,"required_forward_and_reverse_mps":0.07,"max_y_m":0.020,"finer_step_max_peak_pitch_difference_deg":2.0,"finer_step_max_terminal_x_diff_m":0.010},
+  "rationale":"A 35 degree lean lies far outside the linear design region. A 2 degree recovered RMS is below one third of the disturbance. Station and return tolerances are smaller than the chassis length. Final dwell exceeds 60 control periods; every sample must meet the stop limits. Report falls even if the body later rests on the floor.",
+  "scope":"Two independently rotating spherical tire collision bodies on one transverse axle, unrestrained 6DoF body. No caster, stabilizing body torque, assigned body pose or velocity. Ideal host observation of physical pose and rate. Flat rigid uniform floor. No hardware, embedded IMU, payload lift or QNX execution in this study."
+}

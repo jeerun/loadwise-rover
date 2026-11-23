@@ -1,0 +1,98 @@
+{
+  "schema": "loadwise-balanced-dispatch-plan/1",
+  "purpose": "Frozen before first balanced passage run. Dispatch the proven free two-wheel scout from the ground beneath the stationary raised/centered loaded mother, cross the machine gap, stop at the x=2.5m station, reverse and stop under the mother.",
+  "cases": [
+    "active"
+  ],
+  "physics_step_s": [
+    0.002,
+    0.001
+  ],
+  "control_period_s": 0.01,
+  "horizon_s": 26.0,
+  "geometry": {
+    "body_size_m": [
+      0.076,
+      0.128,
+      0.066
+    ],
+    "body_mass_kg": 0.32,
+    "com_above_axle_m": 0.037,
+    "wheel_radius_m": 0.024,
+    "wheel_mass_each_kg": 0.025,
+    "wheel_track_m": 0.16,
+    "tire_friction_mu": 0.8,
+    "initial_gap_m": 0.00015,
+    "gravity_mps2": 9.81
+  },
+  "disturbance": {
+    "initial_pitch_deg": 7,
+    "initial_velocity_mps": 0,
+    "initial_pitch_rate_radps": 0
+  },
+  "controller": {
+    "type": "Full-state pole placement for linearized rolling inverted pendulum; symmetric wheel joint torques only.",
+    "poles_per_s": [
+      -2.6,
+      -3.3,
+      -13.0,
+      -17.0
+    ],
+    "per_wheel_torque_limit_nm": 0.022,
+    "producer": "Windows host at 100 Hz, zero-order hold to next sample"
+  },
+  "trajectory": {
+    "outbound_start_s": 1.5,
+    "outbound_end_s": 11.5,
+    "return_start_s": 14.0,
+    "return_end_s": 24.0,
+    "station_x_m": 2.5,
+    "interpolation": "quintic minimum-jerk position, analytic velocity"
+  },
+  "acceptance": {
+    "fall_pitch_deg": 35,
+    "recovery_window_s": [
+      1.0,
+      1.5
+    ],
+    "recovery_rms_pitch_deg": 2.0,
+    "station_window_s": [
+      12.8,
+      14.0
+    ],
+    "station_max_abs_x_error_m": 0.035,
+    "final_window_s": [
+      25.4,
+      26.0
+    ],
+    "final_max_abs_x_m": 0.02,
+    "final_max_abs_speed_mps": 0.025,
+    "final_rms_pitch_deg": 1.2,
+    "required_forward_and_reverse_mps": 0.07,
+    "max_y_m": 0.02,
+    "finer_step_max_peak_pitch_difference_deg": 2.0,
+    "finer_step_max_terminal_x_diff_m": 0.01,
+    "min_corridor_margin_m": 0.02,
+    "min_deck_gap_m": 0.009,
+    "max_mother_planar_shift_m": 0.005,
+    "positive_wheel_floor_contact_required": true,
+    "allowed_named_scout_carrier_wall_contacts": 0,
+    "both_passages_required": true
+  },
+  "rationale": "A 35 degree lean lies far outside the linear design region. A 2 degree recovered RMS is below one third of the disturbance. Station and return tolerances are smaller than the chassis length. Final dwell exceeds 60 control periods; every sample must meet the stop limits. Report falls even if the body later rests on the floor. The 20mm side reserve is below the nominal 56mm each side. With a nominal body top of 94mm and deck underside of 120mm, 9mm is a measurable but nonzero deck clearance. Mother motion excludes initial vertical settling on its own four tires.",
+  "scope": "Actual measured physical passage in the inherited Gazebo inspection fixture. Velocity and torque limited by the same host controller. No automatic diagnostics beyond a station dwell; no powered launch, latch or physical transfer.",
+  "fixture": {
+    "source_world_pattern": "results/scout-transfer/clear-{step_ms}ms/world.sdf",
+    "site_gravity_mps2": 9.80665,
+    "controller_design_gravity_mps2": 9.81,
+    "changes": "Replace passive scout model with unchanged two-wheel plant; add shell and left tire contact monitors, explicitly select DART. Preserve loaded carrier, floor, wall solid coordinates and contact monitoring. No caster or mother/scout coupling.",
+    "mother_width_m": 0.6,
+    "nominal_deck_underside_m": 0.12,
+    "wall_interval_x_m": [
+      1.1,
+      1.7
+    ],
+    "wall_gap_m": 0.32,
+    "registered_scan": "Compare rotating shell AABB and both spheres against grounded deck/wall surfaces. Sampled projection and named solver contacts are independent observations. Positive floor contact confirms subscription."
+  }
+}
