@@ -1,0 +1,7 @@
+# Reproduction from the private GitHub branch
+
+A fresh HTTPS clone of `jeerun/loadwise-rover` at `711011a317042c101bba9afd93e8aff2714a0aa0` ran on the original Windows workstation using the authorized installed SDK, Gazebo environment and QNX guest. The separate checkout started without build products. Its standard PowerShell bootstrap rebuilt the host controller and passed the host tests. The independent pickup audit verified seven archived trials and four force journals. Both offline pages regenerated with the same SHA-256 as the files downloaded from GitHub.
+
+One additional high-lift trial from this clone produced a new QNX session and physical record. It docked at 19.52 simulation seconds. All 1,952 requests and replies matched the host physics log. The original low/high comparison excludes this reproduction. [Run](mission.json) · [QNX receipt](native-session/native.json) · [Raw exchanges](native-session/interactions.jsonl.gz) · [Original trials](../../forklift_trials/README.md)
+
+The clone used `scripts/bootstrap.ps1`, `python gazebo_bridge/check_forklift.py --check`, `python operator_ui/export_rack.py --check` and `python operator_ui/export_forklift.py --out build/Roundtrip-Forklift.html`. The target owner repeated the high case with `runtime/forklift_qnx.py --height high` using the per-user configuration file and a fresh output directory. [Host and target setup](../../../docs/FORKLIFT.md)
