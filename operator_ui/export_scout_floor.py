@@ -5,11 +5,14 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.scout_floor_scene import floor_scene
+
+from scripts.evidence_compare import check_record
 
 STATIC = ROOT / "operator_ui/static"
 RESULTS = ROOT / "results/scout-live"
@@ -54,8 +57,17 @@ if __name__ == "__main__":
     args = cli.parse_args()
     data = render()
     if args.check:
-        if OUTPUT.read_bytes() != data:
-            raise SystemExit("Regenerate Scout-Factory.html from the measured journals.")
+        # libm can round the last bit of a visual quaternion differently across platforms.
+        # Keep all scripts, compressed journal bytes, and identifiers exact.
+        pattern = rb'(<script type="application/json" id="factory-recordings">)(.*?)(</script>)'
+        saved = OUTPUT.read_bytes()
+        if re.sub(pattern, b"", saved, count=1) != re.sub(pattern, b"", data, count=1):
+            raise SystemExit("Regenerate the factory viewer scripts or markup.")
+        previous = re.search(pattern, saved)
+        generated = re.search(pattern, data)
+        if previous is None or generated is None:
+            raise SystemExit("Missing embedded factory recordings.")
+        check_record(json.loads(previous.group(2)), json.loads(generated.group(2)))
     else:
         OUTPUT.write_bytes(data)
     print(f"{OUTPUT.name}  {len(data)} bytes  {hashlib.sha256(data).hexdigest()}")
