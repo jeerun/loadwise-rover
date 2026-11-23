@@ -1,0 +1,36 @@
+{
+  "kind": "preflight negative check evidence",
+  "scope": "local Windows test fixture only; no QNX target supplied",
+  "cases": {
+    "explicit_non_sdk_dir": {
+      "exit": 1,
+      "sdp": {
+        "status": "environment_script_missing",
+        "discovery": "supplied",
+        "targets": []
+      },
+      "network_probe": false
+    },
+    "rerun_own_receipt_replaced": {
+      "exit": 0,
+      "pass": true
+    },
+    "reject_unrelated_output": {
+      "exit": 2,
+      "original_bytes_retained": true
+    },
+    "account_without_guest_rejected": {
+      "exit": 2
+    },
+    "temporary_loopback_listener_only": {
+      "open": {
+        "status": "tcp_reachable_identity_unverified",
+        "network_probe": true
+      },
+      "after_close": {
+        "status": "specified_port_unreachable",
+        "network_probe": true
+      }
+    }
+  }
+}
