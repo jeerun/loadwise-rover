@@ -17,6 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 DT = 0.020
 sys.path.insert(0, str(ROOT))
+from scripts.provenance import source_sha256
 from runtime.wire import GovernorLink
 
 
@@ -164,7 +165,7 @@ def run(args, daemon, run_id, peer, output):
         "dock_with_clearance": .25 <= obstacle-position <= .42 and velocity <= .03,
         "collision_free": position < obstacle,
     }
-    files = ["runtime/wire.py", "runtime/integration.py", "runtime/governord.cpp", "runtime/protocol.hpp",
+    files = ["runtime/wire.py", "runtime/integration.py", "runtime/governord.cpp", "runtime/protocol.hpp", "runtime/session.hpp",
              "src/governor.cpp", "include/guardianlab/governor.hpp"]
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
     report = {"version": 1, "run_id": run_id, "mode": mode, "policy": args.policy,
@@ -172,7 +173,8 @@ def run(args, daemon, run_id, peer, output):
               "initial_state": {"speed_mps": 0, "position_m": 0, "obstacle_m": obstacle},
               "host_platform": platform.platform(), "host_python": platform.python_version(),
               "source_base_revision": revision.stdout.strip() or None,
-              "source_sha256": {f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files},
+              "source_digest_format": "SHA-256 of LF-normalized source text",
+              "source_sha256": {f: source_sha256(ROOT/f) for f in files},
               "initial_planner_pid": planner_pid, "events": events, "rejected_commands": link.rejected,
               "checks": checks, "scope": "real-time-paced host finite 1-D " + args.scenario,
               "scenario": args.scenario, "final_clearance_m": obstacle-position,

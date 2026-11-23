@@ -1,0 +1,147 @@
+{
+  "schema": "LW2-GAZEBO-1",
+  "run_id": "be174e07e540af9a",
+  "profile": "raised_centered",
+  "policy": "conservative",
+  "scenario": "mission",
+  "execution": "Windows loopback",
+  "adapter": "host-poll",
+  "step_s": 0.002,
+  "control_period_s": 0.02,
+  "command_ttl_ms": 100,
+  "physics": "Gazebo Sim 8 / DART",
+  "implementation": "UDP governed speed, signed curvature and longitudinal acceleration; wheel effort capture on host",
+  "clocks": [
+    "Gazebo step time",
+    "host monotonic elapsed since first physics step",
+    "producer monotonic elapsed since startup"
+  ],
+  "completed": true,
+  "terminal": {
+    "time_s": 6.74,
+    "host_elapsed_s": 9.324707700001454,
+    "governor_elapsed_ms": 11348,
+    "tick": 338,
+    "probe": 433,
+    "state_seq": 337,
+    "source_seq": 336,
+    "command_seq": 433,
+    "lease_remaining_ms": 73.82510000024922,
+    "x_m": 5.447872855474076,
+    "y_m": 3.9767505693822356,
+    "s_m": 9.019007079837387,
+    "clearance_m": 0.17324943061776565,
+    "cross_track_m": 0.0021271445259243293,
+    "speed_mps": 0.026430184063756516,
+    "target_mps": 0.037640249935588,
+    "nominal_mps": 0.3477025153955338,
+    "requested_curvature_1pm": 0.007032061131789288,
+    "curvature_1pm": 0.00704461228861649,
+    "accel_command_mps2": 0.0141023230395868,
+    "force_n": 0.6769115059001665,
+    "reason": "DOCK",
+    "steer_reason": "CLEAR",
+    "infeasible": false,
+    "ax_mps2": -0.5181963244502766,
+    "ay_mps2": 9.558328364319899e-06,
+    "margin_m": 0.21999934574723126,
+    "roll_deg": -7.371143914619099e-10,
+    "pitch_deg": 2.02745952864394e-07,
+    "max_wheel_gap_m": -1.881523054025891e-08,
+    "max_slip_mps": 2.273758404962984e-06,
+    "complete": true,
+    "line_crossing": false,
+    "rollover": false
+  },
+  "torque_checks": {
+    "accepted_network_command": true,
+    "physically_moved": true,
+    "finite_effort": true,
+    "real_time_pacing": true,
+    "curved_command_from_network": true,
+    "terminal_observed": true
+  },
+  "min_margin_m": 0.13896965927872656,
+  "max_wheel_gap_m": -4.321900851089744e-09,
+  "max_roll_deg": 1.6265609319486526e-06,
+  "max_cross_track_m": 0.15621697568450887,
+  "peak_speed_mps": 3.1329673828835642,
+  "reasons": {
+    "HOST_EXPIRED": 2,
+    "REARM": 1,
+    "CLEAR": 85,
+    "TURN": 116,
+    "INFEASIBLE": 48,
+    "DOCK": 86
+  },
+  "steering_reasons": {
+    "STOP": 3,
+    "CLEAR": 246,
+    "STEER_LIMIT": 12,
+    "STEER_REQUEST_INFEASIBLE": 77
+  },
+  "termination": [],
+  "host_expiry_s": null,
+  "expiry_after_kill_ms": null,
+  "rejected": {
+    "OLD_OR_UNKNOWN": 1
+  },
+  "seed": null,
+  "python": "3.14.10",
+  "host": "Windows AMD64",
+  "reference_commit": "001f24d3efe16d5bd56bab8acc052c9d7226ed59",
+  "source_sha256": {
+    "gazebo_bridge/network_mission.py": "f60ff634b4e0a5c0cd0a5ee8c55c8477c02d42f24afefd94395b9c395440cce8",
+    "gazebo_bridge/mission.py": "c6a118d4be29b39235ec9cbcb0ed2caef42b84e474b96cf8c60af139f06034c3",
+    "sim/run_route.py": "74980128cb0938fb3b5fd3ff1a2e8ab7978479251ae3f83e5401b5b26ba961ee",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "runtime/governord.cpp": "f7aa74f7b5e72d1f775aa8c378266417fbae216fea514f6a37b6136044bcf0fc",
+    "runtime/session.hpp": "3493ef247a2a6d2676c0d397fac863c3056911def7f828bbdfca172d6f9543e8",
+    "include/guardianlab/route_control.hpp": "2cd563b88a7e626a2055c45178cdaca6512942864b84bd10221cb4739c0ceea1",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "route_net/client.py": "8685a0c3da4b133f188041e9a65f76ded7d755f672c9eb45a525e629c035f551",
+    "route_net/build.py": "029364c9057aa219a7d5501aa6cb03ca094ff36864ac4db206fd3f23bb13f6da",
+    "runtime/wire.py": "8cf4f743c6867b7c00a28805659c9bdba20ba9493eec0562b3b0cf389183a848",
+    "runtime/protocol.hpp": "ec858d9b5fc7c08e64e3b03d2859c179fb4d80645b8b2dd20e53fbd3d217d0bb"
+  },
+  "world_sha256": "d91f4f165fb748944fac69b65b5fb2c0e4d3ffa934689c3de4da1eec0fe10842",
+  "profile_parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "trace": "trace.csv",
+  "local_producer_sha256": "864ba775285cab0c2241bdef3d86001443d5bfc49dbd47c6fb0dc98af91c3da0"
+}

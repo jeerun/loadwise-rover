@@ -8,6 +8,8 @@ REASONS = {"CLEAR", "LIMIT", "BRAKE", "REARM", "INVALID", "STALE_SENSOR", "STALE
 
 
 class Actuator:
+    reasons = REASONS
+    moving_reasons = {"CLEAR", "LIMIT"}
     def __init__(self):
         self.sent = {}
         self.command_seq = self.source_seq = self.floor = 0
@@ -35,10 +37,13 @@ class Actuator:
         if (cmd <= self.command_seq or seq < self.source_seq or seq not in self.sent):
             return "OLD_OR_UNKNOWN"
         sent, expected_tick, generation, nominal = self.sent[seq]
-        if expected_tick != tick or ttl != 100 or elapsed < 0 or reason not in REASONS or infeasible not in (0, 1):
+        if expected_tick != tick or ttl != 100 or elapsed < 0 or reason not in self.reasons or infeasible not in (0, 1):
             return "FORMAT"
-        if not math.isfinite(target) or target < 0 or target > nominal or (reason not in ("CLEAR", "LIMIT") and target != 0):
+        cap = max(0., nominal) if math.isfinite(nominal) else 0.
+        if (not math.isfinite(target) or target < 0 or target > cap + 1e-12 or
+                (reason not in self.moving_reasons and target != 0)):
             return "FORMAT"
+        target = min(target, cap)  # Remove last-decimal wire rounding at the nominal cap.
         if now >= sent + TTL:
             return "EXPIRED_SOURCE"
         self.command_seq, self.source_seq = cmd, seq
@@ -54,6 +59,8 @@ class Actuator:
 
 class GovernorLink:
     """Each run pins one UDP peer, run ID and declared profile. Call from the host actuator loop."""
+    version = "LW1"
+    hello_suffix = ""
     def __init__(self, peer, run_id, profile):
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.connect(peer)
@@ -64,6 +71,7 @@ class GovernorLink:
         self.delayed = []
         self.rejected = {}
         self.sensor_age_ms = self.planner_age_ms = 0
+        self.packet_observer = None
 
     def __enter__(self):
         return self
@@ -73,7 +81,7 @@ class GovernorLink:
 
     def exchange(self, *, tick, sim_ms, measured_ms, sample_wall, planner_wall,
                  speed, clearance, nominal, generation, valid=True,
-                 delivery_delay_s=0., offline=False):
+                 delivery_delay_s=0., offline=False, state_tail=""):
         now = time.monotonic()
         actuator = self.actuator
         actuator.speed = speed
@@ -87,8 +95,11 @@ class GovernorLink:
                 except OSError:
                     self.rejected["SOCKET_RX"] = self.rejected.get("SOCKET_RX", 0) + 1
                     break
-                fields = data.decode("ascii", errors="replace").split()
-                if len(fields) < 3 or fields[0] != "LW1" or fields[2] != self.run_id:
+                packet = data.decode("ascii", errors="replace")
+                if self.packet_observer:
+                    self.packet_observer("rx", packet, time.monotonic())
+                fields = packet.split()
+                if len(fields) < 3 or fields[0] != self.version or fields[2] != self.run_id:
                     continue
                 if fields[1] == "P" and len(fields) == 4 and fields[3].isdigit():
                     self.probe = max(self.probe, int(fields[3]))
@@ -101,15 +112,18 @@ class GovernorLink:
                 self.planner_age_ms = math.ceil((sent - planner_wall) * 1000)
                 actuator.sent[self.seq] = (sent, tick, generation, nominal)
                 actuator.sent.pop(self.seq - 64, None)
-                record = (f"LW1 S {self.run_id} {self.seq} {tick} {self.probe} {sim_ms} {measured_ms} "
+                record = (f"{self.version} S {self.run_id} {self.seq} {tick} {self.probe} {sim_ms} {measured_ms} "
                           f"{self.sensor_age_ms} {self.planner_age_ms} {int(valid)} {generation} "
-                          f"{self.profile} 1 {speed:.9g} {clearance:.9g} {nominal:.9g}")
+                          f"{self.profile} 1 {speed:.17g} {clearance:.17g} {nominal:.17g}{state_tail}")
             else:
-                record = f"LW1 H {self.run_id}"
+                record = f"{self.version} H {self.run_id}{self.hello_suffix}"
             try:
                 self.sock.send(record.encode("ascii"))
             except OSError:
                 self.rejected["SOCKET_TX"] = self.rejected.get("SOCKET_TX", 0) + 1
+            else:
+                if self.packet_observer:
+                    self.packet_observer("tx", record, time.monotonic())
         pending = []
         for release, fields in self.delayed:
             if release > now:

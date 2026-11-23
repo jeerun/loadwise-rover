@@ -16,6 +16,7 @@ os.environ["GZ_IP"] = "127.0.0.1"
 os.environ.setdefault("GZ_PARTITION", "loadwise-" + secrets.token_hex(6))
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.provenance import source_sha256
 from gazebo_bridge.mission import Rover, clamp, gz, world_sdf
 from sim.parameters import PROFILES, parameters
 from runtime.wire import GovernorLink
@@ -139,7 +140,7 @@ def trial(args, link, producer):
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    files = ["runtime/gazebo_stop.py", "runtime/wire.py", "runtime/governord.cpp", "runtime/protocol.hpp",
+    files = ["runtime/gazebo_stop.py", "runtime/wire.py", "runtime/governord.cpp", "runtime/protocol.hpp", "runtime/session.hpp",
              "gazebo_bridge/mission.py", "sim/parameters.py", "sim/gazebo_world.py", "sim/profiles.json",
              "src/governor.cpp", "include/guardianlab/governor.hpp"]
     report = dict(protocol="LW1", run_id=link.run_id, scenario=args.scenario, profile=args.profile,
@@ -149,8 +150,7 @@ def trial(args, link, producer):
                   physics="Gazebo Sim 8 / DART; four torque-driven wheels", physical_collision=None,
                   clock_domains=["Gazebo fixed simulation step", "host monotonic", "governor monotonic"],
                   profile_parameters=p, source_base_revision=subprocess.check_output(["git", "rev-parse", "HEAD"],
-                  cwd=ROOT, text=True).strip(), source_sha256={f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest()
-                  for f in files}, world_sha256=hashlib.sha256(sdf.read_bytes()).hexdigest(),
+                  cwd=ROOT, text=True).strip(), source_digest_format="SHA-256 of LF-normalized source text", source_sha256={f: source_sha256(ROOT/f) for f in files}, world_sha256=hashlib.sha256(sdf.read_bytes()).hexdigest(),
                   python=platform.python_version(), host=platform.platform(), seed=None, faults=faults,
                   terminal=last, checks=checks, completed=args.scenario=="mission" and all(checks.values()),
                   max_speed_mps=max(r["speed_mps"] for r in rows), rejected=link.rejected, trace="trace.csv")

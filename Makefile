@@ -15,7 +15,7 @@ build/governor_cli: src/governor.cpp src/governor_cli.cpp include/guardianlab/go
 build/governor_tests: src/governor.cpp tests/governor_tests.cpp include/guardianlab/governor.hpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) src/governor.cpp tests/governor_tests.cpp -o $@
 
-build/route_governor: src/route_governor.cpp | build
+build/route_governor: src/route_governor.cpp include/guardianlab/route_control.hpp | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@
 
 test-cpp: build/governor_cli build/governor_tests
