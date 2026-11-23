@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.evidence_compare import check_record
 from gazebo_bridge.check_forklift import body, world
 from operator_ui.export_forklift import check, read_json
 from operator_ui.export_leveling import geometry
@@ -189,7 +190,7 @@ def main():
         saved=args.out.read_text(encoding="utf-8")
         check(saved.startswith(before) and saved.endswith(after), "Viewer template differs")
         got=gzip.decompress(base64.b64decode(saved[len(before):-len(after)],validate=True))
-        check(json.loads(got)==json.loads(payload),"Viewer physical data differ")
+        check_record(json.loads(got), json.loads(payload))
     else:
         encoded=base64.b64encode(gzip.compress(payload,mtime=0)).decode()
         args.out.write_text(before+encoded+after,encoding="utf-8",newline="\n")

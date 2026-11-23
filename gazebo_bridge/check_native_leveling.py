@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from gazebo_bridge.check_leveling import digest, require
 from scripts.provenance import source_sha256
+from scripts.evidence_compare import check_record
 
 RESULTS = ROOT / "results"
 PRIMARY = RESULTS / "leveling-native"
@@ -197,7 +198,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     result=compare()
     if args.check:
-        require(result==json.loads(OUTPUT.read_bytes()), "Archived native comparison differs")
+        check_record(json.loads(OUTPUT.read_bytes()), result)
     else:
         OUTPUT.write_bytes((json.dumps(result,indent=2,allow_nan=False)+"\n").encode())
     print("Verified two QNX runs, two host locked controls, 41 stations and both delayed actuator references.")

@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.evidence_compare import check_record
 from gazebo_bridge.check_forklift import body
 from operator_ui.export_forklift import check, read_json
 from operator_ui.export_terrain import digest
@@ -125,8 +126,7 @@ def main():
         text = args.out.read_text(encoding="utf-8")
         check(text.startswith(before) and text.endswith(after), "Suspension playback templates differ")
         packed = base64.b64decode(text[len(before):-len(after)], validate=True)
-        check(json.loads(gzip.decompress(packed)) == json.loads(json.dumps(data, allow_nan=False)),
-              "Embedded suspension record differs")
+        check_record(json.loads(gzip.decompress(packed)), json.loads(json.dumps(data, allow_nan=False)))
     else:
         raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
         packed = base64.b64encode(gzip.compress(raw, mtime=0)).decode()

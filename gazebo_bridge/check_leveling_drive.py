@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from scripts.evidence_compare import check_record
 from gazebo_bridge.check_leveling import close, digest, require
 from gazebo_bridge.check_terrain import sphere_gap
 
@@ -199,7 +200,7 @@ if __name__=="__main__":
     out=args.out or folder/"audit.json"
     report=audit(folder,distance)
     if args.check:
-        require(report==json.loads(out.read_bytes()),"Stored audit changed from reconstructed measurements")
+        check_record(json.loads(out.read_bytes()), report)
     else:
         out.write_bytes((json.dumps(report,indent=2,allow_nan=False)+"\n").encode())
     print(report["approach"],"mechanism",report["mechanism_pass"],"all four docked",report["all_four_docked"])
