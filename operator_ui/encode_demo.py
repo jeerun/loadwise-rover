@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--ffmpeg", type=Path, required=True)
     parser.add_argument("--font", type=Path, required=True)
     parser.add_argument("--narrate", action="store_true", help="Use installed Windows English speech")
+    parser.add_argument("--preview", type=Path, help="Also export the opening motion scene as a compact GIF")
     args = parser.parse_args()
     folder, output = args.capture.resolve(), args.output.resolve()
     if output.exists():
@@ -24,6 +25,9 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     capture = json.loads((folder / "capture.json").read_text(encoding="utf-8"))
     scenes = capture["scenes"]
+    if args.preview and (args.preview.exists() or not capture.get("clip_index") or
+                         capture["clip_index"][0]["kind"] != "recorded-link-poses"):
+        parser.error("Choose a fresh preview path and a capture beginning with recorded motion.")
     # Keep all FFmpeg filter assets relative to its working directory for Windows drive paths.
     shutil.copyfile(args.font, folder / "caption-font.ttf")
     if args.narrate:
@@ -85,6 +89,24 @@ def main():
     receipt = {"filename": output.name, "bytes": output.stat().st_size, "sha256": checksum,
                "ffmpeg": version, "browser": capture["browser"], "probe": inspected,
                "evidence": capture["evidence"], "captions": [s["caption"] for s in scenes]}
+    if "clip_index" in capture:
+        receipt["scenes"] = [dict(info, seconds=scene["seconds"], screen_samples=len(scene["frames"]))
+                              for info,scene in zip(capture["clip_index"], scenes, strict=True)]
+    if args.preview:
+        preview = args.preview.resolve()
+        first = scenes[0]
+        sequence = ["ffconcat version 1.0"]
+        for frame in first["frames"]:
+            sequence.extend([f"file '{frame}'", f"duration {first['seconds'] / len(first['frames']):.8f}"])
+        sequence.append(f"file '{first['frames'][-1]}'")
+        (folder/"preview.ffconcat").write_text("\n".join(sequence)+"\n",encoding="ascii")
+        filters = ("fps=10,scale=620:-1:flags=lanczos,split[a][b];"
+                   "[b]palettegen=max_colors=96[p];[a][p]paletteuse=dither=bayer:bayer_scale=3")
+        subprocess.run([str(ffmpeg),"-v","error","-n","-f","concat","-safe","1","-i","preview.ffconcat",
+                        "-filter_complex",filters,"-loop","0","-t",str(first["seconds"]),str(preview)],
+                       cwd=folder,check=True)
+        receipt["preview"] = {"filename":preview.name, "sha256":hashlib.sha256(preview.read_bytes()).hexdigest(),
+                              "seconds":first["seconds"], "bytes":preview.stat().st_size}
     output.with_suffix(".json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k: receipt[k] for k in ("filename","bytes","sha256","probe")},indent=2))
 

@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+**Recorded 3D replay.** From the source root, run `python operator_ui/server.py` and open `/robot` on the printed loopback address. Select the raised-offset nominal run, pause or scrub to 2.640 s, then select raised-offset adaptive to see its docking. Recorded playback uses the checked-in poses and Python standard library.
+
 ## Windows x86-64
 
 Use PowerShell and a local folder outside cloud synchronization. Windows 11 Home build 26300, CPython 3.14.5, Git 2.55.0 and LLVM-MinGW UCRT/Clang 23.1.6 were exercised. The host starter uses the Python standard library and C++17. GitHub access is needed to clone the private project.

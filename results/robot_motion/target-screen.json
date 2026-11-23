@@ -1,0 +1,64 @@
+{
+  "schema": "loadwise-native-terminal/1",
+  "capture": "Direct noninteractive OpenSSH stdout, one command per session in the verified guest bundle directory",
+  "started_utc": "2026-11-23T11:52:28+00:00",
+  "finished_utc": "2026-11-23T11:52:29+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof": "../qnx_native/trial04/proof.json",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "verified_deployed_sha256": {
+    "hello_qnx": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+    "governor_cli": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+    "route_governor": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5"
+  },
+  "commands": [
+    {
+      "label": "Guest operating system and release",
+      "command": "uname -sr",
+      "output": "QNX 8.0.0",
+      "exit_code": 0,
+      "started_utc": "2026-11-23T11:52:28+00:00",
+      "host_elapsed_s": 0.1612
+    },
+    {
+      "label": "Guest processor",
+      "command": "uname -p",
+      "output": "x86_64",
+      "exit_code": 0,
+      "started_utc": "2026-11-23T11:52:28+00:00",
+      "host_elapsed_s": 0.1578
+    },
+    {
+      "label": "Native executable",
+      "command": "./hello_qnx",
+      "output": "Hello QNX: sysname=QNX release=8.0.0 machine=x86pc",
+      "exit_code": 0,
+      "started_utc": "2026-11-23T11:52:28+00:00",
+      "host_elapsed_s": 0.1651
+    },
+    {
+      "label": "Required stop before obstacle",
+      "command": "printf '%s\\n' '2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30' | ./governor_cli adaptive",
+      "output": "0 0.97000000000000008 0.72474487139158905 4.1666666666666661 BRAKE",
+      "exit_code": 0,
+      "started_utc": "2026-11-23T11:52:28+00:00",
+      "host_elapsed_s": 0.1565
+    },
+    {
+      "label": "Matched load-height and offset decisions",
+      "command": "./route_governor < route_cases.txt",
+      "output": "2.0136671448 2.5 4.16666666667 TURN 0\n1.30922252861 2.5 2.94382119181 TURN 0\n0.990492752703 2.5 2.94382119181 TURN 0\n1.05263157895 CLEAR\n0.657933124593 STEER_REQUEST_INFEASIBLE\n0.376580143682 STEER_REQUEST_INFEASIBLE",
+      "exit_code": 0,
+      "started_utc": "2026-11-23T11:52:29+00:00",
+      "host_elapsed_s": 0.1774
+    }
+  ]
+}

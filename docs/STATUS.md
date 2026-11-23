@@ -1,5 +1,7 @@
 # Engineering status
 
+**Judging candidate.** Three additional native motion captures contain 7,083 measured Gazebo frames. With the identical raised-offset world the nominal ablation reached 61.19° roll at 2.64 s, while adaptive docked upright at 6.56 s. Four STEP assemblies passed independent round-trip checks. [Native motion](../results/robot_motion/README.md) · [CAD validation](../results/cad_step/roundtrip.json) · [Submission handoff](../submission/HANDOFF.md)
+
 The implementation clock started 2026-11-23 at 09:39:08 UTC. The first gate is due 2026-11-25 at 09:39:08 UTC. Retain this clock across sessions. [Kickoff record](kickoff.json)
 
 | Component | State and environment | Evidence | Outstanding dependency or check |

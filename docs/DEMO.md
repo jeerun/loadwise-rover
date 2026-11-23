@@ -1,6 +1,8 @@
 # Demonstrate LoadWise Rover
 
-The preferred private judge cut runs **2:41**. English narration and burned-in captions accompany the native QNX motion traces and the measured three-block comparison. The producing workstation holds `assets/local/loadwise-rover-judges.mp4`. Teammates can reproduce it from the checked-in evidence and renderer. [V2 receipt, captions and evidence IDs](../results/console_acceptance/native/judges-v2.json) · [Recording instructions](OPERATOR.md#native-judge-candidate) · [Asset details](ASSETS.md) · [Judge description](JUDGES.md)
+The 2:44 English submission film opens with a measured vehicle driving. It shows a nominal rollover and a successful adaptive docking with the **same raised-offset SDF**, then a guest terminal, paired timings, fault recovery and reproducible evidence. [Play the film](../submission/LoadWise-Rover.mp4) · [Submission description](../submission/ENTRY.md) · [STEP files](../cad/README.md) · [Technical receipt](../submission/LoadWise-Rover.json)
+
+For an interactive view, run `python operator_ui/server.py` and open `/robot` at the printed address. Choose a mission, drag to orbit, use the wheel to zoom and scrub the actual physics steps. The 3D model stops at the last measured pose.
 
 ## Run the demonstration
 
@@ -12,7 +14,7 @@ The preferred private judge cut runs **2:41**. English narration and burned-in c
 6. Open **Supervisor → Inspect native target sessions → qnx_native/trial04**. Inspect Hello QNX and the after-receive timeout. Select its 1-D docking run, compare final clearance with the matching Windows source build, then open a QNX LW2 curved route to inspect speed, steering, policy outcome and packet sequence. The target owner can launch a fresh mission with **Run on QNX guest**. Other teammates can inspect the same saved native evidence from a normal checkout. [Native screen captures](../results/console_acceptance/native/browser.json) · [Browser-launched QNX mission](../results/console_acceptance/native/launch.json)
 7. Select **Reset view** for the next operator. Each new execution writes a fresh directory. Previously saved failures remain selectable. Stop the console with Ctrl+C.
 
-## Narrated candidate
+## Earlier trace-led rehearsal (2:41)
 
 | Time in candidate | Real screen and point to explain |
 |---|---|
@@ -34,7 +36,7 @@ Every load comparison in this cut comes from the same deployed QNX route governo
 | Project description and category | Draft targets Robotics & Medical. Review the measured claims with the complete machine-readable runs. [Description](JUDGES.md) |
 | Reproducible source and license | Private repository, project MIT license and third-party dependency records. Owner reviews the release commit and grants public-visibility instruction. [Attribution](ASSETS.md) |
 | Native QNX evidence | QNX 8.0.0 x86_64 guest, GCC 12.2.0 cross-build, guest binary verification, IPC timeout and physically correlated LW1/LW2 loops. [Guest proof](../results/qnx_native/trial04/proof.json) · [Native curved campaign](../results/qnx_curved/report.md) |
-| Video | Private 161 s v2 candidate. Full video/audio decode verified and browser frames reviewed. Owner reviews editorial content and rights, checks the final cut on a second device, and authorizes any public upload. [V2 candidate manifest](../results/console_acceptance/native/judges-v2.json) |
+| Video | Private 164 s robot-motion candidate. Full video/audio decode verified and browser frames reviewed. Owner reviews editorial content and rights, checks the final cut on a second device, and authorizes any public upload. [Submission media receipt](../submission/LoadWise-Rover.json) |
 | Schedule | Proposed owner review by December 10 and release-candidate freeze by December 12 at 19:00 UTC, leaving a 72-hour buffer. The official deadline verified on November 23 is December 15, 2026 at 19:00 UTC (14:00 EST, 12:00 MST), or December 16 at 02:00 in Thailand. |
 
 The organizer requests a public repository with a detectable open-source license, complete build/run instructions, the target and toolchain details, a description, evidence of QNX use and a public YouTube demonstration under three minutes. A team representative submits on behalf of the team. The project owner controls the public repository, upload and final submission. [Event submission requirements](https://qnx.devpost.com/) · [Official rules](https://qnx.devpost.com/rules)

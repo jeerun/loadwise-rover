@@ -1,5 +1,7 @@
 # LoadWise Rover · Robotics & Medical
 
+[Watch the narrated robot demonstration](../submission/LoadWise-Rover.mp4) · [Read the submission description](../submission/ENTRY.md) · [Open the CAD assemblies](../cad/README.md)
+
 Moving the same 30 kg box to a higher rack changes how hard a cargo robot can turn and brake. LoadWise Rover lets an engineer declare the rack geometry, drive the same delivery route with three policies, and inspect the tradeoff between completing the mission quickly and keeping the rover upright. GuardianLab turns challenging scenarios into replayable evidence. [Profiles and mechanical validation](MECHANICS.md) · [Operator walkthrough](DEMO.md)
 
 ## What QNX controls
@@ -18,4 +20,4 @@ A stalled IPC server received a request and deliberately withheld its reply. The
 
 ## Reproduce an engineering decision
 
-Choose a payload in the console, compare policies and inspect the trace at the intervention. GuardianLab also reduced a raised-offset failed turn to a 1.775 m/s case; a fresh replay crossed the 60° rollover threshold at 3.54 simulated seconds. From a clone, run `python scripts/check_demo.py` to verify the captured native sessions and their artifacts. The target owner can launch a new QNX-controlled mission directly from the browser. [Search and reduction](../results/rollover_search/report.md) · [Replay](../results/rollover_replay/report.md) · [English 2:41 demo](DEMO.md) · [Build and run](SETUP.md)
+Choose a payload in the console, compare policies and inspect the trace at the intervention. GuardianLab also reduced a raised-offset failed turn to a 1.775 m/s case; a fresh replay crossed the 60° rollover threshold at 3.54 simulated seconds. From a clone, run `python scripts/check_demo.py` to verify the captured native sessions and their artifacts. The target owner can launch a new QNX-controlled mission directly from the browser. [Search and reduction](../results/rollover_search/report.md) · [Replay](../results/rollover_replay/report.md) · [English demonstration](DEMO.md) · [Build and run](SETUP.md)

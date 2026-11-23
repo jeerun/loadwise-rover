@@ -1,0 +1,248 @@
+{
+  "filename": "LoadWise-Rover.mp4",
+  "bytes": 8183894,
+  "sha256": "e28c545c6601b8465129f66038a77fc77c06529e6e7fe8a356a03a65d838395a",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "164.000000",
+      "size": "8183894"
+    }
+  },
+  "evidence": {
+    "console": {
+      "low_centered": "qnx_curved/low_centered__2000us__3964859a6d9c",
+      "raised_centered": "qnx_curved/raised_centered__2000us__354e4c781182",
+      "raised_offset": "qnx_curved/raised_offset__2000us__cdc0280aa6dc",
+      "native_suite": "qnx_native/trial04/proof.json",
+      "native_dock": "qnx_native/trial04/dock",
+      "native_gazebo": "qnx_curved/raised_centered__2000us__354e4c781182",
+      "native_loss": "qnx_curved/raised_offset__2000us__454cd2a8b8b0",
+      "scientific_figure": {
+        "figure": "qnx_curved_replicates/payload-tradeoff.png",
+        "figure_sha256": "64f4c7daf221dd6e9f03a8da1fc7db8a5a08a45f955f220c2c0efc16cddb250d",
+        "comparison": "qnx_curved_replicates/comparison.json",
+        "comparison_sha256": "efec336dbcf21f24a6a17ec9a9277c99ead3147e732af10e6d0ee699c30d0d1d",
+        "plan_sha256": "306e44021c495f27cc7ff4e8a91d9ed9ff83e9632105fcd1f1a74c131656b6d5",
+        "suite_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "route_binary_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487"
+      },
+      "replay": "operator/20261123T113526Z_3346f200",
+      "search": "operator/20261123T095228Z_17fc829d"
+    },
+    "motion": {
+      "low_centered_adaptive": {
+        "terminal_sim_s": 4.96,
+        "poses_sha256": "3c792c276ca914699bd1e76119de110be9bb0a4fac6c0db88bf7d012b4a664cd",
+        "native_sha256": "28e5edd764d480a3c10b73c1befcfc691202d9c42af8d7ce74e986d3322c14bc",
+        "world_sha256": "7e9e01c89e1443d71a9d29eca9c0ec9087172ea96a56dd0a4814265d9ae76cc8"
+      },
+      "raised_offset_nominal": {
+        "terminal_sim_s": 2.64,
+        "poses_sha256": "197f0cc1ea5739d392e57084abef1c98ff4c17401f21c3ef7d465df335fee09b",
+        "native_sha256": "e2e54f17af9e2c3b34bc4b123cc43eb2038cdcf62c022b39714c03f496a07da6",
+        "world_sha256": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073"
+      },
+      "raised_offset_adaptive": {
+        "terminal_sim_s": 6.56,
+        "poses_sha256": "388cc31c3d18898c3db54a7df97a2ac7f17bf20c0b9e8fdc84dff99482eda167",
+        "native_sha256": "abcf977e8cd63342a9a9e02f4ca9a39001e6f12e8a29f8bfd1dd2e50c1fb347d",
+        "world_sha256": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073"
+      }
+    },
+    "target": "results/robot_motion/target-screen.json",
+    "live_terminal_sha256": "48f20ce94cd6469dd62a153d874d1aecd2fb34445d5d31e6b3ebefb2794afd2f",
+    "target_sha256": "2e7d17e604588d6b4e40bc24f164c4fdfad8ac2722972356060f7d4f33db409b"
+  },
+  "captions": [
+    "This rover carries a 30 kilogram box through a turn and docks. What happens if an engineer raises that same box and shifts it to the right?",
+    "Same mass, higher rack. At nominal speed the raised, offset rover rolls past sixty degrees. Watch the final measured pose in slow motion.",
+    "Keep that rack and route. With the adaptive QNX governor, the rover slows before turning and reaches the dock upright.",
+    "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The offset rack shifts it 0.081 meters to the right.",
+    "Watch the commands execute inside the QNX guest. It identifies its operating system and processor, runs Hello QNX, then evaluates an actual braking case.",
+    "Gazebo runs the four-wheel plant on Windows. QNX 8.0.0 runs the motion governor on this separate x86-64 guest.",
+    "QNX slows the rover before the turn. In this run the adaptive policy docks in 5.98 seconds. The fixed conservative policy takes 6.60.",
+    "All eighteen governed missions docked. Across three paired blocks, adaptive saved a median of 1.66 seconds on the low load and 0.62 on the raised, centered load.",
+    "The offset rack gave no consistent gain. Adaptive was 0.06 seconds faster in two blocks and 0.08 seconds slower in the third.",
+    "Each completed mission still recorded 20 to 48 infeasible command samples. The report retains those alongside independent roll, clearance and docking measurements.",
+    "A QNX server stalled after receiving a request. Its reply-blocked client timed out after 101 guest milliseconds.",
+    "We terminated the moving QNX producer. The host expired its command 77 milliseconds after the stop request and braked the rover to rest.",
+    "A delayed command can outlive the reaction budget while the plant continues accelerating. The campaign keeps the collision and its trace.",
+    "The reducer removes events or halves their magnitudes. It accepts a change only when physical collision persists. Every attempted change remains visible.",
+    "Replay executes all three policies from the reduced scenario and original time step. The adaptive collision persists in this fresh run.",
+    "Download the evidence to inspect the target receipt, deployed governor digest, exact session and physical trace. Each run preserves its measured outcome.",
+    "Choose a rack, run the delivery and inspect the tradeoff. The STEP assemblies, target output and measured poses travel with the source."
+  ],
+  "scenes": [
+    {
+      "scene": 0,
+      "kind": "recorded-link-poses",
+      "id": "low_centered_adaptive",
+      "camera": "follow",
+      "sim_s": [
+        0,
+        4.96
+      ],
+      "frames": 135,
+      "final_hold_video_s": 0.8,
+      "seconds": 9,
+      "screen_samples": 135
+    },
+    {
+      "scene": 1,
+      "kind": "recorded-link-poses",
+      "id": "raised_offset_nominal",
+      "camera": "follow",
+      "sim_s": [
+        0,
+        2.64
+      ],
+      "frames": 135,
+      "final_hold_video_s": 1.7,
+      "seconds": 9,
+      "screen_samples": 135
+    },
+    {
+      "scene": 2,
+      "kind": "recorded-link-poses",
+      "id": "raised_offset_adaptive",
+      "camera": "route",
+      "sim_s": [
+        0,
+        6.56
+      ],
+      "frames": 150,
+      "final_hold_video_s": 0.8,
+      "seconds": 10,
+      "screen_samples": 150
+    },
+    {
+      "scene": 3,
+      "kind": "native-console-capture",
+      "prior_scene": 1,
+      "seconds": 12,
+      "screen_samples": 1
+    },
+    {
+      "scene": 4,
+      "kind": "live-native-command-recording",
+      "source": "results/robot_motion/live-terminal.json",
+      "seconds": 10,
+      "screen_samples": 100
+    },
+    {
+      "scene": 5,
+      "kind": "native-console-capture",
+      "prior_scene": 2,
+      "seconds": 8,
+      "screen_samples": 1
+    },
+    {
+      "scene": 6,
+      "kind": "native-console-capture",
+      "prior_scene": 5,
+      "seconds": 10,
+      "screen_samples": 40
+    },
+    {
+      "scene": 7,
+      "kind": "native-console-capture",
+      "prior_scene": 6,
+      "seconds": 12,
+      "screen_samples": 1
+    },
+    {
+      "scene": 8,
+      "kind": "native-console-capture",
+      "prior_scene": 7,
+      "seconds": 10,
+      "screen_samples": 1
+    },
+    {
+      "scene": 9,
+      "kind": "native-console-capture",
+      "prior_scene": 8,
+      "seconds": 10,
+      "screen_samples": 1
+    },
+    {
+      "scene": 10,
+      "kind": "native-console-capture",
+      "prior_scene": 9,
+      "seconds": 8,
+      "screen_samples": 1
+    },
+    {
+      "scene": 11,
+      "kind": "native-console-capture",
+      "prior_scene": 11,
+      "seconds": 10,
+      "screen_samples": 40
+    },
+    {
+      "scene": 12,
+      "kind": "native-console-capture",
+      "prior_scene": 13,
+      "seconds": 10,
+      "screen_samples": 1
+    },
+    {
+      "scene": 13,
+      "kind": "native-console-capture",
+      "prior_scene": 14,
+      "seconds": 10,
+      "screen_samples": 1
+    },
+    {
+      "scene": 14,
+      "kind": "native-console-capture",
+      "prior_scene": 15,
+      "seconds": 9,
+      "screen_samples": 1
+    },
+    {
+      "scene": 15,
+      "kind": "native-console-capture",
+      "prior_scene": 16,
+      "seconds": 9,
+      "screen_samples": 1
+    },
+    {
+      "scene": 16,
+      "kind": "recorded-link-poses",
+      "id": "low_centered_adaptive",
+      "camera": "route",
+      "sim_s": [
+        0,
+        4.96
+      ],
+      "frames": 120,
+      "final_hold_video_s": 0.8,
+      "seconds": 8,
+      "screen_samples": 120
+    }
+  ],
+  "preview": {
+    "filename": "rover-driving.gif",
+    "sha256": "211e87c3e342c9ee770f5aef315e49b8b721f224a58d4d7868e03754ef8df869",
+    "seconds": 9,
+    "bytes": 3203962
+  }
+}

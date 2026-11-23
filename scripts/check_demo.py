@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from operator_ui.target_records import plant_proof, route_proof, sha256
 from sim.parameters import PROFILES
+from gazebo_bridge.check_poses import audit as audit_poses
 
 
 def read(path):
@@ -95,6 +96,38 @@ def verify(results):
     require(facts and facts["revision"] == read(handoff / "summary.json")["revision"]
             and mission["completed"], "Fresh-clone route differs from the verified deployment")
     print(f"Fresh-clone QNX build, dock and faults verified; repeated Gazebo dock in {mission['terminal']['time_s']:.2f} sim s")
+
+    motion = results / "robot_motion"
+    counts = []
+    worlds = {}
+    for previous in read(motion / "pose-audit.json"):
+        name = f"{previous['profile']}_{previous['policy']}"
+        folder = motion / name
+        measured = audit_poses(folder)
+        for field in ("run_id", "physics_steps", "control_samples", "poses_sha256", "docked", "rollover"):
+            require(measured[field] == previous[field], f"{name}: recorded {field} changed")
+        require(route_proof(results, folder, read(folder / "mission.json")), f"{name}: native proof mismatch")
+        worlds[name] = sha256(folder / "world.sdf")
+        counts.append(measured["physics_steps"])
+    require(len(counts) == 3 and worlds["raised_offset_adaptive"] == worlds["raised_offset_nominal"],
+            "Expected three visual runs including an identical-world comparison")
+    cad = read(results / "cad_step/roundtrip.json")
+    require(set(cad["profiles"]) == {"empty", "low_centered", "raised_centered", "raised_offset"}, "Missing CAD profile")
+    for profile, model in cad["profiles"].items():
+        require(model["units"] == ["millimetre"] and sha256(ROOT / "cad/step" / model["file"]) == model["sha256"],
+                f"{profile}: STEP geometry differs from the round-trip receipt")
+    film = read(ROOT / "submission/LoadWise-Rover.json")
+    require(sha256(ROOT / "submission/LoadWise-Rover.mp4") == film["sha256"]
+            and float(film["probe"]["format"]["duration"]) < 180, "Submission movie digest or duration mismatch")
+    require(film["evidence"]["live_terminal_sha256"] == sha256(motion / "live-terminal.json"),
+            "Live terminal capture differs from the movie source")
+    require(film["preview"]["sha256"] == sha256(motion / "rover-driving.gif"), "Preview does not match the film receipt")
+    live = read(motion / "live-terminal.json")
+    frames = motion / "live-terminal-frames"
+    require(sha256(frames / "capture.json") == live["manifest_sha256"], "Live guest capture manifest mismatch")
+    for name, digest in live["frame_sha256"].items():
+        require(sha256(frames / name) == digest, f"Live guest recording frame changed: {name}")
+    print(f"Verified {sum(counts):,} Gazebo pose frames, four STEP assemblies, native terminal and English film")
 
 
 if __name__ == "__main__":

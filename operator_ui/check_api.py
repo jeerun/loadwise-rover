@@ -1,6 +1,7 @@
 """Exercise the real operator HTTP server with the checked-in evidence and host build."""
 
 import io
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -39,6 +40,18 @@ def main():
             assert b"Rollover trials" in get("/rollover")
             assert b"Native target sessions" in get("/target")
             assert isinstance(json.loads(get("/api/target-sessions")),list)
+            assert b"Rover playback" in get("/robot")
+            motions = json.loads(get("/api/robot-records"))
+            assert {"low_centered_adaptive", "raised_offset_nominal", "raised_offset_adaptive"} <= {
+                motion["id"] for motion in motions}
+            motion_id = "raised_offset_nominal"
+            geometry = json.loads(get("/api/robot-scene", record=motion_id))
+            poses = json.loads(gzip.decompress(get("/api/robot-poses", record=motion_id)))
+            assert geometry["run_id"] == poses["run_id"] and geometry["world_sha256"] == poses["world_sha256"]
+            assert sorted(shape["shape"] for shape in geometry["shapes"]) == ["box"] * 2 + ["sphere"] * 4
+            assert geometry["terminal"]["rollover"] and poses["frames"][-1]["time_s"] == geometry["seconds"]
+            assert len(poses["link_order"]) == 9 and poses["frames"][-1]["tick"] == geometry["trace"][-1]["tick"]
+            print("PASS verified native 3-D motion catalog, SDF geometry and terminal pose-to-control tick")
             lib = json.loads(get("/api/catalog"))
             assert lib["route_ready"] and lib["campaign_ready"]
             assert len({p["mass_kg"] for p in lib["profile_parameters"].values()}) == 1

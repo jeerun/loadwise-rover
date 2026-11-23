@@ -64,7 +64,7 @@ def force_request(command, forward, mass):
     return mass*clamp(signed,-command.brake,command.drive)
 
 
-def run(out, profile, policy, scenario, link, producer, adapter, binary, capture, terminate_native=None):
+def run(out, profile, policy, scenario, link, producer, adapter, binary, capture, terminate_native=None, capture_poses=False):
     params=parameters(profile)
     sdf=out/"world.sdf"
     sdf.write_text(world_sdf(profile,STEP),encoding="utf8")
@@ -72,6 +72,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     rows=[]
     faults=[]
     rover=command=None
+    pose_journal=None
     force=0.
     origin=previous_step=last_v=expired_at=None
     stopped_samples=0
@@ -92,7 +93,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
         link.packet_observer=observe
 
     def pre(info,ecm):
-        nonlocal rover,command,force,origin,previous_step,last_v,expired_at,stopped_samples,finished,failure,sample_count
+        nonlocal rover,command,force,origin,previous_step,last_v,expired_at,stopped_samples,finished,failure,sample_count,pose_journal
         if finished or failure:
             return
         try:
@@ -154,6 +155,11 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
             force=force_request(command,forward,params["mass_kg"])
             curvature=command.curvature if command is not None else 0.
             rover.apply(ecm,curvature,force,*params["support_half_m"])
+            if capture_poses:
+                if pose_journal is None:
+                    from gazebo_bridge.pose_capture import PoseCapture
+                    pose_journal=PoseCapture(ecm)
+                pose_journal.observe(ecm,n-1-round(0.5/STEP),sample_count,active_ms/1000)
             if faults and command is not None and command.reason=="HOST_EXPIRED" and expired_at is None:
                 expired_at=now-origin
             if not sample:
@@ -218,6 +224,8 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
         ROOT/"sim/profiles.json",ROOT/"sim/parameters.py",ROOT/"runtime/governord.cpp",ROOT/"runtime/session.hpp",
         ROOT/"include/guardianlab/route_control.hpp",ROOT/"route_net/law.hpp",ROOT/"route_net/client.py",
         ROOT/"route_net/build.py",ROOT/"runtime/wire.py",ROOT/"runtime/protocol.hpp",ROOT/"scripts/provenance.py"]
+    if pose_journal is not None:
+        source_paths.append(ROOT/"gazebo_bridge/pose_capture.py")
     result=dict(schema="LW2-GAZEBO-1",run_id=link.run_id,profile=profile,policy=policy,scenario=scenario,
                 execution="external-target" if producer is None else "Windows loopback" if os.name=="nt" else "host loopback",
                 adapter=adapter,step_s=STEP,control_period_s=DT,command_ttl_ms=100,physics="Gazebo Sim 8 / DART",
@@ -247,6 +255,8 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
         result["wire_capture"]=dict(file="packets.csv.gz",records=len(packets),omitted=omitted,
                                     sha256=sha(out/"packets.csv.gz"))
         checks["wire_bidirectional"]={direction for _,direction,_ in packets}=={"tx","rx"}
+    if pose_journal is not None:
+        result["pose_capture"]=pose_journal.save(out,result)
     (out/"mission.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf8")
     print(f"{profile} {policy} {scenario}: {final['time_s']:.2f} sim s, complete={final['complete']}, "
           f"rollover={final['rollover']}, network checks={checks}",flush=True)
@@ -338,6 +348,7 @@ def main():
     ap.add_argument("--run-id",help="ID passed to external producer; local runs create an ID automatically")
     ap.add_argument("--binary",type=Path,default=BIN)
     ap.add_argument("--capture-packets",action="store_true",help="Retain up to 4096 actual LW2 UDP records")
+    ap.add_argument("--capture-poses",action="store_true",help="Record every active physics step's nine world link poses")
     ap.add_argument("--report",action="store_true",help="Generate summaries from the existing mission subdirectories")
     args=ap.parse_args()
     if args.report:
@@ -366,7 +377,8 @@ def main():
         else:
             producer,peer,adapter=open_local(args.binary,run_id,args.policy)
         with RouteLink(peer,run_id,args.profile,args.policy) as link:
-            ok=run(args.out,args.profile,args.policy,args.scenario,link,producer,adapter,args.binary,args.capture_packets)
+            ok=run(args.out,args.profile,args.policy,args.scenario,link,producer,adapter,args.binary,args.capture_packets,
+                   capture_poses=args.capture_poses)
     finally:
         if producer is not None:
             if producer.poll() is None:
