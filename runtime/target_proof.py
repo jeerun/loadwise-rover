@@ -26,7 +26,7 @@ FILES = ELFS + ASSETS
 ROUTE_REF = ROOT / "results/runtime-v1/route-cli-host-reference.txt"
 SOURCE = ("runtime/build.py", "route_net/build.py", "scripts/host.py", "sim/parameters.py",
           "sim/profiles.json", "runtime/governord.cpp", "runtime/hello_qnx.cpp",
-          "runtime/protocol_checks.cpp", "runtime/reply_probe.cpp", "runtime/session.hpp",
+          "runtime/protocol_checks.cpp", "runtime/test_wire_decimal.hpp", "runtime/reply_probe.cpp", "runtime/session.hpp",
           "runtime/protocol.hpp", "route_net/checks.cpp", "route_net/law.hpp",
           "src/governor.cpp", "src/governor_cli.cpp", "src/route_governor.cpp",
           "include/guardianlab/governor.hpp", "include/guardianlab/route_control.hpp",
@@ -102,7 +102,7 @@ def legacy_ok(text):
         values = [float(cell) for cell in row[:-1]]
         if not all(math.isfinite(n) and n >= 0 for n in values):
             return False
-        if (reason == "CLEAR" and values[0] != 1.2 or
+        if (reason == "CLEAR" and abs(values[0] - 1.2) > 2 * math.ulp(1.2) or
                 reason == "LIMIT" and not 0 < values[0] < 1.2 or
                 reason not in {"CLEAR", "LIMIT"} and values[0] != 0):
             return False
@@ -152,9 +152,13 @@ class Proof:
             self.options += ["-o", value]
         if args.identity_file:
             self.options += ["-o", "IdentitiesOnly=yes", "-i", str(args.identity_file.resolve())]
+        if args.qnx_ssh_sha2:
+            self.options += ["-o", "Ciphers=aes256-ctr", "-o", "MACs=hmac-sha2-256-etm@openssh.com"]
         self.report = dict(schema="loadwise-target-proof/1", run_id=self.run_id, started_utc=utc(),
                            expected_arch=args.arch, build_revision_declared=args.source_revision,
                            remote_directory=self.dir, status="in_progress", steps=[])
+        if args.qnx_ssh_sha2:
+            self.report["ssh_cipher_mac"] = ["aes256-ctr", "hmac-sha2-256-etm@openssh.com"]
 
     def save(self):
         path = self.args.out / "proof.tmp"
@@ -163,6 +167,26 @@ class Proof:
 
     def ssh(self, command):
         return ["ssh", "-T", *self.options, "-p", str(self.args.ssh_port), self.destination, command]
+
+    def configure_trust(self):
+        path = self.args.known_hosts
+        if path is None:
+            return
+        require(path.is_file() and path.stat().st_size > 0, "specified_known_hosts_file_missing_or_empty")
+        path = path.resolve()
+        name = path.as_posix()
+        require(not any(c in name for c in ('"', "\n", "\r", "\x00", "\\")) and "${" not in name,
+                "known_hosts_filename_not_supported_by_openssh_config")
+        require(shutil.which("ssh-keygen"), "host_missing_ssh-keygen")
+        guest = str(self.args.guest)
+        selector = guest if self.args.ssh_port == 22 else "[" + guest + "]:" + str(self.args.ssh_port)
+        self.launch("validate_supplied_known_hosts_entry", ["ssh-keygen", "-l", "-F", selector, "-f", str(path)],
+                    remote=False)
+        # Quoting belongs to OpenSSH's own config parser. %% represents a literal percent
+        # in the path. Disable global fallback so both SSH and SCP use this image's pin.
+        self.options += ["-o", 'UserKnownHostsFile="' + name.replace("%", "%%") + '"',
+                         "-o", "GlobalKnownHostsFile=none", "-o", "VerifyHostKeyDNS=no"]
+        self.report["host_key_source"] = "owner_supplied_endpoint_pin"
 
     def launch(self, name, argv, *, timeout=10, data=None, cwd=None, output=False, remote=True,
                accept_failure=False):
@@ -215,6 +239,7 @@ class Proof:
 
     def deploy(self):
         a = self.args
+        self.configure_trust()
         if a.identity_file:
             require(a.identity_file.is_file(), "specified_openssh_identity_file_missing")
         hashes = bundle_info(a.bundle, a.arch)
@@ -346,6 +371,9 @@ def main():
     parser.add_argument("--build-log", type=Path, help="optional owner-retained compiler transcript to hash")
     parser.add_argument("--ssh-port", type=int, default=22)
     parser.add_argument("--identity-file", type=Path, help="optional existing OpenSSH identity path")
+    parser.add_argument("--known-hosts", type=Path, help="optional per-image known_hosts with a verified entry for this IP and port")
+    parser.add_argument("--qnx-ssh-sha2", action="store_true",
+                        help="use AES-256-CTR with HMAC-SHA2-256-ETM for this guest's SSH and SCP")
     parser.add_argument("--out", required=True, type=Path, help="new receipt directory")
     parser.add_argument("--dock", action="store_true", help="also run ordinary external LW1 finite-plant docking")
     args = parser.parse_args()

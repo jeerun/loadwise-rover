@@ -1,8 +1,11 @@
 """Offline rejection tests for the native proof recorder. No guest or network is used."""
 import argparse
+import base64
 import ipaddress
 import json
+import math
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -19,7 +22,40 @@ class TargetProofTests(unittest.TestCase):
         self.runner = proof.Proof(argparse.Namespace(
             out=self.folder, guest=ipaddress.IPv4Address("127.0.0.1"), user="offline_fixture",
             arch="x86_64", bundle=self.folder, source_revision="0" * 40, ssh_port=22,
-            identity_file=None, build_log=None, dock=False))
+            identity_file=None, known_hosts=None, qnx_ssh_sha2=False, build_log=None, dock=False))
+
+    def test_missing_and_empty_pin_rejected_before_network(self):
+        pin = self.folder / "known hosts"
+        self.runner.args.known_hosts = pin
+        with patch.object(subprocess, "run", side_effect=AssertionError("unexpected subprocess")):
+            for empty in (False, True):
+                if empty:
+                    pin.touch()
+                with self.assertRaisesRegex(proof.ProofFailure, "missing_or_empty"):
+                    self.runner.configure_trust()
+
+    @unittest.skipUnless(shutil.which("ssh-keygen") and shutil.which("ssh"), "OpenSSH not installed")
+    def test_pin_must_match_actual_ip_and_port(self):
+        # A format fixture with public bytes only. -F and -G operate entirely offline.
+        algorithm = b"ssh-ed25519"
+        key = len(algorithm).to_bytes(4, "big") + algorithm + (32).to_bytes(4, "big") + bytes(range(32))
+        pin = self.folder / "pin with spaces"
+        pin.write_text("[127.0.0.1]:2222 ssh-ed25519 " + base64.b64encode(key).decode() + "\n",
+                       encoding="ascii")
+        self.runner.args.known_hosts = pin
+        with self.assertRaisesRegex(proof.ProofFailure, "validate_supplied_known_hosts_entry"):
+            self.runner.configure_trust()
+        self.runner.args.ssh_port = 2222
+        self.runner.args.qnx_ssh_sha2 = True
+        self.runner = proof.Proof(self.runner.args)
+        self.runner.configure_trust()
+        argv = self.runner.ssh("uname -s")
+        configured = subprocess.run([argv[0], "-G", *argv[1:]], check=True, capture_output=True, text=True)
+        self.assertIn("userknownhostsfile " + pin.resolve().as_posix(), configured.stdout)
+        self.assertIn("globalknownhostsfile none", configured.stdout)
+        self.assertIn("ciphers aes256-ctr", configured.stdout)
+        self.assertIn("macs hmac-sha2-256-etm@openssh.com", configured.stdout)
+        self.assertNotIn(str(pin), (self.folder / "proof.json").read_text())
 
     def test_windows_binary_rejected_before_any_command(self):
         (self.folder / "hello_qnx").write_bytes(b"MZ" + bytes(62))
@@ -69,6 +105,17 @@ class TargetProofTests(unittest.TestCase):
         self.assertTrue(proof.route_ok(actual))
         self.assertFalse(proof.route_ok(actual.replace("2.0136671448", "nan")))
         self.assertFalse(proof.route_ok(actual.replace("TURN 0", "TURN 1")))
+
+    def test_clear_tolerates_decimal_roundtrip_but_stops_are_exact(self):
+        rows = ["1.2 0 2 4.166666666666666 CLEAR", "0.7 0 0.7 4.166666666666666 LIMIT",
+                "0 1 0.7 4.166666666666666 BRAKE", "0 1 0 4.166666666666666 STALE_SENSOR",
+                "0 1 0 4.166666666666666 STALE_PLANNER", "0 1 0 0 INVALID"]
+        rows[0] = rows[0].replace("1.2", repr(math.nextafter(1.2, math.inf)), 1)
+        self.assertTrue(proof.legacy_ok("\n".join(rows)))
+        shifted = math.nextafter(math.nextafter(math.nextafter(1.2, math.inf), math.inf), math.inf)
+        self.assertFalse(proof.legacy_ok("\n".join(rows).replace(rows[0].split()[0], repr(shifted), 1)))
+        rows[2] = rows[2].replace("0 ", "1e-20 ", 1)
+        self.assertFalse(proof.legacy_ok("\n".join(rows)))
 
 
 if __name__ == "__main__":

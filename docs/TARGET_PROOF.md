@@ -6,14 +6,18 @@ The QNX target owner runs this tool after building the project with the selected
 
 Use the full commit that built the nine executables. Keep the q++ version, target and complete compiler transcript with the build. Use --build-log to put its SHA-256 into the receipt. The runner verifies that every listed build source is tracked at the declared revision and agrees with the current checkout. It reports exact hashes for the deployed binaries. The owner supplies the association between the build and that revision. Retain the compiler transcript for independent review.
 
-The following PowerShell command is prepared for the real guest. Set the shell variables to the address and account the target owner has already verified. A custom SSH port or existing private key can be selected with --ssh-port or --identity-file. The build directory comes from runtime/build.py --qnx-target. Run from the repository root with a fresh output path.
+The verified Windows build of revision f2413c10cdd758842cfff756c0c537591a55918b produced nine x86-64 executables with QNX q++ GCC 12.2.0. The SDK readelf identified /usr/lib/ldqnx-64.so.2 as the interpreter for every executable. [Compiler transcript](../results/qnx_crossbuild/compiler.txt) · [File hashes and dependencies](../results/qnx_crossbuild/build.json)
+
+The following PowerShell command is prepared for the real guest. Set the shell variables to the verified guest address, authorized account and per-image known_hosts file. A custom SSH port or existing private key can be selected with --ssh-port or --identity-file. The build directory comes from runtime/build.py --qnx-target. Run from the repository root with a fresh output path.
 
 ~~~powershell
-$builtRevision = git rev-parse HEAD
-.\.venv\Scripts\python.exe runtime/target_proof.py --guest $guestIPv4 --user $guestAccount --arch x86_64 --bundle build/gcc_ntox86_64 --source-revision $builtRevision --build-log build/qnx-compiler.txt --out results/native-trial-001 --dock
+$builtRevision = "f2413c10cdd758842cfff756c0c537591a55918b"
+.\.venv\Scripts\python.exe runtime/target_proof.py --guest $guestIPv4 --user $guestAccount --arch x86_64 --bundle build/gcc_ntox86_64 --source-revision $builtRevision --known-hosts $imageKnownHosts --qnx-ssh-sha2 --build-log results/qnx_crossbuild/compiler.txt --out results/native-trial-001 --dock
 ~~~
 
-Omit --build-log if the transcript is retained separately. Select aarch64 only for a matching gcc_ntoaarch64le build and verified ARM64 guest. The project currently targets an x86-64 VirtualBox guest. The runner requires an existing trusted host-key entry for the supplied IP and port. If an SSH key has changed, the target owner must confirm it against the guest console through their normal SSH setup.
+Supply the actual build revision and transcript for future builds. --known-hosts selects a per-image file whose entry must match this IP and SSH port. The runner checks the matching public-key entry offline and disables global known_hosts fallback on all transfers and sessions. Omitting the option selects the default trusted OpenSSH files. Omit --build-log if the transcript is retained separately. Select aarch64 only for a matching gcc_ntoaarch64le build and verified ARM64 guest. The project currently targets an x86-64 VirtualBox guest. The runner requires an existing trusted host-key entry for the supplied IP and port. If an SSH key has changed, the target owner must confirm it against the guest console through their normal SSH setup.
+
+The Windows target owner observed Corrupted MAC with the default UMAC negotiation to the generated guest. The --qnx-ssh-sha2 option selects AES-256-CTR and HMAC-SHA2-256-ETM for every SSH and SCP call. The target owner verified this combination with a real authenticated QNX connection. Use the default algorithm negotiation for images where it works.
 
 ## Proof sequence and receipts
 
@@ -27,10 +31,10 @@ Open proof.json even when the process exits nonzero. It records each completed s
 
 ## Verification available before guest access
 
-On Windows, the following offline tests passed. They reject an incompatible executable before any subprocess, a non-QNX identity before remote directory creation, a mismatched architecture or release, sensitive transport diagnostics and incorrect reference outputs.
+On Windows, the following offline tests passed. They reject an incompatible executable before any subprocess, a non-QNX identity before remote directory creation, a mismatched architecture or release, sensitive transport diagnostics and incorrect reference outputs. Two additional pinning tests reject missing/empty files and a wrong-port entry, then verify that the actual OpenSSH configuration selects a supplied file whose path includes spaces. Seven tests passed.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m unittest -v runtime.test_target_proof
 ~~~
 
-The actual Windows host governor and route CLI matched the runner's six legacy cases and six reference route/steering decisions. An empty bundle returned exit 1 before issuing any command. Reusing its output directory returned exit 2 and preserved the receipt. Windows OpenSSH's offline configuration expansion accepted strict host-key checking and batch mode. Native toolchain, guest execution and target docking require a real trial receipt.
+The actual Windows host governor and route CLI matched the runner's six legacy cases and six reference route/steering decisions. An empty bundle returned exit 1 before issuing any command. Reusing its output directory returned exit 2 and preserved the receipt. Windows OpenSSH's offline configuration expansion accepted strict host-key checking and batch mode. Guest execution and target docking use separate native trial receipts.

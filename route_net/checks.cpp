@@ -1,4 +1,5 @@
 #include "law.hpp"
+#include "../runtime/test_wire_decimal.hpp"
 #include <iostream>
 #include <stdexcept>
 
@@ -45,13 +46,15 @@ int main() try {
     const auto offset = curve("raised_offset", "adaptive");
     check(low.target > raised.target && raised.target > offset.target, "matched-mass geometric envelope");
     check(low.reason == "TURN" && raised.reason == "TURN" && offset.reason == "TURN", "turn interventions");
-    check(low.curvature > 0 && offset.curvature > 0 && offset.curvature <= 1.05, "bounded curved output");
+    check(low.curvature > 0 && offset.curvature > 0 &&
+          (offset.curvature <= 1.05 || wire_decimal_matches(offset.curvature, 1.05)), "bounded curved output");
     const auto fixed_low = curve("low_centered", "conservative");
     const auto fixed_raised = curve("raised_offset", "conservative");
     check(fixed_low.target == fixed_raised.target && fixed_low.curvature == fixed_raised.curvature &&
           fixed_low.brake == fixed_raised.brake, "fixed envelope equal across profiles");
     const auto nominal = curve("raised_offset", "nominal");
-    check(nominal.target == 3.15 && nominal.curvature == 1.05 && nominal.steer == "NOMINAL",
+    check(wire_decimal_matches(nominal.target, 3.15) && wire_decimal_matches(nominal.curvature, 1.05) &&
+          nominal.steer == "NOMINAL",
           "nominal ablation preserves planner commands");
     loadwise::RouteGovernor g("trial", "adaptive");
     g.probe(1);

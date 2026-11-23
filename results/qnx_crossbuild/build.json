@@ -1,0 +1,241 @@
+{
+  "schema": "loadwise-qnx-crossbuild/1",
+  "evidence_class": "QNX-compiled; inspect-only on Windows",
+  "build_log_last_write_utc": "2026-11-23T10:52:28+00:00",
+  "source_revision": "f2413c10cdd758842cfff756c0c537591a55918b",
+  "build_sources_match_commit": true,
+  "source_sha256_lf": {
+    "runtime/build.py": "4d211d13f329974cfb207880b29d41f3683d7d17553ddab21f93d6d7074554c5",
+    "route_net/build.py": "2634064f35e315abf4219433f92d2f53e04556cf394188218bc2c8af1a5346eb",
+    "scripts/host.py": "55f0d37abf8169d0f9102ced20d59c2c25006a8e4778b61fa92348e7fbcda89b",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "runtime/governord.cpp": "c3246a070af324761a0a265335e456b4f6d563e70e3efda313b76c29115fb150",
+    "runtime/hello_qnx.cpp": "54a32e62ee0ffcb21b617f213bf889cf2b0f8a4dea5e47bc373350dcc192f604",
+    "runtime/protocol_checks.cpp": "cfafc9419ca5f0285cd553e90f81128220d9e7e4b7e993e1a837abf5c759ac4d",
+    "runtime/reply_probe.cpp": "acd7039559378aeba13c610923aff502c87336e20edf1d54415ecd9a1a3e4aec",
+    "runtime/session.hpp": "eae0e393ac9d933ee29f471ee45415c608d40bc0eaff1038a13095d471493db4",
+    "runtime/protocol.hpp": "e4585070c846e2e93b9db7a27e5ae30b17c76a046bec3a8ff6393ebc94a13c25",
+    "route_net/checks.cpp": "9403be9aafbe0788719cb0d3665017058877cbdcc1affd158c5fec1eb354f0d7",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "src/governor_cli.cpp": "bdf8854c835731068d533c7ab07e7567ab00580ee38d4271dda093b90bdba09b",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "runtime/route_cases.txt": "3e73fe578ad30a7f80a1caa2a71d378755e21da4f3d73d6ef84ef8de9a11bc83",
+    "runtime/receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e"
+  },
+  "generated_inc_sha256_lf": "e1afc56d61608fe14d0445aca93429b99c3ea4701adc0f8b690ca49cb60e4bd8",
+  "host": "Windows 11 AMD64",
+  "python": "3.14.5",
+  "compiler": "QNX q++ / GCC 12.2.0",
+  "compiler_variant": "gcc_ntox86_64",
+  "target_enumeration_exit": 0,
+  "build_exit": 0,
+  "compiler_transcript": "compiler.txt",
+  "compiler_transcript_sha256": "e55eb6187ec08a06889441e26e58ce676b49d14e499acb9a835bf1dbe6ff9bba",
+  "elf_inspection_tool": "GNU readelf (GNU Binutils) 2.43.0 20240804 [STABLE qnx800 3dae8fdc4cced1f33919272673cad614e50796d9]",
+  "inspection_command": "ntox86_64-readelf -h -l -d <built-executable>",
+  "executables": {
+    "hello_qnx": {
+      "bytes": 9296,
+      "sha256": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "governor_cli": {
+      "bytes": 37544,
+      "sha256": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "protocol_checks": {
+      "bytes": 61688,
+      "sha256": "5f7a5033a64d48f5c01c065c6e139c023fa6559488b8bd7684d9fab23ad44b34",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "route_checks": {
+      "bytes": 66528,
+      "sha256": "97292f35d1c4b54dea60bee289a3433a8bb4bb8702ba3706484c38db5bf01024",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "route_governor": {
+      "bytes": 36496,
+      "sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "reply_probe": {
+      "bytes": 13944,
+      "sha256": "685813a7264233c4d340cbfb342b37e1a8948569a67f723a48998ad7e5700904",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "receiver_startup_probe": {
+      "bytes": 62216,
+      "sha256": "8515ef4d8607ef8f15382b72f51a49283ccc252a4e5a67100cdc8ab2ac529a24",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libsocket.so.4",
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "governord": {
+      "bytes": 62576,
+      "sha256": "b2f09f4800b71762483eadd8453423d1cf6fc0d5bc1bd232ab6ab1edccad65b6",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libsocket.so.4",
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    },
+    "route_governord": {
+      "bytes": 66776,
+      "sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+      "elf": {
+        "Class": "ELF64",
+        "Data": "2's complement, little endian",
+        "Type": "DYN (Position-Independent Executable file)",
+        "Machine": "Advanced Micro Devices X86-64"
+      },
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "needed": [
+        "libsocket.so.4",
+        "libc++.so.2",
+        "libm.so.3",
+        "libc.so.6",
+        "libgcc_s.so.1"
+      ]
+    }
+  },
+  "fixture_sha256": {
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5",
+    "receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e"
+  },
+  "host_regressions": [
+    {
+      "command": "python scripts/host.py test",
+      "exit": 0,
+      "output": [
+        "C++ governor: 124 checks passed (host only).",
+        "Ran 16 tests in 0.564s",
+        "OK",
+        "Ran 5 tests in 0.078s",
+        "OK"
+      ]
+    },
+    {
+      "command": "python runtime/build.py",
+      "exit": 0,
+      "output": [
+        "39 LW2 checks passed",
+        "Ran 3 tests in 0.000s",
+        "OK",
+        "32 protocol checks passed"
+      ]
+    },
+    {
+      "command": "python route_net/udp_smoke.py",
+      "exit": 0,
+      "output": [
+        "LW2 UDP PASS: +0.501/-1.251 1/m; stale stop, explicit rearm, producer termination and host expiry"
+      ]
+    },
+    {
+      "command": "python -m unittest runtime.test_target_proof",
+      "exit": 0,
+      "output": [
+        "Ran 5 tests in 0.035s",
+        "OK"
+      ]
+    }
+  ],
+  "scope": "Nine QNX programs linked on Windows. Guest runtime and any guest closed loop require a separate native trial."
+}

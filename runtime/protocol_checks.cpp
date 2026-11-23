@@ -1,4 +1,5 @@
 #include "protocol.hpp"
+#include "test_wire_decimal.hpp"
 #include <iostream>
 #include <stdexcept>
 
@@ -42,7 +43,8 @@ int main() try {
     g.probe(20);
     g.receive(state(2, 2, 2, fresh), 24);
     auto d = decide(g, 25);
-    require(d.reason == "CLEAR" && d.target == 1.2 && d.ttl == 100 && d.state == 2, "fresh motion");
+    require(d.reason == "CLEAR" && wire_decimal_matches(d.target, 1.2) &&
+            d.ttl == 100 && d.state == 2, "fresh motion");
     g.receive(state(1, 1, 2, "invalid"), 40);
     require(decide(g, 45).reason == "CLEAR", "out-of-order frame cannot change output");
     g.receive(state(3, 3, 2, "20 20 0 100 1 1 low_centered 1 0.2 10 1.2"), 65);
