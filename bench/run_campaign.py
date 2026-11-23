@@ -11,13 +11,16 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import hashlib
 from datetime import datetime, timezone
 import heapq
 import json
 import math
+import os
 from pathlib import Path
 import queue
 import random
+import platform
 import subprocess
 import sys
 import threading
@@ -25,6 +28,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONTROLLER = ROOT / "build" / ("governor_cli.exe" if os.name == "nt" else "governor_cli")
 GRAVITY_MPS2 = 9.80665
 MODES = ("nominal", "conservative", "adaptive")
 REASONS = {"CLEAR", "LIMIT", "BRAKE", "STALE_SENSOR", "STALE_PLANNER", "INVALID"}
@@ -33,6 +37,16 @@ FAULT_KINDS = {"sensor_blackout", "planner_blackout", "command_delay"}
 
 def write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def provenance(executable: Path) -> dict[str, Any]:
+    sources = ["src/governor.cpp", "src/governor_cli.cpp", "include/guardianlab/governor.hpp", "bench/run_campaign.py"]
+    git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    return {"revision": git.stdout.strip() if git.returncode == 0 else None,
+            "source_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sources},
+            "controller_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+            "system": platform.platform(), "machine": platform.machine(), "python": platform.python_version(),
+            "time_domain": "integer simulation step times dt_s; process I/O timeout uses host time"}
 
 
 def scenario(name: str, **changes: Any) -> dict[str, Any]:
@@ -278,6 +292,12 @@ def simulate(s: dict[str, Any], mode: str, client: GovernorClient | None, dt: fl
         # Ground-truth envelope is separate from the controller's returned envelope.
         # It uses true distance, actual plant braking and this step's imposed delay.
         physical_required = s["margin_m"] + v * delay + v * v / (2 * a)
+        # A pending command can keep accelerating until a brake takes effect.
+        # Include one sampling step, then full finite braking at the plant limit.
+        horizon = delay + dt
+        arrival_speed = v + s["accel_mps2"] * horizon
+        accelerating_required = (s["margin_m"] + v * horizon + 0.5 * s["accel_mps2"] * horizon**2
+                                 + arrival_speed**2 / (2 * a))
         envelope_bad = bool(present and v > 1e-8 and actual_clearance + 1e-9 < physical_required)
         if envelope_bad and first_envelope_s is None:
             first_envelope_s = t
@@ -299,6 +319,7 @@ def simulate(s: dict[str, Any], mode: str, client: GovernorClient | None, dt: fl
             "clearance_m": actual_clearance if present else None, "sensed_clearance_m": sensed,
             "sensor_age_s": sensor_age, "planner_age_s": planner_age,
             "command_delay_s": delay, "physical_required_clearance_m": physical_required,
+            "accelerating_delay_clearance_bound_m": accelerating_required,
             "controller_required_clearance_m": result["required_clearance_m"],
             "allowed_speed_mps": result["allowed_speed_mps"], "decel_mps2": a,
             "physical_envelope_violation": int(envelope_bad),
@@ -477,15 +498,18 @@ def load_scenarios(path: Path) -> list[dict[str, Any]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    parser.add_argument("--controller", type=Path, default=ROOT / "build" / "governor_cli", help="Actual native CLI built by make; never substituted with Python")
+    parser.add_argument("--controller", type=Path, default=DEFAULT_CONTROLLER, help="Actual native CLI built for the host")
     parser.add_argument("--seed", type=int, default=7, help="Seed for the finite sampled parameter campaign")
     parser.add_argument("--cases", type=int, default=8, help="Additional seeded cases after seven documented fixed scenarios")
-    parser.add_argument("--dt", type=float, default=0.02, help="Simulation step in seconds, between 0.001 and 0.1")
+    parser.add_argument("--dt", type=float, help="Simulation step in seconds; defaults to the saved replay step or 0.02")
     parser.add_argument("--replay", type=Path, help="Replay one exported scenario, scenarios list, or reduction.json")
     parser.add_argument("--output", type=Path, help="New or empty destination; default results/<UTC run id>")
     parser.add_argument("--no-reduce", action="store_true", help="Skip greedy collision reduction")
     parser.add_argument("--reduce-mode", choices=MODES, default="adaptive", help="Mode whose feasible-start collision is reduced")
     args = parser.parse_args(argv)
+    if args.dt is None:
+        saved = args.replay.parent / "campaign.json" if args.replay else None
+        args.dt = json.loads(saved.read_text(encoding="utf-8"))["dt_s"] if saved and saved.is_file() else 0.02
     if not args.controller.is_file():
         parser.error(f"Native controller not found: {args.controller}. Run make first.")
     if not 0 <= args.cases <= 100 or not 0 <= args.seed <= 2**32 - 1 or not 0.001 <= args.dt <= 0.1:
@@ -510,7 +534,7 @@ def main(argv: list[str] | None = None) -> int:
                 if metric["collision"] or metric["envelope_violated"] or s["id"].startswith("normal_") or len(scenarios) <= 2:
                     trace_path = Path("traces") / f"{s['id']}__{mode}.csv"
                     save_trace(output / trace_path, trace)
-                    metric["trace_csv"] = str(trace_path)
+                    metric["trace_csv"] = trace_path.as_posix()
                 else:
                     metric["trace_csv"] = None
                 runs.append(metric)
@@ -524,7 +548,11 @@ def main(argv: list[str] | None = None) -> int:
                 write_json(output / "reduction.json", reduced)
                 write_json(output / "reduced_scenario.json", reduced["reduced_scenario"])
                 reduction_summary = {"mode": args.reduce_mode, "scenario_id": chosen["id"], "attempts": len(reduced["attempts"]), "globally_minimal": False}
-        campaign = {"schema_version": "0.1", "status": "executed_host_1d_experiment_not_qnx_or_gazebo", "seed": args.seed, "dt_s": args.dt, "controller_path": str(args.controller.resolve()), "scenario_ids": [s["id"] for s in scenarios], "runs": runs, "native_controller_calls": {m: c.calls for m, c in clients.items()}, "reduction": reduction_summary}
+        campaign = {"schema_version": "0.2", "status": "executed_host_1d_experiment_not_qnx_or_gazebo",
+                    "seed": args.seed, "dt_s": args.dt, "controller_path": args.controller.name,
+                    "provenance": provenance(args.controller), "scenario_ids": [s["id"] for s in scenarios],
+                    "runs": runs, "native_controller_calls": {m: c.calls for m, c in clients.items()},
+                    "reduction": reduction_summary}
         write_json(output / "campaign.json", campaign)
         (output / "report.md").write_text(report(campaign), encoding="utf-8")
         print(f"Executed {len(scenarios)} scenarios in 3 modes. Results: {output}")
