@@ -57,6 +57,11 @@ jobs:
       - run: python runtime/check_axle.py results/leveling-climb-native-1ms
       - run: python gazebo_bridge/chicane_audit.py --check
       - run: python operator_ui/export_chicane.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node operator_ui/check_pedestrians.cjs
+      - run: python operator_ui/export_driving.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |

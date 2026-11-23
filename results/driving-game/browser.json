@@ -1,0 +1,67 @@
+{
+  "schema": "loadwise-driving-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "renderer": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+  "html_sha256": "97005662848bf73f4e90efd42ea5d0d912a9e880de7863b89f48bdb3c94c3889",
+  "offline": true,
+  "http_requests": 0,
+  "textures": [
+    "warehouse-floor.jpg",
+    "warehouse-yard.jpg"
+  ],
+  "static_shadow_map": true,
+  "auto": {
+    "duration_sim_s": 19.208333333332885,
+    "contacts": 0,
+    "pedestrian_contacts": 0,
+    "closest_pedestrian_m": 0.22444565886669152,
+    "checkpoints": 4,
+    "actions": [
+      "clear",
+      "left",
+      "brake",
+      "right"
+    ],
+    "max_left_m": 0.9411836472130001,
+    "max_right_m": -0.9531929939927757,
+    "front_stroke_range_m": [
+      -0.02272766716581557,
+      0.0234627937443323
+    ]
+  },
+  "manual": {
+    "first_collision_x_m": 2.149489787864938,
+    "contact": "Gate A",
+    "reverse_verified_at_x_m": 1.936044429590823,
+    "left_gate_x_m": 3.0061569556171315,
+    "left_gate_y_m": 0.8150294368814208,
+    "manual_gate_contacts": 0,
+    "brake_and_reset": true,
+    "full_keyboard_delivery": {
+      "contacts": 0,
+      "checkpoints": 4,
+      "sim_s": 26.083333333332494,
+      "final_x_m": 11.011662193754647,
+      "final_y_m": 0.01770943312136432
+    }
+  },
+  "input": {
+    "real_keys": [
+      "W",
+      "A",
+      "D",
+      "S",
+      "Space",
+      "C",
+      "R"
+    ],
+    "touch_x_m": 0.1799259210768525,
+    "mouse_pan_and_zoom": true
+  },
+  "screenshots": {
+    "chase": "5427536e205c0f0bc5d93d5c54364972888e235b264f38db995cbca18bb4e4bd",
+    "cockpit": "25dddb1e3a6d94b294e43314fa84609bb8fa94723804dcbfbcfc28b358e7b905",
+    "orbit": "4103bc0a8aaf3e04f5d0785a3f1932b10e8bf4603ac865a78e140b351140f9fc",
+    "mobile": "17aecea03003d1e716a35d7fbe5ff5c2ce9056dc8cac9697bab2bd0472c9cbc0"
+  }
+}
