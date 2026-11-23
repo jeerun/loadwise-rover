@@ -133,6 +133,10 @@ These are setup references, not evidence that this pack created a GitHub reposit
 
 Store actual run configurations and logs with result artifacts. Cite a source for a platform fact, label a design choice as our proposal, and label measured results with the environment that produced them. Do not convert prior-project marketing claims into benchmark facts. Keep third-party licenses and attribution with reused assets/code; keep employer CAD, credentials, and proprietary QNX distribution files out of this public-source project.
 
+## Pallet handling · 2026-11-23
+
+For pallet handling we used SDFormat 1.9 prismatic joint limits and the Gazebo Sim 8 joint force API in the existing locked DART environment. Tines, carriage, payload and CAD geometry are team-authored primitives. The 30 kg box and the 89 kg loaded system are declared experimental parameters. Accessed 2026-11-23. [SDFormat joint specification](https://sdformat.org/spec/1.9/joint/) · [Gazebo Sim 8 joint API](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1Joint.html)
+
 ## Related work checked for the takeover experiment · 2026-11-23
 
 CARLA's recorder supports recording and replaying actor movement. Scenic supports robot scenario modeling in Gazebo and works with the VerifAI toolkit. These projects establish precedents for replay and scenario exploration. Our specific engineering question is how an integer control-tick change affects docking and rollover on a declared rigid cargo rack. We compare the physical histories before intervention and preserve the measured outputs of each subsequent run. The entry makes no historical firstness claim. [CARLA recorder](https://carla.readthedocs.io/en/latest/adv_recorder/) · [Scenic](https://scenic-lang.org/) · [Official innovation and implementation criteria](https://qnx.devpost.com/rules)

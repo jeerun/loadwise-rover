@@ -1,5 +1,7 @@
 # LoadWise Rover · Robotics & Medical
 
+[Rack Decision](../submission/Rack-Decision.html) lets you select the 30 kg cargo position and a delivery time budget. At six seconds, the two centered configurations each achieved three timely adaptive dockings. The offset configuration achieved zero. For a second engineering question, watch the rover pick up a separate free pallet, lift it and carry it through the turn. [Native pickup recordings](../submission/Forklift-Replay.html) · [Handling measurements](FORKLIFT.md)
+
 [Try the control-timing experiment offline](../submission/Takeover-Replay.html). Three native switch times separated by 20 ms yielded a dock, a virtual-line crossing and a rollover at the primary physics step. A smaller-step sensitivity trial changed the middle outcome. [Experimental details and values](../submission/ENTRY.md#try-the-decision-yourself)
 
 [Watch the narrated robot demonstration](../submission/LoadWise-Rover.mp4) · [Read the submission description](../submission/ENTRY.md) · [Open the CAD assemblies](../cad/README.md)

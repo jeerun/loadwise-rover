@@ -1,0 +1,114 @@
+{
+  "filename": "Forklift-Pickup.mp4",
+  "bytes": 2678889,
+  "sha256": "8d921b1c5f51e7d9b8463dea24c13983726df05d596d9cfc11596801a2d5bffa",
+  "crf": 18,
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "21.000000",
+      "size": "2678889"
+    }
+  },
+  "evidence": {
+    "html_sha256": "c8c92c67400f7ace6e331f53c4461fa610b98eafedb68eb726485b5162f42589"
+  },
+  "captions": [
+    "The pallet stays on the floor as the two forks slide underneath.",
+    "The forks lift the thirty-kilogram box through contact with the pallet.",
+    "QNX governs speed and steering.",
+    "The loaded rover takes the turn and docks.",
+    "On low lift, the pallet clears the floor by twelve centimetres."
+  ],
+  "scenes": [
+    {
+      "kind": "recorded-link-poses",
+      "run_id": "fork-404d8e551c819d46",
+      "height": "high",
+      "camera": "follow",
+      "sim_s": [
+        0.02,
+        4.34
+      ],
+      "pose_sha256": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+      "seconds": 5,
+      "screen_samples": 60
+    },
+    {
+      "kind": "recorded-link-poses",
+      "run_id": "fork-404d8e551c819d46",
+      "height": "high",
+      "camera": "detail",
+      "sim_s": [
+        4.34,
+        7.9
+      ],
+      "pose_sha256": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+      "seconds": 5,
+      "screen_samples": 60
+    },
+    {
+      "kind": "recorded-link-poses",
+      "run_id": "fork-404d8e551c819d46",
+      "height": "high",
+      "camera": "route",
+      "sim_s": [
+        7.9,
+        13.620000000000001
+      ],
+      "pose_sha256": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+      "seconds": 3,
+      "screen_samples": 36
+    },
+    {
+      "kind": "recorded-link-poses",
+      "run_id": "fork-404d8e551c819d46",
+      "height": "high",
+      "camera": "follow",
+      "sim_s": [
+        13.620000000000001,
+        19.52
+      ],
+      "pose_sha256": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+      "seconds": 4,
+      "screen_samples": 48
+    },
+    {
+      "kind": "recorded-link-poses",
+      "run_id": "fork-02a86d3849884de9",
+      "height": "low",
+      "camera": "detail",
+      "sim_s": [
+        4.34,
+        6.49
+      ],
+      "pose_sha256": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+      "seconds": 4,
+      "screen_samples": 48
+    }
+  ],
+  "preview": {
+    "filename": "forklift-lift.gif",
+    "scene": 1,
+    "sha256": "5370cfa3a7d9057a654b677119b761a9e590ed921eaea64fba741b4345b9434c",
+    "seconds": 5,
+    "bytes": 289541
+  }
+}

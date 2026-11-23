@@ -1,5 +1,7 @@
 # Demonstrate LoadWise Rover
 
+For the operator decision, open [Rack Decision](../submission/Rack-Decision.html). Select raised/centered and change the budget from 6.00 to 5.99 s. Open block 2 to inspect the drive that missed the tighter budget. Then switch to raised/offset, block 3 and compare finish times. For the loading demonstration open [Pallet pickup](../submission/Forklift-Replay.html), select high lift, pause as the tines clear the deck and jump to the turn. [Pickup measurements](FORKLIFT.md)
+
 Open [Takeover-Replay.html](../submission/Takeover-Replay.html) locally, select a prediction, then reveal the drives. Scrub from a common simulation clock. Click **2.06 s** to switch the right vehicle to the intervening measured trial. The left and right starting conditions match through the first controller switch. Each vehicle holds its own last physics sample when its trial ends.
 
 The 2:53 English judging film opens with the same question, then shows the live QNX terminal, the standard networked delivery and a comparison across three racks. The gap between the early docking and late rollover is 40 ms of *switch timing*. The intermediate result changes when we halve the physics step. [Film](../submission/LoadWise-Rover.mp4) · [Inputs and sensitivity](../submission/ENTRY.md#try-the-decision-yourself) · [Media receipt](../submission/LoadWise-Rover.json)

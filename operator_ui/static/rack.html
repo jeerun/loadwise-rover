@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rack decision · LoadWise Rover</title>
+  <link rel="stylesheet" href="/rack.css">
+  <script defer src="/rack_budget.js"></script>
+  <script defer src="/rack.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>LoadWise <strong>Rover</strong></div>
+    <span class="platform">QNX 8.0 <span>/</span> Gazebo Harmonic</span>
+    <button id="rack-export" type="button" disabled><span aria-hidden="true">↓</span> Export decision</button>
+  </div></header>
+  <main>
+    <div class="intro"><div><h1>Rack decision</h1><p>Place the same 30 kg box on three racks. Compare a fixed envelope with control tuned to each load.</p></div>
+      <label class="budget" for="rack-budget">Delivery budget <span class="budget-input"><input id="rack-budget" type="number" step="any" inputmode="decimal" value="6.00" aria-describedby="rack-budget-hint"><span>s</span></span></label>
+    </div>
+    <p id="rack-budget-hint" class="sr">The operator selects this limit in simulated seconds. It scores the existing recordings.</p>
+    <p id="rack-notice" role="status">Reading native mission evidence…</p>
+    <div id="rack-workspace" hidden>
+      <div id="rack-profiles" role="group" aria-label="Cargo rack position"></div>
+      <div class="analysis-grid">
+        <section class="config panel" aria-labelledby="config-name">
+          <div class="section-label"><span class="dot cargo-dot"></span>Cargo geometry</div>
+          <h2 id="config-name"></h2>
+          <div class="geom-frame"><canvas id="rack-geometry" aria-label="Scaled rover and cargo elevation"></canvas>
+            <div class="view-switch" role="group" aria-label="Cargo elevation view"><button type="button" data-view="front" aria-pressed="true">Front</button><button type="button" data-view="side" aria-pressed="false">Side</button></div>
+          </div>
+          <dl class="dims"><div><dt>Box center height</dt><dd id="rack-height"></dd></div><div><dt>Lateral offset</dt><dd id="rack-offset"></dd></div><div><dt>Loaded rover mass</dt><dd id="rack-mass"></dd></div></dl>
+        </section>
+        <section class="playback panel" aria-labelledby="mission-title">
+          <div class="play-head"><div><div class="section-label"><span class="dot signal-dot"></span>Recorded Gazebo motion</div><h2 id="mission-title">Route replay</h2></div>
+            <label class="block-label" for="rack-block">Paired runs<select id="rack-block"></select></label>
+          </div>
+          <div class="map-body"><div class="route-frame"><canvas id="rack-route" aria-label="Top-down measured route positions for the fixed and adaptive policies"></canvas></div>
+            <div class="gauges" id="rack-gauges"></div>
+          </div>
+          <div class="transport"><button id="rack-play" type="button">Play</button><button type="button" id="rack-turn" title="Seek to the first QNX TURN speed command in the selected pair">Inspect turn</button><output id="rack-time" for="rack-scrub"></output>
+            <input id="rack-scrub" aria-label="Replay time in simulated seconds" type="range" min="0" max="1" step="0.02" value="0"><span id="rack-end"></span></div>
+        </section>
+      </div>
+      <div class="results-grid">
+        <section class="decision panel" aria-labelledby="rack-verdict">
+          <div class="section-label"><span class="dot signal-dot"></span>Decision for this rack</div>
+          <h2 id="rack-verdict"></h2><p id="rack-budget-result" aria-live="polite"></p>
+          <div class="scores" id="rack-scores"></div><p class="qualification">A run meets budget when it docks at or before your limit. Three recorded pairs on one flat route.</p>
+        </section>
+        <section class="speed-section panel" aria-labelledby="speed-title">
+          <div class="plot-head"><div><div class="section-label">Paired run detail</div><h2 id="speed-title">Measured speed <small>m/s</small></h2></div><span class="plot-hint">Select the plot to seek</span></div>
+          <canvas id="rack-speed" aria-label="Measured speed in metres per second by simulation time; use the replay slider to seek"></canvas>
+        </section>
+      </div>
+      <details id="rack-evidence"><summary>Paired times &amp; source evidence</summary><div class="evidence-wrap">
+        <div><h3>Mission completion</h3><div id="rack-pairs"></div><p id="rack-ablation"></p></div>
+        <div class="provenance"><h3>Selected recording</h3><div id="rack-sources"></div><p>Time is measured in simulated seconds. The decision export contains source digests, run IDs, the selected traces and the operator’s budget.</p></div>
+      </div></details>
+    </div>
+  </main>
+</body>
+</html>

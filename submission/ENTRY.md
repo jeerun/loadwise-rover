@@ -22,6 +22,10 @@ The team extended the supplied GuardianLab C++17 braking baseline with native QN
 
 ## Try the decision yourself
 
+Set a delivery budget in [Rack Decision](Rack-Decision.html) and choose where to place the 30 kg cargo. At 6.00 simulation seconds, adaptive control met the budget in all three low and all three raised-centered trials. Neither policy met it on any raised-offset trial. Change the budget to 5.99 seconds: one raised-centered adaptive drive now misses. Export the selected pair to inspect its evidence. These counts come from recorded missions on one route. [Paired runs](../results/qnx_curved_replicates/report.md)
+
+The [forklift experiment](Forklift-Replay.html) shows how the rover receives a load. Two tines enter the pockets of a free, 3 kg pallet carrying a secured 30 kg box. A force-limited carriage lifts it before the QNX-governed drive. The low and high trials both completed a 90° turn and docked. The complete sequence took 17.36 and 19.52 simulated seconds respectively. The loaded counterbalanced model weighs 89 kg and has its own evidence. [Measured pickup and CAD](../docs/FORKLIFT.md) · [Supplemental clip](Forklift-Pickup.mp4)
+
 Open the [interactive replay](Takeover-Replay.html) in a desktop browser. Predict which rover will dock. Both start with the same 30 kg raised, offset load, route, physics settings and nominal commands. Reveal the outcome, then select the intervening trial. During six independent runs the native QNX controller answered 2,976 logged requests for speed and steering. Nine simulated link poses matched through the first intervention.
 
 | Adaptive control starts | What Gazebo measured at the 2 ms physics step |

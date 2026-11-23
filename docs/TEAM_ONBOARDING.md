@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+To try a delivery decision from a fresh clone, open `submission/Rack-Decision.html`. To inspect loading, open `submission/Forklift-Replay.html`, select high lift and jump to pickup. These English, offline pages read the included recordings. [Pickup geometry, runs and reproduction](FORKLIFT.md)
+
 To show the interactive judging experiment, open the extracted `submission/Takeover-Replay.html` in a browser. Three native trajectories and a physical sensitivity check travel with the handoff.
 
 For the judging candidate, start with the [English handoff](../submission/HANDOFF.md), [video](../submission/LoadWise-Rover.mp4) and [CAD](../cad/README.md). Use English for GitHub issues, reviews, documentation and user-facing project content.

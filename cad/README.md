@@ -1,5 +1,7 @@
 # Rover CAD assemblies
 
+The [low fork carriage](step/forklift_low.step) and [high fork carriage](step/forklift_high.step) are two further editable 16-solid assemblies. They show a loaded counterbalanced rover, two tines, three pallet runners, a deck and a secured box in their nominal transport alignment. The STEP reader verified each occurrence's placement, faces and volume against the dimensions used in the experimental world. [Fork mechanics and reproduction](../docs/FORKLIFT.md) · [CAD round-trip receipt](../results/forklift/cad.json)
+
 Download a STEP file and open it in a STEP-capable CAD viewer or editor. Each file contains one named assembly, with editable analytic boundary-representation solids for the deck, the four spherical wheel contacts, and the cargo when loaded. The STEP AP214 product tree preserves component names, placement and display colors.
 
 | STEP assembly | Total mass in simulator | Payload center (x, y, z), mm | Overall size (x × y × z), mm |

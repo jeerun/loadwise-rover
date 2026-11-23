@@ -1,5 +1,7 @@
 # Engineering status
 
+**Rack selection and pallet handling.** The offline rack decision scores a user-selected time budget across nine matched policy pairs. Two new QNX lockstep runs drove an 89 kg counterbalanced rover carrying a free pallet and secured 30 kg box. Both lift heights docked with the pallet raised. The host commanded the carriage. Native QNX returned 3,688 speed and steering replies. This experiment uses a dedicated fork geometry, physics records and CAD assemblies. [Rack decision](../submission/Rack-Decision.html) · [Handling evidence and scope](FORKLIFT.md)
+
 **Takeover experiment.** Six native QNX lockstep runs verified a 40 ms separation between a docking witness and a rollover witness, with an intervening upright line crossing. Physical state matched through the earlier intervention. In the separate 1 ms host simulation, the middle case rolled. [Six native command and physics records](../results/takeover-native/three-outcomes.json) · [Secondary step comparison](../results/takeover/sensitivity_1ms/sensitivity.json)
 
 **Judging candidate.** Three additional native motion captures contain 7,083 measured Gazebo frames. With the identical raised-offset world the nominal ablation reached 61.19° roll at 2.64 s, while adaptive docked upright at 6.56 s. Four STEP assemblies passed independent round-trip checks. [Native motion](../results/robot_motion/README.md) · [CAD validation](../results/cad_step/roundtrip.json) · [Submission handoff](../submission/HANDOFF.md)

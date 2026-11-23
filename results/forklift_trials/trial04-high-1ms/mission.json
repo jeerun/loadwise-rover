@@ -1,0 +1,133 @@
+{
+  "schema": "loadwise-free-pallet-trial/1",
+  "run_id": "fork-d75512be546e5d68",
+  "producer": "host-cpp-lockstep",
+  "profile": "high",
+  "step_s": 0.001,
+  "control_step_s": 0.02,
+  "clock": "Gazebo simulation seconds since initial release",
+  "drive_command_delay_s": 0.08,
+  "actuator": "wheel torque and finite prismatic force",
+  "lift_disabled": false,
+  "target_q_m": 0.45,
+  "policy": "adaptive",
+  "loaded_parameters": {
+    "mass_kg": 89.0,
+    "com_m": [
+      0.24416292134831463,
+      0.0,
+      0.43113483146067416
+    ],
+    "inertia_kg_m2": [
+      [
+        3.7173899236891392,
+        0.0,
+        -4.610025794943821
+      ],
+      [
+        0.0,
+        17.50370435299625,
+        0.0
+      ],
+      [
+        -4.610025794943821,
+        0.0,
+        15.840362845973786
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "transitions": [
+    {
+      "phase": "insert",
+      "time_s": 0.5
+    },
+    {
+      "phase": "lift",
+      "time_s": 4.34
+    },
+    {
+      "phase": "carry",
+      "time_s": 7.9
+    }
+  ],
+  "outcome": "docked",
+  "terminal": {
+    "tick": 975,
+    "time_s": 19.52,
+    "phase": "carry",
+    "x_m": 6.060022287700686,
+    "y_m": 4.029511180233461,
+    "yaw_deg": 90.00315030167063,
+    "roll_deg": -3.149967493022804e-14,
+    "pitch_deg": 3.111515233708238e-06,
+    "s_m": 9.071767690688613,
+    "cross_track_m": 2.2287700685907907e-05,
+    "speed_mps": 0.02792089016016255,
+    "fork_q_m": 0.44999999968373966,
+    "fork_dq_mps": 9.36442826060535e-10,
+    "pallet_bottom_m": 0.42799991228159606,
+    "pallet_forward_m": 0.6947889824643873,
+    "pallet_left_m": -3.6198663122185697e-07,
+    "target_mps": 0.0,
+    "curvature_1pm": -9.12944103075e-06,
+    "reason": "CLEAR",
+    "steer_reason": "CLEAR",
+    "force_n": -20.70799353545389,
+    "wheel_gap_m": -3.0735005374094015e-09,
+    "slip_mps": 1.2928299778026767e-06
+  },
+  "metrics": {
+    "max_pallet_motion_during_insert_m": 1.0975444027371385e-18,
+    "max_lifting_base_drift_m": 0.0014604900575216906,
+    "max_lifting_base_speed_mps": 0.012192738382121036,
+    "min_carry_ground_clearance_m": 0.42798094534021935,
+    "max_carry_lateral_displacement_m": 3.632100189568388e-07,
+    "max_carry_longitudinal_error_m": 0.004788982992960933,
+    "max_carriage_error_during_transport_m": 0.00010564144875579995,
+    "max_wheel_gap_m": 0.0030711725679752194,
+    "peak_speed_mps": 0.8752496227329902,
+    "departure_clearance_m": 0.4280024164365738
+  },
+  "checks": {
+    "pallet_stayed_at_station_during_entry": true,
+    "stopped_during_lift": true,
+    "attained_selected_height": true,
+    "no_contact_with_floor_during_transport": true,
+    "pallet_stayed_between_tines": true,
+    "drove_through_turn_and_docked": true,
+    "no_wheel_gap_over_2mm": true
+  },
+  "passed": true,
+  "samples": 976,
+  "commands": 1952,
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "engine": "Gazebo Sim 8 / DART",
+  "host": "Windows AMD64",
+  "source_revision": "faedf24a170bc0b9c3a9cb9681b8b96864e9d691",
+  "source_sha256_lf": {
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d"
+  },
+  "artifact_sha256": {
+    "world.sdf": "376820dc4e01e5d2ae42f0d0617fa02540a8a1cac8cb954ba137952818c05af7",
+    "trace.csv": "a4a16b7d0ca64afdda8a906068d9da9076351ae32e835b21f69498da00f015f8",
+    "commands.json.gz": "be2c6a9dbf837bd9596deeacbc9c904d9ff23b031f17f5c15ac712ea5197c040",
+    "poses.json.gz": "6cba23a7dc6ddf8f2c9fcee722513318d8b3c5da52fa6b53f1c880965e177317"
+  }
+}

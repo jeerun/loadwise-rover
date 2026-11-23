@@ -1,0 +1,525 @@
+:root {
+  color-scheme:light;
+  --ink:#1b302e;
+  --muted:#526963;
+  --border:#c7d3cb;
+  --paper:#f7f7f0;
+  --deep:#143f39;
+  --mono:ui-monospace,Consolas,monospace;
+  font-family:"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+}
+
+button,input,summary {
+  font:inherit;
+}
+
+button,summary {
+  cursor:pointer;
+}
+
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible {
+  outline:3px solid #bd5d14;
+  outline-offset:3px;
+}
+
+.masthead {
+  padding:12px clamp(20px,4vw,72px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+
+.wordmark {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  letter-spacing:-.4px;
+}
+
+.brandmark {
+  width:26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:var(--deep);
+  border-radius:6px;
+  line-height:1;
+  font-size:23px;
+}
+
+.header-note,.eyebrow {
+  color:var(--muted);
+  font:600 11px var(--mono);
+  letter-spacing:.07em;
+}
+
+.eyebrow {
+  text-transform:uppercase;
+  margin:0;
+}
+
+.header-note {
+  font-weight:400;
+}
+
+main {
+  max-width:1720px;
+  margin:auto;
+  padding:clamp(16px,2.3vw,40px) clamp(18px,4vw,74px) 16px;
+}
+
+.intro {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  margin-bottom:20px;
+}
+
+.intro h1 {
+  font-size:clamp(36px,4.2vw,66px);
+  line-height:1.03;
+  font-weight:650;
+  letter-spacing:-.065em;
+  margin:7px 0 10px;
+}
+
+.intro h1 em {
+  font-family:Georgia,serif;
+  font-weight:400;
+  color:#49776d;
+}
+
+.intro p:last-child {
+  margin:0;
+  color:var(--muted);
+  font-size:clamp(13px,1.05vw,17px);
+  line-height:1.45;
+}
+
+.height-selector {
+  border:0;
+  padding:0;
+  margin:0;
+  flex-shrink:0;
+}
+
+.height-selector legend {
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  padding:0 0 6px;
+}
+
+.segmented {
+  display:flex;
+  padding:3px;
+  background:#e9eee5;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.segmented button {
+  padding:10px 16px;
+  background:transparent;
+  border:none;
+  border-radius:6px;
+  color:var(--ink);
+  font-weight:650;
+}
+
+.segmented small {
+  margin-left:5px;
+  font:11px var(--mono);
+}
+
+.segmented [aria-pressed=true] {
+  color:white;
+  background:var(--deep);
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(0,2.65fr) minmax(246px,.9fr);
+  gap:15px;
+}
+
+.viewer,.instruments {
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.stage {
+  position:relative;
+  height:clamp(310px,49vh,660px);
+  overflow:hidden;
+  background:#dde7e1;
+}
+
+.stage canvas {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.view-label,.camera-controls {
+  position:absolute;
+  top:12px;
+  align-items:center;
+  background:#f8faf2ed;
+  border:1px solid #aabdb2;
+  border-radius:6px;
+}
+
+.view-label {
+  display:flex;
+  gap:7px;
+  left:12px;
+  padding:6px 10px;
+  font:11px var(--mono);
+  color:#27473d;
+}
+
+.view-label i {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#267b64;
+}
+
+.camera-controls {
+  right:12px;
+  display:flex;
+  padding:2px;
+}
+
+.camera-controls button {
+  border:none;
+  color:var(--muted);
+  background:transparent;
+  font-size:11px;
+  font-weight:600;
+  border-radius:4px;
+  padding:4px 7px;
+}
+
+.camera-controls [aria-pressed=true] {
+  background:#d3e0d5;
+  color:var(--ink);
+}
+
+.transport {
+  background:#fbfcf6;
+  padding:13px 15px 12px;
+  border-top:1px solid var(--border);
+}
+
+.scrub-row {
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
+
+.scrub-row output {
+  min-width:102px;
+  text-align:right;
+  color:var(--ink);
+  font:12px var(--mono);
+}
+
+#scrub {
+  width:100%;
+  min-width:30px;
+  accent-color:#20685b;
+  cursor:pointer;
+}
+
+#play {
+  flex-shrink:0;
+  background:var(--deep);
+  color:#fff;
+  border:0;
+  border-radius:6px;
+  font-weight:600;
+  font-size:13px;
+  padding:8px 15px;
+  min-width:96px;
+}
+
+.markers {
+  display:flex;
+  gap:5px;
+  margin-top:10px;
+}
+
+.markers button {
+  flex:1;
+  border:none;
+  border-top:2px solid #c9d5cc;
+  font:600 11px var(--mono);
+  text-align:left;
+  color:var(--muted);
+  padding:6px 2px 0;
+  background:transparent;
+}
+
+.markers [aria-current=step] {
+  color:#773d14;
+  border-color:#b96525;
+}
+
+.instruments {
+  background:#f1f4eb;
+  padding:clamp(15px,1.7vw,28px);
+  display:flex;
+  flex-direction:column;
+}
+
+.telemetry-head {
+  display:grid;
+  gap:10px;
+}
+
+.telemetry-head strong {
+  font-size:clamp(24px,2.4vw,38px);
+  line-height:1.04;
+  letter-spacing:-.055em;
+}
+
+.phase-copy {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.45;
+  min-height:2.9em;
+  margin:9px 0 11px;
+}
+
+.metrics {
+  margin:0;
+  display:grid;
+}
+
+.metrics div {
+  padding:clamp(8px,1.3vh,17px) 0;
+  border-top:1px solid #c6d3c8;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+}
+
+.metrics dt {
+  font-size:13px;
+  max-width:135px;
+}
+
+.metrics dd {
+  margin:0;
+  font-size:clamp(22px,2.2vw,34px);
+  line-height:1;
+  font-weight:600;
+  letter-spacing:-.05em;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.metrics dd small {
+  color:var(--muted);
+  font:11px var(--mono);
+  letter-spacing:0;
+}
+
+.decision {
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding-top:13px;
+}
+
+.decision p {
+  display:flex;
+  gap:6px;
+  align-items:center;
+  justify-content:space-between;
+  margin:8px 0 0;
+}
+
+.decision code {
+  font:600 11px var(--mono);
+  background:#dae9d8;
+  padding:4px 6px;
+  border-radius:3px;
+  color:#245440;
+}
+
+.decision #target {
+  font:12px var(--mono);
+}
+
+details {
+  margin-top:14px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:11px 1px;
+}
+
+summary {
+  font-size:13px;
+  font-weight:600;
+}
+
+.details-body {
+  max-width:90ch;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55;
+}
+
+.details-body p {
+  margin:8px 0;
+}
+
+.details-body a {
+  font-weight:600;
+  color:#245d50;
+}
+
+.mono {
+  font-family:var(--mono);
+  font-size:11px;
+}
+
+#error:empty {
+  display:none;
+}
+
+#error {
+  color:#963522;
+}
+
+@media(max-width:850px) {
+  .workspace {
+    grid-template-columns:minmax(0,1fr) 220px;
+  }
+  .intro {
+    align-items:flex-end;
+  }
+  .segmented button {
+    padding:8px;
+  }
+  .segmented small {
+    display:block;
+    margin:2px 0 0;
+  }
+  .metrics div {
+    display:grid;
+    gap:6px;
+  }
+  .metrics dt {
+    max-width:none;
+  }
+  .stage {
+    height:375px;
+  }
+  .intro h1 {
+    font-size:39px;
+  }
+}
+
+@media(max-width:650px) {
+  .intro {
+    display:block;
+  }
+  .height-selector {
+    margin-top:12px;
+  }
+  .height-selector legend {
+    float:left;
+    margin:0 10px 0 0;
+    padding-top:7px;
+  }
+  .segmented button {
+    padding:6px 10px;
+  }
+  .segmented small {
+    display:inline;
+    margin-left:5px;
+  }
+  .workspace {
+    grid-template-columns:1fr;
+  }
+  .stage {
+    height:clamp(268px,59vw,415px);
+  }
+  .instruments {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .telemetry-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .phase-copy {
+    min-height:auto;
+    margin:0;
+  }
+  .metrics {
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .metrics div {
+    display:block;
+  }
+  .metrics dt {
+    font-size:11px;
+    margin-bottom:4px;
+  }
+  .decision {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .decision p {
+    margin:0;
+  }
+  .view-label {
+    font-size:9px;
+    padding:5px 7px;
+  }
+  .camera-controls {
+    top:10px;
+    right:8px;
+  }
+  .camera-controls button {
+    padding:3px 5px;
+  }
+  .scrub-row {
+    gap:6px;
+  }
+  .scrub-row output {
+    min-width:86px;
+    font-size:10px;
+  }
+  #play {
+    min-width:75px;
+    padding:7px 8px;
+  }
+  .markers button {
+    font-size:10px;
+  }
+}

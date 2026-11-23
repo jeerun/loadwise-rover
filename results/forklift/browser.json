@@ -1,0 +1,73 @@
+{
+  "schema": "loadwise-offline-forklift-replay/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "c8c92c67400f7ace6e331f53c4461fa610b98eafedb68eb726485b5162f42589",
+  "screenshot_sha256": "a8e3b9b586a15a7ba24d491a2324bda7d1d97e842242d53ec35acb502f6a93c2",
+  "http_requests": 0,
+  "origin": "file:",
+  "transport": "HTTP and HTTPS blocked",
+  "startup_hold_attributed_to_host": true,
+  "camera_modes": [
+    "route",
+    "detail",
+    "follow"
+  ],
+  "mobile_viewport_px": 390,
+  "horizontal_overflow": false,
+  "trials": {
+    "low": {
+      "run_id": "fork-02a86d3849884de9",
+      "markers": {
+        "insert": {
+          "time_s": 0.5,
+          "phase": "insert"
+        },
+        "lift": {
+          "time_s": 4.34,
+          "phase": "lift"
+        },
+        "carry": {
+          "time_s": 5.84,
+          "phase": "carry"
+        },
+        "turn": {
+          "time_s": 11.56,
+          "phase": "turn"
+        },
+        "dock": {
+          "time_s": 17.36,
+          "phase": "dock"
+        }
+      },
+      "frames": 868,
+      "terminal_s": 17.36
+    },
+    "high": {
+      "run_id": "fork-404d8e551c819d46",
+      "markers": {
+        "insert": {
+          "time_s": 0.5,
+          "phase": "insert"
+        },
+        "lift": {
+          "time_s": 4.34,
+          "phase": "lift"
+        },
+        "carry": {
+          "time_s": 7.9,
+          "phase": "carry"
+        },
+        "turn": {
+          "time_s": 13.620000000000001,
+          "phase": "turn"
+        },
+        "dock": {
+          "time_s": 19.52,
+          "phase": "dock"
+        }
+      },
+      "frames": 976,
+      "terminal_s": 19.52
+    }
+  }
+}

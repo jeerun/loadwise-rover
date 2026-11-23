@@ -24,7 +24,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.parameters import PROFILES, parameters
-from operator_ui import gazebo_records, native_launch, robot_records, rollover_records, takeover_records, target_records
+from operator_ui import gazebo_records, native_launch, rack_records, robot_records, rollover_records, takeover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
 RESULTS = ROOT / "results"
@@ -330,7 +330,8 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format_string, *args):
         pass
 
-    def reply(self, body, content_type="application/json", status=200, filename=None):
+    def reply(self, body, content_type="application/json", status=200, filename=None,
+              csp="default-src 'self'; object-src 'none'; frame-ancestors 'none'"):
         if content_type == "application/json":
             body = json.dumps(body, allow_nan=False).encode()
         self.send_response(status)
@@ -338,7 +339,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", csp)
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
@@ -354,6 +355,20 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
+            if url.path == "/forklift":
+                return self.reply((ROOT / "submission/Forklift-Replay.html").read_bytes(),
+                                  "text/html; charset=utf-8",
+                                  csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+                                      "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+            rack_files = {"/rack": ("rack.html", "text/html; charset=utf-8"),
+                          "/rack.css": ("rack.css", "text/css"),
+                          "/rack.js": ("rack.js", "text/javascript"),
+                          "/rack_budget.js": ("rack_budget.js", "text/javascript")}
+            if url.path in rack_files:
+                name, mime = rack_files[url.path]
+                return self.reply((STATIC / name).read_bytes(), mime)
+            if url.path == "/api/rack":
+                return self.reply(rack_records.rack_data(RESULTS))
             if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js",
                             "/robot", "/robot.js", "/robot_scene.js", "/robot.css", "/takeover", "/takeover.js", "/takeover.css"):
                 files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
