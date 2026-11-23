@@ -1,0 +1,27 @@
+{
+  "action": "supervise",
+  "parent_record": null,
+  "started_utc": "2026-11-23T09:52:29.278745+00:00",
+  "command": [
+    "python",
+    "runtime/integration.py",
+    "--out",
+    "results/operator/20261123T095229Z_93e05e8a",
+    "--binary",
+    "build/governord.exe"
+  ],
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5",
+  "git_revision": "b8068328fcc9f8082a09327e85db229fa8250fcc",
+  "git_source_status": "?? runtime/governord.cpp\n?? runtime/integration.py\n?? runtime/protocol.hpp",
+  "source_sha256": {
+    "runtime/integration.py": "3ab3c2ca6208eec28115d854d33905723e0f1fd02962cfee249f2da89ce28ae3",
+    "runtime/governord.cpp": "962fa179818628af6baafc7fc7b383468160cd21762281f86fe771c3793c15fe",
+    "runtime/protocol.hpp": "7be93e14b71c49ead1cf6807e9fc4994b1bdd1a7fc7f7b1a46c3c7374e66504b",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4"
+  },
+  "controller_sha256": "f564afeec63b1f1c5aa05d6c1e0ee10f267720e7d633e5d665ad5937f5790040",
+  "exit_code": 0,
+  "finished_utc": "2026-11-23T09:52:37.389360+00:00"
+}

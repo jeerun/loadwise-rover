@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoadWise Rover • Rollover trials</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/rollover.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true">L</span>LoadWise <b>Rover</b></a>
+    <a class="header-link" href="/?tab=faults">← Fault lab</a>
+    <span class="environment"><i></i>Host simulation</span>
+  </div></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">GuardianLab / Fault laboratory</p>
+      <h1>Rollover trials</h1><p>Search for a measured body tilt of at least 60° after settling in the Gazebo turning fixture.</p></div></section>
+    <div id="notice" hidden role="status" aria-live="polite"></div>
+    <div class="layout"><aside><section class="card inputs"><h2>Physical search</h2>
+      <p class="hint">Two rigid profiles, three speeds, one turn radius. A fixed six-trial reduction budget lowers speed while retaining the rollover predicate.</p>
+      <button class="primary" id="search">Run grid &amp; reduce →</button>
+    </section><section class="card inputs"><h2>Evidence library</h2>
+      <label for="record">Experiment</label><select id="record"></select><label for="trial">Trial</label><select id="trial"></select>
+      <div class="actions"><button class="secondary" id="replay">Replay reduced case</button><a class="secondary action" id="export">Download evidence .zip</a></div>
+    </section></aside><div class="workspace" id="content" hidden>
+      <section class="card telemetry"><div class="card-head"><div><p class="eyebrow">Gazebo / Body attitude</p><h2 id="title"></h2></div><div class="legend"><span class="measured">Roll</span><span class="commanded">Pitch</span></div></div>
+        <canvas id="plot" role="img" aria-label="Roll and pitch in degrees versus simulation time in seconds"></canvas>
+        <div class="readout"><strong id="time"></strong><input id="sample" type="range" min="0" value="0" aria-label="Inspect trial sample"><output id="values"></output></div>
+      </section><section class="card details"><h2>Trial outcomes</h2>
+        <div class="scroller"><table><thead><tr><th>Phase</th><th>Load profile</th><th>Set speed</th><th>Peak |roll|</th><th>60° predicate</th><th>Contact loss</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </section><section class="card details" id="reduction"><h2>Reduction attempts</h2><dl class="params" id="steps"></dl></section>
+    </div></div>
+  </main>
+</body></html>

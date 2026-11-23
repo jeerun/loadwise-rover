@@ -1,0 +1,213 @@
+{
+  "schema": "GUARDIAN-GZ-1",
+  "seed": null,
+  "experiment": "repeatable fixed grid, host Gazebo simulation time",
+  "source_revision": "001f24d3efe16d5bd56bab8acc052c9d7226ed59",
+  "source_sha256": {
+    "motion_trials.py": "838e6ed34c2f1b05fca9eda76931c5940ef03c761aa86b08fb02507b249ec5e5",
+    "gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "search_rollover.py": "8eaa669dc520a49e8ab90d5d8aca0b9d4d83f89e1cfc013bacf4b2123f3f46ab"
+  },
+  "physics_package_lock_sha256": "915e55cb4473cf64e868ba1b1efc99e444df234a4aa1b0b437f6b2d412b2fb25",
+  "python": "3.14.10",
+  "system": "Windows",
+  "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+  "grid": {
+    "profiles": [
+      "low_centered",
+      "raised_offset"
+    ],
+    "speed_mps": [
+      1.2,
+      2.0,
+      2.8
+    ],
+    "radius_m": 1.6,
+    "dt_s": 0.001
+  },
+  "budget": {
+    "grid_runs": 6,
+    "reduction_trials": 6
+  },
+  "attempts": [
+    {
+      "candidate_mps": 0.8,
+      "retained": false,
+      "trial": "trial_06"
+    },
+    {
+      "candidate_mps": 1.4,
+      "retained": false,
+      "trial": "trial_07"
+    },
+    {
+      "candidate_mps": 1.7,
+      "retained": false,
+      "trial": "trial_08"
+    },
+    {
+      "candidate_mps": 1.85,
+      "retained": true,
+      "trial": "trial_09"
+    },
+    {
+      "candidate_mps": 1.775,
+      "retained": true,
+      "trial": "trial_10"
+    },
+    {
+      "candidate_mps": 1.7375,
+      "retained": false,
+      "trial": "trial_11"
+    }
+  ],
+  "records": [
+    {
+      "id": "trial_00",
+      "phase": "grid",
+      "profile": "low_centered",
+      "speed_mps": 1.2,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 6.301839558668516e-07,
+      "contact_loss": false,
+      "trace_sha256": "7e101bd6b8588972cee2681fe7174c1c38fda98f6b91782641d38e475604d816",
+      "record": "trial_00/evaluation.json"
+    },
+    {
+      "id": "trial_01",
+      "phase": "grid",
+      "profile": "low_centered",
+      "speed_mps": 2.0,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 1.7503552489172034e-06,
+      "contact_loss": false,
+      "trace_sha256": "10d94ba5b6536c474956d7ae80bdb60dce885ac3768e301f5460e62a9f8519b1",
+      "record": "trial_01/evaluation.json"
+    },
+    {
+      "id": "trial_02",
+      "phase": "grid",
+      "profile": "low_centered",
+      "speed_mps": 2.8,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 3.430404216123264e-06,
+      "contact_loss": false,
+      "trace_sha256": "09b0fe24501698a4d4769508c9bc517802ac68714f123445544d50f1db54f0ba",
+      "record": "trial_02/evaluation.json"
+    },
+    {
+      "id": "trial_03",
+      "phase": "grid",
+      "profile": "raised_offset",
+      "speed_mps": 1.2,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 8.911244705949588e-07,
+      "contact_loss": false,
+      "trace_sha256": "433e5ef8ee445de8e1b66f42a3b2b34f3c2e5df9643438fb3905f4f845a6191c",
+      "record": "trial_03/evaluation.json"
+    },
+    {
+      "id": "trial_04",
+      "phase": "grid",
+      "profile": "raised_offset",
+      "speed_mps": 2.0,
+      "failed": true,
+      "first_failure_s": 2.78,
+      "peak_roll_deg": 92.94968159750422,
+      "contact_loss": true,
+      "trace_sha256": "b1979ca801625f97ee7aef45f53dff936fb770676be72dd88d3dffb966fe3775",
+      "record": "trial_04/evaluation.json"
+    },
+    {
+      "id": "trial_05",
+      "phase": "grid",
+      "profile": "raised_offset",
+      "speed_mps": 2.8,
+      "failed": true,
+      "first_failure_s": 2.56,
+      "peak_roll_deg": 93.21643550125913,
+      "contact_loss": true,
+      "trace_sha256": "cd0a5fca9b6387e00b0e8f5466c0eeb08b2265522f97e9aa4ff4514273521f75",
+      "record": "trial_05/evaluation.json"
+    },
+    {
+      "id": "trial_06",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 0.8,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 6.309947992438605e-07,
+      "contact_loss": false,
+      "trace_sha256": "102afff23a58596d2b10f6556d55af67e243a19ab3339cd54c21ff6e2d34ba87",
+      "record": "trial_06/evaluation.json"
+    },
+    {
+      "id": "trial_07",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 1.4,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 1.0872496179053444e-06,
+      "contact_loss": false,
+      "trace_sha256": "bcab9421b1375f17d75bb8a26dc76fbb484011c07ac259321dc3df197c594fb9",
+      "record": "trial_07/evaluation.json"
+    },
+    {
+      "id": "trial_08",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 1.7,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 1.4724694184063642e-06,
+      "contact_loss": false,
+      "trace_sha256": "461fbb56c50806d29b70a27ce5de36d0f45241d1a16216511e5f16325c30b71b",
+      "record": "trial_08/evaluation.json"
+    },
+    {
+      "id": "trial_09",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 1.85,
+      "failed": true,
+      "first_failure_s": 3.08,
+      "peak_roll_deg": 92.7972134642649,
+      "contact_loss": true,
+      "trace_sha256": "688c8a0f269fb8e62d17aa8e6992eba893148b655b27e5219e11d5f1eab259c3",
+      "record": "trial_09/evaluation.json"
+    },
+    {
+      "id": "trial_10",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 1.775,
+      "failed": true,
+      "first_failure_s": 3.54,
+      "peak_roll_deg": 92.99452635399007,
+      "contact_loss": true,
+      "trace_sha256": "7bc2dcecc233a1cc81c4186323dbf9f46e1500c07b0dbf969e1e22cf0ee95f68",
+      "record": "trial_10/evaluation.json"
+    },
+    {
+      "id": "trial_11",
+      "phase": "reduce",
+      "profile": "raised_offset",
+      "speed_mps": 1.7375,
+      "failed": false,
+      "first_failure_s": null,
+      "peak_roll_deg": 1.2393968254138503e-06,
+      "contact_loss": false,
+      "trace_sha256": "ebd81e12e6d2e8b962210effab9c5ed35ff342d9d74a3425f49c17df59cb6694",
+      "record": "trial_11/evaluation.json"
+    }
+  ],
+  "reduced_file": "reduced_case.json"
+}

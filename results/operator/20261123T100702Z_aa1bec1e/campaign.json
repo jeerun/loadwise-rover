@@ -1,0 +1,50 @@
+{
+  "schema": "GUARDIAN-GZ-1",
+  "seed": null,
+  "experiment": "repeatable fixed grid, host Gazebo simulation time",
+  "source_revision": "001f24d3efe16d5bd56bab8acc052c9d7226ed59",
+  "source_sha256": {
+    "motion_trials.py": "838e6ed34c2f1b05fca9eda76931c5940ef03c761aa86b08fb02507b249ec5e5",
+    "gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "search_rollover.py": "8eaa669dc520a49e8ab90d5d8aca0b9d4d83f89e1cfc013bacf4b2123f3f46ab"
+  },
+  "physics_package_lock_sha256": "915e55cb4473cf64e868ba1b1efc99e444df234a4aa1b0b437f6b2d412b2fb25",
+  "python": "3.14.10",
+  "system": "Windows",
+  "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+  "grid": {
+    "profiles": [
+      "low_centered",
+      "raised_offset"
+    ],
+    "speed_mps": [
+      1.2,
+      2.0,
+      2.8
+    ],
+    "radius_m": 1.6,
+    "dt_s": 0.001
+  },
+  "budget": {
+    "grid_runs": 6,
+    "reduction_trials": 6
+  },
+  "attempts": [],
+  "records": [
+    {
+      "id": "trial_00",
+      "phase": "replay",
+      "profile": "raised_offset",
+      "speed_mps": 1.775,
+      "failed": true,
+      "first_failure_s": 3.54,
+      "peak_roll_deg": 92.99452635399007,
+      "contact_loss": true,
+      "trace_sha256": "7bc2dcecc233a1cc81c4186323dbf9f46e1500c07b0dbf969e1e22cf0ee95f68",
+      "record": "trial_00/evaluation.json"
+    }
+  ],
+  "reduced_file": null
+}

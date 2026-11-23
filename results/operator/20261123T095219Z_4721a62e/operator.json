@@ -1,0 +1,28 @@
+{
+  "action": "route",
+  "parent_record": null,
+  "started_utc": "2026-11-23T09:52:19.403434+00:00",
+  "command": [
+    "python",
+    "sim/run_route.py",
+    "--profile",
+    "raised_centered",
+    "--case",
+    "ordinary",
+    "--out",
+    "results/operator/20261123T095219Z_4721a62e"
+  ],
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5",
+  "git_revision": "b8068328fcc9f8082a09327e85db229fa8250fcc",
+  "git_source_status": "?? sim/parameters.py\n?? sim/profiles.json\n?? sim/run_route.py\n?? src/route_governor.cpp",
+  "source_sha256": {
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "4abd041e4f1ccf48e26d57f2330e8b561361c90433b19def09c592ab5cbdc772",
+    "src/route_governor.cpp": "00923eadcbbad387130207363af7f3d45afc2864d972f7117f7e5134e5785e35"
+  },
+  "controller_sha256": "54cd38632112b393c9295d24e6c1385f1155f770f739206a910c45a53f74b4f3",
+  "exit_code": 0,
+  "finished_utc": "2026-11-23T09:52:19.702055+00:00"
+}

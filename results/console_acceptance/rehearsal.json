@@ -1,0 +1,54 @@
+{
+  "filename": "loadwise-rehearsal.mp4",
+  "bytes": 3477597,
+  "sha256": "1e9b8c5d9362debac2de4dbc0bd50e9e15bce52c19ebe57ec057ac4bbc5a7fc3",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "148.000000",
+      "size": "3477597"
+    }
+  },
+  "evidence": {
+    "low_centered": "gazebo_route/low_centered__2000us__38dd73c44ead",
+    "raised_centered": "gazebo_route/raised_centered__2000us__8c61a36b9abd",
+    "raised_offset": "gazebo_route/raised_offset__2000us__15cd34b7b2e7",
+    "replay": "operator/20261123T100049Z_b310a761",
+    "supervision": "operator/20261123T095229Z_93e05e8a",
+    "search": "operator/20261123T095228Z_17fc829d"
+  },
+  "captions": [
+    "An engineer has changed the rack on a cargo rover. Can the robot deliver the same 30 kilogram load on the same route?",
+    "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The cargo mass stays fixed.",
+    "The offset profile adds 0.081 meters of lateral displacement. These are declared engineering parameters, set before the mission.",
+    "Four steerable wheels follow a flat turn and approach a stop line. This cursor follows the body position reported by Gazebo.",
+    "On the raised, centered load, the nominal ablation rolled over. Its peak absolute roll was 62.6 degrees.",
+    "The adaptive controller limits speed before the turn. The dashed line is its command, and the solid line is the simulated body speed.",
+    "Both governed policies finished with the raised, centered load. Adaptive took 5.50 seconds and fixed conservative took 6.06.",
+    "The separate one dimensional supervision trial uses a real UDP governor process on this Windows host. Each response echoes the source state sequence.",
+    "The fixture terminates its own planner. The governor requests a stop on stale planner input, and motion resumes after the explicit rearm.",
+    "When the command producer disappears, the independent host actuator expires its last command. Finite braking takes time and distance.",
+    "GuardianLab tests the straight line braking model. Seven fixed cases and two seeded samples use identical initial conditions and faults across policies.",
+    "A delayed command can outlive the reaction budget while the plant continues accelerating. The campaign keeps the collision and its trace.",
+    "The reducer removes events or halves their magnitudes. It accepts a change only when physical collision persists. Every attempted change remains visible.",
+    "Replay executes all three policies from the reduced scenario and original time step. The adaptive collision persists in this fresh run.",
+    "Export includes the world, commands, traces and outcomes. This rehearsal shows host execution. Native QNX execution and a target-controlled loop are still pending."
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LoadWise Rover • Mission console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true">L</span>LoadWise <b>Rover</b></a>
+    <nav aria-label="Workspace"><button id="missions" aria-pressed="true">Missions</button><button id="faults" aria-pressed="false">Fault lab</button><button id="supervisor" aria-pressed="false">Supervisor</button></nav>
+    <span class="environment"><i></i>Host simulation</span>
+  </div></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">GuardianLab / Operator workspace</p>
+      <h1 id="heading">Mission console</h1><p id="subtitle">Evaluate how a rigid payload changes turning and stopping on the flat route.</p>
+    </div><button class="secondary" id="reset">Reset view</button></section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div class="layout">
+      <aside>
+        <section class="card inputs" id="mission-inputs">
+          <h2>Payload setup</h2>
+          <label for="engine">Simulation engine</label>
+          <select id="engine"><option value="planar">Finite planar plant</option><option value="gazebo">Gazebo / DART</option><option value="udp">Gazebo / network governor</option></select>
+          <label for="profile">Declared profile</label>
+          <select id="profile"><option value="low_centered">Low / centered</option><option value="raised_centered">Raised / centered</option><option value="raised_offset">Raised / offset</option></select>
+          <label for="route-case">Route condition</label>
+          <select id="route-case"><option value="ordinary">Turn and stop</option><option value="late_stop">Late stop</option><option value="producer-loss">Producer loss</option></select>
+          <div id="step-control" hidden><label for="step">Physics step</label>
+            <select id="step"><option value="0.002">2 ms</option><option value="0.001">1 ms</option></select></div>
+          <dl class="params" id="params"></dl>
+          <p class="hint" id="profile-note"></p>
+          <button class="primary" id="run-route">Run three policies <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="card inputs" id="fault-inputs" hidden>
+          <h2>Search setup</h2><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="4294967295" value="7" step="1">
+          <label for="cases">Additional sampled cases</label><input id="cases" type="number" min="0" max="100" value="2" step="1">
+          <p class="hint">Includes seven fixed cases. Search retains every outcome and attempts to reduce a feasible-start adaptive collision.</p>
+          <button class="primary" id="search">Search &amp; reduce <span aria-hidden="true">→</span></button>
+          <a class="fixture-link" href="/rollover">Open Gazebo rollover trials →</a>
+        </section>
+        <section class="card inputs" id="supervisor-inputs" hidden><h2>Supervision trial</h2>
+          <p class="hint">Run the UDP service on loopback with the low, centered load. The fixture starts local child processes and terminates its own planner and governor during the trial.</p>
+          <button class="primary" id="trial">Run host fault trial <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="card inputs"><h2>Evidence library</h2>
+          <label for="record">Recorded experiment</label><select id="record"></select>
+          <label for="case">Scenario</label><select id="case"></select>
+          <p class="hint" id="record-note">Loading recorded experiments…</p>
+          <a class="secondary action" id="export">Download evidence .zip</a>
+        </section>
+      </aside>
+      <div class="workspace">
+        <section id="empty" class="card empty" hidden><h2>No matching experiment</h2><p>Run the selected configuration to generate a host trace, or select a saved experiment in the library.</p></section>
+        <div id="analysis" hidden>
+          <section class="card telemetry">
+            <div class="card-head"><div><p class="eyebrow" id="record-type">Recorded experiment</p><h2 id="case-name">Motion trace</h2></div><select id="policy" aria-label="Policy trace"><option value="adaptive">Adaptive</option><option value="conservative">Conservative</option><option value="nominal">Nominal ablation</option></select></div>
+            <div class="plot-toolbar"><div class="switch"><button id="speed-view" aria-pressed="true">Speed</button><button id="path-view" aria-pressed="false">Route</button></div><div class="legend"><span class="measured">Plant</span><span class="commanded" id="command-label">Command</span></div></div>
+            <canvas id="plot" role="img" aria-label="Recorded motion trace"></canvas><p class="hint" id="plot-note"></p>
+            <div class="readout"><strong id="sample-time">—</strong><input id="sample" type="range" min="0" max="0" value="0" aria-label="Inspect recorded sample"><output id="sample-values"></output></div>
+          </section>
+          <section class="card comparison" id="comparison-panel"><div class="card-head"><div><p class="eyebrow">Same initial conditions</p><h2>Policy comparison</h2></div></div>
+            <div class="scroller"><table><thead><tr><th>Policy</th><th>Outcome</th><th>End time</th><th id="margin-head">Clearance</th><th id="risk-head">Envelope</th></tr></thead><tbody id="comparison"></tbody></table></div>
+            <p id="criteria" class="hint"></p></section>
+          <section class="card details"><h2>Decision record</h2><dl class="params" id="decisions"></dl></section>
+          <section class="card details" id="supervision-panel" hidden><h2>Fault schedule</h2>
+            <label class="hint" for="event">Inspect the recorded tick of an event</label><select id="event"></select>
+            <h2 class="subhead">Observed checks</h2><dl class="params" id="checks"></dl>
+          </section>
+          <section class="card details" id="matched-panel" hidden><h2>Matched payloads</h2>
+            <p>Same cargo mass, route, controller build and time step. Times shown are for completed missions.</p>
+            <div class="scroller"><table><thead><tr><th>Load profile</th><th>COM height</th><th>Lateral offset</th><th>Fixed</th><th>Adaptive</th></tr></thead><tbody id="matched"></tbody></table></div>
+          </section>
+          <section class="card details" id="reduction-panel" hidden><div class="card-head"><div><p class="eyebrow">GuardianLab / local reduction</p><h2>Collision replay</h2></div></div>
+            <p id="reduction-summary"></p><div class="scroller"><table id="attempt-table"><thead><tr><th>Attempt</th><th>Change</th><th>Collision retained</th></tr></thead><tbody id="attempts"></tbody></table></div>
+            <div class="actions"><button class="secondary" id="replay">Replay reduced case</button><button class="secondary" id="replay-all">Replay full campaign</button></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
