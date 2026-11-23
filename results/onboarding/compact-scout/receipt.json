@@ -1,0 +1,296 @@
+{
+  "source_revision": "6cbb9205e2b7b2fffa427427b8cf690b08f1cb23",
+  "origin": "https://github.com/jeerun/loadwise-rover.git",
+  "branch": "feat/compact-factory-simulation",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--depth",
+        "1",
+        "--single-branch",
+        "--branch",
+        "feat/compact-factory-simulation",
+        "https://github.com/jeerun/loadwise-rover.git",
+        "<new clone>"
+      ],
+      "exit_code": 0,
+      "seconds": 9.51
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.36
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02
+    },
+    {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/bootstrap.ps1"
+      ],
+      "exit_code": 0,
+      "seconds": 8.51
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "scripts/host.py",
+        "preflight"
+      ],
+      "exit_code": 0,
+      "seconds": 0.59
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "scripts/host.py",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 3.16
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "operator_ui/export_sim_desk.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.58
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_transfer.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.48
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_balance_scout.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.22
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_righting.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.78
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_hands.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.06
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_hands.py",
+        "--tips",
+        "lipped",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.13
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_place.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.53
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_place.py",
+        "--study",
+        "results/scout-place-retreat"
+      ],
+      "exit_code": 0,
+      "seconds": 2.48
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_place.py",
+        "--study",
+        "results/scout-place-slotted"
+      ],
+      "exit_code": 0,
+      "seconds": 3.26
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "gazebo_bridge/check_scout_place.py",
+        "--study",
+        "results/scout-place-pocket"
+      ],
+      "exit_code": 0,
+      "seconds": 2.98
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "operator_ui/export_scout.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 5.04
+    },
+    {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "operator_ui/export_driving.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.24
+    },
+    {
+      "command": [
+        "node",
+        "operator_ui/check_decision_forks.cjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "command": [
+        "node",
+        "operator_ui/check_scout.mjs",
+        ".venv\\Scripts\\python.exe",
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "submission/Scout-Transfer.html",
+        "build/remote-review"
+      ],
+      "exit_code": 0,
+      "seconds": 4.92
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    {
+      "command": [
+        "git",
+        "ls-files",
+        "--eol",
+        "--",
+        "submission/Scout-Transfer.html",
+        "results/scout-place/both-2ms/world.sdf",
+        "results/scout-place/both-2ms/trace.csv",
+        "results/scout-hands/plan.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "command": [
+        "git",
+        "config",
+        "--get",
+        "core.autocrlf"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02
+    }
+  ],
+  "git_blob_check": {
+    "tracked_files": 2560,
+    "bytes": 501643666,
+    "byte_identical": 2430,
+    "windows_auto_text_crlf": 130,
+    "examples": [
+      ".gitattributes",
+      ".github/workflows/host.yml",
+      ".gitignore",
+      "LICENSE",
+      "Makefile",
+      "PACK_MANIFEST.sha256",
+      "cad/.gitattributes",
+      "cad/leveling/climb/section.svg"
+    ],
+    "core_autocrlf": "true",
+    "unexpected_differences": [],
+    "eol_sample": [
+      "i/lf    w/lf    attr/text eol=lf      \tresults/scout-hands/plan.json",
+      "i/lf    w/lf    attr/-text            \tresults/scout-place/both-2ms/trace.csv",
+      "i/none  w/none  attr/-text            \tresults/scout-place/both-2ms/world.sdf",
+      "i/lf    w/lf    attr/-text            \tsubmission/Scout-Transfer.html"
+    ]
+  },
+  "browser_recheck": {
+    "report": "browser.json",
+    "sha256": "856c59021a8ae5034c030db1f3569cbcfe8c41e577fa23321960aa12fd794baa",
+    "browser": "Chrome/157.0.8103.80",
+    "runs": 44,
+    "http_requests": 0,
+    "verified_terminal_stop": true,
+    "verified_mobile_keyboard_scrub": true
+  },
+  "private_clone_path_kind": "Fresh temporary directory on the original Windows workstation",
+  "clean_before_and_after": true,
+  "submission_sha256": {
+    "Scout-Transfer.html": "2a61bca9c68f92381c6633f0eab81acf127927cc7a4430bbb65440f6599cb35f",
+    "Simulation-Desk.html": "e733c9d27caf69ecd90f18c063601eb79f5bd6ae422bc14a468c40c75146c7dc",
+    "LoadWise-Field-Report.mp4": "41ae2fb81e3d086d4f74653f3d6ba9eb26d3930c27556b33418b4c7df3419907"
+  },
+  "completed_utc": "2026-11-23T16:31:00.253084+00:00",
+  "scope": "Fresh private GitHub checkout on the original workstation. Host setup, exported records, independent checks and offline browser replay. Human rehearsal on a second computer remains open."
+}

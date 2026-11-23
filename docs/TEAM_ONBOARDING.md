@@ -2,6 +2,8 @@
 
 To review the compact factory scout, open `submission/Scout-Transfer.html` from your clone. Follow the inspection trip out and back through the same gap. Watch a full fall with the recovery levers enabled, then with wheels alone. Each replay draws from an archived host Gazebo run. Open `submission/Simulation-Desk.html` for the four-wheel native QNX steering comparison. [Two-wheel measurements](../results/balance-scout/README.md) · [Self-righting tests](../results/scout-righting/README.md)
 
+A fresh Windows checkout of the compact scout candidate rebuilt the host tools and independently checked the recordings and offline browser. The same workstation supplied the installed compiler and browser. The separate human review remains open. [Cold clone receipt](../results/onboarding/compact-scout/receipt.json) · [Checks and scope](../results/onboarding/compact-scout/README.md)
+
 For a first review use the [five-minute second-computer walkthrough](../submission/REVIEW.md). After accepting the private invitation, a teammate can download the current kit and run it offline. Code contributors clone the repository below and work on their own task branch. [Open role issues](https://github.com/jeerun/loadwise-rover/issues)
 
 To try a delivery decision from a fresh clone, open `submission/Rack-Decision.html`. To inspect loading, open `submission/Forklift-Replay.html`, select high lift and jump to pickup. These English, offline pages read the included recordings. [Pickup geometry, runs and reproduction](FORKLIFT.md)
