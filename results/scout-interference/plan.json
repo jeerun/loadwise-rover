@@ -1,0 +1,107 @@
+{
+ "schema": "loadwise-scout-interference-plan/1",
+ "registered_utc": "2026-11-23T23:50:17Z",
+ "question": "When the scout governor runs as a QNX service with a status device, a system log and a timer-released 10 ms period, what do other activity on the target and faults in its own parts do to its decisions and to the time at which each command is ready?",
+ "target": "The owner's QNX 8.0.0 x86_64 guest with two virtual processors, the guest of the native scout trials. VirtualBox 7.2.22 runs it through the Windows Hypervisor Platform because the Windows host keeps VT-x for Hyper-V.",
+ "workload": "The 2,900 recorded requests of results/scout-native/lever-1ms, read into memory and released one per 10 ms on the guest's CLOCK_MONOTONIC. Intake at priority 9, governor at priority 10, both round robin. The status resource manager runs as user 1000.",
+ "source_trial": "lever-1ms",
+ "session_sha256": "3bdd110eafb0f92f1457f100abbd3fe71d55dffaf0f0c2945a4c2e2acacc39d0",
+ "recorded_requests": 2900,
+ "blocks": 3,
+ "conditions": [
+  "quiet",
+  "tick-timer",
+  "clients-below",
+  "clients-equal",
+  "observer-loss",
+  "governor-stall",
+  "spin-below"
+ ],
+ "order": "Three blocks. Each block runs the seven conditions once, in the listed order, in one guest directory.",
+ "condition_detail": {
+  "quiet": "No other activity. High-resolution timer: tolerance of 1 microsecond set with TIMER_TOLERANCE before the timer is armed.",
+  "tick-timer": "No other activity. Ordinary timer, which expires on the 1 ms tick.",
+  "clients-below": "Four client threads at priority 8 request the status with devctl() as fast as they can for 34 s.",
+  "clients-equal": "The same four clients at priority 9, the priority of the intake.",
+  "observer-loss": "Clients at priority 8. The resource manager receives SIGKILL 10 s after launch and is started again 5 s later.",
+  "governor-stall": "No other activity. The governor sleeps 400 ms on tick 1000 (--stall-tick), longer than the intake's 100 ms reply timeout.",
+  "spin-below": "Two threads at priority 8 spin in user code, without a kernel call, for 5 s beginning 3 s after launch."
+ },
+ "measures": {
+  "decision": "Each LWSCMD1 line against the reply recorded in the native trial, as text. Doubles are bit patterns.",
+  "wake_late_ns": "CLOCK_MONOTONIC when the intake returns from MsgReceivePulse, minus the release time first + k x 10 ms.",
+  "message_passing_ns": "ClockCycles across MsgSend, from the request leaving the intake to the governor's reply.",
+  "command_ready_ns": "CLOCK_MONOTONIC when the command line has been formatted, minus the release time.",
+  "status_reads": "Requests answered, copies whose seal does not match (torn), answers given while the writer was inside a write, failed opens and requests."
+ },
+ "thresholds": {
+  "command_late_ns": 1000000,
+  "period_overrun_ns": 10000000,
+  "meaning": "A command is late when it is ready more than 1 ms after its release. It overruns when it is not ready before the next release."
+ },
+ "expectations": [
+  "H1 Decisions. In every run each reply equals the recorded reply for the same request. Every condition except governor-stall answers all 2,900.",
+  "H2 Timer. The median wake-up lateness of quiet (high-resolution timer) is below that of tick-timer in all three blocks.",
+  "H3 Clients. In clients-below and clients-equal no command overruns its period, the 99th percentile of message passing stays below 1 ms and no status copy is torn.",
+  "H4 Observer loss. As H3. The clients record failed opens while the device is absent and consistent copies again after the restart.",
+  "H5 Governor stall. The intake reports ETIMEDOUT for tick 1000 after 100 to 125 ms with zero wheel torque and exit status 3. The 999 earlier replies equal the recorded ones.",
+  "H6 Spin. On this virtual machine the releases wait for the spin to end: at least 400 commands overrun during the 5 s although the spinning threads have lower priority. This is recorded as a limit of the virtual machine. It is not a measurement of the QNX scheduler."
+ ],
+ "rules": [
+  "All 21 runs are kept and reported. No run is excluded for its timing.",
+  "A run whose record cannot be read is kept as failed. Its condition is repeated once after the series and both are reported.",
+  "An expectation that fails is reported as failed."
+ ],
+ "pilot": {
+  "note": "Sixteen pilot replays and seven diagnostic runs on 2026-11-23 shaped the apparatus. None is a result. Six raw records are kept in pilot/.",
+  "findings": [
+   "A periodic interval timer drifted on this guest: releases came 13.1 to 13.4 ms apart on average. The pacer now arms each release at its own absolute time.",
+   "TIMER_PRECISE changed nothing. The QNX 8.0 reference states that the flag has no effect in this release.",
+   "Idle guest, tick timer, two replays: wake-up median 1.38 ms, 99th percentile 10.6 and 11.4 ms, maximum 45 and 48 ms. High-resolution timer, one replay: median 0.48 ms, 99th percentile 9.2 ms, maximum 44.6 ms.",
+   "Message passing in those replays: median 28 to 47 microseconds, 99th percentile 0.14 to 0.18 ms.",
+   "Clients at priority 8 and at priority 9: 7.35 and 7.59 million status reads, no torn copy, every command ready within 1.37 and 1.67 ms.",
+   "Two threads spinning in user code stopped every release for as long as they spun, at priority 8, 9 and 11 alike. A priority 10 shell could not finish `sleep 1` and a new SSH command waited for the spin to end. The kernel's clock threads have priority 254, so the interrupt did not reach the spinning virtual processors. Spinning loads were therefore replaced by client loads. One spin condition stays in the series to record the limit.",
+   "A 300 ms burst of four clients at priority 11 did not delay the control path on two processors: the single-threaded resource manager leaves one processor free. It was dropped as a positive control in favour of the governor stall."
+  ],
+  "records_sha256": {
+   "clients-priority-11-for-300ms.txt.gz": "163c55436f62acb3c01757b447f70d6fcebff41825a37fc161f82c7934214c90",
+   "clients-priority-8.txt.gz": "0d5a0b29042d8ecf2c4a561c54074ff054e55df89d0179a38ad96cb2dc866b42",
+   "clients-priority-9.txt.gz": "e40e08f79e291ec075d82165216d24a31adbd3b3766cbc0386cdd103508fa69d",
+   "spin-priority-8-for-22s.txt.gz": "b6b3dc1b28e83d64f88c7ffec28b491e9ca2eaf50c7b80fdb1b463bedfdc9ea3",
+   "spin-priority-8-for-5s.txt.gz": "8f5ea82df3971209324b9099f8e76c132c3e10663789e56864e249ffbbcdab63",
+   "spin-priority-9-for-22s.txt.gz": "15c2cff24e5263d24b7a649796f7dafb3755a5b4a2cf7bd3d1d047085ed1ec18"
+  }
+ },
+ "build": {
+  "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+  "flags": [
+   "-Vgcc_ntox86_64",
+   "-D_QNX_SOURCE",
+   "-std=c++17",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Iinclude",
+   "-ffp-contract=off"
+  ],
+  "target": "gcc_ntox86_64",
+  "service_source_lf_sha256": {
+   "runtime/scout_balance.cpp": "f9f4a851cd57f9a8444abed563a39f78846447c49e583724d38fa3120e04775c",
+   "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+   "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+   "runtime/scout_statusd.cpp": "a33d1544c6787eebc154e70e3a5025f831a128bd451c5cf44f6964ea91b20ad8",
+   "runtime/scout_probe.cpp": "040984b93caea1ae08ccfa482053c36e6baedca473c8f612199bcced663bd51f"
+  },
+  "binary_sha256": "2a2d882e33aece9668919f0cb7ac41947cad3628fc6e53d26d74fd988cf99686",
+  "tools_sha256": {
+   "scout_statusd": "b3335e7e6b27c5e25fa06cdcca0e227e20f787e7d75496356d2b67793ffd096c",
+   "scout_probe": "e0f608fc1601b16466b7a8222716d16795ec05e6e4d0629715fe32d02ff4e77c"
+  }
+ },
+ "script_lf_sha256": "7f8d3075fad378bc97b15a7214c0f269cdcd38276c9938f79d291c9b30ae9511",
+ "limits": [
+  "One virtual machine on one Windows workstation. Wake-up times include the hypervisor's own timer delivery.",
+  "A replay of recorded requests: the physics does not respond to the timing. No closed-loop real-time claim follows.",
+  "One recorded trial (levers, 1 ms physics step) is replayed. Three runs per condition cannot establish a rate or a bound."
+ ]
+}

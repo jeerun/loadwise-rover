@@ -13,6 +13,10 @@ from scripts.host import compiler
 from scripts.provenance import source_sha256
 
 SOURCES = ("runtime/scout_balance.cpp", "include/loadwise/scout_balance.hpp")
+# QNX only. The governor publishes through the status header; the two tools are the status resource
+# manager and the probe that reads it and loads the target.
+SERVICE_SOURCES = (*SOURCES, "include/loadwise/scout_status.hpp", "runtime/scout_statusd.cpp", "runtime/scout_probe.cpp")
+TOOLS = {"scout_statusd": ["-lslog2"], "scout_probe": []}
 
 
 def main():
@@ -31,12 +35,19 @@ def main():
         flags = ["-V" + args.qnx_target, "-D_QNX_SOURCE", *flags]
     elif sys.platform == "win32":
         flags.append("-static")
-    argv = [str(cxx), *flags, SOURCES[0], "-o", str(output.relative_to(ROOT))]
-    print("+", subprocess.list2cmdline(argv), flush=True)
-    subprocess.run(argv, cwd=ROOT, check=True)
+    commands = [[str(cxx), *flags, SOURCES[0], "-o", str(output.relative_to(ROOT)), *(["-lslog2"] if args.qnx_target else [])]]
+    if args.qnx_target:
+        commands += [[str(cxx), *flags, f"runtime/{name}.cpp", "-o", str((directory / name).relative_to(ROOT)), *libraries]
+                     for name, libraries in TOOLS.items()]
+    for argv in commands:
+        print("+", subprocess.list2cmdline(argv), flush=True)
+        subprocess.run(argv, cwd=ROOT, check=True)
     receipt = dict(compiler=Path(cxx).name, compiler_version=subprocess.check_output([cxx, "--version"], text=True).splitlines()[0].strip(),
                    flags=flags, target=args.qnx_target or "host", source_lf_sha256={name: source_sha256(ROOT / name) for name in SOURCES},
                    binary_sha256=hashlib.sha256(output.read_bytes()).hexdigest())
+    if args.qnx_target:
+        receipt.update(libraries=["slog2"], service_source_lf_sha256={name: source_sha256(ROOT / name) for name in SERVICE_SOURCES},
+                       tools_sha256={name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in TOOLS})
     (directory / "scout-build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt, indent=2))
     if not args.qnx_target:
