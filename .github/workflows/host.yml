@@ -1,0 +1,16 @@
+name: Host verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/host.py preflight
+      - run: make test
+      - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
+      - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from bench.run_campaign import (
-    ROOT, GovernorClient, campaign_scenarios, integrate_motion,
+    DEFAULT_CONTROLLER, GovernorClient, campaign_scenarios, integrate_motion,
     load_scenarios, main, reduce_case, scenario, simulate, validate_scenario,
 )
 
@@ -45,7 +45,7 @@ class PlantTests(unittest.TestCase):
 class NativeIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.executable = ROOT / "build" / "governor_cli"
+        cls.executable = DEFAULT_CONTROLLER
         if not cls.executable.is_file():
             raise RuntimeError("Build the real C++ governor with make before integration tests.")
         cls.clients = {mode: GovernorClient(cls.executable, mode) for mode in ("adaptive", "conservative")}
