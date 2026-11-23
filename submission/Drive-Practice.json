@@ -1,0 +1,370 @@
+{
+  "filename": "Drive-Practice.mp4",
+  "bytes": 9132569,
+  "sha256": "e6541c34e390b4148a0851318d2706d48682b44100f5d9d2c6a18ace444e728a",
+  "crf": 20,
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "30.000000",
+      "size": "9132569"
+    }
+  },
+  "evidence": {
+    "source": "submission/Drive-3D.html",
+    "html_sha256": "55418052e96d3dbabec8ee1f9b81f43bf3d028668429ab3bc4189209be7a84d4",
+    "offline": true,
+    "embedded_raster_images": 0,
+    "capture_fps": 12,
+    "physics_owner": "Browser practice yard",
+    "clock": "One browser animation callback every 1/12 s. The game performs all fixed-step updates.",
+    "input_log": [
+      {
+        "frame": 0,
+        "click": "[data-camera=\"Orbit\"]"
+      },
+      {
+        "frame": 0,
+        "drag": "orbit",
+        "from": [
+          720,
+          305
+        ],
+        "to": [
+          500,
+          287
+        ]
+      },
+      {
+        "frame": 48,
+        "click": "[data-camera=\"Cockpit\"]"
+      },
+      {
+        "frame": 48,
+        "click": "#start"
+      },
+      {
+        "frame": 132,
+        "click": "[data-camera=\"Chase\"]"
+      },
+      {
+        "frame": 288,
+        "click": "#reset"
+      },
+      {
+        "frame": 288,
+        "click": "#yard"
+      },
+      {
+        "frame": 288,
+        "code": "KeyW",
+        "pressed": true
+      },
+      {
+        "frame": 295,
+        "code": "KeyA",
+        "pressed": true
+      },
+      {
+        "frame": 301,
+        "code": "KeyA",
+        "pressed": false
+      },
+      {
+        "frame": 301,
+        "code": "KeyD",
+        "pressed": true
+      },
+      {
+        "frame": 308,
+        "code": "KeyD",
+        "pressed": false
+      },
+      {
+        "frame": 314,
+        "code": "KeyW",
+        "pressed": false
+      },
+      {
+        "frame": 314,
+        "code": "Space",
+        "pressed": true
+      },
+      {
+        "frame": 328,
+        "code": "Space",
+        "pressed": false
+      }
+    ],
+    "rehearsal": false,
+    "gl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "http_requests": 0,
+    "frames_observed": 360
+  },
+  "captions": [
+    "Transfer Yard runs in the browser. Drag the orbit camera to inspect the secured load and its front and rear wheel supports.",
+    "Start auto delivery and switch to the cockpit. The picker approaches the first crossing and the vehicle yields.",
+    "Chase view shows the vehicle clearing the next gate and responding to the second pedestrian crossing.",
+    "The vehicle returns to the center line and settles inside the marked dock. Check the contact count at delivery.",
+    "A fresh run under manual control. W accelerates, A and D steer, and Space applies the service brake."
+  ],
+  "scenes": [
+    {
+      "source": "submission/Drive-3D.html",
+      "kind": "playable-browser-controls",
+      "camera": "Orbit",
+      "first_camera_eye_m": [
+        -1.3428156634817796,
+        -1.729368523061665,
+        1.6215322232333156
+      ],
+      "last_camera_eye_m": [
+        1.5900263272216233,
+        -1.4392712688145612,
+        1.8110203207155218
+      ],
+      "first": {
+        "x_m": 0,
+        "y_m": 0,
+        "yaw_rad": 0,
+        "elapsed_s": 0,
+        "speed_mps": 0,
+        "checkpoints": 0,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "last": {
+        "x_m": 0,
+        "y_m": 0,
+        "yaw_rad": 0,
+        "elapsed_s": 0,
+        "speed_mps": 0,
+        "checkpoints": 0,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "min_speed_mps": 0,
+      "max_speed_mps": 0,
+      "observed_actions": [
+        "clear"
+      ],
+      "min_axle_stroke_m": 0,
+      "max_axle_stroke_m": 0,
+      "seconds": 4,
+      "screen_samples": 48
+    },
+    {
+      "source": "submission/Drive-3D.html",
+      "kind": "playable-browser-controls",
+      "camera": "Cockpit",
+      "first_camera_eye_m": [
+        0.06301848472235155,
+        1.597663794550649e-05,
+        0.738
+      ],
+      "last_camera_eye_m": [
+        3.622867585776439,
+        0.882821105748773,
+        0.878
+      ],
+      "first": {
+        "x_m": 0.0030184867534880206,
+        "y_m": 3.6457942183790555e-07,
+        "yaw_rad": 0.0002602009783306081,
+        "elapsed_s": 0.075,
+        "speed_mps": 0.07229094817891078,
+        "checkpoints": 0,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "last": {
+        "x_m": 3.5654025548883927,
+        "y_m": 0.9000771257138711,
+        "yaw_rad": -0.29172036750070185,
+        "elapsed_s": 7.000000000000138,
+        "speed_mps": 0.7204301661658036,
+        "checkpoints": 1,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "min_speed_mps": 0,
+      "max_speed_mps": 1.1,
+      "observed_actions": [
+        "clear",
+        "left",
+        "brake",
+        "right"
+      ],
+      "min_axle_stroke_m": -0.02263800536912884,
+      "max_axle_stroke_m": 0,
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "source": "submission/Drive-3D.html",
+      "kind": "playable-browser-controls",
+      "camera": "Chase",
+      "first_camera_eye_m": [
+        1.8769461295815502,
+        0.5727591292708042,
+        1.3415200667747655
+      ],
+      "last_camera_eye_m": [
+        5.984841584349275,
+        -1.9307322951130854,
+        1.3256896536780536
+      ],
+      "first": {
+        "x_m": 3.6253872548454007,
+        "y_m": 0.880190234009254,
+        "yaw_rad": -0.3452987925692566,
+        "elapsed_s": 7.083333333333475,
+        "speed_mps": 0.7893641073680508,
+        "checkpoints": 1,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "last": {
+        "x_m": 7.463072039275801,
+        "y_m": -0.9476783928257595,
+        "yaw_rad": 0.0675110651831575,
+        "elapsed_s": 13.999999999999845,
+        "speed_mps": 0.5672109931327456,
+        "checkpoints": 2,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "min_speed_mps": 0,
+      "max_speed_mps": 1.1,
+      "observed_actions": [
+        "clear",
+        "right",
+        "brake"
+      ],
+      "min_axle_stroke_m": 0,
+      "max_axle_stroke_m": 0.015830413096712008,
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "source": "submission/Drive-3D.html",
+      "kind": "playable-browser-controls",
+      "camera": "Chase",
+      "first_camera_eye_m": [
+        6.057601818234638,
+        -1.9593689221232728,
+        1.3239414318724987
+      ],
+      "last_camera_eye_m": [
+        9.35701494187761,
+        -0.7733752269690322,
+        1.2015200667747654
+      ],
+      "first": {
+        "x_m": 7.513614900370032,
+        "y_m": -0.9436986226041746,
+        "yaw_rad": 0.08974170388323012,
+        "elapsed_s": 14.083333333333174,
+        "speed_mps": 0.6419838979243375,
+        "checkpoints": 2,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "last": {
+        "x_m": 10.951547068063647,
+        "y_m": 0.0070269457824651245,
+        "yaw_rad": -0.06420017194444205,
+        "elapsed_s": 19.208333333332885,
+        "speed_mps": 0,
+        "checkpoints": 4,
+        "delivered": true,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": true
+      },
+      "min_speed_mps": 0,
+      "max_speed_mps": 1.1,
+      "observed_actions": [
+        "clear"
+      ],
+      "min_axle_stroke_m": 0,
+      "max_axle_stroke_m": 0.023436644206609507,
+      "seconds": 6,
+      "screen_samples": 72
+    },
+    {
+      "source": "submission/Drive-3D.html",
+      "kind": "playable-browser-controls",
+      "camera": "Chase",
+      "first_camera_eye_m": [
+        -1.538161163069842,
+        -0.8810933773157807,
+        1.2015200667747654
+      ],
+      "last_camera_eye_m": [
+        1.1103387966595062,
+        -0.5939397503038047,
+        1.3279069162342036
+      ],
+      "first": {
+        "x_m": 0.003018486784416644,
+        "y_m": 0,
+        "yaw_rad": 0,
+        "elapsed_s": 0.075,
+        "speed_mps": 0.07229094817891078,
+        "checkpoints": 0,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": false
+      },
+      "last": {
+        "x_m": 2.4969746734160796,
+        "y_m": 0.5145733068886456,
+        "yaw_rad": 0.1550397887211224,
+        "elapsed_s": 5.991666666666754,
+        "speed_mps": 0,
+        "checkpoints": 0,
+        "delivered": false,
+        "contacts": 0,
+        "pedestrian_contacts": 0,
+        "auto": false
+      },
+      "min_speed_mps": 0,
+      "max_speed_mps": 1.65,
+      "observed_actions": [
+        "clear"
+      ],
+      "min_axle_stroke_m": -0.02351452822024954,
+      "max_axle_stroke_m": 0,
+      "seconds": 6,
+      "screen_samples": 72
+    }
+  ]
+}

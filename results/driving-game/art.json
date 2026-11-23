@@ -1,0 +1,17 @@
+{
+  "scene": "Transfer Yard",
+  "coordinate_system": "metres; +X follows the delivery route, +Y is left, +Z is up",
+  "environment": "The warehouse, loading apron, parked vehicles and horizon structures are generated at world coordinates. All cameras render the same geometry with a perspective projection and a depth buffer.",
+  "sources": [
+    {
+      "file": "operator_ui/static/drive3d_scene.js",
+      "role": "Vehicle bodywork, wheels, animated workers, terrain, lights, surface shading and draw passes"
+    },
+    {
+      "file": "operator_ui/static/drive3d_props.js",
+      "role": "Original industrial geometry, painted sign atlas and dispatch-yard set dressing"
+    }
+  ],
+  "generated_photographic_assets": [],
+  "evidence_scope": "The visual scene belongs to the interactive browser practice. QNX steering and axle trials retain their own Gazebo geometry, clocks and record identifiers."
+}

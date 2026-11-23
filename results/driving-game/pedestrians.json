@@ -1,0 +1,81 @@
+{
+  "environment": "browser-equivalent finite bicycle practice in Node",
+  "with_prediction": {
+    "delivered": true,
+    "completed_without_contact": true,
+    "static_contacts": 0,
+    "person_contact": null,
+    "elapsed_s": 19.208,
+    "final_position_m": [
+      10.9515,
+      0.007
+    ],
+    "minimum_body_clearance_m": 0.2244,
+    "observed_reversal": true,
+    "events": [
+      [
+        0.01,
+        "clear",
+        null
+      ],
+      [
+        3.51,
+        "left",
+        "picker"
+      ],
+      [
+        3.61,
+        "brake",
+        "picker"
+      ],
+      [
+        6.21,
+        "right",
+        "picker"
+      ],
+      [
+        7.01,
+        "clear",
+        null
+      ],
+      [
+        10.71,
+        "right",
+        "inspector"
+      ],
+      [
+        10.81,
+        "brake",
+        "inspector"
+      ],
+      [
+        13.41,
+        "clear",
+        null
+      ]
+    ]
+  },
+  "same_route_without_prediction": {
+    "delivered": true,
+    "completed_without_contact": false,
+    "static_contacts": 0,
+    "person_contact": {
+      "id": "picker",
+      "time_s": 5.283
+    },
+    "elapsed_s": 13.117,
+    "final_position_m": [
+      10.9515,
+      0.007
+    ],
+    "minimum_body_clearance_m": -0.21,
+    "observed_reversal": false,
+    "events": [
+      [
+        0.01,
+        "manual-path",
+        null
+      ]
+    ]
+  }
+}
