@@ -58,12 +58,12 @@ def utc():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def bundle_info(folder, arch):
+def bundle_info(folder, arch, extra_elfs=()):
     result = {}
-    for name in FILES:
+    for name in FILES + extra_elfs:
         path = folder / name
         require(path.is_file() and not path.is_symlink(), "missing_or_linked_bundle_file:" + name)
-        if name in ELFS:
+        if name not in ASSETS:
             with path.open("rb") as stream:
                 header = stream.read(20)
             require(len(header) == 20 and header[:6] == b"\x7fELF\x02\x01" and
@@ -242,9 +242,11 @@ class Proof:
         self.configure_trust()
         if a.identity_file:
             require(a.identity_file.is_file(), "specified_openssh_identity_file_missing")
-        hashes = bundle_info(a.bundle, a.arch)
+        extra = ("governor_tests",) if a.starter_suite else ()
+        sources = SOURCE + (("tests/governor_tests.cpp",) if a.starter_suite else ())
+        hashes = bundle_info(a.bundle, a.arch, extra)
         self.report["local_bundle_sha256"] = hashes
-        self.report["checkout_source_sha256_lf"] = {p: source_sha256(ROOT / p) for p in SOURCE}
+        self.report["checkout_source_sha256_lf"] = {p: source_sha256(ROOT / p) for p in sources}
         self.report["runner_sha256_lf"] = source_sha256(Path(__file__))
         self.report["route_reference_sha256_lf"] = source_sha256(ROUTE_REF)
         if a.build_log:
@@ -256,11 +258,11 @@ class Proof:
                           cwd=ROOT, remote=False)
         require(rev == a.source_revision, "source_revision_unavailable")
         tracked = self.launch("source_inventory",
-                              ["git", "ls-tree", "-r", "--name-only", a.source_revision, "--", *SOURCE],
+                              ["git", "ls-tree", "-r", "--name-only", a.source_revision, "--", *sources],
                               cwd=ROOT, remote=False)
-        require(set(tracked.splitlines()) == set(SOURCE), "required_build_sources_missing_at_revision")
+        require(set(tracked.splitlines()) == set(sources), "required_build_sources_missing_at_revision")
         self.launch("build_sources_match_declared_revision",
-                    ["git", "diff", "--quiet", a.source_revision, "--", *SOURCE], cwd=ROOT, remote=False)
+                    ["git", "diff", "--quiet", a.source_revision, "--", *sources], cwd=ROOT, remote=False)
         identity = self.launch("guest_identity", self.ssh("uname -s && uname -r && uname -m && uname -p"))
         self.report["guest_identity"] = trusted_identity(identity, a.arch)
         self.save()
@@ -271,17 +273,17 @@ class Proof:
         self.report["target_watchdog"] = watchdog
         self.launch("create_unique_directory", self.ssh("umask 077 && mkdir " + self.dir))
         scp = ["scp", "-B", "-q", *self.options, "-P", str(a.ssh_port)]
-        self.launch("upload", [*scp, *("./" + n for n in FILES), self.destination + ":" + self.dir + "/"],
+        self.launch("upload", [*scp, *("./" + n for n in hashes), self.destination + ":" + self.dir + "/"],
                     cwd=a.bundle, timeout=90)
         # Round-trip with SFTP so target utilities and hash-output formats need not match the host.
         with tempfile.TemporaryDirectory(prefix="lw-proof-") as temp:
             self.launch("download_verify", [*scp, *(self.destination + ":" + self.dir + "/" + n
-                                                    for n in FILES), "."], cwd=temp, timeout=90)
-            received = {n: sha(Path(temp) / n) for n in FILES}
+                                                    for n in hashes), "."], cwd=temp, timeout=90)
+            received = {n: sha(Path(temp) / n) for n in hashes}
         self.report["guest_roundtrip_sha256"] = received
         self.save()
         require(received == hashes, "deployed_bytes_do_not_match_bundle")
-        self.launch("permissions", self.in_run("chmod 700 " + " ".join(ELFS)))
+        self.launch("permissions", self.in_run("chmod 700 " + " ".join(ELFS + extra)))
 
     def suite(self):
         identity = self.report["guest_identity"]
@@ -290,6 +292,9 @@ class Proof:
         stdin = "\n".join(line for line, _ in LEGACY) + "\n"
         self.report["legacy_stdin"] = stdin.splitlines()
         self.test("legacy_decisions", "5 ./governor_cli adaptive", legacy_ok, data=stdin.encode())
+        if self.args.starter_suite:
+            self.test("starter_124_checks", "5 ./governor_tests",
+                      lambda t: t == "C++ governor: 124 checks passed (host only).")
         self.test("lw1_checks", "5 ./protocol_checks", lambda t: t == "32 protocol checks passed")
         self.test("lw2_checks", "5 ./route_checks", lambda t: t == "39 LW2 checks passed")
         self.test("route_and_steering", "5 ./route_governor < route_cases.txt", route_ok)
@@ -304,41 +309,57 @@ class Proof:
                 self.launch("receiver_" + name + "_log", self.in_run("cat supervision/" + name + ".log"),
                             output=True, accept_failure=True)
 
-    def dock(self):
+    def plant(self, name):
+        faults = name == "faults"
+        scenario = "faults" if faults else "mission"
+        run_id = self.run_id + "-f" if faults else self.run_id
+        service_log = name + ".log"
         # A foreground target-side watchdog bounds service lifetime if host connectivity is lost.
         service = self.in_run("umask 077 && exec " + self.report["target_watchdog"] +
                               " -k 2 24 ./governord " + str(self.args.guest) +
-                              " 0 " + self.run_id + " adaptive >dock.log 2>&1")
+                              " 0 " + run_id + " adaptive >" + service_log + " 2>&1")
         with subprocess.Popen(service, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL) as daemon:
             try:
-                line = self.launch("dock_ready", self.in_run(
-                    "i=0; while [ \"$i\" -lt 6 ]; do if [ -f dock.log ] && grep '^READY ' dock.log; "
+                line = self.launch(name + "_ready", self.in_run(
+                    "i=0; while [ \"$i\" -lt 6 ]; do if [ -f " + service_log + " ] && grep '^READY ' " + service_log + "; "
                     "then exit 0; fi; i=$((i+1)); sleep 1; done; exit 1"), timeout=12, output=True)
-                ready = re.fullmatch(r"READY (\d+) " + self.run_id + r" qnx-pulse governor=(\d+) receiver=(\d+)", line)
-                require(ready and 0 < int(ready[1]) <= 65535 and ready[2] != ready[3], "dock:invalid_qnx_ready")
-                self.launch("external_dock", [sys.executable, str(ROOT / "runtime/integration.py"),
-                            "--remote", str(self.args.guest) + ":" + ready[1], "--run-id", self.run_id,
-                            "--scenario", "mission", "--out", str(self.args.out / "dock")],
-                            cwd=ROOT, timeout=18, remote=False)
-                folder = self.args.out / "dock"
+                ready = re.fullmatch(r"READY (\d+) " + run_id + r" qnx-pulse governor=(\d+) receiver=(\d+)", line)
+                require(ready and 0 < int(ready[1]) <= 65535 and ready[2] != ready[3], name + ":invalid_qnx_ready")
+                self.launch("external_" + name, [sys.executable, str(ROOT / "runtime/integration.py"),
+                            "--remote", str(self.args.guest) + ":" + ready[1], "--run-id", run_id,
+                            "--scenario", scenario, "--out", str(self.args.out / name)],
+                            cwd=ROOT, timeout=18, remote=False, accept_failure=True)
+                host_exit = self.report["steps"][-1]["exit"]
+                folder = self.args.out / name
                 report = json.loads((folder / "integration.json").read_text())
-                require(report["mode"] == "external" and report["run_id"] == self.run_id and
-                        report["completed"] is True and report["checks"] and all(report["checks"].values()),
-                        "dock:uncorrelated_or_incomplete")
-                self.report["dock"] = {"checks": report["checks"], "final_clearance_m": report["final_clearance_m"],
-                                       "native_governord_sha256": self.report["guest_roundtrip_sha256"]["governord"],
-                                       "sha256": {f: sha(folder / f) for f in ("integration.json", "trace.csv")}}
+                require(report["mode"] == "external" and report["run_id"] == run_id and
+                        report["scenario"] == scenario, name + ":uncorrelated_run")
+                record = {"run_id": run_id, "checks": report["checks"], "final_clearance_m": report["final_clearance_m"],
+                          "native_governord_sha256": self.report["guest_roundtrip_sha256"]["governord"],
+                          "sha256": {f: sha(folder / f) for f in ("integration.json", "trace.csv")}}
+                self.report[name] = record
+                if faults:
+                    # The remote producer remains alive while the host deliberately disconnects its link.
+                    record["final_fault"] = "host disconnect of external link"
+                    events = {event["tick"]: event for event in report["events"]}
+                    require(events.get(115, {}).get("exit_code") is not None and
+                            events.get(325, {}).get("event") == "disconnect external governor link at host",
+                            "faults:missing_termination_or_link_disconnect_evidence")
+                else:
+                    require(report["completed"] is True, "dock:incomplete")
+                require(host_exit == 0 and report["checks"] and all(report["checks"].values()),
+                        name + ":host_predicate_failed")
             finally:
                 try:
-                    self.report["dock_service_ssh_exit"] = daemon.wait(timeout=32)
+                    self.report[name + "_service_ssh_exit"] = daemon.wait(timeout=32)
                 except subprocess.TimeoutExpired:
                     daemon.kill()
                     daemon.wait()
-                    raise ProofFailure("dock:target_watchdog_exit_unobserved") from None
-                self.launch("dock_service_log", self.in_run("cat dock.log"), output=True, accept_failure=True)
-        require(self.report["dock_service_ssh_exit"] in (124, 137, 143),
-                "dock:unexpected_watchdog_exit")
+                    raise ProofFailure(name + ":target_watchdog_exit_unobserved") from None
+                self.launch(name + "_service_log", self.in_run("cat " + service_log), output=True, accept_failure=True)
+        require(self.report[name + "_service_ssh_exit"] in (124, 137, 143),
+                name + ":unexpected_watchdog_exit")
 
     def run(self):
         self.save()
@@ -347,7 +368,9 @@ class Proof:
             self.suite()
             self.report["native_suite"] = "passed"
             if self.args.dock:
-                self.dock()
+                self.plant("dock")
+            if self.args.faults:
+                self.plant("faults")
             self.report["status"] = "passed"
         except KeyboardInterrupt:
             self.report["status"] = "interrupted"
@@ -376,6 +399,8 @@ def main():
                         help="use AES-256-CTR with HMAC-SHA2-256-ETM for this guest's SSH and SCP")
     parser.add_argument("--out", required=True, type=Path, help="new receipt directory")
     parser.add_argument("--dock", action="store_true", help="also run ordinary external LW1 finite-plant docking")
+    parser.add_argument("--faults", action="store_true", help="run a separate external LW1 fault trial with host link disconnect")
+    parser.add_argument("--starter-suite", action="store_true", help="also deploy and run the original 124-check governor_tests ELF")
     args = parser.parse_args()
     if (not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}", args.user) or
             not re.fullmatch(r"[0-9a-f]{40}", args.source_revision) or not 1 <= args.ssh_port <= 65535 or

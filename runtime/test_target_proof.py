@@ -22,7 +22,7 @@ class TargetProofTests(unittest.TestCase):
         self.runner = proof.Proof(argparse.Namespace(
             out=self.folder, guest=ipaddress.IPv4Address("127.0.0.1"), user="offline_fixture",
             arch="x86_64", bundle=self.folder, source_revision="0" * 40, ssh_port=22,
-            identity_file=None, known_hosts=None, qnx_ssh_sha2=False, build_log=None, dock=False))
+            identity_file=None, known_hosts=None, qnx_ssh_sha2=False, build_log=None, starter_suite=False, dock=False, faults=False))
 
     def test_missing_and_empty_pin_rejected_before_network(self):
         pin = self.folder / "known hosts"

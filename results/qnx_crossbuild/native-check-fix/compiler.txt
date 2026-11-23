@@ -1,0 +1,37 @@
+Windows cmd.exe after call <sdp>\qnxsdp-env.bat. External paths redacted.
+
+<checkout>>if errorlevel 1 exit /b 1
+
+<checkout>>where q++   && q++ --version   && q++ -V
+<sdp>\host\win64\x86_64\usr\bin\q++.exe
+Toolchain:  gcc	Version:  12.2.0
+
+cc: targets available in <sdp>/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+
+<checkout>>exit /b 0
+
+<checkout>>if errorlevel 1 exit /b 1
+
+<checkout>>.venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE --version
+Toolchain:  gcc	Version:  12.2.0
+
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -DLOADWISE_TEST_RECEIVER_STARTUP_EXIT runtime/governord.cpp src/governor.cpp -lsocket -o build\gcc_ntox86_64\receiver_startup_probe
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/governord.cpp src/governor.cpp -lsocket -o build\gcc_ntox86_64\governord
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/protocol_checks.cpp src/governor.cpp -o build\gcc_ntox86_64\protocol_checks
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/hello_qnx.cpp -o build\gcc_ntox86_64\hello_qnx
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/reply_probe.cpp -o build\gcc_ntox86_64\reply_probe
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE src/route_governor.cpp -o build\gcc_ntox86_64\route_governor
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE src/governor_cli.cpp src/governor.cpp -o build\gcc_ntox86_64\governor_cli
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -DLOADWISE_ROUTE -Ibuild\gcc_ntox86_64 runtime/governord.cpp -lsocket -o build\gcc_ntox86_64\route_governord
++ <sdp>/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -Ibuild\gcc_ntox86_64 route_net/checks.cpp -o build\gcc_ntox86_64\route_checks
+
+<checkout>>exit /b 0
+
+<checkout>>q++ -Vgcc_ntox86_64 -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Iinclude src/governor.cpp tests/governor_tests.cpp -o build/gcc_ntox86_64/governor_tests
