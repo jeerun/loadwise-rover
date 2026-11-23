@@ -23,5 +23,15 @@ jobs:
       - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
       - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
       - run: python operator_ui/check_api.py
-      - run: python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture
+      - run: python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture runtime.test_expiry_latch
       - run: python scripts/check_demo.py
+      - name: Preserve finite-plant diagnostics when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: host-plant-traces-${{ github.run_attempt }}
+          path: |
+            build/ci-faults/
+            build/ci-docking/
+          if-no-files-found: ignore
+          retention-days: 7
