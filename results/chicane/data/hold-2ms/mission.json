@@ -1,0 +1,123 @@
+{
+  "schema": "loadwise-chicane-mission/1",
+  "case": "hold",
+  "run_id": "chicane-d8c31e1cb3ffd698",
+  "producer": "host-cpp-lockstep",
+  "engine": "Gazebo Sim 8 / DART",
+  "python": "3.14.10",
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "profile": "raised_centered",
+  "parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "clock": "Gazebo simulated seconds",
+  "step_s": 0.002,
+  "control_step_s": 0.02,
+  "outcome": "contact",
+  "terminal_cause": "stalled",
+  "passed": false,
+  "gate_hits": [],
+  "events": {
+    "release_s": null,
+    "gate_a_s": null,
+    "gate_b_s": null,
+    "return_s": null,
+    "contact_s": 2.976,
+    "docked_s": null
+  },
+  "checks": {
+    "docked": false,
+    "gates": false,
+    "upright": true,
+    "in_road": true,
+    "sweep": false,
+    "no_contact": false
+  },
+  "min_clearance_m": -0.04217676773787008,
+  "min_road_margin_m": 1.2603298113532455,
+  "peak_roll_deg": 3.082590808204313,
+  "peak_pitch_deg": 4.525611006934081,
+  "contact_pairs": [
+    "block_a::barrier::body | rover::wheel_fr::tire",
+    "block_a::barrier::body | rover::wheel_fl::tire"
+  ],
+  "contact_packet_count": 809,
+  "terminal": {
+    "time_s": 5.0200000000000005,
+    "x_m": 2.3953969596424662,
+    "y_m": -0.011341364310376365,
+    "z_m": -5.670632735271931e-07,
+    "yaw_rad": -0.024066753599099405,
+    "roll_deg": 5.9597399865899465e-06,
+    "pitch_deg": -4.140863871927381e-05,
+    "speed_mps": 2.1192199098262626e-05,
+    "nominal_mps": 1.1,
+    "target_mps": 1.1,
+    "request_curvature_1pm": 0.16240047714434,
+    "curvature_1pm": 0.162400222366,
+    "force_n": 120.0,
+    "clearance_m": -0.009399612706447402,
+    "road_margin_m": 1.3286384520276058,
+    "steer_reason": "CLEAR",
+    "speed_reason": "CLEAR",
+    "infeasible": false
+  },
+  "samples": 251,
+  "plan_sha256": "10a4f456d4e4a737b7d1820437843d92123eedf403f10ca67f029264edc32902",
+  "source_revision": "e60ecf7b532f802e81b8117b3028d6596fa74054",
+  "source_sha256_lf": {
+    "gazebo_bridge/chicane_trial.py": "ed66cb06a4099031a1b231079715dddf5623b417ca6ad6cfd2f7aab57af245c1",
+    "sim/chicane_world.py": "6719bf006f0a82a5293e12bd8c5f98f8e04d2ba9c6f1e20da1b93fd3cc1b2adf",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "artifact_sha256": {
+    "world.sdf": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651",
+    "trace.csv": "23c85dd77c8e2b439a928aead39a5e68700d460ff27e77c3e3b6f42f5b9930e5",
+    "poses.json.gz": "25795d9866b15ec58f5975cb05430bb6cec750e39a24ba2ab6d930310f39b18e",
+    "commands.json.gz": "14ac36e7cb3b1460f33a1cb5302b297183a40cc49c70de7eb3a3374b892da9c9",
+    "contacts.json": "e5070b49062f0ff0742409a464009ec9303663a107bd921174b3f1af04605c7b",
+    "contact-packets.json.gz": "df39a62e2173c414c2e2f033ddc57d55a43b37588eedda7a8c7fd3fcbb1b1c27"
+  }
+}

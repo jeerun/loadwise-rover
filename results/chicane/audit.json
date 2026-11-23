@@ -1,0 +1,279 @@
+{
+  "schema": "loadwise-chicane-audit/1",
+  "plan_sha256": "10a4f456d4e4a737b7d1820437843d92123eedf403f10ca67f029264edc32902",
+  "outcomes_agree_across_steps": true,
+  "matched_inputs": {
+    "2ms": {
+      "occupied_world_sha256": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651",
+      "matching_pre_release_frames": 61
+    },
+    "1ms": {
+      "occupied_world_sha256": "6dc08a4480b0f6c5c9bb6d6fbdc0b550d26511e3b02ebbb15ff3de8e22007aee",
+      "matching_pre_release_frames": 61
+    }
+  },
+  "runs": {
+    "empty-2ms": {
+      "run_id": "chicane-94be3347a4bd91b5",
+      "case": "empty",
+      "step_s": 0.002,
+      "producer": "host-cpp-lockstep",
+      "outcome": "docked",
+      "passed": true,
+      "terminal_cause": "docked",
+      "terminal_s": 11.84,
+      "docked_s": 11.84,
+      "gate_hits": [
+        {
+          "name": "gate_a",
+          "time_s": 3.527281076482076,
+          "y_m": 2.331639183144107e-19,
+          "passed": false
+        },
+        {
+          "name": "gate_b",
+          "time_s": 7.163644712844536,
+          "y_m": 3.569156261417372e-19,
+          "passed": false
+        },
+        {
+          "name": "return",
+          "time_s": 9.890917440117015,
+          "y_m": 2.1195270785686072e-19,
+          "passed": true
+        }
+      ],
+      "release_s": null,
+      "first_contact_s": null,
+      "positive_contact_samples": 0,
+      "contact_pairs": [],
+      "min_swept_gap_m": null,
+      "independent_20ms_swept_gap_m": null,
+      "min_road_margin_m": 1.3499999999999999,
+      "peak_roll_deg": 1.3073757885280439e-15,
+      "peak_pitch_deg": 1.4245592797063517e-06,
+      "commands": 1184
+    },
+    "empty-1ms": {
+      "run_id": "chicane-cd3f3cf319446f82",
+      "case": "empty",
+      "step_s": 0.001,
+      "producer": "host-cpp-lockstep",
+      "outcome": "docked",
+      "passed": true,
+      "terminal_cause": "docked",
+      "terminal_s": 11.84,
+      "docked_s": 11.84,
+      "gate_hits": [
+        {
+          "name": "gate_a",
+          "time_s": 3.527821388263792,
+          "y_m": 9.050955953561934e-20,
+          "passed": false
+        },
+        {
+          "name": "gate_b",
+          "time_s": 7.164185024626435,
+          "y_m": 6.843328351399117e-20,
+          "passed": false
+        },
+        {
+          "name": "return",
+          "time_s": 9.891457751900381,
+          "y_m": 1.0073857522223167e-19,
+          "passed": true
+        }
+      ],
+      "release_s": null,
+      "first_contact_s": null,
+      "positive_contact_samples": 0,
+      "contact_pairs": [],
+      "min_swept_gap_m": null,
+      "independent_20ms_swept_gap_m": null,
+      "min_road_margin_m": 1.3499999999999999,
+      "peak_roll_deg": 9.128090280040006e-16,
+      "peak_pitch_deg": 4.1167945385757254e-07,
+      "commands": 1184
+    },
+    "hold-2ms": {
+      "run_id": "chicane-d8c31e1cb3ffd698",
+      "case": "hold",
+      "step_s": 0.002,
+      "producer": "host-cpp-lockstep",
+      "outcome": "contact",
+      "passed": false,
+      "terminal_cause": "stalled",
+      "terminal_s": 5.0200000000000005,
+      "docked_s": null,
+      "gate_hits": [],
+      "release_s": null,
+      "first_contact_s": 2.976,
+      "positive_contact_samples": 1026,
+      "contact_pairs": [
+        "block_a::barrier::body | rover::wheel_fl::tire",
+        "block_a::barrier::body | rover::wheel_fr::tire"
+      ],
+      "min_swept_gap_m": -0.04217676773787008,
+      "independent_20ms_swept_gap_m": -0.04622761267900381,
+      "min_road_margin_m": 1.2603298113532455,
+      "peak_roll_deg": 3.082590808204313,
+      "peak_pitch_deg": 4.525611006934081,
+      "commands": 502
+    },
+    "hold-1ms": {
+      "run_id": "chicane-2815a677108efef2",
+      "case": "hold",
+      "step_s": 0.001,
+      "producer": "host-cpp-lockstep",
+      "outcome": "contact",
+      "passed": false,
+      "terminal_cause": "stalled",
+      "terminal_s": 5.08,
+      "docked_s": null,
+      "gate_hits": [],
+      "release_s": null,
+      "first_contact_s": 2.975,
+      "positive_contact_samples": 2041,
+      "contact_pairs": [
+        "block_a::barrier::body | rover::wheel_fl::tire",
+        "block_a::barrier::body | rover::wheel_fr::tire"
+      ],
+      "min_swept_gap_m": -0.04170266836595796,
+      "independent_20ms_swept_gap_m": -0.04799784016063724,
+      "min_road_margin_m": 1.2595490331519272,
+      "peak_roll_deg": 3.0603202098042677,
+      "peak_pitch_deg": 4.5390582652435,
+      "commands": 508
+    },
+    "early-2ms": {
+      "run_id": "chicane-baf29ab03b834823",
+      "case": "early",
+      "step_s": 0.002,
+      "producer": "host-cpp-lockstep",
+      "outcome": "docked",
+      "passed": true,
+      "terminal_cause": "docked",
+      "terminal_s": 12.76,
+      "docked_s": 12.76,
+      "gate_hits": [
+        {
+          "name": "gate_a",
+          "time_s": 3.7425907388975155,
+          "y_m": 0.9026116347545985,
+          "passed": true
+        },
+        {
+          "name": "gate_b",
+          "time_s": 7.914263985157767,
+          "y_m": -0.9004745485770277,
+          "passed": true
+        },
+        {
+          "name": "return",
+          "time_s": 10.818635513058032,
+          "y_m": 0.008630659640145307,
+          "passed": true
+        }
+      ],
+      "release_s": 1.22,
+      "first_contact_s": null,
+      "positive_contact_samples": 0,
+      "contact_pairs": [],
+      "min_swept_gap_m": 0.44364984002271907,
+      "independent_20ms_swept_gap_m": 0.4233843844699136,
+      "min_road_margin_m": 0.4016872044100787,
+      "peak_roll_deg": 1.4828235233017243e-06,
+      "peak_pitch_deg": 1.4245592797063517e-06,
+      "commands": 1276
+    },
+    "early-1ms": {
+      "run_id": "chicane-e11969cbe53b138e",
+      "case": "early",
+      "step_s": 0.001,
+      "producer": "host-cpp-lockstep",
+      "outcome": "docked",
+      "passed": true,
+      "terminal_cause": "docked",
+      "terminal_s": 12.76,
+      "docked_s": 12.76,
+      "gate_hits": [
+        {
+          "name": "gate_a",
+          "time_s": 3.7428066368027624,
+          "y_m": 0.902497495623722,
+          "passed": true
+        },
+        {
+          "name": "gate_b",
+          "time_s": 7.91418882197831,
+          "y_m": -0.9003943760981928,
+          "passed": true
+        },
+        {
+          "name": "return",
+          "time_s": 10.818407572209182,
+          "y_m": 0.008466575200107821,
+          "passed": true
+        }
+      ],
+      "release_s": 1.22,
+      "first_contact_s": null,
+      "positive_contact_samples": 0,
+      "contact_pairs": [],
+      "min_swept_gap_m": 0.44472613849408804,
+      "independent_20ms_swept_gap_m": 0.4233536686701695,
+      "min_road_margin_m": 0.401830603473276,
+      "peak_roll_deg": 4.244993677443873e-07,
+      "peak_pitch_deg": 4.1167945385757254e-07,
+      "commands": 1276
+    },
+    "late-2ms": {
+      "run_id": "chicane-8a268536737c6fa9",
+      "case": "late",
+      "step_s": 0.002,
+      "producer": "host-cpp-lockstep",
+      "outcome": "contact",
+      "passed": false,
+      "terminal_cause": "stalled",
+      "terminal_s": 4.84,
+      "docked_s": null,
+      "gate_hits": [],
+      "release_s": 2.82,
+      "first_contact_s": 2.964,
+      "positive_contact_samples": 777,
+      "contact_pairs": [
+        "block_a::barrier::body | rover::wheel_fr::tire"
+      ],
+      "min_swept_gap_m": -0.012336489916232981,
+      "independent_20ms_swept_gap_m": -0.04304794992936445,
+      "min_road_margin_m": 1.2791827164016225,
+      "peak_roll_deg": 0.5496140402286442,
+      "peak_pitch_deg": 5.597387282760667,
+      "commands": 484
+    },
+    "late-1ms": {
+      "run_id": "chicane-8904d5db457be474",
+      "case": "late",
+      "step_s": 0.001,
+      "producer": "host-cpp-lockstep",
+      "outcome": "contact",
+      "passed": false,
+      "terminal_cause": "stalled",
+      "terminal_s": 4.88,
+      "docked_s": null,
+      "gate_hits": [],
+      "release_s": 2.82,
+      "first_contact_s": 2.962,
+      "positive_contact_samples": 1448,
+      "contact_pairs": [
+        "block_a::barrier::body | rover::wheel_fr::tire"
+      ],
+      "min_swept_gap_m": -0.011798656643725293,
+      "independent_20ms_swept_gap_m": -0.042790888204858914,
+      "min_road_margin_m": 1.274567732010345,
+      "peak_roll_deg": 0.5780314280410669,
+      "peak_pitch_deg": 5.6561250739772575,
+      "commands": 488
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-chicane-plan/1",
+  "question": "Can the same raised, rigid 30 kg load pass two stationary obstructions on alternate sides and stop after returning to center?",
+  "profile": "raised_centered",
+  "road": {"x_min_m": -0.75, "x_max_m": 12.0, "left_edge_m": 1.65, "right_edge_m": -1.65},
+  "obstacles": [
+    {"name": "block_a", "center_m": [3.0, -0.72, 0.325], "size_m": [0.38, 1.74, 0.65]},
+    {"name": "block_b", "center_m": [7.0, 0.72, 0.325], "size_m": [0.38, 1.74, 0.65]}
+  ],
+  "gates": [
+    {"name": "gate_a", "x_m": 3.0, "min_y_m": 0.60, "max_y_m": 1.35},
+    {"name": "gate_b", "x_m": 7.0, "min_y_m": -1.35, "max_y_m": -0.60},
+    {"name": "return", "x_m": 10.0, "min_y_m": -0.25, "max_y_m": 0.25}
+  ],
+  "path_xy_m": [[0.0,0.0],[0.65,0.0],[2.40,0.89],[3.60,0.89],[6.40,-0.89],[7.60,-0.89],[9.85,0.0],[11.0,0.0]],
+  "cases": {
+    "empty": {"obstacles": false, "request_x_m": null, "required_gates": []},
+    "hold": {"obstacles": true, "request_x_m": null, "required_gates": ["gate_a","gate_b","return"]},
+    "early": {"obstacles": true, "request_x_m": 0.45, "required_gates": ["gate_a","gate_b","return"]},
+    "late": {"obstacles": true, "request_x_m": 2.22, "required_gates": ["gate_a","gate_b","return"]}
+  },
+  "control": {"nominal_mps": 1.10, "lookahead_m": 0.55, "max_request_1pm": 2.1, "speed_stop_time_s": 0.55, "governor_stop_line_x_m": 11.36, "sample_s": 0.02, "command_delay_s": 0.08, "settle_s": 0.5, "horizon_s": 22.0, "stalled_window_s": 1.2},
+  "acceptance": {"dock_x_m": 11.0, "dock_x_tolerance_m": 0.07, "dock_y_tolerance_m": 0.16, "dock_yaw_tolerance_deg": 8.0, "dock_speed_mps": 0.04, "dock_dwell_s": 0.30, "max_abs_roll_pitch_deg": 15.0, "min_road_margin_m": 0.0, "min_swept_gap_m": 0.0},
+  "budget": "Eight trajectories. Run empty, hold, early and late at 2 ms and 1 ms. Fixed path, fixed physical parameters, no randomness or retuning from outcomes.",
+  "criteria": "A pass requires the first forward station crossings in the declared intervals, an upright secured load throughout, footprint inside the painted road, positive modeled swept obstacle clearance, no named rover/obstacle solver contact, and a stationary dock dwell. Empty is a straight calibration without obstacles or gate requirements. A 15 degree excursion is a failed upright criterion and is distinct from a physical rollover.",
+  "time_domains": "Rows use simulated seconds since the initial spawn. Both governed speed and curvature have four samples of simulated actuation delay. Host execution, transport and scheduling time do not contribute to simulated time.",
+  "footprint": "The 840 by 600 mm horizontal wheel-envelope rectangle is a conservative upright plan-view proxy. Signed separation is the maximum separating-axis gap against each obstacle box (negative on overlap). Between solver samples take the smaller endpoint separation minus swept center translation and bounding-radius times absolute yaw change. Assumes straight translation and shortest-angle rotation across one 1/2 ms solver interval; the proxy excludes height and wheel unloading. Contact packets remain separate."
+}

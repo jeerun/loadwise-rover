@@ -55,6 +55,8 @@ jobs:
       - run: python operator_ui/export_grade.py --check
       - run: python runtime/check_axle.py results/leveling-climb-native
       - run: python runtime/check_axle.py results/leveling-climb-native-1ms
+      - run: python gazebo_bridge/chicane_audit.py --check
+      - run: python operator_ui/export_chicane.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |
