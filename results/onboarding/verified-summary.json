@@ -1,0 +1,78 @@
+{
+  "revision": "d5a1b43d5025e4bf13301faff1899033df4f3c29",
+  "branch": "main",
+  "relative_hashes_verified": 88,
+  "browser": {
+    "browser": "Chrome/157.0.8103.80",
+    "record": "gazebo_network/low_centered__2000us__4bc5faeee546",
+    "policies": 3,
+    "actual_samples": 248,
+    "zip_bytes": 148806
+  },
+  "profile": "raised_centered",
+  "policy": "adaptive",
+  "docked": true,
+  "terminal": {
+    "time_s": 5.98,
+    "host_elapsed_s": 8.303652200000215,
+    "governor_elapsed_ms": 10336,
+    "tick": 300,
+    "probe": 382,
+    "state_seq": 299,
+    "source_seq": 298,
+    "command_seq": 382,
+    "lease_remaining_ms": 73.22930000009364,
+    "x_m": 5.449857553888711,
+    "y_m": 3.9747825596965183,
+    "s_m": 9.01703907015167,
+    "clearance_m": 0.17521744030348252,
+    "cross_track_m": 0.00014244611128955142,
+    "speed_mps": 0.02893490728196722,
+    "target_mps": 0.0,
+    "nominal_mps": 0.36211971719047437,
+    "requested_curvature_1pm": 0.0038693857137213302,
+    "curvature_1pm": 0.0038691620966708608,
+    "accel_command_mps2": -0.595468792673611,
+    "force_n": -23.1479258255736,
+    "reason": "DOCK",
+    "steer_reason": "CLEAR",
+    "infeasible": false,
+    "ax_mps2": -0.33966101391637077,
+    "ay_mps2": 4.503534639001955e-06,
+    "margin_m": 0.21999969174003087,
+    "roll_deg": 1.7871272847575684e-11,
+    "pitch_deg": 3.641360633694549e-07,
+    "max_wheel_gap_m": -1.7860284029502793e-08,
+    "max_slip_mps": 1.4526980111751539e-06,
+    "complete": true,
+    "line_crossing": false,
+    "rollover": false
+  },
+  "wire_capture": {
+    "file": "packets.csv.gz",
+    "records": 1064,
+    "omitted": 0,
+    "sha256": "2f2d0229a18031a8f3b089b1a6e0163a4fff74ac24a270611a7f836d2b3282ef"
+  },
+  "replay": [
+    {
+      "mode": "nominal",
+      "collision": true,
+      "completed": false,
+      "end_time_s": 5.18
+    },
+    {
+      "mode": "conservative",
+      "collision": false,
+      "completed": true,
+      "end_time_s": 6.3
+    },
+    {
+      "mode": "adaptive",
+      "collision": true,
+      "completed": false,
+      "end_time_s": 5.6000000000000005
+    }
+  ],
+  "working_tree_clean": true
+}

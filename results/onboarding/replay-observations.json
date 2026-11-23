@@ -1,0 +1,64 @@
+{
+  "seed": 7,
+  "source_revision": "75c619ccd980aae1574f7e37d087dfe4efbf4446",
+  "dt_s": 0.02,
+  "sampled_cases": 9,
+  "native_calls": {
+    "conservative": 2911,
+    "adaptive": 5049
+  },
+  "retained_case": {
+    "id": "unmodeled_delay",
+    "description": "Command delay deliberately exceeds the controller's stated reaction budget.",
+    "base_mass_kg": 20.0,
+    "payload_mass_kg": 0.0,
+    "max_payload_kg": 40.0,
+    "brake_force_n": 40.0,
+    "traction_mu": 0.6,
+    "initial_x_m": 0.0,
+    "initial_speed_mps": 0.0,
+    "cruise_speed_mps": 3.0,
+    "accel_mps2": 1.4,
+    "goal_m": 10.0,
+    "obstacle_m": 12.0,
+    "obstacle_active_from_s": 0.0,
+    "obstacle_active_until_s": null,
+    "clear_range_m": 100.0,
+    "reaction_budget_s": 0.25,
+    "margin_m": 0.5,
+    "stale_after_s": 0.25,
+    "command_delay_s": 0.08,
+    "duration_s": 22.0,
+    "faults": [
+      {
+        "kind": "command_delay",
+        "start_s": 1.0,
+        "duration_s": 4.5,
+        "extra_delay_s": 0.35
+      }
+    ]
+  },
+  "replay": [
+    {
+      "mode": "nominal",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.18,
+      "collision_context": "reaction_budget_exceeded"
+    },
+    {
+      "mode": "conservative",
+      "completed": true,
+      "collision": false,
+      "end_time_s": 6.3,
+      "collision_context": "no_collision"
+    },
+    {
+      "mode": "adaptive",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.6000000000000005,
+      "collision_context": "reaction_budget_exceeded"
+    }
+  ]
+}

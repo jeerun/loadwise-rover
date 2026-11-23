@@ -1,0 +1,138 @@
+[
+  {
+    "start_utc": "2026-11-23T10:29:44.237142+00:00",
+    "cwd": "<fresh-temp-root>",
+    "command": "git clone https://github.com/jeerun/loadwise-rover.git",
+    "exit_code": 0,
+    "elapsed_s": 2.433,
+    "output": "Cloning into 'loadwise-rover'..."
+  },
+  {
+    "start_utc": "2026-11-23T10:29:46.671221+00:00",
+    "cwd": "<clone>",
+    "command": "git rev-parse HEAD",
+    "exit_code": 0,
+    "elapsed_s": 0.022,
+    "output": "d5a1b43d5025e4bf13301faff1899033df4f3c29"
+  },
+  {
+    "start_utc": "2026-11-23T10:29:46.693198+00:00",
+    "cwd": "<clone>",
+    "command": "git symbolic-ref --short HEAD",
+    "exit_code": 0,
+    "elapsed_s": 0.02,
+    "output": "main"
+  },
+  {
+    "start_utc": "2026-11-23T10:29:46.713620+00:00",
+    "cwd": "<clone>",
+    "command": "git status --porcelain=v1 --untracked-files=all",
+    "exit_code": 0,
+    "elapsed_s": 0.085,
+    "output": ""
+  },
+  {
+    "start_utc": "2026-11-23T10:29:46.799163+00:00",
+    "cwd": "<clone>",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap.ps1",
+    "exit_code": 0,
+    "elapsed_s": 8.886,
+    "output": "+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe --version\nclang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -static <clone>\\build\\preflight.cpp -o <clone>\\build\\preflight.exe\n+ <clone>\\build\\preflight.exe\nC++17 host ready\n+ git --version\ngit version 2.55.0.windows.5\n{\"system\": \"Windows-11-10.0.26300-SP0\", \"machine\": \"AMD64\", \"python\": \"3.14.5\", \"venv\": true, \"free_GiB\": 1007.9, \"qpp_on_path\": false, \"gz_on_path\": false}\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe --version\nclang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -static src/governor.cpp src/governor_cli.cpp -o <clone>\\build\\governor_cli.exe\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -static src/governor.cpp tests/governor_tests.cpp -o <clone>\\build\\governor_tests.exe\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -static src/route_governor.cpp -o <clone>\\build\\route_governor.exe\n+ <clone>\\build\\governor_tests.exe\nC++ governor: 124 checks passed (host only).\n+ <clone>\\.venv\\Scripts\\python.exe -m unittest discover -s bench/tests -v\ntest_adaptive_and_conservative_complete_normal_mission (test_experiment.NativeIntegrationTests.test_adaptive_and_conservative_complete_normal_mission) ... ok\ntest_delay_outside_assumptions_is_not_hidden (test_experiment.NativeIntegrationTests.test_delay_outside_assumptions_is_not_hidden) ... ok\ntest_envelope_violation_is_distinct_from_collision (test_experiment.NativeIntegrationTests.test_envelope_violation_is_distinct_from_collision) ... ok\ntest_export_and_replay_preserve_actual_metrics (test_experiment.NativeIntegrationTests.test_export_and_replay_preserve_actual_metrics) ... ok\ntest_impossible_initial_stop_is_reported_as_collision (test_experiment.NativeIntegrationTests.test_impossible_initial_stop_is_reported_as_collision) ... ok\ntest_maximum_payload_has_identical_governed_trajectory (test_experiment.NativeIntegrationTests.test_maximum_payload_has_identical_governed_trajectory) ... ok\ntest_reducer_preserves_collision_and_retains_candidates (test_experiment.NativeIntegrationTests.test_reducer_preserves_collision_and_retains_candidates) ... ok\ntest_repeated_simulation_and_inputs_are_deterministic (test_experiment.NativeIntegrationTests.test_repeated_simulation_and_inputs_are_deterministic) ... ok\ntest_stale_data_reaches_native_controller (test_experiment.NativeIntegrationTests.test_stale_data_reaches_native_controller) ... ok\ntest_stopping_forever_before_goal_is_not_success (test_experiment.NativeIntegrationTests.test_stopping_forever_before_goal_is_not_success) ... ok\ntest_temporary_obstruction_allows_resume_and_finish (test_experiment.NativeIntegrationTests.test_temporary_obstruction_allows_resume_and_finish) ... ok\ntest_acceleration_includes_constant_speed_remainder (test_experiment.PlantTests.test_acceleration_includes_constant_speed_remainder) ... ok\ntest_braking_takes_distance_and_time (test_experiment.PlantTests.test_braking_takes_distance_and_time) ... ok\ntest_rejects_nonfinite_or_inconsistent_scenarios (test_experiment.PlantTests.test_rejects_nonfinite_or_inconsistent_scenarios) ... ok\ntest_rejects_unknown_fault_parameters (test_experiment.PlantTests.test_rejects_unknown_fault_parameters) ... ok\ntest_seed_is_reproducible_and_changes_campaign (test_experiment.PlantTests.test_seed_is_reproducible_and_changes_campaign) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.541s\n\nOK\n+ <clone>\\.venv\\Scripts\\python.exe -m unittest discover -s sim -p test_route.py -v\ntest_current_and_approach_turn_infeasibility (test_route.RouteControlTests.test_current_and_approach_turn_infeasibility) ... ok\ntest_finite_delayed_distance (test_route.RouteControlTests.test_finite_delayed_distance) ... ok\ntest_fixed_envelope_and_unequal_adaptive_limit (test_route.RouteControlTests.test_fixed_envelope_and_unequal_adaptive_limit) ... ok\ntest_invalid_packet_recovery_preserves_process (test_route.RouteControlTests.test_invalid_packet_recovery_preserves_process) ... ok\ntest_steering_limits_direction_and_prior_acceleration (test_route.RouteControlTests.test_steering_limits_direction_and_prior_acceleration) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.103s\n\nOK"
+  },
+  {
+    "start_utc": "2026-11-23T10:29:55.686059+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; import sys; print(sys.executable); assert Path(sys.executable).resolve() == (Path.cwd()/'.venv/Scripts/python.exe').resolve(); assert Path(sys.prefix).resolve()==(Path.cwd()/'.venv').resolve()\"",
+    "exit_code": 0,
+    "elapsed_s": 0.048,
+    "output": "<clone>\\.venv\\Scripts\\python.exe"
+  },
+  {
+    "start_utc": "2026-11-23T10:29:55.734619+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe scripts/host.py preflight",
+    "exit_code": 0,
+    "elapsed_s": 0.575,
+    "output": "+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe --version\nclang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -static <clone>\\build\\preflight.cpp -o <clone>\\build\\preflight.exe\n+ <clone>\\build\\preflight.exe\nC++17 host ready\n+ git --version\ngit version 2.55.0.windows.5\n{\"system\": \"Windows-11-10.0.26300-SP0\", \"machine\": \"AMD64\", \"python\": \"3.14.5\", \"venv\": true, \"free_GiB\": 1007.9, \"qpp_on_path\": false, \"gz_on_path\": false}"
+  },
+  {
+    "start_utc": "2026-11-23T10:29:56.310299+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe runtime/build.py",
+    "exit_code": 0,
+    "elapsed_s": 3.863,
+    "output": "+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe --version\nclang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin\nConfiguration file: <LOCALAPPDATA>/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static runtime/governord.cpp src/governor.cpp -lws2_32 -o build\\governord.exe\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static runtime/protocol_checks.cpp src/governor.cpp -o build\\protocol_checks.exe\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static -DLOADWISE_ROUTE -Ibuild runtime/governord.cpp -lws2_32 -o build\\route_governord.exe\n+ <LOCALAPPDATA>\\LoadWise\\toolchains\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static -Ibuild route_net/checks.cpp -o build\\route_checks.exe\n+ build\\route_checks.exe\n39 LW2 checks passed\n+ <clone>\\.venv\\Scripts\\python.exe -m unittest route_net.test_client\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n+ build\\protocol_checks.exe\n32 protocol checks passed"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:00.173518+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe bench/run_campaign.py --seed 7 --cases 2 --output build/onboarding-campaign",
+    "exit_code": 0,
+    "elapsed_s": 0.668,
+    "output": "Executed 9 scenarios in 3 modes. Results: build\\onboarding-campaign\nnominal: completed=2/9, collisions=7, envelope_violations=9\nconservative: completed=8/9, collisions=1, envelope_violations=2\nadaptive: completed=7/9, collisions=2, envelope_violations=2"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:00.841680+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe bench/run_campaign.py --replay build/onboarding-campaign/reduced_scenario.json --no-reduce --dt 0.02 --output build/onboarding-replay",
+    "exit_code": 0,
+    "elapsed_s": 0.247,
+    "output": "Executed 1 scenarios in 3 modes. Results: build\\onboarding-replay\nnominal: completed=0/1, collisions=1, envelope_violations=1\nconservative: completed=1/1, collisions=0, envelope_violations=0\nadaptive: completed=0/1, collisions=1, envelope_violations=1"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:01.088743+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe runtime/integration.py --scenario mission --out build/onboarding-dock",
+    "exit_code": 0,
+    "elapsed_s": 3.592,
+    "output": "host-loopback: 4/4 checks; build\\onboarding-dock"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:04.680936+00:00",
+    "cwd": "<clone>",
+    "command": "<clone>\\.venv\\Scripts\\python.exe operator_ui/check_api.py",
+    "exit_code": 0,
+    "elapsed_s": 2.451,
+    "output": "PASS observed archive, equal-mass profiles, Gazebo pose/command data and physical-search library\nPASS loopback POST, seed-7 real executable search, ZIP integrity, reduced collision replay"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:07.132179+00:00",
+    "cwd": "<clone>",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File sim/bootstrap_physics.ps1",
+    "exit_code": 0,
+    "elapsed_s": 36.369,
+    "output": "pixi 0.84.2\nThe default environment has been installed.\n8.10.0\nCollecting absl-py==2.5.1 (from -r <clone>\\sim\\contact-requirements.txt (line 1))\n  Using cached absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)\nCollecting etils==1.15.0 (from -r <clone>\\sim\\contact-requirements.txt (line 2))\n  Using cached etils-1.15.0-py3-none-any.whl.metadata (6.5 kB)\nCollecting fsspec==2026.9.0 (from -r <clone>\\sim\\contact-requirements.txt (line 3))\n  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting glfw==2.11.0 (from -r <clone>\\sim\\contact-requirements.txt (line 4))\n  Using cached glfw-2.11.0-py2.py3-none-win_amd64.whl.metadata (5.5 kB)\nCollecting mujoco==3.10.0 (from -r <clone>\\sim\\contact-requirements.txt (line 5))\n  Using cached mujoco-3.10.0-cp314-cp314-win_amd64.whl.metadata (237 kB)\nCollecting numpy==2.5.5 (from -r <clone>\\sim\\contact-requirements.txt (line 6))\n  Using cached numpy-2.5.5-cp314-cp314-win_amd64.whl.metadata (6.6 kB)\nCollecting PyOpenGL==3.1.10 (from -r <clone>\\sim\\contact-requirements.txt (line 7))\n  Using cached pyopengl-3.1.10-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing_extensions==4.16.0 (from -r <clone>\\sim\\contact-requirements.txt (line 8))\n  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting zipp==4.1.2 (from -r <clone>\\sim\\contact-requirements.txt (line 9))\n  Using cached zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)\nUsing cached absl_py-2.5.1-py3-none-any.whl (137 kB)\nUsing cached etils-1.15.0-py3-none-any.whl (177 kB)\nUsing cached fsspec-2026.9.0-py3-none-any.whl (221 kB)\nUsing cached glfw-2.11.0-py2.py3-none-win_amd64.whl (564 kB)\nUsing cached mujoco-3.10.0-cp314-cp314-win_amd64.whl (18.6 MB)\nUsing cached numpy-2.5.5-cp314-cp314-win_amd64.whl (12.7 MB)\nUsing cached pyopengl-3.1.10-py3-none-any.whl (3.2 MB)\nUsing cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nUsing cached zipp-4.1.2-py3-none-any.whl (10 kB)\nInstalling collected packages: PyOpenGL, glfw, zipp, typing_extensions, numpy, fsspec, etils, absl-py, mujoco\n\nSuccessfully installed PyOpenGL-3.1.10 absl-py-2.5.1 etils-1.15.0 fsspec-2026.9.0 glfw-2.11.0 mujoco-3.10.0 numpy-2.5.5 typing_extensions-4.16.0 zipp-4.1.2\n\n[notice] A new release of pip is available: 26.1.1 -> 26.3\n[notice] To update, run: <clone>\\build\\physics-env\\Scripts\\python.exe -m pip install --upgrade pip\n3.10.0 0.002\nDynamicFactory(): Unable to parse descriptor set from [<LOCALAPPDATA>\\LoadWise\\gazebo-harmonic\\.pixi\\envs\\default\\Library\\share\\gz\\protos\\gz-msgs10.gz_desc]\n\u001b[33m[Wrn] [D:\\bld\\bld\\rattler-build_libgz-common5_1791587554\\work\\src\\Filesystem.cc:50] \u001b[m\u001b[33mFailed common::\u001b[m\u001b[33mcreateDirectories\u001b[m\u001b[33m (ec: \u001b[m\u001b[33msystem\u001b[m\u001b[33m:\u001b[m\u001b[33m123\u001b[m\u001b[33m \u001b[m\u001b[33mThe filename, directory name, or volume label syntax is incorrect.\u001b[m\u001b[33m)\n\u001b[mError opening log file: <user-profile>\\.gz\\sim\\log\\2026-11-23T03:30:41.366404800\\server_console.log\n\u001b[32m[Msg] \u001b[m\u001b[32mGazebo Sim Server v\u001b[m\u001b[32m8.10.0\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mLoading SDF world file[\u001b[m\u001b[32m<clone>\\build\\gazebo_setup_check.sdf\u001b[m\u001b[32m].\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServing entity system service on [\u001b[m\u001b[32m/\u001b[m\u001b[32mentity/system/add\u001b[m\u001b[32m]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mLoaded level [\u001b[m\u001b[32mdefault\u001b[m\u001b[32m]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServing world controls on [\u001b[m\u001b[32m/world/loadwise\u001b[m\u001b[32m/control], [\u001b[m\u001b[32m/world/loadwise\u001b[m\u001b[32m/control/state] and [\u001b[m\u001b[32m/world/loadwise\u001b[m\u001b[32m/playback/control]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServing GUI information on [\u001b[m\u001b[32m/world/loadwise\u001b[m\u001b[32m/\u001b[m\u001b[32mgui/info\u001b[m\u001b[32m]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mWorld [\u001b[m\u001b[32mloadwise\u001b[m\u001b[32m] initialized with [\u001b[m\u001b[32mflat\u001b[m\u001b[32m] physics profile.\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServing world SDF generation service on [\u001b[m\u001b[32m/world/loadwise\u001b[m\u001b[32m/\u001b[m\u001b[32mgenerate_world_sdf\u001b[m\u001b[32m]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServing world names on [\u001b[m\u001b[32m/gazebo/worlds\u001b[m\u001b[32m]\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mResource path add service on [\u001b[m\u001b[32m/gazebo/resource_paths/add\u001b[m\u001b[32m].\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mResource path get service on [\u001b[m\u001b[32m/gazebo/resource_paths/get\u001b[m\u001b[32m].\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mResource path resolve service on [\u001b[m\u001b[32m/gazebo/resource_paths/resolve\u001b[m\u001b[32m].\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mResource paths published on [\u001b[m\u001b[32m/gazebo/resource_paths\u001b[m\u001b[32m].\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mServer control service on [\u001b[m\u001b[32m/server_control\u001b[m\u001b[32m].\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mFound no publishers on /stats, adding root stats topic\u001b[m\u001b[32m\n\u001b[m\u001b[32m[Msg] \u001b[m\u001b[32mFound no publishers on /clock, adding root clock topic\u001b[m\u001b[32m\n\u001b[m"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:43.502189+00:00",
+    "cwd": "<clone>",
+    "command": "<LOCALAPPDATA>\\pixi\\bin\\pixi.exe run --locked --manifest-path <LOCALAPPDATA>\\LoadWise\\gazebo-harmonic\\pixi.toml python gazebo_bridge/network_mission.py --profile raised_centered --policy adaptive --capture-packets --out build/onboarding-gazebo",
+    "exit_code": 0,
+    "elapsed_s": 10.732,
+    "output": "DynamicFactory(): Unable to parse descriptor set from [<LOCALAPPDATA>\\LoadWise\\gazebo-harmonic\\.pixi\\envs\\default\\Library\\share\\gz\\protos\\gz-msgs10.gz_desc]\nraised_centered adaptive mission: 5.98 sim s, complete=True, rollover=False, network checks={'accepted_network_command': True, 'physically_moved': True, 'finite_effort': True, 'real_time_pacing': True, 'curved_command_from_network': True, 'terminal_observed': True, 'wire_bidirectional': True}"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:54.234355+00:00",
+    "cwd": "<clone>",
+    "command": "<LOCALAPPDATA>\\pixi\\bin\\pixi.exe run --locked --manifest-path <LOCALAPPDATA>\\LoadWise\\gazebo-harmonic\\pixi.toml python gazebo_bridge/network_mission.py --report --out build",
+    "exit_code": 0,
+    "elapsed_s": 0.234,
+    "output": "DynamicFactory(): Unable to parse descriptor set from [<LOCALAPPDATA>\\LoadWise\\gazebo-harmonic\\.pixi\\envs\\default\\Library\\share\\gz\\protos\\gz-msgs10.gz_desc]"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:54.469228+00:00",
+    "cwd": "<clone>",
+    "command": "node --input-type=module --eval \"import assert from 'node:assert/strict'; import path from 'node:path'; import {withBrowser,until} from './operator_ui/chromium.mjs';\nawait withBrowser(path.resolve('.venv/Scripts/python.exe'),path.join(process.env.ProgramFiles,'Google/Chrome/Application/chrome.exe'),async({origin,cdp,evaluate,info})=>{\nconst lib=await(await fetch(origin+'/api/catalog')).json(); const row=lib.records.find(r=>r.engine==='udp'&&r.scenario==='ordinary'&&Object.keys(r.members).length===3);\nassert.ok(row&&lib.udp_ready); await cdp('Page.navigate',{url:origin+'/?'+new URLSearchParams({record:row.id})});\nawait until(()=>evaluate('Number(document.getElementById(\\\"sample\\\")?.max)>0'),'real trace',10000);\nassert.equal(await evaluate('document.getElementById(\\\"comparison\\\").rows.length'),3); const bundle=await fetch(origin+'/api/export?'+new URLSearchParams({record:row.id}));\nassert.equal(bundle.status,200); console.log(JSON.stringify({browser:info.product,record:row.id,policies:3,actual_samples:Number(await evaluate('document.getElementById(\\\"sample\\\").max'))+1,zip_bytes:(await bundle.arrayBuffer()).byteLength}));});\"",
+    "exit_code": 0,
+    "elapsed_s": 1.051,
+    "output": "{\"browser\":\"Chrome/157.0.8103.80\",\"record\":\"gazebo_network/low_centered__2000us__4bc5faeee546\",\"policies\":3,\"actual_samples\":248,\"zip_bytes\":148806}"
+  },
+  {
+    "start_utc": "2026-11-23T10:30:55.520553+00:00",
+    "cwd": "<clone>",
+    "command": "git status --porcelain=v1 --untracked-files=all",
+    "exit_code": 0,
+    "elapsed_s": 0.027,
+    "output": ""
+  }
+]
