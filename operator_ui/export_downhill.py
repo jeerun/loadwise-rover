@@ -18,7 +18,7 @@ from operator_ui.export_leveling import geometry
 from operator_ui.export_terrain import digest, floor_edges
 from operator_ui.target_records import proof_files
 from runtime.check_axle import verify as verify_axle
-from scripts.provenance import source_sha256
+from runtime.check_axle import adapter_matches
 
 STUDIES = {"original":ROOT/"results/leveling-drive", "revised":ROOT/"results/leveling-drive-approach"}
 STATIC = ROOT/"operator_ui/static"
@@ -142,7 +142,7 @@ def native_trial(folder, plan, bench, key, revised):
     mission=read_json(folder/"motion/mission.json")
     check(receipt["schema"]=="loadwise-axle-native/1" and receipt["actuator_delay_samples"]==4
           and receipt["drive_control"]=="host torque and speed control"
-          and receipt["adapter_lf_sha256"]==source_sha256(ROOT/"runtime/leveling_qnx.py")
+          and adapter_matches(receipt)
           and mission["approach_plan_sha256"]==digest(STUDIES["revised"]/"plan.json")
           and record["digests"]["world.sdf"]==revised["digests"]["world.sdf"],"Wrong native mechanism or physical fixture")
     matching=next((path for path,sha,proof in proof_files(ROOT/"results") if sha==receipt["proof_sha256"]

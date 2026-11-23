@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-leveling-climb-plan/1",
+  "question": "On a fixed 7% ascent, does the same paired axle controller reverse the downhill strokes and reduce deck pitch relative to locked axles while delivering the secured 30 kg load?",
+  "base_vehicle_plan_sha256": "73cc85d1599ffe964aefe68c459df4570001fc640ad326b97a1601e66ff9fef6",
+  "approach_plan_sha256": "718b1886dfb12c984d28e8ae7faa0feb8b44f9c1537cbe7ca4c9a9ab48a4e2a0",
+  "geometry": {"entry_x_m": 1.0, "exit_x_m": 3.0, "entry_z_m": 0.04, "exit_z_m": 0.18, "width_m": 3.0},
+  "control": "Identical 50.48 kg model, 0.50 m/s cruise, location-based terminal request, gravity feedforward, yaw correction, +/-2.4 Nm wheel torque, +/-500 N strut force, +/-35 mm stroke, 30 mm/s reference slew, four-sample 80 ms simulated delay and 19 s limit as the downhill repaired approach. Only the road orientation and vehicle starting elevation change.",
+  "runs": ["locked-2ms","active-2ms","locked-1ms","active-1ms"],
+  "acceptance": {
+    "grade_grid_from_to_increment_m": [1.60, 2.40, 0.02],
+    "locked_signed_pitch_expectation": "In x-forward y-left z-up with positive rotation about +y lowering the nose, the locked uphill deck must pitch nose up. Its mean signed pitch must be within 0.6 degrees of -atan(0.07).",
+    "expected_min_front_retraction_and_rear_extension_m": 0.010,
+    "max_active_grade_rms_deg": 1.0, "min_rms_reduction_fraction": 0.5, "max_interstep_rms_change_deg": 0.2,
+    "max_axle_travel_m": 0.0355, "max_grade_positive_tire_gap_m": 0.003,
+    "dock": "All four wheels must clear the crest; 15 contiguous 20 ms samples inside +/-65 mm longitudinally relative to x4.75 m, +/-120 mm laterally, yaw within +/-5 deg, 3D speed <=0.03 m/s.",
+    "torque_climb": "Check each wheel is spinning forward and the mean of the four signed wheel efforts across the shared graded face is positive. Retain partial travel, misses, contact separation, timing differences or force-limit findings."
+  },
+  "scope": "Windows host Gazebo/DART with locked and active mechanisms; optional QNX LWAXLE1 supplies paired references in separately identified trials. No additional tuning for ascent."
+}

@@ -1,0 +1,387 @@
+{
+  "schema": "loadwise-rolling-suspension-cad/1",
+  "reader": "Open CASCADE XDE",
+  "bindings": "8.0.1.1.0",
+  "evidence": {
+    "run_id": "rolling-30491190f8065628",
+    "producer": "Windows host physics and control",
+    "outcome": "docked",
+    "frame": "deck-centered, x forward y left z up, millimetres",
+    "chosen_frame_zero_based": 274,
+    "selection": "closest deck x to midpoint of fixed climb",
+    "sim_time_s": 5.5,
+    "deck_x_m": 2.0005120242923753,
+    "deck_pitch_deg": -0.04520871338253016,
+    "front_travel_mm": -23.529714563041757,
+    "rear_travel_mm": 23.53122231729149,
+    "input_sha256": {
+      "results/leveling-climb/active-2ms/world.sdf": "29c775f7d8635ba8453cf4e1ef84e34cbc5219c2b750084899e1da3d25bc4e3f",
+      "results/leveling-climb/active-2ms/trace.csv": "a67497c6147f6c850690e4889807172b801b0879a45524964f8e0fd8e417f9b7",
+      "results/leveling-climb/active-2ms/poses.json.gz": "6996d92709c1651ed8a005f9d697da6f19d64ae378dae5772ed5e98308ee129c",
+      "results/leveling-climb/active-2ms/mission.json": "e440811f4c3f6c91c461b89c7eb46bb3e187599103bfd66977120087002ee93c",
+      "results/leveling-study/plan.json": "09f67dde09de26bde803586cbbd60fbccd4bff800efd9cc417ea2edf05b4bffb",
+      "results/leveling-drive/plan.json": "73cc85d1599ffe964aefe68c459df4570001fc640ad326b97a1601e66ff9fef6",
+      "results/leveling-climb/plan.json": "9b450c7e49a5eb140a6c2739584956e759b88fa4e7bf7fff677f80ea1a2fe02b",
+      "results/leveling-drive-approach/plan.json": "718b1886dfb12c984d28e8ae7faa0feb8b44f9c1537cbe7ca4c9a9ab48a4e2a0"
+    }
+  },
+  "absolute_tolerance_mm": 0.0001,
+  "relative_volume_tolerance": 1e-08,
+  "simulated_occurrences": 8,
+  "illustrative_occurrences": 8,
+  "configurations": {
+    "mid-climb": {
+      "file": "mid-climb.step",
+      "sha256": "a87271074713e3bca5017636d2bfc4157570c27859ba6a3539976888c1b416e5",
+      "units": [
+        "millimetre"
+      ],
+      "assembly_bounds_mm": [
+        -420.0,
+        -300.0,
+        -283.5312223172,
+        420.00000000001,
+        300.0,
+        200.0
+      ],
+      "components": {
+        "deck": {
+          "bounds_mm": [
+            -410.0,
+            -250.0,
+            -40.0,
+            410.0,
+            250.0,
+            40.0
+          ],
+          "geometric_centroid_mm": [
+            -1.332267629550188e-16,
+            -2.2182797604217766e-15,
+            0.0
+          ],
+          "volume_mm3": 32799999.999999993,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 0.0,
+          "centroid_max_error_mm": 2.2182797604217766e-15
+        },
+        "secured_cargo": {
+          "bounds_mm": [
+            -190.0,
+            -125.0,
+            40.0,
+            190.0,
+            125.0,
+            200.0
+          ],
+          "geometric_centroid_mm": [
+            8.522960115442402e-16,
+            -1.3163739104608173e-15,
+            120.0
+          ],
+          "volume_mm3": 15200000.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 0.0,
+          "centroid_max_error_mm": 1.3163739104608173e-15
+        },
+        "front_axle": {
+          "bounds_mm": [
+            318.00000000001,
+            -245.0,
+            -178.4702854369,
+            362.00000000001,
+            245.0,
+            -134.4702854369
+          ],
+          "geometric_centroid_mm": [
+            340.00000000001,
+            -2.635084107368976e-15,
+            -156.4702854369
+          ],
+          "volume_mm3": 948640.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 5.820766091346741e-11,
+          "centroid_max_error_mm": 5.820766091346741e-11
+        },
+        "rear_axle": {
+          "bounds_mm": [
+            -362.0,
+            -245.0,
+            -225.5312223172,
+            -318.0,
+            245.0,
+            -181.5312223172
+          ],
+          "geometric_centroid_mm": [
+            -340.0,
+            1.174450800815337e-16,
+            -203.5312223172
+          ],
+          "volume_mm3": 948639.9999999999,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 9.14894826564705e-11,
+          "centroid_max_error_mm": 9.14894826564705e-11
+        },
+        "wheel_fl": {
+          "bounds_mm": [
+            260.00000000001,
+            140.0,
+            -236.4702854369,
+            420.00000000001,
+            300.0,
+            -76.47028543690001
+          ],
+          "geometric_centroid_mm": [
+            340.00000000001,
+            220.0,
+            -156.4702854369
+          ],
+          "volume_mm3": 2144660.584850632,
+          "surfaces": {
+            "GeomAbs_Sphere": 1
+          },
+          "bounds_max_error_mm": 5.823608262289781e-11,
+          "centroid_max_error_mm": 5.823608262289781e-11
+        },
+        "wheel_fr": {
+          "bounds_mm": [
+            260.00000000001,
+            -300.0,
+            -236.4702854369,
+            420.00000000001,
+            -140.0,
+            -76.47028543690001
+          ],
+          "geometric_centroid_mm": [
+            340.00000000001,
+            -220.0,
+            -156.4702854369
+          ],
+          "volume_mm3": 2144660.5848506326,
+          "surfaces": {
+            "GeomAbs_Sphere": 1
+          },
+          "bounds_max_error_mm": 5.820766091346741e-11,
+          "centroid_max_error_mm": 5.820766091346741e-11
+        },
+        "wheel_rl": {
+          "bounds_mm": [
+            -420.0,
+            140.0,
+            -283.5312223172,
+            -260.0,
+            300.0,
+            -123.53122231719999
+          ],
+          "geometric_centroid_mm": [
+            -340.0,
+            220.0,
+            -203.5312223172
+          ],
+          "volume_mm3": 2144660.584850632,
+          "surfaces": {
+            "GeomAbs_Sphere": 1
+          },
+          "bounds_max_error_mm": 9.15179043659009e-11,
+          "centroid_max_error_mm": 9.15179043659009e-11
+        },
+        "wheel_rr": {
+          "bounds_mm": [
+            -420.0,
+            -300.0,
+            -283.5312223172,
+            -260.0,
+            -140.0,
+            -123.53122231719999
+          ],
+          "geometric_centroid_mm": [
+            -340.0,
+            -220.0,
+            -203.5312223172
+          ],
+          "volume_mm3": 2144660.5848506326,
+          "surfaces": {
+            "GeomAbs_Sphere": 1
+          },
+          "bounds_max_error_mm": 9.15179043659009e-11,
+          "centroid_max_error_mm": 9.14894826564705e-11
+        },
+        "illustrative_front_guide_back": {
+          "bounds_mm": [
+            323.00000000001,
+            8.0,
+            -122.0,
+            357.00000000001,
+            12.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            340.00000000001,
+            10.0,
+            -81.0
+          ],
+          "volume_mm3": 11152.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 6.0822458181064576e-12,
+          "centroid_max_error_mm": 6.0822458181064576e-12
+        },
+        "illustrative_front_guide_forward": {
+          "bounds_mm": [
+            353.00000000001,
+            -10.0,
+            -122.0,
+            357.00000000001,
+            8.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            355.00000000001,
+            -1.0,
+            -81.0
+          ],
+          "volume_mm3": 5904.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 6.0822458181064576e-12,
+          "centroid_max_error_mm": 6.0822458181064576e-12
+        },
+        "illustrative_front_guide_aft": {
+          "bounds_mm": [
+            323.00000000001,
+            -10.0,
+            -122.0,
+            327.00000000001,
+            8.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            325.00000000001,
+            -1.0,
+            -81.0
+          ],
+          "volume_mm3": 5904.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 6.0822458181064576e-12,
+          "centroid_max_error_mm": 6.0822458181064576e-12
+        },
+        "illustrative_front_slider": {
+          "bounds_mm": [
+            329.00000000001,
+            -7.0,
+            -134.47028543695,
+            351.00000000001,
+            7.0,
+            -54.47028543694999
+          ],
+          "geometric_centroid_mm": [
+            340.00000000001,
+            4.037174656967623e-17,
+            -94.47028543695
+          ],
+          "volume_mm3": 24640.000000000004,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 8.22808488010196e-12,
+          "centroid_max_error_mm": 8.22808488010196e-12
+        },
+        "illustrative_rear_guide_back": {
+          "bounds_mm": [
+            -357.0,
+            8.0,
+            -122.0,
+            -323.0,
+            12.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            -340.0,
+            10.0,
+            -81.0
+          ],
+          "volume_mm3": 11152.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 1.659827830735594e-11,
+          "centroid_max_error_mm": 1.659827830735594e-11
+        },
+        "illustrative_rear_guide_forward": {
+          "bounds_mm": [
+            -327.0,
+            -10.0,
+            -122.0,
+            -323.0,
+            8.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            -325.0,
+            -1.0,
+            -81.0
+          ],
+          "volume_mm3": 5904.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 1.659827830735594e-11,
+          "centroid_max_error_mm": 1.659827830735594e-11
+        },
+        "illustrative_rear_guide_aft": {
+          "bounds_mm": [
+            -357.0,
+            -10.0,
+            -122.0,
+            -353.0,
+            8.0,
+            -40.0
+          ],
+          "geometric_centroid_mm": [
+            -355.0,
+            -1.0,
+            -81.0
+          ],
+          "volume_mm3": 5904.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 1.659827830735594e-11,
+          "centroid_max_error_mm": 1.659827830735594e-11
+        },
+        "illustrative_rear_slider": {
+          "bounds_mm": [
+            -351.0,
+            -7.0,
+            -181.5312223172,
+            -329.0,
+            7.0,
+            -101.53122231719999
+          ],
+          "geometric_centroid_mm": [
+            -340.0,
+            5.248327004561542e-17,
+            -141.5312223172
+          ],
+          "volume_mm3": 24640.0,
+          "surfaces": {
+            "GeomAbs_Plane": 6
+          },
+          "bounds_max_error_mm": 9.14894826564705e-11,
+          "centroid_max_error_mm": 9.14894826564705e-11
+        }
+      }
+    }
+  }
+}

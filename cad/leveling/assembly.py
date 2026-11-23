@@ -42,13 +42,21 @@ def in_deck_axes(point, deck):
     ))
 
 
-def inputs():
-    mission=read(DRIVE/"mission.json")
-    paths=[DRIVE/name for name in ("world.sdf","trace.csv","poses.json.gz")]
+def inputs(drive=DRIVE, plan=PLAN, grade_name="descent"):
+    mission=read(drive/"mission.json")
+    paths=[drive/name for name in ("world.sdf","trace.csv","poses.json.gz")]
     if any(sha(p)!=mission["artifact_sha256"][p.name] for p in paths):
         raise ValueError("Rolling mission artifact checksum mismatch")
     if sha(PLAN)!=mission["plan_sha256"] or sha(MECHANISM)!=mission["mechanism_plan_sha256"]:
         raise ValueError("Rolling experiment plan mismatch")
+    plans=[MECHANISM,PLAN]
+    if grade_name=="climb":
+        approach=ROOT/"results/leveling-drive-approach/plan.json"
+        if (mission["terrain"]!="ascent" or sha(plan)!=mission["terrain_plan_sha256"]
+                or sha(approach)!=mission["approach_plan_sha256"]
+                or read(plan)["base_vehicle_plan_sha256"]!=mission["plan_sha256"]):
+            raise ValueError("Climb terrain or approach plan mismatch")
+        plans.extend((plan,approach))
     records=json.loads(gzip.decompress(paths[2].read_bytes()))
     if records["run_id"]!=mission["run_id"] or records["frame"]!="world" or records["units"]!="m":
         raise ValueError("Unknown pose source")
@@ -57,7 +65,7 @@ def inputs():
     if len(trace)!=len(records["frames"]) or len(trace)!=mission["samples"]:
         raise ValueError("Pose and measurement counts differ")
     # Both axles occupy the ramp near its midpoint. No success condition is used for frame selection.
-    route=read(PLAN)["route"]
+    route=read(plan)["geometry" if grade_name=="climb" else "route"]
     midpoint=(route["entry_x_m"]+route["exit_x_m"])/2
     idx=min(range(len(trace)),key=lambda i:abs(float(trace[i]["deck_x_m"])-midpoint))
     row=trace[idx]
@@ -100,10 +108,10 @@ def inputs():
         m=next(p for p in moving if p.name==end+"_axle")
         if abs(n.center_mm[2]-m.center_mm[2]-1000*float(row[end+"_q_m"]))>1e-5:
             raise ValueError(end+" independent pose disagrees with strut travel")
-    inputs=[*paths,DRIVE/"mission.json",MECHANISM,PLAN]
+    inputs=[*paths,drive/"mission.json",*plans]
     evidence=dict(run_id=mission["run_id"],producer=mission["producer"],outcome=mission["outcome"],
                   frame="deck-centered, x forward y left z up, millimetres",
-                  chosen_frame_zero_based=idx,selection="closest deck x to midpoint of fixed descent",
+                  chosen_frame_zero_based=idx,selection="closest deck x to midpoint of fixed "+grade_name,
                   sim_time_s=float(row["time_s"]),deck_x_m=float(row["deck_x_m"]),
                   deck_pitch_deg=float(row["deck_pitch_deg"]),
                   front_travel_mm=1000*float(row["front_q_m"]),rear_travel_mm=1000*float(row["rear_q_m"]),
@@ -146,19 +154,28 @@ def explode(parts):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dir",type=Path,default=HERE)
+    parser.add_argument("--dir",type=Path)
+    parser.add_argument("--climb",action="store_true",help="Use the measured active climbing rover at mid-grade")
     parser.add_argument("--export",action="store_true",help="Write each STEP to an unused file")
     parser.add_argument("--report",type=Path)
     args=parser.parse_args()
-    nominal,measured,evidence=inputs()
-    nominal=guides(nominal)
-    models={"nominal":nominal,"mid-grade":guides(measured),"exploded":explode(nominal)}
+    if args.climb:
+        source=ROOT/"results/leveling-climb"
+        nominal,measured,evidence=inputs(source/"active-2ms",source/"plan.json","climb")
+        models={"mid-climb":guides(measured)}
+        if not evidence["front_travel_mm"] < 0 < evidence["rear_travel_mm"]:
+            raise ValueError("Selected climbing snapshot lacks the expected opposing axle response")
+    else:
+        nominal,measured,evidence=inputs()
+        nominal=guides(nominal)
+        models={"nominal":nominal,"mid-grade":guides(measured),"exploded":explode(nominal)}
+    directory=args.dir or (HERE/"climb" if args.climb else HERE)
     measurements={}
-    args.dir.mkdir(parents=True,exist_ok=True)
-    if args.export and any((args.dir/(k+".step")).exists() for k in models):
+    directory.mkdir(parents=True,exist_ok=True)
+    if args.export and any((directory/(k+".step")).exists() for k in models):
         raise FileExistsError("Use an empty export directory")
     for config,parts in models.items():
-        file=args.dir/(config+".step")
+        file=directory/(config+".step")
         title="rolling suspension "+config
         if args.export:
             export_step(file,parts,title)

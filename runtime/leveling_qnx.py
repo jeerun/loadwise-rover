@@ -22,7 +22,10 @@ from scripts.provenance import source_sha256
 
 
 def run(args):
-    from gazebo_bridge.leveling_drive import run as drive
+    if args.grade == "uphill":
+        from gazebo_bridge.leveling_climb import run as drive
+    else:
+        from gazebo_bridge.leveling_drive import run as drive
     from gazebo_bridge.forklift_trial import write_json
     binary = args.bundle / "axle_reference"
     build = json.loads((args.bundle/"axle-build.json").read_bytes())
@@ -31,7 +34,7 @@ def run(args):
         raise ValueError("Build receipt does not match the required QNX binary and source")
     folder = args.out.resolve()
     folder.mkdir(parents=True,exist_ok=False)
-    receipt = dict(schema="loadwise-axle-native/1", status="started", started_utc=utc(), build=build,
+    receipt = dict(schema="loadwise-axle-native/1", status="started", started_utc=utc(), build=build, direction=args.grade,
                    clock="Gazebo simulation steps; roundtrip in host monotonic nanoseconds",
                    drive_control="host torque and speed control", actuator_delay_samples=4,
                    proof_sha256=sha(args.proof), adapter_lf_sha256=source_sha256(Path(__file__)))
@@ -123,6 +126,7 @@ if __name__=="__main__":
     parser.add_argument("--owner-config",type=Path,required=True)
     parser.add_argument("--bundle",type=Path,default=ROOT/"build/gcc_ntox86_64")
     parser.add_argument("--proof",type=Path,default=ROOT/"results/qnx_native/trial04/proof.json")
+    parser.add_argument("--grade",choices=["downhill","uphill"],default="downhill")
     parser.add_argument("--step",type=float,choices=[.001,.002],default=.002)
     parser.add_argument("--out",type=Path,required=True)
     try:

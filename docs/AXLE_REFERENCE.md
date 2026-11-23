@@ -6,11 +6,11 @@ One SSH stdio session represents one run. Use the checked host key and existing 
 
 | Direction | Record | Meaning |
 |---|---|---|
-| Request | `LWAXLE1 tick front_z rear_z` | Sequential positive integer tick and finite front/rear axle center elevations in metres, each within Â±2 m of the fixture's world origin. |
+| Request | `LWAXLE1 tick front_z rear_z` | Sequential positive integer tick and finite front/rear axle center elevations in metres, each within Ã‚Â±2 m of the fixture's world origin. |
 | Reply | `LWEXT1 tick front rear` | Desired paired displacements in metres. Positive displacement extends an axle away from the deck. |
 | Fault | `LWERR1` followed by exit | A malformed sample, trailing field, oversized line, nonfinite value, or sequence gap terminates the trial. A fresh process restarts at tick 1. |
 
-Take half the observed rear-minus-front elevation, limit it to Â±35 mm, then move at most 0.60 mm per sample towards it. The rear receives the opposite reference. A four-second host wall-clock reply timeout aborts the synchronous simulation. A stalled guest does not advance the simulated vehicle. This coupling measures motion under guest decisions, not a real-time deadline. The regular driving system's independent host brake on producer loss is documented in [the route network contract](ROUTE_NETWORK.md).
+Take half the observed rear-minus-front elevation, limit it to Ã‚Â±35 mm, then move at most 0.60 mm per sample towards it. The rear receives the opposite reference. A four-second host wall-clock reply timeout aborts the synchronous simulation. A stalled guest does not advance the simulated vehicle. This coupling measures motion under guest decisions, not a real-time deadline. The regular driving system's independent host brake on producer loss is documented in [the route network contract](ROUTE_NETWORK.md).
 
 ## Reproduce the native axle loop
 
@@ -24,3 +24,5 @@ $manifest = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/pixi.toml'
 ```
 
 The runner checks the live guest against the existing target proof and host key. It uploads the ELF to a unique guest directory, downloads a copy to verify its digest, tests valid and malformed inputs on the target, and journals every QNX reply during the drive. The checker joins guest responses to observed world axle elevations and delayed actuator targets. The rolling rig uses ideal observed axle heights, paired left/right travel and a rigidly secured 30 kg load. Physical sensing, suspension hardware and on-road validation remain open.
+
+Use `--grade uphill` with the same source, guest executable, interface and four-tick delay to run the ascending road. The retained original adapter for the descent can be inspected in [the captured source archive](../results/leveling-native/recorded-adapter.py.gz). [Ascent plan](../results/leveling-climb/plan.json)
