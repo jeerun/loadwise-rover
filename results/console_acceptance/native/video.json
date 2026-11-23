@@ -1,0 +1,60 @@
+{
+  "filename": "loadwise-qnx-demo.mp4",
+  "bytes": 3894941,
+  "sha256": "eea6ffb0eac8c783a0647d9ee03ce211c5d7459d27f6b98c6ce53ad25a34e708",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "162.000000",
+      "size": "3894941"
+    }
+  },
+  "evidence": {
+    "low_centered": "gazebo_route/low_centered__2000us__38dd73c44ead",
+    "raised_centered": "gazebo_route/raised_centered__2000us__8c61a36b9abd",
+    "raised_offset": "gazebo_route/raised_offset__2000us__15cd34b7b2e7",
+    "native_suite": "qnx_native/trial04/proof.json",
+    "native_dock": "qnx_native/trial04/dock",
+    "native_gazebo": "qnx_curved/raised_centered__2000us__354e4c781182",
+    "native_loss": "qnx_curved/raised_offset__2000us__454cd2a8b8b0",
+    "replay": "operator/20261123T110831Z_a192c278",
+    "supervision": "operator/20261123T095229Z_93e05e8a",
+    "search": "operator/20261123T095228Z_17fc829d"
+  },
+  "captions": [
+    "An engineer has changed the rack on a cargo rover. Can the robot deliver the same 30 kilogram load on the same route?",
+    "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The cargo mass stays fixed.",
+    "The offset profile adds 0.081 meters of lateral displacement. These are declared engineering parameters, set before the mission.",
+    "Four steerable wheels follow a flat turn and approach a stop line. This cursor follows the body position reported by Gazebo.",
+    "On the raised, centered load, the nominal ablation rolled over. Its peak absolute roll was 62.6 degrees.",
+    "The adaptive controller limits speed before the turn. The dashed line is its command, and the solid line is the simulated body speed.",
+    "Both governed policies finished with the raised, centered load. Adaptive took 5.50 seconds and fixed conservative took 6.06.",
+    "The target reports QNX 8.0.0 on x86 64. The guest executed the same braking and steering decision cases as the host reference.",
+    "The QNX server received a request, then stalled. Its reply-blocked client returned with a timeout after 101 milliseconds on this guest.",
+    "The host sent observations to the QNX governor. Its commands stopped the finite one dimensional plant with 0.326 meters of clearance.",
+    "Gazebo runs on Windows. The QNX process governs speed and curvature over UDP. This raised centered run docked at 5.98 simulated seconds.",
+    "Host command expiry began 77 milliseconds after the guest stop request. The wheels braked to rest.",
+    "GuardianLab tests the straight line braking model. Seven fixed cases and two seeded samples use identical initial conditions and faults across policies.",
+    "A delayed command can outlive the reaction budget while the plant continues accelerating. The campaign keeps the collision and its trace.",
+    "The reducer removes events or halves their magnitudes. It accepts a change only when physical collision persists. Every attempted change remains visible.",
+    "Replay executes all three policies from the reduced scenario and original time step. The adaptive collision persists in this fresh run.",
+    "Download the evidence to inspect the target receipt, deployed governor digest, exact session and physical trace. Each run preserves its measured outcome."
+  ]
+}

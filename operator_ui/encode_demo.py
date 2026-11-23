@@ -38,13 +38,17 @@ def main():
     elapsed = 0
     for i, scene in enumerate(scenes):
         duration = scene["seconds"]
-        caption_file = f"caption-{i:02d}.txt"
         wrapped = textwrap.fill(scene["caption"], width=105, break_long_words=False)
-        if len(wrapped.splitlines()) > 2:
+        lines = wrapped.splitlines()
+        if len(lines) > 2:
             raise ValueError(f"Caption {i} needs three lines. Shorten its copy.")
-        (folder / caption_file).write_text(wrapped, encoding="utf-8")
-        filters.append(f"drawtext=fontfile=caption-font.ttf:textfile={caption_file}:fontsize=23:"
-                       f"fontcolor=white:line_spacing=5:x=40:y=739:enable='gte(t,{elapsed})*lt(t,{elapsed+duration})'")
+        # Explicit baselines keep all captions inside the video band on Windows and Linux.
+        for line_number, line in enumerate(lines):
+            caption_file = f"caption-{i:02d}-{line_number}.txt"
+            (folder / caption_file).write_bytes(line.encode("utf-8"))
+            y = 739 + 32 * line_number
+            filters.append(f"drawtext=fontfile=caption-font.ttf:textfile={caption_file}:fontsize=23:"
+                           f"fontcolor=white:x=40:y={y}:enable='gte(t,{elapsed})*lt(t,{elapsed+duration})'")
         for frame in scene["frames"]:
             timeline.extend([f"file '{frame}'", f"duration {duration / len(scene['frames']):.8f}"])
         if args.narrate:

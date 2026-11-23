@@ -34,6 +34,9 @@
           <dl class="params" id="params"></dl>
           <p class="hint" id="profile-note"></p>
           <button class="primary" id="run-route">Run three policies <span aria-hidden="true">→</span></button>
+          <div id="native-owner" hidden><label for="native-policy">QNX guest policy</label>
+            <select id="native-policy"><option value="adaptive">Adaptive</option><option value="conservative">Conservative</option><option value="nominal">Nominal ablation</option></select>
+            <button class="secondary action" id="run-native">Run on QNX guest</button></div>
         </section>
         <section class="card inputs" id="fault-inputs" hidden>
           <h2>Search setup</h2><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="4294967295" value="7" step="1">
@@ -45,6 +48,7 @@
         <section class="card inputs" id="supervisor-inputs" hidden><h2>Supervision trial</h2>
           <p class="hint">Run the UDP service on loopback with the low, centered load. The fixture starts local child processes and terminates its own planner and governor during the trial.</p>
           <button class="primary" id="trial">Run host fault trial <span aria-hidden="true">→</span></button>
+          <a class="fixture-link" href="/target">Inspect native target sessions →</a>
         </section>
         <section class="card inputs"><h2>Evidence library</h2>
           <label for="record">Recorded experiment</label><select id="record"></select>
@@ -66,9 +70,15 @@
             <div class="scroller"><table><thead><tr><th>Policy</th><th>Outcome</th><th>End time</th><th id="margin-head">Clearance</th><th id="risk-head">Envelope</th></tr></thead><tbody id="comparison"></tbody></table></div>
             <p id="criteria" class="hint"></p></section>
           <section class="card details"><h2>Decision record</h2><dl class="params" id="decisions"></dl></section>
-          <section class="card details" id="supervision-panel" hidden><h2>Fault schedule</h2>
-            <label class="hint" for="event">Inspect the recorded tick of an event</label><select id="event"></select>
+          <section class="card details" id="supervision-panel" hidden>
+            <div id="fault-schedule"><h2>Fault schedule</h2>
+              <label class="hint" for="event">Inspect the recorded tick of an event</label><select id="event"></select></div>
             <h2 class="subhead">Observed checks</h2><dl class="params" id="checks"></dl>
+          </section>
+          <section class="card details" id="target-panel" hidden><h2>Native target receipt</h2>
+            <dl class="params" id="target-facts"></dl>
+            <div id="reference-block" hidden><h2 class="subhead">Matched Windows dock</h2>
+              <p id="reference-note"></p><a id="reference-link" class="fixture-link">Inspect the Windows run →</a></div>
           </section>
           <section class="card details" id="matched-panel" hidden><h2>Matched payloads</h2>
             <p>Same cargo mass, route, controller build and time step. Times shown are for completed missions.</p>

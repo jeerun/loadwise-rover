@@ -2,7 +2,7 @@
 
 **ถ้าของหนักเท่าเดิม แต่วางสูงขึ้นหรือเยื้องไปด้านข้าง รถยังเลี้ยวและจอดได้ทันไหม?** LoadWise Rover ให้ทีมวิศวกรเลือกตำแหน่งของบรรทุกที่รู้แน่นอน แล้วเปรียบเทียบนโยบายควบคุมกับรถและเส้นทางเดิม ตัวอย่างในโครงการใช้ของ 30 กก. เมื่อยกของสูงขึ้น จุดศูนย์มวลรวมของรถเพิ่มจาก 0.284 เป็น 0.671 ม. ผู้ใช้ดูได้ทั้งเวลาทำภารกิจ การชะลอก่อนเลี้ยว การคว่ำ และกรณีที่ไปไม่ถึงจุดจอด จากนั้นใช้ GuardianLab ลดเงื่อนไขของกรณีที่ล้มเหลวและเล่นซ้ำได้
 
-ชุดปัจจุบันรันรถล้อขับเคลื่อนด้วยแรงบิดจริงใน **Gazebo บน Windows x64** และแยกโปรเซส C++ ที่ส่งคำสั่งสุดท้ายผ่าน UDP ได้แล้ว ส่วนที่ออกแบบสำหรับ **QNX OS 8.0** มีซอร์สสำหรับตัวรับข้อมูล ตัวควบคุมตามคาบ และ IPC แล้ว ทีมยังต้องบันทึกการคอมไพล์และรันบน QNX guest จริงก่อนอ้างผลบน QNX [สถานะและหลักฐาน](docs/STATUS.md)
+**QNX OS 8.0 บน VirtualBox เป็นผู้สั่งรถ** ทุกเที่ยวในชุดทดสอบหลัก โปรเซสบน QNX เลือกความเร็ว ความโค้งและความเร่ง ส่วน Gazebo บน Windows รับคำสั่งแล้วจำลองแรงบิดที่ล้อ เมื่อหยุดโปรเซส QNX ขณะที่รถยังวิ่ง ฝั่ง Windows ตรวจพบว่าคำสั่งหมดอายุและเบรกรถจนหยุด หลักฐานแต่ละเที่ยวมีผลลัพธ์รถ หมายเลขโปรเซส แพ็กเก็ต และไฟล์คำสั่งที่ตรวจสอบย้อนกลับได้ [ผลการขับจริงในซิม](results/qnx_curved/report.md) · [ผลทดสอบบน QNX](results/qnx_native/trial04/proof.json)
 
 **English summary.** LoadWise Rover helps an engineer evaluate a changed cargo rack before committing to a motion policy. It compares a nominal ablation, a single conservative envelope for every admitted load, and an adaptive governor using the selected rigid profile. GuardianLab searches for failure, reduces the triggering conditions, replays the case and exports evidence. The project targets the Robotics & Medical category of the QNX Global Hackathon.
 
@@ -33,28 +33,37 @@ For new wheel-torque simulations, stop the console with Ctrl+C, install the pinn
 .\.venv\Scripts\python.exe operator_ui/server.py
 ```
 
+To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:42 English demo and evidence](docs/DEMO.md)
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_demo.py
+.\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
+```
+
 ## What changed with the load
 
 The Windows quickstart, physical mission, failure replay, browser and evidence ZIP were also exercised from an independent clone of private main using its own freshly created Python environments. [Clean-clone results](results/onboarding/README.md)
 
-The 48 kg rover follows a flat straight, a quarter turn and a final docking straight. The four supports span 0.68 × 0.44 m. The table reports independent direct-Gazebo simulations using a 2 ms physics step. Time is simulation time from the end of settling. The nominal column reports completion or the observed failure and its time. [All 18 trials at 1 ms and 2 ms](results/gazebo_route/report.md) · [Declared profile parameters](sim/profiles.json)
+The loaded rover weighs 48 kg, including its 30 kg payload. Four wheel supports span 0.68 × 0.44 m. Each policy starts a fresh Gazebo simulation of the same flat straight, quarter turn and dock, with a 2 ms physics step. The table shows the first complete comparison with **QNX issuing the final command**. Times are simulated seconds after settling. Rollover means observed absolute roll or pitch reached 60°. [Source runs and packet audits](results/qnx_curved/report.md) · [Declared mechanical parameters](sim/profiles.json)
 
 | 30 kg cargo | Fixed conservative | Adaptive | Nominal ablation |
 |---|---:|---:|---|
-| Low, centered | Docked in 6.06 s | Docked in 4.60 s | Docked in 4.12 s |
-| Raised, centered | Docked in 6.06 s | Docked in 5.50 s | Rollover at 2.72 s |
-| Raised, offset to the right | Docked in 6.06 s | Docked in 6.06 s | Rollover at 2.66 s |
+| Low, centered | Docked in 6.60 s | Docked in 4.92 s | Docked in 4.18 s |
+| Raised, centered | Docked in 6.60 s | Docked in 5.98 s | Rollover at 2.72 s |
+| Raised, offset to the right | Docked in 6.66 s | Docked in 6.60 s | Rollover at 2.64 s |
 
-On the separate wall-clock-paced LW2 UDP route, all six final governed combinations docked using one producer binary. Adaptive took 4.94, 6.00 and 6.64 s for low, raised and offset loads. Fixed took 6.62, 6.54 and 6.56 s. The offset load gained no time. The first low/centered nominal trial crossed the terminal line with packet-format rejects. After correcting wire precision, the final low nominal trial docked in 4.14 s. Earlier trials, replays and their variability remain in the report. [UDP runs, faults and replays](results/gazebo_network/report.md)
+Across three paired blocks, both governed policies docked on all 18 attempts. The median paired time saved by adaptation was **1.66 s low and 0.62 s raised/centered**. For the offset load it was 0.06 s faster twice and 0.08 s slower once. Every governed mission retained 20–48 command samples flagged infeasible. The smallest measured analytic margin across these 18 trials was 0.063 m. [All 22 outcomes, ranges and paired differences](results/qnx_curved_replicates/report.md)
+
+When the QNX governor process was terminated mid-route, the host applied its own brake after the command lease expired. The rover stopped upright at 3.08 simulated seconds and the delivery remained incomplete. The host-only experiments separately include an earlier terminal-line crossing, a precision fix and reruns. [QNX loss trial](results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json) · [Host-only network runs](results/gazebo_network/report.md) · [Independent 1 ms / 2 ms Gazebo tests](results/gazebo_route/report.md)
 
 ## How the command reaches a wheel
 
 1. The simulation host advances Gazebo, measures body pose and velocity, and sends the declared profile, observations and nominal motion over the versioned LW2 UDP protocol.
-2. The separately scheduled C++ producer validates state and owns the final speed, signed curvature and acceleration command. The verified Windows loopback service runs the portable control law. The prepared QNX adapter uses separate receive/govern processes, synchronous native IPC and periodic timer pulses.
+2. A QNX receiver passes validated inputs over synchronous kernel IPC. The separate C++ governor wakes on a 20 ms monotonic timer pulse and owns final speed, signed curvature and acceleration. Each run identifies both guest processes and the deployed executable.
 3. The host applies bounded steering and wheel torques. At every physics step it checks the command lease. An expired producer causes host-attributed finite braking. State sequence, command sequence and simulation tick correlate observations with decisions.
 4. GuardianLab and the local console consume actual run records. Host monotonic, simulation and producer monotonic times stay separate. [Architecture](docs/ARCHITECTURE.md) · [LW2 wire and control contract](docs/ROUTE_NETWORK.md) · [Native proof instructions](docs/QNX_RUNTIME.md)
 
-The independent physics checks passed their selected host tolerances and retain four soft-contact sensitivity failures. The QNX gate still requires an authorized SDP/toolchain, a reachable guest, native IPC timeout evidence and target-controlled motion. Recorded results cover declared geometry and simulated contact parameters. [Physics checks](results/physics_setup/gate-check.json) · [Gate criteria](docs/QNX_INTEGRATION_GATE.md) · [Judge-facing summary](docs/JUDGES.md)
+The native QNX and independent physics gates passed for these three declared rigid loads on this flat route. The original solver sensitivity failures and the two native test-harness discrepancies are retained. Reproduce the private host-only VM from the Windows runbook. Simulation and VM timings describe this installation. [Windows QNX setup](docs/QNX_VM_WINDOWS.md) · [QNX gate](docs/QNX_INTEGRATION_GATE.md) · [Physics gate](docs/PHYSICS_GATE.md) · [Judges’ brief](docs/JUDGES.md)
 
 ## Join the five-person team
 

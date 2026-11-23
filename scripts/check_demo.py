@@ -1,0 +1,91 @@
+"""Verify the checked-in demonstration from a clone without QNX or Gazebo."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from operator_ui.target_records import plant_proof, route_proof, sha256
+from sim.parameters import PROFILES
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def verify(results):
+    suite = results / "qnx_native/trial04"
+    proof = read(suite / "proof.json")
+    log = results / "qnx_crossbuild/native-check-fix/compiler.txt"
+    require(sha256(log) == proof["owner_build_log_sha256"], "Compiler transcript digest mismatch")
+    require(proof["guest_roundtrip_sha256"] == proof["local_bundle_sha256"], "Deployment digest mismatch")
+    for name in ("dock", "faults"):
+        folder = suite / name
+        integration = read(folder / "integration.json")
+        require(plant_proof(results, folder, integration), f"{name}: proof/trace attribution failed")
+        print(f"LW1 {name}: {len(integration['checks'])} verified checks")
+
+    gate = read(results / "physics_setup/gate-check.json")["checks"]
+    require(gate and all(outcome is True for outcome in gate.values()), "Physics gate failed")
+    print(f"Physics: {len(gate)} recorded component checks")
+    base = results / "qnx_curved"
+    required = {(profile, policy, "mission") for profile in PROFILES
+                for policy in ("nominal", "conservative", "adaptive")}
+    required.add(("raised_offset", "adaptive", "producer-loss"))
+    trials = read(base / "campaign.json")["trials"]
+    require({(r["profile"], r["policy"], r["scenario"]) for r in trials} == required
+            and len(trials) == len(required), "First comparison matrix is incomplete")
+
+    folders = [base / r["directory"] for r in trials]
+    blocks = results / "qnx_curved_replicates"
+    plan = read(blocks / "plan.json")
+    require(plan["base_campaign_sha256"] == sha256(base / "campaign.json"), "First-block digest mismatch")
+    extras = [r for r in plan["order"] if r["block"] > 1]
+    expected = {(i, p, policy) for i in (2, 3) for p in PROFILES for policy in ("conservative", "adaptive")}
+    require(len(extras) == 12 and {(r["block"], r["profile"], r["policy"]) for r in extras} == expected,
+            "Two complete additional governed blocks are required")
+    folders.extend(blocks / r["directory"] for r in extras)
+    seen = set()
+    for folder in folders:
+        record = read(folder / "mission.json")
+        facts = route_proof(results, folder, record)
+        require(facts, f"{folder.name}: invalid QNX identity, receipt or file digest")
+        require(facts["run_id"] not in seen, f"{folder.name}: duplicate session")
+        seen.add(facts["run_id"])
+        require(all(record["torque_checks"].values()), f"{folder.name}: failed transport/actuation check")
+        t = record["terminal"]
+        outcome = ("docked" if record["completed"] else "rollover" if t["rollover"]
+                   else "line crossing" if t["line_crossing"] else "incomplete")
+        print(f"{folder.name}: {outcome}, {t['time_s']:.2f} sim s, {facts['joined']} joined samples")
+    print(f"{len(seen)} unique LW2 receipts verified against the QNX deployment and saved artifacts")
+
+    for attempt, expected_status in (("trial01", "failed"), ("trial02", "passed")):
+        folder = results / "qnx_freeze" / attempt
+        freeze = read(folder / "freeze.json")
+        require(freeze["proof_sha256"] == sha256(suite / "proof.json")
+                and freeze["route_governord_sha256"] == proof["guest_roundtrip_sha256"]["route_governord"]
+                and freeze["uuid_and_guest_mac_matched"] and freeze["final_vm_state"] == "running",
+                f"VM freeze {attempt}: target identity or recovery mismatch")
+        for filename, field in (("packets.csv.gz","packets_sha256"), ("trace.csv","trace_sha256"),
+                                ("pause_window.json","pause_window_sha256")):
+            require(sha256(folder / filename) == freeze[field], f"VM freeze {attempt}: {filename} digest mismatch")
+        checks = freeze["checks"]
+        require(freeze["status"] == expected_status and len(checks) == 7, f"Unexpected freeze status for {attempt}")
+        require(all(checks.values()) == (expected_status == "passed"), f"Recorded freeze verdict mismatch in {attempt}")
+        print(f"VM freeze {attempt}: {sum(checks.values())}/{len(checks)}; guest restored")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=ROOT / "results")
+    args = parser.parse_args()
+    try:
+        verify(args.results.resolve())
+    except (ValueError, TypeError, KeyError, OSError) as exc:
+        sys.exit(f"Verification failed: {exc}")

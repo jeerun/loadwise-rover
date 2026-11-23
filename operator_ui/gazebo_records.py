@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from operator_ui.target_records import external_windows_label, route_proof
+
 
 def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
@@ -24,6 +26,19 @@ def read_mission(path):
 
 def groups(results):
     grouped = {}
+    # Repeated native experiments declare their pre-ordered blocks in the campaign plan.
+    blocks = {}
+    for plan_file in results.rglob("plan.json"):
+        if not plan_file.resolve().is_relative_to(results.resolve()):
+            continue
+        try:
+            plan = json.loads(plan_file.read_text(encoding="utf-8"))
+            if plan.get("schema") == "loadwise-native-block-plan/1":
+                for row in plan["order"]:
+                    if Path(row["directory"]).name == row["directory"]:
+                        blocks[plan_file.parent / row["directory"]] = row["block"]
+        except (KeyError, ValueError, OSError, TypeError, AttributeError):
+            continue
     for file in sorted(results.rglob("mission.json")):
         if not file.resolve().is_relative_to(results.resolve()):
             continue
@@ -38,8 +53,14 @@ def groups(results):
             common.update({k: m.get(k) for k in ("runtime", "execution_mode", "governor_location", "transport")})
             if m.get("transport") == "LW2":
                 common.update({k: m.get(k) for k in ("execution", "adapter", "command_ttl_ms", "scenario", "host")})
+            native = route_proof(results, file.parent, m)
+            block = blocks.get(file.parent)
+            if native:
+                common.update(target_suite=native["receipt_sha256"], controller_sha256=native["binary_sha256"])
+                if block is not None:
+                    common["repeat_block"] = block
             # Keep external runs with unknown producer bytes individually identifiable.
-            if not m["controller_sha256"]:
+            if not common["controller_sha256"]:
                 common["uncorrelated_run"] = m.get("run_id", file.parent.name)
             family = digest(common)
             fingerprint = digest([family, m["model_sha256"], m["parameters"]])[:12]
@@ -47,16 +68,24 @@ def groups(results):
             step = round(1e6 * m["physics_step_s"])
             key = f"{folder}/{profile}__{step}us__{fingerprint}"
             udp = m.get("transport") == "LW2"
+            producer = m.get("execution")
+            if udp and producer == "external-target":
+                producer = (f"QNX {native['release']} / {native['architecture']} / qnx-pulse" if native else
+                            external_windows_label(file.parent, m, results) or "External / target identity unverified")
             if policy in grouped.get(key, {}).get("members", {}):
                 key += "__" + digest(file.parent.name)[:8]
             entry = grouped.setdefault(key, {
                 "id": key, "kind": "route", "engine": "udp" if udp else "gazebo", "engine_name": m["engine"],
                 "archive": False, "profile": profile, "scenario": "producer-loss" if m.get("scenario") == "producer-loss" else "ordinary",
                 "execution": m.get("execution"), "adapter": m.get("adapter"),
-                "family": family, "physics_step_s": m["physics_step_s"], "members": {},
-                "label": f"{profile} · {m['physics_step_s']*1000:g} ms · {folder}"
+                "producer_label": producer,
+                "family": family, "physics_step_s": m["physics_step_s"], "members": {}, "repeat_block": block,
+                "label": (f"QNX {native['release']} · " if native else "") + (f"Block {block} · " if block else "") +
+                         f"{profile} · {m['physics_step_s']*1000:g} ms · {folder}"
             })
             entry["members"][policy] = file.parent.relative_to(results).as_posix()
+            if native:
+                entry.setdefault("native_members", {})[policy] = native
         except (ValueError, OSError, KeyError):
             # In-progress, missing provenance, or unrelated mission records.
             continue
@@ -74,7 +103,8 @@ def manifest(results, entry):
                          max_wheel_gap_m=m["max_wheel_gap_m"], max_contact_slip_mps=m.get("max_contact_slip_mps"),
                          max_cross_track_m=m["max_cross_track_m"], reason_counts=m["reason_counts"],
                          min_margin_m=m.get("min_margin_m"), checks=m.get("torque_checks"),
-                         expiry_after_kill_ms=m.get("expiry_after_kill_ms"), run_id=m.get("run_id"),
+                         expiry_after_kill_ms=m.get("expiry_after_kill_ms"),
+                         expiry_after_stop_request_ms=m.get("expiry_after_stop_request_ms"), run_id=m.get("run_id"),
                          trace=folder+"/trace.csv"))
     return {"profile": entry["profile"], "parameters": m["parameters"], "policies": rows,
             "model": m["engine"], "dt_s": m["control_step_s"], "seed": m["seed"]}

@@ -23,3 +23,5 @@ jobs:
       - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
       - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
       - run: python operator_ui/check_api.py
+      - run: python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture
+      - run: python scripts/check_demo.py

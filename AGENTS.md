@@ -1,9 +1,9 @@
 # LoadWise Rover / GuardianLab development instructions
 
 ## Goal and verified status
-Build LoadWise Rover: a simulated cargo robot whose QNX motion governor accounts for known payload configurations, with GuardianLab finding, reducing and replaying challenging scenarios. The implemented starter is a portable C++ braking governor and a simplified one-dimensional software experiment. It is NOT yet a Gazebo robot, a QNX integration, an anti-tip controller, a safety-certified system, or evidence of real-time performance.
+Continue LoadWise Rover from the current checkout. The supplied GuardianLab C++ braking governor and one-dimensional experiment remain part of the baseline. The project now also executes the governor on a real QNX 8 virtual guest, drives a Gazebo rover through native decisions, and records measured failures and replay. See docs/STATUS.md for evidence and scope.
 
-Validated turning and stability control are conditional on the first 48-hour physics and QNX integration gates. Limit the committed scope to one flat route and three known rigid payload profiles. If the physics gate fails, preserve the braking/fault-reproduction project. Movable ballast is only a later stretch, never a dependency of the core demo.
+The first 48-hour physics and QNX integration gates passed for one flat route and three known rigid payload profiles. Preserve the frozen criteria, historical failures, restricted operating assumptions and original initiation time in future work.
 
 ## Working rules
 - Inspect current source and `docs/STATUS.md` before treating the starter snapshot below as the latest state. Read `CODEX_MASTER_PROMPT.txt` for the owner's first kickoff and `CODEX_TEAMMATE_PROMPT.txt` for an assigned teammate continuation.

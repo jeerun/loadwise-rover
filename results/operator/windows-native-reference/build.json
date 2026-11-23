@@ -1,0 +1,30 @@
+{
+  "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+  "compile_args": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Iinclude",
+    "-static",
+    "runtime/governord.cpp",
+    "src/governor.cpp",
+    "-lws2_32",
+    "-o",
+    "build/operator-windows-reference-governord.exe"
+  ],
+  "compile_exit": 0,
+  "binary_sha256": "e37a31a267007ade39eab229c17abcbf94e1bf3365a2609023f6a55501c07b78",
+  "run_args": [
+    "runtime/integration.py",
+    "--binary",
+    "build/operator-windows-reference-governord.exe",
+    "--scenario",
+    "mission",
+    "--out",
+    "results/operator/windows-native-reference"
+  ],
+  "run_exit": 0,
+  "mission_sha256": "30f8396139615e1cd29c815a8ed03f26ef18bf22f2b02f15f124048f6e71271b",
+  "trace_sha256": "031ae10bd7ebdc6b704785c8a497fb6f1b29cc50ee852d15b96e22fe4164907a"
+}

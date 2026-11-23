@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoadWise Rover • Native target sessions</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/target.js"></script></head>
+<body>
+  <header><div class="wrap bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">L</span>LoadWise <b>Rover</b></a>
+    <a class="header-link" href="/">← Mission console</a></div></header>
+  <main class="wrap">
+    <section class="intro"><div><p class="eyebrow">GuardianLab / Runtime supervisor</p><h1>Native target sessions</h1>
+      <p>Inspect the guest identity, observed program outputs and linked motion traces for each recorded attempt.</p></div></section>
+    <div id="notice" role="status" hidden></div>
+    <div class="layout" id="sessions" hidden><aside><section class="card inputs"><h2>Target receipt</h2>
+      <label for="session">Recorded session</label><select id="session"></select>
+      <dl class="params" id="identity"></dl></section></aside>
+      <div class="workspace">
+        <section class="card details"><h2>Native program output</h2>
+          <label for="program">Guest check</label><select id="program"></select>
+          <p id="result" class="hint"></p><pre id="stdout" class="target-output"></pre></section>
+        <section id="loops" class="card details"><h2>Correlated motion traces</h2><div id="links"></div></section>
+      </div></div>
+  </main></body></html>

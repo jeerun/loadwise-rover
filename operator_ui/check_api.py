@@ -37,11 +37,29 @@ def main():
         try:
             assert b"Mission console" in get("/")
             assert b"Rollover trials" in get("/rollover")
+            assert b"Native target sessions" in get("/target")
+            assert isinstance(json.loads(get("/api/target-sessions")),list)
             lib = json.loads(get("/api/catalog"))
             assert lib["route_ready"] and lib["campaign_ready"]
             assert len({p["mass_kg"] for p in lib["profile_parameters"].values()}) == 1
             indexed = {r["id"]:r for r in lib["records"]}
             assert indexed["starter_run"]["archive"]
+            external = next(r for r in indexed.values() if "gazebo_network/external_loopback" in r.get("members",{}).values())
+            assert external["producer_label"] == "External Windows / host-poll" and not external.get("native_members")
+            # Native integration is optional in fresh working trees. Verify real evidence when supplied.
+            docks = [r for r in indexed.values() if r.get("target_proof",{}).get("trial") == "dock"]
+            if docks:
+                key = docks[0]["id"]
+                with zipfile.ZipFile(io.BytesIO(get("/api/export",record=key))) as bundle:
+                    assert {"proof.json","dock/trace.csv","dock/integration.json"} <= set(bundle.namelist())
+                    assert bundle.testzip() is None
+            assert lib["native_ready"] is False
+            try:
+                launch("native",lib["token"],profile="low_centered",policy="adaptive")
+            except HTTPError as error:
+                assert error.code == 400 and b"owner" in error.read()
+            else:
+                raise AssertionError("Native launch unexpectedly ran without a target owner")
             assert json.loads(get("/api/reduction", record="starter_run"))["predicate"] == "physical_collision"
             groups = [r for r in indexed.values() if r.get("engine") == "gazebo" and len(r["members"]) == 3]
             assert groups, "The repository should carry a measured three-policy Gazebo comparison."
