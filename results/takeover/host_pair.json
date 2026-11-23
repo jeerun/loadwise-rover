@@ -1,0 +1,229 @@
+{
+  "schema": "loadwise-takeover-pair/1",
+  "verified": true,
+  "profile": "raised_offset",
+  "producer": "host-cpp-lockstep",
+  "physics_step_s": 0.002,
+  "control_step_s": 0.02,
+  "delay_s": 0.08,
+  "plan_sha256": "0d60c7d90d94bb89e1300291123a380724bb12315750f0577b068f654b520698",
+  "search_sha256": "68d46fa7eb502b2c309f4fce2e47a71c6e802ae61ddb70c0ec208ff996116f39",
+  "earlier": {
+    "run_id": "take-c1995766c6a7c2c9",
+    "profile": "raised_offset",
+    "producer": "host-cpp-lockstep",
+    "activation_tick": 102,
+    "activation_s": 2.04,
+    "outcome": "docked",
+    "terminal_s": 5.78,
+    "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+    "trace_sha256": "92b0b705d8eedf4876e37e124ab639312245e0a6781aad520ccefbae9ef3f82c",
+    "commands_sha256": "def4b690e963cc420764cb16d9da0818dcfe41cbef61e9db14ae04dcf240990d",
+    "min_margin_m": 0.015912251708928765,
+    "max_tilt_deg": 0.0002200097126320453,
+    "max_wheel_gap_m": 7.809036073336273e-08,
+    "directory": "replays/earlier_1",
+    "mission_sha256": "1bd8ac4bf5d08d64f004ac99075013887f2fd31110945526b004db53dd4252d6",
+    "poses_sha256": "1be47631735f139f2cd7a1aaa35c7851b3819a9eae4041a6c852fc59350a7d34"
+  },
+  "later": {
+    "run_id": "take-f3d1deec91342ed2",
+    "profile": "raised_offset",
+    "producer": "host-cpp-lockstep",
+    "activation_tick": 104,
+    "activation_s": 2.08,
+    "outcome": "rollover",
+    "terminal_s": 3.34,
+    "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+    "trace_sha256": "37c6664c4b7dbdc4cde0ae16ea709dfdced8eaab910dbd6c842560230810c94f",
+    "commands_sha256": "089c8f346df7db4f58fe5fbb9d7b7277c23bef01dd7786316d88b65793bc06a4",
+    "min_margin_m": -1.3118147399032858,
+    "max_tilt_deg": 63.0240175853183,
+    "max_wheel_gap_m": 0.39214516769056934,
+    "directory": "replays/later_1",
+    "mission_sha256": "a3acf3cafadef12b73e85e4b5ca424c5dac21ae6302309729a273ea01da594c7",
+    "poses_sha256": "2b9015f344a4ed18e04b4477d37a1daf204b2e5fb830ee8ac946253dc5c6ccdb"
+  },
+  "repeats": [
+    {
+      "run_id": "take-76a1b298acd81021",
+      "profile": "raised_offset",
+      "producer": "host-cpp-lockstep",
+      "activation_tick": 102,
+      "activation_s": 2.04,
+      "outcome": "docked",
+      "terminal_s": 5.78,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "92b0b705d8eedf4876e37e124ab639312245e0a6781aad520ccefbae9ef3f82c",
+      "commands_sha256": "bb14b7216a1aad2073172abe27edd4d21f5858a029899ca2a05ac9c1f1d74f3f",
+      "min_margin_m": 0.015912251708928765,
+      "max_tilt_deg": 0.0002200097126320453,
+      "max_wheel_gap_m": 7.809036073336273e-08,
+      "directory": "replays/earlier_2",
+      "mission_sha256": "e2bec3af1bb689d437fdb74b1b53460148123807905afd3d1667264e7b0b0d6b",
+      "poses_sha256": "18ec9235ec88fb9f73e82700509349eee2814e0960fc4216c1006cd6e56b7880"
+    },
+    {
+      "run_id": "take-477a26758eb0b9d7",
+      "profile": "raised_offset",
+      "producer": "host-cpp-lockstep",
+      "activation_tick": 104,
+      "activation_s": 2.08,
+      "outcome": "rollover",
+      "terminal_s": 3.34,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "37c6664c4b7dbdc4cde0ae16ea709dfdced8eaab910dbd6c842560230810c94f",
+      "commands_sha256": "02627c5ae6ed09684db8f9e8f160b73eb2292d0bb5b2fee388e37c20160de8d3",
+      "min_margin_m": -1.3118147399032858,
+      "max_tilt_deg": 63.0240175853183,
+      "max_wheel_gap_m": 0.39214516769056934,
+      "directory": "replays/later_2",
+      "mission_sha256": "1512c5c8770119222c2e738ddb261ab254de5b1a834542dd7807b467e9d8692a",
+      "poses_sha256": "9cd44f894e3a770d9687eaab5c254fc786e60a7a4f0b7fa2e9fadca07ef58dc2"
+    }
+  ],
+  "common_prefix": {
+    "verified": true,
+    "decision_ticks": 102,
+    "cpp_requests_and_replies": 204,
+    "commands_exact": true,
+    "applied_control_exact": true,
+    "applied_fields": [
+      "target_mps",
+      "drive_limit_mps2",
+      "brake_limit_mps2",
+      "force_n",
+      "curvature_1pm"
+    ],
+    "physics_frames": 1021,
+    "links": 9,
+    "transforms_compared": 9189,
+    "includes_pre_actuation_at_switch": true,
+    "max_position_error_m": 0.0,
+    "max_quaternion_angle_rad": 0.0,
+    "position_tolerance_m": 1e-08,
+    "rotation_tolerance_rad": 1e-07,
+    "first_difference_control_ticks": {
+      "issued_target_mps": 102,
+      "target_mps": 106,
+      "force_n": 103,
+      "curvature_1pm": 102,
+      "policy": 102
+    },
+    "first_measured_postbranch_difference_step": 1021
+  },
+  "repeated_prefix_checks": [
+    {
+      "verified": true,
+      "decision_ticks": 102,
+      "cpp_requests_and_replies": 204,
+      "commands_exact": true,
+      "applied_control_exact": true,
+      "applied_fields": [
+        "target_mps",
+        "drive_limit_mps2",
+        "brake_limit_mps2",
+        "force_n",
+        "curvature_1pm"
+      ],
+      "physics_frames": 1021,
+      "links": 9,
+      "transforms_compared": 9189,
+      "includes_pre_actuation_at_switch": true,
+      "max_position_error_m": 0.0,
+      "max_quaternion_angle_rad": 0.0,
+      "position_tolerance_m": 1e-08,
+      "rotation_tolerance_rad": 1e-07,
+      "first_difference_control_ticks": {
+        "issued_target_mps": 102,
+        "target_mps": 106,
+        "force_n": 103,
+        "curvature_1pm": 102,
+        "policy": 102
+      },
+      "first_measured_postbranch_difference_step": 1021
+    },
+    {
+      "verified": true,
+      "decision_ticks": 102,
+      "cpp_requests_and_replies": 204,
+      "commands_exact": true,
+      "applied_control_exact": true,
+      "applied_fields": [
+        "target_mps",
+        "drive_limit_mps2",
+        "brake_limit_mps2",
+        "force_n",
+        "curvature_1pm"
+      ],
+      "physics_frames": 1021,
+      "links": 9,
+      "transforms_compared": 9189,
+      "includes_pre_actuation_at_switch": true,
+      "max_position_error_m": 0.0,
+      "max_quaternion_angle_rad": 0.0,
+      "position_tolerance_m": 1e-08,
+      "rotation_tolerance_rad": 1e-07,
+      "first_difference_control_ticks": {
+        "issued_target_mps": 102,
+        "target_mps": 106,
+        "force_n": 103,
+        "curvature_1pm": 102,
+        "policy": 102
+      },
+      "first_measured_postbranch_difference_step": 1021
+    },
+    {
+      "verified": true,
+      "decision_ticks": 102,
+      "cpp_requests_and_replies": 204,
+      "commands_exact": true,
+      "applied_control_exact": true,
+      "applied_fields": [
+        "target_mps",
+        "drive_limit_mps2",
+        "brake_limit_mps2",
+        "force_n",
+        "curvature_1pm"
+      ],
+      "physics_frames": 1021,
+      "links": 9,
+      "transforms_compared": 9189,
+      "includes_pre_actuation_at_switch": true,
+      "max_position_error_m": 0.0,
+      "max_quaternion_angle_rad": 0.0,
+      "position_tolerance_m": 1e-08,
+      "rotation_tolerance_rad": 1e-07,
+      "first_difference_control_ticks": {
+        "issued_target_mps": 102,
+        "target_mps": 106,
+        "force_n": 103,
+        "curvature_1pm": 102,
+        "policy": 102
+      },
+      "first_measured_postbranch_difference_step": 1021
+    }
+  ],
+  "repeatability": [
+    {
+      "activation_tick": 102,
+      "commands_exact": true,
+      "trace_rows_exact": true,
+      "full_pose_frames_exact": true,
+      "terminal_times_s": [
+        5.78,
+        5.78
+      ]
+    },
+    {
+      "activation_tick": 104,
+      "commands_exact": true,
+      "trace_rows_exact": true,
+      "full_pose_frames_exact": true,
+      "terminal_times_s": [
+        3.34,
+        3.34
+      ]
+    }
+  ]
+}

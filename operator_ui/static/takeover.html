@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Takeover replay · LoadWise Rover</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/takeover.css">
+  <script type="module" src="/takeover.js"></script>
+</head>
+<body class="takeover">
+  <header><div class="wrap bar"><a href="/" class="brand"><span class="mark" aria-hidden="true">L</span>LoadWise <b>Rover</b></a>
+    <nav aria-label="Workspace"><a href="/" class="header-link">Mission console</a><a href="/robot" class="header-link">Rover playback</a></nav></div></header>
+  <main>
+    <div class="take-head"><div><p class="eyebrow">GuardianLab / Paired replay</p><h1>When should control take over?</h1>
+      <p class="deck" id="take-description">Two recorded drives with the same raised, offset payload.</p></div>
+      <div class="source" id="take-source" hidden></div></div>
+    <p id="take-notice" role="status">Loading comparison evidence…</p>
+    <section id="workspace" aria-label="Synchronized takeover comparison" hidden>
+      <div class="twins" id="twins">
+        <article class="trial earlier"><div class="trial-heading"><h2>Earlier takeover</h2><span class="switch" id="early-trigger"></span></div>
+          <div class="viewport"><canvas id="early-scene" aria-label="Earlier takeover, measured three-dimensional robot motion"></canvas><span class="end-tag" id="early-end" hidden></span></div>
+          <div class="telemetry"><span>Decision policy<strong id="early-policy">—</strong></span><span>Speed<strong id="early-speed">—</strong></span><span>Body roll<strong id="early-roll">—</strong></span></div></article>
+        <article class="trial later"><div class="trial-heading"><h2 id="right-title">Later takeover</h2><span class="switch" id="late-trigger"></span></div>
+          <div class="viewport"><canvas id="late-scene" aria-label="Later takeover, measured three-dimensional robot motion"></canvas><span class="end-tag" id="late-end" hidden></span></div>
+          <div class="telemetry"><span>Decision policy<strong id="late-policy">—</strong></span><span>Speed<strong id="late-speed">—</strong></span><span>Body roll<strong id="late-roll">—</strong></span></div></article>
+      </div>
+      <div class="clock-controls">
+        <button type="button" id="take-play" aria-label="Play synchronized replay">Play</button>
+        <div class="clock"><span>Simulation time</span><strong id="take-time">0.000 s</strong></div>
+        <div class="timeline"><div class="ticks" aria-hidden="true"><i id="early-mark"></i><i id="late-mark"></i></div>
+          <input id="take-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Shared simulation time"></div>
+        <button type="button" class="restart" id="take-reset">Before takeover</button>
+      </div>
+      <section class="prediction" aria-label="Outcome prediction"><div class="prompt"><div class="eyebrow">Predict the outcome</div>
+          <h2>Which run will dock?</h2></div>
+        <div class="choices" role="group" aria-label="Predicted docking outcome">
+          <button type="button" data-pick="earlier">Earlier only</button><button type="button" data-pick="later">Later only</button>
+          <button type="button" data-pick="both">Both</button><button type="button" data-pick="neither">Neither</button></div>
+        <button type="button" id="reveal">Reveal outcomes →</button></section>
+      <section id="take-answer" class="answer" aria-label="Recorded outcomes" aria-live="polite" hidden>
+        <div><p class="eyebrow" id="answer-label">Measured outcomes</p><h2 id="answer-title"></h2><p id="answer-detail"></p></div>
+        <button type="button" id="try-again">Reset prediction</button></section>
+      <section class="sweep" id="tested-sweep" aria-label="Tested switch times and measured outcomes" hidden>
+        <div><strong>Tested switch times</strong><span id="sweep-source"></span></div>
+        <div class="tested-strip" id="tested-strip" role="group" aria-label="Select an individual trial"></div>
+        <div class="sweep-detail"><span id="sweep-selected" aria-live="polite"></span><span id="sweep-legend"></span></div>
+        <p id="sensitivity-note" hidden><strong>1 ms physics check</strong><span id="sensitivity-text"></span>
+          <a id="sensitivity-file" href="/api/takeover-sensitivity" download="sensitivity.json">Evidence ↓</a></p></section>
+      <footer class="protocol"><p id="take-method"></p><a href="/api/takeover-pair" download="pair.json" id="take-download">Download experiment record</a><code id="take-digest"></code></footer>
+    </section>
+  </main>
+</body></html>

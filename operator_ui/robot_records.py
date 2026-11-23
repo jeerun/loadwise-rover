@@ -38,9 +38,8 @@ def catalog(results):
     return entries
 
 
-def scene(results, key):
-    folder, m, native = metadata(results,key)
-    model = ET.parse(folder/"world.sdf").find(".//model[@name='rover']")
+def visual_shapes(world):
+    model = ET.parse(world).find(".//model[@name='rover']")
     shapes = []
     for link in model.findall("link"):
         for visual in link.findall("visual"):
@@ -55,6 +54,12 @@ def scene(results, key):
             else:
                 raise ValueError("Unsupported SDF visual geometry.")
             shapes.append(item)
+    return shapes
+
+
+def scene(results, key):
+    folder, m, native = metadata(results,key)
+    shapes = visual_shapes(folder/"world.sdf")
     with (folder/"trace.csv").open(encoding="utf-8",newline="") as f:
         trace = [dict(tick=int(r["tick"]),speed=float(r["speed_mps"]),reason=r["reason"],roll=float(r["roll_deg"]),
                       command_seq=int(r["command_seq"]),source_seq=int(r["source_seq"])) for r in csv.DictReader(f)]

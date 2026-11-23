@@ -1,7 +1,8 @@
 {
   "filename": "LoadWise-Rover.mp4",
-  "bytes": 8183894,
-  "sha256": "e28c545c6601b8465129f66038a77fc77c06529e6e7fe8a356a03a65d838395a",
+  "bytes": 8509906,
+  "sha256": "a83bbb39b039b4aba9357476717d2c46435502ff15e185a84a6eeeb1aa4f77a7",
+  "crf": 21,
   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
   "browser": "Chrome/157.0.8103.80",
   "probe": {
@@ -22,8 +23,8 @@
       }
     ],
     "format": {
-      "duration": "164.000000",
-      "size": "8183894"
+      "duration": "173.000000",
+      "size": "8509906"
     }
   },
   "evidence": {
@@ -69,12 +70,14 @@
     },
     "target": "results/robot_motion/target-screen.json",
     "live_terminal_sha256": "48f20ce94cd6469dd62a153d874d1aecd2fb34445d5d31e6b3ebefb2794afd2f",
-    "target_sha256": "2e7d17e604588d6b4e40bc24f164c4fdfad8ac2722972356060f7d4f33db409b"
+    "target_sha256": "2e7d17e604588d6b4e40bc24f164c4fdfad8ac2722972356060f7d4f33db409b",
+    "takeover_pair_sha256": "b771ab37b927573af1ab72dbd6682d140ef0a67440754f03dffa7dd49aa3f812"
   },
   "captions": [
-    "This rover carries a 30 kilogram box through a turn and docks. What happens if an engineer raises that same box and shifts it to the right?",
-    "Same mass, higher rack. At nominal speed the raised, offset rover rolls past sixty degrees. Watch the final measured pose in slow motion.",
-    "Keep that rack and route. With the adaptive QNX governor, the rover slows before turning and reaches the dock upright.",
+    "The same thirty kilogram load enters the same corner twice. Adaptive control on QNX starts 40 milliseconds later on the right. Will both rovers dock?",
+    "Switch at 2.04 simulated seconds and the rover docks. Switch at 2.08 and it rolls. Both runs shared the same motion up to the first intervention.",
+    "The middle run crossed the dock line upright. When we halved the physics step and repeated it with the host controller, it rolled. That timing needs more testing.",
+    "For the regular delivery, a periodic QNX process governs this rover over the network. Here the same cargo rides low and the rover docks.",
     "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The offset rack shifts it 0.081 meters to the right.",
     "Watch the commands execute inside the QNX guest. It identifies its operating system and processor, runs Hello QNX, then evaluates an actual braking case.",
     "Gazebo runs the four-wheel plant on Windows. QNX 8.0.0 runs the motion governor on this separate x86-64 guest.",
@@ -93,6 +96,57 @@
   "scenes": [
     {
       "scene": 0,
+      "kind": "paired-takeover-poses",
+      "revealed": false,
+      "right": "late",
+      "sim_s": [
+        0,
+        2.02
+      ],
+      "switch_s": [
+        2.04,
+        2.08
+      ],
+      "source": "results/takeover/pair.json",
+      "seconds": 8,
+      "screen_samples": 120
+    },
+    {
+      "scene": 1,
+      "kind": "paired-takeover-poses",
+      "revealed": true,
+      "right": "late",
+      "sim_s": [
+        1.8900000000000001,
+        5.78
+      ],
+      "switch_s": [
+        2.04,
+        2.08
+      ],
+      "source": "results/takeover/pair.json",
+      "seconds": 12,
+      "screen_samples": 180
+    },
+    {
+      "scene": 2,
+      "kind": "paired-takeover-poses",
+      "revealed": true,
+      "right": "middle",
+      "sim_s": [
+        4.1,
+        5.699999999999999
+      ],
+      "switch_s": [
+        2.04,
+        2.08
+      ],
+      "source": "results/takeover/pair.json",
+      "seconds": 8,
+      "screen_samples": 120
+    },
+    {
+      "scene": 3,
       "kind": "recorded-link-poses",
       "id": "low_centered_adaptive",
       "camera": "follow",
@@ -106,126 +160,98 @@
       "screen_samples": 135
     },
     {
-      "scene": 1,
-      "kind": "recorded-link-poses",
-      "id": "raised_offset_nominal",
-      "camera": "follow",
-      "sim_s": [
-        0,
-        2.64
-      ],
-      "frames": 135,
-      "final_hold_video_s": 1.7,
-      "seconds": 9,
-      "screen_samples": 135
-    },
-    {
-      "scene": 2,
-      "kind": "recorded-link-poses",
-      "id": "raised_offset_adaptive",
-      "camera": "route",
-      "sim_s": [
-        0,
-        6.56
-      ],
-      "frames": 150,
-      "final_hold_video_s": 0.8,
-      "seconds": 10,
-      "screen_samples": 150
-    },
-    {
-      "scene": 3,
+      "scene": 4,
       "kind": "native-console-capture",
       "prior_scene": 1,
       "seconds": 12,
       "screen_samples": 1
     },
     {
-      "scene": 4,
+      "scene": 5,
       "kind": "live-native-command-recording",
       "source": "results/robot_motion/live-terminal.json",
       "seconds": 10,
       "screen_samples": 100
     },
     {
-      "scene": 5,
+      "scene": 6,
       "kind": "native-console-capture",
       "prior_scene": 2,
       "seconds": 8,
       "screen_samples": 1
     },
     {
-      "scene": 6,
+      "scene": 7,
       "kind": "native-console-capture",
       "prior_scene": 5,
       "seconds": 10,
       "screen_samples": 40
     },
     {
-      "scene": 7,
+      "scene": 8,
       "kind": "native-console-capture",
       "prior_scene": 6,
       "seconds": 12,
       "screen_samples": 1
     },
     {
-      "scene": 8,
+      "scene": 9,
       "kind": "native-console-capture",
       "prior_scene": 7,
       "seconds": 10,
       "screen_samples": 1
     },
     {
-      "scene": 9,
+      "scene": 10,
       "kind": "native-console-capture",
       "prior_scene": 8,
       "seconds": 10,
       "screen_samples": 1
     },
     {
-      "scene": 10,
+      "scene": 11,
       "kind": "native-console-capture",
       "prior_scene": 9,
       "seconds": 8,
       "screen_samples": 1
     },
     {
-      "scene": 11,
+      "scene": 12,
       "kind": "native-console-capture",
       "prior_scene": 11,
       "seconds": 10,
       "screen_samples": 40
     },
     {
-      "scene": 12,
+      "scene": 13,
       "kind": "native-console-capture",
       "prior_scene": 13,
       "seconds": 10,
       "screen_samples": 1
     },
     {
-      "scene": 13,
+      "scene": 14,
       "kind": "native-console-capture",
       "prior_scene": 14,
       "seconds": 10,
       "screen_samples": 1
     },
     {
-      "scene": 14,
+      "scene": 15,
       "kind": "native-console-capture",
       "prior_scene": 15,
       "seconds": 9,
       "screen_samples": 1
     },
     {
-      "scene": 15,
+      "scene": 16,
       "kind": "native-console-capture",
       "prior_scene": 16,
       "seconds": 9,
       "screen_samples": 1
     },
     {
-      "scene": 16,
+      "scene": 17,
       "kind": "recorded-link-poses",
       "id": "low_centered_adaptive",
       "camera": "route",
@@ -240,9 +266,10 @@
     }
   ],
   "preview": {
-    "filename": "rover-driving.gif",
-    "sha256": "211e87c3e342c9ee770f5aef315e49b8b721f224a58d4d7868e03754ef8df869",
-    "seconds": 9,
-    "bytes": 3203962
+    "filename": "takeover-preview.gif",
+    "scene": 1,
+    "sha256": "e96f08e2ede8c967c863010c815bc45cdefaa39d2a9c4069902cfbe8a4d79ea1",
+    "seconds": 12,
+    "bytes": 3021477
   }
 }

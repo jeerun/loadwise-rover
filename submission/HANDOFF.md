@@ -1,5 +1,7 @@
 # Submission handoff
 
+Start with [Takeover-Replay.html](Takeover-Replay.html). Double-click the extracted file, choose a prediction, reveal the pair, and select **2.06 s** to inspect the intermediate run. The measured data and renderer travel in the file. The nearby [English film](LoadWise-Rover.mp4) opens with this experiment.
+
 Open the [demonstration film](LoadWise-Rover.mp4) to see the wheel-driven rover change cargo profiles and run under a QNX motion governor. Read the [entry description](ENTRY.md) for the engineering question, measurements and limitations. The [animated motion preview](../results/robot_motion/rover-driving.gif), [target-screen record](../results/robot_motion/target-screen.json) and [live terminal frame record](../results/robot_motion/live-terminal.json) are available separately.
 
 ## Inspect the project

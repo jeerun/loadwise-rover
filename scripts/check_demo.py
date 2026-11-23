@@ -121,7 +121,14 @@ def verify(results):
             and float(film["probe"]["format"]["duration"]) < 180, "Submission movie digest or duration mismatch")
     require(film["evidence"]["live_terminal_sha256"] == sha256(motion / "live-terminal.json"),
             "Live terminal capture differs from the movie source")
-    require(film["preview"]["sha256"] == sha256(motion / "rover-driving.gif"), "Preview does not match the film receipt")
+    takeover = results / "takeover"
+    require(film["preview"]["sha256"] == sha256(ROOT / "submission/takeover-preview.gif")
+            and film["evidence"]["takeover_pair_sha256"] == sha256(takeover / "pair.json"),
+            "Film or animated preview differs from the takeover experiment")
+    offline = read(takeover / "offline-browser.json")
+    require(offline["html_sha256"] == sha256(ROOT / "submission/Takeover-Replay.html")
+            and offline["pair_sha256"] == film["evidence"]["takeover_pair_sha256"] and offline["http_requests"] == 0,
+            "Offline judging experience differs from its browser verification")
     live = read(motion / "live-terminal.json")
     frames = motion / "live-terminal-frames"
     require(sha256(frames / "capture.json") == live["manifest_sha256"], "Live guest capture manifest mismatch")

@@ -1,5 +1,7 @@
 # LoadWise Rover · Robotics & Medical
 
+[Try the control-timing experiment offline](../submission/Takeover-Replay.html). Three native switch times separated by 20 ms yielded a dock, a virtual-line crossing and a rollover at the primary physics step. A smaller-step sensitivity trial changed the middle outcome. [Experimental details and values](../submission/ENTRY.md#try-the-decision-yourself)
+
 [Watch the narrated robot demonstration](../submission/LoadWise-Rover.mp4) · [Read the submission description](../submission/ENTRY.md) · [Open the CAD assemblies](../cad/README.md)
 
 Moving the same 30 kg box to a higher rack changes how hard a cargo robot can turn and brake. LoadWise Rover lets an engineer declare the rack geometry, drive the same delivery route with three policies, and inspect the tradeoff between completing the mission quickly and keeping the rover upright. GuardianLab turns challenging scenarios into replayable evidence. [Profiles and mechanical validation](MECHANICS.md) · [Operator walkthrough](DEMO.md)

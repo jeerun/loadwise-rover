@@ -35,6 +35,27 @@ The Windows acceptance check starts its own loopback server and Chrome, follows 
 node operator_ui/check_robot.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" build/robot-browser-repeat
 ```
 
+## Compare takeover timing
+
+Open **Takeover replay** from Missions or **Compare takeover timing** from Rover playback. Two raised-offset drives pause 20 ms before the earlier switch. Choose a prediction and select **Reveal outcomes** to continue on one simulation clock. Both views use measured transforms from their own Gazebo run. The final recorded pose stays in view when one run ends first. The **2.06 s** cell loads the middle run on the right. Select **2.08 s** to restore the later run. [Browser acceptance](../results/console_acceptance/takeover/browser.json) · [Middle comparison](../results/console_acceptance/takeover/middle.png)
+
+The 2 ms Gazebo trials held physics progression until the QNX CLI returned each synchronous speed and steering decision. The 2.04 s switch docked at 5.78 s. At 2.06 s the upright rover crossed the virtual line by 0.458 mm while moving at 0.101 m/s. At 2.08 s the rover rolled at 3.34 s. The first 102 control intervals and 1,021 sampled nine-link frames matched before the branches diverged. The **1 ms physics check** repeats the three switch times with the host C++ control law. The middle run rolled at the finer step and the endpoint classifications persisted. Both raw summaries are downloadable in the viewer. [Native pair](../results/takeover/pair.json) · [Host timestep check](../results/takeover/sensitivity_1ms/sensitivity.json)
+
+For deterministic filming, open `/takeover?present=1&paused=1` on the local console and execute the following in the browser developer console. Both displayed vehicles use the selected simulation clock. Substitute `"late"` for `"middle"` to restore the original comparison.
+
+```javascript
+await window.takeoverReplay.ready
+window.takeoverReplay.reveal(true)
+await window.takeoverReplay.compare("middle")
+window.takeoverReplay.seek(5.700)
+```
+
+This Windows browser check follows the link from Missions, checks the shared pose and simulation clock, predicts, reveals, inspects all three runs, verifies the original JSON download digests, and checks presentation and mobile layouts. Choose a new output directory.
+
+```powershell
+node operator_ui/check_takeover.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" build/takeover-browser-repeat
+```
+
 ## Evaluate a changed load
 
 1. Open **Missions** and select **Gazebo / DART** or **Finite planar plant**. Select the low, centered load and inspect cargo mass, total mass, combined body center of mass, contact span and brake force.
@@ -153,9 +174,9 @@ node operator_ui/record_demo.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\G
 Get-FileHash -Algorithm SHA256 assets/local/native-repeat.mp4
 ```
 
-## Rebuild the 3D submission film
+## Rebuild the earlier 3D source footage
 
-The checked-in [film](../submission/LoadWise-Rover.mp4) contains 17 scenes and runs for 164 seconds. Its opening follows three native experiments. Every displayed rover pose comes from a 2 ms Gazebo sample. The earlier console recorder supplies the matched policy comparison, loss test and failure replay. The actual guest command sequence is preserved as eight distinct screens sampled over ten seconds. Read the [film receipt](../submission/LoadWise-Rover.json) for scene durations, source hashes and media facts.
+The preceding motion-led cut contained 17 scenes and ran for 164 seconds. Its opening follows three native experiments. Every displayed rover pose comes from a 2 ms Gazebo sample. The earlier console recorder supplies the matched policy comparison, loss test and failure replay. The actual guest command sequence is preserved as eight distinct screens sampled over ten seconds. Read the [film receipt](../submission/LoadWise-Rover.json) for scene durations, source hashes and media facts.
 
 The following sequence uses the Windows host tools described above. Use fresh capture and output names. The first recorder also executes a fresh local reduced-case replay. The film recorder verifies the saved live-target frame order and image digests before use. The encoding step uses the installed Microsoft Zira Desktop voice. To record a new target session separately, use the [guest capture recipe](../results/robot_motion/README.md).
 
@@ -166,4 +187,18 @@ $encoder = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/.pixi/envs/defa
 node operator_ui/record_demo.mjs $python $chrome build/console-repeat --native
 node operator_ui/record_submission.mjs $python $chrome build/console-repeat build/film-repeat
 & $python operator_ui/encode_demo.py build/film-repeat build/film-repeat.mp4 --ffmpeg $encoder --font "$env:WINDIR/Fonts/segoeui.ttf" --narrate --preview build/film-repeat.gif
+```
+
+## Rebuild the takeover presentation
+
+The operator selects a prediction on `/takeover`, reveals the measured sessions, uses the shared simulation clock and switches the right panel to the intervening control tick. A terminated run holds its final physical sample as the other run continues. Each side uses its own measured world and trace. The offline page embeds the same renderer and records, including the switch-time evidence download.
+
+With the source footage, Chrome and encoder from the preceding section, the following Windows commands generate a fresh full film, animated reveal and self-contained HTML. The recorder checks the selected identities and physical outcomes. Use new output paths.
+
+```powershell
+node operator_ui/record_takeover.mjs $python $chrome build/film-repeat build/takeover-capture
+& $python operator_ui/encode_demo.py build/takeover-capture build/takeover-film.mp4 --ffmpeg $encoder --font "$env:WINDIR/Fonts/segoeui.ttf" --narrate --crf 21 --preview build/takeover-preview.gif --preview-scene 1
+& $python operator_ui/export_takeover.py build/Takeover-Replay.html
+node operator_ui/check_offline_takeover.mjs $python $chrome build/Takeover-Replay.html build/offline-test.json
+node operator_ui/takeover_cover.mjs $python $chrome build/takeover-cover.png
 ```

@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-takeover-audit/1",
+  "unique_scheduled_ticks": 33,
+  "host_primary_runs": 38,
+  "host_primary_decisions_joined": 18952,
+  "grid_outcomes": {
+    "docked": 17,
+    "line_crossing": 6,
+    "rollover": 10
+  },
+  "selected_ticks": [
+    102,
+    104
+  ],
+  "pairs": {
+    "host_pair.json": {
+      "verified": true,
+      "producer": "host-cpp-lockstep",
+      "paired_transforms": 9189
+    },
+    "pair.json": {
+      "verified": true,
+      "producer": "qnx-lockstep",
+      "paired_transforms": 9189
+    }
+  },
+  "sensitivity_ticks": [
+    102,
+    103,
+    104
+  ],
+  "sensitivity_outcome_changes": 1
+}

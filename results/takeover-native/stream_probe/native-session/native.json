@@ -1,0 +1,39 @@
+{
+  "schema": "loadwise-takeover-native/1",
+  "run_id": "takeover-3b07f8dd64565e1b",
+  "status": "passed",
+  "started_utc": "2026-11-23T12:24:26+00:00",
+  "interface": "LWROUTE1/LWSTEER1 synchronous SSH stdio",
+  "transport": "One verified QNX executable per trial; one outstanding request. The host waits for each reply before calculating finite actuation or advancing Gazebo.",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "059fa0c5d9ade963316a5d8d524cb3fcb8928608862d10f956dbdcfdcae2e61b",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "route_governor_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "route_source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "remote_executable": "./route_governor",
+  "takeover_tick": null,
+  "scenario": "route fixture",
+  "interactions_sha256": "eb369a8b6575590ee0174f573894f4ceb06cef1084b6b2e5d71360c09c6c8abc",
+  "ssh_remote_exit": 0,
+  "finished_utc": "2026-11-23T12:24:27+00:00",
+  "response_count": 6,
+  "response_counts": {
+    "LWROUTE1 adaptive": 3,
+    "LWSTEER1 adaptive": 3
+  },
+  "host_roundtrip_ms": {
+    "p50": 0.848,
+    "p95": 162.3668,
+    "max": 162.3668
+  }
+}

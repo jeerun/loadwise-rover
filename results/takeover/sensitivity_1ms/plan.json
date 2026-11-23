@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-takeover-sensitivity-plan/1",
+  "parent_experiment": "../plan.json",
+  "basis": "The primary 2 ms experiment found dock, line crossing by less than 1 mm, and rollover at three successive ticks. This post-primary, pre-execution sensitivity check changes the physics integration step only.",
+  "ticks": [
+    102,
+    103,
+    104
+  ],
+  "time_s": [
+    2.04,
+    2.06,
+    2.08
+  ],
+  "physics_step_s": 0.001,
+  "control_step_s": 0.02,
+  "delay_s": 0.08,
+  "settle_s": 0.5,
+  "profile": "raised_offset",
+  "controller": "Same host route_governor.exe SHA-256 as the 2 ms grid; native QNX execution applies only to the primary experiment.",
+  "expected_criteria": "Retain the existing docking, virtual-line crossing, 60-degree roll/pitch and 25 s terminal test unchanged. Report every observed classification, remaining distance, speed, cross-track, angle and wheel gap. Classify a three-way agreement only if all three ticks retain their outcomes; any changed classification is material.",
+  "scope": "One fresh independent host Gazebo trial per physical activation time. This sensitivity check is outside the original search budget and cannot change the selected 2 ms pair."
+}

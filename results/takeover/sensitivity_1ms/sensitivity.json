@@ -1,0 +1,91 @@
+{
+  "schema": "loadwise-takeover-sensitivity/1",
+  "started_utc": "2026-11-23T12:31:59.856598+00:00",
+  "plan_sha256": "8561f510c8f000548d81eaa53eb4ef41fb8a0065d1a5f4002a35575fa9c04cc1",
+  "script_sha256_lf": "5fc3f6878b1e6c8eca9f1fe7c9433909d9deacadc1f07a4e43a167677c5c82f8",
+  "comparisons": [
+    {
+      "activation_tick": 102,
+      "activation_s": 2.04,
+      "primary_2ms": {
+        "outcome": "docked",
+        "terminal_s": 5.78,
+        "clearance_m": 0.03726017859014519,
+        "cross_track_m": 0.08877354123196302,
+        "speed_mps": 0.023649012049152256,
+        "max_tilt_deg": 0.0002200097126320453,
+        "max_wheel_gap_m": 7.809036073336273e-08,
+        "min_margin_m": 0.015912251708928765
+      },
+      "secondary_1ms": {
+        "outcome": "docked",
+        "terminal_s": 5.8,
+        "clearance_m": 0.009696633889760164,
+        "cross_track_m": 0.11362671816793579,
+        "speed_mps": 0.028944411453237028,
+        "max_tilt_deg": 7.600512798353141e-05,
+        "max_wheel_gap_m": 6.687858994380846e-08,
+        "min_margin_m": 0.017453649575797675
+      },
+      "unchanged_outcome": true,
+      "normalized_world_sha256": "70144aa6c7e9df0cca3bbee57fd2f83922a387aef9a947d638b9f0d129850553",
+      "secondary_mission_sha256": "320643246d4fd6485c54ed593e495a4fa34325ebf9e67dd8ef27d1e870fd20fa"
+    },
+    {
+      "activation_tick": 103,
+      "activation_s": 2.06,
+      "primary_2ms": {
+        "outcome": "line_crossing",
+        "terminal_s": 5.7,
+        "clearance_m": -0.0004577266943854852,
+        "cross_track_m": 0.18533321376462197,
+        "speed_mps": 0.10073345206167257,
+        "max_tilt_deg": 0.019320476812656168,
+        "max_wheel_gap_m": 0.00014827265070800622,
+        "min_margin_m": -0.017239720328676517
+      },
+      "secondary_1ms": {
+        "outcome": "rollover",
+        "terminal_s": 3.36,
+        "clearance_m": 3.4164868069563923,
+        "cross_track_m": 0.9605598633753062,
+        "speed_mps": 0.9375332185548605,
+        "max_tilt_deg": 62.880643665968044,
+        "max_wheel_gap_m": 0.39162589791101504,
+        "min_margin_m": -1.054648352255005
+      },
+      "unchanged_outcome": false,
+      "normalized_world_sha256": "70144aa6c7e9df0cca3bbee57fd2f83922a387aef9a947d638b9f0d129850553",
+      "secondary_mission_sha256": "b1b76f7d7f468d87b80ac637b27c1d7566ae6f16194777f69561c8a65a393735"
+    },
+    {
+      "activation_tick": 104,
+      "activation_s": 2.08,
+      "primary_2ms": {
+        "outcome": "rollover",
+        "terminal_s": 3.34,
+        "clearance_m": 3.391066839213554,
+        "cross_track_m": 0.8854211533849805,
+        "speed_mps": 0.6379937896614487,
+        "max_tilt_deg": 63.0240175853183,
+        "max_wheel_gap_m": 0.39214516769056934,
+        "min_margin_m": -1.3118147399032858
+      },
+      "secondary_1ms": {
+        "outcome": "rollover",
+        "terminal_s": 3.3000000000000003,
+        "clearance_m": 3.4281380392967833,
+        "cross_track_m": 0.8004504967675657,
+        "speed_mps": 0.7809322232975457,
+        "max_tilt_deg": 62.37330243506714,
+        "max_wheel_gap_m": 0.38983393950184436,
+        "min_margin_m": -1.3542010443989412
+      },
+      "unchanged_outcome": true,
+      "normalized_world_sha256": "70144aa6c7e9df0cca3bbee57fd2f83922a387aef9a947d638b9f0d129850553",
+      "secondary_mission_sha256": "1b93a8a40125a6689eb7c9e374f290676d069a3ab2872fc331e5682950433158"
+    }
+  ],
+  "all_three_classifications_retained": false,
+  "ended_utc": "2026-11-23T12:32:08.043559+00:00"
+}

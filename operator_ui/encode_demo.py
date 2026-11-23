@@ -17,7 +17,10 @@ def main():
     parser.add_argument("--ffmpeg", type=Path, required=True)
     parser.add_argument("--font", type=Path, required=True)
     parser.add_argument("--narrate", action="store_true", help="Use installed Windows English speech")
-    parser.add_argument("--preview", type=Path, help="Also export the opening motion scene as a compact GIF")
+    parser.add_argument("--preview", type=Path, help="Also export a measured motion scene as a compact GIF")
+    parser.add_argument("--preview-scene", type=int, default=0, help="Zero-based motion scene to export")
+    parser.add_argument("--crf", type=int, default=18, choices=range(52), metavar="0..51",
+                        help="H.264 constant rate factor; lower values use more space")
     args = parser.parse_args()
     folder, output = args.capture.resolve(), args.output.resolve()
     if output.exists():
@@ -25,9 +28,10 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     capture = json.loads((folder / "capture.json").read_text(encoding="utf-8"))
     scenes = capture["scenes"]
-    if args.preview and (args.preview.exists() or not capture.get("clip_index") or
-                         capture["clip_index"][0]["kind"] != "recorded-link-poses"):
-        parser.error("Choose a fresh preview path and a capture beginning with recorded motion.")
+    if args.preview and (args.preview.exists() or not 0 <= args.preview_scene < len(capture.get("clip_index", []))
+                         or capture["clip_index"][args.preview_scene]["kind"] not in
+                         ("recorded-link-poses", "paired-takeover-poses")):
+        parser.error("Choose a fresh preview path and a scene that contains recorded motion.")
     # Keep all FFmpeg filter assets relative to its working directory for Windows drive paths.
     shutil.copyfile(args.font, folder / "caption-font.ttf")
     if args.narrate:
@@ -77,7 +81,7 @@ def main():
     version = subprocess.check_output([str(ffmpeg), "-version"], text=True).splitlines()[0]
     subprocess.run([str(ffmpeg), "-hide_banner", "-loglevel", "warning", "-n", "-f", "concat", "-safe", "1",
                     "-i", "timeline.ffconcat", *audio_args, "-vf", ",".join(filters), "-t", str(elapsed),
-                    "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", str(args.crf), "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(output)], cwd=folder, check=True)
     probe = ffmpeg.with_name("ffprobe" + ffmpeg.suffix)
     inspected = json.loads(subprocess.check_output([str(probe), "-v", "error", "-show_entries",
@@ -86,7 +90,7 @@ def main():
         raise ValueError("Final video does not match the captured scene durations.")
     with output.open("rb") as stream:
         checksum = hashlib.file_digest(stream, "sha256").hexdigest()
-    receipt = {"filename": output.name, "bytes": output.stat().st_size, "sha256": checksum,
+    receipt = {"filename": output.name, "bytes": output.stat().st_size, "sha256": checksum,"crf":args.crf,
                "ffmpeg": version, "browser": capture["browser"], "probe": inspected,
                "evidence": capture["evidence"], "captions": [s["caption"] for s in scenes]}
     if "clip_index" in capture:
@@ -94,7 +98,7 @@ def main():
                               for info,scene in zip(capture["clip_index"], scenes, strict=True)]
     if args.preview:
         preview = args.preview.resolve()
-        first = scenes[0]
+        first = scenes[args.preview_scene]
         sequence = ["ffconcat version 1.0"]
         for frame in first["frames"]:
             sequence.extend([f"file '{frame}'", f"duration {first['seconds'] / len(first['frames']):.8f}"])
@@ -105,7 +109,7 @@ def main():
         subprocess.run([str(ffmpeg),"-v","error","-n","-f","concat","-safe","1","-i","preview.ffconcat",
                         "-filter_complex",filters,"-loop","0","-t",str(first["seconds"]),str(preview)],
                        cwd=folder,check=True)
-        receipt["preview"] = {"filename":preview.name, "sha256":hashlib.sha256(preview.read_bytes()).hexdigest(),
+        receipt["preview"] = {"filename":preview.name, "scene":args.preview_scene, "sha256":hashlib.sha256(preview.read_bytes()).hexdigest(),
                               "seconds":first["seconds"], "bytes":preview.stat().st_size}
     output.with_suffix(".json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k: receipt[k] for k in ("filename","bytes","sha256","probe")},indent=2))
