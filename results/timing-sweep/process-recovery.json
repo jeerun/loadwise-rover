@@ -1,0 +1,151 @@
+{
+  "schema": "loadwise-timing-recovery/1",
+  "description": "Two failed host processes and one interrupted guest adapter. The canonical directories contain fresh successful repeats. These records preserve SHA-256 digests and event timings of the interrupted attempts. The host operator retained the initial full files in ignored local diagnostic directories.",
+  "host_first": {
+    "exit_code": 3221226505,
+    "run_id": "cross-0d7e2249e123b628",
+    "physical_outcome": "timeout",
+    "raw_sha256": {
+      "commands.json.gz": "063d3a94da958b706c6ca4b524be6f5e2c092968f4147d3a5c1f7711c85c6f01",
+      "contact-packets.json.gz": "f8e3d52d590b6d1c00102c020443df708eecc9bbbacd8433f4842e2d277f05a3",
+      "contacts.json": "559cb72131567308504a00396ee1d0497e9639c94d9d2abd65a5f649f6e3f662",
+      "mission.json": "5408c2c971b0017d5715584b9c15886aa329e8555d88f2a27960cbc1ceb3bfaa",
+      "poses.json.gz": "ade32805b562ee6cfcecbfa17f84510400fc03f15c15f1c4cad13b8fcc965da6",
+      "trace.csv": "fffd6b33585b8faabe29086ce52b9a5129a443037f5b55aa29da0e873d135431",
+      "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+    },
+    "events": {
+      "detect": 13.88,
+      "brake": 13.96,
+      "stop": 14.42,
+      "closest": 14.92,
+      "clear": null,
+      "resume": null,
+      "dock": null,
+      "overrun": null
+    },
+    "contact_packets": 10074,
+    "first_solver_s": 14.904,
+    "native_status": null
+  },
+  "host_second": {
+    "exit_status": "nonzero",
+    "run_id": "cross-2e5f7828fb451d94",
+    "physical_outcome": "timeout",
+    "raw_sha256": {
+      "commands.json.gz": "425a15bf6fbe86873af4fc4e1247adb189059b4f754246eaf05cb6144340ddd3",
+      "contact-packets.json.gz": "f8e3d52d590b6d1c00102c020443df708eecc9bbbacd8433f4842e2d277f05a3",
+      "contacts.json": "559cb72131567308504a00396ee1d0497e9639c94d9d2abd65a5f649f6e3f662",
+      "mission.json": "1f1060e30e2e879a92cbf34c16d184be4faa4f9618109adb49229229ab735c55",
+      "poses.json.gz": "46312f7d4faef8ee49eba1e015a4d2411f98955947c0e14b344bfde9f1062557",
+      "trace.csv": "fffd6b33585b8faabe29086ce52b9a5129a443037f5b55aa29da0e873d135431",
+      "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+    },
+    "events": {
+      "detect": 13.88,
+      "brake": 13.96,
+      "stop": 14.42,
+      "closest": 14.92,
+      "clear": null,
+      "resume": null,
+      "dock": null,
+      "overrun": null
+    },
+    "contact_packets": 10074,
+    "first_solver_s": 14.904,
+    "native_status": null
+  },
+  "host_accepted": {
+    "exit_code": 0,
+    "run_id": "cross-384da9bd92b094b9",
+    "physical_outcome": "timeout",
+    "raw_sha256": {
+      "commands.json.gz": "55356fb6b772a4a9ef3f48e31ca50d8f91057b73cdec048ec6e16c68a05f1154",
+      "contact-packets.json.gz": "e2533cfb9dfe1c8b8ebddb0b5e86b948672a62ad94997c4ade5cd1ffac3987c4",
+      "contacts.json": "b9261740cd8e804684dbbd7e6a9b53780aff03bbd7f38b959b05ff64a16892ff",
+      "mission.json": "03c22bde1bd1e00fbf9550d06241b5644534d1f6f3c13a7bbc53ca38ff8edca3",
+      "poses.json.gz": "f47a834c95ed6d409fc7bf785a417df88e6bc0ed5d1ed90e35ecde78be51be67",
+      "trace.csv": "394c9a3b472c58cec37e393f784d3aeed25365252bbe006f019fb8b898049be6",
+      "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+    },
+    "events": {
+      "detect": 13.88,
+      "brake": 13.96,
+      "stop": 14.42,
+      "closest": 14.92,
+      "clear": null,
+      "resume": null,
+      "dock": null,
+      "overrun": null
+    },
+    "contact_packets": 10074,
+    "first_solver_s": 14.904,
+    "native_status": null
+  },
+  "host_first_vs_accepted_max_sample_differences": {
+    "x_m": 3.774758283725532e-14,
+    "y_m": 1.0467971975347545e-16,
+    "speed_mps": 4.672219032562756e-13,
+    "cart_y_m": 1.1102230246251565e-16,
+    "front_gap_m": 3.730349362740526e-14,
+    "pallet_bottom_m": 1.6653345369377348e-16
+  },
+  "native_first": {
+    "exit_code": 3221225477,
+    "run_id": "cross-437343470370c7fa",
+    "physical_outcome": "docked",
+    "raw_sha256": {
+      "commands.json.gz": "c278f4516261f07d12e077ff96edbd9c36c3975a99dd3a680aaa7e17fddac60b",
+      "contact-packets.json.gz": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+      "contacts.json": "4fbbae2d37c007bd950deba1f9a42ae76d573ea9d2e04c1c4016418dbf1c6b42",
+      "mission.json": "69c781e918795fe94d6d22a6d63a7ac1697d07cfd04f54cf4ef4391aa4dc279e",
+      "poses.json.gz": "5003893c0fce58f1b7a6096eef6da722e5ac61f8b3ff3b20765d1a4207645624",
+      "trace.csv": "185f88c153c8a30f9ee255c664139fffcc89232ac3bd06c84e5bb658811c6e5b",
+      "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5",
+      "native-session/interactions.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native-session/native.json": "ac3f9d0e3b666d99c241f154710c73893d78d09d244fe839bab1e8aa75860a41"
+    },
+    "events": {
+      "detect": 10.5,
+      "brake": 10.68,
+      "stop": 11.36,
+      "closest": 11.68,
+      "clear": 12.92,
+      "resume": 13.040000000000001,
+      "dock": 25.42,
+      "overrun": null
+    },
+    "contact_packets": 0,
+    "first_solver_s": null,
+    "native_status": "started"
+  },
+  "native_accepted": {
+    "exit_code": 0,
+    "run_id": "cross-a28680179d5efc62",
+    "physical_outcome": "docked",
+    "raw_sha256": {
+      "commands.json.gz": "3f08f3a773c8c736620e71fb4c93661e75578bee339c9c85f9e17a3eff997855",
+      "contact-packets.json.gz": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+      "contacts.json": "4fbbae2d37c007bd950deba1f9a42ae76d573ea9d2e04c1c4016418dbf1c6b42",
+      "mission.json": "07a8496f3b9b773999dc38d728c479781eda8ceb07ed0f4b0869ddd4468b37cf",
+      "poses.json.gz": "5a80d57fd7dfb4ee5e9828561c5d6e8aa7b0748e4f0f55543442bcf689703862",
+      "trace.csv": "2984f4165c0458004cd4c8bffa27bec3fc6c8ab3c854b52c78c0d9b998d22f9a",
+      "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5",
+      "native-session/interactions.jsonl.gz": "a251870d057928c4c12fd282d33168a8b8dcdf63de57f4b735cb81834811984d",
+      "native-session/native.json": "1ebe849008e581a348903704441ef2ab58659708928910183fb557dd1708e4f7"
+    },
+    "events": {
+      "detect": 10.5,
+      "brake": 10.68,
+      "stop": 11.36,
+      "closest": 11.68,
+      "clear": 12.92,
+      "resume": 13.040000000000001,
+      "dock": 25.42,
+      "overrun": null
+    },
+    "contact_packets": 0,
+    "first_solver_s": null,
+    "native_status": "passed"
+  }
+}

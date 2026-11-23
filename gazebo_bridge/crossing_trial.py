@@ -21,6 +21,7 @@ from sim.run_route import BINARY, DELAY, DT, END, TURN_START, govern_curvature
 
 PLAN = ROOT / "results/crossing/plan.json"
 BLIND_PLAN = ROOT / "results/blind-corner/plan.json"
+TIMING_PLAN = ROOT / "results/timing-sweep/plan.json"
 CASES = ("clear", "yield", "late")
 LINKS = ["base","fork","load","wheel_fl","wheel_fr","wheel_rl","wheel_rr","cart"]
 
@@ -91,7 +92,8 @@ class Pickup:
         return 0.
 
 
-def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256, reveal_gap=None, blind_strategy=None):
+def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256, reveal_gap=None,
+              blind_strategy=None, timing_offset=None):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     plan = json.loads(PLAN.read_bytes())
     case = plan["scenarios"][scenario]
@@ -106,6 +108,13 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
             if not (0 <= zone["start_s_m"] < zone["end_s_m"] < END and 0 < zone["cap_mps"] < .85):
                 raise ValueError("Invalid mapped approach zone")
     limit = case["reveal_gap_m"] if reveal_gap is None else reveal_gap
+    cart_start = plan["cart"]["start_s"]
+    if timing_offset is not None:
+        timing = json.loads(TIMING_PLAN.read_bytes())
+        if (scenario != "late" or blind_strategy not in timing["strategies"]
+                or timing_offset not in timing["offsets_s"] or cart_start != timing["original_start_s"]):
+            raise ValueError("Choose a frozen cart timing and approach policy for the moving blind crossing")
+        cart_start += timing_offset
     if step not in (.001,.002) or not math.isfinite(limit) or not .01 <= limit <= 3:
         raise ValueError("Unadmitted crossing input")
     out = Path(out)
@@ -156,7 +165,7 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                     raise RuntimeError("No lift joint or rail observations")
                 return
             q,dq = mast.position(ecm)[0],mast.velocity(ecm)[0]
-            rail_ref = min(cart_spec["final_y_m"]-START_Y, cart_spec["reference_velocity_mps"]*max(0,t-cart_spec["start_s"])) if case["move_cart"] else 0.
+            rail_ref = min(cart_spec["final_y_m"]-START_Y, cart_spec["reference_velocity_mps"]*max(0,t-cart_start)) if case["move_cart"] else 0.
             rail_force = clamp(650*(rail_ref-rail.position(ecm)[0])-100*rail.velocity(ecm)[0],
                                -cart_spec["force_limit_n"],cart_spec["force_limit_n"])
             rail.set_force(ecm,[rail_force])
@@ -206,7 +215,7 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                         events["resume"]=t
                     if clearance < .045 or abs(longitudinal-(PALLET_X-PICKUP_X))>.10 or abs(lateral)>.08:
                         outcome="pallet_displaced"
-                    elif events["overrun"] is not None and t-events["overrun"]>=.50:
+                    elif timing_offset is None and events["overrun"] is not None and t-events["overrun"]>=.50:
                         outcome="protected_boundary_overrun"
                     elif s>=END:
                         outcome="crossed_dock_line"
@@ -281,7 +290,14 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
     checks=dict(docked=outcome=="docked", load_retained=bool(carrying) and min(r["pallet_bottom_m"] for r in carrying)>=.405 and
                 all(abs(r["pallet_left_m"])<=.08 and abs(r["pallet_forward_m"]-(PALLET_X-PICKUP_X))<=.10 for r in carrying),
                 protected_margin_respected=events["overrun"] is None)
-    if case["move_cart"]:
+    if timing_offset is not None:
+        contact_names = contacts["entities"]
+        def is_vehicle_contact(event):
+            names = [contact_names.get(str(event[k]["id"]), event[k]["name"]) for k in ("collision1","collision2")]
+            return any(name.startswith("cross_cart::") for name in names) and any(
+                name.startswith(("rover::","pallet::")) for name in names)
+        checks["no_cart_contact"] = not any(is_vehicle_contact(event) for event in contacts["contacts"])
+    elif case["move_cart"]:
         checks["stopped_and_rearmed"]=all(events[k] is not None for k in ("detect","brake","stop","clear","resume"))
     result=dict(schema="loadwise-crossing-mission/1",scenario=scenario,profile="high",run_id=run_id,producer=producer,
                 step_s=step,control_step_s=DT,clock="Gazebo simulation seconds since initial release",
@@ -295,6 +311,8 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                 artifact_sha256={name:digest(out/name) for name in ("world.sdf","trace.csv","commands.json.gz","poses.json.gz","contacts.json")})
     if blind_strategy:
         result.update(blind_strategy=blind_strategy, approach_zone=zone, blind_plan_sha256=digest(BLIND_PLAN))
+    if timing_offset is not None:
+        result.update(timing_offset_s=timing_offset, cart_start_s=cart_start, timing_plan_sha256=digest(TIMING_PLAN))
     write_json(out/"mission.json",result)
     return result
 
@@ -305,6 +323,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(.001,.002),default=.002)
     parser.add_argument("--reveal-gap",type=float)
     parser.add_argument("--blind-corner",choices=("ordinary","zoned"))
+    parser.add_argument("--cart-offset", type=float, help="Use a predeclared cart start offset in simulated seconds")
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--binary",type=Path,default=BINARY)
     args=parser.parse_args()
@@ -314,7 +333,8 @@ if __name__=="__main__":
             proc.stdin.write(line+"\n")
             proc.stdin.flush()
             return proc.stdout.readline()
-        result=run_trial(args.out,args.scenario,args.step,exchange,"host-cpp-lockstep","cross-"+secrets.token_hex(8),digest(args.binary),args.reveal_gap,args.blind_corner)
+        result=run_trial(args.out,args.scenario,args.step,exchange,"host-cpp-lockstep","cross-"+secrets.token_hex(8),
+                         digest(args.binary),args.reveal_gap,args.blind_corner,args.cart_offset)
         proc.stdin.close()
     if proc.returncode:
         sys.exit(proc.returncode)
