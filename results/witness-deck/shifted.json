@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-witness-hold/1",
+  "origin": "synthetic",
+  "total_frames": 12,
+  "invalid_rows": {},
+  "last_error": null,
+  "csv_sha256": "467a2d5a90075e06a7751cfe3890cd07ac028639297f5de57e4a7b5b36ae4594",
+  "calibration_sha256": "5cd3d37160b1e8dddb3b0c47892ed727065a0083cb7dc5382b93728a58a487a9",
+  "accepted_static": true,
+  "reason": "static_hold",
+  "used_frames": 8,
+  "corner_force_n": {
+    "fl": 1.4710075000509861,
+    "fr": 3.4323275,
+    "rl": 1.4709501314899691,
+    "rr": 3.432368409147794
+  },
+  "total_force_n": 9.80665354068875,
+  "cop_xy_m": [
+    1.6783924459404322e-07,
+    -0.030000587825380644
+  ],
+  "manually_declared": {
+    "declared_profile": "raised_offset",
+    "relationship": "archived independent comparison",
+    "bench_input_delivered_to_qnx": false,
+    "run_id": "curve-84c2ab323ce52bed",
+    "guest": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc",
+      "processor": "x86_64"
+    },
+    "route_elapsed_sim_s": 6.6,
+    "receipt": "results/qnx_curved/raised_offset_adaptive_mission/native.json",
+    "receipt_sha256": "e406a0ad6e80a4e072843520cc8b901b8217e7e98e8942b55c42382108629810",
+    "mission_sha256": "6316d2d4c19547cc54770f06842ba7485b49a2c6789c36c82cb3f602812219be",
+    "trace_sha256": "86ace769596f09aef2942087a88d964e19d6d8b373520c79b8be52da95db292f"
+  }
+}
