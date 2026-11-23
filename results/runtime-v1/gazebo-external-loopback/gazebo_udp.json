@@ -1,0 +1,108 @@
+{
+  "protocol": "LW1",
+  "run_id": "0245964e4a10a0d6",
+  "scenario": "mission",
+  "profile": "low_centered",
+  "policy": "adaptive",
+  "execution": "external",
+  "task": "Straight approach to a virtual docking plane at chassis x=3.2 m",
+  "physics_step_s": 0.002,
+  "control_step_s": 0.02,
+  "physics": "Gazebo Sim 8 / DART; four torque-driven wheels",
+  "physical_collision": null,
+  "clock_domains": [
+    "Gazebo fixed simulation step",
+    "host monotonic",
+    "governor monotonic"
+  ],
+  "profile_parameters": {
+    "profile": "low_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.28375
+    ],
+    "inertia_kg_m2": [
+      [
+        0.7427750000000001,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.321925,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "source_base_revision": "451ecb4fb57a5aa293522d5dcef8ca2ece0e315d",
+  "source_sha256": {
+    "runtime/gazebo_stop.py": "f9014bf79ffaed47c4fc61e2cd54d2612fa199797ac40efd4824a6326839867a",
+    "runtime/wire.py": "94ab749fbd48bf27ab8fbd0bf6f25e02f08948b231842e839f606af0d218d490",
+    "runtime/governord.cpp": "ce5232efc64c5b8ae2107d466c5739573e5e3a5dbd9c7440d8314b8dfe24345b",
+    "runtime/protocol.hpp": "7be93e14b71c49ead1cf6807e9fc4994b1bdd1a7fc7f7b1a46c3c7374e66504b",
+    "gazebo_bridge/mission.py": "c6a118d4be29b39235ec9cbcb0ed2caef42b84e474b96cf8c60af139f06034c3",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25"
+  },
+  "world_sha256": "7e9e01c89e1443d71a9d29eca9c0ec9087172ea96a56dd0a4814265d9ae76cc8",
+  "python": "3.14.10",
+  "host": "Windows-11-10.0.26300-SP0",
+  "seed": null,
+  "faults": [],
+  "terminal": {
+    "tick": 194,
+    "sim_s": 3.88,
+    "host_elapsed_s": 3.927256999999372,
+    "governor_elapsed_ms": 6185,
+    "state_seq": 191,
+    "sent_state_seq": 192,
+    "command_seq": 196,
+    "probe": 196,
+    "x_m": 2.8969988918475607,
+    "y_m": 3.0006551392120837e-18,
+    "clearance_m": 0.3030011081524395,
+    "speed_mps": 0.025881350309046747,
+    "nominal_mps": 1.2,
+    "target_mps": 0.0705782621760282,
+    "force_n": 35.75752949358517,
+    "reason": "LIMIT",
+    "infeasible": false,
+    "max_wheel_gap_m": -7.829823003846492e-08,
+    "max_slip_mps": 2.205968877604797e-06,
+    "roll_deg": -3.093774850226239e-16,
+    "pitch_deg": 5.703337800985149e-07
+  },
+  "checks": {
+    "motion_from_network_governor": true,
+    "bounded_wheel_effort": true,
+    "no_stop_plane_crossing": true,
+    "settled_at_end": true,
+    "docked": true,
+    "braking_intervention": true
+  },
+  "completed": true,
+  "max_speed_mps": 1.2000000001768865,
+  "rejected": {
+    "OLD_OR_UNKNOWN": 2
+  },
+  "trace": "trace.csv"
+}

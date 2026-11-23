@@ -1,0 +1,98 @@
+# Native QNX session and UDP integration
+
+**Owner:** QNX role. This role owns the single target session and the target evidence directory. The Windows build exercises the common decision state machine and nonblocking UDP path. The QNX-only branch, its native IPC fixture and a guest execution remain open until the target owner records them.
+
+## Reproduce the host evidence
+
+From a bootstrapped checkout in PowerShell, use unused output directories. Build output and protocol check results are recorded in [build-windows.txt](../results/runtime-v1/build-windows.txt). The loopback runs start separate C++ governor and Python planner processes.
+
+```powershell
+.\.venv\Scripts\python.exe runtime/build.py
+.\.venv\Scripts\python.exe runtime/integration.py --scenario mission --out build/udp-docking
+.\.venv\Scripts\python.exe runtime/integration.py --out build/udp-faults
+```
+
+The ordinary trial uses a 3.2 m straight approach. Completion requires the rover to stop within 0.25–0.42 m of the obstacle at a speed ≤0.03 m/s. The fault trial holds the obstacle 100 m downrange, so checks evaluate intervention and recovery. It advances the same 20 ms finite actuator model throughout. Open integration.json for each predicate and trace.csv for per-tick observations, commands, speeds and causal sequence IDs. Host times vary with scheduler load. The host-pause injection stops simulation for 260 ms then requires braking on the first subsequent actuator step. Its scope is a software simulator whose body also pauses. [Docking](../results/runtime-v1/windows-docking/integration.json) · [Fault trial](../results/runtime-v1/windows-fault-production-loss/integration.json)
+
+## Supported development route
+
+Use the Windows x86-64 SDP cross-toolchain and a generated **VirtualBox x86-64** guest. The QNX 8.0.6 host list covers Windows 11 x86-64. Its image generator documents VirtualBox/VMware on Windows and QEMU on Ubuntu. The QNX Everywhere QSTI for QEMU is a separate Ubuntu setup. The target image here is generated with mkqnximage. Select 8.0.6 if entitled and available. The November 12 release notes require Software Center 2.0.4 or later, Add Installation, and a new baseline with Conservative update policy. [8.0.6 host requirements](https://developers.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html) · [mkqnximage](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
+
+1. Sign in to the intended myQNX account in the browser, accept the applicable QNX Everywhere license and deploy it to the account that will run the toolchain. Install the Windows QNX Software Center and sign in there. In Software Center select SDP 8.0 (com.qnx.qnx800), the entitled 8.0.x release and x86-64 tools/target components for the generated VM. Record exact installed version/build IDs privately then copy only non-sensitive version strings to the run manifest. [License access](https://www.qnx.com/products/everywhere/) · [SDP installation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.quickstart/topic/install_host.html) · [Software Center downloads](https://www.qnx.com/download/group.html?programid=29178)
+2. Configure an isolated VirtualBox host-only network with DHCP. Use the official base VirtualBox package and the machine's actual virtualization capabilities. Keep licensed image output outside Git. Create an empty, dedicated image directory in a nonsynchronized location. [VirtualBox network preparation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html)
+3. Use the installed SDP's actual qnxsdp-env.bat in a **cmd.exe** session. Locate it from the installation path shown in Software Center. The examples below are prepared for that session and await execution with the licensed toolchain. Replace capitalized paths with actual local values.
+
+```bat
+call "ACTUAL_SDP_INSTALL\qnxsdp-env.bat"
+where q++
+q++ --version
+q++ -V
+cd /d "ACTUAL_EMPTY_IMAGE_DIRECTORY"
+mkqnximage --type=vbox --arch=x86_64 --build
+mkqnximage --run
+mkqnximage --getip
+```
+
+Collect the guest's uname -a and ifconfig output at its console. Verify the architecture agrees with the installed compiler target. Record the image generator version, VM settings, actual address and bounded run ID with the experiment. A network address from an example cannot identify this guest.
+
+## Native proof runbook
+
+**Pending target verification.** In the same environment, run these commands from the repository root after confirming gcc_ntox86_64 is listed. The builder passes -std=c++17 -D_QNX_SOURCE to q++, explicitly selects the requested target, and links the UDP executable with libsocket. It compiles Hello, the legacy CLI, protocol checks, the timeout fixture, route_governor and governord. It also copies the route CLI input corpus. [QNX compiler target and feature flags](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
+
+```bat
+git rev-parse HEAD
+git status --short
+.venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64
+```
+
+Record compiler stdout/stderr and a SHA-256 digest of each output. Use scp with the verified address and authorized guest user to copy the six executables and route_cases.txt under build/gcc_ntox86_64 into one writable guest directory. Set execute permissions there. Keep proprietary libraries and images on the target. In the guest directory, capture stdout, stderr and each exit code. Use a unique evidence directory for each trial.
+
+```sh
+uname -a
+./hello_qnx
+printf '%s\n' '0.2 20 1.2 18 30 200 .9 .12 .25 0 0 .18 30' '2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30' '0.2 20 1.2 18 30 200 .9 .12 .25 .2 0 .18 30' 'bad' | ./governor_cli adaptive
+./protocol_checks
+./route_governor < route_cases.txt
+./reply_probe
+./governord ACTUAL_GUEST_IPV4 47910 UNIQUE_RUN_ID adaptive
+```
+
+In the route CLI corpus the first three lines request the same 0.95 m radius turn for low/centered, raised/centered and raised/offset respectively, all at 48 kg. The next three use LWSTEER1 with the same requested curvature and acceleration history. On Windows the returned TURN speed targets were 2.013667, 1.309223 and 0.990493 m/s. The steering bounds were 1.052632, 0.657933 and 0.376580 inverse metres. Record actual guest outputs next to the host reference. For this fixed corpus require matching reasons/flags and numeric agreement within 1e-8 in the stated units (well above printed rounding, well below meaningful control resolution). Observing these decisions in a native executable would prove CLI logic on target. The live LW1 UDP daemon currently governs longitudinal speed for its straight-run scope. [Route inputs](../runtime/route_cases.txt) · [Host reference](../results/runtime-v1/route-cli-host-reference.txt)
+
+The four governor_cli lines should produce CLEAR, BRAKE, STALE_SENSOR and INVALID. The last command should publish READY with the bound port, run ID, governor PID and receiver PID. Record the real process listing/priorities using pidin from another guest shell. On the host, point the bridge at the UDP endpoint reported by the running service, with the same policy and run ID. The remote path labels the evidence **external**. Match target process logs and binary digests to prove the external service was QNX. Arm only one host bridge per run.
+
+```bat
+.venv\Scripts\python.exe runtime\integration.py --remote ACTUAL_GUEST_IPV4:47910 --run-id UNIQUE_RUN_ID --scenario mission --out results\ACTUAL_MISSION_RUN
+```
+
+Stop governord before resetting the host. Start a new service and host experiment with a **new run ID** and run the fault sequence by omitting --scenario mission. In remote mode the scheduled final event simulates loss of the external link. Test actual VM freeze or target service termination separately during an active moving run. Save the outgoing state journal, last correlated command, host lease-expiry brake, VM console/process evidence, and post-restart two-state rearm. Use the physical and integration gates to decide scope. Do not promote the native gate for host-only traces or a cross-build.
+
+## Native isolation and timing
+
+The receiver and final governor are separate guest processes. Before starting a timer the single-threaded parent creates a public channel and forks a UDP receiver. The receiver attaches using the parent's actual PID and chid, processes one bounded datagram, and uses MsgSend with a 10 ms send/reply timeout. The governor uses MsgReceive/MsgReply and accepts state only from its receiver PID. QNX-local frame layout is confined to two copies of the same executable. The network carries the explicit text records in [PROTOCOL.md](PROTOCOL.md).
+
+The governor requests SCHED_RR priority 10. The receiver requests priority 9. Timer pulses at priority 10 on CLOCK_MONOTONIC request decisions every 20 ms. _NTO_CHF_FIXED_PRIORITY suppresses sender-priority inheritance. The governor never calls MsgSend to the receiver or planner. The periodic path owns the final velocity target and sends a nonblocking UDP datagram. The target does not perform blocking log writes per tick. The host records received command sequences and guest monotonic elapsed times. Gaps can indicate packet loss or scheduling variation. A guest VM can pause indefinitely, so timing claims require actual measurements and the independent host lease. [Periodic pulse example](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html) · [Priority settings](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sched_setscheduler.html)
+
+The public channel needs PROCMGR_AID_PUBLIC_CHANNEL under the deployed security policy. Use only permissions granted by the image/target owner. Both peers execute in the same authorized guest account. Unrelated requests are rejected. The channel omits _NTO_CHF_UNBLOCK. With that flag, a reply-blocked client timeout requests an unblock pulse that a stuck server may never process. The default channel created by name_attach(NULL, ...) sets the flag and also needs disconnect handling. There is no pathname registration in this runtime. The server must tolerate a failed late reply after the caller times out. [name_attach](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/name_attach.html) · [ChannelCreate](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html) · [TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html)
+
+The reply_probe fixture uses the same channel flags. A child writes an independent pipe marker after MsgReceive and then hangs without replying. The parent arms a 100 ms timer across both blocking states. Pass requires the marker, ETIMEDOUT and 80–500 ms measured guest elapsed time. The wide tolerance distinguishes a real timeout from the child's three-second cleanup alarm. This diagnostic is pending target execution. It cannot establish hardware worst-case latency.
+
+## Simulator client
+
+runtime/wire.py exposes GovernorLink for a real-time-paced process. Construct it with the verified IPv4 endpoint, run ID and one known profile. Call exchange at each actuator update using current simulation tick/time, original observation time, host monotonic sample/planner production times, declared speed, clearance, nominal speed and resume generation. Apply the returned target with bounded forces and retain the reason and correlated sequence. The same code handles the host docking trial and the host-expiry tests. For a faster-than-real-time offline experiment use the synchronous simulation runner. The real-time freshness model is specified in [PROTOCOL.md](PROTOCOL.md).
+
+
+## Gazebo straight-docking and producer-loss runs
+
+After the Gazebo Harmonic setup, the following two commands were exercised with the Windows Pixi environment. Use fresh output directories. The service owns the longitudinal target. The host applies up to 120 N positive drive or 200 N braking spread across four simulated wheel torques. The host checks expiry at every 2 ms physics substep. State/command exchanges run at 20 ms simulation intervals paced using host monotonic time. The criterion is crossing a **virtual chassis-reference docking plane**. Physical obstacle collision is unobserved in these two runs.
+
+```powershell
+$pixi = Join-Path $env:LOCALAPPDATA 'pixi/bin/pixi.exe'
+$manifest = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/pixi.toml'
+& $pixi run --manifest-path $manifest python runtime/gazebo_stop.py --scenario mission --out build/gazebo-udp-dock
+& $pixi run --manifest-path $manifest python runtime/gazebo_stop.py --scenario producer-loss --out build/gazebo-udp-loss
+```
+
+The headless environment emitted a gz-msgs DynamicFactory descriptor warning. The loaded physics bindings returned poses, velocities and wheel observations for these tests. The first run reached the dock at 0.305 m clearance and 0.027 m/s. The second ended the local C++ governor while the rover was moving and kept sending state. Independent host expiry applied finite braking and the rover stopped at 1.441 m clearance. The full turn-route policy comparison uses its separately versioned route interface. [Physical docking trace and checks](../results/runtime-v1/gazebo-mission-1/gazebo_udp.json) · [Physical loss trace and checks](../results/runtime-v1/gazebo-producer-loss-1/gazebo_udp.json)
+
+To repeat either trial with the compatible guest service after native qualification, append --external ACTUAL_GUEST_IPV4:47910 --run-id UNIQUE_RUN_ID to the Pixi command and match the server's policy. This external target path awaits native verification. For an external producer-loss test the target owner must terminate the actual service at the printed fault cue and record its process/VM log. A host loss observation alone cannot identify which remote component failed.

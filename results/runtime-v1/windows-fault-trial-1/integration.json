@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "run_id": "9815feffb7588757",
+  "mode": "host-loopback",
+  "policy": "adaptive",
+  "profile": "low_centered",
+  "profile_version": 1,
+  "dt_s": 0.02,
+  "initial_state": {
+    "speed_mps": 0,
+    "position_m": 0,
+    "obstacle_m": 100
+  },
+  "host_platform": "Windows-11-10.0.26300-SP0",
+  "host_python": "3.14.5",
+  "source_base_revision": "38d51e460a95815c3ed6b5819335200fc48ca0d0",
+  "source_sha256": {
+    "runtime/integration.py": "26cd15614c1ab440c47a0448faf06cc55e6ac105c6b9e83ce6fddf4cd2635d99",
+    "runtime/governord.cpp": "962fa179818628af6baafc7fc7b383468160cd21762281f86fe771c3793c15fe",
+    "runtime/protocol.hpp": "7be93e14b71c49ead1cf6807e9fc4994b1bdd1a7fc7f7b1a46c3c7374e66504b",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25"
+  },
+  "initial_planner_pid": 23288,
+  "events": [
+    {
+      "tick": 40,
+      "event": "freeze measured observation"
+    },
+    {
+      "tick": 65,
+      "event": "resume sensor, retain authorization"
+    },
+    {
+      "tick": 80,
+      "event": "operator rearm after sensor recovery"
+    },
+    {
+      "tick": 115,
+      "event": "terminate real nominal planner",
+      "pid": 23288,
+      "exit_code": -15
+    },
+    {
+      "tick": 150,
+      "event": "start new nominal planner",
+      "pid": 28976
+    },
+    {
+      "tick": 165,
+      "event": "operator rearm after planner recovery"
+    },
+    {
+      "tick": 200,
+      "event": "delay command delivery by 200 ms"
+    },
+    {
+      "tick": 225,
+      "event": "restore normal command delivery"
+    },
+    {
+      "tick": 240,
+      "event": "operator rearm after actuator expiry"
+    },
+    {
+      "tick": 270,
+      "event": "pause host simulation/bridge for 260 ms"
+    },
+    {
+      "tick": 290,
+      "event": "operator rearm after host stall"
+    },
+    {
+      "tick": 325,
+      "event": "terminate real local governor or disconnect external link",
+      "pid": 33148,
+      "exit_code": 1
+    }
+  ],
+  "rejected_commands": {
+    "OLD_OR_UNKNOWN": 11,
+    "EXPIRED_SOURCE": 30
+  },
+  "checks": {
+    "fresh_authorization_moves_rover": true,
+    "sensor_freeze_detected_by_governor": true,
+    "restored_sensor_requires_rearm": true,
+    "rearmed_motion": true,
+    "terminated_planner_stales": true,
+    "restarted_planner_requires_rearm": true,
+    "planner_recovery_moves": true,
+    "delayed_commands_expire_at_host": true,
+    "late_command_rejected": true,
+    "host_latches_expiry": true,
+    "actuator_rearm_moves": true,
+    "first_step_after_host_stall_brakes": true,
+    "fresh_rearm_after_stall": true,
+    "producer_or_link_loss_brakes": true,
+    "finite_braking_observed": true
+  },
+  "scope": "real-time-paced host finite 1-D fault trial",
+  "trace": "trace.csv",
+  "clock_domains": [
+    "host monotonic",
+    "simulation fixed step",
+    "governor monotonic"
+  ],
+  "governor_binary_sha256": "6a589ea5ded005142de8ddc1ce39fa8f30650eea3e055003cca53fb97e4ec702"
+}

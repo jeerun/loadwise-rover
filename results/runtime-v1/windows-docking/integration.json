@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "run_id": "010d669b624b421c",
+  "mode": "host-loopback",
+  "policy": "adaptive",
+  "profile": "low_centered",
+  "profile_version": 1,
+  "dt_s": 0.02,
+  "initial_state": {
+    "speed_mps": 0,
+    "position_m": 0,
+    "obstacle_m": 3.2
+  },
+  "host_platform": "Windows-11-10.0.26300-SP0",
+  "host_python": "3.14.5",
+  "source_base_revision": "678ce10a7bd7b331e3e412d961747c546ee13fc2",
+  "source_sha256": {
+    "runtime/wire.py": "0fdd2c1e473c4c933f9abd3149aa68a24533cfe93db2e5d14ac9eee5da76ef13",
+    "runtime/integration.py": "eb1d42306db10cdc7cf69e72e741a417f87d196a96a20dfe7960c253cd5ad7a4",
+    "runtime/governord.cpp": "962fa179818628af6baafc7fc7b383468160cd21762281f86fe771c3793c15fe",
+    "runtime/protocol.hpp": "7be93e14b71c49ead1cf6807e9fc4994b1bdd1a7fc7f7b1a46c3c7374e66504b",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25"
+  },
+  "initial_planner_pid": 1652,
+  "events": [],
+  "rejected_commands": {
+    "OLD_OR_UNKNOWN": 1
+  },
+  "checks": {
+    "commanded_motion": true,
+    "governor_limited_or_braked": true,
+    "dock_with_clearance": true,
+    "collision_free": true
+  },
+  "scope": "real-time-paced host finite 1-D mission",
+  "scenario": "mission",
+  "final_clearance_m": 0.31315928102855084,
+  "completed": true,
+  "collision": false,
+  "trace": "trace.csv",
+  "clock_domains": [
+    "host monotonic",
+    "simulation fixed step",
+    "governor monotonic"
+  ],
+  "governor_binary_sha256": "f564afeec63b1f1c5aa05d6c1e0ee10f267720e7d633e5d665ad5937f5790040"
+}
