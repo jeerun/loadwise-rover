@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Downhill suspension bench · LoadWise Rover</title><style>{{CSS}}</style></head>
+<body><header><div>LOADWISE <b>ROVER</b></div><span>Chassis development</span></header>
+<main><div class="intro"><h1>Downhill suspension bench</h1>
+<p>Two moving contact pads reproduce the height under the wheels on a descent. The rig holds its position while the loaded deck can rise, fall and pitch.</p></div>
+<div class="toolbar"><span>Paired test records</span><label>Physics step <select id="step"><option value="2ms">2 ms</option><option value="1ms">1 ms</option></select></label></div>
+<div id="benches">
+<section class="bench locked" aria-labelledby="lock-title"><div class="benchhead"><h2 id="lock-title">Locked axles</h2><span>Deck pitch <b data-field="pitch">—</b></span></div>
+<svg role="img" aria-label="Side elevation of locked suspension, moving floor pads and loaded deck" class="elevation" viewBox="0 0 500 230"></svg>
+<div class="instruments"></div></section>
+<section class="bench active" aria-labelledby="active-title"><div class="benchhead"><h2 id="active-title">Active leveling</h2><span>Deck pitch <b data-field="pitch">—</b></span></div>
+<svg role="img" aria-label="Side elevation of active suspension, moving floor pads and loaded deck" class="elevation" viewBox="0 0 500 230"></svg>
+<div class="instruments"></div></section></div>
+<section class="transport" aria-label="Synchronized playback"><button id="play">Play</button><label for="scrub" class="sr">Simulation time for both recordings</label><input id="scrub" type="range" min="0" max="1" step="1" value="0"><output id="clock">—</output></section>
+<div class="jumps"><span>Go to</span><button id="split">Largest pad split</button><button id="peak">Peak locked pitch</button><button id="end">End</button><output id="station"></output></div>
+<section class="history"><div class="charthead"><h2>Deck pitch over time</h2><div class="legend"><span class="swatch locked">Locked</span><span class="swatch active">Active</span></div></div>
+<svg id="history" role="img" aria-label="Comparison of measured deck pitch for both bench recordings"></svg></section>
+<div class="reading"><div><h2>Measured result</h2><p id="finding" aria-live="polite"></p><p id="scope"></p></div><a id="receipt" download>Save paired receipt</a></div>
+<p id="error" role="alert"></p></main>
+<script id="data" type="application/octet-stream">{{DATA}}</script><script>{{JS}}</script></body></html>

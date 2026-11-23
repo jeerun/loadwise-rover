@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-leveling-mission/1",
+  "run_id": "leveling-ad10b9f7edd17d93",
+  "mode": "locked",
+  "step_s": 0.002,
+  "samples": 425,
+  "producer": "Windows host Python / Gazebo Sim 8 DART",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "clock": "Gazebo simulation seconds",
+  "grade_rms_pitch_deg": 4.031394580954899,
+  "peak_abs_pitch_deg": 4.059459680713012,
+  "plan_sha256": "09f67dde09de26bde803586cbbd60fbccd4bff800efd9cc417ea2edf05b4bffb",
+  "source_revision": "eae0afe1c811ae3800abab6783f7bc779adacaee",
+  "source_sha256_lf": {
+    "sim/leveling_suspension.py": "4e8ac24107e63c8f13d90ead3f3e618d3b65cccc295ac749684c244caec69bc9",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5"
+  },
+  "artifact_sha256": {
+    "trace.csv": "600e513cd6c948fe1fe164bf01c376083929410251d7b4cf173f221cf5e506e9",
+    "poses.json.gz": "2f32a34516308342bbaea44923a23b352e6be1b148ad7c992309488ddf0b1118",
+    "world.sdf": "5ed6f326dac4d76ec0520adc30970bc271c8994e10a3b09a05a1bd610a886f5c"
+  }
+}

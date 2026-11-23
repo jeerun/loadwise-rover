@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-leveling-plan/1",
+  "question": "Can two finite-travel axle struts reduce the deck pitch relative to fixed axles when the same front and rear wheel supports encounter a downhill transition?",
+  "plant": "Sagittal heave bench, two collision pads and four spherical tires. The sprung deck can move vertically and pitch. Horizontal translation, yaw and roll are constrained. Pad elevations are the vertical inputs at the wheels of an equivalent longitudinal descent. There is no driven trip, free pallet or QNX controller in this fixture.",
+  "inputs": {
+    "grade": -0.07, "run_m": 2.0, "speed_mps": 0.5, "start_s": 1.5, "horizon_s": 8.5,
+    "nominal_pad_top_z_m": 0.18, "wheelbase_m": 0.68, "track_m": 0.44, "tire_radius_m": 0.08,
+    "neutral_axle_to_deck_m": 0.18, "deck_mass_kg": 18.0, "rigid_cargo_mass_kg": 30.0,
+    "axle_mass_kg": 1.0, "pad_mass_kg": 60.0, "guide_mass_kg": 0.2, "gravity_mps2": 9.80665,
+    "control_period_s": 0.02, "control_delay_s": 0.08, "strut_limit_m": 0.035,
+    "strut_reference_rate_mps": 0.03, "strut_force_limit_n": 500.0, "strut_kp_npm": 15000.0,
+    "strut_kd_ns_per_m": 500.0, "pad_force_limit_n": 2200.0, "pad_kp_npm": 120000.0, "pad_kd_ns_per_m": 5200.0
+  },
+  "policies": {
+    "locked": "Both axle links fixed to the deck at neutral.",
+    "active": "At 50 Hz observe rear minus front axle world elevation, halve it and request symmetric front extension and rear retraction. Limit reference travel and rate, delay by four ticks, then apply bounded gravity-preloaded PD joint force at each physics step."
+  },
+  "runs": ["locked-2ms", "active-2ms", "locked-1ms", "active-1ms"],
+  "acceptance": {
+    "window_s": [3.2, 5.2], "rest_window_s": [0.8, 1.4], "exit_window_s": [7.8, 8.5],
+    "max_rest_or_exit_pitch_deg": 0.3, "max_pad_tracking_error_m": 0.003,
+    "max_tire_gap_m": 0.002, "max_travel_excess_m": 0.0005,
+    "locked_grade_pitch_tolerance_deg": 0.4, "max_active_grade_rms_deg": 1.0,
+    "min_pitch_rms_reduction_fraction": 0.5, "min_opposite_travel_m": 0.01,
+    "max_step_change_in_grade_rms_deg": 0.2,
+    "rationale": "Monitor road tracking to within 3 mm and tire-to-pad separation within 2 mm. The analytical 7% grade predicts approximately 4 degrees locked pitch. Active success requires at least half the locked RMS, no more than 1 degree plateau RMS, and opposite measured axle displacement over 10 mm in the common-grade window. Compare both numerical steps and retain every outcome."
+  }
+}
