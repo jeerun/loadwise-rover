@@ -1,5 +1,7 @@
 # Submission handoff
 
+Start a team rehearsal with the [84-second field test](Blind-Corner-Field-Test.mp4). It follows pickup, the QNX guest, a blind-aisle collision and a matched recovery. For an interactive review open [Blind Corner Challenge](Blind-Corner.html) locally and choose a control policy before revealing the measured outcome. Both the field test and the longer engineering film are private video candidates. The team representative selects one for publication. [Matched experiment](../results/blind-corner/README.md)
+
 For a quick warehouse scenario, open [Aisle Crossing](Aisle-Crossing.html) and select **Yield**, then **Late reveal**. Jump from **Detection** to **Brake applied** and **Physical contact** to see what the 80 ms actuator delay meant for the raised pallet. The [crossing film](Aisle-Crossing.mp4) summarizes the same recorded trials. The time axis measures Gazebo simulation seconds.
 
 For a hands-on review, extract the kit and open [Rack Decision](Rack-Decision.html). Set a six-second budget, compare fixed and adaptive control, then inspect the raised-offset rack in block 3. Open [Pallet pickup](Forklift-Replay.html) to watch the independent free-pallet experiment. Both pages carry their own recordings. The [pickup film](Forklift-Pickup.mp4) is a supplemental clip. The public-video candidate is [LoadWise-Rover.mp4](LoadWise-Rover.mp4).

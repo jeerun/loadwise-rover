@@ -1,0 +1,50 @@
+{
+  "schema": "loadwise-blind-corner-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "02d7ffa72439cb008f3e1eee33a887793d6d7df5b6994029d9b4f7082c158ff4",
+  "screenshot_sha256": "7507c92e28370a1e9d615371c764bde1658819d5c050f83ffda350b9eb0b5e97",
+  "http_requests": 0,
+  "mobile_viewport_px": 390,
+  "horizontal_overflow": false,
+  "matched_poses_and_commands_at_every_event": true,
+  "keyboard_prediction_and_scrub": true,
+  "both_predictions": true,
+  "outcome_locked_before_reveal": true,
+  "late_sample_hold": true,
+  "summary_export_verified": true,
+  "runs": {
+    "normal": {
+      "run_id": "cross-6a15c8c68358fd12",
+      "events": {
+        "detect": 10.120000000000001,
+        "brake": 10.200000000000001,
+        "stop": 11.040000000000001,
+        "closest": 11.040000000000001,
+        "overrun": 10.58,
+        "contact": 11.036,
+        "reply": 10.120000000000001
+      },
+      "terminal_s": 11.08,
+      "overlap_samples": 49,
+      "minimum_gap_m": 0.00004849
+    },
+    "limited": {
+      "run_id": "cross-b7b31a36cce682e2",
+      "events": {
+        "detect": 10.5,
+        "brake": 10.68,
+        "stop": 11.36,
+        "closest": 12.22,
+        "clear": 13.92,
+        "resume": 14.040000000000001,
+        "dock": 26.42,
+        "zone": 9.44,
+        "reply": 10.6
+      },
+      "terminal_s": 26.42,
+      "overlap_samples": 110,
+      "minimum_gap_m": 0.21927868
+    }
+  },
+  "parked_cost_s": 3.8
+}

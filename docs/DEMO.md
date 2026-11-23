@@ -1,5 +1,7 @@
 # Demonstrate LoadWise Rover
 
+**Short judge walkthrough.** Play the [84-second blind-corner field test](../submission/Blind-Corner-Field-Test.mp4), or open [Blind Corner Challenge](../submission/Blind-Corner.html) offline. Choose a policy before revealing both native trips. At 11.036 s both tines of the unrestricted rover contact the cart. At 11.36 s the limited rover is stationary by the experiment threshold. Move forward to 14.04 s to see the rearmed vehicle move again. Switch to **Route** and follow it to the dock. The clear-aisle pair measures the 3.80 s throughput cost. [Replay and sensitivity evidence](../results/blind-corner/README.md)
+
 Open [Aisle Crossing](../submission/Aisle-Crossing.html) for an 89 kg loaded-forklift mission. Select **Yield → Stopped** and compare the pallet and cart gap with **Late reveal → Physical contact**. The contact event has its own solver timestamp between two of the 50 Hz pose samples. The shorter [crossing film](../submission/Aisle-Crossing.mp4) can be played offline alongside the 173-second submission candidate.
 
 For the operator decision, open [Rack Decision](../submission/Rack-Decision.html). Select raised/centered and change the budget from 6.00 to 5.99 s. Open block 2 to inspect the drive that missed the tighter budget. Then switch to raised/offset, block 3 and compare finish times. For the loading demonstration open [Pallet pickup](../submission/Forklift-Replay.html), select high lift, pause as the tines clear the deck and jump to the turn. [Pickup measurements](FORKLIFT.md)

@@ -1,0 +1,16 @@
+{
+  "schema": "loadwise-blind-corner-plan/1",
+  "question": "Can a known restricted-visibility crossing be completed while preserving the same 120 mm physical reserve, and what mission time does the approach-speed restriction cost on a clear aisle?",
+  "case_selection": "The original visibility search retained a reserve violation at a 0.45 m observation range. Treat this as a known challenge used for design. No statistical generalization is implied.",
+  "reveal_gap_m": 0.45,
+  "approach_zone": {"start_s_m": 0.95, "end_s_m": 4.00, "cap_mps": 0.40},
+  "rationale": "A mapped approach reduces the speed before the range gate can see the cart. On entry the leading fork is about 1.03 m before the cart body. A 0.40 m/s nominal cap gives more stopping distance than the ordinary 0.85 m/s transport request. The cap ends after the loaded vehicle clears the crossing. Select this single candidate before collecting repaired runs.",
+  "control": "World, cart body and movement schedule, loaded high fork, grade, sampled observation range, 20 ms controller, 80 ms speed queue, measured occupancy, five-sample rearm and QNX governor executable remain common. The approach zone only changes the nominal speed request using the vehicle's own measured route station. The planner has no future cart observation.",
+  "runs": {"moving": ["ordinary","zoned"], "parked": ["ordinary","zoned"], "primary": "2 ms native QNX", "sensitivity": "1 ms host C++"},
+  "criteria": {
+    "moving_repair": "A detected and occupied cart overlaps the loaded approach in Y. The rover stops before clearance, maintains the 120 mm reserve, has positive projected separation, receives no positive cart/tine/pallet contact, retains its load, resumes and docks. A drive that avoids the encounter solely through schedule shift does not establish this stopped-yield result.",
+    "parked_comparison": "Measure the difference in complete mission docking times, from initial spawn. Require both missions dock with retained load. No crossing-induced obstacle stop is expected.",
+    "restoration": "The zoned nominal request is restricted during only the mapped carrying interval and returns above 0.40 m/s downstream before docking. Report both request and measured trajectory."
+  },
+  "scope": "One selected repair and paired counterfactuals in the original flat-aisle Gazebo fixture. Preserve all outcomes. Native lockstep timing is measured in simulation seconds."
+}

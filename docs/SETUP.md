@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+For a quick first run, open `submission/Blind-Corner.html` in Chrome or Edge, or choose **Try the blind crossing** in the running console at `/blind-corner`. The replay includes the measured moving vehicles. A new physical simulation requires the dependencies and target in the [blind crossing runbook](../results/blind-corner/EXPERIMENT.md).
+
 Double-click `submission/Aisle-Crossing.html` in desktop Chrome or Edge to inspect the cart experiments without a simulator. The local console also serves it at `/crossing`. The [crossing runbook](../results/crossing/EXPERIMENT.md) covers new runs with the locked simulator and optional native target.
 
 Open `submission/Rack-Decision.html` or `submission/Forklift-Replay.html` in Chrome or Edge for offline evaluation. The console exposes the same workflows at `/rack` and `/forklift`. Recorded missions open immediately. The [pickup runbook](FORKLIFT.md) covers new Gazebo and native trials.

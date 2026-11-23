@@ -41,6 +41,8 @@ def main():
             assert b"Native target sessions" in get("/target")
             assert isinstance(json.loads(get("/api/target-sessions")),list)
             assert b"Rover playback" in get("/robot")
+            for route, asset in (("/blind-corner", "Blind-Corner.html"), ("/crossing", "Aisle-Crossing.html")):
+                assert get(route) == (ROOT / "submission" / asset).read_bytes()
             motions = json.loads(get("/api/robot-records"))
             assert {"low_centered_adaptive", "raised_offset_nominal", "raised_offset_adaptive"} <= {
                 motion["id"] for motion in motions}

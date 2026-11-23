@@ -355,7 +355,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
-            recorded_pages = {"/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html"}
+            recorded_pages = {"/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html",
+                              "/blind-corner": "Blind-Corner.html"}
             if url.path in recorded_pages:
                 return self.reply((ROOT / "submission" / recorded_pages[url.path]).read_bytes(),
                                   "text/html; charset=utf-8",
