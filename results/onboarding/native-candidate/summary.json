@@ -1,0 +1,97 @@
+{
+  "schema": "loadwise-native-clone/1",
+  "checked_utc": "2026-11-23T11:33:10+00:00",
+  "remote": "https://github.com/jeerun/loadwise-rover.git",
+  "branch": "main",
+  "harness_recovery": "An earlier independent clone passed through API verification. The private acceptance launcher initially missed installed Chrome due to case-sensitive environment-key lookup. Corrected the launcher, then restarted the complete acceptance in another fresh clone.",
+  "revision": "7887f1801382ef2447bbb8e137d2134f1b9b6c23",
+  "clean_fresh_venv": true,
+  "final_git_status_clean": true,
+  "fresh_checkout_sourced_all_code": true,
+  "shared_user_installations": [
+    "LLVM-MinGW compiler",
+    "Pixi Gazebo environment",
+    "Chrome",
+    "Node",
+    "OpenSSH"
+  ],
+  "external_target": "Owner-authorized QNX VirtualBox guest; newly built, transferred and executed in this acceptance",
+  "dock_checks": {
+    "commanded_motion": true,
+    "governor_limited_or_braked": true,
+    "dock_with_clearance": true,
+    "collision_free": true
+  },
+  "fault_checks": {
+    "fresh_authorization_moves_rover": true,
+    "sensor_freeze_detected_by_governor": true,
+    "restored_sensor_requires_rearm": true,
+    "rearmed_motion": true,
+    "terminated_planner_stales": true,
+    "restarted_planner_requires_rearm": true,
+    "planner_recovery_moves": true,
+    "delayed_commands_expire_at_host": true,
+    "late_command_rejected": true,
+    "host_latches_expiry": true,
+    "actuator_rearm_moves": true,
+    "first_step_after_host_stall_brakes": true,
+    "fresh_rearm_after_stall": true,
+    "producer_or_link_loss_brakes": true,
+    "finite_braking_observed": true
+  },
+  "source_revision_host": "7887f1801382ef2447bbb8e137d2134f1b9b6c23",
+  "source_revision_guest": "7887f1801382ef2447bbb8e137d2134f1b9b6c23",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "run_id": "curve-d2c6eae99a9a480c",
+  "docked": true,
+  "sim_time_s": 5.98,
+  "received_commands": 371,
+  "joined_samples": 262,
+  "policy": "adaptive",
+  "profile": "raised_centered",
+  "campaign_scenarios": 9,
+  "reduction_attempts": 6,
+  "reduced_outcomes": [
+    {
+      "mode": "nominal",
+      "collision": true,
+      "completed": false,
+      "end_time_s": 5.18
+    },
+    {
+      "mode": "conservative",
+      "collision": false,
+      "completed": true,
+      "end_time_s": 6.3
+    },
+    {
+      "mode": "adaptive",
+      "collision": true,
+      "completed": false,
+      "end_time_s": 5.6000000000000005
+    }
+  ],
+  "browser": {
+    "utc": "2026-11-23T11:30:57.580Z",
+    "browser": "Chrome/157.0.8103.80",
+    "session": "qnx_native/trial04/proof.json",
+    "session_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+    "session_status": "passed",
+    "screens": [
+      "hello.png",
+      "reply-timeout.png",
+      "native-dock.png",
+      "native-gazebo.png"
+    ],
+    "dock": "qnx_native/trial04/dock",
+    "physical": "operator/20261123T111141Z_ecf72517/raised_centered__2000us__354e4c781182",
+    "external_windows_control": "gazebo_network/raised_centered__2000us__311b4c942019"
+  },
+  "commands_file": "commands.json",
+  "native_dir": "live-native"
+}

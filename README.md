@@ -6,7 +6,7 @@
 
 **English summary.** LoadWise Rover helps an engineer evaluate a changed cargo rack before committing to a motion policy. It compares a nominal ablation, a single conservative envelope for every admitted load, and an adaptive governor using the selected rigid profile. GuardianLab searches for failure, reduces the triggering conditions, replays the case and exports evidence. The project targets the Robotics & Medical category of the QNX Global Hackathon.
 
-![Actual operator console showing the raised, centered Gazebo load and the 2 ms policy comparison](results/console_acceptance/landing-console.png)
+<img src="results/qnx_curved_replicates/payload-tradeoff.png" width="640" alt="Rear view of three equal-mass loads and nine paired QNX trials. Adaptive saves time with both centered loads. The offset result changes sign.">
 
 ## Start on Windows x64
 
@@ -33,16 +33,18 @@ For new wheel-torque simulations, stop the console with Ctrl+C, install the pinn
 .\.venv\Scripts\python.exe operator_ui/server.py
 ```
 
-To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:42 English demo and evidence](docs/DEMO.md)
+To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:41 English demo and evidence](docs/DEMO.md)
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_demo.py
 .\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
 ```
 
+![Actual operator console showing a QNX-controlled route and the selected trajectory sample](results/console_acceptance/native/native-gazebo.png)
+
 ## What changed with the load
 
-The Windows quickstart, physical mission, failure replay, browser and evidence ZIP were also exercised from an independent clone of private main using its own freshly created Python environments. [Clean-clone results](results/onboarding/README.md)
+An independent clone of private main rebuilt all ten QNX executables, passed 4/4 docking and 15/15 fault checks on the guest, launched the browser and repeated the raised/centered adaptive mission in 5.98 simulated seconds. The checkout remained clean. The machine supplied its installed SDP and simulation tools. [Clean-clone results and commands](results/onboarding/native-candidate/README.md)
 
 The loaded rover weighs 48 kg, including its 30 kg payload. Four wheel supports span 0.68 × 0.44 m. Each policy starts a fresh Gazebo simulation of the same flat straight, quarter turn and dock, with a 2 ms physics step. The table shows the first complete comparison with **QNX issuing the final command**. Times are simulated seconds after settling. Rollover means observed absolute roll or pitch reached 60°. [Source runs and packet audits](results/qnx_curved/report.md) · [Declared mechanical parameters](sim/profiles.json)
 

@@ -62,3 +62,5 @@ For a repeat of the commissioned workstation check, set the variables below to t
 ```
 
 The second command enables the local console's **Run on QNX guest** button using the owner's private configuration. The ordinary console starts without this configuration and opens recorded QNX sessions. [Configuration fields and measured browser launch](OPERATOR.md#launch-a-native-mission-from-the-dashboard)
+
+On the original Windows workstation the target owner's configuration is under `%LOCALAPPDATA%\LoadWise\qnx-vm\rover-8.0.6-v1\operator-local.json`. The native console was launched on loopback port 8766 alongside an earlier host-only instance. Other teammates create a configuration for their own target. To let Windows select a free port, pass `--port 0` and open the printed URL.

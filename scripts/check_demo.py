@@ -80,6 +80,22 @@ def verify(results):
         require(all(checks.values()) == (expected_status == "passed"), f"Recorded freeze verdict mismatch in {attempt}")
         print(f"VM freeze {attempt}: {sum(checks.values())}/{len(checks)}; guest restored")
 
+    handoff = results / "onboarding/native-candidate"
+    for name, digest in read(handoff / "hashes.json").items():
+        item = (handoff / name).resolve()
+        require(item.is_relative_to(handoff.resolve()) and sha256(item) == digest,
+                f"Fresh-clone evidence digest mismatch: {name}")
+    for name in ("dock", "faults"):
+        folder = handoff / "target-session" / name
+        require(plant_proof(results, folder, read(folder / "integration.json")),
+                f"Fresh-clone LW1 {name} did not match the second deployment")
+    folder = handoff / "live-native"
+    mission = read(folder / "mission.json")
+    facts = route_proof(results, folder, mission)
+    require(facts and facts["revision"] == read(handoff / "summary.json")["revision"]
+            and mission["completed"], "Fresh-clone route differs from the verified deployment")
+    print(f"Fresh-clone QNX build, dock and faults verified; repeated Gazebo dock in {mission['terminal']['time_s']:.2f} sim s")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

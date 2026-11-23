@@ -1,0 +1,40 @@
+Invoked in the fresh checkout (cmd.exe)
+call "%USERPROFILE%\qnx800\qnxsdp-env.bat" >NUL
+where q++
+q++ --version
+q++ -V
+.venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64
+q++ -Vgcc_ntox86_64 -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Iinclude src/governor.cpp tests/governor_tests.cpp -o build/gcc_ntox86_64/governor_tests
+
+Compiler output
+<clone>>where q++ 
+<user-profile>\qnx800\host\win64\x86_64\usr\bin\q++.exe
+
+<clone>>q++ --version 
+Toolchain:  gcc	Version:  12.2.0	
+
+
+<clone>>q++ -V 
+cc: targets available in <user-profile>/qnx800/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+
+<clone>>.venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64 
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE --version
+Toolchain:  gcc	Version:  12.2.0	
+
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -DLOADWISE_TEST_RECEIVER_STARTUP_EXIT runtime/governord.cpp src/governor.cpp -lsocket -o build\gcc_ntox86_64\receiver_startup_probe
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/governord.cpp src/governor.cpp -lsocket -o build\gcc_ntox86_64\governord
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/protocol_checks.cpp src/governor.cpp -o build\gcc_ntox86_64\protocol_checks
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/hello_qnx.cpp -o build\gcc_ntox86_64\hello_qnx
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE runtime/reply_probe.cpp -o build\gcc_ntox86_64\reply_probe
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE src/route_governor.cpp -o build\gcc_ntox86_64\route_governor
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE src/governor_cli.cpp src/governor.cpp -o build\gcc_ntox86_64\governor_cli
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -DLOADWISE_ROUTE -Ibuild\gcc_ntox86_64 runtime/governord.cpp -lsocket -o build\gcc_ntox86_64\route_governord
++ <user-profile>/qnx800/host/win64/x86_64/usr/bin\q++.EXE -std=c++17 -O2 -Wall -Wextra -Iinclude -Vgcc_ntox86_64 -D_QNX_SOURCE -Ibuild\gcc_ntox86_64 route_net/checks.cpp -o build\gcc_ntox86_64\route_checks
+
+<clone>>q++ -Vgcc_ntox86_64 -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Iinclude src/governor.cpp tests/governor_tests.cpp -o build/gcc_ntox86_64/governor_tests

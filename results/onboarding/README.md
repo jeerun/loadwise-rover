@@ -2,6 +2,10 @@
 
 On November 23, 2026, the team cloned `https://github.com/jeerun/loadwise-rover.git` over HTTPS into new temporary directories. The initial checkout contained no `.venv`, `build/` or local video. Git's untracked-inclusive status was empty. The clones used no Git object alternates.
 
+## Native build and execution from private main
+
+The November 23 handoff rebuilt and deployed the QNX binaries and closed the loop from a new clone at `7887f18`. It also checked the Windows host tools, seeded replay, Chrome evidence views and the physics bootstrap. Raw inputs, compiler transcript, guest outputs, per-tick traces, packet capture and the final clean Git status are preserved. [Integrated clean-clone handoff](native-candidate/README.md)
+
 ## Verified published Windows workflow
 
 **PASS at `d5a1b43d5025e4bf13301faff1899033df4f3c29`**, the remote `main` commit containing the team README, setup instructions and operator console. A new verifier changed its own working directory to this fresh clone, removed inherited Python environment overrides, resolved the clone's interpreter by absolute path, and asserted both `sys.executable` and `sys.prefix` inside the new checkout-local venv. All commands exited zero.
