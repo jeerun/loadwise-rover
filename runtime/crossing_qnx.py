@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--scenario", choices=("clear", "yield", "late"), required=True)
     parser.add_argument("--step", type=float, choices=(.001, .002), default=.002)
+    parser.add_argument("--blind-corner", choices=("ordinary", "zoned"))
     args = parser.parse_args()
     from gazebo_bridge.crossing_trial import run_trial
     args.out.mkdir(parents=True, exist_ok=False)
@@ -25,8 +26,10 @@ def main():
     with NativeRoute(args.owner_config, args.proof, args.out/"native-session", run_id) as native:
         native.receipt.update(schema="loadwise-crossing-native/1", scenario=args.scenario,
                               observation_owner="Gazebo host", drive_owner="QNX route_governor")
+        if args.blind_corner:
+            native.receipt.update(blind_strategy=args.blind_corner, zone_owner="Host route planner")
         run_trial(args.out, args.scenario, args.step, native.exchange, "qnx-lockstep", run_id,
-                  native.receipt["route_governor_sha256"])
+                  native.receipt["route_governor_sha256"], blind_strategy=args.blind_corner)
         native.bind_trial(args.out)
         mission = json.loads((args.out/"mission.json").read_bytes())
         for name, expected in mission["artifact_sha256"].items():

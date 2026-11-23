@@ -20,6 +20,7 @@ from sim.forklift_world import FORK, HEIGHTS, LOAD, PALLET_X, PICKUP_X, loaded_p
 from sim.run_route import BINARY, DELAY, DT, END, TURN_START, govern_curvature
 
 PLAN = ROOT / "results/crossing/plan.json"
+BLIND_PLAN = ROOT / "results/blind-corner/plan.json"
 CASES = ("clear", "yield", "late")
 LINKS = ["base","fork","load","wheel_fl","wheel_fr","wheel_rl","wheel_rr","cart"]
 
@@ -90,10 +91,20 @@ class Pickup:
         return 0.
 
 
-def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256, reveal_gap=None):
+def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256, reveal_gap=None, blind_strategy=None):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     plan = json.loads(PLAN.read_bytes())
     case = plan["scenarios"][scenario]
+    zone = None
+    if blind_strategy is not None:
+        if blind_strategy not in ("ordinary", "zoned") or scenario not in ("late", "clear") or reveal_gap is not None:
+            raise ValueError("Use a declared blind-corner strategy with scenario late or clear and its fixed visibility")
+        experiment = json.loads(BLIND_PLAN.read_bytes())
+        reveal_gap = experiment["reveal_gap_m"]
+        if blind_strategy == "zoned":
+            zone = experiment["approach_zone"]
+            if not (0 <= zone["start_s_m"] < zone["end_s_m"] < END and 0 < zone["cap_mps"] < .85):
+                raise ValueError("Invalid mapped approach zone")
     limit = case["reveal_gap_m"] if reveal_gap is None else reveal_gap
     if step not in (.001,.002) or not math.isfinite(limit) or not .01 <= limit <= 3:
         raise ValueError("Unadmitted crossing input")
@@ -205,6 +216,10 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                     outcome="rollover"
                 if t>=35 and not outcome:
                     outcome="timeout"
+                upstream_nominal = nominal
+                in_zone = bool(zone and carry and zone["start_s_m"] <= s < zone["end_s_m"])
+                if in_zone:
+                    nominal = min(nominal, zone["cap_mps"])
                 # A temporary stopping boundary is supplied as a remaining-distance observation.
                 # QNX keeps the nominal request and derives the speed ceiling and finite deceleration.
                 left=min(END-s,front-.10) if held else END-s
@@ -228,6 +243,8 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                                  stop_distance_input_m=left,nominal_mps=nominal,issued_target_mps=issued[0],issued_reason=issued[3],
                                  applied_tick=applied_tick,target_mps=target,reason=reason,force_n=force,
                                  steer_reason=steer_reason,curvature_1pm=curvature,rail_force_n=rail_force))
+                if blind_strategy:
+                    rows[-1].update(map_zone_active=in_zone, upstream_nominal_mps=upstream_nominal)
             if pickup.phase in ("lift","carry"):
                 q_ref=min(target_q,q_ref+step*.15)
             fraction=clamp((q_ref-.019)/.026,0.,1.)
@@ -276,6 +293,8 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                 loaded_parameters=p,controller_sha256=controller_sha256,source_revision=subprocess.check_output(
                     ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),source_sha256_lf={name:source_sha256(ROOT/name) for name in source_files},
                 artifact_sha256={name:digest(out/name) for name in ("world.sdf","trace.csv","commands.json.gz","poses.json.gz","contacts.json")})
+    if blind_strategy:
+        result.update(blind_strategy=blind_strategy, approach_zone=zone, blind_plan_sha256=digest(BLIND_PLAN))
     write_json(out/"mission.json",result)
     return result
 
@@ -285,6 +304,7 @@ if __name__=="__main__":
     parser.add_argument("--scenario",choices=CASES,required=True)
     parser.add_argument("--step",type=float,choices=(.001,.002),default=.002)
     parser.add_argument("--reveal-gap",type=float)
+    parser.add_argument("--blind-corner",choices=("ordinary","zoned"))
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--binary",type=Path,default=BINARY)
     args=parser.parse_args()
@@ -294,8 +314,9 @@ if __name__=="__main__":
             proc.stdin.write(line+"\n")
             proc.stdin.flush()
             return proc.stdout.readline()
-        result=run_trial(args.out,args.scenario,args.step,exchange,"host-cpp-lockstep","cross-"+secrets.token_hex(8),digest(args.binary),args.reveal_gap)
+        result=run_trial(args.out,args.scenario,args.step,exchange,"host-cpp-lockstep","cross-"+secrets.token_hex(8),digest(args.binary),args.reveal_gap,args.blind_corner)
         proc.stdin.close()
     if proc.returncode:
         sys.exit(proc.returncode)
-    print(json.dumps({key:result[key] for key in ("outcome","events","checks","contacts")},indent=2))
+    print(json.dumps(dict(outcome=result["outcome"], events=result["events"], checks=result["checks"],
+                          contact_packets=result["contacts"]["message_count"]),indent=2))
