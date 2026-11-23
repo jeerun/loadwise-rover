@@ -60,6 +60,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: python gazebo_bridge/check_scout_transfer.py --check
+      - run: python gazebo_bridge/check_balance_scout.py
+      - run: python gazebo_bridge/check_scout_hands.py --check
+      - run: python gazebo_bridge/check_scout_hands.py --tips lipped --check
+      - run: python gazebo_bridge/check_scout_place.py
+      - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-retreat
+      - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-slotted
+      - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-pocket
+      - run: python gazebo_bridge/check_scout_righting.py
+      - run: python operator_ui/export_sim_desk.py --check
+      - run: python operator_ui/export_scout.py --check
+      - run: node operator_ui/check_decision_forks.cjs --check
       - run: node operator_ui/check_pedestrians.cjs
       - run: python operator_ui/export_driving.py --check
       - run: python scripts/check_demo.py
