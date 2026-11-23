@@ -47,6 +47,7 @@ jobs:
       - run: python runtime/build_axle.py
       - run: python runtime/check_axle.py results/leveling-native
       - run: python runtime/check_axle.py results/leveling-native-1ms
+      - run: python gazebo_bridge/check_native_leveling.py --check
       - run: python operator_ui/export_downhill.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
