@@ -8,11 +8,11 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 
 
-def render(data):
+def render(data,climb=None):
     limits=data["configurations"]
     exploded=limits["exploded"]["components"]
-    moving=limits["mid-grade"]["components"]
-    ev=data["evidence"]
+    moving=climb["configurations"]["mid-climb"]["components"] if climb else limits["mid-grade"]["components"]
+    ev=(climb or data)["evidence"]
     items=[]
 
     def text(x,y,value,size=15,color="#21362f",weight=400,anchor="start"):
@@ -55,7 +55,8 @@ def render(data):
             face([iso(*p) for p in coords],ink)
 
     text(34,46,"Two-axle suspension",34,weight=600)
-    text(34,75,"Gazebo rolling descent   /   assembly and strut section",17)
+    slope="ascent" if climb else "descent"
+    text(34,75,"Gazebo rolling "+slope+"   /   assembly and strut section",17)
     line(34,94,1038,94,"#334b3d");line(599,112,599,586)
     text(34,130,"Exploded assembly",21,weight=600)
     text(34,153,"Cargo, deck, carriers and four spherical tire contacts",14)
@@ -92,9 +93,11 @@ def render(data):
     line(34,606,1038,606,"#334b3d")
     text(34,635,f'Host Gazebo sample at {ev["sim_time_s"]:.2f} s, deck x = {ev["deck_x_m"]:.3f} m. Positive travel extends the carrier below the deck.',15)
     text(34,662,"Gold sliders and open guides illustrate the prismatic joints. Manufacturing details and actuator design are open.",14)
+    caption=("The exploded STEP assembly is at left. Two cuts at right show rear extension and front retraction on the measured ascent."
+             if climb else "The exploded STEP assembly is at left. Two cuts at right show rear retraction and front extension on the measured descent.")
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1072" height="685" viewBox="0 0 1072 685" role="img" aria-labelledby="title desc">\n'
             '<title id="title">Two-axle rolling suspension assembly and strut section</title>'
-            '<desc id="desc">The exploded STEP assembly is at left. Two cuts at right show rear retraction and front extension on the measured descent.</desc>\n'
+            f'<desc id="desc">{caption}</desc>\n'
             '<rect width="1072" height="685" fill="#f8f7ee"/><g font-family="Arial, Helvetica, sans-serif">\n'
             +'\n'.join(items)+'\n</g></svg>\n')
 
@@ -102,14 +105,22 @@ def render(data):
 if __name__=="__main__":
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument("--check",action="store_true")
+    args.add_argument("--climb",action="store_true")
     cfg=args.parse_args()
     receipt=json.loads((HERE/"roundtrip.json").read_bytes())
-    source_digests={HERE/c["file"]:c["sha256"] for c in receipt["configurations"].values()}
-    source_digests.update({HERE.parents[1]/name:sha for name,sha in receipt["evidence"]["input_sha256"].items()})
+    folder=HERE/"climb" if cfg.climb else HERE
+    climbing=json.loads((folder/"roundtrip.json").read_bytes()) if cfg.climb else None
+    receipts=[(HERE,receipt)]
+    if climbing:
+        receipts.append((folder,climbing))
+    source_digests={}
+    for base,r in receipts:
+        source_digests.update({base/c["file"]:c["sha256"] for c in r["configurations"].values()})
+        source_digests.update({HERE.parents[1]/name:sha for name,sha in r["evidence"]["input_sha256"].items()})
     if any(hashlib.sha256(path.read_bytes()).hexdigest()!=sha for path,sha in source_digests.items()):
         raise SystemExit("STEP or source run differs from the files used to draw the section")
-    content=render(receipt)
-    target=HERE/"section.svg"
+    content=render(receipt,climbing)
+    target=folder/"section.svg"
     if cfg.check:
         if target.read_text(encoding="utf-8")!=content:
             raise SystemExit("Drawing differs from imported STEP geometry")

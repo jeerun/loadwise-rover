@@ -34,6 +34,14 @@ def exercise(command):
     return {"bounded_steps":70, "rejected_streams":len(failures)}
 
 
+def adapter_matches(receipt):
+    if receipt["adapter_lf_sha256"] == source_sha256(ROOT/"runtime/leveling_qnx.py"):
+        return True
+    historical = ROOT/"results/leveling-native/recorded-adapter.py.gz"
+    return (receipt.get("direction","downhill") == "downhill" and
+            receipt["adapter_lf_sha256"] == hashlib.sha256(gzip.decompress(historical.read_bytes())).hexdigest())
+
+
 def verify(folder, proof=None):
     if not __debug__:
         raise RuntimeError("Run the axle verifier with Python assertions enabled.")
@@ -47,6 +55,12 @@ def verify(folder, proof=None):
     for name,digest in receipt["artifact_sha256"].items():
         assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest
     assert "QNX" in mission["producer"]
+    for source, expected in mission["source_sha256_lf"].items():
+        if source_sha256(ROOT/source) == expected:
+            continue
+        assert source == "gazebo_bridge/leveling_drive.py" and receipt.get("direction","downhill") == "downhill"
+        archived = ROOT/"results/leveling-native/recorded-motion-driver.py.gz"
+        assert hashlib.sha256(gzip.decompress(archived.read_bytes())).hexdigest() == expected
     with (folder/"motion/trace.csv").open() as stream:
         samples=list(csv.DictReader(stream))
     with gzip.open(folder/"motion/poses.json.gz","rt",encoding="utf-8") as stream:
@@ -68,7 +82,7 @@ def verify(folder, proof=None):
         assert math.isclose(float(sample["front_target_m"]),issued[-4],abs_tol=1e-12)
         issued.append(float(f))
     assert receipt["build"]["target"] == "gcc_ntox86_64"
-    assert receipt["adapter_lf_sha256"] == source_sha256(ROOT/"runtime/leveling_qnx.py")
+    assert adapter_matches(receipt)
     if proof is not None:
         assert receipt["proof_sha256"] == hashlib.sha256(proof.read_bytes()).hexdigest()
         assert receipt["guest_identity"] == json.loads(proof.read_bytes())["guest_identity"]

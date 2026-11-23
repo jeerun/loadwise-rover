@@ -6,9 +6,12 @@ Download one assembly and open it in a STEP-capable CAD application. Hide the ca
 |---|---|---:|
 | [Nominal STEP](nominal.step) | Neutral geometry from the moving rover's SDF | 840 × 600 × 460 mm |
 | [Mid-grade STEP](mid-grade.step) | Free-rolling rover on the 7% descent, recorded at 5.48 s | 840 × 600 × 483.53 mm |
+| [Mid-climb STEP](climb/mid-climb.step) | Free-rolling rover on the 7% ascent, recorded at 5.50 s | 840 × 600 × 483.53 mm |
 | [Exploded STEP](exploded.step) | Neutral geometry with drawing offsets applied to separate the components | 840 × 880 × 750 mm |
 
 ![Exploded rolling suspension and a section through each axle guide at mid-grade](section.svg)
+
+Compare both slopes in the [climb detail and signed travel table](climb/README.md).
 
 ## What moves
 

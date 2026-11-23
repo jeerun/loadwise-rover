@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from gazebo_bridge.check_leveling import digest, require
 from scripts.provenance import source_sha256
+from runtime.check_axle import adapter_matches
 from scripts.evidence_compare import check_record
 
 RESULTS = ROOT / "results"
@@ -53,7 +54,7 @@ def native_commands(folder, mission, frames, indices, trace, cfg):
     for name in expected_artifacts:
         require(digest(folder/name) == receipt["artifact_sha256"][name], "Native fingerprint: " + name)
     require(receipt["proof_sha256"] == digest(RESULTS/"qnx_native/trial04/proof.json"), "Native proof binding")
-    require(receipt["adapter_lf_sha256"] == source_sha256(ROOT/"runtime/leveling_qnx.py"), "Native adapter binding")
+    require(adapter_matches(receipt), "Native adapter binding")
     require("QNX" in mission["producer"] and mission["approach"] == "distance", "Control attribution")
     with gzip.open(folder/"exchange.jsonl.gz", "rt", encoding="ascii") as f:
         journal = [json.loads(line) for line in f]

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Climb &amp; descent · LoadWise Rover</title><style>{{CSS}}</style></head><body>
+<header><b>LOADWISE ROVER</b><span>Chassis test records</span></header>
+<main><div class="opening"><div><h1>Climb &amp; descent</h1><p>The same 30 kg load climbs and descends a 7% grade. Compare deck pitch and front and rear axle travel as the grade reverses.</p></div>
+<div class="selectors"><label>Axles<select id="policy"><option value="active">Active · QNX</option><option value="host-active">Active · host</option><option value="locked">Locked · host</option></select></label>
+<label>Physics step<select id="step"><option value="2ms">2 ms</option><option value="1ms">1 ms</option></select></label></div></div>
+<div class="pair" id="views"></div>
+<div class="transport"><button id="play">Play</button><label class="sr" for="scrub">Matched road position or simulation time</label><input id="scrub" type="range" min="0" step="1"><output id="value"></output></div>
+<div class="nav"><label>Match by <select id="by"><option value="station">Road position</option><option value="time">Simulation time</option></select></label>
+<button id="entry">Entry</button><button id="grade">Mid-grade</button><button id="exit">Exit</button><button id="end">Dock</button></div>
+<section class="summary"><div><h2>Common-grade result</h2><p id="result"></p><p id="docking"></p></div><a id="receipt" download>Save paired receipt</a></section>
+<p class="note">Three-dimensional poses and collision geometry from Gazebo Sim 8 / DART. Each strut centerline connects its measured axle and deck. Positive travel extends the axle. QNX issues paired references in the native runs. The host commands wheel torque and applies the strut forces.</p><p id="error" role="alert"></p></main>
+<template id="view"><article><div class="heading"><h2></h2><span class="grade"></span></div>
+<canvas aria-label="Measured three-dimensional vehicle and fixed grade with rotating wheels"></canvas>
+<div class="pose"><strong class="pitch"></strong><span class="timing"></span></div>
+<div class="strokes"><div class="gauge" data-axle="front"><span>Front stroke</span><div><i></i></div><strong></strong></div>
+<div class="gauge" data-axle="rear"><span>Rear stroke</span><div><i></i></div><strong></strong></div></div>
+<div class="native"></div></article></template>
+<script id="data" type="application/octet-stream">{{DATA}}</script><script>{{JS}}</script></body></html>

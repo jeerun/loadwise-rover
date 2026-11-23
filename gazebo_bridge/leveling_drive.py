@@ -33,7 +33,8 @@ def nominal_request(t,left,route,drive,approach):
     return min(route["nominal_mps"],terminal)
 
 
-def run(out,mode,step,approach="original",axle_reference=None,reference_producer=None):
+def run(out,mode,step,approach="original",axle_reference=None,reference_producer=None,*,
+        world_factory=mobile_sdf,terrain_metadata=None,terrain_sources=()):
     if axle_reference is not None and (mode!="active" or not reference_producer):
         raise ValueError("The external axle reference requires active mode and a producer label")
     plan=json.loads(PLAN.read_bytes())
@@ -43,7 +44,7 @@ def run(out,mode,step,approach="original",axle_reference=None,reference_producer
     accept=plan["acceptance"]
     dt=route["control_period_s"]
     stride=round(dt/step)
-    source=mobile_sdf(mode,step)
+    source=world_factory(mode,step)
     surfaces=read_solids(source)
     out.mkdir(parents=True,exist_ok=False)
     world=out/"world.sdf"
@@ -173,7 +174,7 @@ def run(out,mode,step,approach="original",axle_reference=None,reference_producer
     compressed_json(out/"poses.json.gz",dict(schema="loadwise-leveling-drive-poses/1",run_id=run_id,frame="world",units="m",
                     link_order=names,pose_components=["x","y","z","qx","qy","qz","qw"],sample_step_s=dt,frames=frames))
     files=["sim/leveling_drive.py","sim/leveling_suspension.py","gazebo_bridge/leveling_drive.py","gazebo_bridge/leveling_trial.py",
-           "sim/terrain_world.py","sim/gazebo_world.py","sim/forklift_world.py","gazebo_bridge/forklift_trial.py"]
+           "sim/terrain_world.py","sim/gazebo_world.py","sim/forklift_world.py","gazebo_bridge/forklift_trial.py",*terrain_sources]
     write_json(out/"mission.json",dict(schema="loadwise-leveling-drive-mission/1",run_id=run_id,mode=mode,step_s=step,
                samples=len(rows),outcome=outcome,terminal=rows[-1],approach=approach,
                approach_plan_sha256=digest(APPROACH_PLAN) if approach=="distance" else None,
@@ -181,7 +182,7 @@ def run(out,mode,step,approach="original",axle_reference=None,reference_producer
                clock="Gazebo simulation seconds",python=platform.python_version(),host=platform.platform(),plan_sha256=digest(PLAN),
                mechanism_plan_sha256=digest(BENCH_PLAN),source_revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                source_sha256_lf={s:source_sha256(ROOT/s) for s in files},
-               artifact_sha256={n:digest(out/n) for n in ("world.sdf","trace.csv","poses.json.gz")}))
+               artifact_sha256={n:digest(out/n) for n in ("world.sdf","trace.csv","poses.json.gz")}, **(terrain_metadata or {})))
     last=rows[-1]
     print(f"{mode} {step:g} s: {outcome}, {last['time_s']:.2f}s, x={last['deck_x_m']:.5f}m, y={last['deck_y_m']:.5f}m",flush=True)
 

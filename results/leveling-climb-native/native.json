@@ -1,0 +1,48 @@
+{
+  "schema": "loadwise-axle-native/1",
+  "status": "completed",
+  "started_utc": "2026-11-23T14:57:24+00:00",
+  "build": {
+    "compiler": "q++.EXE",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra"
+    ],
+    "target": "gcc_ntox86_64",
+    "source_lf_sha256": "a05b165be3af5cd7a0213899f409ba55ec585d43b148fcc5165c07de762ef5eb",
+    "binary_sha256": "a655e44290e54ec869db39fb528709c16acaa1c32275ffd4a8b8c3afc803a765"
+  },
+  "direction": "uphill",
+  "clock": "Gazebo simulation steps; roundtrip in host monotonic nanoseconds",
+  "drive_control": "host torque and speed control",
+  "actuator_delay_samples": 4,
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_lf_sha256": "0b748d994e157568fb30d3062fc355fdd0dfd82fa88f806e74b6ab29a561f627",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "downloaded_guest_elf_sha256": "a655e44290e54ec869db39fb528709c16acaa1c32275ffd4a8b8c3afc803a765",
+  "guest_checks": {
+    "bounded_steps": 70,
+    "rejected_streams": 8
+  },
+  "guest_process": 21778455,
+  "finished_utc": "2026-11-23T14:57:30+00:00",
+  "samples": 665,
+  "run_id": "rolling-d9ad77943f24529e",
+  "outcome": "docked",
+  "artifact_sha256": {
+    "exchange.jsonl.gz": "b76b57dbcd13b33106374931b214d9bfc480ff694d6a96831069c254b00c7b38",
+    "motion/mission.json": "de098c52610c57036f93c4a88e7e89986fc3a26c506da855dfb7ad0ad0db902b",
+    "motion/world.sdf": "29c775f7d8635ba8453cf4e1ef84e34cbc5219c2b750084899e1da3d25bc4e3f",
+    "motion/trace.csv": "4a581fa8997fe1291ecb35cffd891f45116c7d54820555c605bc599add5ac8ce",
+    "motion/poses.json.gz": "ec5b7323186a891e7ea930a2c6283de00e8d539ddef2c81048eba3e2a178326a"
+  }
+}
