@@ -25,8 +25,8 @@ The Windows instructions above were exercised from a fresh private HTTPS clone w
 
 | Role and issue | Owned module | First acceptance check |
 |---|---|---|
-| [Mechanics #1](https://github.com/jeerun/loadwise-rover/issues/1) | sim geometry, profile definitions, material/contact fixtures | Reproduce the contact-threshold brackets on the pinned solver and inspect retained failures. |
-| [QNX #2](https://github.com/jeerun/loadwise-rover/issues/2) | runtime, target session, native evidence | Independently reproduce the native proof and after-receive hang fixture from a new authorized SDP installation. |
+| [Mechanics #23](https://github.com/jeerun/loadwise-rover/issues/23) | sim geometry, profile definitions, material/contact fixtures | Reproduce the contact-threshold brackets on an independent installation and inspect retained failures. |
+| [QNX #22](https://github.com/jeerun/loadwise-rover/issues/22) | runtime, target session, native evidence | Independently reproduce the native proof and after-receive hang fixture from a new authorized SDP installation. |
 | [Control #3](https://github.com/jeerun/loadwise-rover/issues/3) | include/guardianlab, src and route_net/law.hpp | Compare infeasibility flags with the retained offset-case trace under the frozen criteria. |
 | [Simulation #4](https://github.com/jeerun/loadwise-rover/issues/4) | sim and gazebo_bridge | Re-run the 2 ms and 1 ms route, then direct the LW2 bridge to the verified guest. |
 | [Integration / experiments #5](https://github.com/jeerun/loadwise-rover/issues/5) | bench, operator_ui, evidence/reporting and shared protocol coordination | Replay the reduced rollover and export a matched policy set with original traces and a source fingerprint. |

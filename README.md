@@ -6,7 +6,7 @@
 
 **English summary.** LoadWise Rover helps an engineer evaluate a changed cargo rack before committing to a motion policy. It compares a nominal ablation, a single conservative envelope for every admitted load, and an adaptive governor using the selected rigid profile. GuardianLab searches for failure, reduces the triggering conditions, replays the case and exports evidence. The project targets the Robotics & Medical category of the QNX Global Hackathon.
 
-![Actual operator console showing the raised, centered Gazebo load and the 2 ms policy comparison](results/console_acceptance/landing-console.png)
+<img src="results/qnx_curved_replicates/payload-tradeoff.png" width="640" alt="Rear view of three equal-mass loads and nine paired QNX trials. Adaptive saves time with both centered loads. The offset result changes sign.">
 
 ## Start on Windows x64
 
@@ -39,6 +39,8 @@ To inspect the QNX demonstration directly from a clone, run the first command be
 .\.venv\Scripts\python.exe scripts/check_demo.py
 .\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
 ```
+
+![Actual operator console showing a QNX-controlled route and the selected trajectory sample](results/console_acceptance/native/native-gazebo.png)
 
 ## What changed with the load
 
