@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profile": "raised_offset",
+  "speed_mps": 1.2,
+  "radius_m": 1.6,
+  "dt_s": 0.001,
+  "sim_duration_s": 5.6,
+  "drive_start_s": 0.7,
+  "brake_onset_s": 3.8,
+  "steer_damping_nm_s_per_rad": 0.09,
+  "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+  "input_sha256": {
+    "motion_trials.py": "838e6ed34c2f1b05fca9eda76931c5940ef03c761aa86b08fb02507b249ec5e5",
+    "gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "search_rollover.py": "8eaa669dc520a49e8ab90d5d8aca0b9d4d83f89e1cfc013bacf4b2123f3f46ab"
+  },
+  "engine": "Gazebo Sim 8 / DART"
+}

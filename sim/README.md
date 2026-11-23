@@ -24,6 +24,19 @@ py sim/gate_report.py
 
 The last command evaluates the checked-in results. The three output-producing scripts and optional physics bootstrap were exercised on this workstation. The Gazebo package must live under a no-spaces path. `-GazeboEnv` selects a separate environment if the default contains another project configuration. The bootstrap verifies the lock and launches a finite headless Gazebo run. Windows emitted warnings about its automatic timestamp log directory and a protobuf descriptor. In-process TestFixture measurements reached their specified iteration counts.
 
+## Find and replay a physical failure in Gazebo
+
+After physics setup, use the same Pixi executable and manifest variables as above. The search uses independent finite wheel torques on one radius, with three speeds and two matched-mass configurations. It keeps every measured outcome. A local speed-only reducer uses at most six further dynamics runs and retains the same 60° body-angle predicate. Both commands were exercised with new output directories on this Windows host.
+
+```powershell
+& $px run --locked --manifest-path $mf python sim/search_rollover.py --out build/gz-search
+& $px run --locked --manifest-path $mf python sim/search_rollover.py --out build/gz-replay --replay build/gz-search/reduced_case.json
+```
+
+The supplied example found a rollover at 2.0 m/s on the raised offset profile. On reduction it retained 1.775 m/s. A 1.7375 m/s probe stayed upright. The replay crossed 60° at 3.54 s and reached 92.99°. The inspected Windows trace bytes matched the retained reduction trial. Each exported case records geometry version via the source and profile-table digests, physics step, maneuver schedule, solver environment reference and predicate. Replay from the matching checkout. [Grid, attempts and outcomes](../results/rollover_search/report.md) · [Exported case](../results/rollover_search/reduced_case.json) · [Independent replay](../results/rollover_replay/report.md)
+
+## Measurements
+
 * **Reduced route** — Path-coordinate plant integrates speed with bounded acceleration using a 20 ms control period and an 80 ms command queue. XY follows an ideal prescribed path composed of a straight, a left quarter-turn of radius 0.95 m and a stopping straight. The dock line is an endpoint crossing in this model. The planner requests the same speed schedule against each policy's own pose. The nominal policy removes the additional governor while retaining physical actuation limits. Numerical risk margin comes from the effective support point. Wheel load, slip and attitude fields have null values. Examine `route.json` and the individual trajectory CSVs. The physical Gazebo route lives in `gazebo_bridge/`.
 * **Static calibration** — MuJoCo infers the body inertia independently from the box geometries. Four rigid contact spheres represent locked tires. Signed loads are applied at the actual COM of a free body. Save per-side unloading, contact normals, drift and attitude. The 2 cm slide event refers to motion by the chassis, before declaring sustained unloading. `--noslip-iterations 4` covers the validated solver setting.
 * **Moving calibrations** — Gazebo DART drives four independent steering and spin joints with finite torques on spherical tires. No velocity is assigned to any body or joint. Steering attempts the wheel angle about the instantaneous turn center. Wheel drive uses speed feedback plus per-wheel caps equivalent to a total 120 N drive or 200 N brake at the 0.08 m wheel radius. Slip is the ground-relative tangential velocity of each spherical tire surface near the floor. Wheel loss is a geometric gap >2 mm after settling. MuJoCo normals are separate measurements. DART roll/pitch >=60° marks rollover. The CSV logs the chassis course and yaw response separately. Numerical contact, tire shape, dry floor and rigid mounting limit these observations.
