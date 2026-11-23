@@ -57,12 +57,14 @@ def main():
                           "qpp_on_path": shutil.which("q++") is not None, "gz_on_path": shutil.which("gz") is not None}))
         return
     targets = {"governor_cli": ["src/governor.cpp", "src/governor_cli.cpp"],
-               "governor_tests": ["src/governor.cpp", "tests/governor_tests.cpp"]}
+               "governor_tests": ["src/governor.cpp", "tests/governor_tests.cpp"],
+               "route_governor": ["src/route_governor.cpp"]}
     for target, sources in targets.items():
         run([cxx, *flags, *sources, "-o", build / (target + suffix)])
     if args.action == "test":
         run([build / ("governor_tests" + suffix)])
         run([sys.executable, "-m", "unittest", "discover", "-s", "bench/tests", "-v"])
+        run([sys.executable, "-m", "unittest", "discover", "-s", "sim", "-p", "test_route.py", "-v"])
 
 
 if __name__ == "__main__":

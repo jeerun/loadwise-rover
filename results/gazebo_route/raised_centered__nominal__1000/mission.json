@@ -1,0 +1,93 @@
+{
+  "profile": "raised_centered",
+  "policy": "nominal",
+  "parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "physics_step_s": 0.001,
+  "control_step_s": 0.02,
+  "delay_s": 0.08,
+  "engine": "Gazebo Sim 8 / DART",
+  "python": "3.14.10",
+  "revision": "451ecb4fb57a5aa293522d5dcef8ca2ece0e315d",
+  "source_sha256": {
+    "gazebo_bridge/mission.py": "c6a118d4be29b39235ec9cbcb0ed2caef42b84e474b96cf8c60af139f06034c3",
+    "src/route_governor.cpp": "448ad41433c50508d87c35fe6ed322df2bd1c7a39a0ac5b81707db56d750c420",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/run_route.py": "74980128cb0938fb3b5fd3ff1a2e8ab7978479251ae3f83e5401b5b26ba961ee"
+  },
+  "controller_sha256": "b901ffc3a027cf3ab807a0e94f49f3296acd1f61331aa536e2ca4ba938ebe66f",
+  "model_sha256": "5a9e5fdfb0a8b0d0a74aa00e39dea2c80e241cd7b9b655527e9a0bce884d1b51",
+  "seed": null,
+  "clock": "simulation seconds",
+  "final": {
+    "time_s": 2.72,
+    "x_m": 5.557511079280575,
+    "y_m": 0.9729468890225982,
+    "s_m": 6.015203399477749,
+    "cross_track_m": 0.10751107928057468,
+    "speed_mps": 2.4076448301812174,
+    "target_mps": 3.15,
+    "force_n": 120.0,
+    "curvature_1pm": 1.11372356145,
+    "ax_mps2": 1.3300037844961066,
+    "ay_mps2": -6.784967344889693,
+    "margin_m": -0.2444205034601221,
+    "request_curvature_1pm": 1.1137235614498384,
+    "steer_reason": "NOMINAL",
+    "roll_deg": 62.477962086005434,
+    "pitch_deg": 3.770438217545603e-05,
+    "max_wheel_gap_m": 0.39020482802977013,
+    "max_contact_slip_mps": 32.3222115967501,
+    "reason": "NOMINAL",
+    "infeasible": false,
+    "complete": false,
+    "line_crossing": false,
+    "rollover": true
+  },
+  "max_roll_deg": 62.477962086005434,
+  "max_pitch_deg": 0.007202222473064736,
+  "max_wheel_gap_m": 0.39020482802977013,
+  "max_contact_slip_mps": 32.3222115967501,
+  "min_margin_m": -0.40736166751868363,
+  "max_cross_track_m": 0.10751107928057468,
+  "peak_speed_mps": 3.149999585464556,
+  "reason_counts": {
+    "SETTLE": 4,
+    "NOMINAL": 133
+  }
+}

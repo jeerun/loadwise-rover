@@ -1,0 +1,610 @@
+{
+  "engine": "MuJoCo",
+  "version": "3.10.0",
+  "python": "3.14.5",
+  "host": "Windows AMD64",
+  "reference_revision": "b8068328fcc9f8082a09327e85db229fa8250fcc",
+  "source_sha256": {
+    "contact_trials.py": "20aee2e39ea967164cb0e6c3fd9cec802b9fa10d9f878c81aed59c4076756736",
+    "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291"
+  },
+  "clock": "simulation seconds",
+  "rest": [
+    {
+      "profile": "empty",
+      "dt_s": 0.002,
+      "mass_kg": 18.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.19
+      ],
+      "inertia_kg_m2": [
+        [
+          0.26940000000000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6438,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.8544000000000002
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 0.0
+      },
+      "speed_mps": 5.1150112546952e-17,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        44.12992500000038,
+        44.12992500000038,
+        44.12992500000038,
+        44.12992500000038
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.926147836390281e-05,
+      "normal_weight_relative_error": 8.43769498715119e-15,
+      "pass": true
+    },
+    {
+      "profile": "empty",
+      "dt_s": 0.001,
+      "mass_kg": 18.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.19
+      ],
+      "inertia_kg_m2": [
+        [
+          0.26940000000000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.6438,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.8544000000000002
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 0.0
+      },
+      "speed_mps": 9.624542896543877e-18,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        44.129924999999936,
+        44.129924999999936,
+        44.129924999999936,
+        44.129924999999936
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.9261478363888935e-05,
+      "normal_weight_relative_error": 1.4432899320127035e-15,
+      "pass": true
+    },
+    {
+      "profile": "low_centered",
+      "dt_s": 0.002,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.28375
+      ],
+      "inertia_kg_m2": [
+        [
+          0.7427750000000061,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3219250000000107,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000114
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 1.1102230246251565e-14
+      },
+      "speed_mps": 6.95389980363386e-18,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        117.67979999999983,
+        117.67979999999983,
+        117.67979999999983,
+        117.67979999999983
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.9261478363888935e-05,
+      "normal_weight_relative_error": 1.4432899320127035e-15,
+      "pass": true
+    },
+    {
+      "profile": "low_centered",
+      "dt_s": 0.001,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.28375
+      ],
+      "inertia_kg_m2": [
+        [
+          0.7427750000000061,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3219250000000107,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000114
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 1.1102230246251565e-14
+      },
+      "speed_mps": 4.567419986556603e-17,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        117.6797999999997,
+        117.6797999999997,
+        117.6797999999997,
+        117.6797999999997
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.9261478363888935e-05,
+      "normal_weight_relative_error": 2.55351295663786e-15,
+      "pass": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.002,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.159775000000019,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.73892500000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000038
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 2.1316282072803006e-14
+      },
+      "speed_mps": 6.95389980363386e-18,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        117.67979999999983,
+        117.67979999999983,
+        117.67979999999983,
+        117.67979999999983
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.9261478363888935e-05,
+      "normal_weight_relative_error": 1.4432899320127035e-15,
+      "pass": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.001,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.159775000000019,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.73892500000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000038
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 2.1316282072803006e-14
+      },
+      "speed_mps": 4.567419986556603e-17,
+      "roll_deg": 0.0,
+      "pitch_deg": -0.0,
+      "foot_normal_n": [
+        117.6797999999997,
+        117.6797999999997,
+        117.6797999999997,
+        117.6797999999997
+      ],
+      "contact_xy_error_m": 0.0,
+      "penetration_m": 3.9261478363888935e-05,
+      "normal_weight_relative_error": 2.55351295663786e-15,
+      "pass": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.002,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        -0.08125,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.349900000000019,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.738925000000019,
+          1.1261250000000045
+        ],
+        [
+          0.0,
+          1.1261250000000045,
+          1.5617750000000048
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 2.042810365310288e-14
+      },
+      "speed_mps": 4.77482126362301e-17,
+      "roll_deg": 0.0037629743874154128,
+      "pitch_deg": 1.2388356463013387e-17,
+      "foot_normal_n": [
+        74.19773914982181,
+        161.16186085017793,
+        74.19773914982258,
+        161.1618608501787
+      ],
+      "contact_xy_error_m": 5.238828329514998e-06,
+      "penetration_m": 5.368023507530684e-05,
+      "normal_weight_relative_error": 2.220446049250313e-15,
+      "pass": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.001,
+      "mass_kg": 48.0,
+      "com_m": [
+        0.0,
+        -0.08125,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.349900000000019,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.738925000000019,
+          1.1261250000000045
+        ],
+        [
+          0.0,
+          1.1261250000000045,
+          1.5617750000000048
+        ]
+      ],
+      "mass_property_error": {
+        "mass": 0.0,
+        "com": 0.0,
+        "inertia": 2.042810365310288e-14
+      },
+      "speed_mps": 8.769057725188924e-17,
+      "roll_deg": 0.0037629743874153312,
+      "pitch_deg": -8.657769197753562e-19,
+      "foot_normal_n": [
+        74.19773914982324,
+        161.16186085017776,
+        74.19773914982325,
+        161.1618608501778
+      ],
+      "contact_xy_error_m": 5.238875256147962e-06,
+      "penetration_m": 5.368023507530684e-05,
+      "normal_weight_relative_error": 4.440892098500626e-15,
+      "pass": true
+    }
+  ],
+  "ramps": [
+    {
+      "profile": "low_centered",
+      "dt_s": 0.002,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 364.9629039647577,
+      "measured_force_n": 363.528,
+      "relative_error_vs_tip": 0.0039316433236629145,
+      "drift_m": 1.1098562910446248e-06,
+      "roll_deg": 0.017701717908721392,
+      "pitch_deg": 1.6504081115733231e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "low_centered",
+      "dt_s": 0.002,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 364.9629039647577,
+      "measured_force_n": 362.88,
+      "relative_error_vs_tip": 0.0057071662410895785,
+      "drift_m": 1.4318626677952896e-06,
+      "roll_deg": -0.015368992016790721,
+      "pitch_deg": 1.638620845025169e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "low_centered",
+      "dt_s": 0.001,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 364.9629039647577,
+      "measured_force_n": 364.21200000000005,
+      "relative_error_vs_tip": 0.002057480244156973,
+      "drift_m": 9.84199208973775e-07,
+      "roll_deg": 0.017105673753116328,
+      "pitch_deg": 1.6648010186465022e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "low_centered",
+      "dt_s": 0.001,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 364.9629039647577,
+      "measured_force_n": 364.968,
+      "relative_error_vs_tip": 1.3963159507301981e-05,
+      "drift_m": 1.4111643684127308e-06,
+      "roll_deg": -0.015249649303823129,
+      "pitch_deg": 1.6631356490302565e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.002,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 154.27668379888266,
+      "measured_force_n": 154.476,
+      "relative_error_vs_tip": 0.0012919398849482455,
+      "drift_m": 1.957865183814507e-06,
+      "roll_deg": 0.011460842745082992,
+      "pitch_deg": 1.148274681740539e-07,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.002,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 154.27668379888266,
+      "measured_force_n": 154.512,
+      "relative_error_vs_tip": 0.0015252868762989369,
+      "drift_m": 1.9909319511700358e-06,
+      "roll_deg": -0.011291704866894205,
+      "pitch_deg": 1.0926523531280854e-07,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.001,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 154.27668379888266,
+      "measured_force_n": 154.512,
+      "relative_error_vs_tip": 0.0015252868762989369,
+      "drift_m": 1.8181426670545827e-06,
+      "roll_deg": 0.01130341930188631,
+      "pitch_deg": 1.1235904581558879e-07,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "dt_s": 0.001,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 154.27668379888266,
+      "measured_force_n": 154.74599999999998,
+      "relative_error_vs_tip": 0.0030420423200769875,
+      "drift_m": 1.8012272053220893e-06,
+      "roll_deg": -0.011306739497027296,
+      "pitch_deg": -1.5769394122549803e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.002,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 97.29949944134077,
+      "measured_force_n": 97.956,
+      "relative_error_vs_tip": 0.006747214142196256,
+      "drift_m": 5.99211072488487e-07,
+      "roll_deg": 0.011477840450067058,
+      "pitch_deg": 4.2601922196563605e-08,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.002,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 211.25386815642457,
+      "measured_force_n": 211.17600000000002,
+      "relative_error_vs_tip": 0.00036859990827198263,
+      "drift_m": 4.316732870926051e-06,
+      "roll_deg": -0.011890786617749517,
+      "pitch_deg": 1.7114132556810132e-07,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.001,
+      "force_axis_y": -1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 97.29949944134077,
+      "measured_force_n": 98.02799999999999,
+      "relative_error_vs_tip": 0.007487197394046241,
+      "drift_m": 5.896114558723641e-07,
+      "roll_deg": 0.010988818036317993,
+      "pitch_deg": 4.368814792934815e-08,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "dt_s": 0.001,
+      "force_axis_y": 1,
+      "expected": "unload",
+      "observed": "unload",
+      "predicted_tip_force_n": 211.25386815642457,
+      "measured_force_n": 211.518,
+      "relative_error_vs_tip": 0.0012503053595205316,
+      "drift_m": 3.993882656397625e-06,
+      "roll_deg": -0.011657418414490984,
+      "pitch_deg": 4.11152598215346e-06,
+      "unloaded_side_normal_n": 0.0,
+      "rollover": false,
+      "passed": true
+    }
+  ],
+  "timestep_sensitivity": [
+    {
+      "profile": "low_centered",
+      "force_axis_y": -1,
+      "relative_change": 0.0018815607050901573,
+      "passed": true
+    },
+    {
+      "profile": "low_centered",
+      "force_axis_y": 1,
+      "relative_change": 0.0057539682539682335,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "force_axis_y": -1,
+      "relative_change": 0.00023304591004436048,
+      "passed": true
+    },
+    {
+      "profile": "raised_centered",
+      "force_axis_y": 1,
+      "relative_change": 0.0015144454799624896,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "force_axis_y": -1,
+      "relative_change": 0.0007350238882761762,
+      "passed": true
+    },
+    {
+      "profile": "raised_offset",
+      "force_axis_y": 1,
+      "relative_change": 0.0016195022161609174,
+      "passed": true
+    }
+  ],
+  "solver": "Newton elliptic, 60 iterations, solref 0.012 1",
+  "noslip_iterations": 4,
+  "friction_mu": 0.9
+}

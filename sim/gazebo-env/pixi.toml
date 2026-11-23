@@ -1,0 +1,7 @@
+[workspace]
+name = "loadwise-gazebo"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+[dependencies]
+gz-sim = "8.*"
+gz-math7-python = ">=7.7.0,<8"

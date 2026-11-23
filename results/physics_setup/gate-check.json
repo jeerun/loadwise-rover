@@ -1,0 +1,29 @@
+{
+  "scope": "host component criteria; native QNX and integrated route decision separate",
+  "checks": {
+    "initial_rest": true,
+    "initial_ramps": true,
+    "solver_reference": true,
+    "solver_soft": true,
+    "solver_low_grip": true,
+    "low_centered_halved_fast": true,
+    "low_centered_0.001_gentle": true,
+    "low_centered_0.001_brake": true,
+    "low_centered_0.002_gentle": true,
+    "low_centered_0.002_brake": true,
+    "raised_centered_halved_fast": true,
+    "raised_centered_0.001_gentle": true,
+    "raised_centered_0.001_brake": true,
+    "raised_centered_0.002_gentle": true,
+    "raised_centered_0.002_brake": true,
+    "raised_offset_halved_fast": true,
+    "raised_offset_0.001_gentle": true,
+    "raised_offset_0.001_brake": true,
+    "raised_offset_0.002_gentle": true,
+    "raised_offset_0.002_brake": true,
+    "low_centered_replay": true,
+    "raised_offset_replay": true
+  },
+  "passed": true,
+  "retained_soft_contact_failures": 4
+}
