@@ -24,7 +24,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.parameters import PROFILES, SPEC, parameters
-from operator_ui import gazebo_records, native_launch, rack_records, robot_records, rollover_records, takeover_records, target_records
+from operator_ui import chicane_launch, gazebo_records, native_launch, rack_records, robot_records, rollover_records, takeover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
 RESULTS = ROOT / "results"
@@ -233,6 +233,8 @@ def execute(data, gazebo_runtime=None, native_owner=None):
     parent = None
     key = f"operator/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{uuid4().hex[:8]}"
     output = (RESULTS / key).relative_to(ROOT)
+    if action == "chicane_pair":
+        return chicane_launch.launch(ROOT, RESULTS, key, gazebo_runtime, controller("route_governor"))
     if action == "native":
         return native_launch.run(ROOT, RESULTS, ROOT / output, gazebo_runtime, native_owner, data)
     if action in ("rollover_search", "rollover_replay"):
@@ -359,15 +361,21 @@ class Handler(BaseHTTPRequestHandler):
                               "/blind-corner": "Blind-Corner.html", "/timing": "Crossing-Timing.html",
                               "/terrain": "Floor-Trials.html", "/suspension": "Suspension-Lab.html",
                               "/downhill": "Downhill-Drive.html", "/grades": "Grade-Drive.html",
-                              "/chicane": "Chicane-Challenge.html", "/drive": "Drive-3D.html"}
+                              "/chicane": "Chicane-Challenge.html", "/drive": "Drive-3D.html",
+                              "/simulation-desk": "Simulation-Desk.html", "/scout": "Scout-Transfer.html"}
             # Local files link to siblings. Serve the same allowlist when opened over loopback.
             for name in (*recorded_pages.values(), "Takeover-Replay.html", "Rack-Decision.html"):
                 recorded_pages["/" + name] = name
             if url.path in recorded_pages:
-                return self.reply((ROOT / "submission" / recorded_pages[url.path]).read_bytes(),
+                name = recorded_pages[url.path]
+                directory = ROOT / "submission"
+                if name == "Simulation-Desk.html" and "record" in query:
+                    directory = chicane_launch.completed(RESULTS, query["record"][0])
+                return self.reply((directory / name).read_bytes(),
                                   "text/html; charset=utf-8",
                                   csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
-                                      "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+                                      "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
+                                      ("; connect-src 'self'" if name == "Simulation-Desk.html" else ""))
             rack_files = {"/rack": ("rack.html", "text/html; charset=utf-8"),
                           "/rack.css": ("rack.css", "text/css"),
                           "/rack.js": ("rack.js", "text/javascript"),
@@ -408,6 +416,10 @@ class Handler(BaseHTTPRequestHandler):
                                    "route_ready": controller("route_governor").is_file(),
                                    "campaign_ready": controller("governor_cli").is_file()})
             key = query.get("record", [""])[0]
+            if url.path == "/api/chicane-export":
+                directory = chicane_launch.completed(RESULTS, key)
+                return self.reply(chicane_launch.evidence(directory), "application/zip",
+                                  filename="Gazebo-pair-" + directory.name + ".zip")
             if url.path == "/api/takeover":
                 return self.reply(takeover_records.manifest(RESULTS))
             if url.path == "/api/takeover-pair":

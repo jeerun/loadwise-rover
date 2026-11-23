@@ -1,18 +1,19 @@
 # Transfer Yard practice film
 
-[Play the 30-second captioned MP4](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Interactive yard](../../submission/Drive-3D.html)
+[Play the 32.5-second captioned film](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Interactive yard](../../submission/Drive-3D.html)
 
-The film follows one automated practice delivery, then resets the yard for a manual braking demonstration. All frames come from the shipped browser simulation. The loading bay, the yard beyond its door, the trailers and the people use real-time 3-D geometry. Each of the 360 source samples invokes the game's normal animation callback, which advances the physical state in 1/120 s steps. Chrome receives ordinary pointer and keyboard events. The recorder checks the vehicle state and records the initial and final camera position for each shot.
+A loaded rover approaches its first crossing. At 3.492 simulated seconds, the driver pauses the live browser model, compares two continuations from its exact current state, then resumes the original delivery. The route-only continuation touches the picker once. The assisted continuation keeps clear throughout the eight-second preview. The plan and 3D views share the same vehicle. The browser practice model and its pedestrian forecast are separate from the [recorded native QNX and Gazebo runs](../../submission/Simulation-Desk.html).
 
-FFmpeg 9.1 decoded the full H.264 stream with error checking enabled. FFprobe counted 720 frames at 24 fps and an exact duration of 30 seconds. The output measures 1280 × 820 pixels, including its caption strip, and occupies 9,132,569 bytes. At 16.50 seconds the chase camera shows the vehicle yielding to a pedestrian with the loading yard visible through the doorway. [Frame from the film](capture-cover.jpg)
-
-| Film time | Driver action and observed condition |
+| Film time | Driver action |
 | --- | --- |
-| 00–04 s | Drag the orbit camera around the stationary, loaded rover. |
-| 04–11 s | Start automated delivery in Cockpit view. A moving pedestrian enters the route and the controller issues a yield. |
-| 11–18 s | Switch to Chase view. The controller responds to the second pedestrian crossing. |
-| 18–24 s | Follow the automated delivery into the docking bay. Both the pedestrian-contact and total-contact counters finish at zero. |
-| 24–30 s | Reset, accelerate with W, steer with A and D, then brake using Space. |
+| 0–4 s | Orbit the stationary vehicle, then start its automated delivery in 3D. |
+| 4–5.5 s | Switch to the metre-scaled plan while the vehicle approaches Gate A. |
+| 5.5–11.5 s | Pause at the current instant, drag through the eight-second preview and select the route-only result. |
+| 11.5–16.5 s | Resume the same live drive in the plan. The vehicle yields to the picker. |
+| 16.5–27.5 s | Switch to the cockpit for the second crossing, then follow the vehicle to its dock. The original run ends at 19.208 simulated seconds with zero contacts. |
+| 27.5–32.5 s | Reset, accelerate and steer with real key events, and apply the service brake. |
+
+Chrome 157 rendered the 1280 × 720 viewport. The recorder captured 390 browser frames and the game advanced its own 120 Hz simulation whenever the delivery was running. FFmpeg 9.1 encoded the screen and a 100-pixel English caption band as a 1280 × 820 H.264 recording. FFprobe counted 780 decoded frames at 24 fps. The full 7,041,703-byte film also passed FFmpeg's decode error check. The preview below comes from the encoded video at 9.70 s. [Decision comparison frame](capture-cover.jpg)
 
 ### Reproduce on Windows
 

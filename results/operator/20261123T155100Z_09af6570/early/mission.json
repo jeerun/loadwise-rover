@@ -1,0 +1,139 @@
+{
+  "schema": "loadwise-chicane-mission/1",
+  "case": "early",
+  "run_id": "chicane-7b22c5e08e2597e5",
+  "producer": "host-cpp-lockstep",
+  "engine": "Gazebo Sim 8 / DART",
+  "python": "3.14.10",
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "profile": "raised_centered",
+  "parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "clock": "Gazebo simulated seconds",
+  "step_s": 0.002,
+  "control_step_s": 0.02,
+  "outcome": "docked",
+  "terminal_cause": "docked",
+  "passed": true,
+  "gate_hits": [
+    {
+      "name": "gate_a",
+      "time_s": 3.7425907388975155,
+      "y_m": 0.9026116347545985,
+      "passed": true
+    },
+    {
+      "name": "gate_b",
+      "time_s": 7.914263985157767,
+      "y_m": -0.9004745485770277,
+      "passed": true
+    },
+    {
+      "name": "return",
+      "time_s": 10.818635513058032,
+      "y_m": 0.008630659640145307,
+      "passed": true
+    }
+  ],
+  "events": {
+    "release_s": 1.22,
+    "gate_a_s": 3.7425907388975155,
+    "gate_b_s": 7.914263985157767,
+    "return_s": 10.818635513058032,
+    "contact_s": null,
+    "docked_s": 12.76
+  },
+  "checks": {
+    "docked": true,
+    "gates": true,
+    "upright": true,
+    "in_road": true,
+    "sweep": true,
+    "no_contact": true
+  },
+  "min_clearance_m": 0.44364984002271907,
+  "min_road_margin_m": 0.4016872044100787,
+  "peak_roll_deg": 1.4828235233017243e-06,
+  "peak_pitch_deg": 1.4245592797063517e-06,
+  "contact_pairs": [],
+  "contact_packet_count": 0,
+  "terminal": {
+    "time_s": 12.76,
+    "x_m": 10.99526560837129,
+    "y_m": 0.0005867395013205884,
+    "z_m": -2.0021179548139076e-08,
+    "yaw_rad": -0.007156606869153521,
+    "roll_deg": 9.632815262027614e-11,
+    "pitch_deg": 8.348446565581743e-08,
+    "speed_mps": 0.01520568871066362,
+    "nominal_mps": 0.0086079847794742,
+    "target_mps": 0.0111212861032,
+    "request_curvature_1pm": 0.02214460754357155,
+    "curvature_1pm": 0.0221908266486,
+    "force_n": -2.2718076317349136,
+    "clearance_m": 3.383743495360726,
+    "road_margin_m": 1.3464151937918678,
+    "steer_reason": "CLEAR",
+    "speed_reason": "CLEAR",
+    "infeasible": false
+  },
+  "samples": 638,
+  "plan_sha256": "10a4f456d4e4a737b7d1820437843d92123eedf403f10ca67f029264edc32902",
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "source_sha256_lf": {
+    "gazebo_bridge/chicane_trial.py": "ed66cb06a4099031a1b231079715dddf5623b417ca6ad6cfd2f7aab57af245c1",
+    "sim/chicane_world.py": "6719bf006f0a82a5293e12bd8c5f98f8e04d2ba9c6f1e20da1b93fd3cc1b2adf",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "artifact_sha256": {
+    "world.sdf": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651",
+    "trace.csv": "a3a8d7ef3687550dce5cfa5d54cdbbf6f1c7e2832a876159606057136ef7524a",
+    "poses.json.gz": "ae82d0eef96cf23d40d2870984d05f49a107dc11c077901e8fa963077046d359",
+    "commands.json.gz": "70298d61ff08f2fe02629f1b3becc79bf2c86bdb809abf3268dbfddf13233262",
+    "contacts.json": "1fe7e1e4739cea2bbf74c52eb12e9f04155eb6f812677eb27c4735a2121b3360",
+    "contact-packets.json.gz": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f"
+  }
+}

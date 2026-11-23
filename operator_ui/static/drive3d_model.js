@@ -33,6 +33,7 @@
   }
   class Run {
     constructor() { this.reset(); }
+    clone() { return Object.assign(new Run(), structuredClone(this)); }
     reset() {
       Object.assign(this, {x: 0, y: 0, yaw: 0, speed: 0, steer: 0, distance: 0,
         wheel: 0, stroke: 0, pitch: 0, bodyZ: .30, roll: 0, elapsed: 0, started: false,

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoadWise Rover · Simulation desk</title><style>{{STYLE}}</style></head><body>
+<header><span class="brand"><b aria-hidden="true">Ⅲ</b> LoadWise</span><span class="station">Simulation desk</span><span class="source"><span id="sourceLabel">Controller</span> <i>/</i> Gazebo Sim 8</span></header>
+<main><section class="head"><div><p class="label">CHICANE EXPERIMENT</p><h1>When should the rover turn?</h1><p class="intro">Two runs carry the same 30 kg raised load past two barriers. Only the position that releases the turn request changes.</p></div>
+<div class="fact"><span>Physics step</span><b>2 ms</b><span>Recorded poses</span><b>20 ms</b></div></section>
+<section class="sheet" aria-label="Synchronized Gazebo recording">
+<div class="maptools"><h2>Four-wheel cargo rover</h2><div class="legend"><span class="early">Early turn</span><span class="late">Late turn</span></div><button id="zoom" aria-pressed="false">Follow rovers</button></div>
+<svg id="map" role="img" aria-label="Plan view of both measured Gazebo rover trajectories, the solid barriers and the dock"></svg>
+<div class="caption"><strong id="moment">Loading records…</strong><span id="explain"></span></div>
+<div class="transport"><button class="play" id="play" disabled>▶ Play</button><label class="sr" for="time">Gazebo simulation time in seconds</label><input id="time" type="range" min="0.02" step="0.001" value="1.22"><output id="timeLabel" for="time"></output><select id="rate" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="jumps" id="events" aria-label="Jump to an observed event"></div></section>
+<div class="analysis"><section class="signals"><div class="section-title"><h2>Steering over time</h2><span>Curvature · m⁻¹</span><button id="scope" aria-pressed="true">Detail ±0.4 s</button></div><svg id="graph" role="img" aria-label="Steering curvature versus simulation time for early and late controller replies and delayed host actuator commands"></svg>
+<p>Thin lines show the controller reply. Thick lines show the steering applied by the simulator 80 ms later. Positive curvature turns left.</p></section>
+<section class="readings"><div class="section-title"><h2>At this instant</h2><span id="sample"></span></div><table><thead><tr><th scope="col">Measurement</th><th class="ec" scope="col">Early</th><th class="lc" scope="col">Late</th></tr></thead><tbody id="values"></tbody></table></section></div>
+<div class="export related"><a id="scout" href="Scout-Transfer.html">Narrow aisle scout →</a><button id="launch" hidden>Run fresh Gazebo pair</button><span id="launchStatus" role="status"></span></div>
+<details id="details"><summary>Run evidence and export</summary><div id="ids"></div><p>The map projects the recorded collision shapes and world poses. Each wheel circle is the top view of its spherical collision primitive. Its white mark follows the projected wheel-link axis. The physics solver reports contact separately from calculated swept clearance. A terminal run holds its final recorded pose.</p><details><summary>Exact controller request and reply at the displayed sample</summary><pre id="wire"></pre></details><div class="export"><button id="csv">Export both traces (CSV)</button><a href="https://github.com/jeerun/loadwise-rover/tree/main/results/chicane">Run data and reproduction instructions ↗</a></div></details>
+</main><script id="records" type="application/octet-stream">{{DATA}}</script><script>{{SCRIPT}}</script></body></html>

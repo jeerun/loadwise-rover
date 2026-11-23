@@ -1,0 +1,36 @@
+{
+  "action": "chicane_pair",
+  "controller": "Host C++",
+  "physics_step_s": 0.002,
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "engine_lock_sha256": "915e55cb4473cf64e868ba1b1efc99e444df234a4aa1b0b437f6b2d412b2fb25",
+  "runs": [
+    {
+      "case": "early",
+      "args": [
+        "gazebo_bridge/chicane_trial.py",
+        "--case",
+        "early",
+        "--step",
+        ".002",
+        "--out",
+        "results/operator/20261123T155100Z_09af6570/early"
+      ],
+      "exit_code": 0
+    },
+    {
+      "case": "late",
+      "args": [
+        "gazebo_bridge/chicane_trial.py",
+        "--case",
+        "late",
+        "--step",
+        ".002",
+        "--out",
+        "results/operator/20261123T155100Z_09af6570/late"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "replay_sha256": "5cf351c7906ecbafa88fc0f4fc352820fdda9ef10def33a11635f232d14fdfa5"
+}

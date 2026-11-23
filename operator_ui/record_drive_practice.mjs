@@ -64,30 +64,53 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
     const summary=s=>({x_m:s.x,y_m:s.y,yaw_rad:s.yaw,elapsed_s:s.elapsed,speed_mps:s.speed,checkpoints:s.checkpoint,
       delivered:s.delivered,contacts:s.contacts,pedestrian_contacts:s.peopleContacts,auto:s.auto});
     capture.scenes.push({seconds,caption,frames});
-    capture.clip_index.push({source,kind:"playable-browser-controls",camera:samples[0].camera.mode,
+    capture.clip_index.push({source,kind:"playable-browser-controls",view:samples[0].view,camera:samples[0].camera.mode,
+      ...(samples[0].forkOpen?{decision_comparison:{source:samples[0].fork.source,start_s:samples[0].fork.start_s,
+        branches:[...new Set(samples.map(s=>s.fork.branch))],preview_time_range_s:[Math.min(...samples.map(s=>s.fork.time_s)),Math.max(...samples.map(s=>s.fork.time_s))],
+        assisted_contacts:samples[0].fork.assistContacts,route_only_contacts:samples[0].fork.routeContacts}}:{}),
       first_camera_eye_m:samples[0].camera.eye,last_camera_eye_m:samples.at(-1).camera.eye,first:summary(samples[0]),
       last:summary(samples.at(-1)),min_speed_mps:Math.min(...samples.map(s=>s.speed)),max_speed_mps:Math.max(...samples.map(s=>s.speed)),
       observed_actions:[...new Set(samples.map(s=>s.action))],min_axle_stroke_m:Math.min(...samples.map(s=>s.frontStroke)),
       max_axle_stroke_m:Math.max(...samples.map(s=>s.frontStroke))});
     return samples;
   }
-  const orbit=await shot(4,"Transfer Yard runs in the browser. Drag the orbit camera to inspect the secured load and its front and rear wheel supports.",
+  const orbit=await shot(2,"Transfer Yard. The loaded four-wheel rover must pass two crossings and stop in the docking bay.",
     async()=>{await click('[data-camera="Orbit"]');await mouse("mouseMoved",720,305);await mouse("mousePressed",720,305,{button:"left",buttons:1});
       events.push({frame:states.length,drag:"orbit",from:[720,305],to:[500,287]});},
-    async i=>{if(i<36)await mouse("mouseMoved",720-220*(i+1)/36,305-18*(i+1)/36,{button:"left",buttons:1});
-      if(i===36)await mouse("mouseReleased",500,287,{button:"left",buttons:0});});
+    async i=>{if(i<20)await mouse("mouseMoved",720-220*(i+1)/20,305-18*(i+1)/20,{button:"left",buttons:1});
+      if(i===20)await mouse("mouseReleased",500,287,{button:"left",buttons:0});});
   assert.equal(orbit.at(-1).camera.mode,"Orbit");assert.ok(Math.abs(orbit.at(-1).camera.pan)>.8);
-  const cockpit=await shot(7,"Start auto delivery and switch to the cockpit. The picker approaches the first crossing and the vehicle yields.",
-    async()=>{await click('[data-camera="Cockpit"]');await click("#start");});
-  assert.equal(cockpit[0].camera.mode,"Cockpit");assert.ok(cockpit.some(s=>s.action==="brake"&&s.conflictId));
-  assert.ok(cockpit.some(s=>s.people.some(p=>p.visible)));
-  const chase=await shot(7,"Chase view shows the vehicle clearing the next gate and responding to the second pedestrian crossing.",
+  await shot(2,"Start delivery. The first barrier leaves a passage on the left.",
+    async()=>{await click('[data-camera="Chase"]');await click("#start");});
+  const approach=await shot(1.5,"The plan view follows the same vehicle as it approaches the first crossing.",
+    async()=>click("#view-plan"));
+  assert.equal(approach[0].view,"plan");
+  let slider;
+  const compared=await shot(6,"Pause here. Two copies of the same situation follow different policies for eight seconds.",
+    async()=>{await click("#compare");
+      slider=await evaluate("(()=>{const r=document.querySelector('#fork-slider').getBoundingClientRect();return [r.x+7,r.right-7,r.y+r.height/2]})()");
+      await mouse("mousePressed",slider[0],slider[2],{button:"left",buttons:1,clickCount:1});
+      events.push({frame:states.length,drag:"decision preview",from_s:0,to_s:8});
+    },async i=>{
+      if(i<39)await mouse("mouseMoved",slider[0]+(slider[1]-slider[0])*i/38,slider[2],{button:"left",buttons:1});
+      if(i===39)await mouse("mouseReleased",slider[1],slider[2],{button:"left",buttons:0});
+      if(i===43)await click('[data-branch="route"]');
+    });
+  const decision=compared[0].fork;
+  assert.ok(compared.every(s=>s.forkOpen&&s.elapsed===approach.at(-1).elapsed&&s.x===approach.at(-1).x));
+  assert.equal(decision.source,"live");assert.equal(decision.assistContacts,0);assert.ok(decision.routeContacts>0);
+  assert.equal(compared.at(-1).fork.branch,"route");
+  assert.ok(Math.min(...compared.map(s=>s.fork.time_s))<.4 && Math.max(...compared.map(s=>s.fork.time_s))>7.6);
+  const plan=await shot(5,"The route-only preview made contact. Resume the original assisted drive and watch the crossing from above.",
+    async()=>click("#resume-fork"));
+  assert.ok(plan.every(s=>s.view==="plan"&&!s.forkOpen));assert.ok(plan.some(s=>s.action==="brake"));
+  const cockpit=await shot(5,"Return to the cab as the next worker enters the route. The driver checks the forecast again.",
+    async()=>{await click("#view-3d");await click('[data-camera="Cockpit"]');});
+  assert.equal(cockpit[0].camera.mode,"Cockpit");assert.ok(cockpit.some(s=>s.people.some(p=>p.visible)));
+  const dock=await shot(6,"The rover returns to center and settles inside the marked dock. The run recorded zero contacts.",
     async()=>click('[data-camera="Chase"]'));
-  assert.equal(chase.at(-1).camera.mode,"Chase");assert.ok(chase.some(s=>s.action==="brake"&&s.conflictId));
-  const dock=await shot(6,"The vehicle returns to the center line and settles inside the marked dock. Check the contact count at delivery.",
-    async()=>{});
   assert.equal(dock.at(-1).delivered,true);assert.equal(dock.at(-1).contacts,0);assert.equal(dock.at(-1).peopleContacts,0);
-  const manual=await shot(6,"A fresh run under manual control. W accelerates, A and D steer, and Space applies the service brake.",
+  const manual=await shot(5,"Reset and drive by hand. W accelerates, A and D steer, and Space brakes.",
     async()=>{await click("#reset");await click("#yard");await key("KeyW",true);},
     async i=>{if(i===7)await key("KeyA",true);if(i===13){await key("KeyA",false);await key("KeyD",true);}
       if(i===20)await key("KeyD",false);if(i===26){await key("KeyW",false);await key("Space",true);}
