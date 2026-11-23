@@ -36,7 +36,8 @@ const report = {schema: "loadwise-rover-site-browser/1", html_sha256: sha(await 
   embedded_pages: Object.fromEntries(manifest.pages.map(p => [p.file, p.sha256])), viewports: {}, screenshots_sha256: {}};
 
 await mkdir(out, {recursive: true});
-await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
+await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}) => {
+  await cdp("Log.enable");
   await cdp("Network.enable");
   await cdp("Network.setBlockedURLs", {urls: ["http://*", "https://*", "ws://*", "wss://*"]});
   await cdp("Network.emulateNetworkConditions", {offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0});
@@ -308,13 +309,14 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     report.viewports[name] = {width, height, mobile, ...seen};
   }
   assert.deepEqual(exceptions, []);
+  assert.deepEqual(logs.filter(entry => entry.level === "error"), [], "no error reaches the browser console");
   report.browser = info.product;
   report.http_requests = 0;
   report.checks = ["cargo rover opens first; scout and QNX results are separate tabs", "Drive and QNX replay are separate cargo views",
     "leaving a view pauses it and returning restores its state", "side view equals archived Gazebo wheel and base poses",
     "watch controls replay measured intervals and restore the playback rate", "scout keeps Watch balance, Watch fall and the 2D inset",
     "QNX results match the native receipts", "history, direct links, keyboard and touch", "one visible view after repeated switching",
-    "desktop and phone layouts without page scrolling", "offline"];
+    "desktop and phone layouts without page scrolling", "no console errors", "offline"];
   await writeFile(path.join(out, "browser.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({html_sha256: report.html_sha256, browser: report.browser, viewports: Object.keys(report.viewports), screenshots: Object.keys(report.screenshots_sha256).length}));
 });
