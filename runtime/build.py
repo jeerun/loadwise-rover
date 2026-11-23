@@ -39,6 +39,8 @@ def main():
         links = ["-lws2_32"]
     for name, sources in targets.items():
         run([cxx, *flags, *sources, *(links if name == "governord" else []), "-o", build / (name + suffix)])
+    from route_net.build import build_route_service
+    build_route_service(cxx, build, suffix, flags, links, not qnx)
     if not qnx:
         run([build / ("protocol_checks" + suffix)])
 

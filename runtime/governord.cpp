@@ -1,4 +1,12 @@
+#ifdef LOADWISE_ROUTE
+#include "../route_net/law.hpp"
+using ServiceGovernor = loadwise::RouteGovernor;
+using ServiceMode = loadwise::RouteLaw::Mode;
+#else
 #include "protocol.hpp"
+using ServiceGovernor = loadwise::Governor;
+using ServiceMode = guardianlab::Mode;
+#endif
 #include <chrono>
 #include <cstdlib>
 #include <cstring>
@@ -56,7 +64,7 @@ bool read_frame(Socket fd, Frame& frame) {
 
 class Service {
     Socket fd_;
-    loadwise::Governor governor_;
+    ServiceGovernor governor_;
     sockaddr_in peer_{};
     bool paired_ = false;
     void send(const std::string& data) {
@@ -65,7 +73,7 @@ class Service {
                reinterpret_cast<const sockaddr*>(&peer_), sizeof(peer_));
     }
 public:
-    Service(Socket fd, std::string run, guardianlab::Mode mode) : fd_(fd), governor_(std::move(run), mode) {}
+    Service(Socket fd, std::string run, ServiceMode mode) : fd_(fd), governor_(std::move(run), mode) {}
     void ingest(const Frame& f) {
         if (f.size <= 0 || f.size > loadwise::packet_size) return;
         for (int i = 0; i < f.size; ++i) if (f.data[i] < 32 || f.data[i] > 126) return;
@@ -176,12 +184,18 @@ void serve(Service& service, Socket fd, int port, const std::string& run) {
 } // namespace
 
 int main(int argc, char** argv) try {
-    if (argc != 5) throw std::runtime_error("usage: governord BIND_IPV4 PORT RUN_ID adaptive|conservative");
+    if (argc != 5) throw std::runtime_error("usage: governor-service BIND_IPV4 PORT RUN_ID POLICY");
     std::string run = argv[3], mode = argv[4], port_arg = argv[2];
     if (run.empty() || run.size() > 30 || run.find_first_not_of(
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != std::string::npos)
         throw std::runtime_error("invalid run ID");
+#ifdef LOADWISE_ROUTE
+    if (mode != "adaptive" && mode != "conservative" && mode != "nominal") throw std::runtime_error("invalid policy");
+    const ServiceMode selected = mode;
+#else
     if (mode != "adaptive" && mode != "conservative") throw std::runtime_error("invalid policy");
+    const ServiceMode selected = mode == "adaptive" ? guardianlab::Mode::Adaptive : guardianlab::Mode::Conservative;
+#endif
     size_t end = 0;
     const int port = std::stoi(port_arg, &end);
     if (end != port_arg.size() || port < 0 || port > 65535) throw std::runtime_error("invalid port");
@@ -204,7 +218,7 @@ int main(int argc, char** argv) try {
     if (bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) throw std::runtime_error("bind failed");
     AddrLen len = sizeof(addr);
     if (getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len)) throw std::runtime_error("getsockname failed");
-    Service service(fd, run, mode == "adaptive" ? guardianlab::Mode::Adaptive : guardianlab::Mode::Conservative);
+    Service service(fd, run, selected);
     serve(service, fd, ntohs(addr.sin_port), run);
     return 0;
 } catch (const std::exception& ex) {

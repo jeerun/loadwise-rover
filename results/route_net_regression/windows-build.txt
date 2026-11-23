@@ -1,0 +1,15 @@
++ %LOCALAPPDATA%\LoadWise\toolchains\llvm-mingw-20261117-ucrt-x86_64\bin\clang++.exe --version
+clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)
+Target: x86_64-w64-windows-gnu
+Thread model: posix
+InstalledDir: %LOCALAPPDATA%/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin
+Configuration file: %LOCALAPPDATA%/LoadWise/toolchains/llvm-mingw-20261117-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg
++ %LOCALAPPDATA%\LoadWise\toolchains\llvm-mingw-20261117-ucrt-x86_64\bin\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static runtime/governord.cpp src/governor.cpp -lws2_32 -o build\governord.exe
++ %LOCALAPPDATA%\LoadWise\toolchains\llvm-mingw-20261117-ucrt-x86_64\bin\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static runtime/protocol_checks.cpp src/governor.cpp -o build\protocol_checks.exe
++ %LOCALAPPDATA%\LoadWise\toolchains\llvm-mingw-20261117-ucrt-x86_64\bin\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static -DLOADWISE_ROUTE -Ibuild runtime/governord.cpp -lws2_32 -o build\route_governord.exe
++ %LOCALAPPDATA%\LoadWise\toolchains\llvm-mingw-20261117-ucrt-x86_64\bin\clang++.exe -std=c++17 -O2 -Wall -Wextra -Iinclude -static -Ibuild route_net/checks.cpp -o build\route_checks.exe
++ build\route_checks.exe
+39 LW2 checks passed
++ build\protocol_checks.exe
+32 protocol checks passed
+

@@ -8,11 +8,14 @@ import math
 import os
 import platform
 import subprocess
+import sys
 from pathlib import Path
 
 from parameters import HERE, PROFILES, SPEC, parameters
 
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+from scripts.provenance import source_sha256
 BINARY = ROOT / "build" / ("route_governor.exe" if os.name == "nt" else "route_governor")
 TURN_START = 4.5
 RADIUS = 0.95
@@ -126,12 +129,13 @@ def main():
         rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
     except (OSError, subprocess.SubprocessError):
         rev = None
-    inputs = [HERE/"profiles.json", HERE/"parameters.py", Path(__file__).resolve(), ROOT/"src"/"route_governor.cpp"]
-    hashes = {str(f.relative_to(ROOT)).replace(os.sep, "/"): hashlib.sha256(f.read_bytes()).hexdigest() for f in inputs}
+    inputs = [HERE/"profiles.json", HERE/"parameters.py", Path(__file__).resolve(), ROOT/"src"/"route_governor.cpp",
+              ROOT/"include/guardianlab/route_control.hpp"]
+    hashes = {str(f.relative_to(ROOT)).replace(os.sep, "/"): source_sha256(f) for f in inputs}
     record = dict(version=1, profile=args.profile, case=args.case, parameters=p, policies=results, schema="LWROUTE1",
                   model="Finite planar path-coordinate plant; contact, slip and attitude are unobserved",
                   dt_s=DT, delay_s=DELAY, clock="simulation seconds", seed=None, source_revision=rev,
-                  source_sha256=hashes, binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
+                  source_sha256=hashes, source_digest_format="SHA-256 of LF-normalized source text", binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
                   python=platform.python_version(), host=platform.system()+" "+platform.machine(),
                   route=dict(turn_start_m=TURN_START, turn_end_m=TURN_END, radius_m=RADIUS, end_m=END))
     (args.out/"route.json").write_text(json.dumps(record, indent=2)+"\n")

@@ -37,7 +37,7 @@ Collect the guest's uname -a and ifconfig output at its console. Verify the arch
 
 ## Native proof runbook
 
-**Pending target verification.** In the same environment, run these commands from the repository root after confirming gcc_ntox86_64 is listed. The builder passes -std=c++17 -D_QNX_SOURCE to q++, explicitly selects the requested target, and links the UDP executable with libsocket. It compiles Hello, the legacy CLI, protocol checks, the timeout fixture, route_governor and governord. It also copies the route CLI input corpus. [QNX compiler target and feature flags](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
+**Pending target verification.** In the same environment, run these commands from the repository root after confirming gcc_ntox86_64 is listed. The builder passes -std=c++17 -D_QNX_SOURCE to q++, explicitly selects the requested target, and links the UDP executable with libsocket. It compiles Hello, the legacy CLI, protocol checks, the timeout fixture, route_governor, governord, route_governord and route_checks. It also copies the route CLI input corpus. [QNX compiler target and feature flags](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
 
 ```bat
 git rev-parse HEAD
@@ -45,13 +45,14 @@ git status --short
 .venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64
 ```
 
-Record compiler stdout/stderr and a SHA-256 digest of each output. Use scp with the verified address and authorized guest user to copy the six executables and route_cases.txt under build/gcc_ntox86_64 into one writable guest directory. Set execute permissions there. Keep proprietary libraries and images on the target. In the guest directory, capture stdout, stderr and each exit code. Use a unique evidence directory for each trial.
+Record compiler stdout/stderr and a SHA-256 digest of each output. Use scp with the verified address and authorized guest user to copy the eight executables and route_cases.txt under build/gcc_ntox86_64 into one writable guest directory. Set execute permissions there. Keep proprietary libraries and images on the target. In the guest directory, capture stdout, stderr and each exit code. Use a unique evidence directory for each trial.
 
 ```sh
 uname -a
 ./hello_qnx
 printf '%s\n' '0.2 20 1.2 18 30 200 .9 .12 .25 0 0 .18 30' '2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30' '0.2 20 1.2 18 30 200 .9 .12 .25 .2 0 .18 30' 'bad' | ./governor_cli adaptive
 ./protocol_checks
+./route_checks
 ./route_governor < route_cases.txt
 ./reply_probe
 ./governord ACTUAL_GUEST_IPV4 47910 UNIQUE_RUN_ID adaptive
@@ -96,3 +97,8 @@ $manifest = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/pixi.toml'
 The headless environment emitted a gz-msgs DynamicFactory descriptor warning. The loaded physics bindings returned poses, velocities and wheel observations for these tests. The first run reached the dock at 0.305 m clearance and 0.027 m/s. The second ended the local C++ governor while the rover was moving and kept sending state. Independent host expiry applied finite braking and the rover stopped at 1.441 m clearance. The full turn-route policy comparison uses its separately versioned route interface. [Physical docking trace and checks](../results/runtime-v1/gazebo-mission-1/gazebo_udp.json) · [Physical loss trace and checks](../results/runtime-v1/gazebo-producer-loss-1/gazebo_udp.json)
 
 To repeat either trial with the compatible guest service after native qualification, append --external ACTUAL_GUEST_IPV4:47910 --run-id UNIQUE_RUN_ID to the Pixi command and match the server's policy. This external target path awaits native verification. For an external producer-loss test the target owner must terminate the actual service at the printed fault cue and record its process/VM log. A host loss observation alone cannot identify which remote component failed.
+
+
+## Full route on a guest
+
+For the curved Gazebo route, launch route_governord in the guest with the chosen profile-aware policy, then run the LW2 network mission on the simulation host. The route service shares the C++ route envelopes and QNX timer/IPC code with the tested host path. Its wire responses carry final curvature and signed acceleration as well as the target speed and limits. Use two fresh run IDs for the ordinary and fault cases. Target compilation, native IPC performance and guest-to-Gazebo tests remain open. [Route network protocol and commands](ROUTE_NETWORK.md)

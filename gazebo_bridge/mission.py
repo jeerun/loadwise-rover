@@ -19,7 +19,9 @@ from gz import math7  # Register Vector3d/Pose3d types with pybind.
 from gz import sim8 as gz
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "sim"))
+from scripts.provenance import source_sha256
 from gazebo_world import world_sdf
 from run_route import BINARY, DT, DELAY, END, RADIUS, TURN_END, TURN_START, command, govern_curvature, point
 from parameters import PROFILES, SPEC, parameters
@@ -176,13 +178,14 @@ def mission(out, profile, policy, step, binary):
         writer.writeheader()
         writer.writerows(rows)
     last = rows[-1]
-    hashes = {str(f.relative_to(ROOT).as_posix()): hashlib.sha256(f.read_bytes()).hexdigest()
-              for f in [Path(__file__).resolve(), ROOT/"src/route_governor.cpp", ROOT/"sim/gazebo_world.py",
+    hashes = {str(f.relative_to(ROOT).as_posix()): source_sha256(f)
+              for f in [Path(__file__).resolve(), ROOT/"src/route_governor.cpp", ROOT/"include/guardianlab/route_control.hpp",
+                        ROOT/"sim/gazebo_world.py",
                         ROOT/"sim/parameters.py", ROOT/"sim/profiles.json", ROOT/"sim/run_route.py"]}
     result = dict(profile=profile, policy=policy, parameters=p, physics_step_s=step, control_step_s=DT,
                   delay_s=DELAY, engine="Gazebo Sim 8 / DART", python=platform.python_version(),
                   revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-                  source_sha256=hashes, controller_sha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
+                  source_sha256=hashes, source_digest_format="SHA-256 of LF-normalized source text", controller_sha256=hashlib.sha256(binary.read_bytes()).hexdigest(),
                   model_sha256=hashlib.sha256(sdf.read_bytes()).hexdigest(), seed=None, clock="simulation seconds",
                   final=last, max_roll_deg=max(abs(r["roll_deg"]) for r in rows),
                   max_pitch_deg=max(abs(r["pitch_deg"]) for r in rows),

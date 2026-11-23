@@ -1,0 +1,4 @@
+# Experiment records and exports refer to the captured bytes, including line endings.
+*.csv -text whitespace=cr-at-eol
+*.sdf -text whitespace=cr-at-eol
+*.gz binary
