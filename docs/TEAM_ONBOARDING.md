@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+**First task for a new reviewer.** After accepting a collaborator invitation, download `submission/Aisle-Crossing.html` with GitHub's **Download raw file**, open it in Chrome or Edge, and choose **Late reveal → Physical contact**. Identify the two bodies in contact, then compare the native reply time with the applied brake time. Opening the offline recordings requires only the HTML file. For code changes, clone the repo, create your own task branch, and open a pull request into `main`. The [experiments issue](https://github.com/jeerun/loadwise-rover/issues/5) and [second-target reproduction issue](https://github.com/jeerun/loadwise-rover/issues/22) are entry points for review and native work respectively.
+
 To try a delivery decision from a fresh clone, open `submission/Rack-Decision.html`. To inspect loading, open `submission/Forklift-Replay.html`, select high lift and jump to pickup. These English, offline pages read the included recordings. [Pickup geometry, runs and reproduction](FORKLIFT.md)
 
 A second checkout from the private remote rebuilt the host controller, reproduced both standalone pages byte-for-byte and docked the high-lift rover via a new QNX session at 19.52 s. It used the original workstation's authorized guest and simulator installation. [Fresh-clone commands and target receipt](../results/onboarding/forklift-candidate/README.md)

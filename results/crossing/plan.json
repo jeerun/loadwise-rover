@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "primary_step_s": 0.002,
+  "repeat_step_s": 0.001,
+  "control_step_s": 0.02,
+  "drive_command_latency_s": 0.08,
+  "carriage": "high, same physical insertion and lifting mechanism as forklift campaign",
+  "scenarios": {
+    "clear": {"move_cart": false, "reveal_gap_m": 1.50},
+    "yield": {"move_cart": true, "reveal_gap_m": 1.50},
+    "late": {"move_cart": true, "reveal_gap_m": 0.15}
+  },
+  "cart": {"x_m": 3.80, "initial_y_m": -1.38, "final_y_m": 1.42, "start_s": 8.12, "reference_velocity_mps": 0.45, "force_limit_n": 120, "approach_band_center_abs_y_m": 1.12},
+  "observation": "Ideal 50 Hz poses and a declared maximum longitudinal observation range. Sensor reports presence while cart center is in the approach band and truck is within range. This range gate abstracts restricted visibility. No pixels, raycasts or predictive information. Five consecutive observed-clear samples before release.",
+  "primary_experiments": "Reset every trial. Three scenarios at 2 ms; repeat yield and late at 1 ms with the host binary. Native comparisons use the same scenario and source. Preserve all outcomes.",
+  "crossing_geometry": "Straight loaded approach. Range is the signed distance on world X between the actual foremost of tines or pallet load and the cart body near face. Occupancy uses actual cart pose; geometric envelope intrusion, actual solver contacts, analytic infeasibility, payload retention and terminal docking are separate observations.",
+  "declared_criteria": {"protected_front_gap_m": 0.12, "full_stop_mps": 0.03, "minimum_carry_runner_floor_m": 0.405, "max_lateral_load_displacement_m": 0.08, "max_longitudinal_load_displacement_m": 0.10, "dock_clearance_m":[0.0,0.25], "dock_yaw_deg":[82,98], "resume_clear_samples":5},
+  "interpretation": "An ordinary mission docks with retained load. A successful yield includes detection, a stopped sample before cart clearance, fresh release, no incursion below the protected margin while footprints overlap laterally and docking. Late disclosure tests the same criteria, preserving contact or infringement if observed. Distances are measured on the straight and sampled at 50 Hz. Physics contact, where available, comes from the independent sensor."
+}

@@ -26,6 +26,14 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 EXPANDED = (
+    "submission/Aisle-Crossing.html", "submission/Aisle-Crossing.mp4", "submission/Aisle-Crossing.json",
+    "results/crossing/README.md", "results/crossing/EXPERIMENT.md", "results/crossing/plan.json",
+    "results/crossing/audit.json", "results/crossing/browser.json", "results/crossing/preview.png",
+    "results/crossing/search-plan.json", "results/crossing/search/search.json",
+    "results/crossing/contact-witness/witness.json", "results/crossing/contact-witness/first-contact.prototxt",
+    *(f"results/crossing/qnx-{case}/{name}" for case in ("clear","yield","late")
+      for name in ("mission.json","world.sdf","trace.csv","commands.json.gz","poses.json.gz","contacts.json",
+                   "contact-packets.json.gz","native-session/native.json","native-session/interactions.jsonl.gz")),
     "submission/Rack-Decision.html", "submission/Forklift-Replay.html", "submission/Forklift-Pickup.mp4",
     "submission/Forklift-Pickup.json", "submission/forklift-lift.gif", "docs/FORKLIFT.md",
     "results/rack_decision/browser.json", "results/rack_decision/preview.png",
@@ -167,6 +175,38 @@ def motion_evidence(outer, files):
             check(files[path+name]["sha256"]==receipt[field],"Native asset mismatch: "+path+name)
 
 
+def crossing_evidence(outer, files):
+    browser = json.loads(outer.read("results/crossing/browser.json"))
+    film = json.loads(outer.read("submission/Aisle-Crossing.json"))
+    check(browser["http_requests"] == 0 and film["evidence"]["html_sha256"] == browser["html_sha256"]
+          == files["submission/Aisle-Crossing.html"]["sha256"]
+          and browser["screenshot_sha256"] == files["results/crossing/preview.png"]["sha256"],
+          "Crossing replay differs from its offline verification")
+    check(film["sha256"] == files["submission/Aisle-Crossing.mp4"]["sha256"]
+          and abs(video_duration(outer.read("submission/Aisle-Crossing.mp4"))
+                  - sum(s["seconds"] for s in film["scenes"])) <= .05, "Crossing film or duration differs")
+    runs = {}
+    for case, expected in (("clear","docked"),("yield","docked"),("late","protected_boundary_overrun")):
+        folder = f"results/crossing/qnx-{case}/"
+        mission = json.loads(outer.read(folder+"mission.json"))
+        native = json.loads(outer.read(folder+"native-session/native.json"))
+        contacts = json.loads(outer.read(folder+"contacts.json"))
+        check(native["run_id"] == mission["run_id"] == browser["cases"][case]["run_id"]
+              and native["status"] == "passed" and native["physical_outcome"] == mission["outcome"] == expected
+              and native["command_audit"]["exact_matched_requests_and_replies"] == 2*mission["samples"]
+              and all(files[folder+k]["sha256"] == v for k,v in native["physical_artifact_sha256"].items())
+              and native["crossing_artifact_sha256"] == mission["artifact_sha256"]
+              and all(files[folder+k]["sha256"] == v for k,v in mission["artifact_sha256"].items())
+              and contacts["packets_sha256"] == files[folder+"contact-packets.json.gz"]["sha256"]
+              and native["interactions_sha256"] == files[folder+"native-session/interactions.jsonl.gz"]["sha256"],
+              "Crossing mission, native replies or contact bytes differ: "+case)
+        runs[case] = mission
+    for scene in film["scenes"]:
+        motion = runs[scene["scenario"]]
+        check(scene["run_id"] == motion["run_id"] and scene["pose_sha256"] == motion["artifact_sha256"]["poses.json.gz"],
+              "Crossing film is linked to a different simulation")
+
+
 def verify(path):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
@@ -201,6 +241,7 @@ def verify(path):
               and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
               "Packaged takeover replay or film does not match its verified experiment")
         files = manifest["files"]
+        crossing_evidence(outer,files)
         rack = json.loads(outer.read("results/rack_decision/browser.json"))
         fork = json.loads(outer.read("results/forklift/browser.json"))
         check(rack["html_sha256"] == files["submission/Rack-Decision.html"]["sha256"]

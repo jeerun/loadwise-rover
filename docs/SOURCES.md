@@ -135,6 +135,8 @@ Store actual run configurations and logs with result artifacts. Cite a source fo
 
 ## Pallet handling · 2026-11-23
 
+For the crossing-cart monitor, Gazebo Sim 8 reads the publishing topic from its contact configuration and publishes on positive contact. We exercised the installed Harmonic Contact system, gz-transport13 C subscription API and gz-msgs10 Contacts schema. A separate drop fixture checked the first decoded entity pair against the installed protobuf compiler. Accessed 2026-11-23. [Gazebo Contact system source](https://github.com/gazebosim/gz-sim/blob/gz-sim8/src/systems/contact/Contact.cc) · [Transport C interface](https://github.com/gazebosim/gz-transport/blob/gz-transport13/include/gz/transport/CIface.h) · [Contact schema](https://github.com/gazebosim/gz-msgs/blob/gz-msgs10/proto/gz/msgs/contact.proto) · [Positive-control receipt](../results/crossing/contact-witness/witness.json)
+
 For pallet handling we used SDFormat 1.9 prismatic joint limits and the Gazebo Sim 8 joint force API in the existing locked DART environment. Tines, carriage, payload and CAD geometry are team-authored primitives. The 30 kg box and the 89 kg loaded system are declared experimental parameters. Accessed 2026-11-23. [SDFormat joint specification](https://sdformat.org/spec/1.9/joint/) · [Gazebo Sim 8 joint API](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1Joint.html)
 
 ## Related work checked for the takeover experiment · 2026-11-23

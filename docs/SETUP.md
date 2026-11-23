@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+Double-click `submission/Aisle-Crossing.html` in desktop Chrome or Edge to inspect the cart experiments without a simulator. The local console also serves it at `/crossing`. The [crossing runbook](../results/crossing/EXPERIMENT.md) covers new runs with the locked simulator and optional native target.
+
 Open `submission/Rack-Decision.html` or `submission/Forklift-Replay.html` in Chrome or Edge for offline evaluation. The console exposes the same workflows at `/rack` and `/forklift`. Recorded missions open immediately. The [pickup runbook](FORKLIFT.md) covers new Gazebo and native trials.
 
 **Offline judge replay.** Open the extracted [Takeover-Replay.html](../submission/Takeover-Replay.html) directly in a current desktop Chrome or Edge. Choose a prediction and reveal it. The source checkout also serves the same page at `/takeover`.
