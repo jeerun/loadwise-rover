@@ -1,0 +1,44 @@
+# LoadWise Rover
+
+**Tagline**
+
+A QNX cargo rover that changes how it turns and brakes when an engineer moves the load.
+
+**Category**
+
+Robotics & Medical
+
+## The problem
+
+A delivery operator moves a 30 kg box from the deck to a higher rack. The inventory system still reports 30 kg, yet a fast turn can now lift the wheels. A controls engineer needs to decide which route speed to approve and explain that decision to the people changing the rack.
+
+## What we built
+
+LoadWise Rover lets the engineer select a known rigid payload, inspect its geometry and run a delivery. The same virtual rover follows a straight, a quarter turn and a final docking segment. The operator can compare a nominal ablation, a conservative policy valid for all three admitted loads and an adaptive policy for the selected rack. GuardianLab preserves failures, reduces their triggering conditions, replays them and exports the evidence.
+
+In the three-dimensional replay, the blue chassis, four wheels and cargo follow Gazebo's measured poses. The team also supplies four editable STEP assemblies, including the empty rover used for calibration. The 30 kg box center moves from 0.34 m to 0.96 m above the floor. The offset configuration shifts the box 0.13 m to the right.
+
+The team extended the supplied GuardianLab C++17 braking baseline with native QNX services, Gazebo wheel dynamics, profile-aware control, CAD export and an operator console. Codex assisted implementation, experiments and documentation. The motion decisions come from the declared control equations.
+
+## Where QNX matters
+
+Two native processes separate incoming observations from the final motion decision. Neutrino message passing carries validated state. A 20 ms monotonic timer pulse wakes the governor, which issues speed, signed curvature and longitudinal acceleration. The Windows host applies finite actuator torque and checks the command lease on every 2 ms Gazebo step. The host can brake even if the whole command-producing guest freezes.
+
+The controller runs on QNX OS 8.0.0 x86-64 in VirtualBox 7.2.22. The Windows x64 build uses QNX SDP 8.0.6 and q++ / GCC 12.2.0. A QNX server deliberately stalled after receiving a request. Its reply-blocked client returned ETIMEDOUT in 101 guest milliseconds. Terminating the moving native governor in a separate route run triggered independent host expiry after 77.23 ms. The robot stopped upright and missed the delivery.
+
+## What the engineer learns
+
+On the identical raised-offset rack and route shown in the film, the nominal policy reached 61.19° of roll in 2.64 simulated seconds. Adaptive docked upright in 6.56 s. Across the separate three-block comparison, the adaptive and fixed policies each completed all nine missions. Adaptive saved a median 1.66 s for the low rack and 0.62 s for the raised, centered rack. For the raised, offset rack it saved 0.06 s twice and cost 0.08 s once. An engineer seeking faster deliveries has a measured reason to favor a centered rack on this route.
+
+The comparison covers three known rigid loads, one flat route and this contact model. Governed trials retained 20–48 infeasible command samples each. Physical rollover, wheel separation and mission completion were measured independently. Hardware performance, arbitrary cargo, slopes and patient transport are outside the validation.
+
+## Try it
+
+From the extracted source directory, Python can verify the native evidence and serve recorded 3D playback. Open the printed local address with the path `/robot`, select either raised-offset run and scrub to the turn. The full build instructions cover a fresh host simulation and a new QNX mission.
+
+```text
+python scripts/check_demo.py
+python operator_ui/server.py
+```
+
+[Sub-three-minute demonstration](LoadWise-Rover.mp4) · [Native build, boot and run](../docs/QNX_VM_WINDOWS.md) · [Windows setup](../docs/SETUP.md) · [Captured guest output](../results/robot_motion/target-screen.json) · [Identical-world comparison](../results/robot_motion/README.md) · [Paired results](../results/qnx_curved_replicates/report.md) · [Physical failure search and replay](../results/rollover_replay/report.md) · [License](../LICENSE)

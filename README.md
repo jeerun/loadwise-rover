@@ -1,10 +1,12 @@
 # LoadWise Rover
 
-**ถ้าของหนักเท่าเดิม แต่วางสูงขึ้นหรือเยื้องไปด้านข้าง รถยังเลี้ยวและจอดได้ทันไหม?** LoadWise Rover ให้ทีมวิศวกรเลือกตำแหน่งของบรรทุกที่รู้แน่นอน แล้วเปรียบเทียบนโยบายควบคุมกับรถและเส้นทางเดิม ตัวอย่างในโครงการใช้ของ 30 กก. เมื่อยกของสูงขึ้น จุดศูนย์มวลรวมของรถเพิ่มจาก 0.284 เป็น 0.671 ม. ผู้ใช้ดูได้ทั้งเวลาทำภารกิจ การชะลอก่อนเลี้ยว การคว่ำ และกรณีที่ไปไม่ถึงจุดจอด จากนั้นใช้ GuardianLab ลดเงื่อนไขของกรณีที่ล้มเหลวและเล่นซ้ำได้
+**Can the same rover deliver the same 30 kg box after the rack moves?** Watch it turn and dock with the low rack, then see the raised, offset load cross the rollover threshold. Each frame follows nine moving links measured in Gazebo. The QNX 8 guest owns the final motion command.
 
-**QNX OS 8.0 บน VirtualBox เป็นผู้สั่งรถ** ทุกเที่ยวในชุดทดสอบหลัก โปรเซสบน QNX เลือกความเร็ว ความโค้งและความเร่ง ส่วน Gazebo บน Windows รับคำสั่งแล้วจำลองแรงบิดที่ล้อ เมื่อหยุดโปรเซส QNX ขณะที่รถยังวิ่ง ฝั่ง Windows ตรวจพบว่าคำสั่งหมดอายุและเบรกรถจนหยุด หลักฐานแต่ละเที่ยวมีผลลัพธ์รถ หมายเลขโปรเซส แพ็กเก็ต และไฟล์คำสั่งที่ตรวจสอบย้อนกลับได้ [ผลการขับจริงในซิม](results/qnx_curved/report.md) · [ผลทดสอบบน QNX](results/qnx_native/trial04/proof.json)
+[Watch the English demo](submission/LoadWise-Rover.mp4) · [Open the four STEP assemblies](cad/step) · [Read the judge entry](submission/ENTRY.md)
 
-**English summary.** LoadWise Rover helps an engineer evaluate a changed cargo rack before committing to a motion policy. It compares a nominal ablation, a single conservative envelope for every admitted load, and an adaptive governor using the selected rigid profile. GuardianLab searches for failure, reduces the triggering conditions, replays the case and exports evidence. The project targets the Robotics & Medical category of the QNX Global Hackathon.
+![The simulated cargo rover carries its 30 kg payload through the measured delivery route](results/robot_motion/rover-driving.gif)
+
+An engineer can select a declared payload, compare three policies on the same route, inspect a failure and export its evidence. To orbit the rover or scrub a physics step, start the console below and open **/robot**. The recorded 3D replay works from a clone with Python. Live wheel-torque missions use Gazebo, and native runs also use the QNX guest.
 
 <img src="results/qnx_curved_replicates/payload-tradeoff.png" width="640" alt="Rear view of three equal-mass loads and nine paired QNX trials. Adaptive saves time with both centered loads. The offset result changes sign.">
 
@@ -33,7 +35,7 @@ For new wheel-torque simulations, stop the console with Ctrl+C, install the pinn
 .\.venv\Scripts\python.exe operator_ui/server.py
 ```
 
-To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [2:41 English demo and evidence](docs/DEMO.md)
+To inspect the QNX demonstration directly from a clone, run the first command below and open **Supervisor → Inspect native target sessions** in the console. To drive the guest yourself, the target owner starts the second command with the private configuration for their running guest, then selects **Run on QNX guest**. [Private configuration](docs/OPERATOR.md#launch-a-native-mission-from-the-dashboard) · [Real browser-launched mission](results/console_acceptance/native/launch.json) · [English demo and evidence](docs/DEMO.md)
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_demo.py

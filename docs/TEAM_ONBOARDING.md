@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+For the judging candidate, start with the [English handoff](../submission/HANDOFF.md), [video](../submission/LoadWise-Rover.mp4) and [CAD](../cad/README.md). Use English for GitHub issues, reviews, documentation and user-facing project content.
+
 The canonical repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). It is private and its default branch is `main`. The owner grants access using confirmed GitHub handles. Each teammate uses their own clone and their own authorized QNX account if target access is needed.
 
 ## First working session
@@ -16,6 +18,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap.ps1
 ```
 
 Open the loopback URL printed by the console. Choose a payload, inspect its COM and select a recorded mission under **Gazebo / network governor**. Compare fixed and adaptive, select a sample, then export the evidence ZIP. For new Gazebo trials, install the locked physics dependencies from [Setup](SETUP.md). In Fault lab replay a retained case. Use Reset view to return to the starting selection. Ctrl+C stops the console. New trials use fresh output directories and preserve earlier evidence. [Operator walkthrough](OPERATOR.md)
+
+## Verified judging checkout
+
+A fresh private HTTPS clone at `73393e71d2a5a6eaccb5bf88d67e1ddce3c13acd` exercised the published 3D candidate on November 23, 2026. Windows bootstrap created its own environment and ran the host checks. The clone rebuilt the host runtime, verified 7,083 recorded pose frames, the STEP files and the film, and opened all three missions in Chrome. Camera, scrubbing, the upright dock, the rollover and a mobile viewport passed. The checkout stayed clean. The installed host compiler and Chrome were available to the new clone. The saved visual inspection required no target login. [Corresponding Linux pull-request run](https://github.com/jeerun/loadwise-rover/actions/runs/45170818075)
+
+The [history-free packager](../scripts/package_submission.py) also created and independently verified a 42,407,546-byte ZIP from that exact feature revision. Regenerate the kit from the desired release commit to record its own SHA-256. [Kit instructions](../submission/HANDOFF.md)
 
 ## Pick up a task
 

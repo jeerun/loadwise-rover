@@ -24,7 +24,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.parameters import PROFILES, parameters
-from operator_ui import gazebo_records, native_launch, rollover_records, target_records
+from operator_ui import gazebo_records, native_launch, robot_records, rollover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
 RESULTS = ROOT / "results"
@@ -354,12 +354,17 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
-            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js"):
+            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js",
+                            "/robot", "/robot.js", "/robot_scene.js", "/robot.css"):
                 files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
                          "/rollover": ("rollover.html", "text/html; charset=utf-8"),
                          "/rollover.js": ("rollover.js", "text/javascript"),
                          "/target": ("target.html", "text/html; charset=utf-8"),
                          "/target.js": ("target.js", "text/javascript"),
+                         "/robot": ("robot.html", "text/html; charset=utf-8"),
+                         "/robot.js": ("robot.js", "text/javascript"),
+                         "/robot_scene.js": ("robot_scene.js", "text/javascript"),
+                         "/robot.css": ("robot.css", "text/css"),
                          "/style.css": ("style.css", "text/css")}
                 name, mime = files[url.path]
                 return self.reply((STATIC / name).read_bytes(), mime)
@@ -373,6 +378,20 @@ class Handler(BaseHTTPRequestHandler):
                                    "route_ready": controller("route_governor").is_file(),
                                    "campaign_ready": controller("governor_cli").is_file()})
             key = query.get("record", [""])[0]
+            if url.path == "/api/robot-records":
+                return self.reply(robot_records.catalog(RESULTS))
+            if url.path == "/api/robot-scene":
+                return self.reply(robot_records.scene(RESULTS,key))
+            if url.path == "/api/robot-poses":
+                folder, _, _ = robot_records.metadata(RESULTS,key)
+                data = (folder/"poses.json.gz").read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type","application/json")
+                self.send_header("Content-Encoding","gzip")
+                self.send_header("Content-Length",str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             if url.path == "/api/target-sessions":
                 return self.reply(target_records.session_cards(RESULTS))
             if url.path == "/api/rollovers":
@@ -398,6 +417,9 @@ class Handler(BaseHTTPRequestHandler):
                 name = re.sub(r"[^a-zA-Z0-9_-]", "_", key)
                 return self.reply(evidence_zip(key), "application/zip", filename=f"{name}.zip")
             return self.reply({"error": "Page unavailable."}, status=404)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            # A browser can navigate away while the server is verifying a large archive.
+            return
         except (OSError, ValueError, KeyError, StopIteration) as err:
             return self.reply({"error": str(err) or "Invalid evidence record."}, status=400)
 

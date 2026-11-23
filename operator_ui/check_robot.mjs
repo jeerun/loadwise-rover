@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import {mkdir,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {withBrowser,until} from "./chromium.mjs";
+
+const [python,chrome,out] = process.argv.slice(2);
+if(!out)throw Error("Pass Python, Chrome and a new receipt directory.");
+await mkdir(out);
+await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions})=>{
+  const size=(width,height)=>cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+  const capture=async name=>{
+    const shot=await cdp("Page.captureScreenshot",{format:"png"});
+    await writeFile(path.join(out,name),Buffer.from(shot.data,"base64"),{flag:"wx"});
+  };
+  const read=()=>evaluate("loadwiseReplay.state()");
+  await size(1280,800);
+  await cdp("Page.navigate",{url:origin});
+  await until(()=>evaluate(`!!document.querySelector("a[href='/robot']")`),"Missions playback entry");
+  await evaluate(`document.querySelector("a[href='/robot']").click()`);
+  await until(()=>evaluate("!!window.loadwiseReplay?.state().ready"),"verified motion");
+  await until(()=>evaluate("window.loadwiseReplay.state().time_s > .02"),"actual autoplay");
+  await click("play");const paused=await read();assert.equal(paused.playing,false);
+  assert.equal(paused.id,"low_centered_adaptive");assert.equal(paused.link_count,9);
+  const pose=await evaluate("loadwiseReplay.seek(1.111)");
+  assert.equal(pose.time_s,1.110); assert.ok(pose.base_pose[0]>.1);
+  const expected=await evaluate(`(async()=>{const p=await(await fetch('/api/robot-poses?record=low_centered_adaptive')).json();
+    return p.frames[${pose.frame}].poses[p.link_order.indexOf('base')]})()`);
+  assert.deepEqual(expected,pose.base_pose);
+  await evaluate("loadwiseReplay.seek(2.15)");await capture("low-adaptive.png");
+  await click("route");assert.equal((await read()).camera,"route");await capture("whole-route.png");
+  await click("follow");
+  await evaluate("document.getElementById('robot-scene').focus()");
+  await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"ArrowLeft",code:"ArrowLeft"});assert.equal((await read()).azimuth,-61);
+  await cdp("Input.dispatchMouseEvent",{type:"mousePressed",x:600,y:320,button:"left",buttons:1,clickCount:1});
+  await cdp("Input.dispatchMouseEvent",{type:"mouseMoved",x:640,y:340,buttons:1});
+  await cdp("Input.dispatchMouseEvent",{type:"mouseReleased",x:640,y:340,button:"left",clickCount:1});
+  assert.notEqual((await read()).azimuth,-61);
+  await cdp("Page.navigate",{url:origin+"/robot?run=raised_offset_nominal&present=1&paused=1"});
+  await until(()=>evaluate("window.loadwiseReplay?.state().id==='raised_offset_nominal'"),"offset rollover");
+  const roll=await evaluate("loadwiseReplay.seek(99)");
+  assert.equal(roll.outcome,"Rollover");assert.ok(Math.abs(roll.roll_deg)>=60);
+  await capture("raised-rollover.png");
+  const safe=await evaluate("loadwiseReplay.load('raised_offset_adaptive',{autoplay:false}).then(()=>loadwiseReplay.seek(99))");
+  assert.equal(safe.outcome,"Docked");assert.ok(Math.abs(safe.roll_deg)<1);
+  await capture("raised-docked.png");
+  await size(390,844);await cdp("Page.navigate",{url:origin+"/robot?run=low_centered_adaptive&paused=1"});
+  await until(()=>evaluate("window.loadwiseReplay?.state().ready"),"mobile scene");
+  await evaluate("loadwiseReplay.seek(2.2)");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
+  await capture("mobile.png");
+  assert.deepEqual(exceptions,[]);
+  const result={utc:new Date().toISOString(),browser:info.product,autoplay:paused.id,exact_base_pose_join:true,
+    seek_sim_s:pose.time_s,keyboard_and_drag_orbit:true,terminal:{rollover:roll,docked:safe},mobile_width:390};
+  await writeFile(path.join(out,"browser.json"),JSON.stringify(result,null,2)+"\n",{flag:"wx"});
+  console.log("Verified three recorded missions, pose identity, native browser playback, orbit, scrub, dock, rollover and mobile width.");
+});

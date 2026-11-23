@@ -4,7 +4,7 @@
 
 This document records the original proposal. On November 23 the native QNX and physics gates passed and the restricted demonstration became the committed scope. For current code, measured comparisons and outstanding release work, use [status](STATUS.md), [the judging brief](JUDGES.md) and [the operator walkthrough](DEMO.md).
 
-**สรุปไทย:** LoadWise Rover คือหุ่นยนต์ขนของจำลองที่ตั้งใจให้ QNX ปรับความเร็ว การเลี้ยว และการชะลอตามรูปแบบน้ำหนักบรรทุกที่ทราบ ส่วน GuardianLab เป็นเครื่องมือเบื้องหลังสำหรับค้นหาเหตุขัดข้อง ลดเคส และทดสอบซ้ำ คุณใช้ CAD กำหนดรูปทรงและการกระจายน้ำหนักที่มีผลต่อฟิสิกส์จริง ก่อนเพิ่มระบบป้องกันการพลิกต้องผ่านการเชื่อม QNX และตรวจฟิสิกส์ภายในเกณฑ์ 48 ชั่วโมง ถ้ายังไม่ผ่านให้คงขอบเขตห้องทดลองเบรกเดิม ทีมแบ่งงานได้ 5 คน แต่ไม่มีแนวคิดใดรับประกันรางวัลได้
+The engineer declares cargo geometry and mass distribution. GuardianLab searches, reduces and replays failures. The project uses separate native integration and physical validation gates.
 
 ## Product decision
 

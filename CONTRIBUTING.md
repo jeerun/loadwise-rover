@@ -1,5 +1,7 @@
 # Contribute one verifiable change
 
+Use English in source, documentation, GitHub issues, pull requests, reviews and submission materials.
+
 Choose an [open role issue](https://github.com/jeerun/loadwise-rover/issues). Agree on owned files, dependencies and acceptance checks with the relevant role in [team onboarding](docs/TEAM_ONBOARDING.md). Work in a separate clone. Replace the example branch name with the task you picked.
 
 ```sh

@@ -1,5 +1,7 @@
 # Execution architecture
 
+The 3D playback reads the trial’s SDF and the world position and quaternion of each recorded link. It associates physical samples with their control ticks and displays speed, roll and the actuator reason. The host exports all nine transforms every 2 ms. [Pose schema and validation](../results/robot_motion/README.md)
+
 An engineer selects a declared cargo profile and a route. The console starts a new experiment or inspects a retained record. It reconstructs the vehicle display from that experiment's observations. A zipped export carries the configuration, outcome and available traces for each policy. [Operator guide](OPERATOR.md)
 
 | Component | Implemented responsibility | Verified environment |

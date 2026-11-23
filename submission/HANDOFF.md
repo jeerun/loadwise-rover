@@ -1,0 +1,36 @@
+# Submission handoff
+
+Open the [demonstration film](LoadWise-Rover.mp4) to see the wheel-driven rover change cargo profiles and run under a QNX motion governor. Read the [entry description](ENTRY.md) for the engineering question, measurements and limitations. The [animated motion preview](../results/robot_motion/rover-driving.gif), [target-screen record](../results/robot_motion/target-screen.json) and [live terminal frame record](../results/robot_motion/live-terminal.json) are available separately.
+
+## Inspect the project
+
+| Item | Open or download |
+|---|---|
+| Publication materials | [Gallery thumbnail](thumbnail.png), [asset and attribution record](../docs/ASSETS.md), [publication review](../docs/RELEASE_REVIEW.md) |
+| Robot geometry | [Empty](../cad/step/empty.step), [low/centered](../cad/step/low_centered.step), [raised/centered](../cad/step/raised_centered.step), [raised/offset](../cad/step/raised_offset.step). Each STEP assembly uses millimetres. [CAD checks](../results/cad_step/roundtrip.json) |
+| Measured motion | [Docked low cargo](../results/robot_motion/low_centered_adaptive/mission.json), [docked offset cargo](../results/robot_motion/raised_offset_adaptive/mission.json), [nominal offset rollover](../results/robot_motion/raised_offset_nominal/mission.json). Each directory includes the SDF, poses, physical trace, UDP capture and native session record. |
+| QNX and experiment results | [Guest identity and binary proof](../results/qnx_native/trial04/proof.json), [matched docking-time results](../results/qnx_curved_replicates/report.md), [comparison figure](../results/qnx_curved_replicates/payload-tradeoff.png) |
+| Exact source | The generated kit contains [source.zip](../source.zip). Its root folder is `loadwise-rover/`. The outer [manifest](../MANIFEST.json) identifies the exact private commit and records a SHA-256 for the nested source archive and each expanded file. |
+
+Extract the outer ZIP before following its relative links. Extract `source.zip` in a separate directory for development. From its `loadwise-rover` directory, use these commands on the supported Windows x86-64 host. The repository README covers setup dependencies, independent physics and licensed QNX target work.
+
+```powershell
+.\scripts\bootstrap.ps1
+.\.venv\Scripts\python.exe scripts/check_demo.py
+.\.venv\Scripts\python.exe operator_ui/server.py
+```
+
+Open the local address printed by the server and select the robot view. The retained trajectories can be inspected offline. A fresh native mission needs the QNX SDP, a reachable authorized guest and the target owner's private connection settings. Neither platform downloads nor private connection credentials travel with the source archive.
+
+## Verify and release
+
+The packager uses the committed project revision and requires a new ZIP filename in an existing directory. From a checked-out private release commit, run the first command. From an extracted source snapshot with its host environment ready, run the second command against the delivered ZIP.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/package_submission.py build/LoadWise-Rover-submission.zip
+.\.venv\Scripts\python.exe scripts/package_submission.py --verify build/LoadWise-Rover-submission.zip
+```
+
+Use the downloaded ZIP's actual path when verifying elsewhere. Compare the verifier's whole-file SHA-256 with the digest supplied by the owner. The internal manifest checks relative paths, CRCs, file contents, private-source revision, film receipt and duration, the STEP digests and the bindings between native commands and recorded rover motion.
+
+Only the team representative acting with the owner's instruction publishes the source, uploads the reviewed English film to public YouTube, and submits the public links to Devpost. For public source, retain the MIT license, original contribution credit, required geometry, build/run instructions and QNX evidence. Review the recorded Git-author privacy finding before changing repository visibility. The history-free export is available if the owner selects a separate public source snapshot. The current deadline is December 15, 2026 at 19:00 UTC. [Official submission rules](https://qnx.devpost.com/rules)

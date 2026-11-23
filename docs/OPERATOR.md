@@ -8,6 +8,33 @@ Run the host bootstrap in [SETUP.md](SETUP.md). From the project root in PowerSh
 
 The evidence library reads checked-in results even on a machine without the Gazebo environment. New runs require the corresponding executable in `build/`. The optional Gazebo launcher uses the installed Pixi environment configured by `sim/bootstrap_physics.ps1`. On Windows it discovers `%LOCALAPPDATA%\LoadWise\gazebo-harmonic\pixi.toml` and Pixi on PATH or under `%LOCALAPPDATA%\pixi\bin`. Override their locations at startup with `--pixi-manifest` and `--pixi` when applicable. The launcher runs Pixi with its lockfile.
 
+## Watch the rover
+
+Open **Watch the rover →** in Missions or visit [Rover playback](http://127.0.0.1:8765/robot) on the local console. The low, centered load starts driving automatically. Choose a recorded run, pause and drag the simulation timeline, or select **Whole route** to see the turn and dock. Drag the scene to orbit and scroll to zoom. With the scene focused, use the arrow keys to orbit and Space to pause or resume. The four wheel visuals follow their individual recorded Gazebo orientations. [Browser check](../results/console_acceptance/robot-motion/browser.json) · [Whole route](../results/console_acceptance/robot-motion/whole-route.png)
+
+| Native QNX producer, Gazebo/DART plant | Recorded motion |
+|---|---|
+| Low / centered, adaptive | Docks at 4.960 s. [Mission](../results/robot_motion/low_centered_adaptive/mission.json) |
+| Raised / offset, nominal ablation | Reaches +61.2° roll at 2.640 s. Playback ends when the observed rollover predicate triggers. [Mission](../results/robot_motion/raised_offset_nominal/mission.json) · [Last frame](../results/console_acceptance/robot-motion/raised-rollover.png) |
+| Raised / offset, adaptive | Docks at 6.560 s on the same world and route as the nominal ablation. [Mission](../results/robot_motion/raised_offset_adaptive/mission.json) · [Last frame](../results/console_acceptance/robot-motion/raised-docked.png) |
+
+The viewer verifies each run's native receipt, world, mission, trace, captured network packets and compressed pose digest. It applies each SDF visual's fixed local transform to its measured link position and quaternion in metres at the selected 2 ms physics sample. Nine links were measured, including four steering knuckles with no visual geometry. Speed, body roll and intervention text come from the control tick associated with the frame. The final **Run outcome** remains visible throughout playback. Painted surface features, dashed rigid-attachment guides, floor grid, virtual dock and reference lane are display annotations. The terminal pose is the last observed sample.
+
+For a deterministic camera frame, open `/robot?present=1&paused=1` and run the following in the browser developer console. `seek` uses the last recorded pose at or before the requested time. The return value includes the actual tick, seconds, link count, base pose, control reason and final outcome.
+
+```javascript
+await window.loadwiseReplay.ready
+await window.loadwiseReplay.load("raised_offset_nominal", { autoplay: false })
+window.loadwiseReplay.setCamera("follow")
+window.loadwiseReplay.seek(2.640)
+```
+
+The Windows acceptance check starts its own loopback server and Chrome, follows the link from Missions, checks the exact base pose against the capture, exercises orbit, autoplay and scrubbing, and checks both raised-load outcomes and a 390 px mobile viewport. Use a new directory for each run.
+
+```powershell
+node operator_ui/check_robot.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" build/robot-browser-repeat
+```
+
 ## Evaluate a changed load
 
 1. Open **Missions** and select **Gazebo / DART** or **Finite planar plant**. Select the low, centered load and inspect cargo mass, total mass, combined body center of mass, contact span and brake force.
@@ -112,7 +139,7 @@ Encoding uses FFmpeg's image concat input, H.264, a caption band and AAC. Omit `
 
 ## Native judge candidate
 
-The preferred native judge cut is `assets/local/loadwise-rover-judges.mp4`, 161.000 seconds, H.264 1280×820 at 24 fps with English mono AAC narration and burned-in captions. It uses 165 captured frames across 17 scenes. The rendered file decoded successfully across all 3,864 video frames and the complete audio track. Representative frames were inspected for readable captions, all three geometries, all nine paired time differences, the offset slowdown, QNX identity and INFEASIBLE sample counts. Its SHA-256 is `8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d`. [V2 media receipt](../results/console_acceptance/native/judges-v2.json) · [Scene list](DEMO.md)
+The earlier native trace-led cut is `assets/local/loadwise-rover-judges.mp4`, 161.000 seconds, H.264 1280×820 at 24 fps with English mono AAC narration and burned-in captions. It uses 165 captured frames across 17 scenes. The rendered file decoded successfully across all 3,864 video frames and the complete audio track. Representative frames were inspected for readable captions, all three geometries, all nine paired time differences, the offset slowdown, QNX identity and INFEASIBLE sample counts. Its SHA-256 is `8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d`. [V2 media receipt](../results/console_acceptance/native/judges-v2.json) · [Scene list](DEMO.md)
 
 The `--native` renderer begins with the three-block experiment plan and checks each native receipt against the recorded comparison. The three ordinary profiles each require all three policies in a common controller family. The dock and producer-loss trials must resolve to the same native suite. The local browser displays original sections of the measured figure and executes one fresh host-side collision replay. No guest access is required to regenerate the video from the verified records. Choose fresh output paths.
 
@@ -124,4 +151,19 @@ node operator_ui/record_demo.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\G
 .\.venv\Scripts\python.exe operator_ui/encode_demo.py build/native-capture-repeat assets/local/native-repeat.mp4 --ffmpeg $encoder --font "$env:WINDIR/Fonts/segoeui.ttf" --narrate
 & $encoder -v error -i assets/local/native-repeat.mp4 -f null -
 Get-FileHash -Algorithm SHA256 assets/local/native-repeat.mp4
+```
+
+## Rebuild the 3D submission film
+
+The checked-in [film](../submission/LoadWise-Rover.mp4) contains 17 scenes and runs for 164 seconds. Its opening follows three native experiments. Every displayed rover pose comes from a 2 ms Gazebo sample. The earlier console recorder supplies the matched policy comparison, loss test and failure replay. The actual guest command sequence is preserved as eight distinct screens sampled over ten seconds. Read the [film receipt](../submission/LoadWise-Rover.json) for scene durations, source hashes and media facts.
+
+The following sequence uses the Windows host tools described above. Use fresh capture and output names. The first recorder also executes a fresh local reduced-case replay. The film recorder verifies the saved live-target frame order and image digests before use. The encoding step uses the installed Microsoft Zira Desktop voice. To record a new target session separately, use the [guest capture recipe](../results/robot_motion/README.md).
+
+```powershell
+$python = (Get-Item .venv/Scripts/python.exe).FullName
+$chrome = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+$encoder = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/.pixi/envs/default/Library/bin/ffmpeg.exe'
+node operator_ui/record_demo.mjs $python $chrome build/console-repeat --native
+node operator_ui/record_submission.mjs $python $chrome build/console-repeat build/film-repeat
+& $python operator_ui/encode_demo.py build/film-repeat build/film-repeat.mp4 --ffmpeg $encoder --font "$env:WINDIR/Fonts/segoeui.ttf" --narrate --preview build/film-repeat.gif
 ```

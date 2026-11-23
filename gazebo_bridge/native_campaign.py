@@ -248,7 +248,8 @@ def trial(args):
         write_json(native, receipt)
         with RouteLink((target.guest, service.port), rid, args.profile, args.policy) as link:
             passed = run(out, args.profile, args.policy, args.scenario, link, None, "qnx-pulse", None, True,
-                         terminate_native=(service.stop if args.scenario == "producer-loss" else None))
+                         terminate_native=(service.stop if args.scenario == "producer-loss" else None),
+                         capture_poses=args.capture_poses)
         service.confirm()
         receipt.update(exit_line=service.exit_line, service_wait_status=service.exit_code,
                        stop_request_to_exit_observed_ms=1000 * (service.exit_time - service.request_time))
@@ -257,6 +258,9 @@ def trial(args):
         receipt.update(mission_sha256=sha(out/"mission.json"), trace_sha256=sha(out/"trace.csv"),
                        wire_sha256=sha(out/"packets.csv.gz"), world_sha256=sha(out/"world.sdf"), packet_audit=audit,
                        packet_timing=packet_timing(out/"packets.csv.gz"))
+        if args.capture_poses:
+            receipt["poses_sha256"] = sha(out/"poses.json.gz")
+            ensure(receipt["poses_sha256"] == mission["pose_capture"]["sha256"], "Pose capture digest mismatch")
         ensure(audit["complete_stream"] and audit["captured_stream_sha256_matches"] and
                audit["positive_target_samples_joined"] and not audit["mismatched_sample_ticks"], "Packet attribution failed")
         ensure(passed, "Mission integration checks failed; physical observations retained")
@@ -324,6 +328,7 @@ def main():
     parser.add_argument("--profile", choices=PROFILES)
     parser.add_argument("--policy", choices=POLICIES)
     parser.add_argument("--include-loss", action="store_true", help="Append raised-offset adaptive native loss trial")
+    parser.add_argument("--capture-poses", action="store_true", help="Retain all Gazebo world-link poses for replay")
     parser.add_argument("--loss-only", action="store_true", help="Run just a native loss trial (default raised-offset adaptive)")
     parser.add_argument("--trial", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--scenario", choices=("mission","producer-loss"), default="mission", help=argparse.SUPPRESS)
@@ -341,6 +346,8 @@ def main():
     base = [sys.executable, str(Path(__file__).resolve()), "--trial", "--proof", str(args.proof.resolve()),
             "--guest", str(args.guest), "--user", args.user, "--ssh-port", str(args.ssh_port),
             "--identity-file", str(args.identity_file.resolve()), "--known-hosts", str(args.known_hosts.resolve())]
+    if args.capture_poses:
+        base.append("--capture-poses")
     results = []
     for profile, policy, scenario in cases:
         folder = args.out / ("_".join((profile, policy, scenario)))

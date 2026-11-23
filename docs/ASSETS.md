@@ -1,5 +1,7 @@
 # Assets, attribution and access
 
+**Submission film.** The integration role maintains the project-produced English H.264/AAC film, its checksum receipt and the animated preview in this private repository. The 3D images project measured Gazebo link transforms onto the verified SDF geometry. The QNX guest supplies the motion commands and the terminal output. Microsoft Zira Desktop supplies narration. The final 8,183,894-byte movie decoded through all 3,936 video frames and its AAC audio stream. Review included the tipping frame, on-device braking result and policy comparison. The four STEP assemblies and playfield are project assets. [Film](../submission/LoadWise-Rover.mp4) · [Media receipt](../submission/LoadWise-Rover.json) · [Motion data](../results/robot_motion/README.md) · [CAD provenance](../cad/README.md)
+
 The host baseline builds from the repository. The physics demonstrations use generated primitive geometry and the separately installed dependency environment. All required model parameters, small SDF worlds, source and compact measurements travel with the checkout. Optional video remains outside Git.
 
 | Material | Origin and rights | Reproduction or access |
@@ -29,7 +31,7 @@ For future original CAD or final video, the asset owner records the upload versi
 
 The front-page comparison figure projects canonical profile geometry at one scale and plots all nine measured within-block differences. The generator reads the checked-in profile parameters and comparison records. The integration role maintains this locally generated PNG alongside the underlying data. [Figure](../results/qnx_curved_replicates/payload-tradeoff.png) · [Generator](../gazebo_bridge/plot_tradeoff.py) · [Measurements](../results/qnx_curved_replicates/comparison.json)
 
-| Preferred private artifact | Version 2 |
+| Earlier private artifact | Version 2 |
 |---|---|
 | Owner / access | Integration and experiments role. Project owner controls distribution. On the producing workstation at `assets/local/loadwise-rover-judges.mp4`. A shared asset-store URL awaits owner selection. |
 | SHA-256 / bytes | `8d20769cc3e952c1fd5c63da99c171548382699994926d16d5dc7dde60f6156d`, 3,922,334 bytes |

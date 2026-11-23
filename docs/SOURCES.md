@@ -1,5 +1,7 @@
 # LoadWise Rover / GuardianLab — source register
 
+On 2026-11-23 we rechecked sections 4 and 6 for the final simulation film. The entry uses Robotics & Medical, demonstrates the application operating on a QNX 8 guest, and includes public-release instructions for the source and the English video. Reviewers consider implementation, design, impact and innovation. The submission period closes December 15, 2026 at 14:00 Eastern. [Official requirements and judging criteria](https://qnx.devpost.com/rules)
+
 The supplied pack reference register is dated 2026-11-22. Implementation references below were checked 2026-11-23. Execution evidence is linked in [status](STATUS.md).
 
 ## Sources consulted for the implemented route on 2026-11-23
@@ -123,7 +125,7 @@ Russ Tedrake's notes derive relations between center-of-mass acceleration, conta
 - [GitHub CLI repository creation](https://cli.github.com/manual/gh_repo_create): supports creating a private repository from an existing local source and pushing commits. Verify account, destination, history and returned URL before using the result.
 - [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow): branch-based changes, commits, pull requests and review provide the proposed team workflow.
 - [GitHub large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github): check current file/storage constraints before adding large CAD/video assets or selecting LFS.
-- [Desktop quickstart](https://learn.chatgpt.com/docs/quickstart): selecting a local folder supplies the project files for local work. This pack's START_HERE_TH.md uses that folder-based handoff.
+- [Desktop quickstart](https://learn.chatgpt.com/docs/quickstart): selecting a local folder supplies the project files for local work. The current team uses the checkout and onboarding guide to resume assigned work.
 
 These are setup references, not evidence that this pack created a GitHub repository, added collaborators or ran CI.
 

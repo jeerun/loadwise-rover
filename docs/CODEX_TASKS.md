@@ -1,6 +1,6 @@
 # LoadWise Rover — bounded Codex tasks for a five-person team
 
-**ภาษาไทย:** ใช้ Codex ช่วยทำทีละงานที่มีขอบเขตชัดเจน แล้วให้เจ้าของงานรันทดสอบจริง อย่าสั่งห้าคนแก้ไฟล์กลางพร้อมกัน หรือให้ AI เขียนผลทดลองล่วงหน้า งาน QNX/Gazebo ต้องมีหลักฐานจากเครื่องที่รันได้จริงก่อนเรียกว่าเสร็จ
+Assign one bounded task per owner. Require evidence from the executing QNX or Gazebo environment before marking a platform task verified.
 
 Read `AGENTS.md`, `docs/STARTER_CONTRACT.md`, and `docs/PROJECT_BRIEF.md` before every new workstream. The starter contract remains authoritative for its portable braking CLI. GuardianLab is the internal failure-search engine. Future transport and stability interfaces are separate design tasks, not already implemented starter features.
 
