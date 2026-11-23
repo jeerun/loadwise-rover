@@ -1,6 +1,6 @@
 # LoadWise wire protocol v1
 
-**Scope.** An IPv4 UDP experiment on an isolated simulator network carries one-dimensional, forward-only motion for one declared rigid load. Use a new run ID and reset both peers for each experiment. The original stdin governor contract remains v0.1. Route-specific curvature, steering and physical-contact observations require a later protocol version.
+**Scope.** An IPv4 UDP experiment on an isolated simulator network carries one-dimensional, forward-only motion for one declared rigid load. Use a new run ID and reset both peers for each experiment. The original stdin governor contract remains v0.1. The separately versioned LW2 contract carries curve requests, final curvature and signed acceleration. The simulation host measures physical contacts. [LW2](ROUTE_NETWORK.md)
 
 ## Wire format
 
@@ -27,3 +27,10 @@ Start disarmed. Motion requires two successive healthy, increasing states with t
 ## Mechanics
 
 Wire v1 has the experiment parameters 18 kg empty chassis, 30 kg rigid load, 120 N positive force, 200 N braking, and friction coefficient 0.90. Thus all three admitted loads have identical longitudinal bounds. The integration fixture adds 100 ms command lifetime and one 20 ms actuator step to the bounded observation age to cover reaction. It assumes drive acceleration can persist at 120/48 m/s² during that interval. The stop-distance envelope therefore includes accelerated reaction travel and braking from the resulting higher speed. The protocol does not establish tilt performance or feasibility on real hardware.
+
+
+## Native execution evidence
+
+In trial04 the actual QNX receiver and governor processed LW1 across the Windows/VirtualBox link. At fault tick 48 the host applied guest command 48 referencing state 46. The STALE_SENSOR decision requested 0 m/s while the finite actuator still measured 1.116667 m/s. After the actual host planner terminated, recent state envelopes continued to carry an aging planner timestamp. The guest signalled STALE_PLANNER and required fresh states with a new resume generation after restart. [Observed decisions](../results/qnx_native/trial04/faults/trace.csv) · [Process events and acceptance](../results/qnx_native/trial04/faults/integration.json)
+
+At tick 325 the host intentionally disconnected from the live external producer. The last applied QNX response referenced state 322, command 342. Its stored sequence remained visible when the host imposed HOST_EXPIRED at tick 328. This transition originated in the host lease. The moving trial stopped under finite braking and its final speed was zero. A separate native fixture records actual guest receiver termination. The LW2 Gazebo trial terminated the actual QNX command producer during motion and recorded host expiry with finite wheel braking. The test names and run IDs distinguish these fault mechanisms. [Finite fault trace](../results/qnx_native/trial04/faults/trace.csv) · [Target process and command evidence](../results/qnx_native/trial04/proof.json) · [Native LW2 producer exit](../results/qnx_curved/raised_offset_adaptive_producer-loss/native.json)

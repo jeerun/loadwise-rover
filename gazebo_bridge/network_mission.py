@@ -64,7 +64,7 @@ def force_request(command, forward, mass):
     return mass*clamp(signed,-command.brake,command.drive)
 
 
-def run(out, profile, policy, scenario, link, producer, adapter, binary, capture):
+def run(out, profile, policy, scenario, link, producer, adapter, binary, capture, terminate_native=None):
     params=parameters(profile)
     sdf=out/"world.sdf"
     sdf.write_text(world_sdf(profile,STEP),encoding="utf8")
@@ -130,14 +130,19 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 clearance=END-s
                 nominal=min(3.15,math.sqrt(max(0.,2*2.6*(clearance-0.15))))
                 planner_wall=time.monotonic()
-                if scenario=="producer-loss" and not faults and active_ms>=1600:
-                    if producer is None:
-                        raise RuntimeError("Producer termination is enabled only for a process launched by this trial")
-                    producer.terminate()
-                    producer.wait(timeout=5)
-                    faults.append(dict(kind="terminated_local_route_governord",pid=producer.pid,
-                        returncode=producer.returncode,active_sim_ms=active_ms,
-                        host_elapsed_s=time.monotonic()-origin,speed_mps=speed,applied_force_n=force))
+                if (scenario=="producer-loss" and not faults and active_ms>=1600 and
+                        (terminate_native is None or (speed>0.5 and command is not None and
+                            command.source_seq>0 and command.deadline>time.monotonic()))):
+                    if terminate_native is not None:
+                        event=terminate_native()
+                    elif producer is not None:
+                        producer.terminate()
+                        producer.wait(timeout=5)
+                        event=dict(kind="terminated_local_route_governord",pid=producer.pid,returncode=producer.returncode)
+                    else:
+                        raise RuntimeError("Producer termination requires a process owned by this trial")
+                    faults.append(dict(**event,active_sim_ms=active_ms,host_elapsed_s=time.monotonic()-origin,
+                                       speed_mps=speed,applied_force_n=force))
                 command=link.exchange(tick=sample_count,sim_ms=sim_ms,measured_ms=sim_ms,sample_wall=observation_wall,
                                       planner_wall=planner_wall,speed=speed,clearance=clearance,nominal=nominal,
                                       generation=1,forward=forward,to_turn=TURN_START-s,
@@ -203,7 +208,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
         real_time_pacing=all((r["time_s"]+0.5)<=r["host_elapsed_s"]+STEP for r in rows))
     if scenario=="producer-loss":
         checks.update(killed_moving=bool(faults) and faults[0]["speed_mps"]>0.5,
-            independent_expiry=expired_at is not None and any(r["time_s"]>=faults[0]["active_sim_ms"]/1000
+            independent_expiry=bool(faults) and expired_at is not None and any(r["time_s"]>=faults[0]["active_sim_ms"]/1000
                  and r["reason"]=="HOST_EXPIRED" and r["force_n"]<-1. for r in rows),
             stopped_after_expiry=stopped_samples>=8 and not final["line_crossing"] and not final["rollover"])
     else:
@@ -224,13 +229,16 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 peak_speed_mps=max(r["speed_mps"] for r in rows),reasons=dict(collections.Counter(r["reason"] for r in rows)),
                 steering_reasons=dict(collections.Counter(r["steer_reason"] for r in rows)),
                 termination=faults,host_expiry_s=expired_at,
-                expiry_after_kill_ms=(1000*(expired_at-faults[0]["host_elapsed_s"]) if expired_at is not None else None),
+                expiry_after_kill_ms=(1000*(expired_at-faults[0]["host_elapsed_s"])
+                                      if expired_at is not None and terminate_native is None else None),
                 rejected=link.rejected,seed=None,python=platform.python_version(),host=platform.system()+" "+platform.machine(),
                 reference_commit=subprocess.run(["git","rev-parse","HEAD"],capture_output=True,text=True,cwd=ROOT).stdout.strip() or None,
                 source_digest_format="SHA-256 of LF-normalized source text",
                 source_sha256={p.relative_to(ROOT).as_posix():source_sha256(p) for p in source_paths},
                 world_sha256=sha(sdf),profile_parameters=params,trace="trace.csv",
                 local_producer_sha256=sha(binary) if producer is not None else None)
+    if terminate_native is not None:
+        result["expiry_after_stop_request_ms"]=(1000*(expired_at-faults[0]["host_elapsed_s"]) if expired_at is not None else None)
     if capture:
         with gzip.open(out/"packets.csv.gz","wt",encoding="ascii",newline="") as stream:
             writer=csv.writer(stream,lineterminator="\n")

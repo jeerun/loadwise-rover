@@ -1,34 +1,25 @@
-# Actual QNX integration gate
+# Native QNX integration gate
 
-Run this track in parallel with `PHYSICS_GATE.md`. For the first 48-hour decision, demonstrate an actual QNX guest receiving state, producing a bounded command, moving/slowing the simulated rover, and handling stale input. The full checklist below is the subsequent integration target, not a claim that every item is already implemented.
+**Passed on 2026-11-23 at 11:04:58 UTC.** Trial04 connects the Windows host's finite 1-D plant to an x86-64 QNX 8.0.0 VirtualBox guest. Its native governor drove the rover to the dock and the independent fault run passed all 15 predicates. The gate closed before the fixed deadline of 2026-11-25 at 09:39:08 UTC. The separate physics gate determines the scope of stability claims. [Kickoff clock](kickoff.json) · [Native proof](../results/qnx_native/trial04/proof.json) · [Physics gate](PHYSICS_GATE.md)
 
-The host starter is useful for developing logic and experiments. It does not satisfy the project's planned QNX architecture by itself. The next integration owner must create the following evidence with a legitimately installed QNX SDP 8.0 toolchain and supported target image.
+| Check | Observed result | Evidence |
+|---|---|---|
+| Cross-build and actual guest execution | QNX q++ GCC 12.2.0 compiled for gcc_ntox86_64. The authenticated guest reported QNX 8.0.0, x86pc and x86_64. All transferred program and fixture hashes matched before execution. Hello QNX, the original 124-check suite, six legacy decisions, 32 LW1 checks, 39 LW2 checks and the six profile/turn CLI comparisons passed on the guest. | [Compiler and ELF manifest](../results/qnx_crossbuild/native-check-fix/build.json) · [Program output and exits](../results/qnx_native/trial04/proof.json) |
+| IPC and supervision | A real server received a request and then hung. The reply-blocked client returned ETIMEDOUT after 101 ms on the guest. A receiver forced to exit before readiness produced no READY. Killing the authenticated live receiver in a second run ended its governor. | [Native fixture output and process identities](../results/qnx_native/trial04/proof.json) |
+| Finite closed loop | The 3.2 m approach ended after 155 simulation ticks with 0.326470 m clearance and 0.024471 m/s speed. All four docking checks passed. At tick 42 the host applied guest command 41, based on state 40, with a 1.2 m/s target. | [Docking predicates](../results/qnx_native/trial04/dock/integration.json) · [Tick trace](../results/qnx_native/trial04/dock/trace.csv) |
+| Faults and recovery | The guest issued STALE_SENSOR at tick 48. The host terminated the actual planner at tick 115, and the guest issued STALE_PLANNER at tick 121. Restart and fresh authorization restored motion. The host rejected 32 responses whose source had expired. The paused host applied expiry on its first resumed actuator step. | [Events and all 15 checks](../results/qnx_native/trial04/faults/integration.json) · [Fault trace](../results/qnx_native/trial04/faults/trace.csv) |
+| Loss attribution | The final LW1 fault disconnects the external link at the host at tick 325. At tick 328 the actuator applied HOST_EXPIRED, with speed still 1.116667 m/s under finite braking. It reached rest. No guest process termination was injected in that moving LW1 case. The separate native supervision fixture terminated a real receiver, with target-side PID and exit evidence. | [Actuator trace](../results/qnx_native/trial04/faults/trace.csv) · [Native supervision](../results/qnx_native/trial04/proof.json) |
+| Curved motion | Each of the nine profile/policy combinations ran against its own Gazebo trajectory and native LW2 guest process. All six conservative and adaptive runs docked. The low/centered nominal docked, and the raised/centered and raised/offset nominal runs rolled over. All ten native packet audits passed, including the additional loss case. | [Native campaign report](../results/qnx_curved/report.md) · [Packet audit](../results/qnx_curved/packet_audit.json) |
+| Complete command-producer loss while moving | The target owner terminated the actual raised/offset adaptive QNX producer. Its terminal status was 143. The host applied lease expiry and finite wheel braking. It stopped short at 3.08 simulated seconds with 0.00278 m/s residual speed. The application-level receipt joined all 70 positive target samples to their originating state. | [Target ownership and exit](../results/qnx_curved/raised_offset_adaptive_producer-loss/native.json) · [Host actuation and outcome](../results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json) |
 
-## First target session
+## Timing interpretation
 
-1. Record toolchain version, target version/architecture and VirtualBox launch configuration for the selected Windows host. Keep licensed SDK/image bytes outside Git. The [native runbook](QNX_RUNTIME.md) gives the prepared commands.
-2. Compile a minimal program with the installed toolchain and run it on the real QNX guest. Save its actual compiler command and output.
-3. Build the portable governor for the same target. Run representative valid, stale and malformed observations; compare decisions against the host reference with documented tolerances.
-4. Implement actual native message passing between separate sensor receiver, controller and governor processes. Use documented QNX APIs and bounded waits; inspect priority inheritance rather than assuming every receiving thread retains a configured priority.
-5. Introduce a periodic monotonic timer/pulse and log observed loop intervals. Identify host, guest and simulation clocks separately.
-6. Connect a Linux-hosted bridge to the QNX governor. Correlate request/response sequence numbers and reject stale/out-of-order data. Do not subtract timestamps from different clock domains.
-7. Let QNX command a primitive Gazebo robot through the bridge. Demonstrate motion and finite braking before importing polished CAD.
-8. Add an independent actuator-side command-expiry rule. A frozen VM cannot execute its own watchdog. Attribute each intervention to the component that actually performs it.
-9. Show one stale-sensor fault and one planner-process failure with recorded observed outcomes. Recovery must require renewed health checks; a restarted process is not automatically permission to move.
-10. Reset and run a small batch of trials without manual repair. If reset is unstable, keep predefined trials before enabling search.
+The governor requests a 20 ms periodic pulse. The docking trace contains 141 successive observed command-sequence pairs with adjacent IDs. Their reported guest elapsed-time differences ranged from 14 to 25 ms, with a median of 20 ms. The fault trace contains 258 such pairs, ranging from 12 to 28 ms, with a median of 20 ms. These figures exclude repeated or skipped sequence numbers and concern this VirtualBox session. The 80–500 ms acceptance window belongs to the intentional 100 ms reply-timeout fixture. Neither measurement establishes a hardware worst-case deadline. The host measures its 100 ms command lease on its own monotonic clock. [Dock trace](../results/qnx_native/trial04/dock/trace.csv) · [Fault trace](../results/qnx_native/trial04/faults/trace.csv) · [Observed native timer](../results/qnx_curved/low_centered_nominal_mission/native.json)
 
-## Implemented runtime messages
+## Retained attempts
 
-The implemented [LW1](PROTOCOL.md) and [LW2](ROUTE_NETWORK.md) contracts include separate session, sequence, timing, profile, state and command fields. The [Windows curved-route evidence](NETWORK_MISSION.md) verifies source-state correlation, finite actuation, rejected commands and expiry after real producer loss on loopback. The target gate requires the same evidence joined to an actual guest process. The QNX role owns native target operation and its evidence directory.
+- Trial01 ran Hello and the six governor cases on the guest. The host comparator rejected CLEAR at 1.2000000000000002 m/s because it required exact equality to the host literal 1.2. [Trial01](../results/qnx_native/trial01/proof.json)
+- Trial02 accepted the legacy outputs. The native LW1 test then rejected a decimal readback at its fresh-motion equality check. Further native probes recorded the 39 LW2 checks, all six route decisions, receiver supervision and a 111 ms reply timeout. The revised harness permits two binary64 ULPs only for the non-dyadic decimal comparisons. Stop values, state ordering and reasons retain their original checks. [Trial02](../results/qnx_native/trial02/proof.json) · [Supplemental output](../results/qnx_native/trial02/supplemental.json)
+- Trial03 stopped in the host runner while its optional starter-suite arguments were being integrated. The saved receipt has a completion timestamp and an in-progress label. Only the local known_hosts entry check ran. Treat the attempt as incomplete with no guest measurement. [Trial03](../results/qnx_native/trial03/proof.json)
 
-The Python-to-CLI protocol in `STARTER_CONTRACT.md` is only a host development interface. It does not already implement any of the network or IPC behavior above.
-
-## Evidence required before changing status
-
-- Actual build commands and non-mocked target logs.
-- Target process list and ownership of the final motor command.
-- A trace linking one sensor update to its QNX decision and simulator action.
-- Normal mission completion and fault response, with failed attempts retained.
-- Clear separation of logic correctness, simulated vehicle behavior and observed timing.
-
-No target evidence is bundled with the initial starter. Follow the official quick-start and API documentation listed in `SOURCES.md`; select installed package examples over generated guesses. HAM is deprecated in current QNX 8.0 documentation; inspect QPLMS availability or implement a small explicit supervisor instead of silently relying on HAM.
+The target owner can repeat the full gate with a fresh output directory, verified image host key and new run IDs. SDK packages, the generated target image and private keys remain in the owner's local environment. [Proof runner](TARGET_PROOF.md) · [QNX runtime](QNX_RUNTIME.md)

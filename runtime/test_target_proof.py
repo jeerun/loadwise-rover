@@ -89,6 +89,16 @@ class TargetProofTests(unittest.TestCase):
         with self.assertRaisesRegex(proof.ProofFailure, "release"):
             proof.trusted_identity("QNX\n7.1.0\nboard\nx86_64", "x86_64")
 
+    def test_unexpected_host_error_finalizes_receipt_before_propagation(self):
+        with patch.object(self.runner, "deploy", side_effect=RuntimeError("private diagnostic")):
+            with self.assertRaises(RuntimeError):
+                self.runner.run()
+        receipt = json.loads((self.folder / "proof.json").read_text())
+        self.assertEqual("failed", receipt["status"])
+        self.assertEqual("unexpected_host_RuntimeError", receipt["failure"])
+        self.assertIn("finished_utc", receipt)
+        self.assertNotIn("private diagnostic", str(receipt))
+
     def test_no_transport_diagnostics_or_login_in_receipt(self):
         fake = subprocess.CompletedProcess(["ssh"], 255, b"", b"offline_fixture@127.0.0.1: Permission denied")
         with patch.object(subprocess, "run", return_value=fake), self.assertRaises(proof.ProofFailure):
