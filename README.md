@@ -44,7 +44,7 @@ To inspect the QNX demonstration directly from a clone, run the first command be
 
 ## What changed with the load
 
-The Windows quickstart, physical mission, failure replay, browser and evidence ZIP were also exercised from an independent clone of private main using its own freshly created Python environments. [Clean-clone results](results/onboarding/README.md)
+An independent clone of private main rebuilt all ten QNX executables, passed 4/4 docking and 15/15 fault checks on the guest, launched the browser and repeated the raised/centered adaptive mission in 5.98 simulated seconds. The checkout remained clean. The machine supplied its installed SDP and simulation tools. [Clean-clone results and commands](results/onboarding/native-candidate/README.md)
 
 The loaded rover weighs 48 kg, including its 30 kg payload. Four wheel supports span 0.68 × 0.44 m. Each policy starts a fresh Gazebo simulation of the same flat straight, quarter turn and dock, with a 2 ms physics step. The table shows the first complete comparison with **QNX issuing the final command**. Times are simulated seconds after settling. Rollover means observed absolute roll or pitch reached 60°. [Source runs and packet audits](results/qnx_curved/report.md) · [Declared mechanical parameters](sim/profiles.json)
 

@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.2",
+  "status": "executed_host_1d_experiment_not_qnx_or_gazebo",
+  "seed": 7,
+  "dt_s": 0.02,
+  "controller_path": "governor_cli.exe",
+  "provenance": {
+    "revision": "7887f1801382ef2447bbb8e137d2134f1b9b6c23",
+    "source_sha256": {
+      "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+      "src/governor_cli.cpp": "bdf8854c835731068d533c7ab07e7567ab00580ee38d4271dda093b90bdba09b",
+      "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25",
+      "bench/run_campaign.py": "688c4a6887a040356e8d5078a564fdec2f9ab8be2dba5261cd2f18d4def42aba"
+    },
+    "controller_sha256": "17ad5286ed5a19230547e16112115b50f4ae077cab4b61c23e21a724ca1454b9",
+    "system": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "python": "3.14.5",
+    "time_domain": "integer simulation step times dt_s; process I/O timeout uses host time"
+  },
+  "scenario_ids": [
+    "unmodeled_delay"
+  ],
+  "runs": [
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "nominal",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.18,
+      "completion_time_s": null,
+      "final_position_m": 12.028114285714294,
+      "final_speed_mps": 2.5199999999999996,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": -0.02811428571429353,
+      "last_stopping_clearance_m": null,
+      "envelope_violated": true,
+      "first_envelope_violation_s": 3.8200000000000003,
+      "envelope_violation_samples": 69,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "reaction_budget_exceeded",
+      "samples": 260,
+      "reason_counts": {
+        "NOMINAL_ABLATION": 260
+      },
+      "trace_csv": "traces/unmodeled_delay__nominal.csv"
+    },
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "conservative",
+      "completed": true,
+      "collision": false,
+      "end_time_s": 6.3,
+      "completion_time_s": 6.3,
+      "final_position_m": 10.62485320724008,
+      "final_speed_mps": 0.0,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": 1.3751467927599208,
+      "last_stopping_clearance_m": 1.3751467927599208,
+      "envelope_violated": false,
+      "first_envelope_violation_s": null,
+      "envelope_violation_samples": 0,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "no_collision",
+      "samples": 316,
+      "reason_counts": {
+        "CLEAR": 153,
+        "BRAKE": 82,
+        "LIMIT": 81
+      },
+      "trace_csv": "traces/unmodeled_delay__conservative.csv"
+    },
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "adaptive",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.6000000000000005,
+      "completion_time_s": null,
+      "final_position_m": 12.000114285714277,
+      "final_speed_mps": 0.6799999999999979,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": -0.00011428571427707368,
+      "last_stopping_clearance_m": null,
+      "envelope_violated": true,
+      "first_envelope_violation_s": 3.8200000000000003,
+      "envelope_violation_samples": 90,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "reaction_budget_exceeded",
+      "samples": 281,
+      "reason_counts": {
+        "CLEAR": 200,
+        "BRAKE": 81
+      },
+      "trace_csv": "traces/unmodeled_delay__adaptive.csv"
+    }
+  ],
+  "native_controller_calls": {
+    "conservative": 316,
+    "adaptive": 281
+  },
+  "reduction": null
+}

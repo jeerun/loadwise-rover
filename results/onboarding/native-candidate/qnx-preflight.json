@@ -1,0 +1,41 @@
+{
+  "kind": "loadwise.qnx-preflight",
+  "schema": 1,
+  "measured_utc": "2026-11-23T11:31:51.620946+00:00",
+  "host_os": "Windows",
+  "host_arch": "AMD64",
+  "profile": "Windows SDP to generated x86-64 VirtualBox guest",
+  "software_center": {
+    "status": "version_verified",
+    "version": "2.0.4",
+    "profile_query_succeeded": true
+  },
+  "entitlement": "not_queried",
+  "sdp": {
+    "status": "x86_64_target_enumerated",
+    "discovery": "supplied",
+    "compiler_version": "12.2.0",
+    "targets": [
+      "gcc_ntoaarch64le",
+      "gcc_ntoaarch64le_cxx",
+      "gcc_ntoaarch64le_gpp",
+      "gcc_ntox86_64",
+      "gcc_ntox86_64_cxx",
+      "gcc_ntox86_64_gpp"
+    ]
+  },
+  "virtualbox": {
+    "status": "cli_verified",
+    "version": "7.2.22",
+    "running_vm_count": 1
+  },
+  "guest": {
+    "status": "qnx8_x86_64_identified",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "arch": "x86_64",
+    "network_probe": true
+  },
+  "ready_to_attempt_native_proof": true,
+  "governor_execution": "not_tested"
+}
