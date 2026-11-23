@@ -1,0 +1,39 @@
+{
+  "schema": "loadwise-scout-native-plan/1",
+  "question": "Does the loaded two-wheel scout still fall, recover and keep or drop its specimen as recorded when a native QNX process issues every wheel torque and lever reference?",
+  "registered_utc": "2026-11-23T19:28:14Z",
+  "base_study": "results/scout-combined/plan.json",
+  "base_study_sha256_lf": "71dcaa9f5978d252e7f3e34b0f2149185bf7fc106286642a240a2f75a58b8765",
+  "trim": "recessed",
+  "cases": [
+    "lever",
+    "wheels"
+  ],
+  "steps_s": [
+    0.001,
+    0.002
+  ],
+  "ownership": {
+    "qnx": "Per-wheel balance torque, fall and rest detection, the lever hinge reference, the wheel-catch decision and the upright dwell, once per 10 ms control tick.",
+    "host": "Gazebo physics, measured poses and rates, the registered travel and hand schedule, six hand joint servos, the hinge servo at each physics step, the disturbance and contact recording."
+  },
+  "transport": "LWSCFG1 and LWSCOUT1 lines over synchronous SSH standard input and output. Each double crosses as its IEEE-754 bit pattern. The host waits for each reply before it applies torque or advances Gazebo. On the guest an intake process passes each sample to a separate governor process with Neutrino MsgSend, bounded by TimerTimeout.",
+  "acceptance": {
+    "one_reply_per_tick": "Each of the 2,900 control ticks has exactly one LWSCMD1 reply, and that reply is the command applied to both wheels and to the lever reference.",
+    "reference_equality": "The unmodified host law runs as a shadow on the same measurements. Wheel torque, lever reference, anchor, phase and event times must be equal on every tick. A difference stops the run. The run is kept as a failure.",
+    "guest_checks": "Before each trial the deployed executable passes its fixtures on the guest: 440 law replies, 21 rejected streams and a stalled governor that must yield ETIMEDOUT within 95 to 350 ms followed by a zero-torque line.",
+    "outcome": "Settled fall, wheel catch, upright dwell and specimen retention are evaluated by the base study's audit from named contacts and link poses. Agreement with the archived host-controlled runs is reported. It is not required."
+  },
+  "timing_scope": "Round-trip time is host monotonic time across SSH. Message-passing time is guest ClockCycles. Simulation time is Gazebo steps. The three are never subtracted from each other. The lockstep transport makes no real-time claim. One virtual machine on one Windows host.",
+  "registration": "Frozen before the first native scout trial. Keep every run, including failures.",
+  "host_repeats": "One host-controlled repeat of the base study for each case and step, on the same workstation in the same session. Compact records are kept: the control journal, the named-contact summary, both receipts and the base audit computed when the run ended. Raw solver packets of the repeats are not kept.",
+  "comparison": "For each configuration report the first control tick at which any link pose differs between the native trial, the same-session host repeat and the archived host run, and set their settled, catch, upright and specimen results side by side.",
+  "amendments": [
+    {
+      "utc": "2026-11-23T19:32:03Z",
+      "after": "The first native trial (lever, 2 ms) and one host-controlled repeat of it.",
+      "change": "Added the host repeat for every configuration and the first-difference comparison. The first native trial matched the archived host run bit for bit through control tick 356 and then differed at the last-bit level. The host repeat differed from the archive from control tick 2.",
+      "unchanged": "Ownership, transport and every acceptance criterion. The first native trial and its host repeat stay in the registered set."
+    }
+  ]
+}

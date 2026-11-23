@@ -83,6 +83,8 @@ jobs:
       - run: python -m gazebo_bridge.check_scout_combined_model
       - run: python results/scout-combined/check.py --check
       - run: python results/scout-combined/balance/check.py --check
+      - run: python runtime/build_scout.py
+      - run: python runtime/check_scout_qnx.py --check
       - run: python operator_ui/check_combined_browser_evidence.py
       - run: node operator_ui/check_factory_camera_geometry.mjs
       - run: node operator_ui/check_scout_art_clearance.cjs --check

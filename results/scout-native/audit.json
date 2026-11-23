@@ -1,0 +1,568 @@
+{
+  "schema": "loadwise-scout-native-audit/1",
+  "plan_sha256_lf": "c85758e12c90105df74b9b7c7af4e9c0d75fad3a0c3a8046f76fe43d0f3c25c1",
+  "runs": {
+    "lever-1ms": {
+      "mode": "lever",
+      "step_s": 0.001,
+      "session_id": "scout-floor-66dde896345745ee",
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "guest_binary_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc",
+      "transport": "neutrino-msg",
+      "native_replies": 2900,
+      "replies_equal_to_host_law": 2900,
+      "host_replay_replies": 2900,
+      "phases": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "events": {
+        "settled_s": 17.57,
+        "wheel_catch_s": 18.82,
+        "recovered_s": 20.91
+      },
+      "host_roundtrip_ms": {
+        "p50": 1.1447,
+        "p95": 1.5532,
+        "max": 2.4639
+      },
+      "guest_message_passing_ns": {
+        "min": 4005,
+        "mean": 42071,
+        "max": 406683
+      },
+      "stalled_governor_ms": 109,
+      "physical": {
+        "mode": "lever",
+        "step_s": 0.001,
+        "geometry": "recessed",
+        "displayed_samples": 726,
+        "physics_observations": 2900,
+        "session_id": "scout-floor-66dde896345745ee",
+        "world_sha256": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+        "confirmed_carry_at_disturbance": true,
+        "prefall_min_sample_travel_m": 0.378847,
+        "prefall_min_clearance_above_source_m": 0.025205,
+        "prefall_bilateral_fraction": 1.0,
+        "axle_x_at_disturbance_m": 0.43655,
+        "source_contact_span_s": [
+          0.006,
+          4.794
+        ],
+        "shell_floor_contact_span_s": [
+          17.095,
+          18.523
+        ],
+        "settled_shell_s": 17.57,
+        "lever_tip_floor_spans_s": [
+          [
+            17.962,
+            18.84
+          ],
+          [
+            17.962,
+            18.84
+          ]
+        ],
+        "wheel_catch_s": 18.82,
+        "upright_hold_s": 20.91,
+        "final_pitch_deg": -1.735289,
+        "final_shell_gap_mm": 26.84744,
+        "lowest_nonwheel_shape_at_end": "body/shell",
+        "lowest_nonwheel_gap_mm": 26.84744,
+        "item_floor_contact_span_s": null,
+        "post_bilateral_fraction": 1.0,
+        "final_bilateral_fraction": 1.0,
+        "final_item_bottom_m": 0.148191,
+        "max_abs_hinge_nm": 0.094097,
+        "final_confirmed_grip": true
+      },
+      "comparison": {
+        "sessions": {
+          "qnx": "scout-floor-66dde896345745ee",
+          "host_repeat": "scout-floor-2edd7bb02b3121b9",
+          "host_archive": "scout-floor-82f2b54f352930b8"
+        },
+        "outcomes": {
+          "qnx": {
+            "settled_s": 17.57,
+            "wheel_catch_s": 18.82,
+            "upright_hold_s": 20.91,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_repeat": {
+            "settled_s": 17.57,
+            "wheel_catch_s": 18.82,
+            "upright_hold_s": 20.91,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_archive": {
+            "settled_s": 17.57,
+            "wheel_catch_s": 18.82,
+            "upright_hold_s": 20.91,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          }
+        },
+        "pose_differences": {
+          "qnx_vs_host_archive": {
+            "first_difference": {
+              "tick": 1,
+              "time_s": 0.01,
+              "pose_component_gap": 9.384191025948616e-19
+            },
+            "identical_ticks_before": 0,
+            "largest_pose_component_gap": 1.2242867414302694e-08
+          },
+          "qnx_vs_host_repeat": {
+            "first_difference": null,
+            "identical_ticks_before": 2900,
+            "largest_pose_component_gap": 0.0
+          },
+          "host_repeat_vs_host_archive": {
+            "first_difference": {
+              "tick": 1,
+              "time_s": 0.01,
+              "pose_component_gap": 9.384191025948616e-19
+            },
+            "identical_ticks_before": 0,
+            "largest_pose_component_gap": 1.2242867414302694e-08
+          }
+        }
+      }
+    },
+    "lever-2ms": {
+      "mode": "lever",
+      "step_s": 0.002,
+      "session_id": "scout-floor-2b459e5ff6c69e74",
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "guest_binary_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc",
+      "transport": "neutrino-msg",
+      "native_replies": 2900,
+      "replies_equal_to_host_law": 2900,
+      "host_replay_replies": 2900,
+      "phases": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "events": {
+        "settled_s": 17.55,
+        "wheel_catch_s": 18.8,
+        "recovered_s": 20.87
+      },
+      "host_roundtrip_ms": {
+        "p50": 1.0681,
+        "p95": 1.5304,
+        "max": 2.6497
+      },
+      "guest_message_passing_ns": {
+        "min": 3449,
+        "mean": 38894,
+        "max": 400193
+      },
+      "stalled_governor_ms": 101,
+      "physical": {
+        "mode": "lever",
+        "step_s": 0.002,
+        "geometry": "recessed",
+        "displayed_samples": 726,
+        "physics_observations": 2900,
+        "session_id": "scout-floor-2b459e5ff6c69e74",
+        "world_sha256": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+        "confirmed_carry_at_disturbance": true,
+        "prefall_min_sample_travel_m": 0.377779,
+        "prefall_min_clearance_above_source_m": 0.025016,
+        "prefall_bilateral_fraction": 1.0,
+        "axle_x_at_disturbance_m": 0.436135,
+        "source_contact_span_s": [
+          0.006,
+          4.856
+        ],
+        "shell_floor_contact_span_s": [
+          17.096,
+          18.502
+        ],
+        "settled_shell_s": 17.55,
+        "lever_tip_floor_spans_s": [
+          [
+            17.944,
+            18.82
+          ],
+          [
+            17.944,
+            18.82
+          ]
+        ],
+        "wheel_catch_s": 18.8,
+        "upright_hold_s": 20.87,
+        "final_pitch_deg": -0.716677,
+        "final_shell_gap_mm": 27.52432,
+        "lowest_nonwheel_shape_at_end": "body/shell",
+        "lowest_nonwheel_gap_mm": 27.52432,
+        "item_floor_contact_span_s": [
+          17.716,
+          29.002
+        ],
+        "post_bilateral_fraction": 0.05162,
+        "final_bilateral_fraction": 0.0,
+        "final_item_bottom_m": -0.0,
+        "max_abs_hinge_nm": 0.092314,
+        "final_confirmed_grip": false
+      },
+      "comparison": {
+        "sessions": {
+          "qnx": "scout-floor-2b459e5ff6c69e74",
+          "host_repeat": "scout-floor-2cd5506ab70f8001",
+          "host_archive": "scout-floor-73835cbc6f44da5c"
+        },
+        "outcomes": {
+          "qnx": {
+            "settled_s": 17.55,
+            "wheel_catch_s": 18.8,
+            "upright_hold_s": 20.87,
+            "specimen_first_floor_contact_s": 17.716,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_repeat": {
+            "settled_s": 17.55,
+            "wheel_catch_s": 18.8,
+            "upright_hold_s": 20.87,
+            "specimen_first_floor_contact_s": 17.826,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_archive": {
+            "settled_s": 17.55,
+            "wheel_catch_s": 18.81,
+            "upright_hold_s": 20.81,
+            "specimen_first_floor_contact_s": 19.248,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          }
+        },
+        "pose_differences": {
+          "qnx_vs_host_archive": {
+            "first_difference": {
+              "tick": 357,
+              "time_s": 3.5700000000000003,
+              "pose_component_gap": 4.702563344153102e-13
+            },
+            "identical_ticks_before": 356,
+            "largest_pose_component_gap": 1.7316623126346256
+          },
+          "qnx_vs_host_repeat": {
+            "first_difference": {
+              "tick": 2,
+              "time_s": 0.02,
+              "pose_component_gap": 1.850737319100081e-18
+            },
+            "identical_ticks_before": 1,
+            "largest_pose_component_gap": 0.7574413888921282
+          },
+          "host_repeat_vs_host_archive": {
+            "first_difference": {
+              "tick": 2,
+              "time_s": 0.02,
+              "pose_component_gap": 1.850737319100081e-18
+            },
+            "identical_ticks_before": 1,
+            "largest_pose_component_gap": 1.7318770817874567
+          }
+        }
+      }
+    },
+    "wheels-1ms": {
+      "mode": "wheels",
+      "step_s": 0.001,
+      "session_id": "scout-floor-f30a8650f4afb138",
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "guest_binary_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc",
+      "transport": "neutrino-msg",
+      "native_replies": 2900,
+      "replies_equal_to_host_law": 2900,
+      "host_replay_replies": 2900,
+      "phases": [
+        "handling",
+        "fall",
+        "wheel_only"
+      ],
+      "events": {
+        "settled_s": 17.57,
+        "wheel_catch_s": null,
+        "recovered_s": null
+      },
+      "host_roundtrip_ms": {
+        "p50": 1.1507,
+        "p95": 1.5402,
+        "max": 2.9069
+      },
+      "guest_message_passing_ns": {
+        "min": 3754,
+        "mean": 42010,
+        "max": 399399
+      },
+      "stalled_governor_ms": 100,
+      "physical": {
+        "mode": "wheels",
+        "step_s": 0.001,
+        "geometry": "recessed",
+        "displayed_samples": 726,
+        "physics_observations": 2900,
+        "session_id": "scout-floor-f30a8650f4afb138",
+        "world_sha256": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+        "confirmed_carry_at_disturbance": true,
+        "prefall_min_sample_travel_m": 0.378847,
+        "prefall_min_clearance_above_source_m": 0.025205,
+        "prefall_bilateral_fraction": 1.0,
+        "axle_x_at_disturbance_m": 0.43655,
+        "source_contact_span_s": [
+          0.006,
+          4.794
+        ],
+        "shell_floor_contact_span_s": [
+          17.095,
+          29.001
+        ],
+        "settled_shell_s": 17.57,
+        "lever_tip_floor_spans_s": [
+          null,
+          null
+        ],
+        "wheel_catch_s": null,
+        "upright_hold_s": null,
+        "final_pitch_deg": -89.999932,
+        "final_shell_gap_mm": -0.00011,
+        "lowest_nonwheel_shape_at_end": "body/shell",
+        "lowest_nonwheel_gap_mm": -0.00011,
+        "item_floor_contact_span_s": null,
+        "post_bilateral_fraction": 1.0,
+        "final_bilateral_fraction": 1.0,
+        "final_item_bottom_m": 0.086331,
+        "max_abs_hinge_nm": 0.008577,
+        "final_confirmed_grip": true
+      },
+      "comparison": {
+        "sessions": {
+          "qnx": "scout-floor-f30a8650f4afb138",
+          "host_repeat": "scout-floor-fbaaf9a35f6cf4c2",
+          "host_archive": "scout-floor-a2bbe723a473dc2b"
+        },
+        "outcomes": {
+          "qnx": {
+            "settled_s": 17.57,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_repeat": {
+            "settled_s": 17.57,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_archive": {
+            "settled_s": 17.57,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": null,
+            "final_confirmed_grip": true,
+            "confirmed_carry_at_disturbance": true
+          }
+        },
+        "pose_differences": {
+          "qnx_vs_host_archive": {
+            "first_difference": {
+              "tick": 1,
+              "time_s": 0.01,
+              "pose_component_gap": 9.384191025948616e-19
+            },
+            "identical_ticks_before": 0,
+            "largest_pose_component_gap": 5.094779424036355e-08
+          },
+          "qnx_vs_host_repeat": {
+            "first_difference": null,
+            "identical_ticks_before": 2900,
+            "largest_pose_component_gap": 0.0
+          },
+          "host_repeat_vs_host_archive": {
+            "first_difference": {
+              "tick": 1,
+              "time_s": 0.01,
+              "pose_component_gap": 9.384191025948616e-19
+            },
+            "identical_ticks_before": 0,
+            "largest_pose_component_gap": 5.094779424036355e-08
+          }
+        }
+      }
+    },
+    "wheels-2ms": {
+      "mode": "wheels",
+      "step_s": 0.002,
+      "session_id": "scout-floor-5a0447aa61865491",
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "guest_binary_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc",
+      "transport": "neutrino-msg",
+      "native_replies": 2900,
+      "replies_equal_to_host_law": 2900,
+      "host_replay_replies": 2900,
+      "phases": [
+        "handling",
+        "fall",
+        "wheel_only"
+      ],
+      "events": {
+        "settled_s": 17.55,
+        "wheel_catch_s": null,
+        "recovered_s": null
+      },
+      "host_roundtrip_ms": {
+        "p50": 1.0892,
+        "p95": 1.5499,
+        "max": 2.4591
+      },
+      "guest_message_passing_ns": {
+        "min": 3406,
+        "mean": 40512,
+        "max": 445136
+      },
+      "stalled_governor_ms": 108,
+      "physical": {
+        "mode": "wheels",
+        "step_s": 0.002,
+        "geometry": "recessed",
+        "displayed_samples": 726,
+        "physics_observations": 2900,
+        "session_id": "scout-floor-5a0447aa61865491",
+        "world_sha256": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+        "confirmed_carry_at_disturbance": true,
+        "prefall_min_sample_travel_m": 0.377779,
+        "prefall_min_clearance_above_source_m": 0.025016,
+        "prefall_bilateral_fraction": 1.0,
+        "axle_x_at_disturbance_m": 0.436135,
+        "source_contact_span_s": [
+          0.006,
+          4.856
+        ],
+        "shell_floor_contact_span_s": [
+          17.096,
+          29.002
+        ],
+        "settled_shell_s": 17.55,
+        "lever_tip_floor_spans_s": [
+          null,
+          null
+        ],
+        "wheel_catch_s": null,
+        "upright_hold_s": null,
+        "final_pitch_deg": -89.999981,
+        "final_shell_gap_mm": -0.00016,
+        "lowest_nonwheel_shape_at_end": "body/shell",
+        "lowest_nonwheel_gap_mm": -0.00016,
+        "item_floor_contact_span_s": [
+          18.248,
+          29.002
+        ],
+        "post_bilateral_fraction": 0.09659,
+        "final_bilateral_fraction": 0.0,
+        "final_item_bottom_m": -0.0,
+        "max_abs_hinge_nm": 0.003522,
+        "final_confirmed_grip": false
+      },
+      "comparison": {
+        "sessions": {
+          "qnx": "scout-floor-5a0447aa61865491",
+          "host_repeat": "scout-floor-1a72fd2be5acaecc",
+          "host_archive": "scout-floor-69ac6047514cce51"
+        },
+        "outcomes": {
+          "qnx": {
+            "settled_s": 17.55,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": 18.248,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_repeat": {
+            "settled_s": 17.55,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": 17.826,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          },
+          "host_archive": {
+            "settled_s": 17.55,
+            "wheel_catch_s": null,
+            "upright_hold_s": null,
+            "specimen_first_floor_contact_s": 18.248,
+            "final_confirmed_grip": false,
+            "confirmed_carry_at_disturbance": true
+          }
+        },
+        "pose_differences": {
+          "qnx_vs_host_archive": {
+            "first_difference": null,
+            "identical_ticks_before": 2900,
+            "largest_pose_component_gap": 0.0
+          },
+          "qnx_vs_host_repeat": {
+            "first_difference": {
+              "tick": 2,
+              "time_s": 0.02,
+              "pose_component_gap": 1.850737319100081e-18
+            },
+            "identical_ticks_before": 1,
+            "largest_pose_component_gap": 1.4923726192165065
+          },
+          "host_repeat_vs_host_archive": {
+            "first_difference": {
+              "tick": 2,
+              "time_s": 0.02,
+              "pose_component_gap": 1.850737319100081e-18
+            },
+            "identical_ticks_before": 1,
+            "largest_pose_component_gap": 1.4923726192165065
+          }
+        }
+      }
+    }
+  }
+}

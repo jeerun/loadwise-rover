@@ -1,0 +1,144 @@
+{
+  "schema": "loadwise-scout-native/1",
+  "status": "completed",
+  "started_utc": "2026-11-23T19:32:22+00:00",
+  "mode": "lever",
+  "step_s": 0.001,
+  "build": {
+    "compiler": "q++.EXE",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-ffp-contract=off"
+    ],
+    "target": "gcc_ntox86_64",
+    "source_lf_sha256": {
+      "runtime/scout_balance.cpp": "b044ea7abd1e9b8f568953d4c361b07e11fc11dc571903e92bfb21b4de60aaba",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78"
+    },
+    "binary_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc"
+  },
+  "interface": "LWSCFG1/LWSCOUT1 synchronous SSH stdio; IEEE-754 bit patterns",
+  "decision_owner": "QNX x86_64: wheel torque, lever reference, fall, catch and upright decisions",
+  "observation_owner": "Gazebo host: poses, rates, travel schedule, hand and hinge servos, disturbance",
+  "clocks": [
+    "Gazebo simulation steps",
+    "host monotonic nanoseconds for the SSH round trip",
+    "guest ClockCycles for the message-passing exchange"
+  ],
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_lf_sha256": "26dc7426057371670c2a297858415d94cb090a18892b08671ec8335e0b9c4c7d",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "downloaded_guest_elf_sha256": "ec25da6119e8263b1406ec3cbfb8547adc479508ee633c0ce422bd28f18bfdcc",
+  "guest_checks": {
+    "matched_replies": 440,
+    "phases": {
+      "lever": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "wheels": [
+        "handling",
+        "fall",
+        "wheel_only",
+        "recovered"
+      ]
+    },
+    "rejected_streams": 21,
+    "transport": "neutrino-msg",
+    "stalled_governor": {
+      "tick": 3,
+      "error": "ETIMEDOUT",
+      "elapsed_ms": 109,
+      "wheel_torque_nm": 0.0
+    }
+  },
+  "finished_utc": "2026-11-23T19:32:56+00:00",
+  "session_id": "scout-floor-66dde896345745ee",
+  "samples": 2900,
+  "configuration": {
+    "policy": "lever",
+    "request": "LWSCFG1 lever bfab4a355830c39b bfa67863e053adbb bfbdcbe2824305eb bf7f0fa59c7df5b7 3f96872b020c49ba 3f847ae147ae147b 4031000000000000 4052c00000000000 3fc5c28f5c28f5c3 3f43a92a30553261 3fc999999999999a 4008000000000000 3fa47ae147ae147b 3faeb851eb851eb8 3f747ae147ae147b 3f60624dd2f1a9fc 3f50624dd2f1a9fc 3fe0000000000000 400599999999999a 3ff7333333333333 4030000000000000 3ffccccccccccccd",
+    "values": {
+      "gain_x": -0.05330053998512271,
+      "gain_v": -0.04388725388875111,
+      "gain_pitch": -0.11639228515834758,
+      "gain_rate": -0.007583281439904103,
+      "torque_limit_nm": 0.022,
+      "control_s": 0.01,
+      "disturbance_start_s": 17.0,
+      "fallen_deg": 75.0,
+      "rest_rate_radps": 0.17,
+      "rest_gap_m": 0.0006,
+      "rest_dwell_s": 0.2,
+      "upright_deg": 3.0,
+      "stop_mps": 0.04,
+      "folded_rad": 0.06,
+      "body_clearance_m": 0.005,
+      "pad_clearance_m": 0.002,
+      "tire_gap_abs_m": 0.001,
+      "hold_s": 0.5,
+      "angle_limit_rad": 2.7,
+      "swing_rate_radps": 1.45,
+      "catch_deg": 16.0,
+      "retract_rate_radps": 1.8
+    }
+  },
+  "acknowledgement": {
+    "reply": "LWSACK1 21 51 neutrino-msg intake=28758040 governor=28749847 reply_timeout_ms=100",
+    "rest_ticks": 21,
+    "hold_ticks": 51,
+    "transport": "neutrino-msg",
+    "intake_process": 28758040,
+    "governor_process": 28749847,
+    "reply_timeout_ms": 100
+  },
+  "host_shadow": {
+    "law": "unmodified CombinedPhysics.control on the same inputs",
+    "compared_ticks": 2900,
+    "equal_ticks": 2900,
+    "bitwise_equal_ticks": 2900
+  },
+  "host_roundtrip_ms": {
+    "p50": 1.1447,
+    "p95": 1.5532,
+    "max": 2.4639
+  },
+  "guest_message_passing_ns": {
+    "min": 4005,
+    "mean": 42071,
+    "max": 406683
+  },
+  "guest_message_passing_samples": 2900,
+  "events": {
+    "settled_s": 17.57,
+    "wheel_catch_s": 18.82,
+    "recovered_s": 20.91
+  },
+  "artifact_sha256": {
+    "exchange.jsonl.gz": "46f1de1eb187969a646d53b1478757ba10020e8036d76a190e1bee849f114aa4",
+    "motion/combined.json": "2ea522be436b0def2c9ada6481e727b4a68e30a1f0239c90ea359dd4a3b5ac40",
+    "motion/world.sdf": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+    "motion/geometry.json": "727e3a83999db5fa849d2b048574e02a03ca2c8a84f2c48fa508c9d5e76a9317",
+    "motion/control.ndjson.gz": "fd6bbb4b03ed0618edbcea272fca70512733e03a874b29c795af5c944ee67ad5",
+    "motion/frames.ndjson.gz": "342d9b8e9200f3cce2e0c9119328c8d11d659afb4dea80986feb89d2c09cfeaa",
+    "motion/contacts.json": "b523fa17e22d8f8a927eab5483998ddbc87b55445f0c906a9d02326eec4707ee",
+    "motion/contact-packets.json.gz": "86ea226c26da3572abdfa2cf9b8bae1799b4243c0044cad2d4735c5866007d97",
+    "motion/receipt.json": "0dc923352bd8533e0da9f31dfd2e5c4f975c0c2cdcb0b10a664a3a23449d4356",
+    "motion/scale.json": "ad6e69c9a7a6f8f0fee51eaa505a4bdeae566d340084ad344386e77c2b847a68"
+  }
+}

@@ -60,19 +60,21 @@ def recent(times,t):
     return i>0 and t-times[i-1]<=.012000001
 
 
-def study(folder):
+def study(folder, original=None, sources=None):
+    """Audit one run. A run stored outside this folder states its trim geometry and its source snapshots."""
     meta=json.loads((folder/"combined.json").read_bytes())
     assert meta["status"]=="complete"
     for name,sha in meta["artifact_sha256"].items():
         assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==sha, name
     for name,sha in meta["source_sha256_lf"].items():
         if source_sha256(ROOT/name)!=sha:
-            old=HERE/"sources"/(Path(name).name+".gz")
+            old=(sources or HERE/"sources")/(Path(name).name+".gz")
             assert hashlib.sha256(gzip.decompress(old.read_bytes()).replace(b"\r\n",b"\n")).hexdigest()==sha, name
     reg=json.loads((HERE/"plan.json").read_bytes())
     gate=json.loads((ROOT/"results/scout-righting/plan.json").read_bytes())["gate"]
     assert source_sha256(HERE/"plan.json")==meta["plan_sha256_lf"]
-    original="original" in folder.relative_to(HERE).parts
+    if original is None:
+        original="original" in folder.relative_to(HERE).parts
     if not original:
         assert meta["trim_registration_sha256_lf"]==source_sha256(HERE/"recessed-trim.json")
     world=(combined_world if original else combined_world_flush_trim)(meta["step_s"],mass_g=reg["mass_g"])

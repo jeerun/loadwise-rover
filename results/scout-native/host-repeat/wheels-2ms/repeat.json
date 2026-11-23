@@ -1,0 +1,59 @@
+{
+  "schema": "loadwise-scout-host-repeat/1",
+  "producer": "gazebo_bridge/combined_recovery_trial.py with host control",
+  "base_audit": {
+    "mode": "wheels",
+    "step_s": 0.002,
+    "geometry": "recessed",
+    "displayed_samples": 726,
+    "physics_observations": 2900,
+    "session_id": "scout-floor-1a72fd2be5acaecc",
+    "world_sha256": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+    "confirmed_carry_at_disturbance": true,
+    "prefall_min_sample_travel_m": 0.377779,
+    "prefall_min_clearance_above_source_m": 0.025016,
+    "prefall_bilateral_fraction": 1.0,
+    "axle_x_at_disturbance_m": 0.436135,
+    "source_contact_span_s": [
+      0.006,
+      4.856
+    ],
+    "shell_floor_contact_span_s": [
+      17.096,
+      29.002
+    ],
+    "settled_shell_s": 17.55,
+    "lever_tip_floor_spans_s": [
+      null,
+      null
+    ],
+    "wheel_catch_s": null,
+    "upright_hold_s": null,
+    "final_pitch_deg": -89.999981,
+    "final_shell_gap_mm": -0.00016,
+    "lowest_nonwheel_shape_at_end": "body/shell",
+    "lowest_nonwheel_gap_mm": -0.00016,
+    "item_floor_contact_span_s": [
+      17.826,
+      29.002
+    ],
+    "post_bilateral_fraction": 0.06078,
+    "final_bilateral_fraction": 0.0,
+    "final_item_bottom_m": -6.8e-05,
+    "max_abs_hinge_nm": 0.003522,
+    "final_confirmed_grip": false
+  },
+  "kept": [
+    "combined.json",
+    "receipt.json",
+    "contacts.json",
+    "control.ndjson.gz"
+  ],
+  "not_kept_sha256": {
+    "world.sdf": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+    "geometry.json": "da8c9f079d28e3621296651e6ef6e43cb973522447a0ae5c652781dddc611f50",
+    "frames.ndjson.gz": "d7ba1d4f38c5c1a69d1bb8b23a7ef3607f439009e344587a9ccca20c0235453f",
+    "contact-packets.json.gz": "e78ab17f90ad81c77c011bb2f4e32fcc279e46149f634ac7e429491b736290e7",
+    "scale.json": "f69007df620cc78d080bef6c4f67119bcfdb1d5416639c8d07662e13cccff4c6"
+  }
+}
