@@ -35,6 +35,8 @@ For new wheel-torque simulations, stop the console with Ctrl+C, install the pinn
 
 ## What changed with the load
 
+The Windows quickstart, physical mission, failure replay, browser and evidence ZIP were also exercised from an independent clone of private main using its own freshly created Python environments. [Clean-clone results](results/onboarding/README.md)
+
 The 48 kg rover follows a flat straight, a quarter turn and a final docking straight. The four supports span 0.68 × 0.44 m. The table reports independent direct-Gazebo simulations using a 2 ms physics step. Time is simulation time from the end of settling. The nominal column reports completion or the observed failure and its time. [All 18 trials at 1 ms and 2 ms](results/gazebo_route/report.md) · [Declared profile parameters](sim/profiles.json)
 
 | 30 kg cargo | Fixed conservative | Adaptive | Nominal ablation |

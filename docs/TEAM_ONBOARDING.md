@@ -19,6 +19,8 @@ Open the loopback URL printed by the console. Choose a payload, inspect its COM 
 
 ## Pick up a task
 
+The Windows instructions above were exercised from a fresh private HTTPS clone with new checkout-local Python environments. The live raised/centered Gazebo trial docked in 5.98 simulated seconds. The browser displayed the recorded mission and downloaded its evidence ZIP. The user-level compiler and Pixi installation were reused. [Clone verification and exact commands](../results/onboarding/README.md)
+
 | Role and issue | Owned module | First acceptance check |
 |---|---|---|
 | [Mechanics #1](https://github.com/jeerun/loadwise-rover/issues/1) | sim geometry, profile definitions, material/contact fixtures | Reproduce the contact-threshold brackets on the pinned solver and inspect retained failures. |
