@@ -6,7 +6,7 @@ The host starter is useful for developing logic and experiments. It does not sat
 
 ## First target session
 
-1. Record toolchain version, target version/architecture and QEMU launch configuration. Keep licensed SDK/image bytes outside the public repository.
+1. Record toolchain version, target version/architecture and VirtualBox launch configuration for the selected Windows host. Keep licensed SDK/image bytes outside Git. The [native runbook](QNX_RUNTIME.md) gives the prepared commands.
 2. Compile a minimal program with the installed toolchain and run it on the real QNX guest. Save its actual compiler command and output.
 3. Build the portable governor for the same target. Run representative valid, stale and malformed observations; compare decisions against the host reference with documented tolerances.
 4. Implement actual native message passing between separate sensor receiver, controller and governor processes. Use documented QNX APIs and bounded waits; inspect priority inheritance rather than assuming every receiving thread retains a configured priority.
@@ -17,9 +17,9 @@ The host starter is useful for developing logic and experiments. It does not sat
 9. Show one stale-sensor fault and one planner-process failure with recorded observed outcomes. Recovery must require renewed health checks; a restarted process is not automatically permission to move.
 10. Reset and run a small batch of trials without manual repair. If reset is unstable, keep predefined trials before enabling search.
 
-## Proposed runtime messages
+## Implemented runtime messages
 
-Freeze and test a versioned wire protocol before parallel implementation. Suggested fields: protocol version, message type, sequence number, simulation tick, measurement timestamp in its declared clock domain, valid-data flags, SI-unit state fields, payload-profile identifier, command expiry and intervention reason. Serialize explicitly; do not send raw compiler-dependent C++ structs between machines.
+The implemented [LW1](PROTOCOL.md) and [LW2](ROUTE_NETWORK.md) contracts include separate session, sequence, timing, profile, state and command fields. The [Windows curved-route evidence](NETWORK_MISSION.md) verifies source-state correlation, finite actuation, rejected commands and expiry after real producer loss on loopback. The target gate requires the same evidence joined to an actual guest process. The QNX role owns native target operation and its evidence directory.
 
 The Python-to-CLI protocol in `STARTER_CONTRACT.md` is only a host development interface. It does not already implement any of the network or IPC behavior above.
 

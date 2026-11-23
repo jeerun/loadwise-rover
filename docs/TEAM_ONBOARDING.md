@@ -1,146 +1,32 @@
-# Five-person team onboarding
+# Join the LoadWise Rover team
 
-## 1. One canonical repository
+The canonical repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). It is private and its default branch is `main`. The owner grants access using confirmed GitHub handles. Each teammate uses their own clone and their own authorized QNX account if target access is needed.
 
-Use **one private GitHub repository** as the team's canonical source. This ZIP
-seeds the repository; after setup, teammates clone and update through GitHub.
-Keep working code, decisions, issues, pull requests and reproducible evidence
-connected to the same project history.
+## First working session
 
-**Repository URL:** Pending. Codex must fill in the actual verified URL after the
-repository is created or an existing repository is selected. Do not invent an
-owner, organization or URL.
+On a Windows x86-64 development machine, choose an ordinary local folder outside Drive, OneDrive and iCloud. Authenticate to GitHub with the account granted access. Run these commands in PowerShell.
 
-The project owner supplies or confirms teammates' GitHub handles and roles.
-Codex must verify the identities before configuring access; names mentioned in
-earlier conversations are not an invitation list. Keep the repository private
-initially. Public release and competition submission are separate actions.
-
-## 2. Setup status and first clone
-
-| Capability | Status in this starter |
-|---|---|
-| Environment inspection | Implemented: `python3 scripts/check_environment.py` |
-| Portable C++ build and host tests | Implemented: `make test` |
-| Host experiment CLI | Implemented: `python3 bench/run_campaign.py --help` |
-| Automatic dependency bootstrap | **Pending Codex implementation and testing** |
-| QNX SDK/target and Gazebo integration | Separate setup and verification required |
-
-Codex's setup task is to detect the host, implement an appropriate bootstrap,
-document the exact supported invocation, and test it. Record required user
-actions for administrator access, accounts or licenses. Until that work is
-verified, use the existing inspection/build commands below; a bootstrap script
-is not supplied merely because this document describes it.
-
-Once access is granted, replace `ACTUAL_GITHUB_CLONE_URL` with the verified
-repository clone URL:
-
-```bash
-git clone ACTUAL_GITHUB_CLONE_URL loadwise-rover
+```powershell
+git clone https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
-python3 scripts/check_environment.py
-make test
-python3 bench/run_campaign.py --help
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bootstrap.ps1
+.\.venv\Scripts\python.exe scripts/host.py preflight
+.\.venv\Scripts\python.exe runtime/build.py
+.\.venv\Scripts\python.exe operator_ui/server.py
 ```
 
-The host baseline needs Python 3, Make and a suitable C++17 compiler. Have Codex
-inspect and resolve missing prerequisites before the build. A successful host
-test is evidence for the portable core, not QNX execution or robot physics.
+Open the loopback URL printed by the console. Choose a payload, inspect its COM and select a recorded mission under **Gazebo / network governor**. Compare fixed and adaptive, select a sample, then export the evidence ZIP. For new Gazebo trials, install the locked physics dependencies from [Setup](SETUP.md). In Fault lab replay a retained case. Use Reset view to return to the starting selection. Ctrl+C stops the console. New trials use fresh output directories and preserve earlier evidence. [Operator walkthrough](OPERATOR.md)
 
-For a fresh host experiment, use a new output directory:
+## Pick up a task
 
-```bash
-python3 bench/run_campaign.py --seed 7
-```
+| Role and issue | Owned module | First acceptance check |
+|---|---|---|
+| [Mechanics #1](https://github.com/jeerun/loadwise-rover/issues/1) | sim geometry, profile definitions, material/contact fixtures | Reproduce the contact-threshold brackets on the pinned solver and inspect retained failures. |
+| [QNX #2](https://github.com/jeerun/loadwise-rover/issues/2) | runtime, target session, native evidence | Boot the actual guest, record uname and run Hello, the governor corpus and the reply-blocked fixture. |
+| [Control #3](https://github.com/jeerun/loadwise-rover/issues/3) | include/guardianlab, src and route_net/law.hpp | Compare infeasibility flags with the retained offset-case trace under the frozen criteria. |
+| [Simulation #4](https://github.com/jeerun/loadwise-rover/issues/4) | sim and gazebo_bridge | Re-run the 2 ms and 1 ms route, then direct the LW2 bridge to the verified guest. |
+| [Integration / experiments #5](https://github.com/jeerun/loadwise-rover/issues/5) | bench, operator_ui, evidence/reporting and shared protocol coordination | Replay the reduced rollover and export a matched policy set with original traces and a source fingerprint. |
 
-The command prints its generated results directory. Preserve its configuration,
-metrics, traces and failures. When replaying a run made with a nondefault `--dt`,
-reuse that step, recorded in `campaign.json`.
+The QNX role controls the single shared VM session and its native evidence directory. Coordinate protocol or build changes before implementation. Start a named task branch from current main. Submit one focused PR with the tested commands, output, known failures and source revision. Another teammate reviews changes that affect a shared contract. [Contribution workflow](../CONTRIBUTING.md)
 
-## 3. QNX access and shared resources
-
-Each teammate who installs or uses QNX development tools must have the access
-and license applicable to their use. A Devpost registration does not supply SDK
-entitlement. Teammates working only on portable code, CAD or host experiments can
-start without a local QNX installation.
-
-A compatible, authorized shared QNX development host is an option. Assign **one
-owner** to its SDK/image configuration, active target session and target-evidence
-directory. Give other people individually authorized access where appropriate;
-otherwise, they contribute code by pull request and the owner runs target checks.
-Record the source revision and configuration for every shared-target experiment.
-
-Keep credentials, activation material, proprietary SDK/runtime distributions and
-employer-owned CAD out of Git. Record reproducible setup instructions and
-project-owned assets instead. Host, QNX and simulator evidence remain separately
-labeled in the project status.
-
-## 4. Roles and task ownership
-
-Assign actual people after their roles are confirmed:
-
-| Role | First responsibility |
-|---|---|
-| Mechanics | Geometry, payload profiles, mass/COM/inertia and contact checks |
-| QNX | Supported target setup, native execution, IPC/supervision evidence |
-| Control | Portable governor, motion constraints and meaningful boundary tests |
-| Simulation | Finite dynamics, world/model, observations and bridge |
-| Integration/experiments | Protocol coordination, campaigns, replay and reporting |
-
-Keep one integration owner for shared protocols, build changes and merges.
-Assign narrow tasks with explicit file ownership and an acceptance check. Five
-human contributors do not require five agent tools; Codex uses only available
-concurrency. Coordinate access before multiple workers use the same QNX guest.
-
-## 5. One branch and pull request per task
-
-Start from the up-to-date repository default branch, with local changes
-understood and preserved. Replace the task and path placeholders below:
-
-```bash
-git status --short
-git fetch origin
-git pull --ff-only
-git switch -c feat/TASK_SLUG
-# Implement the assigned task and run its relevant checks.
-git diff
-git add PATHS_YOU_CHANGED
-git commit -m "Explain the behavior changed"
-git push -u origin HEAD
-```
-
-Open a pull request against the actual default branch. Include the handoff below
-and request the assigned reviewer. Coordinate protocol changes before both ends
-are edited. Merge reviewed work that satisfies its acceptance checks, then update
-other working branches deliberately. Preserve teammates' uncommitted work and
-shared branch history.
-
-## 6. Required run/evidence/next-action handoff
-
-Every meaningful task or target session ends with these fields in the pull
-request or task update. Keep the project status and next-action record current.
-
-1. **Owner and change:** role, task, files, branch, PR URL and commit hash.
-2. **Environment:** host OS/architecture and relevant compiler, simulator,
-   QNX image/target versions; state which environments actually executed code.
-3. **Commands and outcome:** exact build/run/test commands, pass/fail result and
-   any checks not run. Link the actual output or evidence directory.
-4. **Experiment:** scenario/configuration, seed, timestep, timing domain,
-   source revision and paths to metrics/traces. Retain unsuccessful cases.
-5. **Interface changes:** protocol/version or shared-file changes and the
-   integration owner who needs to review them.
-6. **Blocker:** the specific missing dependency/access or observed failure;
-   provide the smallest actionable setup request without including secrets.
-7. **Next action:** one executable task, its owner, required inputs and an
-   acceptance condition. State whether another teammate can start immediately.
-
-## สรุปภาษาไทย
-
-ใช้ GitHub private repo เดียวเป็นงานหลักของทีม หลังตั้งค่าแล้วให้ทั้งห้าคน clone
-จาก URL จริงที่ Codex บันทึกไว้ แบ่งงานคนละ branch และรวมผ่าน pull request
-พร้อมผลทดสอบกับสิ่งที่คนถัดไปต้องทำ
-
-Starter นี้มีคำสั่งเช็กเครื่องและทดสอบโค้ดบน host แล้ว ส่วนระบบติดตั้งอัตโนมัติ
-ยังเป็นงานที่ Codex ต้องเขียนและทดสอบ ใครต้องใช้ QNX ต้องมีสิทธิ์ที่เหมาะสม
-กับการใช้งานของตัวเอง หรือทำงานผ่านเครื่องกลางที่ได้รับอนุญาตและมีเจ้าของ
-ดูแลหนึ่งคน ผลทดสอบบนคอมพิวเตอร์ทั่วไปยังไม่ใช่หลักฐานว่ารันบน QNX สำเร็จ
+For another Codex session open the cloned checkout and use [the teammate prompt](../CODEX_TEAMMATE_PROMPT.txt), [status](STATUS.md) and [next actions](NEXT_ACTIONS.md). Copy only compact rights-cleared evidence into Git. Keep SDK images, credentials, license numbers and optional large original assets out of Git. [Asset inventory](ASSETS.md)

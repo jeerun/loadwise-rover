@@ -1,70 +1,69 @@
-# LoadWise Rover — payload-aware motion, backed by GuardianLab
+# LoadWise Rover
 
-**ชุดเริ่มงานสำหรับทีม 5 คนและ Codex**
+**ถ้าของหนักเท่าเดิม แต่วางสูงขึ้นหรือเยื้องไปด้านข้าง รถยังเลี้ยวและจอดได้ทันไหม?** LoadWise Rover ให้ทีมวิศวกรเลือกตำแหน่งของบรรทุกที่รู้แน่นอน แล้วเปรียบเทียบนโยบายควบคุมกับรถและเส้นทางเดิม ตัวอย่างในโครงการใช้ของ 30 กก. เมื่อยกของสูงขึ้น จุดศูนย์มวลรวมของรถเพิ่มจาก 0.284 เป็น 0.671 ม. ผู้ใช้ดูได้ทั้งเวลาทำภารกิจ การชะลอก่อนเลี้ยว การคว่ำ และกรณีที่ไปไม่ถึงจุดจอด จากนั้นใช้ GuardianLab ลดเงื่อนไขของกรณีที่ล้มเหลวและเล่นซ้ำได้
 
-เป้าหมายคือสร้างรถขนของจำลองที่ใช้ QNX ปรับความเร็ว การเลี้ยว และการเบรกตามมวลกับตำแหน่งของบรรทุก โดยใช้ GuardianLab ค้นหาสถานการณ์ที่ท้าทาย ลดเหตุการณ์ให้เหลือกรณีที่อธิบายง่าย แล้วเล่นซ้ำเพื่อเปรียบเทียบวิธีควบคุมอย่างเป็นธรรม
+ชุดปัจจุบันรันรถล้อขับเคลื่อนด้วยแรงบิดจริงใน **Gazebo บน Windows x64** และแยกโปรเซส C++ ที่ส่งคำสั่งสุดท้ายผ่าน UDP ได้แล้ว ส่วนที่ออกแบบสำหรับ **QNX OS 8.0** มีซอร์สสำหรับตัวรับข้อมูล ตัวควบคุมตามคาบ และ IPC แล้ว ทีมยังต้องบันทึกการคอมไพล์และรันบน QNX guest จริงก่อนอ้างผลบน QNX [สถานะและหลักฐาน](docs/STATUS.md)
 
-**สถานะชุดนี้:** มีแกนควบคุม C++ แบบพกพา และการทดลองการเบรกหนึ่งมิติบนคอมพิวเตอร์ทั่วไป ส่วน QNX, Gazebo, โมเดล CAD, การควบคุมการทรงตัว และหน้าจอ 3D เป็นงานถัดไป ผลในชุดนี้ไม่ใช่ผลจาก QNX หรือหุ่นยนต์จริง ขอบเขตป้องกันการคว่ำจะเป็นงานหลักเมื่อผ่านการตรวจฟิสิกส์และการเชื่อมต่อ QNX ภายใน 48 ชั่วโมงแรก ดู `docs/PHYSICS_GATE.md` และ `docs/QNX_INTEGRATION_GATE.md`
+**English summary.** LoadWise Rover helps an engineer evaluate a changed cargo rack before committing to a motion policy. It compares a nominal ablation, a single conservative envelope for every admitted load, and an adaptive governor using the selected rigid profile. GuardianLab searches for failure, reduces the triggering conditions, replays the case and exports evidence. The project targets the Robotics & Medical category of the QNX Global Hackathon.
 
-## Start here
+![Actual operator console showing the raised, centered Gazebo load and the 2 ms policy comparison](results/console_acceptance/landing-console.png)
 
-1. Read `START_HERE_TH.md`, `AGENTS.md` and `CODEX_MASTER_PROMPT.txt`. The master prompt includes authorized dependency setup and private GitHub collaboration setup.
-2. Reuse the included starter. Read `docs/STATUS.md`, `docs/NEXT_ACTIONS.md` and `docs/TEAM_ONBOARDING.md` for the actual handoff state.
-3. Run `python3 scripts/check_environment.py`; have Codex resolve missing supported dependencies. In a development shell with a C++17 compiler, GNU Make and Python 3:
+## Start on Windows x64
 
-```sh
-make test
-python3 bench/run_campaign.py --help
+Use an account with access to the private repository. In PowerShell, clone into a local directory outside cloud-sync folders. The default branch is `main`. The bootstrap builds a C++17 test executable, runs it and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
+
+```powershell
+git clone https://github.com/jeerun/loadwise-rover.git
+cd loadwise-rover
+.\scripts\bootstrap.ps1
+.\.venv\Scripts\python.exe runtime/build.py
 ```
 
-The campaign's help documents its actual options. See `docs/VALIDATION.md` for commands and results executed when this package was prepared. Generated build files and executable binaries are excluded from the deliverable; build them on your computer.
+For the portable demonstration, generate a new nine-case braking campaign and launch the local console. The CLI prints a unique output directory. Open the printed console address, select **Fault lab**, then choose that directory in the evidence library. Review the policy table, reduction attempts and replay. Record inspection and the finite planar mission work with the host tools above.
 
-## Give Codex a concrete next task
+```powershell
+.\.venv\Scripts\python.exe bench/run_campaign.py --seed 7 --cases 2
+.\.venv\Scripts\python.exe operator_ui/server.py
+```
 
-Open this folder in your Codex coding environment. The project owner starts with `CODEX_MASTER_PROMPT.txt`; it directs actual installation, implementation and private repository setup using available account access. Once the shared repository exists, teammates use `CODEX_TEAMMATE_PROMPT.txt` and their assigned workstream in `docs/CODEX_TASKS.md`. Individual work items contain ownership, acceptance criteria and evidence requirements.
+For new wheel-torque simulations, stop the console with Ctrl+C, install the pinned physics environment, then relaunch. Under **Missions**, select **Gazebo / network governor**, a profile and **Turn and stop**. **Run three policies** starts fresh Gazebo/producer processes. Switch to **Producer loss** for a real termination and independent actuator expiry. **Download evidence .zip** preserves the run. **Reset view** returns to the default selections. [Operator guide](docs/OPERATOR.md) · [Demonstration sequence](docs/DEMO.md)
 
-The pack includes onboarding instructions and a pull-request template. Automatic bootstrap, CI, a GitHub remote and collaborator access remain tasks for Codex to implement and verify. The package itself has not created a repository or installed QNX on anyone's machine.
+```powershell
+.\sim\bootstrap_physics.ps1
+.\.venv\Scripts\python.exe operator_ui/server.py
+```
 
-`AGENTS.md` supplies persistent repository guidance. It does not install a QNX license, boot a VM, supply proprietary dependencies or grant access to another computer. Work on separate branches/worktrees for independent modules and review shared protocol changes through one integration owner.
+## What changed with the load
 
-## What is implemented versus planned
+The 48 kg rover follows a flat straight, a quarter turn and a final docking straight. The four supports span 0.68 × 0.44 m. The table reports independent direct-Gazebo simulations using a 2 ms physics step. Time is simulation time from the end of settling. The nominal column reports completion or the observed failure and its time. [All 18 trials at 1 ms and 2 ms](results/gazebo_route/report.md) · [Declared profile parameters](sim/profiles.json)
 
-| Component | Starter status | Required next evidence |
-| --- | --- | --- |
-| Portable payload-aware braking governor | C++17 source and tests | Host validation in `docs/VALIDATION.md` |
-| Conservative and adaptive governor modes | Host CLI | Fair scenario comparisons |
-| Failure search / reduced case / replay | Simplified 1-D host harness | Saved scenario, logs and regression tests |
-| CAD rover and validated dynamics | Planned | Mass, inertia, geometry and braking validation in Gazebo |
-| Payload-dependent turning and bounded deceleration | Conditional next phase | Independent contact/slip/roll observations and physics gate |
-| QNX native process architecture | Planned | Actual SDK build, target run, IPC and timing logs |
-| QNX-to-Gazebo bridge | Planned | Closed-loop motion and stop controlled by QNX |
-| 3-D UI and final judge video | Planned | Demonstration of the actual integrated system |
+| 30 kg cargo | Fixed conservative | Adaptive | Nominal ablation |
+|---|---:|---:|---|
+| Low, centered | Docked in 6.06 s | Docked in 4.60 s | Docked in 4.12 s |
+| Raised, centered | Docked in 6.06 s | Docked in 5.50 s | Rollover at 2.72 s |
+| Raised, offset to the right | Docked in 6.06 s | Docked in 6.06 s | Rollover at 2.66 s |
 
-Do not mark a planned component complete based only on generated source code.
+On the separate wall-clock-paced LW2 UDP route, all six final governed combinations docked using one producer binary. Adaptive took 4.94, 6.00 and 6.64 s for low, raised and offset loads. Fixed took 6.62, 6.54 and 6.56 s. The offset load gained no time. The first low/centered nominal trial crossed the terminal line with packet-format rejects. After correcting wire precision, the final low nominal trial docked in 4.14 s. Earlier trials, replays and their variability remain in the report. [UDP runs, faults and replays](results/gazebo_network/report.md)
 
-## Layout
+## How the command reaches a wheel
 
-- `include/guardianlab/`, `src/`: portable motion governor and line-oriented host CLI.
-- `tests/`: governor verification.
-- `bench/`: independent simplified plant, campaign/search/reduction/replay utilities and harness checks.
-- `bench/scenarios/`: declared example inputs; each campaign also saves its full scenarios under `results/`.
-- `scripts/`: environment inspection.
-- `docs/`: project brief, Codex tasks, interface contract, integration gate, sources and measured validation.
-- `results/`: generated host experiment evidence. Each report records its model assumptions.
+1. The simulation host advances Gazebo, measures body pose and velocity, and sends the declared profile, observations and nominal motion over the versioned LW2 UDP protocol.
+2. The separately scheduled C++ producer validates state and owns the final speed, signed curvature and acceleration command. The verified Windows loopback service runs the portable control law. The prepared QNX adapter uses separate receive/govern processes, synchronous native IPC and periodic timer pulses.
+3. The host applies bounded steering and wheel torques. At every physics step it checks the command lease. An expired producer causes host-attributed finite braking. State sequence, command sequence and simulation tick correlate observations with decisions.
+4. GuardianLab and the local console consume actual run records. Host monotonic, simulation and producer monotonic times stay separate. [Architecture](docs/ARCHITECTURE.md) · [LW2 wire and control contract](docs/ROUTE_NETWORK.md) · [Native proof instructions](docs/QNX_RUNTIME.md)
 
-## Scientific boundaries
+The independent physics checks passed their selected host tolerances and retain four soft-contact sensitivity failures. The QNX gate still requires an authorized SDP/toolchain, a reachable guest, native IPC timeout evidence and target-controlled motion. Recorded results cover declared geometry and simulated contact parameters. [Physics checks](results/physics_setup/gate-check.json) · [Gate criteria](docs/QNX_INTEGRATION_GATE.md) · [Judge-facing summary](docs/JUDGES.md)
 
-- The starter models straight-line motion under finite acceleration, fixed brake-force and traction constraints. It does not model a complete vehicle, tire slip dynamics, contact meshes, tipping, perception or real-time OS scheduling.
-- The nominal baseline is an architectural ablation, not a product competitor or an operating-system benchmark. The conservative mode gives a more meaningful comparison with the adaptive mode.
-- Safety metrics must be accompanied by task progress/completion; remaining stationary is not a successful delivery robot.
-- A saved scenario defines initial conditions and events. Later QEMU/Gazebo replays can vary with scheduling; a seed is not a real-time determinism guarantee.
-- Reduced failure cases are local reductions under a declared predicate, not mathematically minimal proofs.
-- Include infeasible cases and failed runs. An impossible braking distance must not be hidden to improve results.
+## Join the five-person team
 
-## Competition and collaboration
+| Role | First useful task | Start here |
+|---|---|---|
+| Mechanics | Review combined inertia, actual support contacts and sensitivity to contact compliance | [Mechanics and thresholds](docs/MECHANICS.md) |
+| QNX | Own the guest session, Hello QNX, governor cases, after-receive hang test and target evidence | [QNX runtime](docs/QNX_RUNTIME.md) |
+| Control | Review coupled turn/brake limits and infeasible samples on matched loads | [Control and route-network contract](docs/ROUTE_NETWORK.md) |
+| Simulation | Repeat a wheel-torque mission at the smaller step and inspect contact gap, slip, roll and stopping | [Simulation fixtures](sim/README.md) |
+| Integration / experiments | Reproduce a reduced failure, inspect packet timing, and export a correlated run | [GuardianLab rollover experiment](results/rollover_search/report.md) |
 
-The proposed submission is Robotics & Medical, with actual QNX motion governance central to the project. The official rules and current deadline are linked in `docs/SOURCES.md`. No award probability is claimed. This pack uses the folder `loadwise-rover`; the C++ namespace and include path remain `guardianlab` because the implemented starter is the internal experiment engine.
+Use a personal clone and one branch and pull request per task. The integration owner reviews shared protocol and build changes. Continuing teammates can use the supplied teammate prompt with the current status and assigned issue. [Teammate prompt](CODEX_TEAMMATE_PROMPT.txt) · [Contribution workflow](CONTRIBUTING.md) · [Next actions](docs/NEXT_ACTIONS.md)
 
-Use one private GitHub repository as the team's canonical code history during development. Each teammate works on an assigned branch and shares changes through pull requests. `docs/TEAM_ONBOARDING.md` explains clone/setup/handoff, and `docs/ASSETS.md` covers optional large CAD/video assets. The eventual public-source competition release is a separate owner-directed step.
-
-The starter code is provided under MIT. External SDKs, models, assets and libraries retain their own terms. Use the team's own CAD; do not reuse employer-owned parts or confidential files. Keep an honest contribution and AI-assistance record as development proceeds.
+The original GuardianLab C++17 braking governor, its thirteen-input/five-output contract and historical campaign remain available. Development is private. Public release, video publication and competition submission require owner instruction. [Starter ABI](docs/STARTER_CONTRACT.md) · [MIT license](LICENSE) · [Asset provenance](docs/ASSETS.md) · [Official sources](docs/SOURCES.md)
