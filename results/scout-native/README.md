@@ -9,7 +9,7 @@ The two-wheel scout picks up the loose **4 g** specimen, carries it into the 320
 | Wheels only, 1 ms | 17.57 s | — | — | Held while overturned |
 | Wheels only, 2 ms | 17.55 s | — | — | First floor contact at 18.248 s |
 
-Both lever trials recovered. Both wheel-only trials stayed on the floor. The specimen was kept at 1 ms and dropped at 2 ms. That is the pattern of the host-controlled study.
+Both lever trials recovered. Both wheel-only trials stayed on the floor. The specimen was kept at 1 ms and dropped at 2 ms. That is the pattern of the host-controlled study. [Watch the four recordings in 3D](../../submission/Scout-QNX.html)
 
 ## What QNX owns
 
@@ -80,4 +80,4 @@ Each trial folder holds `native.json`, the request and reply journal `exchange.j
 
 ## Scope
 
-These runs used Windows x64, Gazebo Sim 8 / DART, QNX SDP q++ / GCC 12.2.0 and one VirtualBox guest. Registration preceded the first trial at 19:28 UTC on November 23, 2026. The host repeats and the first-difference comparison were added after the first native trial and before the other three. No trial was discarded. The recordings on the scout tab of the single page are the archived host-controlled runs. Hardware, a real-time transport for the scout and a second machine remain untested.
+These runs used Windows x64, Gazebo Sim 8 / DART, QNX SDP q++ / GCC 12.2.0 and one VirtualBox guest. Registration preceded the first trial at 19:28 UTC on November 23, 2026. The host repeats and the first-difference comparison were added after the first native trial and before the other three. No trial was discarded. The [single page](../../submission/LoadWise-Rover.html) opens its scout tab on these four recordings. The archived host-controlled runs are that tab's second view. Hardware, a real-time transport for the scout and a second machine remain untested.

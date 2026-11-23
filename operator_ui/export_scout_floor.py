@@ -18,9 +18,12 @@ STATIC = ROOT / "operator_ui/static"
 RESULTS = ROOT / "results/scout-live"
 OUTPUT = ROOT / "submission/Scout-Factory.html"
 
-def recovery_catalog():
-    """Load four independent, unbroken Gazebo journals from the combined scout trials."""
-    folder = ROOT / "results/scout-combined"
+def recovery_catalog(study=None, motion=""):
+    """Load four independent, unbroken Gazebo journals from the combined scout trials.
+
+    Another study with the same four cells names its folder and the subfolder that holds each recording.
+    """
+    folder = study or ROOT / "results/scout-combined"
     result = {}
     labels = {"grasp":"Grip", "lift":"Lift", "transfer":"Carry", "fall":"Disturbance",
               "deploy":"Levers deploy", "wheel_only":"Wheels respond", "wheel_catch":"Wheel catch",
@@ -28,7 +31,7 @@ def recovery_catalog():
     for policy in ("lever","wheels"):
         for step_ms in (1,2):
             name = f"{policy}-{step_ms}ms"
-            trial = folder / name
+            trial = folder / name / motion
             meta = json.loads((trial/"combined.json").read_bytes())
             def checked(filename):
                 data = (trial/filename).read_bytes()

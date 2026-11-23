@@ -8,23 +8,28 @@
   const VIEWS = {
     drive: {tab: "cargo", route: "cargo/drive", title: "Cargo Rover · Drive", loading: "Opening the 3D transfer yard"},
     replay: {tab: "cargo", route: "cargo/qnx", title: "Cargo Rover · QNX replay", loading: "Loading the recorded QNX and Gazebo runs"},
-    scout: {tab: "scout", route: "scout", title: "Scout", loading: "Loading the recorded Gazebo factory runs"},
+    scoutqnx: {tab: "scout", route: "scout/qnx", title: "Scout · QNX replay", loading: "Loading the Gazebo runs commanded by QNX"},
+    scout: {tab: "scout", route: "scout/factory", title: "Scout · Factory courses", loading: "Loading the recorded Gazebo factory runs"},
     results: {tab: "results", route: "qnx-results", title: "QNX results", loading: ""}
   };
+  // A bare vehicle name opens the view that was last open on that tab.
   const ROUTES = {cargo: null, "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
-    qnx: "replay", replay: "replay", scout: "scout", "qnx-results": "results", results: "results", evidence: "results"};
-  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Factory.html": "scout"};
+    qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/factory": "scout", "scout/host": "scout",
+    "qnx-results": "results", results: "results", evidence: "results"};
+  const LAST = {cargo: "drive", scout: "scoutqnx"};
+  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Factory.html": "scout", "Scout-QNX.html": "scoutqnx"};
   // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
   const TRIM = {
     drive: "header .brand{display:none}@media(max-width:600px){body{grid-template-rows:42px minmax(0,1fr) 30px}header{display:flex;padding:0 8px;gap:6px}.simulation-tools{gap:5px}.top-actions button{padding:6px 4px}}",
     replay: "body>header{display:none}main{padding-top:16px}#scout{display:none}",
     scout: "body>header{display:none}main{padding-top:12px}@media(max-width:650px){main{padding-top:8px}}"
   };
-  const frames = {drive: $("frame-drive"), replay: $("frame-replay"), scout: $("frame-scout")};
-  const ready = {drive: false, replay: false, scout: false, results: false};
-  const tabs = [...document.querySelectorAll("[data-tab]")], modes = [...document.querySelectorAll("#hub-modes [data-view]")];
+  TRIM.scoutqnx = TRIM.scout;
+  const frames = {drive: $("frame-drive"), replay: $("frame-replay"), scoutqnx: $("frame-scoutqnx"), scout: $("frame-scout")};
+  const ready = {drive: false, replay: false, scoutqnx: false, scout: false, results: false};
+  const tabs = [...document.querySelectorAll("[data-tab]")], modes = [...document.querySelectorAll(".hub-modes [data-view]")];
   const DRIVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR"]);
-  let current = null, cargoView = "drive", switches = 0, byPointer = false;
+  let current = null, switches = 0, byPointer = false;
 
   const number = (value, digits = 0) => Number(value).toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
   function el(tag, attrs, ...children) {
@@ -45,9 +50,13 @@
         el("b", {text: "QNX replay"}), " for the measured runs."],
       replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
         el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
-      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control. Press ", el("b", {text: "Watch balance"}),
-        " for the 2D side view, then ", el("b", {text: "Watch fall"}), " for the recovery. The same fall also ran with QNX issuing all ",
-        el("b", {text: number(results.scout.total_replies)}), " wheel and lever commands: see ", el("b", {text: "QNX results"}), "."]
+      scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}),
+        " process issued every wheel torque and lever reference: ", el("b", {text: number(results.scout.rows[0].replies)}),
+        " replies per run, each equal to the host law. Press ", el("b", {text: "Watch balance"}), " for the 2D side view, then ",
+        el("b", {text: "Watch fall"}), "."],
+      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control: pick, carry and place, the trolley crossings and the fall. ",
+        el("b", {text: "Watch balance"}), " and ", el("b", {text: "Watch fall"}), " work here too. ", el("b", {text: "QNX replay"}),
+        " shows the fall with QNX issuing the commands."]
     }[view];
     target.replaceChildren();
     if (!parts) return;
@@ -88,7 +97,7 @@
     try {
       if (view === "drive") win.dispatchEvent(new win.Event("blur"));
       else if (view === "replay" && win.simDesk?.state().playing) doc.getElementById("play").click();
-      else if (view === "scout" && doc.body.dataset.status === "running") win.scoutFloorRecording?.request("pause", "POST", {});
+      else if (VIEWS[view].tab === "scout" && doc.body.dataset.status === "running") win.scoutFloorRecording?.request("pause", "POST", {});
     } catch (error) { console.warn("Could not pause " + view, error); }
   }
 
@@ -120,7 +129,7 @@
     byPointer = Boolean(options.pointer);
     if (previous) suspend(previous);
     current = view;
-    if (info.tab === "cargo") cargoView = view;
+    if (Object.hasOwn(LAST, info.tab)) LAST[info.tab] = view;
     if (previous) switches++;
     document.body.dataset.view = view;
     document.body.dataset.vehicle = info.tab;
@@ -131,6 +140,7 @@
     }
     $("hub-stage").setAttribute("aria-labelledby", "tab-" + info.tab);
     for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    for (const tab of Object.keys(LAST)) $("hub-modes-" + tab).hidden = tab !== info.tab;
     for (const [name, frame] of Object.entries(frames)) frame.hidden = name !== view;
     $("panel-results").hidden = view !== "results";
     $("hub-loading-text").textContent = info.loading;
@@ -146,7 +156,7 @@
   function resolve() {
     const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/\/+$/, "");
     if (!key) return "drive";
-    return Object.hasOwn(ROUTES, key) ? ROUTES[key] || cargoView : null;
+    return Object.hasOwn(ROUTES, key) ? ROUTES[key] || LAST[key] : null;
   }
 
   // ---- QNX results ---------------------------------------------------------------------------
@@ -283,6 +293,7 @@
             ", MsgReceive " + lines("MsgReceive") + ", MsgReply " + lines("MsgReply") + ", TimerTimeout " + lines("TimerTimeout") + ", sched_setscheduler " + lines("sched_setscheduler"))),
         el("p", {class: "why", style: "margin-top:10px", text: "Host-controlled repeats also differ from each other at the last bit. At 2 ms the fall amplifies that difference and the specimen's first floor contact moved between runs. " +
           "The transport is lockstep and makes no real-time claim. Hand and hinge servos stay on the host."}),
+        el("button", {type: "button", class: "go", text: "Watch the fall on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
         sc.records.map(source), sc.rows.map(row => source(row.record))),
 
       el("div", {class: "pair"},
@@ -308,7 +319,7 @@
           el("li", {text: "Receiver and governor are separate processes. Losing the receiver stops its governor, and a restored input needs fresh authorization before the rover moves."}))),
 
       el("section", {class: "card scope"}, el("h2", {text: "Scope of these results"}),
-        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in four lockstep trials. Its hand and hinge servos ran on the host, and the recordings on the scout tab are host-controlled runs. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
+        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in four lockstep trials. Its hand and hinge servos ran on the host. The scout tab opens on those four recordings, and its second view replays host-controlled runs. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
 
       el("section", {class: "card"}, el("h2", {text: "More recorded QNX experiments"}),
         el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder."}),
@@ -322,7 +333,7 @@
 
   // ---- Wiring --------------------------------------------------------------------------------
   for (const tab of tabs) tab.addEventListener("click", event =>
-    show(tab.dataset.tab === "cargo" ? cargoView : tab.dataset.tab, {user: true, pointer: event.detail > 0}));
+    show(LAST[tab.dataset.tab] || tab.dataset.tab, {user: true, pointer: event.detail > 0}));
   for (const button of modes) button.addEventListener("click", event => show(button.dataset.view, {user: true, pointer: event.detail > 0}));
   // Before the first click inside the yard, the page itself has the keyboard. Pass the driving keys through.
   for (const type of ["keydown", "keyup"]) addEventListener(type, event => {

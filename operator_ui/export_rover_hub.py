@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
 # The site embeds these files byte for byte. Their own browser receipts stay valid.
-PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scout": "Scout-Factory.html"}
+PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scoutqnx": "Scout-QNX.html", "scout": "Scout-Factory.html"}
 API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp", "runtime/scout_balance.cpp")
 API_GROUPS = (
     ("Synchronous message passing", ("MsgSend", "MsgReceive", "MsgReply", "MsgError")),

@@ -36,7 +36,7 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/scout-live/", "results/scout-combined/", "results/scout-floor-course/", "results/rover-site/",
               "results/scout-native/")
 EXPANDED = (
-    "submission/LoadWise-Rover.html",
+    "submission/LoadWise-Rover.html", "submission/Scout-QNX.html",
     "submission/Scout-Factory.html", "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
     "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",

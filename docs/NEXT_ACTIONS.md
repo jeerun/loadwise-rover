@@ -7,7 +7,7 @@
 2. **QNX.** Add one more platform capability that the bonus prize names. A resource manager that publishes the governor's last decision and accepts arm and disarm requests fits the existing two-process design. A boot script that starts the governor from the image is a second candidate. Record the native output for either.
 3. **QNX.** Run the native suite once on a QEMU target built with `mkqnximage --type=qemu`. The rules name QEMU as a target. All current native evidence comes from one VirtualBox guest.
 4. **Owner.** Make the repository public with the MIT license visible in the About section, publish the film on YouTube and submit before December 15, 2026 at 14:00 Eastern. The film has to show the project running on the QNX guest and stay under three minutes.
-5. **Integration.** Record the film around the single page: Drive, QNX replay with **Watch tire strike**, QNX results with the guest terminal and the scout table, then the scout. State on screen that the scout recording shown is a host-controlled run.
+5. **Integration.** Record the film around the single page: Drive, QNX replay with **Watch tire strike**, QNX results with the guest terminal and the scout table, then the scout tab, which opens on the fall commanded by QNX. State on screen that the scout's hand and hinge servos and the physics ran on the host and that its transport is lockstep.
 6. **Integration.** Publish the single page on a static host after the repository is public so a judge can open it without a clone. Repeat the browser check on Safari, Firefox and a physical phone.
 7. **Any owner.** Turn the Windows guest runbook into a public tutorial for the codelab bonus. It has to teach one task on QNX 8.0 and be written during the submission period.
 

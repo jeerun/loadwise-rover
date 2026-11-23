@@ -1,15 +1,16 @@
 # Single-page site
 
-Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on the **4-wheel Cargo Rover**. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab holds the recorded factory runs with **Watch balance**, **Watch fall** and the 2D side-view inset. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
+Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on the **4-wheel Cargo Rover**. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab opens on its own **QNX replay**: the four loaded fall-and-recovery runs in which the QNX guest issued every wheel torque and lever reference, with **Watch balance**, **Watch fall** and the 2D side-view inset. **Factory courses** holds every recorded scout run under host control with the same controls. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
 
 | View | Address | Source |
 | --- | --- | --- |
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
-| Scout | `#scout` | [Scout-Factory.html](../../submission/Scout-Factory.html), host-controlled Gazebo trials |
+| Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), four native QNX / Gazebo trials |
+| Scout · Factory courses | `#scout/factory` | [Scout-Factory.html](../../submission/Scout-Factory.html), host-controlled Gazebo trials |
 | QNX results | `#qnx-results` | Twenty-four repository records read by the exporter |
 
-The three demonstrations are embedded byte for byte. Their own browser receipts and digests stay valid. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
+The four demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D, Simulation-Desk and Scout-Factory stay valid. Scout-QNX is new and this folder's check is its browser evidence. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
 ## Side view of the four-wheel rover
 
@@ -27,24 +28,30 @@ At 4.34 s the early run reads within 0.001° of level and within 0.01 mm of the 
 
 The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts and the three governor sources. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
 
-The scout tab replays host-controlled recordings and says so. The QNX results tab adds the [four trials](../scout-native/README.md) in which the guest issued all 11,600 wheel and lever commands of the scout, with the row-by-row comparison against host control.
+## The scout on QNX commands
+
+`operator_ui/export_scout_native.py` builds [Scout-QNX.html](../../submission/Scout-QNX.html) from the factory viewer's sources and the recordings of the [four native trials](../scout-native/README.md). It refuses a trial whose receipt is incomplete, whose session differs from the audit or whose 2,900 replies do not all equal the host law. The viewer code is unchanged. The page holds one course, so its course selector is hidden, and a line under the watch controls states who issued the commands.
+
+The check reads the recording on screen back from the page. In the 1 ms lever run all 25 link poses equal the native trial's frame at 0.01, 16.96, 17.48, 18.80, 20.92 and 29.00 s, and the session is the one in the trial's receipt. The other three recordings are selected in turn and compared at their last frame. **Factory courses** shows the archived host-controlled session instead and says so. The QNX results tab keeps the row-by-row comparison against host control.
 
 ## Reproduce the check
 
-These commands ran on Windows x64 with Python 3.14.5, Node 24.14.0 and Chrome 157.0.8103.80. The browser check opens the local file with networking blocked. On 1280 × 900 and 390 × 844 viewports it presses the real controls to switch vehicles and views in both directions. It confirms that the cargo rover opens first, that leaving a view pauses it and returning restores its state, that the side view equals the archived wheel and base poses, that the scout keeps both watch controls and its inset inside the 3D view, and that the results text matches the receipts. It also walks browser history, opens direct links, drives with the keyboard and checks the phone touch pedals.
+These commands ran on Windows x64 with Python 3.14.5, Node 24.14.0 and Chrome 157.0.8103.80. The browser check opens the local file with networking blocked. On 1280 × 900 and 390 × 844 viewports it presses the real controls to switch vehicles and views in both directions. It confirms that the cargo rover opens first, that leaving a view pauses it and returning restores its state, that the side view equals the archived wheel and base poses, that both scout views keep the watch controls and the inset inside the 3D view, and that the results text matches the receipts. It also walks browser history, opens direct links, drives with the keyboard and checks the phone touch pedals.
 
 ```powershell
+.venv/Scripts/python.exe operator_ui/export_scout_native.py
 .venv/Scripts/python.exe operator_ui/export_rover_hub.py
 node operator_ui/check_rover_hub.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" submission/LoadWise-Rover.html results/rover-site
+.venv/Scripts/python.exe operator_ui/export_scout_native.py --check
 .venv/Scripts/python.exe operator_ui/export_rover_hub.py --check
 ```
 
-The last command also runs in host CI. It rebuilds the page in memory, compares it with the committed file and requires this folder's receipt to describe the same bytes.
+The last two commands also run in host CI. Each rebuilds its page in memory and compares it with the committed file. The second also requires this folder's receipt to describe the same bytes.
 
-Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg) · [Scout on QNX](desktop-results-scout.jpg)
-Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg) · [Scout on QNX](mobile-results-scout.jpg)
+Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout on QNX commands](desktop-scoutqnx.jpg) · [Scout factory courses](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg) · [Scout trial table](desktop-results-scout.jpg)
+Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout on QNX commands](mobile-scoutqnx.jpg) · [Scout factory courses](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg) · [Scout trial table](mobile-results-scout.jpg)
 [Browser receipt and checksums](browser.json)
 
 ## Limits
 
-One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 8 MB because it carries the recordings. The local operator console does not serve this page.
+One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 11.6 MB because it carries the recordings. The local operator console does not serve this page.

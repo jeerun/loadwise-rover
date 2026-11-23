@@ -29,6 +29,14 @@ for (const key of ["early", "late"]) {
     poses: JSON.parse(gunzipSync(await readFile(folder + "poses.json.gz"))).frames};
 }
 const proof = JSON.parse(await readFile("results/qnx_native/trial04/proof.json"));
+// The scout's QNX replay must show the native trials. Its factory view must show the archived host runs.
+const nativeFrames = {}, nativeReceipts = {}, hostSessions = {};
+for (const run of ["lever-1ms", "lever-2ms", "wheels-1ms", "wheels-2ms"]) {
+  nativeFrames[run] = gunzipSync(await readFile("results/scout-native/" + run + "/motion/frames.ndjson.gz")).toString().trim().split("\n").map(line => JSON.parse(line));
+  nativeReceipts[run] = JSON.parse(await readFile("results/scout-native/" + run + "/native.json"));
+  hostSessions[run] = JSON.parse(await readFile("results/scout-combined/" + run + "/combined.json")).session_id;
+  assert.equal(nativeFrames[run][0].session_id, nativeReceipts[run].session_id);
+}
 const target = JSON.parse(await readFile("results/robot_motion/target-screen.json"));
 const profiles = [{name: "desktop", width: 1280, height: 900, mobile: false}, {name: "mobile", width: 390, height: 844, mobile: true}];
 const file = pathToFileURL(path.resolve(html)).href;
@@ -89,13 +97,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await wait(async () => (await hub())?.ready.drive, name + " drive ready");
     let state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["drive", "cargo", "cargo/drive", ["drive"]]);
-    assert.deepEqual(state.ready, {drive: true, replay: false, scout: false, results: false});
+    assert.deepEqual(state.ready, {drive: true, replay: false, scoutqnx: false, scout: false, results: false});
     assert.deepEqual(await evaluate(`[...document.querySelectorAll("[role=tab]")].map(t=>[t.id,t.getAttribute("aria-selected")])`),
       [["tab-cargo", "true"], ["tab-scout", "false"], ["tab-results", "false"]]);
     assert.match(await evaluate(`document.getElementById("tab-cargo").textContent`), /4-wheel Cargo Rover/);
     assert.match(await evaluate(`document.getElementById("tab-scout").textContent`), /2-wheel Scout/);
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll("#hub-modes button")].map(b=>[b.querySelector("b").textContent,b.getAttribute("aria-pressed")])`),
-      [["Drive", "true"], ["QNX replay", "false"]]);
+    assert.deepEqual(await evaluate(`[document.getElementById("hub-modes-scout").hidden,...[...document.querySelectorAll("#hub-modes-cargo button")].map(b=>[b.querySelector("b").textContent,b.getAttribute("aria-pressed")])]`),
+      [true, ["Drive", "true"], ["QNX replay", "false"]]);
     assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /not a Gazebo or QNX measurement/);
     await wait(() => inside("drive", "w.drive3d.state().yardTriangles>1000&&w.drive3d.state().renderedFrames>3"), name + " yard rendered");
     seen.layout_drive = await layout(name + " drive");
@@ -104,7 +112,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await shot(name + "-drive");
 
     // 2. QNX replay is a separate, measured view. Leaving Drive pauses it.
-    await tap(top('#hub-modes [data-view="replay"]'), "QNX replay");
+    await tap(top('#hub-modes-cargo [data-view="replay"]'), "QNX replay");
     await wait(async () => (await hub()).ready.replay && await inside("replay", "Boolean(w.simDesk&&w.simDeskSide&&w.simDeskSide.state())"), name + " replay ready");
     state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["replay", "cargo", "cargo/qnx", ["replay"]]);
@@ -163,32 +171,76 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     seen.layout_replay = await layout(name + " replay");
     seen.side_view = lifted;
 
-    // 3. The scout is the other tab, with its watch controls and 2D inset.
-    await tap(top("#tab-scout"), "2-wheel Scout");
-    await wait(async () => (await hub()).ready.scout && await inside("scout", `Boolean(w.scoutFloor&&w.scoutFloor.state()&&w.scoutFloor.state().poses)`), name + " scout ready", 60000);
-    state = await hub();
-    assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["scout", "scout", "scout", ["scout"]]);
-    assert.equal(await evaluate(`getComputedStyle(document.getElementById("hub-modes")).display`), "none");
-    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /under host control.*Watch balance.*Watch fall.*QNX issuing all 11,600.*QNX results/);
-    assert.equal(await inside("replay", "w.simDesk.state().playing"), false);
-    const scout = () => inside("scout", "w.scoutFloor.state()");
-    assert.equal((await scout()).record_key, "recovery-lever-1ms");
-    const inset = () => inside("scout", `(()=>{const i=d.getElementById("balanceInset").getBoundingClientRect(),v=d.getElementById("floorView").getBoundingClientRect(),a=d.getElementById("watchActions");
+    // 3. The scout is the other tab. It opens on the runs that QNX commanded, with the watch controls and 2D inset.
+    const scoutState = view => () => inside(view, "w.scoutFloor.state()");
+    const inset = view => inside(view, `(()=>{const i=d.getElementById("balanceInset").getBoundingClientRect(),v=d.getElementById("floorView").getBoundingClientRect(),a=d.getElementById("watchActions");
       return {shown:getComputedStyle(d.getElementById("balanceInset")).display!=="none"&&getComputedStyle(a).display!=="none",w:i.width,h:i.height,
         inside:i.left>=v.left-1&&i.right<=v.right+1&&i.top>=v.top-1&&i.bottom<=v.bottom+1,vw:w.innerWidth,right:i.right,
-        buttons:[...a.querySelectorAll("button")].map(b=>b.textContent.replace(/^\\W+/,""))};})()`);
-    let corner = await inset();
-    assert.ok(corner.shown && corner.inside && corner.w > 70 && corner.h > 30 && corner.right <= corner.vw + 1, "2D side view sits inside the 3D view");
-    assert.deepEqual(corner.buttons, ["Watch balance", "Watch fall"]);
-    await tap(framed("scout", "watchFall"), "Watch fall");
-    const fall = await wait(async () => { const s = await scout(); return s.status === "running" && s.time_s >= 16.4 && s.time_s < 17.3 ? s : null; }, name + " fall replay");
-    assert.ok(fall.balance_inset.px_per_m > 0 && Math.abs(fall.balance_inset.time_s - fall.time_s) < 1e-9, "inset shares the 3D clock");
-    await wait(async () => { const s = await scout(); return Math.abs(s.balance_inset?.body_pitch_deg) > 60 ? s : null; }, name + " scout on the floor", 40000);
-    await inside("scout", `(d.getElementById("stage").scrollIntoView({block:"start"}),true)`);
-    await shot(name + "-scout");
-    await tap(framed("scout", "watchBalance"), "Watch balance");
-    const balance = await wait(async () => { const s = await scout(); return s.status === "running" && s.time_s < .8 ? s : null; }, name + " balance replay");
-    assert.equal(balance.playback_rate, .5);
+        buttons:[...a.querySelectorAll("button")].map(b=>b.textContent.replace(/^\\W+/,"")),
+        course:getComputedStyle(d.getElementById("floorCourse").closest("label")).display};})()`);
+    const watched = async (view, label) => {
+      const read = scoutState(view);
+      const corner = await inset(view);
+      assert.ok(corner.shown && corner.inside && corner.w > 70 && corner.h > 30 && corner.right <= corner.vw + 1, label + ": 2D side view sits inside the 3D view");
+      assert.deepEqual(corner.buttons, ["Watch balance", "Watch fall"]);
+      await tap(framed(view, "watchFall"), label + " Watch fall");
+      const fall = await wait(async () => { const s = await read(); return s.status === "running" && s.time_s >= 16.4 && s.time_s < 17.3 ? s : null; }, name + " " + label + " fall replay");
+      assert.ok(fall.balance_inset.px_per_m > 0 && Math.abs(fall.balance_inset.time_s - fall.time_s) < 1e-9, label + ": inset shares the 3D clock");
+      await wait(async () => { const s = await read(); return Math.abs(s.balance_inset?.body_pitch_deg) > 60 ? s : null; }, name + " " + label + " scout on the floor", 40000);
+      await inside(view, `(d.getElementById("stage").scrollIntoView({block:"start"}),true)`);
+      await shot(name + "-" + view);
+      await tap(framed(view, "watchBalance"), label + " Watch balance");
+      const balance = await wait(async () => { const s = await read(); return s.status === "running" && s.time_s < .8 ? s : null; }, name + " " + label + " balance replay");
+      assert.equal(balance.playback_rate, .5);
+      return corner;
+    };
+    await tap(top("#tab-scout"), "2-wheel Scout");
+    const qnxScout = scoutState("scoutqnx");
+    await wait(async () => (await hub()).ready.scoutqnx && (await qnxScout())?.poses, name + " scout QNX replay ready", 60000);
+    state = await hub();
+    assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["scoutqnx", "scout", "scout/qnx", ["scoutqnx"]]);
+    assert.deepEqual(await evaluate(`[document.getElementById("hub-modes-cargo").hidden,...[...document.querySelectorAll("#hub-modes-scout button")].map(b=>[b.querySelector("b").textContent,b.getAttribute("aria-pressed")])]`),
+      [true, ["QNX replay", "true"], ["Factory courses", "false"]]);
+    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /QNX 8\.0\.0 x86_64 process issued every wheel torque and lever reference: 2,900 replies.*Watch balance.*Watch fall/);
+    assert.equal(await inside("replay", "w.simDesk.state().playing"), false);
+    assert.match(await inside("scoutqnx", `d.getElementById("qnxNote").textContent`), /^QNX 8\.0\.0 issued every wheel torque and lever reference in this recording · 2,900 replies, each equal to the host law$/);
+    // The recording on screen is the native trial itself: its session and its link poses.
+    const seekTo = async (view, row, key) => {
+      await inside(view, `(()=>{const e=d.getElementById("recordSeek");e.value=${JSON.stringify(String(row.time_s + .01))};e.dispatchEvent(new Event("change",{bubbles:true}));return true;})()`);
+      const shown = await wait(async () => { const s = await scoutState(view)(); return s.record_key === key && s.time_s === row.time_s ? s : null; }, name + " " + view + " seek to " + row.time_s);
+      assert.equal(shown.run_id, row.session_id);
+      assert.deepEqual(shown.poses, Object.fromEntries(row.links.map((id, i) => [id, row.poses[i]])));
+      return shown;
+    };
+    const nativeLever = nativeFrames["lever-1ms"], near = (rows, t) => rows.reduce((a, b) => Math.abs(a.time_s - t) <= Math.abs(b.time_s - t) ? a : b);
+    assert.equal((await qnxScout()).run_id, nativeReceipts["lever-1ms"].session_id);
+    for (const t of [.01, 16.96, 17.48, 18.82, 20.92, 29]) await seekTo("scoutqnx", near(nativeLever, t), "recovery-lever-1ms");
+    const qnxCorner = await watched("scoutqnx", "QNX replay");
+    assert.equal(qnxCorner.course, "none", "the QNX replay has one course and hides the course selector");
+    // Every native recording is selectable, and each is the trial its receipt names.
+    for (const [policy, step] of [["wheels", "2"], ["lever", "2"], ["wheels", "1"]]) {
+      await inside("scoutqnx", `(()=>{for(const [id,v] of [["recoveryPolicy",${JSON.stringify(policy)}],["recoveryStep",${JSON.stringify(step)}]]){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}d.getElementById("again").click();return true;})()`);
+      const key = "recovery-" + policy + "-" + step + "ms", run = policy + "-" + step + "ms";
+      const playing = await wait(async () => { const s = await qnxScout(); return s.record_key === key && s.status === "running" ? s : null; }, name + " native " + key);
+      assert.equal(playing.run_id, nativeReceipts[run].session_id);
+      await seekTo("scoutqnx", nativeFrames[run].at(-1), key);
+    }
+    seen.layout_scoutqnx = await layout(name + " scout QNX replay");
+
+    // 3b. The second scout view replays every factory course under host control.
+    await tap(top('#hub-modes-scout [data-view="scout"]'), "Factory courses");
+    const scout = scoutState("scout");
+    await wait(async () => (await hub()).ready.scout && (await scout())?.poses, name + " scout factory ready", 60000);
+    state = await hub();
+    assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["scout", "scout", "scout/factory", ["scout"]]);
+    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /under host control.*Watch balance.*Watch fall.*QNX replay shows the fall with QNX issuing the commands/);
+    const archived = (await scout());
+    assert.equal(archived.record_key, "recovery-lever-1ms");
+    assert.equal(archived.run_id, hostSessions["lever-1ms"]);
+    assert.notEqual(archived.run_id, nativeReceipts["lever-1ms"].session_id);
+    const hostCorner = await watched("scout", "Factory courses");
+    assert.notEqual(hostCorner.course, "none");
+    assert.equal(await inside("scout", `d.getElementById("floorCourse").options.length`), 6);
     seen.layout_scout = await layout(name + " scout");
 
     // 4. Back to the cargo rover: it returns to the view that was open, in the state it was left.
@@ -196,11 +248,12 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.visible], ["replay", "cargo", ["replay"]]);
     // A hidden frame is not painted, so read the recording itself rather than its last drawn frame.
-    const held = () => inside("scout", `w.scoutFloorRecording.request("state","GET").then(s=>({status:s.status,time_s:s.time_s,label:d.body.dataset.status}))`);
-    const stopped = await wait(async () => { const s = await held(); return s.status === "paused" && s.label === "paused" ? s : null; }, name + " scout pauses when hidden");
+    const heldIn = view => inside(view, `w.scoutFloorRecording.request("state","GET").then(s=>({status:s.status,time_s:s.time_s,label:d.body.dataset.status}))`);
+    const held = async () => ({factory: await heldIn("scout"), qnx: await heldIn("scoutqnx")});
+    const stopped = await wait(async () => { const s = await held(); return Object.values(s).every(v => v.status === "paused" && v.label === "paused") ? s : null; }, name + " both scout views pause when hidden");
     const kept = await inside("replay", `({t:w.simDesk.state().t,run:w.simDeskSide.state().run})`);
     assert.deepEqual([Math.abs(kept.t - windows.pass[1]) < 1e-9, kept.run], [true, "early"]);
-    await tap(top('#hub-modes [data-view="drive"]'), "Drive");
+    await tap(top('#hub-modes-cargo [data-view="drive"]'), "Drive");
     state = await hub();
     assert.deepEqual([state.view, state.route, state.visible], ["drive", "cargo/drive", ["drive"]]);
     const resumed = await inside("drive", "w.drive3d.state()");
@@ -220,7 +273,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       proof.run_id, "GCC " + results.platform.compiler_version, "VirtualBox " + results.platform.virtualbox_version, "MsgSend", "TimerTimeout", "SIGEV_PULSE_INIT",
       "ETIMEDOUT", "Where to verify it", "runtime/governord.cpp:" + 147,
       results.build.image_command, results.build.compile_command, ...results.build.invocations,
-      "Two-wheel scout with QNX in the loop", "11,600", "runtime/scout_balance.cpp", "recordings on the scout tab are host-controlled runs",
+      "Two-wheel scout with QNX in the loop", "11,600", "runtime/scout_balance.cpp", "The scout tab opens on those four recordings",
       "Identical to the same-session host repeat on all 2,900 control ticks", "Identical to the archived host run on all 2,900 control ticks",
       "Identical to the archived host run for 356 ticks", "upright 20.91 s", "upright 20.87 s", "Floor contact at 17.716 s", "Floor contact at 18.248 s"];
     // The scout table is the audit of the four native trials, row for row.
@@ -256,28 +309,34 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-scout");
-    await tap(top("#panel-results .go"), "Open the QNX replay");
+    await tap(top("#scout-on-qnx .go"), "Watch the fall on QNX commands");
+    assert.equal((await hub()).view, "scoutqnx");
+    await tap(top("#tab-results"), "QNX results again");
+    await tap(top("#panel-results .pair .go"), "Open the QNX replay");
     assert.equal((await hub()).view, "replay");
 
     // 6. Browser history walks the same switches backwards and forwards.
-    for (const [move, view] of [["back", "results"], ["back", "drive"], ["back", "replay"], ["back", "scout"], ["forward", "replay"], ["forward", "drive"]]) {
+    for (const [move, view] of [["back", "results"], ["back", "scoutqnx"], ["back", "results"], ["back", "drive"], ["back", "replay"], ["back", "scout"],
+                                ["back", "scoutqnx"], ["forward", "scout"], ["forward", "replay"], ["forward", "drive"]]) {
       await evaluate(`(history.${move}(),true)`);
       await wait(async () => (await hub()).view === view, name + " history " + move + " to " + view, 5000);
     }
     // 7. Repeated fast switching settles on exactly one visible view.
-    for (let i = 0; i < 6; i++) await evaluate(`(["scout","replay","results","drive","scout","drive","replay"].forEach(v=>loadwiseHub.show(v)),true)`);
+    for (let i = 0; i < 6; i++) await evaluate(`(["scout","replay","scoutqnx","results","drive","scout","drive","scoutqnx","replay"].forEach(v=>loadwiseHub.show(v)),true)`);
     await tap(top("#tab-scout"), "Scout again");
+    assert.deepEqual([(await hub()).view, (await hub()).visible], ["scoutqnx", ["scoutqnx"]], "the scout tab returns to its last view");
     await tap(top("#tab-cargo"), "Cargo again");
     state = await hub();
     assert.deepEqual([state.view, state.visible], ["replay", ["replay"]]);
-    assert.ok(state.switches > 40);
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll("#hub-stage>iframe")].map(f=>f.hidden)`), [true, false, true]);
+    assert.ok(state.switches > 50);
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll("#hub-stage>iframe")].map(f=>[f.id,f.hidden])`),
+      [["frame-drive", true], ["frame-replay", false], ["frame-scoutqnx", true], ["frame-scout", true]]);
     if (!mobile) {
       // 8. Keyboard: arrows move between tabs, and the driving keys reach the yard without a click inside it.
       await evaluate(`(document.getElementById("tab-cargo").focus(),true)`);
-      for (const [key, view] of [["ArrowRight", "scout"], ["ArrowRight", "results"], ["ArrowLeft", "scout"], ["ArrowLeft", "replay"]]) {
+      for (const [key, vehicle] of [["ArrowRight", "scout"], ["ArrowRight", "results"], ["ArrowLeft", "scout"], ["ArrowLeft", "cargo"]]) {
         for (const type of ["keyDown", "keyUp"]) await cdp("Input.dispatchKeyEvent", {type, key, code: key});
-        await wait(async () => (await hub()).view === view, name + " " + key + " to " + view, 5000);
+        await wait(async () => (await hub()).vehicle === vehicle, name + " " + key + " to " + vehicle, 5000);
       }
       await evaluate(`(loadwiseHub.show("drive"),document.activeElement.blur(),true)`);
       await tap(framed("drive", "reset"), "Reset");
@@ -296,7 +355,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       seen.touch = touch;
     }
     // 9. Direct links open one view without starting the others.
-    for (const [hash, view, tab] of [["#scout", "scout", "tab-scout"], ["#qnx-results", "results", "tab-results"], ["#cargo/qnx", "replay", "tab-cargo"]]) {
+    for (const [hash, view, tab] of [["#scout", "scoutqnx", "tab-scout"], ["#scout/factory", "scout", "tab-scout"], ["#qnx-results", "results", "tab-results"],
+                                     ["#cargo/qnx", "replay", "tab-cargo"]]) {
       await cdp("Page.navigate", {url: "about:blank"});
       await cdp("Page.navigate", {url: file + hash});
       await wait(async () => { const s = await hub(); return s && s.view === view && s.ready[view] ? s : null; }, name + " direct link " + hash, 60000);
