@@ -52,4 +52,13 @@ On the project workstation the owner deployed the license to their own account. 
 
 In Software Center choose Add Installation, expand QNX Software Development Platform 8.0, select its baseline, and choose Conservative as the update policy for 8.0.6. Use an empty SDK installation path. Check the actual installed qnxsdp-env.bat and q++ targets before building the image. Run the read-only readiness check from the repository root with the project Python interpreter and runtime/qnx_preflight.py. [Actual preflight](../results/qnx_preflight/windows.json) · [Target runbook](QNX_RUNTIME.md) · [8.0.6 release instructions](https://developers.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.6_prod_release_notes/8.0.6_rn.html)
 
-On this machine the installer launched the graphical client at elevated Windows integrity. The user signed in there. Windows restricted automation of that window, and the separate standard-user command-line client returned “Request requires authorization” for repository synchronization. Continue from Add Installation in the signed-in window. Leave any duplicate-instance prompt closed. The downloaded installer and personal entitlement remain outside Git. [Official CLI authentication guidance](https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html)
+On this machine the standard-user command-line client initially returned “Request requires authorization” for repository synchronization. The owner completed installation in the signed-in graphical client. Cross-compilation and native execution subsequently succeeded. The compiler enumerated gcc_ntox86_64, and a generated guest reported QNX 8.0.0 / x86_64. [Final readiness check](../results/qnx_preflight/commissioned.json) · [Build and boot the verified guest](QNX_VM_WINDOWS.md) · [Native proof](TARGET_PROOF.md) · [QSC authentication](https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html)
+
+For a repeat of the commissioned workstation check, set the variables below to the owner's actual SDP directory, IPv4 address, per-image pinned host file, private identity file and guest account. The guest IP is allocated by DHCP; retrieve it again after a restart. Re-run the native proof after a new image or reboot to populate the per-session target directory for the route tool.
+
+```powershell
+.\.venv\Scripts\python.exe runtime/qnx_preflight.py --sdk $sdk --guest $guestIPv4 --guest-user $guestAccount --known-hosts $knownHosts --identity-file $identity --qnx-ssh-sha2 --require-ready
+.\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
+```
+
+The second command enables the local console's **Run on QNX guest** button using the owner's private configuration. The ordinary console starts without this configuration and opens recorded QNX sessions. [Configuration fields and measured browser launch](OPERATOR.md#launch-a-native-mission-from-the-dashboard)

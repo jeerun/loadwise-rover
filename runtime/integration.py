@@ -69,6 +69,25 @@ EVENTS = {
 }
 
 
+def expiry_latch_held(before_delay, delayed, restored):
+    """Observe the actuator's own latch through expiry, fresh traffic and the wait for rearm."""
+    generation = before_delay["authorization"]
+    if before_delay["host_blocked_through"] >= generation or not restored:
+        return False
+    expiry = next((i for i, row in enumerate(delayed)
+                   if row["reason"] == "HOST_EXPIRED" and row["observed_mps"] > 0), None)
+    if expiry is None:
+        return False
+    held = all(row["authorization"] == generation and row["host_blocked_through"] >= generation
+               and row["target_mps"] == 0 for row in delayed[expiry:] + restored)
+    # The governor can also be disarmed. Its fresh REARM reply already requests zero,
+    # so the host has no positive request to replace with HOST_REARM on that tick.
+    fresh = any(row["accepted_authorization"] == generation and
+                row["state_seq"] >= restored[0]["sent_state_seq"] > 0 and
+                row["reason"] in ("HOST_REARM", "REARM") for row in restored)
+    return held and fresh
+
+
 def run(args, daemon, run_id, peer, output):
     proc, incoming = launch_planner()
     mode = "external" if daemon is None else "host-loopback"
@@ -123,8 +142,9 @@ def run(args, daemon, run_id, peer, output):
                 rows.append(dict(tick=tick, sim_ms=tick*20, host_elapsed_ms=round((now-start)*1000, 2),
                                  governor_elapsed_ms=actuator.governor_elapsed, state_seq=actuator.source_seq,
                                  command_seq=actuator.command_seq, authorization=generation,
+                                 host_blocked_through=actuator.floor, accepted_authorization=actuator.accepted_generation,
                                  position_m=round(position, 6), velocity_mps=round(velocity, 6),
-                                 target_mps=round(actuator.target, 6), reason=actuator.reason,
+                                 target_mps=actuator.target, reason=actuator.reason,
                                  infeasible=actuator.infeasible, sent_state_seq=link.seq,
                                  probe=link.probe, measured_sim_ms=sample_tick*20, observed_mps=round(sample_speed, 6),
                                  clearance_m=round(clearance, 6), nominal_mps=nominal,
@@ -153,7 +173,7 @@ def run(args, daemon, run_id, peer, output):
         "planner_recovery_moves": moved(175, 200),
         "delayed_commands_expire_at_host": saw(200, 225, "HOST_EXPIRED"),
         "late_command_rejected": link.rejected.get("EXPIRED_SOURCE", 0) > 0,
-        "host_latches_expiry": saw(225, 240, "HOST_REARM"),
+        "host_latches_expiry": expiry_latch_held(window(199, 200)[0], window(200, 225), window(225, 240)),
         "actuator_rearm_moves": moved(250, 270),
         "first_step_after_host_stall_brakes": rows[269]["target_mps"] == 0 and rows[269]["reason"] == "HOST_EXPIRED",
         "fresh_rearm_after_stall": moved(300, 325),

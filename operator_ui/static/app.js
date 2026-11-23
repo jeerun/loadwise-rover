@@ -64,8 +64,12 @@ function buttonState() {
   el("step").options[1].disabled = engine === "udp";
   el("route-case").options[1].disabled = gazebo;
   el("route-case").options[2].disabled = engine !== "udp";
-  el("run-route").firstChild.textContent = el("route-case").value === "producer-loss" ? "Run producer-loss trial " : "Run three policies ";
+  el("run-route").firstChild.textContent = el("route-case").value === "producer-loss" ? "Run host producer-loss trial " :
+    engine === "udp" ? "Run three host policies " : "Run three policies ";
   el("trial").disabled = pending || !library.supervisor_ready;
+  el("native-owner").hidden = !library.native_ready || engine !== "udp" || el("route-case").value !== "ordinary";
+  el("run-native").disabled = pending;
+  el("native-policy").disabled = pending;
   el("search").disabled = pending || !library.campaign_ready;
   el("replay").disabled = pending || !library.campaign_ready || !record?.reduction;
   el("replay-all").disabled = pending || !library.campaign_ready;
@@ -155,9 +159,12 @@ async function openRecord(key) {
     profileInfo();
   }
   el("case").replaceChildren(...record.cases.map(c => option(c, pretty(c))));
-  el("record-type").textContent = record.engine === "udp" ? "LW2 / " + record.execution + " / " + record.adapter :
+  const native = record.target_proof;
+  const producer = native ? "QNX " + native.release + " / " + native.architecture :
+    record.runtime_mode === "external" ? "External / target identity unverified" : pretty(record.runtime_mode);
+  el("record-type").textContent = record.engine === "udp" ? "LW2 / " + record.producer_label :
     gazebo ? record.engine_name + " / Wheel-torque route" : route ? "Finite planar plant / Host trace" : runtime ?
-    "UDP fault trial / " + pretty(record.runtime_mode) : "Straight-line braking / Host trace";
+    "LW1 / " + producer : "Straight-line braking / Host trace";
   el("record-note").textContent = record.archive ? "Pack archive • Historical host evidence" :
     "Saved experiment • " + (gazebo ? num(record.physics_step_s*1000, 0) + " ms physics · " +
       Object.keys(record.members).length + " policies" : route ? "Finite planar dynamics" : runtime ? "Run " + record.run_id :
@@ -169,12 +176,29 @@ async function openRecord(key) {
   el("path-view").hidden = !route;
   el("reduction-panel").hidden = record.kind !== "campaign";
   el("supervision-panel").hidden = !runtime;
+  el("target-panel").hidden = !native;
   el("comparison-panel").hidden = runtime;
   el("policy").disabled = runtime;
   if (runtime) {
     el("policy").value = record.metrics[record.cases[0]][0].policy;
+    el("fault-schedule").hidden = !record.events.length;
     el("event").replaceChildren(option("", "Select event"), ...record.events.map(e => option(e.tick, "Tick " + e.tick + " · " + e.event)));
     describe("checks", Object.entries(record.checks).map(([key, ok]) => [pretty(key), ok ? "Passed" : "Failed"]));
+  }
+  if (native) {
+    describe("target-facts", [["Governor", producer + " / " + native.adapter],
+      ["Simulated plant", record.host_platform + " / finite 1-D"],
+      ["Target processes", "Governor " + native.governor_pid + " / receiver " + native.receiver_pid],
+      ["Session", native.run_id], ["Deployed SHA-256", native.binary_sha256],
+      ["Build revision", native.revision], ["After-receive timeout", native.reply_probe]]);
+    const ref = record.windows_reference;
+    el("reference-block").hidden = !ref;
+    if (ref) {
+      el("reference-note").textContent = "Final clearance was " + num(record.clearance_m, 3) + " m on QNX and " +
+        num(ref.clearance_m, 3) + " m on Windows. Both runs use matching sources, initial state, policy and plant step. " +
+        "Rejected commands: " + Object.values(record.rejected).reduce((a,b) => a+b,0) + " on QNX, " + ref.rejected + " on Windows.";
+      el("reference-link").href = "/?" + new URLSearchParams({record:ref.record});
+    }
   }
   const available = new Set(record.metrics[record.cases[0]].map(r => r.policy || r.mode));
   for (const o of el("policy").options) o.disabled = !available.has(o.value);
@@ -227,7 +251,7 @@ async function showCase() {
   const rows = record.metrics[scenario];
   const title = pretty(scenario).replace(/^./, s => s.toUpperCase());
   el("case-name").textContent = route ? title + ({late_stop:" / Late stop","producer-loss":" / Producer loss", ordinary:" / Turn and stop"}[record.scenario] || "") :
-    record.kind === "runtime" ? title + " / Fault sequence" : title;
+    record.kind === "runtime" ? title + (record.scenario === "mission" ? " / Docking mission" : " / Fault sequence") : title;
   el("margin-head").textContent = gazebo ? "Max. |roll|" : route ? "Min. analytic margin" : "Min. clearance";
   el("risk-head").textContent = gazebo ? "Max. wheel gap" : route ? "Infeasible steps" : "Envelope breach";
   el("comparison").replaceChildren();
@@ -268,15 +292,22 @@ async function updateTrace() {
   if (row.initial_physically_infeasible) decisions.push(["Initial state", "Physically infeasible"]);
   const params = record.parameters;
   if (physicalEngine(record.engine)) {
+    const member = record.native_members?.[policy];
+    if (member) decisions.push(["Governor target", record.producer_label], ["Target processes",
+      "Governor " + member.governor_pid + " / receiver " + member.receiver_pid],
+      ["Packet audit", member.joined + " positive target samples matched to state and command"],
+      ["Deployed SHA-256", member.binary_sha256], ["Build revision", member.revision]);
     if (row.max_pitch_deg != null) decisions.push(["Maximum |pitch|", num(row.max_pitch_deg,3)+"°"]);
     if (row.max_contact_slip_mps != null) decisions.push(["Maximum estimated contact slip", num(row.max_contact_slip_mps,3)+" m/s"]);
     if (row.min_margin_m != null) decisions.push(["Minimum analytic margin", num(row.min_margin_m,3)+" m"]);
     if (row.run_id) decisions.push(["Network run ID",row.run_id]);
     if (row.expiry_after_kill_ms != null) decisions.push(["Host expiry after producer termination",num(row.expiry_after_kill_ms,1)+" ms"]);
+    if (row.expiry_after_stop_request_ms != null) decisions.push(["Host expiry after guest stop request",num(row.expiry_after_stop_request_ms,1)+" ms"]);
     decisions.push(["Maximum cross-track error", num(row.max_cross_track_m, 3) + " m"],
       ["Crossed stop line", row.line_crossing ? "Yes" : "No"], ["Rollover", row.rollover ? "Yes" : "No"]);
   }
   if (record.kind === "runtime") {
+    if (record.clearance_m != null) decisions.push(["Final clearance", num(record.clearance_m, 3) + " m"]);
     for (const [reason, n] of Object.entries(record.rejected)) decisions.push(["Rejected: " + pretty(reason), n + " commands"]);
   }
   if (params?.com_m) decisions.push(["Recorded COM (x, y, z)", params.com_m.map(v => num(v, 3)).join(", ") + " m"]);
@@ -359,7 +390,10 @@ function draw() {
 
 async function run(action) {
   let data = {action};
-  if (action === "route" || physicalEngine(action)) {
+  if (action === "native") {
+    data.profile = el("profile").value;
+    data.policy = el("native-policy").value;
+  } else if (action === "route" || physicalEngine(action)) {
     data.profile = el("profile").value;
     data.scenario = el("route-case").value;
     data.step = Number(el("step").value);
@@ -370,7 +404,8 @@ async function run(action) {
   } else if (action !== "supervise") data.record = record.id;
   pending = true;
   buttonState();
-  notice(physicalEngine(action) ? "Executing the Gazebo experiment…" : action === "route" ? "Executing the three host policies…" : action === "supervise" ?
+  notice(action === "native" ? "Running the selected QNX policy with the host Gazebo plant…" :
+    physicalEngine(action) ? "Executing the Gazebo experiment…" : action === "route" ? "Executing the three host policies…" : action === "supervise" ?
     "Running the local fault trial with independent actuator expiry…" : "Executing GuardianLab on the host…");
   try {
     const result = await api("/api/run", {}, {method:"POST", headers:{"Content-Type":"application/json",
@@ -420,6 +455,7 @@ async function init() {
   el("path-view").onclick = () => { view="path"; draw(); };
   el("speed-view").onclick = () => { view="speed"; draw(); };
   el("run-route").onclick = guarded(() => run(physicalEngine(el("engine").value) ? el("engine").value : "route"));
+  el("run-native").onclick = guarded(() => run("native"));
   el("search").onclick = guarded(() => run("search"));
   el("replay").onclick = guarded(() => run("replay"));
   el("replay-all").onclick = guarded(() => run("replay_all"));

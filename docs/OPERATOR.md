@@ -32,6 +32,47 @@ Open **Supervisor** and select **Run host fault trial**. It starts its own local
 
 ## Browser acceptance
 
+### Inspect a QNX session
+
+From **Supervisor**, follow **Inspect native target sessions**. The read-only page also opens at `/target`. Select a receipt and a guest check to inspect the recorded standard output, error output, process exit and verdict. A completed instruction sequence and its docking trace have separate checks. The page preserves earlier failed and partial attempts. The first session recorded a genuine Hello QNX 8.0.0 and six governor responses before the host validator rejected a one-unit-in-the-last-place difference in a CLEAR response. The second attempt recorded a failing protocol-suite decimal equality check. [First attempt](../results/qnx_native/trial01/proof.json) · [Second attempt](../results/qnx_native/trial02/proof.json)
+
+To inspect results shared by another teammate, place the reviewed session directory under `results/` with its original `proof.json` and `dock/{integration.json,trace.csv}`. The optional `faults/` directory has the same structure. For Gazebo, retain `native.json`, `mission.json`, `world.sdf`, `trace.csv` and `packets.csv.gz` together in the original policy directory. Preserve file bytes and reload the console. The native view discovers the QNX target owner's canonical receipts. [Native capture procedure](TARGET_PROOF.md)
+
+The LW1 dock link requires a passed suite, the matching guest processor and deployed governor digest, the same run ID in the QNX pulse service's READY line, distinct governor/receiver PIDs, and exact SHA-256 matches for both host-side motion files. The QNX ZIP preserves the original proof/dock directory layout. The native panel links to a Windows reference when the policy, profile version, initial state, simulation step, scenario and complete source hash map agree. It compares measured clearances and rejected commands. The browser keeps simulation, host and governor clocks separate.
+
+LW2 associates each policy with its own session, process IDs, deployed route governor, raw suite receipt, exact world, trace and packet bytes. **Run three host policies** starts fresh Windows or Linux host producers. An external attachment without a matching native receipt shows **External / target identity unverified**. The manually attached Windows negative control reports **External Windows / host-poll** from its correlated launch receipt. [External Windows control](../results/gazebo_network/external_loopback/external_launch.json)
+
+The following host checks were executed in Windows PowerShell with the project Python, Node and Chrome. The Python unit tests use temporary synthetic receipts to exercise wrong run IDs, changed bytes, incomplete suites and shared PIDs. The capture command accepts only real evidence files from the repository for screenshots. Choose a new output directory.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v operator_ui.test_target_records
+.\.venv\Scripts\python.exe operator_ui/check_api.py
+node operator_ui/check_target.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" build/native-ui-check-repeat
+```
+
+For a judge walkthrough, show the guest Hello output, select **Timeout after server receipt**, then open a correlated motion trace. The chart shows the physical plant on Windows and identifies the producer independently. Use the recorded run ID, source sequence and command sequence when discussing a decision. Download its ZIP. A native docking claim covers the matching one-dimensional trial. Use the LW2 link and its separate route receipt when discussing the actual curved Gazebo mission.
+
+### Launch a native mission from the dashboard
+
+The target owner boots the verified guest and completes its native proof. The console reuses the existing pinned SSH access and the already deployed binary. Create a private JSON file in a local, ignored location. It takes five fields: `guest` (verified IPv4 address), `user` (authorized SSH account), `identity_file` (absolute path to the existing identity file), `known_hosts` (absolute path to the pinned host-key file), and `proof` (path to the passed proof in this checkout, such as `results/qnx_native/trial04/proof.json`). The optional `ssh_port` defaults to 22. Store only file paths in this configuration. The browser receives a readiness flag. The key, account and host-key paths stay with the owner.
+
+```powershell
+# $ownerConfig is the absolute path to the owner's private JSON file.
+.\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
+```
+
+Open the printed address. Choose **Missions → Gazebo / network governor → Turn and stop**, set the profile and **QNX guest policy**, then click **Run on QNX guest**. The existing native campaign runner verifies the guest identity and deployed route governor for this run. The operator opens its correlated recorded result after the campaign returns. The separate host button runs three local policies. Each browser action writes into its own `results/operator/` subdirectory. Coordinate ownership of the shared target before starting a session.
+
+The automated Chrome acceptance used these same controls with a real QNX guest and a raised, centered adaptive mission. It observed docking, 300 trace samples and 258 positive samples joined to the wire capture. Run the check on the single target-owner workstation with a fresh report filename. [Actual launch](../results/console_acceptance/native/launch.json) · [Real guest screenshot](../results/console_acceptance/native/native-gazebo.png) · [Target session screenshot](../results/console_acceptance/native/hello.png)
+
+The example native ZIP in `assets/local/loadwise-qnx-evidence.zip` was downloaded from the console's actual export endpoint for the first-block raised, centered comparison. It contains 16 files covering all three policies, including the common target suite and each policy's native receipt, mission, world, trace and packet capture. All 16 decompressed files matched the original evidence byte-for-byte. [Export checksums](../results/console_acceptance/native/export.json)
+
+```powershell
+node operator_ui/check_native_launch.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" $ownerConfig build/native-launch-repeat.json raised_centered adaptive
+```
+
+### Host browser checks
+
 The recorded Windows check used Chrome 157, Node 24 and the project Python environment. The browser starts in an isolated temporary profile. A new output directory is required. This command was exercised with `results/console_acceptance` as its destination.
 
 ```powershell
@@ -68,3 +109,17 @@ Get-FileHash -Algorithm SHA256 assets/local/rehearsal-repeat.mp4
 ```
 
 Encoding uses FFmpeg's image concat input, H.264, a caption band and AAC. Omit `--narrate` for a caption-only rehearsal. The generated receipt records the actual stream formats, duration, byte count, digest, experiment IDs and spoken text. [FFmpeg concat documentation](https://ffmpeg.org/ffmpeg-formats.html#concat) · [FFmpeg filter reference](https://ffmpeg.org/ffmpeg-filters.html)
+
+## Native judge candidate
+
+The first native cut is `assets/local/loadwise-qnx-demo.mp4`, 162.000 s, H.264 1280×820 at 24 fps with English mono AAC narration and burned-in captions. It uses 200 real Chrome frames across 17 scenes. The renderer decoded the full file and the team inspected extracted frames for caption bounds and producer attribution. Its SHA-256 is `eea6ffb0eac8c783a0647d9ee03ce211c5d7459d27f6b98c6ce53ad25a34e708`. [Video manifest, captions and evidence IDs](../results/console_acceptance/native/video.json) · [Scene list](DEMO.md)
+
+The following workflow was exercised on the recording workstation using the installed Gazebo environment's FFmpeg. Choose fresh destinations. The native mode requires a verified guest-controlled dock; it discovers the correlated curved and producer-loss trials in the supplied checkout and executes a fresh reduced-case replay. Each MP4 remains a local, owner-reviewed release candidate.
+
+```powershell
+$encoder = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/.pixi/envs/default/Library/bin/ffmpeg.exe'
+node operator_ui/record_demo.mjs .\.venv\Scripts\python.exe "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" build/native-capture-repeat --native
+.\.venv\Scripts\python.exe operator_ui/encode_demo.py build/native-capture-repeat assets/local/native-repeat.mp4 --ffmpeg $encoder --font "$env:WINDIR/Fonts/segoeui.ttf" --narrate
+& $encoder -v error -i assets/local/native-repeat.mp4 -f null -
+Get-FileHash -Algorithm SHA256 assets/local/native-repeat.mp4
+```

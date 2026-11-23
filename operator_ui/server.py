@@ -24,7 +24,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.parameters import PROFILES, parameters
-from operator_ui import gazebo_records, rollover_records
+from operator_ui import gazebo_records, native_launch, rollover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
 RESULTS = ROOT / "results"
@@ -58,16 +58,24 @@ def catalog():
             if key == "." or key.startswith(".") or key in records:
                 continue
             entry = {"id": key, "kind": kind, "archive": key in {"starter_run", "starter_replay"}}
-            if kind in ("route", "campaign"):
-                try:
-                    manifest = read_json(path)
-                except (OSError, ValueError):
-                    continue
-                if kind == "campaign" and not (
-                        isinstance(manifest.get("scenario_ids"), list) and isinstance(manifest.get("runs"), list)):
-                    continue
+            try:
+                manifest = read_json(path)
+            except (OSError, ValueError):
+                continue
+            if not isinstance(manifest, dict):
+                continue
+            if kind == "campaign" and not (
+                    isinstance(manifest.get("scenario_ids"), list) and isinstance(manifest.get("runs"), list)):
+                continue
             if kind == "route":
                 entry.update(profile=manifest.get("profile"), scenario=manifest.get("case"), engine="planar")
+            if kind == "runtime":
+                if not all(k in manifest for k in ("profile", "policy", "mode", "checks", "events",
+                                                   "run_id", "rejected_commands", "trace")):
+                    continue
+                proof = target_records.plant_proof(RESULTS, path.parent, manifest)
+                if proof:
+                    entry.update(target_proof=proof, label=f"QNX {proof['release']} · LW1 {proof['trial']} · {key}")
             records[key] = entry
     return records
 
@@ -93,7 +101,11 @@ def load_record(key):
         reduction = None
         entry.update(events=manifest["events"], checks=manifest["checks"],
                      rejected=manifest["rejected_commands"], runtime_mode=manifest["mode"],
-                     run_id=manifest["run_id"])
+                     scenario=manifest.get("scenario"), run_id=manifest["run_id"],
+                     host_platform=manifest.get("host_platform"), clearance_m=manifest.get("final_clearance_m"),
+                     completed=manifest.get("completed"))
+        if entry.get("target_proof", {}).get("trial") == "dock":
+            entry["windows_reference"] = target_records.matched_windows_dock(RESULTS, manifest)
     else:
         manifest = read_json(checked_child(path, "campaign.json"))
         cases = manifest["scenario_ids"]
@@ -128,6 +140,8 @@ def matched_loads(key):
         matches = {}
         for item in gazebo_records.groups(RESULTS).values():
             if item["family"] != record["family"]:
+                continue
+            if record.get("native_members") and Path(item["id"]).parent != Path(record["id"]).parent:
                 continue
             manifest = gazebo_records.manifest(RESULTS, item)
             p = manifest["parameters"]
@@ -167,6 +181,11 @@ def evidence_zip(key):
         for folder in record["members"].values():
             names.update(folder+"/"+name for name in ("mission.json", "trace.csv", "world.sdf", "packets.csv.gz"))
             names.add((Path(folder).parent/"operator.json").as_posix())
+            if record.get("producer_label") == "External Windows / host-poll":
+                names.add(folder + "/external_launch.json")
+        for policy, proof in record.get("native_members", {}).items():
+            names.add(record["members"][policy] + "/native.json")
+            names.add(proof["receipt"])
     elif record["kind"] == "campaign":
         names.update(("campaign.json", "scenarios.json", "reduction.json", "reduced_scenario.json",
                       "traces/reduced_failure.csv", "provenance.json"))
@@ -183,7 +202,10 @@ def evidence_zip(key):
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(names):
             if (path / name).is_file():
-                z.write(checked_child(path, name), arcname=name)
+                member = record["target_proof"]["trial"] + "/" + name if record.get("target_proof") else name
+                z.write(checked_child(path, name), arcname=member)
+        if record.get("target_proof"):
+            z.write(checked_child(RESULTS, record["target_proof"]["receipt"]), arcname="proof.json")
     return bundle.getvalue()
 
 
@@ -206,11 +228,13 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def execute(data, gazebo_runtime=None):
+def execute(data, gazebo_runtime=None, native_owner=None):
     action = data.get("action")
     parent = None
     key = f"operator/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_{uuid4().hex[:8]}"
     output = (RESULTS / key).relative_to(ROOT)
+    if action == "native":
+        return native_launch.run(ROOT, RESULTS, ROOT / output, gazebo_runtime, native_owner, data)
     if action in ("rollover_search", "rollover_replay"):
         parent = data.get("record") if action == "rollover_replay" else None
         if action == "rollover_replay" and not parent:
@@ -294,11 +318,12 @@ def execute(data, gazebo_runtime=None):
 
 
 class Console(ThreadingHTTPServer):
-    def __init__(self, address, pixi=None, pixi_manifest=None):
+    def __init__(self, address, pixi=None, pixi_manifest=None, native_owner=None):
         super().__init__(address, Handler)
         self.token = secrets.token_urlsafe(24)
         self.busy = threading.Lock()
         self.gazebo = gazebo_records.find_runtime(pixi, pixi_manifest)
+        self.native_owner = native_owner
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -329,15 +354,18 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
-            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js"):
+            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js"):
                 files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
                          "/rollover": ("rollover.html", "text/html; charset=utf-8"),
                          "/rollover.js": ("rollover.js", "text/javascript"),
+                         "/target": ("target.html", "text/html; charset=utf-8"),
+                         "/target.js": ("target.js", "text/javascript"),
                          "/style.css": ("style.css", "text/css")}
                 name, mime = files[url.path]
                 return self.reply((STATIC / name).read_bytes(), mime)
             if url.path == "/api/catalog":
                 return self.reply({"records": list(catalog().values()), "token": self.server.token,
+                                   "native_ready": bool(self.server.gazebo and self.server.native_owner),
                                    "profile_parameters": {p: parameters(p) for p in PROFILES},
                                    "gazebo_ready": self.server.gazebo is not None and controller("route_governor").is_file(),
                                    "udp_ready": self.server.gazebo is not None and controller("route_governord").is_file(),
@@ -345,6 +373,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "route_ready": controller("route_governor").is_file(),
                                    "campaign_ready": controller("governor_cli").is_file()})
             key = query.get("record", [""])[0]
+            if url.path == "/api/target-sessions":
+                return self.reply(target_records.session_cards(RESULTS))
             if url.path == "/api/rollovers":
                 return self.reply({"records": list(rollover_records.catalog(RESULTS)),
                                    "token": self.server.token, "ready": self.server.gazebo is not None})
@@ -385,7 +415,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("Experiment request must be a JSON object.")
-            return self.reply(execute(data, self.server.gazebo))
+            return self.reply(execute(data, self.server.gazebo, self.server.native_owner))
         except (OSError, ValueError, subprocess.SubprocessError) as err:
             return self.reply({"error": str(err)}, status=HTTPStatus.BAD_REQUEST)
         finally:
@@ -397,8 +427,13 @@ def main():
     parser.add_argument("--port", default=8765, type=int)
     parser.add_argument("--pixi", type=Path, help="Installed pixi executable")
     parser.add_argument("--pixi-manifest", type=Path, help="Manifest for an installed Gazebo environment")
+    parser.add_argument("--native-config", type=Path, help="Private target-owner JSON for one verified guest")
     args = parser.parse_args()
-    with Console(("127.0.0.1", args.port), args.pixi, args.pixi_manifest) as server:
+    try:
+        owner = native_launch.owner_args(ROOT, RESULTS, args.native_config) if args.native_config else None
+    except ValueError as error:
+        parser.error(str(error))
+    with Console(("127.0.0.1", args.port), args.pixi, args.pixi_manifest, owner) as server:
         print(f"LoadWise Rover console at http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

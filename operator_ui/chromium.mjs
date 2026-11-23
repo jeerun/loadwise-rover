@@ -16,13 +16,13 @@ export async function until(fn, label, timeout = 120000) {
   throw new Error("Timeout waiting for " + label);
 }
 
-export async function withBrowser(python, chromium, visit) {
+export async function withBrowser(python, chromium, visit, serverArgs = []) {
   const root = fileURLToPath(new URL("../", import.meta.url));
   const profile = await mkdtemp(path.join(tmpdir(), "loadwise-console-"));
   let browser, server, socket;
   try {
     const executable = python.includes("/") || python.includes("\\") ? path.resolve(python) : python;
-    server = spawn(executable, ["operator_ui/server.py", "--port", "0"], {cwd:root, windowsHide:true, stdio:["ignore","pipe","inherit"]});
+    server = spawn(executable, ["operator_ui/server.py", "--port", "0", ...serverArgs], {cwd:root, windowsHide:true, stdio:["ignore","pipe","inherit"]});
     const [announcement] = await once(server.stdout, "data");
     const origin = /http:\/\/127\.0\.0\.1:\d+/.exec(String(announcement))[0];
     browser = spawn(chromium, ["--headless=new", "--remote-debugging-port=0", "--no-first-run",
