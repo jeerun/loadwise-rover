@@ -1,0 +1,32 @@
+{
+  "schema": "loadwise-factory-carry-fall/1",
+  "question": "Can one free two-wheel scout grasp and carry a loose item in the factory, then recover from an induced backward fall while still commanding its grasp?",
+  "mass_g": 4,
+  "cases": ["lever", "wheels"],
+  "steps_s": [0.001, 0.002],
+  "control_s": 0.01,
+  "display_s": 0.04,
+  "horizon_s": 29,
+  "disturbance": {
+    "start_s": 17.0,
+    "duration_s": 0.08,
+    "torque_world_y_nm": -0.08,
+    "force_world_n": [0, 0, 0],
+    "treatment": "The same body moment is applied once per physics step over the fixed window. Balance wheel drive is suspended from onset through physical fall and settling. No reset or movement of model poses, no external assist to right the robot."
+  },
+  "controller": {
+    "handling": "Use the factory's 100 Hz two-wheel feedback and six finite hand effort commands. Both policies keep the grasp command closed and follow the previously registered carriage and reach schedule until this study ends before deposit. On qualifying rest, wheels mode holds both levers folded and applies wheel balance alone. Lever mode swings both active levers toward the measured falling face until catch angle, then folds and rebalances on the wheels.",
+    "rest_and_catch": "Reuse results/scout-righting/plan.json fallen-angle, shell-gap, rest-dwell, rate, upright-dwell, wheel and pad-clearance thresholds. Settled fall must occur after disturbance. Assess named positive shell-floor and lever-floor contacts independently.",
+    "moment_assumption": "An imposed body couple and a temporary wheel-control loss create the disturbance. This fixture does not model a particular real factory impact."
+  },
+  "cargo": {
+    "prefall_window_s": [16.5, 17.0],
+    "min_source_displacement_m": 0.10,
+    "min_bottom_above_table_m": 0.010,
+    "min_bilateral_fraction": 0.85,
+    "max_contact_age_s": 0.012,
+    "final_window_s": [28.5, 29.0],
+    "measurements": "Initial source support, bilateral positive pad/sample observations during approach, last supported instant, first floor contact, changed cargo support, final specimen world pose and final grip. A closed command alone is not retention evidence."
+  },
+  "registration": "Frozen before acquisition of all four runs. Preserve every failure and step-dependent outcome."
+}
