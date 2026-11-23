@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-balance-trial/1",
+  "name": "dispatch-1ms-repeat",
+  "mode": "active",
+  "step_s": 0.001,
+  "samples": 2600,
+  "control_producer": "Windows host, 100 Hz",
+  "engine": "Gazebo Sim 8, gz-physics-dartsim-plugin",
+  "clock": "Gazebo simulation seconds; row is observation before next held torque",
+  "fall_s": null,
+  "gains_total_torque": [
+    -0.05330053998512271,
+    -0.04388725388875111,
+    -0.11639228515834758,
+    -0.007583281439904103
+  ],
+  "plan_sha256": "5f509581a4e2fd58abc330f97a81f2f869d24ddefd1778cef175628dbeda263e",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "source_sha256_lf": {
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/balance_dispatch.py": "ae2035f4f0bf80231b7290d53f52c57451a65a1942652eb37d1b35978967a547",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb"
+  },
+  "artifact_sha256": {
+    "world.sdf": "b7a3dda6ec4edb0a3287392e6f01b394134cd44570e940ac0ee7ca2a20131f05",
+    "trace.csv": "cc6ca4c53e2d73a9dc35e25f7040a7c46b273bcf4041d644c391714b81cb097c",
+    "poses.json.gz": "3dba50a5bc368efe7fbb0aa507af58e82be479f970def50938f706690dcbb9b8",
+    "contact-packets.json.gz": "c8bb756e27f4477cc27fcb18b6cf6c95ee9f44548980c0cede56a7513f6534b9",
+    "contact-summary.json": "17a5fae9c393277eaf868709382e1d0c81c84a5ed39a951cf56c35b1b8699104"
+  },
+  "passage_source": "results/scout-transfer/clear-1ms/world.sdf",
+  "passage_sha256": "3430cf23f248b3d90b0dca0db081e0dc61288d44d577e76f5bfce593229fd2d2"
+}

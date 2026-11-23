@@ -1,7 +1,7 @@
 {
   "filename": "LoadWise-Field-Report.mp4",
-  "bytes": 13522415,
-  "sha256": "ee1ea8e710c68ccb9b95edfc91172a2de43ab6b6fbe7848f1a56257ce1332b1f",
+  "bytes": 13539836,
+  "sha256": "41ae2fb81e3d086d4f74653f3d6ba9eb26d3930c27556b33418b4c7df3419907",
   "crf": 18,
   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
   "browser": "Chrome/157.0.8103.80",
@@ -23,13 +23,13 @@
       }
     ],
     "format": {
-      "duration": "138.000000",
-      "size": "13522415"
+      "duration": "165.000000",
+      "size": "13539836"
     }
   },
   "evidence": {
     "assets": {
-      "submission/Drive-Practice.mp4": "e6541c34e390b4148a0851318d2706d48682b44100f5d9d2c6a18ace444e728a",
+      "submission/Drive-Practice.mp4": "c963ca0d4403cd9ad3470d1bd8b595533a59ec05181c8cf99b5353caccb63e3e",
       "submission/Forklift-Pickup.mp4": "8d921b1c5f51e7d9b8463dea24c13983726df05d596d9cfc11596801a2d5bffa",
       "submission/LoadWise-Rover.mp4": "a83bbb39b039b4aba9357476717d2c46435502ff15e185a84a6eeeb1aa4f77a7",
       "submission/Grade-Drive.html": "ee5eed545d2975655a7c89047668bd68fda066a550186370752ea3ab334b3d0e",
@@ -37,11 +37,16 @@
       "submission/Chicane-Challenge.html": "d1e61bb3ca8aa181e108d89650670f21963cd4ad383b3db095a7453bc9c3dc0f",
       "submission/Crossing-Timing.html": "a64e9b7788cc74cb4a8c6e9a92389f8f25a6248bc2e67e5ff0445760728ac685",
       "submission/Floor-Trials.html": "a636d9c93ff5fd3ef87af7f2c9a4cf734fa7f8470e23db62d507cbb43942f957",
-      "submission/Suspension-Lab.html": "c6ccf840b867851b8010aa98f219eabae562ce02a69db0fa0e046f8e2273abdb"
+      "submission/Suspension-Lab.html": "c6ccf840b867851b8010aa98f219eabae562ce02a69db0fa0e046f8e2273abdb",
+      "submission/Scout-Transfer.html": "2a61bca9c68f92381c6633f0eab81acf127927cc7a4430bbb65440f6599cb35f",
+      "results/balance-scout/dispatch-2ms/mission.json": "bb40610c3e7a23a23fe75fdddf2cc5fb05699b328157eb2c2ea50a8e4ec5c690",
+      "results/scout-righting/active-front-2ms/mission.json": "502fcaecaceb56f6f7418a7ff054b0851a71d31fa5482399e0c67c1e0227627d",
+      "results/scout-place/audit.json": "0f15630443751fea5568dd7c7e5e6cee6e4f097cb62ae90adbb7065190a7b1a2",
+      "results/scout-place/both-2ms/mission.json": "3fa35f631b10f01b36d53f319f289deeacf04e575191f9241177d8e968dafd56"
     }
   },
   "captions": [
-    "Ride along in the interactive practice yard. The browser predicts walking paths. Then examine what a native QNX controller actually commanded in the physical simulations.",
+    "The same vehicle appears in the cab and on the plan. Pause a crossing to compare two decisions before resuming the live practice.",
     "Watch this forklift pick up a thirty-kilogram box. Our question is how a loaded robot should move when the floor or the traffic changes.",
     "QNX runs the motion governor on this x86 guest. Gazebo on the host advances the rover, cart and pallet after each decision.",
     "A fixed load climbs on the left and descends on the right. Watch the axle travel reverse. The same QNX program commands both vehicles.",
@@ -55,6 +60,9 @@
     "A separate ground test puts a twelve-millimetre floor joint under the wheels. The forklift kept the load and docked.",
     "The seven-percent ramp pitched the chassis about four degrees. Both runs crested it. Only the finer physics step met the docking criterion.",
     "On a stationary rig the wheel supports reproduce a downhill grade. The front axle extends and the rear retracts. The locked deck pitches four degrees.",
+    "A separate host-controlled scout balances on two wheels. It drives through the narrow gap, stops at the inspection station, then reverses beneath the loaded carrier.",
+    "After a settled fall, both levers push against the floor. The scout retracts them and stands on the tires alone. Wheel torque alone left it on its front.",
+    "The two-wheel scout lifts a sample onto a second shelf. It leaves the sample there, but misses the required hand clearance.",
     "The original rack experiment compared fixed and adaptive control on QNX. Low and centered cargo delivered faster with adaptation. Moving the load sideways gave mixed results.",
     "Open a recording and export its evidence. You can trace an outcome to the vehicle pose, control decision and exact simulation run."
   ],
@@ -62,8 +70,8 @@
     {
       "source": "submission/Drive-Practice.mp4",
       "media_s": [
-        1,
-        9
+        2,
+        10
       ],
       "seconds": 8,
       "screen_samples": 96
@@ -237,6 +245,341 @@
       ],
       "seconds": 9,
       "screen_samples": 108
+    },
+    {
+      "source": "submission/Scout-Transfer.html",
+      "sim_s": [
+        0.01,
+        26
+      ],
+      "mode": "host-gazebo",
+      "source_folder": "results/balance-scout/dispatch-2ms",
+      "mission_sha256": "bb40610c3e7a23a23fe75fdddf2cc5fb05699b328157eb2c2ea50a8e4ec5c690",
+      "witnesses": [
+        {
+          "requested_sim_s": 1.5,
+          "pose_sample_s": 1.5,
+          "phase": "outbound",
+          "chassis_pose": [
+            0.0034588,
+            0,
+            0.0239999,
+            0,
+            0.0013702,
+            0,
+            0.9999991
+          ]
+        },
+        {
+          "requested_sim_s": 7,
+          "pose_sample_s": 7,
+          "phase": "outbound",
+          "chassis_pose": [
+            1.4795458,
+            0,
+            0.0239999,
+            0,
+            -0.0033056,
+            0,
+            0.9999945
+          ]
+        },
+        {
+          "requested_sim_s": 12.8,
+          "pose_sample_s": 12.8,
+          "phase": "station",
+          "chassis_pose": [
+            2.5012683,
+            0,
+            0.0239999,
+            0,
+            0.0006237,
+            0,
+            0.9999998
+          ]
+        },
+        {
+          "requested_sim_s": 20,
+          "pose_sample_s": 20,
+          "phase": "return",
+          "chassis_pose": [
+            0.7888008,
+            0,
+            0.0239999,
+            0,
+            0.006665,
+            0,
+            0.9999778
+          ]
+        },
+        {
+          "requested_sim_s": 26,
+          "pose_sample_s": 26,
+          "phase": "stop",
+          "chassis_pose": [
+            -0.0002326,
+            0,
+            0.0239999,
+            0,
+            -0.000134,
+            0,
+            1
+          ]
+        }
+      ],
+      "trace_sha256": "aaaef6d2d069a88a2f5befaa878639977abcf013039c499ddb48f143bbd33eaf",
+      "poses_sha256": "25b53523c92ad27c80acff3ce47f05d8d412436cfa1fbb02d46476a449c88f3f",
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "source": "submission/Scout-Transfer.html",
+      "sim_s": [
+        0.01,
+        5.4
+      ],
+      "mode": "host-gazebo",
+      "source_folder": "results/scout-righting/active-front-2ms",
+      "mission_sha256": "502fcaecaceb56f6f7418a7ff054b0851a71d31fa5482399e0c67c1e0227627d",
+      "witnesses": [
+        {
+          "requested_sim_s": 1.2,
+          "pose_sample_s": 1.2,
+          "phase": "deploy",
+          "chassis_pose": [
+            0.0092828,
+            0,
+            0.0380003,
+            0,
+            0.7071467,
+            0,
+            0.7070668
+          ]
+        },
+        {
+          "requested_sim_s": 2.1,
+          "pose_sample_s": 2.1,
+          "phase": "deploy",
+          "chassis_pose": [
+            0.012645,
+            0,
+            0.0333563,
+            0,
+            0.5507874,
+            0,
+            0.8346456
+          ]
+        },
+        {
+          "requested_sim_s": 2.6,
+          "pose_sample_s": 2.6,
+          "phase": "wheel_catch",
+          "chassis_pose": [
+            0.0185021,
+            0,
+            0.0239749,
+            0,
+            0.1332267,
+            0,
+            0.9910856
+          ]
+        },
+        {
+          "requested_sim_s": 4.92,
+          "pose_sample_s": 4.92,
+          "phase": "recovered",
+          "chassis_pose": [
+            0.0256012,
+            0,
+            0.0239999,
+            0,
+            0.0028402,
+            0,
+            0.999996
+          ]
+        }
+      ],
+      "trace_sha256": "25c0aaa141fdbe6944cacfb94a598a614c4f4348ece64e173db489ff39f7861f",
+      "poses_sha256": "4c7114dbc052e6b15e18b213d3be470a06809cb5c97073839406e33f98f0d38f",
+      "seconds": 9,
+      "screen_samples": 108
+    },
+    {
+      "source": "submission/Scout-Transfer.html",
+      "sim_s": [
+        3.3,
+        18.3
+      ],
+      "mode": "host-gazebo",
+      "source_folder": "results/scout-place/both-2ms",
+      "mission_sha256": "3fa35f631b10f01b36d53f319f289deeacf04e575191f9241177d8e968dafd56",
+      "witnesses": [
+        {
+          "requested_sim_s": 3.3,
+          "pose_sample_s": 3.3000000000000003,
+          "phase": "reach",
+          "chassis_pose": [
+            0.0090178,
+            0,
+            0.0239999,
+            -1e-07,
+            -0.0061735,
+            -1.82e-05,
+            0.9999809
+          ],
+          "sample_pose": [
+            0.079,
+            0,
+            0.13,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "requested_sim_s": 5.9,
+          "pose_sample_s": 5.9,
+          "phase": "lift",
+          "chassis_pose": [
+            0.0415161,
+            0.0001984,
+            0.0239999,
+            1.72e-05,
+            -0.0123987,
+            0.0013838,
+            0.9999222
+          ],
+          "sample_pose": [
+            0.1031474,
+            0.0003341,
+            0.1551926,
+            0.0001014,
+            0.0003515,
+            -0.0033897,
+            0.9999942
+          ]
+        },
+        {
+          "requested_sim_s": 8.8,
+          "pose_sample_s": 8.8,
+          "phase": "transfer",
+          "chassis_pose": [
+            0.1060068,
+            -0.000918,
+            0.0239999,
+            -0.000114,
+            -0.0098085,
+            -0.011625,
+            0.9998843
+          ],
+          "sample_pose": [
+            0.1683131,
+            -0.0019448,
+            0.1548724,
+            3.34e-05,
+            0.0028398,
+            -0.011626,
+            0.9999284
+          ]
+        },
+        {
+          "requested_sim_s": 12.8,
+          "pose_sample_s": 12.8,
+          "phase": "lower",
+          "chassis_pose": [
+            0.1755489,
+            -0.0027669,
+            0.0239999,
+            -0.0006891,
+            -0.0222559,
+            -0.0309518,
+            0.9992728
+          ],
+          "sample_pose": [
+            0.2358982,
+            -0.0066124,
+            0.1333255,
+            -0.0007878,
+            -0.0106866,
+            -0.0309736,
+            0.9994628
+          ]
+        },
+        {
+          "requested_sim_s": 14.5,
+          "pose_sample_s": 14.5,
+          "phase": "withdraw",
+          "chassis_pose": [
+            0.169162,
+            -0.0022894,
+            0.0239999,
+            -0.0007906,
+            -0.018824,
+            -0.0419571,
+            0.9989418
+          ],
+          "sample_pose": [
+            0.2327849,
+            -0.0072265,
+            0.1299975,
+            -2.12e-05,
+            1e-07,
+            0.0062804,
+            0.9999803
+          ]
+        },
+        {
+          "requested_sim_s": 17,
+          "pose_sample_s": 17,
+          "phase": "settle",
+          "chassis_pose": [
+            0.1697973,
+            -0.0023433,
+            0.0239999,
+            -0.0009466,
+            -0.0223513,
+            -0.0423013,
+            0.9988544
+          ],
+          "sample_pose": [
+            0.2327849,
+            -0.007227,
+            0.13,
+            0,
+            0,
+            0.0062804,
+            0.9999803
+          ]
+        },
+        {
+          "requested_sim_s": 18.3,
+          "pose_sample_s": 18.3,
+          "phase": "settle",
+          "chassis_pose": [
+            0.1697936,
+            -0.002343,
+            0.0239999,
+            -0.0009462,
+            -0.0223373,
+            -0.0423091,
+            0.9988544
+          ],
+          "sample_pose": [
+            0.2327849,
+            -0.007227,
+            0.13,
+            0,
+            0,
+            0.0062804,
+            0.9999803
+          ]
+        }
+      ],
+      "trace_sha256": "cb9330edfff8ca5d957b7186bc503b4b99f960de14342e1d489fb6b40e52ca5a",
+      "poses_sha256": "d385c2a5edc77feb49ca5af84042570eb5f42bcce7c89d75865f7e373a5708a1",
+      "seconds": 8,
+      "screen_samples": 96
     },
     {
       "source": "submission/LoadWise-Rover.mp4",

@@ -120,13 +120,14 @@
   }
   class Crossing {
     constructor(){this.reset();}
+    clone(){return Object.assign(new Crossing(),structuredClone(this));}
     reset(){
       this.people=initialActors();this.memory=new Map();this.time=0;this.nextSample=0;this.tracks=[];
       this.decision={action:"clear",steering:0,speedCap:1.10,conflictId:null,path:[]};
     }
     pilot(car){return pilot(car);}
-    step(dt,car,intent=0,blockedAt,requestedSpeed=1.1){
-      this.time+=dt;moveActors(this.people,dt,car.x);
+    step(dt,car,intent=0,blockedAt,requestedSpeed=1.1,actorTriggerX=car.x){
+      this.time+=dt;moveActors(this.people,dt,actorTriggerX);
       if(this.time+1e-8>=this.nextSample){
         this.nextSample=this.time+.10;
         this.tracks=updateTracks(this.memory,this.people,car,this.time);
@@ -137,4 +138,38 @@
     touching(car){return this.people.find(p=>gap(car,p.x,p.y)<=0)?.id||null;}
   }
   window.LoadWisePedestrians={create:()=>new Crossing(),pilot,decide,clearance:gap};
+
+  // Live practice and both decision branches advance the same plant and contact response.
+  const forwardKeys=new Set(["forward"]);
+  window.LoadWisePractice.advance=(run,walker,{dt,mode,keys=forwardKeys,touchId=null,actorTriggerX=run.x})=>{
+    const manual=mode==="manual",planned=walker.pilot(run);
+    const intent=manual?Number(keys.has("left"))-Number(keys.has("right")):planned.steering;
+    const requestedSpeed=manual?Math.max(.15,Math.abs(run.speed)):planned.speedCap;
+    const snapshot=walker.step(dt,run,intent,window.LoadWisePractice.hit,requestedSpeed,actorTriggerX);
+    const intervene=mode==="assist" && ["left","right","brake"].includes(snapshot.action);
+    const command=manual?null:{
+      steering:intervene?snapshot.steering:planned.steering,
+      speedCap:intervene?Math.min(planned.speedCap,snapshot.speedCap):planned.speedCap
+    };
+    const distances=walker.people.map(p=>gap(run,p.x,p.y));
+    const before=[run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered];
+    run.step(dt,manual?keys:forwardKeys,command);
+    const person=walker.touching(run);
+    const personContact=person!==touchId?person:null;
+    let contactPoint=null;
+    if(person){
+      const index=walker.people.findIndex(p=>p.id===person),who=walker.people[index];
+      const clearance=gap(run,who.x,who.y);
+      contactPoint={x:run.x,y:run.y,yaw:run.yaw,actor_id:person,actor_x:who.x,actor_y:who.y,clearance_m:clearance};
+      if(personContact){
+        run.contacts++;run.lastContact="Pedestrian";run.contactFlash=1.3;
+      }
+      if(clearance<=distances[index]+1e-7){
+        [run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered]=before;
+        run.speed=0;run.dockHold=0;
+      }
+    }
+    const minClearance=Math.min(...walker.people.map(p=>gap(run,p.x,p.y)));
+    return {snapshot,touchId:person,personContact,contactPoint,minClearance,command};
+  };
 })();

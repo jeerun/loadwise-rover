@@ -1,0 +1,2150 @@
+{
+  "schema": "loadwise-pick-place-audit/1",
+  "plan_sha256": "1a9ece0d9e66419e56314070b151b6f012286ece18c20a2153eeb8ceaf65c150",
+  "runs": {
+    "both-2ms": {
+      "run_id": "place-92a0a815834390a2",
+      "placed": false,
+      "checks": {
+        "initially_supported": true,
+        "lifted": true,
+        "pads_bearing_load": false,
+        "unsupported_by_tables": false,
+        "traveled": false,
+        "supported_at_destination": false,
+        "settled": false,
+        "withdrawn": true,
+        "upright": true
+      },
+      "physics_step_s": 0.002,
+      "rise_m": 0.020110289770693984,
+      "clearance_m": 0.0201094768943835,
+      "transfer_m": 0.0204108730182542,
+      "lift_dual_contact_fraction": 0.8255813953488372,
+      "carry_dual_contact_fraction": 0.0,
+      "placed_receiver_contact_fraction": 0.0,
+      "peak_placed_speed_mps": 0.019620000000000002,
+      "placed_drift_m": 3.924000000000115e-05,
+      "withdrawal_lower_bound_m": 0.023260350268192766,
+      "below_threshold_witness_upper_m": null,
+      "min_shell_gap_m": 0.023199257379935813,
+      "max_abs_pitch_deg": 7.090359029258486,
+      "wheel_phases": {
+        "recover": {
+          "begin_s": 0.01,
+          "end_s": 1.29,
+          "axle_displacement_mm": 4.823240970641328,
+          "peak_forward_mps": 0.10853771780845384,
+          "peak_reverse_mps": -0.02307425524320684,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -2.5843564027524377,
+            7.090359029258486
+          ],
+          "peak_source_gap_m": -1.44540195687326e-07,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.0186007035502962,
+              "reverse_rad": 0.6965031007597525,
+              "net_rad": 0.32209760279054367,
+              "encoder_integral_rad": 0.3225942315931579,
+              "rate_range_radps": [
+                -1.026292081713076,
+                5.791117714083291
+              ],
+              "torque_range_nm": [
+                -0.0015175304024478624,
+                0.008368334985039338
+              ]
+            },
+            "right": {
+              "forward_rad": 1.0184636276809158,
+              "reverse_rad": 0.6962188335659442,
+              "net_rad": 0.32224479411497164,
+              "encoder_integral_rad": 0.3226778934075429,
+              "rate_range_radps": [
+                -1.0259192243625637,
+                5.791117714084429
+              ],
+              "torque_range_nm": [
+                -0.0015175304024478624,
+                0.008368334985039338
+              ]
+            }
+          }
+        },
+        "raise": {
+          "begin_s": 1.3,
+          "end_s": 2.29,
+          "axle_displacement_mm": -4.535139146727875,
+          "peak_forward_mps": 0.0,
+          "peak_reverse_mps": -0.010742934694379976,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            0.017545924052268385,
+            0.21904081707918455
+          ],
+          "peak_source_gap_m": 3.920230283342707e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.18663334123684977,
+              "net_rad": -0.18663334123684977,
+              "encoder_integral_rad": -0.18676983587539428,
+              "rate_range_radps": [
+                -0.44706027123078107,
+                -0.09002936382882215
+              ],
+              "torque_range_nm": [
+                -1.727115664654341e-05,
+                0.00010264486587855808
+              ]
+            },
+            "right": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.18634182164950763,
+              "net_rad": -0.18634182164950763,
+              "encoder_integral_rad": -0.18676741015363305,
+              "rate_range_radps": [
+                -0.45537391645999786,
+                -0.09009078721782791
+              ],
+              "torque_range_nm": [
+                -1.727115664654341e-05,
+                0.00010264486587855808
+              ]
+            }
+          }
+        },
+        "reach": {
+          "begin_s": 2.3000000000000003,
+          "end_s": 3.54,
+          "axle_displacement_mm": 9.578337821375177,
+          "peak_forward_mps": 0.018068776068628632,
+          "peak_reverse_mps": -0.00334666650780265,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6382548563936173,
+            0.1096842122567482
+          ],
+          "peak_source_gap_m": 3.9211666396796185e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.4415365221035366,
+              "reverse_rad": 0.029867811455776314,
+              "net_rad": 0.4116687106477603,
+              "encoder_integral_rad": 0.41093253819716624,
+              "rate_range_radps": [
+                -0.15400561537351393,
+                0.7963455032700871
+              ],
+              "torque_range_nm": [
+                -9.38014306613659e-05,
+                0.00018620632771294477
+              ]
+            },
+            "right": {
+              "forward_rad": 0.44132299706997663,
+              "reverse_rad": 0.029718799234329286,
+              "net_rad": 0.41160419783564733,
+              "encoder_integral_rad": 0.4109355668030613,
+              "rate_range_radps": [
+                -0.15672854930213992,
+                0.7963302840866802
+              ],
+              "torque_range_nm": [
+                -9.38014306613659e-05,
+                0.00018620632771294477
+              ]
+            }
+          }
+        },
+        "grasp": {
+          "begin_s": 3.5500000000000003,
+          "end_s": 4.59,
+          "axle_displacement_mm": 5.388352108691893,
+          "peak_forward_mps": 0.014306180049353552,
+          "peak_reverse_mps": -0.015484398820224461,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.89114825339535,
+            0.046000092132764514
+          ],
+          "peak_source_gap_m": 0.0004517421765377755,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.41227350348113134,
+              "reverse_rad": 0.07854867345870216,
+              "net_rad": 0.3337248300224292,
+              "encoder_integral_rad": 0.33297387042221144,
+              "rate_range_radps": [
+                -0.5353200693144238,
+                1.252693039782223
+              ],
+              "torque_range_nm": [
+                -0.0005119318398015415,
+                0.0006946191677404819
+              ]
+            },
+            "right": {
+              "forward_rad": 0.29965381260184704,
+              "reverse_rad": 0.1848544525810722,
+              "net_rad": 0.11479936002077484,
+              "encoder_integral_rad": 0.11625348002225701,
+              "rate_range_radps": [
+                -0.9547228486801393,
+                1.2926908428623525
+              ],
+              "torque_range_nm": [
+                -0.0005119318398015415,
+                0.0006946191677404819
+              ]
+            }
+          }
+        },
+        "lift": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 6.79,
+          "axle_displacement_mm": 21.211197237103704,
+          "peak_forward_mps": 0.026900101394852584,
+          "peak_reverse_mps": -0.010537373966013452,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.2563934155460454,
+            0.0834994214963558
+          ],
+          "peak_source_gap_m": 0.02590507962650543,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.3792450570825394,
+              "reverse_rad": 0.04610265371003041,
+              "net_rad": 1.333142403372509,
+              "encoder_integral_rad": 1.3365175151099942,
+              "rate_range_radps": [
+                -0.5317982128999561,
+                1.3986488750696693
+              ],
+              "torque_range_nm": [
+                -0.00046304349774032693,
+                0.0006499410583397718
+              ]
+            },
+            "right": {
+              "forward_rad": 0.6827059541872705,
+              "reverse_rad": 0.2281265543879378,
+              "net_rad": 0.4545793997993327,
+              "encoder_integral_rad": 0.45452414518115514,
+              "rate_range_radps": [
+                -0.990981630970577,
+                0.9932212866585789
+              ],
+              "torque_range_nm": [
+                -0.00046304349774032693,
+                0.0006499410583397718
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "begin_s": 6.8,
+          "end_s": 11.99,
+          "axle_displacement_mm": 110.75626331628759,
+          "peak_forward_mps": 0.0668816561726037,
+          "peak_reverse_mps": -0.021069667294095352,
+          "target_vx_range_mps": [
+            0.0,
+            0.060937499999999985
+          ],
+          "pitch_range_deg": [
+            -1.3773216370911932,
+            0.3788833682716398
+          ],
+          "peak_source_gap_m": 0.009297934091204857,
+          "wheels": {
+            "left": {
+              "forward_rad": 8.202767482921876,
+              "reverse_rad": 1.1057660938111746,
+              "net_rad": 7.0970013891107016,
+              "encoder_integral_rad": 7.08288593056256,
+              "rate_range_radps": [
+                -1.3681299450769377,
+                4.746244799206646
+              ],
+              "torque_range_nm": [
+                -0.0007152945987156808,
+                0.0003895926428813263
+              ]
+            },
+            "right": {
+              "forward_rad": 3.882721346969053,
+              "reverse_rad": 1.3590606199712743,
+              "net_rad": 2.523660726997779,
+              "encoder_integral_rad": 2.537898246292493,
+              "rate_range_radps": [
+                -1.723256166294564,
+                3.2032598251245514
+              ],
+              "torque_range_nm": [
+                -0.0007152945987156808,
+                0.0003895926428813263
+              ]
+            }
+          }
+        },
+        "lower": {
+          "begin_s": 12.0,
+          "end_s": 13.59,
+          "axle_displacement_mm": -0.9109265345984274,
+          "peak_forward_mps": 0.0011569366279794578,
+          "peak_reverse_mps": -0.0039945317719494115,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.4464120089580642,
+            -0.308386183416912
+          ],
+          "peak_source_gap_m": -0.11996080935347636,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.7692482414455795,
+              "net_rad": -0.7692482414455795,
+              "encoder_integral_rad": -0.773647525820494,
+              "rate_range_radps": [
+                -1.1589961419481327,
+                0.3026527044265671
+              ],
+              "torque_range_nm": [
+                -7.563946230408265e-06,
+                5.907932350895247e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.658964657931702,
+              "reverse_rad": 0.004024771629893312,
+              "net_rad": 0.6549398863018087,
+              "encoder_integral_rad": 0.6588289881300557,
+              "rate_range_radps": [
+                -0.47570731242002134,
+                0.9687648342530715
+              ],
+              "torque_range_nm": [
+                -7.563946230408265e-06,
+                5.907932350895247e-05
+              ]
+            }
+          }
+        },
+        "release": {
+          "begin_s": 13.6,
+          "end_s": 14.290000000000001,
+          "axle_displacement_mm": 0.7923220841196954,
+          "peak_forward_mps": 0.0028291729119706466,
+          "peak_reverse_mps": 0.0,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.5476969241522525,
+            -0.40716961628635506
+          ],
+          "peak_source_gap_m": -0.11996080923158454,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.26507201388500345,
+              "net_rad": -0.26507201388500345,
+              "encoder_integral_rad": -0.2649274509606025,
+              "rate_range_radps": [
+                -0.8836974728152478,
+                0.2593856341674541
+              ],
+              "torque_range_nm": [
+                -9.148240551639435e-05,
+                6.541081606300806e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.34726192378891635,
+              "reverse_rad": 0.0,
+              "net_rad": 0.34726192378891635,
+              "encoder_integral_rad": 0.34698983331374833,
+              "rate_range_radps": [
+                -0.21917344778636,
+                0.9195886113318088
+              ],
+              "torque_range_nm": [
+                -9.148240551639435e-05,
+                6.541081606300806e-05
+              ]
+            }
+          }
+        },
+        "withdraw": {
+          "begin_s": 14.3,
+          "end_s": 15.99,
+          "axle_displacement_mm": -58.45197008499314,
+          "peak_forward_mps": 0.0017666183992567563,
+          "peak_reverse_mps": -0.08011731753258594,
+          "target_vx_range_mps": [
+            -0.05171921779711124,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.7461964210076992,
+            1.5800470403602098
+          ],
+          "peak_source_gap_m": -0.1199608092315208,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 3.41323292772077,
+              "net_rad": -3.41323292772077,
+              "encoder_integral_rad": -3.411468948126617,
+              "rate_range_radps": [
+                -4.1447879204784295,
+                -0.29882113932566645
+              ],
+              "torque_range_nm": [
+                -0.0007950370831517472,
+                0.0007880159508295459
+              ]
+            },
+            "right": {
+              "forward_rad": 0.275090441654282,
+              "reverse_rad": 2.1876189224878697,
+              "net_rad": -1.9125284808335876,
+              "encoder_integral_rad": -1.9119195147095398,
+              "rate_range_radps": [
+                -3.256376622142812,
+                0.5892820612212248
+              ],
+              "torque_range_nm": [
+                -0.0007950370831517472,
+                0.0007880159508295459
+              ]
+            }
+          }
+        },
+        "settle": {
+          "begin_s": 16.0,
+          "end_s": 18.5,
+          "axle_displacement_mm": 1.0250219654923953,
+          "peak_forward_mps": 0.006520479586971585,
+          "peak_reverse_mps": -0.028770810838810175,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.11825845914252807,
+            1.5236255112250343
+          ],
+          "peak_source_gap_m": -0.11996080923152067,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 1.0477585275984087,
+              "net_rad": -1.0477585275984087,
+              "encoder_integral_rad": -1.0488300856527435,
+              "rate_range_radps": [
+                -1.6748304372090363,
+                -0.15818161680451226
+              ],
+              "torque_range_nm": [
+                -6.862679656829996e-05,
+                0.0007632217339548982
+              ]
+            },
+            "right": {
+              "forward_rad": 1.2212034917690917,
+              "reverse_rad": 0.04198635412927657,
+              "net_rad": 1.179217137639815,
+              "encoder_integral_rad": 1.1781415550748895,
+              "rate_range_radps": [
+                -0.7857339481433809,
+                0.7327048166125213
+              ],
+              "torque_range_nm": [
+                -6.862679656829996e-05,
+                0.0007632217339548982
+              ]
+            }
+          }
+        },
+        "lift_motion": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 5.6000000000000005,
+          "axle_displacement_mm": 14.056571337433637,
+          "peak_forward_mps": 0.026900101394852584,
+          "peak_reverse_mps": -0.010537373966013452,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.2563934155460454,
+            0.0834994214963558
+          ],
+          "peak_source_gap_m": 0.0235148606158061,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.8247233703658419,
+              "reverse_rad": 0.026971486974004786,
+              "net_rad": 0.7977518833918371,
+              "encoder_integral_rad": 0.7977841088243098,
+              "rate_range_radps": [
+                -0.38379888341037327,
+                1.3986488750696693
+              ],
+              "torque_range_nm": [
+                -0.0004019825925323289,
+                0.0006499410583397718
+              ]
+            },
+            "right": {
+              "forward_rad": 0.4955401222255721,
+              "reverse_rad": 0.10021173005577828,
+              "net_rad": 0.3953283921697938,
+              "encoder_integral_rad": 0.39543616312606955,
+              "rate_range_radps": [
+                -0.7829417195954022,
+                0.9932212866585789
+              ],
+              "torque_range_nm": [
+                -0.0004019825925323289,
+                0.0006499410583397718
+              ]
+            }
+          }
+        }
+      }
+    },
+    "open-2ms": {
+      "run_id": "place-d812c86b04fa53e4",
+      "placed": false,
+      "checks": {
+        "initially_supported": true,
+        "lifted": false,
+        "pads_bearing_load": false,
+        "unsupported_by_tables": false,
+        "traveled": false,
+        "supported_at_destination": false,
+        "settled": false,
+        "withdrawn": true,
+        "upright": true
+      },
+      "physics_step_s": 0.002,
+      "rise_m": 7.846046498338755e-07,
+      "clearance_m": -2.8271660651446595e-08,
+      "transfer_m": 0.0,
+      "lift_dual_contact_fraction": 0.0,
+      "carry_dual_contact_fraction": 0.0,
+      "placed_receiver_contact_fraction": 0.0,
+      "peak_placed_speed_mps": 0.019620000000000002,
+      "placed_drift_m": 3.9239999999995945e-05,
+      "withdrawal_lower_bound_m": 0.025502764947105756,
+      "below_threshold_witness_upper_m": null,
+      "min_shell_gap_m": 0.023199257379935813,
+      "max_abs_pitch_deg": 7.090359029258486,
+      "wheel_phases": {
+        "recover": {
+          "begin_s": 0.01,
+          "end_s": 1.29,
+          "axle_displacement_mm": 4.823240970641328,
+          "peak_forward_mps": 0.10853771780845384,
+          "peak_reverse_mps": -0.02307425524320684,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -2.5843564027524377,
+            7.090359029258486
+          ],
+          "peak_source_gap_m": -1.44540195687326e-07,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.0186007035502962,
+              "reverse_rad": 0.6965031007597525,
+              "net_rad": 0.32209760279054367,
+              "encoder_integral_rad": 0.3225942315931579,
+              "rate_range_radps": [
+                -1.026292081713076,
+                5.791117714083291
+              ],
+              "torque_range_nm": [
+                -0.0015175304024478624,
+                0.008368334985039338
+              ]
+            },
+            "right": {
+              "forward_rad": 1.0184636276809158,
+              "reverse_rad": 0.6962188335659442,
+              "net_rad": 0.32224479411497164,
+              "encoder_integral_rad": 0.3226778934075429,
+              "rate_range_radps": [
+                -1.0259192243625637,
+                5.791117714084429
+              ],
+              "torque_range_nm": [
+                -0.0015175304024478624,
+                0.008368334985039338
+              ]
+            }
+          }
+        },
+        "raise": {
+          "begin_s": 1.3,
+          "end_s": 2.29,
+          "axle_displacement_mm": -4.535139146727875,
+          "peak_forward_mps": 0.0,
+          "peak_reverse_mps": -0.010742934694379976,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            0.017545924052268385,
+            0.21904081707918455
+          ],
+          "peak_source_gap_m": 3.920230283342707e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.18663334123684977,
+              "net_rad": -0.18663334123684977,
+              "encoder_integral_rad": -0.18676983587539428,
+              "rate_range_radps": [
+                -0.44706027123078107,
+                -0.09002936382882215
+              ],
+              "torque_range_nm": [
+                -1.727115664654341e-05,
+                0.00010264486587855808
+              ]
+            },
+            "right": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.18634182164950763,
+              "net_rad": -0.18634182164950763,
+              "encoder_integral_rad": -0.18676741015363305,
+              "rate_range_radps": [
+                -0.45537391645999786,
+                -0.09009078721782791
+              ],
+              "torque_range_nm": [
+                -1.727115664654341e-05,
+                0.00010264486587855808
+              ]
+            }
+          }
+        },
+        "reach": {
+          "begin_s": 2.3000000000000003,
+          "end_s": 3.54,
+          "axle_displacement_mm": 9.578337821375177,
+          "peak_forward_mps": 0.018068776068628632,
+          "peak_reverse_mps": -0.00334666650780265,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6382548563936173,
+            0.1096842122567482
+          ],
+          "peak_source_gap_m": 3.9211666396796185e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.4415365221035366,
+              "reverse_rad": 0.029867811455776314,
+              "net_rad": 0.4116687106477603,
+              "encoder_integral_rad": 0.41093253819716624,
+              "rate_range_radps": [
+                -0.15400561537351393,
+                0.7963455032700871
+              ],
+              "torque_range_nm": [
+                -9.38014306613659e-05,
+                0.00018620632771294477
+              ]
+            },
+            "right": {
+              "forward_rad": 0.44132299706997663,
+              "reverse_rad": 0.029718799234329286,
+              "net_rad": 0.41160419783564733,
+              "encoder_integral_rad": 0.4109355668030613,
+              "rate_range_radps": [
+                -0.15672854930213992,
+                0.7963302840866802
+              ],
+              "torque_range_nm": [
+                -9.38014306613659e-05,
+                0.00018620632771294477
+              ]
+            }
+          }
+        },
+        "grasp": {
+          "begin_s": 3.5500000000000003,
+          "end_s": 4.59,
+          "axle_displacement_mm": 6.430638739450123,
+          "peak_forward_mps": 0.0137260184533325,
+          "peak_reverse_mps": 0.0,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6417775703360938,
+            -0.490746272280652
+          ],
+          "peak_source_gap_m": 3.921172830628761e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.2653459465088502,
+              "reverse_rad": 0.0,
+              "net_rad": 0.2653459465088502,
+              "encoder_integral_rad": 0.2658283651078383,
+              "rate_range_radps": [
+                0.058568459682352095,
+                0.5822790575203978
+              ],
+              "torque_range_nm": [
+                -9.409776352139383e-05,
+                -1.88898810582905e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.2653493437808488,
+              "reverse_rad": 0.0,
+              "net_rad": 0.2653493437808488,
+              "encoder_integral_rad": 0.26583089287436484,
+              "rate_range_radps": [
+                0.06016904742456619,
+                0.5915211405242123
+              ],
+              "torque_range_nm": [
+                -9.409776352139383e-05,
+                -1.88898810582905e-05
+              ]
+            }
+          }
+        },
+        "lift": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 6.79,
+          "axle_displacement_mm": 0.6008200379222367,
+          "peak_forward_mps": 0.0018270935318606555,
+          "peak_reverse_mps": -0.0011333033886762075,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.49428678459208336,
+            -0.4115142751789081
+          ],
+          "peak_source_gap_m": 3.92117283393445e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.050814299293360315,
+              "reverse_rad": 0.02678719345428096,
+              "net_rad": 0.024027105839079355,
+              "encoder_integral_rad": 0.024308050617776085,
+              "rate_range_radps": [
+                -0.06890653592235586,
+                0.09242169515088872
+              ],
+              "torque_range_nm": [
+                -3.0506919496060657e-05,
+                1.8567258065807087e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.05114467113406093,
+              "reverse_rad": 0.026686638946582027,
+              "net_rad": 0.024458032187478905,
+              "encoder_integral_rad": 0.024313364906693623,
+              "rate_range_radps": [
+                -0.06887897480184957,
+                0.09089048471127566
+              ],
+              "torque_range_nm": [
+                -3.0506919496060657e-05,
+                1.8567258065807087e-05
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "begin_s": 6.8,
+          "end_s": 11.99,
+          "axle_displacement_mm": 130.85799717478568,
+          "peak_forward_mps": 0.06833855636650493,
+          "peak_reverse_mps": -0.00804011960755366,
+          "target_vx_range_mps": [
+            0.0,
+            0.060937499999999985
+          ],
+          "pitch_range_deg": [
+            -1.015203574075611,
+            0.11920054338574791
+          ],
+          "peak_source_gap_m": 3.92117283393445e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 5.738438375285422,
+              "reverse_rad": 0.28685309758636884,
+              "net_rad": 5.451585277699053,
+              "encoder_integral_rad": 5.45186563210312,
+              "rate_range_radps": [
+                -0.3681607070081605,
+                2.8782372188033247
+              ],
+              "torque_range_nm": [
+                -0.0002732747120160118,
+                0.0002696068700862851
+              ]
+            },
+            "right": {
+              "forward_rad": 5.738557318887226,
+              "reverse_rad": 0.28653396356554084,
+              "net_rad": 5.4520233553216855,
+              "encoder_integral_rad": 5.451878201070147,
+              "rate_range_radps": [
+                -0.36805660287166314,
+                2.878110125762603
+              ],
+              "torque_range_nm": [
+                -0.0002732747120160118,
+                0.0002696068700862851
+              ]
+            }
+          }
+        },
+        "lower": {
+          "begin_s": 12.0,
+          "end_s": 13.59,
+          "axle_displacement_mm": -0.5147968770427558,
+          "peak_forward_mps": 0.0009778605937775086,
+          "peak_reverse_mps": -0.0016518457932388631,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.47668224557530164,
+            -0.4039125974706464
+          ],
+          "peak_source_gap_m": 3.92117283393445e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.01937066937948105,
+              "reverse_rad": 0.04030864370416596,
+              "net_rad": -0.02093797432468491,
+              "encoder_integral_rad": -0.02078394028867802,
+              "rate_range_radps": [
+                -0.08408369715911634,
+                0.06191531120169727
+              ],
+              "torque_range_nm": [
+                -1.5699154202854455e-05,
+                2.6935605241235658e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.01946660545599242,
+              "reverse_rad": 0.039974696578917175,
+              "net_rad": -0.020508091122924756,
+              "encoder_integral_rad": -0.020780085332839857,
+              "rate_range_radps": [
+                -0.08542069236019152,
+                0.06198053242888019
+              ],
+              "torque_range_nm": [
+                -1.5699154202854455e-05,
+                2.6935605241235658e-05
+              ]
+            }
+          }
+        },
+        "release": {
+          "begin_s": 13.6,
+          "end_s": 14.290000000000001,
+          "axle_displacement_mm": 0.3978098009882469,
+          "peak_forward_mps": 0.0022942891809191934,
+          "peak_reverse_mps": -0.00017387966303982668,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.537887621236263,
+            -0.4139413459924024
+          ],
+          "peak_source_gap_m": 3.92117283393445e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.023642756118552457,
+              "reverse_rad": 0.005758495347428192,
+              "net_rad": 0.017884260771124264,
+              "encoder_integral_rad": 0.018042958043108494,
+              "rate_range_radps": [
+                -0.03019197967346614,
+                0.1262721165928773
+              ],
+              "torque_range_nm": [
+                -8.574323440389837e-05,
+                6.116375372449271e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.023955232129029745,
+              "reverse_rad": 0.005644180353055375,
+              "net_rad": 0.01831105177597437,
+              "encoder_integral_rad": 0.01804460676689571,
+              "rate_range_radps": [
+                -0.029993340972019077,
+                0.12655088886078428
+              ],
+              "torque_range_nm": [
+                -8.574323440389837e-05,
+                6.116375372449271e-05
+              ]
+            }
+          }
+        },
+        "withdraw": {
+          "begin_s": 14.3,
+          "end_s": 15.99,
+          "axle_displacement_mm": -59.2503724266446,
+          "peak_forward_mps": 0.001520794901160295,
+          "peak_reverse_mps": -0.08092009825060259,
+          "target_vx_range_mps": [
+            -0.05171921779711124,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.659842678043147,
+            1.5127825966191202
+          ],
+          "peak_source_gap_m": 3.92117283393445e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.017590832692102133,
+              "reverse_rad": 2.521484845273905,
+              "net_rad": -2.503894012581803,
+              "encoder_integral_rad": -2.502712062237719,
+              "rate_range_radps": [
+                -3.488962657947941,
+                0.1403625494591214
+              ],
+              "torque_range_nm": [
+                -0.0007515963347946557,
+                0.0007532586980513545
+              ]
+            },
+            "right": {
+              "forward_rad": 0.01778527603453827,
+              "reverse_rad": 2.521308241046908,
+              "net_rad": -2.50352296501237,
+              "encoder_integral_rad": -2.502708023630099,
+              "rate_range_radps": [
+                -3.4878351359666424,
+                0.14099567692865436
+              ],
+              "torque_range_nm": [
+                -0.0007515963347946557,
+                0.0007532586980513545
+              ]
+            }
+          }
+        },
+        "settle": {
+          "begin_s": 16.0,
+          "end_s": 18.5,
+          "axle_displacement_mm": 1.3801977747956022,
+          "peak_forward_mps": 0.005898533131579937,
+          "peak_reverse_mps": -0.025623072742405825,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.11209709736418999,
+            1.4406396131351697
+          ],
+          "peak_source_gap_m": 3.9211728339358376e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.17765325726063738,
+              "reverse_rad": 0.09525115830601459,
+              "net_rad": 0.08240209895462279,
+              "encoder_integral_rad": 0.08152257661480208,
+              "rate_range_radps": [
+                -1.0206369883848239,
+                0.26689091342840365
+              ],
+              "torque_range_nm": [
+                -6.570661591073112e-05,
+                0.0007210246082899652
+              ]
+            },
+            "right": {
+              "forward_rad": 0.17760115196633539,
+              "reverse_rad": 0.0951821991484915,
+              "net_rad": 0.08241895281784388,
+              "encoder_integral_rad": 0.08152863166028401,
+              "rate_range_radps": [
+                -1.0464722256276242,
+                0.26704918914654496
+              ],
+              "torque_range_nm": [
+                -6.570661591073112e-05,
+                0.0007210246082899652
+              ]
+            }
+          }
+        },
+        "lift_motion": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 5.6000000000000005,
+          "axle_displacement_mm": 0.6799653130640861,
+          "peak_forward_mps": 0.0018270935318606555,
+          "peak_reverse_mps": -0.0011333033886762075,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.49428678459208336,
+            -0.42819980264822355
+          ],
+          "peak_source_gap_m": 3.9211728339233476e-05,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.03859285071678917,
+              "reverse_rad": 0.011339684044347072,
+              "net_rad": 0.027253166672442097,
+              "encoder_integral_rad": 0.027372494454027604,
+              "rate_range_radps": [
+                -0.06890653592235586,
+                0.09242169515088872
+              ],
+              "torque_range_nm": [
+                -3.0506919496060657e-05,
+                7.245144209021521e-06
+              ]
+            },
+            "right": {
+              "forward_rad": 0.03880270242504394,
+              "reverse_rad": 0.011546858542105316,
+              "net_rad": 0.027255843882938623,
+              "encoder_integral_rad": 0.02737491541800005,
+              "rate_range_radps": [
+                -0.06887897480184957,
+                0.09089048471127566
+              ],
+              "torque_range_nm": [
+                -3.0506919496060657e-05,
+                7.245144209021521e-06
+              ]
+            }
+          }
+        }
+      }
+    },
+    "both-1ms": {
+      "run_id": "place-3ec8c531fa14a9a7",
+      "placed": false,
+      "checks": {
+        "initially_supported": true,
+        "lifted": true,
+        "pads_bearing_load": false,
+        "unsupported_by_tables": false,
+        "traveled": false,
+        "supported_at_destination": false,
+        "settled": true,
+        "withdrawn": true,
+        "upright": true
+      },
+      "physics_step_s": 0.001,
+      "rise_m": 0.016721470430654015,
+      "clearance_m": 0.016721300469450306,
+      "transfer_m": 0.07195672528452814,
+      "lift_dual_contact_fraction": 0.5930232558139535,
+      "carry_dual_contact_fraction": 0.5478927203065134,
+      "placed_receiver_contact_fraction": 0.0,
+      "peak_placed_speed_mps": 0.0,
+      "placed_drift_m": 0.0,
+      "withdrawal_lower_bound_m": 0.23440598883635078,
+      "below_threshold_witness_upper_m": null,
+      "min_shell_gap_m": 0.01950703078682546,
+      "max_abs_pitch_deg": 12.735099858960773,
+      "wheel_phases": {
+        "recover": {
+          "begin_s": 0.01,
+          "end_s": 1.29,
+          "axle_displacement_mm": 4.7904099050249895,
+          "peak_forward_mps": 0.10890768537654143,
+          "peak_reverse_mps": -0.022766072242299533,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -2.590873558739065,
+            7.100363922857034
+          ],
+          "peak_source_gap_m": 9.800902263837341e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.0107163488862425,
+              "reverse_rad": 0.6908148907228137,
+              "net_rad": 0.31990145816342885,
+              "encoder_integral_rad": 0.3202653318997303,
+              "rate_range_radps": [
+                -1.011946833183675,
+                5.809930597573145
+              ],
+              "torque_range_nm": [
+                -0.0015344314517826614,
+                0.008440510816516776
+              ]
+            },
+            "right": {
+              "forward_rad": 1.0108448829811754,
+              "reverse_rad": 0.6910741264682997,
+              "net_rad": 0.3197707565128757,
+              "encoder_integral_rad": 0.3203381814152609,
+              "rate_range_radps": [
+                -1.0120988322345066,
+                5.809930597573082
+              ],
+              "torque_range_nm": [
+                -0.0015344314517826614,
+                0.008440510816516776
+              ]
+            }
+          }
+        },
+        "raise": {
+          "begin_s": 1.3,
+          "end_s": 2.29,
+          "axle_displacement_mm": -4.5143320495628085,
+          "peak_forward_mps": 0.0,
+          "peak_reverse_mps": -0.010663704008157481,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            0.0175327204007128,
+            0.21628409457418438
+          ],
+          "peak_source_gap_m": -7.062182297290498e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.1855397151738607,
+              "net_rad": -0.1855397151738607,
+              "encoder_integral_rad": -0.18580376839483373,
+              "rate_range_radps": [
+                -0.45221307951864353,
+                -0.08973817233124753
+              ],
+              "torque_range_nm": [
+                -1.721917956127815e-05,
+                0.00010203696638548635
+              ]
+            },
+            "right": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.1858029997590566,
+              "net_rad": -0.1858029997590566,
+              "encoder_integral_rad": -0.18580207876587168,
+              "rate_range_radps": [
+                -0.4440044137167013,
+                -0.08970527868225031
+              ],
+              "torque_range_nm": [
+                -1.721917956127815e-05,
+                0.00010203696638548635
+              ]
+            }
+          }
+        },
+        "reach": {
+          "begin_s": 2.3000000000000003,
+          "end_s": 3.54,
+          "axle_displacement_mm": 9.57776981292514,
+          "peak_forward_mps": 0.018049377718630737,
+          "peak_reverse_mps": -0.0033296809810557902,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6373124113877394,
+            0.10966134501097784
+          ],
+          "peak_source_gap_m": -7.06209435374916e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.44105007109899663,
+              "reverse_rad": 0.0294836342741801,
+              "net_rad": 0.41156643682481653,
+              "encoder_integral_rad": 0.4112606030127676,
+              "rate_range_radps": [
+                -0.15600191676839387,
+                0.7954986667063997
+              ],
+              "torque_range_nm": [
+                -9.329060641888459e-05,
+                0.00018604019205730078
+              ]
+            },
+            "right": {
+              "forward_rad": 0.4412631598314736,
+              "reverse_rad": 0.029632659141935944,
+              "net_rad": 0.4116305006895376,
+              "encoder_integral_rad": 0.41126270518988467,
+              "rate_range_radps": [
+                -0.15324875425042442,
+                0.7954436507806218
+              ],
+              "torque_range_nm": [
+                -9.329060641888459e-05,
+                0.00018604019205730078
+              ]
+            }
+          }
+        },
+        "grasp": {
+          "begin_s": 3.5500000000000003,
+          "end_s": 4.59,
+          "axle_displacement_mm": 6.866066670481271,
+          "peak_forward_mps": 0.01807782244328949,
+          "peak_reverse_mps": -0.007258868645896029,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.9656022095404715,
+            -0.17780120461674065
+          ],
+          "peak_source_gap_m": 0.0055622721492605,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.2532071089329539,
+              "reverse_rad": 0.2173026552688071,
+              "net_rad": 0.035904453664146796,
+              "encoder_integral_rad": 0.03694986153306055,
+              "rate_range_radps": [
+                -1.2088942625579664,
+                1.2782699478946855
+              ],
+              "torque_range_nm": [
+                -0.0008424908364931226,
+                0.0008070725536796216
+              ]
+            },
+            "right": {
+              "forward_rad": 0.5530831539506258,
+              "reverse_rad": 0.025830506992012347,
+              "net_rad": 0.5272526469586134,
+              "encoder_integral_rad": 0.5263282250867614,
+              "rate_range_radps": [
+                -0.6657940874498821,
+                1.6484779630960933
+              ],
+              "torque_range_nm": [
+                -0.0008424908364931226,
+                0.0008070725536796216
+              ]
+            }
+          }
+        },
+        "lift": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 6.79,
+          "axle_displacement_mm": 22.001397456134622,
+          "peak_forward_mps": 0.02964629157308451,
+          "peak_reverse_mps": -0.008979260535700072,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.3078948673350628,
+            0.1144071169080027
+          ],
+          "peak_source_gap_m": 0.03050995277960014,
+          "wheels": {
+            "left": {
+              "forward_rad": 2.1667941781559983,
+              "reverse_rad": 0.007488319324502631,
+              "net_rad": 2.1593058588314955,
+              "encoder_integral_rad": 2.169011801187082,
+              "rate_range_radps": [
+                -0.4125124677886375,
+                2.6154003536136905
+              ],
+              "torque_range_nm": [
+                -0.00039930901534045946,
+                0.0008242633994373528
+              ]
+            },
+            "right": {
+              "forward_rad": 0.35870410928770413,
+              "reverse_rad": 0.6506854211526659,
+              "net_rad": -0.2919813118649618,
+              "encoder_integral_rad": -0.2987790673619327,
+              "rate_range_radps": [
+                -1.5614535868751769,
+                1.5138519565231068
+              ],
+              "torque_range_nm": [
+                -0.00039930901534045946,
+                0.0008242633994373528
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "begin_s": 6.8,
+          "end_s": 11.99,
+          "axle_displacement_mm": 132.63481199892124,
+          "peak_forward_mps": 0.0710760080467213,
+          "peak_reverse_mps": -0.010087940136599036,
+          "target_vx_range_mps": [
+            0.0,
+            0.060937499999999985
+          ],
+          "pitch_range_deg": [
+            -1.930549621366573,
+            -0.20583271929951477
+          ],
+          "peak_source_gap_m": 0.03131006246602758,
+          "wheels": {
+            "left": {
+              "forward_rad": 9.868650346097153,
+              "reverse_rad": 0.2618273922178189,
+              "net_rad": 9.606822953879334,
+              "encoder_integral_rad": 9.624875377044031,
+              "rate_range_radps": [
+                -1.0969400733095742,
+                5.161208450818832
+              ],
+              "torque_range_nm": [
+                -0.0006997412434968696,
+                0.0007789813444100918
+              ]
+            },
+            "right": {
+              "forward_rad": 5.796092320136174,
+              "reverse_rad": 1.8617761402779525,
+              "net_rad": 3.9343161798582216,
+              "encoder_integral_rad": 3.931461520090135,
+              "rate_range_radps": [
+                -2.2127990958352304,
+                4.247477902038419
+              ],
+              "torque_range_nm": [
+                -0.0006997412434968696,
+                0.0007789813444100918
+              ]
+            }
+          }
+        },
+        "lower": {
+          "begin_s": 12.0,
+          "end_s": 13.59,
+          "axle_displacement_mm": -3.246237848498784,
+          "peak_forward_mps": 0.0006946636371936897,
+          "peak_reverse_mps": -0.0065718272097419865,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.1476587063010057,
+            -0.7623398947096218
+          ],
+          "peak_source_gap_m": 0.03116170577234964,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.5998693909808287,
+              "reverse_rad": 0.13097879495801865,
+              "net_rad": 0.46889059602281,
+              "encoder_integral_rad": 0.4686696299700778,
+              "rate_range_radps": [
+                -1.099903212784667,
+                1.7353647515084658
+              ],
+              "torque_range_nm": [
+                -0.0002107809723942911,
+                0.0002673209744167236
+              ]
+            },
+            "right": {
+              "forward_rad": 0.012584946890041294,
+              "reverse_rad": 1.2578279661381944,
+              "net_rad": -1.2452430192481532,
+              "encoder_integral_rad": -1.2443053084311257,
+              "rate_range_radps": [
+                -2.1567429873877053,
+                0.6372881726364571
+              ],
+              "torque_range_nm": [
+                -0.0002107809723942911,
+                0.0002673209744167236
+              ]
+            }
+          }
+        },
+        "release": {
+          "begin_s": 13.6,
+          "end_s": 14.290000000000001,
+          "axle_displacement_mm": -0.6421502535503276,
+          "peak_forward_mps": 0.0018938665145801612,
+          "peak_reverse_mps": -0.003929947167267269,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -2.567853244824707,
+            -0.293022160521307
+          ],
+          "peak_source_gap_m": 0.002555603474881721,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.2704797630533768,
+              "reverse_rad": 0.23132540459985415,
+              "net_rad": 0.039154358453522636,
+              "encoder_integral_rad": 0.037481560893084624,
+              "rate_range_radps": [
+                -1.59397391300795,
+                1.53394128971389
+              ],
+              "torque_range_nm": [
+                -0.0016592133095170696,
+                0.0006661481550464736
+              ]
+            },
+            "right": {
+              "forward_rad": 0.017867003032285632,
+              "reverse_rad": 0.7186535438121254,
+              "net_rad": -0.7007865407798398,
+              "encoder_integral_rad": -0.696062181730667,
+              "rate_range_radps": [
+                -2.677956988781668,
+                0.49438758211136963
+              ],
+              "torque_range_nm": [
+                -0.0016592133095170696,
+                0.0006661481550464736
+              ]
+            }
+          }
+        },
+        "withdraw": {
+          "begin_s": 14.3,
+          "end_s": 15.99,
+          "axle_displacement_mm": 49.01029504467566,
+          "peak_forward_mps": 0.2593570563085957,
+          "peak_reverse_mps": -0.2880180271758513,
+          "target_vx_range_mps": [
+            -0.05171921779711124,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -12.735099858960773,
+            10.243446371455827
+          ],
+          "peak_source_gap_m": -0.12000872072774213,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.5661652264293355,
+              "reverse_rad": 9.810580768234964,
+              "net_rad": -8.244415541805628,
+              "encoder_integral_rad": -8.178935442493275,
+              "rate_range_radps": [
+                -22.252051226236595,
+                34.0575773842624
+              ],
+              "torque_range_nm": [
+                -0.010238685812961118,
+                0.016214184981873596
+              ]
+            },
+            "right": {
+              "forward_rad": 0.9700046860131055,
+              "reverse_rad": 14.096589074549211,
+              "net_rad": -13.126584388536106,
+              "encoder_integral_rad": -13.025676074045592,
+              "rate_range_radps": [
+                -22.674385284887876,
+                22.94437661744812
+              ],
+              "torque_range_nm": [
+                -0.010238685812961118,
+                0.016214184981873596
+              ]
+            }
+          }
+        },
+        "settle": {
+          "begin_s": 16.0,
+          "end_s": 18.5,
+          "axle_displacement_mm": 2.561738875301922,
+          "peak_forward_mps": 0.18020590735948394,
+          "peak_reverse_mps": -0.3081795046686736,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -12.605427465727882,
+            10.805629835443808
+          ],
+          "peak_source_gap_m": -0.12000872072774213,
+          "wheels": {
+            "left": {
+              "forward_rad": 8.757908513026925,
+              "reverse_rad": 10.116463756413806,
+              "net_rad": -1.3585552433868813,
+              "encoder_integral_rad": -1.4835918441507943,
+              "rate_range_radps": [
+                -20.26900654534403,
+                29.495339341509133
+              ],
+              "torque_range_nm": [
+                -0.010380102366746118,
+                0.015984671745791032
+              ]
+            },
+            "right": {
+              "forward_rad": 10.329525818677581,
+              "reverse_rad": 8.953782400072672,
+              "net_rad": 1.375743418604909,
+              "encoder_integral_rad": 1.1888169761752203,
+              "rate_range_radps": [
+                -18.14619938212538,
+                35.10200092624655
+              ],
+              "torque_range_nm": [
+                -0.010380102366746118,
+                0.015984671745791032
+              ]
+            }
+          }
+        },
+        "lift_motion": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 5.6000000000000005,
+          "axle_displacement_mm": 13.584557108863194,
+          "peak_forward_mps": 0.02964629157308451,
+          "peak_reverse_mps": -0.008979260535700072,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.3078948673350628,
+            0.1144071169080027
+          ],
+          "peak_source_gap_m": 0.023340685783211135,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.1568987272724638,
+              "reverse_rad": 0.0051520154420119394,
+              "net_rad": 1.1517467118304519,
+              "encoder_integral_rad": 1.1568068997232974,
+              "rate_range_radps": [
+                -0.4125124677886375,
+                2.6154003536136905
+              ],
+              "torque_range_nm": [
+                -0.00039930901534045946,
+                0.0008242633994373528
+              ]
+            },
+            "right": {
+              "forward_rad": 0.2744732014511931,
+              "reverse_rad": 0.2631655865257713,
+              "net_rad": 0.01130761492542176,
+              "encoder_integral_rad": 0.008399030845978504,
+              "rate_range_radps": [
+                -1.5614535868751769,
+                1.5138519565231068
+              ],
+              "torque_range_nm": [
+                -0.00039930901534045946,
+                0.0008242633994373528
+              ]
+            }
+          }
+        }
+      }
+    },
+    "open-1ms": {
+      "run_id": "place-92fcca6d5b41dbfb",
+      "placed": false,
+      "checks": {
+        "initially_supported": true,
+        "lifted": false,
+        "pads_bearing_load": false,
+        "unsupported_by_tables": false,
+        "traveled": false,
+        "supported_at_destination": false,
+        "settled": true,
+        "withdrawn": true,
+        "upright": true
+      },
+      "physics_step_s": 0.001,
+      "rise_m": 1.6289910936828633e-07,
+      "clearance_m": -7.062094339871372e-09,
+      "transfer_m": 0.0,
+      "lift_dual_contact_fraction": 0.0,
+      "carry_dual_contact_fraction": 0.0,
+      "placed_receiver_contact_fraction": 0.0,
+      "peak_placed_speed_mps": 0.009810000000000001,
+      "placed_drift_m": 4.359877893466971e-19,
+      "withdrawal_lower_bound_m": 0.025529121027627985,
+      "below_threshold_witness_upper_m": null,
+      "min_shell_gap_m": 0.023223567231265882,
+      "max_abs_pitch_deg": 7.100363922857034,
+      "wheel_phases": {
+        "recover": {
+          "begin_s": 0.01,
+          "end_s": 1.29,
+          "axle_displacement_mm": 4.7904099050249895,
+          "peak_forward_mps": 0.10890768537654143,
+          "peak_reverse_mps": -0.022766072242299533,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -2.590873558739065,
+            7.100363922857034
+          ],
+          "peak_source_gap_m": 9.800902263837341e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 1.0107163488862425,
+              "reverse_rad": 0.6908148907228137,
+              "net_rad": 0.31990145816342885,
+              "encoder_integral_rad": 0.3202653318997303,
+              "rate_range_radps": [
+                -1.011946833183675,
+                5.809930597573145
+              ],
+              "torque_range_nm": [
+                -0.0015344314517826614,
+                0.008440510816516776
+              ]
+            },
+            "right": {
+              "forward_rad": 1.0108448829811754,
+              "reverse_rad": 0.6910741264682997,
+              "net_rad": 0.3197707565128757,
+              "encoder_integral_rad": 0.3203381814152609,
+              "rate_range_radps": [
+                -1.0120988322345066,
+                5.809930597573082
+              ],
+              "torque_range_nm": [
+                -0.0015344314517826614,
+                0.008440510816516776
+              ]
+            }
+          }
+        },
+        "raise": {
+          "begin_s": 1.3,
+          "end_s": 2.29,
+          "axle_displacement_mm": -4.5143320495628085,
+          "peak_forward_mps": 0.0,
+          "peak_reverse_mps": -0.010663704008157481,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            0.0175327204007128,
+            0.21628409457418438
+          ],
+          "peak_source_gap_m": -7.062182297290498e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.1855397151738607,
+              "net_rad": -0.1855397151738607,
+              "encoder_integral_rad": -0.18580376839483373,
+              "rate_range_radps": [
+                -0.45221307951864353,
+                -0.08973817233124753
+              ],
+              "torque_range_nm": [
+                -1.721917956127815e-05,
+                0.00010203696638548635
+              ]
+            },
+            "right": {
+              "forward_rad": 0.0,
+              "reverse_rad": 0.1858029997590566,
+              "net_rad": -0.1858029997590566,
+              "encoder_integral_rad": -0.18580207876587168,
+              "rate_range_radps": [
+                -0.4440044137167013,
+                -0.08970527868225031
+              ],
+              "torque_range_nm": [
+                -1.721917956127815e-05,
+                0.00010203696638548635
+              ]
+            }
+          }
+        },
+        "reach": {
+          "begin_s": 2.3000000000000003,
+          "end_s": 3.54,
+          "axle_displacement_mm": 9.57776981292514,
+          "peak_forward_mps": 0.018049377718630737,
+          "peak_reverse_mps": -0.0033296809810557902,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6373124113877394,
+            0.10966134501097784
+          ],
+          "peak_source_gap_m": -7.062094339871372e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.44105007109899663,
+              "reverse_rad": 0.0294836342741801,
+              "net_rad": 0.41156643682481653,
+              "encoder_integral_rad": 0.4112606030127676,
+              "rate_range_radps": [
+                -0.15600191676839387,
+                0.7954986667063997
+              ],
+              "torque_range_nm": [
+                -9.329060641888459e-05,
+                0.00018604019205730078
+              ]
+            },
+            "right": {
+              "forward_rad": 0.4412631598314736,
+              "reverse_rad": 0.029632659141935944,
+              "net_rad": 0.4116305006895376,
+              "encoder_integral_rad": 0.41126270518988467,
+              "rate_range_radps": [
+                -0.15324875425042442,
+                0.7954436507806218
+              ],
+              "torque_range_nm": [
+                -9.329060641888459e-05,
+                0.00018604019205730078
+              ]
+            }
+          }
+        },
+        "grasp": {
+          "begin_s": 3.5500000000000003,
+          "end_s": 4.59,
+          "axle_displacement_mm": 6.442692798715524,
+          "peak_forward_mps": 0.01370325657579003,
+          "peak_reverse_mps": 0.0,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.6407223596898456,
+            -0.4909616348658776
+          ],
+          "peak_source_gap_m": 9.802937905659115e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.26586971327361103,
+              "reverse_rad": 0.0,
+              "net_rad": 0.26586971327361103,
+              "encoder_integral_rad": 0.2661015758063517,
+              "rate_range_radps": [
+                0.060259456131003544,
+                0.59048626479907
+              ],
+              "torque_range_nm": [
+                -9.354295343839812e-05,
+                -1.8972477870557592e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.26587068277480225,
+              "reverse_rad": 0.0,
+              "net_rad": 0.26587068277480225,
+              "encoder_integral_rad": 0.2661033373526074,
+              "rate_range_radps": [
+                0.05865554256538899,
+                0.5813191454980637
+              ],
+              "torque_range_nm": [
+                -9.354295343839812e-05,
+                -1.8972477870557592e-05
+              ]
+            }
+          }
+        },
+        "lift": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 6.79,
+          "axle_displacement_mm": 0.5982373596094166,
+          "peak_forward_mps": 0.00182900071461684,
+          "peak_reverse_mps": -0.0011325788720139044,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.49435376292207994,
+            -0.4115085092278814
+          ],
+          "peak_source_gap_m": 9.802937905659115e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.05001715711764288,
+              "reverse_rad": 0.025693084485694143,
+              "net_rad": 0.02432407263194874,
+              "encoder_integral_rad": 0.0241608986178502,
+              "rate_range_radps": [
+                -0.06885423674665248,
+                0.09094985495596027
+              ],
+              "torque_range_nm": [
+                -3.0483196330642017e-05,
+                1.8612762533273358e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.0497087066545581,
+              "reverse_rad": 0.02577112821640571,
+              "net_rad": 0.02393757843815239,
+              "encoder_integral_rad": 0.02416461666084821,
+              "rate_range_radps": [
+                -0.06886012293526673,
+                0.09249229321628265
+              ],
+              "torque_range_nm": [
+                -3.0483196330642017e-05,
+                1.8612762533273358e-05
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "begin_s": 6.8,
+          "end_s": 11.99,
+          "axle_displacement_mm": 130.8618260615288,
+          "peak_forward_mps": 0.06834322781230104,
+          "peak_reverse_mps": -0.008036499866187333,
+          "target_vx_range_mps": [
+            0.0,
+            0.060937499999999985
+          ],
+          "pitch_range_deg": [
+            -1.015272214756371,
+            0.11890656308540559
+          ],
+          "peak_source_gap_m": 9.802937905659115e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 5.738868749759557,
+              "reverse_rad": 0.28673015492173404,
+              "net_rad": 5.452138594837823,
+              "encoder_integral_rad": 5.451975472831231,
+              "rate_range_radps": [
+                -0.36788106892271977,
+                2.8782964103304955
+              ],
+              "torque_range_nm": [
+                -0.00027330938612840985,
+                0.00026946095166251166
+              ]
+            },
+            "right": {
+              "forward_rad": 5.738759177716871,
+              "reverse_rad": 0.28700189844294005,
+              "net_rad": 5.451757279273932,
+              "encoder_integral_rad": 5.4519842772593154,
+              "rate_range_radps": [
+                -0.36800296298174323,
+                2.87842755367892
+              ],
+              "torque_range_nm": [
+                -0.00027330938612840985,
+                0.00026946095166251166
+              ]
+            }
+          }
+        },
+        "lower": {
+          "begin_s": 12.0,
+          "end_s": 13.59,
+          "axle_displacement_mm": -0.5192668049746052,
+          "peak_forward_mps": 0.0009753452553918551,
+          "peak_reverse_mps": -0.0016632869027821454,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.4766516429849334,
+            -0.40377311826243967
+          ],
+          "peak_source_gap_m": -7.062094339871372e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.018870086724554376,
+              "reverse_rad": 0.039580519160795184,
+              "net_rad": -0.020710432436240808,
+              "encoder_integral_rad": -0.020933523284482104,
+              "rate_range_radps": [
+                -0.08589337607125935,
+                0.06186240468603254
+              ],
+              "torque_range_nm": [
+                -1.5720965453919825e-05,
+                2.6944051200530172e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.018809660672264517,
+              "reverse_rad": 0.039907987909008256,
+              "net_rad": -0.02109832723674374,
+              "encoder_integral_rad": -0.02093082163082937,
+              "rate_range_radps": [
+                -0.08454172105266447,
+                0.06181458921986916
+              ],
+              "torque_range_nm": [
+                -1.5720965453919825e-05,
+                2.6944051200530172e-05
+              ]
+            }
+          }
+        },
+        "release": {
+          "begin_s": 13.6,
+          "end_s": 14.290000000000001,
+          "axle_displacement_mm": 0.39949203692973834,
+          "peak_forward_mps": 0.0023035443244191277,
+          "peak_reverse_mps": -0.00017574179502561225,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.5385970756233622,
+            -0.4136874902350741
+          ],
+          "peak_source_gap_m": -7.062094339871372e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.023622832520930018,
+              "reverse_rad": 0.0052487095864455335,
+              "net_rad": 0.018374122934484483,
+              "encoder_integral_rad": 0.018157763600640506,
+              "rate_range_radps": [
+                -0.030160739008868957,
+                0.12707041397267174
+              ],
+              "torque_range_nm": [
+                -8.653011853172251e-05,
+                6.143757870469072e-05
+              ]
+            },
+            "right": {
+              "forward_rad": 0.023343139123441246,
+              "reverse_rad": 0.005357593405198745,
+              "net_rad": 0.0179855457182425,
+              "encoder_integral_rad": 0.018158960061152498,
+              "rate_range_radps": [
+                -0.03036424342460963,
+                0.12671501725691187
+              ],
+              "torque_range_nm": [
+                -8.653011853172251e-05,
+                6.143757870469072e-05
+              ]
+            }
+          }
+        },
+        "withdraw": {
+          "begin_s": 14.3,
+          "end_s": 15.99,
+          "axle_displacement_mm": -59.21821305736959,
+          "peak_forward_mps": 0.001551423188205349,
+          "peak_reverse_mps": -0.08083610416211132,
+          "target_vx_range_mps": [
+            -0.05171921779711124,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -1.6589973707252792,
+            1.5091931680094839
+          ],
+          "peak_source_gap_m": 9.802937905659115e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.017943127251919034,
+              "reverse_rad": 2.5200922235381378,
+              "net_rad": -2.5021490962862187,
+              "encoder_integral_rad": -2.5019028999767605,
+              "rate_range_radps": [
+                -3.4842522708027635,
+                0.1424600701747935
+              ],
+              "torque_range_nm": [
+                -0.0007508060050278146,
+                0.0007514204327089342
+              ]
+            },
+            "right": {
+              "forward_rad": 0.017751881703174988,
+              "reverse_rad": 2.520234442323004,
+              "net_rad": -2.502482560619829,
+              "encoder_integral_rad": -2.5018999520725904,
+              "rate_range_radps": [
+                -3.485194155133614,
+                0.14196318697920818
+              ],
+              "torque_range_nm": [
+                -0.0007508060050278146,
+                0.0007514204327089342
+              ]
+            }
+          }
+        },
+        "settle": {
+          "begin_s": 16.0,
+          "end_s": 18.5,
+          "axle_displacement_mm": 1.347542958603204,
+          "peak_forward_mps": 0.0059143070998428846,
+          "peak_reverse_mps": -0.02557757828746657,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.11202833369229698,
+            1.4372803799602456
+          ],
+          "peak_source_gap_m": 9.802937905659115e-06,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.17633803462970254,
+              "reverse_rad": 0.09534344315241022,
+              "net_rad": 0.08099459147729232,
+              "encoder_integral_rad": 0.0806265183121239,
+              "rate_range_radps": [
+                -1.0444170064225011,
+                0.26779119965232207
+              ],
+              "torque_range_nm": [
+                -6.576089778809158e-05,
+                0.0007188946338076341
+              ]
+            },
+            "right": {
+              "forward_rad": 0.17643553570541728,
+              "reverse_rad": 0.09544648121560327,
+              "net_rad": 0.08098905448981401,
+              "encoder_integral_rad": 0.08063085410471509,
+              "rate_range_radps": [
+                -1.0185894361911794,
+                0.26762968161010553
+              ],
+              "torque_range_nm": [
+                -6.576089778809158e-05,
+                0.0007188946338076341
+              ]
+            }
+          }
+        },
+        "lift_motion": {
+          "begin_s": 4.6000000000000005,
+          "end_s": 5.6000000000000005,
+          "axle_displacement_mm": 0.67870988163405,
+          "peak_forward_mps": 0.00182900071461684,
+          "peak_reverse_mps": -0.0011325788720139044,
+          "target_vx_range_mps": [
+            0.0,
+            0.0
+          ],
+          "pitch_range_deg": [
+            -0.49435376292207994,
+            -0.4280591991104001
+          ],
+          "peak_source_gap_m": -7.062094339871372e-09,
+          "wheels": {
+            "left": {
+              "forward_rad": 0.03864443366141938,
+              "reverse_rad": 0.011449148271603227,
+              "net_rad": 0.027195285389816158,
+              "encoder_integral_rad": 0.02725170062447803,
+              "rate_range_radps": [
+                -0.06885423674665248,
+                0.09094985495596027
+              ],
+              "torque_range_nm": [
+                -3.0483196330642017e-05,
+                7.4157367988760725e-06
+              ]
+            },
+            "right": {
+              "forward_rad": 0.03844169238534183,
+              "reverse_rad": 0.011244936125966703,
+              "net_rad": 0.027196756259375125,
+              "encoder_integral_rad": 0.027253403972677587,
+              "rate_range_radps": [
+                -0.06886012293526673,
+                0.09249229321628265
+              ],
+              "torque_range_nm": [
+                -3.0483196330642017e-05,
+                7.4157367988760725e-06
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

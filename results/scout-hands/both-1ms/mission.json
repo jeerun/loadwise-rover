@@ -1,0 +1,39 @@
+{
+  "schema": "loadwise-two-hand-trial/1",
+  "case": "both",
+  "step_s": 0.001,
+  "run_id": "hands-e4e5dbc816c1d798",
+  "samples": 800,
+  "engine": "Gazebo Sim 8 / DART",
+  "producer": "Windows host",
+  "python": "3.14.10",
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "gains_total_torque": [
+    -0.05330053998512271,
+    -0.04388725388875111,
+    -0.11639228515834758,
+    -0.007583281439904103
+  ],
+  "plan_sha256": "34a4cfef32f43d35f0c07e4ee33aaa143250719a204d231dc665db0358916cf4",
+  "base_plan_sha256": "f4b65173612259604ab99046cdde74ba75012c71c6fde64ea03eb3115a692915",
+  "artifact_sha256": {
+    "world.sdf": "bf4ef7a1034c440dc5fda9c1935af40188273550b2db55f6661c5e3025153ccb",
+    "trace.csv": "4a66217be9235d0a3fdb8887a4408483423e82a8e68e2584666cd88feef46fda",
+    "poses.json.gz": "3a65b4e03cafd560c18ef4c36a1bf74c43df4edfb8b25cb77cd056e76ed7da69",
+    "contacts.json": "7430fd480ad31e4f14d6b720cc1bd031fb1ad2ec334d9c44927c62777c886157",
+    "contact-packets.json.gz": "4baa745ab18514ae10589c732a787e6c6dce103fa7e068c36f77de89d68c5b54"
+  },
+  "source_sha256_lf": {
+    "sim/scout_hands.py": "07fd851167e15272d3066f183298d3677ece7960f0f45e50ec432dae0fe11145",
+    "gazebo_bridge/hands_trial.py": "8e67520b297b2c03bc53fc2da1516275078486776e8ebbfb86f6922ab943c620",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7"
+  }
+}

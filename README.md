@@ -4,11 +4,19 @@ A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that
 
 [Watch the English field report](submission/LoadWise-Field-Report.mp4) · [Download the uphill and downhill comparison](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Grade-Drive.html) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
 
+**Inspect a tight factory aisle.** The loaded carrier is 600 mm wide. A 208 mm scout balances on its two wheels, passes through a 320 mm opening, reaches an inspection station 2.50 m away and returns. In a separate experiment it falls flat, pushes against the floor with two folding levers and regains unsupported balance. Both experiments ran in Gazebo at two physics timesteps. [Download the offline scout replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Scout-Transfer.html) · [Measurements and conditions](results/balance-scout/README.md) · [Recovery controls](results/scout-righting/README.md)
+
+Two small arms close around a free 2 g specimen while the scout balances. Flat fingertips lost it in one trial. Adding a supporting lip and narrowing the pedestal kept it clear of the lowered shelf at both tested physics steps. [Two-hand test](results/scout-hands-lipped/audit.json)
+
+**Watch the wheels during a lift.** In the [pick-and-place experiment](submission/Scout-Transfer.html#pick-place), the scout deposits a loose 2 g specimen on a second fixed table. During the 1 s lift, the controller requests zero travel. The measured axle nevertheless moves forward and backward to balance the load. In the original 2 ms run it advances 21.8 mm overall. The open-hand control advances 1.0 mm. Both original active runs physically deposited the specimen, and each missed part of the registered acceptance test. [Measurements and failed cases](results/scout-place/README.md)
+
+**Compare native QNX routes.** Open the [factory simulation desk](submission/Simulation-Desk.html) to see the same four-wheel rover turn early or late. Jump to 2.964 s to inspect the late rover's tire contact. Run the operator console locally to generate your own pair of host Gazebo runs. [Recorded local launch](results/chicane/simulation-desk/local-launch.json)
+
 [![Drive view of the loaded rover in Transfer Yard](results/driving-game/chase.png)](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html)
 
 ## Drive the yard
 
-[Download the playable 3D yard](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html) and open it in Chrome or Edge. Start an autonomous delivery through slalom gates with pedestrians, then take the controls with WASD or the on-screen pedals. Use **Cockpit**, **Chase** or **Orbit** and drag to look around. The doorway opens onto a modeled dispatch apron with real camera parallax. The yard runs a local, finite-motion browser model. [See the dock from the driver station](results/driving-game/dock-apron.png). The [QNX chicane experiment](submission/Chicane-Challenge.html) replays the native vehicle physics with its original decisions and contact evidence. [Watch 30 seconds of actual gameplay](submission/Drive-Practice.mp4) · [Control tests and camera views](results/driving-game/README.md)
+[Download the playable 3D yard](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html) and open it in Chrome or Edge. Start an autonomous delivery through slalom gates with pedestrians, then take the controls with WASD or the on-screen pedals. Use **Cockpit**, **Chase** or **Orbit** and drag to look around. The doorway opens onto a modeled dispatch apron with real camera parallax. The yard runs a local, finite-motion browser model. [See the dock from the driver station](results/driving-game/dock-apron.png). The [QNX chicane experiment](submission/Chicane-Challenge.html) replays the native vehicle physics with its original decisions and contact evidence. [Watch the 32.5-second practice run](submission/Drive-Practice.mp4) · [Control tests and camera views](results/driving-game/README.md)
 
 ## Open the experiments
 

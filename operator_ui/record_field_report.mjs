@@ -2,16 +2,18 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
-import {mkdir,readFile,writeFile} from "node:fs/promises";
+import {copyFile,mkdir,readFile,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 
-const [python,chrome,ffmpeg,out]=process.argv.slice(2);
+const [python,chrome,ffmpeg,out,previousCapture]=process.argv.slice(2);
 if(!out) throw Error("Pass Python, Chrome, FFmpeg and a new capture directory.");
 await mkdir(out,{recursive:false});
 const sha=async file=>createHash("sha256").update(await readFile(file)).digest("hex");
 const capture={scenes:[],clip_index:[],evidence:{assets:{}}};
+const previous=previousCapture?JSON.parse(await readFile(path.join(previousCapture,"capture.json"),"utf8")):null;
 function shot(seconds,caption,record) {
   const prefix="s"+capture.scenes.length+"-";
   const frames=Array.from({length:seconds*12},(_,i)=>prefix+String(i).padStart(3,"0")+".jpg");
@@ -28,7 +30,7 @@ async function excerpt(source,start,seconds,caption){
     "-an","-vf","crop=1280:720:0:0,fps=12","-q:v","2","-start_number","0",path.join(out,prefix+"%03d.jpg")],
     {windowsHide:true});
 }
-await excerpt("submission/Drive-Practice.mp4",1,8,"Ride along in the interactive practice yard. The browser predicts walking paths. Then examine what a native QNX controller actually commanded in the physical simulations.");
+await excerpt("submission/Drive-Practice.mp4",2,8,"The same vehicle appears in the cab and on the plan. Pause a crossing to compare two decisions before resuming the live practice.");
 await excerpt("submission/Forklift-Pickup.mp4",0,10,"Watch this forklift pick up a thirty-kilogram box. Our question is how a loaded robot should move when the floor or the traffic changes.");
 await excerpt("submission/LoadWise-Rover.mp4",49,10,"QNX runs the motion governor on this x86 guest. Gazebo on the host advances the rover, cart and pallet after each decision.");
 await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
@@ -40,11 +42,23 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
     capture.evidence.assets[source]=await sha(source);
     await cdp("Page.navigate",{url:pathToFileURL(path.resolve(source)).href});
     await until(()=>evaluate("Boolean(window."+api+")"),api,15000);
-    await evaluate(api+".ready.then(()=>true)");
+    await evaluate("Promise.resolve("+api+".ready).then(()=>true)");
     return source;
   }
   async function play(source,api,start,end,seconds,caption,bindings){
-    const {frames}=shot(seconds,caption,{source,sim_s:[start,end],...bindings});
+    const record={source,sim_s:[start,end],...bindings};
+    const {frames}=shot(seconds,caption,record);
+    // Only reuse full, ordered frame lists from the identical viewer, camera selection,
+    // simulation interval and Chromium version. A fresh invocation records every frame.
+    if(previous?.browser===info.product&&previous.evidence.assets[source]===capture.evidence.assets[source]){
+      const index=previous.clip_index.findIndex(item=>JSON.stringify(item)===JSON.stringify(record));
+      const cached=previous.scenes[index];
+      if(cached?.seconds===seconds&&cached.frames.length===frames.length&&
+        cached.frames.every((f,i)=>f==="s"+index+"-"+String(i).padStart(3,"0")+".jpg")){
+        await Promise.all(frames.map((f,i)=>copyFile(path.join(previousCapture,cached.frames[i]),path.join(out,f))));
+        return;
+      }
+    }
     for(let i=0;i<frames.length;i++){
       const t=start+(end-start)*i/(frames.length-1);
       await evaluate(api+".seek("+t+");new Promise(done=>requestAnimationFrame(()=>done(true)))");
@@ -95,6 +109,56 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   const benchState=await evaluate("suspensionLab.select('2ms');suspensionLab.state()");
   await play(bench,"suspensionLab",1.4,4.6,9,"On a stationary rig the wheel supports reproduce a downhill grade. The front axle extends and the rear retracts. The locked deck pitches four degrees.",
     {mode:"host-bench",run_ids:[benchState.locked.run_id,benchState.active.run_id]});
+  const scout=await open("Scout-Transfer","scoutDesk");
+  async function measuredScout(group,key,folder,start,end,seconds,caption,observeAt){
+    const state=await evaluate("scoutDesk.select("+JSON.stringify(group)+","+JSON.stringify(key)+",2);scoutDesk.state()");
+    assert.equal(state.key,key);assert.equal(state.ms,2);assert.equal(state.src,folder);
+    assert.ok(state.range[0]<=start&&state.range[1]>=end);
+    const mission=folder+"/mission.json", data=JSON.parse(await readFile(mission,"utf8"));
+    if(data.run_id)assert.equal(state.id,data.run_id);
+    const archive=JSON.parse(gunzipSync(await readFile(path.join(folder,"poses.json.gz"))).toString());
+    const witnesses=[];
+    for(const t of observeAt){
+      const shown=await evaluate("scoutDesk.seek("+t+");scoutDesk.state()");
+      const observed=archive.frames.find(frame=>Math.abs(frame.time_s-shown.sample)<1e-9);
+      assert.ok(observed&&shown.sample<=t+1e-9);assert.deepEqual(shown.links,archive.links||archive.link_order);
+      assert.ok(observed.poses.every((pose,i)=>pose.every((v,j)=>Math.abs(v-shown.poses[i][j])<=5.01e-8)));
+      const witness={requested_sim_s:t,pose_sample_s:shown.sample,phase:shown.phase,chassis_pose:shown.poses[0]};
+      if(group==="pick"){
+        const idx=shown.links.findIndex(k=>k==="specimen"||k==="sample");assert.ok(idx>=0);
+        witness.sample_pose=shown.poses[idx];
+      }
+      witnesses.push(witness);
+    }
+    const positions=witnesses.map(w=>w.chassis_pose[0]);
+    if(group==="passage")assert.ok(Math.max(...positions)-Math.min(...positions)>2.4);
+    if(group==="recover")assert.ok(Math.abs(witnesses[0].chassis_pose[4]-witnesses.at(-1).chassis_pose[4])>.65);
+    if(group==="pick"){
+      assert.ok(witnesses.at(-1).sample_pose[0]-witnesses[0].sample_pose[0]>.10);
+      assert.ok(Math.max(...witnesses.map(w=>w.sample_pose[2]))-witnesses[0].sample_pose[2]>.02);
+    }
+    const bindings={mode:"host-gazebo",source_folder:folder,mission_sha256:await sha(mission),witnesses,
+      trace_sha256:data.artifact_sha256["trace.csv"],poses_sha256:data.artifact_sha256["poses.json.gz"]};
+    assert.equal(await sha(path.join(folder,"trace.csv")),bindings.trace_sha256);
+    assert.equal(await sha(path.join(folder,"poses.json.gz")),bindings.poses_sha256);
+    capture.evidence.assets[mission]=bindings.mission_sha256;
+    await play(scout,"scoutDesk",start,end,seconds,caption,bindings);
+  }
+  await measuredScout("passage","dispatch","results/balance-scout/dispatch-2ms",.01,26,10,
+    "A separate host-controlled scout balances on two wheels. It drives through the narrow gap, stops at the inspection station, then reverses beneath the loaded carrier.",[1.5,7.0,12.8,20,26]);
+  await measuredScout("recover","active-front","results/scout-righting/active-front-2ms",.01,5.4,9,
+    "After a settled fall, both levers push against the floor. The scout retracts them and stands on the tires alone. Wheel torque alone left it on its front.",[1.2,2.1,2.6,4.92]);
+  const placementFolder="results/scout-place/both-2ms", auditFile="results/scout-place/audit.json";
+  const audit=JSON.parse(await readFile(auditFile,"utf8")), placement=audit.runs["both-2ms"];
+  const checks=placement.checks;
+  assert.equal(placement.run_id,"place-1061a9ea3330061e");
+  assert.ok(checks.lifted&&checks.pads_bearing_load&&checks.unsupported_by_tables&&checks.traveled&&checks.supported_at_destination);
+  assert.ok(!placement.placed&&!checks.withdrawn&&!checks.settled);
+  assert.equal(placement.placed_receiver_contact_fraction,1);
+  capture.evidence.assets[auditFile]=await sha(auditFile);
+  await measuredScout("pick","transfer",placementFolder,3.3,18.3,8,
+    "The two-wheel scout lifts a sample onto a second shelf. It leaves the sample there, but misses the required hand clearance.",
+    [3.3,5.9,8.8,12.8,14.5,17.0,18.3]);
   capture.browser=info.product;assert.deepEqual(exceptions,[]);
 });
 await excerpt("submission/LoadWise-Rover.mp4",77,11,"The original rack experiment compared fixed and adaptive control on QNX. Low and centered cargo delivered faster with adaptation. Moving the load sideways gave mixed results.");

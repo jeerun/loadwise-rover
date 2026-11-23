@@ -1,0 +1,109 @@
+{
+  "schema": "loadwise-two-hand-lipped-plan/1",
+  "registration": "Follow-up registered after flat-pad loss at 2ms and hold at 1ms. Acceptance requirements and sample are identical. Two low fingers and a narrower loading pedestal provide physical access beneath both edges, independent of friction alone.",
+  "base_plan": "results/balance-scout/plan.json",
+  "cases": [
+    "both",
+    "open"
+  ],
+  "physics_steps_s": [
+    0.002,
+    0.001
+  ],
+  "period_s": 0.01,
+  "horizon_s": 8.0,
+  "schedule_s": {
+    "reach": 1.4,
+    "close": 2.7,
+    "lower_support": 4.3,
+    "proof_from": 5.6,
+    "proof_to": 6.6,
+    "release": 6.8
+  },
+  "hands": {
+    "arm_origin_m": [
+      0.025,
+      0.035,
+      0.037
+    ],
+    "arm_size_m": [
+      0.04,
+      0.004,
+      0.004
+    ],
+    "arm_mass_each_kg": 0.0015,
+    "pad_offset_x_m": 0.02,
+    "pad_size_m": [
+      0.038,
+      0.006,
+      0.019
+    ],
+    "pad_mass_each_kg": 0.0008,
+    "reach_m": 0.034,
+    "closure_m": 0.021,
+    "reach_limit_n": 0.09,
+    "closure_limit_n": 0.22,
+    "reach_k_npm": 18.0,
+    "reach_d_nspm": 0.13,
+    "grip_k_npm": 85.0,
+    "grip_d_nspm": 0.16,
+    "trim_mass_kg": 0.006,
+    "trim_center_m": [
+      -0.035,
+      0.0,
+      0.033
+    ],
+    "trim_size_m": [
+      0.01,
+      0.018,
+      0.01
+    ],
+    "pad_friction_mu": 0.95,
+    "tip_size_m": [
+      0.044,
+      0.014,
+      0.0024
+    ],
+    "tip_inner_center_m": 0.0055,
+    "tip_center_z_m": -0.0165,
+    "tip_share_of_pad_mass_kg": 0.00025
+  },
+  "specimen": {
+    "mass_kg": 0.002,
+    "size_m": [
+      0.027,
+      0.03,
+      0.02
+    ],
+    "x_m": 0.079,
+    "initial_bottom_m": 0.0481,
+    "friction_mu": 0.8
+  },
+  "shelf": {
+    "top_z_m": 0.048,
+    "size_m": [
+      0.028,
+      0.011,
+      0.004
+    ],
+    "mass_kg": 0.025,
+    "lowering_m": 0.026,
+    "lower_time_s": 0.8,
+    "k_npm": 13.0,
+    "d_nspm": 1.04,
+    "force_limit_n": 0.48
+  },
+  "acceptance": {
+    "min_shelf_drop_m": 0.022,
+    "min_specimen_shelf_gap_m": 0.01,
+    "min_specimen_floor_gap_m": 0.03,
+    "max_specimen_center_deviation_from_pads_m": 0.03,
+    "max_abs_pitch_deg": 15.0,
+    "min_body_floor_clearance_m": 0.002,
+    "min_simultaneous_contact_fraction": 0.9,
+    "max_evidence_age_s": 0.012
+  },
+  "criterion": "A retained specimen must remain at least 10 mm above the lowered shelf and 30 mm off the floor throughout the full 1.0 s proof window, near the measured pad midpoint, with named left+right pad contact on at least 90% of proof observations. Also require free-pitch balance with no shell-on-floor, same controller, torque limits and two independent force-limited reaches/wrists. Keep misses and declines at either step.",
+  "scope": "Free rigid 2 g inspection sample. No welded or magnetically attached payload, object pose assignment, fixed stand under the scout, or body-applied attitude torque. Stationary balance reference x=0 with same gains and initial inclination as the separate rolling pendulum study. Two independent telescoping forearms and parallel closing wrists, one contact pad on each. Two millimetres and friction are sensitive at this scale; no hardware or 30 kg manipulation claim.",
+  "geometry_note": "Original total pad mass redistributed between face and inward lip. Independent lateral and fore/aft joints, motor limits, control and proof schedule unchanged. Reducing the support width from 24 to 11mm gives both fingertips independent access below the specimen."
+}

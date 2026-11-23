@@ -1,0 +1,29 @@
+{
+  "scope": "Independent private remote checkout on the original Windows x64 workstation",
+  "tested_utc_date": "2026-11-23",
+  "remote": "https://github.com/jeerun/loadwise-rover.git",
+  "source_branch": "feat/playable-transfer-yard",
+  "checked_commit": "96412eb79f289a52955a88ad09a37adde7f850cf",
+  "clean_before_and_after": true,
+  "commands": [
+    "node operator_ui/check_pedestrians.cjs",
+    ".venv/Scripts/python.exe operator_ui/export_driving.py --check",
+    "node operator_ui/check_driving_game.mjs .venv/Scripts/python.exe \"C:/Program Files/Google/Chrome/Application/chrome.exe\" submission/Drive-3D.html build/team-clone-smoke/geometry-game"
+  ],
+  "exit_codes": [0, 0, 0],
+  "offline_file_bytes": 94104,
+  "offline_sha256": "55418052e96d3dbabec8ee1f9b81f43bf3d028668429ab3bc4189209be7a84d4",
+  "browser": "Chrome/157.0.8103.80",
+  "renderer": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+  "external_http_requests": 0,
+  "image_requests": 0,
+  "yard_triangles": 35012,
+  "canopy_motion_relative_to_door_px": 15.2511,
+  "camera_translation_m": 0.86,
+  "assisted_auto_delivery": {"gates": 4, "contacts": 0, "sim_s": 19.2083, "closest_walker_m": 0.2244},
+  "unassisted_reference": {"first_walker_contact_sim_s": 5.283},
+  "manual_chrome_keyboard_delivery": {"gates": 4, "contacts": 0, "sim_s": 26.1167},
+  "mobile_touch_advanced_to_x_m": 0.1752,
+  "local_browser_json_sha256": "73bd2f8acbd1381e5e95482dbc76bb21a980a702341949dc988e4095db4efdac",
+  "environment": "Browser practice model. Each replay's elapsed simulation time can vary with the schedule of actual keyboard or touch input."
+}

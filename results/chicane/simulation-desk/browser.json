@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-simulation-desk-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "e733c9d27caf69ecd90f18c063601eb79f5bd6ae422bc14a468c40c75146c7dc",
+  "source_runs": {
+    "early": "chicane-cab8283bcd43f68e",
+    "late": "chicane-68c243e7539d5ffd"
+  },
+  "recorded_pose_links_per_rover": 5,
+  "visible_wheel_shapes_per_rover": 4,
+  "event_times_gazebo_s": {
+    "early": 1.22,
+    "late": 2.82,
+    "contact": 2.964,
+    "gate B": 7.914263985157767,
+    "dock": 12.76
+  },
+  "checks": [
+    "original native wire and world pose at every jump",
+    "four wheel shapes per run",
+    "exact off-sample solver contact",
+    "terminal hold and automatic playback stop",
+    "mobile follow view and layout",
+    "downloaded both command/pose traces with exact values",
+    "offline"
+  ],
+  "exported_rows": 880,
+  "csv_sha256": "02ea3f29f95b6f65e846cd28171b0160fe9509e6af2c59a6ef1e7a8cbf2d1c71",
+  "screenshots_sha256": {
+    "desktop": "27828fc3be0deaf09b2d031fbee2ac86072c722d1e4909f134fc7b7b8d3a13a9",
+    "mobile": "0cb3252434b5a578ed5769aaf6ea08d163ee05d17e4d4cfac0829e4432cf4381"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "loadwise-chicane-mission/1",
+  "case": "late",
+  "run_id": "chicane-870f2c08085dbfde",
+  "producer": "host-cpp-lockstep",
+  "engine": "Gazebo Sim 8 / DART",
+  "python": "3.14.10",
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "profile": "raised_centered",
+  "parameters": {
+    "profile": "raised_centered",
+    "version": 1,
+    "mass_kg": 48.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      0.0,
+      0.67125
+    ],
+    "inertia_kg_m2": [
+      [
+        7.159775,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.738924999999998,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.3716500000000003
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "clock": "Gazebo simulated seconds",
+  "step_s": 0.002,
+  "control_step_s": 0.02,
+  "outcome": "contact",
+  "terminal_cause": "stalled",
+  "passed": false,
+  "gate_hits": [],
+  "events": {
+    "release_s": 2.82,
+    "gate_a_s": null,
+    "gate_b_s": null,
+    "return_s": null,
+    "contact_s": 2.964,
+    "docked_s": null
+  },
+  "checks": {
+    "docked": false,
+    "gates": false,
+    "upright": true,
+    "in_road": true,
+    "sweep": false,
+    "no_contact": false
+  },
+  "min_clearance_m": -0.012336489916232981,
+  "min_road_margin_m": 1.2791827164016225,
+  "peak_roll_deg": 0.5496140402286442,
+  "peak_pitch_deg": 5.597387282760667,
+  "contact_pairs": [
+    "block_a::barrier::body | rover::wheel_fr::tire"
+  ],
+  "contact_packet_count": 777,
+  "terminal": {
+    "time_s": 4.84,
+    "x_m": 2.369764195846791,
+    "y_m": 0.03040919507565439,
+    "z_m": -4.4978777078862004e-07,
+    "yaw_rad": 0.09985188125056324,
+    "roll_deg": -6.973991968999235e-05,
+    "pitch_deg": -6.231056514798556e-05,
+    "speed_mps": 7.17790466387853e-06,
+    "nominal_mps": 1.1,
+    "target_mps": 1.08335043213,
+    "request_curvature_1pm": 1.5373240192299362,
+    "curvature_1pm": 1.53732401923,
+    "force_n": 120.0,
+    "clearance_m": -0.007577962337555921,
+    "road_margin_m": 1.279216987007712,
+    "steer_reason": "CLEAR",
+    "speed_reason": "TURN",
+    "infeasible": false
+  },
+  "samples": 242,
+  "plan_sha256": "10a4f456d4e4a737b7d1820437843d92123eedf403f10ca67f029264edc32902",
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "source_sha256_lf": {
+    "gazebo_bridge/chicane_trial.py": "ed66cb06a4099031a1b231079715dddf5623b417ca6ad6cfd2f7aab57af245c1",
+    "sim/chicane_world.py": "6719bf006f0a82a5293e12bd8c5f98f8e04d2ba9c6f1e20da1b93fd3cc1b2adf",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/takeover_trial.py": "4c96aafa7cf8b9cb41994494e526eff8c3871050ea19fd0e96b2d8f1cecb27d7",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "artifact_sha256": {
+    "world.sdf": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651",
+    "trace.csv": "95b2d0586f598269890b8f5d91627d9cf913a17fd3030493f15ebd0e9d883e9d",
+    "poses.json.gz": "ccbb0b7c4d26e4143942544a3fe3ce98f89d2aa8ed8a26a0d0fc87631eea15dd",
+    "commands.json.gz": "0f4ba962da43112c71b2aa6afc67e66ae0543bd3ded493c38ef43dfba7269239",
+    "contacts.json": "a0ccebc418188cddff8573892a7f913622590147d320e66a51adb18bcc7e6529",
+    "contact-packets.json.gz": "3bfdb37c558d26e9992332fcb7d819fa44f3a38c2004da8f9e2735abe28c6a2b"
+  }
+}

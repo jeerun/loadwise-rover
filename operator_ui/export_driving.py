@@ -11,7 +11,8 @@ def artifact():
     page=(STATIC/"drive3d.html").read_text(encoding="utf-8")
     style=(STATIC/"drive3d.css").read_text(encoding="utf-8")
     page=page.replace('<link rel="stylesheet" href="drive3d.css">',"<style>\n"+style+"\n</style>")
-    sources=("drive3d_model.js","pedestrian_assist.js","drive3d_props.js","drive3d_scene.js","drive3d.js")
+    sources=("drive3d_model.js","pedestrian_assist.js","drive3d_props.js","drive3d_scene.js",
+             "drive3d_fork.js","drive3d_plan.js","drive3d.js")
     for name in sources:
         marker='<script src="'+name+'"></script>'
         path=STATIC/name

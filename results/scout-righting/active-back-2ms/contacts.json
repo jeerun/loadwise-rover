@@ -1,0 +1,47 @@
+{
+  "schema": "loadwise-crossing-contacts/1",
+  "topic": "/loadwise/crossing/contact",
+  "transport": "gz-transport13",
+  "message_type": "gz.msgs.Contacts",
+  "message_count": 4496,
+  "entities": {
+    "7": "floor::surface::slab",
+    "12": "balance_scout::body::shell",
+    "15": "balance_scout::left::tire",
+    "18": "balance_scout::right::tire",
+    "22": "balance_scout::left_lever::beam",
+    "23": "balance_scout::left_lever::pad",
+    "27": "balance_scout::right_lever::beam",
+    "28": "balance_scout::right_lever::pad"
+  },
+  "packets_sha256": "85289518403de06ca8b0cf8f70ab1219cbc83b9cd76f24d68d1a9864fc4483c9",
+  "clock": "Gazebo contact message header in simulated seconds",
+  "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation.",
+  "pairs": {
+    "balance_scout::right::tire + floor::surface::slab": {
+      "first_s": 0.008,
+      "last_s": 9.002,
+      "samples": 3456
+    },
+    "balance_scout::left::tire + floor::surface::slab": {
+      "first_s": 0.008,
+      "last_s": 9.002,
+      "samples": 3456
+    },
+    "balance_scout::body::shell + floor::surface::slab": {
+      "first_s": 0.14800000000000002,
+      "last_s": 2.234,
+      "samples": 1038
+    },
+    "balance_scout::right_lever::pad + floor::surface::slab": {
+      "first_s": 1.594,
+      "last_s": 2.616,
+      "samples": 512
+    },
+    "balance_scout::left_lever::pad + floor::surface::slab": {
+      "first_s": 1.594,
+      "last_s": 2.616,
+      "samples": 512
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "loadwise-crossing-contacts/1",
+  "topic": "/loadwise/crossing/contact",
+  "transport": "gz-transport13",
+  "message_type": "gz.msgs.Contacts",
+  "message_count": 0,
+  "contacts": [],
+  "entities": {
+    "7": "ground::floor::ground",
+    "12": "rover::base::deck",
+    "13": "rover::base::cargo",
+    "18": "rover::wheel_fl::tire",
+    "22": "rover::wheel_fr::tire",
+    "26": "rover::wheel_rl::tire",
+    "30": "rover::wheel_rr::tire",
+    "42": "north_wall::machine::housing",
+    "47": "south_wall::machine::housing",
+    "52": "scout::body::shell",
+    "55": "scout::wheel_l::tire",
+    "58": "scout::wheel_r::tire",
+    "61": "scout::caster::tire"
+  },
+  "packets_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+  "clock": "Gazebo contact message header in simulated seconds",
+  "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation."
+}

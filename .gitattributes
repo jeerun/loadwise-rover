@@ -40,3 +40,26 @@ submission/Chicane-Challenge.html -text
 submission/Drive-3D.html -text
 results/chicane/**/world.sdf -text
 results/chicane/**/native-session/native.json -text
+
+submission/Simulation-Desk.html -text
+submission/Scout-Transfer.html -text
+results/operator/20261123T155100Z_09af6570/**/world.sdf -text
+results/balance-scout/**/trace.csv -text
+results/balance-scout/**/world.sdf -text
+results/scout-transfer/**/trace.csv -text
+results/scout-transfer/**/world.sdf -text
+results/scout-righting/**/trace.csv -text
+results/scout-righting/**/world.sdf -text
+results/scout-hands/**/trace.csv -text
+results/scout-hands/**/world.sdf -text
+results/scout-hands-lipped/**/trace.csv -text
+results/scout-hands-lipped/**/world.sdf -text
+results/scout-place/**/trace.csv -text
+results/scout-place/**/world.sdf -text
+results/operator/20261123T155100Z_09af6570/Simulation-Desk.html -text
+results/scout-place-*/**/trace.csv -text
+results/scout-place-*/**/world.sdf -text
+# Keep high-rate solver output available without expanding millions of records on PR pages.
+results/scout-*/**/contacts.json linguist-generated=true -diff
+results/scout-*/**/trace.csv linguist-generated=true -diff
+results/balance-scout/**/trace.csv linguist-generated=true -diff

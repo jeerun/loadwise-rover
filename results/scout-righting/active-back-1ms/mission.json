@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-righting/1",
+  "name": "active-back-1ms",
+  "mode": "active",
+  "direction": "back",
+  "step_s": 0.001,
+  "outcome": "recovered",
+  "events": {
+    "settled_s": 1.2,
+    "wheel_catch_s": 2.6,
+    "recovered_s": 4.91
+  },
+  "samples": 900,
+  "final_pitch_deg": -0.00037956152244729365,
+  "clock": "Gazebo simulation seconds",
+  "engine": "Gazebo Harmonic / DART, Windows host",
+  "source_revision": "651ddea88e9d51a4ce353d9820fc100111ee50c6",
+  "source_sha256_lf": {
+    "sim/scout_righting.py": "5c0c2f0f683d33c28e80d4fbd05283a7904565ed1f5d2368cc1e239ba2e2006f",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/righting_trial.py": "180f0c6e0452e696bf00193173b86896f12be678584d51dd131ccb4a817261b2",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920"
+  },
+  "plan_sha256": "186c04606d949485f6d4b8551d46315cb1654abf862a15f81e8745843098e170",
+  "artifact_sha256": {
+    "world.sdf": "21fdbeb50dedcf50786a85256e9264e579172d6d0cb2935221c4d8b2c1c797d5",
+    "trace.csv": "7f0897eec5ef460020622defe9b765ad840b0e2db0a207d92cdedf0162ed1c41",
+    "poses.json.gz": "445ac0ceb7adcd69b3b7e5aeaec4ea27fc0f017367ce1f47d59e08ff0eb844cf",
+    "contacts.json": "d4eefe09d66ed107fe67ade34a1ad21f16649bb012d113d88e5547d8a9217857",
+    "contact-packets.json.gz": "1025b6113391502b1a9b710062169f0150d09121636e43dabe15c27ee368c1f8"
+  }
+}

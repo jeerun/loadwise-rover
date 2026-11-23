@@ -1,0 +1,356 @@
+{
+  "schema": "loadwise-decision-forks/1",
+  "model": "Interactive browser practice, SI units",
+  "step_hz": 120,
+  "default_horizon_s": 8,
+  "actor_clock": "Replay the assisted reference's release ticks in both branches.",
+  "contact_metric": "Signed circle-to-oriented-vehicle-footprint gap. Includes attempted overlap before contact response.",
+  "source_sha256_lf": {
+    "operator_ui/static/drive3d_model.js": "95a4753be0f7d6e949d016683fe90462d6ef682602dc099bcc0458c865baba00",
+    "operator_ui/static/pedestrian_assist.js": "3d5763d6cd36da811c2844fc0b701054d5e32773b41d050eaf78c45adc49f41c",
+    "operator_ui/static/drive3d_fork.js": "fec8825cabf6f3d4130449f4360fcb37a6666a66270ccd6e3aa1069998fa9130"
+  },
+  "cases": {
+    "picker": {
+      "start_s": 3.508333,
+      "start_xy_m": [
+        3.009841,
+        0.929062
+      ],
+      "horizon_s": 8,
+      "assisted": {
+        "outcome": "horizon",
+        "delivered": false,
+        "end_after_s": 8,
+        "min_signed_worker_clearance_m": 0.224446,
+        "contacts": [],
+        "path_time_x_y_m": [
+          [
+            0,
+            3.009841,
+            0.929062
+          ],
+          [
+            1,
+            3.270935,
+            0.941105
+          ],
+          [
+            2,
+            3.270935,
+            0.941105
+          ],
+          [
+            3,
+            3.317396,
+            0.940663
+          ],
+          [
+            4,
+            3.999158,
+            0.715701
+          ],
+          [
+            5,
+            4.910845,
+            0.104741
+          ],
+          [
+            6,
+            5.77379,
+            -0.575754
+          ],
+          [
+            7,
+            6.807786,
+            -0.92341
+          ],
+          [
+            8,
+            7.287888,
+            -0.953184
+          ]
+        ]
+      },
+      "route": {
+        "outcome": "contact",
+        "delivered": false,
+        "end_after_s": 8,
+        "min_signed_worker_clearance_m": -0.21,
+        "contacts": [
+          {
+            "kind": "pedestrian",
+            "after_s": 1.783333,
+            "actor": "picker",
+            "vehicle_xy_m": [
+              4.795108,
+              0.287186
+            ],
+            "actor_xy_m": [
+              4.9,
+              -0.397
+            ],
+            "attempted_vehicle_xy_m": [
+              4.80217,
+              0.281342
+            ]
+          }
+        ],
+        "path_time_x_y_m": [
+          [
+            0,
+            3.009841,
+            0.929062
+          ],
+          [
+            1,
+            4.082879,
+            0.751112
+          ],
+          [
+            1.783333,
+            4.795108,
+            0.287186
+          ],
+          [
+            2,
+            4.795108,
+            0.287186
+          ],
+          [
+            3,
+            4.795108,
+            0.287186
+          ],
+          [
+            4,
+            4.871893,
+            0.221824
+          ],
+          [
+            5,
+            5.4869,
+            -0.341918
+          ],
+          [
+            6,
+            6.447094,
+            -0.857465
+          ],
+          [
+            7,
+            7.538762,
+            -0.932751
+          ],
+          [
+            8,
+            8.578478,
+            -0.591824
+          ]
+        ]
+      },
+      "common_actor_release_ticks": {
+        "picker": 0,
+        "inspector": 841
+      }
+    },
+    "inspector": {
+      "start_s": 10.708333,
+      "start_xy_m": [
+        7.026709,
+        -0.943175
+      ],
+      "horizon_s": 8,
+      "assisted": {
+        "outcome": "horizon",
+        "delivered": false,
+        "end_after_s": 8,
+        "min_signed_worker_clearance_m": 0.981766,
+        "contacts": [],
+        "path_time_x_y_m": [
+          [
+            0,
+            7.026709,
+            -0.943175
+          ],
+          [
+            1,
+            7.287888,
+            -0.953184
+          ],
+          [
+            2,
+            7.287888,
+            -0.953184
+          ],
+          [
+            3,
+            7.335552,
+            -0.952887
+          ],
+          [
+            4,
+            8.068308,
+            -0.822848
+          ],
+          [
+            5,
+            9.060593,
+            -0.350788
+          ],
+          [
+            6,
+            10.104824,
+            -0.021951
+          ],
+          [
+            7,
+            10.7374,
+            0.016243
+          ],
+          [
+            8,
+            10.91801,
+            0.009074
+          ]
+        ]
+      },
+      "route": {
+        "outcome": "contact",
+        "delivered": true,
+        "end_after_s": 6.508333,
+        "min_signed_worker_clearance_m": -0.006811,
+        "contacts": [
+          {
+            "kind": "pedestrian",
+            "after_s": 2.141667,
+            "actor": "inspector",
+            "vehicle_xy_m": [
+              9.235411,
+              -0.263973
+            ],
+            "actor_xy_m": [
+              8.85,
+              0.074
+            ],
+            "attempted_vehicle_xy_m": [
+              9.243821,
+              -0.260325
+            ]
+          }
+        ],
+        "path_time_x_y_m": [
+          [
+            0,
+            7.026709,
+            -0.943175
+          ],
+          [
+            1,
+            8.10863,
+            -0.795369
+          ],
+          [
+            2,
+            9.102011,
+            -0.32491
+          ],
+          [
+            2.141667,
+            9.235411,
+            -0.263973
+          ],
+          [
+            3,
+            9.317815,
+            -0.228422
+          ],
+          [
+            4,
+            10.091151,
+            -0.016251
+          ],
+          [
+            5,
+            10.733471,
+            0.019392
+          ],
+          [
+            6,
+            10.916847,
+            0.010401
+          ],
+          [
+            6.508333,
+            10.951315,
+            0.007938
+          ]
+        ]
+      },
+      "common_actor_release_ticks": {
+        "picker": 0,
+        "inspector": 0
+      }
+    },
+    "dock-approach": {
+      "start_s": 17.5,
+      "start_xy_m": [
+        10.661816,
+        0.016956
+      ],
+      "horizon_s": 8,
+      "assisted": {
+        "outcome": "docked",
+        "delivered": true,
+        "end_after_s": 1.708333,
+        "min_signed_worker_clearance_m": 2.477035,
+        "contacts": [],
+        "path_time_x_y_m": [
+          [
+            0,
+            10.661816,
+            0.016956
+          ],
+          [
+            1,
+            10.896506,
+            0.010276
+          ],
+          [
+            1.708333,
+            10.951547,
+            0.007027
+          ]
+        ]
+      },
+      "route": {
+        "outcome": "docked",
+        "delivered": true,
+        "end_after_s": 1.708333,
+        "min_signed_worker_clearance_m": 2.477035,
+        "contacts": [],
+        "path_time_x_y_m": [
+          [
+            0,
+            10.661816,
+            0.016956
+          ],
+          [
+            1,
+            10.896506,
+            0.010276
+          ],
+          [
+            1.708333,
+            10.951547,
+            0.007027
+          ]
+        ]
+      },
+      "common_actor_release_ticks": {
+        "picker": 0,
+        "inspector": 0
+      }
+    }
+  }
+}

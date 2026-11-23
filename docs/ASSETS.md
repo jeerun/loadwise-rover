@@ -63,3 +63,6 @@ The field-report footage comes from the team's forklift and QNX recordings and o
 The suspension STEP assemblies use the actual rolling rover mass model and a measured mid-grade pose. The illustrative guides are labeled separately. The exported solids were read back using Open CASCADE. [Assembly data, dimensions and validation](../cad/leveling/README.md)
 
 The practice renderer builds the yard, the exterior beyond the loading door and the rover from original meshes. The same world lights the interior and exterior. The offline game generates industrial surface markings and signs locally. The practice clip and its cover come from the final interactive scene. [Art sources](../results/driving-game/art.json) · [Capture record](../results/driving-game/capture.md)
+
+
+The compact scout geometry, wheel meshes in the practice yard, physical fixtures, camera views and measured scout-replay graphics are generated from team source. The offline scout needs no external image, network service or optional CAD. Its raw SDF, Gazebo link poses, contact packets, parameters and trace digests ship with the replay. [Viewer and reproducibility](../results/scout-transfer/viewer/README.md)

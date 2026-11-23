@@ -41,7 +41,7 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
   await width(390,844,true);
   await screenshot("mobile");
   const receipts={};
-  for(const url of ["/timing","/terrain","/suspension","/downhill","/grades","/drive","/chicane"]){
+  for(const url of ["/timing","/terrain","/suspension","/downhill","/grades","/drive","/chicane","/simulation-desk","/scout"]){
     await evaluate("document.querySelector('.record-index').open=true");
     const anchor=".record-index a[href='"+url+"']";
     assert.ok(await evaluate("Boolean(document.querySelector("+JSON.stringify(anchor)+")?.getClientRects().length)"));

@@ -1,0 +1,388 @@
+{
+  "schema": "loadwise-scout-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "2a61bca9c68f92381c6633f0eab81acf127927cc7a4430bbb65440f6599cb35f",
+  "http_requests": 0,
+  "source": "Gazebo Sim 8 / DART on Windows; host control",
+  "runs": {
+    "dispatch-2": {
+      "source": "results/balance-scout/dispatch-2ms",
+      "samples": 2600,
+      "outcome": "passed"
+    },
+    "dispatch-1": {
+      "source": "results/balance-scout/dispatch-1ms-repeat",
+      "samples": 2600,
+      "outcome": "passed"
+    },
+    "clear-2": {
+      "source": "results/scout-transfer/clear-2ms",
+      "samples": 1161,
+      "outcome": "docked"
+    },
+    "clear-1": {
+      "source": "results/scout-transfer/clear-1ms",
+      "samples": 1161,
+      "outcome": "docked"
+    },
+    "refusal-2": {
+      "source": "results/scout-transfer/refusal-2ms",
+      "samples": 140,
+      "outcome": "fit_refused"
+    },
+    "refusal-1": {
+      "source": "results/scout-transfer/refusal-1ms",
+      "samples": 140,
+      "outcome": "fit_refused"
+    },
+    "forced-2": {
+      "source": "results/scout-transfer/forced-2ms",
+      "samples": 307,
+      "outcome": "stalled"
+    },
+    "forced-1": {
+      "source": "results/scout-transfer/forced-1ms",
+      "samples": 307,
+      "outcome": "stalled"
+    },
+    "active-2": {
+      "source": "results/balance-scout/active-2ms",
+      "samples": 1050,
+      "outcome": "passed"
+    },
+    "active-1": {
+      "source": "results/balance-scout/active-1ms",
+      "samples": 1050,
+      "outcome": "passed"
+    },
+    "off-2": {
+      "source": "results/balance-scout/off-2ms",
+      "samples": 1050,
+      "outcome": "fell"
+    },
+    "off-1": {
+      "source": "results/balance-scout/off-1ms",
+      "samples": 1050,
+      "outcome": "fell"
+    },
+    "lipped-both-2": {
+      "source": "results/scout-hands-lipped/both-2ms",
+      "samples": 800,
+      "outcome": "held during proof"
+    },
+    "lipped-both-1": {
+      "source": "results/scout-hands-lipped/both-1ms",
+      "samples": 800,
+      "outcome": "held during proof"
+    },
+    "lipped-open-2": {
+      "source": "results/scout-hands-lipped/open-2ms",
+      "samples": 800,
+      "outcome": "grip criteria missed"
+    },
+    "lipped-open-1": {
+      "source": "results/scout-hands-lipped/open-1ms",
+      "samples": 800,
+      "outcome": "grip criteria missed"
+    },
+    "both-2": {
+      "source": "results/scout-hands/both-2ms",
+      "samples": 800,
+      "outcome": "grip criteria missed"
+    },
+    "both-1": {
+      "source": "results/scout-hands/both-1ms",
+      "samples": 800,
+      "outcome": "held during proof"
+    },
+    "open-2": {
+      "source": "results/scout-hands/open-2ms",
+      "samples": 800,
+      "outcome": "grip criteria missed"
+    },
+    "open-1": {
+      "source": "results/scout-hands/open-1ms",
+      "samples": 800,
+      "outcome": "grip criteria missed"
+    },
+    "active-front-2": {
+      "source": "results/scout-righting/active-front-2ms",
+      "samples": 900,
+      "outcome": "recovered"
+    },
+    "active-front-1": {
+      "source": "results/scout-righting/active-front-1ms",
+      "samples": 900,
+      "outcome": "recovered"
+    },
+    "off-front-2": {
+      "source": "results/scout-righting/off-front-2ms",
+      "samples": 900,
+      "outcome": "unrecovered"
+    },
+    "off-front-1": {
+      "source": "results/scout-righting/off-front-1ms",
+      "samples": 900,
+      "outcome": "unrecovered"
+    },
+    "active-back-2": {
+      "source": "results/scout-righting/active-back-2ms",
+      "samples": 900,
+      "outcome": "recovered"
+    },
+    "active-back-1": {
+      "source": "results/scout-righting/active-back-1ms",
+      "samples": 900,
+      "outcome": "recovered"
+    },
+    "off-back-2": {
+      "source": "results/scout-righting/off-back-2ms",
+      "samples": 900,
+      "outcome": "unrecovered"
+    },
+    "off-back-1": {
+      "source": "results/scout-righting/off-back-1ms",
+      "samples": 900,
+      "outcome": "unrecovered"
+    },
+    "transfer-2": {
+      "source": "results/scout-place/both-2ms",
+      "samples": 1850,
+      "outcome": "deposited · settling and withdrawal missed"
+    },
+    "transfer-1": {
+      "source": "results/scout-place/both-1ms",
+      "samples": 1850,
+      "outcome": "deposited · lift missed"
+    },
+    "transfer-open-2": {
+      "source": "results/scout-place/open-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "transfer-open-1": {
+      "source": "results/scout-place/open-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "narrow-2": {
+      "source": "results/scout-place-slotted/both-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "narrow-1": {
+      "source": "results/scout-place-slotted/both-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "narrow-open-2": {
+      "source": "results/scout-place-slotted/open-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "narrow-open-1": {
+      "source": "results/scout-place-slotted/open-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "wide-retreat-2": {
+      "source": "results/scout-place-retreat/both-2ms",
+      "samples": 1850,
+      "outcome": "deposited · settling and withdrawal missed"
+    },
+    "wide-retreat-1": {
+      "source": "results/scout-place-retreat/both-1ms",
+      "samples": 1850,
+      "outcome": "deposited · lift missed"
+    },
+    "wide-retreat-open-2": {
+      "source": "results/scout-place-retreat/open-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "wide-retreat-open-1": {
+      "source": "results/scout-place-retreat/open-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "pocket-2": {
+      "source": "results/scout-place-pocket/both-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "pocket-1": {
+      "source": "results/scout-place-pocket/both-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "pocket-open-2": {
+      "source": "results/scout-place-pocket/open-2ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    },
+    "pocket-open-1": {
+      "source": "results/scout-place-pocket/open-1ms",
+      "samples": 1850,
+      "outcome": "placement criteria missed"
+    }
+  },
+  "comparison": "Three true pose samples across every selectable trial and solver step",
+  "component_tolerance": 5.0001e-8,
+  "verified_terminal_stop": true,
+  "verified_mobile_keyboard_scrub": true,
+  "pick_place": {
+    "transfer-2": {
+      "reverse_sample_s": 4.88,
+      "forward_sample_s": 5.14,
+      "left_encoder_range_radps": [
+        -0.4779298235520967,
+        3.4023318035828156
+      ],
+      "placed": false
+    },
+    "transfer-1": {
+      "reverse_sample_s": 5.58,
+      "forward_sample_s": 5.11,
+      "left_encoder_range_radps": [
+        -2.1849460389122153,
+        2.8505056604066983
+      ],
+      "placed": false
+    },
+    "transfer-open-2": {
+      "reverse_sample_s": 5.57,
+      "forward_sample_s": 4.6000000000000005,
+      "left_encoder_range_radps": [
+        -0.08066754786433276,
+        0.1334858635292444
+      ],
+      "placed": false
+    },
+    "transfer-open-1": {
+      "reverse_sample_s": 5.5600000000000005,
+      "forward_sample_s": 4.61,
+      "left_encoder_range_radps": [
+        -0.08056358663412666,
+        0.1312549282131644
+      ],
+      "placed": false
+    },
+    "narrow-2": {
+      "reverse_sample_s": 4.8,
+      "forward_sample_s": 5.22,
+      "left_encoder_range_radps": [
+        -2.09494894237384,
+        3.471939377208289
+      ],
+      "placed": false
+    },
+    "narrow-1": {
+      "reverse_sample_s": 4.86,
+      "forward_sample_s": 5.21,
+      "left_encoder_range_radps": [
+        -4.15396723258442,
+        3.668137459209503
+      ],
+      "placed": false
+    },
+    "narrow-open-2": {
+      "reverse_sample_s": 5.57,
+      "forward_sample_s": 4.6000000000000005,
+      "left_encoder_range_radps": [
+        -0.08066754786433276,
+        0.1334858635292444
+      ],
+      "placed": false
+    },
+    "narrow-open-1": {
+      "reverse_sample_s": 5.5600000000000005,
+      "forward_sample_s": 4.61,
+      "left_encoder_range_radps": [
+        -0.08056358663412666,
+        0.1312549282131644
+      ],
+      "placed": false
+    },
+    "wide-retreat-2": {
+      "reverse_sample_s": 4.88,
+      "forward_sample_s": 5.14,
+      "left_encoder_range_radps": [
+        -0.47792982375396237,
+        3.402331802651784
+      ],
+      "placed": false
+    },
+    "wide-retreat-1": {
+      "reverse_sample_s": 5.58,
+      "forward_sample_s": 5.11,
+      "left_encoder_range_radps": [
+        -2.1849460646828667,
+        2.8505056794351713
+      ],
+      "placed": false
+    },
+    "wide-retreat-open-2": {
+      "reverse_sample_s": 5.57,
+      "forward_sample_s": 4.6000000000000005,
+      "left_encoder_range_radps": [
+        -0.08066754786433276,
+        0.1334858635292444
+      ],
+      "placed": false
+    },
+    "wide-retreat-open-1": {
+      "reverse_sample_s": 5.5600000000000005,
+      "forward_sample_s": 4.61,
+      "left_encoder_range_radps": [
+        -0.08056358663412666,
+        0.1312549282131644
+      ],
+      "placed": false
+    },
+    "pocket-2": {
+      "reverse_sample_s": 4.76,
+      "forward_sample_s": 5.13,
+      "left_encoder_range_radps": [
+        -0.38379888341037327,
+        1.3986488750696693
+      ],
+      "placed": false
+    },
+    "pocket-1": {
+      "reverse_sample_s": 4.84,
+      "forward_sample_s": 5.14,
+      "left_encoder_range_radps": [
+        -0.4125124677886375,
+        2.6154003536136905
+      ],
+      "placed": false
+    },
+    "pocket-open-2": {
+      "reverse_sample_s": 5.57,
+      "forward_sample_s": 4.6000000000000005,
+      "left_encoder_range_radps": [
+        -0.06890653592235586,
+        0.09242169515088872
+      ],
+      "placed": false
+    },
+    "pocket-open-1": {
+      "reverse_sample_s": 5.5600000000000005,
+      "forward_sample_s": 4.61,
+      "left_encoder_range_radps": [
+        -0.06885423674665248,
+        0.09094985495596027
+      ],
+      "placed": false
+    }
+  },
+  "screenshots_sha256": {
+    "dispatch": "7ffc64713e00de5f246736621953c14534e35b91856d52be0b4702f63e7835c4",
+    "righting": "fc017a8ffe87d4a2b07c8a773c8234a5eaa81381e90f671ff5cbdc13d6925569",
+    "grip": "8cb1d5436847063d3b3ae6b98efeb81cc319fb7c0e55e2047fa6a3833c30614c",
+    "pick-place": "a6357369c8b3b28d0ae404e7c0f636f83cf35566c861655509be1ffa1786eb9b",
+    "placed": "94c52bcd03ecf88d4749300270aa77ee0ee1ecb6b8c0e79e63eee6dba656a1c5",
+    "mobile": "581dbe1a90e7fc8276c13a2a19a241fc76792cb07f9c096386bda7aaaa8da568",
+    "pick-place-mobile": "59ad1ddce336f136af86301c6575dd7db052e22ee9c79205fcfce1572e9cd807"
+  }
+}

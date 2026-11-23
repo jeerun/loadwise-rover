@@ -1,5 +1,11 @@
 # Execution architecture
 
+## Compact scout fixtures
+
+The inspection scout has a free rigid body above one transverse axle and two independent torque-driven wheels. At 100 Hz the host controller reads simulated axle position, velocity, pitch and pitch rate. It calculates symmetric wheel torques using pole placement. Each world advances independently under DART. A parked loaded rover supplies the clearance constraint for dispatch. The recovery fixture adds two hinged ground-contact levers. The grasp fixture uses two extendable arms and independent pads. Each configuration has an explicit SDF and separate evidence. The four-wheel chicane uses native QNX steering; scout experiments use host control. [Balance and dispatch](../results/balance-scout/README.md) · [Recovery](../results/scout-righting/README.md) · [Two-hand fixture](../results/scout-hands/)
+
+The static scout viewer reads measured link poses, contacts and events embedded at export time. It can play from disk. The separate local factory desk can also launch two fresh Gazebo worlds from the loopback operator server, record the controller for each, and export the paired evidence. [Recorded operator launch](../results/chicane/simulation-desk/local-launch.json)
+
 The browser practice scene integrates a finite bicycle model locally. The route follower and crossing predictor observe current pedestrian tracks, compare steering alternatives and can request a finite stop. Geometry-derived sight and position come from the simulated scene. The native physical chicane experiments run separately, with measured wheel forces, a QNX-issued speed/curvature stream and Gazebo solver contact journals. [Browser control evidence](../results/driving-game/pedestrians.json) · [Native obstacle course](../results/chicane/README.md)
 
 During the active downhill QNX runs, the host measures front and rear axle elevations and sends them with a sequential simulation tick to the guest C++ axle process. The guest applies travel and slew limits and returns opposed reference displacements. Four ticks later the host applies the reference through finite-force joint servos. Wheel torques and braking remain in Gazebo on the host for this study. Each process has a journal and a checked ELF digest. [Axle interface](AXLE_REFERENCE.md)

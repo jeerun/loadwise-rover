@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+For offline factory inspection open `submission/Scout-Transfer.html` in Chrome or Edge. **Factory passage** shows both wheels and the actual path. **Self-righting** compares recovery levers with a wheel-only attempt. **Sample grip** includes the original fingertips and revised geometry. **Pick & place** shows the wheel encoders, lift and final support during a transfer between two fixed tables. Select either physics step and use the time slider to inspect a recorded instant. The browser needs no Arduino board or additional service. Use the [four-wheel simulation desk](../results/chicane/simulation-desk/README.md) to inspect native steering or to run fresh host-controlled trials from the loopback console.
+
 For immediate driving without an SDK, download the [standalone yard](../submission/Drive-3D.html) and open the local HTML in a desktop browser with WebGL. Keep the other standalone recordings next to it to use the evidence links.
 
 For video playback and the measured crossing, floor and suspension recordings, extract the [private reviewer kit](../submission/REVIEW.md) and open the local files in Chrome or Edge. The Arduino firmware is an optional tabletop instrument with its own [setup and calibration guide](../hardware/witness-deck/README.md).

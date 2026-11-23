@@ -9,18 +9,39 @@
 @media(pointer:coarse),(max-width:600px){body{min-height:500px}.touch{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;pointer-events:none}.touch div{gap:4px}.touch button{pointer-events:auto;touch-action:none;user-select:none;min-width:46px;height:44px;border:1px solid #b2bcb1a1;color:#f3f2e0;background:#243837ed;font:600 10px Consolas,monospace}.touch button:last-child[data-key=forward]{color:#283932;background:#ddbb6a}.touch button:active,.touch button.on{background:#557068}.mode-panel{left:10px;bottom:65px;width:184px}.mode-panel p{font-size:10px;line-height:1.2}.mode-actions button{padding:7px 3px;font-size:11px}.gauges{right:10px;bottom:65px;display:grid;grid-template-columns:auto auto;gap:4px 9px}.velocity{grid-column:1/3}.velocity strong{font-size:25px}.gauge{padding:0;border:0}.gauge:nth-child(4){display:none}.map{width:105px;top:9px;padding:6px}.map canvas{height:51px}.map>div{font-size:9px}.camera-bar{right:10px;top:86px}.camera-bar button{padding:5px;font-size:10px}.objective{max-width:58%;padding:8px}.task{gap:5px;align-items:baseline}.task strong{font-size:10px}.site{font-size:8px;letter-spacing:.5px}.steps{margin-top:7px}.controls-guide{top:122px}.brand{gap:7px}.brand strong{font-size:18px}.top-actions{gap:2px}.top-actions button{font-size:11px}.top-actions kbd{display:none}#notice{bottom:179px;max-width:90%}footer{font-size:9px}}
 @media(max-height:570px) and (min-width:601px){body{min-height:330px}.objective{top:7px}.map{top:7px;width:100px}.map canvas{height:40px}.camera-bar{top:77px}.mode-panel,.gauges{bottom:6px}.touch{bottom:6px}.touch:not(:empty)~.gauges{right:205px}}
 .controls-guide p{margin:10px 0 5px;font-size:11px;line-height:1.4;color:#dae0d0}.controls-guide a{font-size:11px;color:#e5c578}.pitch-gauge{display:block}@media(max-width:600px){.pitch-gauge{display:none}}
+.simulation-tools,.view-switch,.plan-head,.plan-legend,.fork-top,.scrubber{display:flex;align-items:center}.simulation-tools{gap:12px}.view-switch{background:#e4e5dc;border:1px solid #aab4a8;padding:2px;border-radius:4px}.view-switch button,#compare{padding:6px 13px;background:transparent;font-size:12px;font-weight:650;border-radius:2px}.view-switch button[aria-pressed=true]{background:#203937;color:#fff8dc}.view-switch button:disabled{opacity:.55}#compare{border:1px solid #859489;color:#23463e}#compare:disabled{opacity:.55}
+#plan-shell{position:absolute;inset:0;background:#eeeee4;display:grid;grid-template-rows:auto minmax(0,1fr);padding:19px 23px 125px;gap:5px;color:#243d3b}#plan-shell[hidden],#comparison[hidden]{display:none}.plan-head{justify-content:space-between;gap:14px}.plan-kicker{font:600 10px Consolas,monospace;letter-spacing:1.2px;color:#54645c}.plan-head h2{font:650 clamp(27px,3.3vw,45px)/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.055em;margin:6px 0 2px}.plan-head p{font-size:12px;margin:4px 0;color:#475e52}.plan-legend{gap:19px;flex-wrap:wrap;font-size:11px;line-height:15px;color:#3d5249}.plan-legend span{display:flex;align-items:center;gap:6px}.plan-legend i{display:inline-block;width:20px;height:0;border-top:3px solid #328c71}.plan-legend .future{border-top:3px dashed #328c71}.plan-legend .walker{border-top:3px dotted #ad581f}#plan{width:100%;height:100%;min-height:0;display:block;touch-action:none;border:1px solid #b6c1b4;background:#e6e8de}
+#stage.plan .map,#stage.plan .camera-bar,#stage.plan .objective,#stage.plan #yard{visibility:hidden;pointer-events:none}#stage.plan .controls-guide{top:8px}#stage.comparing .touch,#stage.comparing .mode-panel,#stage.comparing .gauges,#stage.comparing #notice,#stage.comparing .plan-legend{display:none}#stage.comparing #plan-shell{padding-bottom:15px;grid-template-rows:auto minmax(0,1fr) auto}#comparison{padding:9px 12px;background:#f6f5eb;border:1px solid #aebcaf;display:grid;grid-template-columns:1fr 2.6fr;gap:7px 14px}.fork-top{gap:7px 16px;justify-content:space-between;flex-wrap:wrap;grid-row:1/3}.fork-top label{font-size:11px;color:#536159}.fork-top select{display:block;margin-top:3px;background:#fffdf4;color:#24433a;border:1px solid #a3b1a3;padding:5px;font:600 13px inherit}#resume-fork{padding:8px 12px;background:#24453e;color:#f4f5e7;border-radius:2px;font-size:12px;font-weight:650}.policy-results{display:flex;gap:6px}.policy-results button{padding:7px 9px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 6px;flex:1;text-align:left;background:#e9ece3;border:1px solid #b4c1b3;font-size:11px;color:#314b41}.policy-results button[aria-pressed=true]{border-color:#39594c;outline:1px solid #39594c;background:#f9faf1}.policy-results button i{display:block;width:15px;height:3px;background:#298c78}.policy-results button[data-branch=route] i{background:#b66d42}.policy-results button strong,.policy-results button small{grid-column:2}.policy-results button strong{font-size:14px}.policy-results button small{font-size:10px;color:#4c6055}.scrubber{gap:11px;font-size:11px}.scrubber span{white-space:nowrap}.scrubber output{font:600 12px Consolas,monospace}.scrubber input{flex:1;min-width:0;accent-color:#335e53}
+@media(max-width:720px){.simulation-tools{gap:6px}.view-switch button,#compare{padding:5px 8px}.brand>.divider,.brand>.divider+span{display:none}#plan-shell{padding:12px 10px 112px}.plan-legend{gap:7px}.plan-legend span{font-size:9px}.plan-legend i{width:13px}}
+@media(max-width:600px){body{grid-template-rows:66px minmax(0,1fr) 30px}header{display:grid;grid-template-columns:auto 1fr;gap:0;padding:3px 10px}.top-actions{justify-self:end;grid-column:2;grid-row:1}.simulation-tools{grid-column:1/3;grid-row:2;justify-content:space-between}.view-switch button,#compare{font-size:11px;padding:3px 9px}#plan-shell{padding:8px 8px 164px;gap:4px}.plan-head h2{font-size:26px;margin:3px 0 0}.plan-kicker{font-size:8px}.plan-head p{font-size:10px;margin:2px 0}.plan-head{align-items:flex-end;gap:4px}.plan-legend{max-width:92px;gap:0;line-height:13px}.plan-legend span{font-size:8px}.plan-legend i{width:11px}.fork-top{grid-row:auto;font-size:10px}.fork-top label{display:flex;align-items:center;gap:4px}.fork-top select{font-size:11px;margin:0}.scrubber{gap:5px}#comparison{display:flex;flex-direction:column;gap:6px;padding:5px 7px}.policy-results button{padding:4px 5px;font-size:10px}.policy-results button strong{font-size:11px}.policy-results button small{font-size:9px}.policy-results button i{width:9px}#resume-fork{padding:6px 8px;font-size:11px}#stage.comparing #plan-shell{padding-bottom:6px}.key-hints{display:none}}
+@media(max-height:575px) and (min-width:601px){#plan-shell{padding:4px 10px 89px}.plan-head h2{font-size:23px}.plan-head p{margin:2px 0}.plan-kicker{font-size:8px}#stage.comparing #plan-shell{padding-bottom:4px}#comparison{padding:3px 7px}}
+.plan-info{margin-left:auto;display:grid;gap:4px;color:#53675c}.plan-info a{color:#2c5449;text-underline-offset:3px;font-size:12px;font-weight:600}.plan-info small{font:10px Consolas,monospace}
+.plan-hints,.fork-hints,body[data-view=plan] .key-hints,body[data-view=compare] .key-hints{display:none}
+@media(min-width:781px){body[data-view=plan] .plan-hints,body[data-view=compare] .fork-hints{display:inline}}
+@media(max-width:600px){.plan-head{display:grid;grid-template-columns:1fr auto}.plan-info{text-align:right;align-self:center}.plan-info a{font-size:10px}.plan-info small{font-size:8px}.plan-legend{grid-column:1/3;max-width:none;gap:11px;margin-top:0}.plan-legend span{font-size:9px}}
 
 </style></head>
 <body><header><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>LoadWise</strong><span class="divider"></span><span>Driver station</span></div>
+<div class="simulation-tools"><div class="view-switch" role="group" aria-label="Simulation view"><button id="view-3d" aria-pressed="true">3D</button><button id="view-plan" aria-pressed="false">2D plan</button></div><button id="compare" aria-controls="comparison">Compare decisions</button></div>
 <div class="top-actions"><button id="help" aria-expanded="false" aria-controls="guide">Controls <kbd>?</kbd></button><button id="reset" title="Reset delivery (R)">Reset <kbd>R</kbd></button></div></header>
 <main id="stage"><canvas id="yard" tabindex="0" aria-label="Three-dimensional cargo delivery yard. Drive with W A S D, brake with Space, drag to look around."></canvas>
 <div id="gl-error" hidden role="alert"></div>
+<section id="plan-shell" hidden aria-label="Engineering plan">
+  <div class="plan-head"><div><span class="plan-kicker">NORTH FREIGHT / TRANSFER YARD</span><h2 id="plan-title">Route plan</h2><p id="plan-goal"></p></div>
+  <div class="plan-info"><a href="Simulation-Desk.html">Measured Gazebo simulation ↗</a><small>4 wheels · 0.68 m wheelbase</small></div><div class="plan-legend" aria-label="Map legend"><span><i class="trail"></i>Driven</span><span><i class="future"></i>Vehicle forecast</span><span><i class="walker"></i>Worker forecast</span></div></div>
+  <canvas id="plan" tabindex="0" aria-label="Live, metre-scaled route plan with actual gates, forklift footprint, observed workers and forecast motion"></canvas>
+  <section id="comparison" hidden aria-label="Decision comparison">
+    <div class="fork-top"><label>Compare from <select id="fork-source"><option value="live">Current instant</option><option value="picker">First crossing</option><option value="inspector">Reversing worker</option></select></label><button id="resume-fork">Return to drive</button></div>
+    <div class="policy-results"><button data-branch="assisted" aria-pressed="true"><i></i><span>Predictive assist</span><strong></strong><small></small></button><button data-branch="route" aria-pressed="false"><i></i><span>Route only</span><strong></strong><small></small></button></div>
+    <label class="scrubber"><span>Inspect <output id="fork-time"></output></span><input id="fork-slider" type="range" min="0" max="8" step="0.1" value="0" aria-label="Preview time after branch"></label>
+  </section>
+</section>
 <section class="objective"><div class="site"><i></i> NORTH FREIGHT <span>/</span> TERMINAL 04</div>
 <h1>Transfer yard</h1><div class="task"><span id="count">01 / 04</span><strong id="goal">Pass gate A on the left</strong></div>
 <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
 <aside class="map"><div><strong>Yard plan</strong><span>+X →</span></div><canvas id="map" width="308" height="168" aria-label="Overhead route showing vehicle, gates, pedestrians and dock"></canvas></aside>
 <div class="camera-bar" role="group" aria-label="Camera view"><button data-camera="Chase" aria-pressed="true">Chase</button><button data-camera="Cockpit" aria-pressed="false">Cockpit</button><button data-camera="Orbit" aria-pressed="false">Orbit</button></div>
-<section class="controls-guide" id="guide" hidden><h2>Driver controls</h2><dl><dt><kbd>W</kbd> <kbd>↑</kbd></dt><dd>Accelerate</dd><dt><kbd>S</kbd> <kbd>↓</kbd></dt><dd>Brake, then reverse</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Steer left / right</dd><dt><kbd>Space</kbd></dt><dd>Service brake</dd><dt><kbd>C</kbd></dt><dd>Change camera</dd><dt>Drag / scroll</dt><dd>Look around / zoom</dd><dt>Shift + drag</dt><dd>Slide the camera sideways</dd><dt><kbd>R</kbd></dt><dd>Reset delivery</dd></dl><p>In Auto, amber dashes predict pedestrian travel. Green dashes show the chosen vehicle path.</p><a href="Takeover-Replay.html">Measured rollover trials ↗</a></section>
+<section class="controls-guide" id="guide" hidden><h2>Driver controls</h2><dl><dt><kbd>W</kbd> <kbd>↑</kbd></dt><dd>Accelerate</dd><dt><kbd>S</kbd> <kbd>↓</kbd></dt><dd>Brake, then reverse</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Steer left / right</dd><dt><kbd>Space</kbd></dt><dd>Service brake</dd><dt><kbd>C</kbd></dt><dd>Change camera</dd><dt>Drag / scroll</dt><dd>Look around / zoom</dd><dt>Shift + drag</dt><dd>Slide the camera sideways</dd><dt><kbd>R</kbd></dt><dd>Reset delivery</dd></dl><p>In Auto, amber dashes predict pedestrian travel. Green dashes show the chosen vehicle path.</p><a href="Simulation-Desk.html">Measured Gazebo simulation ↗</a><br><a href="Takeover-Replay.html">Measured rollover trials ↗</a></section>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <section class="mode-panel"><div class="mode-line"><i id="indicator"></i><strong id="mode-name">Auto delivery</strong><span id="clock">00:00.0</span></div>
 <div class="mode-actions"><button id="start" class="primary">Start delivery</button><button id="takeover">Take control</button></div><p id="mode-note">Steer or use a pedal to take control.</p></section>
@@ -28,7 +49,7 @@
 <section class="gauges"><div class="velocity"><span>Ground speed</span><strong id="speed">0.00</strong><small>m/s</small></div>
 <div class="gauge"><span>Front axle</span><strong id="front">0 mm</strong></div><div class="gauge"><span>Rear axle</span><strong id="rear">0 mm</strong></div>
 <div class="gauge"><span>Floor grade</span><strong id="grade">0%</strong></div><div class="gauge pitch-gauge"><span>Deck pitch</span><strong id="pitch">0.0°</strong></div><div class="gauge" id="hit-box"><span>Contacts</span><strong id="hits">0</strong></div></section>
-</main><footer><span><i></i> Browser practice model</span><span class="key-hints"><kbd>WASD</kbd> drive <kbd>Space</kbd> brake <kbd>C</kbd> view · Drag to look</span><a href="Grade-Drive.html">Measured QNX trials ↗</a></footer>
+</main><footer><span><i></i> Browser practice model</span><span class="key-hints"><kbd>WASD</kbd> drive <kbd>Space</kbd> brake <kbd>C</kbd> view · Drag to look</span><span class="plan-hints"><kbd>WASD</kbd> drive · <kbd>Space</kbd> brake</span><span class="fork-hints">Drag to inspect · <kbd>Esc</kbd> return</span><a href="Simulation-Desk.html">Measured Gazebo simulation ↗</a></footer>
 <script>
 // Interactive practice model. World coordinates are metres, +x forward, +y left, +z up.
 (() => {
@@ -65,6 +86,7 @@
   }
   class Run {
     constructor() { this.reset(); }
+    clone() { return Object.assign(new Run(), structuredClone(this)); }
     reset() {
       Object.assign(this, {x: 0, y: 0, yaw: 0, speed: 0, steer: 0, distance: 0,
         wheel: 0, stroke: 0, pitch: 0, bodyZ: .30, roll: 0, elapsed: 0, started: false,
@@ -246,13 +268,14 @@
   }
   class Crossing {
     constructor(){this.reset();}
+    clone(){return Object.assign(new Crossing(),structuredClone(this));}
     reset(){
       this.people=initialActors();this.memory=new Map();this.time=0;this.nextSample=0;this.tracks=[];
       this.decision={action:"clear",steering:0,speedCap:1.10,conflictId:null,path:[]};
     }
     pilot(car){return pilot(car);}
-    step(dt,car,intent=0,blockedAt,requestedSpeed=1.1){
-      this.time+=dt;moveActors(this.people,dt,car.x);
+    step(dt,car,intent=0,blockedAt,requestedSpeed=1.1,actorTriggerX=car.x){
+      this.time+=dt;moveActors(this.people,dt,actorTriggerX);
       if(this.time+1e-8>=this.nextSample){
         this.nextSample=this.time+.10;
         this.tracks=updateTracks(this.memory,this.people,car,this.time);
@@ -263,6 +286,40 @@
     touching(car){return this.people.find(p=>gap(car,p.x,p.y)<=0)?.id||null;}
   }
   window.LoadWisePedestrians={create:()=>new Crossing(),pilot,decide,clearance:gap};
+
+  // Live practice and both decision branches advance the same plant and contact response.
+  const forwardKeys=new Set(["forward"]);
+  window.LoadWisePractice.advance=(run,walker,{dt,mode,keys=forwardKeys,touchId=null,actorTriggerX=run.x})=>{
+    const manual=mode==="manual",planned=walker.pilot(run);
+    const intent=manual?Number(keys.has("left"))-Number(keys.has("right")):planned.steering;
+    const requestedSpeed=manual?Math.max(.15,Math.abs(run.speed)):planned.speedCap;
+    const snapshot=walker.step(dt,run,intent,window.LoadWisePractice.hit,requestedSpeed,actorTriggerX);
+    const intervene=mode==="assist" && ["left","right","brake"].includes(snapshot.action);
+    const command=manual?null:{
+      steering:intervene?snapshot.steering:planned.steering,
+      speedCap:intervene?Math.min(planned.speedCap,snapshot.speedCap):planned.speedCap
+    };
+    const distances=walker.people.map(p=>gap(run,p.x,p.y));
+    const before=[run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered];
+    run.step(dt,manual?keys:forwardKeys,command);
+    const person=walker.touching(run);
+    const personContact=person!==touchId?person:null;
+    let contactPoint=null;
+    if(person){
+      const index=walker.people.findIndex(p=>p.id===person),who=walker.people[index];
+      const clearance=gap(run,who.x,who.y);
+      contactPoint={x:run.x,y:run.y,yaw:run.yaw,actor_id:person,actor_x:who.x,actor_y:who.y,clearance_m:clearance};
+      if(personContact){
+        run.contacts++;run.lastContact="Pedestrian";run.contactFlash=1.3;
+      }
+      if(clearance<=distances[index]+1e-7){
+        [run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered]=before;
+        run.speed=0;run.dockHold=0;
+      }
+    }
+    const minClearance=Math.min(...walker.people.map(p=>gap(run,p.x,p.y)));
+    return {snapshot,touchId:person,personContact,contactPoint,minClearance,command};
+  };
 })();
 
 </script><script>
@@ -1284,30 +1341,280 @@
 })();
 
 </script><script>
+// Compare two executions of the interactive yard from one tick, in simulation time.
 (() => {
   "use strict";
-  const {Run, goals, terrain, obstacles, hit, clamp}=LoadWisePractice;
+  const tick=1/120, forward=new Set(["forward"]);
+  const poses=walker=>walker.people.map(p=>({id:p.id,x_m:p.x,y_m:p.y}));
+  function vehicle(run) {
+    return {x_m:run.x,y_m:run.y,yaw_rad:run.yaw,speed_mps:run.speed};
+  }
+  function frame(branch,t,action) {
+    return {t_s:t,...vehicle(branch.car),people:poses(branch.walker),action};
+  }
+  function separation(branch) {
+    return Math.min(...branch.walker.people.map(a=>LoadWisePedestrians.clearance(branch.car,a.x,a.y)));
+  }
+  function branch(run,walker,touchId,mode) {
+    const b={car:run.clone(),walker:walker.clone(),mode,touchId,contacts:[],frames:[],duration_s:0};
+    b.initial=vehicle(b.car);
+    b.min_clearance_m=separation(b);
+    if(b.car.contact){
+      b.contacts.push({kind:"static",t_s:0,x_m:b.car.x,y_m:b.car.y,obstacle:b.car.contact,ongoing_at_fork:true});
+    }
+    if(touchId){
+      const person=b.walker.people.find(p=>p.id===touchId);
+      if(!person)throw new Error("Unknown live worker contact "+touchId);
+      b.contacts.push({kind:"pedestrian",actor_id:person.id,t_s:0,x_m:b.car.x,y_m:b.car.y,
+        actor_x_m:person.x,actor_y_m:person.y,ongoing_at_fork:true});
+    }
+    b.frames.push(frame(b,0,mode==="assist"?b.walker.decision.action:"route"));
+    return b;
+  }
+  function advance(b,index,actorTriggerX,last) {
+    if(b.car.delivered)return;
+    const t=index*tick, previousContacts=b.car.contacts;
+    const step=LoadWisePractice.advance(b.car,b.walker,{dt:tick,mode:b.mode,keys:forward,
+      touchId:b.touchId,actorTriggerX});
+    b.touchId=step.touchId;
+    b.duration_s=t;
+    b.min_clearance_m=Math.min(b.min_clearance_m,step.minClearance,step.contactPoint?.clearance_m??Infinity);
+    const changed=b.car.contacts-previousContacts;
+    if(changed){
+      // One tick may encounter a static obstacle and a walker in the same attempted motion.
+      if(changed>Number(Boolean(step.personContact))){
+        b.contacts.push({kind:"static",t_s:t,x_m:b.car.x,y_m:b.car.y,obstacle:b.car.contact});
+      }
+      if(step.personContact){
+        const person=b.walker.people.find(p=>p.id===step.personContact);
+        b.contacts.push({kind:"pedestrian",actor_id:person.id,t_s:t,x_m:b.car.x,y_m:b.car.y,
+          actor_x_m:person.x,actor_y_m:person.y,contact_point:step.contactPoint});
+      }
+    }
+    if(index%12===0||changed||b.car.delivered||last){
+      b.frames.push(frame(b,t,b.mode==="assist"?step.snapshot.action:"route"));
+    }
+  }
+  function result(b) {
+    return {outcome:b.contacts.length?"contact":b.car.delivered?"docked":"horizon",
+      delivered:b.car.delivered,duration_s:b.duration_s,contacts:b.contacts,min_clearance_m:b.min_clearance_m,
+      initial:b.initial,final:vehicle(b.car),frames:b.frames};
+  }
+  function compare(run,walker,{touchId=null,horizon_s=8}={}) {
+    const ticks=Math.round(horizon_s/tick);
+    if(!Number.isFinite(horizon_s)||ticks<1||ticks>3600||Math.abs(ticks*tick-horizon_s)>1e-8){
+      throw new RangeError("Choose a horizon of 1 to 3600 whole simulation ticks at 120 Hz.");
+    }
+    const assisted=branch(run,walker,touchId,"assist"),route=branch(run,walker,touchId,"route");
+    for(let index=1;index<=ticks;index++){
+      // Both worlds release walkers at the same ticks. Each controller still sees its own observations.
+      const actorTriggerX=assisted.car.x;
+      advance(assisted,index,actorTriggerX,index===ticks);
+      advance(route,index,actorTriggerX,index===ticks);
+      if(assisted.car.delivered&&route.car.delivered)break;
+    }
+    return {start:{time_s:walker.time,...vehicle(run),people:poses(walker),active_person_contact:touchId,
+      active_static_contact:run.contact||null},horizon_s,assisted:result(assisted),route:result(route)};
+  }
+  function encounter(actorId,options={}) {
+    if(!["picker","inspector"].includes(actorId))throw new RangeError("Unknown crossing worker.");
+    const car=new LoadWisePractice.Run(),walker=LoadWisePedestrians.create();
+    let touchId=null;
+    for(let n=0;n<3600&&!car.delivered;n++){
+      const next=LoadWisePractice.advance(car,walker,{dt:tick,mode:"assist",keys:forward,touchId});
+      touchId=next.touchId;
+      if(next.snapshot.conflictId===actorId&&["left","right","brake"].includes(next.snapshot.action)){
+        return compare(car,walker,{...options,touchId});
+      }
+    }
+    throw new Error("No observed avoidance decision for "+actorId);
+  }
+  window.LoadWiseForks={compare,encounter};
+})();
+
+</script><script>
+// An orthographic drawing of the live practice and its forked simulation ticks.
+(() => {
+  "use strict";
+  const {obstacles,laneHalf}=LoadWisePractice;
+  const ink="#233f39",chalk="#e7eee2",mint="#8ae5c4",amber="#f1b371",rust="#e68d63";
+  function draw(canvas,run,snapshot,auto,fork=null) {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+    const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle="#e6e8df";ctx.fillRect(0,0,w,h);
+    const portrait=h>w*1.12,compact=w<600;
+    const scale=Math.max(.1,Math.min((portrait?h:w)/(15.6),(portrait?w:h)/(compact?6.8:7.2)));
+    const origin=[w/2-(portrait?0:5.55*scale),h/2+(portrait?5.55*scale:0)];
+    const pt=(x,y)=>portrait?[origin[0]-y*scale,origin[1]-x*scale]:[origin[0]+x*scale,origin[1]-y*scale];
+    function line(points,color,width=1,dash=[]){
+      if(points.length<2)return;
+      ctx.beginPath();ctx.setLineDash(dash);
+      points.forEach(([x,y],i)=>{const a=pt(x,y);if(i)ctx.lineTo(...a);else ctx.moveTo(...a);});
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke();ctx.setLineDash([]);
+    }
+    function poly(points,fill,edge=null,width=1){
+      ctx.beginPath();points.forEach(([x,y],i)=>{const a=pt(x,y);if(i)ctx.lineTo(...a);else ctx.moveTo(...a);});ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill();}if(edge){ctx.lineWidth=width;ctx.strokeStyle=edge;ctx.stroke();}
+    }
+    const box=(x0,y0,x1,y1,fill,edge=null,width=1)=>poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],fill,edge,width);
+    function txt(x,y,value,color,dx=0,dy=0,size=10,align="center",bold=false,halo=null){
+      const p=pt(x,y);ctx.font=(bold?"700 ":"500 ")+size+"px "+(bold?"'Segoe UI',Arial":"Consolas,monospace");
+      ctx.textAlign=align;ctx.textBaseline="middle";
+      if(halo){ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.strokeText(value,p[0]+dx,p[1]+dy);}
+      ctx.fillStyle=color;ctx.fillText(value,p[0]+dx,p[1]+dy);
+    }
+    function circle(x,y,r,color,border=null,st=1){
+      ctx.beginPath();ctx.arc(...pt(x,y),r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+      if(border){ctx.strokeStyle=border;ctx.lineWidth=st;ctx.stroke();}
+    }
+    // A 1 m engineering grid. Use square metres even after a 90-degree mobile layout change.
+    for(let x=-2;x<=13;x++)line([[x,-3.45],[x,3.45]],"#cbd2c6",.8);
+    for(let y=-3;y<=3;y++)line([[-2,y],[13,y]],"#cbd2c6",.8);
+    box(-1.35,-laneHalf,12.45,laneHalf,"#344e4d","#28423f",1.5);
+    for(let x=-1;x<=12;x++)line([[x,-laneHalf],[x,laneHalf]],"#3f5a56",1);
+    for(const y of [-2,-1,0,1,2])line([[-1.35,y],[12.45,y]],y===0?"#75827a":"#425b57",1,y===0?[5,7]:[]);
+    for(const y of [-1.94,1.94])line([[-1.35,y],[12.45,y]],"#b8ba9b",1);
+    for(const x of [4.9,8.85])for(let i=-4;i<=4;i++)box(x-.13,.42*i-.10,x+.13,.42*i+.10,"#637570");
+    box(10.25,-.61,11.79,.61,"#4f675d","#d6ce90",1.5);
+    for(let i=0;i<10;i++)line([[10.29+i*.15,.48],[10.47+i*.15,.60]],"#cfc48c",1.3);
+    line([[0,-.56],[0,.56]],chalk,1.4,[2,3]);
+    for(const b of obstacles){
+      const x0=b.x-b.length/2,x1=b.x+b.length/2,y0=b.y-b.width/2,y1=b.y+b.width/2;
+      box(x0,y0,x1,y1,"#d6a44f","#e8d69e",1.2);
+      for(let y=y0+.09;y+.14<y1;y+=.28)line([[x0+.04,y],[x1-.04,y+.14]],"#705b39",Math.max(1.5,scale*.044));
+      const y=b.y<0?-2.46:2.46;
+      line([[b.x,b.y<0?y0:y1],[b.x,y]],"#8b997e",1);
+      txt(b.x,y,"GATE "+b.gate,ink,portrait?(y<0?5:-5):0,portrait?0:(y>0?-8:9),compact?9:11,portrait?(y<0?"left":"right"):"center",true);
+    }
+    for(const [x,name] of [[0,"START"],[11,"DOCK"]])txt(x,0,name,"#e9deba",portrait?0:0,portrait?14:-.86*scale,compact?8:10,"center",true,"#344e4d");
+    for(const x of [0,2,4,6,8,10,12]){
+      if(portrait){line([[x,2.11],[x,2.23]],"#7c907f");txt(x,2.30,x+" m","#50635a",-2,0,9,"right");}
+      else{line([[x,-2.11],[x,-2.24]],"#7c907f");txt(x,-2.37,x+" m","#50635a",0,1,10);}
+    }
+    function vehicle(x,y,yaw,body,wire=false,steer=null){
+      const c=Math.cos(yaw),s=Math.sin(yaw),world=(a,b)=>[x+a*c-b*s,y+a*s+b*c];
+      const shape=(a,b,d,e,fill,edge)=>poly([[a,b],[d,b],[d,e],[a,e]].map(([u,v])=>world(u,v)),fill,edge,1.35);
+      shape(-.39,-.255,.65,.255,wire?null:"#28403b",body);
+      if(!wire){
+        shape(-.34,-.215,.26,.215,"#e3b14d",ink);shape(-.16,-.17,.09,.17,"#37544d",null);
+        shape(.27,-.205,.62,.205,"#c3985c","#f3d69a");
+        for(const axle of [-.34,.34])for(const d of [-.22,.22]){
+          const angle=axle>0&&steer!==null?steer:0,cw=Math.cos(angle),sw=Math.sin(angle);
+          const tire=[[-.078,-.038],[.078,-.038],[.078,.038],[-.078,.038]].map(([u,v])=>world(axle+u*cw-v*sw,d+u*sw+v*cw));
+          poly(tire,"#111f22","#c5cdb6",.7);
+        }
+        line([world(.35,0),world(.68,0)],"#fff1bd",1.2);
+      }
+    }
+    function person(id,x,y,observed,heading,labels=true){
+      const [sx,sy]=pt(x,y);const radius=Math.max(3.5,scale*.17);
+      circle(x,y,radius,observed?amber:"#a4afa3",observed?"#473d2c":"#3b514b",1.5);
+      if(observed&&Number.isFinite(heading))line([[x,y],[x+Math.cos(heading)*.33,y+Math.sin(heading)*.33]],"#473d2c",1.5);
+      if(labels){const side=sx>w-.8*scale?-1:1,dy=sy<16?12:-radius-6;
+        txt(x,y,id+(observed?"":" · unseen"),observed?"#f3cb92":"#d3d9c7",side*3,dy,compact?9:11,"center",false,"#344e4d");}
+    }
+    if(fork){
+      for(const [id,branch] of [["route",fork.data.route],["assisted",fork.data.assisted]]){
+        line(branch.frames.map(f=>[f.x_m,f.y_m]),id==="route"?rust:mint,id===fork.branch?3.4:2.2,id==="route"?[6,4]:[]);
+      }
+      const branch=fork.data[fork.branch],f=branch.frames.reduce((a,b)=>Math.abs(b.t_s-fork.time)<Math.abs(a.t_s-fork.time)?b:a);
+      for(const p of f.people)person(p.id,p.x_m,p.y_m,true,null,false);
+      vehicle(fork.data.start.x_m,fork.data.start.y_m,fork.data.start.yaw_rad,"#e5e9c9",true);
+      vehicle(f.x_m,f.y_m,f.yaw_rad,fork.branch==="route"?rust:mint);
+      for(const e of branch.contacts){
+        const x=e.actor_x_m??e.x_m,y=e.actor_y_m??e.y_m;
+        const rad=Math.max(5,scale*.14);
+        circle(x,y,rad,"#ad4c38","#fff2d6",1.5);txt(x,y,"×","#fff8e9",0,-.5,12,"center",true);
+        txt(x,y,"Contact +"+e.t_s.toFixed(2)+" s","#ffd5ad",0,rad+9,compact?9:11,"center",true,"#344e4d");
+      }
+    }else{
+      line(run.trail,"#85d5b8",Math.max(2,scale*.045));
+      if(auto)line(snapshot.path||[],mint,2.1,[6,4]);
+      for(const tr of snapshot.tracks||[])line(tr.forecast||[],amber,2.1,[2,4]);
+      for(const p of snapshot.people)person(p.id,p.x,p.y,p.visible,p.yaw);
+      vehicle(run.x,run.y,run.yaw,"#fff1ba",false,run.steer);
+    }
+    const keyW=scale;
+    ctx.textAlign="left";ctx.textBaseline="bottom";ctx.fillStyle=ink;ctx.font="600 10px Consolas,monospace";
+    ctx.fillText("1 m",10,h-12);ctx.fillRect(10,h-8,keyW,2);ctx.fillRect(10,h-11,1,5);ctx.fillRect(9+keyW,h-11,1,5);
+    ctx.textAlign="right";ctx.fillText(portrait?"+X  ↑":"+X  →",w-10,h-7);
+  }
+  window.LoadWisePlan={draw};
+})();
+
+</script><script>
+(() => {
+  "use strict";
+  const {Run, goals, terrain, obstacles, clamp,advance}=LoadWisePractice;
   const $=id=>document.getElementById(id);
-  const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set(), autoKeys=new Set(["forward"]);
+  const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set();
   const camera={mode:"Chase",pan:0,tilt:0,distance:2.25,slide:0};
   const cameraOrder=["Chase","Cockpit","Orbit"], input={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
   let running=false,auto=true,snapshot={people:walker.people,tracks:[],path:[],action:"clear"};
   let previous=0,acc=0,rendered=0,iterations=0,touchId=null,peopleContacts=0,actionLog=new Set(),maxStroke=0,minStroke=0;
   let distanceToPeople=null,paintTime=0,uiNotice="",pointer=null,noticeUntil=0;
-  let renderer;
+  let view="3d",fork=null,renderer=null;
   try{renderer=new LoadWiseYardRenderer($("yard"));}
-  catch(error){$("gl-error").hidden=false;$("gl-error").textContent=error.message;$("start").disabled=true;throw error;}
+  catch(error){view="plan";$("view-3d").title=error.message;}
   function state(){
     return {x:run.x,y:run.y,yaw:run.yaw,speed:run.speed,steer:run.steer,elapsed:run.elapsed,
       checkpoint:run.checkpoint,delivered:run.delivered,contacts:run.contacts,peopleContacts,lastContact:run.lastContact,
       frontStroke:run.stroke,rearStroke:-run.stroke,pitch:run.pitch,minStroke,maxStroke,minY:run.minY,maxY:run.maxY,
-      auto,running,camera:{...camera,eye:renderer.lastEye},action:snapshot.action,actionLog:[...actionLog],conflictId:snapshot.conflictId,
+      auto,running,view,forkOpen:Boolean(fork),fork:fork?{source:fork.source,branch:fork.branch,time_s:fork.time,start_s:fork.data.start.time_s,
+        assistContacts:fork.data.assisted.contacts.length,routeContacts:fork.data.route.contacts.length}:null,
+      camera:{...camera,eye:renderer?.lastEye||null},action:snapshot.action,actionLog:[...actionLog],conflictId:snapshot.conflictId,
       people:snapshot.people.map(p=>({id:p.id,x:p.x,y:p.y,yaw:p.yaw,gait:p.gait,visible:p.visible})),
       visibleTracks:snapshot.tracks.length,minPedestrianClearance:distanceToPeople,simulationSteps:iterations,
-      renderedFrames:rendered,yardTriangles:renderer.yard.n/3,directionalShadows:renderer.shadowOK,
-      glVersion:renderer.gl.getParameter(renderer.gl.VERSION)};
+      renderedFrames:rendered,yardTriangles:renderer?renderer.yard.n/3:0,directionalShadows:renderer?.shadowOK||false,
+      glVersion:renderer?renderer.gl.getParameter(renderer.gl.VERSION):null};
   }
-  window.drive3d={state,probeScene:()=>renderer.probeScene()};
+  window.drive3d={state,probeScene:()=>renderer?.probeScene()||null};
+  function setView(mode){
+    view=mode==="3d"&&renderer?"3d":"plan";
+    $("stage").classList.toggle("plan",view==="plan");$("plan-shell").hidden=view!=="plan";
+    document.body.dataset.view=fork?"compare":view;
+    $("view-plan").setAttribute("aria-pressed",String(view==="plan"));$("view-3d").setAttribute("aria-pressed",String(view==="3d"));
+    $("view-3d").disabled=!renderer||Boolean(fork);$("view-plan").disabled=Boolean(fork);
+    if(view==="plan")drawPlan();
+  }
+  function drawPlan(){LoadWisePlan.draw($("plan"),run,snapshot,auto,fork);}
+  function refreshFork(){
+    if(!fork)return;
+    for(const button of document.querySelectorAll("[data-branch]")){
+      const b=fork.data[button.dataset.branch],n=b.contacts.length;
+      button.setAttribute("aria-pressed",String(fork.branch===button.dataset.branch));
+      button.querySelector("strong").textContent=n?n+" contact"+(n===1?"":"s"):"Clear of contact";
+      const finish=b.delivered?"Docked at "+b.duration_s.toFixed(1)+" s":"Undocked at "+fork.data.horizon_s+" s";
+      button.querySelector("small").textContent=finish+" · min gap "+b.min_clearance_m.toFixed(2)+" m";
+    }
+    $("fork-time").textContent="+"+fork.time.toFixed(1)+" s";$("fork-slider").value=fork.time;
+    $("plan-goal").textContent="Live drive paused · Branch starts at "+fork.data.start.time_s.toFixed(1)+" s · "+fork.data.horizon_s+" s preview";
+    drawPlan();
+  }
+  function loadFork(source){
+    fork.data=source==="live"?LoadWiseForks.compare(run,walker,{touchId}):LoadWiseForks.encounter(source);
+    fork.source=source;fork.time=fork.data.horizon_s;fork.branch="assisted";
+    $("fork-slider").max=fork.data.horizon_s;$("fork-source").value=source;refreshFork();
+  }
+  function compare(){
+    if(fork)return;
+    const prior={view,running};running=false;keys.clear();$("guide").hidden=true;$("help").setAttribute("aria-expanded","false");
+    fork={prior,source:"live",data:null};loadFork("live");
+    $("stage").classList.add("comparing");$("comparison").hidden=false;$("compare").disabled=true;
+    $("plan-title").textContent="Compare decisions";
+    $("resume-fork").textContent=prior.running?"Resume drive":"Return to drive";
+    setView("plan");$("resume-fork").focus({preventScroll:true});
+  }
+  function closeFork(resume){
+    if(!fork)return;
+    const prior=fork.prior;fork=null;running=Boolean(resume&&prior.running&&!run.delivered);
+    previous=0;$("stage").classList.remove("comparing");$("comparison").hidden=true;
+    $("compare").disabled=false;$("plan-title").textContent="Route plan";setView(prior.view);
+    $("compare").focus({preventScroll:true});paint();
+  }
   function message(s,duration=1600){uiNotice=s;noticeUntil=performance.now()+duration;}
   function choose(mode){
     camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=2.25;camera.slide=0;
@@ -1318,6 +1625,7 @@
     if(!run.delivered)running=true;
   }
   function reset(){
+    if(fork)closeFork(false);
     run.reset();walker.reset();keys.clear();running=false;auto=true;touchId=null;peopleContacts=0;iterations=0;
     maxStroke=0;minStroke=0;actionLog=new Set();distanceToPeople=null;acc=0;noticeUntil=0;
     snapshot={people:walker.people,tracks:[],path:[],action:"clear"};choose("Chase");
@@ -1325,29 +1633,11 @@
     paint();
   }
   function update(dt){
-    const p=walker.pilot(run),intent=auto?p.steering:Number(keys.has("left"))-Number(keys.has("right"));
-    snapshot=walker.step(dt,run,intent,hit,auto?p.speedCap:Math.max(.15,Math.abs(run.speed)));
+    const result=advance(run,walker,{dt,mode:auto?"assist":"manual",keys,touchId});
+    snapshot=result.snapshot;touchId=result.touchId;
     if(auto)actionLog.add(snapshot.action);
-    const avoid=["left","right","brake"].includes(snapshot.action);
-    const command=auto?{steering:avoid?snapshot.steering:p.steering,speedCap:avoid?Math.min(p.speedCap,snapshot.speedCap):p.speedCap}:null;
-    const before=[run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered];
-    const previousClearance=walker.people.map(person=>LoadWisePedestrians.clearance(run,person.x,person.y));
-    run.step(dt,auto?autoKeys:keys,command);
-    const person=walker.touching(run);
-    if(person){
-      const i=walker.people.findIndex(p=>p.id===person),who=walker.people[i];
-      const gap=LoadWisePedestrians.clearance(run,who.x,who.y);
-      if(person!==touchId){peopleContacts++;run.contacts++;run.lastContact="Pedestrian";run.contactFlash=1.3;message("Pedestrian contact · vehicle stopped");}
-      if(gap<=previousClearance[i]+1e-7){
-        [run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered]=before;
-        run.speed=0;run.dockHold=0;
-      }
-    }
-    touchId=person;
-    for(const a of walker.people){
-      const dist=LoadWisePedestrians.clearance(run,a.x,a.y);
-      distanceToPeople=distanceToPeople===null?dist:Math.min(distanceToPeople,dist);
-    }
+    if(result.personContact){peopleContacts++;message("Pedestrian contact · vehicle stopped");}
+    distanceToPeople=distanceToPeople===null?result.minClearance:Math.min(distanceToPeople,result.minClearance);
     iterations++;maxStroke=Math.max(maxStroke,run.stroke);minStroke=Math.min(minStroke,run.stroke);
     if(run.delivered){running=false;keys.clear();message("Load delivered · "+time(run.elapsed),8000);}
   }
@@ -1376,6 +1666,7 @@
     $("grade").textContent=(grade>0?"+":"")+grade+"%";$("hits").textContent=run.contacts;
     $("pitch").textContent=(run.pitch*180/Math.PI).toFixed(1)+"°";
     $("goal").textContent=goals[run.checkpoint]?.label||"Load delivered";
+    if(!fork)$("plan-goal").textContent=$("goal").textContent+(renderer?"":" · 2D graphics mode");
     $("count").textContent=String(Math.min(4,run.checkpoint+1)).padStart(2,"0")+" / 04";
     document.querySelectorAll(".steps i").forEach((e,i)=>{e.className=i<run.checkpoint?"done":i===run.checkpoint?"current":"";});
     $("mode-name").textContent=auto?"Auto delivery":"Manual drive";$("indicator").classList.toggle("running",running);
@@ -1391,25 +1682,36 @@
   }
   function frame(t){
     const dt=previous?Math.min(.24,(t-previous)/1000):0;previous=t;
-    if(running){acc+=dt;while(acc>=1/120&&running){update(1/120);acc-=1/120;}}
-    else acc=0;
-    renderer.render(run,camera,snapshot,auto&&running);rendered++;
+    if(running&&!fork){acc+=dt;while(acc>=1/120&&running){update(1/120);acc-=1/120;}}
+    else if(!fork)acc=0;
+    if(view==="plan")drawPlan();else renderer.render(run,camera,snapshot,auto&&running);
+    rendered++;
     if(t-paintTime>66){paint();paintTime=t;}
     requestAnimationFrame(frame);
   }
-  $("start").onclick=()=>{if(run.delivered)reset();running=!running;if(!running)keys.clear();$("yard").focus({preventScroll:true});paint();};
-  $("takeover").onclick=()=>{if(auto)takeControl();else{auto=true;running=true;keys.clear();}$("yard").focus({preventScroll:true});paint();};
+  const surface=()=>$(view==="plan"?"plan":"yard");
+  $("start").onclick=()=>{if(fork)return;if(run.delivered)reset();running=!running;if(!running)keys.clear();surface().focus({preventScroll:true});paint();};
+  $("takeover").onclick=()=>{if(fork)return;if(auto)takeControl();else{auto=true;running=true;keys.clear();}surface().focus({preventScroll:true});paint();};
+  for(const mode of ["3d","plan"])$("view-"+mode).onclick=()=>{if(!fork){setView(mode);surface().focus({preventScroll:true});}};
+  $("compare").onclick=compare;$("resume-fork").onclick=()=>closeFork(true);
+  $("fork-source").onchange=e=>{if(fork)loadFork(e.target.value);};
+  $("fork-slider").oninput=e=>{if(fork){fork.time=Number(e.target.value);refreshFork();}};
+  for(const b of document.querySelectorAll("[data-branch]"))b.onclick=()=>{if(fork){fork.branch=b.dataset.branch;refreshFork();}};
   $("help").onclick=()=>{const g=$("guide");g.hidden=!g.hidden;$("help").setAttribute("aria-expanded",String(!g.hidden));};
   $("reset").onclick=reset;
   for(const b of document.querySelectorAll("[data-camera]"))b.onclick=()=>choose(b.dataset.camera);
   function press(e,on){
+    if(fork){
+      if(on&&e.key==="Escape"){e.preventDefault();closeFork(true);}
+      return;
+    }
     if(input[e.code]){
       if(/^(BUTTON|A)$/.test(e.target?.tagName)&&e.code==="Space")return;
       e.preventDefault();
       if(on&&!run.delivered){takeControl();keys.add(input[e.code]);}else keys.delete(input[e.code]); return;
     }
     if(!on||e.repeat)return;
-    if(e.code==="KeyC")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%3]);
+    if(e.code==="KeyC"&&view==="3d")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%3]);
     if(e.code==="KeyR")reset();
     if(e.key==="?")$("help").click();
     if(e.key==="Escape"){$("guide").hidden=true;$("help").setAttribute("aria-expanded","false");}
@@ -1435,7 +1737,7 @@
     b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!run.delivered){takeControl();keys.add(b.dataset.key);b.classList.add("on");}});
     for(const name of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(name,()=>{keys.delete(b.dataset.key);b.classList.remove("on");});
   }
-  choose("Chase");paint();requestAnimationFrame(frame);
+  choose("Chase");setView(view);paint();requestAnimationFrame(frame);
 })();
 
 </script></body></html>

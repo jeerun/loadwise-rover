@@ -20,3 +20,8 @@
 Use four reactions to estimate static center of pressure on a tabletop witness deck. Require a separately declared cargo profile for any comparison to a recorded QNX drive. Bench force measurements alone do not identify center-of-mass height. The first electrical fixtures are synthetic. [Calibration and scope](../hardware/witness-deck/README.md)
 
 Study the downhill suspension with two independently moving axle pairs. Compare physically locked axles to finite-force struts on identical terrain. Use a rigid 30 kg cargo and preserve source poses, axle travel and pitch across two physics steps. Keep the host mechanism study separate from the native QNX flat-route limits. [Measurement plan](../results/leveling-study/plan.json)
+
+
+## Balance in a narrow factory cell · 2026-11-23
+
+Use a two-wheel scout for the flat inspection opening. The measured 208 mm wheel envelope fits the 320 mm passage with room to reverse. It stays close to the original cargo-handling question and gives the operator a measurable tradeoff between reach, clearance and balance. Simulate its wheels, pads, sample, floor and recovery levers as physical bodies. Test each fixture at two timesteps. Keep the caster-supported comparison and unsuccessful grip configurations as repeatable controls. [Dispatch](../results/balance-scout/README.md) · [Righting](../results/scout-righting/README.md) · [Matched grips](../results/scout-hands-lipped/README.md)

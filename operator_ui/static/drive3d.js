@@ -1,27 +1,72 @@
 (() => {
   "use strict";
-  const {Run, goals, terrain, obstacles, hit, clamp}=LoadWisePractice;
+  const {Run, goals, terrain, obstacles, clamp,advance}=LoadWisePractice;
   const $=id=>document.getElementById(id);
-  const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set(), autoKeys=new Set(["forward"]);
+  const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set();
   const camera={mode:"Chase",pan:0,tilt:0,distance:2.25,slide:0};
   const cameraOrder=["Chase","Cockpit","Orbit"], input={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
   let running=false,auto=true,snapshot={people:walker.people,tracks:[],path:[],action:"clear"};
   let previous=0,acc=0,rendered=0,iterations=0,touchId=null,peopleContacts=0,actionLog=new Set(),maxStroke=0,minStroke=0;
   let distanceToPeople=null,paintTime=0,uiNotice="",pointer=null,noticeUntil=0;
-  let renderer;
+  let view="3d",fork=null,renderer=null;
   try{renderer=new LoadWiseYardRenderer($("yard"));}
-  catch(error){$("gl-error").hidden=false;$("gl-error").textContent=error.message;$("start").disabled=true;throw error;}
+  catch(error){view="plan";$("view-3d").title=error.message;}
   function state(){
     return {x:run.x,y:run.y,yaw:run.yaw,speed:run.speed,steer:run.steer,elapsed:run.elapsed,
       checkpoint:run.checkpoint,delivered:run.delivered,contacts:run.contacts,peopleContacts,lastContact:run.lastContact,
       frontStroke:run.stroke,rearStroke:-run.stroke,pitch:run.pitch,minStroke,maxStroke,minY:run.minY,maxY:run.maxY,
-      auto,running,camera:{...camera,eye:renderer.lastEye},action:snapshot.action,actionLog:[...actionLog],conflictId:snapshot.conflictId,
+      auto,running,view,forkOpen:Boolean(fork),fork:fork?{source:fork.source,branch:fork.branch,time_s:fork.time,start_s:fork.data.start.time_s,
+        assistContacts:fork.data.assisted.contacts.length,routeContacts:fork.data.route.contacts.length}:null,
+      camera:{...camera,eye:renderer?.lastEye||null},action:snapshot.action,actionLog:[...actionLog],conflictId:snapshot.conflictId,
       people:snapshot.people.map(p=>({id:p.id,x:p.x,y:p.y,yaw:p.yaw,gait:p.gait,visible:p.visible})),
       visibleTracks:snapshot.tracks.length,minPedestrianClearance:distanceToPeople,simulationSteps:iterations,
-      renderedFrames:rendered,yardTriangles:renderer.yard.n/3,directionalShadows:renderer.shadowOK,
-      glVersion:renderer.gl.getParameter(renderer.gl.VERSION)};
+      renderedFrames:rendered,yardTriangles:renderer?renderer.yard.n/3:0,directionalShadows:renderer?.shadowOK||false,
+      glVersion:renderer?renderer.gl.getParameter(renderer.gl.VERSION):null};
   }
-  window.drive3d={state,probeScene:()=>renderer.probeScene()};
+  window.drive3d={state,probeScene:()=>renderer?.probeScene()||null};
+  function setView(mode){
+    view=mode==="3d"&&renderer?"3d":"plan";
+    $("stage").classList.toggle("plan",view==="plan");$("plan-shell").hidden=view!=="plan";
+    document.body.dataset.view=fork?"compare":view;
+    $("view-plan").setAttribute("aria-pressed",String(view==="plan"));$("view-3d").setAttribute("aria-pressed",String(view==="3d"));
+    $("view-3d").disabled=!renderer||Boolean(fork);$("view-plan").disabled=Boolean(fork);
+    if(view==="plan")drawPlan();
+  }
+  function drawPlan(){LoadWisePlan.draw($("plan"),run,snapshot,auto,fork);}
+  function refreshFork(){
+    if(!fork)return;
+    for(const button of document.querySelectorAll("[data-branch]")){
+      const b=fork.data[button.dataset.branch],n=b.contacts.length;
+      button.setAttribute("aria-pressed",String(fork.branch===button.dataset.branch));
+      button.querySelector("strong").textContent=n?n+" contact"+(n===1?"":"s"):"Clear of contact";
+      const finish=b.delivered?"Docked at "+b.duration_s.toFixed(1)+" s":"Undocked at "+fork.data.horizon_s+" s";
+      button.querySelector("small").textContent=finish+" · min gap "+b.min_clearance_m.toFixed(2)+" m";
+    }
+    $("fork-time").textContent="+"+fork.time.toFixed(1)+" s";$("fork-slider").value=fork.time;
+    $("plan-goal").textContent="Live drive paused · Branch starts at "+fork.data.start.time_s.toFixed(1)+" s · "+fork.data.horizon_s+" s preview";
+    drawPlan();
+  }
+  function loadFork(source){
+    fork.data=source==="live"?LoadWiseForks.compare(run,walker,{touchId}):LoadWiseForks.encounter(source);
+    fork.source=source;fork.time=fork.data.horizon_s;fork.branch="assisted";
+    $("fork-slider").max=fork.data.horizon_s;$("fork-source").value=source;refreshFork();
+  }
+  function compare(){
+    if(fork)return;
+    const prior={view,running};running=false;keys.clear();$("guide").hidden=true;$("help").setAttribute("aria-expanded","false");
+    fork={prior,source:"live",data:null};loadFork("live");
+    $("stage").classList.add("comparing");$("comparison").hidden=false;$("compare").disabled=true;
+    $("plan-title").textContent="Compare decisions";
+    $("resume-fork").textContent=prior.running?"Resume drive":"Return to drive";
+    setView("plan");$("resume-fork").focus({preventScroll:true});
+  }
+  function closeFork(resume){
+    if(!fork)return;
+    const prior=fork.prior;fork=null;running=Boolean(resume&&prior.running&&!run.delivered);
+    previous=0;$("stage").classList.remove("comparing");$("comparison").hidden=true;
+    $("compare").disabled=false;$("plan-title").textContent="Route plan";setView(prior.view);
+    $("compare").focus({preventScroll:true});paint();
+  }
   function message(s,duration=1600){uiNotice=s;noticeUntil=performance.now()+duration;}
   function choose(mode){
     camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=2.25;camera.slide=0;
@@ -32,6 +77,7 @@
     if(!run.delivered)running=true;
   }
   function reset(){
+    if(fork)closeFork(false);
     run.reset();walker.reset();keys.clear();running=false;auto=true;touchId=null;peopleContacts=0;iterations=0;
     maxStroke=0;minStroke=0;actionLog=new Set();distanceToPeople=null;acc=0;noticeUntil=0;
     snapshot={people:walker.people,tracks:[],path:[],action:"clear"};choose("Chase");
@@ -39,29 +85,11 @@
     paint();
   }
   function update(dt){
-    const p=walker.pilot(run),intent=auto?p.steering:Number(keys.has("left"))-Number(keys.has("right"));
-    snapshot=walker.step(dt,run,intent,hit,auto?p.speedCap:Math.max(.15,Math.abs(run.speed)));
+    const result=advance(run,walker,{dt,mode:auto?"assist":"manual",keys,touchId});
+    snapshot=result.snapshot;touchId=result.touchId;
     if(auto)actionLog.add(snapshot.action);
-    const avoid=["left","right","brake"].includes(snapshot.action);
-    const command=auto?{steering:avoid?snapshot.steering:p.steering,speedCap:avoid?Math.min(p.speedCap,snapshot.speedCap):p.speedCap}:null;
-    const before=[run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered];
-    const previousClearance=walker.people.map(person=>LoadWisePedestrians.clearance(run,person.x,person.y));
-    run.step(dt,auto?autoKeys:keys,command);
-    const person=walker.touching(run);
-    if(person){
-      const i=walker.people.findIndex(p=>p.id===person),who=walker.people[i];
-      const gap=LoadWisePedestrians.clearance(run,who.x,who.y);
-      if(person!==touchId){peopleContacts++;run.contacts++;run.lastContact="Pedestrian";run.contactFlash=1.3;message("Pedestrian contact · vehicle stopped");}
-      if(gap<=previousClearance[i]+1e-7){
-        [run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered]=before;
-        run.speed=0;run.dockHold=0;
-      }
-    }
-    touchId=person;
-    for(const a of walker.people){
-      const dist=LoadWisePedestrians.clearance(run,a.x,a.y);
-      distanceToPeople=distanceToPeople===null?dist:Math.min(distanceToPeople,dist);
-    }
+    if(result.personContact){peopleContacts++;message("Pedestrian contact · vehicle stopped");}
+    distanceToPeople=distanceToPeople===null?result.minClearance:Math.min(distanceToPeople,result.minClearance);
     iterations++;maxStroke=Math.max(maxStroke,run.stroke);minStroke=Math.min(minStroke,run.stroke);
     if(run.delivered){running=false;keys.clear();message("Load delivered · "+time(run.elapsed),8000);}
   }
@@ -90,6 +118,7 @@
     $("grade").textContent=(grade>0?"+":"")+grade+"%";$("hits").textContent=run.contacts;
     $("pitch").textContent=(run.pitch*180/Math.PI).toFixed(1)+"°";
     $("goal").textContent=goals[run.checkpoint]?.label||"Load delivered";
+    if(!fork)$("plan-goal").textContent=$("goal").textContent+(renderer?"":" · 2D graphics mode");
     $("count").textContent=String(Math.min(4,run.checkpoint+1)).padStart(2,"0")+" / 04";
     document.querySelectorAll(".steps i").forEach((e,i)=>{e.className=i<run.checkpoint?"done":i===run.checkpoint?"current":"";});
     $("mode-name").textContent=auto?"Auto delivery":"Manual drive";$("indicator").classList.toggle("running",running);
@@ -105,25 +134,36 @@
   }
   function frame(t){
     const dt=previous?Math.min(.24,(t-previous)/1000):0;previous=t;
-    if(running){acc+=dt;while(acc>=1/120&&running){update(1/120);acc-=1/120;}}
-    else acc=0;
-    renderer.render(run,camera,snapshot,auto&&running);rendered++;
+    if(running&&!fork){acc+=dt;while(acc>=1/120&&running){update(1/120);acc-=1/120;}}
+    else if(!fork)acc=0;
+    if(view==="plan")drawPlan();else renderer.render(run,camera,snapshot,auto&&running);
+    rendered++;
     if(t-paintTime>66){paint();paintTime=t;}
     requestAnimationFrame(frame);
   }
-  $("start").onclick=()=>{if(run.delivered)reset();running=!running;if(!running)keys.clear();$("yard").focus({preventScroll:true});paint();};
-  $("takeover").onclick=()=>{if(auto)takeControl();else{auto=true;running=true;keys.clear();}$("yard").focus({preventScroll:true});paint();};
+  const surface=()=>$(view==="plan"?"plan":"yard");
+  $("start").onclick=()=>{if(fork)return;if(run.delivered)reset();running=!running;if(!running)keys.clear();surface().focus({preventScroll:true});paint();};
+  $("takeover").onclick=()=>{if(fork)return;if(auto)takeControl();else{auto=true;running=true;keys.clear();}surface().focus({preventScroll:true});paint();};
+  for(const mode of ["3d","plan"])$("view-"+mode).onclick=()=>{if(!fork){setView(mode);surface().focus({preventScroll:true});}};
+  $("compare").onclick=compare;$("resume-fork").onclick=()=>closeFork(true);
+  $("fork-source").onchange=e=>{if(fork)loadFork(e.target.value);};
+  $("fork-slider").oninput=e=>{if(fork){fork.time=Number(e.target.value);refreshFork();}};
+  for(const b of document.querySelectorAll("[data-branch]"))b.onclick=()=>{if(fork){fork.branch=b.dataset.branch;refreshFork();}};
   $("help").onclick=()=>{const g=$("guide");g.hidden=!g.hidden;$("help").setAttribute("aria-expanded",String(!g.hidden));};
   $("reset").onclick=reset;
   for(const b of document.querySelectorAll("[data-camera]"))b.onclick=()=>choose(b.dataset.camera);
   function press(e,on){
+    if(fork){
+      if(on&&e.key==="Escape"){e.preventDefault();closeFork(true);}
+      return;
+    }
     if(input[e.code]){
       if(/^(BUTTON|A)$/.test(e.target?.tagName)&&e.code==="Space")return;
       e.preventDefault();
       if(on&&!run.delivered){takeControl();keys.add(input[e.code]);}else keys.delete(input[e.code]); return;
     }
     if(!on||e.repeat)return;
-    if(e.code==="KeyC")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%3]);
+    if(e.code==="KeyC"&&view==="3d")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%3]);
     if(e.code==="KeyR")reset();
     if(e.key==="?")$("help").click();
     if(e.key==="Escape"){$("guide").hidden=true;$("help").setAttribute("aria-expanded","false");}
@@ -149,5 +189,5 @@
     b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!run.delivered){takeControl();keys.add(b.dataset.key);b.classList.add("on");}});
     for(const name of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(name,()=>{keys.delete(b.dataset.key);b.classList.remove("on");});
   }
-  choose("Chase");paint();requestAnimationFrame(frame);
+  choose("Chase");setView(view);paint();requestAnimationFrame(frame);
 })();

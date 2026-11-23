@@ -1,8 +1,8 @@
 {
-  "schema": "loadwise-driving-browser/2",
+  "schema": "loadwise-driving-browser/3",
   "browser": "Chrome/157.0.8103.80",
   "renderer": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
-  "html_sha256": "55418052e96d3dbabec8ee1f9b81f43bf3d028668429ab3bc4189209be7a84d4",
+  "html_sha256": "bbfdbf73299895e0420f597e2fba2bda9bfd147c5abf87ed0953d3ba51fe8db5",
   "offline": true,
   "http_requests": 0,
   "image_requests": 0,
@@ -11,6 +11,55 @@
   ],
   "yard_triangles": 35012,
   "static_shadow_map": true,
+  "plan": {
+    "same_tick_switch": true,
+    "round_trip_camera": {
+      "mode": "Orbit",
+      "pan": -1.12,
+      "tilt": 0.18,
+      "distance": 1.865315515905901,
+      "slide": 0,
+      "eye": [
+        1.2997891100910524,
+        1.1902453264656894,
+        1.8658746182895967
+      ]
+    },
+    "offscreen_webgl_required": false,
+    "mobile_plan_height_px": 518,
+    "plan_without_webgl_drives": true,
+    "images": [
+      "plan",
+      "mobile-plan"
+    ]
+  },
+  "fork": {
+    "freeze_at_s": 3.57499999999999,
+    "freeze_tick": 429,
+    "resume_at_same_tick": true,
+    "held_input_mutations": 0,
+    "picker": {
+      "source": "picker",
+      "branch": "assisted",
+      "time_s": 8,
+      "start_s": 3.5083333333333235,
+      "assistContacts": 0,
+      "routeContacts": 1
+    },
+    "inspector": {
+      "source": "inspector",
+      "branch": "assisted",
+      "time_s": 8,
+      "start_s": 10.708333333333366,
+      "assistContacts": 0,
+      "routeContacts": 1
+    },
+    "phone_controls_within_screen": true,
+    "images": [
+      "fork",
+      "mobile-fork"
+    ]
+  },
   "doorway_parallax": {
     "method": "GPU object IDs after a depth prepass; actual Shift-drag camera translation in metres, visible centroid changes in pixels",
     "left": {
@@ -215,19 +264,19 @@
     ]
   },
   "manual": {
-    "first_collision_x_m": 2.149489787864938,
+    "first_collision_x_m": 2.1485460909832246,
     "contact": "Gate A",
-    "reverse_verified_at_x_m": 1.936044429590823,
-    "left_gate_x_m": 3.133190117765728,
-    "left_gate_y_m": 0.883681718767347,
+    "reverse_verified_at_x_m": 1.9336734760125651,
+    "left_gate_x_m": 3.1218983427807143,
+    "left_gate_y_m": 0.8971933519331922,
     "manual_gate_contacts": 0,
     "brake_and_reset": true,
     "full_keyboard_delivery": {
       "contacts": 0,
       "checkpoints": 4,
-      "sim_s": 26.13333333333249,
-      "final_x_m": 11.020650709690948,
-      "final_y_m": 0.014405659248138686
+      "sim_s": 26.141666666665824,
+      "final_x_m": 11.03378790310333,
+      "final_y_m": 0.014727682986472005
     }
   },
   "input": {
@@ -244,11 +293,15 @@
     "mouse_pan_and_zoom": true
   },
   "screenshots": {
-    "chase": "71f8236a85c72d6e3bc1ba2c4e435a1e699c02c924e4e82fc1cf2815d00254d0",
-    "cockpit": "846d28be7c3c0205bdd6256725a1f9e79fdde58c6da28f602428bee05fb7a1e8",
-    "orbit": "aa43b78ec8f40b08de75ecd8a931318385b4d4cbd870fd56f05d28ee2bba0732",
-    "dock-apron": "0edb99c6e9d7c1d10f150bd17ab840ec857dbbafda032dec0bb677272745347d",
-    "manual-close": "b9fa5df6fce5ae71b1b1eecf9cd6ed341aa1dd402da0e94802c512c29298f0cb",
-    "mobile": "184594f0736a66d52edb48748b3464596cb1d003b6818eb32f555fb1892a9df3"
+    "chase": "a274af7f7f297e937cef966c3d9f9a02aa140da3881c60c977d7de0273dba95e",
+    "cockpit": "4ba7f6c3c20a2a204352b6adb55b5e51f3410b613ab3cd159a14775f7d7a58fe",
+    "orbit": "62ac558661a452d61f2001bc532488aa889ebe0a1c908d651bdbc332504ed8c4",
+    "plan": "96a9c2052d041365a2c7fe206347efb3dbd7e3ab0ca160cc363d7a8fd17f24bb",
+    "fork": "779eb56cc3a77de508572c5c8f31fdd565435bddab8abfced1e91d57d1b17e7e",
+    "dock-apron": "84aeb631749429e859d73d5fb294f2884708f99171006abe60e63bb594c6b5c3",
+    "manual-close": "3053092dc3e3f46931748a1de9f93eebae52dee812cff92d699924e768a3aa31",
+    "mobile": "2d0942e964a8dc19a8a9ad08bc2a73ba34b0407b0401dec866329adb560f51ad",
+    "mobile-plan": "7e4f19b9d1d229959d43ac67fa8848353c9962a005b4e916c6943552df236768",
+    "mobile-fork": "d411076b393fd24315bff905b643d1b7277b35fceaa57f91c32d38c81e5a2cb2"
   }
 }

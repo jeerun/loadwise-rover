@@ -31,8 +31,10 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
               "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
               "results/leveling-native-1ms/", "results/leveling-climb/", "results/leveling-climb-native/",
-              "results/leveling-climb-native-1ms/", "cad/leveling/", "results/chicane/", "results/driving-game/")
+              "results/leveling-climb-native-1ms/", "cad/leveling/", "results/chicane/", "results/driving-game/",
+              "results/balance-scout/", "results/scout-transfer/", "results/scout-hands/", "results/scout-hands-lipped/", "results/scout-place/", "results/scout-place-retreat/", "results/scout-place-slotted/", "results/scout-place-pocket/", "results/scout-righting/")
 EXPANDED = (
+    "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
     "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",
     "submission/Downhill-Drive.html", "submission/Grade-Drive.html",
@@ -331,10 +333,15 @@ def verify(path):
                                    ("Downhill-Drive", "leveling-drive-approach/rolling-playback.json"),
                                    ("Grade-Drive", "leveling-climb/grade-playback.json"),
                                    ("Chicane-Challenge", "chicane/browser.json"),
+                                   ("Scout-Transfer", "scout-transfer/viewer/browser.json"),
                                    ("Drive-3D", "driving-game/browser.json")):
             browser = json.loads(outer.read("results/" + receipt_path))
             check(browser["html_sha256"] == files["submission/" + page + ".html"]["sha256"]
                   and browser["http_requests"] == 0, "Offline recording differs from the browser check: " + page)
+        desk = json.loads(outer.read("results/chicane/simulation-desk/browser.json"))
+        check(desk["html_sha256"] == files["submission/Simulation-Desk.html"]["sha256"]
+              and "offline" in desk["checks"] and desk["exported_rows"] == 880,
+              "Simulation desk differs from its offline trace test")
         tested_game = json.loads(outer.read("results/driving-game/browser.json"))
         check(tested_game["image_requests"] == 0 and tested_game["yard_triangles"] > 1000
               and tested_game["doorway_parallax"]["relative_to_door_px"],

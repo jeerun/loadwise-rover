@@ -155,3 +155,7 @@ Sources reviewed on 2026-11-23. Both studies show earlier uses of counterfactual
 
 - Hart and Knoll (2020) initialized three copies of a highway merge in the same state, then had one neighboring vehicle decelerate, maintain speed or accelerate. Figure 3 illustrates how changing that driver's behavior changes what the merging policy encounters. [Author paper, Fig. 3](https://mediatum.ub.tum.de/doc/1579020/1579020.pdf)
 - Scanlon, Kusano, Engström and Victor compared an automated driver's response with a modeled attentive driver's response in reconstructed traffic conflicts. Their reference driver inherited the automated driver's behavior leading up to the conflict, which allowed the researchers to compare the evasive responses. [Waymo research paper](https://waymo.com/research/collision-avoidance-effectiveness-of-an-automated/)
+
+## Two-wheel balancing
+
+Reviewed on 2026-11-23. The underactuated cart-pole provides the reference for local feedback around an upright equilibrium. The scout uses a rolling axle and a finite wheel-motor reaction on its freely pitching chassis. Its own model parameters determine its pole-placement gains. [MIT Underactuated Robotics, cart-pole dynamics](https://underactuated.mit.edu/acrobot.html) · [Team derivation and measurements](../results/balance-scout/README.md)

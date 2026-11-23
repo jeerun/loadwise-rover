@@ -1,5 +1,9 @@
 # LoadWise Rover · Robotics & Medical
 
+**Watch the wheels during pickup.** A separate small two-wheel vehicle deposited a loose 2 g sample on the second table in both original Gazebo runs. The measured wheel response changed direction within the lift while its target travel speed stayed at zero. The 2 ms trial missed final hand clearance and settling limits. The 1 ms trial missed its timed lift threshold. [Measured wheel travel and source traces](../results/scout-place/README.md)
+
+**A small factory passage.** A 600 mm-wide carrier stops at a 320 mm opening. A 208 mm two-wheel inspection scout travels 2.50 m from under the carrier and returns with 56 mm of side clearance. In a separate fall experiment, the scout takes 3.71–3.72 s from confirmed rest on the floor to a sustained upright hold on both wheels. Wheel-only controls remain on the floor. These are host Gazebo results. The four-wheel rover and native QNX controller provide the project's closed-loop target evidence. [Scout replay](../submission/Scout-Transfer.html) · [Independent fall measurements](../results/scout-righting/README.md) · [Native QNX route replay](../submission/Simulation-Desk.html)
+
 The [interactive driver station](../submission/Drive-3D.html) gives reviewers the same yard in autonomous and manual modes. It estimates pedestrian motion from simulated observations. Open the [native steering comparison](../submission/Chicane-Challenge.html) to see the measured result of changing when a 30 kg load begins its swerve. Early steering docked at 12.76 s. Late steering produced contact with the front-right tire at 2.964 s. [Commands, gate clearances and contact records](../results/chicane/README.md)
 
 The front axle retracts about 23.5 mm on the 7% climb and extends about 23.5 mm on the mirrored descent. The same QNX binary produced 2,660 matched paired references across four runs. [Compare both grades](../submission/Grade-Drive.html)

@@ -51,6 +51,30 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   await cdp("Input.dispatchMouseEvent",{type:"mouseWheel",x:700,y:345,deltaX:0,deltaY:-125});
   await has(s=>Math.abs(s.camera.pan)>.5&&s.camera.distance<orbit.camera.distance,"Orbit drag and zoom");
   await snap("orbit");
+  const physical=s=>[s.x,s.y,s.yaw,s.speed,s.steer,s.elapsed,s.simulationSteps,s.checkpoint,s.contacts,s.people,s.frontStroke,s.rearStroke];
+  // Both state reads occur in the actual click task, so no intervening animation frame can disguise a reset.
+  const switchView=id=>evaluate("(()=>{const before=drive3d.state();document.getElementById('"+id+"').click();return [before,drive3d.state()]})()");
+  const [sceneToPlan,livePlan]=await switchView("view-plan");
+  assert.equal(livePlan.view,"plan");assert.equal(livePlan.running,true);assert.deepEqual(physical(sceneToPlan),physical(livePlan));
+  const [planToScene,backInScene]=await switchView("view-3d");
+  assert.deepEqual(physical(planToScene),physical(backInScene));assert.deepEqual(backInScene.camera,planToScene.camera);
+  await click("view-plan");
+  await has(s=>s.actionLog.length>1&&s.x>3,"Live Plan drives into the first crossing");
+  await snap("plan");
+  const [source,open]=await switchView("compare");
+  assert.ok(open.forkOpen&&!open.running);assert.deepEqual(physical(open),physical(source));
+  await key("KeyW");await key("KeyD");await sleep(230);
+  const encounter=id=>evaluate("(()=>{const s=document.getElementById('fork-source');s.value='"+id+"';s.dispatchEvent(new Event('change'));return drive3d.state()})()");
+  const picker=await encounter("picker");await evaluate("document.querySelector('[data-branch=route]').click()");
+  await evaluate("(()=>{const s=document.getElementById('fork-slider');s.value='1.8';s.dispatchEvent(new Event('input'))})()");
+  await snap("fork");
+  const inspector=await encounter("inspector");assert.equal(inspector.fork.routeContacts,1);
+  assert.equal(picker.fork.assistContacts,0);assert.equal(picker.fork.routeContacts,1);assert.equal(inspector.fork.assistContacts,0);
+  const [locked,resumed]=await switchView("resume-fork");
+  assert.deepEqual(physical(locked),physical(source));assert.deepEqual(physical(resumed),physical(source));
+  assert.ok(resumed.running&&!resumed.forkOpen&&resumed.view==="plan");assert.deepEqual(resumed.camera,source.camera);
+  await has(s=>s.elapsed>source.elapsed+.15,"Finite model resumes from the original frozen tick");
+  await click("view-3d");
   const delivered=await has(s=>s.delivered,"Auto delivery through both gates and two crossings",90000);
   assert.equal(delivered.checkpoint,4);assert.equal(delivered.contacts,0);assert.equal(delivered.peopleContacts,0);
   assert.ok(delivered.actionLog.some(k=>k==="left"||k==="right")&&delivered.actionLog.includes("brake"));
@@ -138,13 +162,31 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
   assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
   await snap("mobile");
+  await click("view-plan");await snap("mobile-plan");
+  const mobilePlan=await current();assert.equal(mobilePlan.view,"plan");
+  const [mobileMotion,mobileHeld]=await switchView("compare");
+  const pedalVisible=await evaluate("getComputedStyle(document.getElementById('touch')).display!=='none'");
+  assert.equal(pedalVisible,false);assert.equal(mobileHeld.running,false);
+  await encounter("picker");await snap("mobile-fork");
+  const mobileGeometry=await evaluate("(()=>{const g=id=>document.getElementById(id).getBoundingClientRect().toJSON();return {plan:g('plan'),comparison:g('comparison'),resume:g('resume-fork'),innerW:innerWidth,innerH:innerHeight}})()");
+  assert.ok(mobileGeometry.plan.height>180&&mobileGeometry.comparison.y>=mobileGeometry.plan.bottom-1&&mobileGeometry.resume.right<=mobileGeometry.innerW);
+  assert.deepEqual(physical(await current()),physical(mobileMotion));await click("resume-fork");await key("KeyR");
+  assert.ok((await current()).auto&&!(await current()).running&&(await current()).x===0);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>/^https?:/.test(e.name)).length"),0);
   assert.deepEqual(await evaluate("window.textureSources"),["HTMLCanvasElement"]);
   assert.deepEqual(await evaluate("performance.getEntriesByType('resource').filter(e=>e.initiatorType==='img').map(e=>e.name)"),[]);
   assert.deepEqual(exceptions,[]);
-  const report={schema:"loadwise-driving-browser/2",browser:info.product,renderer:initial.glVersion,html_sha256:sha(artifact),
+  await cdp("Page.addScriptToEvaluateOnNewDocument",{source:"const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:original.call(this,type,...args)};"});
+  await cdp("Page.reload");await until(()=>evaluate("Boolean(window.drive3d)&&drive3d.state().yardTriangles===0"),"Pure-2D rendering fallback",15000);
+  const noGL=await current();assert.ok(noGL.view==="plan"&&await evaluate("document.getElementById('view-3d').disabled"));
+  await click("start");await has(s=>s.x>.10&&s.speed>0,"2D-only fallback can drive");assert.deepEqual(exceptions,[]);
+  const report={schema:"loadwise-driving-browser/3",browser:info.product,renderer:initial.glVersion,html_sha256:sha(artifact),
     offline:true,http_requests:0,image_requests:0,texture_sources:["HTMLCanvasElement (code-drawn signage and glazing)"],
     yard_triangles:initial.yardTriangles,static_shadow_map:initial.directionalShadows,
+    plan:{same_tick_switch:true,round_trip_camera:backInScene.camera,offscreen_webgl_required:false,
+      mobile_plan_height_px:mobileGeometry.plan.height,plan_without_webgl_drives:true,images:["plan","mobile-plan"]},
+    fork:{freeze_at_s:source.elapsed,freeze_tick:source.simulationSteps,resume_at_same_tick:resumed.simulationSteps===source.simulationSteps,
+      held_input_mutations:0,picker:picker.fork,inspector:inspector.fork,phone_controls_within_screen:true,images:["fork","mobile-fork"]},
     doorway_parallax:{method:"GPU object IDs after a depth prepass; actual Shift-drag camera translation in metres, visible centroid changes in pixels",left,right,relative_to_door_px:relative},
     auto:{duration_sim_s:delivered.elapsed,contacts:delivered.contacts,pedestrian_contacts:delivered.peopleContacts,
       closest_pedestrian_m:delivered.minPedestrianClearance,checkpoints:delivered.checkpoint,actions:delivered.actionLog,
