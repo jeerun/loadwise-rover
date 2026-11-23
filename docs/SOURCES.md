@@ -132,3 +132,7 @@ These are setup references, not evidence that this pack created a GitHub reposit
 ## Evidence and attribution policy
 
 Store actual run configurations and logs with result artifacts. Cite a source for a platform fact, label a design choice as our proposal, and label measured results with the environment that produced them. Do not convert prior-project marketing claims into benchmark facts. Keep third-party licenses and attribution with reused assets/code; keep employer CAD, credentials, and proprietary QNX distribution files out of this public-source project.
+
+## Related work checked for the takeover experiment · 2026-11-23
+
+CARLA's recorder supports recording and replaying actor movement. Scenic supports robot scenario modeling in Gazebo and works with the VerifAI toolkit. These projects establish precedents for replay and scenario exploration. Our specific engineering question is how an integer control-tick change affects docking and rollover on a declared rigid cargo rack. We compare the physical histories before intervention and preserve the measured outputs of each subsequent run. The entry makes no historical firstness claim. [CARLA recorder](https://carla.readthedocs.io/en/latest/adv_recorder/) · [Scenic](https://scenic-lang.org/) · [Official innovation and implementation criteria](https://qnx.devpost.com/rules)

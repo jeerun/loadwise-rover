@@ -1,0 +1,425 @@
+{
+  "schema": "loadwise-takeover-native-three/1",
+  "verified": true,
+  "pair_sha256": "324ddee0ed2358a29938bd379173ec344948f9787b99763283ed5e32e739d587",
+  "search_sha256": "68d46fa7eb502b2c309f4fce2e47a71c6e802ae61ddb70c0ec208ff996116f39",
+  "joined_native_replies": 2976,
+  "cases": [
+    {
+      "run_id": "takeover-d310a969ac7fcd9e",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 102,
+      "activation_s": 2.04,
+      "outcome": "docked",
+      "terminal_s": 5.78,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "92b0b705d8eedf4876e37e124ab639312245e0a6781aad520ccefbae9ef3f82c",
+      "commands_sha256": "2e444107be88a01faa89e9ceb4ff833407f50d002c9c13debbb4dd740b99c2c5",
+      "min_margin_m": 0.015912251708928765,
+      "max_tilt_deg": 0.0002200097126320453,
+      "max_wheel_gap_m": 7.809036073336273e-08,
+      "directory": "earlier_1",
+      "mission_sha256": "eff165572c2c8222a144e8e5dd99e9a8586b614dc39869f84f213ca376fb7680",
+      "poses_sha256": "129d25d6d7221fad091ee52c26ac94481ec62e5ee1f14c2520de3d8fd969ab46",
+      "native": {
+        "receipt_sha256": "b42da95bd8d79f18b1cebd6fc11fdda88375f42b004f44b533d5f20547352787",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 580
+      },
+      "terminal_observations": {
+        "speed_mps": 0.023649012049152256,
+        "clearance_m": 0.03726017859014519,
+        "cross_track_m": 0.08877354123196302,
+        "roll_deg": 1.251660313898258e-06,
+        "pitch_deg": 1.7522489487522119e-06
+      }
+    },
+    {
+      "run_id": "takeover-812367c319a8be33",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 102,
+      "activation_s": 2.04,
+      "outcome": "docked",
+      "terminal_s": 5.78,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "92b0b705d8eedf4876e37e124ab639312245e0a6781aad520ccefbae9ef3f82c",
+      "commands_sha256": "4e46cb797b2bce8ea41b4acb26759d9e339d60756b7113c0f6295f637d812282",
+      "min_margin_m": 0.015912251708928765,
+      "max_tilt_deg": 0.0002200097126320453,
+      "max_wheel_gap_m": 7.809036073336273e-08,
+      "directory": "earlier_2",
+      "mission_sha256": "3acdb0b6d71b07aa10afeae7ed72cd7d3083c5c88212985a15f77930ac1f2c72",
+      "poses_sha256": "25acac2daba6ee7df343ab056a13b065cefb5dc423f9c5546e03471ef0d48d5e",
+      "native": {
+        "receipt_sha256": "a04ca693a398826eff106e79a3c9a81a55281f21e0d6d6b4921ad23ef61e16ee",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 580
+      },
+      "terminal_observations": {
+        "speed_mps": 0.023649012049152256,
+        "clearance_m": 0.03726017859014519,
+        "cross_track_m": 0.08877354123196302,
+        "roll_deg": 1.251660313898258e-06,
+        "pitch_deg": 1.7522489487522119e-06
+      }
+    },
+    {
+      "run_id": "takeover-bf91072fb92a963a",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 103,
+      "activation_s": 2.06,
+      "outcome": "line_crossing",
+      "terminal_s": 5.7,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "12b737fc29f0ea10b6d556effabaeb1c4f442e663ca365838f2d5c5ef12a405e",
+      "commands_sha256": "f6e6f1389eece7c4820ab458cc0ec846bbf69944c4ec310bdbdfd372006117e4",
+      "min_margin_m": -0.017239720328676517,
+      "max_tilt_deg": 0.019320476812656168,
+      "max_wheel_gap_m": 0.00014827265070800622,
+      "directory": "middle_1",
+      "mission_sha256": "6fa092e907c755a292ff1028efa0c82ffd242808a63609274a14fb87e36700e9",
+      "poses_sha256": "cecad1922cb96f08df56c03b47b0e81a471a6fd3f9a4fc2e094a4bc911c1294d",
+      "native": {
+        "receipt_sha256": "b7a6973431b18cd2e36869f8ecfc85c710e08f45aa29fe3afc220065b10e3c55",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 572
+      },
+      "terminal_observations": {
+        "speed_mps": 0.10073345206167257,
+        "clearance_m": -0.0004577266943854852,
+        "cross_track_m": 0.18533321376462197,
+        "roll_deg": 1.434279018372571e-06,
+        "pitch_deg": 2.276649633318131e-06
+      }
+    },
+    {
+      "run_id": "takeover-f7149b4edbb73679",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 103,
+      "activation_s": 2.06,
+      "outcome": "line_crossing",
+      "terminal_s": 5.7,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "12b737fc29f0ea10b6d556effabaeb1c4f442e663ca365838f2d5c5ef12a405e",
+      "commands_sha256": "b6c0edf4cfb64b9f79d0d136463fd85a5887e4d5e670fd7f817a493c3e409213",
+      "min_margin_m": -0.017239720328676517,
+      "max_tilt_deg": 0.019320476812656168,
+      "max_wheel_gap_m": 0.00014827265070800622,
+      "directory": "middle_2",
+      "mission_sha256": "d19671188b0a3ee97fd3342523b7313bdea205483cf83594ab2d903fbf2f0c8f",
+      "poses_sha256": "dd6dbe8c54a32f3206fd5abcf1f77ba675063da8969a784ed0ba0222fdb3e332",
+      "native": {
+        "receipt_sha256": "51ab847672b1e5b051c4af23ddfbde627ceb16a3ad84816493fd579b864cf750",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 572
+      },
+      "terminal_observations": {
+        "speed_mps": 0.10073345206167257,
+        "clearance_m": -0.0004577266943854852,
+        "cross_track_m": 0.18533321376462197,
+        "roll_deg": 1.434279018372571e-06,
+        "pitch_deg": 2.276649633318131e-06
+      }
+    },
+    {
+      "run_id": "takeover-9f981e91d9a9e5e2",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 104,
+      "activation_s": 2.08,
+      "outcome": "rollover",
+      "terminal_s": 3.34,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "37c6664c4b7dbdc4cde0ae16ea709dfdced8eaab910dbd6c842560230810c94f",
+      "commands_sha256": "80138fc7d9fbd34e4affd844c71d1440578b856d3856a6bcedf33c8d83c93f18",
+      "min_margin_m": -1.3118147399032858,
+      "max_tilt_deg": 63.0240175853183,
+      "max_wheel_gap_m": 0.39214516769056934,
+      "directory": "later_1",
+      "mission_sha256": "d26c5cfd3eb013d611d1bd94a265ec510ee71448584db9cf22c905ac5f74409e",
+      "poses_sha256": "4ab795f9012338b6ebd5de0dbb602b4869d4a47c19edd0fa288a6ab5dcd106c4",
+      "native": {
+        "receipt_sha256": "f56d7425005bfe675b2d9cf2f8804c7a232269b6671c8de495a0e9bff2515490",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 336
+      },
+      "terminal_observations": {
+        "speed_mps": 0.6379937896614487,
+        "clearance_m": 3.391066839213554,
+        "cross_track_m": 0.8854211533849805,
+        "roll_deg": 63.0240175853183,
+        "pitch_deg": -0.0075001058586251
+      }
+    },
+    {
+      "run_id": "takeover-a83be4f2d194200b",
+      "profile": "raised_offset",
+      "producer": "qnx-lockstep",
+      "activation_tick": 104,
+      "activation_s": 2.08,
+      "outcome": "rollover",
+      "terminal_s": 3.34,
+      "world_sha256": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1",
+      "trace_sha256": "37c6664c4b7dbdc4cde0ae16ea709dfdced8eaab910dbd6c842560230810c94f",
+      "commands_sha256": "243cd0951435fe8e00a66d2ae94ffcd43eb651ad3407c35ddd73cc2a84f76cec",
+      "min_margin_m": -1.3118147399032858,
+      "max_tilt_deg": 63.0240175853183,
+      "max_wheel_gap_m": 0.39214516769056934,
+      "directory": "later_2",
+      "mission_sha256": "60cbea8bac900f0aa4d93f204af03d919365a3f782d8f6392e98d0f6c73338e1",
+      "poses_sha256": "bd6277633f68fbe35e81150c4831e30d72e9b5d42cb5dc40b79bd2d900d27bdb",
+      "native": {
+        "receipt_sha256": "1da2b4831f80c1b562ae402bf7b5e05b16bc979ac511012eeffea1d352a01952",
+        "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+        "controller_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+        "joined_decisions": 336
+      },
+      "terminal_observations": {
+        "speed_mps": 0.6379937896614487,
+        "clearance_m": 3.391066839213554,
+        "cross_track_m": 0.8854211533849805,
+        "roll_deg": 63.0240175853183,
+        "pitch_deg": -0.0075001058586251
+      }
+    }
+  ],
+  "pairwise_prefixes": [
+    {
+      "earlier": "earlier",
+      "later": "middle",
+      "repeat": 1,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 102,
+        "cpp_requests_and_replies": 204,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1021,
+        "links": 9,
+        "transforms_compared": 9189,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 102,
+          "target_mps": 106,
+          "force_n": 103,
+          "curvature_1pm": 102,
+          "policy": 102
+        },
+        "first_measured_postbranch_difference_step": 1021
+      }
+    },
+    {
+      "earlier": "earlier",
+      "later": "middle",
+      "repeat": 2,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 102,
+        "cpp_requests_and_replies": 204,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1021,
+        "links": 9,
+        "transforms_compared": 9189,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 102,
+          "target_mps": 106,
+          "force_n": 103,
+          "curvature_1pm": 102,
+          "policy": 102
+        },
+        "first_measured_postbranch_difference_step": 1021
+      }
+    },
+    {
+      "earlier": "earlier",
+      "later": "later",
+      "repeat": 1,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 102,
+        "cpp_requests_and_replies": 204,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1021,
+        "links": 9,
+        "transforms_compared": 9189,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 102,
+          "target_mps": 106,
+          "force_n": 103,
+          "curvature_1pm": 102,
+          "policy": 102
+        },
+        "first_measured_postbranch_difference_step": 1021
+      }
+    },
+    {
+      "earlier": "earlier",
+      "later": "later",
+      "repeat": 2,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 102,
+        "cpp_requests_and_replies": 204,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1021,
+        "links": 9,
+        "transforms_compared": 9189,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 102,
+          "target_mps": 106,
+          "force_n": 103,
+          "curvature_1pm": 102,
+          "policy": 102
+        },
+        "first_measured_postbranch_difference_step": 1021
+      }
+    },
+    {
+      "earlier": "middle",
+      "later": "later",
+      "repeat": 1,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 103,
+        "cpp_requests_and_replies": 206,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1031,
+        "links": 9,
+        "transforms_compared": 9279,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 103,
+          "target_mps": 107,
+          "force_n": 104,
+          "curvature_1pm": 103,
+          "policy": 103
+        },
+        "first_measured_postbranch_difference_step": 1031
+      }
+    },
+    {
+      "earlier": "middle",
+      "later": "later",
+      "repeat": 2,
+      "audit": {
+        "verified": true,
+        "decision_ticks": 103,
+        "cpp_requests_and_replies": 206,
+        "commands_exact": true,
+        "applied_control_exact": true,
+        "applied_fields": [
+          "target_mps",
+          "drive_limit_mps2",
+          "brake_limit_mps2",
+          "force_n",
+          "curvature_1pm"
+        ],
+        "physics_frames": 1031,
+        "links": 9,
+        "transforms_compared": 9279,
+        "includes_pre_actuation_at_switch": true,
+        "max_position_error_m": 0.0,
+        "max_quaternion_angle_rad": 0.0,
+        "position_tolerance_m": 1e-08,
+        "rotation_tolerance_rad": 1e-07,
+        "first_difference_control_ticks": {
+          "issued_target_mps": 103,
+          "target_mps": 107,
+          "force_n": 104,
+          "curvature_1pm": 103,
+          "policy": 103
+        },
+        "first_measured_postbranch_difference_step": 1031
+      }
+    }
+  ],
+  "whole_trajectory_exact_repeats": {
+    "earlier": {
+      "records": true,
+      "trace": true,
+      "frames": true
+    },
+    "middle": {
+      "records": true,
+      "trace": true,
+      "frames": true
+    },
+    "later": {
+      "records": true,
+      "trace": true,
+      "frames": true
+    }
+  },
+  "interpretation": "One declared raised/offset load and simulated route. Adaptive takeover is tick-scheduled; physical time advances only after replies. Tolerances and terminal predicates are fixed in the experiment plan."
+}

@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-23T12:36:11.003Z",
+  "browser": "Chrome/157.0.8103.80",
+  "pair_sha256": "b771ab37b927573af1ab72dbd6682d140ef0a67440754f03dffa7dd49aa3f812",
+  "sensitivity_sha256": "f7f6b54e1cc0899efb105f7968d945ff9d617ae1dfdfb7eb3c475bcdc9d496b9",
+  "checks": [
+    "normal mission link",
+    "matched pre-switch pose",
+    "prediction and reveal",
+    "synchronized playback",
+    "hash-verified raw downloads",
+    "three classified switch ticks",
+    "load actual middle poses",
+    "terminal hold",
+    "1 ms sensitivity visible in presentation",
+    "mobile width"
+  ],
+  "tested": [
+    {
+      "tick": 102,
+      "time_s": 2.04,
+      "outcome": "docked",
+      "producer": "native",
+      "terminal_s": 5.78,
+      "max_tilt_deg": 0.0002200097126320453
+    },
+    {
+      "tick": 103,
+      "time_s": 2.06,
+      "outcome": "line_crossing",
+      "producer": "native",
+      "terminal_s": 5.7,
+      "max_tilt_deg": 0.019320476812656168,
+      "clearance_m": -0.0004577266943854852,
+      "speed_mps": 0.10073345206167257
+    },
+    {
+      "tick": 104,
+      "time_s": 2.08,
+      "outcome": "rollover",
+      "producer": "native",
+      "terminal_s": 3.34,
+      "max_tilt_deg": 63.0240175853183
+    }
+  ],
+  "early_end_s": 5.78,
+  "late_end_s": 3.34,
+  "middle_end_s": 5.7
+}

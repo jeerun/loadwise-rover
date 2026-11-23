@@ -24,7 +24,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.parameters import PROFILES, parameters
-from operator_ui import gazebo_records, native_launch, robot_records, rollover_records, target_records
+from operator_ui import gazebo_records, native_launch, robot_records, rollover_records, takeover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
 RESULTS = ROOT / "results"
@@ -355,7 +355,7 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         try:
             if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js",
-                            "/robot", "/robot.js", "/robot_scene.js", "/robot.css"):
+                            "/robot", "/robot.js", "/robot_scene.js", "/robot.css", "/takeover", "/takeover.js", "/takeover.css"):
                 files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
                          "/rollover": ("rollover.html", "text/html; charset=utf-8"),
                          "/rollover.js": ("rollover.js", "text/javascript"),
@@ -365,6 +365,9 @@ class Handler(BaseHTTPRequestHandler):
                          "/robot.js": ("robot.js", "text/javascript"),
                          "/robot_scene.js": ("robot_scene.js", "text/javascript"),
                          "/robot.css": ("robot.css", "text/css"),
+                         "/takeover": ("takeover.html", "text/html; charset=utf-8"),
+                         "/takeover.js": ("takeover.js", "text/javascript"),
+                         "/takeover.css": ("takeover.css", "text/css"),
                          "/style.css": ("style.css", "text/css")}
                 name, mime = files[url.path]
                 return self.reply((STATIC / name).read_bytes(), mime)
@@ -378,13 +381,25 @@ class Handler(BaseHTTPRequestHandler):
                                    "route_ready": controller("route_governor").is_file(),
                                    "campaign_ready": controller("governor_cli").is_file()})
             key = query.get("record", [""])[0]
+            if url.path == "/api/takeover":
+                return self.reply(takeover_records.manifest(RESULTS))
+            if url.path == "/api/takeover-pair":
+                path, _ = takeover_records.pair_record(RESULTS)
+                return self.reply(path.read_bytes(),"application/octet-stream",filename="pair.json")
+            if url.path == "/api/takeover-sensitivity":
+                path = takeover_records.checked(RESULTS,RESULTS/"takeover"/"sensitivity_1ms"/"sensitivity.json")
+                return self.reply(path.read_bytes(),"application/octet-stream",filename="sensitivity.json")
             if url.path == "/api/robot-records":
                 return self.reply(robot_records.catalog(RESULTS))
             if url.path == "/api/robot-scene":
                 return self.reply(robot_records.scene(RESULTS,key))
-            if url.path == "/api/robot-poses":
-                folder, _, _ = robot_records.metadata(RESULTS,key)
-                data = (folder/"poses.json.gz").read_bytes()
+            if url.path in ("/api/robot-poses","/api/takeover-poses"):
+                if url.path == "/api/takeover-poses":
+                    path = takeover_records.pose_file(RESULTS,query.get("side",[""])[0])
+                else:
+                    folder, _, _ = robot_records.metadata(RESULTS,key)
+                    path = folder/"poses.json.gz"
+                data = path.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type","application/json")
                 self.send_header("Content-Encoding","gzip")

@@ -2,7 +2,7 @@
 
 **Tagline**
 
-A QNX cargo rover that changes how it turns and brakes when an engineer moves the load.
+One cargo rack, three outcomes. Replay the control tick that changes a delivery on a QNX-governed rover.
 
 **Category**
 
@@ -19,6 +19,20 @@ LoadWise Rover lets the engineer select a known rigid payload, inspect its geome
 In the three-dimensional replay, the blue chassis, four wheels and cargo follow Gazebo's measured poses. The team also supplies four editable STEP assemblies, including the empty rover used for calibration. The 30 kg box center moves from 0.34 m to 0.96 m above the floor. The offset configuration shifts the box 0.13 m to the right.
 
 The team extended the supplied GuardianLab C++17 braking baseline with native QNX services, Gazebo wheel dynamics, profile-aware control, CAD export and an operator console. Codex assisted implementation, experiments and documentation. The motion decisions come from the declared control equations.
+
+## Try the decision yourself
+
+Open the [interactive replay](Takeover-Replay.html) in a desktop browser. Predict which rover will dock. Both start with the same 30 kg raised, offset load, route, physics settings and nominal commands. Reveal the outcome, then select the intervening trial. During six independent runs the native QNX controller answered 2,976 logged requests for speed and steering. Nine simulated link poses matched through the first intervention.
+
+| Adaptive control starts | What Gazebo measured at the 2 ms physics step |
+|---|---|
+| 2.04 s | Docked at 5.78 s with 37.3 mm clearance. |
+| 2.06 s | Still upright at 5.70 s, crossed the virtual line at 0.101 m/s. The center was 0.46 mm past it at that sample. |
+| 2.08 s | Reached 63.02° roll at 3.34 s. |
+
+Each result repeated on QNX. In a separate host-controller check with a 1 ms physics step, the first rover still docked and the last still rolled. The middle case now rolled to 62.88°. The engineer can use these witnesses to identify a rack and turn that need physical testing. The switch times apply to this experiment.
+
+The comparison advances Gazebo after receiving native C++ decisions over a persistent SSH session. The regular networked delivery below uses independent QNX processes, timer pulses, packet freshness checks and a host command lease. [Native matched trials](../results/takeover-native/README.md) · [Secondary physics check](../results/takeover/sensitivity_1ms/sensitivity.json)
 
 ## Where QNX matters
 

@@ -1,10 +1,12 @@
 # LoadWise Rover
 
-**Can the same rover deliver the same 30 kg box after the rack moves?** Watch it turn and dock with the low rack, then see the raised, offset load cross the rollover threshold. Each frame follows nine moving links measured in Gazebo. The QNX 8 guest owns the final motion command.
+**When should QNX take over a loaded rover entering a turn?** Predict what will happen, then play the same 30 kg delivery side by side. At a 2 ms physics step, changing the switch time across two control periods produced three outcomes. At 2.04 s the rover docked. At 2.06 s it crossed the docking line upright. At 2.08 s it rolled past 63°. Timing is measured from departure.
 
-[Watch the English demo](submission/LoadWise-Rover.mp4) · [Open the four STEP assemblies](cad/step) · [Read the judge entry](submission/ENTRY.md)
+[Watch the English film](submission/LoadWise-Rover.mp4) · [Download the offline interactive replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Takeover-Replay.html) · [Open the four STEP assemblies](cad/step) · [Judge entry](submission/ENTRY.md)
 
-![The simulated cargo rover carries its 30 kg payload through the measured delivery route](results/robot_motion/rover-driving.gif)
+![Recorded QNX takeover trials played on a shared simulation clock](submission/takeover-preview.gif)
+
+Open the downloaded HTML in Chrome or Edge. It contains the three Gazebo recordings and needs no account, SDK or running server after download. Choose an outcome, reveal the runs, then click **2.06 s** to inspect the intervening case. In the source checkout, the same experience is at **/takeover**. A separate 1 ms host simulation reproduced the endpoint outcomes but the middle case rolled. [Native experiment and reproduction](results/takeover-native/README.md) · [Timestep sensitivity](results/takeover/sensitivity_1ms/sensitivity.json)
 
 An engineer can select a declared payload, compare three policies on the same route, inspect a failure and export its evidence. To orbit the rover or scrub a physics step, start the console below and open **/robot**. The recorded 3D replay works from a clone with Python. Live wheel-torque missions use Gazebo, and native runs also use the QNX guest.
 

@@ -26,6 +26,12 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 EXPANDED = (
+    "submission/Takeover-Replay.html", "submission/takeover-preview.gif",
+    "results/takeover/README.md", "results/takeover/plan.json", "results/takeover/search.json",
+    "results/takeover/pair.json", "results/takeover/verification.json",
+    "results/takeover-native/README.md", "results/takeover-native/pair.json",
+    "results/takeover-native/three-outcomes.json", "results/takeover/offline-browser.json",
+    "results/takeover/sensitivity_1ms/sensitivity.json",
     "LICENSE", "submission/ENTRY.md", "submission/HANDOFF.md", MOVIE, FILM_RECEIPT, THUMBNAIL,
     "docs/ASSETS.md", "docs/RELEASE_REVIEW.md", "docs/DEMO.md", "docs/JUDGES.md", "docs/SOURCES.md",
     "docs/SETUP.md", "docs/QNX_VM_WINDOWS.md", "results/rollover_replay/report.md",
@@ -177,6 +183,13 @@ def verify(path):
               and any(s.get("codec_type")=="video" and s.get("width",0)>0 and s.get("height",0)>0
                       for s in receipt["probe"]["streams"]), "Film receipt does not match the actual MP4")
         check(seconds == manifest["film_seconds"], "Declared duration differs from MP4")
+        offline = json.loads(outer.read("results/takeover/offline-browser.json"))
+        take_pair = manifest["files"]["results/takeover/pair.json"]["sha256"]
+        check(offline["html_sha256"] == manifest["files"]["submission/Takeover-Replay.html"]["sha256"]
+              and offline["pair_sha256"] == take_pair == receipt["evidence"]["takeover_pair_sha256"]
+              and offline["http_requests"] == 0 and offline["middle_outcome"] == "line_crossing"
+              and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
+              "Packaged takeover replay or film does not match its verified experiment")
         cad = json.loads(outer.read("results/cad_step/roundtrip.json"))["profiles"]
         for profile in PROFILES:
             check(cad[profile]["sha256"] == manifest["files"][f"cad/step/{profile}.step"]["sha256"],

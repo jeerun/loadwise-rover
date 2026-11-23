@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+To show the interactive judging experiment, open the extracted `submission/Takeover-Replay.html` in a browser. Three native trajectories and a physical sensitivity check travel with the handoff.
+
 For the judging candidate, start with the [English handoff](../submission/HANDOFF.md), [video](../submission/LoadWise-Rover.mp4) and [CAD](../cad/README.md). Use English for GitHub issues, reviews, documentation and user-facing project content.
 
 The canonical repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). It is private and its default branch is `main`. The owner grants access using confirmed GitHub handles. Each teammate uses their own clone and their own authorized QNX account if target access is needed.

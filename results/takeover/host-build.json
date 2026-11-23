@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-host-build/1",
+  "toolchain": "llvm-mingw-20261117-ucrt-x86_64",
+  "version": [
+    "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "Target: x86_64-w64-windows-gnu"
+  ],
+  "working_directory": "project root",
+  "argv": [
+    "clang++",
+    "-std=c++17",
+    "-O2",
+    "-static",
+    "-Wall",
+    "-Wextra",
+    "-Iinclude",
+    "src/route_governor.cpp",
+    "-o",
+    "build/takeover-control/route_governor.exe"
+  ],
+  "compiler_sha256": "83ac337810727bc8561279d762b7dd82104e9e06e8e56b91c2be6002c82fe428",
+  "controller_sha256": "1d84c419f850069817e990a67f4c95959573f474f28f2ad43ef6176e081b578b",
+  "source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "executed_example": "grid/k000/mission.json"
+}

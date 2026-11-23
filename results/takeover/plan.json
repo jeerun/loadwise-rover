@@ -1,0 +1,49 @@
+{
+  "schema": "loadwise-takeover-plan/1",
+  "profile": "raised_offset",
+  "world": "sim.gazebo_world.world_sdf('raised_offset', 0.002)",
+  "engine": "Gazebo Sim 8.10.0 / DART 6.19.5 on Windows x86-64",
+  "seed": null,
+  "settle_s": 0.5,
+  "physics_step_s": 0.002,
+  "control_step_s": 0.02,
+  "decision_delay_s": 0.08,
+  "control": "Existing LWROUTE1 + LWSTEER1 C++ laws and finite wheel torques. Nominal steering/velocity ablation before activation; adaptive from tick k. Steering law changes immediately. Speed targets and drive/brake limits spend four control ticks in the existing transport queue. Previous nominal targets are not discarded.",
+  "tick_domain": "Zero-based controller ticks from departure after settle. Pose sample is pre-actuation. One control tick spans 10 equal physics intervals. The event is scheduled by simulation tick, independent of host scheduling.",
+  "coarse_ticks": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140
+  ],
+  "refinement": "Sort coarse samples by tick. Identify every pair of neighboring coarse samples with earlier docking and later rollover, allowing other outcomes between those two classes. Run all untested integer ticks inside these brackets. If no such direction exists, keep the coarse results without declaring a boundary. Maximum 141 distinct ticks. No global monotonicity assumption.",
+  "controls": [
+    "Never switch (nominal until terminal)",
+    "Switch at zero (adaptive from departure)"
+  ],
+  "outcomes": {
+    "docked": "Positive remaining route distance <= 0.25 m, centerline error <= 0.25 m and horizontal speed <= 0.03 m/s.",
+    "rollover": "Observed absolute base roll or pitch >= 60 degrees. Classify even if dock condition also holds.",
+    "line_crossing": "Projected distance at or beyond terminal line, reported after rollover.",
+    "incomplete": "No above outcome by 25 simulated seconds."
+  },
+  "selection": "Among all tested earlier dock/later rollover pairs, choose narrowest tick gap; break ties by smaller earlier tick. Repeat each selected case from a fresh process. A repeat discrepancy remains visible and blocks a confirmed claim. Independently repeat the pair twice with the same QNX binary/session setup, if available.",
+  "prefix": {
+    "commands": "Exactly equal C++ request and response lines before the earlier switch, including returned target, steering caps/reasons. Exact equality of the applied force/curvature history for prior control intervals.",
+    "poses": "Compare all 9 unrounded link world transforms on each 2 ms sample from departure through the earlier pre-actuation sample inclusive. Translation error <=1e-8 m, orientation shortest geodesic angular error <=1e-7 rad. Quaternions q and -q represent the same rotation.",
+    "rationale": "Tolerances far below millimetre motion and one millidegree, allowing floating arithmetic when comparing quaternions; do not loosen after observing a run."
+  },
+  "evidence": "Every grid/refinement run retains inputs, C++ request/reply, physical trace and terminal outcome. Retain all nine-link physics-step frames for decisive replays. Native lockstep measurement is QNX CLI computation on own branch states; it does not measure network deadlines, demonstrate a real-time emergency switch or establish a universal takeover time.",
+  "frozen_utc": "2026-11-23T12:26:05.944394+00:00"
+}

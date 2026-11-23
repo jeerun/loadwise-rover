@@ -1,5 +1,7 @@
 # Next executable work
 
+The product handoff now includes an [offline interactive experiment](../submission/Takeover-Replay.html). A productive mechanics follow-up is to investigate the middle case at 2.06 s, comparing recorded contact and unloading at 2 ms versus 1 ms before using this timing to set a physical-vehicle requirement.
+
 The release candidate and publication steps are in the [team handoff](../submission/HANDOFF.md). The team representative supplies the public repository and video URLs, confirms contributor details and submits the entry. The engineering modules below remain available for follow-up.
 
 Start from the latest private main. A teammate may work in any available role after coordinating its shared files. Use the role issues for ownership and dependencies. [Team onboarding](TEAM_ONBOARDING.md)

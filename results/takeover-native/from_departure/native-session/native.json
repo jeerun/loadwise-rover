@@ -1,0 +1,52 @@
+{
+  "schema": "loadwise-takeover-native/1",
+  "run_id": "takeover-81c5f3ee7b9ce384",
+  "status": "passed",
+  "started_utc": "2026-11-23T12:26:31+00:00",
+  "interface": "LWROUTE1/LWSTEER1 synchronous SSH stdio",
+  "transport": "One verified QNX executable per trial; one outstanding request. The host waits for each reply before calculating finite actuation or advancing Gazebo.",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "05243948a19e933c5e8e62a45fe381169c2e30a6468caa062ca0c28178af5ce1",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "route_governor_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "route_source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "remote_executable": "./route_governor",
+  "takeover_tick": 0,
+  "scenario": "Gazebo takeover",
+  "physical_artifact_sha256": {
+    "mission.json": "d398c3c04014ca0b4ee602e072abc64ca14113a3f7c5cb7f8a666eea1ec329ec",
+    "trace.csv": "35c2f2519b4c218abdc7fca9938f8c0063ad7803d14414ce26b6363f735fc963",
+    "commands.json.gz": "b6bf53112c4a38f769174a65993bbba0ec5804b8a1efd4b9ca22e326d0afcdee",
+    "poses.json.gz": "de4a63329f7df09efd8b6a214625bb9e60ccea9fb6e92626b5e842830cf3a0da",
+    "world.sdf": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1"
+  },
+  "command_audit": {
+    "matched_all": true,
+    "exact_matched_requests_and_replies": 608,
+    "control_ticks": 304,
+    "control_order": "LWROUTE1 then LWSTEER1 per tick, beginning tick 0"
+  },
+  "interactions_sha256": "2fa76f2045547e705f8b9b3eed72bb0fbe3548bc9a87354a47a1903651b811ca",
+  "ssh_remote_exit": 0,
+  "finished_utc": "2026-11-23T12:26:35+00:00",
+  "response_count": 608,
+  "response_counts": {
+    "LWROUTE1 adaptive": 304,
+    "LWSTEER1 adaptive": 304
+  },
+  "host_roundtrip_ms": {
+    "p50": 0.732,
+    "p95": 1.0171,
+    "max": 1.3644
+  }
+}
