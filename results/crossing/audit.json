@@ -1,0 +1,399 @@
+{
+  "schema": "loadwise-crossing-independent-audit/1",
+  "runs": {
+    "host-clear-2ms": {
+      "run_id": "cross-d9a186303917a056",
+      "scenario": "clear",
+      "outcome": "docked",
+      "step_s": 0.002,
+      "terminal_s": 19.52,
+      "samples": 976,
+      "native_reply_count": null,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 976,
+        "first_brake_reply_tick": null
+      },
+      "chronology": {
+        "detected_s": null,
+        "detected_speed_mps": null,
+        "detected_front_gap_m": null,
+        "applied_brake_s": null,
+        "stopped_s": null,
+        "after_detection_travel_to_stop_m": null,
+        "clear_confirmed_s": null,
+        "time_below_stop_threshold_to_clear_s": null,
+        "resumed_above_005_mps_s": null,
+        "minimum_projected_separation_m": 0.775
+      },
+      "minimum_runner_clearance_m": 0.42798132,
+      "docked": true,
+      "retained_load": true,
+      "terminal_yaw_deg": 90.00321355,
+      "max_body_lateral_load_displacement_m": 9.7e-07,
+      "max_forward_load_position_error_m": 0.00523507,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": null,
+      "closest_longitudinal_gap_while_overlapping_m": null,
+      "closest_gap_s": null,
+      "reserve_infringement_s": null,
+      "breached_reserve": false,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 0,
+        "positive_events": 0,
+        "forklift_cart_contacts": {}
+      }
+    },
+    "host-yield-2ms": {
+      "run_id": "cross-61a2bfd4ff8cf4ba",
+      "scenario": "yield",
+      "outcome": "docked",
+      "step_s": 0.002,
+      "terminal_s": 23.46,
+      "samples": 1173,
+      "native_reply_count": null,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 1173,
+        "first_brake_reply_tick": 484
+      },
+      "chronology": {
+        "detected_s": 8.88,
+        "detected_speed_mps": 0.84525462,
+        "detected_front_gap_m": 1.49219807,
+        "applied_brake_s": 9.78,
+        "stopped_s": 10.94,
+        "after_detection_travel_to_stop_m": 1.27199316,
+        "clear_confirmed_s": 13.92,
+        "time_below_stop_threshold_to_clear_s": 2.98,
+        "resumed_above_005_mps_s": 14.04,
+        "minimum_projected_separation_m": 0.21743561
+      },
+      "minimum_runner_clearance_m": 0.42798132,
+      "docked": true,
+      "retained_load": true,
+      "terminal_yaw_deg": 90.00321333,
+      "max_body_lateral_load_displacement_m": 9.7e-07,
+      "max_forward_load_position_error_m": 0.00523507,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": 0.21743561,
+      "closest_gap_s": 11.8,
+      "reserve_infringement_s": null,
+      "breached_reserve": false,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 0,
+        "positive_events": 0,
+        "forklift_cart_contacts": {}
+      }
+    },
+    "host-late-2ms": {
+      "run_id": "cross-d039002deb01cec3",
+      "scenario": "late",
+      "outcome": "protected_boundary_overrun",
+      "step_s": 0.002,
+      "terminal_s": 11.0,
+      "samples": 550,
+      "native_reply_count": null,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 550,
+        "first_brake_reply_tick": 522
+      },
+      "chronology": {
+        "detected_s": 10.46,
+        "detected_speed_mps": 0.85,
+        "detected_front_gap_m": 0.14971654,
+        "applied_brake_s": 10.54,
+        "stopped_s": 10.68,
+        "after_detection_travel_to_stop_m": 0.15027613,
+        "clear_confirmed_s": null,
+        "time_below_stop_threshold_to_clear_s": null,
+        "resumed_above_005_mps_s": null,
+        "minimum_projected_separation_m": 0.0
+      },
+      "minimum_runner_clearance_m": 0.42624056,
+      "docked": false,
+      "retained_load": true,
+      "terminal_yaw_deg": 0.2499589,
+      "max_body_lateral_load_displacement_m": 0.0022722,
+      "max_forward_load_position_error_m": 0.0318529,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": -0.00127397,
+      "closest_gap_s": 10.66,
+      "reserve_infringement_s": 10.5,
+      "breached_reserve": true,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 129,
+        "positive_events": 138,
+        "forklift_cart_contacts": {
+          "cross_cart::cart::cart_body / rover::fork::tine_left": {
+            "events": 9,
+            "first_s": 10.82,
+            "last_s": 10.836
+          },
+          "cross_cart::cart::cart_body / rover::fork::tine_right": {
+            "events": 129,
+            "first_s": 10.646,
+            "last_s": 10.902
+          }
+        }
+      }
+    },
+    "host-yield-1ms": {
+      "run_id": "cross-1da45de34daffe29",
+      "scenario": "yield",
+      "outcome": "docked",
+      "step_s": 0.001,
+      "terminal_s": 23.46,
+      "samples": 1173,
+      "native_reply_count": null,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 1173,
+        "first_brake_reply_tick": 484
+      },
+      "chronology": {
+        "detected_s": 8.88,
+        "detected_speed_mps": 0.84525459,
+        "detected_front_gap_m": 1.49256975,
+        "applied_brake_s": 9.78,
+        "stopped_s": 10.94,
+        "after_detection_travel_to_stop_m": 1.27250878,
+        "clear_confirmed_s": 13.92,
+        "time_below_stop_threshold_to_clear_s": 2.98,
+        "resumed_above_005_mps_s": 14.04,
+        "minimum_projected_separation_m": 0.21729349
+      },
+      "minimum_runner_clearance_m": 0.42798095,
+      "docked": true,
+      "retained_load": true,
+      "terminal_yaw_deg": 90.00315008,
+      "max_body_lateral_load_displacement_m": 3.6e-07,
+      "max_forward_load_position_error_m": 0.00478896,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": 0.21729349,
+      "closest_gap_s": 11.76,
+      "reserve_infringement_s": null,
+      "breached_reserve": false,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 0,
+        "positive_events": 0,
+        "forklift_cart_contacts": {}
+      }
+    },
+    "host-late-1ms": {
+      "run_id": "cross-1a69b81ac4922549",
+      "scenario": "late",
+      "outcome": "protected_boundary_overrun",
+      "step_s": 0.001,
+      "terminal_s": 11.0,
+      "samples": 550,
+      "native_reply_count": null,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 550,
+        "first_brake_reply_tick": 523
+      },
+      "chronology": {
+        "detected_s": 10.48,
+        "detected_speed_mps": 0.85,
+        "detected_front_gap_m": 0.1330906,
+        "applied_brake_s": 10.56,
+        "stopped_s": 10.68,
+        "after_detection_travel_to_stop_m": 0.13267862,
+        "clear_confirmed_s": null,
+        "time_below_stop_threshold_to_clear_s": null,
+        "resumed_above_005_mps_s": null,
+        "minimum_projected_separation_m": 0.0
+      },
+      "minimum_runner_clearance_m": 0.42749284,
+      "docked": false,
+      "retained_load": true,
+      "terminal_yaw_deg": 0.03164595,
+      "max_body_lateral_load_displacement_m": 0.00259837,
+      "max_forward_load_position_error_m": 0.03469161,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": -0.00018498,
+      "closest_gap_s": 10.66,
+      "reserve_infringement_s": 10.5,
+      "breached_reserve": true,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 99,
+        "positive_events": 99,
+        "forklift_cart_contacts": {
+          "cross_cart::cart::cart_body / rover::fork::tine_right": {
+            "events": 99,
+            "first_s": 10.642,
+            "last_s": 10.74
+          }
+        }
+      }
+    },
+    "qnx-clear": {
+      "run_id": "cross-9797a9b2d43213d6",
+      "scenario": "clear",
+      "outcome": "docked",
+      "step_s": 0.002,
+      "terminal_s": 19.52,
+      "samples": 976,
+      "native_reply_count": 1952,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 976,
+        "first_brake_reply_tick": null
+      },
+      "chronology": {
+        "detected_s": null,
+        "detected_speed_mps": null,
+        "detected_front_gap_m": null,
+        "applied_brake_s": null,
+        "stopped_s": null,
+        "after_detection_travel_to_stop_m": null,
+        "clear_confirmed_s": null,
+        "time_below_stop_threshold_to_clear_s": null,
+        "resumed_above_005_mps_s": null,
+        "minimum_projected_separation_m": 0.775
+      },
+      "minimum_runner_clearance_m": 0.42798132,
+      "docked": true,
+      "retained_load": true,
+      "terminal_yaw_deg": 90.00321355,
+      "max_body_lateral_load_displacement_m": 9.7e-07,
+      "max_forward_load_position_error_m": 0.00523507,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": null,
+      "closest_longitudinal_gap_while_overlapping_m": null,
+      "closest_gap_s": null,
+      "reserve_infringement_s": null,
+      "breached_reserve": false,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 0,
+        "positive_events": 0,
+        "forklift_cart_contacts": {}
+      }
+    },
+    "qnx-yield": {
+      "run_id": "cross-c91090d5364a3158",
+      "scenario": "yield",
+      "outcome": "docked",
+      "step_s": 0.002,
+      "terminal_s": 23.46,
+      "samples": 1173,
+      "native_reply_count": 2346,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 1173,
+        "first_brake_reply_tick": 484
+      },
+      "chronology": {
+        "detected_s": 8.88,
+        "detected_speed_mps": 0.84525462,
+        "detected_front_gap_m": 1.49219807,
+        "applied_brake_s": 9.78,
+        "stopped_s": 10.94,
+        "after_detection_travel_to_stop_m": 1.27199316,
+        "clear_confirmed_s": 13.92,
+        "time_below_stop_threshold_to_clear_s": 2.98,
+        "resumed_above_005_mps_s": 14.04,
+        "minimum_projected_separation_m": 0.21743561
+      },
+      "minimum_runner_clearance_m": 0.42798132,
+      "docked": true,
+      "retained_load": true,
+      "terminal_yaw_deg": 90.00321333,
+      "max_body_lateral_load_displacement_m": 9.7e-07,
+      "max_forward_load_position_error_m": 0.00523507,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": 0.21743561,
+      "closest_gap_s": 11.8,
+      "reserve_infringement_s": null,
+      "breached_reserve": false,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 0,
+        "positive_events": 0,
+        "forklift_cart_contacts": {}
+      }
+    },
+    "qnx-late": {
+      "run_id": "cross-57a33aec709b2087",
+      "scenario": "late",
+      "outcome": "protected_boundary_overrun",
+      "step_s": 0.002,
+      "terminal_s": 11.0,
+      "samples": 550,
+      "native_reply_count": 1100,
+      "command_check": {
+        "delay_ticks": 4,
+        "decision_pairs": 550,
+        "first_brake_reply_tick": 522
+      },
+      "chronology": {
+        "detected_s": 10.46,
+        "detected_speed_mps": 0.85,
+        "detected_front_gap_m": 0.14971654,
+        "applied_brake_s": 10.54,
+        "stopped_s": 10.68,
+        "after_detection_travel_to_stop_m": 0.15027613,
+        "clear_confirmed_s": null,
+        "time_below_stop_threshold_to_clear_s": null,
+        "resumed_above_005_mps_s": null,
+        "minimum_projected_separation_m": 0.0
+      },
+      "minimum_runner_clearance_m": 0.42624056,
+      "docked": false,
+      "retained_load": true,
+      "terminal_yaw_deg": 0.2499589,
+      "max_body_lateral_load_displacement_m": 0.0022722,
+      "max_forward_load_position_error_m": 0.0318529,
+      "minimum_tine_deck_overlap_m": 0.44,
+      "first_straight_lateral_overlap_s": 10.0,
+      "closest_longitudinal_gap_while_overlapping_m": -0.00127397,
+      "closest_gap_s": 10.66,
+      "reserve_infringement_s": 10.5,
+      "breached_reserve": true,
+      "max_reported_gap_difference_m": 0.0,
+      "solver": {
+        "received_packets": 129,
+        "positive_events": 138,
+        "forklift_cart_contacts": {
+          "cross_cart::cart::cart_body / rover::fork::tine_left": {
+            "events": 9,
+            "first_s": 10.82,
+            "last_s": 10.836
+          },
+          "cross_cart::cart::cart_body / rover::fork::tine_right": {
+            "events": 129,
+            "first_s": 10.646,
+            "last_s": 10.902
+          }
+        }
+      }
+    }
+  },
+  "matched_native_prefix": {
+    "first_different_request_s": 8.88,
+    "first_different_reply_s": 9.7,
+    "common_pose_frames": 489,
+    "link_count": 8,
+    "first_different_pose_s": 9.8,
+    "absolute_tolerance": 1e-08,
+    "relative_tolerance": 1e-11,
+    "ordered_request_bytes_identical": false
+  },
+  "corruption_probes": [
+    "changed issued reason at pickup",
+    "cart shifted 250 mm in one carry frame"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "loadwise-crossing-reveal-grid/1",
+  "parameter": "Longitudinal gap at which a laterally relevant cart can first become visible to the idealized host observation",
+  "units": "m",
+  "reveal_gap_m": [0.15, 0.30, 0.45, 0.60, 0.90, 1.50],
+  "physics_step_s": 0.002,
+  "sampling_s": 0.02,
+  "scenario": "Active moving cart and the high carried pallet on the original straight approach",
+  "failure_predicate": "During the first continuous lateral overlap of the loaded cart and the crossing cart on the outbound straight, measured leading load or tine geometry comes within 0.120 m of the cart near X face. Only measured poses are scored. Negative separation or a reserve infringement alone does not establish Gazebo contact.",
+  "reserve_m": 0.120,
+  "rationale": "The existing C++ speed governor aims to leave 0.12 m at a stopping boundary. This experiment asks whether the measured loaded vehicle actually preserves that same nominal reserve when the obstacle becomes visible late.",
+  "reduction": "Start at the smallest reveal gap (most restricted visibility). Try each larger listed gap, which reduces the severity of the occlusion. Keep the largest tested gap at which the same predicate still holds; retain all other outcomes. No assumption of monotonicity or globally minimal failure.",
+  "replay": "If a matching grid failure exists, rerun its retained configuration from reset at 2 ms, then repeat at 1 ms. If no grid point fails, report no matching example; do not change the predicate.",
+  "search_budget": "Six 2 ms grid configurations, one 2 ms repeat and one 1 ms sensitivity check. Reuse matching clear-visibility and late-visibility host trials as grid endpoints. Neither a 50 Hz footprint measurement nor a VM trial establishes a hardware safety distance."
+}

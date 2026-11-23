@@ -1,5 +1,7 @@
 # Execution architecture
 
+For a crossing cart, the host projects the simulated fork, load and cart geometry into the aisle and gates the observation by a declared visibility range. While the crossing is occupied it supplies a temporary stopping distance to the existing QNX motion governor. Gazebo tracks the bounded wheel command after the 80 ms speed queue. Five consecutive clear observations permit release. A separate gz-transport subscriber records positive solver contacts independently of that control path. [Data flow and trial plan](../results/crossing/EXPERIMENT.md)
+
 In the fork experiment, a host phase controller verifies pallet insertion and drives a force-limited prismatic joint. Speed and steering requests execute on the QNX guest through the synchronous adapter. Gazebo steps the free pallet, floor, tines and wheeled rover. [Responsibilities and measurements](FORKLIFT.md)
 
 In the takeover experiment, the same C++ route executable runs natively on the guest. A persistent, authenticated SSH process accepts a speed or steering request and flushes the reply. Gazebo advances in lockstep. Nominal and adaptive trials use identical control timing and the 80 ms simulated speed-command queue. The regular LW2 mission uses the separate pulse-driven service. [Experiment plan](../results/takeover/plan.json) · [Audited physical prefixes and target output](../results/takeover-native/README.md)

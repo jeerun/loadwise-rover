@@ -1,0 +1,97 @@
+{
+  "filename": "Aisle-Crossing.mp4",
+  "bytes": 2933167,
+  "sha256": "073a60fd30b23a398d72e1ddf721e17359b3382e13a22a0c87e0806ca50ce288",
+  "crf": 18,
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "18.000000",
+      "size": "2933167"
+    }
+  },
+  "evidence": {
+    "html_sha256": "e7cd41aabe59b12ce7fccc432b1b055cbbfb1b19a0318461a0f65f0da3d47d70"
+  },
+  "captions": [
+    "A loaded forklift meets a crossing cart. With early visibility, QNX limits the approach.",
+    "The rover waits with the pallet raised. It moves again once the crossing clears.",
+    "At fifteen centimetres, QNX calls for braking. The wheels receive that command eighty milliseconds later.",
+    "Gazebo reports contact between the right tine and the cart."
+  ],
+  "scenes": [
+    {
+      "kind": "recorded-link-poses",
+      "scenario": "yield",
+      "run_id": "cross-c91090d5364a3158",
+      "sim_s": [
+        7.680000000000001,
+        10.94
+      ],
+      "camera": "crossing",
+      "marker": null,
+      "pose_sha256": "36d292204bb79be6c2b81cfeebbf7cc7351f2fdc571541ab1781236211291981",
+      "seconds": 5,
+      "screen_samples": 60
+    },
+    {
+      "kind": "recorded-link-poses",
+      "scenario": "yield",
+      "run_id": "cross-c91090d5364a3158",
+      "sim_s": [
+        10.94,
+        15.040000000000001
+      ],
+      "camera": "crossing",
+      "marker": null,
+      "pose_sha256": "36d292204bb79be6c2b81cfeebbf7cc7351f2fdc571541ab1781236211291981",
+      "seconds": 5,
+      "screen_samples": 60
+    },
+    {
+      "kind": "recorded-link-poses",
+      "scenario": "late",
+      "run_id": "cross-57a33aec709b2087",
+      "sim_s": [
+        9.66,
+        10.646
+      ],
+      "camera": "crossing",
+      "marker": null,
+      "pose_sha256": "d4588728b498365a62385750f125724043d19880597d39db5121f46a4374dbb4",
+      "seconds": 5,
+      "screen_samples": 60
+    },
+    {
+      "kind": "recorded-link-poses",
+      "scenario": "late",
+      "run_id": "cross-57a33aec709b2087",
+      "sim_s": [
+        10.646,
+        10.646
+      ],
+      "camera": "overhead",
+      "marker": "contact",
+      "pose_sha256": "d4588728b498365a62385750f125724043d19880597d39db5121f46a4374dbb4",
+      "seconds": 3,
+      "screen_samples": 36
+    }
+  ]
+}

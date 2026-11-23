@@ -1,0 +1,212 @@
+{
+  "schema": "loadwise-crossing-mission/1",
+  "scenario": "late",
+  "profile": "high",
+  "run_id": "cross-07198e89d8072232",
+  "producer": "host-cpp-lockstep",
+  "step_s": 0.002,
+  "control_step_s": 0.02,
+  "clock": "Gazebo simulation seconds since initial release",
+  "drive_command_delay_s": 0.08,
+  "reveal_gap_m": 0.45,
+  "engine": "Gazebo Sim 8 / DART",
+  "policy": "adaptive",
+  "events": {
+    "detect": 10.120000000000001,
+    "brake": 10.200000000000001,
+    "stop": 11.040000000000001,
+    "closest": 11.040000000000001,
+    "clear": null,
+    "resume": null,
+    "dock": null,
+    "overrun": 10.58
+  },
+  "phase_transitions": [
+    {
+      "phase": "settle",
+      "time_s": 0.02
+    },
+    {
+      "phase": "insert",
+      "time_s": 0.5
+    },
+    {
+      "phase": "lift",
+      "time_s": 4.34
+    },
+    {
+      "phase": "carry",
+      "time_s": 7.9
+    }
+  ],
+  "outcome": "protected_boundary_overrun",
+  "terminal": {
+    "tick": 553,
+    "time_s": 11.08,
+    "phase": "carry",
+    "x_m": 2.5871278353101834,
+    "y_m": 7.118511093333225e-05,
+    "s_m": 1.9771278353101835,
+    "yaw_deg": 0.03813283010772724,
+    "roll_deg": -0.0006297412764614209,
+    "pitch_deg": -1.5335071877685047e-06,
+    "speed_mps": 0.004904185058199297,
+    "fork_q_m": 0.4500027761267275,
+    "pallet_bottom_m": 0.4279975388907938,
+    "pallet_forward_m": 0.6946648013514146,
+    "pallet_left_m": -0.00036904109876710687,
+    "cart_x_m": 3.8,
+    "cart_y_m": -0.12274638843776042,
+    "front_gap_m": 0.00027422673747068416,
+    "lateral_gap_m": -0.4821380334884022,
+    "gap_m": 0.00027422673747068416,
+    "sensor_visible": true,
+    "occupied": true,
+    "hold": true,
+    "clear_samples": 0,
+    "stop_distance_input_m": -0.09972577326252932,
+    "nominal_mps": 0.85,
+    "issued_target_mps": 0.0,
+    "issued_reason": "INFEASIBLE",
+    "applied_tick": 549,
+    "target_mps": 0.0,
+    "reason": "INFEASIBLE",
+    "force_n": 3.6372705848304947,
+    "steer_reason": "CLEAR",
+    "curvature_1pm": -0.00397634136757,
+    "rail_force_n": 13.979409481965433
+  },
+  "samples": 554,
+  "commands": 1108,
+  "checks": {
+    "docked": false,
+    "load_retained": true,
+    "protected_margin_respected": false,
+    "stopped_and_rearmed": false
+  },
+  "passed": false,
+  "contacts": {
+    "schema": "loadwise-crossing-contacts/1",
+    "topic": "/loadwise/crossing/contact",
+    "transport": "gz-transport13",
+    "message_type": "gz.msgs.Contacts",
+    "message_count": 2,
+    "contacts": [
+      {
+        "sim_s": 11.036,
+        "collision1": {
+          "id": 71,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 11.036,
+        "collision1": {
+          "id": 71,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 40,
+          "name": "rover::fork::tine_left"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 11.038,
+        "collision1": {
+          "id": 71,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      }
+    ],
+    "entities": {
+      "7": "ground::floor::ground",
+      "11": "rover::base::deck",
+      "15": "rover::wheel_fl::tire",
+      "19": "rover::wheel_fr::tire",
+      "23": "rover::wheel_rl::tire",
+      "27": "rover::wheel_rr::tire",
+      "32": "rover::mast_assembly::counterweight",
+      "33": "rover::mast_assembly::mast_left",
+      "34": "rover::mast_assembly::mast_right",
+      "39": "rover::fork::carriage",
+      "40": "rover::fork::tine_left",
+      "41": "rover::fork::tine_right",
+      "59": "pallet::load::pallet_deck",
+      "60": "pallet::load::runner_left",
+      "61": "pallet::load::runner_center",
+      "62": "pallet::load::runner_right",
+      "63": "pallet::load::cargo",
+      "71": "cross_cart::cart::cart_body"
+    },
+    "packets_sha256": "250760b997cb771de3f6a29aed7ecd2dcc49482bb3d7d25f49358d1bcd6ce14b",
+    "clock": "Gazebo contact message header in simulated seconds",
+    "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation."
+  },
+  "min_projected_gap_m": 4.849308076870784e-05,
+  "min_carry_pallet_clearance_m": 0.42798132459321736,
+  "loaded_parameters": {
+    "mass_kg": 89.0,
+    "com_m": [
+      0.24416292134831463,
+      0.0,
+      0.43113483146067416
+    ],
+    "inertia_kg_m2": [
+      [
+        3.7173899236891392,
+        0.0,
+        -4.610025794943821
+      ],
+      [
+        0.0,
+        17.50370435299625,
+        0.0
+      ],
+      [
+        -4.610025794943821,
+        0.0,
+        15.840362845973786
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "source_revision": "b4d58be2e20941815f45ef5dee1b4c940c4652e3",
+  "source_sha256_lf": {
+    "sim/crossing_world.py": "326b3cf5041f60345af6e2d807c6cfcb127111a17d2aca2123ab4c84052839a3",
+    "gazebo_bridge/crossing_trial.py": "f5b6b0227095e471bf206107d167f555ace1d8e94a9d0b068f72e7dabf56660a",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "results/crossing/plan.json": "13357d44b8327f387c8ef656d74922a0a2a8fa0a79ea32b09dba503dcca49ea4",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d"
+  },
+  "artifact_sha256": {
+    "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5",
+    "trace.csv": "055c7a236f18a54c69f05334c026caa285feb314df9bcfe8d147996b0a1f4318",
+    "commands.json.gz": "c50f00eb51d94525397db5eddf53c3039a42582f1a493820135f5bc05c44fa12",
+    "poses.json.gz": "991eff917e4d3258bff57cafd77e952ec2df88b0e4f4b5eab65cfe35720e37c2",
+    "contacts.json": "77d9014331dc6f1d95459d7e69582b5ec9cdfc56652dc6fa1de8a4847c11ab8d"
+  }
+}

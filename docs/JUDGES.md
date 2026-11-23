@@ -1,5 +1,7 @@
 # LoadWise Rover · Robotics & Medical
 
+[Aisle Crossing](../submission/Aisle-Crossing.html) follows a loaded forklift through a cart encounter. The operator can inspect the first observation, native speed reply, 80 ms actuator delay, actual stop and first solver contact. A visibility search found a case in which the 50 Hz position samples still showed a small positive gap while the physics engine reported contacts. [Native experiment and search](../results/crossing/README.md) · [Crossing film](../submission/Aisle-Crossing.mp4)
+
 [Rack Decision](../submission/Rack-Decision.html) lets you select the 30 kg cargo position and a delivery time budget. At six seconds, the two centered configurations each achieved three timely adaptive dockings. The offset configuration achieved zero. For a second engineering question, watch the rover pick up a separate free pallet, lift it and carry it through the turn. [Native pickup recordings](../submission/Forklift-Replay.html) · [Handling measurements](FORKLIFT.md)
 
 [Try the control-timing experiment offline](../submission/Takeover-Replay.html). Three native switch times separated by 20 ms yielded a dock, a virtual-line crossing and a rollover at the primary physics step. A smaller-step sensitivity trial changed the middle outcome. [Experimental details and values](../submission/ENTRY.md#try-the-decision-yourself)

@@ -1,0 +1,43 @@
+header {
+  stamp {
+    nsec: 232000000
+  }
+}
+contact {
+  header {
+    stamp {
+      nsec: 232000000
+    }
+  }
+  collision1 {
+    id: 71
+    name: "cross_cart::cart::cart_body"
+  }
+  collision2 {
+    id: 76
+    name: "drop_witness::ball::ball_surface"
+  }
+  position {
+    x: 3.8
+    y: -1.38
+    z: 0.84
+  }
+  normal {
+    z: 1
+  }
+  depth: 0.0016414220000003088
+  wrench {
+    body_1_wrench {
+      force {
+        z: 1138.0600193998082
+      }
+    }
+    body_2_wrench {
+      force {
+        x: -0
+        y: -0
+        z: -1138.0600193998082
+      }
+    }
+  }
+}

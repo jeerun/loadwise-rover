@@ -1,0 +1,48 @@
+{
+  "schema": "loadwise-offline-crossing-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "e7cd41aabe59b12ce7fccc432b1b055cbbfb1b19a0318461a0f65f0da3d47d70",
+  "screenshot_sha256": "9c3d1f3761c1bf724632ea72b51cf9f93d8007139bd34d173e1b2e21afeca3fe",
+  "http_requests": 0,
+  "mobile_viewport_px": 390,
+  "horizontal_overflow": false,
+  "keyboard_selector_and_scrub": true,
+  "exported_run_id": "cross-c91090d5364a3158",
+  "cases": {
+    "clear": {
+      "run_id": "cross-9797a9b2d43213d6",
+      "outcome": "docked",
+      "markers": {
+        "closest": 10.64,
+        "dock": 19.52
+      }
+    },
+    "yield": {
+      "run_id": "cross-c91090d5364a3158",
+      "outcome": "docked",
+      "markers": {
+        "detect": 8.88,
+        "brake": 9.78,
+        "stop": 10.94,
+        "closest": 11.8,
+        "clear": 13.92,
+        "resume": 14.040000000000001,
+        "dock": 23.46,
+        "reply": 9.700000000000001
+      }
+    },
+    "late": {
+      "run_id": "cross-57a33aec709b2087",
+      "outcome": "protected_boundary_overrun",
+      "markers": {
+        "detect": 10.46,
+        "brake": 10.540000000000001,
+        "stop": 10.68,
+        "closest": 10.66,
+        "overrun": 10.5,
+        "reply": 10.46,
+        "contact": 10.646
+      }
+    }
+  }
+}

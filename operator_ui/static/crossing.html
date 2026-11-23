@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Aisle crossing · LoadWise Rover</title><style>{{STYLE}}</style></head>
+<body><header class="mast"><div><b class="brand"><i aria-hidden="true">≋</i> LoadWise Rover</b><span class="separator"></span><span>GuardianLab</span></div><a id="download" download>Export run <b aria-hidden="true">↓</b></a></header>
+<main><div class="intro"><div><h1>Aisle <em>crossing</em></h1><p>A 30 kg delivery meets cross traffic. Follow the cart, the brake command and the moving load.</p></div>
+<div class="cases" role="group" aria-label="Trial"><button data-case="clear" aria-pressed="false">Clear aisle</button><button data-case="yield" aria-pressed="true">Yield</button><button data-case="late" aria-pressed="false">Late reveal</button></div></div>
+<div class="grid"><section class="replay"><div class="stage">
+<canvas id="scene" aria-label="Gazebo replay of the loaded forklift and transfer cart"></canvas>
+<span class="viewlabel">Gazebo replay</span><div class="views" role="group" aria-label="Camera"><button data-camera="crossing" aria-pressed="true">Crossing</button><button data-camera="overhead" aria-pressed="false">Above</button><button data-camera="route" aria-pressed="false">Route</button></div>
+</div><div class="transport"><button id="play">Play</button><label class="sr" for="scrub">Simulation time</label><input id="scrub" type="range" min="0" max="1" step="1" value="0"><output id="clock" for="scrub">—</output></div>
+<div id="events" class="events" role="group" aria-label="Jump to recorded event"></div></section>
+<aside class="instruments"><div><div id="case-name" class="eyebrow">Crossing trial</div><h2 id="event-title">Loading record</h2><p id="event-copy"></p></div>
+<dl class="readings"><div><dt>Rover speed</dt><dd><span id="speed">—</span> <small>m/s</small></dd></div><div><dt>QNX speed reply</dt><dd><span id="issued">—</span> <small>m/s</small></dd></div><div><dt>Cart footprint gap <small title="Planar separation between the projected cart body and the fork and load bounds.">ⓘ</small></dt><dd><span id="gap">—</span> <small>mm</small></dd></div><div><dt>Pallet above floor</dt><dd><span id="pallet">—</span> <small>mm</small></dd></div></dl>
+<div class="command"><div><span class="signal" id="occupancy-dot"></span><span id="occupancy">—</span></div><div id="command">—</div></div></aside>
+</div>
+<section class="timeline" aria-label="Speed over simulation time"><div class="chart-head"><h2>Braking trace</h2><div class="legend"><span><i class="measured"></i>Rover</span><span><i class="target"></i>QNX reply</span><span><i class="holding"></i>Host hold</span></div></div><canvas id="plot" aria-label="Measured speed and QNX speed reply. Select a point to seek."></canvas></section>
+<section class="comparison"><div class="compare-head"><h2>Trial outcomes</h2><p>Same high lift, pallet and route</p></div><div class="table-wrap"><table><thead><tr><th scope="col">Trial</th><th scope="col">First detection</th><th scope="col">Stop</th><th scope="col">120 mm reserve</th><th scope="col">Contact monitor</th><th scope="col">Outcome</th></tr></thead><tbody id="summary"></tbody></table></div></section>
+<details id="evidence"><summary>Experiment and source evidence</summary><p id="scope"></p><p id="run-id"></p></details><p id="error" role="alert"></p>
+</main><script type="application/octet-stream" id="data">{{DATA}}</script><script type="module">{{RENDERER}}
+{{CONTROLS}}</script></body></html>

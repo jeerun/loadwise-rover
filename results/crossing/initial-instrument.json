@@ -1,0 +1,34 @@
+{
+  "schema": "loadwise-crossing-instrument-diagnostic/1",
+  "finding": "First 2 ms trials gave no contact packets. Gazebo Sim 8 Contact reads the custom topic inside the contact element. The SDF originally supplied the topic on the sensor element. Retests use the nested contact topic, with the same physical body, control law and fixed event criteria. The initial empty streams cannot establish absence of contact.",
+  "upstream": "https://github.com/gazebosim/gz-sim/blob/gz-sim8/src/systems/contact/Contact.cc",
+  "initial_runs": [
+    {
+      "scenario": "clear",
+      "run_id": "cross-ad4e30d1f9c41f49",
+      "terminal": "docked",
+      "terminal_sim_s": 19.52,
+      "contact_messages": 0,
+      "mission_sha256": "6a668767fd6e37371b943abd709b68ea332c873612875b456012bbdbe44a82de",
+      "world_sha256": "81db69e6cc747b0806f48560643e5484aa9a9bd9340f4c4eb507f1b926a50495"
+    },
+    {
+      "scenario": "late",
+      "run_id": "cross-5c7bdc1cb3ac1636",
+      "terminal": "protected_boundary_overrun",
+      "terminal_sim_s": 11.0,
+      "contact_messages": 0,
+      "mission_sha256": "48ef89f2a1f2819df290e382793a826863b637703ea14781366fd65b38cbdaa6",
+      "world_sha256": "81db69e6cc747b0806f48560643e5484aa9a9bd9340f4c4eb507f1b926a50495"
+    },
+    {
+      "scenario": "yield",
+      "run_id": "cross-f3868b6c6bf361b7",
+      "terminal": "docked",
+      "terminal_sim_s": 23.46,
+      "contact_messages": 0,
+      "mission_sha256": "48629d71b87a4f3fe7664dc0b3a14586101e137940ba5f6a5bcc009db80a8f3b",
+      "world_sha256": "81db69e6cc747b0806f48560643e5484aa9a9bd9340f4c4eb507f1b926a50495"
+    }
+  ]
+}

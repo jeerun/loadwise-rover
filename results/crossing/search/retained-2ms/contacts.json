@@ -1,0 +1,68 @@
+{
+  "schema": "loadwise-crossing-contacts/1",
+  "topic": "/loadwise/crossing/contact",
+  "transport": "gz-transport13",
+  "message_type": "gz.msgs.Contacts",
+  "message_count": 2,
+  "contacts": [
+    {
+      "sim_s": 11.036,
+      "collision1": {
+        "id": 71,
+        "name": "cross_cart::cart::cart_body"
+      },
+      "collision2": {
+        "id": 41,
+        "name": "rover::fork::tine_right"
+      },
+      "points": 4
+    },
+    {
+      "sim_s": 11.036,
+      "collision1": {
+        "id": 71,
+        "name": "cross_cart::cart::cart_body"
+      },
+      "collision2": {
+        "id": 40,
+        "name": "rover::fork::tine_left"
+      },
+      "points": 4
+    },
+    {
+      "sim_s": 11.038,
+      "collision1": {
+        "id": 71,
+        "name": "cross_cart::cart::cart_body"
+      },
+      "collision2": {
+        "id": 41,
+        "name": "rover::fork::tine_right"
+      },
+      "points": 2
+    }
+  ],
+  "entities": {
+    "7": "ground::floor::ground",
+    "11": "rover::base::deck",
+    "15": "rover::wheel_fl::tire",
+    "19": "rover::wheel_fr::tire",
+    "23": "rover::wheel_rl::tire",
+    "27": "rover::wheel_rr::tire",
+    "32": "rover::mast_assembly::counterweight",
+    "33": "rover::mast_assembly::mast_left",
+    "34": "rover::mast_assembly::mast_right",
+    "39": "rover::fork::carriage",
+    "40": "rover::fork::tine_left",
+    "41": "rover::fork::tine_right",
+    "59": "pallet::load::pallet_deck",
+    "60": "pallet::load::runner_left",
+    "61": "pallet::load::runner_center",
+    "62": "pallet::load::runner_right",
+    "63": "pallet::load::cargo",
+    "71": "cross_cart::cart::cart_body"
+  },
+  "packets_sha256": "250760b997cb771de3f6a29aed7ecd2dcc49482bb3d7d25f49358d1bcd6ce14b",
+  "clock": "Gazebo contact message header in simulated seconds",
+  "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation."
+}
