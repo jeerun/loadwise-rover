@@ -61,3 +61,19 @@ The replay verifies a reproducible adverse example in the simplified model. It d
 ## Next verification that changes the project claim
 
 Use `QNX_INTEGRATION_GATE.md` for actual target execution and `PHYSICS_GATE.md` for three-dimensional stability. Preserve these host results as a foundation, then publish a separately labeled integrated campaign. A successful compile alone cannot validate robot dynamics or a QNX runtime demonstration.
+
+## Windows execution and fresh-clone physics checks on 23 November 2026
+
+The original Linux evidence above is preserved. The Windows host independently reran the starter C++ and Python checks, campaign and replay. The subsequent three-profile simulations, contact measurements and real-UDP Gazebo runs have separate evidence. [Windows starter verification](../results/windows_validation/README.md) · [Host component decision](PHYSICS_GATE.md) · [Live UDP comparisons and capture audit](NETWORK_MISSION.md)
+
+A fresh clone of private remote main at `6e2d55816e75f8d60031857dd260b4027b35b76a` was tested in a temporary Windows path containing spaces. The first Windows PowerShell 5.1 run created a separate Python environment in that clone and installed the pinned packages. It then failed its MuJoCo smoke test because legacy argument passing removed embedded double quotes from the XML literal. The corrected bootstrap uses single quotes inside the Python expression. The corrected script ran successfully in Windows PowerShell 5.1.26100.9818 and PowerShell 7.6.9. Both runs reused the installed Gazebo lock without modifying it, stepped MuJoCo 3.10.0 to 0.002 simulated seconds and ran the generated raised-offset world for 100 headless Gazebo 8.10.0 steps.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File sim/bootstrap_physics.ps1
+pwsh.exe -NoProfile -File sim/bootstrap_physics.ps1
+.\build\physics-env\Scripts\python sim/contact_trials.py --noslip-iterations 4 --out build/fresh-contact
+```
+
+The clone's `sys.prefix` was under its own `build/physics-env` and differed from `sys.base_prefix`. Its new contact run passed 8/8 rest checks, 12/12 signed pulls and 6/6 timestep comparisons. On that Windows checkout SHA-256 recomputation matched all 21 world/model files and 13 physical trial CSVs with a direct digest in their run manifests. A separate check against the Git index after LW2 and operator integration reproduced all 49 declared world/model digests, 26 direct trace digests and seven compressed packet digests present at that point. This covers the captured artifact bytes and the tested local installation. Native QNX access and execution still require target-specific receipts.
+
+A second independent clone fetched the unmodified fix commit `7dc910fb72025ff0fa283e6ddb4e65e3783ecf3a` from the private remote. It began without a build directory. Windows PowerShell 5.1 installed the pinned wheels into that clone's environment, returned `3.10.0 0.002` from MuJoCo, and Gazebo 8.10.0 initialized its generated world with the flat physics profile before completing the finite server invocation. Git status remained clean.

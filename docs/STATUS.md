@@ -1,26 +1,17 @@
-# Project status at pack handoff
+# Engineering status
 
-**Prepared:** 2026-11-23. The five-person team has not yet started implementation in its own environment. This pack supplies an existing portable starter and updated Codex instructions.
+The implementation clock started 2026-11-23 at 09:39:08 UTC. The first gate is due 2026-11-25 at 09:39:08 UTC. Retain this clock across sessions. [Kickoff record](kickoff.json)
 
-| Component | Verified status | Evidence or next step |
-|---|---|---|
-| C++17 portable governor | Host-tested on Linux x86_64 | 124 checks; results/pack_validation/make_test.log |
-| Python finite 1-D plant and harness | Host-tested on Linux x86_64 | 16 tests; results/pack_validation/make_test.log |
-| Example search/reduction/replay | Historical host runs included | results/starter_run/, results/starter_replay/, docs/VALIDATION.md |
-| User's computer and dependencies | Not inspected in this pack | Run scripts/check_environment.py and perform supported setup |
-| Automatic installer/bootstrap | Pending Codex implementation | CODEX_MASTER_PROMPT.txt section 4 |
-| GitHub repository / actual URL | Not created by this pack | Configure authorized private repository; update TEAM_ONBOARDING.md |
-| Teammate access | Not configured; handles not supplied | Owner supplies intended GitHub identities |
-| Fresh-clone onboarding and CI | Pending | Implement and actually verify; record environment and result |
-| QNX compilation/execution | Not performed | Native target gate |
-| QNX/host closed loop | Not implemented | Minimal finite-dynamics loop before full simulator |
-| Gazebo and 3-D stability | Not implemented | Physics gate and source-backed model validation |
-| Final UI/video/submission | Not implemented | After integrated evidence exists |
+| Component | State and environment | Evidence | Outstanding dependency or check |
+|---|---|---|---|
+| GuardianLab 1-D braking | Host-verified on Windows. Original starter preserved at `8264633`. Actual run, reduced case and replay retained. | [Build and CLI checks](../results/windows_validation/README.md), [45 policy runs](../results/windows_campaign/report.md), [replay](../results/windows_replay/report.md) | Some initial conditions remain infeasible. |
+| Physics component | Windows Gazebo Harmonic/DART and MuJoCo. Empty calibration and three equal 30 kg loads. Static contact, driven turns, finite braking, timestep sensitivity and diagnostic solver failures retained. | [Physics evidence](MECHANICS.md), [gate predicates](../results/physics_setup/gate-check.json), [18 direct Gazebo missions](../results/gazebo_route/report.md) | Limited to the declared geometries, level ground and solver settings. |
+| Host network governor | Separate compiled producer on Windows. Straight LW1 and curved LW2 loops, bounded finite actuation, stale rejection, recovery and actual producer termination. | [Straight fault record](../results/runtime-v1/windows-fault-production-loss/integration.json), [curved results](../results/gazebo_network/report.md), [native handoff](QNX_RUNTIME.md) | Repeat against the actual guest and collect process attribution. |
+| Three-policy mission | Host closed-loop verified. All six governed missions docked in the final 2 ms live matrix. Nominal rolled both raised profiles. Offset adaptive took 6.64 s vs 6.56 s fixed. Infeasibility indications remain visible. | [Matched runs](NETWORK_MISSION.md) | Repeat with the same admitted criteria on QNX. |
+| Physical search and replay | Two observed rollovers in six trials. Reduced target 1.775 m/s retained the 60° roll/pitch predicate at 3.54 s. | [Search](../results/rollover_search/report.md), [replay](../results/rollover_replay/report.md) | Recheck variability on another installation. |
+| Operator workflow | Local browser controls read real records, run experiments, inspect matched policies, replay and export ZIP. Desktop and mobile acceptance exercised. | [Console checks and screenshots](OPERATOR.md), [private demo rehearsal](DEMO.md) | Capture native QNX footage after the target gate. |
+| Native QNX | Developer entitlement confirmed Deployed in the official License Manager on 2026-11-23. Target-specific source and deployment runbook prepared. No target execution receipt yet. | [Gate](QNX_INTEGRATION_GATE.md), [runbook](QNX_RUNTIME.md) | Download Software Center from the entitled account, install the SDK/image tools and boot the x86-64 guest. |
+| Collaboration | Private GitHub, main, role backlog and host GitHub Actions. | [Repository](https://github.com/jeerun/loadwise-rover), [CI](https://github.com/jeerun/loadwise-rover/actions/workflows/host.yml), [onboarding](TEAM_ONBOARDING.md) | Owner supplies teammate handles. Each SDK user needs their own entitlement. |
+| Submission | English judging notes and an actual 148 s local rehearsal prepared. | [Judging brief](JUDGES.md), [asset and rights record](ASSETS.md) | Native footage, owner rights review, explicit public-release and submission instruction. |
 
-## Update discipline
-
-Replace this snapshot with actual evidence as development proceeds. Keep host-verified, QNX-compiled, QNX-executed, closed-loop-verified and physics-validated distinct. Record source revision, environment, command, result and evidence path.
-
-**Kickoff time:** Not recorded yet. Record it when the team begins implementation; package creation is not the start of the 48-hour feasibility gate.
-
-**Remote URL:** Pending actual setup. Never replace this with a guessed account or repository.
+**Gate decision remains open.** Physics has evidence for the restricted host model. Keep the project claim at host closed-loop until a native session satisfies the independent QNX gate. The fixed deadline and outcome branches remain in [next actions](NEXT_ACTIONS.md).

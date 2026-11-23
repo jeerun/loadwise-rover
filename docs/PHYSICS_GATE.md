@@ -114,3 +114,17 @@ Compare a fixed conservative controller using the worst declared payload profile
 - [Gazebo wheel-slip systems](https://gazebosim.org/api/sim/10/wheel_slip_systems.html) — friction/slip behavior; use documentation matching the selected installed version before implementing APIs.
 - [Gazebo update phases](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1System.html) — control/physics update order and simulation time.
 - [QNX periodic timers and pulses](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html) — a proposed control/supervision building block, not evidence of existing integration.
+
+## Gate review on 23 November 2026
+
+The starter description above records the starting state. The **host physics component passed** for the declared flat, rigid, three-profile model with its selected solver and steering settings. The overall 48-hour decision remains open pending a correlated native QNX run. The original kickoff and decision clock still apply.
+
+| Criterion | Observed evidence | Scope |
+|---|---|---|
+| Static properties and settle | Eight one-second drops passed the mass, combined COM, full inertia, contact XY, reaction, penetration, speed and tilt checks. | Four configurations at 1 and 2 ms. The shapes and masses are declared original engineering inputs. |
+| Quasi-static stability and slip | Signed COM pulls unloaded the supported edge close to the predicted force at both timesteps. Under the softer contact setting the initial solver instead drifted 2 cm on four low-profile trials. Four NoSlip postprocessing iterations restored all 24 dry-floor classifications across both compliance settings, and all 12 low-friction positive controls still slid. | Independent MuJoCo normals, position and orientation. Solver parameters affect sustained slip. |
+| Moving response | Six gentle Gazebo turns tracked 0.90 m/s and approximately 0.625/m. Six straight braking trials consumed 0.49–0.55 m. The high-speed maneuver rolled both raised configurations at both timesteps. The low configuration stayed upright. | Finite spin and steering torques in Gazebo DART. Wheel-to-ground gaps and surface velocities measure separation and slip. Moving-wheel normal forces were not instrumented. |
+| Discretization and replay | Initial coarse steering had large tracking error. Replacing the derivative gain using wheel/knuckle inertia and holding acceptance criteria fixed brought the 1 and 2 ms gentle curves into agreement. Two decisive 1 ms traces repeated byte-for-byte on this installation. | Post-roll trajectories differ between steps. The stable classification applies to the specified maneuver. |
+| Routing and producer loss | All six governed route policies docked in the final nine-row Windows LW2 matrix. The nominal low run docked with negative analytic margin, and the nominal raised runs rolled. Killing the moving command producer triggered finite host braking and mission incompletion. | The network matrix used a 2 ms physical step and a Windows producer. QNX execution and guest behavior remain open. |
+
+No hardware floor, real cargo sensor, calibrated tire compound, arbitrary CAD distribution or collision contact with a wall was measured. The docking boundary is a virtual line. Individual metric failures, solver changes, preregistered tolerances, raw traces and assumptions remain available in the component records. [Mechanics and criteria](MECHANICS.md) · [Automated component checks](../results/physics_setup/gate-check.json) · [Actual network missions](NETWORK_MISSION.md)
