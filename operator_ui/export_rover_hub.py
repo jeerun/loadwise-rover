@@ -12,7 +12,7 @@ STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
 # The site embeds these files byte for byte. Their own browser receipts stay valid.
 PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scout": "Scout-Factory.html"}
-API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp")
+API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp", "runtime/scout_balance.cpp")
 API_GROUPS = (
     ("Synchronous message passing", ("MsgSend", "MsgReceive", "MsgReply", "MsgError")),
     ("Channels and connections", ("ChannelCreate", "ConnectAttach", "_NTO_CHF_FIXED_PRIORITY", "_NTO_SIDE_CHANNEL")),
@@ -225,6 +225,43 @@ def build(receipts, build_log_sha):
             "records": [receipts.record(path) for path in paths]}
 
 
+def scout(receipts, proof_sha, guest):
+    """Four lockstep trials in which the QNX guest issued every wheel torque and lever reference of the two-wheel scout."""
+    audit = receipts.json("results/scout-native/audit.json")
+    plan = receipts.json("results/scout-native/plan.json")
+    check(audit["schema"] == "loadwise-scout-native-audit/1" and len(audit["runs"]) == len(plan["cases"]) * len(plan["steps_s"]),
+          "The native scout audit does not cover the registered trials")
+    rows = []
+    for name, run in audit["runs"].items():
+        path = f"results/scout-native/{name}/native.json"
+        receipt = receipts.json(path)
+        check(receipt["status"] == "completed" and receipt["proof_sha256"] == proof_sha and receipt["guest_identity"] == guest == run["guest"]
+              and run["transport"] == "neutrino-msg" and receipt["build"]["binary_sha256"] == run["guest_binary_sha256"]
+              and run["native_replies"] == run["replies_equal_to_host_law"] == run["host_replay_replies"] == receipt["samples"],
+              "Native scout trial is not a complete, fully matched QNX run: " + name)
+        outcomes, gaps = run["comparison"]["outcomes"], run["comparison"]["pose_differences"]
+        check(run["events"]["settled_s"] == outcomes["qnx"]["settled_s"] and run["events"]["recovered_s"] == outcomes["qnx"]["upright_hold_s"],
+              "Native scout events differ from the pose audit: " + name)
+        same = ("the same-session host repeat" if gaps["qnx_vs_host_repeat"]["first_difference"] is None else
+                "the archived host run" if gaps["qnx_vs_host_archive"]["first_difference"] is None else None)
+        rows.append({"name": name, "mode": run["mode"], "step_ms": round(run["step_s"] * 1000), "replies": run["native_replies"],
+                     **outcomes["qnx"], "identical_to": same, "ticks_identical_to_archive": gaps["qnx_vs_host_archive"]["identical_ticks_before"],
+                     "host_repeat": outcomes["host_repeat"], "host_archive": outcomes["host_archive"],
+                     "roundtrip_p50_ms": run["host_roundtrip_ms"]["p50"], "message_mean_ns": run["guest_message_passing_ns"]["mean"],
+                     "stalled_governor_ms": run["stalled_governor_ms"], "record": receipts.record(path)})
+    code = [line.split("//")[0] for line in receipts.raw("runtime/scout_balance.cpp").decode("utf-8").splitlines()]
+    sites = {name: [number for number, line in enumerate(code, 1) if re.search(r"\b" + name + r"\(", line)]
+             for name in ("ChannelCreate", "ConnectAttach", "MsgSend", "MsgReceive", "MsgReply", "TimerTimeout", "sched_setscheduler", "ClockCycles")}
+    check(all(sites.values()), "The scout governor no longer calls a listed QNX service")
+    spread = lambda key: [min(row[key] for row in rows), max(row[key] for row in rows)]
+    return {"question": plan["question"], "ownership": plan["ownership"], "registered_utc": plan["registered_utc"], "rows": rows,
+            "total_replies": sum(row["replies"] for row in rows), "guest_binary_sha256": rows[0]["record"] and audit["runs"][rows[0]["name"]]["guest_binary_sha256"],
+            "fixtures": {"law_replies": 440, "rejected_streams": 21, "stalled_governor_ms": spread("stalled_governor_ms")},
+            "roundtrip_p50_ms": spread("roundtrip_p50_ms"), "message_mean_ns": spread("message_mean_ns"),
+            "source": "runtime/scout_balance.cpp", "call_sites": sites,
+            "records": [receipts.record("results/scout-native/audit.json"), receipts.record("results/scout-native/plan.json")]}
+
+
 def results():
     receipts = Receipts()
     native = suite(receipts)
@@ -234,6 +271,7 @@ def results():
     groups, sources = apis(receipts)
     data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
             "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
+            "scout": scout(receipts, proof_sha, native["guest"]),
             "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
             "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]

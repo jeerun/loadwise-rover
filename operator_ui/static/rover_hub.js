@@ -45,8 +45,9 @@
         el("b", {text: "QNX replay"}), " for the measured runs."],
       replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
         el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
-      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs. Press ", el("b", {text: "Watch balance"}), " for the 2D side view, then ",
-        el("b", {text: "Watch fall"}), " for the recovery. The balance controller ran on the simulation host. QNX governs the four-wheel rover."]
+      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control. Press ", el("b", {text: "Watch balance"}),
+        " for the 2D side view, then ", el("b", {text: "Watch fall"}), " for the recovery. The same fall also ran with QNX issuing all ",
+        el("b", {text: number(results.scout.total_replies)}), " wheel and lever commands: see ", el("b", {text: "QNX results"}), "."]
     }[view];
     target.replaceChildren();
     if (!parts) return;
@@ -179,7 +180,12 @@
   function renderResults() {
     if (ready.results) return;
     ready.results = true;
-    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build;
+    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout;
+    const policy = row => (row.mode === "lever" ? "Levers" : "Wheels only") + ", " + row.step_ms + " ms";
+    const recovery = row => row.upright_hold_s === null ? "Settled " + seconds(row.settled_s) + ", stayed down"
+      : "Settled " + seconds(row.settled_s) + ", catch " + seconds(row.wheel_catch_s) + ", upright " + seconds(row.upright_hold_s);
+    const specimen = row => row.specimen_first_floor_contact_s === null ? "Held at the end" : "Floor contact at " + number(row.specimen_first_floor_contact_s, 3) + " s";
+    const lines = name => sc.call_sites[name].join(", ");
     const panel = $("panel-results"), site = name => r.apis.flatMap(group => group.calls).find(call => call.name === name).where.split(":")[1];
     // The hackathon asks entrants to point at the files, functions and output that show the QNX connection.
     const verify = [
@@ -187,21 +193,24 @@
         ", TimerTimeout " + site("TimerTimeout") + ", timer_create " + site("timer_create") + ", sched_setscheduler " + site("sched_setscheduler")]],
       ["Toolchain and build files", [el("code", {text: "runtime/build.py --qnx-target gcc_ntox86_64"}), " · recorded q++ / GCC " + p.compiler_version + " log in ", el("code", {text: b.records[2].path})]],
       ["System image", ["x86_64 guest generated with ", el("code", {text: "mkqnximage --type=vbox"}), " · ", el("code", {text: b.records[0].path})]],
-      ["Running on QNX " + p.guest.release, ["Guest terminal capture, " + number(s.checks_total) + " native checks and " + number(c.replies) + " replayed replies on this page"]]
+      ["Running on QNX " + p.guest.release, ["Guest terminal capture, " + number(s.checks_total) + " native checks and " + number(c.replies) + " replayed replies on this page"]],
+      ["Two-wheel scout", [el("code", {text: sc.source}), " · MsgSend line " + lines("MsgSend") + ", MsgReceive " + lines("MsgReceive") + ", TimerTimeout " +
+        lines("TimerTimeout") + " · ", el("code", {text: sc.records[0].path})]]
     ];
     const tiles = [
       [p.guest.system + " " + p.guest.release, "Guest operating system, " + p.guest.processor, "uname on the running target"],
       [number(s.checks_total), "Native checks passed on the guest", s.checks_breakdown.join(" + ")],
       [m.governed_docked + " / " + m.governed_planned, "QNX-governed missions docked", "Three loads · three blocks · Gazebo"],
       [number(c.replies), "Exact QNX replies in the chicane replay", number(c.early.replies) + " early + " + number(c.late.replies) + " late"],
+      [number(sc.total_replies), "Scout wheel and lever commands issued on QNX", sc.rows.length + " trials · equal to the host law bit for bit"],
       [number(s.reply_timeout_ms) + " ms", "Reply-blocked client returned ETIMEDOUT", "Neutrino TimerTimeout"],
       [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
     ];
     panel.append(
       el("p", {class: "kicker", text: "Recorded results · QNX Global Hackathon"}),
       el("h1", {text: "What ran on QNX"}),
-      el("p", {class: "lede", text: "The four-wheel cargo rover's motion governor is a C++17 program cross-built with the QNX SDP and executed on a QNX OS " +
-        p.guest.release + " " + p.guest.processor + " guest. Gazebo supplied the physics on the Windows host. Every number below is read from a receipt in this repository."}),
+      el("p", {class: "lede", text: "Two C++17 programs are cross-built with the QNX SDP and executed on a QNX OS " + p.guest.release + " " + p.guest.processor +
+        " guest: the motion governor of the four-wheel cargo rover and the balance governor of the two-wheel scout. Gazebo supplied the physics on the Windows host. Every number below is read from a receipt in this repository."}),
       el("ul", {class: "tiles"}, tiles.map(([value, label, detail]) => el("li", {}, el("strong", {text: value}), el("span", {text: label}), el("small", {text: detail})))),
       el("section", {class: "card verify"}, el("h2", {text: "Where to verify it"}),
         el("dl", {class: "facts"}, verify.map(([name, where]) => [el("dt", {text: name}), el("dd", {}, where)]))),
@@ -255,6 +264,27 @@
           m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
         source(m.record)),
 
+      el("section", {class: "card", id: "scout-on-qnx"}, el("h2", {text: "Two-wheel scout with QNX in the loop"}),
+        el("p", {class: "why", text: "The loaded scout is tipped backwards at 17.00 s. In these four trials a native process issued every wheel torque and every lever reference: " +
+          number(sc.rows[0].replies) + " replies per trial. An intake process hands each sample to a separate governor process with MsgSend, bounded by TimerTimeout. " +
+          "The unmodified host law ran as a shadow, and every reply equals it bit for bit. Gazebo waited for each reply."}),
+        table(["Policy and physics step", "QNX replies", "Fall and recovery", "Specimen", "Link poses against host control"],
+          sc.rows.map(row => [policy(row), number(row.replies), recovery(row), specimen(row),
+            row.identical_to ? "Identical to " + row.identical_to + " on all " + number(row.replies) + " control ticks"
+              : "Identical to the archived host run for " + number(row.ticks_identical_to_archive) + " ticks, then a last-bit physics difference"]), [1]),
+        el("dl", {class: "facts", style: "margin-top:12px"},
+          el("dt", {text: "QNX decides"}), el("dd", {text: sc.ownership.qnx}),
+          el("dt", {text: "Host supplies"}), el("dd", {text: sc.ownership.host}),
+          el("dt", {text: "Guest fixtures"}), el("dd", {text: "Before each trial: " + sc.fixtures.law_replies + " law replies equal to the reference, " + sc.fixtures.rejected_streams +
+            " malformed streams rejected, and a stalled governor answered by ETIMEDOUT after " + sc.fixtures.stalled_governor_ms.join(" to ") + " ms and a zero-torque line."}),
+          el("dt", {text: "Exchange cost"}), el("dd", {text: "SSH round trip, median " + sc.roundtrip_p50_ms.map(v => number(v, 2)).join(" to ") + " ms on the host clock. MsgSend to reply, mean " +
+            sc.message_mean_ns.map(v => number(v / 1000, 1)).join(" to ") + " µs on the guest cycle counter."}),
+          el("dt", {text: "Source"}), el("dd", {}, el("code", {text: sc.source}), " · ChannelCreate line " + lines("ChannelCreate") + ", MsgSend " + lines("MsgSend") +
+            ", MsgReceive " + lines("MsgReceive") + ", MsgReply " + lines("MsgReply") + ", TimerTimeout " + lines("TimerTimeout") + ", sched_setscheduler " + lines("sched_setscheduler"))),
+        el("p", {class: "why", style: "margin-top:10px", text: "Host-controlled repeats also differ from each other at the last bit. At 2 ms the fall amplifies that difference and the specimen's first floor contact moved between runs. " +
+          "The transport is lockstep and makes no real-time claim. Hand and hinge servos stay on the host."}),
+        sc.records.map(source), sc.rows.map(row => source(row.record))),
+
       el("div", {class: "pair"},
         el("section", {class: "card"}, el("h2", {text: "Chicane replay"}),
           el("p", {class: "why", text: "Interface " + c.interface + ". The host waited for each QNX reply before it advanced Gazebo."}),
@@ -278,7 +308,7 @@
           el("li", {text: "Receiver and governor are separate processes. Losing the receiver stops its governor, and a restored input needs fresh authorization before the rover moves."}))),
 
       el("section", {class: "card scope"}, el("h2", {text: "Scope of these results"}),
-        el("p", {class: "why", style: "margin:0", text: "QNX results apply to the four-wheel cargo rover with three declared rigid loads on the recorded routes. The two-wheel scout's balance controller ran on the simulation host. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
+        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in four lockstep trials. Its hand and hinge servos ran on the host, and the recordings on the scout tab are host-controlled runs. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
 
       el("section", {class: "card"}, el("h2", {text: "More recorded QNX experiments"}),
         el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder."}),

@@ -60,14 +60,15 @@ The controller runs on QNX OS 8.0.0 x86-64 in VirtualBox 7.2.22. The Windows x64
 
 ## Evidence of QNX use
 
-Reviewers can verify the QNX connection in four places.
+Reviewers can verify the QNX connection in five places.
 
 - **QNX-specific code.** `runtime/governord.cpp` creates its channel with `ChannelCreate` and connects with `ConnectAttach`. It passes state with `MsgSend`, `MsgReceive` and `MsgReply`. It arms a 20 ms `CLOCK_MONOTONIC` timer with `SIGEV_PULSE_INIT`, `timer_create` and `timer_settime`, bounds blocking with `TimerTimeout`, requests `SCHED_RR` through `sched_setscheduler` and supervises its receiver with `waitpid`. `runtime/reply_probe.cpp` stalls a server after receive to measure the timeout.
 - **Toolchain and build.** `runtime/build.py --qnx-target gcc_ntox86_64` calls q++ / GCC 12.2.0 from the QNX SDP with `-Vgcc_ntox86_64 -D_QNX_SOURCE`. The compiler transcript bound to the native proof is `results/qnx_crossbuild/native-check-fix/compiler.txt`.
 - **Target image.** `docs/QNX_VM_WINDOWS.md` generates the x86_64 guest with `mkqnximage --type=vbox --arch=x86_64`.
 - **Output on QNX 8.0.0.** `results/robot_motion/target-screen.json` holds the guest terminal capture. `results/qnx_native/trial04/proof.json` holds the 26-step native proof: 195 checks, the 101 ms ETIMEDOUT, 4 docking checks and 15 fault checks.
+- **Two-wheel scout.** `runtime/scout_balance.cpp` forks an intake and a governor. They exchange each sample with `MsgSend`, `MsgReceive` and `MsgReply` under a 100 ms `TimerTimeout`. `results/scout-native/audit.json` records four loaded-fall trials in which the guest issued all 11,600 wheel torque and lever commands. Each equals the host law bit for bit. A stalled governor gave `ETIMEDOUT` after 100 to 109 ms and a zero-torque line.
 
-The [single page](LoadWise-Rover.html#qnx-results) shows the same evidence with line numbers and digests. The two-wheel scout's balance controller runs on the simulation host.
+The [single page](LoadWise-Rover.html#qnx-results) shows the same evidence with line numbers and digests. The scout recordings on that page are host-controlled runs. The scout's hand and hinge servos stay on the host.
 
 ## What the engineer learns
 

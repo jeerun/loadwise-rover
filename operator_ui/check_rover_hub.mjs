@@ -168,7 +168,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["scout", "scout", "scout", ["scout"]]);
     assert.equal(await evaluate(`getComputedStyle(document.getElementById("hub-modes")).display`), "none");
-    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /Watch balance.*Watch fall.*simulation host/);
+    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /under host control.*Watch balance.*Watch fall.*QNX issuing all 11,600.*QNX results/);
     assert.equal(await inside("replay", "w.simDesk.state().playing"), false);
     const scout = () => inside("scout", "w.scoutFloor.state()");
     assert.equal((await scout()).record_key, "recovery-lever-1ms");
@@ -217,13 +217,26 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     const text = await evaluate(`document.getElementById("panel-results").innerText`);
     const expected = ["What ran on QNX", "QNX 8.0.0", "x86_64", "195", "18 / 18", "1,760", "101 ms", "77.2 ms", "1.203 s", "7 of 7", "4 of 4", "15 of 15",
       proof.run_id, "GCC " + results.platform.compiler_version, "VirtualBox " + results.platform.virtualbox_version, "MsgSend", "TimerTimeout", "SIGEV_PULSE_INIT",
-      "ETIMEDOUT", "balance controller ran on the simulation host", "Where to verify it", "runtime/governord.cpp:" + 147,
-      results.build.image_command, results.build.compile_command, ...results.build.invocations];
+      "ETIMEDOUT", "Where to verify it", "runtime/governord.cpp:" + 147,
+      results.build.image_command, results.build.compile_command, ...results.build.invocations,
+      "Two-wheel scout with QNX in the loop", "11,600", "runtime/scout_balance.cpp", "recordings on the scout tab are host-controlled runs",
+      "Identical to the same-session host repeat on all 2,900 control ticks", "Identical to the archived host run on all 2,900 control ticks",
+      "Identical to the archived host run for 356 ticks", "upright 20.91 s", "upright 20.87 s", "Floor contact at 17.716 s", "Floor contact at 18.248 s"];
+    // The scout table is the audit of the four native trials, row for row.
+    const nativeAudit = JSON.parse(await readFile("results/scout-native/audit.json", "utf8"));
+    assert.deepEqual(results.scout.rows.map(row => [row.name, row.replies, row.settled_s, row.wheel_catch_s, row.upright_hold_s, row.specimen_first_floor_contact_s]),
+      Object.entries(nativeAudit.runs).map(([key, run]) => [key, run.native_replies, run.events.settled_s, run.events.wheel_catch_s, run.events.recovered_s,
+        run.comparison.outcomes.qnx.specimen_first_floor_contact_s]));
+    assert.ok(Object.values(nativeAudit.runs).every(run => run.native_replies === 2900 && run.replies_equal_to_host_law === 2900 && run.host_replay_replies === 2900));
+    const scoutSource = (await readFile(results.scout.source, "utf8")).split(/\r?\n/);
+    for (const [call, sites] of Object.entries(results.scout.call_sites))
+      for (const line of sites) assert.ok(scoutSource[line - 1].split("//")[0].includes(call + "("), call + " at line " + line);
     for (const phrase of expected) assert.ok(text.includes(phrase), "results mention " + phrase);
     for (const command of target.commands) for (const part of [command.command, ...command.output.trim().split("\n")]) assert.ok(text.includes(part), "terminal line " + part);
     for (const key of ["starter_124_checks", "lw1_checks", "lw2_checks", "reply_after_receive"])
       assert.ok(text.includes(proof.steps.find(s => s.step === key).stdout.trim().split("\n").at(-1)), "suite output " + key);
-    assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 6);
+    assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 7);
+    assert.equal(await evaluate(`document.querySelectorAll("#scout-on-qnx tbody tr").length`), 4);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .receipts tr").length`), results.receipts.length);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .docked").length`), 7);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .rolled").length`), 2);
@@ -239,6 +252,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     await evaluate(`(document.querySelector("#panel-results .verify").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-code");
+    await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
+    await sleep(200);
+    await shot(name + "-results-scout");
     await tap(top("#panel-results .go"), "Open the QNX replay");
     assert.equal((await hub()).view, "replay");
 

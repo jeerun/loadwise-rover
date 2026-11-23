@@ -7,7 +7,7 @@ Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Ed
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
 | Scout | `#scout` | [Scout-Factory.html](../../submission/Scout-Factory.html), host-controlled Gazebo trials |
-| QNX results | `#qnx-results` | Seventeen repository records read by the exporter |
+| QNX results | `#qnx-results` | Twenty-four repository records read by the exporter |
 
 The three demonstrations are embedded byte for byte. Their own browser receipts and digests stay valid. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
@@ -25,9 +25,9 @@ At 4.34 s the early run reads within 0.001° of level and within 0.01 mm of the 
 
 ## QNX results on the page
 
-The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause and the two governor sources. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
+The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts and the three governor sources. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
 
-The scout's balance controller ran on the simulation host. The page says so on the scout tab and in the scope note. QNX results apply to the four-wheel rover.
+The scout tab replays host-controlled recordings and says so. The QNX results tab adds the [four trials](../scout-native/README.md) in which the guest issued all 11,600 wheel and lever commands of the scout, with the row-by-row comparison against host control.
 
 ## Reproduce the check
 
@@ -41,8 +41,8 @@ node operator_ui/check_rover_hub.mjs .venv/Scripts/python.exe "C:/Program Files/
 
 The last command also runs in host CI. It rebuilds the page in memory, compares it with the committed file and requires this folder's receipt to describe the same bytes.
 
-Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg)
-Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg)
+Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg) · [Scout on QNX](desktop-results-scout.jpg)
+Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg) · [Scout on QNX](mobile-results-scout.jpg)
 [Browser receipt and checksums](browser.json)
 
 ## Limits
