@@ -1,0 +1,50 @@
+{
+  "schema": "loadwise-filmed-scout/1",
+  "run_id": "scout-live-f11e016b0f8e474f",
+  "endpoints_source": "Read from original unmodified first and last capture JPEGs",
+  "endpoints": {
+    "first": {
+      "time_s": 0.01,
+      "display": {
+        "timer": "0.01 s",
+        "left": "-0.86",
+        "right": "-0.86",
+        "speed": "-11.5",
+        "pitch": "+7.07",
+        "height": "0.0"
+      }
+    },
+    "last": {
+      "time_s": 18.5,
+      "display": {
+        "timer": "18.50 s",
+        "left": "0.00",
+        "right": "0.00",
+        "speed": "0.0",
+        "pitch": "-2.56",
+        "height": "0.0"
+      }
+    }
+  },
+  "capture_source_crlf_lines": {
+    "scout_live.html": [
+      19
+    ],
+    "scout_live.css": [
+      3,
+      4,
+      5
+    ],
+    "scout_live.js": [
+      89
+    ],
+    "scout_live_scene.js": [
+      179
+    ]
+  },
+  "receipt_sha256": "d55b4ffa3dfecc720511251d27d370fe0618f5a79c7ca26a197df3c56ee57d59",
+  "jpeg_sha256": {
+    "first": "f13cd8be32cb66533e0a2b1512e66a2c003d9519be30c3801b4900315004d52a",
+    "last": "a5718549ce64ecd6124ab072025561dfa6a3bc5afe2e3a18661dabe997e191b6"
+  }
+}

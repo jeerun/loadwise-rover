@@ -1,0 +1,9 @@
+{
+  "scope": "Keep the original physical fixture, torque limits, common trolley guide force law and crossing acceptance. Repair the lateral return to the station while the scout still has forward velocity.",
+  "parent_criteria": "../crossing-plan.json",
+  "prototype": "Original 2 ms closed-loop runs in original/. The initial adaptive turn cleared the trolley but missed the station.",
+  "candidate_1": "Retain the measured time-to-intersection conflict latch and outbound smooth lateral excursion. Once the scout reaches the trolley x-coordinate and its centre is laterally at least 0.16 m clear, latch the return. Interpolate the target back to the centreline over 0.31 m with a cubic spatial blend and its path tangent. Return journey stays on the centreline.",
+  "selection": "Run candidate 1 at 2 ms. If its crossing passes the unchanged criteria, freeze it and repeat both policies at both steps. Otherwise retain all outcomes and preregister at most two further geometrically motivated changes before measurement.",
+  "station_measure": "Maximum distance to the station across the dispatch proof window 12.8 to 14.0 s. Also report the distance at 14 s. Report radial distance and speed at 26 s and across the final dispatch proof window 25.4 to 26 s.",
+  "contacts": "Count decoded solver events against the trolley across the 26 s run, and require a positive scout-wheel/floor event. Compute observed geometric gaps independently of the contact count. Keep straight-policy collisions as negative controls."
+}

@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from html import escape
 import io
 import json
 import os
@@ -321,11 +322,66 @@ def execute(data, gazebo_runtime=None, native_owner=None):
 
 class Console(ThreadingHTTPServer):
     def __init__(self, address, pixi=None, pixi_manifest=None, native_owner=None):
+        self.scout_lock = threading.Lock()
+        self.scout_server = None
+        self.scout_thread = None
+        self.floor_server = self.floor_thread = None
+        self.closing = False
         super().__init__(address, Handler)
         self.token = secrets.token_urlsafe(24)
         self.busy = threading.Lock()
         self.gazebo = gazebo_records.find_runtime(pixi, pixi_manifest)
         self.native_owner = native_owner
+
+    def scout_url(self, factory=False):
+        with self.scout_lock:
+            if self.closing:
+                raise RuntimeError("The mission console is closing.")
+            viewport = self.floor_server if factory else self.scout_server
+            if viewport is None:
+                if self.gazebo is None:
+                    raise RuntimeError("Install the locked Gazebo Harmonic environment described in docs/SETUP.md, then restart the mission console.")
+                from operator_ui.scout_live_server import Handler as ScoutHandler, LiveSession
+                session = LiveSession(self.gazebo, ROOT / "build/console-scout", "factory" if factory else "workbench")
+                viewport = ScoutViewport(("127.0.0.1", 0), ScoutHandler)
+                viewport.session = session
+                thread = threading.Thread(target=viewport.serve_forever, name="scout-viewport", daemon=True)
+                try:
+                    session.begin(session.mode, paused=True)
+                    thread.start()
+                except (OSError, RuntimeError):
+                    viewport.server_close()
+                    with session.lock:
+                        session.stop_locked()
+                    raise
+                if factory:
+                    self.floor_server, self.floor_thread = viewport, thread
+                else:
+                    self.scout_server, self.scout_thread = viewport, thread
+            return f"http://127.0.0.1:{viewport.server_port}/"
+
+    def server_close(self):
+        with self.scout_lock:
+            self.closing = True
+            active = [(self.scout_server,self.scout_thread),(self.floor_server,self.floor_thread)]
+            self.scout_server = self.scout_thread = None
+            self.floor_server = self.floor_thread = None
+        try:
+            for viewport, thread in active:
+                if viewport is None:
+                    continue
+                viewport.shutdown()
+                thread.join()
+                viewport.server_close()
+                with viewport.session.lock:
+                    viewport.session.stop_locked()
+        finally:
+            super().server_close()
+
+
+class ScoutViewport(ThreadingHTTPServer):
+    # Drain in-flight run commands before stopping this console's physics worker.
+    daemon_threads = False
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -357,12 +413,29 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
         try:
+            if url.path in ("/scout-live", "/scout-floor"):
+                if self.headers.get("Sec-Fetch-Site") == "cross-site" or "prefetch" in self.headers.get("Sec-Purpose", ""):
+                    return self.reply({"error": "Open the live scout from the local mission console."}, status=403)
+                try:
+                    location = self.server.scout_url(factory=url.path == "/scout-floor")
+                except (OSError, RuntimeError, ValueError) as error:
+                    body = ("<!doctype html><html lang='en'><title>Live scout unavailable</title>"
+                            "<main><h1>Live scout unavailable</h1><p>" + escape(str(error)) + "</p>"
+                            "<p><a href='/factory-replay'>Explore the recorded 3D factory</a> · <a href='/scout'>Replay the recorded scout</a> · "
+                            "<a href='/'>Return to the mission console</a></p></main></html>")
+                    return self.reply(body.encode(), "text/html; charset=utf-8", status=503)
+                self.send_response(HTTPStatus.SEE_OTHER)
+                self.send_header("Location", location)
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             recorded_pages = {"/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html",
                               "/blind-corner": "Blind-Corner.html", "/timing": "Crossing-Timing.html",
                               "/terrain": "Floor-Trials.html", "/suspension": "Suspension-Lab.html",
                               "/downhill": "Downhill-Drive.html", "/grades": "Grade-Drive.html",
                               "/chicane": "Chicane-Challenge.html", "/drive": "Drive-3D.html",
-                              "/simulation-desk": "Simulation-Desk.html", "/scout": "Scout-Transfer.html"}
+                              "/factory-replay": "Scout-Factory.html", "/simulation-desk": "Simulation-Desk.html", "/scout": "Scout-Transfer.html"}
             # Local files link to siblings. Serve the same allowlist when opened over loopback.
             for name in (*recorded_pages.values(), "Takeover-Replay.html", "Rack-Decision.html"):
                 recorded_pages["/" + name] = name

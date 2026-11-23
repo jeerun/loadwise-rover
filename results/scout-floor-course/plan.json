@@ -1,0 +1,60 @@
+{
+  "schema": "loadwise-scout-floor-course-plan/1",
+  "base": "results/balance-scout/dispatch-plan.json",
+  "question": "Can the unchanged bilateral wheel balance law visit the inspection station and return across a rigid cable jacket and symmetric low ramp?",
+  "cases": [
+    "flat",
+    "obstacles"
+  ],
+  "step_s": [
+    0.002,
+    0.001
+  ],
+  "controller": "Same 100 Hz torque-limited dispatch law, 2.50 m station and 26 s horizon.",
+  "fixtures": {
+    "cable": {
+      "model": "floor_cable",
+      "link": "surface",
+      "collision": "jacket",
+      "x_m": 0.88,
+      "axis": "world Y",
+      "axis_z_m": 0,
+      "radius_m": 0.003,
+      "span_y_m": 0.44
+    },
+    "ramp": {
+      "model": "floor_ramp",
+      "link": "surface",
+      "collisions": [
+        "up",
+        "down"
+      ],
+      "top_vertices_xz_m": [
+        [
+          1.83,
+          0
+        ],
+        [
+          2.01,
+          0.009
+        ],
+        [
+          2.19,
+          0
+        ]
+      ],
+      "span_y_m": 0.44,
+      "plate_thickness_m": 0.006
+    },
+    "contact_topic": "/loadwise/crossing/contact",
+    "friction": 0.8
+  },
+  "assessment": {
+    "witness": "Count actual named solver wheel/obstacle contact pairs separately inbound/outbound using timestamps and own trajectory. Upper height or apparent overlap is insufficient. Keep obstacles with no measured contact as unconfirmed.",
+    "broader_criteria": "Apply all measurable original dispatch acceptance criteria independently of the traversal result. Contact between tire and intended terrain is an observed event, not a collision failure. Report robot-body contact with fixtures separately.",
+    "crossing": "Gate stations 20 mm before cable and 20 mm after cable, and 20 mm before start and 20 mm after end of ramp. A traversal requires crossing both stations in order on one leg, plus a matching named tire/fixture contact event. Both traversals and original station/dock acceptance required for a round-trip claim.",
+    "orientation": "Report absolute body pitch, wheel-rate signs and any fall at the original 35 degree threshold.",
+    "timestep": "Check each step individually and compare; retain any discrepancy."
+  },
+  "limits": "Fixed rigid primitive geometries. No flexible cable, tread deformation, hardware performance, or physical factory operation is inferred."
+}

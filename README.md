@@ -4,6 +4,12 @@ A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that
 
 [Watch the English field report](submission/LoadWise-Field-Report.mp4) · [Download the uphill and downhill comparison](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Grade-Drive.html) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
 
+**Drive the two-wheel factory course.** Watch the scout leave its loaded carrier, pass through a machine aisle and turn around a moving trolley. Compare the same crossing with the scout holding its course. The revised turn reached the station and returned to dock at both physics steps. The straight scout struck the trolley at 8.382 s in the 2 ms trial. [Interactive recorded factory](submission/Scout-Factory.html) · [Watch the crossing](results/scout-live/factory-view/Factory-Crossing.mp4) · [Crossing measurements](results/scout-live/crossing/audit.json)
+
+[![Two-wheel scout and guided trolley in the factory aisle](results/scout-live/factory-view/crossing.png)](submission/Scout-Factory.html)
+
+For **live** Gazebo, choose **Drive the two-wheel factory course** in the local mission console. Select the flat survey, cable and ramp, evasive crossing or straight crossing. Switch between **Chase**, **Orbit** and **Onboard** while the Windows host advances the physics. The separate **Live two-wheel pickup** workbench runs the 2 g manipulation experiment. [Live launch and controls](results/scout-live/README.md) · [Pickup footage](results/scout-live/browser/Scout-Live.mp4)
+
 **Inspect a tight factory aisle.** The loaded carrier is 600 mm wide. A 208 mm scout balances on its two wheels, passes through a 320 mm opening, reaches an inspection station 2.50 m away and returns. In a separate experiment it falls flat, pushes against the floor with two folding levers and regains unsupported balance. Both experiments ran in Gazebo at two physics timesteps. [Download the offline scout replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Scout-Transfer.html) · [Measurements and conditions](results/balance-scout/README.md) · [Recovery controls](results/scout-righting/README.md)
 
 Two small arms close around a free 2 g specimen while the scout balances. Flat fingertips lost it in one trial. Adding a supporting lip and narrowing the pedestal kept it clear of the lowered shelf at both tested physics steps. [Two-hand test](results/scout-hands-lipped/audit.json)

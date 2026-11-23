@@ -32,9 +32,10 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
               "results/leveling-native-1ms/", "results/leveling-climb/", "results/leveling-climb-native/",
               "results/leveling-climb-native-1ms/", "cad/leveling/", "results/chicane/", "results/driving-game/",
-              "results/balance-scout/", "results/scout-transfer/", "results/scout-hands/", "results/scout-hands-lipped/", "results/scout-place/", "results/scout-place-retreat/", "results/scout-place-slotted/", "results/scout-place-pocket/", "results/scout-righting/")
+              "results/balance-scout/", "results/scout-transfer/", "results/scout-hands/", "results/scout-hands-lipped/", "results/scout-place/", "results/scout-place-retreat/", "results/scout-place-slotted/", "results/scout-place-pocket/", "results/scout-righting/",
+              "results/scout-live/", "results/scout-floor-course/")
 EXPANDED = (
-    "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
+    "submission/Scout-Factory.html", "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
     "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",
     "submission/Downhill-Drive.html", "submission/Grade-Drive.html",

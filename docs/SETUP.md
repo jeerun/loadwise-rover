@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+For the factory driving demo on a review computer, download [Scout-Factory.html](../submission/Scout-Factory.html) and open it in Chrome or Edge with WebGL 2. It replays four recorded Gazebo worlds. To start new physics runs on Windows, follow the live scout instructions below. [Watch the recorded crossing](../results/scout-live/factory-view/Factory-Crossing.mp4)
+
 For offline factory inspection open `submission/Scout-Transfer.html` in Chrome or Edge. **Factory passage** shows both wheels and the actual path. **Self-righting** compares recovery levers with a wheel-only attempt. **Sample grip** includes the original fingertips and revised geometry. **Pick & place** shows the wheel encoders, lift and final support during a transfer between two fixed tables. Select either physics step and use the time slider to inspect a recorded instant. The browser needs no Arduino board or additional service. Use the [four-wheel simulation desk](../results/chicane/simulation-desk/README.md) to inspect native steering or to run fresh host-controlled trials from the loopback console.
 
 For immediate driving without an SDK, download the [standalone yard](../submission/Drive-3D.html) and open the local HTML in a desktop browser with WebGL. Keep the other standalone recordings next to it to use the evidence links.
@@ -40,6 +42,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File sim/bootstrap_physics.ps1
 ```
 
 Pixi installs the locked Win64 Gazebo environment under `%LOCALAPPDATA%\LoadWise\gazebo-harmonic`. MuJoCo gets its own environment in `build\physics-env`. The physics setup needs 64-bit Python 3.14 under the py launcher. The Windows Gazebo route is experimental upstream. The verification steps advance MuJoCo and run the articulated Gazebo world. Use -GazeboEnv for a different no-spaces environment location and pass that manifest to the console. [Physics setup and trials](../sim/README.md) · [Actual package versions](../results/physics_setup/versions.json)
+
+### Live two-wheel scout on Windows
+
+From a checkout with the host venv and the locked Gazebo installation above, launch the three-dimensional factory course.
+
+```powershell
+.venv/Scripts/python.exe operator_ui/scout_live_server.py --world factory --open
+```
+
+The server opens a loopback address with a fresh paused world. Select a course, then **Dispatch scout** or **Run this course**. Keep the terminal open and press Ctrl+C there to close the service. In the main console, choose **Drive the two-wheel factory course** for the same workflow or **Live two-wheel pickup** for the separate manipulation bench. [Course and camera controls](../results/scout-live/README.md) · [Optional Gazebo desktop client for pickup](../results/scout-live/native-gui/README.md)
 
 ### Observed problems
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scout workbench · LoadWise</title><link rel="stylesheet" href="scout_live.css"></head>
+<body><header><div class="mast"><span class="mark" aria-hidden="true">Ⅲ</span><strong>LoadWise</strong><span class="division">Robotics lab</span></div><span class="engine">Gazebo Sim 8 <i></i> DART physics</span></header>
+<main><div class="title"><div><h1>Scout workbench</h1><p>A two-wheel scout lifts a free 2 g sample and carries it between fixed stands.</p></div><span class="environment">Windows host control</span></div>
+<div class="work"><section class="scene" aria-label="Live 3D scout test bench">
+<canvas id="view" tabindex="0" aria-label="3D test bench. Drag or use arrow keys to orbit. Plus and minus zoom. Home resets the view."></canvas>
+<div class="overlay" id="annotations" aria-hidden="true"><span id="sampleLabel">2 g sample</span></div>
+<div class="sceneTop"><div class="sceneStatus"><i id="lamp"></i><b id="status" role="status">Connecting</b></div><output id="timer">— s</output></div>
+<div class="sceneFoot"><div><b id="phase">Waiting for Gazebo</b><span>25 mm floor grid</span></div><div class="camera"><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="home" title="Reset camera">Reset view</button></div></div>
+<p id="canvasError" hidden></p></section>
+<aside class="run"><h2>Trial controls</h2><fieldset id="conditions"><legend>Hand condition</legend><label><input type="radio" name="hands" value="both" checked><span>Grasp sample</span></label><label><input type="radio" name="hands" value="open"><span>Keep hands open</span></label></fieldset>
+<button id="action" class="primary" disabled>Start simulation</button><div class="otherActions"><button id="restart" class="secondary" disabled>New run</button><button id="stop" class="secondary" disabled>Stop</button></div>
+<p id="note" aria-live="polite">Connecting to the simulation service.</p>
+<div class="key"><h3>Read the rig</h3><dl><dt><i class="swatch orange"></i> Orange</dt><dd>Loose sample</dd><dt><i class="swatch ochre"></i> Ochre</dt><dd>Balancing chassis</dd><dt><i class="swatch blue"></i> Teal</dt><dd>Fingers and supports</dd></dl></div></aside></div>
+<section class="instruments"><div class="stripHead"><h2>Live measurements</h2><span>Positive wheel rotation drives forward along +X.</span></div><dl class="meters">
+<div><dt>Left wheel</dt><dd><strong id="left">—</strong><span>rad/s</span></dd><small id="leftTorque">Torque —</small></div><div><dt>Right wheel</dt><dd><strong id="right">—</strong><span>rad/s</span></dd><small id="rightTorque">Torque —</small></div><div><dt>Axle speed</dt><dd><strong id="speed">—</strong><span>mm/s</span></dd><small id="request">Request —</small></div><div><dt>Body pitch</dt><dd><strong id="pitch">—</strong><span>°</span></dd></div><div><dt>Sample above pickup</dt><dd><strong id="height">—</strong><span>mm</span></dd></div></dl>
+</section>
+<footer><p><b>Camera</b> Drag to orbit · Wheel or + / − to zoom</p><p id="provenance">Awaiting first world frame.</p></footer>
+</main><script src="scout_live_scene.js"></script><script src="scout_live.js"></script></body></html>

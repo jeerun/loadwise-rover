@@ -1,0 +1,521 @@
+{
+  "schema": "loadwise-scout-floor-audit/1",
+  "course_plan_sha256": "508da1c11a72fa427f33d052b3f141b9d5cb5b09d38f7dcc8a8949496c844e41",
+  "runs": {
+    "flat-2ms": {
+      "contact_messages": 12998,
+      "checks": {
+        "recovery_rms_pitch_deg": true,
+        "max_y_m": true,
+        "final_max_abs_x_m": true,
+        "final_max_abs_speed_mps": true,
+        "final_rms_pitch_deg": true,
+        "max_mother_planar_shift_m": true,
+        "upright": true,
+        "station": true,
+        "forward_reverse": true,
+        "passage": true,
+        "side": true,
+        "deck": true,
+        "wheel_floor": true,
+        "carrier_wall": true
+      },
+      "measurements": {
+        "recovery_rms_pitch_deg": 0.20038352617189567,
+        "max_abs_pitch_deg": 7.082822598421794,
+        "max_y_m": 2.482611338727736e-12,
+        "station_max_error_m": 0.001268293405933374,
+        "final_max_abs_x_m": 0.0010017203888541201,
+        "final_max_abs_speed_mps": 0.0023813943402322736,
+        "final_rms_pitch_deg": 0.034953416762917265,
+        "terminal_x_m": -0.00023263852514018396,
+        "forward_mps": 0.4839811738761926,
+        "reverse_mps": -0.48398119712506743,
+        "max_mother_planar_shift_m": 5.058984683287664e-17,
+        "min_deck_gap_m": 0.02202639839077658,
+        "min_corridor_margin_m": 0.05599999999896657
+      },
+      "crossings": {
+        "outbound_floor_cable": {
+          "enter_s": 5.70147655526062,
+          "exit_s": 5.788529519221767,
+          "axle_peak_z_m": 0.023999931171832443,
+          "peak_abs_pitch_deg": 0.6657584587909534,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "outbound_floor_ramp": {
+          "enter_s": 7.724955570972582,
+          "exit_s": 8.80376210833356,
+          "axle_peak_z_m": 0.02399993117156101,
+          "peak_abs_pitch_deg": 1.4854962579259017,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "return_floor_cable": {
+          "enter_s": 19.75626642291042,
+          "exit_s": 19.842991845743434,
+          "axle_peak_z_m": 0.02399993117466452,
+          "peak_abs_pitch_deg": 0.6445693952989113,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "return_floor_ramp": {
+          "enter_s": 16.72120482614286,
+          "exit_s": 17.817428957086392,
+          "axle_peak_z_m": 0.023999931167517967,
+          "peak_abs_pitch_deg": 1.5305821407494167,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        }
+      },
+      "wheel_floor_positive_records": 12997,
+      "body_terrain_positive_records": 0,
+      "qualified_round_trip": true
+    },
+    "flat-1ms": {
+      "contact_messages": 25995,
+      "checks": {
+        "recovery_rms_pitch_deg": true,
+        "max_y_m": true,
+        "final_max_abs_x_m": true,
+        "final_max_abs_speed_mps": true,
+        "final_rms_pitch_deg": true,
+        "max_mother_planar_shift_m": true,
+        "upright": true,
+        "station": true,
+        "forward_reverse": true,
+        "passage": true,
+        "side": true,
+        "deck": true,
+        "wheel_floor": true,
+        "carrier_wall": true
+      },
+      "measurements": {
+        "recovery_rms_pitch_deg": 0.19760952658675576,
+        "max_abs_pitch_deg": 7.0974096021020685,
+        "max_y_m": 1.92373894591924e-12,
+        "station_max_error_m": 0.001269569393411718,
+        "final_max_abs_x_m": 0.0010014365730423626,
+        "final_max_abs_speed_mps": 0.002392054827053701,
+        "final_rms_pitch_deg": 0.03522685536149604,
+        "terminal_x_m": -0.00022961254643895382,
+        "forward_mps": 0.48400898008371274,
+        "reverse_mps": -0.4840089974924744,
+        "max_mother_planar_shift_m": 3.935549057272507e-17,
+        "min_deck_gap_m": 0.02213159985506133,
+        "min_corridor_margin_m": 0.05599999999909444
+      },
+      "crossings": {
+        "outbound_floor_cable": {
+          "enter_s": 5.701588460325084,
+          "exit_s": 5.788636579031528,
+          "axle_peak_z_m": 0.0239999827931724,
+          "peak_abs_pitch_deg": 0.6659085450698692,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "outbound_floor_ramp": {
+          "enter_s": 7.724943896383225,
+          "exit_s": 8.803640850511336,
+          "axle_peak_z_m": 0.023999982792702317,
+          "peak_abs_pitch_deg": 1.485595264592104,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "return_floor_cable": {
+          "enter_s": 19.756287452260562,
+          "exit_s": 19.843007182414578,
+          "axle_peak_z_m": 0.023999982793566584,
+          "peak_abs_pitch_deg": 0.6445535949968353,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        },
+        "return_floor_ramp": {
+          "enter_s": 16.721402049895246,
+          "exit_s": 17.817563023479998,
+          "axle_peak_z_m": 0.02399998279212876,
+          "peak_abs_pitch_deg": 1.530897454117869,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": false
+        }
+      },
+      "wheel_floor_positive_records": 25994,
+      "body_terrain_positive_records": 0,
+      "qualified_round_trip": true
+    },
+    "obstacles-2ms": {
+      "contact_messages": null,
+      "checks": {
+        "recovery_rms_pitch_deg": true,
+        "max_y_m": true,
+        "final_max_abs_x_m": true,
+        "final_max_abs_speed_mps": true,
+        "final_rms_pitch_deg": true,
+        "max_mother_planar_shift_m": true,
+        "upright": true,
+        "station": true,
+        "forward_reverse": true,
+        "passage": true,
+        "side": true,
+        "deck": true,
+        "wheel_floor": null,
+        "carrier_wall": null
+      },
+      "measurements": {
+        "recovery_rms_pitch_deg": 0.20038352617189567,
+        "max_abs_pitch_deg": 7.082822598421794,
+        "max_y_m": 3.1846206266505916e-07,
+        "station_max_error_m": 0.0012674154104836965,
+        "final_max_abs_x_m": 0.0010017268031153087,
+        "final_max_abs_speed_mps": 0.00238141138205553,
+        "final_rms_pitch_deg": 0.03495369220806529,
+        "terminal_x_m": -0.0002326398243203822,
+        "forward_mps": 0.4956740461409236,
+        "reverse_mps": -0.48496920538586363,
+        "max_mother_planar_shift_m": 5.058984683287664e-17,
+        "min_deck_gap_m": 0.02202639839077658,
+        "min_corridor_margin_m": 0.05599999752503709
+      },
+      "crossings": {
+        "outbound_floor_cable": {
+          "enter_s": 5.70147655526062,
+          "exit_s": 5.803556465947354,
+          "axle_peak_z_m": 0.026804884610674217,
+          "peak_abs_pitch_deg": 6.0169907423243645,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": null
+        },
+        "outbound_floor_ramp": {
+          "enter_s": 7.72472762240002,
+          "exit_s": 8.785287523376015,
+          "axle_peak_z_m": 0.03299630574974838,
+          "peak_abs_pitch_deg": 4.711303232958349,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": null
+        },
+        "return_floor_cable": {
+          "enter_s": 19.756532603133248,
+          "exit_s": 19.859050403232587,
+          "axle_peak_z_m": 0.02694121266833463,
+          "peak_abs_pitch_deg": 4.637081626360556,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": null
+        },
+        "return_floor_ramp": {
+          "enter_s": 16.721204826066437,
+          "exit_s": 17.801780570654806,
+          "axle_peak_z_m": 0.03298792723264229,
+          "peak_abs_pitch_deg": 4.171216343522139,
+          "wheels": {},
+          "both_wheels_on_all_surfaces": null,
+          "witnessed_traversal": null
+        }
+      },
+      "wheel_floor_positive_records": null,
+      "body_terrain_positive_records": null,
+      "qualified_round_trip": null
+    },
+    "obstacles-2ms-repeat": {
+      "contact_messages": 13998,
+      "checks": {
+        "recovery_rms_pitch_deg": true,
+        "max_y_m": true,
+        "final_max_abs_x_m": true,
+        "final_max_abs_speed_mps": true,
+        "final_rms_pitch_deg": true,
+        "max_mother_planar_shift_m": true,
+        "upright": true,
+        "station": true,
+        "forward_reverse": true,
+        "passage": true,
+        "side": true,
+        "deck": true,
+        "wheel_floor": true,
+        "carrier_wall": true
+      },
+      "measurements": {
+        "recovery_rms_pitch_deg": 0.20038352617189567,
+        "max_abs_pitch_deg": 7.082822598421794,
+        "max_y_m": 3.1846206266505916e-07,
+        "station_max_error_m": 0.0012674154104836965,
+        "final_max_abs_x_m": 0.0010017268031153087,
+        "final_max_abs_speed_mps": 0.00238141138205553,
+        "final_rms_pitch_deg": 0.03495369220806529,
+        "terminal_x_m": -0.0002326398243203822,
+        "forward_mps": 0.4956740461409236,
+        "reverse_mps": -0.48496920538586363,
+        "max_mother_planar_shift_m": 5.058984683287664e-17,
+        "min_deck_gap_m": 0.02202639839077658,
+        "min_corridor_margin_m": 0.05599999752503709
+      },
+      "crossings": {
+        "outbound_floor_cable": {
+          "enter_s": 5.70147655526062,
+          "exit_s": 5.803556465947354,
+          "axle_peak_z_m": 0.026804884610674217,
+          "peak_abs_pitch_deg": 6.0169907423243645,
+          "wheels": {
+            "right/jacket": {
+              "positive_records": 32,
+              "first_s": 5.722,
+              "last_s": 5.784
+            },
+            "left/jacket": {
+              "positive_records": 64,
+              "first_s": 5.722,
+              "last_s": 5.784
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "outbound_floor_ramp": {
+          "enter_s": 7.72472762240002,
+          "exit_s": 8.785287523376015,
+          "axle_peak_z_m": 0.03299630574974838,
+          "peak_abs_pitch_deg": 4.711303232958349,
+          "wheels": {
+            "left/up": {
+              "positive_records": 460,
+              "first_s": 7.774,
+              "last_s": 8.236
+            },
+            "right/up": {
+              "positive_records": 230,
+              "first_s": 7.774,
+              "last_s": 8.236
+            },
+            "right/down": {
+              "positive_records": 243,
+              "first_s": 8.23,
+              "last_s": 8.72
+            },
+            "left/down": {
+              "positive_records": 486,
+              "first_s": 8.23,
+              "last_s": 8.72
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "return_floor_cable": {
+          "enter_s": 19.756532603133248,
+          "exit_s": 19.859050403232587,
+          "axle_peak_z_m": 0.02694121266833463,
+          "peak_abs_pitch_deg": 4.637081626360556,
+          "wheels": {
+            "right/jacket": {
+              "positive_records": 26,
+              "first_s": 19.776,
+              "last_s": 19.836
+            },
+            "left/jacket": {
+              "positive_records": 52,
+              "first_s": 19.776,
+              "last_s": 19.836
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "return_floor_ramp": {
+          "enter_s": 16.721204826066437,
+          "exit_s": 17.801780570654806,
+          "axle_peak_z_m": 0.03298792723264229,
+          "peak_abs_pitch_deg": 4.171216343522139,
+          "wheels": {
+            "left/up": {
+              "positive_records": 424,
+              "first_s": 17.334,
+              "last_s": 17.758
+            },
+            "right/up": {
+              "positive_records": 212,
+              "first_s": 17.334,
+              "last_s": 17.758
+            },
+            "right/down": {
+              "positive_records": 273,
+              "first_s": 16.79,
+              "last_s": 17.336
+            },
+            "left/down": {
+              "positive_records": 546,
+              "first_s": 16.79,
+              "last_s": 17.336
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        }
+      },
+      "wheel_floor_positive_records": 11975,
+      "body_terrain_positive_records": 0,
+      "qualified_round_trip": true
+    },
+    "obstacles-1ms": {
+      "contact_messages": 28000,
+      "checks": {
+        "recovery_rms_pitch_deg": true,
+        "max_y_m": true,
+        "final_max_abs_x_m": true,
+        "final_max_abs_speed_mps": true,
+        "final_rms_pitch_deg": true,
+        "max_mother_planar_shift_m": true,
+        "upright": true,
+        "station": true,
+        "forward_reverse": true,
+        "passage": true,
+        "side": true,
+        "deck": true,
+        "wheel_floor": true,
+        "carrier_wall": true
+      },
+      "measurements": {
+        "recovery_rms_pitch_deg": 0.19760952658675576,
+        "max_abs_pitch_deg": 7.0974096021020685,
+        "max_y_m": 2.271876178711052e-07,
+        "station_max_error_m": 0.0012687465801599629,
+        "final_max_abs_x_m": 0.0010014435776996562,
+        "final_max_abs_speed_mps": 0.002392074089367809,
+        "final_rms_pitch_deg": 0.035227174160206855,
+        "terminal_x_m": -0.00022961387782858699,
+        "forward_mps": 0.4870058321104257,
+        "reverse_mps": -0.4849835316961425,
+        "max_mother_planar_shift_m": 3.935549057272507e-17,
+        "min_deck_gap_m": 0.02213159985506133,
+        "min_corridor_margin_m": 0.05599999827878893
+      },
+      "crossings": {
+        "outbound_floor_cable": {
+          "enter_s": 5.701588460325084,
+          "exit_s": 5.803484059239628,
+          "axle_peak_z_m": 0.026939651332433374,
+          "peak_abs_pitch_deg": 5.371176435343198,
+          "wheels": {
+            "right/jacket": {
+              "positive_records": 54,
+              "first_s": 5.72,
+              "last_s": 5.787
+            },
+            "left/jacket": {
+              "positive_records": 108,
+              "first_s": 5.72,
+              "last_s": 5.787
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "outbound_floor_ramp": {
+          "enter_s": 7.724997697065872,
+          "exit_s": 8.785423615704287,
+          "axle_peak_z_m": 0.03298954722145002,
+          "peak_abs_pitch_deg": 4.7151428417392856,
+          "wheels": {
+            "left/up": {
+              "positive_records": 924,
+              "first_s": 7.772,
+              "last_s": 8.237
+            },
+            "right/up": {
+              "positive_records": 462,
+              "first_s": 7.772,
+              "last_s": 8.237
+            },
+            "right/down": {
+              "positive_records": 486,
+              "first_s": 8.23,
+              "last_s": 8.719
+            },
+            "left/down": {
+              "positive_records": 972,
+              "first_s": 8.23,
+              "last_s": 8.719
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "return_floor_cable": {
+          "enter_s": 19.75655244403688,
+          "exit_s": 19.858811196645885,
+          "axle_peak_z_m": 0.026890990660482554,
+          "peak_abs_pitch_deg": 4.547670659307086,
+          "wheels": {
+            "right/jacket": {
+              "positive_records": 63,
+              "first_s": 19.775,
+              "last_s": 19.837
+            },
+            "left/jacket": {
+              "positive_records": 126,
+              "first_s": 19.775,
+              "last_s": 19.837
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        },
+        "return_floor_ramp": {
+          "enter_s": 16.721402044443188,
+          "exit_s": 17.80216029337362,
+          "axle_peak_z_m": 0.032989188936919586,
+          "peak_abs_pitch_deg": 4.175828984229176,
+          "wheels": {
+            "left/up": {
+              "positive_records": 844,
+              "first_s": 17.33,
+              "last_s": 17.756
+            },
+            "right/up": {
+              "positive_records": 422,
+              "first_s": 17.33,
+              "last_s": 17.756
+            },
+            "right/down": {
+              "positive_records": 546,
+              "first_s": 16.788,
+              "last_s": 17.338
+            },
+            "left/down": {
+              "positive_records": 1092,
+              "first_s": 16.788,
+              "last_s": 17.338
+            }
+          },
+          "both_wheels_on_all_surfaces": true,
+          "witnessed_traversal": true
+        }
+      },
+      "wheel_floor_positive_records": 23947,
+      "body_terrain_positive_records": 0,
+      "qualified_round_trip": true
+    }
+  },
+  "step_sensitivity": {
+    "obstacles": {
+      "peak_pitch_difference_deg": 0.014587003680274435,
+      "terminal_x_difference_m": 3.02594649179521e-06,
+      "within_dispatch_step_limits": true
+    },
+    "flat": {
+      "peak_pitch_difference_deg": 0.014587003680274435,
+      "terminal_x_difference_m": 3.025978701230145e-06,
+      "within_dispatch_step_limits": true
+    }
+  }
+}

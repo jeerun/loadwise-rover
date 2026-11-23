@@ -1,0 +1,58 @@
+{
+  "schema": "loadwise-native-gazebo-window/1",
+  "source": "Windows Graphics Capture of the named Gazebo Sim client window, restricted to its PID and HWND",
+  "screen_captures": [
+    {
+      "file": "lift.png",
+      "sha256": "bf9f94b57c727bf5a3ea649d5a24576269ecd9de3c975111cc6465820e45490c",
+      "sim_s": 5.84,
+      "phase": "lift",
+      "scene_paused_through_capture": true,
+      "sample_world_xyz_m": [
+        0.10245559404758628,
+        0.0003136252948697034,
+        0.15521368494342996
+      ],
+      "body_world_xyz_m": [
+        0.04086993458101025,
+        0.00019645231467203952,
+        0.023999931494564232
+      ]
+    },
+    {
+      "file": "transfer.png",
+      "sha256": "e2b13c8ad0ec1fba6f85a334627323b94521a4ab862f43c77ca0aec8b8fb39cd",
+      "sim_s": 11.23,
+      "phase": "transfer",
+      "scene_paused_through_capture": true,
+      "sample_world_xyz_m": [
+        0.2424244875289603,
+        -0.005880001396438061,
+        0.15490012827922972
+      ],
+      "body_world_xyz_m": [
+        0.18023671965910437,
+        -0.0030073282781003003,
+        0.023999931579027533
+      ]
+    }
+  ],
+  "source_sha256_lf": {
+    "scripts/scout_gazebo_gui.py": "496390c1df4ed9cfc9dff5339b24f54b875beb1c8cc246375fcf4273996c7093",
+    "gazebo_bridge/scout_live.py": "45dfc7cc6322e5218dff1ca39cdc29f21d98d3d6d8ff6b2b51011c4009377b27"
+  },
+  "session_id": "place-585fa98ade364d00",
+  "discovered_scene_models": [
+    "balance_scout",
+    "source_table",
+    "receiving_table",
+    "specimen"
+  ],
+  "physics_samples": 1850,
+  "terminal_sim_s": 18.5,
+  "case": "both",
+  "window_closed_at_end": true,
+  "physics_receipt_sha256": "f52c11b62f105f93408ca53f7e4041eb0ace1cfc498e75743bb97958e5595408",
+  "canonical_sdf_sha256": "2c69bd65d1aee8db36bba04188cf007b023ffa9551c065f454c5530f60f34069",
+  "native_sdf_sha256": "a35f7d6db9fd038d1dd08284721c479eaf2aacc01348bd339b2d7d88e28f1ed0"
+}

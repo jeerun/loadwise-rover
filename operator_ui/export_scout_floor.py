@@ -1,0 +1,61 @@
+"""Make an offline, orbitable factory viewer from the four measured Gazebo journals."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from sim.scout_floor_scene import floor_scene
+
+STATIC = ROOT / "operator_ui/static"
+RESULTS = ROOT / "results/scout-live"
+OUTPUT = ROOT / "submission/Scout-Factory.html"
+
+
+def render():
+    index = json.loads((RESULTS / "factory-recordings.json").read_bytes())
+    catalog = {}
+    for mode, record in index.items():
+        archive = (RESULTS / record["journal"]).read_bytes()
+        raw = gzip.decompress(archive)
+        if hashlib.sha256(raw).hexdigest() != record["journal_sha256"]:
+            raise ValueError(f"Changed {mode} journal")
+        scene = floor_scene(mode)
+        rows = [json.loads(line) for line in raw.splitlines()]
+        if (scene["world_sha256"] != record["world_sha256"] or len(rows) != 651
+            or rows[0]["time_s"] != .01 or rows[-1]["time_s"] != 26
+            or any(row["case"] != mode or row["session_id"] != record["run_id"] for row in rows)):
+            raise ValueError(f"Geometry, identity or timeline differs for {mode}")
+        catalog[mode] = {"scene": scene, "frames_gzip": base64.b64encode(archive).decode("ascii")}
+    if set(catalog) != {"dispatch", "terrain", "crossing", "straight"}:
+        raise ValueError("All four trials are required")
+    text = (STATIC / "scout_floor.html").read_text(encoding="utf-8")
+    css = (STATIC / "scout_floor.css").read_text(encoding="utf-8")
+    text = text.replace('<link rel="stylesheet" href="scout_floor.css">', f"<style>{css}</style>")
+    entries = json.dumps(catalog, separators=(",", ":")).replace("<", "\\u003c")
+    bootstrap = '<script type="application/json" id="factory-recordings">' + entries + '</script>'
+    replay = (STATIC / "scout_floor_recording.js").read_text(encoding="utf-8")
+    text = text.replace('<script src="scout_live_scene.js">', bootstrap+"<script>"+replay+'</script><script src="scout_live_scene.js">')
+    for script in ("scout_live_scene", "scout_floor_art", "scout_floor_scene", "scout_floor"):
+        source = (STATIC / (script + ".js")).read_text(encoding="utf-8")
+        text = text.replace(f'<script src="{script}.js"></script>', "<script>"+source+"</script>")
+    if '<script src=' in text or 'href="scout_floor.css"' in text:
+        raise ValueError("Unbundled asset in offline viewer")
+    return text.encode()
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check",action="store_true")
+    args = cli.parse_args()
+    data = render()
+    if args.check:
+        if OUTPUT.read_bytes() != data:
+            raise SystemExit("Regenerate Scout-Factory.html from the measured journals.")
+    else:
+        OUTPUT.write_bytes(data)
+    print(f"{OUTPUT.name}  {len(data)} bytes  {hashlib.sha256(data).hexdigest()}")

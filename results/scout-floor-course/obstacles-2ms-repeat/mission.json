@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-balance-trial/1",
+  "name": "obstacles-2ms-repeat",
+  "mode": "active",
+  "step_s": 0.002,
+  "samples": 2600,
+  "control_producer": "Windows host, 100 Hz",
+  "engine": "Gazebo Sim 8, gz-physics-dartsim-plugin",
+  "clock": "Gazebo simulation seconds; row is observation before next held torque",
+  "fall_s": null,
+  "gains_total_torque": [
+    -0.05330053998512271,
+    -0.04388725388875111,
+    -0.11639228515834758,
+    -0.007583281439904103
+  ],
+  "plan_sha256": "5f509581a4e2fd58abc330f97a81f2f869d24ddefd1778cef175628dbeda263e",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "source_revision": "58c9a7ee76a3713a56f72ecb863331f3e133ca27",
+  "source_sha256_lf": {
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "gazebo_bridge/balance_trial.py": "d9146623476ec4c805fd0888e6bc44d16cddb82100ee7d7664b8cb75423e31c0",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/scout_floor_trial.py": "70205e6d8493116b1e9210ad90d7b322755d0395e5b3bf8796c72656cf7886d9",
+    "sim/scout_floor_course.py": "d7dbe5d5dee3b5099d35911dc29dab163d739d8117d0a9d6180030fae96c4fbc",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920"
+  },
+  "artifact_sha256": {
+    "world.sdf": "080724c4bef7aedb0276b507d3eac2316d1e416aae4acafcd7cac104e259bf5a",
+    "trace.csv": "6e89ec681ce443122da19f57e3aeea255edf662896e87f6410f7de9fc69586fe",
+    "poses.json.gz": "2aa86f527060a736b76e0f4509a6d074549582b45f0e7fc7d33aef56a1a01611",
+    "contact-packets.json.gz": "c95b68ab96817fd340cff56f2ccb12aaeb61f81b80e8931c82b05e7544c53e71"
+  },
+  "floor_case": "obstacles",
+  "contact_messages": 13998,
+  "course_plan_sha256": "508da1c11a72fa427f33d052b3f141b9d5cb5b09d38f7dcc8a8949496c844e41"
+}
