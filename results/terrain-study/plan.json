@@ -1,0 +1,15 @@
+{
+  "schema": "loadwise-terrain-plan/1",
+  "purpose": "Measure the finite wheel and pallet response when the truck crosses a shallow incline or a single raised floor joint. This host study explores a new surface outside the qualified flat-turn envelope.",
+  "surfaces": {
+    "flat": {"profile_xz_m": [[0,0],[7.5,0]]},
+    "ramp": {"profile_xz_m": [[0,0],[2.25,0],[4.25,0.14],[7.5,0.14]], "slab_thickness_m": 0.10},
+    "seam": {"profile_xz_m": [[0,0],[3.00,0],[3.00,0.012],[3.12,0.012],[3.12,0],[7.5,0]]}
+  },
+  "solid_width_m": 2.0,
+  "order": ["flat-2ms","ramp-2ms","seam-2ms","ramp-1ms","seam-1ms"],
+  "fixed": {"cargo_kg":30.0,"loaded_assembly_kg":89.0,"lift_m":0.45,"nominal_transport_mps":0.55,"control_period_s":0.02,"actuator_delay_s":0.08,"target_x_m":5.60,"reserve_before_line_m":0.12,"horizon_s":35.0},
+  "criteria": {"docked": "Base reaches x within (0,0.15] m before the line with |y| <= 0.12 m, |yaw| <= 5 degrees, planar speed <= 0.03 m/s for 15 consecutive ticks.", "retained": "During carry, the free pallet origin stays within 0.10 m longitudinally and 0.08 m laterally of its designed 0.69 m forward offset in the measured chassis frame.", "rollover_deg":60.0,"geometric_wheel_lift_indicator_m":0.002,"crossed": "All four wheel centers pass the ramp crest or the far edge of the joint."},
+  "rationale": "A 7% grade gives about 4 degrees of rigid tilt across a full wheelbase and has a 2 m run-in. The 12 mm vertical joint is 15% of the 80 mm tire radius, and the 120 mm slab width exceeds one hundred nominal integration-step motions at 0.55 m/s. A positive 2 mm sphere-to-surface gap is large relative to typical numerical penetration and is a geometric indicator only. No contact normal force is inferred.",
+  "comparisons": "Keep the identical pickup from the floor, lift, low speed, straight-line finite torque law, vehicle, friction and payload. No grade feed-forward, elevation detector or compensation. Repeat both non-flat conditions at 1 ms, and publish any differences in outcome, peak pitch/roll and wheel gap. Do not retune if a surface blocks the truck."
+}

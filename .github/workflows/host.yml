@@ -36,6 +36,8 @@ jobs:
       - run: python operator_ui/export_blind_corner.py --check
       - run: python gazebo_bridge/check_timing_sweep.py --check
       - run: python operator_ui/export_timing.py --check
+      - run: python gazebo_bridge/check_terrain.py --check
+      - run: python operator_ui/export_terrain.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |

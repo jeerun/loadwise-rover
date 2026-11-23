@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Floor trials — LoadWise Rover</title><style>{{CSS}}</style></head>
+<body><header><div>LOADWISE <strong>ROVER</strong></div><span>Test engineering</span></header>
+<main>
+<div class="title"><h1>Floor trials</h1><p>Five recorded drives across three surfaces. The host C++ governor commands the wheel drive while Gazebo tracks the forklift and its free pallet.</p></div>
+<div class="selectors"><div role="group" aria-label="Surface" id="surfaces"><button data-surface="flat">Flat floor</button><button data-surface="ramp">Ramp</button><button data-surface="seam">Raised seam</button></div><label>Physics step <select id="step"><option value="0.002">2 ms</option><option value="0.001">1 ms</option></select></label></div>
+<section class="sheet" aria-labelledby="run-title"><div class="sheethead"><h2 id="run-title">Recorded traverse</h2><span id="trial-id"></span></div>
+<div class="mainplot"><canvas id="drawing" aria-label="Measured x–z side elevation with forklift, free pallet and selected physical surface. Values are listed below."></canvas>
+<span class="scale-note">SIDE ELEVATION · X AND Z AT EQUAL SCALE</span></div>
+<div class="telemetry"><div><span>Base X</span><strong id="x">—</strong></div><div><span>Base Z</span><strong id="z">—</strong></div><div><span>Chassis pitch</span><strong id="pitch">—</strong></div><div><span>Pallet shift <small>from carry start</small></span><strong id="shift">—</strong></div></div>
+<div class="transport"><button id="play">Play</button><label for="scrub" class="sr">Simulation time</label><input id="scrub" type="range" min="0" max="1" value="0" step="1"><output id="clock">—</output></div>
+<div class="anchor"><span>Go to</span><button id="carry">Carry start</button><button id="peak">Peak pitch</button><button id="end">Final pose</button></div></section>
+<section class="floor" aria-labelledby="floor-title"><div><h2 id="floor-title">Static floor profile</h2><p id="surface-note"></p></div><canvas id="profile" aria-label="Terrain side profile with measured base station and an explicitly enlarged height axis."></canvas></section>
+<section class="details" aria-labelledby="result-title"><div><h2 id="result-title">Trial outcome</h2><p id="outcome" role="status" aria-live="polite"></p></div><a id="export" download>Save trial receipt</a></section>
+<p id="scope">One declared 30 kg load on project-defined surfaces. The recording shows host simulation at sampled instants. Hardware and native QNX terrain trials are outside this dataset.</p>
+<p id="error" role="alert"></p></main><script id="data" type="application/octet-stream">{{DATA}}</script><script>{{JS}}</script></body></html>
+

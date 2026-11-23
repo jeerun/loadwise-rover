@@ -1,0 +1,106 @@
+{
+  "schema": "loadwise-terrain-mission/1",
+  "run_id": "terrain-6a1c2ee6bb14f33f",
+  "surface": "seam",
+  "producer": "host-cpp-lockstep",
+  "step_s": 0.001,
+  "sample_step_s": 0.02,
+  "actuator_delay_s": 0.08,
+  "engine": "Gazebo Sim 8 / DART",
+  "loaded_parameters": {
+    "mass_kg": 89.0,
+    "com_m": [
+      0.24416292134831463,
+      0.0,
+      0.43113483146067416
+    ],
+    "inertia_kg_m2": [
+      [
+        3.7173899236891392,
+        0.0,
+        -4.610025794943821
+      ],
+      [
+        0.0,
+        17.50370435299625,
+        0.0
+      ],
+      [
+        -4.610025794943821,
+        0.0,
+        15.840362845973786
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "clock": "Gazebo simulation seconds since world start",
+  "outcome": "docked",
+  "terminal": {
+    "tick": 906,
+    "time_s": 18.14,
+    "phase": "carry",
+    "x_m": 5.48211665625215,
+    "y_m": 0.008936993459727201,
+    "z_m": -2.128577406482993e-08,
+    "speed_mps": 0.002098787025153806,
+    "roll_deg": 7.200840137993201e-10,
+    "pitch_deg": 2.903513795981662e-06,
+    "yaw_deg": 0.23128021235124618,
+    "pallet_forward_m": 0.6872862824295692,
+    "pallet_left_m": -9.231604578767492e-05,
+    "pallet_height_in_chassis_m": 0.42799998548489115,
+    "fork_q_m": 0.45000000025479603,
+    "pallet_lowest_world_z_m": 0.42799991715779895,
+    "nominal_mps": 0.0,
+    "issued_target_mps": 0.0,
+    "applied_tick": 902,
+    "target_mps": 0.0,
+    "reason": "CLEAR",
+    "steering_reason": "CLEAR",
+    "force_n": -1.5566003769890457,
+    "wheel_gap_fl_m": -3.8512806957435863e-08,
+    "wheel_gap_fr_m": -3.851833681178807e-08,
+    "wheel_gap_rl_m": -4.0532115302971405e-09,
+    "wheel_gap_rr_m": -4.058741384649345e-09
+  },
+  "examples": {
+    "max_abs_pitch_s": 12.02,
+    "max_signed_wheel_gap_s": 12.040000000000001
+  },
+  "all_wheels_past_feature_s": 13.8,
+  "load_retained": true,
+  "max_pallet_forward_error_m": 0.005120724157591905,
+  "max_pallet_lateral_error_m": 0.00010087390966219385,
+  "peak_abs_pitch_deg": 1.5531261741366333,
+  "peak_abs_roll_deg": 0.010031275959680324,
+  "max_wheel_surface_gap_m": 0.028694116269181266,
+  "samples_exceeding_2mm_wheel_gap": 18,
+  "samples": 907,
+  "plan_sha256": "32e4e24b871ef7ec6c873383e8b111c387bfbda0b8dddf12e1adfd45d7e4bcea",
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "source_revision": "99b7b3e34b6063751b02eb4552c1a174189473fc",
+  "source_sha256_lf": {
+    "gazebo_bridge/terrain_trial.py": "1852f35f9ce33ad691090dc3c300c3f6731e22aecbd642ec9bdff78226470427",
+    "sim/terrain_world.py": "9c2a24b63a559fb3ad08a074a81bbf2b70fccb8d2188ed0f4db330b6f85bad01",
+    "gazebo_bridge/crossing_trial.py": "362cf6ffb50bb188e616ea461865ffcc10e1ae2730f30313df8dac2bad6e0349",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "artifact_sha256": {
+    "trace.csv": "b1ba0f6b74534dbb2d423ebb3676501ed35b21215a46acc8472c0ad67fa7c076",
+    "commands.json.gz": "278cb7d3bf121ca6011b0797dff44879b67125a3661c15f70def2bc8e18ffbba",
+    "world.sdf": "88a5e2f9afc7507905834a58001861b7e36c5b1891a6887aa77e311be3a19405",
+    "poses.json.gz": "88d30a1308faa34c4aff5b1c5c7bede524ed2199d00f84b9887f11712bce3bf1"
+  }
+}
