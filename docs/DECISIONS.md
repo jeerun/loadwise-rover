@@ -14,3 +14,9 @@
 | Keep development private | The eventual public source, license, demonstration and submission are owner decisions. Current collaboration uses private GitHub, role issues, PRs and reproducible host CI. |
 | Commit the restricted stability demonstration on November 23 | The real QNX guest produced final commands on the same route used for the control comparison. The physics component independently checked contacts, slip, turnover and solver sensitivity. The gate preserves its original timing and tolerances. [Native gate](QNX_INTEGRATION_GATE.md) · [Physical measurements](PHYSICS_GATE.md) |
 | Report within-profile paired outcomes | The fixed and adaptive policies each ran three times per profile. The added blocks rotated profile order and included both policy orders for each profile. The offset comparison reversed direction in one block. Report individual outcomes and observed ranges. [Frozen replicate plan](../results/qnx_curved_replicates/plan.json) · [Measured differences](../results/qnx_curved_replicates/report.md) |
+
+## Instrument a small pallet and compare two axle configurations · 2026-11-23
+
+Use four reactions to estimate static center of pressure on a tabletop witness deck. Require a separately declared cargo profile for any comparison to a recorded QNX drive. Bench force measurements alone do not identify center-of-mass height. The first electrical fixtures are synthetic. [Calibration and scope](../hardware/witness-deck/README.md)
+
+Study the downhill suspension with two independently moving axle pairs. Compare physically locked axles to finite-force struts on identical terrain. Use a rigid 30 kg cargo and preserve source poses, axle travel and pitch across two physics steps. Keep the host mechanism study separate from the native QNX flat-route limits. [Measurement plan](../results/leveling-study/plan.json)

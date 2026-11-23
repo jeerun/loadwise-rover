@@ -17,6 +17,7 @@ import package_source
 
 ROOT = Path(__file__).resolve().parents[1]
 MOVIE = "submission/LoadWise-Rover.mp4"
+FIELD_MOVIE = "submission/LoadWise-Field-Report.mp4"
 FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
 LIVE = "results/robot_motion/live-terminal.json"
@@ -26,7 +27,16 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
+FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
+              "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
+              "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
+              "results/leveling-native-1ms/", "results/leveling-climb/", "results/leveling-climb-native/",
+              "results/leveling-climb-native-1ms/", "cad/leveling/", "results/chicane/", "results/driving-game/")
 EXPANDED = (
+    "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
+    "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",
+    "submission/Downhill-Drive.html", "submission/Grade-Drive.html",
+    "submission/Chicane-Challenge.html", "submission/Drive-3D.html", "submission/Drive-Practice.mp4", "submission/Drive-Practice.json",
     "submission/Blind-Corner.html", "submission/Blind-Corner-Field-Test.mp4", "submission/Blind-Corner-Field-Test.json",
     "results/blind-corner/README.md", "results/blind-corner/EXPERIMENT.md", "results/blind-corner/plan.json",
     "results/blind-corner/audit.json", "results/blind-corner/preview.png", "results/blind-corner/browser.json",
@@ -117,7 +127,9 @@ def expanded_assets(archive,prefix=""):
     frames = json.loads(archive.read(prefix+LIVE))["frame_sha256"]
     check(frames and all(re.fullmatch(r"frame-[0-9]+\.jpg",name) for name in frames),
           "Unexpected terminal screenshot path")
-    return (*EXPANDED,*(FRAMES+name for name in sorted(frames)))
+    field = sorted(name[len(prefix):] for name in archive.namelist()
+                   if name.startswith(prefix) and name[len(prefix):].startswith(FIELD_DIRS) and not name.endswith("/"))
+    return (*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)
 
 
 def boxes(data):
@@ -271,6 +283,7 @@ def verify(path):
             check(facts == {"bytes":entries[name].file_size, "sha256":sha(outer.read(name))}, "Digest mismatch: "+name)
         with zipfile.ZipFile(io.BytesIO(outer.read(SOURCE))) as source:
             contents = source_members(source,revision)
+            check(set(expanded) == set(expanded_assets(source, "loadwise-rover/")), "Incomplete field evidence")
             check(len(contents) == manifest["source_file_count"], "Source inventory count differs")
             for name in expanded:
                 check(sha(source.read("loadwise-rover/"+name)) == manifest["files"][name]["sha256"],
@@ -293,6 +306,42 @@ def verify(path):
         files = manifest["files"]
         crossing_evidence(outer,files)
         blind_corner_evidence(outer,files)
+        field = json.loads(outer.read("submission/LoadWise-Field-Report.json"))
+        movie_name = FIELD_MOVIE
+        field_duration = video_duration(outer.read(movie_name))
+        check(field["sha256"] == files[movie_name]["sha256"]
+              and manifest["recommended_film"] == dict(path=FIELD_MOVIE, seconds=field_duration)
+              and 0 < field_duration < 180
+              and abs(sum(scene["seconds"] for scene in field["scenes"]) - field_duration) < .1
+              and any(stream["codec_type"] == "audio" for stream in field["probe"]["streams"]),
+              "Field report film or duration does not match its recording")
+        driving = json.loads(outer.read("submission/Drive-Practice.json"))
+        game = "submission/Drive-3D.html"
+        clip = "submission/Drive-Practice.mp4"
+        check(driving["sha256"] == files[clip]["sha256"] and driving["evidence"]["source"] == game
+              and driving["evidence"]["html_sha256"] == files[game]["sha256"]
+              and driving["evidence"]["embedded_raster_images"] == 0
+              and abs(video_duration(outer.read(clip))-float(driving["probe"]["format"]["duration"])) <= .05,
+              "Driving film differs from the tested interactive build")
+        for asset, digest in field["evidence"]["assets"].items():
+            check(files[asset]["sha256"] == digest, "Field report used a different source: " + asset)
+        for page, receipt_path in (("Crossing-Timing", "timing-sweep/browser.json"),
+                                   ("Floor-Trials", "terrain-study/playback.json"),
+                                   ("Suspension-Lab", "leveling-study/playback.json"),
+                                   ("Downhill-Drive", "leveling-drive-approach/rolling-playback.json"),
+                                   ("Grade-Drive", "leveling-climb/grade-playback.json"),
+                                   ("Chicane-Challenge", "chicane/browser.json"),
+                                   ("Drive-3D", "driving-game/browser.json")):
+            browser = json.loads(outer.read("results/" + receipt_path))
+            check(browser["html_sha256"] == files["submission/" + page + ".html"]["sha256"]
+                  and browser["http_requests"] == 0, "Offline recording differs from the browser check: " + page)
+        tested_game = json.loads(outer.read("results/driving-game/browser.json"))
+        check(tested_game["image_requests"] == 0 and tested_game["yard_triangles"] > 1000
+              and tested_game["doorway_parallax"]["relative_to_door_px"],
+              "Missing geometric scene evidence")
+        for camera, digest in tested_game["screenshots"].items():
+            check(files[f"results/driving-game/{camera}.png"]["sha256"] == digest,
+                  "Packaged camera capture differs from its browser test: " + camera)
         rack = json.loads(outer.read("results/rack_decision/browser.json"))
         fork = json.loads(outer.read("results/forklift/browser.json"))
         check(rack["html_sha256"] == files["submission/Rack-Decision.html"]["sha256"]
@@ -327,7 +376,7 @@ def verify(path):
         thumb = outer.read(THUMBNAIL)
         check(len(thumb)>=24 and thumb.startswith(b"\x89PNG\r\n\x1a\n") and thumb[12:16]==b"IHDR" and
               all(struct.unpack(">II",thumb[16:24])), "Invalid gallery thumbnail")
-        return dict(private_source_revision=revision, film_seconds=seconds, source_files=len(contents),
+        return dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
                     kit_files=len(entries), bytes=path.stat().st_size, sha256=sha(path.read_bytes()))
 
 
@@ -362,6 +411,7 @@ def package(destination):
                     files[name] = dict(bytes=len(data),sha256=sha(data))
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
+                                recommended_film=dict(path=FIELD_MOVIE, seconds=video_duration(source.read("loadwise-rover/"+FIELD_MOVIE))),
                                 files=files)
                 add(MANIFEST,(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")

@@ -1,5 +1,9 @@
 # Local operator console
 
+Open **Drive the yard** and start an autonomous delivery. Use **Take control** or a drive key to take over. Orbit and cockpit cameras permit drag-to-look. The [switchback challenge](../submission/Chicane-Challenge.html) replays two native runs and scores actual gates, contact and docking.
+
+The mission console shows the selected rack in rear elevation with the combined center of mass. Under **Recordings**, open **Crossing timing**, **Floor trials** or **Leveling bench**. Each recording can also open from the extracted submission kit without a server. [Console screenshot](../results/field-console/desktop.png)
+
 Run the host bootstrap in [SETUP.md](SETUP.md). From the project root in PowerShell, launch the standard-library Python server and open the printed loopback address. The default port is 8765. Stop the server with Ctrl+C.
 
 ```powershell

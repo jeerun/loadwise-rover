@@ -6,7 +6,7 @@ The [18-second aisle-crossing clip](../submission/Aisle-Crossing.mp4) uses the p
 
 **Submission film.** The integration role maintains the project-produced English H.264/AAC film, its checksum receipt and the animated preview in this private repository. The 3D images project measured Gazebo link transforms onto the verified SDF geometry. The QNX guest supplies the motion commands and the terminal output. Microsoft Zira Desktop supplies narration. The earlier 164 s cut decoded through all 3,936 video frames. The 173 s cut adds three takeover trials and the timestep sensitivity finding. The interactive HTML and gallery use the same measured link transforms. Its standalone asset opens without an SDK or internet connection. [Offline browser check](../results/takeover/offline-browser.json) The four STEP assemblies and playfield are project assets. [Film](../submission/LoadWise-Rover.mp4) · [Media receipt](../submission/LoadWise-Rover.json) · [Motion data](../results/robot_motion/README.md) · [CAD provenance](../cad/README.md)
 
-The host baseline builds from the repository. The physics demonstrations use generated primitive geometry and the separately installed dependency environment. All required model parameters, small SDF worlds, source and compact measurements travel with the checkout. Optional video remains outside Git.
+The host baseline builds from the repository. The physics demonstrations use generated primitive geometry and the separately installed dependency environment. All required model parameters, small SDF worlds, source and compact measurements travel with the checkout. The compact judging films and playable demos are in Git.
 
 | Material | Origin and rights | Reproduction or access |
 |---|---|---|
@@ -57,3 +57,9 @@ The front-page comparison figure projects canonical profile geometry at one scal
 ## Pallet handling media
 
 The supplemental [21-second narrated clip](../submission/Forklift-Pickup.mp4) and [lift animation](../submission/forklift-lift.gif) use team-generated Gazebo shapes, seven recorded link transforms and the English Windows speech voice. Open CASCADE generated two additional colored STEP assemblies from the experimental geometry. Each media scene identifies its source run, poses and simulation interval. [Clip receipt](../submission/Forklift-Pickup.json) · [CAD round trip](../results/forklift/cad.json)
+
+The field-report footage comes from the team's forklift and QNX recordings and offline viewers. The encoder assigns each scene to source media time or a simulation interval with measured run IDs. All required artwork, sound and readings are included with the private source tree. The four-corner layout is team-authored. [Field-report source manifest](../submission/LoadWise-Field-Report.json) · [Witness deck](../hardware/witness-deck/README.md)
+
+The suspension STEP assemblies use the actual rolling rover mass model and a measured mid-grade pose. The illustrative guides are labeled separately. The exported solids were read back using Open CASCADE. [Assembly data, dimensions and validation](../cad/leveling/README.md)
+
+The practice renderer builds the yard, the exterior beyond the loading door and the rover from original meshes. The same world lights the interior and exterior. The offline game generates industrial surface markings and signs locally. The practice clip and its cover come from the final interactive scene. [Art sources](../results/driving-game/art.json) · [Capture record](../results/driving-game/capture.md)

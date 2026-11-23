@@ -1,0 +1,102 @@
+// Assemble the field report from the shipped recordings and the measured offline viewers.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {pathToFileURL} from "node:url";
+import {until,withBrowser} from "./chromium.mjs";
+
+const [python,chrome,ffmpeg,out]=process.argv.slice(2);
+if(!out) throw Error("Pass Python, Chrome, FFmpeg and a new capture directory.");
+await mkdir(out,{recursive:false});
+const sha=async file=>createHash("sha256").update(await readFile(file)).digest("hex");
+const capture={scenes:[],clip_index:[],evidence:{assets:{}}};
+function shot(seconds,caption,record) {
+  const prefix="s"+capture.scenes.length+"-";
+  const frames=Array.from({length:seconds*12},(_,i)=>prefix+String(i).padStart(3,"0")+".jpg");
+  capture.scenes.push({seconds,caption,frames});
+  capture.clip_index.push(record);
+  return {prefix,frames};
+}
+async function excerpt(source,start,seconds,caption){
+  const data=JSON.parse(await readFile(source.replace(".mp4",".json"),"utf8"));
+  assert.equal(await sha(source),data.sha256);assert.ok(start+seconds<=Number(data.probe.format.duration));
+  capture.evidence.assets[source]=data.sha256;
+  const {prefix}=shot(seconds,caption,{source,media_s:[start,start+seconds]});
+  execFileSync(ffmpeg,["-v","error","-n","-ss",String(start),"-i",source,"-t",String(seconds),
+    "-an","-vf","crop=1280:720:0:0,fps=12","-q:v","2","-start_number","0",path.join(out,prefix+"%03d.jpg")],
+    {windowsHide:true});
+}
+await excerpt("submission/Drive-Practice.mp4",1,8,"Ride along in the interactive practice yard. The browser predicts walking paths. Then examine what a native QNX controller actually commanded in the physical simulations.");
+await excerpt("submission/Forklift-Pickup.mp4",0,10,"Watch this forklift pick up a thirty-kilogram box. Our question is how a loaded robot should move when the floor or the traffic changes.");
+await excerpt("submission/LoadWise-Rover.mp4",49,10,"QNX runs the motion governor on this x86 guest. Gazebo on the host advances the rover, cart and pallet after each decision.");
+await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
+  await cdp("Emulation.setDeviceMetricsOverride",{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+  await cdp("Network.enable");
+  await cdp("Network.setBlockedURLs",{urls:["http://*","https://*","ws://*","wss://*"]});
+  async function open(name,api) {
+    const source="submission/"+name+".html";
+    capture.evidence.assets[source]=await sha(source);
+    await cdp("Page.navigate",{url:pathToFileURL(path.resolve(source)).href});
+    await until(()=>evaluate("Boolean(window."+api+")"),api,15000);
+    await evaluate(api+".ready.then(()=>true)");
+    return source;
+  }
+  async function play(source,api,start,end,seconds,caption,bindings){
+    const {frames}=shot(seconds,caption,{source,sim_s:[start,end],...bindings});
+    for(let i=0;i<frames.length;i++){
+      const t=start+(end-start)*i/(frames.length-1);
+      await evaluate(api+".seek("+t+");new Promise(done=>requestAnimationFrame(()=>done(true)))");
+      const snap=await cdp("Page.captureScreenshot",{format:"jpeg",quality:89});
+      await writeFile(path.join(out,frames[i]),Buffer.from(snap.data,"base64"));
+    }
+  }
+  const slopes=await open("Grade-Drive","gradeDrive");
+  await evaluate("gradeDrive.select('active','2ms');true");
+  const opposite=await evaluate("gradeDrive.state()");
+  await play(slopes,"gradeDrive",2.2,7.0,10,"A fixed load climbs on the left and descends on the right. Watch the axle travel reverse. The same QNX program commands both vehicles.",
+    {mode:"qnx-axle-reference",run_ids:[opposite.ascent.run_id,opposite.descent.run_id]});
+  const hill=await open("Downhill-Drive","downhillDrive");
+  await evaluate("downhillDrive.select('qnx','2ms');true");
+  const hillPair=await evaluate("downhillDrive.state()");
+  assert.equal(hillPair.approach,"qnx");
+  await play(hill,"downhillDrive",2.0,8.5,11,"Watch the front axle extend and the rear retract as these vehicles roll downhill. On the right, QNX sets both axle positions. Gazebo applies the forces.",
+    {mode:"qnx-axle-reference",run_ids:[hillPair.locked.run_id,hillPair.active.run_id]});
+  await play(hill,"downhillDrive",8.5,13.3,8,"Across the grade, RMS deck pitch was four degrees with locked axles and about five hundredths with active axles. Both revised runs reached the dock.",
+    {mode:"qnx-axle-reference",run_ids:[hillPair.locked.run_id,hillPair.active.run_id]});
+  const swerve=await open("Chicane-Challenge","chicaneChallenge");
+  await evaluate("chicaneChallenge.select('early','qnx-2ms');chicaneChallenge.reveal();true");
+  await play(swerve,"chicaneChallenge",1.65,5,9,"The raised box clears the first barrier with early steering. The late-run ghost clips its front right tire. Both responses came from the native QNX governor.",
+    {mode:"qnx-steering",run_ids:["chicane-cab8283bcd43f68e","chicane-68c243e7539d5ffd"]});
+  const timing=await open("Crossing-Timing","timingBench");
+  const pair=async()=>{
+    const state=await evaluate("timingBench.state()");
+    return {mode:state.mode,run_ids:[state.A.run_id,state.B.run_id]};
+  };
+  assert.equal((await pair()).mode,"qnx-2ms");
+  await play(timing,"timingBench",8.8,11.04,7,"We moved only the cart's departure. In these two native runs one cart cleared the lane. The other touched a fork tine.",await pair());
+  await evaluate("timingBench.choose('A',-1,'ordinary');timingBench.choose('B',-1,'zoned');timingBench.source('qnx-2ms');true");
+  await play(timing,"timingBench",9.4,14.1,7,"The mapped rover yielded and docked. In a separate parked-cart trial the speed limit added three point eight seconds.",await pair());
+  await evaluate("document.getElementById('late-case').click();true");
+  assert.equal((await pair()).mode,"host-2ms");
+  await play(timing,"timingBench",11.8,14.92,9,"Now the cart leaves five seconds later. In this host simulation the faster rover clears the crossing. The slower rover is still in its path.",await pair());
+  await play(timing,"timingBench",14.92,16.4,6,"At fourteen point nine seconds the cart hit the slower rover's front right wheel. Both carried the same load.",await pair());
+  const floor=await open("Floor-Trials","floorTrials");
+  async function terrain(key,start,end,seconds,caption) {
+    await evaluate("floorTrials.select("+JSON.stringify(key)+");true");
+    const state=await evaluate("floorTrials.state()");
+    assert.equal(state.key,key);
+    await play(floor,"floorTrials",start,end,seconds,caption,{mode:"host",run_ids:[state.run_id]});
+  }
+  await terrain("seam-2ms",10.3,13.3,7,"A separate ground test puts a twelve-millimetre floor joint under the wheels. The forklift kept the load and docked.");
+  await terrain("ramp-2ms",10.5,16.5,8,"The seven-percent ramp pitched the chassis about four degrees. Both runs crested it. Only the finer physics step met the docking criterion.");
+  const bench=await open("Suspension-Lab","suspensionLab");
+  const benchState=await evaluate("suspensionLab.select('2ms');suspensionLab.state()");
+  await play(bench,"suspensionLab",1.4,4.6,9,"On a stationary rig the wheel supports reproduce a downhill grade. The front axle extends and the rear retracts. The locked deck pitches four degrees.",
+    {mode:"host-bench",run_ids:[benchState.locked.run_id,benchState.active.run_id]});
+  capture.browser=info.product;assert.deepEqual(exceptions,[]);
+});
+await excerpt("submission/LoadWise-Rover.mp4",77,11,"The original rack experiment compared fixed and adaptive control on QNX. Low and centered cargo delivered faster with adaptation. Moving the load sideways gave mixed results.");
+await excerpt("submission/LoadWise-Rover.mp4",156,8,"Open a recording and export its evidence. You can trace an outcome to the vehicle pose, control decision and exact simulation run.");
+await writeFile(path.join(out,"capture.json"),JSON.stringify(capture,null,2)+"\n");

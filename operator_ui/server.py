@@ -23,7 +23,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sim.parameters import PROFILES, parameters
+from sim.parameters import PROFILES, SPEC, parameters
 from operator_ui import gazebo_records, native_launch, rack_records, robot_records, rollover_records, takeover_records, target_records
 
 STATIC = Path(__file__).with_name("static")
@@ -356,7 +356,13 @@ class Handler(BaseHTTPRequestHandler):
         query = parse_qs(url.query)
         try:
             recorded_pages = {"/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html",
-                              "/blind-corner": "Blind-Corner.html"}
+                              "/blind-corner": "Blind-Corner.html", "/timing": "Crossing-Timing.html",
+                              "/terrain": "Floor-Trials.html", "/suspension": "Suspension-Lab.html",
+                              "/downhill": "Downhill-Drive.html", "/grades": "Grade-Drive.html",
+                              "/chicane": "Chicane-Challenge.html", "/drive": "Drive-3D.html"}
+            # Local files link to siblings. Serve the same allowlist when opened over loopback.
+            for name in (*recorded_pages.values(), "Takeover-Replay.html", "Rack-Decision.html"):
+                recorded_pages["/" + name] = name
             if url.path in recorded_pages:
                 return self.reply((ROOT / "submission" / recorded_pages[url.path]).read_bytes(),
                                   "text/html; charset=utf-8",
@@ -371,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply((STATIC / name).read_bytes(), mime)
             if url.path == "/api/rack":
                 return self.reply(rack_records.rack_data(RESULTS))
-            if url.path in ("/", "/app.js", "/style.css", "/rollover", "/rollover.js", "/target", "/target.js",
+            if url.path in ("/", "/app.js", "/style.css", "/console.css", "/yard-reference.jpg", "/crossing-reference.png", "/rollover", "/rollover.js", "/target", "/target.js",
                             "/robot", "/robot.js", "/robot_scene.js", "/robot.css", "/takeover", "/takeover.js", "/takeover.css"):
                 files = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript"),
                          "/rollover": ("rollover.html", "text/html; charset=utf-8"),
@@ -385,13 +391,17 @@ class Handler(BaseHTTPRequestHandler):
                          "/takeover": ("takeover.html", "text/html; charset=utf-8"),
                          "/takeover.js": ("takeover.js", "text/javascript"),
                          "/takeover.css": ("takeover.css", "text/css"),
-                         "/style.css": ("style.css", "text/css")}
+                         "/style.css": ("style.css", "text/css"), "/console.css": ("console.css", "text/css"),
+                         "/crossing-reference.png": ("crossing-reference.png", "image/png"),
+                         "/yard-reference.jpg": ("yard-reference.jpg", "image/jpeg")}
                 name, mime = files[url.path]
                 return self.reply((STATIC / name).read_bytes(), mime)
             if url.path == "/api/catalog":
                 return self.reply({"records": list(catalog().values()), "token": self.server.token,
                                    "native_ready": bool(self.server.gazebo and self.server.native_owner),
                                    "profile_parameters": {p: parameters(p) for p in PROFILES},
+                                   "profile_geometry": {key: SPEC[key] for key in
+                                       ("base", "payload", "profiles", "wheel_radius_m", "contact_half_width_m")},
                                    "gazebo_ready": self.server.gazebo is not None and controller("route_governor").is_file(),
                                    "udp_ready": self.server.gazebo is not None and controller("route_governord").is_file(),
                                    "supervisor_ready": controller("governord").is_file(),

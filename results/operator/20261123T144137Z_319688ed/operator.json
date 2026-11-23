@@ -1,0 +1,30 @@
+{
+  "action": "search",
+  "parent_record": null,
+  "started_utc": "2026-11-23T14:41:37.362081+00:00",
+  "command": [
+    "python",
+    "bench/run_campaign.py",
+    "--controller",
+    "build/governor_cli.exe",
+    "--output",
+    "results/operator/20261123T144137Z_319688ed",
+    "--seed",
+    "7",
+    "--cases",
+    "2"
+  ],
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5",
+  "git_revision": "2ed48695a5f41befc747b3d9003232e8a9f1923b",
+  "git_source_status": "",
+  "source_sha256": {
+    "bench/run_campaign.py": "688c4a6887a040356e8d5078a564fdec2f9ab8be2dba5261cd2f18d4def42aba",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "src/governor_cli.cpp": "bdf8854c835731068d533c7ab07e7567ab00580ee38d4271dda093b90bdba09b",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25"
+  },
+  "controller_sha256": "79bd656cdaa9985bf88b23a622b1b6ba9ec121228729b9be772e5e54f0d83592",
+  "exit_code": 0,
+  "finished_utc": "2026-11-23T14:41:38.158298+00:00"
+}

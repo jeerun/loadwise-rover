@@ -6,18 +6,26 @@
   <meta name="color-scheme" content="light">
   <title>LoadWise Rover • Mission console</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/console.css">
   <script defer src="/app.js"></script>
 </head>
-<body>
+<body class="lab">
   <header><div class="wrap bar">
-    <a href="/" class="brand"><span class="mark" aria-hidden="true">L</span>LoadWise <b>Rover</b></a>
-    <nav aria-label="Workspace"><button id="missions" aria-pressed="true">Missions</button><button id="faults" aria-pressed="false">Fault lab</button><button id="supervisor" aria-pressed="false">Supervisor</button><a class="header-link" href="/rack">Rack decision</a><a class="header-link" href="/forklift">Pallet pickup</a><a class="header-link" href="/takeover">Takeover replay</a></nav>
-    <span class="environment"><i></i>Host simulation</span>
+    <a href="/" class="brand">LoadWise <b>Rover</b></a>
+    <nav aria-label="Workspace"><button id="missions" aria-pressed="true">Missions</button><button id="faults" aria-pressed="false">Fault lab</button><button id="supervisor" aria-pressed="false">Supervisor</button></nav>
+    <details class="record-index"><summary>Recordings</summary><div>
+      <a href="/drive">Drive the yard</a><a href="/chicane">Chicane challenge</a><a href="/timing">Crossing timing</a><a href="/grades">Uphill and downhill</a><a href="/downhill">Downhill drive</a><a href="/terrain">Floor trials</a><a href="/suspension">Leveling bench</a><a href="/blind-corner">Blind corner</a><a href="/crossing">Aisle crossing</a><a href="/rack">Rack decision</a><a href="/forklift">Pallet pickup</a><a href="/takeover">Takeover timing</a><a href="/robot">Rover playback</a>
+    </div></details>
   </div></header>
   <main class="wrap">
-    <section class="intro"><div><p class="eyebrow">GuardianLab / Operator workspace</p>
-      <h1 id="heading">Mission console</h1><p id="subtitle">Evaluate how a rigid payload changes turning and stopping on the flat route.</p>
-    </div><div class="actions"><a class="primary action" href="/blind-corner">Try the blind crossing →</a><a class="secondary action" href="/crossing">Aisle replay</a><a class="secondary action" href="/robot">Rover playback</a><button class="secondary" id="reset">Reset view</button></div></section>
+    <section class="intro"><div class="intro-title">
+      <h1 id="heading">Mission console</h1><p id="subtitle">Set a payload, run the route and inspect the wheel commands.</p>
+      <div class="intro-links"><a href="/timing">Crossing timing</a><a href="/grades">Uphill and downhill</a><button id="reset" type="button">Reset view</button></div>
+    </div><a class="study-link" href="/drive"><figure>
+      <img src="/yard-reference.jpg" width="880" height="348" alt="Loaded rover in the interactive transfer yard">
+      <figcaption>Driver station · browser simulation</figcaption>
+    </figure><div><span class="study-name">Drive the transfer yard <span aria-hidden="true">↗</span></span>
+      <p>Watch an autonomous delivery or take the wheel.</p></div></a></section>
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <div class="layout">
       <aside>
@@ -27,6 +35,8 @@
           <select id="engine"><option value="planar">Finite planar plant</option><option value="gazebo">Gazebo / DART</option><option value="udp">Gazebo / network governor</option></select>
           <label for="profile">Declared profile</label>
           <select id="profile"><option value="low_centered">Low / centered</option><option value="raised_centered">Raised / centered</option><option value="raised_offset">Raised / offset</option></select>
+          <figure id="profile-figure" hidden><canvas id="rack-plane" width="260" height="128" role="img" aria-label="Rear elevation of the selected rack and combined center of mass"></canvas>
+            <figcaption>Rear elevation <span>⊕ Combined COM</span></figcaption></figure>
           <label for="route-case">Route condition</label>
           <select id="route-case"><option value="ordinary">Turn and stop</option><option value="late_stop">Late stop</option><option value="producer-loss">Producer loss</option></select>
           <div id="step-control" hidden><label for="step">Physics step</label>
@@ -66,7 +76,7 @@
             <canvas id="plot" role="img" aria-label="Recorded motion trace"></canvas><p class="hint" id="plot-note"></p>
             <div class="readout"><strong id="sample-time">—</strong><input id="sample" type="range" min="0" max="0" value="0" aria-label="Inspect recorded sample"><output id="sample-values"></output></div>
           </section>
-          <section class="card comparison" id="comparison-panel"><div class="card-head"><div><p class="eyebrow">Same initial conditions</p><h2>Policy comparison</h2></div></div>
+          <section class="card comparison" id="comparison-panel"><div class="card-head"><h2>Policy comparison</h2></div>
             <div class="scroller"><table><thead><tr><th>Policy</th><th>Outcome</th><th>End time</th><th id="margin-head">Clearance</th><th id="risk-head">Envelope</th></tr></thead><tbody id="comparison"></tbody></table></div>
             <p id="criteria" class="hint"></p></section>
           <section class="card details"><h2>Decision record</h2><dl class="params" id="decisions"></dl></section>
@@ -84,7 +94,7 @@
             <p>Same cargo mass, route, controller build and time step. Times shown are for completed missions.</p>
             <div class="scroller"><table><thead><tr><th>Load profile</th><th>COM height</th><th>Lateral offset</th><th>Fixed</th><th>Adaptive</th></tr></thead><tbody id="matched"></tbody></table></div>
           </section>
-          <section class="card details" id="reduction-panel" hidden><div class="card-head"><div><p class="eyebrow">GuardianLab / local reduction</p><h2>Collision replay</h2></div></div>
+          <section class="card details" id="reduction-panel" hidden><div class="card-head"><h2>Collision replay</h2></div>
             <p id="reduction-summary"></p><div class="scroller"><table id="attempt-table"><thead><tr><th>Attempt</th><th>Change</th><th>Collision retained</th></tr></thead><tbody id="attempts"></tbody></table></div>
             <div class="actions"><button class="secondary" id="replay">Replay reduced case</button><button class="secondary" id="replay-all">Replay full campaign</button></div>
           </section>
