@@ -1,0 +1,214 @@
+{
+  "renderer": "Chrome/157.0.8103.80",
+  "source": "server",
+  "standalone_sha256": null,
+  "runs": {
+    "recovery-lever-1ms": {
+      "journal_sha256": "94af833936cf1a0e57d10879ab52e6b0ce18944c23177cbbc6691f07bf2cf458",
+      "world_sha256": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+      "run_id": "scout-floor-82f2b54f352930b8",
+      "checked_times": [
+        0.01,
+        1.32,
+        2.32,
+        3.56,
+        4.6000000000000005,
+        6.8,
+        17,
+        17.6,
+        18.84,
+        20.92,
+        29
+      ],
+      "markers": [
+        {
+          "label": "Grip",
+          "t": "3.56"
+        },
+        {
+          "label": "Lift",
+          "t": "4.6000000000000005"
+        },
+        {
+          "label": "Carry",
+          "t": "6.8"
+        },
+        {
+          "label": "Disturbance",
+          "t": "17"
+        },
+        {
+          "label": "Levers deploy",
+          "t": "17.6"
+        },
+        {
+          "label": "Wheel catch",
+          "t": "18.84"
+        },
+        {
+          "label": "Upright dwell",
+          "t": "20.92"
+        }
+      ]
+    },
+    "recovery-lever-2ms": {
+      "journal_sha256": "d988ed002d80a3f141cbc1ed3481e2d03f9754c3fde1a7e607d13e78e0b55756",
+      "world_sha256": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+      "run_id": "scout-floor-73835cbc6f44da5c",
+      "checked_times": [
+        0.01,
+        1.32,
+        2.32,
+        3.56,
+        4.6000000000000005,
+        6.8,
+        17,
+        17.56,
+        18.84,
+        20.84,
+        29
+      ],
+      "markers": [
+        {
+          "label": "Grip",
+          "t": "3.56"
+        },
+        {
+          "label": "Lift",
+          "t": "4.6000000000000005"
+        },
+        {
+          "label": "Carry",
+          "t": "6.8"
+        },
+        {
+          "label": "Disturbance",
+          "t": "17"
+        },
+        {
+          "label": "Levers deploy",
+          "t": "17.56"
+        },
+        {
+          "label": "Wheel catch",
+          "t": "18.84"
+        },
+        {
+          "label": "Specimen hits floor",
+          "t": "19.28"
+        },
+        {
+          "label": "Upright dwell",
+          "t": "20.84"
+        }
+      ]
+    },
+    "recovery-wheels-1ms": {
+      "journal_sha256": "f6bc9786b357c8500e2138df94c8070c32580947ecb0ebf136c61d89bf89c107",
+      "world_sha256": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+      "run_id": "scout-floor-a2bbe723a473dc2b",
+      "checked_times": [
+        0.01,
+        1.32,
+        2.32,
+        3.56,
+        4.6000000000000005,
+        6.8,
+        17,
+        17.6,
+        29
+      ],
+      "markers": [
+        {
+          "label": "Grip",
+          "t": "3.56"
+        },
+        {
+          "label": "Lift",
+          "t": "4.6000000000000005"
+        },
+        {
+          "label": "Carry",
+          "t": "6.8"
+        },
+        {
+          "label": "Disturbance",
+          "t": "17"
+        },
+        {
+          "label": "Wheels respond",
+          "t": "17.6"
+        }
+      ]
+    },
+    "recovery-wheels-2ms": {
+      "journal_sha256": "80f6a64cf00168780f3424ed54af1591fde1cdd4cd44d5bbfa04fe2a815fee17",
+      "world_sha256": "328675cebbb514976412718e267021ba45093624d653b906d62122bd32723713",
+      "run_id": "scout-floor-69ac6047514cce51",
+      "checked_times": [
+        0.01,
+        1.32,
+        2.32,
+        3.56,
+        4.6000000000000005,
+        6.8,
+        17,
+        17.56,
+        29
+      ],
+      "markers": [
+        {
+          "label": "Grip",
+          "t": "3.56"
+        },
+        {
+          "label": "Lift",
+          "t": "4.6000000000000005"
+        },
+        {
+          "label": "Carry",
+          "t": "6.8"
+        },
+        {
+          "label": "Disturbance",
+          "t": "17"
+        },
+        {
+          "label": "Wheels respond",
+          "t": "17.56"
+        },
+        {
+          "label": "Specimen hits floor",
+          "t": "18.28"
+        }
+      ]
+    }
+  },
+  "images": {
+    "server-lift.png": {
+      "sha256": "967e66526fcb0dd5d31bec9cf88796167814731c22c5d68a6e59a38f0c02553a",
+      "t": 6.28,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "server-carrying.png": {
+      "sha256": "713b54ce8689b272f266ba1a781a6a73c1a5b2de3841ae2fa2d32c62f6129756",
+      "t": 16.8,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "server-fallen.png": {
+      "sha256": "e7a8fc37451d3a2005b647b13312f87aef147857f5e11fda6453a8bdc16f053d",
+      "t": 17.48,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "server-pushing.png": {
+      "sha256": "db69d9913d30fa72c2a9a4a45788376fea2b00eb7f07a29556b6d44a16e4882b",
+      "t": 18.28,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "server-final.png": {
+      "sha256": "e292a66d3ea0946283370bc2c128cc9fa1f5c3e07a5b97a2c89e07b15823d27f",
+      "t": 29,
+      "run": "scout-floor-82f2b54f352930b8"
+    }
+  }
+}

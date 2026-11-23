@@ -1,0 +1,1328 @@
+{
+  "schema": "factory-clearance-review/1",
+  "runs": {
+    "handling-2g": {
+      "world_sha256": "36b0a39296c3090fa0878d8d16c2423ef305f7b3c8497d9178211a7450424812",
+      "displayed_journal_sha256": "7c0132b26022402d9d48d7faabc392c63bc047332436db040490c5dcc17fdc6a",
+      "pose_source": "results/scout-live/payload-weights/2g-1ms/control.ndjson.gz",
+      "frame_count": 3850,
+      "start_s": 0.01,
+      "end_s": 38.5,
+      "max_interval_s": 0.01,
+      "obstacles": {
+        "source/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": -0.9432,
+              "at_s": 3.58,
+              "overlap_gt_0_01mm_s": [
+                [
+                  3.58,
+                  4.64
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "pad_l/ledge",
+                "gap_mm": -0.8568,
+                "at_s": 3.5700000000000003,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    3.5700000000000003,
+                    4.55
+                  ]
+                ]
+              }
+            ]
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": -0.0458,
+              "at_s": 0.01,
+              "overlap_gt_0_01mm_s": [
+                [
+                  0.01,
+                  0.16
+                ]
+              ]
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 12.1149,
+              "at_s": 3.9
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 110.0082,
+              "at_s": 10.43
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 198.9911,
+              "at_s": 10.47
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 175.9754,
+              "at_s": 3.69
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/bracket": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 5.4668,
+              "at_s": 6.9
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 14.4542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": -8.0149,
+              "at_s": 9.33,
+              "overlap_gt_0_01mm_s": [
+                [
+                  8.33,
+                  9.91
+                ]
+              ],
+              "beam_axis_inside_s": [
+                [
+                  8.790000000000001,
+                  9.72
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "l/lift_core",
+                "gap_mm": -6.9349,
+                "at_s": 9.33,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    8.51,
+                    9.85
+                  ]
+                ],
+                "beam_axis_inside_s": [
+                  [
+                    8.790000000000001,
+                    9.72
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "source/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": 0.5634,
+              "at_s": 3.58
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 2.9542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 15.1149,
+              "at_s": 3.9
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": -0.0378,
+              "at_s": 32.63,
+              "overlap_gt_0_01mm_s": [
+                [
+                  32.63,
+                  32.76
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "pad_r/ledge",
+                "gap_mm": -0.0299,
+                "at_s": 32.63,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    32.63,
+                    32.7
+                  ]
+                ]
+              }
+            ]
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": -0.2605,
+              "at_s": 33.64,
+              "overlap_gt_0_01mm_s": [
+                [
+                  33.64,
+                  34.02
+                ]
+              ]
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 10.1978,
+              "at_s": 32.59
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 116.8284,
+              "at_s": 32.89
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 198.7069,
+              "at_s": 33.04
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 176.3811,
+              "at_s": 35.12
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/bracket": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": 4.8956,
+              "at_s": 35.36
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 14.3964,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 16.0197,
+              "at_s": 30.28
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": 2.9622,
+              "at_s": 32.63
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 2.8947,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "r/tip",
+              "gap_mm": 19.4784,
+              "at_s": 33.08
+            },
+            "other_overlaps": []
+          }
+        },
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.0863,
+              "at_s": 14.94
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 145.0126,
+              "at_s": 14.15
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 122.0721,
+              "at_s": 12.07
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 55.4898,
+              "at_s": 22.93
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 144.7991,
+              "at_s": 21.8
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "r/lift_sleeve",
+              "gap_mm": 121.487,
+              "at_s": 22.98
+            },
+            "other_overlaps": []
+          }
+        }
+      },
+      "largest_abs_pitch": {
+        "degrees": 7.10036,
+        "at_s": 0.02
+      },
+      "largest_abs_roll": {
+        "degrees": -0.00383,
+        "at_s": 32.85
+      },
+      "specimen_up_axis_tilt": {
+        "peak_deg": 6.69679,
+        "at_s": 32.92,
+        "final_deg": 0.0,
+        "final_center_m": [
+          1.1341978,
+          -0.0002902,
+          0.13
+        ]
+      },
+      "instrumented_table_machine_solver_records": {
+        "receiving_table::receiver::support / specimen::specimen::loose": {
+          "records": 4851,
+          "first_s": 33.633,
+          "last_s": 38.501
+        },
+        "source_table::source::support / specimen::specimen::loose": {
+          "records": 4671,
+          "first_s": 0.006,
+          "last_s": 4.779
+        }
+      }
+    },
+    "handling-4g": {
+      "world_sha256": "0fd8b53ab9bcfb999f1018c4ef5f1066e491068e46564d19a78be3f8e7aa53ed",
+      "displayed_journal_sha256": "ddc6f0421875edd8f4715122ee024b1885d28c866def1bdc0e8a7cf906f38250",
+      "pose_source": "results/scout-live/payload-weights/4g-1ms/control.ndjson.gz",
+      "frame_count": 3850,
+      "start_s": 0.01,
+      "end_s": 38.5,
+      "max_interval_s": 0.01,
+      "obstacles": {
+        "source/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": -0.9432,
+              "at_s": 3.58,
+              "overlap_gt_0_01mm_s": [
+                [
+                  3.58,
+                  4.65
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "pad_l/ledge",
+                "gap_mm": -0.8568,
+                "at_s": 3.5700000000000003,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    3.5700000000000003,
+                    4.55
+                  ]
+                ]
+              }
+            ]
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": -0.0458,
+              "at_s": 0.01,
+              "overlap_gt_0_01mm_s": [
+                [
+                  0.01,
+                  0.16
+                ],
+                [
+                  3.83,
+                  3.93
+                ],
+                [
+                  4.34,
+                  4.42
+                ]
+              ]
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 12.1206,
+              "at_s": 3.91
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 110.0014,
+              "at_s": 9.02
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 198.9917,
+              "at_s": 14.02
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 175.9754,
+              "at_s": 3.69
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/bracket": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 5.0647,
+              "at_s": 5.97
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 14.4542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": -8.0117,
+              "at_s": 6.3,
+              "overlap_gt_0_01mm_s": [
+                [
+                  6.0,
+                  7.0200000000000005
+                ]
+              ],
+              "beam_axis_inside_s": [
+                [
+                  6.1000000000000005,
+                  6.63
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "l/lift_core",
+                "gap_mm": -6.9317,
+                "at_s": 6.3,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    6.04,
+                    6.8500000000000005
+                  ]
+                ],
+                "beam_axis_inside_s": [
+                  [
+                    6.1000000000000005,
+                    6.63
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "source/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": 0.5634,
+              "at_s": 3.58
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 2.9542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 15.1206,
+              "at_s": 3.91
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": -0.0434,
+              "at_s": 32.63,
+              "overlap_gt_0_01mm_s": [
+                [
+                  32.63,
+                  32.77
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "pad_r/ledge",
+                "gap_mm": -0.0327,
+                "at_s": 32.63,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    32.63,
+                    32.7
+                  ]
+                ]
+              }
+            ]
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": -0.0615,
+              "at_s": 33.64,
+              "overlap_gt_0_01mm_s": [
+                [
+                  33.63,
+                  33.82
+                ]
+              ]
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 10.9692,
+              "at_s": 32.61
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 111.6777,
+              "at_s": 30.26
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 198.9539,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 175.7963,
+              "at_s": 35.12
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/bracket": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 4.1414,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 14.4501,
+              "at_s": 33.63
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": -3.5337,
+              "at_s": 30.28,
+              "overlap_gt_0_01mm_s": [
+                [
+                  28.95,
+                  33.63
+                ]
+              ],
+              "beam_axis_inside_s": [
+                [
+                  29.7,
+                  31.310000000000002
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "l/lift_core",
+                "gap_mm": -2.4537,
+                "at_s": 30.28,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    29.14,
+                    32.79
+                  ]
+                ],
+                "beam_axis_inside_s": [
+                  [
+                    29.7,
+                    31.310000000000002
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "receiver/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 8.6404,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 13.1883,
+              "at_s": 33.64
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 27.8671,
+              "at_s": 33.1
+            },
+            "other_overlaps": []
+          }
+        },
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.006,
+              "at_s": 14.620000000000001
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 144.9917,
+              "at_s": 14.56
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 122.0054,
+              "at_s": 11.49
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 55.9788,
+              "at_s": 22.61
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 145.0008,
+              "at_s": 6.0600000000000005
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "r/lift_sleeve",
+              "gap_mm": 121.9787,
+              "at_s": 22.66
+            },
+            "other_overlaps": []
+          }
+        }
+      },
+      "largest_abs_pitch": {
+        "degrees": 7.10036,
+        "at_s": 0.02
+      },
+      "largest_abs_roll": {
+        "degrees": 1e-05,
+        "at_s": 33.78
+      },
+      "specimen_up_axis_tilt": {
+        "peak_deg": 3.78697,
+        "at_s": 33.1,
+        "final_deg": 0.0,
+        "final_center_m": [
+          1.1567087,
+          -2.16e-05,
+          0.13
+        ]
+      },
+      "instrumented_table_machine_solver_records": {
+        "receiving_table::receiver::support / specimen::specimen::loose": {
+          "records": 4858,
+          "first_s": 33.626,
+          "last_s": 38.501
+        },
+        "source_table::source::support / specimen::specimen::loose": {
+          "records": 4772,
+          "first_s": 0.006,
+          "last_s": 4.812
+        }
+      }
+    },
+    "handling-8g": {
+      "world_sha256": "444be9fc1f7a0ce7ecd390d74c997e31951ee11bc20395cf467a8448c6f48564",
+      "displayed_journal_sha256": "c32c85c95b5b128ffba25811ab0231e56950b19fd1ef71ac1f983559eb96d487",
+      "pose_source": "results/scout-live/payload-weights/8g-1ms/control.ndjson.gz",
+      "frame_count": 3850,
+      "start_s": 0.01,
+      "end_s": 38.5,
+      "max_interval_s": 0.01,
+      "obstacles": {
+        "source/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": -0.9432,
+              "at_s": 3.58,
+              "overlap_gt_0_01mm_s": [
+                [
+                  3.58,
+                  4.64
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "pad_l/ledge",
+                "gap_mm": -0.8568,
+                "at_s": 3.5700000000000003,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    3.5700000000000003,
+                    4.55
+                  ]
+                ]
+              }
+            ]
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": -0.0458,
+              "at_s": 0.01,
+              "overlap_gt_0_01mm_s": [
+                [
+                  0.01,
+                  0.16
+                ],
+                [
+                  3.83,
+                  3.92
+                ],
+                [
+                  4.33,
+                  4.38
+                ]
+              ]
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 12.1126,
+              "at_s": 3.91
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 110.0023,
+              "at_s": 7.25
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 198.9886,
+              "at_s": 11.620000000000001
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 175.9754,
+              "at_s": 3.69
+            },
+            "other_overlaps": []
+          }
+        },
+        "source/bracket": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 4.5828,
+              "at_s": 6.92
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 14.4542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": -8.1178,
+              "at_s": 7.03,
+              "overlap_gt_0_01mm_s": [
+                [
+                  6.93,
+                  7.140000000000001
+                ]
+              ],
+              "beam_axis_inside_s": [
+                [
+                  6.97,
+                  7.1000000000000005
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "l/lift_core",
+                "gap_mm": -7.0378,
+                "at_s": 7.03,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    6.94,
+                    7.12
+                  ]
+                ],
+                "beam_axis_inside_s": [
+                  [
+                    6.97,
+                    7.1000000000000005
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "source/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "pad_r/ledge",
+              "gap_mm": 0.5634,
+              "at_s": 3.58
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 2.9542,
+              "at_s": 0.01
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/tip",
+              "gap_mm": 15.1126,
+              "at_s": 3.91
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/support": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": 1.7734,
+              "at_s": 34.07
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 13.9665,
+              "at_s": 32.63
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 10.5252,
+              "at_s": 32.59
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/post": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 110.2378,
+              "at_s": 34.03
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 190.4504,
+              "at_s": 33.77
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 176.3248,
+              "at_s": 34.4
+            },
+            "other_overlaps": []
+          }
+        },
+        "receiver/bracket": {
+          "robot": {
+            "closest": {
+              "part": "pad_l/ledge",
+              "gap_mm": 4.3538,
+              "at_s": 35.550000000000004
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 39.1283,
+              "at_s": 27.830000000000002
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": -8.0934,
+              "at_s": 26.95,
+              "overlap_gt_0_01mm_s": [
+                [
+                  26.63,
+                  27.32
+                ]
+              ],
+              "beam_axis_inside_s": [
+                [
+                  26.75,
+                  27.18
+                ]
+              ]
+            },
+            "other_overlaps": [
+              {
+                "part": "l/lift_core",
+                "gap_mm": -7.0134,
+                "at_s": 26.95,
+                "overlap_gt_0_01mm_s": [
+                  [
+                    26.67,
+                    27.27
+                  ],
+                  [
+                    34.14,
+                    34.32
+                  ]
+                ],
+                "beam_axis_inside_s": [
+                  [
+                    26.75,
+                    27.18
+                  ],
+                  [
+                    34.17,
+                    34.300000000000004
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "receiver/stand_off": {
+          "robot": {
+            "closest": {
+              "part": "body/shell",
+              "gap_mm": 9.1948,
+              "at_s": 25.990000000000002
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 27.6345,
+              "at_s": 27.23
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 27.4849,
+              "at_s": 34.12
+            },
+            "other_overlaps": []
+          }
+        },
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.0383,
+              "at_s": 13.99
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 144.9901,
+              "at_s": 13.14
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "l/lift_sleeve",
+              "gap_mm": 122.0245,
+              "at_s": 9.93
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 55.7412,
+              "at_s": 22.05
+            },
+            "other_overlaps": []
+          },
+          "specimen": {
+            "closest": {
+              "part": "specimen/loose",
+              "gap_mm": 144.9145,
+              "at_s": 21.05
+            },
+            "other_overlaps": []
+          },
+          "visual_guides": {
+            "closest": {
+              "part": "r/lift_sleeve",
+              "gap_mm": 121.7397,
+              "at_s": 22.1
+            },
+            "other_overlaps": []
+          }
+        }
+      },
+      "largest_abs_pitch": {
+        "degrees": 7.10036,
+        "at_s": 0.02
+      },
+      "largest_abs_roll": {
+        "degrees": 0.00422,
+        "at_s": 33.9
+      },
+      "specimen_up_axis_tilt": {
+        "peak_deg": 5.65653,
+        "at_s": 33.77,
+        "final_deg": 0.81461,
+        "final_center_m": [
+          1.1980027,
+          0.0081461,
+          0.0094484
+        ]
+      },
+      "instrumented_table_machine_solver_records": {
+        "source_table::source::support / specimen::specimen::loose": {
+          "records": 4873,
+          "first_s": 0.006,
+          "last_s": 5.274
+        }
+      }
+    },
+    "crossing": {
+      "world_sha256": "b921b29f2498c32fbf155d367361995fd31cf9d0e3e1d49b8da8cac4ca319f53",
+      "displayed_journal_sha256": "d5dd7a3d4ed4f90946b0734cc5cbb5b253759716d453292f7c2556702f5aaf7b",
+      "pose_source": "results/scout-live/factory-view/crossing/frames.ndjson.gz",
+      "frame_count": 651,
+      "start_s": 0.01,
+      "end_s": 26.0,
+      "max_interval_s": 0.04,
+      "obstacles": {
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 55.9957,
+              "at_s": 18.080000000000002
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 55.9998,
+              "at_s": 18.76
+            },
+            "other_overlaps": []
+          }
+        }
+      },
+      "crossing_solver_pair_summary": {
+        "balance_scout::left::tire / ground::floor::ground": 12994
+      }
+    },
+    "dispatch": {
+      "world_sha256": "87e5b6703a4c468a8abe18c0ba1a77af601462b28df8b06cd81d17f94f7d9221",
+      "displayed_journal_sha256": "d3a359229eb8f43af427896df8d61134c3c93a6e5a2dbcf208884cb5129e503c",
+      "pose_source": "results/scout-live/floor/frames.ndjson.gz",
+      "frame_count": 651,
+      "start_s": 0.01,
+      "end_s": 26.0,
+      "max_interval_s": 0.04,
+      "obstacles": {
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.0,
+              "at_s": 19.32
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 56.0,
+              "at_s": 7.44
+            },
+            "other_overlaps": []
+          }
+        }
+      }
+    },
+    "straight": {
+      "world_sha256": "b921b29f2498c32fbf155d367361995fd31cf9d0e3e1d49b8da8cac4ca319f53",
+      "displayed_journal_sha256": "6b6b063c499914d1e41188eb04487a78df64194de92c1c1526e62dc647b177b0",
+      "pose_source": "results/scout-live/crossing/straight-2ms/frames.ndjson.gz",
+      "frame_count": 651,
+      "start_s": 0.01,
+      "end_s": 26.0,
+      "max_interval_s": 0.04,
+      "obstacles": {
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.0,
+              "at_s": 18.080000000000002
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 56.0,
+              "at_s": 18.76
+            },
+            "other_overlaps": []
+          }
+        }
+      },
+      "crossing_solver_pair_summary": {
+        "balance_scout::left::tire / ground::floor::ground": 12989,
+        "balance_scout::body::shell / cross_trolley::tray::trolley_shell": 1134
+      }
+    },
+    "terrain": {
+      "world_sha256": "080724c4bef7aedb0276b507d3eac2316d1e416aae4acafcd7cac104e259bf5a",
+      "displayed_journal_sha256": "6538aa6a689faffe5fdee6e2bf6892c3a3441b19a732dba01416ef50f072ddc4",
+      "pose_source": "results/scout-live/factory-view/terrain/frames.ndjson.gz",
+      "frame_count": 651,
+      "start_s": 0.01,
+      "end_s": 26.0,
+      "max_interval_s": 0.04,
+      "obstacles": {
+        "north_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "left/tire",
+              "gap_mm": 56.0,
+              "at_s": 19.32
+            },
+            "other_overlaps": []
+          }
+        },
+        "south_wall/housing": {
+          "robot": {
+            "closest": {
+              "part": "right/tire",
+              "gap_mm": 56.0,
+              "at_s": 7.44
+            },
+            "other_overlaps": []
+          }
+        }
+      }
+    }
+  }
+}

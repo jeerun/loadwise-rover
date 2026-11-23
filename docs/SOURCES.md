@@ -6,6 +6,8 @@ The supplied pack reference register is dated 2026-11-22. Implementation referen
 
 ## Sources consulted for the implemented route on 2026-11-23
 
+The single-machine scout uses Gazebo Transport. Windows may ask about inbound access for its service helper. The installed unsigned Windows executable matched the libgz-transport13 13.5.0 package's SHA-256 in its local package manifest. [Gazebo Transport](https://gazebosim.org/libs/transport/) · [Microsoft firewall permissions](https://support.microsoft.com/en-gb/windows/security/firewall/risks-of-allowing-apps-through-windows-firewall)
+
 * For the in-scene pickup scale we inspected the installed Gazebo Msgs 10 protobuf definitions and the upstream version-10 sources on 2026-11-23. Each contact can contain multiple point wrenches. The instrument sums the vertical reactions on the named pickup surface, checks their opposing pair and retains one result per simulation timestamp. Generated API pages were unavailable during this check. [Contact schema](https://raw.githubusercontent.com/gazebosim/gz-msgs/gz-msgs10/proto/gz/msgs/contact.proto) · [Joint wrench](https://raw.githubusercontent.com/gazebosim/gz-msgs/gz-msgs10/proto/gz/msgs/joint_wrench.proto) · [Wrench](https://raw.githubusercontent.com/gazebosim/gz-msgs/gz-msgs10/proto/gz/msgs/wrench.proto) · [Held-out calibration](../results/scout-live/scale-calibration/README.md)
 
 

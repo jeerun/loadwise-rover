@@ -45,6 +45,8 @@ Pixi installs the locked Win64 Gazebo environment under `%LOCALAPPDATA%\LoadWise
 
 ### Live two-wheel scout on Windows
 
+On Windows, Gazebo's service discovery tool may prompt for public and private inbound network access. Select **Cancel** for the single-machine demonstration. The recorded HTML opens directly from disk. The live browser binds to loopback. On the tested Windows x64 installation, `Library/libexec/gz/transport13/gz-transport-service.exe` was unsigned and its SHA-256 matched the installed `libgz-transport13 13.5.0` package manifest. The prompt's **Show more** control reveals the requesting executable's path. [Gazebo Transport](https://gazebosim.org/libs/transport/) · [Microsoft's firewall guidance](https://support.microsoft.com/en-gb/windows/security/firewall/risks-of-allowing-apps-through-windows-firewall)
+
 From a checkout with the host venv and the locked Gazebo installation above, launch the three-dimensional factory course.
 
 ```powershell

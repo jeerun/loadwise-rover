@@ -2,6 +2,8 @@
 
 ## Compact scout fixtures
 
+**Loaded fall and recovery.** The same free scout carries its six prismatic grasp axes, two wheel drives, two fixed lever mounts and two torque-limited hinge joints in one Gazebo world. The specimen is a separate body. The host injects a brief backward couple and suspends wheel balancing to initiate the fall. The recovery controller qualifies shell contact and rest, drives both levers, catches the vehicle with its wheels, then verifies a sustained upright hold. A matched control keeps the levers folded. The factory viewer renders 25 measured poses per frame and plays the original journal for each response and integration step. In the Mechanism camera the dashed overlay identifies idealized prismatic joints. Material surfaces and reported contacts come from the simulated solids. [Integrated model and controls](../results/scout-combined/README.md)
+
 The factory's **Pick, carry & place** configuration has two torque-driven wheels, a free chassis and six prismatic arm joints. The stand measures the named specimen-to-table contact wrenches before pickup. Both the displayed estimate and the 100 Hz actuator record use simulation timestamps. The selected 2, 4 or 8 g mass sets the specimen's inertia and mass. The balancing loop uses the same gains and wheel limits for all three cases. The 3D renderer consumes link poses from Gazebo. The offline file reads the same fields from sealed journals. [Weighing and transfer architecture](../results/scout-live/README.md) · [Source-table calibration](../results/scout-live/scale-calibration/README.md)
 
 

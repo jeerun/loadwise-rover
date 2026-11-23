@@ -2,9 +2,14 @@
 (() => {
  "use strict";
  const steel="#344b4b", galv="#788d89", paint="#34736a", cream="#dbd4ae", gold="#d7a34b", rubber="#233130", rust="#a55e40";
+ function panel(m,center,right,up,color){
+  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>center.map((v,i)=>v+a*right[i]+b*up[i]));
+  m.quad(...points,color);
+ }
  function warehouse(m){
   const {box,beam,cyl,sign}=m;
   // True metre dimensions: 2.8 m fascia height, 1.2 m pallets and a 2.1 m pedestrian door.
+  m.section?.("warehouse wall");
   for(const y of [-2.62,2.62]){
    box([2.2,y,1.45],[10,.10,2.9],"#b2b6a5");
    box([2.2,y-Math.sign(y)*.07,.42],[10,.06,.84],"#7b8b80");
@@ -19,6 +24,7 @@
     for(const offset of [.02,.44,.87,1.30,1.75])box([x+offset,wy-Math.sign(y)*.028,2.19],[.025,.033,.72],steel);
    }
   }
+  m.section?.("roof and lamps");
   for(const x of [-2.35,-.20,2.00,4.2,6.4]){
    beam([x,-2.60,2.74],[x,2.6,2.74],.05,steel);
    for(let i=0;i<8;i++)beam([x,-2.6+i*.65,2.72],[x,-2.275+i*.65,2.98],.024,galv);
@@ -27,6 +33,7 @@
   }
   for(const y of [-2.13,-1.4,-.68,.68,1.4,2.13]){box([2.0,y,3.01],[10.2,.57,.06],"#889b92");}
   // Loading bays. The open middle door frames the three-dimensional buildings beyond it.
+  m.section?.("loading bay");
   for(const y of [-2.08,2.08]){
    box([5.8,y,1.22],[.17,2.38,2.44],"#abb3a4");
    box([5.68,y,1.13],[.08,1.75,2.26],steel);
@@ -39,6 +46,7 @@
   for(const x of [8.5,10.7]){box([x,-1.85,.83],[1.9,2.2,1.67],"#879c99");box([x,-1.85,1.70],[2.06,2.36,.09],"#5b7474");}
   for(const y of [1.68,2.81,3.96]){box([9.1,y,.62],[2.4,1.05,1.23],y===1.68?rust:paint);for(let i=0;i<11;i++)box([7.885,y-.47+i*.09,.62],[.025,.032,1.18],"#526f68");}
   // Parked tug across the far apron, clear of the two-wheel course.
+  m.section?.("apron");
   box([7.6,-.18,.34],[.77,1.56,.29],"#49665f");box([7.60,.27,.77],[.75,.55,.64],"#b8ac83");
   box([7.217,.27,.88],[.018,.48,.24],"#65868a");box([7.6,.27,1.11],[.84,.67,.055],steel);
   for(const y of [-.70,.34])for(const x of [7.19,8.01]){cyl([x,y,.19],.19,.14,"x",rubber);cyl([x+(x<7.6?-.071:.071),y,.19],.093,.018,"x",galv);}
@@ -47,7 +55,8 @@
   for(let i=0;i<14;i++)box([-2.725,0,.09+i*.144],[.018,1.67,.127],"#84938b");
   sign([-2.713,0,1.29],[0,.54,0],[0,0,.13],0);
   // Storage pallets and wire against the wall; columns stay clear of the route.
-  for(const y of [-1.8,1.79])for(let col=0;col<3;col++){
+  m.section?.("storage rack");
+  for(const y of [-1.8,2.12])for(let col=0;col<3;col++){
    const x=.35+col*1.28;
    for(const h of [.08,.74,1.40]){
     box([x,y,h],[1.11,.55,.048],"#ac704c");box([x,y,h+.035],[1.06,.52,.023],"#947b59");
@@ -60,15 +69,18 @@
    for(const dx of [-.57,.57])for(const dy of [-.30,.30])box([x+dx,y+dy,.89],[.032,.032,1.78],paint);
   }
   // Inspection station floor paint, drain, movement witness and machine-area boundary.
+  m.section?.("floor marking");
+  const paintLine=(x,y,dx,dy,color)=>panel(m,[x,y,.00004],[dx/2,0,0],[0,dy/2,0],color);
   for(const signY of [-1,1]){
    const y=signY*.49;
-   for(let i=0;i<7;i++)box([-.45+i*.50,y,.00045],[.32,.011,.00055],"#ba9b57");
-   for(const x of [2.35,2.64])box([x,signY*.135,.00053],[.018,.10,.00055],cream);
-   for(let i=0;i<27;i++)box([-.45+i*.139,signY*1.09,.0005],[.061,.105,.0006],"#313e38");
+   for(let i=0;i<7;i++)paintLine(-.45+i*.50,y,.32,.011,"#ba9b57");
+   for(const x of [2.35,2.64])paintLine(x,signY*.135,.018,.10,cream);
+   for(let i=0;i<27;i++)paintLine(-.45+i*.139,signY*1.09,.061,.105,"#313e38");
   }
-  for(const x of [2.35,2.64])box([x,0,.00045],[.014,.20,.00055],cream);
-  sign([2.5,0,.001],[0,-.075,0],[.037,0,0],7);
-  for(const x of [.58,.80,1.98,2.16])sign([x,0,.0008],[0,-.018,0],[.010,0,0],6);
+  for(const x of [2.35,2.64])paintLine(x,0,.014,.20,cream);
+  sign([2.5,0,.00006],[0,-.075,0],[.037,0,0],7);
+  for(const x of [.58,.80,1.98,2.16])sign([x,0,.00006],[0,-.018,0],[.010,0,0],6);
+  m.section?.("inspection sign");
   for(const y of [-.54,.54]){box([2.55,y,.15],[.036,.036,.30],paint);sign([2.526,y,.27],[0,-.092,0],[0,0,.047],3);}
  }
  function dress(m,link,shapes,armed){
@@ -90,21 +102,6 @@
    box([.006,0,.0698],[.046,.063,.001],cream);sign([.006,0,.0705],[0,-.028,0],[.020,0,0],5);
    for(const side of [-1,1]){box([0,side*.0638,.042],[.058,.001,.021],steel);sign([0,side*.0644,.042],[side*.024,0,0],[0,0,.008],5);}
    for(const s of [-1,1]){box([0,s*.051,.010],[.024,.015,.027],steel);cyl([0,s*.064,0],.0055,.029,"y",galv);}
-   if(armed)for(const s of [-1,1]){
-    box([.025,s*.035,.067],[.016,.014,.010],"#335753");
-    cyl([.025,s*.035,.0725],.0058,.002,"z","#b8c4b2");
-   }
-  }
-  if(link.startsWith("carriage_")){
-   box([0,0,.0035],[.014,.008,.0035],"#a5bab0");
-   cyl([0,0,.006],.0027,.002,"z","#536866");
-  }
-  if(link.startsWith("forearm_")){box([-.008,0,.002],[.016,.0055,.0024],"#c5b48b");}
-  if(link.startsWith("pad_")){
-   const side=link.endsWith("_l")?1:-1;
-   box([0,side*.0034,.002],[.034,.0007,.009],"#467d7b");
-   for(const x of [-.011,.011]){cyl([x,side*.0038,.002],.0016,.0006,"y","#dce0c9");}
-   box([0,side*.0035,.008],[.033,.0008,.0024],"#e4b965");
   }
   if(link==="specimen"){
    const sample=shapes.find(s=>s.name==="loose");
@@ -121,9 +118,15 @@
    }
   }
   if(link==="trolley"){
-   box([0,0,.046],[.10,.10,.008],"#b89860");
-   for(const y of [-.031,.031])box([0,y,.0503],[.1,.007,.0015],steel);
-   for(const side of [-1,1]){sign([side*.053,0,.011],[0,side*.045,0],[0,0,.012],4);box([side*.053,0,-.038],[.002,.096,.012],rubber);}
+   const tray=shapes.find(s=>s.name==="trolley_shell");if(!tray)return;
+   const [dx,dy,dz]=tray.size,[x,y,z]=tray.pose;
+   panel(m,[x,y,z+dz/2+.00002],[dx*.48,0,0],[0,dy*.48,0],"#b89860");
+   for(const s of [-1,1]){
+    panel(m,[x,y+s*.031,z+dz/2+.00004],[.050,0,0],[0,.0035,0],steel);
+    const faceX=x+s*(dx/2+.00003);
+    sign([faceX,y,z+.011],[0,s*.045,0],[0,0,.012],4);
+    panel(m,[faceX,y,z-.038],[0,s*.048,0],[0,0,.006],rubber);
+   }
   }
   if(link==="left"||link==="right"){
    const s=link==="left"?1:-1;
@@ -135,17 +138,20 @@
   if(["north_wall","south_wall"].includes(link)){
    const v=shapes.find(k=>k.name==="housing");if(!v)return;
    const [x,y,z]=v.pose,[dx,dy,dz]=v.size,front=x-dx*.5,inside=y-Math.sign(y)*dy*.5;
-   // Recessed panels, hinges and warning marks follow the actual housing link.
+   // Painted doors and fasteners lie on the solver housing face. Layers are
+   // separated by micrometres to preserve depth order without narrowing the gate.
+   const s=Math.sign(y);
+   const sidePanel=(xx,zz,hx,hz,tone,offset)=>panel(m,[xx,inside-s*offset,zz],[s*hx,0,0],[0,0,hz],tone);
    for(let i=0;i<3;i++){
-    const xx=x-.193+i*.193,ys=inside+Math.sign(y)*.001;
-    box([xx,ys,.155],[.174,.003,.206],"#294e50");box([xx,ys-Math.sign(y)*.0017,.155],[.158,.001,.187],"#547572");
-    for(let n=0;n<5;n++)box([xx,ys-Math.sign(y)*.0023,.185+n*.012],[.110,.001,.003],"#2c4847");
-    box([xx+.054,ys-Math.sign(y)*.0025,.125],[.008,.001,.024],cream);
+    const xx=x-.193+i*.193;
+    sidePanel(xx,.155,.087,.103,"#294e50",.00002);sidePanel(xx,.155,.079,.0935,"#547572",.00004);
+    for(let n=0;n<5;n++)sidePanel(xx,.185+n*.012,.055,.0015,"#2c4847",.00006);
+    sidePanel(xx+.054,.125,.004,.012,cream,.00006);
    }
-   box([x,y,z+dz/2],[dx,dy,.004],galv);
-   for(const yp of [-.22,0,.22]){box([front-.001,y+yp,.19],[.002,.18,.13],"#b5b59d");}
-   sign([front-.004,y,.19],[0,-.11,0],[0,0,.052],link==="north_wall"?1:2);
-   sign([x,inside-Math.sign(y)*.0016,.053],[Math.sign(y)*.148,0,0],[0,0,.024],4);
+   panel(m,[x,y,z+dz/2+.00002],[dx/2,0,0],[0,dy/2,0],galv);
+   for(const yp of [-.22,0,.22])panel(m,[front-.00002,y+yp,.19],[0,-.09,0],[0,0,.065],"#b5b59d");
+   sign([front-.00004,y,.19],[0,-.11,0],[0,0,.052],link==="north_wall"?1:2);
+   sign([x,inside-s*.00006,.053],[s*.148,0,0],[0,0,.024],4);
   }
   if(link==="mother"){
    for(const x of [-.16,.16])for(const y of [-.098,.098]){box([x,y,.58],[.024,.024,.65],galv);}
@@ -153,5 +159,33 @@
    for(const s of [-1,1]){box([s*.321,0,.193],[.004,.367,.055],"#5a6e65");sign([s*.324,0,.193],[0,s*.114,0],[0,0,.024],4);}
   }
  }
- window.scoutFactoryArt={warehouse,dress};
+ // Capture the same primitives the GPU receives. Warehouse bounds are in world metres;
+ // attached finish remains in its measured link frame until the camera transforms it.
+ function geometryBounds(draw){
+  const bounds=[];let section="finish",serial=0;
+  const corners=(type,pts)=>bounds.push({name:section+"/"+type+"-"+(++serial),section,
+   min:[0,1,2].map(i=>Math.min(...pts.map(p=>p[i]))),max:[0,1,2].map(i=>Math.max(...pts.map(p=>p[i])))});
+  const extent=(type,c,h)=>corners(type,[c.map((v,i)=>v-h[i]),c.map((v,i)=>v+h[i])]);
+  const unit=a=>{const n=Math.hypot(...a);return a.map(x=>x/n);};
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  draw({
+   section:s=>{section=s;},
+   box:(c,d)=>extent("box",c,d.map(v=>v/2)),
+   cyl:(c,r,len,axis)=>extent("cylinder",c,["x","y","z"].map(k=>k===axis?len/2:r)),
+   quad:(a,b,c,d)=>corners("quad",[a,b,c,d]),
+   sign:(c,right,up)=>extent("sign",c,right.map((v,i)=>Math.abs(v)+Math.abs(up[i]))),
+   beam:(a,b,width)=>{
+    const axis=unit(b.map((v,i)=>v-a[i])),side=unit(cross(axis,Math.abs(axis[2])>.9?[0,1,0]:[0,0,1])),up=cross(axis,side);
+    const points=[a,b].flatMap(p=>[-1,1].flatMap(s=>[-1,1].map(t=>p.map((v,i)=>v+.5*width*(s*side[i]+t*up[i])))));
+    corners("beam",points);
+   }
+  });
+  return bounds;
+ }
+ const cameraProps=()=>geometryBounds(warehouse).filter(b=>b.section!=="floor marking");
+ const cameraTrim=(link,shapes,armed)=>{
+  if(!["north_wall","south_wall","mother","trolley","source","receiver"].includes(link))return [];
+  return geometryBounds(m=>dress(m,link,shapes,armed));
+ };
+ window.scoutFactoryArt={warehouse,dress,geometryBounds,cameraProps,cameraTrim};
 })();

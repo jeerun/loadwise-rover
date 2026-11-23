@@ -23,6 +23,7 @@ STATIC = ROOT / "operator_ui/static"
 FILES = {"scout_live.html":"text/html", "scout_live.js":"text/javascript",
          "scout_live.css":"text/css", "scout_live_scene.js":"text/javascript",
          "scout_floor.html":"text/html","scout_floor.css":"text/css",
+         "scout_floor_recording.js":"text/javascript",
          "scout_floor_art.js":"text/javascript","scout_floor.js":"text/javascript","scout_floor_scene.js":"text/javascript"}
 
 
@@ -47,7 +48,7 @@ class LiveSession:
         if self.floor:
             sdf = factory_world(mode,mass_g=mass_g)
             scene = factory_scene(mode,mass_g=mass_g)
-            scene["scenarios"] = list(self.modes)
+            scene["scenarios"] = [*self.modes, "recovery"]
             return scene, sdf
         sdf = make_world(STEP)
         return scene_from_sdf(sdf), sdf
@@ -190,6 +191,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_data(sim.state())
             if route==prefix+"scene":
                 return self.send_data({**sim.scene,"token":sim.token})
+            if sim.floor and route=="/api/floor-recovery-recordings":
+                from operator_ui.export_scout_floor import recovery_catalog
+                return self.send_data(recovery_catalog())
             if route=="/world.sdf":
                 return self.send_data(sim.sdf,"application/xml")
             file = route[1:]

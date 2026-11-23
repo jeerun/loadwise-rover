@@ -6,18 +6,132 @@
  function rot(q,p){const t=mul(cross(q,p),2);return add(p,add(mul(t,q[3]),cross(q,t)));}
  const I=[0,0,0,0,0,0,1];
  const point=(pose,offset)=>add(pose.slice(0,3),rot(pose.slice(3),offset));
- function linkage(poses){
-  const out=[],m=new Batch(out);
-  const rod=(a,b,size,tone)=>{if(Math.hypot(...sub(a,b))>.0004)m.beam(a,b,size,tone);};
-  const telescopic=(a,b,width)=>{const delta=sub(b,a);rod(a,b,width*.64,"#c8d6ca");rod(a,add(a,mul(delta,.56)),width,"#366964");};
-  for(const [key,sign] of [["l",1],["r",-1]]){
-   const c=poses["carriage_"+key],f=poses["forearm_"+key],j=poses["pad_"+key];if(!c||!f||!j)continue;
-   // The six measured joint frames drive these display-only guides. Origins match the factory SDF.
-   telescopic(point(poses.body,[.025,sign*.035,.037]),point(c,[0,0,0]),.006);
-   telescopic(point(c,[0,0,0]),point(f,[0,0,0]),.005);
-   const tip=point(f,[.020,0,0]);rod(tip,point(j,[0,0,0]),.0036,"#bcc9bb");
+ const unitAxes=[[1,0,0],[0,1,0],[0,0,1]], staticPose=I;
+ function cameraBox(id,center,axes,half){
+  const span=unitAxes.map((_,i)=>half.reduce((s,h,k)=>s+Math.abs(axes[k][i])*h,0));
+  return {id,center,axes,half,min:sub(center,span),max:add(center,span)};
+ }
+ function cameraProxy(id,b){return cameraBox(id,mul(add(b.min,b.max),.5),unitAxes,mul(sub(b.max,b.min),.5));}
+ function cameraWorldBox(b,p){
+  if(p===staticPose)return b;
+  return cameraBox(b.id,point(p,b.center),b.axes.map(v=>rot(p.slice(3),v)),b.half);
+ }
+ // Project a segment onto the three local box axes. Padding includes the complete near plane.
+ function firstHit(origin,delta,boxes,padding){
+  let fraction=1,obstacle=null;
+  for(const b of boxes){let near=0,far=fraction;
+   for(let k=0;k<3;k++){const a=b.axes[k],h=b.half[k]+padding;
+    const p=(origin[0]-b.center[0])*a[0]+(origin[1]-b.center[1])*a[1]+(origin[2]-b.center[2])*a[2];
+    const d=delta[0]*a[0]+delta[1]*a[1]+delta[2]*a[2];
+    if(Math.abs(d)<1e-9){if(Math.abs(p)>h){far=-1;break;}continue;}
+    const a0=(-h-p)/d,a1=(h-p)/d;near=Math.max(near,Math.min(a0,a1));far=Math.min(far,Math.max(a0,a1));if(near>far)break;
+   }
+   if(near<=far&&near<=fraction){fraction=near;obstacle=b.id;}
+  }return {fraction,obstacle};
+ }
+ class FactoryCamera{
+  constructor(links){
+   const armed=links.some(l=>l.name==="pad_l");this.links=[];
+   for(const link of links){
+    if(["body","left","right","trim","specimen","left_mount","right_mount","left_lever","right_lever"].includes(link.name)||/^(carriage|forearm|pad)_/.test(link.name))continue;
+    const boxes=link.visuals.map(v=>{
+     const half=v.type==="box"?mul(v.size,.5):[v.radius,v.radius,v.type==="sphere"?v.radius:v.length/2],q=v.pose.slice(3);
+     return cameraBox(link.name+"/"+v.name,v.pose.slice(0,3),unitAxes.map(a=>rot(q,a)),half);
+    });for(const b of scoutFactoryArt.cameraTrim?.(link.name,link.visuals,armed)??[])boxes.push(cameraProxy(link.name+"/"+b.name,b));
+    this.links.push({name:link.name,boxes});
+   }
+   this.props=(scoutFactoryArt.cameraProps?.()??[]).map(b=>cameraProxy("factory/"+b.name,b));
   }
-  return new Float32Array(out);
+  nearby(poses,focus,range){
+   const selected=[],within=b=>b.min.every((v,i)=>v<=focus[i]+range&&b.max[i]>=focus[i]-range);
+   for(const b of this.props)if(within(b))selected.push(b);
+   for(const group of this.links){
+    const p=poses[group.name];if(!p)continue;
+    if(!group.prev||p.some((v,i)=>v!==group.prev[i])){group.prev=[...p];group.world=group.boxes.map(b=>cameraWorldBox(b,p));}
+    for(const b of group.world)if(within(b)) selected.push(b);
+   }return selected;
+  }
+  resolve(mode,poses,eye,target,aspect){
+   const onboard=mode==="onboard",focus=onboard?point(poses.body,[0,0,.050]):target;
+   const radius=.004*Math.hypot(1,Math.tan((onboard?.99:.88)/2)*Math.hypot(1,aspect))+.004;
+   const distance=Math.hypot(...sub(eye,focus)),boxes=this.nearby(poses,focus,distance+.30);
+   let pivot=focus;
+   if(firstHit(pivot,[0,0,0],boxes,radius).obstacle){
+    // A returned solver pose may itself touch a cabinet. Move only the camera's aim.
+    const alternatives=[[0,0,.044],[0,0,.069],[0,0,.025],[0,.025,.045],[0,-.025,.045],[-.026,0,.045],[.026,0,.045]].map(v=>point(poses.body,v));
+    const clear=alternatives.find(p=>!firstHit(p,[0,0,0],boxes,radius).obstacle);
+    if(clear)pivot=clear;
+    else{
+     const overhead=boxes.filter(b=>pivot[0]>=b.min[0]-radius&&pivot[0]<=b.max[0]+radius&&pivot[1]>=b.min[1]-radius&&pivot[1]<=b.max[1]+radius);
+     pivot=[pivot[0],pivot[1],Math.max(pivot[2],...overhead.map(b=>b.max[2]))+radius+.005];
+    }
+   }
+   const wish=sub(eye,pivot),raw=firstHit(pivot,wish,boxes,radius);
+   const cap=(dir,hit)=>mul(dir,Math.max(0,hit.fraction-(hit.obstacle ? .0015 : 0)/(Math.hypot(...dir)||1)));
+   let delta=cap(wish,raw),adjustment=raw.obstacle?"shortened":"clear";
+   if(!onboard){
+    const pts=[point(poses.body,[0,0,.045]),poses.left,poses.right,poses.pad_l,poses.pad_r].filter(Boolean).map(p=>p.slice(0,3));
+    const witness=(offset)=>{const e=add(pivot,offset);return pts.reduce((n,p)=>n+Number(firstHit(e,sub(p,e),boxes,.001).obstacle!==null),0);};
+    const maxLength=Math.hypot(...wish),hidden=witness(delta);
+    if(raw.obstacle||hidden){
+     const horizontal=unit([wish[0],wish[1],0]),side=[-horizontal[1],horizontal[0],0];
+     const candidates=[delta];for(const [angle,z] of [[0,.78],[0,1.3],[.65,.85],[-.65,.85],[1.15,.65],[-1.15,.65],[Math.PI,.48],[0,3.8]]){
+      const d=mul(unit(add(add(mul(horizontal,Math.cos(angle)),mul(side,Math.sin(angle))),[0,0,z])),maxLength);
+      candidates.push(cap(d,firstHit(pivot,d,boxes,radius)));
+     }
+     let score=-Infinity;
+     for(const candidate of candidates){const len=Math.hypot(...candidate);if(len<.025)continue;
+      const similarity=dot(unit(candidate),unit(wish)),visibility=witness(candidate);
+      const value=(len/maxLength)*1.8+similarity*(mode==="orbit"?2.4:1.05)-.78*visibility;
+      if(value>score){score=value;delta=candidate;}
+     }
+     if(delta!==candidates[0])adjustment="alternate";
+    }
+   }
+   const actual=add(pivot,delta),lookAt=onboard?add(actual,sub(target,eye)):pivot;
+   return {eye:actual,target:lookAt,guard:{radius_m:radius,pivot,desired_eye:eye,desired_target:target,obstacle:raw.obstacle,adjustment,
+    near_sweep_clear:!firstHit(pivot,sub(actual,pivot),boxes,radius).obstacle,protected_boom_m:Math.hypot(...delta),proxy_count:boxes.length}};
+  }
+  track(result,mode,poses,state){
+   // Keep the previous usable angle during continuous playback. A seek or manual camera
+   // change gets a fresh solution. Both the sight boom and temporal eye segment must clear.
+   const {guard:g}=result,last=this.previous,dt=state.time_s-(last?.time_s??-Infinity);
+   const remember=()=>{this.previous={run:state.run_id,mode,time_s:state.time_s,eye:result.eye,pivot:g.pivot,wish:g.desired_eye,result};return result;};
+   if(!last||last.mode!==mode||last.run!==state.run_id||mode==="onboard"||dt<0||dt>.22)return remember();
+   if(dt===0)return last.result.guard.radius_m===g.radius_m&&last.wish.every((v,i)=>v===g.desired_eye[i])?last.result:remember();
+   const reach=Math.hypot(...sub(result.eye,g.pivot)),oldReach=Math.hypot(...sub(last.eye,g.pivot));
+   const boxes=this.nearby(poses,g.pivot,Math.max(reach,oldReach)+.08),alpha=1-Math.exp(-dt/.10);
+   const follow=add(last.eye,sub(g.pivot,last.pivot)),candidate=add(follow,mul(sub(result.eye,follow),alpha));
+   const clear=(a,b)=>!firstHit(a,sub(b,a),boxes,g.radius_m).obstacle;
+   if(clear(g.pivot,candidate)&&clear(last.eye,candidate)){
+    result.eye=candidate;g.protected_boom_m=Math.hypot(...sub(candidate,g.pivot));g.tracked=true;
+   }
+   return remember();
+  }
+ }
+ window.ScoutFactoryCamera=FactoryCamera;
+ function slideDiagram(poses,eye,project,environment){
+  // Only these six prismatic axes are drawn. Ends come from the measured parent/child
+  // frames; slide joint origins are the neutral transforms in the archived factory SDF.
+  const body=poses.body,axes=unitAxes.map(v=>rot(body.slice(3),v));
+  const shell=cameraBox("chassis",point(body,[0,0,.037]),axes,[.038,.064,.033]);
+  const obstacles=[...environment,shell],paths=[];
+  function axis(a,b){
+   const delta=sub(b,a);if(Math.hypot(...delta)<.0015)return;
+   const count=Math.max(4,Math.ceil(Math.hypot(...delta)/.002));let connected=false;
+   for(let i=0;i<=count;i++){const xyz=add(a,mul(delta,i/count)),v=sub(xyz,eye),xy=project(xyz);
+    // The last 0.5 mm is the marker surface. Cabinets, stands and the shell occlude the guide.
+    if(!xy||firstHit(eye,mul(v,Math.max(0,1-.0005/Math.hypot(...v))),obstacles,0).obstacle){connected=false;continue;}
+    paths.push((connected?"L":"M")+xy[0].toFixed(2)+" "+xy[1].toFixed(2));connected=true;
+   }
+  }
+  for(const [s,side] of [["l",1],["r",-1]]){
+   const carriage=poses["carriage_"+s],forearm=poses["forearm_"+s],pad=poses["pad_"+s];
+   axis(point(body,[.025,side*.035,.037]),carriage.slice(0,3));
+   axis(carriage.slice(0,3),forearm.slice(0,3));
+   axis(point(forearm,[.020,0,0]),pad.slice(0,3));
+  }
+  return paths.join(" ");
  }
  function matrix(a,b){return Array.from({length:16},(_,n)=>{const i=n%4,j=n-i;return a[i]*b[j]+a[i+4]*b[j+1]+a[i+8]*b[j+2]+a[i+12]*b[j+3];});}
  function look(eye,at){const z=unit(sub(eye,at)),x=unit(cross([0,0,1],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
@@ -76,20 +190,26 @@
   setCamera(name){this.mode=name;if(name==="chase"){this.yaw=-2.90;this.tilt=.33;this.zoom=1;}if(name==="orbit"){this.yaw=-2.54;this.tilt=.47;this.zoom=1;}if(name==="hands"){this.yaw=-1.04;this.tilt=.52;this.zoom=1;}this.onCamera?.(name);this.request();}
   reset(){this.setCamera("chase");}
   setModel(links){const gl=this.gl,data=[],m=new Batch(data);this.batches=[];
-   const armed=links.some(l=>l.name==="carriage_l");this.guideSource=null;this.guideCount=0;
+   this.cameraSolids=new FactoryCamera(links);
+   const armed=links.some(l=>l.name==="carriage_l");
    for(const link of links){const first=data.length/12;for(const v of link.visuals){if(link.name==="body"&&v.name==="shell")continue;m.pose=v.pose;const mat=link.name==="floor"?1:v.name==="tire"?2:0;
     if(v.type==="box")m.box([0,0,0],v.size,v.color,mat);else if(v.type==="sphere")m.sphere(v.radius,v.color.slice(0,3),mat);else if(v.type==="cylinder")m.cyl([0,0,0],v.radius,v.length,"z",v.color);}
     m.pose=I;scoutFactoryArt.dress(m,link.name,link.visuals,armed);this.batches.push({name:link.name,first,count:data.length/12-first});}
    const first=data.length/12;scoutFactoryArt.warehouse(m);this.batches.push({name:"set",first,count:data.length/12-first});
    if(this.buffer)gl.deleteBuffer(this.buffer);this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
-   if(!this.guideBuffer)this.guideBuffer=gl.createBuffer();this.bindVertices(this.buffer);
+   this.bindVertices(this.buffer);
    this.request();}
   bindVertices(buffer){const gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(const [i,count,offset] of [[0,3,0],[1,3,12],[2,3,24],[3,1,36],[4,2,40]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,48,offset);}}
-  draw(){if(!this.artReady||!this.current||!this.batches)return;const gl=this.gl,c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
-   const dpr=Math.min(1.75,devicePixelRatio||1);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
-   const body=this.poses.body;if(!body)return;const p=body.slice(0,3),q=body.slice(3),heading=rot(q,[1,0,0]),yaw=Math.atan2(heading[1],heading[0]),fwd=[Math.cos(yaw),Math.sin(yaw),0],side=[-fwd[1],fwd[0],0];
-   let eye,target;const x=p[0],mobile=w/h<1.18;
-   if(this.mode==="hands"&&this.poses.pad_l&&this.poses.pad_r){
+  cameraRequest(aspect){
+   const body=this.poses.body,p=body.slice(0,3),q=body.slice(3),heading=rot(q,[1,0,0]);
+   const yaw=Math.atan2(heading[1],heading[0]),fwd=[Math.cos(yaw),Math.sin(yaw),0],side=[-fwd[1],fwd[0],0];
+   let eye,target;const x=p[0],mobile=aspect<1.18;
+   if(this.mode==="mechanism"&&this.poses.left_lever&&this.poses.right_lever){
+    // Fixed world bearing keeps the fall visible while the body pitches through 90 degrees.
+    const center=point(body,[.008,0,.040]),pair=mul(add(this.poses.pad_l.slice(0,3),this.poses.pad_r.slice(0,3)),.5);
+    target=add(mul(center,.69),mul(pair,.31));target[2]=Math.max(.055,target[2]);
+    const d=(mobile?.39:.33)/this.zoom;eye=add(target,[d*.88,-Math.min(.095,d*.40),d*.57]);
+   }else if(this.mode==="hands"&&this.poses.pad_l&&this.poses.pad_r){
     const center=mul(add(this.poses.pad_l.slice(0,3),this.poses.pad_r.slice(0,3)),.5);
     target=add(mul(point(body,[.018,0,.046]),.48),mul(center,.52));
     const tight=clamp((x-.09)/.17,0,1)*clamp((1.08-x)/.20,0,1);
@@ -102,22 +222,29 @@
     const initial=clamp((x-.36)/.48,0,1),angle=-.9-initial*1.91;
     eye=add(p,add(mul(fwd,Math.cos(angle)*d),add(mul(side,Math.sin(angle)*d*(1-.34*tight)),[0,0,.13])));
     target=add(p,add(mul(fwd,.07),[0,0,.044]));}
+   return {eye,target};}
+  draw(){if(!this.artReady||!this.current||!this.batches)return;const gl=this.gl,c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+   const dpr=Math.min(1.75,devicePixelRatio||1);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+   const body=this.poses.body;if(!body)return;const p=body.slice(0,3),heading=rot(body.slice(3),[1,0,0]),yaw=Math.atan2(heading[1],heading[0]);
+   const x=p[0],requested=this.cameraRequest(w/h);
+   const solvedCamera=this.cameraSolids.resolve(this.mode,this.poses,requested.eye,requested.target,w/h);
+   const protectedCamera=this.cameraSolids.track(solvedCamera,this.mode,this.poses,this.current);
+   const {eye,target}=protectedCamera;
    const znear=.004,zfar=26,aspect=w/h,lens=1/Math.tan((this.mode==="onboard"?.99:.88)/2),pers=[lens/aspect,0,0,0,0,lens,0,0,0,0,(znear+zfar)/(znear-zfar),-1,0,0,2*znear*zfar/(znear-zfar),0];
    const vp=matrix(pers,look(eye,target)),litOrigin=[x+.15,0,.08];
    const light=matrix([1/1.48,0,0,0,0,1/1.48,0,0,0,0,-2/6,0,0,0,-1.01,1],look(add(litOrigin,mul(this.sun,2.15)),litOrigin));
    const batches=this.batches.filter(b=>b.count&&(b.name==="set"||this.poses[b.name]));
-   if(this.guideSource!==this.current){this.guideSource=this.current;this.guideCount=0;if(this.poses.pad_l&&this.poses.pad_r){const g=linkage(this.poses);this.guideCount=g.length/12;
-    gl.bindBuffer(gl.ARRAY_BUFFER,this.guideBuffer);gl.bufferData(gl.ARRAY_BUFFER,g,gl.DYNAMIC_DRAW);}}
    const pass=(u,m,depth)=>{gl.useProgram(u.program);gl.uniformMatrix4fv(u.vp,false,m);gl.uniformMatrix4fv(u.lightVP,false,light);
     if(!depth){gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.sun,this.sun);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.depthTexture);gl.uniform1i(u.depthTex,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.atlas);gl.uniform1i(u.labels,1);}
     this.bindVertices(this.buffer);for(const b of batches){if(depth&&b.name==="floor")continue;const pose=b.name==="set"?I:this.poses[b.name];gl.uniform4fv(u.q,pose.slice(3));gl.uniform3fv(u.pos,pose.slice(0,3));gl.drawArrays(gl.TRIANGLES,b.first,b.count);}
-    if(this.guideCount){this.bindVertices(this.guideBuffer);gl.uniform4fv(u.q,I.slice(3));gl.uniform3fv(u.pos,I.slice(0,3));gl.drawArrays(gl.TRIANGLES,0,this.guideCount);}
    };
    gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,1024,1024);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);pass(this.depth,light,true);gl.disable(gl.POLYGON_OFFSET_FILL);
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height);gl.clearColor(.65,.76,.78,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);pass(this.main,vp,false);
    const proj=xyz=>{const t=i=>vp[i]*xyz[0]+vp[4+i]*xyz[1]+vp[8+i]*xyz[2]+vp[12+i],d=t(3);return d<=0?null:[w*(1+t(0)/d)/2,h*(1-t(1)/d)/2];};
-   const centers={};for(const n of ["body","left","right","source","receiver","specimen","carriage_l","carriage_r","forearm_l","forearm_r","pad_l","pad_r"])if(this.poses[n])centers[n]=proj(this.poses[n]);
-   this.rendered={...this.current,renderer:"WebGL 2",camera:{mode:this.mode,eye,target,yaw_rad:this.yaw,zoom:this.zoom},heading_rad:yaw,triangle_count:batches.reduce((s,b)=>s+b.count/3,this.guideCount/3),guide_triangles:this.guideCount/3,projected_centers_px:centers};
+   const centers={};for(const n of ["body","left","right","source","receiver","specimen","carriage_l","carriage_r","forearm_l","forearm_r","pad_l","pad_r","left_lever","right_lever"])if(this.poses[n])centers[n]=proj(this.poses[n]);
+   if(this.onAxes){const show=this.drawAxes&&this.mode==="mechanism"&&this.poses.left_lever;
+    this.onAxes(show?slideDiagram(this.poses,eye,proj,this.cameraSolids.nearby(this.poses,p,Math.hypot(...sub(eye,p))+.20)):"",w,h);}
+   this.rendered={...this.current,renderer:"WebGL 2",camera:{mode:this.mode,eye,target,yaw_rad:this.yaw,zoom:this.zoom,guard:protectedCamera.guard},heading_rad:yaw,triangle_count:batches.reduce((s,b)=>s+b.count/3,0),guide_triangles:0,projected_centers_px:centers};
   }
  }
  window.ScoutFloorScene=FloorScene;

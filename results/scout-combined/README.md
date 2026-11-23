@@ -11,6 +11,8 @@ One simulated scout picked up a loose **4 g** specimen with two lipped hands and
 
 In the 1 ms active trial the sample had already traveled at least 379 mm and its bottom cleared the source tabletop by at least 25.2 mm throughout the last half-second before the impulse. The axle was 436.6 mm from its initial station, inside the machine opening. The specimen remained in recent bilateral finger contact on every 100 Hz sample from the impulse to the end. At 2 ms the final hand contacts lasted through 18.960 s. Positive shell/specimen and then floor/specimen contacts record the drop. The hands continued to receive the same closed-grip command during both recoveries.
 
+[Open the factory replay](../../submission/Scout-Factory.html) and select **Loaded scout · fall & recovery**. The **Disturbance** marker jumps to the backward tip. In the Mechanism camera, dashed guides show the prismatic joints between physical links. The 1 ms film follows a single recorded trajectory. [Watch the loaded fall](view/Loaded-Fall.mp4) · [Browser verification](view/offline.json)
+
 ### One mechanism change
 
 The first four trials used the existing rear trim mass. Its rear face projected 2 mm beyond the shell. The robot struck the floor and then rested on the trim at approximately −90°. At rest the shell sat 2 mm above the floor. The strict trigger required a settled shell within 0.6 mm of the floor, so both policies stayed in the fall phase. Those four failed attempts are in [original](original/) with complete records. For the second set we moved the fixed 6 g trim **3 mm forward**, including its inertia, visual and collision geometry. The registered criteria, actuator limits, clock, load and disturbance stayed the same. [Mechanical change](recessed-trim.json)
@@ -29,7 +31,7 @@ From the repository root, validate all eight original and revised executions wit
 python results/scout-combined/check.py --check
 ```
 
-For a new run on the verified Windows Gazebo installation, use its locked Pixi environment. Use a new output path for each run. The following PowerShell command follows the tested 1 ms lever setup. Registration pairs it with `--mode wheels` and repeats both at `--step .002`. To reproduce the original geometry, pass `--trim original`. The optional `--start-paused` switch is for the live viewer.
+For a new run on the verified Windows Gazebo installation, use its locked Pixi environment. Use a new output path for each run. The following PowerShell command follows the tested 1 ms lever setup. Registration pairs it with `--mode wheels` and repeats both at `--step .002`. To reproduce the original geometry, pass `--trim original`. The optional `--start-paused` switch starts the physics worker in its paused state.
 
 ```powershell
 & "$env:LOCALAPPDATA/pixi/bin/pixi.exe" run --locked --manifest-path "$env:LOCALAPPDATA/LoadWise/gazebo-harmonic/pixi.toml" python gazebo_bridge/combined_recovery_trial.py --mode lever --trim recessed --step .001 --out build/combined-reproduction-01

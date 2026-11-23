@@ -1,6 +1,6 @@
 # Two-wheel factory scout
 
-**Pick, carry & place** installs two independently raised, extended and closed wrists on the balancing scout. Its fingers move a loose rectangular specimen between two fixed supports through a 320 mm opening. Four **Wheel-only chassis** courses share the same factory viewer. Each fresh trial runs Gazebo Sim 8 / DART and its controller on the Windows host. The viewer renders the actual moving links. The telescoping covers, vehicle trim and building detail are display geometry. [Recorded factory](../../submission/Scout-Factory.html) · [Factory manipulation audit](handling/audit.json) · [Measured mass and balance](payload-weights/audit.json)
+**Pick, carry & place** installs two independently raised, extended and closed wrists on the balancing scout. Its fingers move a loose rectangular specimen between two fixed supports through a 320 mm opening. Four **Wheel-only chassis** courses share the same factory viewer. Each fresh trial runs Gazebo Sim 8 / DART and its controller on the Windows host. The viewer renders the actual moving links. Wrists and fingers follow their measured links. Vehicle paint and building detail are display geometry. [Recorded factory](../../submission/Scout-Factory.html) · [Factory manipulation audit](handling/audit.json) · [Measured mass and balance](payload-weights/audit.json)
 
 ## Launch a fresh factory run
 

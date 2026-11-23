@@ -1,0 +1,275 @@
+{
+  "schema": "loadwise-factory-camera/1",
+  "scope": "Seven Gazebo pose journals sampled every tenth published frame, 2.23:1 and 0.85:1 views. Orbit sampled at four bearings, plus Chase, Onboard and armed Hands. Each published frame was also checked during continuously tracked playback. The independent test uses box-segment separating axes. Sphere/cylinder solids use conservative oriented boxes. The near plane lies inside the padded eye sweep.",
+  "totals": {
+    "tests": 7242,
+    "old_sweeps_intersecting": 2322,
+    "corrected_sweeps_intersecting": 0,
+    "continuous_frames": 19380
+  },
+  "records": {
+    "dispatch": {
+      "journal_sha256": "d3a359229eb8f43af427896df8d61134c3c93a6e5a2dbcf208884cb5129e503c",
+      "tests": 792,
+      "old_sweeps_intersecting": 248,
+      "min_eye_clearance_mm": 9.381,
+      "obstructions": {
+        "mother/deck": 196,
+        "wheel_fr/tire": 2,
+        "wheel_fl/tire": 2,
+        "mother/finish/sign-24": 2,
+        "south_wall/finish/quad-2": 6,
+        "north_wall/finish/quad-2": 4,
+        "south_wall/finish/quad-5": 2,
+        "south_wall/finish/quad-10": 6,
+        "north_wall/finish/quad-10": 4,
+        "south_wall/finish/quad-13": 2,
+        "south_wall/finish/quad-18": 7,
+        "north_wall/finish/quad-18": 4,
+        "south_wall/finish/quad-21": 2,
+        "south_wall/housing": 3,
+        "south_wall/finish/quad-25": 1,
+        "factory/inspection sign/sign-692": 2,
+        "factory/inspection sign/sign-694": 2,
+        "south_wall/finish/quad-17": 1
+      }
+    },
+    "terrain": {
+      "journal_sha256": "6538aa6a689faffe5fdee6e2bf6892c3a3441b19a732dba01416ef50f072ddc4",
+      "tests": 792,
+      "old_sweeps_intersecting": 248,
+      "min_eye_clearance_mm": 9.381,
+      "obstructions": {
+        "mother/deck": 196,
+        "wheel_fr/tire": 2,
+        "wheel_fl/tire": 2,
+        "mother/finish/sign-24": 2,
+        "south_wall/finish/quad-2": 6,
+        "north_wall/finish/quad-2": 4,
+        "south_wall/finish/quad-5": 2,
+        "south_wall/finish/quad-10": 6,
+        "north_wall/finish/quad-10": 4,
+        "south_wall/finish/quad-13": 2,
+        "south_wall/finish/quad-18": 8,
+        "north_wall/finish/quad-18": 4,
+        "south_wall/finish/quad-21": 2,
+        "south_wall/housing": 2,
+        "south_wall/finish/quad-25": 2,
+        "factory/inspection sign/sign-692": 2,
+        "factory/inspection sign/sign-694": 2
+      }
+    },
+    "crossing": {
+      "journal_sha256": "d5dd7a3d4ed4f90946b0734cc5cbb5b253759716d453292f7c2556702f5aaf7b",
+      "tests": 792,
+      "old_sweeps_intersecting": 246,
+      "min_eye_clearance_mm": 8.938,
+      "obstructions": {
+        "mother/deck": 196,
+        "wheel_fr/tire": 2,
+        "wheel_fl/tire": 2,
+        "mother/finish/sign-24": 2,
+        "south_wall/finish/quad-2": 6,
+        "north_wall/finish/quad-2": 4,
+        "south_wall/finish/quad-5": 2,
+        "south_wall/finish/quad-10": 6,
+        "north_wall/finish/quad-10": 4,
+        "south_wall/finish/quad-13": 2,
+        "south_wall/finish/quad-18": 7,
+        "north_wall/finish/quad-18": 4,
+        "south_wall/finish/quad-21": 2,
+        "south_wall/finish/quad-25": 1,
+        "factory/inspection sign/sign-692": 2,
+        "factory/inspection sign/sign-694": 2,
+        "south_wall/housing": 1,
+        "south_wall/finish/quad-17": 1
+      }
+    },
+    "straight": {
+      "journal_sha256": "6b6b063c499914d1e41188eb04487a78df64194de92c1c1526e62dc647b177b0",
+      "tests": 792,
+      "old_sweeps_intersecting": 257,
+      "min_eye_clearance_mm": 9.381,
+      "obstructions": {
+        "mother/deck": 196,
+        "wheel_fr/tire": 2,
+        "wheel_fl/tire": 2,
+        "mother/finish/sign-24": 2,
+        "south_wall/finish/quad-2": 6,
+        "north_wall/finish/quad-2": 4,
+        "south_wall/finish/quad-5": 2,
+        "south_wall/finish/quad-10": 6,
+        "north_wall/finish/quad-10": 4,
+        "south_wall/finish/quad-13": 2,
+        "south_wall/finish/quad-18": 7,
+        "north_wall/finish/quad-18": 4,
+        "south_wall/finish/quad-21": 2,
+        "south_wall/housing": 6,
+        "trolley/finish/sign-3": 7,
+        "south_wall/finish/quad-25": 1,
+        "trolley/trolley_shell": 3,
+        "south_wall/finish/quad-17": 1
+      }
+    },
+    "handling-2g": {
+      "journal_sha256": "7c0132b26022402d9d48d7faabc392c63bc047332436db040490c5dcc17fdc6a",
+      "tests": 1358,
+      "old_sweeps_intersecting": 451,
+      "min_eye_clearance_mm": 9.334,
+      "obstructions": {
+        "source/stand_off": 24,
+        "source/bracket": 49,
+        "source/support": 8,
+        "south_wall/finish/quad-10": 50,
+        "south_wall/housing": 9,
+        "north_wall/housing": 4,
+        "south_wall/finish/quad-1": 5,
+        "north_wall/finish/quad-1": 3,
+        "south_wall/finish/quad-2": 12,
+        "north_wall/finish/quad-2": 10,
+        "south_wall/finish/quad-8": 1,
+        "north_wall/finish/quad-8": 1,
+        "north_wall/finish/quad-10": 10,
+        "south_wall/finish/quad-5": 8,
+        "south_wall/finish/quad-16": 4,
+        "north_wall/finish/quad-16": 1,
+        "south_wall/finish/quad-9": 1,
+        "north_wall/finish/quad-9": 1,
+        "south_wall/finish/quad-18": 27,
+        "north_wall/finish/quad-18": 11,
+        "south_wall/finish/quad-13": 8,
+        "south_wall/finish/quad-24": 2,
+        "north_wall/finish/quad-24": 1,
+        "south_wall/finish/quad-17": 26,
+        "south_wall/finish/quad-21": 32,
+        "receiver/support": 87,
+        "receiver/stand_off": 11,
+        "receiver/bracket": 45
+      }
+    },
+    "handling-4g": {
+      "journal_sha256": "ddc6f0421875edd8f4715122ee024b1885d28c866def1bdc0e8a7cf906f38250",
+      "tests": 1358,
+      "old_sweeps_intersecting": 469,
+      "min_eye_clearance_mm": 8.868,
+      "closest_armed_receiver": {
+        "time_s": 37.2,
+        "axle_x_m": 1.0300307274773168,
+        "camera": "orbit",
+        "old_eye": [
+          1.03033601872352,
+          -0.38403412898163863,
+          0.26374108498300985
+        ],
+        "eye": [
+          1.03033601872352,
+          -0.38403412898163863,
+          0.26374108498300985
+        ],
+        "guard": {
+          "radius_m": 0.010097605483493945,
+          "pivot": [
+            1.0300307274773168,
+            -0.0006598866134533741,
+            0.06899998227001049
+          ],
+          "desired_eye": [
+            1.03033601872352,
+            -0.38403412898163863,
+            0.26374108498300985
+          ],
+          "desired_target": [
+            1.0300307274773168,
+            -0.0006598866134533741,
+            0.06899998227001049
+          ],
+          "obstacle": null,
+          "adjustment": "clear",
+          "near_sweep_clear": true,
+          "protected_boom_m": 0.43000000000000005,
+          "proxy_count": 61
+        }
+      },
+      "obstructions": {
+        "source/stand_off": 21,
+        "source/bracket": 41,
+        "source/support": 8,
+        "south_wall/finish/quad-10": 53,
+        "south_wall/finish/quad-1": 2,
+        "north_wall/finish/quad-1": 2,
+        "south_wall/finish/quad-2": 15,
+        "north_wall/finish/quad-2": 11,
+        "south_wall/finish/quad-8": 1,
+        "north_wall/finish/quad-8": 1,
+        "south_wall/housing": 36,
+        "north_wall/finish/quad-10": 11,
+        "south_wall/finish/quad-5": 8,
+        "south_wall/finish/quad-16": 3,
+        "north_wall/finish/quad-16": 1,
+        "south_wall/finish/quad-18": 23,
+        "north_wall/finish/quad-18": 11,
+        "south_wall/finish/quad-13": 8,
+        "south_wall/finish/quad-24": 1,
+        "north_wall/finish/quad-24": 1,
+        "south_wall/finish/quad-17": 4,
+        "north_wall/finish/quad-17": 2,
+        "south_wall/finish/quad-9": 2,
+        "south_wall/finish/quad-21": 30,
+        "receiver/support": 100,
+        "receiver/stand_off": 10,
+        "receiver/bracket": 63
+      },
+      "receiver_obstruction": {
+        "mode": "orbit",
+        "yaw": -2.54,
+        "axle_x_m": 1.0300307274773168,
+        "time_s": 37.2,
+        "obstacle": "south_wall/finish/quad-21",
+        "eye": [
+          0.813883888611105,
+          -0.14903981627948945,
+          0.4098282975849886
+        ],
+        "desired_eye": [
+          0.7139633730841944,
+          -0.21763299647054474,
+          0.26374108498300985
+        ]
+      }
+    },
+    "handling-8g": {
+      "journal_sha256": "c32c85c95b5b128ffba25811ab0231e56950b19fd1ef71ac1f983559eb96d487",
+      "tests": 1358,
+      "old_sweeps_intersecting": 403,
+      "min_eye_clearance_mm": 9.207,
+      "obstructions": {
+        "source/stand_off": 26,
+        "source/bracket": 24,
+        "source/support": 8,
+        "south_wall/finish/quad-9": 1,
+        "south_wall/finish/quad-17": 4,
+        "south_wall/finish/quad-16": 4,
+        "south_wall/finish/quad-10": 51,
+        "south_wall/housing": 48,
+        "north_wall/housing": 4,
+        "south_wall/finish/quad-2": 17,
+        "north_wall/finish/quad-2": 13,
+        "south_wall/finish/quad-8": 1,
+        "north_wall/finish/quad-8": 1,
+        "north_wall/finish/quad-10": 11,
+        "south_wall/finish/quad-5": 8,
+        "north_wall/finish/quad-16": 1,
+        "south_wall/finish/quad-18": 20,
+        "north_wall/finish/quad-18": 11,
+        "south_wall/finish/quad-13": 8,
+        "south_wall/finish/quad-24": 1,
+        "north_wall/finish/quad-24": 1,
+        "south_wall/finish/quad-21": 28,
+        "receiver/support": 56,
+        "receiver/stand_off": 5,
+        "receiver/bracket": 51
+      }
+    }
+  },
+  "errors": []
+}
