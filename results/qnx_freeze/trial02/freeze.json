@@ -1,0 +1,39 @@
+{
+  "schema": "loadwise-native-vm-freeze/1",
+  "status": "passed",
+  "started_utc": "2026-11-23T11:15:21+00:00",
+  "scope": "LW2 native final acceleration, Windows finite 1-D actuator",
+  "nominal_mps": 1.8,
+  "pause_trigger_mps": 1.7,
+  "fixture_sha256_lf": "147d5c28965c9fb6409250f0b5945b14f9402d6435eafd7c659fb0f8625b013a",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "verified_guest": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "uuid_and_guest_mac_matched": true,
+  "route_governord_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "run_id": "freeze-a2dd4e32b4150cb9",
+  "ready": "READY 42984 freeze-a2dd4e32b4150cb9 qnx-pulse governor=9711640 receiver=9723930",
+  "rejected_commands": {
+    "OLD_OR_UNKNOWN": 2
+  },
+  "checks": {
+    "moving_before_confirmed_pause": true,
+    "host_states_sent_while_vm_paused": true,
+    "host_expired_while_moving": true,
+    "finite_stop_during_confirmed_pause": true,
+    "no_new_guest_decisions_during_expiry": true,
+    "resumed_guest_still_requires_rearm": true,
+    "fresh_authorization_moves_rover": true
+  },
+  "service_exit": "LWEXIT freeze-a2dd4e32b4150cb9 9711640 143 request",
+  "pause_window_sha256": "5297c4a8ad7faa23aabc366b5389a9344545a6fde046844642b8705803c54bee",
+  "final_vm_state": "running",
+  "trace_sha256": "fee3fae355c3b39b3634b2b73cdefda6621e3eed9dd5ecbd3674329092b009c3",
+  "packets_sha256": "4b4a2774786f1892bf0f502dc7c78bbe8ee0ba25c296349f9906cadf07cab31a",
+  "finished_utc": "2026-11-23T11:15:24+00:00"
+}

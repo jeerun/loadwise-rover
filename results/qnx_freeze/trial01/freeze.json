@@ -1,0 +1,38 @@
+{
+  "schema": "loadwise-native-vm-freeze/1",
+  "status": "failed",
+  "started_utc": "2026-11-23T11:14:10+00:00",
+  "scope": "LW2 native final acceleration, Windows finite 1-D actuator",
+  "fixture_sha256_lf": "36115eadefdcb3027e5464d1494f95715c6df85315771fdd69ffb3362b3148eb",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "verified_guest": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "uuid_and_guest_mac_matched": true,
+  "route_governord_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "run_id": "freeze-0fc8fcb1bc880c45",
+  "ready": "READY 35591 freeze-0fc8fcb1bc880c45 qnx-pulse governor=9457688 receiver=9469979",
+  "rejected_commands": {
+    "OLD_OR_UNKNOWN": 2
+  },
+  "checks": {
+    "moving_before_confirmed_pause": false,
+    "host_states_sent_while_vm_paused": true,
+    "host_expired_while_moving": true,
+    "finite_stop_during_confirmed_pause": true,
+    "no_new_guest_decisions_during_expiry": true,
+    "resumed_guest_still_requires_rearm": true,
+    "fresh_authorization_moves_rover": true
+  },
+  "service_exit": "LWEXIT freeze-0fc8fcb1bc880c45 9457688 143 request",
+  "pause_window_sha256": "86346440db8acd32a27c082159bf39f2fd10af416a7abae9454006cc063eb0fb",
+  "error": "Freeze trial failed a recorded predicate",
+  "final_vm_state": "running",
+  "trace_sha256": "03931c8d3973f233f79a0b45f5254afadde4d23cf844439856e97b56e1dd8933",
+  "packets_sha256": "2182079bf8dfb39f3d5b775d6e6d751c2650f0f7dce789140e47da02f0b0e681",
+  "finished_utc": "2026-11-23T11:14:13+00:00"
+}
