@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1",
+  "status": "executed_host_1d_experiment_not_qnx_or_gazebo",
+  "seed": 7,
+  "dt_s": 0.02,
+  "controller_path": "/workspace/scratch/c8e4a7198ade/guardianlab/build/governor_cli",
+  "scenario_ids": [
+    "unmodeled_delay"
+  ],
+  "runs": [
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "nominal",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.18,
+      "completion_time_s": null,
+      "final_position_m": 12.028114285714294,
+      "final_speed_mps": 2.5199999999999996,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": -0.02811428571429353,
+      "last_stopping_clearance_m": null,
+      "envelope_violated": true,
+      "first_envelope_violation_s": 3.8200000000000003,
+      "envelope_violation_samples": 69,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "reaction_budget_exceeded",
+      "samples": 260,
+      "reason_counts": {
+        "NOMINAL_ABLATION": 260
+      },
+      "trace_csv": "traces/unmodeled_delay__nominal.csv"
+    },
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "conservative",
+      "completed": true,
+      "collision": false,
+      "end_time_s": 6.3,
+      "completion_time_s": 6.3,
+      "final_position_m": 10.62485320724008,
+      "final_speed_mps": 0.0,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": 1.3751467927599208,
+      "last_stopping_clearance_m": 1.3751467927599208,
+      "envelope_violated": false,
+      "first_envelope_violation_s": null,
+      "envelope_violation_samples": 0,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "no_collision",
+      "samples": 316,
+      "reason_counts": {
+        "CLEAR": 153,
+        "BRAKE": 82,
+        "LIMIT": 81
+      },
+      "trace_csv": "traces/unmodeled_delay__conservative.csv"
+    },
+    {
+      "scenario_id": "unmodeled_delay",
+      "mode": "adaptive",
+      "completed": false,
+      "collision": true,
+      "end_time_s": 5.6000000000000005,
+      "completion_time_s": null,
+      "final_position_m": 12.000114285714277,
+      "final_speed_mps": 0.6799999999999979,
+      "goal_progress": 1.0,
+      "min_obstacle_clearance_m": -0.00011428571427707368,
+      "last_stopping_clearance_m": null,
+      "envelope_violated": true,
+      "first_envelope_violation_s": 3.8200000000000003,
+      "envelope_violation_samples": 90,
+      "initial_physically_infeasible": false,
+      "infeasible_at_obstacle_activation": false,
+      "max_imposed_command_delay_s": 0.43,
+      "reaction_budget_exceeded_including_step": true,
+      "collision_context": "reaction_budget_exceeded",
+      "samples": 281,
+      "reason_counts": {
+        "CLEAR": 200,
+        "BRAKE": 81
+      },
+      "trace_csv": "traces/unmodeled_delay__adaptive.csv"
+    }
+  ],
+  "native_controller_calls": {
+    "conservative": 316,
+    "adaptive": 281
+  },
+  "reduction": null
+}

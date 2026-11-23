@@ -1,0 +1,25 @@
+./build/governor_tests
+C++ governor: 124 checks passed (host only).
+python3 -m unittest discover -s bench/tests -p 'test_*.py' -v
+test_adaptive_and_conservative_complete_normal_mission (test_experiment.NativeIntegrationTests.test_adaptive_and_conservative_complete_normal_mission) ... ok
+test_delay_outside_assumptions_is_not_hidden (test_experiment.NativeIntegrationTests.test_delay_outside_assumptions_is_not_hidden) ... ok
+test_envelope_violation_is_distinct_from_collision (test_experiment.NativeIntegrationTests.test_envelope_violation_is_distinct_from_collision) ... ok
+test_export_and_replay_preserve_actual_metrics (test_experiment.NativeIntegrationTests.test_export_and_replay_preserve_actual_metrics) ... ok
+test_impossible_initial_stop_is_reported_as_collision (test_experiment.NativeIntegrationTests.test_impossible_initial_stop_is_reported_as_collision) ... ok
+test_maximum_payload_has_identical_governed_trajectory (test_experiment.NativeIntegrationTests.test_maximum_payload_has_identical_governed_trajectory) ... ok
+test_reducer_preserves_collision_and_retains_candidates (test_experiment.NativeIntegrationTests.test_reducer_preserves_collision_and_retains_candidates) ... ok
+test_repeated_simulation_and_inputs_are_deterministic (test_experiment.NativeIntegrationTests.test_repeated_simulation_and_inputs_are_deterministic) ... ok
+test_stale_data_reaches_native_controller (test_experiment.NativeIntegrationTests.test_stale_data_reaches_native_controller) ... ok
+test_stopping_forever_before_goal_is_not_success (test_experiment.NativeIntegrationTests.test_stopping_forever_before_goal_is_not_success) ... ok
+test_temporary_obstruction_allows_resume_and_finish (test_experiment.NativeIntegrationTests.test_temporary_obstruction_allows_resume_and_finish) ... ok
+test_acceleration_includes_constant_speed_remainder (test_experiment.PlantTests.test_acceleration_includes_constant_speed_remainder) ... ok
+test_braking_takes_distance_and_time (test_experiment.PlantTests.test_braking_takes_distance_and_time) ... ok
+test_rejects_nonfinite_or_inconsistent_scenarios (test_experiment.PlantTests.test_rejects_nonfinite_or_inconsistent_scenarios) ... ok
+test_rejects_unknown_fault_parameters (test_experiment.PlantTests.test_rejects_unknown_fault_parameters) ... ok
+test_seed_is_reproducible_and_changes_campaign (test_experiment.PlantTests.test_seed_is_reproducible_and_changes_campaign) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.780s
+
+OK
+
