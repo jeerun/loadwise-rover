@@ -1,0 +1,23 @@
+{
+  "schema": "loadwise-calibration-run/1",
+  "session": "scout-scale-b0e07c649fdc0627",
+  "case": "tare",
+  "step_s": 0.001,
+  "horizon_s": 1.1,
+  "control_samples": 110,
+  "contact_packets": 1095,
+  "plan_sha256": "797c7a27c7e6dc0a35f80527734c7fb3d23f4e93972026faccfa3803a50cd71f",
+  "source_sha256_lf": {
+    "gazebo_bridge/scout_scale_calibration.py": "7250b23f35778ae0315f87ee360a19e4ec7ebd9ad5b5fbbb5c21f8318c9725d7",
+    "gazebo_bridge/scout_live.py": "45dfc7cc6322e5218dff1ca39cdc29f21d98d3d6d8ff6b2b51011c4009377b27",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/scout_floor_handling.py": "5546009663ecf54f11d809c17336d0230f6931fbca173c30003a3e9f8d091f54",
+    "sim/scout_scale.py": "b548c07cd837c8747ac88ffe205149b2d7309a31727e2575cb300af4e62f075e"
+  },
+  "artifact_sha256": {
+    "world.sdf": "dd23fbc4c93e75d855e1784ead46f32a0efd95964291331865896d1eb4e229f0",
+    "poses.json.gz": "4b951d36fa24ba9740fd38e2873fa6664296e636b8319942d400b9f96051b07c",
+    "contact-packets.json.gz": "fbb1a29c19b697242567bd5141a4d8cca429fd43892aff990468eac53ae52da9",
+    "scale.json": "fc5e52f7692847920012ca86c49da7d1bddaf4cf94dc1849e18e5b04e5d215d7"
+  }
+}

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from operator_ui.gazebo_records import find_runtime
 from sim.scout_place import make_world
 from sim.scout_live_scene import STEP, scene_from_sdf
+from sim.scout_factory import COURSES, factory_world, factory_scene
 
 STATIC = ROOT / "operator_ui/static"
 FILES = {"scout_live.html":"text/html", "scout_live.js":"text/javascript",
@@ -32,8 +33,9 @@ class LiveSession:
         self.output.mkdir(parents=True,exist_ok=True)
         self.world = world
         self.floor = world == "factory"
-        self.modes = ("dispatch", "terrain", "crossing", "straight") if self.floor else ("both", "open")
+        self.modes = COURSES if self.floor else ("both", "open")
         self.mode = self.modes[0]
+        self.mass_g = 2
         self.scene, self.sdf = self.describe(self.mode)
         self.token=secrets.token_urlsafe(28)
         self.lock=threading.RLock()
@@ -41,36 +43,40 @@ class LiveSession:
         self.run_dir=None
         self.checked_world=False
 
-    def describe(self, mode):
+    def describe(self, mode, mass_g=2):
         if self.floor:
-            from sim.scout_floor_scene import world_bytes, floor_scene
-            sdf = world_bytes(mode)
-            scene = floor_scene(mode)
+            sdf = factory_world(mode,mass_g=mass_g)
+            scene = factory_scene(mode,mass_g=mass_g)
             scene["scenarios"] = list(self.modes)
             return scene, sdf
         sdf = make_world(STEP)
         return scene_from_sdf(sdf), sdf
 
-    def begin(self, mode, paused=False):
+    def begin(self, mode, paused=False, mass_g=2):
         if mode not in self.modes:
             raise ValueError("Choose a supported simulation mode.")
+        if type(mass_g) is not int or mass_g not in (2,4,8):
+            raise ValueError("Select a 2, 4 or 8 g specimen.")
         with self.lock:
-            scene, sdf = self.describe(mode)
+            scene, sdf = self.describe(mode,mass_g)
             self.stop_locked()
             run_dir=self.output/("session-"+secrets.token_hex(8))
             pixi,manifest=self.runtime
             worker = "scout_live"
             if self.floor:
-                worker = "scout_cross_live" if mode in ("crossing", "straight") else "scout_floor_live"
+                worker = {"handling": "scout_handling_live", "crossing": "scout_cross_live",
+                          "straight": "scout_cross_live"}.get(mode, "scout_floor_live")
             cmd=[str(pixi),"run","--locked","--manifest-path",str(manifest),"python","-u",
                  f"gazebo_bridge/{worker}.py","--case",mode,"--out",str(run_dir)]
+            if mode == "handling":
+                cmd.extend(["--step", ".001", "--mass-g", str(mass_g)])
             if paused:
                 cmd.append("--start-paused")
             with (self.output/(run_dir.name+".log")).open("wb") as log:
                 proc=subprocess.Popen(cmd,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
             self.proc=proc
             self.run_dir=run_dir
-            self.scene, self.sdf = scene, sdf
+            self.scene, self.sdf, self.mass_g = scene, sdf, mass_g
             self.mode=mode
             self.checked_world=False
 
@@ -90,7 +96,9 @@ class LiveSession:
 
     def state(self):
         with self.lock:
-            base=dict(status="starting",mode=self.mode,run_id=None,poses={},sim_step_s=STEP,time_s=0.)
+            base=dict(status="starting",mode=self.mode,run_id=None,poses={},sim_step_s=self.scene["sim_step_s"],time_s=0.)
+            if self.mode == "handling":
+                base["payload_g"] = self.mass_g
             if self.run_dir is None:
                 return base
             file=self.run_dir/"latest.json"
@@ -104,7 +112,15 @@ class LiveSession:
                 if digest!=self.scene["world_sha256"]:
                     raise RuntimeError("The physics world differs from the displayed geometry.")
                 self.checked_world=True
-            data=json.loads(file.read_bytes())
+            # Windows briefly locks a replaced file when another poller/producer opens it.
+            for attempt in range(5):
+                try:
+                    data=json.loads(file.read_bytes())
+                    break
+                except PermissionError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(.008)
             if not data.get("poses") and data.get("status") == "error":
                 base.update(status="error", run_id=data.get("session_id"),
                             message=data.get("error", "Gazebo stopped before the first observation."))
@@ -113,7 +129,7 @@ class LiveSession:
             if set(poses)!={item["name"] for item in self.scene["links"]}:
                 raise ValueError("Physics and viewport link names differ.")
             base.update(data.get("telemetry",{}))
-            base.update(status=data["status"],run_id=data["session_id"],seq=data["seq"],time_s=data["time_s"],
+            base.update(status=data["status"],sim_step_s=data["step_s"],run_id=data["session_id"],seq=data["seq"],time_s=data["time_s"],
                         horizon_s=data["horizon_s"],phase=data["phase"],poses=poses,world_sha256=self.scene["world_sha256"])
             if code is not None and base["status"] not in ("complete","stopped","error"):
                 base.update(status="error",message=f"Gazebo exited with code {code}. The last observation is held.")
@@ -124,7 +140,7 @@ class LiveSession:
     def control(self, action, payload):
         with self.lock:
             if action=="run":
-                self.begin(payload.get("mode",self.mode))
+                self.begin(payload.get("mode",self.mode),mass_g=payload.get("mass_g",2))
             elif action=="stop":
                 self.stop_locked()
             elif action in ("pause","resume"):

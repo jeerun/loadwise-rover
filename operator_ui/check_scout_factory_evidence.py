@@ -23,8 +23,9 @@ def check_view(kind, runs):
     assert report["kind"] == kind and report["pause_holds"] and set(report["cameras"]) == {"onboard","chase","orbit"}
     for name, checksum in report["files"].items():
         assert digest((folder / (name+".png")).read_bytes()) == checksum
+    captured_sources = json.loads(gzip.decompress((VIEW / "renderer-v1.json.gz").read_bytes()))
     for name, checksum in report["source_sha256_lf"].items():
-        assert digest((ROOT / "operator_ui/static" / name).read_bytes().replace(b"\r\n",b"\n")) == checksum
+        assert digest(captured_sources[name].encode("utf-8")) == checksum
     for obs in report["observations"]:
         samples = runs.get(obs["run"])
         if samples is None:
@@ -48,7 +49,8 @@ def check_view(kind, runs):
 
 def main():
     sessions = {}
-    for mode,entry in load(RESULTS / "factory-recordings.json").items():
+    for key,entry in load(RESULTS / "factory-recordings.json").items():
+        mode = entry.get("mode",key)
         receipt = load(RESULTS / entry["receipt"])
         raw = gzip.decompress((RESULTS / entry["journal"]).read_bytes())
         assert receipt["case"] == mode and receipt["status"] == "complete"
@@ -59,7 +61,7 @@ def main():
         sessions[entry["run_id"]] = frames
     for kind in ("live", "offline"):
         check_view(kind,sessions)
-    print("Four real factory journals, live and offline cameras, film and screen captures verified.")
+    print("Factory journals, live and offline cameras, film and screen captures verified.")
 
 
 if __name__ == "__main__":

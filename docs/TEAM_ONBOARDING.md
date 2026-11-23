@@ -1,6 +1,6 @@
 # Join the LoadWise Rover team
 
-For a first look, open the [recorded 3D factory](../submission/Scout-Factory.html) and choose **Trolley · evade**, then **Trolley · hold course**. Compare the reported contact times after switching the camera. To run the solver yourself, follow the [Windows Gazebo setup](SETUP.md#live-two-wheel-scout-on-windows) and open **Drive the two-wheel factory course**. For the separate two-hand fixture choose **Live two-wheel pickup**. [Factory controls and footage](../results/scout-live/README.md)
+For a first look, open the [recorded factory](../submission/Scout-Factory.html), select **Pick, carry & place** and compare the 2 g and 8 g specimens. Use **Hands** to follow the physical wrists. Switch to **Trolley · evade** and **Trolley · hold course** to inspect wheel-only crossing. To run new worlds, follow [Windows Gazebo setup](SETUP.md#live-two-wheel-scout-on-windows). The separate **Live two-wheel pickup** bench uses nearby fixed stands. [Factory controls and footage](../results/scout-live/README.md)
 
 To review the compact factory scout, open `submission/Scout-Transfer.html` from your clone. Follow the inspection trip out and back through the same gap. Watch a full fall with the recovery levers enabled, then with wheels alone. Each replay draws from an archived host Gazebo run. Open `submission/Simulation-Desk.html` for the four-wheel native QNX steering comparison. [Two-wheel measurements](../results/balance-scout/README.md) · [Self-righting tests](../results/scout-righting/README.md)
 

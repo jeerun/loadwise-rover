@@ -1,6 +1,6 @@
 # Build and run LoadWise Rover
 
-For the factory driving demo on a review computer, download [Scout-Factory.html](../submission/Scout-Factory.html) and open it in Chrome or Edge with WebGL 2. It replays four recorded Gazebo worlds. To start new physics runs on Windows, follow the live scout instructions below. [Watch the recorded crossing](../results/scout-live/factory-view/Factory-Crossing.mp4)
+For the factory driving demo on a review computer, download [Scout-Factory.html](../submission/Scout-Factory.html) and open it in Chrome or Edge with WebGL 2. It replays measured Gazebo courses, including grasping and driving through the aisle. To start new physics runs on Windows, follow the live scout instructions below. [Watch the recorded crossing](../results/scout-live/factory-view/Factory-Crossing.mp4)
 
 For offline factory inspection open `submission/Scout-Transfer.html` in Chrome or Edge. **Factory passage** shows both wheels and the actual path. **Self-righting** compares recovery levers with a wheel-only attempt. **Sample grip** includes the original fingertips and revised geometry. **Pick & place** shows the wheel encoders, lift and final support during a transfer between two fixed tables. Select either physics step and use the time slider to inspect a recorded instant. The browser needs no Arduino board or additional service. Use the [four-wheel simulation desk](../results/chicane/simulation-desk/README.md) to inspect native steering or to run fresh host-controlled trials from the loopback console.
 
@@ -51,7 +51,7 @@ From a checkout with the host venv and the locked Gazebo installation above, lau
 .venv/Scripts/python.exe operator_ui/scout_live_server.py --world factory --open
 ```
 
-The server opens a loopback address with a fresh paused world. Select a course, then **Dispatch scout** or **Run this course**. Keep the terminal open and press Ctrl+C there to close the service. In the main console, choose **Drive the two-wheel factory course** for the same workflow or **Live two-wheel pickup** for the separate manipulation bench. [Course and camera controls](../results/scout-live/README.md) · [Optional Gazebo desktop client for pickup](../results/scout-live/native-gui/README.md)
+Select **Pick, carry & place**, choose a specimen reference mass and use **Start run** or **Run selection**. The **Hands** camera follows both physical grippers. The other factory courses use the wheel-only chassis. Ctrl+C closes the service. The main console also offers **Drive the two-wheel factory course** and the separate **Live two-wheel pickup** bench. [Controls and recorded outcomes](../results/scout-live/README.md) · [Optional native Gazebo pickup client](../results/scout-live/native-gui/README.md)
 
 ### Observed problems
 

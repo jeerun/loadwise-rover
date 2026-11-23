@@ -72,10 +72,14 @@ jobs:
       - run: python gazebo_bridge/check_scout_live.py
       - run: python gazebo_bridge/check_scout_floor_live.py
       - run: python gazebo_bridge/check_scout_crossing.py
+      - run: python gazebo_bridge/check_scout_weights.py
       - run: python gazebo_bridge/check_scout_floor.py
+      - run: python gazebo_bridge/check_factory_handling.py
+      - run: python gazebo_bridge/check_scale_calibration.py
       - run: python scripts/scout_gazebo_gui_check.py
       - run: python operator_ui/check_scout_live_evidence.py
       - run: python operator_ui/check_scout_factory_evidence.py
+      - run: python operator_ui/check_scout_hands_evidence.py
       - run: python operator_ui/export_scout_floor.py --check
       - run: python operator_ui/export_sim_desk.py --check
       - run: python operator_ui/export_scout.py --check

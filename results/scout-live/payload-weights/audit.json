@@ -1,0 +1,287 @@
+{
+  "schema": "loadwise-factory-weighed-response/1",
+  "runs": {
+    "2g-1ms": {
+      "session_id": "scout-floor-1fbae42d3d5fa83a",
+      "configured_g": 2,
+      "step_s": 0.001,
+      "measured_g": 1.999995899488891,
+      "measured_support_n": 0.01961995977398602,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 499,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 1.1220862966282914,
+        "peak_abs_pitch_deg": 2.8928409706088534,
+        "axle_net_mm": -2.870645735738201,
+        "axle_forward_mm": 12.669733292941613,
+        "axle_reverse_mm": 15.540379028679814,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 0.5571177757812782,
+            "reverse_rad": 0.7355825624677019
+          },
+          "right": {
+            "forward_rad": 0.5568189015528094,
+            "reverse_rad": 0.735765054867235
+          }
+        },
+        "wheel_torque_rms_mnm": 1.5569343164529212,
+        "wheel_torque_peak_mnm": 3.2472747012639496,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 1.7320029994478126
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 1.2221923694305319,
+        "initial_source_contact_ticks": 499,
+        "receiver_only_fraction_of_final_solver_ticks": 0.9957916885849553,
+        "final_contact_coverage_fraction": 0.9957916885849553,
+        "wall_contact_records": 0
+      },
+      "specimen_dx_m": 1.0551977568048236,
+      "specimen_final_xyz_m": [
+        1.1341977568048236,
+        -0.00029017313107642946,
+        0.12999998770225613
+      ],
+      "specimen_reached_gate_exit": true,
+      "minimum_in_gate_bottom_above_source_mm": 25.3699334445483,
+      "receiver_supported": true
+    },
+    "2g-2ms": {
+      "session_id": "scout-floor-7ab55f7972b4946f",
+      "configured_g": 2,
+      "step_s": 0.002,
+      "measured_g": 1.9999940801115035,
+      "measured_support_n": 0.01961994192589385,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 249,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 1.2510943524408713,
+        "peak_abs_pitch_deg": 2.0601821047895914,
+        "axle_net_mm": 21.804934383968746,
+        "axle_forward_mm": 22.738376178152194,
+        "axle_reverse_mm": 0.9334417941834483,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 1.001510241737657,
+            "reverse_rad": 0.053700210446935515
+          },
+          "right": {
+            "forward_rad": 0.965075450184386,
+            "reverse_rad": 0.053717668330762414
+          }
+        },
+        "wheel_torque_rms_mnm": 0.8973791671535469,
+        "wheel_torque_peak_mnm": 2.6962159796574836,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 25.371532954988478
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 0.14605289683830813,
+        "initial_source_contact_ticks": 249,
+        "receiver_only_fraction_of_final_solver_ticks": 0.0,
+        "final_contact_coverage_fraction": 1.0,
+        "wall_contact_records": 19088
+      },
+      "specimen_dx_m": 0.7349375647305288,
+      "specimen_final_xyz_m": [
+        0.8139375647305288,
+        -0.11515813347095066,
+        0.010000978901944187
+      ],
+      "specimen_reached_gate_exit": false,
+      "minimum_in_gate_bottom_above_source_mm": -122.0717236781062,
+      "receiver_supported": false
+    },
+    "4g-1ms": {
+      "session_id": "scout-floor-ad19d847b2476848",
+      "configured_g": 4,
+      "step_s": 0.001,
+      "measured_g": 3.999991798977782,
+      "measured_support_n": 0.03923991954797204,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 499,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 0.786342627210715,
+        "peak_abs_pitch_deg": 1.6509151209111939,
+        "axle_net_mm": 16.752559815554374,
+        "axle_forward_mm": 20.254850205796508,
+        "axle_reverse_mm": 3.5022903902421336,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 0.9097098134339319,
+            "reverse_rad": 0.19122876635101416
+          },
+          "right": {
+            "forward_rad": 0.9090409357817022,
+            "reverse_rad": 0.19144988933811236
+          }
+        },
+        "wheel_torque_rms_mnm": 1.3274534936329347,
+        "wheel_torque_peak_mnm": 4.461272831149092,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 25.19685144098688
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 1.4222622962224596,
+        "initial_source_contact_ticks": 499,
+        "receiver_only_fraction_of_final_solver_ticks": 0.9957916885849553,
+        "final_contact_coverage_fraction": 0.9957916885849553,
+        "wall_contact_records": 0
+      },
+      "specimen_dx_m": 1.0777087314466627,
+      "specimen_final_xyz_m": [
+        1.1567087314466626,
+        -2.156534716346788e-05,
+        0.12999998860884018
+      ],
+      "specimen_reached_gate_exit": true,
+      "minimum_in_gate_bottom_above_source_mm": 25.266059137853265,
+      "receiver_supported": true
+    },
+    "4g-2ms": {
+      "session_id": "scout-floor-28a49f8f00bbc0dc",
+      "configured_g": 4,
+      "step_s": 0.002,
+      "measured_g": 3.999988160223007,
+      "measured_support_n": 0.0392398838517877,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 249,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 1.494885542200366,
+        "peak_abs_pitch_deg": 2.411471398200582,
+        "axle_net_mm": 31.758286688330763,
+        "axle_forward_mm": 32.475758112354534,
+        "axle_reverse_mm": 0.7174714240237735,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 1.3997779009057765,
+            "reverse_rad": 0.04345897309442681
+          },
+          "right": {
+            "forward_rad": 1.3989607762562142,
+            "reverse_rad": 0.04347956018909904
+          }
+        },
+        "wheel_torque_rms_mnm": 0.6428255930933952,
+        "wheel_torque_peak_mnm": 1.8295140641911807,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 25.851171725242956
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 0.14563144829999775,
+        "initial_source_contact_ticks": 249,
+        "receiver_only_fraction_of_final_solver_ticks": 0.9915878023133544,
+        "final_contact_coverage_fraction": 0.9915878023133544,
+        "wall_contact_records": 0
+      },
+      "specimen_dx_m": 1.0727737419599528,
+      "specimen_final_xyz_m": [
+        1.1517737419599527,
+        0.008364869632074437,
+        0.1299999538981572
+      ],
+      "specimen_reached_gate_exit": true,
+      "minimum_in_gate_bottom_above_source_mm": 24.86856358951134,
+      "receiver_supported": true
+    },
+    "8g-1ms": {
+      "session_id": "scout-floor-6a4eff29a36d951b",
+      "configured_g": 8,
+      "step_s": 0.001,
+      "measured_g": 7.999983597955564,
+      "measured_support_n": 0.07847983909594408,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 499,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 1.12193114356066,
+        "peak_abs_pitch_deg": 3.063578966255678,
+        "axle_net_mm": -3.5541782791246677,
+        "axle_forward_mm": 12.363753545610361,
+        "axle_reverse_mm": 15.917931824735026,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 0.546544534027275,
+            "reverse_rad": 0.7539791609356997
+          },
+          "right": {
+            "forward_rad": 0.54609855668369,
+            "reverse_rad": 0.754208459486836
+          }
+        },
+        "wheel_torque_rms_mnm": 1.5755467301645476,
+        "wheel_torque_peak_mnm": 3.6926582251345943,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 1.0197613086189161
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 1.5143243640420834,
+        "initial_source_contact_ticks": 499,
+        "receiver_only_fraction_of_final_solver_ticks": 0.0,
+        "final_contact_coverage_fraction": 1.0,
+        "wall_contact_records": 0
+      },
+      "specimen_dx_m": 1.1190027421768856,
+      "specimen_final_xyz_m": [
+        1.1980027421768855,
+        0.008146127335693261,
+        0.009448382728694242
+      ],
+      "specimen_reached_gate_exit": true,
+      "minimum_in_gate_bottom_above_source_mm": 24.478010147678695,
+      "receiver_supported": false
+    },
+    "8g-2ms": {
+      "session_id": "scout-floor-2935e20000db48fd",
+      "configured_g": 8,
+      "step_s": 0.002,
+      "measured_g": 7.999976320446014,
+      "measured_support_n": 0.0784797677035754,
+      "weighed_at_s": 0.9,
+      "scale_unique_samples": 249,
+      "control_samples": 3850,
+      "lift": {
+        "pitch_rms_deg": 2.191595659676531,
+        "peak_abs_pitch_deg": 3.8876942331585003,
+        "axle_net_mm": 52.2478593558656,
+        "axle_forward_mm": 52.92706348689944,
+        "axle_reverse_mm": 0.6792041310338375,
+        "wheel_encoder": {
+          "left": {
+            "forward_rad": 2.275651073784007,
+            "reverse_rad": 0.041344049587543785
+          },
+          "right": {
+            "forward_rad": 2.273658305559474,
+            "reverse_rad": 0.04134334650324867
+          }
+        },
+        "wheel_torque_rms_mnm": 0.9970936354313531,
+        "wheel_torque_peak_mnm": 2.4575586928910833,
+        "commanded_grip_force_peak_n": 0.22,
+        "specimen_net_z_mm": 26.136297977563228
+      },
+      "contacts": {
+        "max_single_pad_collision_resultant_n": 0.20751534175219116,
+        "initial_source_contact_ticks": 249,
+        "receiver_only_fraction_of_final_solver_ticks": 0.0,
+        "final_contact_coverage_fraction": 0.9936908517350158,
+        "wall_contact_records": 0
+      },
+      "specimen_dx_m": 1.1218455444323048,
+      "specimen_final_xyz_m": [
+        1.2008455444323047,
+        0.023981189447682804,
+        0.009999950768462938
+      ],
+      "specimen_reached_gate_exit": true,
+      "minimum_in_gate_bottom_above_source_mm": 24.48312719767007,
+      "receiver_supported": false
+    }
+  }
+}

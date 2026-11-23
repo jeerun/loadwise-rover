@@ -71,7 +71,7 @@
   for(const x of [.58,.80,1.98,2.16])sign([x,0,.0008],[0,-.018,0],[.010,0,0],6);
   for(const y of [-.54,.54]){box([2.55,y,.15],[.036,.036,.30],paint);sign([2.526,y,.27],[0,-.092,0],[0,0,.047],3);}
  }
- function dress(m,link,shapes){
+ function dress(m,link,shapes,armed){
   const {box,beam,cyl,sign}=m;
   if(link==="body"){
    // Plate finish is measured from the scout shell, 76 × 128 × 66 mm.
@@ -90,6 +90,35 @@
    box([.006,0,.0698],[.046,.063,.001],cream);sign([.006,0,.0705],[0,-.028,0],[.020,0,0],5);
    for(const side of [-1,1]){box([0,side*.0638,.042],[.058,.001,.021],steel);sign([0,side*.0644,.042],[side*.024,0,0],[0,0,.008],5);}
    for(const s of [-1,1]){box([0,s*.051,.010],[.024,.015,.027],steel);cyl([0,s*.064,0],.0055,.029,"y",galv);}
+   if(armed)for(const s of [-1,1]){
+    box([.025,s*.035,.067],[.016,.014,.010],"#335753");
+    cyl([.025,s*.035,.0725],.0058,.002,"z","#b8c4b2");
+   }
+  }
+  if(link.startsWith("carriage_")){
+   box([0,0,.0035],[.014,.008,.0035],"#a5bab0");
+   cyl([0,0,.006],.0027,.002,"z","#536866");
+  }
+  if(link.startsWith("forearm_")){box([-.008,0,.002],[.016,.0055,.0024],"#c5b48b");}
+  if(link.startsWith("pad_")){
+   const side=link.endsWith("_l")?1:-1;
+   box([0,side*.0034,.002],[.034,.0007,.009],"#467d7b");
+   for(const x of [-.011,.011]){cyl([x,side*.0038,.002],.0016,.0006,"y","#dce0c9");}
+   box([0,side*.0035,.008],[.033,.0008,.0024],"#e4b965");
+  }
+  if(link==="specimen"){
+   const sample=shapes.find(s=>s.name==="loose");
+   if(sample?.type==="box"){const [x,y,z]=sample.size;
+    box([0,0,z*.5+.00010],[x*.77,y*.73,.0002],"#e5d5a4");
+    for(const [i,j] of [[-1,-1],[1,-1],[0,0],[-1,1]])box([i*x*.21,j*y*.19,z*.5+.00024],[x*.20,y*.18,.00012],"#314849");
+   }
+  }
+  if(link==="source"||link==="receiver"){
+   const post=shapes.find(s=>s.name==="post");
+   if(post){const [x,y,z]=post.pose;
+    box([x,y-post.size[1]*.5-.001,z+.042],[.031,.002,.031],steel);
+    sign([x,y-post.size[1]*.5-.0021,z+.042],[.014,0,0],[0,0,.014],link==="source"?8:9);
+   }
   }
   if(link==="trolley"){
    box([0,0,.046],[.10,.10,.008],"#b89860");

@@ -1,0 +1,26 @@
+{
+  "schema": "loadwise-platform-scale-calibration/1",
+  "specimens": [
+    "empty",
+    5
+  ],
+  "steps_s": [
+    0.002,
+    0.001
+  ],
+  "horizon_s": 1.1,
+  "window_s": [
+    0.3,
+    0.8
+  ],
+  "expected_g": 5,
+  "allowed_abs_error_g": 0.05,
+  "allowed_decile_span_g": 0.1,
+  "minimum_force_timestamps": 12,
+  "minimum_witness_span_s": 0.4,
+  "minimum_wheel_floor_samples": 12,
+  "held_out": "5 g is excluded from the 2, 4 and 8 g delivery comparison. The reaction-to-mass estimator is frozen before the reference or tare runs. No calibration coefficient will be fitted.",
+  "tare": "Remove the specimen model entirely; add a pickup-support contact monitor and left wheel/ground monitor. Require zero named source/specimen contacts plus positive tire/ground solver events spanning the measurement window. An unloaded specimen interface has no numerical force packet. Never assign a synthetic zero mass reading.",
+  "reference": "Keep the free specimen geometry and centre of mass, scale all inertias in the same ratio. Require source-only contact during the window and vertical force/reaction consistency, positive wheel witness, median accuracy within 1% of 5g and interdecile spread ≤0.10g. A named support monitor duplicates sample observations. Deduplicate by simulation timestamp.",
+  "balance": "Original mounted two hands remain open, with the original wheel balance and hand preloads. Stop at 1.1 simulated seconds, before the first task motion. Physics uses Gazebo/DART on the host."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-factory-weighing-comparison/1",
+  "registered_before_runs": true,
+  "fixture": "../handling/plan.json",
+  "policy": "The closed, lipped hands, 100 Hz feedback, bounded efforts and 1.03 m loaded transfer are identical. Only the specimen's rigid mass and inertia change. No controller gain or reference reads the specimen mass or the source scale.",
+  "configured_masses_g": [2,4,8],
+  "steps_s": [0.001,0.002],
+  "case_budget": 6,
+  "draws_per_condition": 1,
+  "clock": "Gazebo simulation seconds; independent fixed-step sessions, original 38.5 s horizon.",
+  "weighing": "Record the physical vertical source-support contact force before wrist closure. Keep configured mass, measured mass, and applied wheel/hand effort as distinct records.",
+  "lift_window_s": [4.6,5.6],
+  "carry_window_s": [6.8,30.8],
+  "final_window_s": [36.5,38.4],
+  "comparisons": [
+    "Within the lift window, measure forward and reverse axle displacement using the two wheel world positions. Verify the target axle velocity and position remain zero.",
+    "Reconstruct pitch from the chassis world quaternion. Report absolute peak and RMS pitch, RMS and peak applied per-wheel torque, and relative-wheel forward and reverse angular travel.",
+    "Report actual axial grip force per hand, specimen rise and eventual displacement. Identify the gate crossing from separate wheel and specimen positions; quantify minimum carried height during the passage.",
+    "Use named contact packets to report whether the receiver supported the specimen after release and whether a wall was struck. Preserve non-deliveries and cross-timestep sensitivity. The separate handling qualification defines the stricter complete success predicate."
+  ],
+  "interpretation": "Compare masses within each fixed-step group. A nonmonotone difference is a result. A single simulated run per cell characterizes this finite fixture; it supplies no population-level estimate."
+}
