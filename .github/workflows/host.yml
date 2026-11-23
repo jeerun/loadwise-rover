@@ -41,6 +41,13 @@ jobs:
       - run: python hardware/witness-deck/check_witness.py --check
       - run: python gazebo_bridge/check_leveling.py --check
       - run: python operator_ui/export_leveling.py --check
+      - run: python gazebo_bridge/check_leveling_drive.py --approach original --check
+      - run: python gazebo_bridge/check_leveling_drive.py --approach distance --check
+      - run: python cad/leveling/drawing.py --check
+      - run: python runtime/build_axle.py
+      - run: python runtime/check_axle.py results/leveling-native
+      - run: python runtime/check_axle.py results/leveling-native-1ms
+      - run: python operator_ui/export_downhill.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |
