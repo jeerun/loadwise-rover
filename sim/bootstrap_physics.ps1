@@ -34,7 +34,7 @@ if (!(Test-Path -LiteralPath $physicsPython)) {
     Invoke-Checked py @('-3.14','-m','venv',(Join-Path $repoRoot 'build\physics-env'))
 }
 Invoke-Checked $physicsPython @('-m','pip','install','--only-binary=:all:','-r',(Join-Path $PSScriptRoot 'contact-requirements.txt'))
-Invoke-Checked $physicsPython @('-c','import mujoco; m=mujoco.MjModel.from_xml_string("<mujoco/>"); d=mujoco.MjData(m); mujoco.mj_step(m,d); print(mujoco.__version__, d.time)')
+Invoke-Checked $physicsPython @('-c',"import mujoco; m=mujoco.MjModel.from_xml_string('<mujoco/>'); d=mujoco.MjData(m); mujoco.mj_step(m,d); print(mujoco.__version__, d.time)")
 $testWorld = Join-Path $repoRoot 'build\gazebo_setup_check.sdf'
 Invoke-Checked $physicsPython @((Join-Path $PSScriptRoot 'gazebo_world.py'),'--profile','raised_offset','--out',$testWorld)
 Invoke-Checked $pixi @('run','--locked','--manifest-path',$manifest,'gz','sim','-s','-r','--iterations','100','-v','3',$testWorld)
