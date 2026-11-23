@@ -2,6 +2,7 @@
 
 | Decision | Rationale and consequence |
 |---|---|
+| Test one predeclared approach speed at the retained 0.45 m crossing | The normal and limited planners see traffic at the same range and request final commands from the same QNX binary. Parked-cart controls measure the delivery time cost. The moving trial must show an actual stopped encounter during overlap. [Plan and evaluation](../results/blind-corner/README.md) |
 | Add a counterbalanced fork experiment and keep the rack decision as the primary engineering comparison | A physically separate free pallet gives the loading sequence a measurable support test. The fork changes mass, COM and timing, so the 89 kg handling results have a separate dataset. The original three-profile rack campaign supplies the 48 kg mission comparisons. |
 | Preserve GuardianLab v0.1 | The MIT starter has an existing numerical suite, an independent plant, six reason codes and historical counterexamples. New route and wire interfaces are separately versioned. |
 | Run physics on Windows and target a generated QNX x86-64 guest | The platform matrix supports Windows SDP with VirtualBox. Ubuntu QEMU and self-hosted QNX have distinct prerequisites. |

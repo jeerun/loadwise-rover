@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Blind corner challenge · LoadWise Rover</title><style>{{STYLE}}</style></head>
+<body><header><b><i aria-hidden="true">≋</i> LoadWise Rover</b><span>GuardianLab</span><button id="reset" hidden>Try again</button></header>
+<main><div class="intro"><h1>Blind corner <em>challenge</em></h1><p>At this crossing the loaded front can be just <strong>0.45 m</strong> from the cart before the observation model can see it.</p></div>
+<section class="choice" aria-labelledby="question"><div><h2 id="question">Which approach would you release?</h2><p id="choice-copy">Choose a policy before revealing both recorded missions.</p></div>
+<div class="choice-actions"><div class="options" role="group" aria-label="Predict an approach"><button data-pick="normal" aria-pressed="false">Normal approach</button><button data-pick="limited" aria-pressed="false">Limit approach</button></div><button id="reveal" disabled>Reveal both ↗</button></div></section>
+<div class="pair" aria-label="Synchronized top-down recordings">{{PANELS}}</div>
+<div class="replay"><div class="tools"><button id="play" disabled>Play</button><label class="sr" for="scrub">Shared simulation time</label><input type="range" min="0" max="1" step=".02" id="scrub" disabled><output id="time">—</output>
+<div class="view" role="group" aria-label="Camera"><button data-camera="crossing" aria-pressed="true">Crossing</button><button data-camera="route" aria-pressed="false">Route</button></div></div>
+<div class="key"><span><i class="sight"></i> Visibility limit</span><span><i class="reserve"></i> 120 mm reserve</span><span><i class="map"></i> Approach zone</span></div></div>
+<section id="result" hidden><div class="findings"><div><h2>What the records show</h2><p id="finding"></p></div><div><h3>Cost with the cart parked</h3><strong id="cost"></strong><p id="cost-detail"></p></div></div>
+<details><summary>Sequence and run evidence</summary><p id="scope"></p><ul id="ids"></ul><a id="export" download>Download trial evidence ↓</a></details></section>
+<p id="error" role="alert"></p></main><script type="application/octet-stream" id="data">{{DATA}}</script><script type="module">{{JS}}</script></body></html>

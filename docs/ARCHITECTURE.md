@@ -1,5 +1,7 @@
 # Execution architecture
 
+The blind crossing uses a mapped interval on the existing route. Between stations 0.95 and 4.00 m the optional host planner caps its nominal carry request at 0.40 m/s. It uses the rover's current station and has no preview of the cart trajectory. The same native QNX governor evaluates each nominal request against stopping distance and load constraints. The host applies the resulting speed after an 80 ms simulated actuator queue. Trials record the map request, guest reply, delayed wheel target and observed motion separately. [Matched trials and independently reconstructed chronology](../results/blind-corner/README.md)
+
 For a crossing cart, the host projects the simulated fork, load and cart geometry into the aisle and gates the observation by a declared visibility range. While the crossing is occupied it supplies a temporary stopping distance to the existing QNX motion governor. Gazebo tracks the bounded wheel command after the 80 ms speed queue. Five consecutive clear observations permit release. A separate gz-transport subscriber records positive solver contacts independently of that control path. [Data flow and trial plan](../results/crossing/EXPERIMENT.md)
 
 In the fork experiment, a host phase controller verifies pallet insertion and drives a force-limited prismatic joint. Speed and steering requests execute on the QNX guest through the synchronous adapter. Gazebo steps the free pallet, floor, tines and wheeled rover. [Responsibilities and measurements](FORKLIFT.md)

@@ -1,0 +1,229 @@
+{
+  "filename": "Blind-Corner-Field-Test.mp4",
+  "bytes": 6356701,
+  "sha256": "035b2f35474e0df17ec21c7a1496e7753c6a332a509068dbf4129233c4d2c597",
+  "crf": 18,
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "84.000000",
+      "size": "6356701"
+    }
+  },
+  "evidence": {
+    "assets": {
+      "submission/Blind-Corner.html": "02d7ffa72439cb008f3e1eee33a887793d6d7df5b6994029d9b4f7082c158ff4",
+      "submission/Forklift-Pickup.mp4": "8d921b1c5f51e7d9b8463dea24c13983726df05d596d9cfc11596801a2d5bffa",
+      "submission/LoadWise-Rover.mp4": "a83bbb39b039b4aba9357476717d2c46435502ff15e185a84a6eeeb1aa4f77a7"
+    }
+  },
+  "captions": [
+    "The forks pick up a thirty-kilogram box. Ahead is a blind crossing where a cart can pass across the load.",
+    "The governor runs here on a QNX 8 guest. Gazebo on the host applies wheel forces and measures the pallet and the cart.",
+    "Both drivers can see only forty-five centimetres. Would you slow down before you can see the cart?",
+    "On the left the approach is unrestricted. On the right a mapped zone reduces the requested speed before either driver sees traffic.",
+    "The unrestricted rover crosses its reserve. Gazebo then records contact between its right tine and the cart body.",
+    "The other rover stops with the pallet still raised. Its closest recorded clearance is twenty-two centimetres.",
+    "Five clear observations release the hold. The wheels begin moving again at fourteen point zero four simulated seconds.",
+    "The rover restores its transport speed and docks at twenty-six point four two seconds. The box stays on the pallet.",
+    "With the cart parked, slowing early costs three point eight seconds. The route engineer can decide whether to accept that cost.",
+    "The same project tests a separate rack and turn. A forty-millisecond change in takeover timing separated docking from rollover in these runs.",
+    "Every drive has an evidence export. The team can repeat the failure, change one decision and measure the result."
+  ],
+  "scenes": [
+    {
+      "kind": "measured-film-excerpt",
+      "source": "submission/Forklift-Pickup.mp4",
+      "media_s": [
+        0,
+        10
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "kind": "measured-film-excerpt",
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        49,
+        59
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": false,
+      "sim_s": null,
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 6,
+      "screen_samples": 1
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        8.2,
+        10.58
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        10.58,
+        11.036
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 6,
+      "screen_samples": 72
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        11.036,
+        12.22
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 6,
+      "screen_samples": 72
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        12.22,
+        14.440000000000001
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 6,
+      "screen_samples": 72
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        14.440000000000001,
+        26.42
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 8,
+      "screen_samples": 96
+    },
+    {
+      "kind": "matched-blind-corner-recordings",
+      "revealed": true,
+      "sim_s": [
+        26.42,
+        26.42
+      ],
+      "runs": {
+        "ordinary": {
+          "run_id": "cross-6a15c8c68358fd12",
+          "poses_sha256": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee"
+        },
+        "zoned": {
+          "run_id": "cross-b7b31a36cce682e2",
+          "poses_sha256": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0"
+        }
+      },
+      "seconds": 7,
+      "screen_samples": 1
+    },
+    {
+      "kind": "measured-film-excerpt",
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        8,
+        18
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "kind": "measured-film-excerpt",
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        156,
+        164
+      ],
+      "seconds": 8,
+      "screen_samples": 96
+    }
+  ]
+}

@@ -25,7 +25,15 @@ SOURCE = "source.zip"
 MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
+BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
 EXPANDED = (
+    "submission/Blind-Corner.html", "submission/Blind-Corner-Field-Test.mp4", "submission/Blind-Corner-Field-Test.json",
+    "results/blind-corner/README.md", "results/blind-corner/EXPERIMENT.md", "results/blind-corner/plan.json",
+    "results/blind-corner/audit.json", "results/blind-corner/preview.png", "results/blind-corner/browser.json",
+    "results/onboarding/blind-corner-candidate/README.md", "results/onboarding/blind-corner-candidate/receipt.json",
+    *(f"results/blind-corner/{run}/{name}" for run in BLIND_RUNS
+      for name in ("mission.json","world.sdf","trace.csv","commands.json.gz","poses.json.gz","contacts.json",
+                   "contact-packets.json.gz","native-session/native.json","native-session/interactions.jsonl.gz")),
     "submission/Aisle-Crossing.html", "submission/Aisle-Crossing.mp4", "submission/Aisle-Crossing.json",
     "results/crossing/README.md", "results/crossing/EXPERIMENT.md", "results/crossing/plan.json",
     "results/crossing/audit.json", "results/crossing/browser.json", "results/crossing/preview.png",
@@ -207,6 +215,48 @@ def crossing_evidence(outer, files):
               "Crossing film is linked to a different simulation")
 
 
+def blind_corner_evidence(outer, files):
+    base = "results/blind-corner/"
+    browser = json.loads(outer.read(base+"browser.json"))
+    audit = json.loads(outer.read(base+"audit.json"))
+    film = json.loads(outer.read("submission/Blind-Corner-Field-Test.json"))
+    page = "submission/Blind-Corner.html"
+    check(browser["http_requests"] == 0 and browser["outcome_locked_before_reveal"]
+          and browser["matched_poses_and_commands_at_every_event"]
+          and browser["html_sha256"] == film["evidence"]["assets"][page] == files[page]["sha256"]
+          and browser["screenshot_sha256"] == files[base+"preview.png"]["sha256"],
+          "Blind corner replay differs from its offline verification")
+    check(all(files[n]["sha256"] == digest for n,digest in film["evidence"]["assets"].items())
+          and files["submission/Blind-Corner-Field-Test.mp4"]["sha256"] == film["sha256"]
+          and abs(video_duration(outer.read("submission/Blind-Corner-Field-Test.mp4"))
+                  - sum(s["seconds"] for s in film["scenes"])) <= .05,
+          "Field test film or sources differ from its capture")
+    missions = {}
+    for run in BLIND_RUNS:
+        folder = base+run+"/"
+        mission = json.loads(outer.read(folder+"mission.json"))
+        native = json.loads(outer.read(folder+"native-session/native.json"))
+        contacts = json.loads(outer.read(folder+"contacts.json"))
+        check(mission["run_id"] == native["run_id"] == audit["runs"][run]["run_id"]
+              and mission["blind_plan_sha256"] == audit["plan_sha256"] == files[base+"plan.json"]["sha256"]
+              and mission["outcome"] == native["physical_outcome"] == audit["runs"][run]["outcome"]
+              and native["status"] == "passed" and native["response_count"] == 2*mission["samples"]
+              and all(files[folder+k]["sha256"] == v for k,v in native["physical_artifact_sha256"].items())
+              and native["crossing_artifact_sha256"] == mission["artifact_sha256"]
+              and all(files[folder+k]["sha256"] == v for k,v in mission["artifact_sha256"].items())
+              and files[folder+"contact-packets.json.gz"]["sha256"] == contacts["packets_sha256"]
+              and files[folder+"native-session/interactions.jsonl.gz"]["sha256"] == native["interactions_sha256"],
+              "Blind corner native record or experiment differs: "+run)
+        missions[run] = mission
+    for scene in film["scenes"]:
+        if scene["kind"] == "matched-blind-corner-recordings":
+            for policy in ("ordinary", "zoned"):
+                mission = missions["qnx-blind-"+policy]
+                check(scene["runs"][policy]["run_id"] == mission["run_id"]
+                      and scene["runs"][policy]["poses_sha256"] == mission["artifact_sha256"]["poses.json.gz"],
+                      "Blind corner film refers to a different trajectory")
+
+
 def verify(path):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
@@ -242,6 +292,7 @@ def verify(path):
               "Packaged takeover replay or film does not match its verified experiment")
         files = manifest["files"]
         crossing_evidence(outer,files)
+        blind_corner_evidence(outer,files)
         rack = json.loads(outer.read("results/rack_decision/browser.json"))
         fork = json.loads(outer.read("results/forklift/browser.json"))
         check(rack["html_sha256"] == files["submission/Rack-Decision.html"]["sha256"]

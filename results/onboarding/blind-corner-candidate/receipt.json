@@ -1,0 +1,48 @@
+{
+  "schema": "loadwise-remote-onboarding-native/1",
+  "clone_url": "https://github.com/jeerun/loadwise-rover.git",
+  "checkout": "67824057046c052292a36e0a6b9257aa29b152f0",
+  "tracked_working_tree_clean": true,
+  "same_authorized_windows_workstation": true,
+  "run_id": "cross-08272505b786d216",
+  "scenario": "late",
+  "blind_strategy": "zoned",
+  "qnx_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "governor_elf_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "physical_outcome": "docked",
+  "terminal_sim_s": 26.42,
+  "min_projected_gap_m": 0.21927867939503676,
+  "events": {
+    "detect": 10.5,
+    "brake": 10.68,
+    "stop": 11.36,
+    "closest": 12.22,
+    "clear": 13.92,
+    "resume": 14.040000000000001,
+    "dock": 26.42,
+    "overrun": null
+  },
+  "checks": {
+    "docked": true,
+    "load_retained": true,
+    "protected_margin_respected": true,
+    "stopped_and_rearmed": true
+  },
+  "fresh_verified_replies": 2642,
+  "raw_trial_sha256": {
+    "commands.json.gz": "32bdccbdf357a30be7930eec0800aad3093419e0186a715c194a5a7dfaab6b1e",
+    "contact-packets.json.gz": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+    "contacts.json": "4fbbae2d37c007bd950deba1f9a42ae76d573ea9d2e04c1c4016418dbf1c6b42",
+    "mission.json": "fd4730dc35feedda14a4d07392f93488e6bc91a296b4804f02bb6c7f0bbfe1ff",
+    "native-session/interactions.jsonl.gz": "28bf4bd284c2ff62ee80e783f22ff12a33f26b009a1e99d58a65cc31964cb517",
+    "native-session/native.json": "46935096724d6ef5f6487f39c37b7dd12875339cb0f3d736197eef78ed22d7f8",
+    "poses.json.gz": "79f684c46894e7f65545d7aa7955a8be0af10db1f2fd296b14f334b286bad495",
+    "trace.csv": "6265e0e67680eeb78d25301df3016d6affd7ff060bf4db3a4fc392b244fb192a",
+    "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+  }
+}

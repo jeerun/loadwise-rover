@@ -32,6 +32,8 @@ jobs:
       - run: python gazebo_bridge/check_crossing.py --check
       - run: python gazebo_bridge/crossing_visibility.py --check
       - run: python operator_ui/export_crossing.py --check
+      - run: python gazebo_bridge/check_blind_corner.py --check
+      - run: python operator_ui/export_blind_corner.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |
