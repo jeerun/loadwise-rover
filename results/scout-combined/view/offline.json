@@ -1,7 +1,7 @@
 {
   "renderer": "Chrome/157.0.8103.80",
   "source": "offline",
-  "standalone_sha256": "a4936dfb43f652369285d334ab29da27c8f208c50e4acd4ca2ee296dba7c2f3d",
+  "standalone_sha256": "b03a280b932937d007c65056d20655e15cc719628c76dd2d454c2c22786dbca6",
   "runs": {
     "recovery-lever-1ms": {
       "journal_sha256": "94af833936cf1a0e57d10879ab52e6b0ce18944c23177cbbc6691f07bf2cf458",
@@ -185,38 +185,178 @@
     }
   },
   "images": {
+    "offline-forward.png": {
+      "sha256": "fbaff84c5b75734b6320b90123a3900283a2e09d2d4ed27aa6bff3f4543ef66c",
+      "t": 0.16,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "offline-reverse.png": {
+      "sha256": "c076771e0669aa06eeb1cebd5f615d48a6c25dfe2af4b22098b0d537db6166ca",
+      "t": 0.8,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
     "offline-lift.png": {
-      "sha256": "967e66526fcb0dd5d31bec9cf88796167814731c22c5d68a6e59a38f0c02553a",
+      "sha256": "ba0b75e3be0cc036a660380e60f717a100af206ac2c62deeb9fdf5d25483b1ad",
       "t": 6.28,
       "run": "scout-floor-82f2b54f352930b8"
     },
     "offline-carrying.png": {
-      "sha256": "713b54ce8689b272f266ba1a781a6a73c1a5b2de3841ae2fa2d32c62f6129756",
+      "sha256": "cc46a140a7f6c38bdd7e9c6fe36c8e3c2cdf6145a6728531513ad339749740fe",
       "t": 16.8,
       "run": "scout-floor-82f2b54f352930b8"
     },
     "offline-fallen.png": {
-      "sha256": "e7a8fc37451d3a2005b647b13312f87aef147857f5e11fda6453a8bdc16f053d",
+      "sha256": "8627bf20639855f34f58345c24a5d0f959289ad1e2b89c2b3760a1d1d26a1f9d",
       "t": 17.48,
       "run": "scout-floor-82f2b54f352930b8"
     },
     "offline-pushing.png": {
-      "sha256": "db69d9913d30fa72c2a9a4a45788376fea2b00eb7f07a29556b6d44a16e4882b",
+      "sha256": "a672fa20fa009c159b55c5962dffd3870461def44b83bab8bceb68ea8dd68788",
       "t": 18.28,
       "run": "scout-floor-82f2b54f352930b8"
     },
     "offline-final.png": {
-      "sha256": "e292a66d3ea0946283370bc2c128cc9fa1f5c3e07a5b97a2c89e07b15823d27f",
+      "sha256": "659faaf57908ee3cf9de093a0ea935ead9812649253b78d0b211fdb7f5da695e",
       "t": 29,
+      "run": "scout-floor-82f2b54f352930b8"
+    },
+    "offline-mobile.png": {
+      "sha256": "44560ffaca3954fc1924ee5ffa77056de02673e0ef68fa89c7c4ea5f7370219f",
+      "t": 17.48,
       "run": "scout-floor-82f2b54f352930b8"
     }
   },
+  "balance": [
+    {
+      "window": "pickup",
+      "origin_m": -0.0000397867450004839,
+      "origin_time_s": 0.01,
+      "axle_x_m": -0.0000397867450004839,
+      "delta_mm": 0,
+      "origin_px": 90.16336730531063,
+      "axle_px": 90.16336730531063,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": 7.074411333634212,
+      "time_s": 0.01,
+      "motion": "Back"
+    },
+    {
+      "window": "pickup",
+      "origin_m": -0.0000397867450004839,
+      "origin_time_s": 0.01,
+      "axle_x_m": 0.012968951898455336,
+      "delta_mm": 13.00873864345582,
+      "origin_px": 90.16336730531063,
+      "axle_px": 95.85024758660279,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -0.8904303144557207,
+      "time_s": 0.16,
+      "motion": "Forward"
+    },
+    {
+      "window": "pickup",
+      "origin_m": -0.0000397867450004839,
+      "origin_time_s": 0.01,
+      "axle_x_m": 0.021675730711718143,
+      "delta_mm": 21.71551745671863,
+      "origin_px": 90.16336730531063,
+      "axle_px": 99.6564896907614,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -2.0226699269270028,
+      "time_s": 0.4,
+      "motion": "Holding"
+    },
+    {
+      "window": "pickup",
+      "origin_m": -0.0000397867450004839,
+      "origin_time_s": 0.01,
+      "axle_x_m": 0.0144239497736835,
+      "delta_mm": 14.463736518683982,
+      "origin_px": 90.16336730531063,
+      "axle_px": 96.48631223151128,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": 0.05046337931985991,
+      "time_s": 0.8,
+      "motion": "Back"
+    },
+    {
+      "window": "pickup",
+      "origin_m": -0.0000397867450004839,
+      "origin_time_s": 0.01,
+      "axle_x_m": 0.003175810295414088,
+      "delta_mm": 3.215597040414572,
+      "origin_px": 90.16336730531063,
+      "axle_px": 91.56909278745908,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -0.007061322119353315,
+      "time_s": 2.2800000000000002,
+      "motion": "Holding"
+    },
+    {
+      "window": "fall",
+      "origin_m": 0.3969632886377177,
+      "origin_time_s": 16.48,
+      "axle_x_m": 0.4211811922959583,
+      "delta_mm": 24.217903658240616,
+      "origin_px": 78.58056803874518,
+      "axle_px": 89.16762974726566,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -1.6677730511016846,
+      "time_s": 16.8,
+      "motion": "Forward"
+    },
+    {
+      "window": "fall",
+      "origin_m": 0.3969632886377177,
+      "origin_time_s": 16.48,
+      "axle_x_m": 0.4410687370410347,
+      "delta_mm": 44.10544840331704,
+      "origin_px": 78.58056803874518,
+      "axle_px": 97.86163837899306,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -89.97612505435613,
+      "time_s": 17.48,
+      "motion": "Drive off"
+    },
+    {
+      "window": "fall",
+      "origin_m": 0.3969632886377177,
+      "origin_time_s": 16.48,
+      "axle_x_m": 0.44576233129502335,
+      "delta_mm": 48.79904265730567,
+      "origin_px": 78.58056803874518,
+      "axle_px": 99.91348286161104,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -18.820947831437742,
+      "time_s": 18.8,
+      "motion": "Drive off"
+    },
+    {
+      "window": "fall",
+      "origin_m": 0.3969632886377177,
+      "origin_time_s": 16.48,
+      "axle_x_m": 0.5029833848208746,
+      "delta_mm": 106.02009618315688,
+      "origin_px": 78.58056803874518,
+      "axle_px": 124.92815106963343,
+      "px_per_m": 437.1584699453552,
+      "body_pitch_deg": -2.036888367067874,
+      "time_s": 20.92,
+      "motion": "Forward"
+    }
+  ],
   "movie": {
     "name": "Loaded-Fall.mp4",
     "session": "scout-floor-82f2b54f352930b8",
-    "first_s": 2.56,
+    "first_s": 0.01,
     "last_s": 29,
-    "captures": 243,
-    "sha256": "c5e13fe8af2778e4d317470aa0c40b4e376c3ba3bed5895fbb85926891194099"
+    "captures": 283,
+    "sha256": "12d91834e2dcfc3b4af0163181e19827826960981dec1a720f0fc735d4f4252e"
+  },
+  "mobile": {
+    "width": 145,
+    "right": 374,
+    "screen": 390,
+    "document": 390
   }
 }

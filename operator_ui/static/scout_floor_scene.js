@@ -110,6 +110,77 @@
   }
  }
  window.ScoutFactoryCamera=FactoryCamera;
+ // A side elevation projects world X and Z directly. Scale and datum stay fixed for
+ // each recorded window. Only the actual Gazebo link shapes move against the ruler.
+ class GroundBalanceView {
+  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");}
+  setScene(scene){
+   this.windows=scene.balance_windows??[];
+   const names=["source","receiver","right","body","left","left_mount","right_mount","carriage_l","carriage_r","forearm_l","forearm_r","pad_l","pad_r","specimen","left_lever","right_lever"];
+   this.shapes=names.flatMap(name=>(scene.links.find(l=>l.name===name)?.visuals??[]).map(v=>({name,v})));
+  }
+  draw(s){
+   const win=this.windows.find(w=>s.time_s>=w.start_s&&s.time_s<w.end_s);
+   if(!win)return null;
+   const c=this.canvas,k=this.ctx,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;
+   const dpr=Math.min(devicePixelRatio||1,2);
+   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+   k.setTransform(dpr,0,0,dpr,0,0);k.clearRect(0,0,w,h);
+   const scale=Math.min((w-14)/(win.max_x_m-win.min_x_m+.235),(h-15)/.183);
+   const mid=(win.max_x_m+win.min_x_m)*.5+.018,ground=h-13;
+   const X=x=>w/2+(x-mid)*scale,Z=z=>ground-z*scale;
+   const leftEdge=mid-w/2/scale,rightEdge=mid+w/2/scale;
+   // Grid divisions are 10 mm. Every fifth division is labelled relative to this window's datum.
+   k.fillStyle="#e4e8dd";k.fillRect(0,ground,w,h-ground);
+   k.lineWidth=.75;k.strokeStyle="#76887e";k.beginPath();k.moveTo(0,ground);k.lineTo(w,ground);k.stroke();
+   k.textAlign="center";k.font=Math.max(7,Math.min(9,w/23))+"px Consolas,monospace";
+   const tickStride=scale*.05<23?10:5;
+   for(let n=Math.ceil((leftEdge-win.origin_m)*100);n<=(rightEdge-win.origin_m)*100;n++){
+    const x=X(win.origin_m+n*.01),major=n%tickStride===0;
+    k.strokeStyle=major?"#86968c":"#abb7ac";k.beginPath();k.moveTo(x,ground-(major?4:1));k.lineTo(x,ground+(major?4:2));k.stroke();
+    if(major&&x>10&&x<w-10){k.fillStyle="#57665c";k.fillText(String(n*10),x,h-1);}
+   }
+   const origin=X(win.origin_m);k.setLineDash([3,2]);k.strokeStyle="#956533";k.lineWidth=1.15;
+   k.beginPath();k.moveTo(origin,2);k.lineTo(origin,ground+2);k.stroke();k.setLineDash([]);
+   const tones={body:"#d6a349",left:"#34473f",right:"#34473f",specimen:"#db743e",left_lever:"#b87e28",right_lever:"#b87e28",source:"#a2afa6",receiver:"#a2afa6"};
+   function polygon(points){
+    // Convex outline of the eight transformed cuboid corners in the side plane.
+    points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const half=vs=>{const p=[];for(const v of vs){
+     while(p.length>1){const a=p.at(-2),b=p.at(-1);if((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0])>0)break;p.pop();}
+     p.push(v);}return p.slice(0,-1);};
+    const hull=half(points).concat(half([...points].reverse()));if(!hull.length)return;
+    k.beginPath();k.moveTo(...hull[0]);for(const p of hull.slice(1))k.lineTo(...p);k.closePath();k.fill();k.stroke();
+   }
+   for(const {name,v} of this.shapes){
+    const p=s.poses[name];if(!p)continue;const xyz=local=>point(p,point(v.pose,local));
+    const fixture=name==="source"||name==="receiver";
+    k.fillStyle=tones[name]??"#52786f";k.strokeStyle=fixture?"#8c9a90":"#354a40";k.lineWidth=fixture?.5:.75;
+    if(v.type==="box"){const pts=[];
+     for(const a of [-.5,.5])for(const b of [-.5,.5])for(const d of [-.5,.5]){
+      const q=xyz([v.size[0]*a,v.size[1]*b,v.size[2]*d]);pts.push([X(q[0]),Z(q[2])]);}
+     polygon(pts);
+     if(name==="body"&&v.name==="shell"){
+      // Mark its actual top edge so a near-square chassis has a clear orientation in profile.
+      const a=xyz([-v.size[0]*.5,0,v.size[2]*.5]),b=xyz([v.size[0]*.5,0,v.size[2]*.5]);
+      k.strokeStyle="#33594b";k.lineWidth=2.4;k.beginPath();k.moveTo(X(a[0]),Z(a[2]));k.lineTo(X(b[0]),Z(b[2]));k.stroke();
+     }
+    }else if(v.type==="sphere"){
+     const q=xyz([0,0,0]);k.beginPath();k.arc(X(q[0]),Z(q[2]),v.radius*scale,0,Math.PI*2);k.fill();k.stroke();
+     if(name==="left"){const spoke=xyz([v.radius*.82,0,0]);k.strokeStyle="#e2dec2";k.lineWidth=1.4;
+      k.beginPath();k.moveTo(X(q[0]),Z(q[2]));k.lineTo(X(spoke[0]),Z(spoke[2]));k.stroke();}
+    }
+   }
+   const axle=(s.poses.left[0]+s.poses.right[0])*.5,axlePx=X(axle),axleZ=(s.poses.left[2]+s.poses.right[2])*.5;
+   if(Math.abs(origin-axlePx)>2){k.strokeStyle="#b48236";k.lineWidth=1.8;k.beginPath();k.moveTo(origin,ground+2);k.lineTo(axlePx,ground+2);k.stroke();}
+   k.fillStyle="#fff6d5";k.beginPath();k.arc(axlePx,Z(axleZ),1.75,0,Math.PI*2);k.fill();
+   const driveOff=["fall","deploy"].includes(s.phase);
+   const motion=driveOff?"Drive off":s.axle_vx_mps>.005?"Forward":s.axle_vx_mps<-.005?"Back":"Holding";
+   return {window:win.id,origin_m:win.origin_m,origin_time_s:win.start_s,axle_x_m:axle,delta_mm:(axle-win.origin_m)*1000,
+    origin_px:origin,axle_px:axlePx,px_per_m:scale,body_pitch_deg:s.pitch_deg,time_s:s.time_s,motion};
+  }
+ }
+ window.ScoutGroundBalanceView=GroundBalanceView;
  function slideDiagram(poses,eye,project,environment){
   // Only these six prismatic axes are drawn. Ends come from the measured parent/child
   // frames; slide joint origins are the neutral transforms in the archived factory SDF.
@@ -245,6 +316,7 @@
    if(this.onAxes){const show=this.drawAxes&&this.mode==="mechanism"&&this.poses.left_lever;
     this.onAxes(show?slideDiagram(this.poses,eye,proj,this.cameraSolids.nearby(this.poses,p,Math.hypot(...sub(eye,p))+.20)):"",w,h);}
    this.rendered={...this.current,renderer:"WebGL 2",camera:{mode:this.mode,eye,target,yaw_rad:this.yaw,zoom:this.zoom,guard:protectedCamera.guard},heading_rad:yaw,triangle_count:batches.reduce((s,b)=>s+b.count/3,0),guide_triangles:0,projected_centers_px:centers};
+   if(this.onBalance&&this.current.mode==="recovery")this.rendered.balance_inset=this.onBalance(this.current);
   }
  }
  window.ScoutFloorScene=FloorScene;

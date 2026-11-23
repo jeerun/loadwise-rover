@@ -9,7 +9,9 @@ git switch feat/factory-grasp-and-carry
 
 A clean private HTTPS clone at `ae149cea78d2d59e62644f5fc4bdbb94defb6eeb` verified the sealed factory HTML, both factory and hands browser evidence, the calibration, four handling cells and six weighed payload cells. Six checks passed under CPython 3.12.10 with the source tree still clean. This repeat used a separate folder on the same Windows workstation.
 
-For the combined scout, open the [factory replay](../submission/Scout-Factory.html) locally, select **Loaded scout · fall & recovery**, then play or use **Disturbance** to jump straight to the fall. Both policies and both solver steps are included in the same file. The [trial report](../results/scout-combined/README.md) documents fresh physics runs.
+A second clean clone from the private remote at `18b8e91665f45e375192ed746f30d43f2e309f8f` reproduced all eight combined trials’ contact audits from their archived data, checked the source-bound browser film, regenerated the factory HTML in memory and verified the existing native demonstration receipts on the same workstation.
+
+For the combined scout, open the [factory replay](../submission/Scout-Factory.html) locally, select **Loaded scout · fall & recovery**, then use **Watch balance** or **Watch fall**. The small side view uses a ground ruler to show the wheel correction. Both policies and both solver steps are included in the same file. The [trial report](../results/scout-combined/README.md) documents fresh physics runs.
 
 For the transfer alone, open the [recorded factory](../submission/Scout-Factory.html), select **Pick, carry & place** and compare the 2 g and 8 g specimens. Use **Hands** to follow the physical wrists. Switch to **Trolley · evade** and **Trolley · hold course** to inspect wheel-only crossing. To run new worlds, follow [Windows Gazebo setup](SETUP.md#live-two-wheel-scout-on-windows). The separate **Live two-wheel pickup** bench uses nearby fixed stands. [Factory controls and footage](../results/scout-live/README.md)
 

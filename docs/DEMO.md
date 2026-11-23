@@ -1,6 +1,6 @@
 # Demonstrate LoadWise Rover
 
-Open [Scout Factory](../submission/Scout-Factory.html) and select **Loaded scout · fall & recovery**. Play from pickup or jump to **Disturbance** at 17 s. Orbit the same robot to see its gripping wrists and separate folding levers. Compare **Wheel + lever control** with **Wheels only**. Repeat at 2 ms to see a successful robot recovery followed to the end with the specimen on the floor. This screen replays Gazebo poses and contact evidence. [Reproduce the physical runs](../results/scout-combined/README.md)
+Open [Scout Factory](../submission/Scout-Factory.html) and select **Loaded scout · fall & recovery**. Press **Watch balance** to see the axle move against the floor ruler in the side-view inset. Press **Watch fall** to begin just before the 17 s disturbance. Orbit the same robot to see its gripping wrists and separate folding levers. Compare **Wheel + lever control** with **Wheels only**. Repeat at 2 ms to see a successful robot recovery followed to the end with the specimen on the floor. This screen replays Gazebo poses and contact evidence. [Reproduce the physical runs](../results/scout-combined/README.md)
 
 Start in **Pick, carry & place** with a 2 g specimen and the **Hands** camera. At 0.9 s read the pickup scale. Watch both wrists lift, carry the orange specimen through the machine gap and release at support B. Repeat with 8 g to inspect its final position and measured wheel torques. The 1 ms records show different final support outcomes. [Measured trials](../results/scout-live/payload-weights/audit.json)
 

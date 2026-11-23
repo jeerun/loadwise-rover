@@ -1,0 +1,906 @@
+{
+  "schema": "factory-balance-ground-travel/1",
+  "rule": {
+    "derivative_window_s": 0.1,
+    "speed_deadband_m_s": 0.005,
+    "min_leg_s": 0.1,
+    "min_leg_m": 0.002
+  },
+  "runs": {
+    "lever-1ms": {
+      "session_id": "scout-floor-82f2b54f352930b8",
+      "step_s": 0.001,
+      "source_sha256": "3e4a8c961fd1da758b2a458eaaf7b03f9fc62482154002118458ff23477ea3ad",
+      "max_abs_ground_heading_deg": 0.04713,
+      "max_body_forward_vs_world_x_difference_mm": 0.0,
+      "windows": {
+        "initial_balance": {
+          "window_s": [
+            0.01,
+            2.3
+          ],
+          "samples": 230,
+          "net_mm": 3.1477,
+          "min_max_velocity_mm_s": [
+            -22.1064,
+            102.7338
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 0.01,
+            "end_s": 0.39,
+            "travel_mm": 21.727,
+            "pitch_deg": [
+              -2.7526,
+              7.1239
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.008503,
+            "max_wheel_gap_abs_mm": 0.0538
+          },
+          "greatest_backward_displacement": {
+            "start_s": 0.39,
+            "end_s": 2.3,
+            "travel_mm": -18.5792,
+            "pitch_deg": [
+              -2.1095,
+              0.1744
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.000993,
+            "max_wheel_gap_abs_mm": 0.0012
+          },
+          "sustained_legs": [
+            {
+              "start_s": 0.06,
+              "end_s": 0.36,
+              "travel_mm": 18.8951,
+              "pitch_deg": [
+                -2.7526,
+                5.1854
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.002815,
+              "max_wheel_gap_abs_mm": 0.0326
+            },
+            {
+              "start_s": 0.42,
+              "end_s": 1.53,
+              "travel_mm": -16.1543,
+              "pitch_deg": [
+                -1.847,
+                0.1744
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000842,
+              "max_wheel_gap_abs_mm": 0.0009
+            }
+          ]
+        },
+        "reach_grasp_lift": {
+          "window_s": [
+            2.3,
+            6.8
+          ],
+          "samples": 451,
+          "net_mm": 58.7295,
+          "min_max_velocity_mm_s": [
+            -30.04,
+            51.395
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 2.67,
+            "end_s": 6.8,
+            "travel_mm": 59.4735,
+            "pitch_deg": [
+              -2.1784,
+              1.6479
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.003416,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "greatest_backward_displacement": {
+            "start_s": 3.69,
+            "end_s": 4.96,
+            "travel_mm": -4.4273,
+            "pitch_deg": [
+              -1.0436,
+              1.1034
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.002171,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "sustained_legs": [
+            {
+              "start_s": 2.81,
+              "end_s": 3.66,
+              "travel_mm": 16.445,
+              "pitch_deg": [
+                -1.0408,
+                0.0686
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000389,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 3.72,
+              "end_s": 3.9,
+              "travel_mm": -4.0582,
+              "pitch_deg": [
+                -1.0436,
+                0.2367
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.001071,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 3.94,
+              "end_s": 4.15,
+              "travel_mm": 2.9621,
+              "pitch_deg": [
+                -0.928,
+                0.2517
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.00082,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 4.22,
+              "end_s": 4.41,
+              "travel_mm": -2.6342,
+              "pitch_deg": [
+                -0.9394,
+                0.0357
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000554,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 4.47,
+              "end_s": 4.68,
+              "travel_mm": 2.9976,
+              "pitch_deg": [
+                -0.7643,
+                -0.0034
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000643,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 4.75,
+              "end_s": 4.94,
+              "travel_mm": -3.6636,
+              "pitch_deg": [
+                -0.7814,
+                0.8815
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.001898,
+              "max_wheel_gap_abs_mm": 0.0
+            },
+            {
+              "start_s": 4.98,
+              "end_s": 6.8,
+              "travel_mm": 46.9276,
+              "pitch_deg": [
+                -2.1784,
+                1.6479
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.003416,
+              "max_wheel_gap_abs_mm": 0.0
+            }
+          ]
+        },
+        "carry": {
+          "window_s": [
+            9.0,
+            16.99
+          ],
+          "samples": 800,
+          "net_mm": 364.74,
+          "min_max_velocity_mm_s": [
+            8.5025,
+            77.013
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 9.0,
+            "end_s": 16.99,
+            "travel_mm": 364.74,
+            "pitch_deg": [
+              -1.6717,
+              -1.6069
+            ],
+            "wheel_speed_reference_mm_s": [
+              8.9261,
+              76.849
+            ],
+            "max_abs_wheel_effort_nm": 5.3e-05,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "greatest_backward_displacement": {
+            "start_s": 9.0,
+            "end_s": 9.0,
+            "travel_mm": 0.0,
+            "pitch_deg": [
+              -1.6393,
+              -1.6393
+            ],
+            "wheel_speed_reference_mm_s": [
+              8.9261,
+              8.9261
+            ],
+            "max_abs_wheel_effort_nm": 3.7e-05,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "sustained_legs": [
+            {
+              "start_s": 9.0,
+              "end_s": 16.94,
+              "travel_mm": 360.8842,
+              "pitch_deg": [
+                -1.6707,
+                -1.6069
+              ],
+              "wheel_speed_reference_mm_s": [
+                8.9261,
+                76.6487
+              ],
+              "max_abs_wheel_effort_nm": 5.3e-05,
+              "max_wheel_gap_abs_mm": 0.0
+            }
+          ]
+        },
+        "disturbance_and_lever": {
+          "window_s": [
+            17.0,
+            18.81
+          ],
+          "samples": 182,
+          "net_mm": 9.0479,
+          "min_max_velocity_mm_s": [
+            -194.9533,
+            299.5501
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 17.0,
+            "end_s": 17.1,
+            "travel_mm": 29.955,
+            "pitch_deg": [
+              -45.7737,
+              -1.672
+            ],
+            "wheel_speed_reference_mm_s": null,
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 0.3752
+          },
+          "greatest_backward_displacement": {
+            "start_s": 17.1,
+            "end_s": 17.31,
+            "travel_mm": -27.7588,
+            "pitch_deg": [
+              -93.1926,
+              -45.7737
+            ],
+            "wheel_speed_reference_mm_s": null,
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 17.5248
+          },
+          "sustained_legs": [
+            {
+              "start_s": 17.13,
+              "end_s": 17.31,
+              "travel_mm": -25.6311,
+              "pitch_deg": [
+                -93.1926,
+                -50.5371
+              ],
+              "wheel_speed_reference_mm_s": null,
+              "max_abs_wheel_effort_nm": 0.0,
+              "max_wheel_gap_abs_mm": 17.5248
+            },
+            {
+              "start_s": 18.34,
+              "end_s": 18.59,
+              "travel_mm": 6.5136,
+              "pitch_deg": [
+                -80.6669,
+                -34.9722
+              ],
+              "wheel_speed_reference_mm_s": null,
+              "max_abs_wheel_effort_nm": 0.0,
+              "max_wheel_gap_abs_mm": 12.8458
+            }
+          ]
+        },
+        "catch_and_settle": {
+          "window_s": [
+            18.82,
+            24.0
+          ],
+          "samples": 519,
+          "net_mm": 66.1085,
+          "min_max_velocity_mm_s": [
+            -32.737,
+            67.9191
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 18.99,
+            "end_s": 24.0,
+            "travel_mm": 70.3332,
+            "pitch_deg": [
+              -2.4748,
+              0.0369
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.000638,
+            "max_wheel_gap_abs_mm": 0.0002
+          },
+          "greatest_backward_displacement": {
+            "start_s": 18.82,
+            "end_s": 18.99,
+            "travel_mm": -4.2247,
+            "pitch_deg": [
+              -15.9786,
+              -1.2714
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.007178,
+            "max_wheel_gap_abs_mm": 0.0011
+          },
+          "sustained_legs": [
+            {
+              "start_s": 18.87,
+              "end_s": 18.98,
+              "travel_mm": -2.5472,
+              "pitch_deg": [
+                -9.0496,
+                -1.5415
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.002251,
+              "max_wheel_gap_abs_mm": 0.0007
+            },
+            {
+              "start_s": 19.02,
+              "end_s": 21.54,
+              "travel_mm": 67.5564,
+              "pitch_deg": [
+                -2.4748,
+                0.0369
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000638,
+              "max_wheel_gap_abs_mm": 0.0002
+            }
+          ]
+        },
+        "final_hold": {
+          "window_s": [
+            24.0,
+            29.0
+          ],
+          "samples": 501,
+          "net_mm": 0.028,
+          "min_max_velocity_mm_s": [
+            -0.0003,
+            0.0531
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 24.0,
+            "end_s": 28.98,
+            "travel_mm": 0.0281,
+            "pitch_deg": [
+              -1.7363,
+              -1.7353
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 1e-06,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "greatest_backward_displacement": {
+            "start_s": 27.02,
+            "end_s": 27.11,
+            "travel_mm": -0.0,
+            "pitch_deg": [
+              -1.7353,
+              -1.7353
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 0.0
+          },
+          "sustained_legs": []
+        }
+      }
+    },
+    "lever-2ms": {
+      "session_id": "scout-floor-73835cbc6f44da5c",
+      "step_s": 0.002,
+      "source_sha256": "f079afcc8b290fe785992589ce375c4562fb1a29150799abf2bbc881284f3566",
+      "max_abs_ground_heading_deg": 0.7608,
+      "max_body_forward_vs_world_x_difference_mm": 0.02532,
+      "windows": {
+        "initial_balance": {
+          "window_s": [
+            0.01,
+            2.3
+          ],
+          "samples": 230,
+          "net_mm": 3.1593,
+          "min_max_velocity_mm_s": [
+            -22.4497,
+            102.5542
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 0.01,
+            "end_s": 0.39,
+            "travel_mm": 21.8986,
+            "pitch_deg": [
+              -2.747,
+              7.1148
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.008433,
+            "max_wheel_gap_abs_mm": 0.0837
+          },
+          "greatest_backward_displacement": {
+            "start_s": 0.39,
+            "end_s": 2.3,
+            "travel_mm": -18.7393,
+            "pitch_deg": [
+              -2.1356,
+              0.1805
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.001013,
+            "max_wheel_gap_abs_mm": 0.0125
+          },
+          "sustained_legs": [
+            {
+              "start_s": 0.06,
+              "end_s": 0.37,
+              "travel_mm": 19.0694,
+              "pitch_deg": [
+                -2.747,
+                5.1592
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.002813,
+              "max_wheel_gap_abs_mm": 0.0652
+            },
+            {
+              "start_s": 0.43,
+              "end_s": 1.53,
+              "travel_mm": -16.2555,
+              "pitch_deg": [
+                -1.7895,
+                0.1805
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000814,
+              "max_wheel_gap_abs_mm": 0.0102
+            }
+          ]
+        },
+        "reach_grasp_lift": {
+          "window_s": [
+            2.3,
+            6.8
+          ],
+          "samples": 451,
+          "net_mm": 59.8326,
+          "min_max_velocity_mm_s": [
+            -29.5078,
+            59.9776
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 2.67,
+            "end_s": 6.8,
+            "travel_mm": 60.5817,
+            "pitch_deg": [
+              -2.4,
+              0.4174
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.001403,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "greatest_backward_displacement": {
+            "start_s": 3.71,
+            "end_s": 3.91,
+            "travel_mm": -4.0188,
+            "pitch_deg": [
+              -1.197,
+              0.2356
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.001063,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "sustained_legs": [
+            {
+              "start_s": 2.81,
+              "end_s": 3.68,
+              "travel_mm": 16.6634,
+              "pitch_deg": [
+                -1.0265,
+                0.0686
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000409,
+              "max_wheel_gap_abs_mm": 0.0001
+            },
+            {
+              "start_s": 3.73,
+              "end_s": 3.9,
+              "travel_mm": -3.9189,
+              "pitch_deg": [
+                -1.197,
+                0.2102
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.001063,
+              "max_wheel_gap_abs_mm": 0.0001
+            },
+            {
+              "start_s": 3.94,
+              "end_s": 4.14,
+              "travel_mm": 2.3655,
+              "pitch_deg": [
+                -0.8176,
+                0.1688
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000442,
+              "max_wheel_gap_abs_mm": 0.0001
+            },
+            {
+              "start_s": 4.89,
+              "end_s": 6.6,
+              "travel_mm": 45.3288,
+              "pitch_deg": [
+                -2.4,
+                0.4174
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.001403,
+              "max_wheel_gap_abs_mm": 0.0001
+            }
+          ]
+        },
+        "carry": {
+          "window_s": [
+            9.0,
+            16.99
+          ],
+          "samples": 800,
+          "net_mm": 364.7345,
+          "min_max_velocity_mm_s": [
+            8.4569,
+            77.0161
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 9.0,
+            "end_s": 16.99,
+            "travel_mm": 364.7345,
+            "pitch_deg": [
+              -1.6608,
+              -1.5959
+            ],
+            "wheel_speed_reference_mm_s": [
+              8.9261,
+              76.849
+            ],
+            "max_abs_wheel_effort_nm": 5.3e-05,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "greatest_backward_displacement": {
+            "start_s": 9.0,
+            "end_s": 9.0,
+            "travel_mm": 0.0,
+            "pitch_deg": [
+              -1.6274,
+              -1.6274
+            ],
+            "wheel_speed_reference_mm_s": [
+              8.9261,
+              8.9261
+            ],
+            "max_abs_wheel_effort_nm": 3.8e-05,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "sustained_legs": [
+            {
+              "start_s": 9.0,
+              "end_s": 16.94,
+              "travel_mm": 360.8785,
+              "pitch_deg": [
+                -1.6597,
+                -1.5959
+              ],
+              "wheel_speed_reference_mm_s": [
+                8.9261,
+                76.6487
+              ],
+              "max_abs_wheel_effort_nm": 5.3e-05,
+              "max_wheel_gap_abs_mm": 0.0001
+            }
+          ]
+        },
+        "disturbance_and_lever": {
+          "window_s": [
+            17.0,
+            18.8
+          ],
+          "samples": 181,
+          "net_mm": 9.8993,
+          "min_max_velocity_mm_s": [
+            -198.6281,
+            301.8301
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 17.0,
+            "end_s": 17.1,
+            "travel_mm": 30.183,
+            "pitch_deg": [
+              -46.2958,
+              -1.661
+            ],
+            "wheel_speed_reference_mm_s": null,
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 0.3876
+          },
+          "greatest_backward_displacement": {
+            "start_s": 17.1,
+            "end_s": 17.3,
+            "travel_mm": -27.7126,
+            "pitch_deg": [
+              -93.5466,
+              -46.2958
+            ],
+            "wheel_speed_reference_mm_s": null,
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 17.5719
+          },
+          "sustained_legs": [
+            {
+              "start_s": 17.13,
+              "end_s": 17.3,
+              "travel_mm": -25.5055,
+              "pitch_deg": [
+                -93.5466,
+                -51.1899
+              ],
+              "wheel_speed_reference_mm_s": null,
+              "max_abs_wheel_effort_nm": 0.0,
+              "max_wheel_gap_abs_mm": 17.5719
+            },
+            {
+              "start_s": 18.32,
+              "end_s": 18.57,
+              "travel_mm": 6.9679,
+              "pitch_deg": [
+                -80.8431,
+                -34.8727
+              ],
+              "wheel_speed_reference_mm_s": null,
+              "max_abs_wheel_effort_nm": 0.0,
+              "max_wheel_gap_abs_mm": 12.876
+            }
+          ]
+        },
+        "catch_and_settle": {
+          "window_s": [
+            18.81,
+            24.0
+          ],
+          "samples": 520,
+          "net_mm": 27.3542,
+          "min_max_velocity_mm_s": [
+            -40.8513,
+            51.0379
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 19.7,
+            "end_s": 24.0,
+            "travel_mm": 44.6908,
+            "pitch_deg": [
+              -1.2641,
+              1.4068
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.000898,
+            "max_wheel_gap_abs_mm": 0.0006
+          },
+          "greatest_backward_displacement": {
+            "start_s": 18.81,
+            "end_s": 19.7,
+            "travel_mm": -17.3366,
+            "pitch_deg": [
+              -14.6758,
+              1.5202
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.005862,
+            "max_wheel_gap_abs_mm": 0.0474
+          },
+          "sustained_legs": [
+            {
+              "start_s": 19.11,
+              "end_s": 19.67,
+              "travel_mm": -15.0146,
+              "pitch_deg": [
+                -0.6656,
+                1.5202
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000907,
+              "max_wheel_gap_abs_mm": 0.0105
+            },
+            {
+              "start_s": 19.73,
+              "end_s": 21.42,
+              "travel_mm": 41.9695,
+              "pitch_deg": [
+                -1.2641,
+                1.3303
+              ],
+              "wheel_speed_reference_mm_s": [
+                0.0,
+                0.0
+              ],
+              "max_abs_wheel_effort_nm": 0.000898,
+              "max_wheel_gap_abs_mm": 0.0005
+            }
+          ]
+        },
+        "final_hold": {
+          "window_s": [
+            24.0,
+            29.0
+          ],
+          "samples": 501,
+          "net_mm": 0.019,
+          "min_max_velocity_mm_s": [
+            0.0,
+            0.0365
+          ],
+          "greatest_forward_displacement": {
+            "start_s": 24.0,
+            "end_s": 29.0,
+            "travel_mm": 0.019,
+            "pitch_deg": [
+              -0.7189,
+              -0.7182
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "greatest_backward_displacement": {
+            "start_s": 24.0,
+            "end_s": 24.0,
+            "travel_mm": 0.0,
+            "pitch_deg": [
+              -0.7189,
+              -0.7189
+            ],
+            "wheel_speed_reference_mm_s": [
+              0.0,
+              0.0
+            ],
+            "max_abs_wheel_effort_nm": 0.0,
+            "max_wheel_gap_abs_mm": 0.0001
+          },
+          "sustained_legs": []
+        }
+      }
+    }
+  }
+}

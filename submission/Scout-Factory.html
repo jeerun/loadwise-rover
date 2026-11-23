@@ -6,13 +6,14 @@
 .station small{display:block;font-size:12px;margin-top:4px}.drive{flex-wrap:wrap}body [hidden]{display:none!important}#handlingReadings{border:1px solid var(--line);border-top:0;background:#ececde;padding:9px 14px}#handlingReadings dl{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:10px}#handlingReadings dt{font-size:11px;color:#506357}#handlingReadings dd{font:600 16px/1.5 var(--mono)}#handlingReadings small{color:#536458;font-size:11px}#handlingShortcut{margin-bottom:10px}body[data-handling=true] .station h1{font-size:clamp(24px,2.45vw,39px)}@media(max-width:860px){.controls{flex-wrap:wrap}#handlingReadings dl{grid-template-columns:repeat(3,1fr)}#handlingReadings dd{font-size:13px}}@media(max-width:480px){.station small{font-size:10px}#handlingReadings{padding:7px}#handlingReadings dl{grid-template-columns:repeat(2,1fr);gap:5px 10px}.drive label{margin-right:2px}}
 #recordTransport{display:grid;grid-template-columns:auto minmax(8em,1fr) auto;align-items:center;gap:8px 12px;padding:7px 13px;background:#f4f2e8;border:1px solid var(--line);border-top:0}#recordTransport label,#recordTransport output{font:12px var(--mono)}#recordSeek{width:100%;accent-color:#315a48;cursor:pointer}#phaseMarkers{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}#phaseMarkers:empty{display:none}#phaseMarkers button{padding:3px 8px;font-size:11px}#recoveryInfo{display:flex;align-items:center;gap:20px;padding:8px 14px;background:#e1e7dc;border:1px solid var(--line);border-top:0}#recoveryInfo dl{display:flex;gap:20px}#recoveryInfo dt{font-size:11px;color:#536458}#recoveryInfo dd{font:600 14px var(--mono)}#recoveryOutcome{font-size:12px;max-width:570px}@media(max-width:680px){#recoveryInfo{display:block}#recoveryInfo dl{gap:10px;flex-wrap:wrap}#recoveryOutcome{margin-top:4px}#recordTransport{gap:4px}#recordTransport label,#recordTransport output{font-size:10px}}#tiltGauge{width:auto;text-align:right}#tiltGauge output{font-size:clamp(18px,2.4vw,31px);font-weight:600}
 #jointDiagram{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#jointDiagram path{fill:none;stroke-dasharray:4 3;stroke-linecap:round}.jointShadow{stroke:#143e36;stroke-width:2.5px;opacity:.8}.jointInk{stroke:#b3f2dc;stroke-width:1.25px}#jointLegend{position:absolute;right:16px;top:52px;z-index:2;background:#253c32dd;color:#dbefe2;padding:3px 6px;font:10px var(--mono);pointer-events:none}#jointSwitch{display:flex;align-items:center;gap:2px;font-size:12px;color:#365246}#jointAxes{accent-color:#315a48}@media(max-width:650px){#jointLegend{top:47px;right:8px;font-size:8px}#jointSwitch{font-size:10px}}
-</style></head>
+#balanceInset{position:absolute;right:16px;top:75px;width:clamp(185px,19vw,258px);background:#f8f7ebf5;color:#263f33;border:1px solid #75867b;box-shadow:0 2px 9px #192b2233;padding:6px 9px 5px;pointer-events:none;z-index:2}.insetHead,.insetRead{display:flex;justify-content:space-between;align-items:center}.insetHead b{font:650 13px/1.2 "Segoe UI",Arial,sans-serif}.insetHead span,#insetDatum{font:10px/1.1 var(--mono);color:#526658}.insetRead{margin:3px 0}.insetRead b,.insetRead output{font:600 13px/1.1 var(--mono)}#balanceDrawing{display:block;width:100%;height:95px;cursor:default;touch-action:auto}#insetDatum{display:block}#watchActions{display:flex;gap:6px;padding:6px 13px;background:#f4f2e7;border:1px solid var(--line);border-top:0}#watchActions button{border-color:#728575;padding:5px 12px}#watchFall{background:#2e513e;color:#fcf9e8}@media(max-width:650px){#balanceInset{right:7px;top:58px;width:145px;padding:4px 6px}#balanceDrawing{height:73px}.insetHead b,.insetRead b,.insetRead output{font-size:10px}.insetHead span,#insetDatum{font-size:8px}.insetRead{margin:2px 0}#watchActions{padding:5px 7px}#watchActions button{padding:4px 10px}}</style></head>
 <body><header><span class="mark" aria-hidden="true">///</span><strong>LoadWise</strong><span class="divider"></span><span>Factory drive</span><span class="host">Gazebo Sim 8 / DART</span></header>
 <main><div class="stage" id="stage"><canvas tabindex="0" id="floorView" aria-label="Live 3D scout, factory floor and parked carrier. Drag to orbit; use the on-screen camera selections."></canvas><svg id="jointDiagram" aria-hidden="true" hidden><path class="jointShadow"></path><path class="jointInk"></path></svg><span id="jointLegend" hidden>Dashed lines show slide joints</span>
 <div class="station"><span>TRANSFER HALL</span><h1 id="sceneTitle">Machine aisle</h1><small id="configuration"></small></div><div class="status"><i></i><b id="status">Connecting</b></div>
-<div class="underlay"></div><div class="telemetry"><div><strong id="velocity">—</strong><span>m/s</span></div><div class="phase"><b id="phase">Waiting for Gazebo</b><span id="clock">— s</span></div></div>
+<div class="underlay"></div><aside id="balanceInset" hidden aria-label="Ground-fixed side view"><div class="insetHead"><b>Side view</b><span id="insetRate"></span></div><canvas id="balanceDrawing" aria-label="Measured scout side elevation, axle and stationary floor scale"></canvas><div class="insetRead"><b id="insetMotion">Holding</b><output id="insetDelta">0.0 mm</output></div><small id="insetDatum">Axle from first frame</small></aside><div class="telemetry"><div><strong id="velocity">—</strong><span>m/s</span></div><div class="phase"><b id="phase">Waiting for Gazebo</b><span id="clock">— s</span></div></div>
 <div id="courseProgress" class="route" aria-label="Progress along the physical course"><div><span id="routeStart">Carrier</span><span id="routeEnd">Inspection</span></div><div class="track"><i id="position"></i></div><output id="distance">— / 2.50 m</output></div>
 <div id="tiltGauge" class="route" hidden><b>Body pitch</b><output id="recoveryPitch">—</output></div><p id="warning" hidden></p></div>
+<div id="watchActions" hidden role="group" aria-label="Play a measured sequence"><button id="watchBalance" type="button">▶ Watch balance</button><button id="watchFall" type="button">▶ Watch fall</button></div>
 <div class="controls"><div class="drive"><label>Course <select id="floorCourse"><option value="recovery">Loaded scout · fall &amp; recovery</option><option value="handling">Pick, carry &amp; place</option><option value="dispatch">Factory survey</option><option value="terrain">Cable and ramp</option><option value="crossing">Trolley · evade</option><option value="straight">Trolley · hold course</option></select></label><label id="massField" hidden>Specimen <select id="sampleMass" aria-label="Reference specimen mass"><option value="2">2 g</option><option value="4">4 g</option><option value="8">8 g</option></select></label><label id="recoveryPolicyField" hidden>Response <select id="recoveryPolicy"><option value="lever">Wheel + lever control</option><option value="wheels">Wheels only</option></select></label><label id="recoveryStepField" hidden>Physics <select id="recoveryStep"><option value="1">1 ms</option><option value="2">2 ms</option></select></label><button id="run" disabled>Start run</button><button id="again" disabled>New run</button></div><div class="cameras" role="group" aria-label="Camera"><label id="jointSwitch" hidden><input id="jointAxes" type="checkbox" checked> Joint axes</label><b>Camera</b><button data-camera="mechanism" aria-pressed="false" hidden>Mechanism</button><button data-camera="hands" aria-pressed="false" hidden>Hands</button><button data-camera="chase" aria-pressed="true">Chase</button><button data-camera="orbit" aria-pressed="false">Orbit</button><button data-camera="onboard" aria-pressed="false">Onboard</button></div></div>
 <section id="recordTransport" hidden><label for="recordSeek">Simulation time</label><input id="recordSeek" type="range" min="0" max="29" step=".01" value="0"><output id="seekClock" for="recordSeek">0.00 s</output><div id="phaseMarkers" aria-label="Jump to a measured phase"></div></section><div id="recoveryInfo" hidden><dl><div><dt>Left lever</dt><dd id="leverLeft">—</dd></div><div><dt>Right lever</dt><dd id="leverRight">—</dd></div><div><dt>Specimen center</dt><dd id="recoveryCargo">—</dd></div></dl><p id="recoveryOutcome"></p></div><div id="handlingReadings" hidden><dl><div><dt>Pickup scale</dt><dd id="scaleReading">—</dd><small id="scaleStatus"></small></div><div><dt>Grip closure · L / R</dt><dd id="closure">—</dd></div><div><dt>Lift · L / R</dt><dd id="lift">—</dd></div><div><dt>Sample above floor</dt><dd id="sampleHeight">—</dd></div><div><dt>Wheel torque · L / R</dt><dd id="effort">—</dd></div></dl></div>
 <section class="readings"><p><b>Two-wheel inspection scout</b><span id="description">The scout passes between two machine housings, stops at the inspection mark and reverses to its carrier.</span><span id="traffic" hidden></span></p><dl><div><dt>Body pitch</dt><dd id="pitch">—</dd></div><div><dt>Heading</dt><dd id="heading">—</dd></div><div><dt>Left wheel</dt><dd id="left">—</dd></div><div><dt>Right wheel</dt><dd id="right">—</dd></div></dl></section>
@@ -500,6 +501,77 @@
   }
  }
  window.ScoutFactoryCamera=FactoryCamera;
+ // A side elevation projects world X and Z directly. Scale and datum stay fixed for
+ // each recorded window. Only the actual Gazebo link shapes move against the ruler.
+ class GroundBalanceView {
+  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext("2d");}
+  setScene(scene){
+   this.windows=scene.balance_windows??[];
+   const names=["source","receiver","right","body","left","left_mount","right_mount","carriage_l","carriage_r","forearm_l","forearm_r","pad_l","pad_r","specimen","left_lever","right_lever"];
+   this.shapes=names.flatMap(name=>(scene.links.find(l=>l.name===name)?.visuals??[]).map(v=>({name,v})));
+  }
+  draw(s){
+   const win=this.windows.find(w=>s.time_s>=w.start_s&&s.time_s<w.end_s);
+   if(!win)return null;
+   const c=this.canvas,k=this.ctx,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;
+   const dpr=Math.min(devicePixelRatio||1,2);
+   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+   k.setTransform(dpr,0,0,dpr,0,0);k.clearRect(0,0,w,h);
+   const scale=Math.min((w-14)/(win.max_x_m-win.min_x_m+.235),(h-15)/.183);
+   const mid=(win.max_x_m+win.min_x_m)*.5+.018,ground=h-13;
+   const X=x=>w/2+(x-mid)*scale,Z=z=>ground-z*scale;
+   const leftEdge=mid-w/2/scale,rightEdge=mid+w/2/scale;
+   // Grid divisions are 10 mm. Every fifth division is labelled relative to this window's datum.
+   k.fillStyle="#e4e8dd";k.fillRect(0,ground,w,h-ground);
+   k.lineWidth=.75;k.strokeStyle="#76887e";k.beginPath();k.moveTo(0,ground);k.lineTo(w,ground);k.stroke();
+   k.textAlign="center";k.font=Math.max(7,Math.min(9,w/23))+"px Consolas,monospace";
+   const tickStride=scale*.05<23?10:5;
+   for(let n=Math.ceil((leftEdge-win.origin_m)*100);n<=(rightEdge-win.origin_m)*100;n++){
+    const x=X(win.origin_m+n*.01),major=n%tickStride===0;
+    k.strokeStyle=major?"#86968c":"#abb7ac";k.beginPath();k.moveTo(x,ground-(major?4:1));k.lineTo(x,ground+(major?4:2));k.stroke();
+    if(major&&x>10&&x<w-10){k.fillStyle="#57665c";k.fillText(String(n*10),x,h-1);}
+   }
+   const origin=X(win.origin_m);k.setLineDash([3,2]);k.strokeStyle="#956533";k.lineWidth=1.15;
+   k.beginPath();k.moveTo(origin,2);k.lineTo(origin,ground+2);k.stroke();k.setLineDash([]);
+   const tones={body:"#d6a349",left:"#34473f",right:"#34473f",specimen:"#db743e",left_lever:"#b87e28",right_lever:"#b87e28",source:"#a2afa6",receiver:"#a2afa6"};
+   function polygon(points){
+    // Convex outline of the eight transformed cuboid corners in the side plane.
+    points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const half=vs=>{const p=[];for(const v of vs){
+     while(p.length>1){const a=p.at(-2),b=p.at(-1);if((b[0]-a[0])*(v[1]-a[1])-(b[1]-a[1])*(v[0]-a[0])>0)break;p.pop();}
+     p.push(v);}return p.slice(0,-1);};
+    const hull=half(points).concat(half([...points].reverse()));if(!hull.length)return;
+    k.beginPath();k.moveTo(...hull[0]);for(const p of hull.slice(1))k.lineTo(...p);k.closePath();k.fill();k.stroke();
+   }
+   for(const {name,v} of this.shapes){
+    const p=s.poses[name];if(!p)continue;const xyz=local=>point(p,point(v.pose,local));
+    const fixture=name==="source"||name==="receiver";
+    k.fillStyle=tones[name]??"#52786f";k.strokeStyle=fixture?"#8c9a90":"#354a40";k.lineWidth=fixture?.5:.75;
+    if(v.type==="box"){const pts=[];
+     for(const a of [-.5,.5])for(const b of [-.5,.5])for(const d of [-.5,.5]){
+      const q=xyz([v.size[0]*a,v.size[1]*b,v.size[2]*d]);pts.push([X(q[0]),Z(q[2])]);}
+     polygon(pts);
+     if(name==="body"&&v.name==="shell"){
+      // Mark its actual top edge so a near-square chassis has a clear orientation in profile.
+      const a=xyz([-v.size[0]*.5,0,v.size[2]*.5]),b=xyz([v.size[0]*.5,0,v.size[2]*.5]);
+      k.strokeStyle="#33594b";k.lineWidth=2.4;k.beginPath();k.moveTo(X(a[0]),Z(a[2]));k.lineTo(X(b[0]),Z(b[2]));k.stroke();
+     }
+    }else if(v.type==="sphere"){
+     const q=xyz([0,0,0]);k.beginPath();k.arc(X(q[0]),Z(q[2]),v.radius*scale,0,Math.PI*2);k.fill();k.stroke();
+     if(name==="left"){const spoke=xyz([v.radius*.82,0,0]);k.strokeStyle="#e2dec2";k.lineWidth=1.4;
+      k.beginPath();k.moveTo(X(q[0]),Z(q[2]));k.lineTo(X(spoke[0]),Z(spoke[2]));k.stroke();}
+    }
+   }
+   const axle=(s.poses.left[0]+s.poses.right[0])*.5,axlePx=X(axle),axleZ=(s.poses.left[2]+s.poses.right[2])*.5;
+   if(Math.abs(origin-axlePx)>2){k.strokeStyle="#b48236";k.lineWidth=1.8;k.beginPath();k.moveTo(origin,ground+2);k.lineTo(axlePx,ground+2);k.stroke();}
+   k.fillStyle="#fff6d5";k.beginPath();k.arc(axlePx,Z(axleZ),1.75,0,Math.PI*2);k.fill();
+   const driveOff=["fall","deploy"].includes(s.phase);
+   const motion=driveOff?"Drive off":s.axle_vx_mps>.005?"Forward":s.axle_vx_mps<-.005?"Back":"Holding";
+   return {window:win.id,origin_m:win.origin_m,origin_time_s:win.start_s,axle_x_m:axle,delta_mm:(axle-win.origin_m)*1000,
+    origin_px:origin,axle_px:axlePx,px_per_m:scale,body_pitch_deg:s.pitch_deg,time_s:s.time_s,motion};
+  }
+ }
+ window.ScoutGroundBalanceView=GroundBalanceView;
  function slideDiagram(poses,eye,project,environment){
   // Only these six prismatic axes are drawn. Ends come from the measured parent/child
   // frames; slide joint origins are the neutral transforms in the archived factory SDF.
@@ -635,6 +707,7 @@
    if(this.onAxes){const show=this.drawAxes&&this.mode==="mechanism"&&this.poses.left_lever;
     this.onAxes(show?slideDiagram(this.poses,eye,proj,this.cameraSolids.nearby(this.poses,p,Math.hypot(...sub(eye,p))+.20)):"",w,h);}
    this.rendered={...this.current,renderer:"WebGL 2",camera:{mode:this.mode,eye,target,yaw_rad:this.yaw,zoom:this.zoom,guard:protectedCamera.guard},heading_rad:yaw,triangle_count:batches.reduce((s,b)=>s+b.count/3,0),guide_triangles:0,projected_centers_px:centers};
+   if(this.onBalance&&this.current.mode==="recovery")this.rendered.balance_inset=this.onBalance(this.current);
   }
  }
  window.ScoutFloorScene=FloorScene;
@@ -643,8 +716,23 @@
 window.makeScoutRecording = (catalog, initialKey) => {
   "use strict";
   let key = initialKey, mode = key.startsWith("recovery-")?"recovery":key.startsWith("handling-")?"handling":key;
-  let mass = mode==="recovery"?4:parseInt(key.split("-")[1],10)||2, status = "paused", held = .01, began = 0, samples;
+  let mass = mode==="recovery"?4:parseInt(key.split("-")[1],10)||2, status = "paused", held = .01, began = 0, slowUntil=0, samples;
   const cache = new Map();
+  const windows=new Map();
+  function balanceWindows(){
+   if(mode!=="recovery")return [];
+   if(windows.has(key))return windows.get(key);
+   const start=samples[0].time_s,carry=samples.find(s=>s.phase==="transfer").time_s;
+   const fall=samples.find(s=>s.phase==="fall").time_s;
+   const preFall=samples.find(s=>s.time_s>=fall-.52-1e-9).time_s,end=samples.at(-1).time_s;
+   const ranges=[["pickup",start,carry],["carry",carry,preFall],["fall",preFall,end+.01]];
+   const sections=ranges.map(([id,t0,t1])=>{
+    const frames=samples.filter(s=>s.time_s>=t0&&s.time_s<t1);
+    const positions=frames.map(s=>s.telemetry.axle_x_m);
+    return {id,start_s:t0,end_s:t1,origin_m:positions[0],min_x_m:Math.min(...positions),max_x_m:Math.max(...positions)};
+   });
+   windows.set(key,sections);return sections;
+  }
 
   async function load(name) {
     if (!cache.has(name)) {
@@ -657,7 +745,9 @@ window.makeScoutRecording = (catalog, initialKey) => {
 
   function clock() {
     const end = samples.at(-1).time_s;
-    const t = status === "running" ? held + (performance.now() - began) / 1000 : held;
+    const elapsed=status==="running"?(performance.now()-began)/1000:0;
+    const slowRemaining=Math.max(0,slowUntil-held);
+    const t=held+Math.min(elapsed*.5,slowRemaining)+Math.max(0,elapsed-2*slowRemaining);
     if (status === "running" && t >= end) { held = end; status = "complete"; }
     return Math.min(t, end);
   }
@@ -671,7 +761,7 @@ window.makeScoutRecording = (catalog, initialKey) => {
       else left = mid;
     }
     const sample = samples[left];
-    return {...sample.telemetry, status, mode, payload_g: ["handling","recovery"].includes(mode) ? mass : undefined,
+    return {...sample.telemetry, status, mode, playback_rate:t<slowUntil?.5:1, payload_g: ["handling","recovery"].includes(mode) ? mass : undefined,
       record_key:key,run_id: sample.session_id, seq: sample.seq,
       phase: sample.phase, time_s: sample.time_s, sim_step_s: sample.step_s, horizon_s: sample.horizon_s,
       poses: Object.fromEntries(sample.links.map((key, i) => [key, sample.poses[i]])),
@@ -681,7 +771,7 @@ window.makeScoutRecording = (catalog, initialKey) => {
   async function request(name, method, data) {
     if (!samples) samples = await load(key);
     if (method === "GET" && name === "scene") return {...catalog[key].scene, token: "local-recording",available_recordings:Object.keys(catalog),
-      phase_markers:catalog[key].phase_markers??[],result:catalog[key].result??null};
+      phase_markers:catalog[key].phase_markers??[],balance_windows:balanceWindows(),result:catalog[key].result??null};
     if (method === "GET" && name === "state") return observation();
     if (name === "run") {
       const requestedMass = data.mass_g ?? 2;
@@ -689,10 +779,14 @@ window.makeScoutRecording = (catalog, initialKey) => {
         data.mode === "recovery" ? "recovery-"+data.policy+"-"+data.step_ms+"ms" : data.mode;
       if (!Object.hasOwn(catalog, requested)) throw Error("Unknown recorded course or mass");
       const next = await load(requested);
-      samples = next; key = requested; mass = data.mode==="recovery"?4:requestedMass; mode = data.mode; held = next[0].time_s; began = performance.now(); status = "running";
+      samples = next; key = requested; mass = data.mode==="recovery"?4:requestedMass; mode = data.mode; held = next[0].time_s; slowUntil=0; began = performance.now(); status = "running";
+    } else if(name==="focus"&&mode==="recovery"){
+      const region=balanceWindows().find(w=>w.id===data.focus);if(!region)throw Error("Unknown balance window");
+      held=region.start_s;slowUntil=Math.min(held+(region.id==="pickup"?2.30:5.0),samples.at(-1).time_s);
+      status=data.play?"running":"paused";began=performance.now();
     } else if(name==="seek"){
       if(!Number.isFinite(data.time_s))throw Error("Choose a valid simulation time.");
-      held=Math.max(samples[0].time_s,Math.min(samples.at(-1).time_s,data.time_s));status="paused";
+      held=Math.max(samples[0].time_s,Math.min(samples.at(-1).time_s,data.time_s));status="paused";slowUntil=0;
     } else if (name === "pause" || name === "stop") {
       held = clock(); status = name === "pause" ? "paused" : "stopped";
     } else if (name === "resume" && status === "paused") {
@@ -715,7 +809,7 @@ window.makeScoutRecording = (catalog, initialKey) => {
  "use strict";
  const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),auto=params.get("start")==="1";
  const archive=window.scoutFloorRecording,courseParam=params.get("course");
- let source=archive,remoteRecording,sceneInfo,recordKey;
+ let source=archive,remoteRecording,sceneInfo,recordKey,inset;
  const phase={recovery:"Balancing",recover:"Balancing",outbound:"Outbound",station:"Inspection stop",return:"Return to carrier",stop:"Docking",settle:"Settling",raise:"Raise wrists",reach:"Reach for specimen",grasp:"Close fingers",lift:"Lift specimen",transfer:"Carry to receiver",lower:"Lower wrists",release:"Open fingers",withdraw:"Withdraw wrists"};
  Object.assign(phase,{fall:"Induced fall",deploy:"Levers deploying",wheel_only:"Wheel-only response",wheel_catch:"Wheel catch",recovered:"Upright dwell"});
  let visual,latest,hash,token,busy=false,consumed=false,inflight=0,lastMode,pollFaultSince=0;
@@ -756,7 +850,7 @@ window.makeScoutRecording = (catalog, initialKey) => {
   document.querySelector(".host").textContent=source?"Recorded Gazebo run":"Gazebo Sim 8 / DART";$("again").textContent=source?"Restart replay":"New run";
   document.body.dataset.status=st;}
  async function model(){const data=await api("scene");if(!data.token||!Array.isArray(data.links))throw Error("No live scene received.");
-  token=data.token;hash=data.world_sha256;sceneInfo=data;if(visual)visual.setModel(data.links);
+  token=data.token;hash=data.world_sha256;sceneInfo=data;if(visual)visual.setModel(data.links);inset?.setScene(data);
   $("phaseMarkers").replaceChildren();
   for(const event of data.phase_markers??[]){const button=document.createElement("button");button.type="button";button.textContent=event.label;button.dataset.time=String(event.time_s);button.onclick=()=>seek(event.time_s);$("phaseMarkers").append(button);}
   // A development host can expose a subset of courses while its physics modules install.
@@ -773,6 +867,7 @@ window.makeScoutRecording = (catalog, initialKey) => {
   if(handling!==visual.hasHands||recovery!==visual.hasLevers){visual.hasHands=handling;visual.hasLevers=recovery;handsButton.hidden=!handling;
    document.querySelector("[data-camera=mechanism]").hidden=!recovery;visual.setCamera(recovery?"mechanism":handling?"hands":"chase");}
   document.body.dataset.handling=handling;$("handlingReadings").hidden=!handling;$("recoveryInfo").hidden=!recovery;
+  $("balanceInset").hidden=$("watchActions").hidden=!recovery;
   $("recordTransport").hidden=!source;
   if(source){$("recordSeek").max=s.horizon_s;if(document.activeElement!==$("recordSeek")||!scrubbing)$("recordSeek").value=s.time_s;$("seekClock").textContent=fmt(s.time_s,2)+" s";}
   $("sceneTitle").textContent=recovery?"Loaded scout · drop test":handling?"Pick, carry & place":"Machine aisle";
@@ -819,6 +914,13 @@ window.makeScoutRecording = (catalog, initialKey) => {
   if(!source||!Number.isFinite(time_s))return;
   inflight++;await api("seek","POST",{time_s});paint(await api("state"));
  }
+ async function watch(focus,play=true){
+  if(changed())await command("run");
+  if(!source||selected()!=="recovery")return;
+  inflight++;await api("focus","POST",{focus,play});const s=await api("state");
+  if(recordKey!==s.record_key){await model();recordKey=s.record_key;}
+  paint(s);
+ }
  async function command(action){if(busy||!token)return;busy=true;inflight++;controls();
   try{if(action==="run")await selectSource();
    const body=selected()==="handling"?{mode:"handling",mass_g:referenceMass()}:selected()==="recovery"?{mode:"recovery",policy:policy(),step_ms:step()}:{mode:selected()};
@@ -830,7 +932,11 @@ window.makeScoutRecording = (catalog, initialKey) => {
    if(s.poses?.body&&s.mode){lastMode=s.mode;recordKey=s.record_key;}
    if(pollFaultSince){pollFaultSince=0;problem("");}
    paint(s);
-   if(auto&&!consumed&&s.status!=="starting"){consumed=true;if(changed())await command("run");else if(s.status==="paused"&&s.time_s<.05)await command("resume");else if(["complete","stopped"].includes(s.status))await command("run");}
+   if(!consumed&&s.status!=="starting"){
+    consumed=true;const focus=params.get("focus");
+    if(selected()==="recovery"&&["balance","fall"].includes(focus))await watch(focus==="balance"?"pickup":"fall",auto);
+    else if(auto){if(changed())await command("run");else if(s.status==="paused"&&s.time_s<.05)await command("resume");else if(["complete","stopped"].includes(s.status))await command("run");}
+   }
   }}}
   catch(e){if(!pollFaultSince)pollFaultSince=performance.now();if(performance.now()-pollFaultSince>750)problem("Waiting for a fresh simulation sample. "+e.message);}finally{setTimeout(tick,document.hidden?340:42);}}
  async function start(){try{
@@ -841,10 +947,17 @@ window.makeScoutRecording = (catalog, initialKey) => {
   if(["2","4","8"].includes(params.get("mass")))$("sampleMass").value=params.get("mass");
   if(archive){document.querySelector(".host").textContent="Recorded Gazebo run";$("again").textContent="Restart replay";}
   visual=new ScoutFloorScene($("floorView"));visual.drawAxes=$("jointAxes").checked;
+  inset=new ScoutGroundBalanceView($("balanceDrawing"));visual.onBalance=s=>{
+   const m=inset.draw(s);if(!m)return null;
+   $("insetMotion").textContent=m.motion;$("insetDelta").textContent=fmt(m.delta_mm,1,true)+" mm";
+   $("insetDatum").textContent=({pickup:"Axle from start",carry:"Axle from carry start",fall:"Axle from fall marker"})[m.window];
+   $("insetRate").textContent=(s.playback_rate===.5?"0.5× replay":"1× replay");return m;
+  };
   visual.onCamera=m=>{for(const b of document.querySelectorAll("[data-camera]"))b.setAttribute("aria-pressed",b.dataset.camera===m);$("jointSwitch").hidden=m!=="mechanism";};
   visual.onAxes=(path,w,h)=>{const svg=$("jointDiagram");svg.toggleAttribute("hidden",!path);$("jointLegend").hidden=!path;
    if(path){svg.setAttribute("viewBox","0 0 "+w+" "+h);for(const e of svg.querySelectorAll("path"))e.setAttribute("d",path);}};
   $("jointAxes").onchange=e=>{visual.drawAxes=e.target.checked;visual.request();};
+  $("watchBalance").onclick=()=>watch("pickup");$("watchFall").onclick=()=>watch("fall");
   Object.defineProperty(window,"scoutFloor",{value:Object.freeze({state:()=>visual.rendered?structuredClone(visual.rendered):null})});
   for(const b of document.querySelectorAll("[data-camera]"))b.onclick=()=>visual.setCamera(b.dataset.camera);
   for(const id of ["floorCourse","sampleMass","recoveryStep","recoveryPolicy"])$(id).onchange=controls;$("again").onclick=()=>command("run");

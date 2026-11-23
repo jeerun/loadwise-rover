@@ -2,7 +2,7 @@
  "use strict";
  const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),auto=params.get("start")==="1";
  const archive=window.scoutFloorRecording,courseParam=params.get("course");
- let source=archive,remoteRecording,sceneInfo,recordKey;
+ let source=archive,remoteRecording,sceneInfo,recordKey,inset;
  const phase={recovery:"Balancing",recover:"Balancing",outbound:"Outbound",station:"Inspection stop",return:"Return to carrier",stop:"Docking",settle:"Settling",raise:"Raise wrists",reach:"Reach for specimen",grasp:"Close fingers",lift:"Lift specimen",transfer:"Carry to receiver",lower:"Lower wrists",release:"Open fingers",withdraw:"Withdraw wrists"};
  Object.assign(phase,{fall:"Induced fall",deploy:"Levers deploying",wheel_only:"Wheel-only response",wheel_catch:"Wheel catch",recovered:"Upright dwell"});
  let visual,latest,hash,token,busy=false,consumed=false,inflight=0,lastMode,pollFaultSince=0;
@@ -43,7 +43,7 @@
   document.querySelector(".host").textContent=source?"Recorded Gazebo run":"Gazebo Sim 8 / DART";$("again").textContent=source?"Restart replay":"New run";
   document.body.dataset.status=st;}
  async function model(){const data=await api("scene");if(!data.token||!Array.isArray(data.links))throw Error("No live scene received.");
-  token=data.token;hash=data.world_sha256;sceneInfo=data;if(visual)visual.setModel(data.links);
+  token=data.token;hash=data.world_sha256;sceneInfo=data;if(visual)visual.setModel(data.links);inset?.setScene(data);
   $("phaseMarkers").replaceChildren();
   for(const event of data.phase_markers??[]){const button=document.createElement("button");button.type="button";button.textContent=event.label;button.dataset.time=String(event.time_s);button.onclick=()=>seek(event.time_s);$("phaseMarkers").append(button);}
   // A development host can expose a subset of courses while its physics modules install.
@@ -60,6 +60,7 @@
   if(handling!==visual.hasHands||recovery!==visual.hasLevers){visual.hasHands=handling;visual.hasLevers=recovery;handsButton.hidden=!handling;
    document.querySelector("[data-camera=mechanism]").hidden=!recovery;visual.setCamera(recovery?"mechanism":handling?"hands":"chase");}
   document.body.dataset.handling=handling;$("handlingReadings").hidden=!handling;$("recoveryInfo").hidden=!recovery;
+  $("balanceInset").hidden=$("watchActions").hidden=!recovery;
   $("recordTransport").hidden=!source;
   if(source){$("recordSeek").max=s.horizon_s;if(document.activeElement!==$("recordSeek")||!scrubbing)$("recordSeek").value=s.time_s;$("seekClock").textContent=fmt(s.time_s,2)+" s";}
   $("sceneTitle").textContent=recovery?"Loaded scout · drop test":handling?"Pick, carry & place":"Machine aisle";
@@ -106,6 +107,13 @@
   if(!source||!Number.isFinite(time_s))return;
   inflight++;await api("seek","POST",{time_s});paint(await api("state"));
  }
+ async function watch(focus,play=true){
+  if(changed())await command("run");
+  if(!source||selected()!=="recovery")return;
+  inflight++;await api("focus","POST",{focus,play});const s=await api("state");
+  if(recordKey!==s.record_key){await model();recordKey=s.record_key;}
+  paint(s);
+ }
  async function command(action){if(busy||!token)return;busy=true;inflight++;controls();
   try{if(action==="run")await selectSource();
    const body=selected()==="handling"?{mode:"handling",mass_g:referenceMass()}:selected()==="recovery"?{mode:"recovery",policy:policy(),step_ms:step()}:{mode:selected()};
@@ -117,7 +125,11 @@
    if(s.poses?.body&&s.mode){lastMode=s.mode;recordKey=s.record_key;}
    if(pollFaultSince){pollFaultSince=0;problem("");}
    paint(s);
-   if(auto&&!consumed&&s.status!=="starting"){consumed=true;if(changed())await command("run");else if(s.status==="paused"&&s.time_s<.05)await command("resume");else if(["complete","stopped"].includes(s.status))await command("run");}
+   if(!consumed&&s.status!=="starting"){
+    consumed=true;const focus=params.get("focus");
+    if(selected()==="recovery"&&["balance","fall"].includes(focus))await watch(focus==="balance"?"pickup":"fall",auto);
+    else if(auto){if(changed())await command("run");else if(s.status==="paused"&&s.time_s<.05)await command("resume");else if(["complete","stopped"].includes(s.status))await command("run");}
+   }
   }}}
   catch(e){if(!pollFaultSince)pollFaultSince=performance.now();if(performance.now()-pollFaultSince>750)problem("Waiting for a fresh simulation sample. "+e.message);}finally{setTimeout(tick,document.hidden?340:42);}}
  async function start(){try{
@@ -128,10 +140,17 @@
   if(["2","4","8"].includes(params.get("mass")))$("sampleMass").value=params.get("mass");
   if(archive){document.querySelector(".host").textContent="Recorded Gazebo run";$("again").textContent="Restart replay";}
   visual=new ScoutFloorScene($("floorView"));visual.drawAxes=$("jointAxes").checked;
+  inset=new ScoutGroundBalanceView($("balanceDrawing"));visual.onBalance=s=>{
+   const m=inset.draw(s);if(!m)return null;
+   $("insetMotion").textContent=m.motion;$("insetDelta").textContent=fmt(m.delta_mm,1,true)+" mm";
+   $("insetDatum").textContent=({pickup:"Axle from start",carry:"Axle from carry start",fall:"Axle from fall marker"})[m.window];
+   $("insetRate").textContent=(s.playback_rate===.5?"0.5× replay":"1× replay");return m;
+  };
   visual.onCamera=m=>{for(const b of document.querySelectorAll("[data-camera]"))b.setAttribute("aria-pressed",b.dataset.camera===m);$("jointSwitch").hidden=m!=="mechanism";};
   visual.onAxes=(path,w,h)=>{const svg=$("jointDiagram");svg.toggleAttribute("hidden",!path);$("jointLegend").hidden=!path;
    if(path){svg.setAttribute("viewBox","0 0 "+w+" "+h);for(const e of svg.querySelectorAll("path"))e.setAttribute("d",path);}};
   $("jointAxes").onchange=e=>{visual.drawAxes=e.target.checked;visual.request();};
+  $("watchBalance").onclick=()=>watch("pickup");$("watchFall").onclick=()=>watch("fall");
   Object.defineProperty(window,"scoutFloor",{value:Object.freeze({state:()=>visual.rendered?structuredClone(visual.rendered):null})});
   for(const b of document.querySelectorAll("[data-camera]"))b.onclick=()=>visual.setCamera(b.dataset.camera);
   for(const id of ["floorCourse","sampleMass","recoveryStep","recoveryPolicy"])$(id).onchange=controls;$("again").onclick=()=>command("run");

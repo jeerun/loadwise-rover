@@ -31,6 +31,19 @@ def main():
             assert times == checked["checked_times"]
             samples[checked["run_id"]] = {r["time_s"] for r in rows}
         assert len(samples) == len(cases)
+        trace = receipt["balance"]
+        assert len(trace) == 9 and all(a["time_s"] < b["time_s"] for a, b in zip(trace,trace[1:]))
+        trial = STUDY / "lever-1ms" / "frames.ndjson.gz"
+        positions = {row["time_s"]: row for row in map(json.loads,gzip.decompress(trial.read_bytes()).splitlines())}
+        for sample in trace:
+            source_frame = positions[sample["time_s"]]
+            links = dict(zip(source_frame["links"],source_frame["poses"],strict=True))
+            axle = (links["left"][0]+links["right"][0])/2
+            assert abs(sample["axle_x_m"] - axle) < 1e-6
+            assert abs(sample["body_pitch_deg"] - source_frame["telemetry"]["pitch_deg"]) < .01
+            assert abs(sample["axle_px"] - sample["origin_px"] - sample["px_per_m"]*(axle - sample["origin_m"])) < 1
+        assert trace[1]["motion"]=="Forward" and trace[3]["motion"]=="Back"
+        assert abs(trace[6]["body_pitch_deg"]) > 85
         for name, detail in receipt["images"].items():
             assert detail["t"] in samples[detail["run"]]
             assert sha((VIEW / name).read_bytes()) == detail["sha256"]
@@ -38,7 +51,7 @@ def main():
             assert sha((ROOT / "submission/Scout-Factory.html").read_bytes()) == receipt["standalone_sha256"]
             movie = receipt["movie"]
             assert movie["session"] == receipt["runs"]["recovery-lever-1ms"]["run_id"]
-            assert movie["first_s"] < 17 < movie["last_s"] and movie["captures"] >= 50
+            assert movie["first_s"] < .4 and 17 < movie["last_s"] and movie["captures"] >= 50
             assert sha((VIEW / movie["name"]).read_bytes()) == movie["sha256"]
     print("Verified combined scout browser frames, original journals and continuous loaded-fall film.")
 

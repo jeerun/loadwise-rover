@@ -11,7 +11,7 @@ One simulated scout picked up a loose **4 g** specimen with two lipped hands and
 
 In the 1 ms active trial the sample had already traveled at least 379 mm and its bottom cleared the source tabletop by at least 25.2 mm throughout the last half-second before the impulse. The axle was 436.6 mm from its initial station, inside the machine opening. The specimen remained in recent bilateral finger contact on every 100 Hz sample from the impulse to the end. At 2 ms the final hand contacts lasted through 18.960 s. Positive shell/specimen and then floor/specimen contacts record the drop. The hands continued to receive the same closed-grip command during both recoveries.
 
-[Open the factory replay](../../submission/Scout-Factory.html) and select **Loaded scout · fall & recovery**. The **Disturbance** marker jumps to the backward tip. In the Mechanism camera, dashed guides show the prismatic joints between physical links. The 1 ms film follows a single recorded trajectory. [Watch the loaded fall](view/Loaded-Fall.mp4) · [Browser verification](view/offline.json)
+[Open the factory replay](../../submission/Scout-Factory.html) and select **Loaded scout · fall & recovery**. **Watch balance** shows the early forward and backward wheel correction against a fixed floor ruler in the 2D corner view. **Watch fall** starts playback just before the backward tip. [Measured sub-millimetre and millimetre wheel movements](balance/README.md) In the Mechanism camera, dashed guides show the prismatic joints between physical links. The 1 ms film follows a single recorded trajectory. [Watch the loaded fall](view/Loaded-Fall.mp4) · [Browser verification](view/offline.json)
 
 ### One mechanism change
 
