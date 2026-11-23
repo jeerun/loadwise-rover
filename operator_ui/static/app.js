@@ -78,6 +78,45 @@ function buttonState() {
   }
 }
 
+function rackElevation(profile, parameters) {
+  const geometry = library.profile_geometry, canvas = el("rack-plane");
+  const cargo = geometry?.profiles[profile];
+  el("profile-figure").hidden = !cargo || !parameters;
+  if (!cargo || !parameters) return;
+  const c = canvas.getContext("2d"), width = 260, height = 128;
+  const ratio = Math.max(1,window.devicePixelRatio || 1);
+  canvas.width = Math.round(width*ratio);
+  canvas.height = Math.round(height*ratio);
+  c.scale(ratio,ratio);
+  const px = y => 140-100*y, py = z => 117-100*z;
+  const line = (x0,y0,x1,y1,color) => {
+    c.strokeStyle = color;
+    c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke();
+  };
+  const box = (center, dimensions, fill) => {
+    const left = px(center[1]+dimensions[1]/2), top = py(center[2]+dimensions[2]/2);
+    c.fillStyle = fill; c.fillRect(left,top,100*dimensions[1],100*dimensions[2]);
+    c.strokeStyle = "#343e45"; c.strokeRect(left,top,100*dimensions[1],100*dimensions[2]);
+  };
+  line(38,py(0),222,py(0),"#a9ada7");
+  c.setLineDash([2,3]); line(px(0),7,px(0),py(0),"#a9ada7"); c.setLineDash([]);
+  const radius = geometry.wheel_radius_m;
+  for (const y of [-geometry.contact_half_width_m, geometry.contact_half_width_m]) {
+    c.fillStyle="#3d474c"; c.beginPath(); c.arc(px(y),py(radius),100*radius,0,2*Math.PI); c.fill();
+  }
+  box(geometry.base.center_m, geometry.base.dimensions_m, "#aebfbe");
+  box(cargo, geometry.payload.dimensions_m, "#df996a");
+  const [ ,y,z] = parameters.com_m, x = px(y), level = py(z);
+  line(66,level,x-7,level,"#934214"); line(66,level,66,py(0),"#934214");
+  line(62,level,70,level,"#934214"); line(62,py(0),70,py(0),"#934214");
+  c.fillStyle="#803b1c"; c.font="11px Consolas, monospace"; c.textAlign="right";
+  c.fillText(Math.round(1000*z)+" mm",60,Math.min(py(0)-3,level+4));
+  c.strokeStyle="#793219"; c.fillStyle="#fff9ef"; c.beginPath(); c.arc(x,level,4,0,2*Math.PI); c.fill(); c.stroke();
+  line(x-6,level,x+6,level,"#793219"); line(x,level-6,x,level+6,"#793219");
+  canvas.setAttribute("aria-label",pretty(profile)+", rear elevation. Combined center of mass "+
+    Math.round(1000*z)+" mm above the floor; lateral position "+Math.round(1000*y)+" mm, positive left.");
+}
+
 function profileInfo() {
   const id = el("profile").value;
   const parameters = library.profile_parameters?.[id];
@@ -90,6 +129,7 @@ function profileInfo() {
                 ["Brake force", num(parameters.brake_force_n, 0) + " N"]);
   }
   describe("params", params);
+  rackElevation(id, parameters);
   el("profile-note").textContent = el("engine").value === "udp" && !library.udp_ready ?
     "Build the LW2 producer and install the Gazebo environment to launch a new network mission." :
     el("engine").value === "gazebo" && !library.gazebo_ready ?
@@ -122,7 +162,7 @@ async function workspace(next, preferred, forceEmpty = false) {
   el("supervisor-inputs").hidden = !supervision;
   el("heading").textContent = mission ? "Mission console" : supervision ? "Runtime supervisor" : "Fault laboratory";
   el("subtitle").textContent = mission ?
-    "Evaluate how a rigid payload changes turning and stopping on the flat route." :
+    "Set a payload, run the route and inspect the wheel commands." :
     supervision ? "Inspect real process faults, command expiry and explicit recovery on the UDP control loop." :
     "Search the finite braking model, inspect collisions and replay the same failure.";
   const key = configureLibrary(preferred);

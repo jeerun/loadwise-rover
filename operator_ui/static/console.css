@@ -1,0 +1,110 @@
+.lab {
+  --ink:#232b2d;
+  --line:#d1d1ca;
+  --muted:#535d5e;
+  --teal:#245c60;
+  --accent:#984425;
+  --paper:#f7f6f0;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Work Sans","Segoe UI",Arial,sans-serif;
+}
+.lab .wrap {width:min(1312px,calc(100% - 72px))}
+.lab header {background:var(--ink)}
+.lab .bar {height:55px;gap:42px}
+.lab .brand {color:#fff9ec;font-size:21px;font-weight:650;letter-spacing:-1px}
+.lab .brand b {font-weight:400}
+.lab .bar nav {gap:24px}
+.lab .bar nav button {font-size:13px;border-bottom-width:2px;padding:0 1px}
+.lab .bar nav button[aria-pressed=true] {border-bottom-color:#ea9d6b}
+.record-index {position:relative;margin-left:auto;font-size:13px}
+.record-index summary {cursor:pointer;list-style-position:inside;padding:8px 0 8px 9px}
+.record-index[open]>div {
+  position:absolute;z-index:4;right:0;top:100%;width:168px;padding:5px 0;
+  border:1px solid var(--ink);background:#fffdf7;box-shadow:3px 3px 0 #252e2b18;
+}
+.record-index a {display:block;padding:7px 13px;color:var(--ink);text-decoration:none}
+.record-index a:hover,.record-index a:focus-visible {background:#eeece2}
+.lab .intro {align-items:stretch;display:grid;grid-template-columns:minmax(280px,1fr) minmax(340px,.94fr);padding:26px 0 23px;gap:36px}
+.intro-title {align-self:center}
+.lab h1 {font-size:clamp(35px,4.5vw,67px);font-weight:650;line-height:1.04;letter-spacing:-.066em}
+.lab .intro-title>p {max-width:39ch;margin:8px 0;font-size:15px;color:var(--muted);line-height:1.45}
+.intro-links {display:flex;gap:20px;align-items:baseline;margin-top:14px}
+.intro-links a,.intro-links button {font:600 12px "Segoe UI",sans-serif;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.intro-links button {background:transparent;border:0;margin:0;padding:3px 0;color:var(--muted)}
+.study-link {
+  display:grid;grid-template-columns:minmax(145px,1.15fr) minmax(135px,1fr);align-items:center;
+  gap:16px;color:var(--ink);text-decoration:none;border-block:1px solid var(--line);padding:12px 0;
+}
+.study-link figure,.lab #profile-figure {margin:0}
+.study-link img {display:block;width:100%;height:auto;aspect-ratio:2.53;object-fit:cover}
+.study-link figcaption {margin-top:4px;color:var(--muted);font:10px var(--mono)}
+.study-name {font-size:clamp(18px,2vw,27px);font-weight:650;letter-spacing:-.055em}
+.study-name span {font-size:.72em;color:var(--accent)}
+.study-link:hover .study-name {text-decoration:underline;text-underline-offset:4px}
+.lab .study-link p {font-size:13px;line-height:1.43;margin-top:4px}
+.lab .layout {gap:clamp(18px,3vw,42px);grid-template-columns:minmax(230px,280px) minmax(0,1fr);border-top:2px solid var(--ink);padding-top:20px}
+.lab .card {border:0;border-radius:0;background:transparent;overflow:visible}
+.lab .inputs,.lab .details,.lab .empty {padding:0 0 18px}
+.lab aside {border-right:1px solid var(--line);padding-right:20px;min-width:0}
+.lab aside .inputs+.inputs,.lab .details,.lab .comparison {border-top:1px solid var(--line);padding-top:15px;margin-top:14px}
+.lab h2 {font-size:19px;letter-spacing:-.035em}
+.lab .inputs label {font-size:12px;margin:12px 0 5px;color:var(--ink)}
+.lab select,.lab input[type=number] {border-radius:2px;border-color:#b4bab5;background:#fffefa}
+.lab .params {margin:10px 0 7px}
+.lab .params div {border-color:var(--line);padding:6px 0}
+.lab .params dd,.lab .readout,.lab td:not(:first-child) {font-variant-numeric:tabular-nums}
+.lab #profile-figure {margin:8px 0 13px;background:#efeee7;border-block:1px solid var(--line)}
+.lab #rack-plane {display:block;width:100%;height:auto;aspect-ratio:260/128;margin:0}
+.lab #profile-figure figcaption {display:flex;justify-content:space-between;gap:5px;padding:4px 6px;color:#505858;font:10px var(--mono)}
+.lab #profile-figure figcaption span {color:#803b1c}
+.lab .inputs .hint {margin:10px 0}
+.lab .primary,.lab .secondary,.lab #notice {border-radius:2px}
+.lab .primary {background:var(--ink);border-color:var(--ink)}
+.lab .primary:hover {background:#3d494c}
+.lab .secondary {border-color:#adb4af}
+.lab .telemetry>.card-head,.lab .comparison>.card-head {padding:0 0 12px}
+.lab .eyebrow {text-transform:none;letter-spacing:0;color:var(--muted);font:11px var(--mono);margin-bottom:4px}
+.lab .telemetry h2 {font-size:25px;letter-spacing:-.045em}
+.lab .plot-toolbar {padding:8px 0;border-block:1px solid var(--line)}
+.lab .switch {padding:0;background:transparent;gap:4px}
+.lab .switch button {border-radius:2px}
+.lab .switch button[aria-pressed=true] {background:#dee5e1;box-shadow:none;color:#234e50}
+.lab #plot {width:100%;margin:6px 0;height:clamp(185px,26vh,290px);background:#fffefa}
+.lab .readout {background:#eeefe8;padding:8px 10px;border-top:1px solid var(--line)}
+.lab .telemetry>.hint,.lab .comparison .hint {margin:0;padding:6px 0 10px}
+.lab td,.lab th {padding:9px 10px;background:transparent}
+.lab th {border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.lab td:first-child,.lab th:first-child {padding-left:0}
+.lab .outcome {padding:0;background:transparent;border-radius:0}
+.lab .outcome.ok {color:#245e45}
+.lab .outcome.fail {color:#953e24}
+.lab .workspace {min-width:0}
+.lab :focus-visible {outline-color:#9b431f}
+@media(max-width:840px) {
+  .lab .wrap {width:calc(100% - 32px)}
+  .lab .intro {gap:20px;grid-template-columns:1fr 1fr}
+  .study-link {grid-template-columns:1fr;gap:6px;padding:6px 0}
+  .study-link figure {max-width:200px}
+  .study-link p {display:none}
+  .lab .layout {grid-template-columns:minmax(190px,226px) minmax(0,1fr);gap:15px}
+  .lab aside {padding-right:15px}
+}
+@media(max-width:620px) {
+  .lab .bar {height:auto;min-height:45px;gap:5px 16px;display:grid;grid-template-columns:1fr auto}
+  .lab .brand {font-size:20px;padding-top:7px}
+  .lab .bar nav {grid-column:1/-1;grid-row:2;height:36px;gap:20px}
+  .record-index {grid-row:1;grid-column:2}
+  .lab .intro {grid-template-columns:1fr;gap:14px;padding:19px 0 15px}
+  .study-link {grid-template-columns:minmax(100px,.8fr) 1.1fr;gap:12px;border-bottom:0;padding-top:8px}
+  .study-link figure {max-width:none}
+  .lab .study-link p {display:block;font-size:12px;margin-top:2px}
+  .intro-links {margin-top:9px}
+  .lab .layout {display:flex;gap:20px;border-top-width:1px;padding-top:14px}
+  .lab aside {display:block;padding:0;border:0}
+  .lab aside .inputs {padding:0}
+  .lab #profile-figure {max-width:240px}
+  .lab .workspace {border-top:2px solid var(--ink);padding-top:12px}
+  .lab .card-head {flex-wrap:wrap}
+}

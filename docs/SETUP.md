@@ -1,5 +1,9 @@
 # Build and run LoadWise Rover
 
+For immediate driving without an SDK, download the [standalone yard](../submission/Drive-3D.html) and open the local HTML in a desktop browser with WebGL. Keep the other standalone recordings next to it to use the evidence links.
+
+For video playback and the measured crossing, floor and suspension recordings, extract the [private reviewer kit](../submission/REVIEW.md) and open the local files in Chrome or Edge. The Arduino firmware is an optional tabletop instrument with its own [setup and calibration guide](../hardware/witness-deck/README.md).
+
 For a quick first run, open `submission/Blind-Corner.html` in Chrome or Edge, or choose **Try the blind crossing** in the running console at `/blind-corner`. The replay includes the measured moving vehicles. A new physical simulation requires the dependencies and target in the [blind crossing runbook](../results/blind-corner/EXPERIMENT.md).
 
 Double-click `submission/Aisle-Crossing.html` in desktop Chrome or Edge to inspect the cart experiments without a simulator. The local console also serves it at `/crossing`. The [crossing runbook](../results/crossing/EXPERIMENT.md) covers new runs with the locked simulator and optional native target.

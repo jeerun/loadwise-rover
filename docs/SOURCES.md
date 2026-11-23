@@ -142,3 +142,16 @@ For pallet handling we used SDFormat 1.9 prismatic joint limits and the Gazebo S
 ## Related work checked for the takeover experiment · 2026-11-23
 
 CARLA's recorder supports recording and replaying actor movement. Scenic supports robot scenario modeling in Gazebo and works with the VerifAI toolkit. These projects establish precedents for replay and scenario exploration. Our specific engineering question is how an integer control-tick change affects docking and rollover on a declared rigid cargo rack. We compare the physical histories before intervention and preserve the measured outputs of each subsequent run. The entry makes no historical firstness claim. [CARLA recorder](https://carla.readthedocs.io/en/latest/adv_recorder/) · [Scenic](https://scenic-lang.org/) · [Official innovation and implementation criteria](https://qnx.devpost.com/rules)
+
+## Related hardware reviewed on 2026-11-23
+
+Active wheel extension and compression have established precedents in automotive suspension. The project tests the narrower cargo-handling question using matched locked and active axle runs, with finite travel, finite effort and two physics steps. [Porsche chassis and brakes](https://newsroom.porsche.com/en/press-kits/panamera/chassis-and-brakes.html)
+
+Commercial instruments also measure pallet loading and center of gravity. The team's tabletop design uses four independent readings and an explicit manual association with a QNX experiment. The board build, parts, synthetic records and calibration procedure are in the [witness deck runbook](../hardware/witness-deck/README.md). [Interface smart pallet](https://www.interfaceforce.com/solutions/smart-pallet-solution-2/) · [Atrax center-of-gravity system](https://www.atraxgroup.com/products/atrax-centre-of-gravity-scale-system/)
+
+## Comparing actions from a shared starting state
+
+Sources reviewed on 2026-11-23. Both studies show earlier uses of counterfactual driving simulation.
+
+- Hart and Knoll (2020) initialized three copies of a highway merge in the same state, then had one neighboring vehicle decelerate, maintain speed or accelerate. Figure 3 illustrates how changing that driver's behavior changes what the merging policy encounters. [Author paper, Fig. 3](https://mediatum.ub.tum.de/doc/1579020/1579020.pdf)
+- Scanlon, Kusano, Engström and Victor compared an automated driver's response with a modeled attentive driver's response in reconstructed traffic conflicts. Their reference driver inherited the automated driver's behavior leading up to the conflict, which allowed the researchers to compare the evasive responses. [Waymo research paper](https://waymo.com/research/collision-avoidance-effectiveness-of-an-automated/)

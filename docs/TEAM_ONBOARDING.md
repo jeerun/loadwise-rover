@@ -1,8 +1,6 @@
 # Join the LoadWise Rover team
 
-**Try a control decision before installing anything.** On GitHub open [Blind-Corner.html](../submission/Blind-Corner.html), use **Download raw file**, then open the saved file in your browser. Choose an approach speed, reveal both trials and inspect the contact and delivery. To work on the implementation, accept the private repo invitation, clone with your own account and use a task branch and pull request. [Role issues](https://github.com/jeerun/loadwise-rover/issues) · [Fresh private clone and 2,642 new QNX replies](../results/onboarding/blind-corner-candidate/README.md) · [Pick up the next simulation task](https://github.com/jeerun/loadwise-rover/issues/30)
-
-**First task for a new reviewer.** After accepting a collaborator invitation, download `submission/Aisle-Crossing.html` with GitHub's **Download raw file**, open it in Chrome or Edge, and choose **Late reveal → Physical contact**. Identify the two bodies in contact, then compare the native reply time with the applied brake time. Opening the offline recordings requires only the HTML file. For code changes, clone the repo, create your own task branch, and open a pull request into `main`. The [experiments issue](https://github.com/jeerun/loadwise-rover/issues/5) and [second-target reproduction issue](https://github.com/jeerun/loadwise-rover/issues/22) are entry points for review and native work respectively.
+For a first review use the [five-minute second-computer walkthrough](../submission/REVIEW.md). After accepting the private invitation, a teammate can download the current kit and run it offline. Code contributors clone the repository below and work on their own task branch. [Open role issues](https://github.com/jeerun/loadwise-rover/issues)
 
 To try a delivery decision from a fresh clone, open `submission/Rack-Decision.html`. To inspect loading, open `submission/Forklift-Replay.html`, select high lift and jump to pickup. These English, offline pages read the included recordings. [Pickup geometry, runs and reproduction](FORKLIFT.md)
 
@@ -10,7 +8,7 @@ A second checkout from the private remote rebuilt the host controller, reproduce
 
 To show the interactive judging experiment, open the extracted `submission/Takeover-Replay.html` in a browser. Three native trajectories and a physical sensitivity check travel with the handoff.
 
-For the judging candidate, start with the [English handoff](../submission/HANDOFF.md), [video](../submission/LoadWise-Rover.mp4) and [CAD](../cad/README.md). Use English for GitHub issues, reviews, documentation and user-facing project content.
+For the judging candidate, start with the [English handoff](../submission/HANDOFF.md), [field report](../submission/LoadWise-Field-Report.mp4) and [CAD](../cad/README.md). Use English for GitHub issues, reviews, documentation and user-facing project content.
 
 The canonical repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). It is private and its default branch is `main`. The owner grants access using confirmed GitHub handles. Each teammate uses their own clone and their own authorized QNX account if target access is needed.
 

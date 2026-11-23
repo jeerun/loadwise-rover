@@ -1,26 +1,32 @@
 # LoadWise Rover
 
-**Can a loaded forklift stop for a cart it can see only 45 cm away?** On the normal approach both tines contact the cart. Change one planner setting before the blind crossing and the QNX-governed rover waits, resumes and delivers the same 30 kg box. Run both recordings side by side, then decide whether the extra 3.80 seconds on an empty aisle are worth it. [Download Blind Corner Challenge](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Blind-Corner.html) · [Watch the 84-second field test](submission/Blind-Corner-Field-Test.mp4) · [Verify the eight runs](results/blind-corner/README.md)
+A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that same box to a higher rack changes how hard the rover can turn or brake. An engineer selects a declared rack, runs a mission, and inspects what the **QNX motion governor** commanded and what happened to the load.
 
-**Would the loaded forklift stop in time for a crossing cart?** Watch the [18-second warehouse trial](submission/Aisle-Crossing.mp4), then [download the interactive crossing replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Aisle-Crossing.html). With a 1.50 m visibility limit, the rover yielded and finished the mission. At 0.15 m, QNX immediately reported insufficient stopping distance. Gazebo recorded the right tine touching the cart before the rover came to rest. Select **Late reveal → Physical contact** to inspect the named contact, commands and measured load position. [Experiment and reproduction](results/crossing/EXPERIMENT.md)
+[Watch the English field report](submission/LoadWise-Field-Report.mp4) · [Download the uphill and downhill comparison](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Grade-Drive.html) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
 
-**Where would you put a 30 kg box if the rover had six seconds to deliver it?** Open [Rack Decision](submission/Rack-Decision.html) in desktop Chrome or Edge. Pick the rack and set a delivery budget. Read the measured fixed and adaptive QNX drives side by side, jump to the first turn intervention and export the evidence. In this three-block campaign the low and raised centered racks each docked within six simulation seconds on all three adaptive runs. The offset rack missed this budget in every governed run. [Download the standalone decision tool](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Rack-Decision.html)
+[![Drive view of the loaded rover in Transfer Yard](results/driving-game/chase.png)](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html)
 
-**Watch the robot collect its load.** In a separate experiment, a counterbalanced rover slides two tines into a free pallet, lifts the same 30 kg cargo and carries it around a 90° turn. The free pallet rides on contact with the moving forks. Choose low or high lift and scrub the Gazebo poses. [Download the standalone pickup replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Forklift-Replay.html) · [Pickup film](submission/Forklift-Pickup.mp4) · [Forklift CAD and measured results](docs/FORKLIFT.md)
+## Drive the yard
 
-[![The fork carriage lifts a free pallet in the recorded high-lift run](submission/forklift-lift.gif)](submission/Forklift-Pickup.mp4)
+[Download the playable 3D yard](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html) and open it in Chrome or Edge. Start an autonomous delivery through slalom gates with pedestrians, then take the controls with WASD or the on-screen pedals. Use **Cockpit**, **Chase** or **Orbit** and drag to look around. The doorway opens onto a modeled dispatch apron with real camera parallax. The yard runs a local, finite-motion browser model. [See the dock from the driver station](results/driving-game/dock-apron.png). The [QNX chicane experiment](submission/Chicane-Challenge.html) replays the native vehicle physics with its original decisions and contact evidence. [Watch 30 seconds of actual gameplay](submission/Drive-Practice.mp4) · [Control tests and camera views](results/driving-game/README.md)
 
-**When should QNX take over a loaded rover entering a turn?** Predict what will happen, then play the same 30 kg delivery side by side. At a 2 ms physics step, changing the switch time across two control periods produced three outcomes. At 2.04 s the rover docked. At 2.06 s it crossed the docking line upright. At 2.08 s it rolled past 63°. Timing is measured from departure.
+## Open the experiments
 
-[Watch the English film](submission/LoadWise-Rover.mp4) · [Download the offline interactive replay](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Takeover-Replay.html) · [Open the four STEP assemblies](cad/step) · [Judge entry](submission/ENTRY.md)
+Download a replay with GitHub's **Download raw file** and open the HTML in Chrome or Edge. Each page contains its recorded samples and works offline.
 
-![Recorded QNX takeover trials played on a shared simulation clock](submission/takeover-preview.gif)
+| Experiment | What to inspect |
+|---|---|
+| [Emergency slalom](submission/Chicane-Challenge.html) | Predict whether early or late steering clears two staggered solids. The early native drive docked at 12.76 s. Late steering produced a right-front tire contact at 2.964 s. |
+| [Crossing timing](submission/Crossing-Timing.html) | Seven cart departures, two approach speeds and 22 runs. In one early crossing the QNX-governed rover yielded and docked. When the cart left five seconds late, the slower rover was still in its path and sustained a wheel contact in Gazebo on the host. |
+| [Rack decision](submission/Rack-Decision.html) | Compare three placements of the same 30 kg box against a six-second deadline. Open the paired native QNX results and export a load-specific decision. |
+| [Uphill and downhill](submission/Grade-Drive.html) | One QNX executable commands both axles on opposite 7% grades. At mid-grade the front retracts about 23.5 mm going up and extends about 23.5 mm going down. All four native drives docked at 13.30 s. [Measured assemblies](cad/leveling/) |
+| [Rolling downhill](submission/Downhill-Drive.html) | The front axle extends and the rear retracts as four torque-driven wheels descend a fixed 7% grade under a rigid 30 kg load. The QNX guest issued 665 paired axle references in each of two docked runs. Match vehicles by location to compare deck pitch. Open the [STEP assemblies](cad/leveling/) for the same measured mechanism. |
+| [Downhill suspension bench](submission/Suspension-Lab.html) | Watch the front axle extend and the rear retract under a rigid load. Fixed and active axles see matched support heights on a host Gazebo test rig. Inspect deck pitch and actual axle travel. |
+| [Floor trials](submission/Floor-Trials.html) | A moving forklift crossed a 12 mm floor joint and climbed a 7% ramp carrying a free pallet. At the coarser timestep it missed the ramp dock by 15 mm beyond tolerance. |
+| [Pallet pickup](submission/Forklift-Replay.html) | Follow the free pallet onto the forks and around a turn. The [CAD assemblies](cad/step) and [physical measurements](docs/FORKLIFT.md) cover the chassis, carriage and load. |
+| [Control takeover](submission/Takeover-Replay.html) | Inspect when a one-tick change in the handover converted a dock to a stop-line crossing, then a rollover. The middle result is sensitive to the physics step. |
 
-Open the downloaded HTML in Chrome or Edge. It contains the three Gazebo recordings and needs no account, SDK or running server after download. Choose an outcome, reveal the runs, then click **2.06 s** to inspect the intervening case. In the source checkout, the same experience is at **/takeover**. A separate 1 ms host simulation reproduced the endpoint outcomes but the middle case rolled. [Native experiment and reproduction](results/takeover-native/README.md) · [Timestep sensitivity](results/takeover/sensitivity_1ms/sensitivity.json)
-
-An engineer can select a declared payload, compare three policies on the same route, inspect a failure and export its evidence. To orbit the rover or scrub a physics step, start the console below and open **/robot**. The recorded 3D replay works from a clone with Python. Live wheel-torque missions use Gazebo, and native runs also use the QNX guest.
-
-<img src="results/qnx_curved_replicates/payload-tradeoff.png" width="640" alt="Rear view of three equal-mass loads and nine paired QNX trials. Adaptive saves time with both centered loads. The offset result changes sign.">
+The [four-corner witness deck](hardware/witness-deck/README.md) is a separate proposed tabletop instrument. Its Uno firmware builds and its host importer has been exercised with synthetic force data. A physical deck and independent calibration are still needed.
 
 ## Start on Windows x64
 
@@ -54,7 +60,7 @@ To inspect the QNX demonstration directly from a clone, run the first command be
 .\.venv\Scripts\python.exe operator_ui/server.py --native-config $ownerConfig
 ```
 
-![Actual operator console showing a QNX-controlled route and the selected trajectory sample](results/console_acceptance/native/native-gazebo.png)
+![Mission console, selected rack, combined mass center and measured speed](results/field-console/desktop.png)
 
 ## What changed with the load
 

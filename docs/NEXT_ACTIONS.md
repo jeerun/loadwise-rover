@@ -1,10 +1,10 @@
 # Next executable work
 
-**Reproduce the blind-corner repair on a second authorized workstation.** Open [Blind Corner Challenge](../submission/Blind-Corner.html), predict the outcome, and compare the contact and completed delivery. The simulation owner repeats the matched moving and parked pairs from a task branch and records any differences in nearest gap, contact timestamps and clearance cost. The QNX owner verifies the binary receipt and delayed-command queue. [Commands and acceptance criteria](../results/blind-corner/EXPERIMENT.md) · [Held-out crossing times and acceptance criteria](https://github.com/jeerun/loadwise-rover/issues/30)
-
-Have a teammate open the standalone [crossing replay](../submission/Aisle-Crossing.html) on a second machine. First identify the cart and right tine in the late run, then export its receipt. The simulation owner can rerun the six visibility settings and compare the native timestamps with the independent geometry and solver journals. [Experiment commands](../results/crossing/EXPERIMENT.md) · [Role issue](https://github.com/jeerun/loadwise-rover/issues/23)
-
-**Teammate review.** Have a fresh operator use [Rack Decision](../submission/Rack-Decision.html) to choose a rack for a 6.00 s budget and export the evidence for block 3 of the offset rack. Ask them to identify which policy ran faster in that block. The mechanics owner can then reproduce the free-pallet weight jig and pitch review using the [forklift handoff](FORKLIFT.md). A physical-device envelope would require independent validation of contact, friction, mast stiffness and payload restraint.
+1. **Integration.** Carry out the [second-computer review](../submission/REVIEW.md) and attach the independent observations to [issue 5](https://github.com/jeerun/loadwise-rover/issues/5).
+2. **Mechanics.** Assemble a small instrumented witness deck only when the board and load cells are available. Calibrate each corner independently and record a held-out reference load. [Bench protocol](../hardware/witness-deck/README.md)
+3. **Control and simulation.** Reproduce the [late-cart wheel contact](../results/timing-sweep/README.md). Use the same vehicle and cart initial conditions to test a change to intersection occupancy prediction. Keep the current failure in the evidence set.
+4. **Mechanics and QNX.** Use the [graded-rover STEP assemblies](../cad/leveling/README.md) and the [rolling axle interface](AXLE_REFERENCE.md) to design a small sensor-in-the-loop test. The current native run used simulated axle elevations.
+5. **Simulation.** Identify the cause of the 135 mm lateral dock error on the 7% ascent. Retain the fixed and active downward suspension study as a distinct experiment. [Floor records](../results/terrain-study/README.md) · [Leveling records](../results/leveling-study/README.md)
 
 The product handoff now includes an [offline interactive experiment](../submission/Takeover-Replay.html). A productive mechanics follow-up is to investigate the middle case at 2.06 s, comparing recorded contact and unloading at 2 ms versus 1 ms before using this timing to set a physical-vehicle requirement.
 

@@ -1,0 +1,29 @@
+{
+  "action": "route",
+  "parent_record": null,
+  "started_utc": "2026-11-23T14:41:07.847958+00:00",
+  "command": [
+    "python",
+    "sim/run_route.py",
+    "--profile",
+    "raised_centered",
+    "--case",
+    "ordinary",
+    "--out",
+    "results/operator/20261123T144107Z_639b9b8d"
+  ],
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5",
+  "git_revision": "2ed48695a5f41befc747b3d9003232e8a9f1923b",
+  "git_source_status": "",
+  "source_sha256": {
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "controller_sha256": "ec83fa017fd6f79efc6c6bfe1a894400c89d66515575659bbda8a44824ffb076",
+  "exit_code": 0,
+  "finished_utc": "2026-11-23T14:41:08.239368+00:00"
+}

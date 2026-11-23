@@ -1,0 +1,260 @@
+{
+  "filename": "LoadWise-Field-Report.mp4",
+  "bytes": 13522415,
+  "sha256": "ee1ea8e710c68ccb9b95edfc91172a2de43ab6b6fbe7848f1a56257ce1332b1f",
+  "crf": 18,
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "browser": "Chrome/157.0.8103.80",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 820,
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "138.000000",
+      "size": "13522415"
+    }
+  },
+  "evidence": {
+    "assets": {
+      "submission/Drive-Practice.mp4": "e6541c34e390b4148a0851318d2706d48682b44100f5d9d2c6a18ace444e728a",
+      "submission/Forklift-Pickup.mp4": "8d921b1c5f51e7d9b8463dea24c13983726df05d596d9cfc11596801a2d5bffa",
+      "submission/LoadWise-Rover.mp4": "a83bbb39b039b4aba9357476717d2c46435502ff15e185a84a6eeeb1aa4f77a7",
+      "submission/Grade-Drive.html": "ee5eed545d2975655a7c89047668bd68fda066a550186370752ea3ab334b3d0e",
+      "submission/Downhill-Drive.html": "d124f59957863270e54eb6d27f036691173726abf05f84673d21318b1d5ee5e0",
+      "submission/Chicane-Challenge.html": "d1e61bb3ca8aa181e108d89650670f21963cd4ad383b3db095a7453bc9c3dc0f",
+      "submission/Crossing-Timing.html": "a64e9b7788cc74cb4a8c6e9a92389f8f25a6248bc2e67e5ff0445760728ac685",
+      "submission/Floor-Trials.html": "a636d9c93ff5fd3ef87af7f2c9a4cf734fa7f8470e23db62d507cbb43942f957",
+      "submission/Suspension-Lab.html": "c6ccf840b867851b8010aa98f219eabae562ce02a69db0fa0e046f8e2273abdb"
+    }
+  },
+  "captions": [
+    "Ride along in the interactive practice yard. The browser predicts walking paths. Then examine what a native QNX controller actually commanded in the physical simulations.",
+    "Watch this forklift pick up a thirty-kilogram box. Our question is how a loaded robot should move when the floor or the traffic changes.",
+    "QNX runs the motion governor on this x86 guest. Gazebo on the host advances the rover, cart and pallet after each decision.",
+    "A fixed load climbs on the left and descends on the right. Watch the axle travel reverse. The same QNX program commands both vehicles.",
+    "Watch the front axle extend and the rear retract as these vehicles roll downhill. On the right, QNX sets both axle positions. Gazebo applies the forces.",
+    "Across the grade, RMS deck pitch was four degrees with locked axles and about five hundredths with active axles. Both revised runs reached the dock.",
+    "The raised box clears the first barrier with early steering. The late-run ghost clips its front right tire. Both responses came from the native QNX governor.",
+    "We moved only the cart's departure. In these two native runs one cart cleared the lane. The other touched a fork tine.",
+    "The mapped rover yielded and docked. In a separate parked-cart trial the speed limit added three point eight seconds.",
+    "Now the cart leaves five seconds later. In this host simulation the faster rover clears the crossing. The slower rover is still in its path.",
+    "At fourteen point nine seconds the cart hit the slower rover's front right wheel. Both carried the same load.",
+    "A separate ground test puts a twelve-millimetre floor joint under the wheels. The forklift kept the load and docked.",
+    "The seven-percent ramp pitched the chassis about four degrees. Both runs crested it. Only the finer physics step met the docking criterion.",
+    "On a stationary rig the wheel supports reproduce a downhill grade. The front axle extends and the rear retracts. The locked deck pitches four degrees.",
+    "The original rack experiment compared fixed and adaptive control on QNX. Low and centered cargo delivered faster with adaptation. Moving the load sideways gave mixed results.",
+    "Open a recording and export its evidence. You can trace an outcome to the vehicle pose, control decision and exact simulation run."
+  ],
+  "scenes": [
+    {
+      "source": "submission/Drive-Practice.mp4",
+      "media_s": [
+        1,
+        9
+      ],
+      "seconds": 8,
+      "screen_samples": 96
+    },
+    {
+      "source": "submission/Forklift-Pickup.mp4",
+      "media_s": [
+        0,
+        10
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        49,
+        59
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "source": "submission/Grade-Drive.html",
+      "sim_s": [
+        2.2,
+        7
+      ],
+      "mode": "qnx-axle-reference",
+      "run_ids": [
+        "rolling-d9ad77943f24529e",
+        "rolling-997a522c890702ee"
+      ],
+      "seconds": 10,
+      "screen_samples": 120
+    },
+    {
+      "source": "submission/Downhill-Drive.html",
+      "sim_s": [
+        2,
+        8.5
+      ],
+      "mode": "qnx-axle-reference",
+      "run_ids": [
+        "rolling-4313624787b17417",
+        "rolling-997a522c890702ee"
+      ],
+      "seconds": 11,
+      "screen_samples": 132
+    },
+    {
+      "source": "submission/Downhill-Drive.html",
+      "sim_s": [
+        8.5,
+        13.3
+      ],
+      "mode": "qnx-axle-reference",
+      "run_ids": [
+        "rolling-4313624787b17417",
+        "rolling-997a522c890702ee"
+      ],
+      "seconds": 8,
+      "screen_samples": 96
+    },
+    {
+      "source": "submission/Chicane-Challenge.html",
+      "sim_s": [
+        1.65,
+        5
+      ],
+      "mode": "qnx-steering",
+      "run_ids": [
+        "chicane-cab8283bcd43f68e",
+        "chicane-68c243e7539d5ffd"
+      ],
+      "seconds": 9,
+      "screen_samples": 108
+    },
+    {
+      "source": "submission/Crossing-Timing.html",
+      "sim_s": [
+        8.8,
+        11.04
+      ],
+      "mode": "qnx-2ms",
+      "run_ids": [
+        "cross-15e01494c450865d",
+        "cross-14ccfb56e7bbc232"
+      ],
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "source": "submission/Crossing-Timing.html",
+      "sim_s": [
+        9.4,
+        14.1
+      ],
+      "mode": "qnx-2ms",
+      "run_ids": [
+        "cross-14ccfb56e7bbc232",
+        "cross-a28680179d5efc62"
+      ],
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "source": "submission/Crossing-Timing.html",
+      "sim_s": [
+        11.8,
+        14.92
+      ],
+      "mode": "host-2ms",
+      "run_ids": [
+        "cross-5e18d3b9d062d2d4",
+        "cross-384da9bd92b094b9"
+      ],
+      "seconds": 9,
+      "screen_samples": 108
+    },
+    {
+      "source": "submission/Crossing-Timing.html",
+      "sim_s": [
+        14.92,
+        16.4
+      ],
+      "mode": "host-2ms",
+      "run_ids": [
+        "cross-5e18d3b9d062d2d4",
+        "cross-384da9bd92b094b9"
+      ],
+      "seconds": 6,
+      "screen_samples": 72
+    },
+    {
+      "source": "submission/Floor-Trials.html",
+      "sim_s": [
+        10.3,
+        13.3
+      ],
+      "mode": "host",
+      "run_ids": [
+        "terrain-c415b1242d71dc0e"
+      ],
+      "seconds": 7,
+      "screen_samples": 84
+    },
+    {
+      "source": "submission/Floor-Trials.html",
+      "sim_s": [
+        10.5,
+        16.5
+      ],
+      "mode": "host",
+      "run_ids": [
+        "terrain-e60308ea9f8daabc"
+      ],
+      "seconds": 8,
+      "screen_samples": 96
+    },
+    {
+      "source": "submission/Suspension-Lab.html",
+      "sim_s": [
+        1.4,
+        4.6
+      ],
+      "mode": "host-bench",
+      "run_ids": [
+        "leveling-ad10b9f7edd17d93",
+        "leveling-cfaa42e0ad2c83dd"
+      ],
+      "seconds": 9,
+      "screen_samples": 108
+    },
+    {
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        77,
+        88
+      ],
+      "seconds": 11,
+      "screen_samples": 132
+    },
+    {
+      "source": "submission/LoadWise-Rover.mp4",
+      "media_s": [
+        156,
+        164
+      ],
+      "seconds": 8,
+      "screen_samples": 96
+    }
+  ]
+}

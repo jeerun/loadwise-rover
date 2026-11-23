@@ -1,5 +1,13 @@
 # LoadWise Rover
 
+[Drive the yard](Drive-3D.html) for a hands-on introduction to the load, slope and crossing decisions. Then open the [native chicane experiment](Chicane-Challenge.html) to follow the 80 ms command-to-wheel delay, recorded vehicle motion and first solver contact.
+
+[Compare ascent and descent](Grade-Drive.html) to see the same QNX executable reverse the direction of axle travel as the grade changes. The cargo and controller settings stay fixed.
+
+The traveling suspension demonstrator carries a rigid 30 kg load down a fixed 7% grade. Watch the front axle extend and the rear axle retract as the load platform stays nearly level on the straight face. QNX issued the displacement references in the native pair of trials. [Replay the descent](Downhill-Drive.html) · [Open the mechanical assembly](../cad/leveling/README.md)
+
+[Watch the current English field report](LoadWise-Field-Report.mp4) · [Inspect the crossing comparison](Crossing-Timing.html) · [Inspect the adjustable-axle bench](Suspension-Lab.html). Native QNX drive receipts, host-only floor and suspension trials, and synthetic tabletop data each identify their own execution environment.
+
 **Tagline**
 
 One cargo rack, three outcomes. Replay the control tick that changes a delivery on a QNX-governed rover.
