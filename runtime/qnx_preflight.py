@@ -13,6 +13,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from runtime.target_proof import ProofFailure, trusted_identity
+
 
 def run(argv, cwd=None, limit=8):
     try:
@@ -140,7 +143,7 @@ def virtualbox():
             "version": release.group(1) if release else None, "running_vm_count": count}
 
 
-def target(ip, user, port):
+def target(ip, user, port, identity_file=None, known_hosts=None, sha2=False):
     if ip is None:
         return {"status": "address_not_supplied", "network_probe": False}
     try:
@@ -150,17 +153,29 @@ def target(ip, user, port):
         return {"status": "specified_port_unreachable", "network_probe": True}
     if not user or not shutil.which("ssh"):
         return {"status": "tcp_reachable_identity_unverified", "network_probe": True}
-    rc, output = run(["ssh", "-n", "-T", "-F", os.devnull, "-o", "BatchMode=yes",
-                      "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=3",
-                      "-o", "ClearAllForwardings=yes", "-o", "PermitLocalCommand=no",
-                      "-p", str(port), "-l", user, str(ip), "uname -s && uname -r && uname -m"])
-    parts = [s.strip() for s in output.splitlines() if s.strip()]
-    if rc != 0 or len(parts) != 3 or parts[0] != "QNX":
+    options = ["-n", "-T", "-F", os.devnull, "-o", "BatchMode=yes", "-o", "LogLevel=ERROR",
+               "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no", "-o", "ForwardAgent=no",
+               "-o", "ConnectTimeout=3", "-o", "ClearAllForwardings=yes", "-o", "PermitLocalCommand=no"]
+    if identity_file:
+        options.extend(["-o", "IdentitiesOnly=yes", "-i", str(identity_file.resolve())])
+    if known_hosts:
+        pin = known_hosts.resolve().as_posix()
+        if not known_hosts.is_file() or any(c in pin for c in ('"', "\r", "\n", "\x00", "\\")) or "${" in pin:
+            return {"status": "invalid_known_hosts_path", "network_probe": True}
+        options.extend(["-o", 'UserKnownHostsFile="' + pin.replace("%", "%%") + '"',
+                        "-o", "GlobalKnownHostsFile=none", "-o", "VerifyHostKeyDNS=no"])
+    if sha2:
+        options.extend(["-o", "Ciphers=aes256-ctr", "-o", "MACs=hmac-sha2-256-etm@openssh.com"])
+    rc, output = run(["ssh", *options, "-p", str(port), "-l", user, str(ip),
+                      "uname -s && uname -r && uname -m && uname -p"])
+    if rc != 0:
         return {"status": "qnx_identity_unconfirmed", "network_probe": True}
-    release = version(parts[1])
-    arch = parts[2] if parts[2] in ("x86_64", "aarch64le", "aarch64") else "other"
-    return {"status": "qnx8_x86_64_identified" if release and release.startswith("8.") and arch == "x86_64"
-            else "other_qnx_release_or_architecture", "release": release, "arch": arch, "network_probe": True}
+    try:
+        found = trusted_identity(output.strip(), "x86_64")
+    except ProofFailure:
+        return {"status": "qnx8_x86_64_identity_unconfirmed", "network_probe": True}
+    return {"status": "qnx8_x86_64_identified", "release": found["release"],
+            "machine": found["machine"], "arch": found["processor"], "network_probe": True}
 
 
 def main():
@@ -168,6 +183,9 @@ def main():
     ap.add_argument("--sdk", type=Path, help="installed SDP directory or its qnxsdp-env.bat")
     ap.add_argument("--guest", type=ipaddress.IPv4Address, help="single actual guest IPv4 address")
     ap.add_argument("--guest-user", help="authorized SSH account with a previously verified host key")
+    ap.add_argument("--known-hosts", type=Path, help="pin SSH to this image's OpenSSH known_hosts file")
+    ap.add_argument("--identity-file", type=Path, help="existing private login key retained by the target owner")
+    ap.add_argument("--qnx-ssh-sha2", action="store_true", help="use the verified Windows/QNX cipher and MAC")
     ap.add_argument("--port", type=int, default=22)
     ap.add_argument("--out", type=Path, help="replace a generated JSON receipt atomically")
     ap.add_argument("--require-ready", action="store_true", help="return 1 until tools and target identity verify")
@@ -180,7 +198,8 @@ def main():
         ap.error("a nondefault port requires an explicit guest IPv4 and a port between 1 and 65535")
     qsc, roots = software_center()
     env, source = sdk_environment(a.sdk, roots)
-    qpp, vbox, guest = compiler(env, source), virtualbox(), target(a.guest, a.guest_user, a.port)
+    qpp, vbox = compiler(env, source), virtualbox()
+    guest = target(a.guest, a.guest_user, a.port, a.identity_file, a.known_hosts, a.qnx_ssh_sha2)
     ready = (qpp["status"] == "x86_64_target_enumerated" and vbox["status"] == "cli_verified" and
              guest["status"] == "qnx8_x86_64_identified")
     report = {"kind": "loadwise.qnx-preflight", "schema": 1, "measured_utc": datetime.now(timezone.utc).isoformat(),
