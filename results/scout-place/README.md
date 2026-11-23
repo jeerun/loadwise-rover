@@ -7,9 +7,9 @@ The free two-wheel scout uses two independently driven vertical slides, extendab
 | Minimum vertical rise through the lift proof window | 25.01 mm | 1.17 mm |
 | Forward change in specimen x at final proof | 153.78 mm | 159.84 mm |
 | Final receiver-only contact evidence | 100% | 100% |
-| Missed registered criterion | Withdraw both pads by 6 mm | Raise specimen by at least 14 mm throughout the proof window |
+| Missed registered criterion | Withdraw both pads by 6 mm and stay below 18 mm/s at every proof reading | Raise specimen by at least 14 mm throughout the proof window |
 
-Both active trials left the specimen on the receiving table. Neither passed every registered criterion. The 2 ms trial contains a physical point-pair distance of at most 5.98 mm between a pad and the released specimen. The 1 ms case eventually lifted the specimen and moved it across. Its early lift lagged the scheduled proof window. Both open controls left it on the source.
+Both active trials left the specimen on the receiving table. Neither passed every registered criterion. The 2 ms trial contains a physical point-pair distance of at most 5.98 mm between a pad and the released specimen. The coarser run's sampled speed briefly reached 19.62 mm/s with less than 0.04 mm displacement over the final proof. The 1 ms case eventually lifted the specimen and moved it across. Its early lift lagged the scheduled proof window. Both open controls left it on the source.
 
 ## Which way did the wheels turn?
 
@@ -29,3 +29,21 @@ The offline audit verifies original solver packets, independent body and specime
 ```sh
 python gazebo_bridge/check_scout_place.py
 ```
+
+The final [pocket-finger follow-up](../scout-place-pocket/README.md) exercised the same gates with gradual wrist closure and new end stops. Its failures and matched open controls are retained.
+
+### Repeat a Gazebo run
+
+The locked Windows Gazebo environment was used for the following four entry points. Each requires a new output directory. Use `--case open` for the control, and `--step .001` for the smaller integration step. The standard-library audit accepts any of these fresh folders with `--study` and `--run`.
+
+```powershell
+$px = "$env:LOCALAPPDATA/pixi/bin/pixi.exe"
+$mf = "$env:LOCALAPPDATA/LoadWise/gazebo-harmonic/pixi.toml"
+& $px run --locked --manifest-path $mf python gazebo_bridge/scout_place_trial.py --case both --step .002 --out build/place-original-2ms
+& $px run --locked --manifest-path $mf python gazebo_bridge/scout_retreat_trial.py --case both --step .002 --out build/place-retreat-2ms
+& $px run --locked --manifest-path $mf python gazebo_bridge/scout_slotted_trial.py --case both --step .002 --out build/place-slotted-2ms
+& $px run --locked --manifest-path $mf python gazebo_bridge/scout_pocket_trial.py --case both --step .002 --out build/place-pocket-2ms
+python gazebo_bridge/check_scout_place.py --study results/scout-place-pocket --run build/place-pocket-2ms
+```
+
+The original and retreat archives include the exact runner source used before the input geometry was made configurable. Each mission binds its own SDF, pose archive, control trace and raw contact journal by checksum.
