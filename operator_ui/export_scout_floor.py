@@ -14,6 +14,8 @@ from sim.scout_factory import COURSES, factory_scene
 
 from scripts.evidence_compare import check_record
 
+from scripts.evidence_compare import check_record
+
 STATIC = ROOT / "operator_ui/static"
 RESULTS = ROOT / "results/scout-live"
 OUTPUT = ROOT / "submission/Scout-Factory.html"
