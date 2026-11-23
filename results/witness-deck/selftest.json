@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-witness-selftest/1",
+  "origin": "synthetic",
+  "physical_trials": 0,
+  "fixtures": {
+    "centered": "centered.json",
+    "shifted_30mm_right": "shifted.json"
+  },
+  "calibration_method": "isolated 1 kg reference per cell plus assembled deck tare",
+  "expected_net_force_n": 9.80665,
+  "expected_centered_xy_m": [
+    0,
+    0
+  ],
+  "expected_shifted_xy_m": [
+    0,
+    -0.03
+  ],
+  "checks": {
+    "missing": "missing_fr",
+    "positive_rail": "adc_range_rl",
+    "negative_rail": "adc_range_rr",
+    "stale": "stale_fl",
+    "future": "stale_fl",
+    "channel_skew": "channel_time_skew",
+    "frozen_channel": "unreliable_advance_fl",
+    "replayed_frame": "frame_discontinuity",
+    "host_gap": "host_arrival_discontinuity",
+    "disconnected": "capture_silence",
+    "short": "insufficient_window",
+    "unloaded": "insufficient_load",
+    "varying_load": "varying_load_fl",
+    "negative_reaction": "negative_support_fl",
+    "adc_recovery": "static_hold",
+    "clock_wrap": "static_hold",
+    "changed_bytes": "rejected",
+    "unmatched_origin": "rejected",
+    "serial_line_ingestion": "16 synthetic frames"
+  }
+}

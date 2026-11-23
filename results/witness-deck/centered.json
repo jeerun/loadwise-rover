@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-witness-hold/1",
+  "origin": "synthetic",
+  "total_frames": 12,
+  "invalid_rows": {},
+  "last_error": null,
+  "csv_sha256": "a0e3fe92c8837c721260af11410cc5295c56bf6c17b93739ee5d577082881ada",
+  "calibration_sha256": "5cd3d37160b1e8dddb3b0c47892ed727065a0083cb7dc5382b93728a58a487a9",
+  "accepted_static": true,
+  "reason": "static_hold",
+  "used_frames": 8,
+  "corner_force_n": {
+    "fl": 2.4517125002549305,
+    "fr": 2.4516625,
+    "rl": 2.4516888158389056,
+    "rr": 2.45163977269567
+  },
+  "total_force_n": 9.806703588789507,
+  "cop_xy_m": [
+    4.732652510066858e-07,
+    7.574670525361413e-07
+  ],
+  "manually_declared": {
+    "declared_profile": "raised_centered",
+    "relationship": "archived independent comparison",
+    "bench_input_delivered_to_qnx": false,
+    "run_id": "curve-6416d257148da3fd",
+    "guest": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc",
+      "processor": "x86_64"
+    },
+    "route_elapsed_sim_s": 5.98,
+    "receipt": "results/qnx_curved/raised_centered_adaptive_mission/native.json",
+    "receipt_sha256": "7b3ae50a241b10ceb19aa5ec08d448084dbccdc4cdcbf997a3839cca6068b1e5",
+    "mission_sha256": "21c6330176a0df90972ae2dd478374c30aecad4657ae4fabaac268ad8c922789",
+    "trace_sha256": "d4d26aaa868e5475d0886defd90c9dbfe90e9be331b176fffb33b9d31507881d"
+  }
+}

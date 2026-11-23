@@ -1,0 +1,44 @@
+{
+  "schema": "loadwise-witness-calibration/1",
+  "origin": "synthetic",
+  "reference_mass_kg": 1.0,
+  "g_mps2": 9.80665,
+  "support_span_m": [
+    0.2,
+    0.15
+  ],
+  "cells": {
+    "fl": {
+      "x_m": 0.1,
+      "y_m": 0.075,
+      "tare_counts": 120000,
+      "counts_per_n": 9999.949014189351
+    },
+    "fr": {
+      "x_m": 0.1,
+      "y_m": -0.075,
+      "tare_counts": -175000,
+      "counts_per_n": -12000.02039432426
+    },
+    "rl": {
+      "x_m": -0.1,
+      "y_m": 0.075,
+      "tare_counts": 230500,
+      "counts_per_n": 9499.982154966274
+    },
+    "rr": {
+      "x_m": -0.1,
+      "y_m": -0.075,
+      "tare_counts": -266000,
+      "counts_per_n": -10999.984704256805
+    }
+  },
+  "zero_sha256": "b6fa248fd33ca7a26a77521f6609b4918124cfe153b77654ca2d681870d0fd23",
+  "deck_tare_sha256": "d6c8bbcba930a80adc93f913b42d8f36aff17714cc318a537037c543d714b132",
+  "reference_sha256": {
+    "fl": "d4fe05026c8c959fdf07b412ec310e5a7eaf41f4939918b07f2784e0acecd14a",
+    "fr": "70b53b308c646cc2cad521d19ea0bb701737eddfd0560c1654627935306a37c4",
+    "rl": "40a5515b35aaae002810b2adb9d4e4c5a7c21964b06d606723416598833898e1",
+    "rr": "31feae55ff15780d91ed5340ac4a933bffd4fb3a7aa9f0d6aa44fc730ffed2cf"
+  }
+}

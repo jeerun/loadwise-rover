@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four-corner load witness | LoadWise Rover</title>
+<style>
+*{box-sizing:border-box}html{background:#eceee8;color:#202d26;font:16px/1.45 Arial,Helvetica,sans-serif}
+body{max-width:920px;margin:32px auto;background:#fffefa;padding:clamp(18px,4vw,48px)}
+header{border-bottom:2px solid #253d30;padding-bottom:18px}h1{font:normal clamp(32px,5vw,48px)/1.05 Georgia,serif;margin:0 0 12px}
+header p,footer p{margin:0;max-width:72ch}.pair{display:grid;grid-template-columns:1fr 1fr}
+article{min-width:0;padding:20px 25px 20px 0}article+article{padding:20px 0 20px 25px;border-left:1px solid #bcc6bb}
+h2{margin:0;font:normal 24px Georgia,serif}svg{display:block;width:100%;max-height:265px;margin:14px 0}
+svg text{font:12px monospace;fill:#28392c}dl{margin:0}dl div{display:flex;justify-content:space-between;border-top:1px solid #c8d0c3;padding:6px 0;gap:8px}
+dd{font:14px/1.5 monospace;margin:0;text-align:right}dt,.receipt,a,footer{font-size:14px}code{font-size:12px;overflow-wrap:anywhere}
+a{color:#215c46}footer{border-top:2px solid #253d30;padding-top:16px}.legend{color:#a34b28}
+@media(max-width:620px){html{background:#fffefa}body{margin:0}.pair{grid-template-columns:1fr}article,article+article{padding:20px 0;border-left:0}article+article{border-top:1px solid #95a396}}
+@media print{@page{size:A4 portrait;margin:12mm}html,body{background:white}body{padding:0;margin:0;max-width:none}.pair{grid-template-columns:1fr 1fr}article,article+article{padding:15px}article+article{border-top:0;border-left:1px solid #aaa}article{break-inside:avoid}a{display:none}}
+</style><main><header><h1>Four-corner load witness</h1>
+<p>Two software-generated placements of the same 1 kg reference. Read the four net support reactions and locate the <span class="legend">◆ pressure point</span> on the proposed stationary deck.</p></header>
+<section class="pair" aria-label="Fixture comparison"><article><h2>Centered</h2>
+    <svg viewBox="0 0 320 250" role="img" aria-label="Centered. Forces in newtons, x points forward, y points left.">
+    <rect x="76" y="32" width="168" height="188" rx="4" fill="#f4f4ed" stroke="#77857a"/>
+    <path d="M160 24v204M70 126h180" fill="none" stroke="#9ca89c" stroke-dasharray="4 4"/>
+    <text x="160" y="16" text-anchor="middle">FRONT</text>
+    <circle cx="90.0" cy="46.0" r="8" fill="#326c5a"/><text x="72.0" y="43.0" text-anchor="end">FL</text><text x="72.0" y="62.0" text-anchor="end">2.45 N</text><circle cx="230.0" cy="46.0" r="8" fill="#326c5a"/><text x="248.0" y="43.0" text-anchor="start">FR</text><text x="248.0" y="62.0" text-anchor="start">2.45 N</text><circle cx="90.0" cy="206.0" r="8" fill="#326c5a"/><text x="72.0" y="203.0" text-anchor="end">RL</text><text x="72.0" y="222.0" text-anchor="end">2.45 N</text><circle cx="230.0" cy="206.0" r="8" fill="#326c5a"/><text x="248.0" y="203.0" text-anchor="start">RR</text><text x="248.0" y="222.0" text-anchor="start">2.45 N</text>
+    <path d="M159.999 118.000l8 8-8 8-8-8z" fill="#bc572e" stroke="#763324"/>
+    </svg>
+    <dl><div><dt>Net added force</dt><dd>9.8067 N</dd></div>
+    <div><dt>Pressure point x / y</dt><dd>0.00 / 0.00 mm</dd></div>
+    <div><dt>Valid hold</dt><dd>8 frames</dd></div></dl>
+    <p class="receipt">Manually paired rover record<br><strong>raised centered</strong> · 5.98 s simulated<br><code>curve-6416d257148da3fd</code></p>
+    <a href="centered.json">Open hold data</a></article><article><h2>30 mm right</h2>
+    <svg viewBox="0 0 320 250" role="img" aria-label="30 mm right. Forces in newtons, x points forward, y points left.">
+    <rect x="76" y="32" width="168" height="188" rx="4" fill="#f4f4ed" stroke="#77857a"/>
+    <path d="M160 24v204M70 126h180" fill="none" stroke="#9ca89c" stroke-dasharray="4 4"/>
+    <text x="160" y="16" text-anchor="middle">FRONT</text>
+    <circle cx="90.0" cy="46.0" r="8" fill="#326c5a"/><text x="72.0" y="43.0" text-anchor="end">FL</text><text x="72.0" y="62.0" text-anchor="end">1.47 N</text><circle cx="230.0" cy="46.0" r="8" fill="#326c5a"/><text x="248.0" y="43.0" text-anchor="start">FR</text><text x="248.0" y="62.0" text-anchor="start">3.43 N</text><circle cx="90.0" cy="206.0" r="8" fill="#326c5a"/><text x="72.0" y="203.0" text-anchor="end">RL</text><text x="72.0" y="222.0" text-anchor="end">1.47 N</text><circle cx="230.0" cy="206.0" r="8" fill="#326c5a"/><text x="248.0" y="203.0" text-anchor="start">RR</text><text x="248.0" y="222.0" text-anchor="start">3.43 N</text>
+    <path d="M188.001 118.000l8 8-8 8-8-8z" fill="#bc572e" stroke="#763324"/>
+    </svg>
+    <dl><div><dt>Net added force</dt><dd>9.8067 N</dd></div>
+    <div><dt>Pressure point x / y</dt><dd>0.00 / -30.00 mm</dd></div>
+    <div><dt>Valid hold</dt><dd>8 frames</dd></div></dl>
+    <p class="receipt">Manually paired rover record<br><strong>raised offset</strong> · 6.60 s simulated<br><code>curve-84c2ab323ce52bed</code></p>
+    <a href="shifted.json">Open hold data</a></article></section>
+<footer><p>Axes follow the deck: x forward, y left. The archived QNX route timings come from separate runs with manually declared payload profiles. Physical bench captures are pending.</p></footer></main></html>

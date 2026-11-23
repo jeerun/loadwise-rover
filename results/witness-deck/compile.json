@@ -1,0 +1,32 @@
+{
+  "schema": "loadwise-witness-build/1",
+  "cli_version": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z",
+  "platform": "arduino:avr@1.8.8",
+  "fqbn": "arduino:avr:uno",
+  "command": [
+    "arduino-cli",
+    "compile",
+    "--fqbn",
+    "arduino:avr:uno",
+    "--build-path",
+    "build/witness-uno-build",
+    "--output-dir",
+    "build/witness-uno-output",
+    "hardware/witness-deck/WitnessDeck"
+  ],
+  "build_stdout": [
+    "Sketch uses 2968 bytes (9%) of program storage space. Maximum is 32256 bytes.",
+    "Global variables use 260 bytes (12%) of dynamic memory, leaving 1788 bytes for local variables. Maximum is 2048 bytes."
+  ],
+  "source": "hardware/witness-deck/WitnessDeck/WitnessDeck.ino",
+  "source_lf_sha256": "54c6912e682c9d9e16f5ff70567299a418d03fab20fcf6cd8a0f26dc7b4292c9",
+  "image_format": "Intel HEX",
+  "image_sha256": "ca143aca3938c434073584ea3379166cdc38e7dcdd6ab73e7b7246d087aceed7",
+  "image_bytes": 8367,
+  "flash_bytes": 2968,
+  "flash_available_bytes": 32256,
+  "static_ram_bytes": 260,
+  "sram_available_bytes": 2048,
+  "detected_ports": 0,
+  "uploaded": false
+}

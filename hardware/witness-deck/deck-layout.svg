@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="416" viewBox="0 0 680 416" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed load witness deck, plan view</title>
+  <desc id="desc">A 240 by 190 millimeter top plate has four active support centers with a 200 millimeter longitudinal span and a 150 millimeter lateral span. The two placement marks are at the center and thirty millimeters to the right.</desc>
+  <defs>
+    <g id="support" stroke="#164e4a">
+      <circle r="8" fill="#d3e4d8" stroke-width="2"/>
+      <path d="M-13 0h26 M0 -13v26" fill="none"/>
+    </g>
+    <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7" fill="none" stroke="#263f39"/>
+    </marker>
+  </defs>
+  <rect width="680" height="416" fill="#f7f5ee"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#263f39">
+    <text x="26" y="36" font-size="22" font-weight="bold">Deck layout</text>
+    <text x="26" y="58" font-size="13">Proposed dimensions · mm · plan view</text>
+    <!-- One drawing unit per millimeter. Front is up and left is left. -->
+    <rect x="126" y="111" width="190" height="240" rx="4" fill="#eeeee3" stroke="#263f39" stroke-width="1.5"/>
+    <path d="M221 103v257 M117 231h207" fill="none" stroke="#80948a" stroke-dasharray="4 4"/>
+    <g font-size="13" font-weight="bold">
+      <use href="#support" x="146" y="131"/><text x="163" y="137">FL</text>
+      <use href="#support" x="296" y="131"/><text x="260" y="137">FR</text>
+      <use href="#support" x="146" y="331"/><text x="163" y="337">RL</text>
+      <use href="#support" x="296" y="331"/><text x="260" y="337">RR</text>
+    </g>
+    <g stroke="#566e64" fill="none">
+      <path d="M146 85v19 M296 85v19 M146 94h150 M100 131h18 M100 331h18 M106 131v200"/>
+      <path d="M143 97l6 -6 M293 97l6 -6 M103 134l6 -6 M103 334l6 -6"/>
+    </g>
+    <text x="221" y="88" text-anchor="middle" font-size="13">150</text>
+    <text x="99" y="235" text-anchor="end" font-size="13">200</text>
+    <circle cx="221" cy="231" r="5" fill="#f7f5ee" stroke="#283c35" stroke-width="2"/>
+    <path d="M251 223l8 8 -8 8 -8 -8z" fill="#b65a28" stroke="#783914"/>
+    <path d="M221 255v10 M251 255v10 M221 260h30" fill="none" stroke="#7f6150"/>
+    <text x="236" y="280" text-anchor="middle" font-size="13">30</text>
+    <text x="221" y="379" text-anchor="middle" font-size="13">240 × 190 top plate</text>
+    <text x="392" y="123" font-weight="bold" font-size="16">Reference placement</text>
+    <use href="#support" x="403" y="160"/><text x="429" y="165" font-size="14">Vertical support center</text>
+    <circle cx="403" cy="198" r="5" fill="#f7f5ee" stroke="#283c35" stroke-width="2"/>
+    <text x="429" y="203" font-size="14">Centered · (0, 0)</text>
+    <path d="M403 225l8 8 -8 8 -8 -8z" fill="#b65a28" stroke="#783914"/>
+    <text x="429" y="238" font-size="14">Shifted right · (0, −30)</text>
+    <path d="M465 338v-62 M465 338h-58" fill="none" stroke="#263f39" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M465 295v-19" stroke="#263f39" marker-end="url(#ar)"/>
+    <text x="479" y="290" font-size="14">+x forward</text>
+    <text x="394" y="360" font-size="14">+y left</text>
+  </g>
+</svg>
