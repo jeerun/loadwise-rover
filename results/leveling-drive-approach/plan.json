@@ -1,0 +1,10 @@
+{
+  "schema": "loadwise-leveling-approach-plan/1",
+  "base_plan_sha256": "73cc85d1599ffe964aefe68c459df4570001fc640ad326b97a1601e66ff9fef6",
+  "frozen_original_driver_sha256": "37ede43709dc58592b9a2bda57565b946dce1f63a251d158866cd3caf7fffe4b",
+  "observed_failure": "In four original rolling trials both vehicles passed the dock center by about 130 mm after braking, outside the unmodified +/-65 mm acceptance band.",
+  "single_change": "Replace the common unlocked speed request sqrt(max(0, remaining distance)) with max(0, remaining distance)/(4*tau). Reuse the 0.50 m/s cruise cap, tau=0.40 s from the original velocity loop, zero during startup and the complete original plant, effort limits and delivery criteria. Both policies see this identical approach law.",
+  "rationale": "For a local ideal first-order velocity loop tau*v_dot + v = k*distance, the remaining-distance dynamics are tau*d2d/dt2 + dd/dt + k*d = 0. k=1/(4*tau) is its critically damped gain. This simplified flat terminal model predicts earlier deceleration. The independently simulated contacts and force dynamics determine the actual result.",
+  "case_names": ["locked-2ms","active-2ms","locked-1ms","active-1ms"],
+  "acceptance": "Retain the original spatial, travel, effort, tire-gap and docking criteria. Require byte-identical SDF per paired original and follow-up case, 15 consecutive docking samples, and completed all-wheel descent. Report the first non-cruise request on the lower approach, the terminal speed, time and signed residual to center. Retain all failures; no additional policy variants in this campaign."
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Downhill drive · LoadWise Rover</title><style>{{CSS}}</style></head><body>
+<header><div>LOADWISE <b>ROVER</b></div><span>Vehicle testing</span></header>
+<main><div class="lead"><div><h1>Downhill drive</h1><p>Four driven wheels, a fixed 7% ramp and a 30 kg secured load. Compare both suspensions at the same road position or at the same simulation time.</p></div>
+<div class="control"><label>Recording<select id="approach"><option value="qnx" selected>Revised · QNX axle control</option><option value="revised">Revised · host control</option><option value="original">Original · host control</option></select></label><label>Physics step<select id="step"><option value="2ms">2 ms</option><option value="1ms">1 ms</option></select></label></div></div>
+<div id="pair"></div>
+<div id="native-proof" hidden><div><strong id="guest"></strong><span id="reply-count"></span></div><code id="wire"></code></div>
+<section class="playback" aria-label="Recorded motion"><div class="transport"><button id="play">Play</button><label class="sr" for="scrub">Position or simulation time</label><input id="scrub" type="range" min="0" max="1" step="1"><output id="clock"></output></div>
+<div class="marks"><label>Link by <select id="match"><option value="station">Road position</option><option value="time">Sim time</option></select></label><button id="entry">Ramp entry</button><button id="grade">Mid-grade</button><button id="exit">Ramp exit</button><button id="end">Final poses</button></div></section>
+<section class="plot"><div><h2>Pitch along the road</h2><p>Dashed brown = locked · Solid teal = active</p></div><canvas id="course" aria-label="Measured deck pitch by world x station for each separate trajectory. Shading marks the grade measurement interval."></canvas></section>
+<section class="verdict"><div><h2>Run results</h2><p id="pitch-result"></p><p id="dock-result"></p></div><a id="save" download>Save paired receipt</a></section>
+<p class="scope">The host runs Gazebo Sim 8 / DART, applies strut forces and commands wheel torque. For the QNX recording the guest issues the active axle setpoints. Tire markers follow measured wheel rotations. Strut centerlines join the measured deck and axle frames.</p><p id="error" role="alert"></p></main>
+<template id="card"><article><div class="cardhead"><h2></h2><strong class="pitch"></strong></div><canvas class="side" aria-label="Side elevation from measured world positions, wheel rotation and SDF road geometry"></canvas>
+<div class="sample"></div><table><thead><tr><th scope="col">Measured / commanded</th><th scope="col">Rear axle</th><th scope="col">Front axle</th></tr></thead><tbody></tbody></table></article></template>
+<script id="data" type="application/octet-stream">{{DATA}}</script><script>{{JS}}</script></body></html>

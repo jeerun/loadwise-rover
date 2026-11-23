@@ -1,0 +1,171 @@
+{
+  "schema": "loadwise-leveling-drive-audit/1",
+  "approach": "original",
+  "spatial_grid_m": [
+    1.6,
+    2.4,
+    0.02
+  ],
+  "runs": {
+    "locked-2ms": {
+      "run_id": "rolling-daf0abecd125e6e0",
+      "outcome": "timeout",
+      "grade_rms_pitch_deg": 4.004157286479093,
+      "peak_abs_pitch_deg": 4.004173631053147,
+      "grade_mean_front_stroke_m": -6.836832417908364e-18,
+      "grade_mean_rear_stroke_m": -1.4417388578232204e-18,
+      "max_abs_stroke_m": 1.4765966227514582e-14,
+      "max_abs_strut_effort_n": 0.0,
+      "max_abs_wheel_torque_nm": 0.8144140323201063,
+      "min_grade_wheel_spin_radps": 6.086070503844016,
+      "all_wheels_beyond_foot_s": 8.24,
+      "max_signed_wheel_gap_m": 1.2995820826700033e-06,
+      "max_grade_signed_wheel_gap_m": -5.833104677055445e-08,
+      "first_terminal_decel": {
+        "time_s": 10.52,
+        "x_m": 4.507648775139999,
+        "speed_mps": 0.5001638297990346,
+        "distance_left_m": 0.24235122486000105
+      },
+      "terminal_time_s": 19.0,
+      "terminal_x_m": 4.880273814330539,
+      "terminal_residual_to_target_m": -0.13027381433053886,
+      "terminal_speed_mps": 3.5019681414783145e-06,
+      "terminal_speed_from_poses_mps": 0.0,
+      "terminal_dock_ticks": 0,
+      "mechanism_checks": {
+        "all_wheels_passed_foot": true,
+        "all_four_wheels_spinning_on_grade": true,
+        "stroke_within_limit": true,
+        "declared_torque": true,
+        "strut_effort_within_limit": true,
+        "grade_tire_gap": true,
+        "locked_common_grade": true
+      },
+      "dock_pass": false
+    },
+    "active-2ms": {
+      "run_id": "rolling-43d1b8922c116b76",
+      "outcome": "timeout",
+      "grade_rms_pitch_deg": 0.045981155494749286,
+      "peak_abs_pitch_deg": 0.4488490766885141,
+      "grade_mean_front_stroke_m": 0.023515859477736996,
+      "grade_mean_rear_stroke_m": -0.0235125513156971,
+      "max_abs_stroke_m": 0.023542092746973914,
+      "max_abs_strut_effort_n": 259.69061252585146,
+      "max_abs_wheel_torque_nm": 0.8072582312178413,
+      "min_grade_wheel_spin_radps": 6.082807218070229,
+      "all_wheels_beyond_foot_s": 8.24,
+      "max_signed_wheel_gap_m": 4.617647509683187e-06,
+      "max_grade_signed_wheel_gap_m": -4.310882458224974e-07,
+      "first_terminal_decel": {
+        "time_s": 10.52,
+        "x_m": 4.509025737161911,
+        "speed_mps": 0.5001825749115199,
+        "distance_left_m": 0.24097426283808865
+      },
+      "terminal_time_s": 19.0,
+      "terminal_x_m": 4.8803482659536295,
+      "terminal_residual_to_target_m": -0.13034826595362947,
+      "terminal_speed_mps": 3.97807357078297e-06,
+      "terminal_speed_from_poses_mps": 0.0,
+      "terminal_dock_ticks": 0,
+      "mechanism_checks": {
+        "all_wheels_passed_foot": true,
+        "all_four_wheels_spinning_on_grade": true,
+        "stroke_within_limit": true,
+        "declared_torque": true,
+        "strut_effort_within_limit": true,
+        "grade_tire_gap": true,
+        "common_grade_pitch": true,
+        "opposed_stroke": true
+      },
+      "dock_pass": false
+    },
+    "locked-1ms": {
+      "run_id": "rolling-755df29a92984a87",
+      "outcome": "timeout",
+      "grade_rms_pitch_deg": 4.004172864790883,
+      "peak_abs_pitch_deg": 4.004173113934209,
+      "grade_mean_front_stroke_m": -9.88612139959453e-19,
+      "grade_mean_rear_stroke_m": 7.731841102255977e-18,
+      "max_abs_stroke_m": 1.201816424156732e-14,
+      "max_abs_strut_effort_n": 0.0,
+      "max_abs_wheel_torque_nm": 0.8160124272870393,
+      "min_grade_wheel_spin_radps": 6.086140425511553,
+      "all_wheels_beyond_foot_s": 8.24,
+      "max_signed_wheel_gap_m": 2.868738701450324e-07,
+      "max_grade_signed_wheel_gap_m": -1.4461007447064134e-08,
+      "first_terminal_decel": {
+        "time_s": 10.52,
+        "x_m": 4.507188616559914,
+        "speed_mps": 0.5001622098423918,
+        "distance_left_m": 0.24281138344008557
+      },
+      "terminal_time_s": 19.0,
+      "terminal_x_m": 4.880462592795335,
+      "terminal_residual_to_target_m": -0.13046259279533512,
+      "terminal_speed_mps": 3.245316900933171e-06,
+      "terminal_speed_from_poses_mps": 0.0,
+      "terminal_dock_ticks": 0,
+      "mechanism_checks": {
+        "all_wheels_passed_foot": true,
+        "all_four_wheels_spinning_on_grade": true,
+        "stroke_within_limit": true,
+        "declared_torque": true,
+        "strut_effort_within_limit": true,
+        "grade_tire_gap": true,
+        "locked_common_grade": true
+      },
+      "dock_pass": false
+    },
+    "active-1ms": {
+      "run_id": "rolling-0fdf9fc70fa5f8e7",
+      "outcome": "timeout",
+      "grade_rms_pitch_deg": 0.04424705234319209,
+      "peak_abs_pitch_deg": 0.45856033204469654,
+      "grade_mean_front_stroke_m": 0.023538067414128595,
+      "grade_mean_rear_stroke_m": -0.02353558495355691,
+      "max_abs_stroke_m": 0.02374306163578893,
+      "max_abs_strut_effort_n": 259.01378026401835,
+      "max_abs_wheel_torque_nm": 0.8064227071911385,
+      "min_grade_wheel_spin_radps": 6.070215616105014,
+      "all_wheels_beyond_foot_s": 8.24,
+      "max_signed_wheel_gap_m": 1.4693942192445242e-06,
+      "max_grade_signed_wheel_gap_m": -1.0039845274589787e-07,
+      "first_terminal_decel": {
+        "time_s": 10.52,
+        "x_m": 4.509137556693457,
+        "speed_mps": 0.5001812551179291,
+        "distance_left_m": 0.24086244330654338
+      },
+      "terminal_time_s": 19.0,
+      "terminal_x_m": 4.880539309974175,
+      "terminal_residual_to_target_m": -0.13053930997417496,
+      "terminal_speed_mps": 6.134364965527489e-06,
+      "terminal_speed_from_poses_mps": 0.0,
+      "terminal_dock_ticks": 0,
+      "mechanism_checks": {
+        "all_wheels_passed_foot": true,
+        "all_four_wheels_spinning_on_grade": true,
+        "stroke_within_limit": true,
+        "declared_torque": true,
+        "strut_effort_within_limit": true,
+        "grade_tire_gap": true,
+        "common_grade_pitch": true,
+        "opposed_stroke": true
+      },
+      "dock_pass": false
+    }
+  },
+  "grade_rms_reduction_fraction": {
+    "1ms": 0.9889497646986569,
+    "2ms": 0.9885166460243671
+  },
+  "step_difference_deg": {
+    "active": 0.001734103151557198,
+    "locked": 1.5578311789887778e-05
+  },
+  "mechanism_pass": true,
+  "all_four_docked": false
+}

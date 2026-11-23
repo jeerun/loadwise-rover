@@ -1,0 +1,105 @@
+{
+  "schema": "loadwise-leveling-audit/1",
+  "plan_sha256": "09f67dde09de26bde803586cbbd60fbccd4bff800efd9cc417ea2edf05b4bffb",
+  "runs": {
+    "locked-2ms": {
+      "run_id": "leveling-ad10b9f7edd17d93",
+      "grade_rms_pitch_deg": 4.031394580954898,
+      "peak_abs_pitch_deg": 4.059459680713012,
+      "peak_at_s": 2.88,
+      "max_rest_pitch_deg": 4.905785898805022e-06,
+      "max_exit_pitch_deg": 0.0018060013338179646,
+      "max_pad_tracking_error_m": 0.00042945436714092455,
+      "max_signed_tire_gap_m": 8.516791467350071e-07,
+      "min_signed_tire_gap_m": -7.427817105182255e-05,
+      "max_abs_travel_m": 1.0361968264260835e-06,
+      "max_abs_strut_effort_n": 0.0,
+      "grade_mean_front_stroke_m": -1.648846076175975e-18,
+      "grade_mean_rear_stroke_m": -1.09923071745065e-18,
+      "checks": {
+        "rest_and_exit": true,
+        "pad_tracking": true,
+        "tire_gap": true,
+        "physical_travel": true,
+        "locked_grade_response": true
+      }
+    },
+    "active-2ms": {
+      "run_id": "leveling-cfaa42e0ad2c83dd",
+      "grade_rms_pitch_deg": 0.007301562657446547,
+      "peak_abs_pitch_deg": 0.44969509552177067,
+      "peak_at_s": 5.66,
+      "max_rest_pitch_deg": 0.0,
+      "max_exit_pitch_deg": 0.021906793039380385,
+      "max_pad_tracking_error_m": 0.0003595673130494248,
+      "max_signed_tire_gap_m": 6.854272885103985e-07,
+      "min_signed_tire_gap_m": -0.001014485654951533,
+      "max_abs_travel_m": 0.024110176266141065,
+      "max_abs_strut_effort_n": 256.6567690156839,
+      "grade_mean_front_stroke_m": 0.023774429200562212,
+      "grade_mean_rear_stroke_m": -0.023771682696581545,
+      "checks": {
+        "rest_and_exit": true,
+        "pad_tracking": true,
+        "tire_gap": true,
+        "physical_travel": true,
+        "common_grade_pitch": true,
+        "opposing_travel": true
+      }
+    },
+    "locked-1ms": {
+      "run_id": "leveling-be03654c8f01fbae",
+      "grade_rms_pitch_deg": 4.033338543453671,
+      "peak_abs_pitch_deg": 4.055525842745724,
+      "peak_at_s": 2.88,
+      "max_rest_pitch_deg": 1.5969502927212977e-06,
+      "max_exit_pitch_deg": 0.0011886087854464282,
+      "max_pad_tracking_error_m": 0.0004454993214710462,
+      "max_signed_tire_gap_m": 9.664250683605324e-07,
+      "min_signed_tire_gap_m": -1.9046898429880832e-05,
+      "max_abs_travel_m": 1.2025170312846e-06,
+      "max_abs_strut_effort_n": 0.0,
+      "grade_mean_front_stroke_m": -3.0228844729892876e-18,
+      "grade_mean_rear_stroke_m": -5.7709612666159124e-18,
+      "checks": {
+        "rest_and_exit": true,
+        "pad_tracking": true,
+        "tire_gap": true,
+        "physical_travel": true,
+        "locked_grade_response": true
+      }
+    },
+    "active-1ms": {
+      "run_id": "leveling-9dc2f1d38cea0aa4",
+      "grade_rms_pitch_deg": 0.004511464270244477,
+      "peak_abs_pitch_deg": 0.37275424005504365,
+      "peak_at_s": 1.72,
+      "max_rest_pitch_deg": 0.0,
+      "max_exit_pitch_deg": 0.006086489292282238,
+      "max_pad_tracking_error_m": 0.0003213958794228422,
+      "max_signed_tire_gap_m": 8.93739707574781e-07,
+      "min_signed_tire_gap_m": -0.0002545229543356453,
+      "max_abs_travel_m": 0.023998605069920576,
+      "max_abs_strut_effort_n": 256.85875832292317,
+      "grade_mean_front_stroke_m": 0.023777631595359165,
+      "grade_mean_rear_stroke_m": -0.023775809654102652,
+      "checks": {
+        "rest_and_exit": true,
+        "pad_tracking": true,
+        "tire_gap": true,
+        "physical_travel": true,
+        "common_grade_pitch": true,
+        "opposing_travel": true
+      }
+    }
+  },
+  "grade_rms_reduction_fraction": {
+    "1ms": 0.9988814565845044,
+    "2ms": 0.9981888246087494
+  },
+  "step_difference_deg": {
+    "locked": 0.0019439624987729331,
+    "active": 0.0027900983872020703
+  },
+  "passes_declared_criteria": true
+}
