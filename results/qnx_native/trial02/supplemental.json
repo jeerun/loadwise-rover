@@ -1,0 +1,37 @@
+[
+  {
+    "command": "./route_checks",
+    "exit": 0,
+    "output": [
+      "39 LW2 checks passed"
+    ]
+  },
+  {
+    "command": "./reply_probe",
+    "exit": 0,
+    "output": [
+      "received_before_stall=1 send_rc=-1 errno=260 ETIMEDOUT=260 elapsed_ms=111"
+    ]
+  },
+  {
+    "command": "sh receiver_supervision_test.sh supplemental-supervision",
+    "exit": 0,
+    "output": [
+      "governord: receiver exited 23",
+      "governord: receiver terminated by signal 9",
+      "PASS: startup failure suppressed READY; loss of the authenticated live receiver stopped its governor"
+    ]
+  },
+  {
+    "command": "./route_governor < route_cases.txt",
+    "exit": 0,
+    "output": [
+      "2.0136671448 2.5 4.16666666667 TURN 0",
+      "1.30922252861 2.5 2.94382119181 TURN 0",
+      "0.990492752703 2.5 2.94382119181 TURN 0",
+      "1.05263157895 CLEAR",
+      "0.657933124593 STEER_REQUEST_INFEASIBLE",
+      "0.376580143682 STEER_REQUEST_INFEASIBLE"
+    ]
+  }
+]

@@ -1,0 +1,178 @@
+{
+  "schema": "loadwise-target-proof/1",
+  "run_id": "lw-7e333b87c2a4e584",
+  "started_utc": "2026-11-23T10:57:59+00:00",
+  "expected_arch": "x86_64",
+  "build_revision_declared": "f2413c10cdd758842cfff756c0c537591a55918b",
+  "remote_directory": "/tmp/run-lw-7e333b87c2a4e584",
+  "status": "failed",
+  "steps": [
+    {
+      "step": "validate_supplied_known_hosts_entry",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0175,
+      "exit": 0
+    },
+    {
+      "step": "source_revision",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0252,
+      "exit": 0
+    },
+    {
+      "step": "source_inventory",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.025,
+      "exit": 0
+    },
+    {
+      "step": "build_sources_match_declared_revision",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0265,
+      "exit": 0
+    },
+    {
+      "step": "guest_identity",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1964,
+      "exit": 0
+    },
+    {
+      "step": "verify_target_watchdog",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1832,
+      "exit": 0
+    },
+    {
+      "step": "create_unique_directory",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1764,
+      "exit": 0
+    },
+    {
+      "step": "upload",
+      "host_timeout_s": 90,
+      "host_elapsed_s": 0.278,
+      "exit": 0
+    },
+    {
+      "step": "download_verify",
+      "host_timeout_s": 90,
+      "host_elapsed_s": 2.0272,
+      "exit": 0
+    },
+    {
+      "step": "permissions",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1727,
+      "exit": 0
+    },
+    {
+      "step": "hello",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1465,
+      "exit": 0,
+      "stdout": "Hello QNX: sysname=QNX release=8.0.0 machine=x86pc\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "legacy_decisions",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1746,
+      "exit": 0,
+      "stdout": "1.2000000000000002 0.27880000000000005 12.338743448380503 4.1666666666666661 CLEAR\n0.72474487139158905 0.27880000000000005 0.72474487139158905 4.1666666666666661 LIMIT\n0 0.97000000000000008 0.72474487139158905 4.1666666666666661 BRAKE\n0 0.31880000000000003 11.564771609297233 4.1666666666666661 STALE_SENSOR\n0 0.27880000000000005 12.338743448380503 4.1666666666666661 STALE_PLANNER\n0 1.7976931348623157e+308 0 0 INVALID\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "lw1_checks",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1761,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "FAIL fresh motion\n",
+      "output_truncated": false
+    }
+  ],
+  "ssh_cipher_mac": [
+    "aes256-ctr",
+    "hmac-sha2-256-etm@openssh.com"
+  ],
+  "host_key_source": "owner_supplied_endpoint_pin",
+  "local_bundle_sha256": {
+    "hello_qnx": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+    "governor_cli": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+    "protocol_checks": "5f7a5033a64d48f5c01c065c6e139c023fa6559488b8bd7684d9fab23ad44b34",
+    "route_checks": "97292f35d1c4b54dea60bee289a3433a8bb4bb8702ba3706484c38db5bf01024",
+    "route_governor": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+    "reply_probe": "685813a7264233c4d340cbfb342b37e1a8948569a67f723a48998ad7e5700904",
+    "receiver_startup_probe": "8515ef4d8607ef8f15382b72f51a49283ccc252a4e5a67100cdc8ab2ac529a24",
+    "governord": "b2f09f4800b71762483eadd8453423d1cf6fc0d5bc1bd232ab6ab1edccad65b6",
+    "route_governord": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5",
+    "receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e"
+  },
+  "checkout_source_sha256_lf": {
+    "runtime/build.py": "4d211d13f329974cfb207880b29d41f3683d7d17553ddab21f93d6d7074554c5",
+    "route_net/build.py": "2634064f35e315abf4219433f92d2f53e04556cf394188218bc2c8af1a5346eb",
+    "scripts/host.py": "55f0d37abf8169d0f9102ced20d59c2c25006a8e4778b61fa92348e7fbcda89b",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "runtime/governord.cpp": "c3246a070af324761a0a265335e456b4f6d563e70e3efda313b76c29115fb150",
+    "runtime/hello_qnx.cpp": "54a32e62ee0ffcb21b617f213bf889cf2b0f8a4dea5e47bc373350dcc192f604",
+    "runtime/protocol_checks.cpp": "cfafc9419ca5f0285cd553e90f81128220d9e7e4b7e993e1a837abf5c759ac4d",
+    "runtime/reply_probe.cpp": "acd7039559378aeba13c610923aff502c87336e20edf1d54415ecd9a1a3e4aec",
+    "runtime/session.hpp": "eae0e393ac9d933ee29f471ee45415c608d40bc0eaff1038a13095d471493db4",
+    "runtime/protocol.hpp": "e4585070c846e2e93b9db7a27e5ae30b17c76a046bec3a8ff6393ebc94a13c25",
+    "route_net/checks.cpp": "9403be9aafbe0788719cb0d3665017058877cbdcc1affd158c5fec1eb354f0d7",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "src/governor_cli.cpp": "bdf8854c835731068d533c7ab07e7567ab00580ee38d4271dda093b90bdba09b",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "runtime/route_cases.txt": "3e73fe578ad30a7f80a1caa2a71d378755e21da4f3d73d6ef84ef8de9a11bc83",
+    "runtime/receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e"
+  },
+  "runner_sha256_lf": "6b3d6e68f624fdc9a391bd6533bc6b66f312fa0131accd69ac9f94a980c9844d",
+  "route_reference_sha256_lf": "e7c4850a5b7abdb5a49881735cd0b9b8fe0323feafcaacdef3d4c3ad64d3ff13",
+  "owner_build_log_sha256": "e55eb6187ec08a06889441e26e58ce676b49d14e499acb9a835bf1dbe6ff9bba",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "target_watchdog": "timeout",
+  "guest_roundtrip_sha256": {
+    "hello_qnx": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+    "governor_cli": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+    "protocol_checks": "5f7a5033a64d48f5c01c065c6e139c023fa6559488b8bd7684d9fab23ad44b34",
+    "route_checks": "97292f35d1c4b54dea60bee289a3433a8bb4bb8702ba3706484c38db5bf01024",
+    "route_governor": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+    "reply_probe": "685813a7264233c4d340cbfb342b37e1a8948569a67f723a48998ad7e5700904",
+    "receiver_startup_probe": "8515ef4d8607ef8f15382b72f51a49283ccc252a4e5a67100cdc8ab2ac529a24",
+    "governord": "b2f09f4800b71762483eadd8453423d1cf6fc0d5bc1bd232ab6ab1edccad65b6",
+    "route_governord": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5",
+    "receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e"
+  },
+  "guest_test_commands": {
+    "hello": "timeout -k 2 4 ./hello_qnx",
+    "legacy_decisions": "timeout -k 2 5 ./governor_cli adaptive",
+    "lw1_checks": "timeout -k 2 5 ./protocol_checks"
+  },
+  "legacy_stdin": [
+    "0.2 20 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "0.2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "0.2 20 1.2 18 30 200 .9 .12 .25 .2 0 .18 30",
+    "0.2 20 1.2 18 30 200 .9 .12 .25 0 .2 .18 30",
+    "bad"
+  ],
+  "failure": "lw1_checks:nonzero_exit",
+  "finished_utc": "2026-11-23T10:58:03+00:00"
+}
