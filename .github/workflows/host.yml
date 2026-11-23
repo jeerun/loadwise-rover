@@ -16,6 +16,7 @@ jobs:
       - run: python -m unittest discover -s sim -p test_route.py -v
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
       - run: python runtime/build.py
+      - run: python -m unittest discover -s runtime -p test_target_proof.py -v
       - run: python route_net/udp_smoke.py
       - run: python runtime/integration.py --scenario mission --out build/ci-docking
       - run: python runtime/integration.py --out build/ci-faults

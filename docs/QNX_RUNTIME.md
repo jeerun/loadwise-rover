@@ -57,6 +57,8 @@ Five Windows checks exercised a nonexistent SDP environment, repeat output, prot
 
 ## Native proof runbook
 
+For an authorized guest with a verified address and SSH identity, the [target proof runner](TARGET_PROOF.md) collects the build fingerprints, checks the guest OS and architecture, runs the native fixtures and optionally drives a finite-plant docking mission. The manual sequence below can also be executed at the guest console.
+
 **Pending target verification.** In the same environment, run these commands from the repository root after confirming gcc_ntox86_64 is listed. The builder passes -std=c++17 -D_QNX_SOURCE to q++, explicitly selects the requested target, and links the UDP executable with libsocket. It compiles Hello, the legacy CLI, protocol checks, the timeout fixture, route_governor, governord, route_governord and route_checks. It also copies the route CLI input corpus. [QNX compiler target and feature flags](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html)
 
 ```bat
