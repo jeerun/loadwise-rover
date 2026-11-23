@@ -24,6 +24,8 @@ Open the local address printed by the server and select the robot view. The reta
 
 ## Verify and release
 
+Teammates with repository access can download the assembled kit from the latest successful **main** push under [Host verification](https://github.com/jeerun/loadwise-rover/actions/workflows/host.yml). In **Artifacts**, choose **LoadWise-Rover-Submission-Kit** and extract GitHub's download wrapper. The resulting `LoadWise-Rover-Submission-Kit.zip` contains the film, gallery image, CAD, evidence and source. Each main build verifies the kit before making it available to the team.
+
 The packager uses the committed project revision and requires a new ZIP filename in an existing directory. From a checked-out private release commit, run the first command. From an extracted source snapshot with its host environment ready, run the second command against the delivered ZIP.
 
 ```powershell
