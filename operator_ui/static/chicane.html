@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Chicane Challenge · LoadWise Rover</title><style>{{CSS}}</style></head><body>
+<header><strong>LOADWISE ROVER</strong><span>Test track</span></header><main>
+<div class="intro"><div><h1>Chicane challenge</h1><p>Left of the first barrier, right of the second, then back to center. Call the result before the recorded run ends.</p></div>
+<div class="pick"><label>Recording<select id="case"><option value="early">Early steering</option><option value="late">Late steering</option><option value="hold">Hold straight</option><option value="empty">Open-floor control</option></select></label>
+<label>Drive control<select id="step"><option value="qnx-2ms">QNX · 2 ms</option><option value="2ms">Host · 2 ms</option><option value="1ms">Host · 1 ms</option></select></label></div></div>
+<div class="race"><section class="track" aria-label="Recorded test track"><div class="viewport">
+<canvas id="track" aria-label="Chase view of the measured rover, comparison ghost, stationary barriers and painted gates"></canvas>
+<div class="hud"><span>Ground speed</span><strong id="speed">0.00</strong> <small>m/s</small></div><div class="stopwatch" id="clock">0.00 s</div></div>
+<div class="map"><span>Course position</span><canvas id="map" aria-label="Overhead course map with position and gate openings"></canvas></div>
+<div class="tools"><button id="play">Play replay</button><label for="scrub" class="sr">Simulation time</label><input id="scrub" type="range" step="1" min="0"><label class="ghost"><input id="ghost" type="checkbox" checked> Ghost</label></div>
+<p id="ghost-note"></p></section>
+<aside><section class="call"><h2>Call the run</h2><p id="question">Choose a finish prediction.</p><div class="choices">
+<button data-call="clean">Clean delivery</button><button data-call="contact">Barrier contact</button><button data-call="incomplete">Other failure</button></div>
+<button id="reveal">Reveal finish</button></section><section class="card"><h2>Scorecard</h2><div class="score"><strong id="score">—</strong><span>checks earned</span></div><ul id="checks"></ul></section></aside></div>
+<section class="result"><div><h2 id="title">Run setup</h2><p id="description"></p></div><a id="save" download>Save run receipt</a></section>
+<footer><p>QNX commands speed and curvature in the native recordings. Gazebo measures the resulting motion. Dotted lines mark the fixed 30 kg cargo offset. The ghost follows its own recording at the same simulation time.</p>
+<a href="Drive-3D.html">Drive manually in the practice yard&nbsp;↗</a></footer><p id="error" role="alert"></p></main>
+<script id="data" type="application/octet-stream">{{DATA}}</script><script>{{JS}}</script></body></html>
