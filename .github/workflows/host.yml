@@ -15,5 +15,8 @@ jobs:
       - run: make build/route_governor
       - run: python -m unittest discover -s sim -p test_route.py -v
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
+      - run: python runtime/build.py
+      - run: python runtime/integration.py --scenario mission --out build/ci-docking
+      - run: python runtime/integration.py --out build/ci-faults
       - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
       - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
