@@ -94,21 +94,64 @@ public:
 };
 
 #ifdef __QNXNTO__
+constexpr unsigned char receiver_ready = 'R';
+constexpr auto receiver_startup_timeout = std::chrono::seconds(2);
+
+// On shutdown the parent is exiting; kill a still-owned child even if a startup
+// error occurred before the child entered its normal getppid()/poll loop.
+class ReceiverChild {
+    pid_t pid_;
+public:
+    explicit ReceiverChild(pid_t pid) : pid_(pid) {}
+    ~ReceiverChild() {
+        if (pid_ <= 0) return;
+        int status;
+        pid_t result;
+        do { result = waitpid(pid_, &status, WNOHANG); } while (result == -1 && errno == EINTR);
+        if (result == 0) kill(pid_, SIGKILL);
+    }
+    void check_alive() {
+        int status;
+        const auto result = waitpid(pid_, &status, WNOHANG);
+        if (result == 0 || (result == -1 && errno == EINTR)) return;
+        if (result == -1) {
+            if (errno == ECHILD) pid_ = -1;
+            throw std::runtime_error("receiver waitpid failed");
+        }
+        pid_ = -1;  // Already reaped; never signal a recycled PID.
+        if (WIFEXITED(status)) throw std::runtime_error("receiver exited " + std::to_string(WEXITSTATUS(status)));
+        throw std::runtime_error("receiver terminated by signal " + std::to_string(WTERMSIG(status)));
+    }
+};
+
 void set_priority(int priority) {
     sched_param param{};
     param.sched_priority = priority;
     if (sched_setscheduler(0, SCHED_RR, &param) == -1) throw std::runtime_error("sched_setscheduler failed");
 }
 int receive_child(Socket fd, pid_t parent, int chid) {
+#ifdef LOADWISE_TEST_RECEIVER_STARTUP_EXIT
+    return 23;  // Only compiled into the separate regression executable.
+#endif
     set_priority(9);
     const int coid = ConnectAttach(0, parent, chid, _NTO_SIDE_CHANNEL, 0);
     if (coid == -1) return 2;
+    // The first successful message/reply also confirms the connection actually works.
+    // Check the clock before TimerTimeout: the next kernel call must be MsgSend.
+    const auto deadline = Clock::now() + receiver_startup_timeout;
+    const uint64_t ns = 10000000;
+    for (;;) {
+        if (Clock::now() >= deadline || getppid() != parent) return 5;
+        if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
+                         nullptr, &ns, nullptr) == -1) return 3;
+        if (MsgSend(coid, &receiver_ready, sizeof(receiver_ready), nullptr, 0) == 0) break;
+        if (errno != ETIMEDOUT && errno != EINTR) return 4;
+    }
     pollfd pfd{fd, POLLIN, 0};
     while (getppid() == parent) {
         if (poll(&pfd, 1, 100) <= 0) continue;
         Frame frame;
         if (!read_frame(fd, frame)) continue;
-        const uint64_t ns = 10000000;
         if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
                          nullptr, &ns, nullptr) == -1) return 3;
         if (MsgSend(coid, &frame, sizeof(frame), nullptr, 0) == -1 &&
@@ -123,8 +166,9 @@ void serve(Service& service, Socket fd, int port, const std::string& run) {
     if (chid == -1) throw std::runtime_error("ChannelCreate failed; check PUBLIC_CHANNEL ability");
     const pid_t parent = getpid();
     const auto child = fork();
-    if (child == -1) throw std::runtime_error("fork failed");
+    if (child == -1) throw std::runtime_error("fork failed; check FORK ability and process limits");
     if (!child) _exit(receive_child(fd, parent, chid));
+    ReceiverChild receiver(child);
     set_priority(10);
     const int coid = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);
     if (coid == -1) throw std::runtime_error("timer ConnectAttach failed");
@@ -136,8 +180,8 @@ void serve(Service& service, Socket fd, int port, const std::string& run) {
     interval.it_interval.tv_nsec = loadwise::period_ms * 1000000;
     interval.it_value = interval.it_interval;
     if (timer_settime(timer, 0, &interval, nullptr) == -1) throw std::runtime_error("timer_settime failed");
-    std::cout << "READY " << port << " " << run << " qnx-pulse governor=" << parent
-              << " receiver=" << child << std::endl;
+    const auto deadline = Clock::now() + receiver_startup_timeout;
+    bool ready = false;
     for (;;) {
         unsigned char bytes[std::max(sizeof(Frame), sizeof(struct _pulse))]{};
         struct _msg_info info{};
@@ -149,10 +193,21 @@ void serve(Service& service, Socket fd, int port, const std::string& run) {
         if (rc == 0) {
             struct _pulse pulse{};
             std::memcpy(&pulse, bytes, sizeof(pulse));
-            if (pulse.code == _PULSE_CODE_MINAVAIL) service.decide();
+            if (pulse.code != _PULSE_CODE_MINAVAIL) continue;
+            receiver.check_alive();
+            if (ready) service.decide();
+            else if (Clock::now() >= deadline) throw std::runtime_error("receiver startup timeout");
         } else {
+            if (info.pid == child && info.srcmsglen == 1 && info.msglen == 1 && bytes[0] == receiver_ready) {
+                if (MsgReply(rc, 0, nullptr, 0) == 0 && !ready) {
+                    ready = true;
+                    std::cout << "READY " << port << " " << run << " qnx-pulse governor=" << parent
+                              << " receiver=" << child << std::endl;
+                }
+                continue;
+            }
             const auto length = static_cast<ssize_t>(sizeof(Frame));
-            const bool ours = info.pid == child && info.srcmsglen == length && info.msglen == length;
+            const bool ours = ready && info.pid == child && info.srcmsglen == length && info.msglen == length;
             if (ours) {
                 Frame frame;
                 std::memcpy(&frame, bytes, sizeof(frame));

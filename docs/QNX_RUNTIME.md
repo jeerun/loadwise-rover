@@ -65,7 +65,7 @@ git status --short
 .venv\Scripts\python.exe runtime\build.py --qnx-target gcc_ntox86_64
 ```
 
-Record compiler stdout/stderr and a SHA-256 digest of each output. Use scp with the verified address and authorized guest user to copy the eight executables and route_cases.txt under build/gcc_ntox86_64 into one writable guest directory. Set execute permissions there. Keep proprietary libraries and images on the target. In the guest directory, capture stdout, stderr and each exit code. Use a unique evidence directory for each trial.
+Record compiler stdout/stderr and a SHA-256 digest of each output. Use scp with the verified address and authorized guest user to copy the eight normal executables, the separate receiver_startup_probe fault-injection binary, route_cases.txt and receiver_supervision_test.sh under build/gcc_ntox86_64 into one writable guest directory. Set execute permissions on the binaries there. Keep proprietary libraries and images on the target. In the guest directory, capture stdout, stderr and each exit code. Use a unique evidence directory for each trial.
 
 ```sh
 uname -a
@@ -75,6 +75,7 @@ printf '%s\n' '0.2 20 1.2 18 30 200 .9 .12 .25 0 0 .18 30' '2 .4 1.2 18 30 200 .
 ./route_checks
 ./route_governor < route_cases.txt
 ./reply_probe
+sh receiver_supervision_test.sh receiver-supervision-first-run
 ./governord ACTUAL_GUEST_IPV4 47910 UNIQUE_RUN_ID adaptive
 ```
 
@@ -97,6 +98,10 @@ The governor requests SCHED_RR priority 10. The receiver requests priority 9. Ti
 The public channel needs PROCMGR_AID_PUBLIC_CHANNEL under the deployed security policy. Use only permissions granted by the image/target owner. Both peers execute in the same authorized guest account. Unrelated requests are rejected. The channel omits _NTO_CHF_UNBLOCK. With that flag, a reply-blocked client timeout requests an unblock pulse that a stuck server may never process. The default channel created by name_attach(NULL, ...) sets the flag and also needs disconnect handling. There is no pathname registration in this runtime. The server must tolerate a failed late reply after the caller times out. [name_attach](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/n/name_attach.html) · [ChannelCreate](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html) · [TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html)
 
 The reply_probe fixture uses the same channel flags. A child writes an independent pipe marker after MsgReceive and then hangs without replying. The parent arms a 100 ms timer across both blocking states. Pass requires the marker, ETIMEDOUT and 80–500 ms measured guest elapsed time. The wide tolerance distinguishes a real timeout from the child's three-second cleanup alarm. This diagnostic is pending target execution. It cannot establish hardware worst-case latency.
+
+The target's security policy must permit `PROCMGR_AID_FORK` for the two-process services and fork-based probes. The receiver attaches to its parent's public channel using a side-channel connection after the fork. Even a successful `ConnectAttach` can defer resolution until first use. The receiver sends a one-byte readiness message with the same bounded send/reply states as data. The parent announces READY only after replying successfully to that marker from the expected child. The existing timer checks a two-second startup deadline and polls `waitpid(child, ..., WNOHANG)` on each periodic tick. A hung live receiver lets the independent governor age out state. A receiver that exits is reaped and terminates the service with a diagnostic. The host then brakes on lease expiry; restart both sides with a fresh run ID. [QNX fork and required ability](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/f/fork.html) · [QNX connection semantics](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/connectattach.html)
+
+The native `receiver_supervision_test.sh` runs two separate cases. The test-only `receiver_startup_probe` exits its receiver with status 23 before the handshake. The parent must report that status and exit without READY. The second case starts the production `governord`, verifies the reported governor PID and receiver handshake, terminates that specific receiver, and requires the parent to detect and report the signal and exit nonzero. The test retains independent logs and allows five one-second checks per phase to bound the test harness. This polling limit does not measure QNX response time. The shell syntax and unchanged host network path were checked on Windows. The QNX-only test requires actual cross-compilation and guest execution.
 
 ## Simulator client
 

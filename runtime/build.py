@@ -34,6 +34,11 @@ def main():
                        route_governor=["src/route_governor.cpp"],
                        governor_cli=["src/governor_cli.cpp", "src/governor.cpp"])
         shutil.copyfile(ROOT / "runtime/route_cases.txt", ROOT / build / "route_cases.txt")
+        # Deliberately terminate the child before readiness in a separate target-only fixture.
+        run([cxx, *flags, "-DLOADWISE_TEST_RECEIVER_STARTUP_EXIT", *targets["governord"], *links,
+             "-o", build / "receiver_startup_probe"])
+        script = (ROOT / "runtime/receiver_supervision_test.sh").read_bytes()
+        (ROOT / build / "receiver_supervision_test.sh").write_bytes(script.replace(b"\r\n", b"\n"))
     elif os.name == "nt":
         flags.append("-static")
         links = ["-lws2_32"]
