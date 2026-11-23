@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoadWise Rover · Narrow aisle scout</title><style>{{STYLE}}</style></head>
+<body><header><b class="brand"><i>Ⅲ</i> LoadWise</b><span>Simulation desk</span><a id="back" href="Simulation-Desk.html">Four-wheel rover ↗</a></header>
+<main><div class="heading"><div><small>FACTORY ACCESS STUDY</small><h1>Narrow aisle scout</h1><p id="intro">Read the positions measured in Gazebo as the compact scout leaves its carrier.</p></div><p class="engine"><b>Gazebo Sim 8 / DART</b><br>Windows host controller</p></div>
+<nav id="groups" aria-label="Experiment"></nav>
+<div class="toolbar"><label>Trial <select id="case"></select></label><label>Physics step <select id="step"><option value="2">2 ms</option><option value="1">1 ms</option></select></label><span id="outcome" aria-live="polite"></span></div>
+<section class="sheet"><div class="geometry"><div class="overview"><h2 id="mapName">Passage plan</h2><svg id="mainPlot" role="img" aria-label="Recorded mechanism in the test fixture"></svg></div><div class="instrument"><h2 id="detailName">Scout elevation</h2><svg id="detailPlot" role="img" aria-label="Enlarged measured mechanism with a metric scale"></svg><div class="readout"><b id="metric"></b><span id="metricLabel"></span></div></div></div>
+<div class="phase"><b id="phase">Loading archive…</b><span id="narrative"></span></div>
+<section id="feedback" hidden aria-label="Wheel balance feedback">
+<div class="wheelTitle"><h2>Wheel balance feedback</h2><span>Forward is +X. Bars show encoder speed. <span id="scaleLabel"></span></span></div>
+<div class="wheels"><div><b>Left wheel</b><svg id="encLeft" role="img" aria-label="Signed left wheel motion"></svg><span id="leftReading"></span></div><div><b>Right wheel</b><svg id="encRight" role="img" aria-label="Signed right wheel motion"></svg><span id="rightReading"></span></div></div>
+<p id="currentMotion"></p>
+</section>
+<div class="transport"><button id="play" disabled>▶ Play</button><input id="time" type="range" min="0" max="1" step=".001" aria-label="Gazebo simulation time"><output id="clock"></output><select id="speed" aria-label="Playback rate"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div><div id="jumps" class="jumps"></div></section>
+<p id="liftFinding" hidden></p>
+<div class="below"><section><h2 id="chartTitle">Travel from carrier</h2><svg id="chart" role="img" aria-label="Measured quantity over the full recorded time"></svg></section><section><h2>Measured at cursor</h2><dl id="values"></dl></section></div>
+<details id="placeEvidence" hidden><summary>Placement criteria and measured outcome</summary><dl id="placeProof"></dl></details>
+<details><summary>Source and measurement notes</summary><p id="proof"></p><p>Each view uses host Gazebo world poses and recorded collision shapes. A sphere projects as a circle. The dashed guides on the lifting scout trace the prismatic joints between their measured link frames. The stationary carrier outline uses its deck footprint and declared width. Position and quaternion displays round to seven decimal places. The source trials retain full precision.</p><a id="archive">Open original trial files ↗</a></details>
+</main><script id="archiveData" type="application/octet-stream">{{DATA}}</script><script>{{SCRIPT}}</script></body></html>

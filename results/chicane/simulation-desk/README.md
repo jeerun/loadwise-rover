@@ -26,3 +26,7 @@ node operator_ui/check_sim_desk.mjs .venv/Scripts/python.exe "C:/Program Files/G
 ```
 
 [Desktop](desktop.png) · [Phone](mobile.png) · [Browser receipt and checksums](browser.json)
+
+## Generate a fresh comparison
+
+Start the local operator console with the project route governor and the locked Gazebo runtime installed. Open **Compare factory routes** and run the local pair. Each turn timing starts in its own Gazebo world and calls the host C++ governor. The new replay and both raw traces can be downloaded together. Opening the HTML directly from disk enables recorded playback. [Verified loopback launch](local-launch.json) · [Host pair and commands](../../operator/20261123T155100Z_09af6570/operator.json)

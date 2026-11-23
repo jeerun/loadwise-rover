@@ -1,5 +1,7 @@
 # Next executable work
 
+**Factory scout handoff.** Mechanics and simulation should measure a combined grasp-and-recovery assembly carrying a free specimen through the 320 mm passage. Acceptance requires simultaneous pad contact, box retention throughout, side and deck clearance, docked pose and a 1 ms repeat. The scout now transports and sets a sample on two fixed tables in separate trials. Use the original contact evidence to investigate the 2 ms withdrawal and settling misses and the 1 ms early-lift miss before attempting a combined aisle mission. [Sixteen placement trials](../results/scout-place/README.md) The control owner can reuse the recorded state and torque limits for a QNX scout-control port. [Dispatch plan](../results/balance-scout/dispatch-plan.json) · [Grip plan](../results/scout-hands/plan.json) · [Fall plan](../results/scout-righting/plan.json)
+
 1. **Integration.** Carry out the [second-computer review](../submission/REVIEW.md) and attach the independent observations to [issue 5](https://github.com/jeerun/loadwise-rover/issues/5).
 2. **Mechanics.** Assemble a small instrumented witness deck only when the board and load cells are available. Calibrate each corner independently and record a held-out reference load. [Bench protocol](../hardware/witness-deck/README.md)
 3. **Control and simulation.** Reproduce the [late-cart wheel contact](../results/timing-sweep/README.md). Use the same vehicle and cart initial conditions to test a change to intersection occupancy prediction. Keep the current failure in the evidence set.
