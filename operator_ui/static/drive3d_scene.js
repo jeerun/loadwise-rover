@@ -102,8 +102,8 @@
     ["LW","ELECTRIC","#f3aa2d","#282d2c"],["N F L","INTERMODAL","#2e4e58","#e2d4ae"],
     ["07%","RAMP","#e8d7ac","#212825"],["SLOW","CROSSING","#b05b34","#fff2ce"]
   ];
-  function atlas(gl) {
-    const canvas=document.createElement("canvas"),scale=gl.getParameter(gl.MAX_TEXTURE_SIZE)>=2048?2:1;
+  function atlasCanvas(scale=2) {
+    const canvas=document.createElement("canvas");
     canvas.width=1024*scale;canvas.height=512*scale;
     const ctx=canvas.getContext("2d");
     ctx.scale(scale,scale);
@@ -115,6 +115,10 @@
       ctx.fillText(main,x+128,y+78,225);ctx.font="bold 14px Arial";ctx.fillText(subline,x+128,y+106,225);
     });
     window.LoadWiseYardSurfaceAtlas?.(ctx);
+    return canvas;
+  }
+  function atlas(gl) {
+    const canvas=atlasCanvas(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=2048?2:1);
     const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);
@@ -139,16 +143,29 @@
       strip(a,b,0,4.45,"526566",0,.065);
       for(const side of [-1,1]) {
         strip(a,b,side*1.96,.032,"ddd6b5",.003);
-        strip(a,b,side*2.15,.11,"bdb18d",.06,.12);
+        let from=a;
+        for(const [left,right] of [[4.45,5.35],[8.40,9.30]]){
+          if(left>=b||right<=from)continue;
+          if(from<left)strip(from,left,side*2.15,.11,"bdb18d",.06,.12);
+          from=Math.max(from,right);
+        }
+        if(from<b)strip(from,b,side*2.15,.11,"bdb18d",.06,.12);
         strip(a,b,side*1.91,.018,"d8b367",.004);
       }
     }
     for(let x=-1;x<12.4;x+=.62) strip(x,x+.24,0,.026,"c5c2a1",.004);
     const chevron=(x,y,angle)=>{
-      for(const s of [-1,1]){const m=pose(x,y,terrain(x)+.007,angle);beam(point(m,[-.18,s*.17,0]),point(m,[.04,0,0]),.028,"e1c974");}
+      for(const s of [-1,1]){const transform=pose(x,y,terrain(x)+.002,angle);
+        const pts=[[-.18,s*.158,0],[-.18,s*.183,0],[.056,0,0],[.03,0,0]].map(q=>point(transform,q));
+        m.quad(...(s>0?pts.reverse():pts),"e1c974");}
     };
     for (const [x,y,a] of [[.7,.38,.35],[1.25,.62,.25],[2.05,.86,0],[3.75,.76,-.35],[4.4,.50,-.45],[5.1,.19,-.42],[6.17,-.65,-.18],[7.8,-.77,.32],[8.35,-.59,.30],[9.4,-.18,.23]]) chevron(x,y,a);
-    for(const [x,y] of [[4.8,0],[8.65,0]])for(let j=-4;j<=4;j++)strip(x-.105,x+.105,y+j*.40,.19,"b2bbb2",.006);
+    for(const x of [4.9,8.85])for(let j=-4;j<=4;j++)strip(x-.105,x+.105,j*.40,.19,"b2bbb2",.002);
+    for(const x of [4.9,8.85])for(const side of [-1,1]){
+      const p=(dx,dy)=>[x+dx,side*dy,LoadWiseTraffic.surface(x+dx,dy)];
+      const quad=[p(-.45,2.225),p(.45,2.225),p(.45,3.125),p(-.45,3.125)];
+      m.quad(...(side>0?quad:quad.reverse()),"8b9991");
+    }
     for(let i=0;i<2;i++){
       const b=obstacles[i],z=terrain(b.x), edge=i?1:-1;
       block([b.x,b.y,z+.085],[.44,1.80,.17],"788483");
@@ -417,23 +434,26 @@
     m.block([0,0,.115],[.093,.056,.032],"34444b");
     return m;
   }
-  function actorMesh(actor) {
-    const m=new Mesh(),g=actor.gait ?? 0, swing=Math.sin(g)*.18;
-    const pickup=actor.id==="picker",skin=pickup?"aa8062":"bd947a",shirt=pickup?"465e65":"395570",vest=pickup?"eca24e":"b4bd53",pants=pickup?"344c57":"37475b";
-    m.ellipsoid([0,0,.92],[.125,.163,.129],pants);
+  function actorMesh(cart) {
+    const m=new Mesh(),spec=LoadWiseTraffic.cartSpec,r=spec.bumperRadius,red=cart.id==="shuttle"?"9f4936":"347482";
+    m.cylinder([0,0,.109],r,.049,"z","2c3436",56);
+    m.cylinder([0,0,.147],r-.008,.038,"z",red,56);
+    m.cylinder([0,0,.170],r-.014,.010,"z","d8d9c9",48);
+    m.block([0,0,.205],[.25,.17,.060],"67787a");
+    m.block([0,0,.257],[.204,.145,.067],"aab9b1");
     for(const s of [-1,1]){
-      const h=[0,s*.089,.91],k=[s*swing*.65+.026,s*.092,.52+Math.max(0,s*swing)*.15],f=[s*swing,s*.09,.13];
-      m.beam(h,k,.131,pants);m.beam(k,f,.105,"405964");m.block([f[0]+.035,f[1],.060],[.208,.106,.102],"403d36");
-      const sh=[0,s*.180,1.35],el=[-s*swing*.48,s*.196,1.105],wr=[-s*swing*.88+.04,s*.187,.95];
-      m.beam(sh,el,.105,shirt);m.beam(el,wr,.075,skin);
-      m.ellipsoid(wr,[.045,.043,.067],skin);
+      m.block([0,s*.073,.260],[.195,.009,.013],red);
+      for(const x of [-.095,.095]){
+        const y=s*.105,wr=spec.wheelRadius,phase=cart.wheelAngle||0;
+        m.cylinder([x,y,wr],wr,.043,"y","263033",28);
+        m.cylinder([x,y+s*.022,wr],.027,.005,"y","a6b3b2",20);
+        for(let k=0;k<5;k++){const q=phase+k*TAU/5;
+          m.cylinder([x+.017*Math.cos(q),y+s*.025,wr-.017*Math.sin(q)],.003,.004,"y","3f4c52",8);}
+      }
     }
-    m.ellipsoid([0,0,1.19],[.137,.194,.262],vest);
-    m.block([.118,0,1.16],[.031,.29,.040],"d8d1a2");m.block([-.126,0,1.16],[.027,.27,.040],"d8d1a2");
-    for(const s of [-1,1])m.beam([.113,s*.097,1.18],[.09,s*.12,1.373],.029,"e4db9d");
-    m.cylinder([0,0,1.45],.056,.11,"z",skin,10);m.ellipsoid([.006,0,1.585],[.095,.086,.125],skin);
-    const hat=pickup?"e4bc53":"deddd0";m.ellipsoid([0,0,1.668],[.103,.096,.077],hat);m.cylinder([.012,0,1.649],.113,.022,"z",hat,14);
-    return m;
+    m.block([.194,0,.144],[.011,.085,.018],"85d8d5");
+    m.block([-.194,0,.144],[.011,.085,.018],"b7563f");
+    m.cylinder([-.050,0,.299],.024,.018,"z","22343c",24);return m;
   }
   function linked(gl,vertex,fragment){
     const pr=gl.createProgram();
@@ -604,7 +624,7 @@
       this.attrs.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===3?2:3,gl.FLOAT,false,44,[0,12,24,36][i]);});
       gl.uniformMatrix4fv(this.transform,false,matrix);gl.drawArrays(gl.TRIANGLES,0,obj.n);
     }
-    render(run,cam,people,assist) {
+    render(run,cam,carts,assist) {
       const gl=this.gl,canvas=this.canvas;
       const dpr=Math.min(Math.max(1.20,window.devicePixelRatio||1),2,Math.sqrt(3840*2160/Math.max(1,canvas.clientWidth*canvas.clientHeight)));
       const w=Math.max(2,Math.round(canvas.clientWidth*dpr)),h=Math.max(2,Math.round(canvas.clientHeight*dpr));
@@ -615,6 +635,8 @@
       if(cam.mode==="Cockpit"){
         eye=point(root,[.091,0,.438]);
         const pitch=cam.tilt+.018;at=[eye[0]+forward[0]*Math.cos(pitch),eye[1]+forward[1]*Math.cos(pitch),eye[2]+Math.sin(pitch)];
+      }else if(cam.mode==="Traffic"&&carts?.carts?.length){
+        const view=LoadWiseTraffic.trafficCamera(carts.carts,run,cam);eye=view.eye;at=view.at;
       }else{
         const orbit=cam.mode==="Orbit",detail=cam.mode==="Detail";
         const a=angle+(detail?2.30:orbit?.85:.43),d=cam.distance*(orbit?1.12:1),e=clamp(cam.tilt+(detail?.25:orbit?.49:.35),.10,1.42);
@@ -623,7 +645,7 @@
       }
       const side=unit(cross(sub(at,eye),[0,0,1])).map(q=>q*cam.slide);
       eye=eye.map((q,i)=>q+side[i]);at=at.map((q,i)=>q+side[i]);
-      this.lastEye=eye;const fov=cam.mode==="Cockpit"?1.24:cam.mode==="Detail"?.83:1.05;
+      this.lastEye=eye;const fov=cam.mode==="Cockpit"?1.24:["Detail","Traffic"].includes(cam.mode)?.83:1.05;
       const vp=camera(eye,at,w/h,fov);this.lastVP=vp;this.sky(eye,at,w/h,fov);
       gl.uniform3fv(this.eye,eye);gl.uniformMatrix4fv(this.vp,false,vp);
       gl.uniform3f(this.truck,run.x,run.y,run.yaw);
@@ -653,16 +675,16 @@
         const collar=mount.map((v,i)=>v+.56*(lower[i]-v));
         details.beam(mount,collar,.031,"263033");details.beam(collar,lower,.015,"c7d1cb");
       }
-      const snapshots=people?.people||[];
-      for (const person of snapshots){
-        if (!Number.isFinite(person.x+person.y)) continue;
-        const phase=Math.round((((person.gait||0)%TAU+TAU)%TAU)*16/TAU)%16;
-        const key=person.id+"-"+phase;
-        if(!this.actors.has(key))this.actors.set(key,this.upload(actorMesh({...person,gait:phase*TAU/16})));
-        const roadWeight=1-clamp((Math.abs(person.y)-2.14)/.21,0,1);
-        subjects.push([this.actors.get(key),pose(person.x,person.y,terrain(person.x)*roadWeight-.065*(1-roadWeight),person.yaw||0)]);
+      const snapshots=carts?.carts||[];
+      for (const cart of snapshots){
+        if (!Number.isFinite(cart.x+cart.y)) continue;
+        const phase=Math.round((((cart.wheelAngle||0)%TAU+TAU)%TAU)*16/TAU)%16;
+        const key=cart.id+"-"+phase;
+        if(!this.actors.has(key))this.actors.set(key,this.upload(actorMesh({...cart,wheelAngle:phase*TAU/16})));
+        const contact=LoadWiseTraffic.floorPose(cart);
+        subjects.push([this.actors.get(key),pose(cart.x,cart.y,contact.z,cart.yaw,contact.pitch,contact.roll)]);
       }
-      // Project the moving roof, forks, tires and articulated workers onto the road.
+      // Project the moving roof, forks, tires and articulated carts onto the road.
       // A stencil mask blends each covered ground pixel once regardless of mesh overlap.
       if(gl.getContextAttributes().stencil){
         const sh=this.projected;gl.useProgram(sh.pr);gl.uniformMatrix4fv(sh.vp,false,vp);
@@ -678,12 +700,13 @@
       for(const [object,matrix] of subjects)this.draw(object,matrix);
       this.lastSubjects=subjects;
       if(assist){
-        for(const t of people?.tracks||[]){const pts=t.forecast||[];for(let i=1;i<pts.length;i+=2){details.beam(groundPoint(...pts[i-1],.012),groundPoint(...pts[i],.012),.024,"e5aa69");}}
-        const pts=people?.path||[];
+        for(const t of carts?.tracks||[]){const pts=t.forecast||[];for(let i=1;i<pts.length;i+=2){details.beam(groundPoint(...pts[i-1],.012),groundPoint(...pts[i],.012),.024,"e5aa69");}}
+        const pts=carts?.path||[];
         for(let i=1;i<pts.length;i+=2)details.beam(groundPoint(...pts[i-1],.013),groundPoint(...pts[i],.013),.029,"94c7b4");
       }
       this.draw(this.upload(details,this.dynamic,true),ident());
     }
   }
+  window.LoadWisePracticeGeometry={yard,actorMesh,atlasCanvas};
   window.LoadWiseYardRenderer=Renderer;
 })();

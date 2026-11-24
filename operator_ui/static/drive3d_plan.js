@@ -74,19 +74,19 @@
         line([world(.35,0),world(.68,0)],"#fff1bd",1.2);
       }
     }
-    function person(id,x,y,observed,heading,labels=true){
-      const [sx,sy]=pt(x,y);const radius=Math.max(3.5,scale*.17);
+    function cart(id,x,y,observed,heading,labels=true){
+      const [sx,sy]=pt(x,y);const radius=Math.max(3.5,scale*LoadWiseTraffic.cartSpec.bumperRadius);
       circle(x,y,radius,observed?amber:"#a4afa3",observed?"#473d2c":"#3b514b",1.5);
       if(observed&&Number.isFinite(heading))line([[x,y],[x+Math.cos(heading)*.33,y+Math.sin(heading)*.33]],"#473d2c",1.5);
       if(labels){const side=sx>w-.8*scale?-1:1,dy=sy<16?12:-radius-6;
-        txt(x,y,id+(observed?"":" · unseen"),observed?"#f3cb92":"#d3d9c7",side*3,dy,compact?9:11,"center",false,"#344e4d");}
+        txt(x,y,(id==="shuttle"?"T-01":"T-02")+(observed?"":" · unseen"),observed?"#f3cb92":"#d3d9c7",side*3,dy,compact?9:11,"center",false,"#344e4d");}
     }
     if(fork){
       for(const [id,branch] of [["route",fork.data.route],["assisted",fork.data.assisted]]){
         line(branch.frames.map(f=>[f.x_m,f.y_m]),id==="route"?rust:mint,id===fork.branch?3.4:2.2,id==="route"?[6,4]:[]);
       }
       const branch=fork.data[fork.branch],f=branch.frames.reduce((a,b)=>Math.abs(b.t_s-fork.time)<Math.abs(a.t_s-fork.time)?b:a);
-      for(const p of f.people)person(p.id,p.x_m,p.y_m,true,null,false);
+      for(const p of f.carts)cart(p.id,p.x_m,p.y_m,true,null,false);
       vehicle(fork.data.start.x_m,fork.data.start.y_m,fork.data.start.yaw_rad,"#e5e9c9",true);
       vehicle(f.x_m,f.y_m,f.yaw_rad,fork.branch==="route"?rust:mint);
       for(const e of branch.contacts){
@@ -99,7 +99,7 @@
       line(run.trail,"#85d5b8",Math.max(2,scale*.045));
       if(auto)line(snapshot.path||[],mint,2.1,[6,4]);
       for(const tr of snapshot.tracks||[])line(tr.forecast||[],amber,2.1,[2,4]);
-      for(const p of snapshot.people)person(p.id,p.x,p.y,p.visible,p.yaw);
+      for(const p of snapshot.carts)cart(p.id,p.x,p.y,p.visible,p.yaw);
       vehicle(run.x,run.y,run.yaw,"#fff1ba",false,run.steer);
     }
     const keyW=scale;

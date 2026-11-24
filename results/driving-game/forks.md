@@ -1,27 +1,19 @@
 # Same instant, two driving decisions
 
-The practice yard can pause a delivery and compare eight more simulation seconds from that exact tick. Both vehicles start with the same pose, steering, speed, contact state and load. The assisted vehicle acts on its current pedestrian estimates. The route-only vehicle follows the same nominal steering and speed planner. Both use the browser's 120 Hz vehicle, steering-rate limits, braking, collision response and docking checks. [Run the driver station](../../submission/Drive-3D.html) · [Measured branches and sample paths](forks.json)
+Pause a drive and select **Compare decisions**. Both copies inherit the same pose, load, steering, speed, contact history and tracked observations. One controller predicts where a transfer shuttle will move and can steer or brake. The other follows its original route. Each advances its own 120 Hz vehicle model. [Run the driver station](../../submission/Drive-3D.html) · [Recorded branches and contact chronology](forks.json)
 
-| Starting instant | Assisted response within 8 s | Route-only response within 8 s |
+| Starting instant | Predictive assist in the next 8 s | Route only in the next 8 s |
 | --- | --- | --- |
-| Picker, 3.508 s | Closest worker clearance 224 mm. Still driving at the horizon. | Contact 1.783 s after the fork. Still driving at the horizon. |
-| Inspector, 10.708 s | Closest worker clearance 982 mm. Still approaching the dock at the horizon. | Contact after 2.142 s. Reached the dock after 6.508 s. |
-| Dock approach, 17.500 s | Docked after 1.708 s. | Identical trajectory and docking time. |
+| Outbound shuttle, 3.608 s | Minimum cart clearance 204 mm. Still driving. | Contact after 1.808 s. Still driving. |
+| Returning shuttle, 11.308 s | Minimum cart clearance 780 mm. Still approaching the dock. | Passed with a 2.68 mm minimum clearance and docked after 5.242 s. |
+| Dock approach, 17.500 s | Docked after 1.983 s. | Same trajectory and docking time. |
 
-The selected crossing instant is the first live tick on which the sensor-based controller acted for that worker. The picker was at world position (4.900, −0.397) m at the first branch contact. The inspector was at (8.850, 0.074) m at the second. A contact stays in the result even if the rover later docks. At the horizon, an unfinished mission has no completion time. The interactive result reports times relative to its selected instant.
+The outbound shuttle’s center was at (4.900, −0.415) m at the first branch contact. The returning shuttle reverses its wheels after stopping. In this encounter, the route-only branch arrived first with a much smaller clearance.
 
-### Keeping the crossings comparable
-
-The live yard releases each actor when the approaching vehicle crosses a painted route station. In the comparison, both branches release each actor on the tick when the assisted reference crosses that station. A worker already moving at the fork keeps the same position, gait, motion direction and schedule in each branch. Each vehicle receives observations determined by its own pose, field of view, occlusion and tracking history. The movement schedule stays inside the simulated world. The controller predicts future motion from observed positions.
-
-Each branch takes a deep copy of the vehicle, the walking actors, the observation memory, the sensor sampling clock and the current control decision. Running a comparison leaves the original delivery at its selected tick. Contact chronology comes from the shared model's 120 Hz contact events. Clearance is a signed two-dimensional distance from each worker's circle to the rover footprint. An overlap before the vehicle's contact response contributes to the minimum. A scripted worker can continue into a stopped vehicle. The value measures geometric overlap in this model and supplies no impact-force estimate.
-
-### Reproduce
-
-From the repository root, run the following command with Node.js. It reconstructs the three cases and matches their checked-in sources, contact times, trajectories and docking records.
+The live yard releases a machine when the approaching vehicle crosses a defined station. The comparison gives both worlds identical release ticks and the same bounded cart trajectories. Each vehicle observes from its own pose, subject to range, occlusion and sampling. The predictor estimates future cart motion from those observations. A contact means overlap between the rover footprint and a cart’s 0.42 m circular bumper. An attempted overlap contributes to the minimum before the contact response. This model reports geometry and motion, without impact forces.
 
 ```sh
 node operator_ui/check_decision_forks.cjs --check
 ```
 
-The check independently reconstructs actor releases and compares both workers' coordinates on every shared tick. It also checks that changing an invisible actor leaves current controls unchanged, modifying a clone leaves a live sensor memory intact, and pausing during an existing contact retains that contact. The study runs in the browser practice model. The native QNX and Gazebo chicane has its own [physical contact and control records](../chicane/README.md).
+The check reconstructs both cart trajectories on every shared tick, matches contact order and checks that resuming a comparison preserves the original drive. The Gazebo crossing has separate solver and native control records. [Gazebo crossing evidence](../crossing/README.md)

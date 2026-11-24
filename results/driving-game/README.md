@@ -1,44 +1,56 @@
 # Transfer yard driving practice
 
-Open [Drive-3D.html](../../submission/Drive-3D.html) in a WebGL-capable browser. **Start delivery** lets the practice controller steer through a loading yard with two crossing workers. **Take control**, a driving key or a touch pedal switches immediately to manual control. The file contains the renderer, artwork, vehicle model and simulated pedestrians. It works from disk with networking disabled.
+Open [Drive-3D.html](../../submission/Drive-3D.html) from disk. **Start delivery** drives the loaded carrier through two gates and two automated transfer crossings to its dock. **Take control**, a driving key or a touch pedal gives you steering and braking. The page runs the practice model locally with its renderer, materials and mesh data.
 
-| Control | Operation |
-|---|---|
-| W / Up | Accelerate |
-| S / Down | Brake, then reverse |
-| A or D / Left or Right | Steer |
-| Space | Apply the service brake |
-| C | Cycle chase, cockpit, orbit and detail views |
-| Drag the scene | Look around in any view |
-| Shift + drag | Slide the exterior camera sideways, or lean inside the cockpit |
-| Scroll | Zoom the exterior camera |
-| R | Return to the start with automatic delivery waiting |
+| Control | Action |
+| --- | --- |
+| W / Up, S / Down | Accelerate, or brake and reverse |
+| A / Left, D / Right, Space | Steer and apply the service brake |
+| Chase, Cockpit, Orbit, Detail, Traffic, or C | Select a camera. Traffic follows the nearer transfer machine. |
+| Drag, Shift + drag, scroll | Look around, move the camera sideways, zoom |
+| 2D plan / Compare decisions | Inspect the live clearance forecast or branch at one selected tick |
+| R | Reset to a stopped automatic delivery |
 
-Pass the first barrier on its left at x = 3 m and the second on its right at x = 7 m. Return to the center line at x = 10 m. Brake inside the marked loading bay centered at x = 11 m. The game registers a delivery after 0.35 s at low speed inside the marked longitudinal, lateral and heading tolerances. The roadside people follow explicit simulated walking schedules. Automatic delivery estimates their motion from visible observations and can steer aside or brake. Manual driving gives the player responsibility for steering and braking. Vehicle–barrier contact stops forward penetration and allows reversing out. Pedestrian contacts remain visible in the run's contact count.
+The 120 Hz practice vehicle follows a 7% ascent and descent on a 0.68 m wheelbase. Its collision footprint spans 0.51 m and extends from 0.39 m behind the reference to 0.65 m ahead, covering the tines. Steer left at x = 3 m, right at x = 7 m and return to center at x = 10 m. Hold a low speed for 0.35 s in the marked dock at x = 11 m. This finite bicycle model supports immediate driving and steering comparisons. The Gazebo trials demonstrate QNX-governed vehicle motion and separately measure solver contacts. [Native crossing](../crossing/README.md) · [Grade trial](../../submission/Grade-Drive.html) · [Rollover](../../submission/Takeover-Replay.html)
 
-The practice vehicle integrates a finite acceleration, steering-rate, braking and bicycle-turn model at 120 fixed simulation steps per second. Its collision footprint extends from 0.39 m behind the reference point to 0.65 m ahead and spans 0.51 m across. The two carriers use the team's 680 mm axle spacing. Their bounded extension responds to the surface heights of a 7% ascent and descent. This model provides immediate steering, camera and route practice. It approximates tire and suspension response and does not simulate a physical rollover. Native QNX commands and Gazebo rigid-body validation are available in the measured trials. [Paired native ascent and descent](../../submission/Grade-Drive.html) · [Observed rollover and takeover](../../submission/Takeover-Replay.html)
+## Cross traffic
 
-The same perspective camera renders the forklift, its moving wheels and carriers, the two workers, solid gates, shipping containers, parked truck and dispatch buildings. The receiving door opens onto an exterior with bollards, roller shutters, a canopy and silos. The GPU shades the sky from the viewing direction and generates concrete grain, tire wear and damp areas in world coordinates. Light casts static shadows from the buildings and moving silhouettes from people and the vehicle. A small canvas draws lettering, glass and panel graphics for the meshes. [Art provenance](art.json)
+At x = 4.90 m the inbound machine T-01 travels across the aisle. At x = 8.85 m T-02 approaches, stops and reverses with its heading fixed. Their 86 mm diameter wheels turn according to signed travel, with a modeled acceleration limit of 2.25 m/s². The actual WebGL mesh radius measures 0.210000003 m against the 0.210 m circular contact bumper. Release depends on the approaching carrier’s route station. Visible observations drive the predictor. A transfer machine continues on its own schedule when the carrier waits.
+
+| Trial | Outcome |
+| --- | --- |
+| Automatic delivery | Four checkpoints, 19.483 simulated seconds, zero contacts, minimum cart clearance 0.204 m |
+| Keyboard delivery | Four checkpoints, 26.458 simulated seconds and zero contacts in the captured browser run |
+| Outbound decision fork | Route only made contact 1.808 s after the fork. Predictive assist maintained 0.204 m minimum clearance. |
+| Returning decision fork | Route only docked in 5.242 s with 2.68 mm of clearance. Predictive assist maintained 0.780 m through the eight-second horizon. |
+
+The contact metric uses the shortest signed distance from the cart bumper to the player’s rotated footprint. A contact remains recorded even after reversing or reaching the dock. [Machine motion and full-route results](traffic.json) · [Paired branches](forks.md) · [Browser controls, frame and timing receipt](browser.json)
+
+## Graphics and captures
+
+The desktop WebGL2 view renders nine original USD-derived body, steering and wheel links, plus the mechanical mast, cargo case, two machine stations and 4,533 warehouse instances. Directional shadows, filtered environment lighting, physical materials and a metric screen-space contact pass shade the scene. Narrow displays keep directional shading and wheel-contact shadows. WebGL1 uses procedural geometry. The 2D plan remains playable without WebGL. The graphics are interactive browser rasterization. The [Isaac and QNX evidence](../isaac-feasibility/audit.json) identifies the specialized runs.
+
+- [Carrier inspection at 1080p](vehicle-hd.png) · [Previous renderer at tick zero](before-detail.png) · [Current renderer from the same camera](inspection-hd.png) · [Camera and source comparison](comparison.json)
+- [Infeed magazine](infeed-zone.png) · [T-01 crossing](transfer-cart-hd.png) · [Roller return station](return-zone.png) · [T-02 crossing](return-bay-hd.png)
+- [Front camera](cockpit.png) · [Dispatch doorway](dock-apron.png) · [2D plan](plan.png) · [Mobile driving](mobile.png) · [Asset provenance](art.json)
 
 ## Reproduce
-
-From the repository root:
 
 ```sh
 python operator_ui/export_driving.py --check
 node operator_ui/check_pedestrians.cjs
+node operator_ui/check_decision_forks.cjs --check
 ```
 
-The exporter rebuilds the offline HTML when invoked without `--check`. The browser check starts a temporary Chromium profile, opens the shipped file with HTTP blocked, operates actual keyboard, pointer and touch events, and writes frame captures and a receipt. The following command uses the Chrome installation tested on Windows. Supply an installed Chromium path for another host.
+The first command compares the standalone page with a fresh export; omit `--check` to rebuild. The second retains the existing test command and exercises the new machines. The browser test uses keyboard, pointer and emulated touch input, disables networking, inspects 3D projection and occlusion, and checks each graphics fallback. Supply your installed Chromium binary. Tested on Windows with Chrome 157.
 
 ```powershell
 node operator_ui/check_driving_game.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" submission/Drive-3D.html build/driving-browser-qa
 ```
 
-The browser also audits texture uploads and image requests. After auto delivery, real pointer input slides the camera across the doorway. An offscreen depth pass draws the actual yard, vehicle and workers, then counts visible pixels from the doorway lintel and individual meshes beyond it. The receipt records their world bounds, projected centroids at both camera positions, and displacement relative to the lintel in a 384-pixel-wide view. The displayed film and screenshots use the normal materials. [Browser observations](browser.json) · [Deterministic pedestrian comparison](pedestrians.json)
+For the matched baseline comparison, materialize the earlier committed standalone file and run the camera check. The historical SHA is embedded in the verifier. The shipping 32.5-second film and pedestrian reference receipt remain archived with the code used for that recording. [Earlier film and provenance](capture.md)
 
-Chrome 157 loaded 40,738 static yard triangles with zero image requests. The 1920 × 1080 Detail capture rendered into a 2304 × 1184 WebGL buffer before the first physics step. It shows the sprung graphite body, wheel guards, mast sheaves, chained lift carriage, roof sensor, timber load and straps. During driving, the steered guard follows its carrier, the tire tread turns with the wheel, and the damper spans the two moving attachment points. A 0.86 m sideways camera shift displaced the distant dispatch canopy by 15.19 pixels relative to the lintel in the depth probe.
-
-Automatic delivery finished all four checkpoints in 19.21 simulated seconds with zero contacts and a closest pedestrian clearance of 0.224 m. A separate keyboard-driven delivery finished all four in 26.09 simulated seconds with zero contacts. The deliberate collision reached Gate A at x = 2.15 m, stopped, and reversed away.
-
-[Detail, full HD](inspection-hd.png) · [Chase](chase.png) · [Cockpit](cockpit.png) · [Orbit](orbit.png) · [Dispatch apron](dock-apron.png) · [Manual delivery close-up](manual-close.png) · [Mobile touch controls](mobile.png)
+```powershell
+python -c "from pathlib import Path; import subprocess; p=Path('build/drive-original-before.html'); p.parent.mkdir(exist_ok=True); p.write_bytes(subprocess.check_output(['git','show','1111c89:submission/Drive-3D.html']))"
+node operator_ui/check_drive_comparison.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" build/drive-original-before.html submission/Drive-3D.html results/driving-game
+```

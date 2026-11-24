@@ -1,4 +1,6 @@
-# Transfer Yard practice film
+# Archived Transfer Yard practice film
+
+This capture retains the earlier walking-worker scene and its original controller observations. The current playable Drive page uses two powered transfer carts. The archived HTML and film receipt identify the exact build used in the video.
 
 [Play the 32.5-second captioned film](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Exact build used for filming](film-source.html) · [Current interactive yard](../../submission/Drive-3D.html)
 

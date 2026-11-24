@@ -1,10 +1,12 @@
-// Practice-only map, walking actors and a constant-velocity crossing predictor.
+// Practice-only map, cross-traffic shuttles and a constant-velocity crossing predictor.
 // World x points forward down the aisle, +y is left. SI units throughout.
 (() => {
   "use strict";
   const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n));
   const approach=(a,b,limit)=>a+clamp(b-a,-limit,limit);
   const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  // A continuous circular bumper bounds both transfer vehicles, including their wheel stations.
+  const cartSpec=Object.freeze({bumperRadius:.21,wheelRadius:.043,acceleration:2.25});
   const stations=[[0,0],[.45,0],[2.3,.92],[3.65,.92],[6.35,-.92],[7.65,-.92],[9.83,0],[11,0]];
   function centerline(x) {
     for(let i=1;i<stations.length;i++){
@@ -22,8 +24,8 @@
   }
   function initialActors(){
     return [
-      {id:"picker",x:4.9,y:-1.74,trigger:2.80,age:0,yaw:Math.PI/2,gait:0,visible:false},
-      {id:"inspector",x:8.85,y:1.76,trigger:6.8,age:0,yaw:-Math.PI/2,gait:0,visible:false}
+      {id:"shuttle",x:4.9,y:-1.74,trigger:2.80,age:0,yaw:Math.PI/2,speedY:0,wheelAngle:0,visible:false},
+      {id:"returner",x:8.85,y:1.76,trigger:6.8,age:0,yaw:-Math.PI/2,speedY:0,wheelAngle:0,visible:false}
     ];
   }
   function moveActors(actors,dt,carX) {
@@ -31,12 +33,14 @@
       if(p.age===0 && carX<p.trigger)continue;
       p.age+=dt;
       let v=0;
-      if(p.id==="picker")v=p.y<2.55?.68:0;
+      if(p.id==="shuttle")v=p.y<2.55?.68:0;
       else if(p.age<2.35)v=-.72;
       else if(p.age<2.80)v=0;
       else if(p.y<2.55)v=.72;
-      p.y+=v*dt;p.gait+=Math.abs(v)*dt/.68*2*Math.PI;
-      if(v)p.yaw=Math.sign(v)*Math.PI/2;
+      if(v>0)v=Math.min(v,Math.sqrt(2*cartSpec.acceleration*Math.max(0,2.55-p.y)));
+      const old=p.speedY;p.speedY=approach(old,v,cartSpec.acceleration*dt);
+      const dy=.5*(old+p.speedY)*dt;
+      p.y+=dy;p.wheelAngle+=dy*Math.sin(p.yaw)/cartSpec.wheelRadius;
     }
   }
   // Visibility of a point in a limited cone, with occlusion by solid gate boxes.
@@ -57,10 +61,10 @@
   function gap(car,px,py){
     const dx=px-car.x,dy=py-car.y,c=Math.cos(car.yaw),s=Math.sin(car.yaw);
     const along=c*dx+s*dy-.13, across=-s*dx+c*dy;
-    return Math.hypot(Math.max(0,Math.abs(along)-.52),Math.max(0,Math.abs(across)-.255))-.21;
+    return Math.hypot(Math.max(0,Math.abs(along)-.52),Math.max(0,Math.abs(across)-.255))-cartSpec.bumperRadius;
   }
-  function updateTracks(memory,people,car,time){
-    for(const p of people){
+  function updateTracks(memory,carts,car,time){
+    for(const p of carts){
       p.visible=observable(car,p);
       if(!p.visible)continue;
       const old=memory.get(p.id),dt=old?time-old.seen:0;
@@ -93,9 +97,9 @@
       const dyaw=v.speed*Math.tan(v.steer)/.68*dt;
       v.x+=dt*v.speed*Math.cos(v.yaw+dyaw/2);v.y+=dt*v.speed*Math.sin(v.yaw+dyaw/2);v.yaw+=dyaw;
       if(blockedAt?.(v.x,v.y,v.yaw))staticHit=true;
-      for(const person of tracks){
-        const clearance=gap(v,person.x+person.vx*t,person.y+person.vy*t)-(.10+.035*t+.16*person.age);
-        if(clearance<min){min=clearance;conflictId=person.id;}
+      for(const cart of tracks){
+        const clearance=gap(v,cart.x+cart.vx*t,cart.y+cart.vy*t)-(.10+.035*t+.16*cart.age);
+        if(clearance<min){min=clearance;conflictId=cart.id;}
       }
       path.push([v.x,v.y]);
     }
@@ -122,22 +126,40 @@
     constructor(){this.reset();}
     clone(){return Object.assign(new Crossing(),structuredClone(this));}
     reset(){
-      this.people=initialActors();this.memory=new Map();this.time=0;this.nextSample=0;this.tracks=[];
+      this.carts=initialActors();this.memory=new Map();this.time=0;this.nextSample=0;this.tracks=[];
       this.decision={action:"clear",steering:0,speedCap:1.10,conflictId:null,path:[]};
     }
     pilot(car){return pilot(car);}
     step(dt,car,intent=0,blockedAt,requestedSpeed=1.1,actorTriggerX=car.x){
-      this.time+=dt;moveActors(this.people,dt,actorTriggerX);
+      this.time+=dt;moveActors(this.carts,dt,actorTriggerX);
       if(this.time+1e-8>=this.nextSample){
         this.nextSample=this.time+.10;
-        this.tracks=updateTracks(this.memory,this.people,car,this.time);
+        this.tracks=updateTracks(this.memory,this.carts,car,this.time);
         this.decision=decide(car,intent,Math.max(0,requestedSpeed),this.tracks,blockedAt,this.decision.action);
       }
-      return {...this.decision,people:this.people,tracks:this.tracks};
+      return {...this.decision,carts:this.carts,tracks:this.tracks};
     }
-    touching(car){return this.people.find(p=>gap(car,p.x,p.y)<=0)?.id||null;}
+    touching(car){return this.carts.find(p=>gap(car,p.x,p.y)<=0)?.id||null;}
   }
-  window.LoadWisePedestrians={create:()=>new Crossing(),pilot,decide,clearance:gap};
+  function trafficCamera(carts,run,cam){
+    const target=carts.reduce((best,p)=>Math.abs(p.x-run.x)<Math.abs(best.x-run.x)?p:best);
+    const floor=surface(target.x,target.y);
+    const at=[target.x,target.y,floor+.155],orbit=(target.id==="shuttle"?1.06:-1.06)+cam.pan,elev=clamp(.23+cam.tilt,.10,1.2),d=cam.distance;
+    const eye=[at[0]+d*Math.cos(elev)*Math.cos(orbit),at[1]+d*Math.cos(elev)*Math.sin(orbit),at[2]+d*Math.sin(elev)];
+    return {eye,at,id:target.id};
+  }
+  function surface(x,y){
+    const weight=1-clamp((Math.abs(y)-2.225)/.90,0,1);
+    return LoadWisePractice.terrain(x)*weight-.070*(1-weight);
+  }
+  function floorPose(cart){
+    const c=Math.cos(cart.yaw),s=Math.sin(cart.yaw);
+    const z=(x,y)=>surface(cart.x+c*x-s*y,cart.y+s*x+c*y);
+    const fl=z(.096,.109),fr=z(.096,-.109),rl=z(-.096,.109),rr=z(-.096,-.109);
+    return {z:(fl+fr+rl+rr)/4,pitch:-Math.atan2((fl+fr-rl-rr)/2,.192),
+      roll:Math.atan2((fl+rl-fr-rr)/2,.218)};
+  }
+  window.LoadWiseTraffic={create:()=>new Crossing(),pilot,decide,clearance:gap,cartSpec,trafficCamera,surface,floorPose};
 
   // Live practice and both decision branches advance the same plant and contact response.
   const forwardKeys=new Set(["forward"]);
@@ -151,25 +173,25 @@
       steering:intervene?snapshot.steering:planned.steering,
       speedCap:intervene?Math.min(planned.speedCap,snapshot.speedCap):planned.speedCap
     };
-    const distances=walker.people.map(p=>gap(run,p.x,p.y));
+    const distances=walker.carts.map(p=>gap(run,p.x,p.y));
     const before=[run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered];
     run.step(dt,manual?keys:forwardKeys,command);
-    const person=walker.touching(run);
-    const personContact=person!==touchId?person:null;
+    const cart=walker.touching(run);
+    const cartContact=cart!==touchId?cart:null;
     let contactPoint=null;
-    if(person){
-      const index=walker.people.findIndex(p=>p.id===person),who=walker.people[index];
+    if(cart){
+      const index=walker.carts.findIndex(p=>p.id===cart),who=walker.carts[index];
       const clearance=gap(run,who.x,who.y);
-      contactPoint={x:run.x,y:run.y,yaw:run.yaw,actor_id:person,actor_x:who.x,actor_y:who.y,clearance_m:clearance};
-      if(personContact){
-        run.contacts++;run.lastContact="Pedestrian";run.contactFlash=1.3;
+      contactPoint={x:run.x,y:run.y,yaw:run.yaw,actor_id:cart,actor_x:who.x,actor_y:who.y,clearance_m:clearance};
+      if(cartContact){
+        run.contacts++;run.lastContact="Transfer cart";run.contactFlash=1.3;
       }
       if(clearance<=distances[index]+1e-7){
         [run.x,run.y,run.yaw,run.checkpoint,run.distance,run.wheel,run.delivered]=before;
         run.speed=0;run.dockHold=0;
       }
     }
-    const minClearance=Math.min(...walker.people.map(p=>gap(run,p.x,p.y)));
-    return {snapshot,touchId:person,personContact,contactPoint,minClearance,command};
+    const minClearance=Math.min(...walker.carts.map(p=>gap(run,p.x,p.y)));
+    return {snapshot,touchId:cart,cartContact,contactPoint,minClearance,command};
   };
 })();

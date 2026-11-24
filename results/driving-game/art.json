@@ -1,17 +1,39 @@
 {
   "scene": "Transfer Yard",
-  "coordinate_system": "metres; +X follows the delivery route, +Y is left, +Z is up",
-  "environment": "The warehouse, loading apron, parked vehicles and horizon structures are generated at world coordinates. All cameras render the same geometry with a perspective projection and a depth buffer.",
+  "coordinate_system": "SI metres, +X down the lane, +Y left, +Z up",
+  "engine": {
+    "name": "Three.js",
+    "revision": "r160",
+    "license": "MIT",
+    "redistribution_notice": "operator_ui/vendor/three-r160/LICENSE",
+    "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  },
   "sources": [
     {
+      "file": "operator_ui/static/studio-assets.json.gz",
+      "role": "Original nine-link USD-derived AMR meshes, material parameters and procedural warehouse batches. The export selects the empty body and wheels for the practice carrier."
+    },
+    {
+      "file": "operator_ui/static/drive3d_carrier.js",
+      "role": "Moving industrial vehicle presentation, chain mast, pallet, cargo case, wheeled transfer machines, procedural labels and contact-radius measurement."
+    },
+    {
+      "file": "operator_ui/static/drive3d_depot.js",
+      "role": "Original infeed magazine, return roller bench, metal shutters, electrical cabinets and dispatch threshold."
+    },
+    {
+      "file": "operator_ui/static/drive3d_pbr.js",
+      "role": "Physically based WebGL2 materials, environment lighting, perspective cameras, directional and screen-space contact shading, original concrete, carton, timber and label textures."
+    },
+    {
       "file": "operator_ui/static/drive3d_scene.js",
-      "role": "Vehicle bodywork, wheels, animated workers, terrain, lights, surface shading and draw passes"
+      "role": "Metre-scale practice track, barriers, shared doorway probes and WebGL1 fallback."
     },
     {
       "file": "operator_ui/static/drive3d_props.js",
-      "role": "Original industrial geometry, painted sign atlas and dispatch-yard set dressing"
+      "role": "Original geometry and procedural motifs for dispatch apron and signage."
     }
   ],
   "generated_photographic_assets": [],
-  "evidence_scope": "The visual scene belongs to the interactive browser practice. QNX steering and axle trials retain their own Gazebo geometry, clocks and record identifiers."
+  "evidence_scope": "Local interactive browser practice. Native QNX and physical simulator records retain their own modes, scene definitions and timestamps."
 }

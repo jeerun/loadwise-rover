@@ -2,15 +2,15 @@
 (() => {
   "use strict";
   const tick=1/120, forward=new Set(["forward"]);
-  const poses=walker=>walker.people.map(p=>({id:p.id,x_m:p.x,y_m:p.y}));
+  const poses=walker=>walker.carts.map(p=>({id:p.id,x_m:p.x,y_m:p.y}));
   function vehicle(run) {
     return {x_m:run.x,y_m:run.y,yaw_rad:run.yaw,speed_mps:run.speed};
   }
   function frame(branch,t,action) {
-    return {t_s:t,...vehicle(branch.car),people:poses(branch.walker),action};
+    return {t_s:t,...vehicle(branch.car),carts:poses(branch.walker),action};
   }
   function separation(branch) {
-    return Math.min(...branch.walker.people.map(a=>LoadWisePedestrians.clearance(branch.car,a.x,a.y)));
+    return Math.min(...branch.walker.carts.map(a=>LoadWiseTraffic.clearance(branch.car,a.x,a.y)));
   }
   function branch(run,walker,touchId,mode) {
     const b={car:run.clone(),walker:walker.clone(),mode,touchId,contacts:[],frames:[],duration_s:0};
@@ -20,10 +20,10 @@
       b.contacts.push({kind:"static",t_s:0,x_m:b.car.x,y_m:b.car.y,obstacle:b.car.contact,ongoing_at_fork:true});
     }
     if(touchId){
-      const person=b.walker.people.find(p=>p.id===touchId);
-      if(!person)throw new Error("Unknown live worker contact "+touchId);
-      b.contacts.push({kind:"pedestrian",actor_id:person.id,t_s:0,x_m:b.car.x,y_m:b.car.y,
-        actor_x_m:person.x,actor_y_m:person.y,ongoing_at_fork:true});
+      const cart=b.walker.carts.find(p=>p.id===touchId);
+      if(!cart)throw new Error("Unknown live cart contact "+touchId);
+      b.contacts.push({kind:"cart",actor_id:cart.id,t_s:0,x_m:b.car.x,y_m:b.car.y,
+        actor_x_m:cart.x,actor_y_m:cart.y,ongoing_at_fork:true});
     }
     b.frames.push(frame(b,0,mode==="assist"?b.walker.decision.action:"route"));
     return b;
@@ -39,13 +39,13 @@
     const changed=b.car.contacts-previousContacts;
     if(changed){
       // One tick may encounter a static obstacle and a walker in the same attempted motion.
-      if(changed>Number(Boolean(step.personContact))){
+      if(changed>Number(Boolean(step.cartContact))){
         b.contacts.push({kind:"static",t_s:t,x_m:b.car.x,y_m:b.car.y,obstacle:b.car.contact});
       }
-      if(step.personContact){
-        const person=b.walker.people.find(p=>p.id===step.personContact);
-        b.contacts.push({kind:"pedestrian",actor_id:person.id,t_s:t,x_m:b.car.x,y_m:b.car.y,
-          actor_x_m:person.x,actor_y_m:person.y,contact_point:step.contactPoint});
+      if(step.cartContact){
+        const cart=b.walker.carts.find(p=>p.id===step.cartContact);
+        b.contacts.push({kind:"cart",actor_id:cart.id,t_s:t,x_m:b.car.x,y_m:b.car.y,
+          actor_x_m:cart.x,actor_y_m:cart.y,contact_point:step.contactPoint});
       }
     }
     if(index%12===0||changed||b.car.delivered||last){
@@ -70,12 +70,12 @@
       advance(route,index,actorTriggerX,index===ticks);
       if(assisted.car.delivered&&route.car.delivered)break;
     }
-    return {start:{time_s:walker.time,...vehicle(run),people:poses(walker),active_person_contact:touchId,
+    return {start:{time_s:walker.time,...vehicle(run),carts:poses(walker),active_cart_contact:touchId,
       active_static_contact:run.contact||null},horizon_s,assisted:result(assisted),route:result(route)};
   }
   function encounter(actorId,options={}) {
-    if(!["picker","inspector"].includes(actorId))throw new RangeError("Unknown crossing worker.");
-    const car=new LoadWisePractice.Run(),walker=LoadWisePedestrians.create();
+    if(!["shuttle","returner"].includes(actorId))throw new RangeError("Unknown crossing cart.");
+    const car=new LoadWisePractice.Run(),walker=LoadWiseTraffic.create();
     let touchId=null;
     for(let n=0;n<3600&&!car.delivered;n++){
       const next=LoadWisePractice.advance(car,walker,{dt:tick,mode:"assist",keys:forward,touchId});

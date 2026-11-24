@@ -1,0 +1,90 @@
+{
+  "schema": "loadwise-yard-traffic/1",
+  "environment": "browser-equivalent finite bicycle practice in Node",
+  "transfer_carts": {
+    "bumper_diameter_m": 0.42,
+    "wheel_radius_m": 0.043,
+    "acceleration_bound_mps2": 2.25,
+    "held_until_release": true,
+    "stopped_before_reverse": true,
+    "fixed_heading_reverse": true
+  },
+  "with_prediction": {
+    "delivered": true,
+    "completed_without_contact": true,
+    "static_contacts": 0,
+    "cart_contact": null,
+    "elapsed_s": 19.483,
+    "final_position_m": [
+      10.9515,
+      0.007
+    ],
+    "minimum_body_clearance_m": 0.2043,
+    "observed_reversal": true,
+    "events": [
+      [
+        0.01,
+        "clear",
+        null
+      ],
+      [
+        3.61,
+        "left",
+        "shuttle"
+      ],
+      [
+        3.81,
+        "brake",
+        "shuttle"
+      ],
+      [
+        6.71,
+        "right",
+        "shuttle"
+      ],
+      [
+        7.31,
+        "clear",
+        null
+      ],
+      [
+        11.31,
+        "right",
+        "returner"
+      ],
+      [
+        11.41,
+        "brake",
+        "returner"
+      ],
+      [
+        13.91,
+        "clear",
+        null
+      ]
+    ]
+  },
+  "same_route_without_prediction": {
+    "delivered": true,
+    "completed_without_contact": false,
+    "static_contacts": 0,
+    "cart_contact": {
+      "id": "shuttle",
+      "time_s": 5.417
+    },
+    "elapsed_s": 13.117,
+    "final_position_m": [
+      10.9515,
+      0.007
+    ],
+    "minimum_body_clearance_m": -0.21,
+    "observed_reversal": false,
+    "events": [
+      [
+        0.01,
+        "manual-path",
+        null
+      ]
+    ]
+  }
+}

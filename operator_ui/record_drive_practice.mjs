@@ -12,7 +12,9 @@ if(!expected)throw Error("Pass Python, Chrome, a fresh capture folder, and a fro
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const html=await readFile(source),htmlHash=hash(html),rehearsal=expected==="--rehearse",fps=12;
 if(!rehearsal)assert.equal(expected,htmlHash,"The recording requires the frozen playable build");
-const rasterImages=html.toString("utf8").match(/data:image\/(?:jpeg|png|webp|avif|gif|bmp)[;,]/gi)||[];
+const sourceText=html.toString("utf8"),vendor=sourceText.match(/<script id="three-r160">([\s\S]*?)<\/script>/);
+if(vendor)assert.equal(hash(vendor[1]),"170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa");
+const rasterImages=sourceText.replace(vendor?.[0]||"","").match(/data:image\/(?:jpeg|png|webp|avif|gif|bmp)[;,]/gi)||[];
 assert.equal(rasterImages.length,0,"The filmed yard must use the geometry-only renderer");
 await mkdir(out,{recursive:false});
 const capture={scenes:[],clip_index:[],evidence:{source,html_sha256:htmlHash,offline:true,
@@ -35,6 +37,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   assert.equal(await evaluate("navigator.onLine"),false);
   const advance=()=>evaluate("advanceCameraClock();drive3d.state()");
   const start=await advance();assert.match(start.glVersion,/WebGL/);
+  const transferCarts=Array.isArray(start.carts),movingTraffic=s=>s.carts||s.people,trafficContacts=s=>s.cartContacts??s.peopleContacts;
   const events=capture.evidence.input_log;
   async function mouse(type,x,y,extra={}){
     await cdp("Input.dispatchMouseEvent",{type,x,y,...extra});
@@ -62,7 +65,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
       }
     }
     const summary=s=>({x_m:s.x,y_m:s.y,yaw_rad:s.yaw,elapsed_s:s.elapsed,speed_mps:s.speed,checkpoints:s.checkpoint,
-      delivered:s.delivered,contacts:s.contacts,pedestrian_contacts:s.peopleContacts,auto:s.auto});
+      delivered:s.delivered,contacts:s.contacts,[transferCarts?"cart_contacts":"pedestrian_contacts"]:trafficContacts(s),auto:s.auto});
     capture.scenes.push({seconds,caption,frames});
     capture.clip_index.push({source,kind:"playable-browser-controls",view:samples[0].view,camera:samples[0].camera.mode,
       ...(samples[0].forkOpen?{decision_comparison:{source:samples[0].fork.source,start_s:samples[0].fork.start_s,
@@ -104,12 +107,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   const plan=await shot(5,"The route-only preview made contact. Resume the original assisted drive and watch the crossing from above.",
     async()=>click("#resume-fork"));
   assert.ok(plan.every(s=>s.view==="plan"&&!s.forkOpen));assert.ok(plan.some(s=>s.action==="brake"));
-  const cockpit=await shot(5,"Return to the cab as the next worker enters the route. The driver checks the forecast again.",
+  const cockpit=await shot(5,transferCarts?"Return to the front camera as the second transfer shuttle reverses.":"Return to the cab as the next worker enters the route. The driver checks the forecast again.",
     async()=>{await click("#view-3d");await click('[data-camera="Cockpit"]');});
-  assert.equal(cockpit[0].camera.mode,"Cockpit");assert.ok(cockpit.some(s=>s.people.some(p=>p.visible)));
-  const dock=await shot(6,"The rover returns to center and settles inside the marked dock. The run recorded zero contacts.",
+  assert.equal(cockpit[0].camera.mode,"Cockpit");assert.ok(cockpit.some(s=>movingTraffic(s).some(p=>p.visible)));
+  const dock=await shot(transferCarts?6.5:6,"The rover returns to center and settles inside the marked dock. The run recorded zero contacts.",
     async()=>click('[data-camera="Chase"]'));
-  assert.equal(dock.at(-1).delivered,true);assert.equal(dock.at(-1).contacts,0);assert.equal(dock.at(-1).peopleContacts,0);
+  assert.equal(dock.at(-1).delivered,true);assert.equal(dock.at(-1).contacts,0);assert.equal(trafficContacts(dock.at(-1)),0);
   const manual=await shot(5,"Reset and drive by hand. W accelerates, A and D steer, and Space brakes.",
     async()=>{await click("#reset");await click("#yard");await key("KeyW",true);},
     async i=>{if(i===7)await key("KeyA",true);if(i===13){await key("KeyA",false);await key("KeyD",true);}
@@ -117,7 +120,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
       if(i===40)await key("Space",false);});
   assert.ok(manual.every(s=>!s.auto));assert.ok(Math.max(...manual.map(s=>s.speed))>.7);
   assert.ok(Math.max(...manual.map(s=>s.steer))>.2&&Math.min(...manual.map(s=>s.steer))<-.2);
-  assert.ok(Math.abs(manual[40].speed)<.015);assert.equal(manual.at(-1).peopleContacts,0);
+  assert.ok(Math.abs(manual[40].speed)<.015);assert.equal(trafficContacts(manual.at(-1)),0);
   assert.deepEqual(exceptions,[]);capture.browser=info.product;capture.evidence.gl=start.glVersion;
   capture.evidence.http_requests=await evaluate("performance.getEntriesByType('resource').filter(r=>/^https?:/.test(r.name)).length");
   assert.equal(capture.evidence.http_requests,0);capture.evidence.frames_observed=states.length;

@@ -1,5 +1,5 @@
 {
-  "schema": "loadwise-decision-forks/1",
+  "schema": "loadwise-decision-forks/2",
   "model": "Interactive browser practice, SI units",
   "step_hz": 120,
   "default_horizon_s": 8,
@@ -7,68 +7,68 @@
   "contact_metric": "Signed circle-to-oriented-vehicle-footprint gap. Includes attempted overlap before contact response.",
   "source_sha256_lf": {
     "operator_ui/static/drive3d_model.js": "95a4753be0f7d6e949d016683fe90462d6ef682602dc099bcc0458c865baba00",
-    "operator_ui/static/pedestrian_assist.js": "3d5763d6cd36da811c2844fc0b701054d5e32773b41d050eaf78c45adc49f41c",
-    "operator_ui/static/drive3d_fork.js": "fec8825cabf6f3d4130449f4360fcb37a6666a66270ccd6e3aa1069998fa9130"
+    "operator_ui/static/pedestrian_assist.js": "032004b183d76c57f3fcf28fcf718825efd0e0119e68c9a28d20afc3a6968651",
+    "operator_ui/static/drive3d_fork.js": "27cb1d729ae8208dbf2053ffd867b757b499eaebe85e2a2fc589e2044a93d1b0"
   },
   "cases": {
-    "picker": {
-      "start_s": 3.508333,
+    "shuttle": {
+      "start_s": 3.608333,
       "start_xy_m": [
-        3.009841,
-        0.929062
+        3.119697,
+        0.934591
       ],
       "horizon_s": 8,
       "assisted": {
         "outcome": "horizon",
         "delivered": false,
         "end_after_s": 8,
-        "min_signed_worker_clearance_m": 0.224446,
+        "min_signed_cart_clearance_m": 0.204263,
         "contacts": [],
         "path_time_x_y_m": [
           [
             0,
-            3.009841,
-            0.929062
+            3.119697,
+            0.934591
           ],
           [
             1,
-            3.270935,
-            0.941105
+            3.423581,
+            0.942305
           ],
           [
             2,
-            3.270935,
-            0.941105
+            3.423581,
+            0.942305
           ],
           [
             3,
-            3.317396,
-            0.940663
+            3.423581,
+            0.942305
           ],
           [
             4,
-            3.999158,
-            0.715701
+            3.79876,
+            0.880747
           ],
           [
             5,
-            4.910845,
-            0.104741
+            4.705855,
+            0.368117
           ],
           [
             6,
-            5.77379,
-            -0.575754
+            5.530317,
+            -0.359796
           ],
           [
             7,
-            6.807786,
-            -0.92341
+            6.497577,
+            -0.862376
           ],
           [
             8,
-            7.287888,
-            -0.953184
+            7.483183,
+            -0.942246
           ]
         ]
       },
@@ -76,280 +76,252 @@
         "outcome": "contact",
         "delivered": false,
         "end_after_s": 8,
-        "min_signed_worker_clearance_m": -0.21,
+        "min_signed_cart_clearance_m": -0.21,
         "contacts": [
           {
-            "kind": "pedestrian",
-            "after_s": 1.783333,
-            "actor": "picker",
+            "kind": "cart",
+            "after_s": 1.808333,
+            "actor": "shuttle",
             "vehicle_xy_m": [
-              4.795108,
-              0.287186
+              4.900134,
+              0.198452
             ],
             "actor_xy_m": [
               4.9,
-              -0.397
+              -0.414771
             ],
             "attempted_vehicle_xy_m": [
-              4.80217,
-              0.281342
+              4.907071,
+              0.19246
             ]
           }
         ],
         "path_time_x_y_m": [
           [
             0,
-            3.009841,
-            0.929062
+            3.119697,
+            0.934591
           ],
           [
             1,
-            4.082879,
-            0.751112
+            4.181917,
+            0.703265
           ],
           [
-            1.783333,
-            4.795108,
-            0.287186
+            1.808333,
+            4.900134,
+            0.198452
           ],
           [
             2,
-            4.795108,
-            0.287186
+            4.900134,
+            0.198452
           ],
           [
             3,
-            4.795108,
-            0.287186
+            4.900134,
+            0.198452
           ],
           [
             4,
-            4.871893,
-            0.221824
+            4.955813,
+            0.149452
           ],
           [
             5,
-            5.4869,
-            -0.341918
+            5.536304,
+            -0.382828
           ],
           [
             6,
-            6.447094,
-            -0.857465
+            6.508711,
+            -0.873708
           ],
           [
             7,
-            7.538762,
-            -0.932751
+            7.601698,
+            -0.924653
           ],
           [
             8,
-            8.578478,
-            -0.591824
+            8.635088,
+            -0.563211
           ]
         ]
       },
       "common_actor_release_ticks": {
-        "picker": 0,
-        "inspector": 841
+        "shuttle": 0,
+        "returner": 875
       }
     },
-    "inspector": {
-      "start_s": 10.708333,
+    "returner": {
+      "start_s": 11.308333,
       "start_xy_m": [
-        7.026709,
-        -0.943175
+        7.260576,
+        -0.949512
       ],
       "horizon_s": 8,
       "assisted": {
         "outcome": "horizon",
         "delivered": false,
         "end_after_s": 8,
-        "min_signed_worker_clearance_m": 0.981766,
+        "min_signed_cart_clearance_m": 0.780491,
         "contacts": [],
         "path_time_x_y_m": [
           [
             0,
-            7.026709,
-            -0.943175
+            7.260576,
+            -0.949512
           ],
           [
             1,
-            7.287888,
-            -0.953184
+            7.521726,
+            -0.93934
           ],
           [
             2,
-            7.287888,
-            -0.953184
+            7.521726,
+            -0.93934
           ],
           [
             3,
-            7.335552,
-            -0.952887
+            7.605548,
+            -0.930738
           ],
           [
             4,
-            8.068308,
-            -0.822848
+            8.398405,
+            -0.68897
           ],
           [
             5,
-            9.060593,
-            -0.350788
+            9.386063,
+            -0.205929
           ],
           [
             6,
-            10.104824,
-            -0.021951
+            10.399553,
+            0.008357
           ],
           [
             7,
-            10.7374,
-            0.016243
+            10.821843,
+            0.013766
           ],
           [
             8,
-            10.91801,
-            0.009074
+            10.94205,
+            0.007627
           ]
         ]
       },
       "route": {
-        "outcome": "contact",
+        "outcome": "docked",
         "delivered": true,
-        "end_after_s": 6.508333,
-        "min_signed_worker_clearance_m": -0.006811,
-        "contacts": [
-          {
-            "kind": "pedestrian",
-            "after_s": 2.141667,
-            "actor": "inspector",
-            "vehicle_xy_m": [
-              9.235411,
-              -0.263973
-            ],
-            "actor_xy_m": [
-              8.85,
-              0.074
-            ],
-            "attempted_vehicle_xy_m": [
-              9.243821,
-              -0.260325
-            ]
-          }
-        ],
+        "end_after_s": 5.241667,
+        "min_signed_cart_clearance_m": 0.002676,
+        "contacts": [],
         "path_time_x_y_m": [
           [
             0,
-            7.026709,
-            -0.943175
+            7.260576,
+            -0.949512
           ],
           [
             1,
-            8.10863,
-            -0.795369
+            8.326239,
+            -0.711222
           ],
           [
             2,
-            9.102011,
-            -0.32491
-          ],
-          [
-            2.141667,
-            9.235411,
-            -0.263973
+            9.315417,
+            -0.230874
           ],
           [
             3,
-            9.317815,
-            -0.228422
+            10.346705,
+            0.004599
           ],
           [
             4,
-            10.091151,
-            -0.016251
+            10.806766,
+            0.014194
           ],
           [
             5,
-            10.733471,
-            0.019392
+            10.937758,
+            0.007812
           ],
           [
-            6,
-            10.916847,
-            0.010401
-          ],
-          [
-            6.508333,
-            10.951315,
-            0.007938
+            5.241667,
+            10.951417,
+            0.006961
           ]
         ]
       },
       "common_actor_release_ticks": {
-        "picker": 0,
-        "inspector": 0
+        "shuttle": 0,
+        "returner": 0
       }
     },
     "dock-approach": {
       "start_s": 17.5,
       "start_xy_m": [
-        10.661816,
-        0.016956
+        10.525788,
+        0.014641
       ],
       "horizon_s": 8,
       "assisted": {
         "outcome": "docked",
         "delivered": true,
-        "end_after_s": 1.708333,
-        "min_signed_worker_clearance_m": 2.477035,
+        "end_after_s": 1.983333,
+        "min_signed_cart_clearance_m": 2.420662,
         "contacts": [],
         "path_time_x_y_m": [
           [
             0,
-            10.661816,
-            0.016956
+            10.525788,
+            0.014641
           ],
           [
             1,
-            10.896506,
-            0.010276
+            10.857805,
+            0.01222
           ],
           [
-            1.708333,
-            10.951547,
-            0.007027
+            1.983333,
+            10.951498,
+            0.007029
           ]
         ]
       },
       "route": {
         "outcome": "docked",
         "delivered": true,
-        "end_after_s": 1.708333,
-        "min_signed_worker_clearance_m": 2.477035,
+        "end_after_s": 1.983333,
+        "min_signed_cart_clearance_m": 2.420662,
         "contacts": [],
         "path_time_x_y_m": [
           [
             0,
-            10.661816,
-            0.016956
+            10.525788,
+            0.014641
           ],
           [
             1,
-            10.896506,
-            0.010276
+            10.857805,
+            0.01222
           ],
           [
-            1.708333,
-            10.951547,
-            0.007027
+            1.983333,
+            10.951498,
+            0.007029
           ]
         ]
       },
       "common_actor_release_ticks": {
-        "picker": 0,
-        "inspector": 0
+        "shuttle": 0,
+        "returner": 0
       }
     }
   }

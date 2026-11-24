@@ -1,15 +1,47 @@
 {
-  "schema": "loadwise-driving-browser/3",
+  "schema": "loadwise-driving-browser/5",
   "browser": "Chrome/157.0.8103.80",
-  "renderer": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
-  "html_sha256": "4778d015a579802988146be0c2d20906f7c35a23d284aceaee7d6088fe683ac9",
+  "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "html_sha256": "4bb36fca2ce6208012a9ac4225c97861c96e1adbad75268b50c93049a8077fad",
+  "transfer_carts": [
+    {
+      "image": "transfer-cart-hd",
+      "actor": "shuttle",
+      "simulation_tick": 600,
+      "x_m": 4.9,
+      "y_m": -0.6981041666666596,
+      "speed_y_mps": 0.68,
+      "heading_rad": 1.5707963267948966,
+      "wheel_rotation_rad": 24.230135658914655
+    },
+    {
+      "image": "return-bay-hd",
+      "actor": "returner",
+      "simulation_tick": 1370,
+      "x_m": 8.85,
+      "y_m": 1.4972187499999998,
+      "speed_y_mps": -0.72,
+      "heading_rad": -1.5707963267948966,
+      "wheel_rotation_rad": 6.111191860465122
+    }
+  ],
   "offline": true,
   "http_requests": 0,
   "image_requests": 0,
   "texture_sources": [
-    "HTMLCanvasElement (code-drawn signage and glazing)"
+    "HTMLCanvasElement"
   ],
-  "yard_triangles": 40738,
+  "graphics_pipeline": "Three r160 / physical materials / filtered environment / articulated USD chassis / screen-space contact shade",
+  "art": {
+    "links": 9,
+    "meshBatches": 33,
+    "parts": 234,
+    "warehouseInstances": 4533,
+    "trafficBumperRadiusM": 0.21,
+    "trafficMeshRadiusM": 0.21000000265831964
+  },
+  "webgl1_fallback": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+  "yard_triangles": 80985,
   "static_shadow_map": true,
   "inspection": {
     "viewport_px": [
@@ -20,9 +52,34 @@
       2304,
       1184
     ],
-    "wheel_guard_triangles": 84,
+    "wheel_guard_triangles": 1004,
     "simulation_steps": 0,
-    "image": "inspection-hd"
+    "image": "inspection-hd",
+    "matched_camera": {
+      "mode": "Detail",
+      "pan": 0,
+      "tilt": 0,
+      "distance": 1.88,
+      "slide": 0,
+      "eye": [
+        1.2966586530152187,
+        -1.3583433208633047,
+        0.9351194433985031
+      ]
+    },
+    "product_image": "vehicle-hd",
+    "product_camera": {
+      "mode": "Detail",
+      "pan": -1.498,
+      "tilt": -0.075,
+      "distance": 1.3927382548816296,
+      "slide": 0,
+      "eye": [
+        -0.8705402185690403,
+        -0.9857387697123314,
+        0.5707381924056332
+      ]
+    }
   },
   "plan": {
     "same_tick_switch": true,
@@ -33,9 +90,9 @@
       "distance": 1.865315515905901,
       "slide": 0,
       "eye": [
-        1.3679513662057035,
-        1.2217513306286572,
-        1.8668590039139268
+        1.719147411040842,
+        1.3424906686076428,
+        1.8673349723929678
       ]
     },
     "offscreen_webgl_required": false,
@@ -47,25 +104,25 @@
     ]
   },
   "fork": {
-    "freeze_at_s": 3.6416666666666564,
-    "freeze_tick": 437,
+    "freeze_at_s": 3.874999999999989,
+    "freeze_tick": 465,
     "resume_at_same_tick": true,
     "held_input_mutations": 0,
-    "picker": {
-      "source": "picker",
+    "shuttle": {
+      "source": "shuttle",
       "branch": "assisted",
       "time_s": 8,
-      "start_s": 3.5083333333333235,
+      "start_s": 3.608333333333323,
       "assistContacts": 0,
       "routeContacts": 1
     },
-    "inspector": {
-      "source": "inspector",
+    "returner": {
+      "source": "returner",
       "branch": "assisted",
       "time_s": 8,
-      "start_s": 10.708333333333366,
+      "start_s": 11.308333333333332,
       "assistContacts": 0,
-      "routeContacts": 1
+      "routeContacts": 0
     },
     "phone_controls_within_screen": true,
     "images": [
@@ -81,8 +138,8 @@
         212
       ],
       "camera_m": [
-        9.1236447339353,
-        0.5486991543817626,
+        9.12358409538775,
+        0.5486617921411612,
         0.6658161298649856
       ],
       "features": [
@@ -101,9 +158,9 @@
             ]
           ],
           "triangles": 12,
-          "visible_pixels": 603,
-          "u": 190.2247097844113,
-          "v": 21.946102819237147
+          "visible_pixels": 13601,
+          "u": 181.11605764282038,
+          "v": 77.92908609661055
         },
         {
           "name": "apron-bollard",
@@ -120,9 +177,9 @@
             ]
           ],
           "triangles": 252,
-          "visible_pixels": 0,
-          "u": null,
-          "v": null
+          "visible_pixels": 18096,
+          "u": 196.64511494252875,
+          "v": 50.606653404067195
         },
         {
           "name": "warehouse-sign",
@@ -139,9 +196,9 @@
             ]
           ],
           "triangles": 14,
-          "visible_pixels": 24,
-          "u": 173,
-          "v": 61
+          "visible_pixels": 2030,
+          "u": 204.96502463054188,
+          "v": 55.450246305418716
         },
         {
           "name": "dispatch-canopy",
@@ -158,9 +215,9 @@
             ]
           ],
           "triangles": 228,
-          "visible_pixels": 149,
-          "u": 198.80872483221478,
-          "v": 74.27852348993288
+          "visible_pixels": 229,
+          "u": 189.0109170305677,
+          "v": 98.25982532751091
         }
       ]
     },
@@ -170,8 +227,8 @@
         212
       ],
       "camera_m": [
-        9.071045435187326,
-        -0.30969079999283333,
+        9.071003333870992,
+        -0.30972929793277343,
         0.6658161298649856
       ],
       "features": [
@@ -190,9 +247,9 @@
             ]
           ],
           "triangles": 12,
-          "visible_pixels": 605,
-          "u": 169.55454545454546,
-          "v": 21.954545454545453
+          "visible_pixels": 13458,
+          "u": 233.68843810373014,
+          "v": 78.87278941893298
         },
         {
           "name": "apron-bollard",
@@ -209,9 +266,9 @@
             ]
           ],
           "triangles": 252,
-          "visible_pixels": 48,
-          "u": 203.5625,
-          "v": 91.9375
+          "visible_pixels": 18401,
+          "u": 167.63477528395197,
+          "v": 50.7653660127167
         },
         {
           "name": "warehouse-sign",
@@ -228,9 +285,9 @@
             ]
           ],
           "triangles": 14,
-          "visible_pixels": 0,
-          "u": null,
-          "v": null
+          "visible_pixels": 1937,
+          "u": 180.6672689726381,
+          "v": 54.53975219411461
         },
         {
           "name": "dispatch-canopy",
@@ -247,21 +304,23 @@
             ]
           ],
           "triangles": 228,
-          "visible_pixels": 144,
-          "u": 193.32638888888889,
-          "v": 73.77083333333333
+          "visible_pixels": 228,
+          "u": 179.48684210526315,
+          "v": 98.1359649122807
         }
       ]
     },
     "relative_to_door_px": {
-      "dispatch-canopy": 15.187828386539934
+      "apron-bollard": -81.58272011948654,
+      "warehouse-sign": -76.87013611881352,
+      "dispatch-canopy": -62.0964553862143
     }
   },
   "auto": {
-    "duration_sim_s": 19.208333333332885,
+    "duration_sim_s": 19.48333333333287,
     "contacts": 0,
-    "pedestrian_contacts": 0,
-    "closest_pedestrian_m": 0.22444565886669152,
+    "cart_contacts": 0,
+    "closest_cart_m": 0.20426309322644606,
     "checkpoints": 4,
     "actions": [
       "clear",
@@ -269,27 +328,27 @@
       "brake",
       "right"
     ],
-    "max_left_m": 0.9411836472130001,
-    "max_right_m": -0.9531929939927757,
+    "max_left_m": 0.9423932927993017,
+    "max_right_m": -0.9496287755203187,
     "front_stroke_range_m": [
       -0.02272766716581557,
-      0.0234627937443323
+      0.02349140054736474
     ]
   },
   "manual": {
-    "first_collision_x_m": 2.1485460909832246,
+    "first_collision_x_m": 2.148986668588246,
     "contact": "Gate A",
-    "reverse_verified_at_x_m": 1.9336734760125651,
-    "left_gate_x_m": 3.135349956043286,
-    "left_gate_y_m": 0.894344387097642,
+    "reverse_verified_at_x_m": 1.933986190547026,
+    "left_gate_x_m": 3.033952443646814,
+    "left_gate_y_m": 0.8286554150629581,
     "manual_gate_contacts": 0,
     "brake_and_reset": true,
     "full_keyboard_delivery": {
       "contacts": 0,
       "checkpoints": 4,
-      "sim_s": 26.091666666665827,
-      "final_x_m": 11.013653631321878,
-      "final_y_m": 0.01484632705549356
+      "sim_s": 26.458333333332472,
+      "final_x_m": 11.02576882718079,
+      "final_y_m": 0.017370455831389544
     }
   },
   "input": {
@@ -306,16 +365,21 @@
     "mouse_pan_and_zoom": true
   },
   "screenshots": {
-    "chase": "d600030d9c6e21a74ede6ff2ef1e65e54d977fe10735f04887fa8b7e497ab544",
-    "inspection-hd": "f5c72c5a55640770f3b81d2b02d853830e6c7ffef21fef8a0cb14a6556407ac6",
-    "cockpit": "7b22fcc0007d0c6e41aba2b1bfa14c6fcaea3b89b2206e0117abcf291acf8821",
-    "orbit": "d101dbc0b8a952d3de2ff6f9dfa264d5bd01be93e3d50894906604a6d7b630bf",
-    "plan": "d26e9705ce32c23b186538646dbe368b5be29d0b1bb70d055df92c7055b40476",
-    "fork": "779eb56cc3a77de508572c5c8f31fdd565435bddab8abfced1e91d57d1b17e7e",
-    "dock-apron": "fbc3f5288b22ad1dcb6eb65660a766823f96bda0469cd1e283be0aae69740975",
-    "manual-close": "a4854bad180318d5dd81659d125f0930a3f794e3f2c684757b4ef843544f3878",
-    "mobile": "3f5370e5dfaf97e7fc6d732eb2a72db32663450177a5317ccabcf087e375dae2",
-    "mobile-plan": "82315839c3ea7829ae4f92abe41ccf31cae31c8bec83d30ca9dd0ea43201fb81",
-    "mobile-fork": "d411076b393fd24315bff905b643d1b7277b35fceaa57f91c32d38c81e5a2cb2"
+    "chase": "b17cad21cae527695ede42630e21b3b5e9deff0b9ab53772301962142e4cdcbf",
+    "inspection-hd": "a0100489027becb1d43a5a8951ea4f03cdf13ac3f82ce13317ddee0fc44c88c1",
+    "vehicle-hd": "17815f1194068bde826bfb482bb8391ec2e208ba52ee88229e12e9336dd964f9",
+    "cockpit": "cc995ad813fc8efb5aaa18df0a1e062dcda7a2373f716f4c7fe0b9d5435d6d7a",
+    "orbit": "5d76cca3d08181fed76141d515ccdec452afa27ac642bd9372bb61a048ac121f",
+    "plan": "5b4a2b4e700ee0cc0af2c4dbca6856a82f6e3302c0861fee1d3c3fa5617453e9",
+    "fork": "73337f829d53c1b64d67fdeb1378a6c409582db7893acae752098bc3d2646c68",
+    "transfer-cart-hd": "cc759a7706c4e5a0bb25ab266b73e4cc23ab1e384df1e4fc6c53ab466d75a146",
+    "infeed-zone": "f0ec2c47f9328a1d79ef3e073603f63c86ca8a40d165a6cd5070ad8e418dfe82",
+    "return-bay-hd": "85643d5b9d4cefc02cfc0266c4b27c6d1f6a160dcc9f7f9f3e85e286298eb9b5",
+    "return-zone": "b4586dac701f132a0c8d0455d9ce3c44d6980387cedb39623fdbdae999bdd583",
+    "dock-apron": "ca7b0a19c3315b8ec60e36b9a8334da988b10c7a4f2536e809a76dc3cabe0897",
+    "manual-close": "fc894ca62f9317d0917d0444463de3c018adbd05784674ebe67d0af3f7566821",
+    "mobile": "cbf117a3c2fafd0d407acc348155ff45f57a8b6bdf349d458f6a4ed2462d9709",
+    "mobile-plan": "5d507c773ff1ee7243a1a2bec0440d66e4db57f12011c73e362b7fdc4987d8dd",
+    "mobile-fork": "064d830f224541a345da3ab7fb83e56d25994c51944538b7a0e074796b367d69"
   }
 }
