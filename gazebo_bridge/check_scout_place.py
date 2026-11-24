@@ -19,6 +19,7 @@ from gazebo_bridge.crossing_contacts import decode
 from gazebo_bridge.scout_wheel_observations import motion_phases
 from scripts.evidence_compare import check_record
 from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 
 DEFAULT = ROOT/"results/scout-place"
 
@@ -87,7 +88,7 @@ def base_audit(folder, plan):
             archives={"scout-place":"scout_place_trial-v1.py","scout-place-retreat":"scout_place_trial-v2.py"}
             if folder.parent.name in archives:
                 producer=folder.parent/"sources"/archives[folder.parent.name]
-        require(source_sha256(producer)==h,folder.name+": changed source "+name)
+        require(source_matches(producer,h),folder.name+": changed source "+name)
     dims,tables=free_body_world(folder/"world.sdf",plan)
     with gzip.open(folder/"poses.json.gz") as f:
         archive=json.load(f)

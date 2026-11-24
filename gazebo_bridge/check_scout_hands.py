@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from gazebo_bridge.crossing_contacts import decode
 from scripts.evidence_compare import check_record
-from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 from sim.scout_hands import BASE, ORDER, PLAN
 from sim.scout_hand_tips import PLAN as TIPS_PLAN
 
@@ -46,10 +46,10 @@ def audit(folder,study=PLAN):
     require(mission["plan_sha256"]==sha(study) and mission["base_plan_sha256"]==sha(BASE),"plan binding")
     for n,h in mission["artifact_sha256"].items():require(sha(folder/n)==h,"artifact "+n)
     for n,h in mission["source_sha256_lf"].items():
-        current=source_sha256(ROOT/n)
-        if current!=h and n=="gazebo_bridge/hands_trial.py" and study==PLAN:
-            current=source_sha256(PLAN.parent/"sources/hands_trial-v1.py")
-        require(current==h,"source "+n)
+        matches=source_matches(ROOT/n,h)
+        if not matches and n=="gazebo_bridge/hands_trial.py" and study==PLAN:
+            matches=source_matches(PLAN.parent/"sources/hands_trial-v1.py",h)
+        require(matches,"source "+n)
     world=ET.parse(folder/"world.sdf").find("world");rover=world.find("model[@name='balance_scout']")
     specimen=world.find("model[@name='specimen']");fixture=world.find("model[@name='test_fixture']")
     require(len(specimen.findall("link"))==1 and not specimen.findall("joint") and not specimen.findtext("static"),"free specimen")

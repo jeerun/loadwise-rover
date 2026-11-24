@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from gazebo_bridge.crossing_contacts import decode
 from scripts.evidence_compare import check_record
-from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 
 STUDY=ROOT/"results/scout-transfer"
 
@@ -49,7 +49,7 @@ def audit(folder,plan):
         require(digest(folder/name)==hash_value,name+" hash")
     require(m["plan_sha256"]==digest(STUDY/"plan.json"),"plan hash")
     for name,hash_value in m["source_sha256_lf"].items():
-        require(source_sha256(ROOT/name)==hash_value,name+" source")
+        require(source_matches(ROOT/name,hash_value),name+" source")
     with gzip.open(folder/"poses.json.gz") as f:archive=json.load(f)
     with (folder/"trace.csv").open(newline="",encoding="utf8") as f:
         rows=[{k:v if k=="phase" else float(v) for k,v in row.items()} for row in csv.DictReader(f)]

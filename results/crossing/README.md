@@ -38,6 +38,8 @@ python gazebo_bridge/check_crossing.py --check
 python gazebo_bridge/crossing_visibility.py --check
 ```
 
+The crossing producer evolved from the cart through mapped and timed departures to the warehouse shuttle. To check the source of the retained experiments, run `python -m scripts.check_crossing_sources` from the checkout or extracted source ZIP. It checks the original missions, each recorded source path and its LF-normalized SHA-256, including downstream chicane, terrain and Scout studies. When a recorded producer has changed, the verifier checks the retained file bytes. The index records the Git commit and blob identifier for each compressed source. The historical QNX launch wrappers appear as revision references; the missions recorded per-file digests for the trial and world sources. Native execution evidence remains in the respective target sessions. [Source archive index](sources/index.json)
+
 To execute a new grid, first reproduce the two host endpoint trials with the [crossing experiment](EXPERIMENT.md). Use a fresh directory for intermediate cases and replays. The following Windows invocation was exercised with the team's locked Gazebo environment. The default output directory `results/crossing/search` preserves the archival runs. Set `--out build/new-crossing-grid` to run the four intermediate cases and both replays again with unchanged endpoints.
 
 ```powershell

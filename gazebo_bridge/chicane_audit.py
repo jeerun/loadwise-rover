@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from gazebo_bridge.crossing_contacts import decode
-from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 from sim.chicane_world import PLAN,world
 
 BASE=PLAN.parent
@@ -60,7 +60,7 @@ def run(folder):
     for name,digest in mission["artifact_sha256"].items():
         verify(sha(folder/name)==digest,"Changed artifact: "+name)
     for path,digest in mission["source_sha256_lf"].items():
-        verify(source_sha256(ROOT/path)==digest,"Changed contributing source: "+path)
+        verify(source_matches(ROOT/path,digest),"Changed contributing source: "+path)
     verify(world(case,step)==(folder/"world.sdf").read_bytes(),"World no longer reproducible")
     scene=ET.parse(folder/"world.sdf").find("world")
     solids=plan["obstacles"] if spec["obstacles"] else []

@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 from scripts.scout_gazebo_gui import with_scene
 from sim.scout_place import make_world
 
@@ -33,7 +33,7 @@ def verify():
     if hashlib.sha256(make_world(mission["step_s"])).hexdigest() != receipt["canonical_sdf_sha256"]:
         raise ValueError("Canonical fixture changed")
     for name, checksum in mission["source_sha256_lf"].items():
-        if source_sha256(ROOT/name) != checksum:
+        if not source_matches(ROOT/name, checksum):
             raise ValueError("Different producer: "+name)
     bag = json.loads(gzip.decompress((BASE/"poses.json.gz").read_bytes()))
     frames = {round(f["time_s"]*100): f for f in bag["frames"]}

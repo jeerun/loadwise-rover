@@ -65,6 +65,7 @@ jobs:
       - run: python operator_ui/export_grade.py --check
       - run: python runtime/check_axle.py results/leveling-climb-native
       - run: python runtime/check_axle.py results/leveling-climb-native-1ms
+      - run: python -m scripts.check_crossing_sources
       - run: python gazebo_bridge/chicane_audit.py --check
       - run: python operator_ui/export_chicane.py --check
       - uses: actions/setup-node@v4
@@ -113,6 +114,10 @@ jobs:
       - run: python -m gazebo_bridge.check_shuttle --check
       - run: python operator_ui/export_shuttle.py --check
       - run: node operator_ui/check_leveling_rig.cjs
+      - run: python -m unittest operator_ui.test_recorded_encoding -v
+      - run: python -m isaac_bridge.check_atlas --negative
+      - run: python -m isaac_bridge.check_station --saved results/vehicle-atlas
+      - run: python -m isaac_bridge.check_product --negative
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
