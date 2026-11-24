@@ -326,8 +326,12 @@ def verify(folder, proof=None, executable=None):
     for tick, (entry, row) in enumerate(zip(journal, rows, strict=True), 1):
         tele, native = row["telemetry"], row["native"]
         qx, qy, qz, qw = dict(zip(row["links"], row["poses"], strict=True))["body"][3:]
-        pitch = math.atan2(-2*(qx*qz-qw*qy), 1-2*(qx*qx+qy*qy))
-        assert native["pitch_rad"] == pitch and abs(native["pitch_euler_rad"] - math.asin(max(-1., min(1., 2*(qw*qy-qx*qz))))) < 1e-6
+        # The recorded pitch is the number that was sent to the guest, and the request below is rebuilt from it
+        # bit for bit. Recomputed from the recorded pose it agrees only to the last bits: atan2 is not correctly
+        # rounded, and the C library of the trial host is not the one of every machine that runs this check.
+        pitch = native["pitch_rad"]
+        assert abs(pitch - math.atan2(-2*(qx*qz-qw*qy), 1-2*(qx*qx+qy*qy))) <= 1e-12
+        assert abs(native["pitch_euler_rad"] - math.asin(max(-1., min(1., 2*(qw*qy-qx*qz))))) < 1e-6
         sample = (row["time_s"], tele["axle_x_m"], tele["axle_vx_mps"], native["pitch_euler_rad"], tele["pitch_rate_radps"],
                   tele["target_x_m"], tele["target_vx_mps"], pitch, tele["shell_gap_m"], tele["lever_tip_gap_m"],
                   tele["wheel_gap_abs_m"], tele["left_hinge_rad"], tele["right_hinge_rad"])
