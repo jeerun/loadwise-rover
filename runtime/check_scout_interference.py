@@ -153,6 +153,29 @@ def median(values):
     return statistics.median(values)
 
 
+def log_ms(line):
+    """Time of day of one slog2info line, in milliseconds. The guest stamps each line with its own wall clock."""
+    hours, minutes, seconds = line.split()[2].split(":")
+    return (int(hours) * 60 + int(minutes)) * 60000 + round(float(seconds) * 1000)
+
+
+def overruns(text):
+    """Where in the run the commands that missed their period lie. For observer-loss, also relative to the absence of the device."""
+    part = sections(text)
+    late = [int(line.split(" ")[1]) for line in part["replay"] if line.startswith("LWSTICK1 ") and int(line.split(" ")[4]) > PERIOD_OVERRUN_NS]
+    result = dict(count=len(late), first_tick=min(late, default=None), last_tick=max(late, default=None))
+    restarts = [line for line in part.get("log", []) if "serves /dev/loadwise/scout" in line]
+    anchor = next((line for line in part.get("log", []) if "tick 1700: " in line), None)
+    if len(restarts) == 2 and anchor:
+        # The governor logged tick 1700 just after answering it, and ticks are 10 ms apart on the same guest.
+        gap = (log_ms(restarts[1]) - log_ms(anchor) + 43_200_000) % 86_400_000 - 43_200_000
+        back = 1700 + round(gap / 10)
+        gone = back - 500   # The script starts the new server five seconds after the kill.
+        result.update(device_absent_ticks=[gone, back], inside_absence=sum(gone - 10 <= tick <= back + 10 for tick in late),
+                      outside_absence=sum(not gone - 10 <= tick <= back + 10 for tick in late))
+    return result
+
+
 def audit():
     plan = json.loads((STUDY / "plan.json").read_bytes())
     _, expected = session()
@@ -166,12 +189,12 @@ def audit():
                 raise ValueError(f"Stored summary differs from the raw record: {folder.name}")
             if record["artifact_sha256"] != {name: sha(folder / name) for name in ("guest.txt.gz", "ticks.csv.gz")}:
                 raise ValueError(f"Stored digest differs: {folder.name}")
-            if packed(ticks_csv(text)) != (folder / "ticks.csv.gz").read_bytes():
+            if gzip.decompress((folder / "ticks.csv.gz").read_bytes()) != ticks_csv(text):
                 raise ValueError(f"Tick table differs from the raw record: {folder.name}")
             if record["started_utc"] <= plan["registered_utc"]:
                 raise ValueError(f"Run precedes the registration: {folder.name}")
             runs[folder.name] = record
-            by_condition.setdefault(condition, []).append(record["summary"])
+            by_condition.setdefault(condition, []).append(record["summary"] | dict(overruns=overruns(text)))
     builds = {json.dumps(record["build"], sort_keys=True) for record in runs.values()}
     guests = {json.dumps(record["guest_identity"], sort_keys=True) for record in runs.values()}
     if len(builds) != 1 or len(guests) != 1:
@@ -189,6 +212,7 @@ def audit():
             row[key]["largest"] = max(row[key]["max"])
         row["commands_later_than_1ms"] = [item["commands_later_than_1ms"] for item in items]
         row["commands_after_next_release"] = [item["commands_after_next_release"] for item in items]
+        row["where_commands_overran"] = [item["overruns"] for item in items]
         loads = [item["load"] for item in items if "load" in item]
         if loads and loads[0]["kind"] == "read":
             row["status_reads"] = dict(
@@ -224,7 +248,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Recompute everything and compare with the stored audit")
     parser.add_argument("--write", action="store_true", help="Write audit.json from the stored runs")
+    parser.add_argument("--session", type=Path, help="Write the replayed input (one configuration line and the recorded requests) and stop")
     args = parser.parse_args()
+    if args.session:
+        args.session.write_bytes(session()[0])
+        print(f"{args.session}: {len(session()[1]):,} recorded requests of results/scout-native/{SOURCE_TRIAL}")
+        return
     result = audit()
     path = STUDY / "audit.json"
     if args.write:

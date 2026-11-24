@@ -12,14 +12,25 @@ STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
 # The site embeds these files byte for byte. Their own browser receipts stay valid.
 PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scoutqnx": "Scout-QNX.html", "scout": "Scout-Factory.html"}
-API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp", "runtime/scout_balance.cpp")
+API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp", "runtime/scout_balance.cpp", "runtime/scout_statusd.cpp",
+               "runtime/scout_probe.cpp")
 API_GROUPS = (
     ("Synchronous message passing", ("MsgSend", "MsgReceive", "MsgReply", "MsgError")),
     ("Channels and connections", ("ChannelCreate", "ConnectAttach", "_NTO_CHF_FIXED_PRIORITY", "_NTO_SIDE_CHANNEL")),
-    ("Timer pulse on the monotonic clock", ("timer_create", "timer_settime", "SIGEV_PULSE_INIT", "CLOCK_MONOTONIC")),
+    ("Timer pulse on the monotonic clock", ("timer_create", "timer_settime", "SIGEV_PULSE_INIT", "MsgReceivePulse", "CLOCK_MONOTONIC",
+                                            "TIMER_ABSTIME", "TIMER_TOLERANCE")),
     ("Bounded blocking", ("TimerTimeout", "_NTO_TIMEOUT_SEND", "_NTO_TIMEOUT_REPLY")),
-    ("Scheduling and supervision", ("sched_setscheduler", "waitpid")),
+    ("Scheduling and supervision", ("sched_setscheduler", "waitpid", "mlockall")),
+    ("Resource manager", ("resmgr_attach", "iofunc_func_init", "iofunc_attr_init", "dispatch_create", "dispatch_block",
+                          "dispatch_handler", "resmgr_detach")),
+    ("Device control and shared memory", ("devctl", "shm_open", "mmap")),
+    ("System log", ("slog2_register", "slog2f")),
 )
+# The scout governor as a service: the conditions of the registered interference series, in the order they ran.
+SERVICE_LABELS = {"quiet": "Nothing else running", "tick-timer": "Nothing else running, ordinary timer",
+                  "clients-below": "Four status clients at a lower priority", "clients-equal": "Four status clients at the intake's priority",
+                  "observer-loss": "Status server killed and restarted", "governor-stall": "Governor made to stall on tick 1000",
+                  "spin-below": "Two threads spinning in user code"}
 SUITE = (("hello", "Native executable"), ("legacy_decisions", "Braking decisions"), ("starter_124_checks", "Starter governor checks"),
          ("lw1_checks", "LW1 protocol checks"), ("lw2_checks", "LW2 route checks"), ("route_and_steering", "Route and steering cases"),
          ("reply_after_receive", "Server stalls after receive"), ("receiver_supervision", "Receiver supervision"))
@@ -262,6 +273,78 @@ def scout(receipts, proof_sha, guest):
             "records": [receipts.record("results/scout-native/audit.json"), receipts.record("results/scout-native/plan.json")]}
 
 
+def service(receipts, guest):
+    """The scout governor as a QNX service: status device, system log, timer-released period and the registered interference series."""
+    base = "results/scout-interference/"
+    audit, plan = receipts.json(base + "audit.json"), receipts.json(base + "plan.json")
+    check(audit["schema"] == "loadwise-scout-interference-audit/1" and audit["plan_sha256"] == receipts.used[base + "plan.json"]
+          and audit["guest_identity"] == guest and audit["runs"] == len(plan["conditions"]) * plan["blocks"]
+          and list(audit["conditions"]) == plan["conditions"] == list(SERVICE_LABELS) and audit["first_run_utc"] > plan["registered_utc"],
+          "The interference audit does not cover the registered series")
+    rows = []
+    for name, row in audit["conditions"].items():
+        check(row["runs"] == plan["blocks"] and row["every_reply_equal_to_recorded"], "A replayed decision differs from its recording: " + name)
+        item = {"name": name, "label": SERVICE_LABELS[name], "detail": plan["condition_detail"][name], "runs": row["runs"],
+                "replies": row["replies"], "answered_all": row["every_recorded_request_answered"],
+                "wake_p50_ns": row["wake_late_ns"]["median_of_p50"], "message_p50_ns": row["message_passing_ns"]["median_of_p50"],
+                "message_p99_ns": row["message_passing_ns"]["median_of_p99"], "ready_p50_ns": row["command_ready_ns"]["median_of_p50"],
+                "ready_p99_ns": row["command_ready_ns"]["median_of_p99"], "ready_max_ns": row["command_ready_ns"]["largest"],
+                "late": row["commands_later_than_1ms"], "overruns": row["commands_after_next_release"],
+                "observer_priority": row["observer_priority_at_snapshot"]}
+        item.update({key: row[key] for key in ("status_reads", "fail_safe", "spin") if key in row})
+        rows.append(item)
+
+    def raw(run):
+        path = f"{base}runs/{run}/guest.txt.gz"
+        part, name = {}, None
+        for line in gzip.decompress(receipts.raw(path)).decode("utf-8").splitlines():
+            if line.startswith("===== ") and line.endswith(" ====="):
+                name = line[6:-6]
+                part[name] = []
+            elif name is not None:
+                part[name].append(line)
+        return path, part
+
+    # What a person at the target's shell saw during one run of the series, quoted from its raw record.
+    compact = lambda line: re.sub(r"\s{2,}", "  ", line.strip())
+    sample_path, sample = raw("block1-clients-below")
+    stall_path, stall = raw("block1-governor-stall")
+    check(sample["device"][0].endswith("/dev/loadwise/scout") and sample["during"][1] == "loadwise scout governor"
+          and any("scout_statusd" in line for line in sample["pidin"]), "The sample run no longer shows the status device")
+    fail_line = next(line for line in stall["replay"] if line.startswith("LWSFAIL1 "))
+    fail_log = next(compact(line) for line in stall["log"] if "silent for" in line)
+    terminal = [
+        {"label": "The status device is a path that any process can open", "command": "ls -l /dev/loadwise/scout", "output": compact(sample["device"][0])},
+        {"label": "Its server runs as an unprivileged user", "command": 'pidin -p scout_statusd -F "%a %N %U %V"',
+         "output": "\n".join(compact(line) for line in sample["device"][1:3])},
+        {"label": "Seven seconds into the run", "command": "cat /dev/loadwise/scout", "output": "\n".join(sample["during"][1:])},
+        {"label": "The same moment: threads, priorities and states", "command": 'pidin -F "%a %b %N %p %J %B" | grep scout_',
+         "output": "\n".join(compact(line) for line in sample["pidin"] if "scout_" in line)},
+        {"label": "The governor's events in the system log", "command": "slog2info -b loadwise_scout",
+         "output": "\n".join(compact(line) for line in sample["log"] if "loadwise_scout." in line)},
+        {"label": "Another run: the governor is made to stall on tick 1000", "command": "slog2info -b loadwise_scout",
+         "output": fail_log + "\n" + fail_line}]
+    sources = {"runtime/scout_statusd.cpp": ("resmgr_attach", "iofunc_func_init", "dispatch_block", "io_read", "io_devctl", "setuid"),
+               "runtime/scout_balance.cpp": ("shm_open", "slog2_register", "timer_settime", "MsgReceivePulse", "mlockall"),
+               "include/loadwise/scout_status.hpp": ("publish", "snapshot")}
+    sites = {}
+    for path, names in sources.items():
+        code = [line.split("//")[0] for line in receipts.raw(path).decode("utf-8").splitlines()]
+        for name in names:
+            found = [number for number, line in enumerate(code, 1) if re.search(r"\b" + name + r"\(", line)]
+            check(found, "The scout service no longer contains: " + name)
+            sites[name] = {"file": path, "line": found[0]}
+    reads = [row["status_reads"] for row in rows if "status_reads" in row]
+    return {"question": plan["question"], "registered_utc": plan["registered_utc"], "first_run_utc": audit["first_run_utc"],
+            "last_run_utc": audit["last_run_utc"], "runs": audit["runs"], "blocks": audit["blocks"], "recorded_requests": audit["recorded_requests"],
+            "source_trial": audit["source_trial"], "rows": rows, "terminal": terminal, "sites": sites,
+            "status_reads": {"total": sum(item["total"] for item in reads), "torn": sum(item["torn"] for item in reads),
+                             "inside_a_write": sum(item["writer_inside_a_write"] for item in reads)},
+            "limits": plan["limits"], "expectations": plan["expectations"],
+            "records": [receipts.record(base + "audit.json"), receipts.record(base + "plan.json"), receipts.record(sample_path),
+                        receipts.record(stall_path)]}
+
+
 def results():
     receipts = Receipts()
     native = suite(receipts)
@@ -271,7 +354,7 @@ def results():
     groups, sources = apis(receipts)
     data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
             "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
-            "scout": scout(receipts, proof_sha, native["guest"]),
+            "scout": scout(receipts, proof_sha, native["guest"]), "service": service(receipts, native["guest"]),
             "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
             "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]

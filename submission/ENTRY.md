@@ -22,6 +22,10 @@ Robotics & Medical
 
 A delivery operator moves a 30 kg box from the deck to a higher rack. The inventory system still reports 30 kg, yet a fast turn can now lift the wheels. A controls engineer needs to decide which route speed to approve and explain that decision to the people changing the rack.
 
+People who drive loaded trucks die this way. In the 1991–1992 U.S. census of fatal occupational injuries the largest class of forklift deaths was an overturned truck: 41 of 170. From 2011 to 2017 forklifts were involved in 614 worker deaths in the United States, and in 9,050 injuries with days away from work in 2017 alone. Driverless trucks and mobile robots now take over this work. The International Federation of Robotics counts 117,500 professional service robots sold for transportation and logistics in 2025, and ISO 3691-4 sets safety requirements for driverless industrial trucks. Those figures describe trucks driven by people. No tip-over rate for driverless trucks was found. [Sources and their limits](../docs/SOURCES.md#who-this-is-for--checked-2026-11-23)
+
+A robot cannot be tested with every load it will carry. LoadWise is the part that knows the declared load and bounds speed, steering and braking for it, on a schedule that other software cannot delay. That last requirement is why it runs on QNX: the decision has a deadline, a missed deadline has to end in a bounded stop, and the planner that asks for motion must not be able to stall the process that limits it.
+
 ## What we built
 
 LoadWise Rover lets the engineer select a known rigid payload, inspect its geometry and run a delivery. The same virtual rover follows a straight, a quarter turn and a final docking segment. The operator can compare a nominal ablation, a conservative policy valid for all three admitted loads and an adaptive policy for the selected rack. GuardianLab preserves failures, reduces their triggering conditions, replays them and exports the evidence.
@@ -60,13 +64,14 @@ The controller runs on QNX OS 8.0.0 x86-64 in VirtualBox 7.2.22. The Windows x64
 
 ## Evidence of QNX use
 
-Reviewers can verify the QNX connection in five places.
+Reviewers can verify the QNX connection in six places.
 
 - **QNX-specific code.** `runtime/governord.cpp` creates its channel with `ChannelCreate` and connects with `ConnectAttach`. It passes state with `MsgSend`, `MsgReceive` and `MsgReply`. It arms a 20 ms `CLOCK_MONOTONIC` timer with `SIGEV_PULSE_INIT`, `timer_create` and `timer_settime`, bounds blocking with `TimerTimeout`, requests `SCHED_RR` through `sched_setscheduler` and supervises its receiver with `waitpid`. `runtime/reply_probe.cpp` stalls a server after receive to measure the timeout.
 - **Toolchain and build.** `runtime/build.py --qnx-target gcc_ntox86_64` calls q++ / GCC 12.2.0 from the QNX SDP with `-Vgcc_ntox86_64 -D_QNX_SOURCE`. The compiler transcript bound to the native proof is `results/qnx_crossbuild/native-check-fix/compiler.txt`.
 - **Target image.** `docs/QNX_VM_WINDOWS.md` generates the x86_64 guest with `mkqnximage --type=vbox --arch=x86_64`.
 - **Output on QNX 8.0.0.** `results/robot_motion/target-screen.json` holds the guest terminal capture. `results/qnx_native/trial04/proof.json` holds the 26-step native proof: 195 checks, the 101 ms ETIMEDOUT, 4 docking checks and 15 fault checks.
 - **Two-wheel scout.** `runtime/scout_balance.cpp` forks an intake and a governor. They exchange each sample with `MsgSend`, `MsgReceive` and `MsgReply` under a 100 ms `TimerTimeout`. `results/scout-native/audit.json` records four loaded-fall trials in which the guest issued all 11,600 wheel torque and lever commands. Each equals the host law bit for bit. A stalled governor gave `ETIMEDOUT` after 100 to 109 ms and a zero-torque line.
+- **Resource manager, system log and timer.** `runtime/scout_statusd.cpp` attaches `/dev/loadwise/scout` with `resmgr_attach`. Its `io_read` returns text and its `io_devctl` returns one binary report. The governor publishes through `shm_open` and a sequence counter in `include/loadwise/scout_status.hpp` and logs with `slog2f`. `scout_balance --period-us 10000 --high-resolution` releases each period from a timer whose tolerance is set below the tick with `TIMER_TOLERANCE`. `results/scout-interference/audit.json` holds 21 registered runs on the guest: 55,197 replies equal to their recording, 59,430,035 status reads without a torn copy, and `ETIMEDOUT` after 101 to 103 ms when the governor was made to stall. It also records one failed expectation and the limits of the virtual machine.
 
 The [single page](LoadWise-Rover.html#qnx-results) shows the same evidence with line numbers and digests. Its scout tab opens on the four recordings commanded by QNX and keeps the host-controlled factory runs in a second view. The scout's hand and hinge servos stay on the host.
 

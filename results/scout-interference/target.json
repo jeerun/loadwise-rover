@@ -1,0 +1,60 @@
+{
+ "schema": "loadwise-scout-interference-target/1",
+ "captured_utc": "2026-11-24T00:02:38Z",
+ "note": "Read after the registered series from the running guest and from the host's VirtualBox log. It supports the limits stated for the series and is not a measurement of the series.",
+ "guest_identity": {
+  "system": "QNX",
+  "release": "8.0.0",
+  "machine": "x86pc",
+  "processor": "x86_64"
+ },
+ "guest_info": [
+  "CPU:X86_64 Release:8.0.0  FreeMem:842MB/1023MB",
+  "Processes: 24, Threads: 114",
+  "Processor1: 787118 Intel 686 F6M198S2 2380MHz FPU",
+  "Processor2: 787118 Intel 686 F6M198S2 2380MHz FPU"
+ ],
+ "kernel_threads": [
+  "tid prio STATE          thread name",
+  "  1   0f READY          idle_cpu_0",
+  "  2   0f RUNNING        idle_cpu_1",
+  "  3 255i INTR           ipi_cpu_0",
+  "  4 255i READY          ipi_cpu_1",
+  "  5 254i INTR           clock_cpu_0",
+  "  6 254i INTR           clock_cpu_1"
+ ],
+ "guest_services": [
+  "devb-eide 9r RECEIVE",
+  "devb-eide 10r RECEIVE",
+  "devb-eide 10r SIGWAITINFO",
+  "devb-eide 21r RECEIVE",
+  "devb-eide 254i INTR",
+  "io-sock 21r CONDVAR",
+  "io-sock 21r INTR",
+  "io-sock 21r RECEIVE",
+  "io-sock 21r SEM",
+  "io-sock 21r SIGWAITINFO",
+  "slogger2 10r RECEIVE",
+  "sshd 10r SIGWAITINFO"
+ ],
+ "virtualbox": {
+  "version": "7.2.22r175245",
+  "settings": {
+   "memory": "1024",
+   "chipset": "piix3",
+   "cpus": "2",
+   "hpet": "off",
+   "x2apic": "off",
+   "hwvirtex": "on",
+   "nestedpaging": "on",
+   "paravirtprovider": "kvm"
+  },
+  "log_lines": [
+   "Using execution engine 1",
+   "HM: HMR3Init: Attempting fall back to NEM: VT-x is not available",
+   "NEM:       making use of Hyper-V.  That is a moving target, so google how and carefully",
+   "NEM: Default XSAVE area returned by Hyper-V",
+   "NEM: Successfully set up partition (device handle 00000000000011d5, partition ID 0x0)"
+  ]
+ }
+}

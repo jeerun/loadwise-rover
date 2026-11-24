@@ -172,6 +172,15 @@
     }
     return pre;
   }
+  // Commands and their output as quoted from a raw guest record. No exit status was recorded per command.
+  function shell(items, label) {
+    const pre = el("pre", {class: "term", tabindex: "0", "aria-label": label});
+    for (const item of items) {
+      pre.append(el("span", {class: "lbl", text: "# " + item.label + "\n"}), el("span", {class: "cmd", text: "$ " + item.command + "\n"}),
+        document.createTextNode(item.output.replace(/\s+$/, "") + "\n\n"));
+    }
+    return pre;
+  }
   function table(head, rows, numeric = []) {
     return el("div", {class: "scroll"}, el("table", {},
       el("thead", {}, el("tr", {}, head.map((name, i) => el("th", {scope: "col", class: numeric.includes(i) ? "num" : null, text: name})))),
@@ -191,6 +200,19 @@
     if (ready.results) return;
     ready.results = true;
     const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout;
+    const sv = r.service, at = name => "line " + sv.sites[name].line;
+    // Below one second in milliseconds, above it in seconds. pidin appends the scheduling policy to a priority: 8r is 8, round robin.
+    const ms = (ns, digits = 2) => ns >= 1e9 ? number(ns / 1e9, 2) + " s" : number(ns / 1e6, digits) + " ms";
+    const priorities = row => [...new Set(row.observer_priority.map(value => value.replace(/[a-z]$/, "")))].join(", ");
+    const condition = name => sv.rows.find(row => row.name === name);
+    const equalReplies = row => row.answered_all ? number(row.replies[0]) + " in each of " + row.runs + " runs"
+      : row.replies.map(count => number(count)).join(", ") + ", then the fail-safe";
+    const alsoMeasured = row => row.status_reads ? number(row.status_reads.total) + " status reads, " + row.status_reads.torn + " torn" +
+        (row.status_reads.failed_opens ? ", " + number(row.status_reads.failed_opens) + " opens refused while the device was absent" : "") +
+        " · server at priority " + priorities(row)
+      : row.fail_safe ? "ETIMEDOUT after " + row.fail_safe.map(item => item.elapsed_ms).join(", ") + " ms · zero wheel torque"
+      : row.spin ? "Releases waited up to " + number(Math.max(...row.spin.longest_wake_late_during_load_ms) / 1000, 2) + " s for the spin to end"
+      : "Wake-up after the release, median " + ms(row.wake_p50_ns);
     const policy = row => (row.mode === "lever" ? "Levers" : "Wheels only") + ", " + row.step_ms + " ms";
     const recovery = row => row.upright_hold_s === null ? "Settled " + seconds(row.settled_s) + ", stayed down"
       : "Settled " + seconds(row.settled_s) + ", catch " + seconds(row.wheel_catch_s) + ", upright " + seconds(row.upright_hold_s);
@@ -205,7 +227,9 @@
       ["System image", ["x86_64 guest generated with ", el("code", {text: "mkqnximage --type=vbox"}), " · ", el("code", {text: b.records[0].path})]],
       ["Running on QNX " + p.guest.release, ["Guest terminal capture, " + number(s.checks_total) + " native checks and " + number(c.replies) + " replayed replies on this page"]],
       ["Two-wheel scout", [el("code", {text: sc.source}), " · MsgSend line " + lines("MsgSend") + ", MsgReceive " + lines("MsgReceive") + ", TimerTimeout " +
-        lines("TimerTimeout") + " · ", el("code", {text: sc.records[0].path})]]
+        lines("TimerTimeout") + " · ", el("code", {text: sc.records[0].path})]],
+      ["Status device, log and timer", [el("code", {text: sv.sites.resmgr_attach.file}), " · resmgr_attach " + at("resmgr_attach") + ", io_devctl " + at("io_devctl") + " · ",
+        el("code", {text: sv.sites.shm_open.file}), " · slog2_register " + at("slog2_register") + ", timer_settime " + at("timer_settime") + " · ", el("code", {text: sv.records[0].path})]]
     ];
     const tiles = [
       [p.guest.system + " " + p.guest.release, "Guest operating system, " + p.guest.processor, "uname on the running target"],
@@ -213,6 +237,7 @@
       [m.governed_docked + " / " + m.governed_planned, "QNX-governed missions docked", "Three loads · three blocks · Gazebo"],
       [number(c.replies), "Exact QNX replies in the chicane replay", number(c.early.replies) + " early + " + number(c.late.replies) + " late"],
       [number(sc.total_replies), "Scout wheel and lever commands issued on QNX", sc.rows.length + " trials · equal to the host law bit for bit"],
+      [number(sv.status_reads.total), "Status reads answered beside the control path", sv.runs + " registered runs · no decision changed"],
       [number(s.reply_timeout_ms) + " ms", "Reply-blocked client returned ETIMEDOUT", "Neutrino TimerTimeout"],
       [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
     ];
@@ -295,6 +320,30 @@
           "The transport is lockstep and makes no real-time claim. Hand and hinge servos stay on the host."}),
         el("button", {type: "button", class: "go", text: "Watch the fall on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
         sc.records.map(source), sc.rows.map(row => source(row.record))),
+
+      el("section", {class: "card", id: "scout-service"}, el("h2", {text: "The scout governor as a QNX service"}),
+        el("p", {class: "why", text: "On the target the scout governor is a service. A resource manager publishes its last decision at /dev/loadwise/scout, both of its processes write their events to slog2, and a timer pulse releases one control period every 10 ms. " +
+          "A registered series of " + sv.runs + " runs replayed the " + number(sv.recorded_requests) + " recorded requests of one native trial on the guest's own clock while something else interfered. In every run each reply equals the recorded reply."}),
+        shell(sv.terminal, "Commands and output quoted from the raw guest record of two runs"),
+        table(["Interference", "Replies equal to the recording", "Command ready after its release, median", "99th percentile", "Longest", "Also measured"],
+          sv.rows.map(row => [row.label, equalReplies(row), ms(row.ready_p50_ns), ms(row.ready_p99_ns), ms(row.ready_max_ns, 1), alsoMeasured(row)]), [2, 3, 4]),
+        el("dl", {class: "facts", style: "margin-top:12px"},
+          el("dt", {text: "Control never waits"}), el("dd", {text: "The governor writes its status after it has replied: two counter stores and one copy, with no kernel call. The server maps that block read-only and never sends a message to the governor. " +
+            number(sv.status_reads.total) + " status reads were answered in the series. " + sv.status_reads.torn + " copies were torn. " + number(sv.status_reads.inside_a_write) + " reads met the writer inside a write and were told so."}),
+          el("dt", {text: "Priority follows the client"}), el("dd", {text: "The server's thread serves each request at the priority of the client that sent it. With clients at priority 8 it ran at priority " +
+            priorities(condition("clients-below")) + ", below the intake at 9 and the governor at 10."}),
+          el("dt", {text: "Least privilege"}), el("dd", {text: "The server attaches its path and then continues as user 1000. Killing it removed the path and changed no decision. A new server attached the path again."}),
+          el("dt", {text: "Timer"}), el("dd", {text: "Each release has its own absolute time on CLOCK_MONOTONIC. A tolerance below the tick asks the kernel for a high-resolution timer. Wake-up median in this series: " +
+            ms(condition("quiet").wake_p50_ns) + " with it and " + ms(condition("tick-timer").wake_p50_ns) + " with the ordinary timer."}),
+          el("dt", {text: "A silent governor"}), el("dd", {text: "When the governor did not answer tick 1000, the intake's TimerTimeout returned ETIMEDOUT after " +
+            condition("governor-stall").fail_safe.map(item => item.elapsed_ms).join(", ") + " ms and its only output was zero wheel torque."}),
+          el("dt", {text: "Source"}), el("dd", {}, el("code", {text: sv.sites.resmgr_attach.file}), " · resmgr_attach " + at("resmgr_attach") + ", io_read " + at("io_read") + ", io_devctl " + at("io_devctl") +
+            ", setuid " + at("setuid") + " · ", el("code", {text: sv.sites.shm_open.file}), " · shm_open " + at("shm_open") + ", slog2_register " + at("slog2_register") +
+            ", timer_settime " + at("timer_settime") + ", MsgReceivePulse " + at("MsgReceivePulse") + " · ", el("code", {text: sv.sites.publish.file}), " · publish " + at("publish") + ", snapshot " + at("snapshot"))),
+        el("p", {class: "why", style: "margin-top:10px", text: "The plan was registered at " + sv.registered_utc.replace("T", " ").replace("Z", " UTC") + ", before the first run, and all " + sv.runs +
+          " runs are kept. The target is a VirtualBox guest on the Windows Hypervisor Platform. A virtual processor that spins in user code received no interrupt there, so the last row measures the virtual machine and not the scheduler. " +
+          "Wake-up times include the hypervisor's timer delivery. The replay does not close the loop with the physics, so no real-time bound is claimed."}),
+        sv.records.map(source)),
 
       el("div", {class: "pair"},
         el("section", {class: "card"}, el("h2", {text: "Chicane replay"}),

@@ -173,6 +173,18 @@ Read in a browser on 2026-11-23. An automated fetch of the same address returned
 - **Bonus prizes.** Best use of QNX-specific technologies names native message passing, resource managers, microkernel architecture, startup and boot customization, real-time services and security policies. Best codelab or tutorial needs the address of a tutorial written during the submission period that teaches a task on or for QNX 8.0. A project can win one overall prize, one bonus prize and the community choice prize.
 - **Dates.** Submissions close December 15, 2026 at 14:00 Eastern. Judging and community voting run January 15–29, 2027. Winners are announced on or around February 4, 2027. The project has to stay available for testing until judging ends.
 
+## Who this is for · checked 2026-11-23
+
+Each line was read on the publisher's own page in a browser on November 23, 2026. The figures describe trucks driven by people in the United States unless stated. No measured tip-over or load-loss rate for driverless trucks was found.
+
+- **Deaths and injuries.** From 2011 to 2017, 614 workers died in forklift-related incidents in the United States. In 2017 forklifts were involved in 9,050 nonfatal injuries or illnesses with days away from work. [U.S. Bureau of Labor Statistics fact sheet, June 2019](https://www.bls.gov/iif/factsheets/fatal-occupational-injuries-forklifts-2017.htm)
+- **How they happen.** Of 170 forklift deaths in the 1991–1992 Census of Fatal Occupational Injuries, the largest class was an overturned truck: 41 deaths, 24%. A worker struck by material accounted for 29, 17%. The data are thirty years old. No newer breakdown by cause was found. [OSHA, Powered Industrial Truck Operator Training; Final Rule, 63 FR 66238, Table 1](https://www.govinfo.gov/content/pkg/FR-1998-12-01/html/98-31283.htm)
+- **Driverless trucks have their own safety standard.** ISO 3691-4:2023 gives safety requirements and verification for driverless industrial trucks and their systems. Only the title and the public abstract were read. [ISO 3691-4:2023](https://www.iso.org/standard/83545.html)
+- **The market grows.** The International Federation of Robotics counts 117,500 professional service robots sold for transportation and logistics in 2025, 21% more than the year before. The class is wider than driverless trucks. [IFR press release, September 30, 2026](https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent)
+- **QNX serves it.** QNX lists autonomous mobile robots among its robotics applications. QNX OS for Safety 8.0 is certified by TÜV Rheinland. This project uses the freely licensed QNX SDP 8.0, which is a different product and is not claimed to be certified here. [QNX robotics](https://qnx.software/en/industries/robotics) · [QNX OS and OS for Safety](https://qnx.software/en/software/products-and-solutions/qnx-os-and-os-for-safety)
+
+A research pass also reported a NIOSH alert, a National Safety Council count for 2024, two hospital studies of specimen transport by robot and two further standards. Those pages were not reread for this section and are not cited by the entry.
+
 ## Two-wheel balancing
 
 Reviewed on 2026-11-23. The underactuated cart-pole provides the reference for local feedback around an upright equilibrium. The scout uses a rolling axle and a finite wheel-motor reaction on its freely pitching chassis. Its own model parameters determine its pole-placement gains. [MIT Underactuated Robotics, cart-pole dynamics](https://underactuated.mit.edu/acrobot.html) · [Team derivation and measurements](../results/balance-scout/README.md)

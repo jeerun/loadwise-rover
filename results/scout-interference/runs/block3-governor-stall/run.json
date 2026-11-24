@@ -1,0 +1,165 @@
+{
+ "schema": "loadwise-scout-interference-run/1",
+ "block": 3,
+ "condition": "governor-stall",
+ "order": 20,
+ "started_utc": "2026-11-24T00:01:11Z",
+ "finished_utc": "2026-11-24T00:01:25Z",
+ "plan_sha256": "0d21e2406921f24008e9866fe1ce2c223fbfe868c942d0436c1b786dbc5e125f",
+ "guest_identity": {
+  "system": "QNX",
+  "release": "8.0.0",
+  "machine": "x86pc",
+  "processor": "x86_64"
+ },
+ "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+ "build": {
+  "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+  "flags": [
+   "-Vgcc_ntox86_64",
+   "-D_QNX_SOURCE",
+   "-std=c++17",
+   "-O2",
+   "-Wall",
+   "-Wextra",
+   "-Iinclude",
+   "-ffp-contract=off"
+  ],
+  "target": "gcc_ntox86_64",
+  "service_source_lf_sha256": {
+   "runtime/scout_balance.cpp": "f9f4a851cd57f9a8444abed563a39f78846447c49e583724d38fa3120e04775c",
+   "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+   "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+   "runtime/scout_statusd.cpp": "a33d1544c6787eebc154e70e3a5025f831a128bd451c5cf44f6964ea91b20ad8",
+   "runtime/scout_probe.cpp": "040984b93caea1ae08ccfa482053c36e6baedca473c8f612199bcced663bd51f"
+  },
+  "binary_sha256": "2a2d882e33aece9668919f0cb7ac41947cad3628fc6e53d26d74fd988cf99686",
+  "tools_sha256": {
+   "scout_statusd": "b3335e7e6b27c5e25fa06cdcca0e227e20f787e7d75496356d2b67793ffd096c",
+   "scout_probe": "e0f608fc1601b16466b7a8222716d16795ec05e6e4d0629715fe32d02ff4e77c"
+  }
+ },
+ "deployed_sha256": {
+  "scout_balance": "2a2d882e33aece9668919f0cb7ac41947cad3628fc6e53d26d74fd988cf99686",
+  "scout_statusd": "b3335e7e6b27c5e25fa06cdcca0e227e20f787e7d75496356d2b67793ffd096c",
+  "scout_probe": "e0f608fc1601b16466b7a8222716d16795ec05e6e4d0629715fe32d02ff4e77c"
+ },
+ "script_lf_sha256": "7f8d3075fad378bc97b15a7214c0f269cdcd38276c9938f79d291c9b30ae9511",
+ "source_trial": "lever-1ms",
+ "session_sha256": "3bdd110eafb0f92f1457f100abbd3fe71d55dffaf0f0c2945a4c2e2acacc39d0",
+ "clocks": [
+  "guest CLOCK_MONOTONIC for releases, wake-up and command times",
+  "guest ClockCycles for the message-passing exchange",
+  "host UTC only for the order of runs"
+ ],
+ "summary": {
+  "exit_code": 3,
+  "governor_process": 53100571,
+  "intake_process": 53108765,
+  "reply_timeout_ms": 100,
+  "replies": 999,
+  "recorded_replies": 2900,
+  "replies_equal_to_recorded": true,
+  "first_different_tick": null,
+  "all_recorded_requests_answered": false,
+  "timer": "high-resolution",
+  "period_ns": 10000000,
+  "clock_resolution_ns": 1000000,
+  "first_release_ns": 47197830000000,
+  "wake_late_ns": {
+   "min": 46448,
+   "p50": 488797,
+   "p90": 2098610,
+   "p99": 10276413,
+   "max": 35844937,
+   "mean": 1101703.3
+  },
+  "message_passing_ns": {
+   "min": 2083,
+   "p50": 31006,
+   "p90": 83738,
+   "p99": 233417,
+   "max": 721256,
+   "mean": 41650.2
+  },
+  "command_ready_ns": {
+   "min": 55900,
+   "p50": 545465,
+   "p90": 2234224,
+   "p99": 10619435,
+   "max": 36587045,
+   "mean": 1158335.8
+  },
+  "commands_later_than_1ms": 218,
+  "commands_after_next_release": 13,
+  "message_passing_over_1ms": 0,
+  "fail_safe": {
+   "tick": 1000,
+   "error": "ETIMEDOUT",
+   "elapsed_ms": 103,
+   "wheel_torque_bits": "0000000000000000",
+   "zero_torque": true
+  },
+  "observer_loss": [],
+  "device": {
+   "listed": true,
+   "observer_user": [
+    1000,
+    1000
+   ]
+  },
+  "status_during": {
+   "device": "present",
+   "state": "1",
+   "governor_running": "1",
+   "governor": "53100571",
+   "decisions": "695",
+   "tick": "695",
+   "phase": "handling",
+   "copy": "consistent"
+  },
+  "status_after": {
+   "device": "present",
+   "state": "1",
+   "governor_running": "0",
+   "governor": "53100571",
+   "decisions": "1000",
+   "tick": "1000",
+   "phase": "handling",
+   "copy": "consistent"
+  },
+  "device_removed_at_stop": true,
+  "threads_at_snapshot": [
+   {
+    "name": "scout_statusd",
+    "priority": "10r",
+    "state": "RECEIVE"
+   },
+   {
+    "name": "scout_balance",
+    "priority": "10r",
+    "state": "RECEIVE"
+   },
+   {
+    "name": "scout_balance",
+    "priority": "9r",
+    "state": "RECEIVE"
+   }
+  ],
+  "log": {
+   "phase_changes": [],
+   "intake_timeouts": [
+    "governor 53100571 silent for 103 ms at tick 1000: zero wheel torque issued"
+   ],
+   "observers": [
+    "process 53071897 serves /dev/loadwise/scout as user 1000"
+   ],
+   "lines": 6
+  }
+ },
+ "artifact_sha256": {
+  "guest.txt.gz": "d8ea019d99260ff071c8a2fbd1184bc3f96a50a270d2538f14e649d39c80c3bd",
+  "ticks.csv.gz": "d6df5dcef7e6c4f5308daa91c40537166a420f64e819094805d657b0d0fde8a4"
+ },
+ "status": "completed"
+}

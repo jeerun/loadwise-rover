@@ -1,0 +1,1006 @@
+{
+  "schema": "loadwise-scout-interference-audit/1",
+  "plan_sha256": "0d21e2406921f24008e9866fe1ce2c223fbfe868c942d0436c1b786dbc5e125f",
+  "registered_utc": "2026-11-23T23:50:17Z",
+  "source_trial": "lever-1ms",
+  "recorded_requests": 2900,
+  "runs": 21,
+  "blocks": 3,
+  "build": {
+    "binary_sha256": "2a2d882e33aece9668919f0cb7ac41947cad3628fc6e53d26d74fd988cf99686",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-ffp-contract=off"
+    ],
+    "service_source_lf_sha256": {
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+      "runtime/scout_balance.cpp": "f9f4a851cd57f9a8444abed563a39f78846447c49e583724d38fa3120e04775c",
+      "runtime/scout_probe.cpp": "040984b93caea1ae08ccfa482053c36e6baedca473c8f612199bcced663bd51f",
+      "runtime/scout_statusd.cpp": "a33d1544c6787eebc154e70e3a5025f831a128bd451c5cf44f6964ea91b20ad8"
+    },
+    "target": "gcc_ntox86_64",
+    "tools_sha256": {
+      "scout_probe": "e0f608fc1601b16466b7a8222716d16795ec05e6e4d0629715fe32d02ff4e77c",
+      "scout_statusd": "b3335e7e6b27c5e25fa06cdcca0e227e20f787e7d75496356d2b67793ffd096c"
+    }
+  },
+  "guest_identity": {
+    "machine": "x86pc",
+    "processor": "x86_64",
+    "release": "8.0.0",
+    "system": "QNX"
+  },
+  "thresholds": {
+    "command_late_ns": 1000000,
+    "period_overrun_ns": 10000000
+  },
+  "first_run_utc": "2026-11-23T23:51:06Z",
+  "last_run_utc": "2026-11-24T00:01:56Z",
+  "run_order": [
+    "block1-quiet",
+    "block1-tick-timer",
+    "block1-clients-below",
+    "block1-clients-equal",
+    "block1-observer-loss",
+    "block1-governor-stall",
+    "block1-spin-below",
+    "block2-quiet",
+    "block2-tick-timer",
+    "block2-clients-below",
+    "block2-clients-equal",
+    "block2-observer-loss",
+    "block2-governor-stall",
+    "block2-spin-below",
+    "block3-quiet",
+    "block3-tick-timer",
+    "block3-clients-below",
+    "block3-clients-equal",
+    "block3-observer-loss",
+    "block3-governor-stall",
+    "block3-spin-below"
+  ],
+  "conditions": {
+    "quiet": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          486890,
+          492938,
+          515794
+        ],
+        "p99": [
+          12877660,
+          10362702,
+          13909611
+        ],
+        "max": [
+          45752844,
+          44843669,
+          53110969
+        ],
+        "median_of_p50": 492938,
+        "median_of_p99": 12877660,
+        "largest": 53110969
+      },
+      "message_passing_ns": {
+        "p50": [
+          23946,
+          27400,
+          28394
+        ],
+        "p99": [
+          199415,
+          207931,
+          182847
+        ],
+        "max": [
+          545893,
+          701910,
+          704644
+        ],
+        "median_of_p50": 27400,
+        "median_of_p99": 199415,
+        "largest": 704644
+      },
+      "command_ready_ns": {
+        "p50": [
+          533415,
+          548441,
+          565691
+        ],
+        "p99": [
+          12882586,
+          10900204,
+          13917390
+        ],
+        "max": [
+          45967888,
+          45060431,
+          53133786
+        ],
+        "median_of_p50": 548441,
+        "median_of_p99": 12882586,
+        "largest": 53133786
+      },
+      "commands_later_than_1ms": [
+        621,
+        635,
+        679
+      ],
+      "commands_after_next_release": [
+        41,
+        38,
+        47
+      ],
+      "where_commands_overran": [
+        {
+          "count": 41,
+          "first_tick": 1,
+          "last_tick": 2784
+        },
+        {
+          "count": 38,
+          "first_tick": 177,
+          "last_tick": 2872
+        },
+        {
+          "count": 47,
+          "first_tick": 26,
+          "last_tick": 2658
+        }
+      ],
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "10r",
+        "10r",
+        "10r"
+      ]
+    },
+    "tick-timer": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "tick"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          518224,
+          523214,
+          563294
+        ],
+        "p99": [
+          9804356,
+          8526564,
+          8736222
+        ],
+        "max": [
+          43613207,
+          50566494,
+          41597197
+        ],
+        "median_of_p50": 523214,
+        "median_of_p99": 8736222,
+        "largest": 50566494
+      },
+      "message_passing_ns": {
+        "p50": [
+          34509,
+          33061,
+          43938
+        ],
+        "p99": [
+          198642,
+          143155,
+          169177
+        ],
+        "max": [
+          923628,
+          875416,
+          739594
+        ],
+        "median_of_p50": 34509,
+        "median_of_p99": 169177,
+        "largest": 923628
+      },
+      "command_ready_ns": {
+        "p50": [
+          570047,
+          577236,
+          616855
+        ],
+        "p99": [
+          10131497,
+          8643026,
+          8972332
+        ],
+        "max": [
+          44033898,
+          50595445,
+          41764352
+        ],
+        "median_of_p50": 577236,
+        "median_of_p99": 8972332,
+        "largest": 50595445
+      },
+      "commands_later_than_1ms": [
+        644,
+        623,
+        630
+      ],
+      "commands_after_next_release": [
+        31,
+        21,
+        21
+      ],
+      "where_commands_overran": [
+        {
+          "count": 31,
+          "first_tick": 423,
+          "last_tick": 2730
+        },
+        {
+          "count": 21,
+          "first_tick": 6,
+          "last_tick": 2618
+        },
+        {
+          "count": 21,
+          "first_tick": 191,
+          "last_tick": 2873
+        }
+      ],
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "10r",
+        "10r",
+        "10r"
+      ]
+    },
+    "clients-below": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          286021,
+          298793,
+          307067
+        ],
+        "p99": [
+          647327,
+          699979,
+          675617
+        ],
+        "max": [
+          1167240,
+          1509191,
+          1560679
+        ],
+        "median_of_p50": 298793,
+        "median_of_p99": 675617,
+        "largest": 1560679
+      },
+      "message_passing_ns": {
+        "p50": [
+          22892,
+          23390,
+          25466
+        ],
+        "p99": [
+          87881,
+          100126,
+          105175
+        ],
+        "max": [
+          253659,
+          172105,
+          332632
+        ],
+        "median_of_p50": 23390,
+        "median_of_p99": 100126,
+        "largest": 332632
+      },
+      "command_ready_ns": {
+        "p50": [
+          324424,
+          343249,
+          351110
+        ],
+        "p99": [
+          688206,
+          742295,
+          733444
+        ],
+        "max": [
+          1179770,
+          1537897,
+          1577741
+        ],
+        "median_of_p50": 343249,
+        "median_of_p99": 733444,
+        "largest": 1577741
+      },
+      "commands_later_than_1ms": [
+        1,
+        7,
+        6
+      ],
+      "commands_after_next_release": [
+        0,
+        0,
+        0
+      ],
+      "where_commands_overran": [
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        },
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        },
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        }
+      ],
+      "status_reads": {
+        "total": 20485319,
+        "consistent": 20485300,
+        "torn": 0,
+        "writer_inside_a_write": 19,
+        "failed_opens": 0,
+        "failed_requests": 0,
+        "counter_went_backwards": 0,
+        "per_run": [
+          6904808,
+          6779644,
+          6800867
+        ],
+        "client_priority": [
+          8
+        ]
+      },
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "8r",
+        "8r",
+        "8r"
+      ]
+    },
+    "clients-equal": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          303770,
+          317276,
+          310174
+        ],
+        "p99": [
+          626464,
+          706943,
+          678685
+        ],
+        "max": [
+          5330377,
+          1533683,
+          1414070
+        ],
+        "median_of_p50": 310174,
+        "median_of_p99": 678685,
+        "largest": 5330377
+      },
+      "message_passing_ns": {
+        "p50": [
+          18133,
+          18892,
+          18373
+        ],
+        "p99": [
+          108309,
+          128278,
+          125657
+        ],
+        "max": [
+          249805,
+          233220,
+          238157
+        ],
+        "median_of_p50": 18373,
+        "median_of_p99": 125657,
+        "largest": 249805
+      },
+      "command_ready_ns": {
+        "p50": [
+          345260,
+          363106,
+          353352
+        ],
+        "p99": [
+          675057,
+          748974,
+          716611
+        ],
+        "max": [
+          5396279,
+          1563987,
+          1476094
+        ],
+        "median_of_p50": 353352,
+        "median_of_p99": 716611,
+        "largest": 5396279
+      },
+      "commands_later_than_1ms": [
+        3,
+        6,
+        5
+      ],
+      "commands_after_next_release": [
+        0,
+        0,
+        0
+      ],
+      "where_commands_overran": [
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        },
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        },
+        {
+          "count": 0,
+          "first_tick": null,
+          "last_tick": null
+        }
+      ],
+      "status_reads": {
+        "total": 20880561,
+        "consistent": 20880542,
+        "torn": 0,
+        "writer_inside_a_write": 19,
+        "failed_opens": 0,
+        "failed_requests": 0,
+        "counter_went_backwards": 0,
+        "per_run": [
+          7078452,
+          6723323,
+          7078786
+        ],
+        "client_priority": [
+          9
+        ]
+      },
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "9r",
+        "9r",
+        "9r"
+      ]
+    },
+    "observer-loss": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          292137,
+          289777,
+          290799
+        ],
+        "p99": [
+          4268762,
+          2739345,
+          2699580
+        ],
+        "max": [
+          41994401,
+          45022243,
+          42655619
+        ],
+        "median_of_p50": 290799,
+        "median_of_p99": 2739345,
+        "largest": 45022243
+      },
+      "message_passing_ns": {
+        "p50": [
+          10010,
+          10157,
+          13015
+        ],
+        "p99": [
+          99719,
+          112493,
+          113274
+        ],
+        "max": [
+          248776,
+          563218,
+          414384
+        ],
+        "median_of_p50": 10157,
+        "median_of_p99": 112493,
+        "largest": 563218
+      },
+      "command_ready_ns": {
+        "p50": [
+          331349,
+          330435,
+          331965
+        ],
+        "p99": [
+          4281718,
+          2783269,
+          2704167
+        ],
+        "max": [
+          42020092,
+          45431296,
+          42683467
+        ],
+        "median_of_p50": 331349,
+        "median_of_p99": 2783269,
+        "largest": 45431296
+      },
+      "commands_later_than_1ms": [
+        119,
+        105,
+        103
+      ],
+      "commands_after_next_release": [
+        12,
+        11,
+        14
+      ],
+      "where_commands_overran": [
+        {
+          "count": 12,
+          "first_tick": 1109,
+          "last_tick": 1376,
+          "device_absent_ticks": [
+            995,
+            1495
+          ],
+          "inside_absence": 12,
+          "outside_absence": 0
+        },
+        {
+          "count": 11,
+          "first_tick": 1059,
+          "last_tick": 1446,
+          "device_absent_ticks": [
+            997,
+            1497
+          ],
+          "inside_absence": 11,
+          "outside_absence": 0
+        },
+        {
+          "count": 14,
+          "first_tick": 1011,
+          "last_tick": 1441,
+          "device_absent_ticks": [
+            996,
+            1496
+          ],
+          "inside_absence": 14,
+          "outside_absence": 0
+        }
+      ],
+      "status_reads": {
+        "total": 18064155,
+        "consistent": 18064128,
+        "torn": 0,
+        "writer_inside_a_write": 27,
+        "failed_opens": 25729,
+        "failed_requests": 12,
+        "counter_went_backwards": 0,
+        "per_run": [
+          6015368,
+          5991783,
+          6057004
+        ],
+        "client_priority": [
+          8
+        ]
+      },
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "8r",
+        "8r",
+        "8r"
+      ]
+    },
+    "governor-stall": {
+      "runs": 3,
+      "replies": [
+        999,
+        999,
+        999
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": false,
+      "exit_codes": [
+        3,
+        3,
+        3
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          498159,
+          497867,
+          488797
+        ],
+        "p99": [
+          8137247,
+          14763925,
+          10276413
+        ],
+        "max": [
+          18064811,
+          46992229,
+          35844937
+        ],
+        "median_of_p50": 497867,
+        "median_of_p99": 10276413,
+        "largest": 46992229
+      },
+      "message_passing_ns": {
+        "p50": [
+          27439,
+          28304,
+          31006
+        ],
+        "p99": [
+          183503,
+          175428,
+          233417
+        ],
+        "max": [
+          425116,
+          756264,
+          721256
+        ],
+        "median_of_p50": 28304,
+        "median_of_p99": 183503,
+        "largest": 756264
+      },
+      "command_ready_ns": {
+        "p50": [
+          541305,
+          547859,
+          545465
+        ],
+        "p99": [
+          8275470,
+          14853774,
+          10619435
+        ],
+        "max": [
+          18136360,
+          47018290,
+          36587045
+        ],
+        "median_of_p50": 545465,
+        "median_of_p99": 10619435,
+        "largest": 47018290
+      },
+      "commands_later_than_1ms": [
+        185,
+        216,
+        218
+      ],
+      "commands_after_next_release": [
+        3,
+        12,
+        13
+      ],
+      "where_commands_overran": [
+        {
+          "count": 3,
+          "first_tick": 55,
+          "last_tick": 363
+        },
+        {
+          "count": 12,
+          "first_tick": 285,
+          "last_tick": 995
+        },
+        {
+          "count": 13,
+          "first_tick": 419,
+          "last_tick": 997
+        }
+      ],
+      "fail_safe": [
+        {
+          "tick": 1000,
+          "error": "ETIMEDOUT",
+          "elapsed_ms": 101,
+          "wheel_torque_bits": "0000000000000000",
+          "zero_torque": true
+        },
+        {
+          "tick": 1000,
+          "error": "ETIMEDOUT",
+          "elapsed_ms": 103,
+          "wheel_torque_bits": "0000000000000000",
+          "zero_torque": true
+        },
+        {
+          "tick": 1000,
+          "error": "ETIMEDOUT",
+          "elapsed_ms": 103,
+          "wheel_torque_bits": "0000000000000000",
+          "zero_torque": true
+        }
+      ],
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "10r",
+        "10r",
+        "10r"
+      ]
+    },
+    "spin-below": {
+      "runs": 3,
+      "replies": [
+        2900,
+        2900,
+        2900
+      ],
+      "every_reply_equal_to_recorded": true,
+      "every_recorded_request_answered": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timer": [
+        "high-resolution"
+      ],
+      "wake_late_ns": {
+        "p50": [
+          720434,
+          697772,
+          645776
+        ],
+        "p99": [
+          4700021077,
+          4695449423,
+          4693691128
+        ],
+        "max": [
+          4989519914,
+          4983885393,
+          4981117233
+        ],
+        "median_of_p50": 697772,
+        "median_of_p99": 4695449423,
+        "largest": 4989519914
+      },
+      "message_passing_ns": {
+        "p50": [
+          25048,
+          22962,
+          23429
+        ],
+        "p99": [
+          179207,
+          223567,
+          197455
+        ],
+        "max": [
+          1128221,
+          3741860,
+          5412220
+        ],
+        "median_of_p50": 23429,
+        "median_of_p99": 197455,
+        "largest": 5412220
+      },
+      "command_ready_ns": {
+        "p50": [
+          776668,
+          745391,
+          700998
+        ],
+        "p99": [
+          4700025496,
+          4695453980,
+          4693699341
+        ],
+        "max": [
+          4989547338,
+          4983899924,
+          4981134606
+        ],
+        "median_of_p50": 745391,
+        "median_of_p99": 4695453980,
+        "largest": 4989547338
+      },
+      "commands_later_than_1ms": [
+        1053,
+        1049,
+        1000
+      ],
+      "commands_after_next_release": [
+        515,
+        520,
+        523
+      ],
+      "where_commands_overran": [
+        {
+          "count": 515,
+          "first_tick": 12,
+          "last_tick": 2419
+        },
+        {
+          "count": 520,
+          "first_tick": 173,
+          "last_tick": 2730
+        },
+        {
+          "count": 523,
+          "first_tick": 5,
+          "last_tick": 2848
+        }
+      ],
+      "spin": {
+        "duration_ms": [
+          5000.8,
+          5009.7,
+          5009.7
+        ],
+        "priority": [
+          8
+        ],
+        "releases_during_load": [
+          500,
+          501,
+          501
+        ],
+        "commands_after_next_release_during_load": [
+          499,
+          499,
+          499
+        ],
+        "commands_after_next_release_outside_load": [
+          16,
+          21,
+          24
+        ],
+        "longest_wake_late_during_load_ms": [
+          4989.5,
+          4983.9,
+          4981.1
+        ]
+      },
+      "observer_user": [
+        [
+          1000,
+          1000
+        ]
+      ],
+      "observer_priority_at_snapshot": [
+        "10r",
+        "10r",
+        "10r"
+      ]
+    }
+  }
+}

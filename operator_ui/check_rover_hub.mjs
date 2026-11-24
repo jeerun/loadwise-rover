@@ -285,11 +285,31 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     const scoutSource = (await readFile(results.scout.source, "utf8")).split(/\r?\n/);
     for (const [call, sites] of Object.entries(results.scout.call_sites))
       for (const line of sites) assert.ok(scoutSource[line - 1].split("//")[0].includes(call + "("), call + " at line " + line);
+    // The service card is the audit of the registered interference series, row for row, and quotes the raw guest record.
+    const serviceAudit = JSON.parse(await readFile("results/scout-interference/audit.json", "utf8"));
+    const servicePlan = JSON.parse(await readFile("results/scout-interference/plan.json", "utf8"));
+    const service = results.service;
+    assert.deepEqual(service.rows.map(row => [row.name, row.replies, row.ready_p50_ns, row.ready_p99_ns, row.ready_max_ns, row.overruns]),
+      Object.entries(serviceAudit.conditions).map(([key, row]) => [key, row.replies, row.command_ready_ns.median_of_p50, row.command_ready_ns.median_of_p99,
+        row.command_ready_ns.largest, row.commands_after_next_release]));
+    assert.ok(Object.values(serviceAudit.conditions).every(row => row.every_reply_equal_to_recorded) && serviceAudit.runs === 21);
+    assert.ok(servicePlan.registered_utc < serviceAudit.first_run_utc && service.registered_utc === servicePlan.registered_utc);
+    const reads = Object.values(serviceAudit.conditions).filter(row => row.status_reads).map(row => row.status_reads);
+    assert.deepEqual([service.status_reads.total, service.status_reads.torn], [reads.reduce((sum, item) => sum + item.total, 0), 0]);
+    const sampleRecord = gunzipSync(await readFile("results/scout-interference/runs/block1-clients-below/guest.txt.gz")).toString();
+    for (const item of service.terminal.slice(0, 5)) for (const line of item.output.split("\n"))
+      assert.ok(sampleRecord.replace(/[ \t]{2,}/g, "  ").includes(line.replace(/[ \t]{2,}/g, "  ").trim()), "quoted guest line " + line);
+    for (const [name, site] of Object.entries(service.sites))
+      assert.ok((await readFile(site.file, "utf8")).split(/\r?\n/)[site.line - 1].split("//")[0].includes(name + "("), name + " at " + site.file + ":" + site.line);
+    expected.push("The scout governor as a QNX service", "/dev/loadwise/scout", "loadwise scout governor", "resmgr_attach", "slog2_register",
+      service.status_reads.total.toLocaleString("en-US"), "ETIMEDOUT after " + serviceAudit.conditions["governor-stall"].fail_safe.map(item => item.elapsed_ms).join(", ") + " ms",
+      "Windows Hypervisor Platform", "LWSFAIL1 1000 ETIMEDOUT", "2,900 in each of 3 runs");
     for (const phrase of expected) assert.ok(text.includes(phrase), "results mention " + phrase);
+    assert.equal(await evaluate(`document.querySelectorAll("#scout-service tbody tr").length`), 7);
     for (const command of target.commands) for (const part of [command.command, ...command.output.trim().split("\n")]) assert.ok(text.includes(part), "terminal line " + part);
     for (const key of ["starter_124_checks", "lw1_checks", "lw2_checks", "reply_after_receive"])
       assert.ok(text.includes(proof.steps.find(s => s.step === key).stdout.trim().split("\n").at(-1)), "suite output " + key);
-    assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 7);
+    assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 8);
     assert.equal(await evaluate(`document.querySelectorAll("#scout-on-qnx tbody tr").length`), 4);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .receipts tr").length`), results.receipts.length);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .docked").length`), 7);
@@ -309,6 +329,14 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-scout");
+    await evaluate(`(document.getElementById("scout-service").scrollIntoView({block:"start"}),true)`);
+    await sleep(200);
+    await shot(name + "-results-service");
+    await evaluate(`(document.querySelector("#scout-service .scroll").scrollIntoView({block:"start"}),true)`);
+    await sleep(200);
+    await shot(name + "-results-service-table");
+    await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
+    await sleep(200);
     await tap(top("#scout-on-qnx .go"), "Watch the fall on QNX commands");
     assert.equal((await hub()).view, "scoutqnx");
     await tap(top("#tab-results"), "QNX results again");
