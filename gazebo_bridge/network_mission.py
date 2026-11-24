@@ -252,6 +252,9 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     if terminate_native is not None:
         result["expiry_after_stop_request_ms"]=(1000*(expired_at-faults[0]["host_elapsed_s"]) if expired_at is not None else None)
     if capture:
+        interval_file = out/"physics_step_timing.csv.gz"
+        pacing.write_intervals(interval_file)
+        result["physics_step_pacing"]["interval_capture"] = dict(file=interval_file.name, sha256=sha(interval_file))
         with gzip.open(out/"packets.csv.gz","wt",encoding="ascii",newline="") as stream:
             writer=csv.writer(stream,lineterminator="\n")
             writer.writerow(("host_elapsed_s","direction","datagram_ascii"))

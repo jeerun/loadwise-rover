@@ -1,4 +1,8 @@
+import csv
+import gzip
+import tempfile
 import unittest
+from pathlib import Path
 
 from gazebo_bridge.step_pacing import StepPacing
 
@@ -16,6 +20,12 @@ class StepPacingTests(unittest.TestCase):
         self.assertEqual(report["starts_more_than_two_periods_apart"], 1)
         self.assertEqual(report["host_interval_ms"], {"p50": 3, "p95": 5, "p99": 5, "max": 5})
         self.assertAlmostEqual(report["achieved_sim_to_wall"], 0.5)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "intervals.csv.gz"
+            pacing.write_intervals(path)
+            with gzip.open(path, "rt", newline="") as stream:
+                rows = list(csv.reader(stream))
+        self.assertEqual(rows[1:], [["11", "3000000", "1000000"], ["12", "5000000", "5000000"]])
 
     def test_discontinuous_iteration_sequence_does_not_imply_a_complete_simulation_span(self):
         pacing = StepPacing(0.002)
