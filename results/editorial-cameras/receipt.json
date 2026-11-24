@@ -1,0 +1,119 @@
+{
+  "schema": "loadwise-editorial-cameras/1",
+  "mode": "RECORDED REPLAY",
+  "run_id": "curve-679b334662d8ded6",
+  "profile": "raised_offset",
+  "policy": "adaptive",
+  "time_sim_s": 3.8,
+  "command": {
+    "authority": "QNX",
+    "run_id": "curve-679b334662d8ded6",
+    "sequence": 235,
+    "source_seq": 189,
+    "source_tick": 190,
+    "sample_time_s": 3.8,
+    "reason": "TURN",
+    "steer_reason": "STEER_REQUEST_INFEASIBLE",
+    "requested_speed_mps": 3.15,
+    "approved_speed_mps": 0.9904927527026255,
+    "observed_speed_mps": 0.9928248598143383,
+    "applied_target_mps": 0.9904927527026255,
+    "curvature_1pm": 0.8648328644597381
+  },
+  "renderer": "Isaac Sim 6.2.0",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303",
+  "stage_sha256": "3e4eec6350b9f4a0c1f77c9bfba33d635390e516623b37fa0b323173a28989ce",
+  "native_receipt_sha256": "abcf977e8cd63342a9a9e02f4ca9a39001e6f12e8a29f8bfd1dd2e50c1fb347d",
+  "source_files": {
+    "world.sdf": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073",
+    "mission.json": "e6ddeb3837ac8319e1821e7e30026626fe5da4370bdd2885fccc9bd1009f0b80",
+    "poses.json.gz": "388cc31c3d18898c3db54a7df97a2ac7f17bf20c0b9e8fdc84dff99482eda167"
+  },
+  "geometry_sources_lf": {
+    "industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "render_replay.py": "80e8f4837793039af4fc124f2d8ab1d34b9a10694746162309c95a34608b051f"
+  },
+  "camera_source_sha256_lf": "66a451c45aec385b4c7bb69ef0ee922b73b2efbd1a7d246f3c64a11e4abbf618",
+  "textures_sha256": {
+    "consignment.png": "d81c34491cd2c2c36e7930463912c2de22d3f0b717a2f3aedf5cf16025955676",
+    "epoxy-normal.png": "be0bc27b34083df47756522568f5d56251e1c7ba19d745d1b84fb5eefc31384f",
+    "epoxy-roughness.png": "1144bc27f1a797e46197f2d20a9a5782a56a385e4aa80ee931c4495cab6aab3c",
+    "epoxy-srgb.png": "ff7113d91b5c03cabf79e45169a86e1eeeb43e5d5046cf361a9aae0255f9b703",
+    "plate.png": "29f7dc01ddb4ebba012dd0c7bb9dca18a225ace0765f8f6e6f38970c7948fee4"
+  },
+  "shots": [
+    {
+      "key": "turn",
+      "file": "turn.jpg",
+      "sha256": "6f527fa0cc5d40156ccf5894ebe6ae867bf6f4a8561ac9b6ff7ba66601c47daa",
+      "camera": {
+        "eye_m": [
+          7.784072082549558,
+          1.690121763655851,
+          0.9799999000150027
+        ],
+        "target_m": [
+          5.28154127621098,
+          0.5891042121373877,
+          0.4899999871837063
+        ],
+        "focal_mm": 34.0,
+        "horizontal_aperture_mm": 36.0,
+        "vertical_aperture_mm": 20.25,
+        "f_stop": 0.0
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "render_mode": "PathTracing",
+      "requested_samples": 128,
+      "mean_rgb": 123.24120498971193,
+      "p05_p95_rgb": [
+        27.0,
+        181.0
+      ]
+    },
+    {
+      "key": "low",
+      "file": "low.jpg",
+      "sha256": "4b8fe624530f474937e89e461c463dd7982fbe38610578987812f7a45f0284c3",
+      "camera": {
+        "eye_m": [
+          5.074054142931256,
+          3.051592597338447,
+          0.780000060068597
+        ],
+        "target_m": [
+          5.508928119681851,
+          0.6684466561150829,
+          0.4899999787311444
+        ],
+        "focal_mm": 34.0,
+        "horizontal_aperture_mm": 36.0,
+        "vertical_aperture_mm": 20.25,
+        "f_stop": 0.0
+      },
+      "resolution": [
+        1920,
+        1080
+      ],
+      "render_mode": "PathTracing",
+      "requested_samples": 128,
+      "mean_rgb": 112.76406989454732,
+      "p05_p95_rgb": [
+        17.0,
+        199.0
+      ]
+    }
+  ],
+  "wheel_gap_m": {
+    "fl": -8.064499776305745e-09,
+    "fr": -3.130650912119837e-08,
+    "rl": -8.061016257276954e-09,
+    "rr": -3.1303025602169576e-08
+  }
+}

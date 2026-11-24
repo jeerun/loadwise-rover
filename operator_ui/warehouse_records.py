@@ -62,6 +62,21 @@ def build(receipts):
                       "applied_curvature": float(row["curvature_1pm"]),
                       "position": [float(row["x_m"]), float(row["y_m"])], "resolution": shot["resolution"]}
     movie = gallery["movie"]
+    editorial = receipts.json("results/editorial-cameras/receipt.json")
+    overview = shots["overview"]
+    stage = sources[overview["profile"]][0]
+    command = editorial["command"]
+    if (editorial["schema"] != "loadwise-editorial-cameras/1" or editorial["mode"] != "RECORDED REPLAY"
+            or editorial["run_id"] != overview["run"] or editorial["time_sim_s"] != overview["time"]
+            or command["sequence"] != overview["sequence"] or command["source_seq"] != overview["source"]
+            or any(editorial[key] != stage[key] for key in ("stage_sha256", "source_files", "native_receipt_sha256"))):
+        raise ValueError("Turn portrait and warehouse telemetry refer to different samples")
+    turn, = [s for s in editorial["shots"] if s["key"] == "turn" and s["file"] == "turn.jpg"]
+    picture = receipts.raw("results/editorial-cameras/turn.jpg")
+    if hashlib.sha256(picture).hexdigest() != turn["sha256"]:
+        raise ValueError("Turn portrait differs from its capture receipt")
+    overview["hero"] = {"image": "data:image/jpeg;base64," + base64.b64encode(picture).decode("ascii"),
+                        "resolution": turn["resolution"]}
     raw = receipts.raw(BASE + "industrial/Aisle-Run.mp4")
     if (movie["file"] != "Aisle-Run.mp4" or movie["run_id"] != shots["aisle"]["run"]
             or hashlib.sha256(raw).hexdigest() != movie["sha256"] or movie["resolution"] != [1920, 1080]):

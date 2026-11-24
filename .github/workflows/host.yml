@@ -129,6 +129,8 @@ jobs:
       - run: python -m isaac_bridge.check_atlas --negative
       - run: python -m isaac_bridge.check_station --saved results/vehicle-atlas
       - run: python -m isaac_bridge.check_product --negative
+      - name: Verify RTX camera framing against the recorded QNX turn
+        run: python -m isaac_bridge.check_editorial_camera
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit

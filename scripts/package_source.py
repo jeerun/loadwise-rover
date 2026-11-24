@@ -40,6 +40,7 @@ def verify_recorded_trials(extracted, scratch):
                    cwd=extracted, check=True)
     if (extracted/"results/product-studio").is_dir():
         subprocess.run([sys.executable, "-m", "isaac_bridge.check_product", "--negative"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_editorial_camera"], cwd=extracted, check=True)
     geometry_page = scratch / "atlas-source.html"
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--geometry-page", str(geometry_page)],
                    cwd=extracted, check=True)

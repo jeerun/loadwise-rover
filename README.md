@@ -2,9 +2,9 @@
 
 A warehouse engineer moves the same 30 kg box from a low central mount to a higher, offset rack. How quickly can the rover still deliver it? LoadWise runs the mission with a **QNX 8.0 motion governor**. GuardianLab records the request, the command QNX approved and the motion the physics engine measured, so the engineer can compare racks and replay a failure.
 
-[![The recorded QNX turn with requested, approved and measured speed beside the rover](results/rover-site/desktop-warehouse-overview.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
+[![Raised-offset rover in the Turn camera beside its recorded QNX decision](results/rover-site/desktop-warehouse-turn.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
 
-**Inspect a native decision.** Open the offline console at 3.80 simulation seconds. The raised-offset rover requests **3.150 m/s**, QNX approves **0.990 m/s** for the turn, and Gazebo measures **0.993 m/s**. Follow observation **189** to command **235**. Select **Guest terminal** for the target evidence or **Controller loss** for the separate trial that stopped the native process while the plant kept moving. [Open the console](submission/LoadWise-Rover.html#cargo/warehouse) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)
+**Inspect a native decision.** Download or clone the repository and open `submission/LoadWise-Rover.html` locally in Chrome or Edge. The **Turn** camera shows the raised-offset rack at 3.80 simulation seconds. The rover requests **3.150 m/s**, QNX approves **0.990 m/s**, and Gazebo measures **0.993 m/s**. Expand **Command & payload details** to follow state **189** into command **235**. **Guest terminal** opens the target transcript. **Controller loss** shows a separate run in which the host took over braking. [Phone view](results/rover-site/mobile-warehouse-turn.jpg) · [Camera and sample provenance](results/editorial-cameras/README.md) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)
 
 **Choose a rack.** Across three matched blocks on the same route, both the fixed conservative policy and the adaptive policy docked in all nine runs apiece. The median paired time saving was **1.66 simulated seconds** for the low rack and **0.62 seconds** for the raised, centered rack. For the raised, offset rack, adaptation was **0.08 seconds slower in one block**. Each vehicle ran its own trajectory. [Compare payloads](submission/LoadWise-Rover.html#cargo/loads) · [All nine paired results](results/qnx_curved_replicates/report.md)
 
@@ -18,11 +18,11 @@ To see what runs inside the guest, follow the two four-wheel threads across a re
 
 **Machine crossing.** Two industrial transfer vehicles cross the playable yard. A separate Gazebo trial records a 48 kg rail-guided shuttle meeting a QNX-governed forklift. Early visibility left 217.35 mm of projected clearance and the forklift docked at 23.52 s. Late visibility produced right-tine contact at 10.598 s. [Drive the yard](submission/Drive-3D.html) · [Compare the physical trials](submission/Shuttle-Crossing.html)
 
-**Vehicle photography.** Inspect the [Scout jaws and mast in 4K](results/product-studio/scout-grip.jpg), [Scout during recovery in 4K](results/product-studio/scout-recovery.jpg), or [the loaded forklift in 4K](results/product-studio/four-wheel-lift.jpg). The [four-second recovery clip](results/product-studio/motion/Scout-Recovery.mp4) follows the original QNX-controlled Gazebo recording under inspection lighting. [Frames, camera and verification](results/product-studio/README.md)
+**Two-wheel Scout.** Open **2-wheel Scout → QNX replay**. Choose **Specimen lift** to inspect the guided jaws holding 4 g at 6.00 s, or **Front fall** to seek a different run at 17.44 s. Each photograph opens its own recorded experiment and camera. The accompanying four-second recovery clip follows the QNX-controlled Gazebo recording under inspection lighting. [Scout replay](submission/LoadWise-Rover.html#scout/qnx) · [4K grip](results/product-studio/scout-grip.jpg) · [4K front fall](results/product-studio/scout-recovery.jpg) · [Recovery clip](results/product-studio/motion/Scout-Recovery.mp4) · [Loaded forklift](results/product-studio/four-wheel-lift.jpg) · [Camera provenance](results/product-studio/README.md)
 
 **Inspect the vehicles.** The offline Vehicle Studio lets you orbit the four-wheel rover, forklift, leveling axles and balancing scout across 30 archived physical trials. Use **Vehicle detail**, move the time slider and toggle **Show source shapes** to compare the rendered panels with the original experiment geometry. [Vehicle Studio](submission/Simulation-Library.html) · [Full-resolution chassis camera](results/replay-cameras/industrial/detail.jpg) · [Aisle film](results/replay-cameras/industrial/Aisle-Run.mp4)
 
-Switch the Warehouse camera to inspect the body at floor level, the rack overhead or the chassis in detail. Each image carries its own native run and command. [Camera records](results/replay-cameras/industrial/gallery.json) · [Separate nine-trial native recheck](results/native-recheck-20261124/route01/report.md)
+Switch from **Turn** to **Overhead** to see the same physical instant from above. **Aisle** and **Chassis** show the separate low-rack sample. **View at 100%** opens each photograph at its recorded resolution. [Turn camera receipt](results/editorial-cameras/receipt.json) · [Industrial camera records](results/replay-cameras/industrial/gallery.json) · [Separate nine-trial native recheck](results/native-recheck-20261124/route01/report.md)
 
 **A matched turn.** [View the split-screen frame](results/replay-cameras/motion/matched-turn.jpg)
 
@@ -93,7 +93,7 @@ The [four-corner witness deck](hardware/witness-deck/README.md) is a separate pr
 Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out the judging candidate. The repository's default branch is `main`. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
 
 ```powershell
-git clone --depth 1 --branch feat/qnx-first-review https://github.com/jeerun/loadwise-rover.git
+git clone --depth 1 --branch feat/warehouse-review-desk https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
 .\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe runtime/build.py

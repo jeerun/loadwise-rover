@@ -1,0 +1,76 @@
+html[data-scout-studio] {
+  background: #f3efe6;
+  color: #252724;
+  --ink: #252724;
+  --line: #b8b6aa;
+}
+.scout-studio {
+  display: grid;
+  grid-template-columns: minmax(185px, .65fr) minmax(0, 2fr);
+  gap: 10px clamp(16px, 2.7vw, 54px);
+  align-items: center;
+  padding: 5px 0 15px;
+  color: #222724;
+}
+.scout-studio-intro {min-width: 0}
+.scout-studio-platform {
+  display: block;
+  font: 600 10px/1.2 Consolas, monospace;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  color: #655f54;
+}
+.scout-studio h2 {
+  margin: 5px 0 4px;
+  font: 700 clamp(26px, 2.7vw, 46px)/.99 "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+.scout-studio-intro p {max-width: 31ch; color: #595b54; font: 14px/1.35 "Barlow", "Segoe UI", sans-serif}
+.scout-studio-choices {display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0}
+.scout-studio-shot {
+  display: grid;
+  grid-template-columns: minmax(0, min(58%, 256px)) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(7px, 1vw, 20px);
+  min-width: 0;
+  padding: 0 12px 0 0;
+  background: #252b2b;
+  color: #f3efe6;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.scout-studio-shot:hover {background: #343b3a}
+.scout-studio-shot:focus-visible {outline: 3px solid #d45325; outline-offset: 2px}
+.scout-studio-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.scout-studio-caption {display: grid; gap: 5px}
+.scout-studio-caption b {font: 650 clamp(15px, 1.4vw, 23px)/1.02 "Barlow Condensed", "Arial Narrow", Arial, sans-serif}
+.scout-studio-caption small {font: 11px/1.2 Consolas, monospace; color: #d0d2c8; white-space: nowrap}
+.scout-studio-arrow {align-self: end; padding-bottom: 9px; color: #ff8f5e; font: 20px/1 Arial, sans-serif}
+.scout-studio-message:not(:empty) {grid-column: 1/-1; color: #962e12; font-size: 13px}
+.scout-studio-message:empty {display: none}
+@media(max-width: 850px) {
+  .scout-studio {grid-template-columns: minmax(150px, .65fr) 2fr; column-gap: 12px}
+  .scout-studio-shot {position: relative; grid-template-columns: 1fr; row-gap: 0; padding: 0}
+  .scout-studio-caption {display: flex; align-items: baseline; justify-content: space-between; gap: 4px; padding: 7px 22px 7px 8px}
+  .scout-studio-caption small {font-size: 9px}
+  .scout-studio-arrow {position: absolute; right: 6px; bottom: 7px; padding: 0; font-size: 13px}
+}
+@media(max-width: 580px) {
+  .scout-studio {grid-template-columns: 1fr; padding: 2px 0 8px; gap: 7px}
+  .scout-studio-intro {display: flex; align-items: baseline; justify-content: space-between; gap: 5px}
+  .scout-studio-intro h2 {order: -1; margin: 0; font-size: 25px}
+  .scout-studio-platform {font-size: 8px; letter-spacing: .035em}
+  .scout-studio-intro p {display: none}
+  .scout-studio-choices {gap: 5px}
+  .scout-studio-caption {padding: 6px 18px 6px 6px}
+  .scout-studio-caption b {font-size: 14px}
+  .scout-studio-caption small {font-size: 8px}
+}

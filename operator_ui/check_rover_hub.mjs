@@ -8,6 +8,7 @@ import {pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {setTimeout as sleep} from "node:timers/promises";
 import {until, withBrowser} from "./chromium.mjs";
+import {checkScoutStudio} from "./check_scout_studio.mjs";
 
 const [python, chrome, html = "submission/LoadWise-Rover.html", out = "results/rover-site"] = process.argv.slice(2);
 if (!chrome) throw Error("Pass Python and Chromium executables.");
@@ -114,11 +115,21 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       heading:document.querySelector(".wh-heading h1").textContent,mode:document.querySelector(".wh-heading .wh-eyebrow").textContent})`);
     assert.equal(landing.camera, "overview"); assert.equal(landing.heading, "QNX motion governor");
     assert.match(landing.mode, /RECORDED REPLAY.*QNX 8\.0\.0.*x86_64/);
+    await evaluate(`document.fonts.load('600 32px "Barlow Condensed"').then(f=>f.length)`).then(n=>assert.equal(n,1));
     seen.layout_warehouse = await layout(name + " warehouse");
-    for (const key of ["aisle", "overview", "detail"]) {
+    const editorial = JSON.parse(await readFile("results/editorial-cameras/receipt.json"));
+    for (const key of ["overview", "overhead", "aisle", "detail"]) {
       await tap(top('#warehouse-panel button[data-camera="'+key+'"]'), "Warehouse " + key);
       await wait(() => evaluate(`document.querySelector(".wh-photo").complete && document.querySelector(".wh-photo").naturalWidth >= 1920 && document.querySelector("#warehouse-panel").dataset.camera === ${JSON.stringify(key)}`), name + " warehouse photo");
-      const wh = results.warehouse.shots[key];
+      const wh = results.warehouse.shots[key === "overhead" ? "overview" : key];
+      const shown = await evaluate(`document.querySelector(".wh-photo").currentSrc`);
+      const source = key === "overview" ? "results/editorial-cameras/turn.jpg" :
+        "results/replay-cameras/industrial/" + (key === "overhead" ? "overview" : key) + ".jpg";
+      assert.equal(sha(Buffer.from(shown.split(",")[1], "base64")),sha(await readFile(source)), source);
+      if (key === "overview") {
+        assert.equal(wh.run, editorial.run_id); assert.equal(wh.sequence, editorial.command.sequence);
+        assert.equal(wh.source, editorial.command.source_seq); assert.equal(wh.time, editorial.time_sim_s);
+      }
       const inspector = await evaluate(`document.querySelector(".wh-side").textContent`);
       assert.ok(inspector.includes(wh.run) && inspector.includes(wh.reason), "Warehouse pose and authority");
       const speed = await evaluate(`[...document.querySelectorAll(".wh-decision strong")].map(e=>e.textContent)`);
@@ -133,7 +144,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       const field = label => evaluate(`[...document.querySelectorAll(".wh-data dt")].find(e=>e.textContent===${JSON.stringify(label)}).nextElementSibling.textContent`);
       assert.equal(await field("Requested curvature"), (+observation[20]).toFixed(3)+" m⁻¹");
       assert.equal(await field("Applied curvature"), (+command[11]).toFixed(3)+" m⁻¹");
-      await shot(name + "-warehouse-" + key);
+      await shot(name + "-warehouse-" + (key === "overview" ? "turn" : key === "overhead" ? "overview" : key));
     }
     await evaluate(`([...document.querySelectorAll(".wh-tools button")].find(b=>b.textContent==="View at 100%").click(),true)`);
     await wait(() => evaluate(`document.querySelector(".wh-zoom").open && document.querySelector(".wh-scroll img").clientWidth===1920`), name + " original pixels");
@@ -326,6 +337,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await sleep(300);
     await shot(name + "-scoutqnx-transfer");
     seen.layout_scoutqnx = await layout(name + " scout QNX replay");
+    seen.scout_studio = await checkScoutStudio({name, inside, tap, wait, shot, cards:results.scout_studio, nativeFrames});
 
     // 3b. The second scout view replays the four floor drives of the scout without its hands, under host control.
     await tap(top('#hub-modes-scout [data-view="scout"]'), "Floor courses");
@@ -467,7 +479,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 8);
     assert.equal(await evaluate(`document.querySelectorAll("#scout-on-qnx tbody tr").length`), 4);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .receipts tr").length`), results.receipts.length);
-    await evaluate(`(document.getElementById("isaac-trials").scrollIntoView({block:"start"}),true)`);
+    await wait(() => evaluate(`[...document.querySelectorAll(".evidence-film img")].filter(i=>i.complete && i.naturalWidth===1920).length===2`), name + " matched turn pair");
+    await shot(name + "-results");
+    await tap(top(".evidence-film"), "Compare the recorded turn");
+    await wait(() => evaluate(`Math.abs(document.getElementById("isaac-trials").getBoundingClientRect().top-document.getElementById("panel-results").getBoundingClientRect().top)<65`), name + " jump to turn comparison");
     await wait(() => evaluate(`[...document.querySelectorAll("#isaac-trials img")].filter(img=>img.complete&&img.naturalWidth===1920).length === 2`), name + " offline RTX pair");
     for (const row of results.isaac.rows) {
       assert.ok((await evaluate(`document.getElementById("isaac-trials").textContent`)).includes(row.id));
@@ -490,7 +505,6 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .rolled").length`), 2);
     assert.ok(await evaluate(`(()=>{const p=document.getElementById("panel-results");return p.scrollWidth<=p.clientWidth&&p.scrollHeight>p.clientHeight;})()`), "results scroll vertically only");
     seen.layout_results = await layout(name + " results");
-    await shot(name + "-results");
     // The source references must be the real first call sites.
     for (const call of results.apis.flatMap(group => group.calls)) {
       const [source, line] = call.where.split(":");
@@ -607,6 +621,24 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.equal(await evaluate(`performance.getEntriesByType("resource").filter(r=>/^https?:/.test(r.name)).length+
       [...document.querySelectorAll("iframe")].reduce((n,f)=>n+(f.contentWindow.performance.getEntriesByType("resource").filter(r=>/^https?:/.test(r.name)).length),0)`), 0);
     report.viewports[name] = {width, height, mobile, ...seen};
+  }
+  report.breakpoints = {};
+  for (const [width, height] of [[320,640],[768,1024],[1024,768]]) {
+    await cdp("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor: 1, mobile: width < 800});
+    await cdp("Page.navigate", {url: file + "#cargo/warehouse"});
+    await wait(() => evaluate(`document.querySelector(".wh-photo")?.naturalWidth===1920`), "turn camera at " + width);
+    const frame = await evaluate(`(()=>{const img=document.querySelector(".wh-photo"),s=getComputedStyle(img),r=img.getBoundingClientRect();return {w:r.width,h:r.height,position:s.objectPosition,fit:s.objectFit};})()`);
+    const scale = frame.fit === "contain" ? Math.min(frame.w/1920,frame.h/1080) : Math.max(frame.w/1920,frame.h/1080);
+    const [px,py] = frame.position.split(" ").map(v=>parseFloat(v)/100);
+    // Bounds of the measured wheel and case envelope from the independent camera projection.
+    const left = (frame.w-1920*scale)*px, top = (frame.h-1080*scale)*py;
+    assert.ok(left+.320*1920*scale >= -1 && left+.662*1920*scale <= frame.w+1 &&
+      top+.153*1080*scale >= -1 && top+.957*1080*scale <= frame.h+1, "complete raised load and wheels at " + width);
+    await evaluate(`document.getElementById("tab-scout").click();true`);
+    await wait(async () => (await hub())?.ready.scoutqnx, "Scout at " + width);
+    const geometry = await evaluate(`(()=>{const sub=document.getElementById("hub-sub"),stage=document.getElementById("hub-stage");return {nav_w:sub.scrollWidth,nav_h:sub.clientHeight,stage_h:stage.clientHeight};})()`);
+    assert.ok(geometry.nav_w<=width && geometry.stage_h>=height*.58, "Scout navigation leaves room for the robot at " + width);
+    report.breakpoints[width] = {height, camera_frame:frame, scout:geometry};
   }
   assert.deepEqual(exceptions, []);
   assert.deepEqual(logs.filter(entry => entry.level === "error"), [], "no error reaches the browser console");

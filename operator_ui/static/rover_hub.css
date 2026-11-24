@@ -1,5 +1,11 @@
-:root{--ink:#1c2f2c;--deep:#1d3832;--deeper:#162b27;--cream:#f4f2e8;--paper:#fbfaf2;--line:#b3bdb0;--soft:#dfe3d6;--amber:#e8b451;--muted:#51625a;--good:#2f6b52;--mono:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace;
-  font:15px/1.4 "Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);font-synthesis:none}
+:root {
+  --ink:#202924; --deep:#202924; --deeper:#161e1a; --cream:#f5f2e9; --paper:#fffdf7;
+  --line:#aaa99c; --soft:#dfddd2; --amber:#df622d; --muted:#526058; --good:#2f6754;
+  --mono:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace;
+  --display:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif;
+  font:15px/1.4 "Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--cream); font-synthesis:none;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100dvh;overflow:hidden}
@@ -7,35 +13,47 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,iframe:focus-visible,.results:focus-visible{outline:3px solid #c9741f;outline-offset:2px}
 [hidden]{display:none!important}
 
-/* Vehicle bar */
-.hub-bar{display:flex;align-items:stretch;gap:clamp(10px,2vw,28px);padding:0 clamp(10px,2.6vw,40px);background:var(--deep);color:#f3efdc;min-height:58px}
-.hub-brand{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;white-space:nowrap}
-.hub-brand strong{font-size:21px;letter-spacing:-.06em}
-.hub-word{font-size:13px;color:#c9d3c0;letter-spacing:.02em}
-.hub-mark{background:#f3efdc;color:var(--deep);font:italic bold 21px Georgia,serif;padding:0 5px;letter-spacing:-3px}
-.hub-tabs{display:flex;align-items:stretch;gap:4px;flex:1;min-width:0}
-.hub-tabs button{display:flex;align-items:center;gap:10px;padding:7px 16px 5px;background:transparent;border:0;border-bottom:4px solid transparent;color:#d5ddcb;text-align:left;min-width:0}
-.hub-tabs button:hover{background:#27463e;color:#fff}
-.hub-tabs button[aria-selected=true]{background:var(--cream);color:var(--ink);border-bottom-color:var(--amber)}
-.hub-tabs svg{flex:none;width:34px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
-.hub-tabs svg .w{fill:currentColor;stroke:none}
-.hub-tabs span>b{display:block;font-size:16px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
-.hub-tabs small{display:block;font-size:11px;opacity:.82;white-space:nowrap}
-.hub-count{font-weight:750}
-.hub-tabs .hub-proof{margin-left:auto}
-.hub-tabs .hub-proof svg{width:22px;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;color:var(--amber)}
-.hub-tabs .hub-proof[aria-selected=true] svg{color:var(--good)}
+/* Vehicle navigation */
+.hub-bar {
+  display:flex; align-items:stretch; gap:clamp(24px,5vw,86px); padding:0 clamp(16px,3.25vw,64px);
+  min-height:64px; color:var(--ink); background:var(--paper); border-bottom:1px solid var(--ink);
+}
+.hub-brand {display:flex; align-items:center; gap:3px; color:inherit; text-decoration:none; white-space:nowrap}
+.hub-brand strong,.hub-word {font:600 30px/.9 var(--display); letter-spacing:-.035em}
+.hub-word {color:#6b7065}
+.hub-mark {
+  display:inline-flex; align-items:center; justify-content:center; gap:2px; margin-right:6px;
+  width:30px; height:26px; background:var(--amber); transform:skew(-12deg); overflow:hidden;
+}
+.hub-mark::before,.hub-mark::after,.hub-mark i {content:""; width:4px; height:16px; background:var(--deeper); transform:skew(-10deg)}
+.hub-tabs {display:flex; align-items:stretch; gap:clamp(16px,3vw,52px); flex:1; min-width:0}
+.hub-tabs button {
+  position:relative; display:flex; align-items:center; gap:9px; padding:0 2px;
+  background:transparent; border:0; color:#575f58; text-align:left;
+}
+.hub-tabs button:hover,.hub-modes button:hover {color:#a43e19}
+.hub-tabs button[aria-selected=true] {color:var(--ink)}
+.hub-tabs button[aria-selected=true]::after {content:""; position:absolute; inset:auto 0 0; height:4px; background:var(--amber)}
+.hub-tabs svg {flex:none; width:28px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7}
+.hub-tabs svg .w {fill:currentColor; stroke:none}
+.hub-tabs span>b {font-size:15px; font-weight:650; letter-spacing:-.02em; white-space:nowrap}
+.hub-count {font-weight:450}
+.hub-tabs .hub-proof {margin-left:auto}
+.hub-proof svg {width:17px; height:17px; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
 
-/* Mode bar */
-.hub-sub{display:flex;align-items:center;gap:8px 18px;padding:7px clamp(10px,2.6vw,40px);background:var(--cream);border-bottom:1px solid var(--line);min-height:50px}
-.hub-modes{display:flex;gap:0;flex:none;border:1px solid #7d8f82;border-radius:4px;overflow:hidden;background:var(--paper)}
-.hub-modes button{display:block;padding:5px 16px 4px;background:transparent;border:0;border-right:1px solid #9aa99c;text-align:left}
-.hub-modes button:last-child{border-right:0}
-.hub-modes button b{display:block;font-size:14px;font-weight:650}
-.hub-modes button small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap}
-.hub-modes button:hover{background:#eef0e4}
-.hub-modes button[aria-pressed=true]{background:var(--deep);color:#fbf7e6}
-.hub-modes button[aria-pressed=true] small{color:#cfd9c7}
+/* The second row lists the trials available for the selected vehicle. */
+.hub-sub {
+  display:flex; align-items:center; gap:clamp(12px,2vw,32px); min-height:41px;
+  padding:0 clamp(16px,3.25vw,64px); background:var(--cream); border-bottom:1px solid #c4c5b9;
+}
+.hub-modes {display:flex; align-items:stretch; gap:clamp(12px,2.4vw,36px); align-self:stretch; flex:none}
+.hub-modes button {
+  display:block; position:relative; padding:7px 1px; color:var(--muted);
+  background:transparent; border:0; text-align:left; font-size:12px;
+}
+.hub-modes button b {font-weight:570}
+.hub-modes button[aria-pressed=true] {color:var(--ink)}
+.hub-modes button[aria-pressed=true]::before {content:""; display:inline-block; vertical-align:2px; width:5px; height:5px; margin-right:7px; background:currentColor}
 .hub-note{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.35;color:var(--muted);max-width:118ch}
 .hub-note b{color:var(--ink);font-weight:650}
 .hub-note .tag{display:inline-block;font:600 10px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:0 6px;margin-right:7px;border:1px solid currentColor;border-radius:2px;vertical-align:1px}
@@ -60,14 +78,24 @@ body[data-view=results]{grid-template-rows:auto minmax(0,1fr)}
 /* Results */
 .results{position:absolute;inset:0;overflow:auto;padding:26px clamp(12px,4vw,64px) 44px;scroll-behavior:smooth}
 .results>*{max-width:1180px;margin-left:auto;margin-right:auto}
-.results h1{font:650 clamp(27px,3.5vw,46px)/1.06 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.045em;margin:4px 0 8px}
+.results h1{font:600 clamp(38px,5.8vw,84px)/.98 var(--display);letter-spacing:-.028em;margin:5px 0 14px}
+.evidence-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,.95fr);align-items:center;gap:clamp(20px,4vw,68px);padding:8px 0 32px}
+.evidence-intro .lede{font-size:15px;max-width:59ch}
+.evidence-link{background:transparent;border:0;border-bottom:1px solid currentColor;color:#884022;padding:0 0 2px;font-size:13px;font-weight:650}
+.evidence-film{display:block;min-width:0;text-align:left;padding:0;border:0;background:var(--ink);color:var(--paper)}
+.film-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.film-frame{display:block;position:relative;min-width:0}
+.film-frame img{display:block;width:100%;aspect-ratio:1.15;object-fit:cover}
+.film-frame span{position:absolute;bottom:0;left:0;background:var(--ink);padding:3px 8px;color:var(--paper);font:11px/1.4 var(--mono)}
+.film-caption{display:flex;justify-content:space-between;padding:9px 12px;font-size:13px;font-weight:600}
+.film-caption>span{color:#ffc190}
 .results h2{font-size:19px;letter-spacing:-.03em;margin:0 0 3px}
 .results p{margin:0}
 .kicker{font:600 10px/1.4 var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .lede{color:#44574e;max-width:78ch;font-size:15px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px;margin-bottom:26px;padding:0;list-style:none}
-.tiles li{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--good);padding:11px 13px 10px}
-.tiles strong{display:block;font:650 25px/1.1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.03em;color:var(--deep)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin-top:0;margin-bottom:26px;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.tiles li{border-bottom:1px solid var(--line);padding:9px 2px 13px}
+.tiles strong{display:block;font:600 34px/1 var(--display);color:var(--deep);font-variant-numeric:tabular-nums}
 .tiles span{display:block;font-size:12.5px;margin-top:3px}
 .tiles small{display:block;font:10.5px/1.35 var(--mono);color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 .card{background:var(--paper);border:1px solid var(--line);padding:16px 18px 15px;margin-top:14px}
@@ -133,38 +161,37 @@ body[data-view=results]{grid-template-rows:auto minmax(0,1fr)}
 .receipts td:last-child{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
 
 @media(max-width:900px){
-  .hub-tabs small{display:none}
-  .hub-tabs button{padding:7px 11px 5px;gap:7px}
-  .hub-tabs span>b{font-size:14.5px}
-  .hub-word{display:none}
+  .hub-bar{gap:27px; min-height:54px}
+  .hub-tabs{gap:18px}
+  .hub-tabs span>b{font-size:14px}
   .pair{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-  .hub-bar{flex-wrap:wrap;padding:0;gap:0;min-height:0}
-  .hub-brand{padding:6px 10px 5px;flex:1}
-  .hub-brand strong{font-size:18px}
-  .hub-mark{font-size:17px}
-  .hub-word{display:inline;font-size:12px}
-  .hub-tabs{order:3;flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #31504a}
-  .hub-tabs button{justify-content:center;padding:8px 6px 5px;gap:6px}
-  .hub-tabs button+button{border-left:1px solid #31504a}
-  .hub-tabs span>b{font-size:14px}
-  .hub-tabs svg{width:27px;height:18px}
-  .hub-tabs .hub-proof{position:absolute;top:0;right:0;margin:0;padding:6px 10px 5px;border-left:0;border-bottom-width:3px;height:38px}
-  .hub-tabs .hub-proof svg{width:17px;height:17px}
-  .hub-tabs .hub-proof span>b{font-size:13px}
-  .hub-bar{position:relative}
-  .hub-sub{flex-direction:column;align-items:stretch;gap:5px;padding:6px 8px 6px;min-height:0}
-  .hub-modes{display:grid;grid-template-columns:1fr 1fr}
-  #hub-modes-cargo{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hub-modes button{padding:5px 10px 4px;text-align:center}
-  .hub-modes button small{white-space:normal;font-size:10px;line-height:1.2}
-  .hub-note{font-size:11px;line-height:1.3}
-  .hub-note .tag{font-size:9px;margin-right:5px}
+  .hub-bar{min-height:0;display:grid;grid-template-columns:1fr auto;gap:0;padding:0 14px;position:relative}
+  .hub-brand{grid-column:1/-1;width:max-content;padding:10px 0 8px}
+  .hub-brand strong,.hub-word{font-size:25px}
+  .hub-mark{width:24px;height:21px}
+  .hub-mark::before,.hub-mark::after,.hub-mark i{height:12px;width:3px}
+  .hub-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hub-tabs button{justify-content:center;padding:5px 2px 8px;min-height:33px;gap:6px}
+  .hub-tabs span>b{font-size:13px}
+  .hub-tabs svg{width:22px;height:16px}
+  .hub-tabs .hub-proof{position:absolute;right:14px;top:5px;padding:4px 0}
+  .hub-tabs .hub-proof svg{width:15px}
+  .hub-tabs .hub-proof[aria-selected=true]::after{height:2px}
+  .hub-sub{flex-wrap:wrap;min-height:34px;gap:0;padding:0 10px}
+  .hub-modes{display:grid;width:100%;gap:2px}
+  #hub-modes-cargo{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #hub-modes-scout{grid-template-columns:1.2fr 1fr 1fr}
+  .hub-modes button{text-align:center;font-size:12px;padding:7px 0}
+  .hub-modes button[aria-pressed=true]::before{margin-right:4px;width:4px;height:4px}
+  .hub-note:not(:empty){padding:4px 0 7px;font-size:11px}
   .results{padding:16px 10px 34px}
   .card{padding:12px 11px}
-  .tiles{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:18px}
-  .tiles strong{font-size:21px}
+  .tiles{grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:18px}
+  .tiles strong{font-size:26px}
+  .evidence-opening{grid-template-columns:1fr;gap:14px;padding:0 0 18px}
+  .film-frame img{aspect-ratio:2.1}
   .term{font-size:11px;padding:10px}
   .term.raw{font-size:10.5px}
   .facts{grid-template-columns:minmax(0,1fr)}
@@ -183,3 +210,21 @@ body[data-view=results]{grid-template-rows:auto minmax(0,1fr)}
 #turn-film{display:block;width:100%;height:auto;aspect-ratio:16 / 9;margin:16px 0 0;background:#101b20}
 .native-sections{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 18px}
 .native-sections a{font-weight:600;color:var(--deep);text-underline-offset:.23em}
+
+/* Give the selected trial's provenance its own row below the vehicle controls. */
+@media(max-width:850px){
+  .hub-sub{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:0
+  }
+  #hub-modes-scout:not([hidden]){
+    display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));
+    gap:4px;width:100%;min-height:36px
+  }
+  #hub-modes-scout:not([hidden]) button{text-align:center}
+  .hub-note:not(:empty){padding:4px 0 7px}
+  body[data-view=results] .hub-sub{display:none}
+}
+@media(max-width:640px){
+  .hub-tabs button[role=tab]{min-height:40px}
+  .hub-tabs .hub-proof{top:0}
+}

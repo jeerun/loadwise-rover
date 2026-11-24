@@ -86,6 +86,7 @@
   function wire(view) {
     const frame = frames[view], doc = frame.contentDocument;
     doc.documentElement.dataset.hub = view;
+    if (view === "scoutqnx") window.loadwiseScoutHeader(frame.contentWindow, results.scout_studio, manifest.scout_studio_css);
     // Links between the standalone pages become switches on this page. Everything else opens beside it.
     doc.addEventListener("click", event => {
       const link = event.target.closest?.("a[href]");
@@ -332,16 +333,21 @@
       [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
     ];
     panel.append(
-      el("p", {class: "kicker", text: "Recorded results · QNX Global Hackathon"}),
-      el("h1", {text: "What ran on QNX"}),
-      el("p", {class: "lede", text: "Two C++17 programs are cross-built with the QNX SDP and executed on a QNX OS " + p.guest.release + " " + p.guest.processor +
-        " guest: the motion governor of the four-wheel cargo rover and the balance governor of the two-wheel scout. The Windows host supplied the physical plant. Each result below links to its recorded trial."}),
-      el("nav", {class: "native-sections", "aria-label": "Native execution evidence"}, Object.entries(NATIVE_SECTIONS).map(([id,label]) =>
-        el("a", {href: "#qnx-results/" + id, text: label}))),
-      el("button", {type: "button", class: "go", text: "Inspect GPU steering and QNX approval →",
-        onclick: () => $("gpu-turn").scrollIntoView({block: "start"})}),
-      el("button", {type: "button", class: "go", text: "Watch the loaded turn and inspect its QNX command →",
-        onclick: () => $("isaac-trials").scrollIntoView({block: "start"})}),
+      el("header", {class: "evidence-opening"},
+        el("div", {class: "evidence-intro"},
+          el("p", {class: "kicker", text: "Target recordings  /  QNX " + p.guest.release + "  /  " + p.guest.processor}),
+          el("h1", {text: "What ran on QNX"}),
+          el("p", {class: "lede", text: "The cargo rover’s motion governor and the scout’s balance governor ran on the guest. Follow a decision from the kernel to the wheels."}),
+          el("nav", {class: "native-sections", "aria-label": "Native execution evidence"}, Object.entries(NATIVE_SECTIONS).map(([id,label]) =>
+            el("a", {href: "#qnx-results/" + id, text: label}))),
+          el("button", {type: "button", class: "evidence-link", text: "Inspect GPU steering and QNX approval →",
+            onclick: () => $("gpu-turn").scrollIntoView({block: "start"})})),
+        el("button", {type: "button", class: "evidence-film", "aria-label": "Watch the loaded turn and inspect its QNX command",
+          onclick: () => $("isaac-trials").scrollIntoView({block: "start"})},
+          el("span", {class: "film-pair"}, r.isaac.photos.map(photo => el("span", {class: "film-frame"},
+            el("img", {src: photo.data, alt: photo.policy + " rover during the recorded turn"}),
+            el("span", {text: photo.policy})))),
+          el("span", {class: "film-caption"}, "Compare the recorded turn", el("span", {"aria-hidden": "true", text: "↗"})))),
       el("ul", {class: "tiles"}, tiles.map(([value, label, detail]) => el("li", {}, el("strong", {text: value}), el("span", {text: label}), el("small", {text: detail})))),
       el("section", {class: "card verify"}, el("h2", {text: "Where to verify it"}),
         el("dl", {class: "facts"}, verify.map(([name, where]) => [el("dt", {text: name}), el("dd", {}, where)]))),

@@ -1,35 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d3832"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f2e9"><meta name="color-scheme" content="light">
 <meta name="description" content="LoadWise Rover: drive the four-wheel cargo rover, replay the Gazebo runs steered by native QNX commands, watch the two-wheel scout balance and recover, and read the recorded QNX results.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3832'/%3E%3Cpath d='M6 25l5-18M13.5 25l5-18M21 25l5-18' stroke='%23e8b451' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23202924'/%3E%3Cpath d='M6 25l5-18M13.5 25l5-18M21 25l5-18' stroke='%23df622d' stroke-width='3.4'/%3E%3C/svg%3E">
 <title>LoadWise Rover</title><style>{{STYLE}}</style></head>
 <body data-view="warehouse" data-vehicle="cargo">
 <header class="hub-bar">
-  <a class="hub-brand" href="#cargo/warehouse" aria-label="LoadWise Rover, open the cargo rover"><span class="hub-mark" aria-hidden="true">///</span><strong>LoadWise</strong><span class="hub-word">Rover</span></a>
+  <a class="hub-brand" href="#cargo/warehouse" aria-label="LoadWise Rover, open the cargo rover"><span class="hub-mark" aria-hidden="true"><i></i></span><strong>LoadWise</strong><span class="hub-word">Rover</span></a>
   <div class="hub-tabs" role="tablist" aria-label="Choose a vehicle or the QNX results">
     <button type="button" role="tab" id="tab-cargo" data-tab="cargo" aria-selected="true" aria-controls="hub-stage">
       <svg viewBox="0 0 34 22" aria-hidden="true"><rect x="7" y="4" width="20" height="14" rx="2"/><rect class="w" x="3" y="2" width="7" height="4" rx="1"/><rect class="w" x="24" y="2" width="7" height="4" rx="1"/><rect class="w" x="3" y="16" width="7" height="4" rx="1"/><rect class="w" x="24" y="16" width="7" height="4" rx="1"/></svg>
-      <span><b><span class="hub-count">4-wheel</span> Cargo Rover</b><small>QNX governs speed and steering</small></span></button>
+      <span><b><span class="hub-count">4-wheel</span> Cargo Rover</b></span></button>
     <button type="button" role="tab" id="tab-scout" data-tab="scout" aria-selected="false" aria-controls="hub-stage" tabindex="-1">
       <svg viewBox="0 0 34 22" aria-hidden="true"><rect x="11" y="3" width="12" height="16" rx="2"/><rect class="w" x="5" y="7" width="5" height="8" rx="1"/><rect class="w" x="24" y="7" width="5" height="8" rx="1"/></svg>
-      <span><b><span class="hub-count">2-wheel</span> Scout</b><small>Balances, carries and recovers</small></span></button>
+      <span><b><span class="hub-count">2-wheel</span> Scout</b></span></button>
     <button type="button" role="tab" id="tab-results" data-tab="results" class="hub-proof" aria-selected="false" aria-controls="hub-stage" tabindex="-1">
       <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6.5"/></svg>
-      <span><b>QNX results</b><small>What ran on QNX OS 8.0</small></span></button>
+      <span><b>QNX results</b></span></button>
   </div>
 </header>
 <div class="hub-sub" id="hub-sub">
   <div class="hub-modes" id="hub-modes-cargo" role="group" aria-label="Cargo rover view">
-    <button type="button" data-view="warehouse" aria-pressed="true"><b>Warehouse</b><small>Recorded floor cameras</small></button>
-    <button type="button" data-view="drive" aria-pressed="false"><b>Drive</b><small>Try the 3D yard yourself</small></button>
-    <button type="button" data-view="rack" aria-pressed="false"><b>Compare loads</b><small>Same 30 kg, three racks</small></button>
-    <button type="button" data-view="replay" aria-pressed="false"><b>QNX replay</b><small>Gazebo runs on real QNX commands</small></button>
+    <button type="button" data-view="warehouse" aria-pressed="true"><b>Warehouse</b></button>
+    <button type="button" data-view="drive" aria-pressed="false"><b>Drive</b></button>
+    <button type="button" data-view="rack" aria-pressed="false"><b>Compare loads</b></button>
+    <button type="button" data-view="replay" aria-pressed="false"><b>QNX replay</b></button>
   </div>
   <div class="hub-modes" id="hub-modes-scout" role="group" aria-label="Scout view" hidden>
     <a class="wh-scout-inspect" href="Simulation-Library.html?view=inspection#scout-balanced/native/place/4g-1ms/motion">Inspect Scout in 3D ↗</a>
-    <button type="button" data-view="scoutqnx" aria-pressed="false"><b>QNX replay</b><small>Falls and transfers on QNX commands</small></button>
-    <button type="button" data-view="scout" aria-pressed="false"><b>Floor courses</b><small>Survey, cable and trolley, host control</small></button>
+    <button type="button" data-view="scoutqnx" aria-pressed="false"><b>QNX replay</b></button>
+    <button type="button" data-view="scout" aria-pressed="false"><b>Floor courses</b></button>
   </div>
   <p class="hub-note" id="hub-note" aria-live="polite"></p>
 </div>

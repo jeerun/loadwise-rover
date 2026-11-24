@@ -1,9 +1,9 @@
 # Join the LoadWise Rover team
 
-The QNX-first judge console and native diagnostics are on `feat/qnx-first-review`, stacked on the four-wheel verification branch. The canonical private repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). Its default branch is `main`. Review this candidate in a separate directory.
+The current judge console lives on `feat/warehouse-review-desk`, which builds on the QNX native verification work. The canonical repository is private and its default branch is `main`. Review this candidate in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover)
 
 ```sh
-git clone --depth 1 --branch feat/qnx-first-review https://github.com/jeerun/loadwise-rover.git loadwise-review
+git clone --depth 1 --branch feat/warehouse-review-desk https://github.com/jeerun/loadwise-rover.git loadwise-review
 cd loadwise-review
 python scripts/host.py preflight
 python scripts/host.py test
@@ -11,12 +11,13 @@ python sim/validate_rollover_case.py --verify results/rollover_validation
 python gazebo_bridge/docking_diagnostics.py --check
 python runtime/check_route_observer.py results/qnx-route-observer/trials
 python runtime/check_scout_interference.py --inspect block1-governor-stall
+python -m isaac_bridge.check_editorial_camera
 python operator_ui/export_rover_hub.py --check
 ```
 
-On Windows, `scripts\bootstrap.ps1` sets up the checkout-local Python environment and executes the preflight and host tests. Run the remaining Python commands using `.\.venv\Scripts\python.exe`. Open `submission/LoadWise-Rover.html` locally and select **Compare loads**. Select a profile and click **Inspect turn**, then **Export decision**. Use the measured motion and QNX sample IDs to review a change. [QNX judge console PR #45](https://github.com/jeerun/loadwise-rover/pull/45) · [Per-user compiler setup](SETUP.md) · [Flat-route outcomes](../results/native-recheck-20261124/route01/report.md)
+On Windows, `scripts\bootstrap.ps1` sets up the checkout-local Python environment and executes the preflight and host tests. Run the remaining Python commands using `.\.venv\Scripts\python.exe`. Open `submission/LoadWise-Rover.html` locally. Start with **Warehouse → Turn** and open **Command & payload details** to find the native sample. **Overhead** keeps the same rack and time. For a policy comparison, select **Compare loads**, choose a profile, click **Inspect turn**, then **Export decision**. To review the other vehicle, choose **2-wheel Scout → Specimen lift** or **Front fall**. [Judging candidate](https://github.com/jeerun/loadwise-rover/tree/feat/warehouse-review-desk) · [Desktop opening](../results/rover-site/desktop-warehouse-turn.jpg) · [Phone opening](../results/rover-site/mobile-warehouse-turn.jpg) · [Per-user compiler setup](SETUP.md) · [Flat-route outcomes](../results/native-recheck-20261124/route01/report.md)
 
-**November 24 independent clone check.** A fresh private HTTPS clone at `bf27174e2053f0dacbdb313d807a63d7935b81d7` started without a build directory or virtual environment. On the Windows workstation, Python 3.14.5 and the host bootstrap built the native-host executables. The finite loop passed 4/4 checks. The offline route verifier linked 280 ordinary and 71 producer-loss samples to native commands. All six attribution tests passed, and the Scout verifier checked 21 registered runs. The film check verified 166 seconds and 17 cuts. Chrome 157 opened the regenerated HTML directly from the fresh clone. A separate Edge 158 run verified the same HTML bytes on the same machine. Each browser exercised two viewport sizes, 38 screenshots and zero HTTP requests from the page. A different physical workstation or phone is still needed for the team rehearsal. [Chrome receipt](../results/rover-site/browser.json) · [Edge receipt](../results/rover-site/edge-browser.json)
+**Earlier November 24 clone check.** A fresh private HTTPS clone at `bf27174e2053f0dacbdb313d807a63d7935b81d7` started without a build directory or virtual environment. On the Windows workstation, Python 3.14.5 and the host bootstrap built the native-host executables. The finite loop passed 4/4 checks. The offline route verifier linked 280 ordinary and 71 producer-loss samples to native commands. All six attribution tests passed, and the Scout verifier checked 21 registered runs. The film check verified 166 seconds and 17 cuts. Chrome 157 opened the regenerated HTML directly from the fresh clone. A separate Edge 158 run verified the same HTML bytes on the same machine. Each browser exercised two viewport sizes, 38 screenshots and zero HTTP requests from the page. A different physical workstation or phone is still needed for the team rehearsal. [Chrome receipt for that build](https://github.com/jeerun/loadwise-rover/blob/0c75caf37252a43aa8eb1e79612915a678dbc9d3/results/rover-site/browser.json) · [Edge receipt for that build](https://github.com/jeerun/loadwise-rover/blob/0c75caf37252a43aa8eb1e79612915a678dbc9d3/results/rover-site/edge-browser.json)
 
 The complete two-hand factory candidate is on `feat/factory-grasp-and-carry` in [pull request 43](https://github.com/jeerun/loadwise-rover/pull/43). From an existing clone, fetch the branch and switch to it to run or review the candidate.
 

@@ -44,7 +44,7 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
 # Include the committed contents once, so each new recorded shot, packet trace
 # or optional GPU proposal carries its corresponding receipt into the outer kit.
 CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-observer/", "results/isaac-feasibility/",
-                      "results/replay-cameras/", "results/gpu-proposal/",
+                      "results/replay-cameras/", "results/editorial-cameras/", "results/gpu-proposal/",
                       "results/onboarding/four-wheel-gate/", "results/studio/",
                       "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
                       "results/crossing/sources/")
@@ -52,6 +52,12 @@ EXPANDED = (
     capture_core_film.FILM, capture_core_film.CAPTIONS,
     *(entry[-1] for entry in capture_core_film.EDITS),
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
+    "operator_ui/vendor/barlow-condensed/BarlowCondensed-SemiBold.ttf", "operator_ui/vendor/barlow-condensed/OFL.txt",
+    "isaac_bridge/editorial_camera.py", "isaac_bridge/check_editorial_camera.py",
+    "isaac_bridge/check_industrial.py", "isaac_bridge/replay_stage.py", "isaac_bridge/resources.py",
+    "operator_ui/rack_records.py", "operator_ui/robot_records.py", "operator_ui/target_records.py", "runtime/target_proof.py",
+    "operator_ui/scout_studio_records.py", "operator_ui/static/scout_studio_header.js",
+    "operator_ui/static/scout_studio_header.css", "operator_ui/check_scout_studio.mjs",
     "submission/Shuttle-Crossing.html", "operator_ui/export_shuttle.py", "gazebo_bridge/check_shuttle.py",
     "scripts/check_crossing_sources.py", "scripts/recorded_source.py", "scripts/provenance.py",
     "operator_ui/static/shuttle_warehouse.js", "operator_ui/static/shuttle_warehouse_child.js",
@@ -607,6 +613,16 @@ def verify(path):
               and all(files["submission/" + name]["sha256"] == digest for name, digest in site["embedded_pages"].items())
               and all(files[f"results/rover-site/{name}.jpg"]["sha256"] == digest for name, digest in site["screenshots_sha256"].items()),
               "Single-page site differs from its desktop and phone browser check")
+        portraits = json.loads(outer.read("results/product-studio/portraits.json"))
+        photos = {p["file"]: p for p in portraits["photos"]}
+        for key, photo_name in (("grip", "scout-grip.jpg"), ("fall", "scout-recovery.jpg")):
+            photo = photos[photo_name]
+            for viewport, tested in site["viewports"].items():
+                opened = tested["scout_studio"][key]
+                check(opened["photo_sha256"] == photo["sha256"] == files["results/product-studio/" + photo_name]["sha256"]
+                      and opened["run"] == photo["run"] and opened["time_s"] == photo["time_sim_s"]
+                      and viewport + "-scout-studio" in site["screenshots_sha256"],
+                      "Scout inspection opens a different recorded photograph: " + viewport + " " + key)
         tested_game = json.loads(outer.read("results/driving-game/browser.json"))
         check(tested_game["image_requests"] == 0 and tested_game["yard_triangles"] > 1000
               and tested_game["doorway_parallax"]["relative_to_door_px"],

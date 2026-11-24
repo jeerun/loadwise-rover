@@ -1,13 +1,15 @@
 # Private reviewer walkthrough
 
-Open the offline hub from the extracted private kit or the QNX review branch in PR #45. These checks use recorded target execution and physical observations. A browser and a video player suffice. [Review branch](https://github.com/jeerun/loadwise-rover/pull/45) · [Clone and open the demo](../docs/TEAM_ONBOARDING.md)
+Open `submission/LoadWise-Rover.html` locally from the extracted private kit or a clone of `feat/warehouse-review-desk`. These checks use recorded target execution and physical observations. A browser and a video player suffice. [Review branch](https://github.com/jeerun/loadwise-rover/tree/feat/warehouse-review-desk) · [Clone and open the demo](../docs/TEAM_ONBOARDING.md)
 
-1. **Read a real motion decision.** Open the warehouse governor view. In the raised-offset trial at 3.80 simulated seconds, find the run ID, state 189 and command 235. Confirm that requested speed (3.15 m/s), QNX approval (0.99049 m/s) and Gazebo speed (0.99282 m/s) have distinct sources. [Governor view](LoadWise-Rover.html#cargo/warehouse) · [Physical trace](../results/robot_motion/raised_offset_adaptive/trace.csv)
+1. **Read a real motion decision.** Open the local warehouse console and select **Turn**. Use **Command & payload details** to find the run ID, state 189 and command 235 at 3.80 simulated seconds. Confirm that requested speed (3.15 m/s), QNX approval (0.99049 m/s) and Gazebo speed (0.99282 m/s) have distinct sources. Switch to **Overhead** and confirm the instant and IDs stay fixed. [Governor view](LoadWise-Rover.html#cargo/warehouse) · [Camera receipt](../results/editorial-cameras/receipt.json) · [Physical trace](../results/robot_motion/raised_offset_adaptive/trace.csv)
 2. **Identify the target.** At 0:30–0:40 of the film, watch the shell identify the QNX guest and execute the compiled braking governor. Inspect the target transcript and find the processor architecture. [Judging film](Core-Trials.mp4) · [Guest output](../results/robot_motion/target-screen.json)
 3. **Interrupt the producer.** At 1:22–1:40, identify where the IPC timeout occurs and which system brakes during the separate process-loss run. Inspect the command lease, the terminal reason and whether the delivery finished. [Native IPC probe](../results/qnx_native/trial04/proof.json) · [Gazebo mission and host-expiry trace](../results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json)
 4. **Make a load decision.** Compare the low, centered and raised, offset racks with the fixed policy. Find the block where adaptive control took 0.08 simulated seconds longer. Export the matched decision. [Compare loads](LoadWise-Rover.html#cargo/loads) · [Three-block results](../results/qnx_curved_replicates/report.md)
 
-Record the kit revision, OS, browser and any playback or export failure in the team's existing review issue. The [QNX implementation and evidence guide](../docs/JUDGES.md) identifies the cargo governor, two-wheel Scout service and GPU proposal experiment separately.
+For the two-wheel mechanism, open **2-wheel Scout → QNX replay**. Select **Specimen lift** and inspect the 4 g grip at 6.00 s, then choose **Front fall** and confirm the playback jumps to a separate recording at 17.44 s. [Scout replay](LoadWise-Rover.html#scout/qnx) · [Photograph provenance](../results/product-studio/portraits.json)
+
+Record the kit revision, OS, browser and any playback or export failure in the team’s existing review issue. The QNX evidence guide identifies the cargo governor, two-wheel Scout service and GPU proposal experiment separately. [Judge’s guide](../docs/JUDGES.md)
 
 ## Earlier field-report rehearsal
 

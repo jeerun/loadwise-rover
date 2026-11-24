@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from isaac_bridge.command_witness import for_frame
 from operator_ui.gpu_turn_records import build as gpu_turn_records
+from operator_ui.scout_studio_records import build as scout_studio_records
 from operator_ui.warehouse_records import build as warehouse_records
 from runtime.check_route_observer import ARCHIVED_PROOF, verify as verify_route_observer
 
@@ -584,6 +585,7 @@ def results():
     data["isaac"] = isaac_trials(receipts)
     data["gpu_turn"] = gpu_turn_records(receipts)
     data["warehouse"] = warehouse_records(receipts)
+    data["scout_studio"] = scout_studio_records(receipts)
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]
     return data
 
@@ -604,6 +606,17 @@ def embed(value):
     return json.dumps(value, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
 
 
+def display_font():
+    folder = ROOT / "operator_ui/vendor/barlow-condensed"
+    font = (folder / "BarlowCondensed-SemiBold.ttf").read_bytes()
+    check(sha(font) == "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
+          "Display font differs from the pinned original")
+    licence = (folder / "OFL.txt").read_text(encoding="utf-8")
+    encoded = base64.b64encode(font).decode("ascii")
+    return (f"/* {licence} */\n@font-face {{font-family:'Barlow Condensed';font-style:normal;"
+            f"font-weight:600;font-display:swap;src:url(data:font/ttf;base64,{encoded}) format('truetype')}}")
+
+
 def render():
     evidence = results()
     pages, blocks = [], []
@@ -616,10 +629,13 @@ def render():
         if key == "replay":
             summary = replay_summary(text, evidence["chicane"])
     side = (STATIC / "rover_hub_side.js").read_text(encoding="utf-8")
-    script = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("gpu_turn.js", "warehouse.js", "rover_hub.js"))
+    script = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("gpu_turn.js", "warehouse.js", "scout_studio_header.js", "rover_hub.js"))
     check("</script" not in side.lower() and "</script" not in script.lower(), "Unexpected script boundary in the site sources")
     manifest = {"schema": "loadwise-rover-site/1", "pages": pages, "replay": summary}
-    values = {"STYLE": "\n".join((STATIC / n).read_text(encoding="utf-8") for n in ("rover_hub.css", "warehouse.css")), "MANIFEST": embed(manifest),
+    font = display_font()
+    manifest["scout_studio_css"] = font + "\n" + (STATIC / "scout_studio_header.css").read_text(encoding="utf-8")
+    style = "\n".join([font, *((STATIC / n).read_text(encoding="utf-8") for n in ("rover_hub.css", "warehouse.css"))])
+    values = {"STYLE": style, "MANIFEST": embed(manifest),
               "RESULTS": embed(evidence), "SIDE": embed(side), "PAGES": "\n".join(blocks), "SCRIPT": script}
     template = (STATIC / "rover_hub.html").read_text(encoding="utf-8")
     check(sorted(re.findall(r"\{\{([A-Z]+)\}\}", template)) == sorted(values), "Template markers differ from the site parts")
