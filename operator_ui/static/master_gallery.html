@@ -27,9 +27,14 @@ a{color:inherit;text-underline-offset:3px}.controls a{margin-left:auto}
 code{font-size:12px;word-break:break-word}nav button{display:block;width:100%;font-size:14px;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid #c3c9bd;padding:9px 3px}
 .pair-pictures{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair-pictures figure{margin:0;min-width:0}
 .pair-pictures video{display:block;width:100%;aspect-ratio:16/9;background:#101411}.pair-pictures figcaption{padding:5px 0;font-weight:600}
+.pair-pictures dl{margin:7px 0 5px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;font-weight:400}
+.pair-pictures dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.pair-pictures dt,.witness{color:#bbc3b7}
+.witness{font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
 #pair input{min-width:30px;flex:1;accent-color:#e4a561}#pair-note{font-size:13px;color:#c9cec5}
 @media(max-width:740px){.pair-pictures{grid-template-columns:1fr}.pair-pictures figcaption,#pair-note{padding:0 16px}}
 nav button[aria-pressed=true]{font-weight:650;color:#843b15;border-left:3px solid #a75322;padding-left:9px}
+nav details{border-top:2px solid #707a6c;margin-top:20px;padding-top:12px}
+nav summary{font-size:14px;font-weight:600;cursor:pointer}nav details h3{margin-top:10px;border-top:0}
 button:focus-visible,a:focus-visible{outline:2px solid #dd944a;outline-offset:2px}
 @media(max-width:740px){header{padding:0 16px;min-height:44px;gap:14px}main{display:block}
 article{padding:16px 0}.frame{width:100%}#vehicle,h1,.controls,.details{margin-left:16px;margin-right:16px}
@@ -40,6 +45,7 @@ article{padding:16px 0}.frame{width:100%}#vehicle,h1,.controls,.details{margin-l
 <header><strong>LoadWise Rover</strong><span>Camera originals</span></header>
 <main><article><span id="vehicle"></span><h1 id="title"></h1>
 <div class="frame" id="frame"><video controls playsinline preload="metadata" hidden></video><img alt="" hidden></div>
+<p id="media-error" role="alert" hidden></p>
 <div class="controls"><button type="button" id="magnify" aria-pressed="false">Actual pixels</button>
 <span id="clock"></span><a id="original">Open original ↗</a></div>
 <p class="details"><span>Recorded replay</span><code id="run"></code><a id="receipt">Capture record ↗</a></p>
@@ -55,11 +61,17 @@ const catalog=JSON.parse(document.getElementById("catalog").textContent);
 const element=id=>document.getElementById(id);
 const frame=element("frame"),video=frame.querySelector("video"),image=frame.querySelector("img");
 const magnify=element("magnify"),nav=document.querySelector("nav");
+const tools=document.querySelector("article > .controls"),failure=element("media-error");
+for(const media of [image,video])media.addEventListener("error",()=>{
+  if(media.hidden||frame.hidden||!media.getAttribute("src"))return;
+  failure.textContent="The original could not be opened. Keep the media folders beside index.html.";
+  failure.hidden=false;
+});
 function zoom(enabled){frame.classList.toggle("zoom",enabled);magnify.setAttribute("aria-pressed",String(enabled));}
 magnify.addEventListener("click",()=>zoom(!frame.classList.contains("zoom")));
 function select(i){
   closePair();
-  const shot=catalog[i];video.pause();zoom(false);
+  const shot=catalog[i];video.pause();zoom(false);failure.hidden=true;
   element("vehicle").textContent=shot.group;element("title").textContent=shot.title;
   element("receipt").href=shot.manifest;element("original").href=shot.file;
   element("clock").textContent=shot.clock+" · simulation time";element("run").textContent=shot.run;
@@ -72,27 +84,69 @@ function select(i){
 const pair=element("pair"),paired=[...pair.querySelectorAll("video")],range=element("pair-time");
 const complete=["low","high"].map(key=>catalog.find(s=>s.mission?.preset===key));
 let pairButton,animation=0;
+const pairStats=paired.map(v=>{
+  const caption=v.parentElement.querySelector("figcaption"),list=document.createElement("dl");
+  const values=["QNX approved","Ground speed","Deck above floor"].map(label=>{
+    const term=document.createElement("dt"),value=document.createElement("dd");
+    term.textContent=label;list.append(term,value);return value;
+  });
+  const witness=document.createElement("span");witness.className="witness";caption.append(list,witness);
+  return {values,witness};
+});
+function showReading(i,frameIndex){
+  const shot=complete[i],readings=shot.mission.readings;
+  const [tick,t,approved,measured,deck]=readings[Math.max(0,Math.min(frameIndex,readings.length-1))];
+  const {values,witness}=pairStats[i];
+  values[0].textContent=approved.toFixed(3)+" m/s";values[1].textContent=measured.toFixed(3)+" m/s";
+  values[2].textContent=deck.toFixed(3)+" m";
+  witness.dataset.tick=tick;witness.textContent=shot.run+" · tick "+tick+" · "+t.toFixed(2)+" s";
+}
+function presented(i,elapsed){
+  return Math.floor(elapsed*complete[i].mission.fps+.00001);
+}
+function pairClock(index){
+  const t=complete[0].mission.readings[index][1];
+  element("pair-clock").textContent=t.toFixed(2)+" s";
+}
 function pausePair(){cancelAnimationFrame(animation);animation=0;paired.forEach(v=>v.pause());element("pair-play").textContent="Play";}
 function alignPair(){
   if(pair.hidden)return;
-  const t=+range.value;
-  paired.forEach((v,i)=>{const target=t-complete[i].mission.first;
-    if(v.readyState>=1&&Math.abs(v.currentTime-target)>.003)v.currentTime=target;});
-  element("pair-clock").textContent=t.toFixed(2)+" s";
+  const index=Number(range.value);
+  paired.forEach((v,i)=>{
+    // Seek inside the selected frame so a rounded timestamp cannot select its predecessor.
+    const target=(index+.25)/complete[i].mission.fps;
+    if(v.readyState>=1&&Math.abs(v.currentTime-target)>.002)v.currentTime=target;
+  });
+  pairClock(index);
 }
+paired.forEach((v,i)=>{
+  v.addEventListener("seeked",()=>{if(!pair.hidden)showReading(i,presented(i,v.currentTime));});
+  v.addEventListener("error",()=>{
+    if(pair.hidden)return;
+    pausePair();failure.textContent="This mission could not be opened. Keep both cargo folders beside index.html.";failure.hidden=false;
+  });
+  if(v.requestVideoFrameCallback){
+    const presentedFrame=(now,metadata)=>{
+      if(!pair.hidden)showReading(i,presented(i,metadata.mediaTime));
+      v.requestVideoFrameCallback(presentedFrame);
+    };
+    v.requestVideoFrameCallback(presentedFrame);
+  }else v.addEventListener("timeupdate",()=>{if(!pair.hidden)showReading(i,presented(i,v.currentTime));});
+});
 function closePair(){
-  pausePair();pair.hidden=true;frame.hidden=false;frame.nextElementSibling.hidden=false;document.querySelector(".details").hidden=false;
+  pausePair();pair.hidden=true;frame.hidden=false;tools.hidden=false;document.querySelector(".details").hidden=false;
   if(pairButton)pairButton.setAttribute("aria-pressed","false");
 }
 function openPair(){
-  video.pause();zoom(false);frame.hidden=true;frame.nextElementSibling.hidden=true;document.querySelector(".details").hidden=true;pair.hidden=false;
+  video.pause();zoom(false);frame.hidden=true;tools.hidden=true;failure.hidden=true;document.querySelector(".details").hidden=true;pair.hidden=false;
   element("vehicle").textContent="Four-wheel cargo rover";element("title").textContent="Same load, two deck heights";
   nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===pairButton)));
-  const start=Math.max(...complete.map(s=>s.mission.first)),end=Math.min(...complete.map(s=>s.mission.last));
-  range.min=start;range.max=end;range.step=.02;range.value=complete[1].mission.release;
+  const commonCount=Math.min(...complete.map(s=>s.mission.readings.length));
+  range.min=0;range.max=commonCount-1;range.step=1;
+  range.value=complete[0].mission.readings.findIndex(r=>Math.abs(r[1]-complete[0].mission.release)<1e-7);
   paired.forEach((v,i)=>{if(v.getAttribute("src")!==complete[i].file){v.src=complete[i].file;v.onloadedmetadata=alignPair;}});
   element("pair-note").textContent="Recorded replay · Shared simulation clock · Both runs released at "+
-    complete[1].mission.release.toFixed(2)+" s. Comparison ends at "+end.toFixed(2)+" s. Each original includes its own full mission.";
+    complete[1].mission.release.toFixed(2)+" s. Comparison ends at "+complete[0].mission.readings[commonCount-1][1].toFixed(2)+" s.";
   alignPair();
 }
 range.addEventListener("input",()=>{pausePair();alignPair();});
@@ -102,21 +156,30 @@ element("pair-play").addEventListener("click",async()=>{
   if(pair.hidden){pausePair();return;}
   element("pair-play").textContent="Pause";
   const advance=()=>{
-    const t=Math.min(+range.max,paired[0].currentTime+complete[0].mission.first);
-    range.value=t;element("pair-clock").textContent=t.toFixed(2)+" s";
-    if(t>=+range.max||paired[0].ended){pausePair();alignPair();return;}
-    if(Math.abs(paired[1].currentTime+complete[1].mission.first-t)>.10&&!paired[1].seeking)paired[1].currentTime=t-complete[1].mission.first;
+    const index=Math.min(+range.max,presented(0,paired[0].currentTime));
+    range.value=index;pairClock(index);
+    if(index>=+range.max||paired[0].ended){pausePair();alignPair();return;}
+    if(Math.abs(paired[1].currentTime-paired[0].currentTime)>.06&&!paired[1].seeking)paired[1].currentTime=paired[0].currentTime;
     animation=requestAnimationFrame(advance);
   };animation=requestAnimationFrame(advance);
 });
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePair();});
-for(const group of new Set(catalog.map(shot=>shot.group))){
-  const title=document.createElement("h3");title.textContent=group;nav.append(title);
-  catalog.forEach((shot,i)=>{if(shot.group!==group)return;
+function makeGroups(parent,library){
+ for(const group of new Set(catalog.filter(s=>Boolean(s.library)===library).map(shot=>shot.group))){
+  const title=document.createElement("h3");title.textContent=group;parent.append(title);
+  catalog.forEach((shot,i)=>{if(shot.group!==group||Boolean(shot.library)!==library)return;
     const b=document.createElement("button");b.dataset.index=i;b.type="button";b.textContent=shot.title;
-    b.addEventListener("click",()=>select(i));nav.append(b);});
+    b.addEventListener("click",()=>select(i));parent.append(b);});
+ }
 }
-if(complete.every(Boolean)){
+makeGroups(nav,false);
+if(catalog.some(s=>s.library)){
+  const library=document.createElement("details"),label=document.createElement("summary");
+  label.textContent="Simulation library";library.append(label);makeGroups(library,true);nav.append(library);
+}
+if(complete.every(Boolean)&&complete[0].mission.fps===complete[1].mission.fps
+   &&complete[0].mission.readings[0][1]===complete[1].mission.readings[0][1]
+   &&complete[0].mission.release===complete[1].mission.release){
   pairButton=document.createElement("button");pairButton.type="button";pairButton.textContent="Compare full missions";
   pairButton.addEventListener("click",openPair);nav.insertBefore(pairButton,nav.querySelector("h3").nextSibling);
 }

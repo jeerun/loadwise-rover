@@ -20,12 +20,12 @@ await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
     await cdp("Page.navigate",{url:pathToFileURL(path.resolve(html)).href});
     await until(()=>evaluate("document.querySelectorAll('nav button').length"),"contact sheet");
     const count=await evaluate("document.querySelectorAll('nav [data-index]').length"),checked=[];
-    const photo=async()=>until(()=>evaluate("document.querySelector('.frame img').naturalWidth > 0"),"full resolution photograph");
+    const photo=async()=>until(()=>evaluate("(()=>{const i=document.querySelector('.frame img');return i.complete&&i.naturalWidth>0&&i.currentSrc===document.getElementById('original').href;})()"),"full resolution photograph");
     await photo();
     const capture=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:92})).data,"base64");
     const still=layout+"-masters.jpg";await writeFile(path.join(out,still),capture);
     for(let i=0;i<count;i++){
-      await evaluate(`document.querySelector('nav button[data-index="${i}"]').click()`);
+      await evaluate(`(()=>{const b=document.querySelector('nav button[data-index="${i}"]');const d=b.closest("details");if(d)d.open=true;b.click();})()`);
       const isFilm=await evaluate("!document.querySelector('video').hidden");
       if(isFilm){
         await until(()=>evaluate("document.querySelector('video').readyState>=1"),"video dimensions");
@@ -48,8 +48,21 @@ await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
     if(await evaluate("!!document.querySelector('nav button:not([data-index])')")){
       await evaluate("document.querySelector('nav button:not([data-index])').click()");
       await until(()=>evaluate("[...document.querySelectorAll('#pair video')].every(v=>v.videoWidth===3840&&v.readyState>=2&&!v.seeking)"),"paired UHD decoders");
-      await evaluate("const r=document.getElementById('pair-time');r.value=8.54;r.dispatchEvent(new Event('input'));");
-      await until(()=>evaluate("[...document.querySelectorAll('#pair video')].every(v=>!v.seeking&&Math.abs(v.currentTime-8.5)<.025)"),"matched mission clocks");
+      // A 25 Hz film has a measured exposure at 8.52 s. The 8.54 s path-traced still is a separate exposure.
+      const reference=await evaluate(`(()=>{const c=JSON.parse(document.getElementById('catalog').textContent);
+        const s=c.find(x=>x.mission?.preset==='low');
+        return s.mission.readings.findIndex(r=>Math.abs(r[1]-8.52)<1e-7);})()`);
+      assert.ok(reference>=0);
+      await evaluate(`const r=document.getElementById('pair-time');r.value=${reference};r.dispatchEvent(new Event('input'));`);
+      await until(()=>evaluate("[...document.querySelectorAll('#pair video')].every(v=>!v.seeking)&&[...document.querySelectorAll('.witness')].every(w=>w.dataset.tick==='425')"),"two photographed QNX sample IDs");
+      assert.equal(await evaluate("document.getElementById('pair-clock').textContent"),"8.52 s");
+      for(const [i,profile] of ["low","high"].entries()){
+        const trace=await readFile(new URL("../results/platform-lift/qnx-"+profile+"/trace.csv",import.meta.url),"utf8");
+        const [header,...rows]=trace.trim().split(/\r?\n/).map(row=>row.split(","));
+        const row=rows.find(r=>r[header.indexOf("tick")]==="425");
+        const actual=await evaluate(`[...document.querySelectorAll('#pair figcaption')[${i}].querySelectorAll('dd')].map(x=>x.textContent)`);
+        assert.deepEqual(actual,["approved_mps","speed_mps","deck_z_m"].map((key,j)=>Number(row[header.indexOf(key)]).toFixed(3)+(j===2?" m":" m/s")));
+      }
       await evaluate("document.getElementById('pair-play').click()");
       await until(()=>evaluate("parseFloat(document.getElementById('pair-clock').textContent)>8.64"),"paired playback");
       await evaluate("document.getElementById('pair-play').click()");

@@ -2,12 +2,18 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
+import sys
 from urllib.parse import quote, unquote
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from operator_ui.export_rover_hub import Receipts
+from operator_ui.lift_records import onboard
+
 TEMPLATE = ROOT / "operator_ui/static/master_gallery.html"
 
 
@@ -32,6 +38,26 @@ def scout_entries(root, manifest, data):
             for photo in data["images"]]
 
 
+def recorded_instruments(data, preset):
+    """Join each photographic exposure to its own native decision and physical state."""
+    trial = onboard(Receipts(), preset)
+    if (trial["run"] != data["run_id"] or trial["pose_sha256"] != data["pose_sha256"]
+            or trial["native"]["sha256"] != data["native_receipt_sha256"]):
+        raise ValueError("UHD mission and native platform session differ")
+    readings = []
+    for i, shot in enumerate(data["sequence"]):
+        tick = shot["source_tick"]
+        if not 0 <= tick < len(trial["track"]):
+            raise ValueError("UHD exposure tick outside the physical record")
+        t, speed, approved, _, *_ = trial["track"][tick]
+        if (not math.isclose(t, shot["sim_time_s"], abs_tol=1e-7)
+                or not math.isclose(t, data["first_sim_time_s"] + i / data["fps"], abs_tol=1e-7)):
+            raise ValueError("UHD exposure time differs from the measured state")
+        readings.append([tick, t, approved, speed, trial["samples"][tick][2]])
+    return dict(preset=preset, fps=data["fps"], release=trial["events"]["carry"],
+                turn=trial["turn"]["time_s"], readings=readings)
+
+
 def cargo_entries(root, manifest, data):
     folders = {"results/platform-lift/qnx-high": "Raised deck", "results/platform-lift/qnx-low": "Low deck"}
     deck = folders[data["source_dir"]]
@@ -46,14 +72,16 @@ def cargo_entries(root, manifest, data):
                      f"{deck} · {'complete mission' if complete else 'turn sequence'}",
                      "Four-wheel cargo rover", data["run_id"], f"{start:.2f}–{end:.2f} s", "film")]
     if complete:
-        entries[0]["mission"] = dict(preset=mission["preset"], first=start, last=end,
-                                     release=mission["events"]["carry"], turn=mission["turn"]["time_s"])
+        entries[0]["mission"] = recorded_instruments(data, mission["preset"])
     for field, title in [("hero", "Turn entry"), ("matched_still", "Reference camera"),
                          ("comparison", "1080p and 4K detail")]:
         shot = data.get(field)
         if shot:
+            if field=="comparison" and complete:
+                title = "1080p and 4K detail · refined guard"
             entries.append(entry(root, manifest, shot["file"], shot["sha256"], f"{deck} · {title}",
-                                 "Four-wheel cargo rover", data["run_id"], f'{shot["sim_time_s"]:.2f} s', "photo"))
+                                 "Four-wheel cargo rover", data["run_id"], f'{shot["sim_time_s"]:.2f} s',
+                                 "comparison" if field=="comparison" else "photo"))
     if data.get("hero"):
         entries[0]["poster"] = entries[1]["file"]
     return entries
@@ -100,10 +128,18 @@ def playback_copy(root, entries, destination):
 def build(root, playback_zip=None):
     root = root.resolve(strict=True)
     entries = []
+    takes = []
     for manifest in sorted(root.rglob("master.json")):
         data = json.loads(manifest.read_bytes())
         if data.get("schema") == "loadwise-review-master/1":
-            entries.extend(cargo_entries(root, manifest, data))
+            takes.append(cargo_entries(root, manifest, data))
+    # Each full mission contributes its stills. Keep the separately rendered turn film.
+    full_runs = {take[0]["run"] for take in takes if "mission" in take[0]}
+    for take in sorted(takes, key=lambda items: "mission" not in items[0]):
+        if take[0]["run"] in full_runs and "mission" not in take[0]:
+            entries.extend(item for item in take if item["kind"] in {"film","comparison"})
+        else:
+            entries.extend(take)
     scout = root / "scout/receipt.json"
     if scout.is_file():
         data = json.loads(scout.read_bytes())
@@ -122,6 +158,23 @@ def build(root, playback_zip=None):
         poster = data["frames"][0]["file"]
         item["poster"] = quote((action.parent / poster).resolve().relative_to(root).as_posix())
         entries.append(item)
+    atlas = root / "trials-uhd/atlas.json"
+    if atlas.is_file():
+        data = json.loads(atlas.read_bytes())
+        archive = json.loads((ROOT/"results/vehicle-atlas/atlas.json").read_bytes())
+        originals = {s["index"]:s for s in archive["shots"]}
+        if data.get("schema")!="loadwise-uhd-atlas/1":
+            raise ValueError("Unknown simulation library master receipt")
+        if sorted(s["index"] for s in data["shots"]) != sorted(originals):
+            raise ValueError("UHD simulation library is missing an original trial or contains a duplicate")
+        for shot in sorted(data["shots"], key=lambda s:s["index"]):
+            original = originals[shot["index"]]
+            if any(original[k]!=shot[k] for k in ("family","title","run","time_sim_s")):
+                raise ValueError(f"UHD plate differs from its original trial: {shot['index']}")
+            plate = entry(root, atlas, shot["file"], shot["sha256"], shot["title"], shot["family"],
+                          shot["run"], f'{shot["time_sim_s"]:.2f} s', "photo")
+            plate["library"] = True
+            entries.append(plate)
     seen = set()
     unique = []
     for item in entries:

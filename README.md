@@ -2,6 +2,8 @@
 
 A warehouse engineer moves the same 30 kg box from a low central mount to a higher, offset rack. How quickly can the rover still deliver it? LoadWise runs the mission with a **QNX 8.0 motion governor**. GuardianLab records the request, the command QNX approved and the motion the physics engine measured, so the engineer can compare racks and replay a failure.
 
+The workstation's optional screening room plays native 4K camera originals and keeps the lossless frames for editing. The offline console below carries its own 1080p films. [4K capture guide](docs/MASTER_CAPTURE.md)
+
 [![Raised-offset rover in the Turn camera beside its recorded QNX decision](results/rover-site/desktop-warehouse-turn.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
 
 **Inspect a native decision.** Download or clone the repository and open `submission/LoadWise-Rover.html` locally in Chrome or Edge. The **Turn** camera shows the raised-offset rack at 3.80 simulation seconds. The rover requests **3.150 m/s**, QNX approves **0.990 m/s**, and Gazebo measures **0.993 m/s**. Expand **Command & payload details** to follow state **189** into command **235**. **Guest terminal** opens the target transcript. **Controller loss** shows a separate run in which the host took over braking. [Phone view](results/rover-site/mobile-warehouse-turn.jpg) · [Camera and sample provenance](results/rack-cassette/README.md) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)

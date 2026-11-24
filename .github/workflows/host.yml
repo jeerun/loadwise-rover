@@ -11,6 +11,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python operator_ui/export_sim_library.py --check
+      - name: Check portable UHD geometry and staging
+        run: |
+          python -m unittest discover -s tests -p test_uhd_guard.py -v
+          python -m unittest discover -s tests -p test_review_master.py -v
+          python -m unittest discover -s tests -p test_master_instruments.py -v
+          python -m isaac_bridge.stage_scout_masters
+          python operator_ui/export_master_gallery.py
       - run: python scripts/host.py preflight
       - run: make test
       - run: make build/route_governor
