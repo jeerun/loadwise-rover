@@ -4,6 +4,8 @@
 
 **Machine crossing.** Two industrial transfer vehicles cross the playable yard. A separate Gazebo trial records a 48 kg rail-guided shuttle meeting a QNX-governed forklift. Early visibility left 217.35 mm of projected clearance and the forklift docked at 23.52 s. Late visibility produced right-tine contact at 10.598 s. [Drive the yard](submission/Drive-3D.html) · [Compare the physical trials](submission/Shuttle-Crossing.html)
 
+**Vehicle photography.** Inspect the [Scout jaws and mast in 4K](results/product-studio/scout-grip.jpg), [Scout during recovery in 4K](results/product-studio/scout-recovery.jpg), or [the loaded forklift in 4K](results/product-studio/four-wheel-lift.jpg). The [four-second recovery clip](results/product-studio/motion/Scout-Recovery.mp4) follows the original QNX-controlled Gazebo recording under inspection lighting. [Frames, camera and verification](results/product-studio/README.md)
+
 **Inspect the vehicles.** The offline Vehicle Studio lets you orbit the four-wheel rover, forklift, leveling axles and balancing scout across 30 archived physical trials. Use **Vehicle detail**, move the time slider and toggle **Show source shapes** to compare the rendered panels with the original experiment geometry. [Vehicle Studio](submission/Simulation-Library.html) · [Full-resolution chassis camera](results/replay-cameras/industrial/detail.jpg) · [Aisle film](results/replay-cameras/industrial/Aisle-Run.mp4)
 
 A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that same box to a higher rack changes how hard the rover can turn or brake. An engineer selects a declared rack, runs a mission, and inspects what the **QNX motion governor** commanded and what happened to the load.

@@ -93,3 +93,7 @@ Private main at `7887f18` was cloned into an empty Windows directory. The clone 
 The QNX role controls the single shared VM session and its native evidence directory. Coordinate protocol or build changes before implementation. Start a named task branch from current main. Submit one focused PR with the tested commands, output, known failures and source revision. Another teammate reviews changes that affect a shared contract. [Contribution workflow](../CONTRIBUTING.md)
 
 For another Codex session open the cloned checkout and use [the teammate prompt](../CODEX_TEAMMATE_PROMPT.txt), [status](STATUS.md) and [next actions](NEXT_ACTIONS.md). Copy only compact rights-cleared evidence into Git. Keep SDK images, credentials, license numbers and optional large original assets out of Git. [Asset inventory](ASSETS.md)
+
+## Review the two updated fixtures
+
+Open `submission/Simulation-Library.html` from the clone. Choose **Scout handling → Pick and place · 4 g** and press **RTX still** for the station at 6.00 s. **Return to 3D** restores orbit and playback. Choose **Suspension → Active platforms** and inspect the deck-to-axle guides at 4.02 s. Select **Show source shapes** to see the original plant geometry. A teammate without Isaac or QNX can do this offline. For cross traffic, open `submission/Shuttle-Crossing.html` and select the physical-contact event in the late trial. [Source and geometry checks](../results/vehicle-atlas/README.md) · [Private review runbook](../submission/REVIEW.md)

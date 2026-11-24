@@ -1,0 +1,198 @@
+{
+  "mode": "RECORDED REPLAY",
+  "purpose": "Original studio lighting of archived vehicle and payload poses",
+  "renderer": "Isaac Sim 6.2.0",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303",
+  "resolution": [
+    3840,
+    2160
+  ],
+  "requested_samples": 128,
+  "renderer_sha256": "d281d8ce93fd4635f31f416b73bc9f38e1bfb7cee2949de65c49b78b72f3107b",
+  "photos": [
+    {
+      "file": "four-wheel-lift.jpg",
+      "sha256": "1f2b9a99b6b38b511c43c9c548b73a78726316707c89a1e1243478c222b355c3",
+      "source_frame_sha256": "73522e3bb9b40243e7c3eea3e391f3239e9989895b773d7e00f0fb7dcf91750c",
+      "index": 8,
+      "directory": "forklift/qnx-high",
+      "inputs": {
+        "poses.json.gz": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+        "world.sdf": "0945de8cafe6b889091b3ba432f296b096782e22e307a88b0b893798a29b9b09"
+      },
+      "run": "fork-404d8e551c819d46",
+      "frame": 224,
+      "tiles_per_axis": 2,
+      "guard_pixels": 32,
+      "reference_rgb_mae": 2.433786651234568,
+      "time_sim_s": 8.98,
+      "geometry": {
+        "eye_m": [
+          2.9222904469198463,
+          -1.8937561739926674,
+          1.2616101134874045
+        ],
+        "target_m": [
+          1.451247704621971,
+          0.0,
+          0.45000032463340434
+        ],
+        "field_of_view_deg": 26.0,
+        "bbox_m": [
+          [
+            0.7600032007209534,
+            -0.25149999931603617,
+            7.756547186626994e-07
+          ],
+          [
+            2.1424922085229885,
+            0.25149999931603617,
+            0.89999987361209
+          ]
+        ],
+        "triangles": 67862,
+        "links": [
+          "base",
+          "fork",
+          "load",
+          "wheel_fl",
+          "wheel_fr",
+          "wheel_rl",
+          "wheel_rr"
+        ],
+        "ground_z_m": 0.0
+      },
+      "render_mode": "PathTracing"
+    },
+    {
+      "file": "scout-recovery.jpg",
+      "sha256": "b997ba0ba94a91f051a97a6433e93e9fbe8dc32e69416b592f0f24d3b0890ae9",
+      "source_frame_sha256": "daed4fe5573e8a2eaf32124906cca7472552dc9ff6c930f6dfcfa79761c17a74",
+      "index": 23,
+      "directory": "scout-balanced/native/fall/front/lever-1ms/motion",
+      "inputs": {
+        "frames.ndjson.gz": "b0213287228b5c236e8d26b1faa49d588d47e1faa4838503be9aba3978a8b33e",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "run": "scout-floor-2811080941e9605b",
+      "frame": 435,
+      "tiles_per_axis": 2,
+      "guard_pixels": 32,
+      "reference_rgb_mae": 3.2908629115226335,
+      "time_sim_s": 17.44,
+      "geometry": {
+        "eye_m": [
+          0.7211740286717119,
+          -0.27620174894029004,
+          0.2211557033565468
+        ],
+        "target_m": [
+          0.5077454115622443,
+          -9.151567295639929e-09,
+          0.0428800349474621
+        ],
+        "field_of_view_deg": 26.0,
+        "bbox_m": [
+          [
+            0.41527757629091716,
+            -0.12120000718461402,
+            -0.0002553989984768919
+          ],
+          [
+            0.6002132468335715,
+            0.12119998888147943,
+            0.08601546889340109
+          ]
+        ],
+        "triangles": 74200,
+        "links": [
+          "balance_high",
+          "balance_low",
+          "body",
+          "carriage_l",
+          "carriage_r",
+          "forearm_l",
+          "forearm_r",
+          "left",
+          "left_lever",
+          "left_mount",
+          "pad_l",
+          "pad_r",
+          "right",
+          "right_lever",
+          "right_mount",
+          "specimen",
+          "trim"
+        ],
+        "ground_z_m": 0.0
+      },
+      "render_mode": "PathTracing"
+    },
+    {
+      "file": "scout-grip.jpg",
+      "sha256": "04464dc2b238681ea85a74dfb23f19b18c4de7124960301617e16ad35cd2f29f",
+      "source_frame_sha256": "32278b76b65daa54d114795c6f011480df49ef499416cf6746986665e704d0ae",
+      "index": 26,
+      "directory": "scout-balanced/native/place/4g-1ms/motion",
+      "inputs": {
+        "frames.ndjson.gz": "06e4359dc58f6813892c1f94ff11955ee81b836aef6ed17b7f75c0a6b1ef1ba8",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "run": "scout-floor-e1fcc29599437f9a",
+      "frame": 149,
+      "tiles_per_axis": 2,
+      "guard_pixels": 32,
+      "reference_rgb_mae": 3.1787229938271606,
+      "time_sim_s": 6.0,
+      "geometry": {
+        "eye_m": [
+          0.4238433177537164,
+          -0.210239704147541,
+          0.229198193935584
+        ],
+        "target_m": [
+          0.055923835494865334,
+          3.739092369059449e-13,
+          0.08991438993759038
+        ],
+        "field_of_view_deg": 26.0,
+        "bbox_m": [
+          [
+            -0.01231869239991459,
+            -0.12119999803267281,
+            3.6988054077959076e-06
+          ],
+          [
+            0.12416636338964526,
+            0.12119999803342063,
+            0.17982508106977296
+          ]
+        ],
+        "triangles": 74200,
+        "links": [
+          "balance_high",
+          "balance_low",
+          "body",
+          "carriage_l",
+          "carriage_r",
+          "forearm_l",
+          "forearm_r",
+          "left",
+          "left_lever",
+          "left_mount",
+          "pad_l",
+          "pad_r",
+          "right",
+          "right_lever",
+          "right_mount",
+          "specimen",
+          "trim"
+        ],
+        "ground_z_m": 0.0
+      },
+      "render_mode": "PathTracing"
+    }
+  ]
+}
