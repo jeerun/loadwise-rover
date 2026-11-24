@@ -7,7 +7,12 @@ SPEC = json.loads((HERE / "profiles.json").read_text())
 PROFILES = tuple(k for k in SPEC["profiles"] if k != "empty")
 
 
-def parameters(profile):
+def parameters(profile, model_id=None):
+    if model_id is not None:
+        if model_id != "endurance-v2":
+            raise ValueError(f"Unknown vehicle model {model_id!r}")
+        from sim.endurance import parameters as endurance_parameters
+        return endurance_parameters(profile)
     base, cargo = SPEC["base"], SPEC["payload"]
     cargo_center = SPEC["profiles"][profile]
     parts = [(base["mass_kg"], base["dimensions_m"], base["center_m"])]

@@ -53,8 +53,23 @@ def box(stage, path, center, dimensions, color):
 def collider(stage, parent, element, color, material):
     path = parent + "/" + element.attrib["name"]
     geom = element.find("geometry")
+    pose = vector(element, "pose", "0 0 0 0 0 0")
     if geom.find("box") is not None:
-        shape = box(stage, path, position(element), vector(geom, "box/size"), color)
+        shape = box(stage, path, pose[:3], vector(geom, "box/size"), color)
+        if any(pose[3:]):
+            translate, scale = shape.GetOrderedXformOps()
+            rotate = shape.AddRotateXYZOp()
+            rotate.Set(Gf.Vec3f(*(math.degrees(a) for a in pose[3:])))
+            shape.SetXformOpOrder([translate, rotate, scale])
+    elif geom.find("cylinder") is not None:
+        if not np.allclose(pose[3:], [math.pi/2, 0, 0], atol=1e-9, rtol=0.):
+            raise ValueError(f"Expected an axle-aligned wheel cylinder at {path}")
+        shape = UsdGeom.Cylinder.Define(stage, path)
+        shape.CreateAxisAttr(UsdGeom.Tokens.y)
+        shape.CreateHeightAttr(float(geom.findtext("cylinder/length")))
+        shape.CreateRadiusAttr(float(geom.findtext("cylinder/radius")))
+        shape.AddTranslateOp().Set(Gf.Vec3d(*pose[:3]))
+        shape.CreatePurposeAttr(UsdGeom.Tokens.guide)
     elif geom.find("sphere") is not None:
         shape = UsdGeom.Sphere.Define(stage, path)
         shape.CreateRadiusAttr(float(geom.findtext("sphere/radius")))
@@ -91,8 +106,11 @@ def visual_mounts(stage, profile):
             (0.365, 0.021, 0.002), (0.15, 0.13, 0.11))
 
 
-def build_stage(profile, path):
-    sdf = ET.fromstring(world_sdf(profile))
+def build_stage(profile, path, model_id=None):
+    spec = SPEC
+    if model_id == "endurance-v2":
+        from sim.endurance import SPEC as spec, model_sha256
+    sdf = ET.fromstring(world_sdf(profile, model_id=model_id))
     model = sdf.find(".//model[@name='rover']")
     stage = Usd.Stage.CreateInMemory()
     stage.SetTimeCodesPerSecond(1000.0)
@@ -106,16 +124,16 @@ def build_stage(profile, path):
     stage.SetDefaultPrim(world.GetPrim())
     scene = UsdPhysics.Scene.Define(stage, "/World/Physics")
     scene.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
-    scene.CreateGravityMagnitudeAttr(SPEC["gravity_mps2"])
+    scene.CreateGravityMagnitudeAttr(spec["gravity_mps2"])
     # Author the installed Isaac 6.2 PhysX schema by name as well as standard
     # UsdPhysics, so a GUI-opened stage inherits the tested 2 ms defaults.
     scene.GetPrim().AddAppliedSchema("PhysxSceneAPI")
     scene.GetPrim().CreateAttribute("physxScene:timeStepsPerSecond", Sdf.ValueTypeNames.Int,
-                                    custom=False).Set(500)
+                                    custom=False).Set(1000 if model_id else 500)
     material = UsdShade.Material.Define(stage, "/World/ContactMaterial")
     contact = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
-    contact.CreateStaticFrictionAttr(SPEC["friction_mu"])
-    contact.CreateDynamicFrictionAttr(SPEC["friction_mu"])
+    contact.CreateStaticFrictionAttr(spec["friction_mu"])
+    contact.CreateDynamicFrictionAttr(spec["friction_mu"])
     contact.CreateRestitutionAttr(0.0)
     ground = sdf.find(".//model[@name='ground']/link/collision")
     collider(stage, "/World", ground, (0.12, 0.15, 0.17), material)
@@ -123,6 +141,9 @@ def build_stage(profile, path):
     rover.AddTranslateOp().Set(Gf.Vec3d(*position(model)))
     rover.GetPrim().CreateAttribute("loadwise:profile", Sdf.ValueTypeNames.String,
                                     custom=True).Set(profile)
+    if model_id:
+        rover.GetPrim().CreateAttribute("loadwise:modelId", Sdf.ValueTypeNames.String).Set(model_id)
+        rover.GetPrim().CreateAttribute("loadwise:modelSha256", Sdf.ValueTypeNames.String).Set(model_sha256())
     origin = {}
     for link in model.findall("link"):
         name = link.attrib["name"]
@@ -143,15 +164,16 @@ def build_stage(profile, path):
         if name.startswith("wheel_"):
             tire = UsdGeom.Cylinder.Define(stage, link_path + "/Tread")
             tire.CreateAxisAttr(UsdGeom.Tokens.y)
-            tire.CreateHeightAttr(0.047)
-            tire.CreateRadiusAttr(SPEC["wheel_radius_m"])
+            tire.CreateHeightAttr(spec.get("wheel_width_m",0.047))
+            tire.CreateRadiusAttr(spec["wheel_radius_m"])
             tire.CreateDisplayColorAttr([Gf.Vec3f(0.03, 0.034, 0.034)])
             hub = UsdGeom.Cylinder.Define(stage, link_path + "/Hub")
             hub.CreateAxisAttr(UsdGeom.Tokens.y)
-            hub.CreateHeightAttr(0.049)
+            hub.CreateHeightAttr(spec.get("wheel_width_m",0.047)+.002 if model_id else .049)
             hub.CreateRadiusAttr(0.034)
             hub.CreateDisplayColorAttr([Gf.Vec3f(0.26, 0.29, 0.29)])
-    visual_mounts(stage, profile)
+    if model_id is None:
+        visual_mounts(stage, profile)
 
     for joint in model.findall("joint"):
         joint_name = joint.attrib["name"]
@@ -168,16 +190,22 @@ def build_stage(profile, path):
         if joint_name.startswith("steer_"):
             for attr, bound in [(pivot.CreateLowerLimitAttr, "lower"), (pivot.CreateUpperLimitAttr, "upper")]:
                 attr(math.degrees(float(joint.findtext("axis/limit/" + bound))))
-            drive.CreateStiffnessAttr(0.6)
-            drive.CreateDampingAttr(0.02)
-            drive.CreateMaxForceAttr(2.0)
+            # USD angular drive gains are per degree. Gazebo's v2 servo uses radians.
+            drive.CreateStiffnessAttr(math.radians(spec["steer_kp_nm_rad"]) if model_id else 0.6)
+            drive.CreateDampingAttr(math.radians(spec["steer_kd_nm_s_rad"]) if model_id else 0.02)
+            drive.CreateMaxForceAttr(spec.get("steer_effort_nm",2.0))
             drive.CreateTargetPositionAttr(0.0)
+            if model_id:
+                pivot.GetPrim().AddAppliedSchema("PhysxJointAPI")
+                pivot.GetPrim().CreateAttribute("physxJoint:maxJointVelocity",Sdf.ValueTypeNames.Float,
+                                                 custom=False).Set(math.degrees(spec["steer_rate_rad_s"]))
         else:
             drive.CreateStiffnessAttr(0.0)
             # The runtime supplies bounded wheel torque. A velocity drive would
             # otherwise introduce a second source of braking effort.
             drive.CreateDampingAttr(0.0)
-            drive.CreateMaxForceAttr(SPEC["drive_force_n"] * SPEC["wheel_radius_m"] / 4)
+            force = max(spec["drive_force_n"],spec["brake_force_n"]) if model_id else spec["drive_force_n"]
+            drive.CreateMaxForceAttr(force * spec["wheel_radius_m"] / 4)
             drive.CreateTargetVelocityAttr(0.0)
 
     # Original guide markings are render geometry only, outside the contact model.
@@ -205,5 +233,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=SPEC["profiles"], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--model", choices=("endurance-v2",))
     args = parser.parse_args()
-    build_stage(args.profile, args.out)
+    build_stage(args.profile, args.out, model_id=args.model)

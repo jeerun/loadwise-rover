@@ -17,13 +17,13 @@ from sim.parameters import SPEC, parameters
 from isaac_bridge.resources import ResourceSamples
 
 
-def applied_torque(target, forward, signed_limit, mass, dt):
+def applied_torque(target, forward, signed_limit, mass, dt, spec=SPEC):
     requested = (target - forward) / max(dt, 0.06)
     if requested * signed_limit <= 0:
         return 0.0
     force = math.copysign(min(abs(requested), abs(signed_limit)), signed_limit) * mass
-    physical_cap = SPEC["drive_force_n"] if force > 0 else SPEC["brake_force_n"]
-    return math.copysign(min(abs(force), physical_cap), force) * SPEC["wheel_radius_m"] / 4.0
+    physical_cap = spec["drive_force_n"] if force > 0 else spec["brake_force_n"]
+    return math.copysign(min(abs(force), physical_cap), force) * spec["wheel_radius_m"] / 4.0
 
 
 def native_link(args, run_id):
@@ -60,6 +60,14 @@ def run(args, app, report):
     if not context.open_stage(str(args.stage.resolve())):
         raise RuntimeError("Could not open the authored stage")
     stage = context.get_stage()
+    spec = SPEC
+    if args.model:
+        from sim.endurance import SPEC as spec, model_sha256
+        if stage.GetPrimAtPath("/World/Rover").GetAttribute("loadwise:modelSha256").Get() != model_sha256():
+            raise ValueError("Stage physics belongs to a different vehicle")
+        report.update(model_id=args.model, model_sha256=model_sha256())
+    elif stage.GetPrimAtPath("/World/Rover").HasAttribute("loadwise:modelId"):
+        raise ValueError("The model must be selected for a versioned physics stage")
     if stage.GetPrimAtPath("/World/Rover").GetAttribute("loadwise:profile").Get() != args.profile:
         raise ValueError("Stage and requested payload profile differ")
     # Author the timestep directly on the existing scene before simulation startup.
@@ -90,7 +98,7 @@ def run(args, app, report):
     report["instantiated_link_com_m"] = base.get_link_coms()[0].numpy().tolist()
     report["instantiated_link_inertias"] = base.get_link_inertias().numpy().tolist()
     report["wheel_torque_cap_Nm"] = base.get_dof_max_efforts(dof_indices=dofs).numpy().tolist()
-    mass = parameters(args.profile)["mass_kg"]
+    mass = parameters(args.profile,args.model)["mass_kg"]
     planner = None
     if args.gpu_proposal:
         import warp
@@ -119,7 +127,7 @@ def run(args, app, report):
         command = None
         generation = 1
         fresh_before_start = set()
-        hx, hy = parameters(args.profile)["support_half_m"]
+        hx, hy = parameters(args.profile,args.model)["support_half_m"]
         steer_targets = [math.atan2(args.turn * x, 1 - args.turn * y)
                          for x,y in ((hx,hy),(hx,-hy),(-hx,hy),(-hx,-hy))]
         for i in range(round(3.3 / period)):
@@ -188,7 +196,7 @@ def run(args, app, report):
                 target = request
                 signed = 1.0 if target > forward else -1.5
                 reason, sample, command_id = "CALIBRATION", 0, 0
-            spin = applied_torque(target, forward, signed, mass, args.dt)
+            spin = applied_torque(target, forward, signed, mass, args.dt, spec)
             if sim_time < 0.60:  # Passive rest establishes the undriven contact baseline.
                 spin = 0.0
             interval = time.monotonic()
@@ -206,7 +214,15 @@ def run(args, app, report):
                 SimulationManager.step()
             step_wall = time.monotonic() - interval
             wheel_speeds = base.get_dof_velocities(dof_indices=dofs).numpy()[0].tolist()
-            wheel_gaps = [float(wheel.get_world_poses()[0].numpy()[0, 2])-SPEC["wheel_radius_m"] for wheel in wheels]
+            wheel_gaps = []
+            for wheel in wheels:
+                xyz, orientation = wheel.get_world_poses()
+                extent = spec["wheel_radius_m"]
+                if args.model:
+                    w, xq, yq, zq = orientation.numpy()[0]
+                    axis_z = min(1.,abs(2.*float(w*xq+yq*zq)))
+                    extent = extent*math.sqrt(1.-axis_z**2)+spec["wheel_width_m"]*.5*axis_z
+                wheel_gaps.append(float(xyz.numpy()[0,2])-extent)
             wheel_angles = base.get_dof_positions(dof_indices=steer_dofs).numpy()[0].tolist()
             data.append([i+1, sim_time, observed-start, request, sample, command_id, target, reason,
                          spin, x, y, z, forward, vz, tilt, step_wall, *wheel_speeds, *wheel_gaps, yaw, *wheel_angles])
@@ -299,6 +315,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, type=Path)
     parser.add_argument("--profile", choices=SPEC["profiles"], required=True)
+    parser.add_argument("--model", choices=("endurance-v2",))
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--dt", type=float, choices=(0.002, 0.001), default=0.002)
     parser.add_argument("--proof", type=Path)
@@ -310,6 +327,8 @@ def main():
     parser.add_argument("--turn", type=float, default=0.0, choices=(-0.8, 0.0, 0.8),
                         help="Open-loop signed-curvature calibration in inverse metres")
     args = parser.parse_args()
+    if args.model and args.proof:
+        parser.error("Endurance native runs use the model-bound LW3 transport. This PhysX probe measures host dynamics.")
     if bool(args.proof) != bool(args.operator) or (args.fault and not args.proof):
         parser.error("Native runs require both --proof and --operator; --fault requires a native run")
     if args.turn and args.proof:
@@ -326,7 +345,8 @@ def main():
               "stage_sha256":hashlib.sha256(args.stage.read_bytes()).hexdigest(), "status":"FAIL"}
     report["git_head_at_start"] = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     report["git_dirty_at_start"] = bool(subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True).strip())
-    report["canonical_config_sha256"] = hashlib.sha256((ROOT/"sim/profiles.json").read_bytes()).hexdigest()
+    source = ROOT/"sim"/("endurance-v2.json" if args.model else "profiles.json")
+    report["canonical_config_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
     app = None
     usage = ResourceSamples()
     try:

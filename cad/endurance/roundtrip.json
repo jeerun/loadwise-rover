@@ -1,0 +1,26 @@
+{
+  "model": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "units": "mm",
+  "scope": "Declared equivalent solids in the locked transport poses",
+  "profiles": {
+    "low_centered": {
+      "file": "low_centered.step",
+      "components": 32,
+      "max_centroid_error_mm": 2.842170943040401e-14,
+      "sha256": "7c2d66639103e0e402692d1f5cc92c45d77d432c7a16006a6242db3a9f73da85"
+    },
+    "raised_centered": {
+      "file": "raised_centered.step",
+      "components": 32,
+      "max_centroid_error_mm": 1.1368683772161603e-13,
+      "sha256": "334f98f9d9b8ea4816575020632bd6412212947df9c88099c1e2522532469a1d"
+    },
+    "raised_offset": {
+      "file": "raised_offset.step",
+      "components": 32,
+      "max_centroid_error_mm": 1.1368683772161603e-13,
+      "sha256": "203d4bf14166d7da1d343426f17cd76681539c1bfdfc1317ed4cc64ccb044dec"
+    }
+  }
+}

@@ -29,7 +29,12 @@ def shift_term(r, i, j):
     return (sum(x*x for x in r) if i == j else 0.) - r[i]*r[j]
 
 
-def world_sdf(profile, dt=0.002, locked=False):
+def world_sdf(profile, dt=0.002, locked=False, model_id=None):
+    if model_id is not None:
+        if model_id != "endurance-v2":
+            raise ValueError(f"Unknown vehicle model {model_id!r}")
+        from sim.endurance_world import world
+        return world(profile, dt, locked)
     p = parameters(profile)
     mass, center, tensor = p["mass_kg"], p["com_m"], p["inertia_kg_m2"]
     hx, hy = p["support_half_m"]
@@ -84,7 +89,8 @@ if __name__ == "__main__":
     parser.add_argument("--profile", choices=("empty",)+PROFILES, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--locked", action="store_true")
+    parser.add_argument("--model", choices=("endurance-v2",))
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(world_sdf(args.profile, locked=args.locked), encoding="utf-8")
+    args.out.write_text(world_sdf(args.profile, locked=args.locked, model_id=args.model), encoding="utf-8")
 
