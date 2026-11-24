@@ -31,15 +31,17 @@ STYLE = ("#floorCourse option:disabled{display:none}#handlingOutcome{margin:8px 
          "@media(max-width:650px){#qnxNote{padding:5px 7px;font-size:10px}}")
 
 
-# With the hands at a fixture the camera pivots between the pads, beside the fixture's support and stand-off. Those
-# then block every boom the shared camera guard tries, and the camera ends up millimetres from its pivot, inside the
-# scout. This page then keeps the requested bearing and looks past that one fixture. Every other solid still
-# shortens the boom.
+# The viewer sources are shared with the sealed factory page and stay as they are. This page changes them in three
+# named places while it is built: the recording it opens on, and the two below.
 # The shared viewer prints a recording's end result for the fall course only. This page prints it for a transfer too.
 READINGS = '<dd id="effort">—</dd></div></dl></div>'
 OUTCOME_PLACE = '<dd id="effort">—</dd></div></dl><p id="handlingOutcome"></p></div>'
 SCALE_LINE = 'No scale reading";'
 OUTCOME_LINE = '$("handlingOutcome").textContent=sceneInfo?.result?.summary??"";'
+# With the hands at a fixture the camera pivots between the pads, beside the fixture's support and stand-off. Those
+# then block every boom the shared camera guard tries, and the camera ends up millimetres from its pivot, inside the
+# scout. This page then keeps the requested bearing and looks past that one fixture. Every other solid still
+# shortens the boom.
 CAMERA_GUARD = 'if(delta!==candidates[0])adjustment="alternate";'
 CAMERA_PAST = ('else if(Math.hypot(...delta)<.025){const fixture=raw.obstacle.split("/")[0];'
                'delta=cap(wish,firstHit(pivot,wish,boxes.filter(b=>b.id.split("/")[0]!==fixture),radius));adjustment="past "+fixture;}')
