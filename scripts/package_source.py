@@ -28,6 +28,7 @@ def verify_recorded_trials(extracted, scratch):
         subprocess.run([sys.executable, "-I", script], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "unittest", "operator_ui.test_recorded_encoding"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--check"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "operator_ui/export_rover_hub.py", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_shuttle", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "scripts.check_crossing_sources"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_shuttle.py", "--check"], cwd=extracted, check=True)
