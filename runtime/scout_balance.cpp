@@ -16,6 +16,8 @@
 //                                              ordinary timer expires on the 1 ms tick; the option asks the
 //                                              kernel for a high-resolution timer instead
 //   scout_balance --stall-tick N               QNX only, fault fixture: the governor sleeps on tick N
+//   scout_balance -U uid[:gid] ...             QNX only: once set up, both processes give up root and lock
+//                                              their process-manager abilities
 //
 //   LWSCFG1 <lever|wheels> <22 values>        ->  LWSACK1 <rest ticks> <hold ticks> <transport> ...
 //   LWSCOUT1 <tick> <13 values>               ->  LWSCMD1 <tick> <torque> <hinge> <anchor> <phase> <events>
@@ -39,6 +41,7 @@
 
 #include <sys/mman.h>
 #include <sys/neutrino.h>
+#include <sys/procmgr.h>
 #include <sys/siginfo.h>
 #include <sys/slog2.h>
 #include <sys/syspage.h>
@@ -426,7 +429,43 @@ private:
     Status status_{};
 };
 
-int intake(int chid, pid_t governor, std::uint64_t period_us, bool high_resolution) {
+struct User {
+    uid_t uid = 0;
+    gid_t gid = 0;
+};
+
+bool parse_user(const char* text, User& user) {
+    char* end = nullptr;
+    const unsigned long uid = std::strtoul(text, &end, 10);
+    if (end == text || uid == 0 || uid > 60000) return false;
+    unsigned long gid = uid;
+    if (*end == ':') {
+        const char* start = end + 1;
+        gid = std::strtoul(start, &end, 10);
+        if (end == start || gid == 0 || gid > 60000) return false;
+    }
+    if (*end != '\0') return false;
+    user.uid = static_cast<uid_t>(uid);
+    user.gid = static_cast<gid_t>(gid);
+    return true;
+}
+
+// Once its set-up is done, a process of this service needs nothing that root has. It gives up root and
+// locks every process-manager ability for the rest of its life. The intake keeps one, and only when it
+// paces with a high-resolution timer.
+bool drop_root(const User& user, bool keep_high_resolution_timer) {
+    if (user.uid == 0) return true;
+    const int result = keep_high_resolution_timer
+        ? procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_HIGH_RESOLUTION_TIMER,
+                          PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_EOL)
+        : procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_EOL);
+    if (result != EOK || setgid(user.gid) == -1 || setuid(user.uid) == -1) return false;
+    NOTE(SLOG2_INFO, "process %d continues as user %u with %s", static_cast<int>(getpid()), static_cast<unsigned>(user.uid),
+         keep_high_resolution_timer ? "one ability, the high-resolution timer" : "every ability locked");
+    return true;
+}
+
+int intake(int chid, pid_t governor, std::uint64_t period_us, bool high_resolution, const User& user) {
     if (!set_priority(9)) return 4;
     open_log();
     mlockall(MCL_CURRENT | MCL_FUTURE);
@@ -458,6 +497,7 @@ int intake(int chid, pid_t governor, std::uint64_t period_us, bool high_resoluti
                   static_cast<int>(governor), static_cast<unsigned long long>(reply_timeout_ns / 1000000));
     int status = 4;
     if (period_us == 0) {
+        if (!drop_root(user, false)) return 4;
         status = serve("neutrino-msg", detail, exchange, &timing, cycles_per_s);
     } else {
         // Read every request before the first period, so no file or pipe sits between a release and its command.
@@ -476,6 +516,7 @@ int intake(int chid, pid_t governor, std::uint64_t period_us, bool high_resoluti
         std::setvbuf(stdout, output, _IOFBF, sizeof(output));
         Pacer pacer;
         if (!pacer.start(period_us, high_resolution, lines)) return 4;
+        if (!drop_root(user, high_resolution)) return 4;
         NOTE(SLOG2_INFO, "intake %d paces %llu requests at %llu us with a %s timer", static_cast<int>(getpid()),
              static_cast<unsigned long long>(lines), static_cast<unsigned long long>(period_us), high_resolution ? "high-resolution" : "tick");
         Source source{input.data(), input.data() + input.size()};
@@ -488,10 +529,11 @@ int intake(int chid, pid_t governor, std::uint64_t period_us, bool high_resoluti
     return status;
 }
 
-int govern(int chid, pid_t child, std::uint64_t stall_tick) {
+int govern(int chid, pid_t child, std::uint64_t stall_tick, const User& user) {
     open_log();
     mlockall(MCL_CURRENT | MCL_FUTURE);
     Publisher publisher(child);
+    if (!drop_root(user, false)) return 4;
     NOTE(SLOG2_INFO, "governor %d ready: intake %d, reply timeout %llu ms", static_cast<int>(getpid()), static_cast<int>(child),
          static_cast<unsigned long long>(reply_timeout_ns / 1000000));
     std::optional<Controller> controller;
@@ -564,6 +606,7 @@ int govern(int chid, pid_t child, std::uint64_t stall_tick) {
 int main(int argc, char** argv) {
     std::uint64_t stall_tick = 0, period_us = 0;
     bool high_resolution = false;
+    const char* run_as = nullptr;
     for (int i = 1; i < argc; ++i) {
         if (std::strcmp(argv[i], "--stall-tick") == 0 && i + 1 < argc && stall_tick == 0) {
             if (!parse_tick(argv[++i], stall_tick)) return 4;
@@ -571,23 +614,27 @@ int main(int argc, char** argv) {
             if (!parse_tick(argv[++i], period_us) || period_us < 500 || period_us > 1000000) return 4;
         } else if (std::strcmp(argv[i], "--high-resolution") == 0 && !high_resolution) {
             high_resolution = true;
+        } else if (std::strcmp(argv[i], "-U") == 0 && i + 1 < argc && run_as == nullptr) {
+            run_as = argv[++i];
         } else {
             return 4;
         }
     }
     if (high_resolution && period_us == 0) return 4;
 #ifdef __QNXNTO__
+    User user;
+    if (run_as != nullptr && !parse_user(run_as, user)) return 4;
     const int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);
     if (chid == -1) return 4;
     const pid_t governor = getpid();
     const pid_t child = fork();
     if (child == -1) return 4;
-    if (child == 0) _exit(intake(chid, governor, period_us, high_resolution));
+    if (child == 0) _exit(intake(chid, governor, period_us, high_resolution, user));
     close(STDIN_FILENO);
     if (!set_priority(10)) return 4;
-    return govern(chid, child, stall_tick);
+    return govern(chid, child, stall_tick, user);
 #else
-    if (stall_tick != 0 || period_us != 0) return 4;   // These need the QNX governor process and its timer.
+    if (stall_tick != 0 || period_us != 0 || run_as != nullptr) return 4;   // These need the QNX processes, timer and abilities.
 #ifdef _WIN32
     // Bytes in, bytes out: a carriage return is rejected here exactly as it is on the target.
     _setmode(_fileno(stdin), _O_BINARY);

@@ -8,7 +8,9 @@
 // process leaves control untouched. Its thread serves each request at the priority of the client
 // that sent it, so a low-priority reader cannot make it compete with the control path.
 //
-//   scout_statusd [-U uid[:gid]]     after the path is attached, continue as this user
+//   scout_statusd [-U uid[:gid]] [-p path]
+//       -U   after the path is attached, continue as this user
+//       -p   attach this path instead; used to test that a security policy refuses any other path
 #include "loadwise/scout_balance.hpp"
 #include "loadwise/scout_status.hpp"
 
@@ -178,10 +180,16 @@ bool parse_user(const char* text, uid_t& uid, gid_t& gid) {
 int main(int argc, char** argv) {
     uid_t uid = 0;
     gid_t gid = 0;
-    if (argc == 3 && std::strcmp(argv[1], "-U") == 0) {
-        if (!parse_user(argv[2], uid, gid)) return 2;
-    } else if (argc != 1) {
-        return 2;
+    const char* path = status_path;
+    for (int i = 1; i < argc; i += 2) {
+        if (i + 1 >= argc) return 2;
+        if (std::strcmp(argv[i], "-U") == 0 && uid == 0) {
+            if (!parse_user(argv[i + 1], uid, gid)) return 2;
+        } else if (std::strcmp(argv[i], "-p") == 0 && path == status_path && argv[i + 1][0] == '/') {
+            path = argv[i + 1];   // For policy tests: a security policy names the one path this server may attach.
+        } else {
+            return 2;
+        }
     }
     slog2_buffer_set_config_t log{};
     log.buffer_set_name = "loadwise_status";
@@ -207,10 +215,10 @@ int main(int argc, char** argv) {
     resmgr_attr_t resmgr{};
     resmgr.nparts_max = 1;
     resmgr.msg_max_size = 2048;
-    const int id = resmgr_attach(dispatch, &resmgr, status_path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attr);
+    const int id = resmgr_attach(dispatch, &resmgr, path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attr);
     if (id == -1) {
-        NOTE(SLOG2_ERROR, "cannot attach %s: errno %d", status_path, errno);
-        std::fprintf(stderr, "scout_statusd: cannot attach %s: %s\n", status_path, std::strerror(errno));
+        NOTE(SLOG2_ERROR, "cannot attach %s: errno %d", path, errno);
+        std::fprintf(stderr, "scout_statusd: cannot attach %s: %s\n", path, std::strerror(errno));
         return 1;
     }
     map_block();
@@ -221,7 +229,7 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
-    NOTE(SLOG2_INFO, "process %d serves %s as user %u", static_cast<int>(getpid()), status_path, static_cast<unsigned>(getuid()));
+    NOTE(SLOG2_INFO, "process %d serves %s as user %u", static_cast<int>(getpid()), path, static_cast<unsigned>(getuid()));
 
     struct sigaction action{};
     action.sa_handler = stop;

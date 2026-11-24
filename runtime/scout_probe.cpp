@@ -3,6 +3,7 @@
 //   scout_probe status                                    one devctl(), printed as one line
 //   scout_probe read <priority> <clients> <delay ms> <ms>   clients that read the status device as fast as they can
 //   scout_probe hog <priority> <threads> <delay ms> <ms>    threads that spin in user code without a kernel call
+//   scout_probe poke <process> <channel>                    try to connect to another process's channel and send four bytes
 //
 // Each load reports when it ran on CLOCK_MONOTONIC, the clock of the governor's period, so the audit can
 // place it among the control ticks. A load above priority 10 is limited to one second: it outranks the shell.
@@ -177,17 +178,41 @@ int hog_load(int priority, int threads, long delay_ms, long duration_ms) {
     return 0;
 }
 
+// A stranger tries to reach the governor's own channel. Without a security policy the kernel lets any
+// process connect and the governor has to refuse the message itself. With one, the connection is refused.
+int poke(long pid, long chid) {
+    const int coid = ConnectAttach(0, static_cast<pid_t>(pid), static_cast<int>(chid), _NTO_SIDE_CHANNEL, 0);
+    if (coid == -1) {
+        std::printf("LWPOKE1 process=%ld channel=%ld connect=refused errno=%d (%s)\n", pid, chid, errno, std::strerror(errno));
+        return 0;
+    }
+    std::uint32_t word = 0;
+    const std::uint64_t patience_ns = 200000000;
+    TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, nullptr, &patience_ns, nullptr);
+    const long answer = MsgSend(coid, &word, sizeof(word), &word, sizeof(word));
+    const int error = errno;
+    ConnectDetach(coid);
+    if (answer == -1) {
+        std::printf("LWPOKE1 process=%ld channel=%ld connect=accepted message=refused errno=%d (%s)\n", pid, chid, error, std::strerror(error));
+        return 0;
+    }
+    std::printf("LWPOKE1 process=%ld channel=%ld connect=accepted message=answered\n", pid, chid);
+    return 3;   // The governor answered a process that is not its intake.
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
     long priority = 0, count = 0, delay = 0, duration = 0;
     if (argc == 2 && std::strcmp(argv[1], "status") == 0) return show();
+    if (argc == 4 && std::strcmp(argv[1], "poke") == 0 && number(argv[2], 1, 2000000000, priority) && number(argv[3], 1, 1000, count))
+        return poke(priority, count);
     if (argc == 6 && std::strcmp(argv[1], "read") == 0 && number(argv[2], 1, 20, priority) && number(argv[3], 1, 16, count) &&
         number(argv[4], 0, 120000, delay) && number(argv[5], 1, 120000, duration))
         return read_load(static_cast<int>(priority), static_cast<int>(count), delay, duration);
     if (argc == 6 && std::strcmp(argv[1], "hog") == 0 && number(argv[2], 1, 20, priority) && number(argv[3], 1, 16, count) &&
         number(argv[4], 0, 120000, delay) && number(argv[5], 1, 120000, duration))
         return hog_load(static_cast<int>(priority), static_cast<int>(count), delay, duration);
-    std::fputs("usage: scout_probe status | read <priority> <clients> <delay ms> <ms> | hog <priority> <threads> <delay ms> <ms>\n", stderr);
+    std::fputs("usage: scout_probe status | read <priority> <clients> <delay ms> <ms> | hog <priority> <threads> <delay ms> <ms> | poke <process> <channel>\n", stderr);
     return 2;
 }

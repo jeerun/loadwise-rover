@@ -31,6 +31,23 @@ Open [Takeover-Replay.html](../submission/Takeover-Replay.html) locally, select 
 The 2:53 English judging film opens with the same question, then shows the live QNX terminal, the standard networked delivery and a comparison across three racks. The gap between the early docking and late rollover is 40 ms of *switch timing*. The intermediate result changes when we halve the physics step. [Film](../submission/LoadWise-Rover.mp4) · [Inputs and sensitivity](../submission/ENTRY.md#try-the-decision-yourself) · [Media receipt](../submission/LoadWise-Rover.json)
 
 
+## Shot list for the three-minute film
+
+Record this after the feature freeze. The rules ask for less than three minutes, public on YouTube, with the project shown working on QNX. No third-party logo or copyrighted music may appear, so crop every capture to the page or the terminal text and leave out window frames, the taskbar and the virtual machine's own window.
+
+| Time | On screen | Say | Source |
+|---|---|---|---|
+| 0:00–0:15 | The same 30 kg box low and raised. The ungoverned rover rolls over, the governed one docks | A robot is tuned for the load it was tested with. Raise the load and the same turn tips it | [QNX results](../submission/LoadWise-Rover.html#qnx-results), table **QNX in the loop with Gazebo** |
+| 0:15–0:40 | Single page: **Drive**, then **QNX replay** and **Watch tire strike** with the side view | LoadWise bounds speed, steering and braking for the declared load. These two runs were steered by 1,760 replies from QNX | [Single page](../submission/LoadWise-Rover.html) |
+| 0:40–1:15 | A shell on the `loadwise-scout` guest right after boot: `ls -l /dev/loadwise/scout`, `cat`, start the governor, `cat` again, `pidin`, `slog2info` | It is a QNX service. The status device exists four seconds after boot. The governor gives up root and locks its abilities | [Boot record](../results/scout-boot/README.md) |
+| 1:15–1:45 | **2-wheel Scout** tab: **Watch balance**, then **Watch fall** | QNX issued every wheel torque and lever reference of this fall and recovery: 2,900 replies, each equal to the host law | [Scout on QNX](../results/scout-native/README.md) |
+| 1:45–2:15 | Terminal: kill `scout_statusd` during a replay, then the stalled governor and its `LWSFAIL1` line. Then the rover's governor killed in motion | Losing the observer changes nothing. A silent governor ends in zero torque after 101 ms. A killed rover governor ends in a host brake after 77 ms | [Service series](../results/scout-interference/README.md) · [QNX results](../submission/LoadWise-Rover.html#qnx-results) |
+| 2:15–2:40 | **QNX results**: tiles, the series table, the failed expectation | Every number comes from a record in the repository. The plan was registered before the runs, and the expectation that failed is shown | [Single page](../submission/LoadWise-Rover.html#qnx-results) |
+| 2:40–2:55 | The limits paragraph of the service card | This is a virtual machine. It cannot show a real-time bound, and it could not boot the policy-generation image. Hardware is next | [Limits](../results/scout-interference/README.md#what-the-virtual-machine-adds) |
+| 2:55–3:00 | Repository address, MIT license, QNX 8.0 | | |
+
+The terminal shots are live recordings of real commands. Do not retype output and do not speed up a replay without saying so on screen.
+
 ## Run the demonstration
 
 1. Clone the private repository, run the host bootstrap, build the native host services, then install the optional pinned simulation environment using the Windows instructions. Review free disk space before the simulation install. Run the operator console and open its printed loopback address. [Launch commands](../README.md#start-on-windows-x64) · [Setup](SETUP.md)

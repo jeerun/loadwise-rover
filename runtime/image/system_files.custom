@@ -1,0 +1,6 @@
+# local/snippets/system_files.custom
+# LoadWise scout service on the system partition. mkqnximage resolves the host paths from the image directory;
+# runtime/scout_image.py copies the three executables to local/loadwise before the build.
+[perms=0555] bin/scout_balance=local/loadwise/scout_balance
+[perms=0555] bin/scout_statusd=local/loadwise/scout_statusd
+[perms=0555] bin/scout_probe=local/loadwise/scout_probe

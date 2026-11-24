@@ -185,6 +185,14 @@ Each line was read on the publisher's own page in a browser on November 23, 2026
 
 A research pass also reported a NIOSH alert, a National Safety Council count for 2024, two hospital studies of specimen transport by robot and two further standards. Those pages were not reread for this section and are not cited by the entry.
 
+## QNX references for the scout service · read 2026-11-23
+
+Read in a browser on November 23, 2026. Each line states what the project took from the page.
+
+- **Timers.** A tolerance below the tick, set with `TIMER_TOLERANCE` before the timer is first armed, makes a high-resolution timer and needs the `PROCMGR_AID_HIGH_RESOLUTION_TIMER` ability. `TIMER_PRECISE` has no effect in this release. [timer_settime(), QNX SDP 8.0 library reference](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_settime.html)
+- **Security policy in an image.** `--secpol=open` runs the system with policy generation and `--secpol=secure` needs a policy. Services get a type with `on -T`, and the generated rules are read from `/dev/secpolgenerate/policy`. [Secpol and policy options](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/mkqnximage_secpol.html) · [Developing systems with a security policy](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/tuning.html)
+- **Image snippets and options.** The snippet names, the entry syntax and the place of `post_start.custom` in the startup were read from the `mkqnximage` script and templates of the installed SDP, not from a web page.
+
 ## Two-wheel balancing
 
 Reviewed on 2026-11-23. The underactuated cart-pole provides the reference for local feedback around an upright equilibrium. The scout uses a rolling axle and a finite wheel-motor reaction on its freely pitching chassis. Its own model parameters determine its pole-placement gains. [MIT Underactuated Robotics, cart-pole dynamics](https://underactuated.mit.edu/acrobot.html) · [Team derivation and measurements](../results/balance-scout/README.md)

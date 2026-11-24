@@ -1,0 +1,69 @@
+{
+ "schema": "loadwise-scout-boot/1",
+ "captured_utc": "2026-11-24T02:10:32Z",
+ "hostname": "loadwise-scout",
+ "security_policy": "no",
+ "prepared": {
+  "prepared_utc": "2026-11-24T02:07:45Z",
+  "hostname": "loadwise-scout",
+  "binaries_sha256": {
+   "scout_balance": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+   "scout_statusd": "ac2080296ba5b5b96f0a31d8ac5751a097d8320ca8a85407049a9b92919c4ec9",
+   "scout_probe": "40fb942d5693d4542cab435c18ba0ac965aa7c781da2582b148ded2e945def3d"
+  },
+  "snippets_lf_sha256": {
+   "system_files.custom": "68248e8eb2a2fd891bb369b3966cd530785803cb5e26eaf369dfeb33fda462cc",
+   "post_start.custom": "720712244e6b754fa1bf8958901e5d375b8481e39866b0c698446fb572eab6b3"
+  },
+  "build": {
+   "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+   "flags": [
+    "-Vgcc_ntox86_64",
+    "-D_QNX_SOURCE",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Iinclude",
+    "-ffp-contract=off"
+   ],
+   "target": "gcc_ntox86_64",
+   "service_source_lf_sha256": {
+    "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+    "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+    "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+    "runtime/scout_statusd.cpp": "912c31b24a92cfa313df20705757c968be9e16dd9aed94f0ba36c122bed1b584",
+    "runtime/scout_probe.cpp": "4309bd66b0d553250ec3c0187cae6fa9924f6099aa99d4065234b33e1fe70796"
+   }
+  }
+ },
+ "installed_sha256": {
+  "scout_balance": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+  "scout_statusd": "ac2080296ba5b5b96f0a31d8ac5751a097d8320ca8a85407049a9b92919c4ec9",
+  "scout_probe": "40fb942d5693d4542cab435c18ba0ac965aa7c781da2582b148ded2e945def3d"
+ },
+ "installed_equal_to_build": true,
+ "image_options": [
+  "OPT_ARCH='x86_64'",
+  "OPT_CPU='2'",
+  "OPT_HOSTNAME='loadwise-scout'",
+  "OPT_IP='dhcp'",
+  "OPT_POLICY='none'",
+  "OPT_RAM='1G'",
+  "OPT_SECPOL='no'",
+  "OPT_SSHD_PREGEN='yes'",
+  "OPT_TYPE='vbox'"
+ ],
+ "users": {
+  "status_server": 730,
+  "governor": 731,
+  "client": 732
+ },
+ "replies": 2900,
+ "recorded_replies": 2900,
+ "replies_equal_to_recorded": true,
+ "negative_attempts": true,
+ "artifact_sha256": {
+  "guest.txt.gz": "05df3b7f858bf497557ca4e36557024668607384f20edcd43d3a2ffc256caf63"
+ }
+}

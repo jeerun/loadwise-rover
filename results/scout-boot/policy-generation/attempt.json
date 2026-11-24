@@ -1,0 +1,11 @@
+{
+ "schema": "loadwise-scout-boot-attempt/1",
+ "observed_utc": "2026-11-24T02:06:04Z",
+ "image": "the loadwise-scout image rebuilt with mkqnximage --secpol=open --policy=none; snippets and executables unchanged",
+ "outcome": "The guest did not finish booting. No network address was found and no SSH session was possible.",
+ "console": "console.png: the last line is 'Starting Networking' followed by two secpolgenerate messages about dumper. Three pictures taken minutes apart are byte-identical. Keys typed on the console were not echoed.",
+ "host_measurement": "The guest's VirtualBox process had used 412 processor seconds 7 minutes after start and 3.98 of 4.00 seconds in a sample: one virtual processor at full load.",
+ "interpretation": "Not established. One virtual processor spinning is the condition under which this virtual machine delivered no interrupts in results/scout-interference. Which guest process spins is unknown.",
+ "consequence": "No policy could be generated, so no image with an enforced security policy was built. The image without a policy was rebuilt afterwards.",
+ "console_sha256": "febfc7e3745a37b24877db5951869b3f5ef89a73fc475d6a6b106e6c39fcbe37"
+}

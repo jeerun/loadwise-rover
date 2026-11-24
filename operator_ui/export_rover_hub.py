@@ -25,6 +25,7 @@ API_GROUPS = (
                           "dispatch_handler", "resmgr_detach")),
     ("Device control and shared memory", ("devctl", "shm_open", "mmap")),
     ("System log", ("slog2_register", "slog2f")),
+    ("Least privilege", ("procmgr_ability", "setuid", "setgid")),
 )
 # The scout governor as a service: the conditions of the registered interference series, in the order they ran.
 SERVICE_LABELS = {"quiet": "Nothing else running", "tick-timer": "Nothing else running, ordinary timer",
@@ -325,7 +326,7 @@ def service(receipts, guest):
         {"label": "Another run: the governor is made to stall on tick 1000", "command": "slog2info -b loadwise_scout",
          "output": fail_log + "\n" + fail_line}]
     sources = {"runtime/scout_statusd.cpp": ("resmgr_attach", "iofunc_func_init", "dispatch_block", "io_read", "io_devctl", "setuid"),
-               "runtime/scout_balance.cpp": ("shm_open", "slog2_register", "timer_settime", "MsgReceivePulse", "mlockall"),
+               "runtime/scout_balance.cpp": ("shm_open", "slog2_register", "timer_settime", "MsgReceivePulse", "mlockall", "procmgr_ability"),
                "include/loadwise/scout_status.hpp": ("publish", "snapshot")}
     sites = {}
     for path, names in sources.items():
@@ -335,12 +336,26 @@ def service(receipts, guest):
             check(found, "The scout service no longer contains: " + name)
             sites[name] = {"file": path, "line": found[0]}
     reads = [row["status_reads"] for row in rows if "status_reads" in row]
+    # The image that starts the service at boot, and the attempt to give it an enforced security policy.
+    boot = receipts.json("results/scout-boot/audit.json")
+    image = boot["image"]
+    receipts.raw(image["record"]["path"])
+    check(boot["schema"] == "loadwise-scout-boot-audit/1" and receipts.used[image["record"]["path"]] == image["record"]["sha256"]
+          and image["replies_equal_to_recorded"] and image["replies"] == audit["recorded_requests"] and image["torn_status_copies"] == 0
+          and 0 < image["status_server_started_after_boot_s"] < image["first_session_after_boot_s"],
+          "The boot record does not show the service starting with the image")
     return {"question": plan["question"], "registered_utc": plan["registered_utc"], "first_run_utc": audit["first_run_utc"],
             "last_run_utc": audit["last_run_utc"], "runs": audit["runs"], "blocks": audit["blocks"], "recorded_requests": audit["recorded_requests"],
             "source_trial": audit["source_trial"], "rows": rows, "terminal": terminal, "sites": sites,
             "status_reads": {"total": sum(item["total"] for item in reads), "torn": sum(item["torn"] for item in reads),
                              "inside_a_write": sum(item["writer_inside_a_write"] for item in reads)},
             "limits": plan["limits"], "expectations": plan["expectations"],
+            "boot": {"hostname": image["hostname"], "boot_utc": image["boot_utc"], "launch_line": image["launch_line"],
+                     "started_after_boot_s": image["status_server_started_after_boot_s"],
+                     "first_session_after_boot_s": image["first_session_after_boot_s"], "users": image["users"],
+                     "replies": image["replies"], "status_reads": image["status_reads_during_replay"],
+                     "without_a_policy": image["without_a_policy"], "policy_attempt": boot["policy_generation"]["outcome"],
+                     "records": [receipts.record("results/scout-boot/audit.json"), receipts.record(image["record"]["path"])]},
             "records": [receipts.record(base + "audit.json"), receipts.record(base + "plan.json"), receipts.record(sample_path),
                         receipts.record(stall_path)]}
 

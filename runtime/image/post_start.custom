@@ -1,0 +1,13 @@
+# local/snippets/post_start.custom
+# Commands executed from post_startup.sh at the end of system startup, as root, before anyone logs in.
+#
+# LoadWise scout service: the status device /dev/loadwise/scout exists from boot. Until a governor has
+# published, it reports that. The governor itself is started per session, because its samples arrive
+# over that session. User and group 730 belong to the status server alone.
+#if defined(OPT_SECPOL_no)
+# No security policy: the server attaches its path as root and then continues as user 730.
+scout_statusd -U 730:730 &
+#else
+# With a security policy the server never is root. Its type names the one path it may attach.
+on -T loadwise_status_t -u 730:730 scout_statusd &
+#endif

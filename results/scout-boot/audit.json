@@ -1,0 +1,60 @@
+{
+ "schema": "loadwise-scout-boot-audit/1",
+ "image": {
+  "captured_utc": "2026-11-24T02:10:32Z",
+  "hostname": "loadwise-scout",
+  "security_policy": "no",
+  "image_options": [
+   "OPT_ARCH='x86_64'",
+   "OPT_CPU='2'",
+   "OPT_HOSTNAME='loadwise-scout'",
+   "OPT_IP='dhcp'",
+   "OPT_POLICY='none'",
+   "OPT_RAM='1G'",
+   "OPT_SECPOL='no'",
+   "OPT_SSHD_PREGEN='yes'",
+   "OPT_TYPE='vbox'"
+  ],
+  "snippets_lf_sha256": {
+   "system_files.custom": "68248e8eb2a2fd891bb369b3966cd530785803cb5e26eaf369dfeb33fda462cc",
+   "post_start.custom": "720712244e6b754fa1bf8958901e5d375b8481e39866b0c698446fb572eab6b3"
+  },
+  "installed_sha256": {
+   "scout_balance": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+   "scout_statusd": "ac2080296ba5b5b96f0a31d8ac5751a097d8320ca8a85407049a9b92919c4ec9",
+   "scout_probe": "40fb942d5693d4542cab435c18ba0ac965aa7c781da2582b148ded2e945def3d"
+  },
+  "boot_utc": "2026-11-24T02:09:34Z",
+  "status_server_started_after_boot_s": 4.461,
+  "first_session_after_boot_s": 25.0,
+  "launch_line": "scout_statusd -U 730:730 &",
+  "users": {
+   "status_server": 730,
+   "governor": 731,
+   "client": 732
+  },
+  "replies": 2900,
+  "replies_equal_to_recorded": true,
+  "status_reads_during_replay": 318577,
+  "torn_status_copies": 0,
+  "without_a_policy": {
+   "stranger_connect": "accepted",
+   "stranger_message": "refused by the governor with EINVAL",
+   "status_server_other_path": "attached, because it starts as root"
+  },
+  "record": {
+   "path": "results/scout-boot/no-policy/guest.txt.gz",
+   "sha256": "05df3b7f858bf497557ca4e36557024668607384f20edcd43d3a2ffc256caf63"
+  }
+ },
+ "policy_generation": {
+  "observed_utc": "2026-11-24T02:06:04Z",
+  "image": "the loadwise-scout image rebuilt with mkqnximage --secpol=open --policy=none; snippets and executables unchanged",
+  "outcome": "The guest did not finish booting. No network address was found and no SSH session was possible.",
+  "interpretation": "Not established. One virtual processor spinning is the condition under which this virtual machine delivered no interrupts in results/scout-interference. Which guest process spins is unknown.",
+  "console": {
+   "path": "results/scout-boot/policy-generation/console.png",
+   "sha256": "febfc7e3745a37b24877db5951869b3f5ef89a73fc475d6a6b106e6c39fcbe37"
+  }
+ }
+}

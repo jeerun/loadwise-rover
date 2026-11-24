@@ -332,7 +332,13 @@
             number(sv.status_reads.total) + " status reads were answered in the series. " + sv.status_reads.torn + " copies were torn. " + number(sv.status_reads.inside_a_write) + " reads met the writer inside a write and were told so."}),
           el("dt", {text: "Priority follows the client"}), el("dd", {text: "The server's thread serves each request at the priority of the client that sent it. With clients at priority 8 it ran at priority " +
             priorities(condition("clients-below")) + ", below the intake at 9 and the governor at 10."}),
-          el("dt", {text: "Least privilege"}), el("dd", {text: "The server attaches its path and then continues as user 1000. Killing it removed the path and changed no decision. A new server attached the path again."}),
+          el("dt", {text: "Least privilege"}), el("dd", {text: "The server attaches its path and then continues as an unprivileged user. Killing it removed the path and changed no decision. A new server attached the path again. " +
+            "Started from the image, the governor gave up root as well: both of its processes ran as user " + sv.boot.users.governor + " with their process-manager abilities locked, and all " + number(sv.boot.replies) + " replies still equal the recording."}),
+          el("dt", {text: "Starts with the image"}), el("dd", {}, "A second guest, " + sv.boot.hostname + ", was built with mkqnximage from two snippet files in this repository. The line ",
+            el("code", {text: sv.boot.launch_line}), " runs at the end of system startup. The device existed " + number(sv.boot.started_after_boot_s, 1) + " s after boot, " +
+            number(sv.boot.first_session_after_boot_s - sv.boot.started_after_boot_s, 0) + " s before the first login."),
+          el("dt", {text: "Without a security policy"}), el("dd", {text: "A process of another user could connect to the governor's channel. The governor refused its message with EINVAL and logged it. " +
+            "An image with an enforced policy was attempted: the policy-generation image did not finish booting on this virtual machine, so no policy is enforced."}),
           el("dt", {text: "Timer"}), el("dd", {text: "Each release has its own absolute time on CLOCK_MONOTONIC. A tolerance below the tick asks the kernel for a high-resolution timer. Wake-up median in this series: " +
             ms(condition("quiet").wake_p50_ns) + " with it and " + ms(condition("tick-timer").wake_p50_ns) + " with the ordinary timer."}),
           el("dt", {text: "A silent governor"}), el("dd", {text: "When the governor did not answer tick 1000, the intake's TimerTimeout returned ETIMEDOUT after " +
@@ -343,7 +349,7 @@
         el("p", {class: "why", style: "margin-top:10px", text: "The plan was registered at " + sv.registered_utc.replace("T", " ").replace("Z", " UTC") + ", before the first run, and all " + sv.runs +
           " runs are kept. The target is a VirtualBox guest on the Windows Hypervisor Platform. A virtual processor that spins in user code received no interrupt there, so the last row measures the virtual machine and not the scheduler. " +
           "Wake-up times include the hypervisor's timer delivery. The replay does not close the loop with the physics, so no real-time bound is claimed."}),
-        sv.records.map(source)),
+        sv.records.map(source), sv.boot.records.map(source)),
 
       el("div", {class: "pair"},
         el("section", {class: "card"}, el("h2", {text: "Chicane replay"}),

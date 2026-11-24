@@ -301,7 +301,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       assert.ok(sampleRecord.replace(/[ \t]{2,}/g, "  ").includes(line.replace(/[ \t]{2,}/g, "  ").trim()), "quoted guest line " + line);
     for (const [name, site] of Object.entries(service.sites))
       assert.ok((await readFile(site.file, "utf8")).split(/\r?\n/)[site.line - 1].split("//")[0].includes(name + "("), name + " at " + site.file + ":" + site.line);
-    expected.push("The scout governor as a QNX service", "/dev/loadwise/scout", "loadwise scout governor", "resmgr_attach", "slog2_register",
+    // The boot facts come from the audit of the second guest image.
+    const bootAudit = JSON.parse(await readFile("results/scout-boot/audit.json", "utf8"));
+    assert.deepEqual([service.boot.hostname, service.boot.launch_line, service.boot.started_after_boot_s, service.boot.first_session_after_boot_s, service.boot.replies],
+      [bootAudit.image.hostname, bootAudit.image.launch_line, bootAudit.image.status_server_started_after_boot_s, bootAudit.image.first_session_after_boot_s, 2900]);
+    assert.ok(bootAudit.image.replies_equal_to_recorded && bootAudit.image.security_policy === "no" && /did not finish booting/.test(bootAudit.policy_generation.outcome));
+    expected.push("Starts with the image", bootAudit.image.hostname, bootAudit.image.launch_line, "did not finish booting", "abilities locked",
+      "The scout governor as a QNX service", "/dev/loadwise/scout", "loadwise scout governor", "resmgr_attach", "slog2_register",
       service.status_reads.total.toLocaleString("en-US"), "ETIMEDOUT after " + serviceAudit.conditions["governor-stall"].fail_safe.map(item => item.elapsed_ms).join(", ") + " ms",
       "Windows Hypervisor Platform", "LWSFAIL1 1000 ETIMEDOUT", "2,900 in each of 3 runs");
     for (const phrase of expected) assert.ok(text.includes(phrase), "results mention " + phrase);

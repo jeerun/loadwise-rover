@@ -8,7 +8,7 @@ Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Ed
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
 | Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), four native QNX / Gazebo trials |
 | Scout · Factory courses | `#scout/factory` | [Scout-Factory.html](../../submission/Scout-Factory.html), host-controlled Gazebo trials |
-| QNX results | `#qnx-results` | Thirty-one repository records read by the exporter |
+| QNX results | `#qnx-results` | Thirty-three repository records read by the exporter |
 
 The four demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D, Simulation-Desk and Scout-Factory stay valid. Scout-QNX is new and this folder's check is its browser evidence. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
@@ -26,7 +26,7 @@ At 4.34 s the early run reads within 0.001° of level and within 0.01 mm of the 
 
 ## QNX results on the page
 
-The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts, the audit and registration of the [scout service series](../scout-interference/README.md) with two of its raw guest records, the five sources built for the guest and the status header. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
+The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts, the audit and registration of the [scout service series](../scout-interference/README.md) with two of its raw guest records, the [boot audit](../scout-boot/README.md) with its raw record, the five sources built for the guest and the status header. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
 
 ## The scout on QNX commands
 
