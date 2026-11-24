@@ -8,6 +8,8 @@ Nine matched Gazebo Harmonic/DART missions used a QNX 8.0.0 x86_64 guest for fin
 | Raised, centered | Rolled, 2.70 s | Docked, 6.56 s | Docked, 5.94 s |
 | Raised, offset | Rolled, 2.64 s | Docked, 6.62 s | Docked, 6.60 s |
 
+The ten physical trials achieved 0.805–0.807 simulated seconds per host second with a requested upper pacing rate of 1.00. Every observed 20 ms control-sample interval exceeded 20 ms of host time; none exceeded 40 ms. The report gives sample counts, host intervals, source-age upper bounds at actuation and QNX producer periods for every trial. The retained sampling frequency supports control-interval measurements. Individual 2 ms physics-step overruns were not logged. [Timing table and measurement definitions](route01/timing.md)
+
 The tenth trial sent SIGTERM to its own native route governor while the rover was moving at 2.743 m/s. The guest supervisor reported wait status 143. Physics advanced, the host actuator lease expired, and finite braking brought the rover to rest. Delivery remained incomplete. On the separate VM freeze trial the host continued advancing its 1-D plant during a 1.202 s confirmed pause, observed finite braking to rest, required a new authorization, and confirmed that the same VM had resumed. [Process termination](route01/raised_offset_adaptive_producer-loss/native.json) · [Mission trace](route01/raised_offset_adaptive_producer-loss/trace.csv) · [Seven freeze checks](freeze01/freeze.json) · [Host-clock pause boundaries](freeze01/pause_window.json)
 
 ## Execution and provenance
@@ -23,6 +25,7 @@ From a clone, inspect the recorded receipts and SHA-256 links with ordinary Pyth
 
 ~~~powershell
 .\.venv\Scripts\python.exe results/native-recheck-20261124/verify.py
+.\.venv\Scripts\python.exe results/native-recheck-20261124/timing.py
 ~~~
 
 The native owner used the existing, running, host-only `loadwise-rover` guest. These are the corresponding PowerShell commands, with a fresh output directory for a repeat. The identity file and pinned host key remain outside Git. Supply your own private local configuration on an authorized QNX installation. [Build and boot guide](../../docs/QNX_VM_WINDOWS.md) · [Native proof and dedicated-VM freeze prerequisites](../../docs/TARGET_PROOF.md)

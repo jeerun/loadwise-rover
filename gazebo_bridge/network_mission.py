@@ -21,6 +21,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from gazebo_bridge.mission import DT, END, RADIUS, TURN_END, TURN_START, Rover, clamp, gz, nearest, point, world_sdf
+from gazebo_bridge.step_pacing import StepPacing
 from sim.parameters import PROFILES, SPEC, parameters
 from route_net.client import RouteLink
 from scripts.provenance import source_sha256
@@ -75,6 +76,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     pose_journal=None
     force=0.
     origin=previous_step=last_v=expired_at=None
+    pacing=StepPacing(STEP)
     stopped_samples=0
     finished=False
     failure=None
@@ -102,11 +104,12 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
             if previous_step is not None:
                 time.sleep(max(0.,previous_step+STEP-now))
             previous_step=time.monotonic()
+            n=int(info.iterations)
+            pacing.observe(n,now,previous_step)
             if origin is None:
                 origin=previous_step
             if rover is None:
                 rover=Rover(ecm)
-            n=int(info.iterations)
             sim_ms=round((n-1)*STEP*1000)
             pose=rover.base.world_pose(ecm)
             velocity=rover.base.world_linear_velocity(ecm)
@@ -224,6 +227,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
         ROOT/"sim/profiles.json",ROOT/"sim/parameters.py",ROOT/"runtime/governord.cpp",ROOT/"runtime/session.hpp",
         ROOT/"include/guardianlab/route_control.hpp",ROOT/"route_net/law.hpp",ROOT/"route_net/client.py",
         ROOT/"route_net/build.py",ROOT/"runtime/wire.py",ROOT/"runtime/protocol.hpp",ROOT/"scripts/provenance.py"]
+    source_paths.append(ROOT/"gazebo_bridge/step_pacing.py")
     if pose_journal is not None:
         source_paths.append(ROOT/"gazebo_bridge/pose_capture.py")
     result=dict(schema="LW2-GAZEBO-1",run_id=link.run_id,profile=profile,policy=policy,scenario=scenario,
@@ -231,7 +235,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 adapter=adapter,step_s=STEP,control_period_s=DT,command_ttl_ms=100,physics="Gazebo Sim 8 / DART",
                 implementation="UDP governed speed, signed curvature and longitudinal acceleration; wheel effort capture on host",
                 clocks=["Gazebo step time","host monotonic elapsed since first physics step","producer monotonic elapsed since startup"],
-                completed=final["complete"],terminal=final,torque_checks=checks,
+                completed=final["complete"],terminal=final,torque_checks=checks,physics_step_pacing=pacing.summary(),
                 min_margin_m=min(r["margin_m"] for r in rows),max_wheel_gap_m=max(r["max_wheel_gap_m"] for r in rows),
                 max_roll_deg=max(abs(r["roll_deg"]) for r in rows),max_cross_track_m=max(r["cross_track_m"] for r in rows),
                 peak_speed_mps=max(r["speed_mps"] for r in rows),reasons=dict(collections.Counter(r["reason"] for r in rows)),
