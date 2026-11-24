@@ -5,7 +5,7 @@ Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Ed
 | View | Address | Source |
 | --- | --- | --- |
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
-| Cargo Rover · Compare loads | #cargo/loads | [Rack-Decision.html](../../submission/Rack-Decision.html), nine paired deliveries with native QNX commands and three nominal controls |
+| Cargo Rover · Compare loads | `#cargo/loads` | [Rack-Decision.html](../../submission/Rack-Decision.html), nine paired deliveries with native QNX commands and three nominal controls |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
 | Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), eleven native QNX / Gazebo trials with guided hands |
 | Scout · Floor courses | `#scout/floor` | [Scout-Floor.html](../../submission/Scout-Floor.html), four host-controlled Gazebo drives without hands |

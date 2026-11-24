@@ -17,6 +17,9 @@ jobs:
       - run: python -m unittest discover -s tests -p test_rollover_validation.py -v
       - run: python sim/validate_rollover_case.py --verify results/rollover_validation
       - run: python gazebo_bridge/docking_diagnostics.py --check
+      - run: python results/native-recheck-20261124/verify.py
+      - run: python results/native-recheck-20261124/timing.py
+      - run: python scripts/capture_core_film.py --check
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
       - run: python runtime/build.py
       - run: python -m unittest discover -s runtime -p test_target_proof.py -v

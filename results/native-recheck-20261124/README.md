@@ -10,6 +10,8 @@ Nine matched Gazebo Harmonic/DART missions used a QNX 8.0.0 x86_64 guest for fin
 
 The ten physical trials achieved 0.805–0.807 simulated seconds per host second with a requested upper pacing rate of 1.00. Every observed 20 ms control-sample interval exceeded 20 ms of host time; none exceeded 40 ms. The report gives sample counts, host intervals, source-age upper bounds at actuation and QNX producer periods for every trial. The retained sampling frequency supports control-interval measurements. Individual 2 ms physics-step overruns were not logged. [Timing table and measurement definitions](route01/timing.md)
 
+Two subsequent **host-reference** Gazebo smoke runs checked per-step instrumentation on the Windows loopback governor. The second run at `32d8810` kept all 2,710 intervals through settling and docking. The 5.420 simulated seconds took 6.723 host seconds (0.806×). The host interval p50/p95/p99 was 2.507/2.586/2.633 ms, with a 4.718 ms maximum. Two callbacks entered after the previous paced start plus 2 ms, all paced starts were over 2 ms apart, and one gap exceeded 4 ms. The offline verifier recalculates these counters, quantiles and elapsed span from the compressed journal. [First host smoke](host-pacing01/mission.json) · [Host run with raw capture](host-pacing02/mission.json) · [Physics intervals in nanoseconds](host-pacing02/physics_step_timing.csv.gz)
+
 The tenth trial sent SIGTERM to its own native route governor while the rover was moving at 2.743 m/s. The guest supervisor reported wait status 143. Physics advanced, the host actuator lease expired, and finite braking brought the rover to rest. Delivery remained incomplete. On the separate VM freeze trial the host continued advancing its 1-D plant during a 1.202 s confirmed pause, observed finite braking to rest, required a new authorization, and confirmed that the same VM had resumed. [Process termination](route01/raised_offset_adaptive_producer-loss/native.json) · [Mission trace](route01/raised_offset_adaptive_producer-loss/trace.csv) · [Seven freeze checks](freeze01/freeze.json) · [Host-clock pause boundaries](freeze01/pause_window.json)
 
 ## Execution and provenance
@@ -42,6 +44,12 @@ $proof = "$run/proof/proof.json"
 $px = "$env:LOCALAPPDATA\pixi\bin\pixi.exe"
 $mf = "$env:LOCALAPPDATA\LoadWise\gazebo-harmonic\pixi.toml"
 & $px run --locked --manifest-path $mf python gazebo_bridge/native_campaign.py @auth --proof $proof --out "$run/route" --include-loss
+~~~
+
+The step-timing smoke uses the existing host-built `build/route_governord.exe` and the same Pixi manifest. The `--capture-packets` option also retains the compressed physics interval journal.
+
+~~~powershell
+& $px run --locked --manifest-path $mf python gazebo_bridge/network_mission.py --out "$run/host-pacing" --profile low_centered --policy adaptive --scenario mission --capture-packets
 ~~~
 
 For this externally bounded freeze the owner resolved the registered UUID via `VBoxManage showvminfo loadwise-rover --machinereadable` and used `runtime/freeze_fixture.py @auth --vm-uuid $uuid --proof $proof --out "$run/freeze"` with the project Python interpreter in an exclusive guest session. The runner also checked the guest MAC and running state, and verified restoration after resuming. The published iterations used separate fresh output directories. The recorded two-mode suite was run without `--dock --faults` after the first complete native proof. [Freeze runner](../../runtime/freeze_fixture.py)

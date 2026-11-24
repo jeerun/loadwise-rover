@@ -14,6 +14,7 @@ import tempfile
 import zipfile
 
 import package_source
+import capture_core_film
 
 ROOT = Path(__file__).resolve().parents[1]
 MOVIE = "submission/LoadWise-Rover.mp4"
@@ -35,8 +36,10 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/balance-scout/", "results/scout-transfer/", "results/scout-hands/", "results/scout-hands-lipped/", "results/scout-place/", "results/scout-place-retreat/", "results/scout-place-slotted/", "results/scout-place-pocket/", "results/scout-righting/",
               "results/scout-live/", "results/scout-combined/", "results/scout-floor-course/", "results/rover-site/",
               "results/scout-native/", "results/scout-interference/", "results/scout-boot/", "results/scout-arm/",
-              "results/scout-balanced/")
+              "results/scout-balanced/", "results/core-film/", "results/rollover_validation/", "results/docking_diagnostics/")
 EXPANDED = (
+    capture_core_film.FILM, capture_core_film.CAPTIONS,
+    *(entry[-1] for entry in capture_core_film.EDITS),
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
     "submission/Scout-Factory.html", "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
@@ -135,7 +138,7 @@ def expanded_assets(archive,prefix=""):
           "Unexpected terminal screenshot path")
     field = sorted(name[len(prefix):] for name in archive.namelist()
                    if name.startswith(prefix) and name[len(prefix):].startswith(FIELD_DIRS) and not name.endswith("/"))
-    return (*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)
+    return tuple(dict.fromkeys((*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)))
 
 
 def boxes(data):
@@ -316,11 +319,13 @@ def verify(path):
         movie_name = FIELD_MOVIE
         field_duration = video_duration(outer.read(movie_name))
         check(field["sha256"] == files[movie_name]["sha256"]
-              and manifest["recommended_film"] == dict(path=FIELD_MOVIE, seconds=field_duration)
               and 0 < field_duration < 180
               and abs(sum(scene["seconds"] for scene in field["scenes"]) - field_duration) < .1
               and any(stream["codec_type"] == "audio" for stream in field["probe"]["streams"]),
               "Field report film or duration does not match its recording")
+        core_duration = capture_core_film.verify_assets(outer.read, video_duration)
+        check(manifest["recommended_film"] == dict(path=capture_core_film.FILM, seconds=core_duration),
+              "Recommended four-wheel cut differs from its verified recording")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
         game = "submission/Drive-3D.html"
         clip = "submission/Drive-Practice.mp4"
@@ -428,7 +433,7 @@ def package(destination):
                     files[name] = dict(bytes=len(data),sha256=sha(data))
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                recommended_film=dict(path=FIELD_MOVIE, seconds=video_duration(source.read("loadwise-rover/"+FIELD_MOVIE))),
+                                recommended_film=dict(path=capture_core_film.FILM, seconds=video_duration(source.read("loadwise-rover/"+capture_core_film.FILM))),
                                 files=files)
                 add(MANIFEST,(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")

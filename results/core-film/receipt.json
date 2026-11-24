@@ -1,0 +1,316 @@
+{
+  "modes": "Recorded trial footage, physical measurements and archived target execution",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source_sha256": "a83bbb39b039b4aba9357476717d2c46435502ff15e185a84a6eeeb1aa4f77a7",
+  "movie_sha256": "1e8c4b5b041bfbb4cb4c296a61155f8ec3300cf38db5b17fc08812b69b443556",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1536,
+        "height": 864,
+        "avg_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "channels": 1,
+        "avg_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "166.000000",
+      "size": "7681067"
+    }
+  },
+  "cuts": [
+    {
+      "title": "The delivery",
+      "mode": "QNX pose replay",
+      "output_range_s": [
+        0,
+        9
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        28,
+        37
+      ],
+      "source_scene": 3,
+      "evidence": "results/robot_motion/pose-audit.json",
+      "narration": "For the regular delivery, a periodic QNX process governs this rover over the network. Here the same cargo rides low and the rover docks.",
+      "evidence_sha256_lf": "66f1a1ae239a9193d60c910fd32e932f1060478768ffd1e37dd1bc2904cf2d31"
+    },
+    {
+      "title": "Rack geometry",
+      "mode": "Recorded comparison",
+      "output_range_s": [
+        9,
+        21
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        37,
+        49
+      ],
+      "source_scene": 4,
+      "evidence": "sim/profiles.json",
+      "narration": "Raising the load moves the combined center of mass from 0.284 to 0.671 meters. The offset rack shifts it 0.081 meters to the right.",
+      "evidence_sha256_lf": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810"
+    },
+    {
+      "title": "Rollover trial",
+      "mode": "Host reference",
+      "output_range_s": [
+        21,
+        30
+      ],
+      "source": "results/rollover_validation/summary.json",
+      "source_range_s": null,
+      "source_scene": null,
+      "evidence": "results/rollover_validation/summary.json",
+      "narration": "Only the offset rack rolled in this host stress test. Halving the physics step moved its sixty-degree crossing by twenty milliseconds.",
+      "evidence_sha256_lf": "c875a3787c2d133693fff8c33933fc60bc47244f62577e1efe5eca6b00186b8c"
+    },
+    {
+      "title": "Native QNX",
+      "mode": "Recorded terminal",
+      "output_range_s": [
+        30,
+        40
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        49,
+        59
+      ],
+      "source_scene": 5,
+      "evidence": "results/robot_motion/live-terminal.json",
+      "narration": "Watch the commands execute inside the QNX guest. It identifies its operating system and processor, runs Hello QNX, then evaluates an actual braking case.",
+      "evidence_sha256_lf": "48f20ce94cd6469dd62a153d874d1aecd2fb34445d5d31e6b3ebefb2794afd2f"
+    },
+    {
+      "title": "Turn entry",
+      "mode": "QNX / Gazebo replay",
+      "output_range_s": [
+        40,
+        50
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        67,
+        77
+      ],
+      "source_scene": 7,
+      "evidence": "results/qnx_curved_replicates/comparison.json",
+      "narration": "QNX slows the rover before the turn. In this run the adaptive policy docks in 5.98 seconds. The fixed conservative policy takes 6.60.",
+      "evidence_sha256_lf": "fc00e17caeb142e1d26eff9af1d40fcffae33ebf0b484a370ee71d14744db9e4"
+    },
+    {
+      "title": "Paired trials",
+      "mode": "Recorded comparison",
+      "output_range_s": [
+        50,
+        62
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        77,
+        89
+      ],
+      "source_scene": 8,
+      "evidence": "results/qnx_curved_replicates/comparison.json",
+      "narration": "All eighteen governed missions docked. Across three paired blocks, adaptive saved a median of 1.66 seconds on the low load and 0.62 on the raised, centered load.",
+      "evidence_sha256_lf": "fc00e17caeb142e1d26eff9af1d40fcffae33ebf0b484a370ee71d14744db9e4"
+    },
+    {
+      "title": "Offset rack",
+      "mode": "Recorded comparison",
+      "output_range_s": [
+        62,
+        72
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        89,
+        99
+      ],
+      "source_scene": 9,
+      "evidence": "results/qnx_curved_replicates/comparison.json",
+      "narration": "The offset rack gave no consistent gain. Adaptive was 0.06 seconds faster in two blocks and 0.08 seconds slower in the third.",
+      "evidence_sha256_lf": "fc00e17caeb142e1d26eff9af1d40fcffae33ebf0b484a370ee71d14744db9e4"
+    },
+    {
+      "title": "Braking demand",
+      "mode": "Recorded diagnostics",
+      "output_range_s": [
+        72,
+        82
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        99,
+        109
+      ],
+      "source_scene": 10,
+      "evidence": "results/docking_diagnostics/diagnostics.json",
+      "narration": "Each completed mission still recorded 20 to 48 infeasible command samples. The report retains those alongside independent roll, clearance and docking measurements.",
+      "evidence_sha256_lf": "fa9c2b71a38011fa21bcc81d8dfde2ec8d97c22ed2212a061ec567b2b628cd01"
+    },
+    {
+      "title": "Blocked IPC",
+      "mode": "Recorded diagnostics",
+      "output_range_s": [
+        82,
+        90
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        109,
+        117
+      ],
+      "source_scene": 11,
+      "evidence": "results/qnx_native/trial04/proof.json",
+      "narration": "A QNX server stalled after receiving a request. Its reply-blocked client timed out after 101 guest milliseconds.",
+      "evidence_sha256_lf": "258233605941fb1b5beb378613b38688d8285a3348f117972e7c26bf5d8d7a05"
+    },
+    {
+      "title": "Producer loss",
+      "mode": "QNX / Gazebo replay",
+      "output_range_s": [
+        90,
+        100
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        117,
+        127
+      ],
+      "source_scene": 12,
+      "evidence": "results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json",
+      "narration": "We terminated the moving QNX producer. The host expired its command 77 milliseconds after the stop request and braked the rover to rest.",
+      "evidence_sha256_lf": "efbac61d04bb8991c01527687fe34b07f2034b6e3254efc9649308416dbfbb1b"
+    },
+    {
+      "title": "Delayed takeover",
+      "mode": "QNX pose replay",
+      "output_range_s": [
+        100,
+        108
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        0,
+        8
+      ],
+      "source_scene": 0,
+      "evidence": "results/takeover/pair.json",
+      "narration": "The same thirty kilogram load enters the same corner twice. Adaptive control on QNX starts 40 milliseconds later on the right. Will both rovers dock?",
+      "evidence_sha256_lf": "b771ab37b927573af1ab72dbd6682d140ef0a67440754f03dffa7dd49aa3f812"
+    },
+    {
+      "title": "Docks or rolls",
+      "mode": "QNX pose replay",
+      "output_range_s": [
+        108,
+        120
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        8,
+        20
+      ],
+      "source_scene": 1,
+      "evidence": "results/takeover/pair.json",
+      "narration": "Switch at 2.04 simulated seconds and the rover docks. Switch at 2.08 and it rolls. Both runs shared the same motion up to the first intervention.",
+      "evidence_sha256_lf": "b771ab37b927573af1ab72dbd6682d140ef0a67440754f03dffa7dd49aa3f812"
+    },
+    {
+      "title": "Middle case",
+      "mode": "Recorded sensitivity",
+      "output_range_s": [
+        120,
+        128
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        20,
+        28
+      ],
+      "source_scene": 2,
+      "evidence": "results/takeover/sensitivity_1ms/sensitivity.json",
+      "narration": "The middle run crossed the dock line upright. When we halved the physics step and repeated it with the host controller, it rolled. That timing needs more testing.",
+      "evidence_sha256_lf": "f7f6b54e1cc0899efb105f7968d945ff9d617ae1dfdfb7eb3c475bcdc9d496b9"
+    },
+    {
+      "title": "Failure search",
+      "mode": "Host reference",
+      "output_range_s": [
+        128,
+        138
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        127,
+        137
+      ],
+      "source_scene": 13,
+      "evidence": "results/operator/20261123T095228Z_17fc829d/campaign.json",
+      "narration": "A delayed command can outlive the reaction budget while the plant continues accelerating. The campaign keeps the collision and its trace.",
+      "evidence_sha256_lf": "7f17c78121c5a82932aff71754717461271c106b0d35d5b02a5e4797fe82d8fd"
+    },
+    {
+      "title": "Reduce events",
+      "mode": "Host reference",
+      "output_range_s": [
+        138,
+        148
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        137,
+        147
+      ],
+      "source_scene": 14,
+      "evidence": "results/operator/20261123T095228Z_17fc829d/reduction.json",
+      "narration": "The reducer removes events or halves their magnitudes. It accepts a change only when physical collision persists. Every attempted change remains visible.",
+      "evidence_sha256_lf": "cc253d21a2aa21a2991e6e8399fe1b839612b0181f9dee544a210dc9d00787b5"
+    },
+    {
+      "title": "Replay the case",
+      "mode": "Host reference",
+      "output_range_s": [
+        148,
+        157
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        147,
+        156
+      ],
+      "source_scene": 15,
+      "evidence": "results/operator/20261123T113526Z_3346f200/campaign.json",
+      "narration": "Replay executes all three policies from the reduced scenario and original time step. The adaptive collision persists in this fresh run.",
+      "evidence_sha256_lf": "3d7f4fb95692a53b4bf8ac208b5ad6db11f8e09b8fc80c08777f1092494132c1"
+    },
+    {
+      "title": "Export a run",
+      "mode": "Recorded evidence",
+      "output_range_s": [
+        157,
+        166
+      ],
+      "source": "submission/LoadWise-Rover.mp4",
+      "source_range_s": [
+        156,
+        165
+      ],
+      "source_scene": 16,
+      "evidence": "results/console_acceptance/native/export.json",
+      "narration": "Download the evidence to inspect the target receipt, deployed governor digest, exact session and physical trace. Each run preserves its measured outcome.",
+      "evidence_sha256_lf": "1447d6fbe697b68b4173dd3bfc967b36aeda97d6792ff5a3561dcdf47f93bcff"
+    }
+  ],
+  "source_manifest_sha256_lf": "f2fcffedefb89f37c87028e391121bda2bf2ed52c5651dc3e2e7d3f1e02a2fa8"
+}

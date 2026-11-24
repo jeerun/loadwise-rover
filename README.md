@@ -6,7 +6,7 @@ A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that
 
 [![Recorded decisions for the raised, offset rack](results/rover-site/desktop-rack.jpg)](submission/LoadWise-Rover.html#cargo/loads)
 
-[Watch the English field report](submission/LoadWise-Field-Report.mp4) · [Download the uphill and downhill comparison](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Grade-Drive.html) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
+[Watch the 2:46 English judging film](submission/Core-Trials.mp4) · [English captions](submission/Core-Trials.srt) · [Earlier field report](submission/LoadWise-Field-Report.mp4) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
 
 **One page, two vehicles.** Open [LoadWise Rover](submission/LoadWise-Rover.html) in Chrome or Edge. The **4-wheel Cargo Rover** opens first. **Drive** is the hands-on 3D yard. **QNX replay** shows the two Gazebo chicane runs steered by native QNX commands, with a ground-fixed side view of pitch and wheel lift. The **2-wheel Scout** tab opens on recordings of the scout with guided hands, each commanded by QNX: eight falls, backward and forward, with **Watch balance**, **Watch fall** and the 2D inset, and three whole transfers, pick, carry and place. Its **Floor courses** view holds four host-controlled drives of the scout without its hands. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure. The file works offline on a desktop or a phone. [What the page contains and how it was checked](results/rover-site/README.md)
 

@@ -1,7 +1,10 @@
 """Verify the recorded native recheck offline using the Python standard library."""
+import csv
+import gzip
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 
 
@@ -19,6 +22,33 @@ def digest(path):
 def check(condition, context):
     if not condition:
         raise ValueError(context)
+
+
+def verify_host_step_capture(folder):
+    mission = read(folder / "mission.json")
+    pacing = mission["physics_step_pacing"]
+    check(mission["execution"] == "Windows loopback" and mission["completed"], "host smoke")
+    raw = folder / pacing["interval_capture"]["file"]
+    check(digest(raw) == pacing["interval_capture"]["sha256"], "physics step capture")
+    with gzip.open(raw, "rt", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    gaps = sorted(int(row["paced_start_gap_ns"]) for row in rows)
+    entries = [int(row["entry_from_previous_start_ns"]) for row in rows]
+    iterations = [int(row["iteration"]) for row in rows]
+    n = len(gaps)
+    period = round(mission["step_s"] * 1e9)
+    check(n == pacing["intervals"] > 0, "physics interval count")
+    check(iterations == list(range(pacing["first_iteration"] + 1, pacing["last_iteration"] + 1)),
+          "physics iterations")
+    expected = {"entry_after_previous_start_plus_period": sum(value > period for value in entries),
+                "starts_more_than_one_period_apart": sum(value > period for value in gaps),
+                "starts_more_than_two_periods_apart": sum(value > 2 * period for value in gaps)}
+    check(all(pacing[key] == value for key, value in expected.items()), "physics overrun counters")
+    for percentile, rank in (("p50", .50), ("p95", .95), ("p99", .99), ("max", 1.0)):
+        check(pacing["host_interval_ms"][percentile] == gaps[math.ceil(n * rank) - 1] / 1e6,
+              "physics " + percentile)
+    check(math.isclose(sum(gaps) / 1e9, pacing["wall_span_s"], abs_tol=1e-9), "physics wall span")
+    check(math.isclose(n * period / sum(gaps), pacing["achieved_sim_to_wall"]), "physics real-time factor")
 
 
 def main():
@@ -72,6 +102,8 @@ def main():
             rolled += mission["terminal"]["rollover"]
     print(f"Verified 2 native proofs, both IPC stalls, dock/fault loops, VM pause and {len(rows)} Gazebo trials.")
     print(f"Nine ordinary missions: {completed} docked, {rolled} rolled over.")
+    verify_host_step_capture(ROOT / "host-pacing02")
+    print("Verified the host-only Gazebo step journal, overrun counters and timing distribution.")
 
 
 if __name__ == "__main__":

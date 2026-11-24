@@ -1,5 +1,11 @@
 # Execution architecture
 
+## Flat-route control and replay
+
+Gazebo advances the four-wheel plant on Windows. Each trial sends that plant's observations and proposed motion over LW2 UDP to an x86-64 QNX guest. The independently scheduled native governor chooses the final approved acceleration, speed and curvature. Acknowledged sample IDs let the host validate freshness on its own monotonic clock. The host converts the active command to bounded wheel efforts; when its lease expires it brakes while physics continues. Separate recordings expose IPC, whole-guest freeze, physical poses and the final mission outcome. [Native source and trials](../results/native-recheck-20261124/README.md) · [Clock measurements](../results/native-recheck-20261124/route01/timing.md) · [Wire format](PROTOCOL.md)
+
+The offline **Compare loads** view displays measured trajectories. The optional USD camera stage animates the archived world-space transforms after disabling rigid bodies and joints in its playback layer. Its camera and shelf geometry cannot enter the native decision path. [Camera-stage reconstruction](../results/replay-cameras/README.md) · [Isaac physics feasibility](ISAAC.md)
+
 ## Compact scout fixtures
 
 **Loaded fall and recovery.** The same free scout carries its six prismatic grasp axes, two wheel drives, two fixed lever mounts and two torque-limited hinge joints in one Gazebo world. The specimen is a separate body. The host injects a brief backward couple and suspends wheel balancing to initiate the fall. The recovery controller qualifies shell contact and rest, drives both levers, catches the vehicle with its wheels, then verifies a sustained upright hold. A matched control keeps the levers folded. The factory viewer renders 25 measured poses per frame and plays the original journal for each response and integration step. In the Mechanism camera the dashed overlay identifies idealized prismatic joints. Material surfaces and reported contacts come from the simulated solids. [Integrated model and controls](../results/scout-combined/README.md)

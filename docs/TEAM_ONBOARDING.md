@@ -12,7 +12,7 @@ python gazebo_bridge/docking_diagnostics.py --check
 python operator_ui/export_rover_hub.py --check
 ```
 
-Open `submission/LoadWise-Rover.html` locally and select **Compare loads**. Select a profile and click **Inspect turn**, then **Export decision**. Use the measured motion and QNX sample IDs to review a change. [Per-user compiler setup](SETUP.md) · [Flat-route outcomes](../results/native-recheck-20261124/route01/report.md)
+On Windows, `scripts\bootstrap.ps1` sets up the checkout-local Python environment and executes the preflight and host tests. Run the remaining Python commands using `.\.venv\Scripts\python.exe`. Open `submission/LoadWise-Rover.html` locally and select **Compare loads**. Select a profile and click **Inspect turn**, then **Export decision**. Use the measured motion and QNX sample IDs to review a change. [Feature PR #44](https://github.com/jeerun/loadwise-rover/pull/44) · [Per-user compiler setup](SETUP.md) · [Flat-route outcomes](../results/native-recheck-20261124/route01/report.md)
 
 The complete two-hand factory candidate is on `feat/factory-grasp-and-carry` in [pull request 43](https://github.com/jeerun/loadwise-rover/pull/43). From an existing clone, fetch the branch and switch to it to run or review the candidate.
 
