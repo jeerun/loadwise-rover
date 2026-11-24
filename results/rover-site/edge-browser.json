@@ -1,0 +1,491 @@
+{
+  "schema": "loadwise-rover-site-browser/1",
+  "html_sha256": "7263a911ac4dff67d0189d68c2595bb134fadb4f5015b0034f62a3ae8c3f5875",
+  "html_bytes": 33035850,
+  "embedded_pages": {
+    "Drive-3D.html": "4bb36fca2ce6208012a9ac4225c97861c96e1adbad75268b50c93049a8077fad",
+    "Rack-Decision.html": "cb4421387ec11dd3e6d3de9606dacc08ceac3f2e17e1f43b5e02628a9380f1d2",
+    "Simulation-Desk.html": "e733c9d27caf69ecd90f18c063601eb79f5bd6ae422bc14a468c40c75146c7dc",
+    "Scout-QNX.html": "9bff1cb227bd409007536d67a9a0ea470740c041276592955a12f69cb3c2e8d9",
+    "Scout-Floor.html": "9ebe28c11b1ebd1f1ecbd2931c86294c71802b38cd622f46d1485982f9cfa00f"
+  },
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 900,
+      "mobile": false,
+      "layout_warehouse": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 781.71875,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 781.71875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_drive": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 781.71875,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 781.71875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_rack": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 781.71875,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 781.71875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_replay": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 781.71875,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 781.71875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "side_view": [
+        {
+          "t": 2.92,
+          "pitch_deg": 1.209750998989741e-7,
+          "rear_lift_mm": -0.000019505417600540476,
+          "front_lift_mm": -0.000020941178999200893
+        },
+        {
+          "t": 3.16,
+          "pitch_deg": 5.588745880459331,
+          "rear_lift_mm": 66.2214357281381,
+          "front_lift_mm": -0.0020057092672137733
+        },
+        {
+          "t": 3.6,
+          "pitch_deg": -0.007537614791164682,
+          "rear_lift_mm": 0.21118836733388657,
+          "front_lift_mm": 0.3006465802557756
+        }
+      ],
+      "layout_scoutqnx": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 758.375,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 758.375
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_scout": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 775.25,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 775.25
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_results": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 842,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 842
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "keyboard": {
+        "manual_x_m": 0.044044827414802895
+      },
+      "controller_loss": {
+        "run_id": "curve-d847885d775d4eed",
+        "metrics": [
+          "2.74697 m/s",
+          "74.8 ms",
+          "0.002489 m/s"
+        ],
+        "sample": "73",
+        "command": "93",
+        "receiver_stopped_samples": 25
+      },
+      "qnx_landing": {
+        "camera": "overview",
+        "mode": "RECORDED REPLAY  /  QNX 8.0.0  /  x86_64",
+        "checked_source_links": [
+          "guest-terminal",
+          "controller-loss"
+        ]
+      }
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "layout_warehouse": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 723.421875,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 723.421875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_drive": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 693.625,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 693.625
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_rack": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 679.328125,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 679.328125
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_replay": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 679.328125,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 679.328125
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "side_view": [
+        {
+          "t": 2.92,
+          "pitch_deg": 1.209750998989741e-7,
+          "rear_lift_mm": -0.000019505417600540476,
+          "front_lift_mm": -0.000020941178999200893
+        },
+        {
+          "t": 3.16,
+          "pitch_deg": 5.588745880459331,
+          "rear_lift_mm": 66.2214357281381,
+          "front_lift_mm": -0.0020057092672137733
+        },
+        {
+          "t": 3.6,
+          "pitch_deg": -0.007537614791164682,
+          "rear_lift_mm": 0.21118836733388657,
+          "front_lift_mm": 0.3006465802557756
+        }
+      ],
+      "layout_scoutqnx": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 624.9375,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 624.9375
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_scout": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 639.234375,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 639.234375
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "layout_results": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 770.21875,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 770.21875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
+      "touch": {
+        "shown": true,
+        "bottom": 654,
+        "vh": 694,
+        "right": 380,
+        "vw": 390
+      },
+      "controller_loss": {
+        "run_id": "curve-d847885d775d4eed",
+        "metrics": [
+          "2.74697 m/s",
+          "74.8 ms",
+          "0.002489 m/s"
+        ],
+        "sample": "73",
+        "command": "93",
+        "receiver_stopped_samples": 25
+      },
+      "qnx_landing": {
+        "camera": "overview",
+        "mode": "RECORDED REPLAY  /  QNX 8.0.0  /  x86_64",
+        "checked_source_links": [
+          "guest-terminal",
+          "controller-loss"
+        ]
+      }
+    }
+  },
+  "screenshots_sha256": {
+    "desktop-warehouse-aisle": "6d1bb010e9c83e3beb6e96c447e37e6130cb1f97d2164aee08746b457b747f4a",
+    "desktop-warehouse-overview": "34068ddfdb019b1e75642e589eb67dabbe2a095ea1a1c4ead69c1d3bd20aa2b9",
+    "desktop-warehouse-detail": "cb7774d728e6e586e658944867be8ddd2afea2cb517ee01d11a08721592ac0a7",
+    "desktop-drive": "f3cf8f586ff9bd5c0839de3d49682388d06b0bb4aa735ec436d5d0905abdf6d6",
+    "desktop-rack": "3653fb70611f31f37a195df699bc6d60324ed5b075ed5a187f3695343b5a63ec",
+    "desktop-replay": "dc814e86cc3275d05f75d4fc6f8d87b85c329d3e5b5fc5b6a3e401463c038cda",
+    "desktop-scoutqnx": "4a475fd8b5eead09cb6d6b10ceb739ffdf24202f8f508563e206105c36540d4d",
+    "desktop-scoutqnx-transfer": "1c7f5cde74aebc35b427fa2663919327b5c123792e05ba331b65d4c20070046c",
+    "desktop-scout": "eef28872743faa93701ab779a29b5071926ca09e27d1ab1e2c53cda9f9e09ea8",
+    "desktop-isaac": "ac76d8b52fac6ee9395e19818dc26aa886fa07d8c30b8abdf57972994b1a538e",
+    "desktop-gpu-turn": "fafa57da2dc0678d55636e9505f68ece3dcdf22976d2a3958e4905dd777b8c89",
+    "desktop-results": "62fae402a96cb9998ba0a794c593045e6d74d3205053718fb320c666cd09a514",
+    "desktop-results-code": "c75fd506f28160090f1aeca117d9ee6f089b51d078f11351f2744d1b5863230a",
+    "desktop-results-balanced": "05d1d150a1af6d5a581cfe1d3f87930b00f07ccbd929c411e1bd0b568f513756",
+    "desktop-results-arm": "5ae3a4ffe150e10aa3b543b36216fd13f96213667804a10b154e92afb6df90cc",
+    "desktop-results-scout": "16870c06fe1a1f54f7a2edb49234cadae26107b5dcb7f2c522a3a52ad0985daf",
+    "desktop-results-service": "24f3f228812fb676eb1379a65d48638faaf38060618e72664aa946fcb487f034",
+    "desktop-results-service-table": "eb231d6ed23a7397e08ba14abdaf07706a89c115d9d466d7cb358db75ab416e7",
+    "desktop-controller-loss": "79fc8dae86054c5ca79a22b4344835dfb34232542fef957cbcc327ba0dc6f426",
+    "mobile-warehouse-aisle": "5d0bf1dbf938612637c7a88c35e4cf79737931ff73c3b0b8eae52d85820cdcdb",
+    "mobile-warehouse-overview": "9f7ea3d55ec4793faa9f2549816a7979ea9d3100e8e9d77191822041e1475fbd",
+    "mobile-warehouse-detail": "9d9b67c85dcaf33b397be791f1f1929e8c9857955b433c5370d72502652bf33a",
+    "mobile-drive": "95b8d6cdafcb963d50caa0724e475d9eb3d69ba14a641795ee5379d5c14e3564",
+    "mobile-rack": "5f69966c83077d553d11e7782aa7eca6d051414af2b85c3e8d8cd3be6d7b61d6",
+    "mobile-replay": "7401cf3050c4e9b912e562ad260cebaf50b6146a5dfe27dd4eab4a429abc6508",
+    "mobile-scoutqnx": "a29391d6073e61aa4967b0fe26acfbcd954bc103b2001b65e5649e6787621c62",
+    "mobile-scoutqnx-transfer": "d2a8ad0a8e5d3dfe531bdd1cf05a96a9ae753b24eb6faac03b592ecc1ccf9b2c",
+    "mobile-scout": "5dd482972f993bcb7fb5429eeb31cc8517e78b90787f70ee32d6bf8aaa566400",
+    "mobile-isaac": "6f753863cccb9e953bb7480c798821aacf1aca9d75fd2a5669a1e67414118843",
+    "mobile-gpu-turn": "7eca7b47cd6a5c1885b7dd27e827da01b97b2f887df9efa6124e53158234332c",
+    "mobile-results": "affecf9f04690fa2eb381f7cca2ba68349d570ffe695e458cc4185032d66483b",
+    "mobile-results-code": "013b58915ee2d7d4591f18c74ef0ed2be0bea6d3230ef462f7b16e6fd365c2fd",
+    "mobile-results-balanced": "399e841956ad0935c37e10a085da272bdf531fb9b40c9c5a879981485ac38a0c",
+    "mobile-results-arm": "49dff9e742ab139f971a9e6dc8d32378ae93c63e56805df7e45c5b2f9df1df85",
+    "mobile-results-scout": "4bf9e8b8f6718e0e3fcddb11257922896dd2c7e330eae3876d3ad50e67115e84",
+    "mobile-results-service": "a4fb3555a5b4888b0cc83fb3b6d84f94ada12e1bed6fd938047bf88bc5b66126",
+    "mobile-results-service-table": "867d9c892f051e380b638d2a9c55857ca42260a375c4eaa1bbb96dd9c17fc182",
+    "mobile-controller-loss": "17de5fc326174342738528254dda08871fe42600acb3eae6a73220717121393a"
+  },
+  "browser": "Edg/158.0.4370.33",
+  "http_requests": 0,
+  "checks": [
+    "cargo rover opens first; scout and QNX results are separate tabs",
+    "Drive and QNX replay are separate cargo views",
+    "leaving a view pauses it and returning restores its state",
+    "side view equals archived Gazebo wheel and base poses",
+    "watch controls replay measured intervals and restore the playback rate",
+    "scout keeps Watch balance, Watch fall and the 2D inset",
+    "scout falls, transfers and floor drives are the recordings their receipts name",
+    "QNX results match the native receipts",
+    "history, direct links, keyboard and touch",
+    "one visible view after repeated switching",
+    "desktop and phone layouts without page scrolling",
+    "no console errors",
+    "offline"
+  ]
+}

@@ -1,6 +1,6 @@
 # Private reviewer walkthrough
 
-Open the offline hub from the extracted private kit or [PR #44 review branch](../docs/TEAM_ONBOARDING.md). These checks use recorded target execution and physical observations. A browser and a video player suffice.
+Open the offline hub from the extracted private kit or the QNX review branch in PR #45. These checks use recorded target execution and physical observations. A browser and a video player suffice. [Review branch](https://github.com/jeerun/loadwise-rover/pull/45) · [Clone and open the demo](../docs/TEAM_ONBOARDING.md)
 
 1. **Read a real motion decision.** Open the warehouse governor view. In the raised-offset trial at 3.80 simulated seconds, find the run ID, state 189 and command 235. Confirm that requested speed (3.15 m/s), QNX approval (0.99049 m/s) and Gazebo speed (0.99282 m/s) have distinct sources. [Governor view](LoadWise-Rover.html#cargo/warehouse) · [Physical trace](../results/robot_motion/raised_offset_adaptive/trace.csv)
 2. **Identify the target.** At 0:30–0:40 of the film, watch the shell identify the QNX guest and execute the compiled braking governor. Inspect the target transcript and find the processor architecture. [Judging film](Core-Trials.mp4) · [Guest output](../results/robot_motion/target-screen.json)
