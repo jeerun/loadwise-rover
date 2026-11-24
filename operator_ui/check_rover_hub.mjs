@@ -106,13 +106,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await wait(async () => (await hub())?.ready.drive, name + " drive ready");
     let state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["drive", "cargo", "cargo/drive", ["drive"]]);
-    assert.deepEqual(state.ready, {drive: true, replay: false, scoutqnx: false, scout: false, results: false});
+    assert.deepEqual(state.ready, {drive: true, rack: false, replay: false, scoutqnx: false, scout: false, results: false});
     assert.deepEqual(await evaluate(`[...document.querySelectorAll("[role=tab]")].map(t=>[t.id,t.getAttribute("aria-selected")])`),
       [["tab-cargo", "true"], ["tab-scout", "false"], ["tab-results", "false"]]);
     assert.match(await evaluate(`document.getElementById("tab-cargo").textContent`), /4-wheel Cargo Rover/);
     assert.match(await evaluate(`document.getElementById("tab-scout").textContent`), /2-wheel Scout/);
     assert.deepEqual(await evaluate(`[document.getElementById("hub-modes-scout").hidden,...[...document.querySelectorAll("#hub-modes-cargo button")].map(b=>[b.querySelector("b").textContent,b.getAttribute("aria-pressed")])]`),
-      [true, ["Drive", "true"], ["QNX replay", "false"]]);
+      [true, ["Drive", "true"], ["Compare loads", "false"], ["QNX replay", "false"]]);
     assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /not a Gazebo or QNX measurement/);
     await wait(() => inside("drive", "w.drive3d.state().yardTriangles>1000&&w.drive3d.state().renderedFrames>3"), name + " yard rendered");
     seen.layout_drive = await layout(name + " drive");
@@ -120,12 +120,30 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     const driving = await wait(async () => { const s = await inside("drive", "w.drive3d.state()"); return s.running && s.x > .2 ? s : null; }, name + " autonomous delivery moving");
     await shot(name + "-drive");
 
-    // 2. QNX replay is a separate, measured view. Leaving Drive pauses it.
+    await tap(top('#hub-modes-cargo [data-view="rack"]'), "Compare loads");
+    await wait(async () => (await hub()).ready.rack && await inside("rack", "w.rackReplay?.state().ready"), name + " measured trials");
+    assert.equal((await hub()).route, "cargo/loads");
+    seen.layout_rack = await layout(name + " rack comparison");
+    await inside("rack", `d.querySelector('[data-profile="raised_offset"]').click()`);
+    const decision = await inside("rack", "w.rackReplay.evidence()");
+    assert.equal(decision.profile, "raised_offset");
+    assert.equal(decision.direction, "mixed");
+    const archive = JSON.parse(await readFile("results/qnx_curved_replicates/comparison.json"));
+    for (const policy of ["adaptive", "conservative"]) {
+      const selected = decision.selection[policy];
+      assert.ok(archive.outcomes.some(run => run.run_id === selected.run_id && run.policy === policy));
+    }
+    await inside("rack", 'd.getElementById("rack-turn").click()');
+    assert.ok(await inside("rack", "w.rackReplay.state().time_s > 0"));
+    await shot(name + "-rack");
+    await inside("rack", 'd.getElementById("rack-play").click()');
+    // Leaving either cargo view pauses its playback.
     await tap(top('#hub-modes-cargo [data-view="replay"]'), "QNX replay");
     await wait(async () => (await hub()).ready.replay && await inside("replay", "Boolean(w.simDesk&&w.simDeskSide&&w.simDeskSide.state())"), name + " replay ready");
     state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["replay", "cargo", "cargo/qnx", ["replay"]]);
     const parked = await inside("drive", "w.drive3d.state()");
+    assert.equal(await inside("rack", "w.rackReplay.state().playing"), false, "hidden comparison pauses");
     assert.equal(parked.running, false, "drive pauses when hidden");
     assert.ok(parked.x >= driving.x);
     assert.match(await evaluate(`document.getElementById("hub-note").textContent`), new RegExp("QNX 8\\.0\\.0 x86_64.*1,760"));
@@ -466,7 +484,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.deepEqual([state.view, state.visible], ["replay", ["replay"]]);
     assert.ok(state.switches > 50);
     assert.deepEqual(await evaluate(`[...document.querySelectorAll("#hub-stage>iframe")].map(f=>[f.id,f.hidden])`),
-      [["frame-drive", true], ["frame-replay", false], ["frame-scoutqnx", true], ["frame-scout", true]]);
+      [["frame-drive", true], ["frame-rack", true], ["frame-replay", false], ["frame-scoutqnx", true], ["frame-scout", true]]);
     if (!mobile) {
       // 8. Keyboard: arrows move between tabs, and the driving keys reach the yard without a click inside it.
       await evaluate(`(document.getElementById("tab-cargo").focus(),true)`);

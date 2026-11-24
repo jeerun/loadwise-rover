@@ -7,6 +7,7 @@
   const manifest = read("hub-manifest"), results = read("hub-results-data");
   const VIEWS = {
     drive: {tab: "cargo", route: "cargo/drive", title: "Cargo Rover · Drive", loading: "Opening the 3D transfer yard"},
+    rack: {tab: "cargo", route: "cargo/loads", title: "Cargo Rover · Compare loads", loading: "Reading the matched cargo trials"},
     replay: {tab: "cargo", route: "cargo/qnx", title: "Cargo Rover · QNX replay", loading: "Loading the recorded QNX and Gazebo runs"},
     scoutqnx: {tab: "scout", route: "scout/qnx", title: "Scout · QNX replay", loading: "Loading the Gazebo runs commanded by QNX"},
     scout: {tab: "scout", route: "scout/floor", title: "Scout · Floor courses", loading: "Loading the recorded Gazebo floor courses"},
@@ -14,19 +15,20 @@
   };
   // A bare vehicle name opens the view that was last open on that tab.
   const ROUTES = {cargo: null, "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
-    qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
+    "cargo/loads": "rack", qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
     "qnx-results": "results", results: "results", evidence: "results"};
   const LAST = {cargo: "drive", scout: "scoutqnx"};
-  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Floor.html": "scout", "Scout-QNX.html": "scoutqnx"};
+  const SIBLINGS = Object.fromEntries(manifest.pages.map(page => [page.file, page.view]));
   // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
   const TRIM = {
     drive: "header .brand{display:none}@media(max-width:600px){body{grid-template-rows:42px minmax(0,1fr) 30px}header{display:flex;padding:0 8px;gap:6px}.simulation-tools{gap:5px}.top-actions button{padding:6px 4px}}",
     replay: "body>header{display:none}main{padding-top:16px}#scout{display:none}",
+    rack: ".mast .brand{display:none}.mast-inner{justify-content:space-between}",
     scout: "body>header{display:none}main{padding-top:12px}@media(max-width:650px){main{padding-top:8px}}"
   };
   TRIM.scoutqnx = TRIM.scout;
-  const frames = {drive: $("frame-drive"), replay: $("frame-replay"), scoutqnx: $("frame-scoutqnx"), scout: $("frame-scout")};
-  const ready = {drive: false, replay: false, scoutqnx: false, scout: false, results: false};
+  const frames = Object.fromEntries(manifest.pages.map(page => [page.view, $("frame-" + page.view)]));
+  const ready = Object.fromEntries(Object.keys(VIEWS).map(view => [view, false]));
   const tabs = [...document.querySelectorAll("[data-tab]")], modes = [...document.querySelectorAll(".hub-modes [data-view]")];
   const DRIVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR"]);
   let current = null, switches = 0, byPointer = false;
@@ -50,6 +52,7 @@
         el("b", {text: "QNX replay"}), " for the measured runs."],
       replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
         el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
+      rack: [["qnx", "Recorded replay"], "Choose a rack to compare the fixed and adaptive policies on the same turn and stop. Inspect the QNX commands or export the selected run pair."],
       scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs of the scout with guided hands: falls both ways and whole transfers, under ",
         el("b", {text: "Course"}), ". A native ", el("b", {text: replay.guest}), " process issued every wheel torque and lever reference: ",
         el("b", {text: number(results.balanced.falls.find(row => row.qnx).qnx.native_replies)}), " replies in a fall, ",
@@ -96,6 +99,7 @@
     const win = frames[view].contentWindow, doc = frames[view].contentDocument;
     try {
       if (view === "drive") win.dispatchEvent(new win.Event("blur"));
+      else if (view === "rack") win.rackReplay?.pause();
       else if (view === "replay" && win.simDesk?.state().playing) doc.getElementById("play").click();
       else if (VIEWS[view].tab === "scout" && doc.body.dataset.status === "running") win.scoutFloorRecording?.request("pause", "POST", {});
     } catch (error) { console.warn("Could not pause " + view, error); }
@@ -319,6 +323,7 @@
           m.table.map(row => [row.label, outcome(row.conservative), outcome(row.adaptive), outcome(row.nominal)])),
         el("p", {class: "why", style: "margin-top:10px", text: "Across three blocks both governed policies docked " + m.governed_docked + " of " + m.governed_planned + " missions. Median paired time saved by adaptation: " +
           m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
+        el("button", {type: "button", class: "go", text: "Compare the recorded rack trials →", onclick: () => show("rack", {user: true})}),
         source(m.record)),
 
       el("section", {class: "card", id: "scout-balanced"}, el("h2", {text: "The whole transfer on QNX commands, with a balanced scout"}),

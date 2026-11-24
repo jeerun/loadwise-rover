@@ -14,6 +14,9 @@ jobs:
       - run: make test
       - run: make build/route_governor
       - run: python -m unittest discover -s sim -p test_route.py -v
+      - run: python -m unittest discover -s tests -p test_rollover_validation.py -v
+      - run: python sim/validate_rollover_case.py --verify results/rollover_validation
+      - run: python gazebo_bridge/docking_diagnostics.py --check
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
       - run: python runtime/build.py
       - run: python -m unittest discover -s runtime -p test_target_proof.py -v

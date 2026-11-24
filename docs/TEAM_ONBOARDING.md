@@ -1,5 +1,19 @@
 # Join the LoadWise Rover team
 
+The four-wheel verification and operator changes are on `feat/four-wheel-evidence-gate`, stacked on the factory candidate. The canonical private repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover), default branch `main`. To review this increment in a separate directory:
+
+```sh
+git clone --depth 1 --branch feat/four-wheel-evidence-gate https://github.com/jeerun/loadwise-rover.git loadwise-review
+cd loadwise-review
+python scripts/host.py preflight
+python scripts/host.py test
+python sim/validate_rollover_case.py --verify results/rollover_validation
+python gazebo_bridge/docking_diagnostics.py --check
+python operator_ui/export_rover_hub.py --check
+```
+
+Open `submission/LoadWise-Rover.html` locally and select **Compare loads**. Select a profile and click **Inspect turn**, then **Export decision**. Use the measured motion and QNX sample IDs to review a change. [Per-user compiler setup](SETUP.md) · [Flat-route outcomes](../results/native-recheck-20261124/route01/report.md)
+
 The complete two-hand factory candidate is on `feat/factory-grasp-and-carry` in [pull request 43](https://github.com/jeerun/loadwise-rover/pull/43). From an existing clone, fetch the branch and switch to it to run or review the candidate.
 
 ```sh

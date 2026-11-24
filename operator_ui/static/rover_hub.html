@@ -22,6 +22,7 @@
 <div class="hub-sub" id="hub-sub">
   <div class="hub-modes" id="hub-modes-cargo" role="group" aria-label="Cargo rover view">
     <button type="button" data-view="drive" aria-pressed="true"><b>Drive</b><small>Try the 3D yard yourself</small></button>
+    <button type="button" data-view="rack" aria-pressed="false"><b>Compare loads</b><small>Same 30 kg, three racks</small></button>
     <button type="button" data-view="replay" aria-pressed="false"><b>QNX replay</b><small>Gazebo runs on real QNX commands</small></button>
   </div>
   <div class="hub-modes" id="hub-modes-scout" role="group" aria-label="Scout view" hidden>
@@ -32,6 +33,7 @@
 </div>
 <main class="hub-stage" id="hub-stage" role="tabpanel" aria-labelledby="tab-cargo">
   <iframe id="frame-drive" title="Drive the four-wheel cargo rover in the 3D transfer yard" hidden></iframe>
+  <iframe id="frame-rack" title="Recorded native QNX trials comparing payloads and motion policies" hidden></iframe>
   <iframe id="frame-replay" title="QNX replay: recorded Gazebo runs of the four-wheel cargo rover" hidden></iframe>
   <iframe id="frame-scoutqnx" title="Two-wheel scout with guided hands: falls and whole transfers recorded with QNX issuing the commands, with the 2D side view" hidden></iframe>
   <iframe id="frame-scout" title="Two-wheel scout without its hands: recorded Gazebo floor courses under host control" hidden></iframe>

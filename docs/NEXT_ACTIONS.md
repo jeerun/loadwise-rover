@@ -1,5 +1,17 @@
 # Next executable work
 
+## Four-wheel review queue
+
+| Owner | Start here | Acceptance evidence |
+| --- | --- | --- |
+| QNX runtime | Review the native pre-receive and post-receive timeout witnesses in `runtime/reply_probe.cpp` and the process-loss trial. Keep one target session owner. | Matching source revision, timeout result for each blocking state, host expiry and finite stopping trace. |
+| Mechanics and simulation | Review the held-out raised-centered and 0.5 ms runs. Re-run from the [registered plan](../results/rollover_validation/plan.json) before changing the plant. | Retain the body pose crossing, wheel-height observations and any nonreproduction. |
+| Control and experiments | Review the turn-entry and stopping-distance flags in the [packet audit](../results/docking_diagnostics/report.md) before proposing a change to lookahead. | Show both flagged commands and their later physical outcomes, plus the fixed-policy reference. |
+| Operator UI | Open the [comparison](../submission/LoadWise-Rover.html#cargo/loads) on a second computer, switch all three profiles and export the offset run. | Two distinct trajectory IDs, a visible replay label and a legible chart on the reviewer’s display. |
+| Integration and release | Reproduce the feature branch independently, review the English cut, reconcile the Devpost fields and secure the owner's public-release instruction. | File checksums, runtime under 180 s, review signoff. Reserve December 13 from 19:00 UTC through the December 15 deadline for final reproduction and delivery. |
+
+The records below describe earlier work packages and their acceptance criteria.
+
 **Submission fit, checked against the official rules on November 23.** The entry is judged on four equal criteria: technological implementation on QNX 8.0, design as a complete product, potential impact and innovation. The rules also require the description to name the files, functions and output that show the QNX connection. The [single page](../submission/LoadWise-Rover.html) and the new evidence section in the [entry text](../submission/ENTRY.md#evidence-of-qnx-use) cover that. These items remain, in order of value. [Rule text and bonus definitions](SOURCES.md#rules-recheck-for-the-single-page--2026-11-23)
 
 1. **QNX and control.** Close the scout's loop over a real-time transport. The [four native trials](../results/scout-native/README.md) are lockstep, and the [service study](../results/scout-interference/README.md) releases recorded requests every 10 ms without physics. Reuse the 20 ms pulse and command lease of the rover governor at the scout's 10 ms period and keep the runs in which the scout falls. Also move the hinge servo to the guest or state why it stays on the host.

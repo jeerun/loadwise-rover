@@ -1,0 +1,219 @@
+{
+  "schema": "GUARDIAN-ROLLOVER-VALIDATION-1",
+  "started_utc": "2026-11-24T17:38:51.090518+00:00",
+  "seed": null,
+  "original_case": {
+    "version": 1,
+    "profile": "raised_offset",
+    "speed_mps": 1.775,
+    "radius_m": 1.6,
+    "dt_s": 0.001,
+    "sim_duration_s": 5.6,
+    "drive_start_s": 0.7,
+    "brake_onset_s": 3.8,
+    "steer_damping_nm_s_per_rad": 0.09,
+    "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+    "input_sha256": {
+      "motion_trials.py": "838e6ed34c2f1b05fca9eda76931c5940ef03c761aa86b08fb02507b249ec5e5",
+      "gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+      "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+      "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+      "search_rollover.py": "8eaa669dc520a49e8ab90d5d8aca0b9d4d83f89e1cfc013bacf4b2123f3f46ab"
+    },
+    "engine": "Gazebo Sim 8 / DART"
+  },
+  "historical": {
+    "case": {
+      "version": 1,
+      "profile": "raised_offset",
+      "speed_mps": 1.775,
+      "radius_m": 1.6,
+      "dt_s": 0.001,
+      "sim_duration_s": 5.6,
+      "drive_start_s": 0.7,
+      "brake_onset_s": 3.8,
+      "steer_damping_nm_s_per_rad": 0.09,
+      "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+      "input_sha256": {
+        "motion_trials.py": "838e6ed34c2f1b05fca9eda76931c5940ef03c761aa86b08fb02507b249ec5e5",
+        "gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+        "parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+        "profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+        "search_rollover.py": "8eaa669dc520a49e8ab90d5d8aca0b9d4d83f89e1cfc013bacf4b2123f3f46ab"
+      },
+      "engine": "Gazebo Sim 8 / DART"
+    },
+    "predicate": "post_settle_abs_roll_or_pitch_at_least_60_deg",
+    "failed": true,
+    "first_failure_s": 3.54,
+    "peak_roll_deg": 92.99452635399007,
+    "peak_pitch_deg": 0.001786092078168908,
+    "contact_loss": true,
+    "max_wheel_gap_m": 0.44060753598493346,
+    "trace": "raised_offset_challenge_0.001.csv",
+    "trace_sha256": "7bc2dcecc233a1cc81c4186323dbf9f46e1500c07b0dbf969e1e22cf0ee95f68"
+  },
+  "profiles": [
+    {
+      "profile": "low_centered",
+      "version": 1,
+      "mass_kg": 48.0,
+      "payload_mass_kg": 30.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.28375
+      ],
+      "inertia_kg_m2": [
+        [
+          0.7427750000000001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.321925,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000003
+        ]
+      ],
+      "support_half_m": [
+        0.34,
+        0.22
+      ],
+      "friction_mu": 0.9,
+      "drive_force_n": 120.0,
+      "brake_force_n": 200.0
+    },
+    {
+      "profile": "raised_centered",
+      "version": 1,
+      "mass_kg": 48.0,
+      "payload_mass_kg": 30.0,
+      "com_m": [
+        0.0,
+        0.0,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.159775,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.738924999999998,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.3716500000000003
+        ]
+      ],
+      "support_half_m": [
+        0.34,
+        0.22
+      ],
+      "friction_mu": 0.9,
+      "drive_force_n": 120.0,
+      "brake_force_n": 200.0
+    },
+    {
+      "profile": "raised_offset",
+      "version": 1,
+      "mass_kg": 48.0,
+      "payload_mass_kg": 30.0,
+      "com_m": [
+        0.0,
+        -0.08125,
+        0.67125
+      ],
+      "inertia_kg_m2": [
+        [
+          7.3499,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.738924999999998,
+          1.126125
+        ],
+        [
+          0.0,
+          1.126125,
+          1.5617750000000001
+        ]
+      ],
+      "support_half_m": [
+        0.34,
+        0.22
+      ],
+      "friction_mu": 0.9,
+      "drive_force_n": 120.0,
+      "brake_force_n": 200.0
+    }
+  ],
+  "physics_steps_s": [
+    0.001,
+    0.0005
+  ],
+  "repeats": [
+    1,
+    2
+  ],
+  "sample_period_sim_s": 0.02,
+  "command": "python sim/validate_rollover_case.py --out <empty-directory>",
+  "budget": {
+    "physical_runs": 12,
+    "timeout_per_run_wall_s": 90
+  },
+  "criteria": {
+    "rollover": "First sampled absolute roll or pitch >=60 deg at or after drive onset",
+    "original": "All four raised_offset trials reproduce the archived rollover",
+    "crossing_tolerance_s": 0.1,
+    "rationale": "Five pose samples",
+    "sensitivity": "All four classifications agree within each profile"
+  },
+  "source_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+  "source_status": [
+    "?? sim/validate_rollover_case.py"
+  ],
+  "runner_sha256_lf": "8b49aad5e262372831f4ceb1662927c7d4424f7815ef5257bb1103e79794296f",
+  "gazebo_lock_sha256": "915e55cb4473cf64e868ba1b1efc99e444df234a4aa1b0b437f6b2d412b2fb25",
+  "installed_packages": [
+    {
+      "name": "dartsim-cpp",
+      "version": "6.19.5",
+      "build": "pl5321h4809f67_0"
+    },
+    {
+      "name": "gz-sim",
+      "version": "8.10.0",
+      "build": "h11686cb_6"
+    },
+    {
+      "name": "gz-sim8-python",
+      "version": "8.10.0",
+      "build": "py314h99d063a_6"
+    },
+    {
+      "name": "libgz-physics7",
+      "version": "7.5.0",
+      "build": "h199c637_7"
+    },
+    {
+      "name": "python",
+      "version": "3.14.10",
+      "build": "h53f6dd8_100_cp314"
+    }
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "target_mode": "HOST REFERENCE / Gazebo stress fixture"
+}

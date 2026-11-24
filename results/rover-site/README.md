@@ -5,12 +5,13 @@ Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Ed
 | View | Address | Source |
 | --- | --- | --- |
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
+| Cargo Rover · Compare loads | #cargo/loads | [Rack-Decision.html](../../submission/Rack-Decision.html), nine paired deliveries with native QNX commands and three nominal controls |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
 | Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), eleven native QNX / Gazebo trials with guided hands |
 | Scout · Floor courses | `#scout/floor` | [Scout-Floor.html](../../submission/Scout-Floor.html), four host-controlled Gazebo drives without hands |
 | QNX results | `#qnx-results` | Fifty-nine repository records read by the exporter |
 
-The four demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D and Simulation-Desk stay valid. Scout-QNX and Scout-Floor are built for this page, and this folder's check is their browser evidence. [Scout-Factory.html](../../submission/Scout-Factory.html), the page with the earlier hands, is no longer embedded. It stays in the submission folder with its own receipt, and the results tab links to it. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
+The five demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D and Simulation-Desk stay valid. Scout-QNX and Scout-Floor are built for this page, and this folder's check is their browser evidence. [Scout-Factory.html](../../submission/Scout-Factory.html), the page with the earlier hands, is no longer embedded. It stays in the submission folder with its own receipt, and the results tab links to it. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
 ## Side view of the four-wheel rover
 
@@ -68,4 +69,4 @@ Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout fa
 
 ## Limits
 
-One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 12.0 MB because it carries the recordings. The local operator console does not serve this page.
+One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 13.5 MB because it carries the recordings. The local operator console does not serve this page.

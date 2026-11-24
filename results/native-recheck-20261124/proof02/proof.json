@@ -1,0 +1,278 @@
+{
+  "schema": "loadwise-target-proof/1",
+  "run_id": "lw-577078019b0b4a56",
+  "started_utc": "2026-11-24T17:43:31+00:00",
+  "expected_arch": "x86_64",
+  "build_revision_declared": "3aae1a0506a66879cecc496da0c050bde91f9f9f",
+  "remote_directory": "/tmp/run-lw-577078019b0b4a56",
+  "status": "passed",
+  "steps": [
+    {
+      "step": "validate_supplied_known_hosts_entry",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0206,
+      "exit": 0
+    },
+    {
+      "step": "source_revision",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0301,
+      "exit": 0
+    },
+    {
+      "step": "source_inventory",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0316,
+      "exit": 0
+    },
+    {
+      "step": "build_sources_match_declared_revision",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.0311,
+      "exit": 0
+    },
+    {
+      "step": "guest_identity",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1701,
+      "exit": 0
+    },
+    {
+      "step": "verify_target_watchdog",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1887,
+      "exit": 0
+    },
+    {
+      "step": "create_unique_directory",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1841,
+      "exit": 0
+    },
+    {
+      "step": "upload",
+      "host_timeout_s": 90,
+      "host_elapsed_s": 0.2844,
+      "exit": 0
+    },
+    {
+      "step": "download_verify",
+      "host_timeout_s": 90,
+      "host_elapsed_s": 2.0308,
+      "exit": 0
+    },
+    {
+      "step": "permissions",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1449,
+      "exit": 0
+    },
+    {
+      "step": "hello",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1564,
+      "exit": 0,
+      "stdout": "Hello QNX: sysname=QNX release=8.0.0 machine=x86pc\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "legacy_decisions",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1812,
+      "exit": 0,
+      "stdout": "1.2000000000000002 0.27880000000000005 12.338743448380503 4.1666666666666661 CLEAR\n0.72474487139158905 0.27880000000000005 0.72474487139158905 4.1666666666666661 LIMIT\n0 0.97000000000000008 0.72474487139158905 4.1666666666666661 BRAKE\n0 0.31880000000000003 11.564771609297233 4.1666666666666661 STALE_SENSOR\n0 0.27880000000000005 12.338743448380503 4.1666666666666661 STALE_PLANNER\n0 1.7976931348623157e+308 0 0 INVALID\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "starter_124_checks",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1817,
+      "exit": 0,
+      "stdout": "C++ governor: 124 checks passed (host only).\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "lw1_checks",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1823,
+      "exit": 0,
+      "stdout": "32 protocol checks passed\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "lw2_checks",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1806,
+      "exit": 0,
+      "stdout": "39 LW2 checks passed\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "route_and_steering",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1865,
+      "exit": 0,
+      "stdout": "2.0136671448 2.5 4.16666666667 TURN 0\n1.30922252861 2.5 2.94382119181 TURN 0\n0.990492752703 2.5 2.94382119181 TURN 0\n1.05263157895 CLEAR\n0.657933124593 STEER_REQUEST_INFEASIBLE\n0.376580143682 STEER_REQUEST_INFEASIBLE\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "send_before_receive",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.2869,
+      "exit": 0,
+      "stdout": "received_before_stall=0 send_rc=-1 errno=260 ETIMEDOUT=260 elapsed_ms=104\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "reply_after_receive",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.2827,
+      "exit": 0,
+      "stdout": "received_before_stall=1 send_rc=-1 errno=260 ETIMEDOUT=260 elapsed_ms=100\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "receiver_supervision",
+      "host_timeout_s": 28,
+      "host_elapsed_s": 3.2691,
+      "exit": 0,
+      "stdout": "governord: receiver exited 23\ngovernord: receiver terminated by signal 9\nPASS: startup failure suppressed READY; loss of the authenticated live receiver stopped its governor\n",
+      "stderr": "",
+      "output_truncated": false,
+      "observations_match": true
+    },
+    {
+      "step": "receiver_startup_log",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1817,
+      "exit": 0,
+      "stdout": "governord: receiver exited 23\n",
+      "stderr": "",
+      "output_truncated": false
+    },
+    {
+      "step": "receiver_running_log",
+      "host_timeout_s": 10,
+      "host_elapsed_s": 0.1833,
+      "exit": 0,
+      "stdout": "READY 37257 post-97968153 qnx-pulse governor=98017306 receiver=98029597\ngovernord: receiver terminated by signal 9\n",
+      "stderr": "",
+      "output_truncated": false
+    }
+  ],
+  "timing": {
+    "guest_period_requested_ms": 20,
+    "host_lease_ms": 100,
+    "stale_threshold_ms": 180,
+    "reply_probe_requested_ms": 100,
+    "reply_probe_guest_acceptance_ms": [
+      80,
+      500
+    ],
+    "scope": "Observed virtual guest intervals; host elapsed times include transport."
+  },
+  "ssh_cipher_mac": [
+    "aes256-ctr",
+    "hmac-sha2-256-etm@openssh.com"
+  ],
+  "host_key_source": "owner_supplied_endpoint_pin",
+  "local_bundle_sha256": {
+    "hello_qnx": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+    "governor_cli": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+    "protocol_checks": "0db7b570c917c2aa61b567fd6ad814976ca1a53c86b79976406640c42c463af6",
+    "route_checks": "28c14add31d6eb6edaabd6bc45f38fa87cd3d0582b6728f7085c42b197706401",
+    "route_governor": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+    "reply_probe": "2002056db31077aa785a83935ad7d5d4d18ec212f1505a3cc0500b7dc5cbdd4b",
+    "receiver_startup_probe": "8515ef4d8607ef8f15382b72f51a49283ccc252a4e5a67100cdc8ab2ac529a24",
+    "governord": "b2f09f4800b71762483eadd8453423d1cf6fc0d5bc1bd232ab6ab1edccad65b6",
+    "route_governord": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5",
+    "receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e",
+    "governor_tests": "bd9dc27a47ae81a9adb8ffa16dd78f73e9dab59a36e22b76e851959c62541de7"
+  },
+  "checkout_source_sha256_lf": {
+    "runtime/build.py": "4d211d13f329974cfb207880b29d41f3683d7d17553ddab21f93d6d7074554c5",
+    "route_net/build.py": "2634064f35e315abf4219433f92d2f53e04556cf394188218bc2c8af1a5346eb",
+    "scripts/host.py": "55f0d37abf8169d0f9102ced20d59c2c25006a8e4778b61fa92348e7fbcda89b",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "runtime/governord.cpp": "c3246a070af324761a0a265335e456b4f6d563e70e3efda313b76c29115fb150",
+    "runtime/hello_qnx.cpp": "54a32e62ee0ffcb21b617f213bf889cf2b0f8a4dea5e47bc373350dcc192f604",
+    "runtime/protocol_checks.cpp": "c11d0dd2041bda31dfa77146a523e86c86c7c98cbc0bee998bde968787f0fb6b",
+    "runtime/test_wire_decimal.hpp": "1d637b55c76d30a891aacd6f2444db350559c204c65946c8414ac796f65e8119",
+    "runtime/reply_probe.cpp": "14c69bb8fda7b53e1d0faf454f4a10203759f69b349ffacbecd40c292b55e627",
+    "runtime/session.hpp": "eae0e393ac9d933ee29f471ee45415c608d40bc0eaff1038a13095d471493db4",
+    "runtime/protocol.hpp": "e4585070c846e2e93b9db7a27e5ae30b17c76a046bec3a8ff6393ebc94a13c25",
+    "route_net/checks.cpp": "be45f1f91d661dbce1396e27119de910b5b1b338ca475b8cea9ecb25efe7adb4",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "src/governor.cpp": "67789dfc1f949c40d683c5fd61f16b4550d6288a08a928217f0c2be5bb6057e4",
+    "src/governor_cli.cpp": "bdf8854c835731068d533c7ab07e7567ab00580ee38d4271dda093b90bdba09b",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/governor.hpp": "75998779f46c7d42d60991624d5e2f2caad0a73527ac99b900103aba06512c25",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "runtime/route_cases.txt": "3e73fe578ad30a7f80a1caa2a71d378755e21da4f3d73d6ef84ef8de9a11bc83",
+    "runtime/receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e",
+    "tests/governor_tests.cpp": "9a6f5351e5afba7bc3540a83981d8108a1b3c982857cccd984e4687934bdc7c9"
+  },
+  "runner_sha256_lf": "00588657674771f972e1f7ede60b747e05dfa1446c29bb4bca4f781b2c9d661a",
+  "route_reference_sha256_lf": "e7c4850a5b7abdb5a49881735cd0b9b8fe0323feafcaacdef3d4c3ad64d3ff13",
+  "owner_build_log_sha256": "73081197c8b306ce23ab660d77db1d3a91dd8a854ae92544d89fdec4838d6e30",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "target_watchdog": "timeout",
+  "guest_roundtrip_sha256": {
+    "hello_qnx": "415d29a4eb3cfdaadf5d01e95b16f1d009431bce43fd1f1a34d2c0e333b8d1d4",
+    "governor_cli": "ae9efc84e72d4e43020e3b12a6bcf7cf624e352877a63a8d5b9e3898639789a1",
+    "protocol_checks": "0db7b570c917c2aa61b567fd6ad814976ca1a53c86b79976406640c42c463af6",
+    "route_checks": "28c14add31d6eb6edaabd6bc45f38fa87cd3d0582b6728f7085c42b197706401",
+    "route_governor": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+    "reply_probe": "2002056db31077aa785a83935ad7d5d4d18ec212f1505a3cc0500b7dc5cbdd4b",
+    "receiver_startup_probe": "8515ef4d8607ef8f15382b72f51a49283ccc252a4e5a67100cdc8ab2ac529a24",
+    "governord": "b2f09f4800b71762483eadd8453423d1cf6fc0d5bc1bd232ab6ab1edccad65b6",
+    "route_governord": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "route_cases.txt": "17e1f04a8288ee84a5b4da82a885109859de17b8af437f897ecce9461c5d65f5",
+    "receiver_supervision_test.sh": "5601ea9772d4db4aad0bdc7393d0d856abce28f5164d84bad1147330cfbfb09e",
+    "governor_tests": "bd9dc27a47ae81a9adb8ffa16dd78f73e9dab59a36e22b76e851959c62541de7"
+  },
+  "guest_test_commands": {
+    "hello": "timeout -k 2 4 ./hello_qnx",
+    "legacy_decisions": "timeout -k 2 5 ./governor_cli adaptive",
+    "starter_124_checks": "timeout -k 2 5 ./governor_tests",
+    "lw1_checks": "timeout -k 2 5 ./protocol_checks",
+    "lw2_checks": "timeout -k 2 5 ./route_checks",
+    "route_and_steering": "timeout -k 2 5 ./route_governor < route_cases.txt",
+    "send_before_receive": "timeout -k 2 5 ./reply_probe --before-receive",
+    "reply_after_receive": "timeout -k 2 5 ./reply_probe",
+    "receiver_supervision": "timeout -k 2 22 sh receiver_supervision_test.sh supervision"
+  },
+  "legacy_stdin": [
+    "0.2 20 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "0.2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "2 .4 1.2 18 30 200 .9 .12 .25 0 0 .18 30",
+    "0.2 20 1.2 18 30 200 .9 .12 .25 .2 0 .18 30",
+    "0.2 20 1.2 18 30 200 .9 .12 .25 0 .2 .18 30",
+    "bad"
+  ],
+  "native_suite": "passed",
+  "finished_utc": "2026-11-24T17:43:39+00:00"
+}

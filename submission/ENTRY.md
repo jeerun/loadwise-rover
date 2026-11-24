@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+**Flat-route experiment.** Open **4-wheel Cargo Rover → Compare loads**, choose the raised, offset rack and inspect the turn. The same rigid 30 kg load takes different times to dock depending on placement. The measured benefit of adaptation ranges from more than a second for the low rack to a mixed result across three offset pairs. Every export includes the native command and simulated trajectory identifiers. [Open the comparison](LoadWise-Rover.html#cargo/loads) · [New native confirmation](../results/native-recheck-20261124/route01/report.md) · [Independent stability experiment](../results/rollover_validation/report.md)
+
 [Open the single page](LoadWise-Rover.html). The four-wheel cargo rover opens first with **Drive** and **QNX replay**. The two-wheel scout and the recorded [QNX results](LoadWise-Rover.html#qnx-results) are the other two tabs.
 
 [Drive the yard](Drive-3D.html) for a hands-on introduction to the load, slope and crossing decisions. Then open the [native chicane experiment](Chicane-Challenge.html) to follow the 80 ms command-to-wheel delay, recorded vehicle motion and first solver contact.

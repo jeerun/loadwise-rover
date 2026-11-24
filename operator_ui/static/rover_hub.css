@@ -137,6 +137,7 @@ body[data-view=results]{grid-template-rows:auto minmax(0,1fr)}
   .hub-bar{position:relative}
   .hub-sub{flex-direction:column;align-items:stretch;gap:5px;padding:6px 8px 6px;min-height:0}
   .hub-modes{display:grid;grid-template-columns:1fr 1fr}
+  #hub-modes-cargo{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hub-modes button{padding:5px 10px 4px;text-align:center}
   .hub-modes button small{white-space:normal;font-size:10px;line-height:1.2}
   .hub-note{font-size:11px;line-height:1.3}

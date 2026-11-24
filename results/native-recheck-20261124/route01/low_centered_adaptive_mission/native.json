@@ -1,0 +1,81 @@
+{
+  "schema": "loadwise-native-route/1",
+  "status": "passed",
+  "protocol": "LW2",
+  "run_id": "curve-8ba9f1cf53bfa325",
+  "profile": "low_centered",
+  "policy": "adaptive",
+  "scenario": "mission",
+  "started_utc": "2026-11-24T17:40:48+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision_declared": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+  "proof_run_id": "lw-db528d35b7fe7f3e",
+  "proof_sha256": "09979928d4119e4791ee963a697ba297f3abef62855c79b6f062d7a95aa4c9a0",
+  "remote_directory": "/tmp/run-lw-db528d35b7fe7f3e",
+  "route_governord_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+  "launcher_source_sha256": "70f8fa4325da57232bca889ddf7e300bd09342bfefbf4d2d44cf95adb071e891",
+  "ssh_cipher_mac": [
+    "aes256-ctr",
+    "hmac-sha2-256-etm@openssh.com"
+  ],
+  "guest_binary_verified_this_trial": true,
+  "ready_line": "READY 19766 curve-8ba9f1cf53bfa325 qnx-pulse governor=95133720 receiver=95146011",
+  "governor_pid": 95133720,
+  "receiver_pid": 95146011,
+  "port": 19766,
+  "pidin": {
+    "commands": "echo governor_threads; pidin -p 95133720 threads; echo status=$?; echo receiver_threads; pidin -p 95146011 threads; echo status=$?; echo governor_timers; pidin -p 95133720 timers; echo status=$?",
+    "stdout": "governor_threads\n     pid tid name                         thread name          STATE          Blocked                     \n95133720   1 ./route_governord            1                    RECEIVE        1                           \nstatus=0\nreceiver_threads\n     pid tid name                         thread name          STATE          Blocked                     \n95146011   1 ./route_governord            1                    SIGWAITINFO                                \nstatus=0\ngovernor_timers\n     pid tid name                         \n95133720   1 ./route_governord            \n\t     0    0    0 MONO --a-  3885/20000 0 PULSE 0x40000001:10 0:0\n\nstatus=0\n",
+    "stderr": "",
+    "ssh_exit": 0
+  },
+  "exit_line": "LWEXIT curve-8ba9f1cf53bfa325 95133720 143 request",
+  "service_wait_status": 143,
+  "stop_request_to_exit_observed_ms": 9.307200001785532,
+  "mission_sha256": "27bf956d6ad33b0c47211335abdb6c0dfa45af84d89f3298230342c3cfc19db1",
+  "trace_sha256": "b25141916f25e05f7a016d44d4676161a107fca96cd466a7009cbeeb401d88bf",
+  "wire_sha256": "299cd80ab8be3212a20b77e48afc61cc9b0eee192d5c907239ad9deb86bb0ba2",
+  "world_sha256": "7e9e01c89e1443d71a9d29eca9c0ec9087172ea96a56dd0a4814265d9ae76cc8",
+  "packet_audit": {
+    "run_id": "curve-8ba9f1cf53bfa325",
+    "source_sequences": 247,
+    "received_commands": 301,
+    "positive_target_samples_joined": 223,
+    "mismatched_sample_ticks": [],
+    "max_state_send_to_apply_ms": 50.56219999096356,
+    "captured_stream_sha256_matches": true,
+    "complete_stream": true
+  },
+  "packet_timing": {
+    "unique_commands": 301,
+    "consecutive_pairs": 300,
+    "missing_within_observed_sequence_range": 0,
+    "duplicate_packets": 0,
+    "out_of_order_packets": 0,
+    "governor_elapsed_period_ms": {
+      "p50": 21,
+      "p95": 28,
+      "max": 41
+    },
+    "host_arrival_period_ms": {
+      "p50": 24.72650000709109,
+      "p95": 25.31539999472443,
+      "max": 50.19419999734964
+    },
+    "quantiles": "nearest rank",
+    "scope": "Consecutive received command sequence IDs; elapsed integer-ms producer stamps and host receipt clock"
+  },
+  "service_output": [
+    "LWOWN curve-8ba9f1cf53bfa325 95133720",
+    "READY 19766 curve-8ba9f1cf53bfa325 qnx-pulse governor=95133720 receiver=95146011",
+    "Terminated",
+    "Terminated",
+    "LWEXIT curve-8ba9f1cf53bfa325 95133720 143 request"
+  ],
+  "ended_utc": "2026-11-24T17:40:58+00:00"
+}
