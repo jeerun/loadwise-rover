@@ -16,6 +16,7 @@ import zipfile
 
 import package_source
 import capture_core_film
+import check_floor_monitor
 
 ROOT = Path(__file__).resolve().parents[1]
 MOVIE = "submission/LoadWise-Rover.mp4"
@@ -44,7 +45,8 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
 # Include the committed contents once, so each new recorded shot, packet trace
 # or optional GPU proposal carries its corresponding receipt into the outer kit.
 CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-observer/", "results/isaac-feasibility/",
-                      "results/replay-cameras/", "results/editorial-cameras/", "results/gpu-proposal/",
+                      "results/replay-cameras/", "results/editorial-cameras/", "results/rack-cassette/", "results/lift-cycle/", "results/gpu-proposal/",
+                      "results/platform-lift/", "results/lift-height-review/",
                       "results/onboarding/four-wheel-gate/", "results/studio/",
                       "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
                       "results/crossing/sources/")
@@ -54,6 +56,19 @@ EXPANDED = (
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
     "operator_ui/vendor/barlow-condensed/BarlowCondensed-SemiBold.ttf", "operator_ui/vendor/barlow-condensed/OFL.txt",
     "isaac_bridge/editorial_camera.py", "isaac_bridge/check_editorial_camera.py",
+    "isaac_bridge/rack_cassette.py", "isaac_bridge/capture_rack_cassette.py", "isaac_bridge/check_rack_cassette.py",
+    "operator_ui/export_cassette_mesh.py", "operator_ui/static/rack-cassette.json.gz",
+    "gazebo_bridge/lift_cycle.py", "gazebo_bridge/lift_cycle_criteria.json", "gazebo_bridge/check_lift_cycle.py",
+    "gazebo_bridge/check_forklift.py", "gazebo_bridge/forklift_trial.py", "gazebo_bridge/mission.py",
+    "gazebo_bridge/takeover_trial.py", "sim/forklift_world.py", "sim/run_route.py",
+    "gazebo_bridge/platform_trial.py", "gazebo_bridge/check_platform_lift.py", "sim/platform_lift.py",
+    "isaac_bridge/lift_height_film.py", "isaac_bridge/lifting_hardware.py",
+    "runtime/takeover_qnx.py", "src/route_governor.cpp", "include/guardianlab/route_control.hpp",
+    "operator_ui/lift_records.py", "operator_ui/static/lift_desk.js", "operator_ui/static/lift_desk.css",
+    "operator_ui/export_floor_hall.py", "operator_ui/static/floor-hall.json.gz",
+    "operator_ui/check_lift_desk.mjs", "operator_ui/check_floor_monitor.mjs",
+    "operator_ui/chromium.mjs", "scripts/check_floor_monitor.py",
+    "operator_ui/static/floor_monitor.js", "operator_ui/static/floor_monitor.css",
     "isaac_bridge/check_industrial.py", "isaac_bridge/replay_stage.py", "isaac_bridge/resources.py",
     "operator_ui/rack_records.py", "operator_ui/robot_records.py", "operator_ui/target_records.py", "runtime/target_proof.py",
     "operator_ui/scout_studio_records.py", "operator_ui/static/scout_studio_header.js",
@@ -211,8 +226,23 @@ def studio_evidence(archive, files):
     check(archive.read(THREE+"LICENSE").replace(b"\r\n", b"\n") in studio
           and archive.read(THREE+"three.min.js") in studio and base64.b64encode(rig) in studio,
           "Studio renderer, rig or third-party notice differs from the shipped page")
+    cassette_gz = archive.read("operator_ui/static/rack-cassette.json.gz")
+    cassette_tag = re.search(rb'<script\b[^>]*\bid="rack-cassette"[^>]*>([^<]+)</script>', studio)
+    check(cassette_tag and cassette_tag.group(1).strip() == base64.b64encode(cassette_gz),
+          "Studio does not embed the reviewed rack mesh")
+    cassette_mesh = json.loads(gzip.decompress(cassette_gz))
+    render = json.loads(archive.read("results/rack-cassette/receipt.json"))
+    check(cassette_mesh["base_asset_sha256"] == sha(rig) and cassette_mesh["profile"] == render["profile"]
+          and cassette_mesh["design_sha256_lf"] == render["rack_sources_lf"]["rack_cassette.py"],
+          "Studio rack and photographs differ in chassis, profile or visual design")
     assets = json.loads(gzip.decompress(rig))
     vehicle = assets["vehicle"]
+    base_batches = set(cassette_mesh["base"])
+    extra_batches = set(cassette_mesh["geometry"])
+    check(cassette_mesh["schema"] == "loadwise-rack-cassette-mesh/1" and extra_batches
+          and base_batches != set(vehicle["profiles"][cassette_mesh["profile"]]["base"])
+          and extra_batches <= base_batches <= extra_batches | vehicle["geometry"].keys(),
+          "Orbitable rack has missing or unused chassis batches")
     check(vehicle["schema"] == "loadwise-render-meshes/1" and set(vehicle["profiles"]) == set(PROFILES),
           "Studio rig does not cover every canonical payload")
     links = {"base"} | {kind + "_" + corner for kind in ("wheel", "knuckle") for corner in ("fl", "fr", "rl", "rr")}
@@ -330,6 +360,78 @@ def expanded_assets(archive,prefix=""):
     field = sorted(name for name in paths if name.startswith(directories)
                    or re.fullmatch(r"operator_ui/static/studio_[a-z0-9_]+\.js", name))
     return tuple(dict.fromkeys((*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)))
+
+
+def lift_films(archive, files, viewports):
+    """Relate the five encoded playback ranges to physical samples in the outer kit."""
+    root = "results/lift-height-review/"
+    manifest = json.loads(archive.read(root+"media.json"))
+    hall = json.loads(gzip.decompress(archive.read("operator_ui/static/floor-hall.json.gz")))
+    check(hall["schema"] == "loadwise-floor-hall/1" and hall["unit"] == "mm" and hall["source_sha256_lf"] ==
+          sha(archive.read("isaac_bridge/industrial_racks.py").replace(b"\r\n",b"\n")),
+          "Interactive floor scene uses a different warehouse")
+    expected = {"platform":"platform-lift/qnx-high", "platform-low":"platform-lift/qnx-low",
+                "low":"forklift/qnx-low", "high":"forklift/qnx-high", "fork-cycle":"lift-cycle/2ms"}
+    check(manifest["schema"] == "loadwise-lift-films/1" and manifest["mode"] == "RECORDED REPLAY"
+          and set(manifest["clips"]) == set(expected), "Missing lift camera set")
+    for name, source in expected.items():
+        clip = manifest["clips"][name]
+        folder = "results/"+source+"/"
+        asset = root+name
+        mission = json.loads(archive.read(folder+"mission.json"))
+        check(clip["source_dir"]+"/" == folder and clip["source_run"] == mission.get("run", mission.get("run_id"))
+              and clip["source_mission_sha256"] == files[folder+"mission.json"]["sha256"]
+              and clip["source_artifacts"] == mission.get("artifacts", mission.get("artifact_sha256"))
+              and all(files[folder+k]["sha256"] == v for k,v in clip["source_artifacts"].items()),
+              "Lift footage refers to different plant data: "+name)
+        receipt = files.get(folder+"native-session/native.json")
+        check(clip["native_receipt_sha256"] == (receipt["sha256"] if receipt else None)
+              and bool(receipt) == (name != "fork-cycle"), "Lift footage has incorrect QNX attribution")
+        check(set(clip["code_sha256_lf"]) == {"lifting_hardware.py","lift_height_film.py"}
+              and all(sha(archive.read("isaac_bridge/"+k).replace(b"\r\n",b"\n")) == v
+                      for k,v in clip["code_sha256_lf"].items()), "Changed lift capture sources")
+        source = json.loads(gzip.decompress(archive.read(folder+"poses.json.gz")))
+        frame_set = source["frames"][1::2]
+        n = len(frame_set)
+        check(clip["dimensions"] == [1920,1080] and clip["fps"] == 25 and clip["first_source_tick"] == 1
+              and clip["source_tick_stride"] == 2 and clip["frame_count"] == n
+              and clip["video"] == name+".mp4" and clip["poster"] == name+".jpg"
+              and clip["video_sha256"] == files[asset+".mp4"]["sha256"]
+              and clip["poster_sha256"] == files[asset+".jpg"]["sha256"]
+              and abs(video_duration(archive.read(asset+".mp4"))-n/25) < .005
+              and clip["first_sim_time_s"] == frame_set[0]["time_s"]
+              and clip["last_sim_time_s"] == frame_set[-1]["time_s"]
+              and any(clip["poster_sim_time_s"] == f["time_s"] for f in frame_set),
+              "Lift footage sampling differs from archived physical run: "+name)
+        base_index = source["link_order"].index("base")
+        moving_index = source["link_order"].index("platform" if name.startswith("platform") else "fork")
+        heights = []
+        for frame in frame_set:
+            base = frame["poses"][base_index]
+            moving = frame["poses"][moving_index]
+            x,y,z,w = base[3:]
+            up = (2*(x*z+w*y), 2*(y*z-w*x), 1-2*(x*x+y*y))
+            heights.append(sum(up[i]*(moving[i]-base[i]) for i in range(3)))
+        check(all(abs(a-b)<1e-7 for a,b in zip((min(heights),max(heights)),clip["observed_relative_link_z_range_m"]))
+              and len(clip["observed_relative_link_z_range_m"])==2, "Film stroke differs from sampled body frame")
+        if name=="platform":
+            detail=clip["linkage_detail"]
+            check(detail["file"]=="platform-linkage.jpg" and files[root+detail["file"]]["sha256"]==detail["sha256"]
+                  and any((f["tick"],f["time_s"])==(detail["source_tick"],detail["sim_time_s"]) for f in source["frames"]),
+                  "Platform linkage close-up has no matching physical observation")
+        for viewport, tested in viewports.items():
+            desk = tested["lift_desk"]
+            if name.startswith("platform"):
+                shown = desk["platform"][mission["preset"]]
+                check(abs(shown["turn_target_mps"]-mission["turn"]["approved_mps"])<.001
+                      and abs(shown["dock_s"]-mission["events"]["dock"])<.001,
+                      "Onboard measurements in browser differ from trial")
+            elif name=="fork-cycle":
+                shown = desk["station"]
+            else:
+                shown = desk["forklift"][name]
+            check(desk["export_verified"] and shown["run_id"]==clip["source_run"]
+                  and shown["video_sha256"]==clip["video_sha256"], "Browser lift control differs on "+viewport)
 
 
 def boxes(data):
@@ -613,6 +715,24 @@ def verify(path):
               and all(files["submission/" + name]["sha256"] == digest for name, digest in site["embedded_pages"].items())
               and all(files[f"results/rover-site/{name}.jpg"]["sha256"] == digest for name, digest in site["screenshots_sha256"].items()),
               "Single-page site differs from its desktop and phone browser check")
+        cassette = json.loads(outer.read("results/rack-cassette/receipt.json"))
+        lift_films(outer, files, site["viewports"])
+        edge = json.loads(outer.read("results/rover-site/edge-browser.json"))
+        check(edge["html_sha256"]==site["html_sha256"] and edge["http_requests"]==0
+              and set(edge["viewports"])==set(site["viewports"])
+              and all(edge["viewports"][k]["lift_desk"]==site["viewports"][k]["lift_desk"]
+                      for k in site["viewports"]), "Edge and Chrome reviewed different lift evidence")
+        check_floor_monitor.check(outer.read)
+        for viewport, tested in site["viewports"].items():
+            shown = tested["rack_cassette"]
+            check(shown["run_id"] == cassette["run_id"] and shown["sequence"] == cassette["command"]["sequence"]
+                  and set(shown["images"]) == {"turn", "overview"}, "Untested rack views on " + viewport)
+            for shot in cassette["shots"]:
+                check(shot["sha256"] == files["results/rack-cassette/" + shot["file"]]["sha256"],
+                      "Packaged rack photograph differs from the capture")
+                if shot["key"] in shown["images"]:
+                    check(shown["images"][shot["key"]] == shot["sha256"],
+                          "Browser and packaged rack photograph differ on " + viewport)
         portraits = json.loads(outer.read("results/product-studio/portraits.json"))
         photos = {p["file"]: p for p in portraits["photos"]}
         for key, photo_name in (("grip", "scout-grip.jpg"), ("fall", "scout-recovery.jpg")):

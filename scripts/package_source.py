@@ -41,6 +41,10 @@ def verify_recorded_trials(extracted, scratch):
     if (extracted/"results/product-studio").is_dir():
         subprocess.run([sys.executable, "-m", "isaac_bridge.check_product", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "isaac_bridge.check_editorial_camera"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_rack_cassette", "--negative"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "gazebo_bridge.check_lift_cycle", "--negative"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "gazebo_bridge.check_platform_lift", "--check", "--negative"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "scripts/check_floor_monitor.py"], cwd=extracted, check=True)
     geometry_page = scratch / "atlas-source.html"
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--geometry-page", str(geometry_page)],
                    cwd=extracted, check=True)

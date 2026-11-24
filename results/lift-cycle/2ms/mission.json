@@ -1,0 +1,105 @@
+{
+  "schema": "loadwise-fork-lift-cycle/1",
+  "run_id": "lift-cycle-b13aa41a52d1ca95",
+  "mode": "HOST REFERENCE",
+  "engine": "Gazebo Sim 8 / DART",
+  "installed_packages": {
+    "gz-sim8": [
+      "8.10.0",
+      "h11686cb_6"
+    ],
+    "gz-sim8-python": [
+      "8.10.0",
+      "py314h99d063a_6"
+    ],
+    "dartsim-cpp": [
+      "6.19.5",
+      "pl5321h4809f67_0"
+    ]
+  },
+  "host": "Windows AMD64",
+  "python": "3.14.10",
+  "step_s": 0.002,
+  "sample_step_s": 0.02,
+  "samples": 700,
+  "duration_s": 14.0,
+  "clock": "Gazebo simulation seconds from release",
+  "drive": "zero commanded wheel efforts, finite contacts, unconstrained base",
+  "vertical_actuator": "host finite prismatic effort",
+  "load": "30 kg rigid carton fixed to a 3 kg pallet; combined load free relative to the rover",
+  "program": [
+    [
+      0.0,
+      0.0,
+      "settle"
+    ],
+    [
+      0.5,
+      0.0,
+      "raise_low"
+    ],
+    [
+      1.5,
+      0.14,
+      "hold_low"
+    ],
+    [
+      3.0,
+      0.14,
+      "raise_high"
+    ],
+    [
+      5.5,
+      0.45,
+      "hold_high"
+    ],
+    [
+      7.0,
+      0.45,
+      "lower_low"
+    ],
+    [
+      9.5,
+      0.14,
+      "hold_returned_low"
+    ],
+    [
+      11.0,
+      0.14,
+      "set_down"
+    ],
+    [
+      12.5,
+      0.0,
+      "hold_floor"
+    ],
+    [
+      14.0,
+      0.0,
+      "hold_floor"
+    ]
+  ],
+  "invocation": [
+    "python",
+    "gazebo_bridge/lift_cycle.py",
+    "--out",
+    "results/lift-cycle"
+  ],
+  "source_revision": "8b1de5ac0d9b845b6e3fda8f93a5270513eaf2de",
+  "source_dirty": true,
+  "source_sha256_lf": {
+    "gazebo_bridge/lift_cycle.py": "a50d7adf65acd55e9500bf16d775272f52dcb73e970329a89df7ab7595d9ac97",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "gazebo_bridge/lift_cycle_criteria.json": "12f28fc2cdcfee869b5ecdd644ed6d6656318571701261ef1bf9dd711bbf83c2"
+  },
+  "artifact_sha256": {
+    "world.sdf": "e35171b452388cf25a473a56ad16c1bf44edbb575dc7b7c5e3be8a1042478716",
+    "poses.json.gz": "7abad3faa0faa22d1192b06c56bd3880d3f79c33c8b7d5a89ac1ae689a37dde1",
+    "trace.csv": "13d4e82718b076892ce5bfee75fd0943bb39020fc5cce5f713b9c4b95e4d7df1"
+  }
+}

@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+The lift and floor monitor run offline from `submission/LoadWise-Rover.html`. **Camera** uses embedded H.264 replay, **Floor plan** uses a 2D canvas, and **Orbit** and **Follow** use WebGL. Run `python -m gazebo_bridge.check_platform_lift --check --negative` for portable validation of the saved missions. Repeating native trials requires the configured QNX guest and Gazebo host. [Exact specialty commands and evidence](../results/platform-lift/README.md)
+
 For Isaac Sim on the Windows RTX workstation, see the [pinned installation, verified compatibility check, PhysX runs and local QNX configuration](ISAAC.md). The specialty runtime is optional for reviewing native evidence, using the cargo console or reproducing host tests.
 
 To review the four-wheel experiment offline, open `submission/LoadWise-Rover.html` in Chrome or Edge and choose **Compare loads**. A teammate can inspect all nine matched pairs and export evidence on a machine without QNX, Gazebo or an RTX GPU. To repeat the physics, use the pinned Gazebo setup below. The native run uses the Windows SDP and the generated VirtualBox target. [Native run](../results/native-recheck-20261124/route01/report.md) · [Reduced-case physics checks](../results/rollover_validation/execution.md)

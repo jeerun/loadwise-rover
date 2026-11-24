@@ -17,6 +17,11 @@ const stillBlock=html.match(/id="atlas-shots">([\s\S]*?)<\/script>/);
 const atlasShots=stillBlock?JSON.parse(stillBlock[1]):[];
 const cases=JSON.parse(execFileSync(python,["-c","import json;from operator_ui.export_sim_library import CASES;print(json.dumps(CASES))"],{encoding:"utf8"}));
 const sha=data=>createHash("sha256").update(data).digest("hex");
+const rackBytes=await readFile("operator_ui/static/rack-cassette.json.gz");
+const rack=JSON.parse(gunzipSync(rackBytes));
+const signatures=Object.values(rack.geometry).map(g=>sha(Buffer.concat([
+  Buffer.from(Float32Array.from(g.position).buffer),Buffer.from(Uint32Array.from(g.index).buffer)
+]))).sort();
 assert.equal(cases.length,30);
 assert.equal(catalog.length,cases.length);
 const hero=new Map([
@@ -63,6 +68,8 @@ if(chrome==="--check-saved"){
   assert.equal(saved.mode,"RECORDED REPLAY");
   assert.equal(saved.schema,"loadwise-simulation-library-browser/1");
   assert.equal(saved.camera_checks,cases.length*3);
+  assert.equal(saved.rack_mesh.asset_sha256,sha(rackBytes));
+  assert.deepEqual(saved.rack_mesh.displayed,{low:[],adaptive:signatures,nominal:signatures,source:[]});
   assert.equal(saved.trials.length,cases.length);
   const savedHero={};
   for(const [i,entry] of cases.entries()){
@@ -127,7 +134,21 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
   assert.ok(graphics?.api,"No live WebGL context");
   const state=()=>evaluate("studio.state()");
   const paint=()=>evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))");
-  const tiles=[],records=[],images={},rtx=[];
+  const tiles=[],records=[],images={},rtx=[],rackDisplayed={};
+  async function displayedRack(){
+    // Read the evaluated mesh instances belonging to the physical base. The lighting and floor are independent.
+    const present=await evaluate(`(async()=>{
+      const scene=studio.capture(), meshes=new Set(scene.instances.filter(p=>p.link==="base").map(p=>p.geometry));
+      return Promise.all([...meshes].map(async k=>{
+        const g=scene.geometry[k],points=new Float32Array(g.position),indices=new Uint32Array(g.index||[]);
+        const bytes=new Uint8Array(points.byteLength+indices.byteLength);
+        bytes.set(new Uint8Array(points.buffer));bytes.set(new Uint8Array(indices.buffer),points.byteLength);
+        const hash=await crypto.subtle.digest("SHA-256",bytes);
+        return [...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,"0")).join("");
+      }));
+    })()`);
+    return present.filter(id=>signatures.includes(id)).sort();
+  }
   const capture=async(scale,full=false)=>{
     const box=await evaluate("(()=>{const b=document.querySelector('#viewport').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height}})()");
     assert.ok(box.width>100&&box.height>100);
@@ -139,6 +160,15 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
     await evaluate(`studio.select(${i})`);
     const first=await until(async()=>{const s=await state();return s.index===i&&s.count===meta.count?s:null;},"trial "+i);
     assert.equal(first.family,entry[0]);assert.equal(first.title,entry[1]);assert.equal(first.links,raw.links.length);
+    if(i<3){
+      const key=["low","adaptive","nominal"][i];rackDisplayed[key]=await displayedRack();
+      assert.deepEqual(rackDisplayed[key],i?signatures:[],entry[1]+" rendered rack");
+      if(i===1){
+        await click("engineering");rackDisplayed.source=await displayedRack();
+        assert.deepEqual(rackDisplayed.source,[],"source shapes keep physical geometry");
+        await click("engineering");
+      }
+    }
     const samples=[];
     const setFrame=async(index)=>{
       await evaluate(`studio.seek(${index})`);
@@ -256,7 +286,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
   const bytes=Buffer.from(sheet.base64,"base64");await writeFile(path.join(out,"contact-sheet.jpg"),bytes);
   const receipt={schema:"loadwise-simulation-library-browser/1",mode:"RECORDED REPLAY",browser:info.product,graphics,
     page_sha256:sha(Buffer.from(html)),desktop:[1440,900],mobile:[390,844],mobile_sha256:sha(mobile),
-    mobile_fall:mobileFallReceipt,
+    mobile_fall:mobileFallReceipt,rack_mesh:{asset_sha256:sha(rackBytes),displayed:rackDisplayed},
     rtx_stills:rtx,mobile_rtx_sha256:mobileRTX,
     pixel_range_by_follow_view:sheet.ranges,contact_sheet_sha256:sha(bytes),camera_checks:records.length*3,
     images,trials:records,controls:["family","trial","timeline","play","pause","source geometry","three cameras"]};

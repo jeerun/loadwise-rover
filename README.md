@@ -4,7 +4,9 @@ A warehouse engineer moves the same 30 kg box from a low central mount to a high
 
 [![Raised-offset rover in the Turn camera beside its recorded QNX decision](results/rover-site/desktop-warehouse-turn.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
 
-**Inspect a native decision.** Download or clone the repository and open `submission/LoadWise-Rover.html` locally in Chrome or Edge. The **Turn** camera shows the raised-offset rack at 3.80 simulation seconds. The rover requests **3.150 m/s**, QNX approves **0.990 m/s**, and Gazebo measures **0.993 m/s**. Expand **Command & payload details** to follow state **189** into command **235**. **Guest terminal** opens the target transcript. **Controller loss** shows a separate run in which the host took over braking. [Phone view](results/rover-site/mobile-warehouse-turn.jpg) · [Camera and sample provenance](results/editorial-cameras/README.md) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)
+**Inspect a native decision.** Download or clone the repository and open `submission/LoadWise-Rover.html` locally in Chrome or Edge. The **Turn** camera shows the raised-offset rack at 3.80 simulation seconds. The rover requests **3.150 m/s**, QNX approves **0.990 m/s**, and Gazebo measures **0.993 m/s**. Expand **Command & payload details** to follow state **189** into command **235**. **Guest terminal** opens the target transcript. **Controller loss** shows a separate run in which the host took over braking. [Phone view](results/rover-site/mobile-warehouse-turn.jpg) · [Camera and sample provenance](results/rack-cassette/README.md) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)
+
+**Raise the same load.** In **Warehouse → Floor monitor**, select **High deck** and **Turn entry**. The camera follows the measured poses of the 52 kg vehicle. At 8.54 simulated seconds QNX approves 1.004 m/s and Gazebo measures 1.011 m/s. Select **Low deck** to see the same 30 kg case on the same route, with 1.371 m/s approved at its own turn entry. **Floor plan** follows the selected run from dispatch to dock. **Lift & compare** shows the platform mechanism and exports the underlying samples. [Floor monitor](submission/LoadWise-Rover.html#cargo/floor-monitor) · [Phone](results/rover-site/mobile-floor-monitor.jpg) · [Lift comparison](submission/LoadWise-Rover.html#cargo/platform) · [Physical records, including the 1 ms wheel transient](results/platform-lift/README.md)
 
 **Choose a rack.** Across three matched blocks on the same route, both the fixed conservative policy and the adaptive policy docked in all nine runs apiece. The median paired time saving was **1.66 simulated seconds** for the low rack and **0.62 seconds** for the raised, centered rack. For the raised, offset rack, adaptation was **0.08 seconds slower in one block**. Each vehicle ran its own trajectory. [Compare payloads](submission/LoadWise-Rover.html#cargo/loads) · [All nine paired results](results/qnx_curved_replicates/report.md)
 
@@ -22,7 +24,7 @@ To see what runs inside the guest, follow the two four-wheel threads across a re
 
 **Inspect the vehicles.** The offline Vehicle Studio lets you orbit the four-wheel rover, forklift, leveling axles and balancing scout across 30 archived physical trials. Use **Vehicle detail**, move the time slider and toggle **Show source shapes** to compare the rendered panels with the original experiment geometry. [Vehicle Studio](submission/Simulation-Library.html) · [Full-resolution chassis camera](results/replay-cameras/industrial/detail.jpg) · [Aisle film](results/replay-cameras/industrial/Aisle-Run.mp4)
 
-Switch from **Turn** to **Overhead** to see the same physical instant from above. **Aisle** and **Chassis** show the separate low-rack sample. **View at 100%** opens each photograph at its recorded resolution. [Turn camera receipt](results/editorial-cameras/receipt.json) · [Industrial camera records](results/replay-cameras/industrial/gallery.json) · [Separate nine-trial native recheck](results/native-recheck-20261124/route01/report.md)
+The raised rack places the 30 kg case 0.96 m above the floor at its center, 0.13 m right of the rover centerline. Its visual mounting frame has two formed side plates, feet on the deck and a cradle under the case. Switch from **Turn** to **Overhead** to inspect the assembly at the same physical instant. **Aisle** and **Chassis** show the separate low-rack sample. **View at 100%** opens each photograph at its recorded resolution. [Turn camera receipt](results/rack-cassette/receipt.json) · [Industrial camera records](results/replay-cameras/industrial/gallery.json) · [Separate nine-trial native recheck](results/native-recheck-20261124/route01/report.md)
 
 **A matched turn.** [View the split-screen frame](results/replay-cameras/motion/matched-turn.jpg)
 
@@ -93,7 +95,7 @@ The [four-corner witness deck](hardware/witness-deck/README.md) is a separate pr
 Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out the judging candidate. The repository's default branch is `main`. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
 
 ```powershell
-git clone --depth 1 --branch feat/warehouse-review-desk https://github.com/jeerun/loadwise-rover.git
+git clone --depth 1 --branch feat/raised-rack-cassette https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
 .\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe runtime/build.py

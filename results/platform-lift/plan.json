@@ -1,0 +1,18 @@
+{
+  "schema": "loadwise-onboard-platform-plan/1",
+  "question": "At the same release time, how does carrying the same right-offset case on the same onboard deck at two heights affect native governor decisions and docking?",
+  "cargo_kg": 30,
+  "gross_kg": 52,
+  "case_center_y_m": -0.13,
+  "strokes_m": {"low": 0, "high": 0.5},
+  "steps_s": [0.002, 0.001],
+  "departure_sim_s": 6,
+  "lift_rate_mps": 0.12,
+  "lift_force_limit_n": 650,
+  "tracking_tolerance_m": 0.005,
+  "hold_speed_limit_mps": 0.02,
+  "turn_sample": "First sampled route coordinate at or beyond the common 4.50 m turn entry.",
+  "criteria": "At departure require measured stroke within 5 mm and carriage speed below 20 mm/s. Dock within 0.25 m before the line at up to 0.03 m/s and cross-track error up to 0.25 m. Stop and lower the platform before ending. Retain line crossings and rollovers (absolute pitch or roll >=60 degrees).",
+  "repeat_tolerances": "For each height require the same terminal outcome, turn-entry approved speed within 0.03 m/s, case elevation within 0.005 m, and dock time within 0.25 s on halving the timestep. These exceed one control sample and rendering precision; they do not establish hardware performance.",
+  "model": "Single force-driven vertical guide with fixed 2 kg bed and moving 2 kg tray. The 30 kg rigid case is secured to the tray. Linkage mass is lumped into bed/tray. Scissor link kinematics in the optical bodywork follow the measured tray displacement. Individual pin and hydraulic forces are outside this model."
+}

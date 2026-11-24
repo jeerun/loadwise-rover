@@ -1,0 +1,62 @@
+/* Operator chrome of the five embedded recordings. Canvas artwork and evidence retain their source palettes. */
+html[data-hub] {
+  color-scheme:dark;
+  --ink:#e4eef0;--muted:#b1c1c8;--paper:#101d26;--panel:#152630;--line:#425662;
+  --adaptive:#83d8d9;--fixed:#edb376;--gold:#edb376;
+  --frame-bg:#101d26;--frame-surface:#182a36;--frame-border:#425662;
+  --frame-text:#e3ecee;--frame-muted:#adc0c7;--frame-cyan:#8adce1;--frame-amber:#eeb675;
+  background:var(--frame-bg);color:var(--frame-text)
+}
+html[data-hub] body{background:var(--frame-bg);color:var(--frame-text)}
+html[data-hub] a{color:var(--frame-cyan)}
+html[data-hub] input[type=range],html[data-hub] input[type=checkbox]{accent-color:var(--frame-amber)}
+html[data-hub] :is(button,select):focus-visible{outline-color:var(--frame-amber)}
+
+html[data-hub=drive] :is(header,footer,.objective,.gauges,.controls-guide,#plan-shell,#comparison,.mode-panel,.camera-bar,.map){
+  background:#13232eed;color:var(--frame-text);border-color:var(--frame-border)
+}
+html[data-hub=drive] .objective{border-left-color:var(--frame-amber)}
+html[data-hub=drive] :is(.site,.task,.gauges span,.velocity small,.plan-kicker,.plan-head p,.plan-info,.plan-legend,.fork-top,.scrubber,.policy-results small,footer){
+  color:var(--frame-muted)
+}
+html[data-hub=drive] :is(.mode-panel,.camera-bar,.view-switch,.policy-results) button,
+html[data-hub=drive] :is(#compare,#resume-fork,.fork-top select,.view-switch,.policy-results button){
+  color:var(--frame-text);border-color:var(--frame-border);background:#203440
+}
+html[data-hub=drive] :is(.view-switch,.camera-bar,.policy-results) button[aria-pressed=true],
+html[data-hub=drive] .mode-actions .primary{color:#132029;background:var(--frame-amber)}
+html[data-hub=drive] :is(.mode-panel p,.gauges strong,.gauges .velocity strong,.task strong,.plan-info a){color:var(--frame-cyan)}
+
+html[data-hub=rack] :is(.mast,.panel,.profile,.budget-input,#rack-export,.view-switch,.source-row,.evidence-wrap tr.selected td){
+  background:var(--frame-surface);color:var(--frame-text);border-color:var(--frame-border)
+}
+html[data-hub=rack] .profile[aria-pressed=true]{background:#213e47;border-color:var(--frame-cyan)}
+html[data-hub=rack] .profile:hover{background:#263e48}
+html[data-hub=rack] :is(.profile-name,.profile-score,.section-label,.qualification,.plot-hint,.provenance p,#rack-ablation,.budget-input span){color:var(--frame-muted)}
+html[data-hub=rack] :is(.block-label select,.view-switch button[aria-pressed=true],.provenance code){background:#263c46;color:#dff0ef}
+html[data-hub=rack] :is(.dims dt,.evidence-wrap th,.source-row strong,.budget input){color:var(--frame-text)}
+html[data-hub=rack] #rack-speed,html[data-hub=rack] .geom-frame{background:#e5e9e2}
+html[data-hub=rack] :is(#rack-budget-result,.view-switch button,.provenance code){color:var(--frame-muted)}
+html[data-hub=rack] .view-switch button[aria-pressed=true]{color:var(--frame-cyan)}
+
+html[data-hub=replay] :is(.sheet,button,select,pre){background:var(--frame-surface);color:var(--frame-text);border-color:var(--frame-border)}
+html[data-hub=replay] :is(.intro,.label,.source,.fact,.caption span,.signals p,.section-title span,details p){color:var(--frame-muted)}
+html[data-hub=replay] :is(.fact b,.ec){color:var(--frame-cyan)}
+html[data-hub=replay] .lc{color:var(--frame-amber)}
+html[data-hub=replay] button[aria-pressed=true],html[data-hub=replay] .play{background:#29414a;color:#d9f6f5;border-color:var(--frame-cyan)}
+html[data-hub=replay] :is(.readings th,.readings td,.section-title,details){border-color:var(--frame-border)}
+html[data-hub=replay] #graph{background:#f0f2ea}
+html[data-hub=replay] :is(.caption,#sideStrip,.sideInfo){background:var(--frame-surface);border-color:var(--frame-border);color:var(--frame-text)}
+html[data-hub=replay] :is(.sideInfo dt,.sideInfo small){color:var(--frame-muted)}
+html[data-hub=replay] .sideInfo dd{color:var(--frame-cyan)}
+
+html:is([data-hub=scout],[data-hub=scoutqnx]) :is(.controls,.readings,#recordTransport,#watchActions,#handlingReadings,#recoveryInfo,.scout-studio){
+  background:var(--frame-bg);border-color:var(--frame-border);color:var(--frame-text)
+}
+html:is([data-hub=scout],[data-hub=scoutqnx]) :is(.controls button,.controls select,#watchActions button,#phaseMarkers button,#handlingShortcut){
+  background:var(--frame-surface);color:var(--frame-text);border-color:var(--frame-border)
+}
+html:is([data-hub=scout],[data-hub=scoutqnx]) :is(.controls button[aria-pressed=true],#watchFall){background:#25414d;color:var(--frame-cyan);border-color:#4b7784}
+html:is([data-hub=scout],[data-hub=scoutqnx]) :is(.readings span,.readings dt,.controls label,.scout-studio-intro p,.scout-studio-platform,#jointSwitch,#handlingReadings dt,#recoveryInfo dt,details p){color:var(--frame-muted)}
+html[data-hub=scoutqnx] .scout-studio-shot{background:#162630;border-color:var(--frame-border);color:var(--frame-text)}
+html:is([data-hub=scout],[data-hub=scoutqnx]) :is(.controls b,details summary){color:var(--frame-muted)}

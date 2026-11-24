@@ -243,6 +243,27 @@ def generate(with_stills=True):
     slots = {"ENGINE":three.decode(), "CASES":content, "ART":base64.b64encode((STATIC/"studio-assets.json.gz").read_bytes()).decode(),
              "JS":"\n".join((STATIC/n).read_text(encoding="utf8") for n in ("studio_scout.js","studio_scout_rig.js","studio_mechanics.js","studio_station.js","studio_environment.js","studio_leveling.js","sim_library.js")), "CSS":(STATIC/"sim_library.css").read_text(encoding="utf8"),
              "LICENSE":(ROOT/"operator_ui/vendor/three-r160/LICENSE").read_text(encoding="utf8")}
+    # The geometry-only source page is retained for reproducible historical RTX photographs.
+    # The published inspection player also loads the replacement optical base batches.
+    rack_hook = "    /* OPTIONAL_RACK_CASSETTE */\n"
+    if slots["JS"].count(rack_hook) != 1:
+        raise ValueError("Missing vehicle material initialization point")
+    install = ""
+    if with_stills:
+        asset = (STATIC/"rack-cassette.json.gz").read_bytes()
+        extra = json.loads(gzip.decompress(asset))
+        if (extra["schema"] != "loadwise-rack-cassette-mesh/1" or extra["profile"] != "raised_offset"
+                or extra["base_asset_sha256"] != sha((STATIC/"studio-assets.json.gz").read_bytes())
+                or extra["design_sha256_lf"] != sha((ROOT/"isaac_bridge/rack_cassette.py").read_bytes().replace(b"\r\n", b"\n"))):
+            raise ValueError("The interactive rack differs from the photographed design or vehicle library")
+        tag = '<script type="application/octet-stream" id="rack-cassette">' + base64.b64encode(asset).decode() + '</script>'
+        tpl = tpl.replace('<script>{{ENGINE}}</script>', tag + '\n<script>{{ENGINE}}</script>')
+        install = '''    const rack=JSON.parse(new TextDecoder().decode(await unpack($("rack-cassette").textContent)));
+    Object.assign(art.vehicle.geometry,rack.geometry);
+    Object.assign(art.vehicle.materials,rack.materials);
+    art.vehicle.profiles[rack.profile].base=rack.base;
+'''
+    slots["JS"] = slots["JS"].replace(rack_hook, install)
     for key,val in slots.items():
         tpl=tpl.replace("{{"+key+"}}",val)
     return (attach(tpl, cases) if with_stills else tpl).encode()

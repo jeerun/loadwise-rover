@@ -19,6 +19,7 @@
     "cargo/loads": "rack", qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
     "qnx-results": "results", results: "results", evidence: "results"};
   const LAST = {cargo: "warehouse", scout: "scoutqnx"};
+  const INSTRUMENTS = {"cargo/platform":"platform", "cargo/floor-monitor":"floor"};
   const NATIVE_SECTIONS = {
     "guest-terminal": "Guest terminal", "native-apis": "Message passing and timers",
     "scout-service": "Service under load", "controller-loss": "Controller loss"
@@ -36,7 +37,7 @@
   const ready = Object.fromEntries(Object.keys(VIEWS).map(view => [view, false]));
   const tabs = [...document.querySelectorAll("[data-tab]")], modes = [...document.querySelectorAll(".hub-modes [data-view]")];
   const DRIVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "KeyC", "KeyR"]);
-  let current = null, switches = 0, byPointer = false;
+  let current = null, switches = 0, byPointer = false, liftDesk, floorMonitor;
 
   const number = (value, digits = 0) => Number(value).toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
   function el(tag, attrs, ...children) {
@@ -75,7 +76,7 @@
   function decorate(view, html) {
     const head = html.indexOf("</head>");
     if (head < 0) throw Error("Embedded page has no head: " + view);
-    let page = html.slice(0, head) + '<style id="hub-trim">' + TRIM[view] + "</style>" + html.slice(head);
+    let page = html.slice(0, head) + '<style id="hub-trim">' + TRIM[view] + "\n" + manifest.frame_theme_css + "</style>" + html.slice(head);
     if (view === "replay") {
       const body = page.lastIndexOf("</body>");
       page = page.slice(0, body) + "<script>" + read("hub-side-view") + "<\/script>" + page.slice(body);
@@ -138,7 +139,11 @@
     const previous = current, info = VIEWS[view];
     byPointer = Boolean(options.pointer);
     if (previous) suspend(previous);
-    if (previous === "warehouse") $("warehouse-panel").querySelector("video")?.pause();
+    if (previous === "warehouse") {
+      $("warehouse-panel").querySelector(".wh-movie")?.pause();
+      liftDesk?.close();
+      floorMonitor?.close();
+    }
     if (previous === "results") $("turn-film")?.pause();
     current = view;
     if (Object.hasOwn(LAST, info.tab)) LAST[info.tab] = view;
@@ -162,7 +167,11 @@
     document.title = info.title + " · LoadWise Rover";
     if (view === "results") renderResults();
     else if (view === "warehouse") {
-      if (!ready.warehouse) window.loadwiseWarehouse($("warehouse-panel"), results.warehouse, results.warehouse.movie, show, results.platform.guest);
+      if (!ready.warehouse) {
+        liftDesk = window.loadwiseLiftDesk(results.lift, show);
+        floorMonitor = window.loadwiseFloorMonitor?.(results.lift.platform);
+        window.loadwiseWarehouse($("warehouse-panel"), results.warehouse, results.warehouse.movie, show, results.platform.guest, openInstrument);
+      }
       ready.warehouse = true;
     }
     else { open(view); if (ready[view]) focus(view); }
@@ -173,8 +182,13 @@
   function resolve() {
     const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/\/+$/, "");
     if (!key) return "warehouse";
+    if (Object.hasOwn(INSTRUMENTS,key)) return "warehouse";
     if (nativeSection()) return "results";
     return Object.hasOwn(ROUTES, key) ? ROUTES[key] || LAST[key] : null;
+  }
+  function openInstrument(which) {
+    const route = which === "floor" ? "cargo/floor-monitor" : "cargo/platform";
+    if(location.hash.slice(1) === route) openLocation(); else location.hash=route;
   }
 
   function nativeSection() {
@@ -186,6 +200,13 @@
     const view = resolve();
     if (!view) return;
     show(view, {fromHash: true});
+    if(view === "warehouse") {
+      const name = INSTRUMENTS[location.hash.slice(1).toLowerCase()];
+      if(name !== "platform") liftDesk?.close();
+      if(name !== "floor") floorMonitor?.close();
+      if(name === "platform") liftDesk.open();
+      if(name === "floor") floorMonitor?.open();
+    }
     const heading = $(nativeSection());
     if (heading) {
       heading.focus({preventScroll: true});
@@ -596,6 +617,10 @@
     next.focus(); next.click();
   });
   addEventListener("hashchange", openLocation);
+  document.addEventListener("close", () => {
+    if(current === "warehouse" && Object.hasOwn(INSTRUMENTS,location.hash.slice(1)) && !document.querySelector("dialog[open]"))
+      location.replace("#cargo/warehouse");
+  }, true);
   Object.defineProperty(window, "loadwiseHub", {value: Object.freeze({
     show: view => show(view, {user: true}),
     state: () => ({view: current, vehicle: VIEWS[current].tab, route: VIEWS[current].route, ready: {...ready}, switches,

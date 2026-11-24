@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-onboard-platform/1",
+  "run": "deck-2156ebfc449511e8",
+  "preset": "low",
+  "target_m": 0.0,
+  "engine": "Gazebo Sim 8 / DART",
+  "producer": "QNX 8.0.0 lockstep",
+  "step_s": 0.001,
+  "control_step_s": 0.02,
+  "drive_delay_s": 0.08,
+  "lift_owner": "Gazebo host finite-force actuator",
+  "clock": "Gazebo simulation seconds",
+  "loaded_parameters": {
+    "profile": "onboard-platform",
+    "version": 1,
+    "mass_kg": 52.0,
+    "payload_mass_kg": 30.0,
+    "com_m": [
+      0.0,
+      -0.07961538461538463,
+      0.35573076923076924
+    ],
+    "inertia_kg_m2": [
+      [
+        1.5553805384615387,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.9735215641025643,
+        0.3979546153846154
+      ],
+      [
+        0.0,
+        0.3979546153846154,
+        1.6739923076923078
+      ]
+    ],
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "samples": 638,
+  "events": {
+    "lift": 0.5,
+    "carry": 6.0,
+    "dock": 11.26,
+    "lower": 11.76,
+    "end": 12.76
+  },
+  "outcome": "docked",
+  "turn": {
+    "time_s": 8.38,
+    "s_m": 4.524963682521393,
+    "approved_mps": 1.37079457602,
+    "speed_mps": 1.3855670373781777,
+    "reason": "TURN"
+  },
+  "source_revision": "8b1de5ac0d9b845b6e3fda8f93a5270513eaf2de",
+  "source_dirty": true,
+  "sources_sha256_lf": {
+    "gazebo_bridge/platform_trial.py": "80eb61f6049f260e63f3babbc4ff52606e1b4bc78afd255ed9e69cd6ca2170d5",
+    "sim/platform_lift.py": "b83bb385d5022a0b145286579c559447ebe38711bfa860e705999b5a1f5c1188",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0"
+  },
+  "plan_sha256": "009766efac2e44855fb3881d3495937343c19ab85951be4c55e3971f6e746a05",
+  "artifacts": {
+    "world.sdf": "274a9afc8a24f051858842b363429e85f9e7178793e9c70f7a92a954e60286dd",
+    "trace.csv": "4a0a6429bc9779c4f3716f0aa2b71b0064a683e3ebc6f699fabcf9fb52a102ce",
+    "poses.json.gz": "f7078f8f3c078affe6424d2e1601cd36842b5b63215673af99c805768312b9ff",
+    "commands.json.gz": "e590cce9b1023c9c095ce0377c9d24b7b9a65a6e446d325f496b9db39f8943c6"
+  }
+}

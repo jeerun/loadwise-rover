@@ -14,6 +14,7 @@ from isaac_bridge.command_witness import for_frame
 from operator_ui.gpu_turn_records import build as gpu_turn_records
 from operator_ui.scout_studio_records import build as scout_studio_records
 from operator_ui.warehouse_records import build as warehouse_records
+from operator_ui.lift_records import build as lift_records
 from runtime.check_route_observer import ARCHIVED_PROOF, verify as verify_route_observer
 
 STATIC = ROOT / "operator_ui/static"
@@ -585,6 +586,7 @@ def results():
     data["isaac"] = isaac_trials(receipts)
     data["gpu_turn"] = gpu_turn_records(receipts)
     data["warehouse"] = warehouse_records(receipts)
+    data["lift"] = lift_records(receipts)
     data["scout_studio"] = scout_studio_records(receipts)
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]
     return data
@@ -629,12 +631,14 @@ def render():
         if key == "replay":
             summary = replay_summary(text, evidence["chicane"])
     side = (STATIC / "rover_hub_side.js").read_text(encoding="utf-8")
-    script = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("gpu_turn.js", "warehouse.js", "scout_studio_header.js", "rover_hub.js"))
+    three = (ROOT/"operator_ui/vendor/three-r160/three.min.js").read_text(encoding="utf-8")
+    script = three + "\n" + "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("gpu_turn.js", "lift_desk.js", "floor_monitor.js", "warehouse.js", "scout_studio_header.js", "rover_hub.js"))
     check("</script" not in side.lower() and "</script" not in script.lower(), "Unexpected script boundary in the site sources")
     manifest = {"schema": "loadwise-rover-site/1", "pages": pages, "replay": summary}
     font = display_font()
     manifest["scout_studio_css"] = font + "\n" + (STATIC / "scout_studio_header.css").read_text(encoding="utf-8")
-    style = "\n".join([font, *((STATIC / n).read_text(encoding="utf-8") for n in ("rover_hub.css", "warehouse.css"))])
+    manifest["frame_theme_css"] = (STATIC / "hub_frame.css").read_text(encoding="utf-8")
+    style = "\n".join([font, *((STATIC / n).read_text(encoding="utf-8") for n in ("rover_hub.css", "warehouse.css", "lift_desk.css","floor_monitor.css"))])
     values = {"STYLE": style, "MANIFEST": embed(manifest),
               "RESULTS": embed(evidence), "SIDE": embed(side), "PAGES": "\n".join(blocks), "SCRIPT": script}
     template = (STATIC / "rover_hub.html").read_text(encoding="utf-8")

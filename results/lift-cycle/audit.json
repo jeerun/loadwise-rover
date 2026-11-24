@@ -1,0 +1,92 @@
+{
+  "schema": "loadwise-fork-lift-cycle-audit/1",
+  "criteria_sha256_lf": "12f28fc2cdcfee869b5ecdd644ed6d6656318571701261ef1bf9dd711bbf83c2",
+  "max_timestep_steady_disagreement_m": 1.2632106074494942e-06,
+  "trials": [
+    {
+      "run_id": "lift-cycle-b13aa41a52d1ca95",
+      "step_s": 0.002,
+      "samples": 700,
+      "gross_mass_kg": 89.0,
+      "supported_load_kg": 33.0,
+      "max_base_planar_drift_m": 0.00024088849782211152,
+      "max_abs_mast_speed_mps": 0.2315917770397361,
+      "max_abs_effort_n": 489.0059566300994,
+      "max_joint_coordinate_vs_pose_m": 1.7880118178582871e-06,
+      "holds": {
+        "low": {
+          "samples": 20,
+          "carriage_m": 0.14000084749511776,
+          "runner_clearance_m": 0.11800056393250316,
+          "carton_center_z_m": 0.3000006154433515,
+          "mast_effort_n": 382.45692312312343
+        },
+        "high": {
+          "samples": 20,
+          "carriage_m": 0.4500007712259046,
+          "runner_clearance_m": 0.42800047030073685,
+          "carton_center_z_m": 0.6100005185912585,
+          "mast_effort_n": 382.45715789978834
+        },
+        "returned_low": {
+          "samples": 20,
+          "carriage_m": 0.13999926513695463,
+          "runner_clearance_m": 0.11799884885828146,
+          "carton_center_z_m": 0.299998900393253,
+          "mast_effort_n": 382.46154209372014
+        },
+        "floor": {
+          "samples": 20,
+          "carriage_m": 7.39724764884274e-11,
+          "runner_clearance_m": 1.7456654677567234e-06,
+          "carton_center_z_m": 0.18200174571193842,
+          "mast_effort_n": 58.83989999291472
+        }
+      },
+      "control": "HOST REFERENCE: stationary Gazebo mast servo and no requested wheel traction"
+    },
+    {
+      "run_id": "lift-cycle-fc8ef805a15d7012",
+      "step_s": 0.001,
+      "samples": 700,
+      "gross_mass_kg": 89.0,
+      "supported_load_kg": 33.0,
+      "max_base_planar_drift_m": 0.00028916332247208576,
+      "max_abs_mast_speed_mps": 0.23178091071757062,
+      "max_abs_effort_n": 489.1688499245321,
+      "max_joint_coordinate_vs_pose_m": 1.1288049824864643e-06,
+      "holds": {
+        "low": {
+          "samples": 20,
+          "carriage_m": 0.14000101359244532,
+          "runner_clearance_m": 0.11800101573655646,
+          "carton_center_z_m": 0.30000102861750017,
+          "mast_effort_n": 382.4566882860828
+        },
+        "high": {
+          "samples": 20,
+          "carriage_m": 0.450000898865283,
+          "runner_clearance_m": 0.42800079306949906,
+          "carton_center_z_m": 0.6100008051436113,
+          "mast_effort_n": 382.456944390995
+        },
+        "returned_low": {
+          "samples": 20,
+          "carriage_m": 0.13999913205817427,
+          "runner_clearance_m": 0.11799903672493625,
+          "carton_center_z_m": 0.2999990496062518,
+          "mast_effort_n": 382.4617556098772
+        },
+        "floor": {
+          "samples": 20,
+          "carriage_m": 1.0060388340757438e-06,
+          "runner_clearance_m": 4.825010452290306e-07,
+          "carton_center_z_m": 0.18200048250133097,
+          "mast_effort_n": 58.8399000012911
+        }
+      },
+      "control": "HOST REFERENCE: stationary Gazebo mast servo and no requested wheel traction"
+    }
+  ],
+  "passed": true
+}

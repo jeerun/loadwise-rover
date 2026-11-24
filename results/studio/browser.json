@@ -6,7 +6,7 @@
     "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
     "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
-  "page_sha256": "91e1ae76abb756ff29a26d47b747ea81c7c78cd96b308164d056208af35bf47d",
+  "page_sha256": "df8e216eceb82a66dc05c3e0f4a038cec635817b9674db9914628a6a3f74468d",
   "desktop": [
     1440,
     900
@@ -21,6 +21,33 @@
     "time_sim_s": 17.44,
     "source": "scout-balanced/native/fall/front/lever-1ms/motion",
     "sha256": "824cde738f5bb7dc8b65ecd9f26059fe409b869ec99eb025e6322e53fd8e3068"
+  },
+  "rack_mesh": {
+    "asset_sha256": "99505a80be2598fc8fd0bb44313633a663ab4d221e5111f8f162e278114ca5f7",
+    "displayed": {
+      "low": [],
+      "adaptive": [
+        "07eb5c4cd9652b31b868119347acf1a9da64c4ebf0121222bd88720bbe5f9499",
+        "230ed7f812fa5716fabd78f4b0a0443d37e34415aea747008fbf25514880f553",
+        "257e951696151a140532a6cd4e29b2be9971ad1591bb4efa615919160ef54488",
+        "37f9f5489050106393dc5736396e185433743d56ec44822fe345e40b9ca6b5f9",
+        "4feceffc9ce12c4f1c6257bb688b7dcc491671c1101b1eeb0545ac3b83c9e058",
+        "73f3b4f5088c2f13abb9af4b7586ca1f600f3bb8cace5c2f080253d681145909",
+        "ab7ede3b7cbacc10f60cc3cb91be2367a6c5766b36aaba5c4f80016331ee5fbd",
+        "c791d400d963467b3c97878bbd4746c2a6396cce800e232e645ce3168fb63f0c"
+      ],
+      "source": [],
+      "nominal": [
+        "07eb5c4cd9652b31b868119347acf1a9da64c4ebf0121222bd88720bbe5f9499",
+        "230ed7f812fa5716fabd78f4b0a0443d37e34415aea747008fbf25514880f553",
+        "257e951696151a140532a6cd4e29b2be9971ad1591bb4efa615919160ef54488",
+        "37f9f5489050106393dc5736396e185433743d56ec44822fe345e40b9ca6b5f9",
+        "4feceffc9ce12c4f1c6257bb688b7dcc491671c1101b1eeb0545ac3b83c9e058",
+        "73f3b4f5088c2f13abb9af4b7586ca1f600f3bb8cace5c2f080253d681145909",
+        "ab7ede3b7cbacc10f60cc3cb91be2367a6c5766b36aaba5c4f80016331ee5fbd",
+        "c791d400d963467b3c97878bbd4746c2a6396cce800e232e645ce3168fb63f0c"
+      ]
+    }
   },
   "rtx_stills": [
     {
@@ -267,7 +294,7 @@
     223,
     213
   ],
-  "contact_sheet_sha256": "40d4e566605caf3c6a1f0a28878b9f799777ca3eff596fa35d633bb6ddaf3f9d",
+  "contact_sheet_sha256": "29869e03c916fef79473b4beffb1084ea730d0a68e1b4e112e440e87c9c7c2fb",
   "camera_checks": 90,
   "images": {
     "warehouse.jpg": {
@@ -280,19 +307,19 @@
       "trial": 1,
       "frame": 75,
       "camera": "detail",
-      "sha256": "69d0dbb66c9fb4badf7e01e463f8a5c40898a516e4da5247e603c830715d4bb6"
+      "sha256": "67b93107234d94b736b039c8ba4c47ebe00d36a508f114f6169e36809c3254ef"
     },
     "overview.jpg": {
       "trial": 1,
       "frame": 75,
       "camera": "overview",
-      "sha256": "b935ff25bb935bf84ed3bec2ba7374cd7bc593f3f802b18f5c2c5d22ae78fde4"
+      "sha256": "dab8cde63595003f2f184620177d15d85185f139db05c2a7b603356d15b00d8b"
     },
     "rollover.jpg": {
       "trial": 2,
       "frame": 66,
       "camera": "detail",
-      "sha256": "2c6d109430bc3d05c538aa177d07c6da332220a7b563ce80cc5806f8fde9e40e"
+      "sha256": "a536c48e9b7835c8ead839b723a844cfbc5711d21a147802fc704d5c0000016c"
     },
     "lift.jpg": {
       "trial": 8,
@@ -304,7 +331,7 @@
       "trial": 15,
       "frame": 208,
       "camera": "follow",
-      "sha256": "e3591fd43d6071eeef74f8233bdda660ea8f98a7d8e8c7e920ecda08abb92dc9"
+      "sha256": "3f6978b49b85e6a8cabe4a1aa20e0f1f2bd27ddf5f8a7471e8bc8bdbce8deb43"
     },
     "scout-fall.jpg": {
       "trial": 23,
@@ -416,19 +443,19 @@
       ],
       "cameras": {
         "detail": {
-          "viewport_jpeg_sha256": "c8d4a2fafbc74e5549fa1092131c44524bc08caeb5c8826b6981e3dccaf5bb8f",
-          "triangles": 115002,
-          "draw_calls": 250
+          "viewport_jpeg_sha256": "a4c3a5a1d0bd5206e396fe47623209af585f2bec2bfc14a26f4e4cc658005b9b",
+          "triangles": 124394,
+          "draw_calls": 256
         },
         "follow": {
-          "viewport_jpeg_sha256": "8830fa4a02bd97d1e5d6f0c7696203c50f7cf2520018187486a32f3058c45b0d",
-          "triangles": 114946,
-          "draw_calls": 234
+          "viewport_jpeg_sha256": "b5ac1b416cfad6abf1a397ef1902bf0c28ddf402227181802dfdd39aa67b58ea",
+          "triangles": 124338,
+          "draw_calls": 240
         },
         "overview": {
-          "viewport_jpeg_sha256": "598291662a4dc74ab545b6dd02b6bd27371d405a505bfdb027471ce969d9625d",
-          "triangles": 113470,
-          "draw_calls": 120
+          "viewport_jpeg_sha256": "7dfe674d70158a8f0869e12645ea003b0749fb95dd2a78c8dcbf91ad112a9215",
+          "triangles": 122862,
+          "draw_calls": 126
         }
       }
     },
@@ -472,19 +499,19 @@
       ],
       "cameras": {
         "detail": {
-          "viewport_jpeg_sha256": "a5ccc824778f6ec598bfd40f444c00b91df76dedd2d609c9094e59a800202ec5",
-          "triangles": 114946,
-          "draw_calls": 217
+          "viewport_jpeg_sha256": "845c93441b1518231e215e19ef5cf3f0f2dee7a9eca0016d12e91ebc34c3763c",
+          "triangles": 124338,
+          "draw_calls": 223
         },
         "follow": {
-          "viewport_jpeg_sha256": "c2ed90e2fe0099947e4392d6b7aa7d39143ee26511ef4141ebe53b35df2fe929",
-          "triangles": 114392,
-          "draw_calls": 162
+          "viewport_jpeg_sha256": "52ca683bd41a7d810f6b765bc4c9c0d068c76ec3d4764fe1879d69179f721556",
+          "triangles": 123784,
+          "draw_calls": 168
         },
         "overview": {
-          "viewport_jpeg_sha256": "ccc43c78d29b2eb598ed2fca2d7fb71da7f1d8948122610832972c1f86953f22",
-          "triangles": 113454,
-          "draw_calls": 112
+          "viewport_jpeg_sha256": "2708ae40e2256cc2d2b2da40cd985965bb52e58768df999f73c7db8c378057e9",
+          "triangles": 122846,
+          "draw_calls": 118
         }
       }
     },
@@ -528,19 +555,19 @@
       ],
       "cameras": {
         "detail": {
-          "viewport_jpeg_sha256": "32f3819fc7a67f7ed34e800c1f805c41ee21d96ff714b1dbe95e1e382b1ca287",
-          "triangles": 115014,
-          "draw_calls": 251
+          "viewport_jpeg_sha256": "68b2af9840e6cfd86faf8160704c51301a6f823ed4f66dd9984bcd3fdc40de02",
+          "triangles": 124406,
+          "draw_calls": 257
         },
         "follow": {
-          "viewport_jpeg_sha256": "c75df961b95dec864946b97570803e0bc4d6db94a6c5a1adf86e1d78e2ee6093",
-          "triangles": 114774,
-          "draw_calls": 218
+          "viewport_jpeg_sha256": "8f782498f496e73049ae72d2554c4b211cd3ea880ca2fc27e94acf4d68c7fe75",
+          "triangles": 124166,
+          "draw_calls": 224
         },
         "overview": {
-          "viewport_jpeg_sha256": "e41a33bb0277b49900816a3c1cf2a0c6447e58b879cdebfa32f783a7c9bc0c1d",
-          "triangles": 113470,
-          "draw_calls": 120
+          "viewport_jpeg_sha256": "e577eaeeb3849e52cda2ffe6e0e818c4733495ece8ee84fc6d2b404f57693cba",
+          "triangles": 122862,
+          "draw_calls": 126
         }
       }
     },
@@ -584,19 +611,19 @@
       ],
       "cameras": {
         "detail": {
-          "viewport_jpeg_sha256": "fd77619f22d15ac6c595f661784a15458ffc7dba119f3f3ee744159961f994df",
-          "triangles": 114376,
-          "draw_calls": 182
+          "viewport_jpeg_sha256": "e6cd65c61a873151341627b90d193b866ae26ab8b6de9d7fb9a69056eaa5388d",
+          "triangles": 123768,
+          "draw_calls": 188
         },
         "follow": {
-          "viewport_jpeg_sha256": "1f1a0a108fc682ffae993ab6e443797a176f46948b55ee7fbb730a91c7ed8552",
-          "triangles": 114372,
-          "draw_calls": 180
+          "viewport_jpeg_sha256": "0258ddcf0f1239bfbfb105102f873794c2c9e0c3077fdbf9c4013918f2b3a610",
+          "triangles": 123764,
+          "draw_calls": 186
         },
         "overview": {
-          "viewport_jpeg_sha256": "c5df31294ac18e40c2a6d75acb0df8101eec901b082758817c85a955d8b2c231",
-          "triangles": 113870,
-          "draw_calls": 160
+          "viewport_jpeg_sha256": "41c0ebbf97a16b69d26a05dfb7b10f563e8279b6b00617fed10c7831a70460fa",
+          "triangles": 123262,
+          "draw_calls": 166
         }
       }
     },

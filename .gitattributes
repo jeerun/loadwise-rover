@@ -19,6 +19,7 @@ results/starter_replay/traces/*.csv -text
 *.gif binary
 results/isaac-feasibility/** -text
 results/editorial-cameras/receipt.json -text
+results/rack-cassette/receipt.json -text
 submission/Takeover-Replay.html -text
 submission/Rack-Decision.html -text
 submission/Forklift-Replay.html -text
@@ -36,6 +37,9 @@ results/forklift/**/*.sdf -text
 results/forklift/**/native-session/native.json -text
 results/onboarding/forklift-candidate/native-session/native.json -text
 results/forklift_trials/**/*.sdf -text
+results/lift-cycle/**/*.sdf -text
+results/platform-lift/**/world.sdf -text
+results/platform-lift/**/native-session/native.json -text
 cad/step/forklift_*.step -text
 submission/Floor-Trials.html -text
 submission/Suspension-Lab.html -text

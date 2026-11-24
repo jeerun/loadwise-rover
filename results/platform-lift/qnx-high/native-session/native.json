@@ -1,0 +1,53 @@
+{
+  "schema": "loadwise-onboard-platform-native/1",
+  "run_id": "deck-c858162fb7ff831d",
+  "status": "passed",
+  "started_utc": "2026-11-24T21:51:09+00:00",
+  "interface": "LWROUTE1/LWSTEER1 synchronous SSH stdio",
+  "transport": "One verified QNX executable per trial; one outstanding request. The host waits for each reply before calculating finite actuation or advancing Gazebo.",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "05243948a19e933c5e8e62a45fe381169c2e30a6468caa062ca0c28178af5ce1",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision": "8be76ca62501e6b13e21f93643dcc7fd6b871168",
+  "proof_run_id": "lw-b072315ef130d62a",
+  "route_governor_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "route_source_sha256_lf": {
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd"
+  },
+  "remote_executable": "./route_governor",
+  "height": "high",
+  "lift_owner": "Gazebo force servo",
+  "drive_owner": "QNX route governor",
+  "physical_artifact_sha256": {
+    "mission.json": "b1df3220e98d6bb43d9835aaa92b0b2ffe954240d93724f9baa45059126747be",
+    "trace.csv": "3186becb08d765c122d21a0392311bcf2229ab3705217ab8b42587922a3ac935",
+    "commands.json.gz": "aeeb859938bd6920fe842c70351b8094520f040a955fe970ee2d99564713eee2",
+    "poses.json.gz": "9d77fa217021847f4acfee8756430c710799323a875143d300a191b03acf95dd",
+    "world.sdf": "a0a850c49eeef45e9e1c9ecfc7782b535cc1da5f4a8c8fbc4184c43d8592f057"
+  },
+  "command_audit": {
+    "matched_all": true,
+    "exact_matched_requests_and_replies": 1772,
+    "control_ticks": 886,
+    "control_order": "LWROUTE1 then LWSTEER1 per tick, beginning tick 0"
+  },
+  "interactions_sha256": "366cdd1b836355f7bd362a0c5f20b70ccbd0c3155817b4a233e67876cb820d4d",
+  "ssh_remote_exit": 0,
+  "finished_utc": "2026-11-24T21:51:16+00:00",
+  "response_count": 1772,
+  "response_counts": {
+    "LWROUTE1 adaptive": 886,
+    "LWSTEER1 adaptive": 886
+  },
+  "host_roundtrip_ms": {
+    "p50": 0.946,
+    "p95": 1.2758,
+    "max": 1.6464
+  }
+}

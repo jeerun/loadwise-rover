@@ -8,6 +8,7 @@
   }
   try {
     const art=JSON.parse(new TextDecoder().decode(await unpack($("art").textContent)));
+    /* OPTIONAL_RACK_CASSETTE */
     const T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
     T.Object3D.DEFAULT_UP.set(0,0,1);
     const renderer=new T.WebGLRenderer({canvas:$("viewport"),antialias:true,powerPreference:"high-performance"});

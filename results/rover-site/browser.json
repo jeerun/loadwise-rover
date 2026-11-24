@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-rover-site-browser/1",
-  "html_sha256": "05dd03fd2e8a3d62abe4af85e41a33926fa96ac7e349d9235c81f8dfe78e9915",
-  "html_bytes": 36430476,
+  "html_sha256": "76d6545dd166eba292a0e151709d3a0565074659569b7c06ac42687a7f3bc4fc",
+  "html_bytes": 99618078,
   "embedded_pages": {
     "Drive-3D.html": "4bb36fca2ce6208012a9ac4225c97861c96e1adbad75268b50c93049a8077fad",
     "Rack-Decision.html": "cb4421387ec11dd3e6d3de9606dacc08ceac3f2e17e1f43b5e02628a9380f1d2",
@@ -36,6 +36,45 @@
           true,
           true
         ]
+      },
+      "lift_desk": {
+        "platform": {
+          "high": {
+            "run_id": "deck-c858162fb7ff831d",
+            "video_sha256": "25f77fa84c8223994b7070b4a1936bfb16e22dc9b3cb7153b107ec23dd28b614",
+            "turn_target_mps": 1.00377830742,
+            "dock_s": 12.040000000000001
+          },
+          "low": {
+            "run_id": "deck-9df7dc7790f1972a",
+            "video_sha256": "934fce12ab68b8a23f50e48f2f1a0c84b33b1bc224f56f5f0aa9b429a49ae453",
+            "turn_target_mps": 1.37079457517,
+            "dock_s": 11.26
+          }
+        },
+        "forklift": {
+          "low": {
+            "run_id": "fork-02a86d3849884de9",
+            "video_sha256": "dec8a3d8e4e0f54be3ace224f22d147fa19bec2dabae2bba58004f001988a5fb"
+          },
+          "high": {
+            "run_id": "fork-404d8e551c819d46",
+            "video_sha256": "66fdf1ef4fe76f4b3216a4795fedcab51d54ffaf9095c52bbfc4927ecacb10fb"
+          }
+        },
+        "station": {
+          "run_id": "lift-cycle-b13aa41a52d1ca95",
+          "video_sha256": "85e780b959ec47c1051bf882efc8c915165e4390eabbd7dce35fa399f4791125"
+        },
+        "export_verified": true
+      },
+      "rack_cassette": {
+        "run_id": "curve-679b334662d8ded6",
+        "sequence": 235,
+        "images": {
+          "turn": "d13a3ae92bcf546c496c9c1f80e8f64f946a3be8ec3251be8bc17cdda428e03a",
+          "overview": "2b25248fe7eb9ee9acd1523fb1dd19e86fe5e22d5fd86f5908bbfb6ba20c8b9a"
+        }
       },
       "layout_drive": {
         "doc": 1280,
@@ -214,7 +253,7 @@
         ]
       },
       "keyboard": {
-        "manual_x_m": 0.046467450882507234
+        "manual_x_m": 0.044044827414802895
       },
       "controller_loss": {
         "run_id": "curve-d847885d775d4eed",
@@ -262,6 +301,45 @@
           true,
           true
         ]
+      },
+      "lift_desk": {
+        "platform": {
+          "high": {
+            "run_id": "deck-c858162fb7ff831d",
+            "video_sha256": "25f77fa84c8223994b7070b4a1936bfb16e22dc9b3cb7153b107ec23dd28b614",
+            "turn_target_mps": 1.00377830742,
+            "dock_s": 12.040000000000001
+          },
+          "low": {
+            "run_id": "deck-9df7dc7790f1972a",
+            "video_sha256": "934fce12ab68b8a23f50e48f2f1a0c84b33b1bc224f56f5f0aa9b429a49ae453",
+            "turn_target_mps": 1.37079457517,
+            "dock_s": 11.26
+          }
+        },
+        "forklift": {
+          "low": {
+            "run_id": "fork-02a86d3849884de9",
+            "video_sha256": "dec8a3d8e4e0f54be3ace224f22d147fa19bec2dabae2bba58004f001988a5fb"
+          },
+          "high": {
+            "run_id": "fork-404d8e551c819d46",
+            "video_sha256": "66fdf1ef4fe76f4b3216a4795fedcab51d54ffaf9095c52bbfc4927ecacb10fb"
+          }
+        },
+        "station": {
+          "run_id": "lift-cycle-b13aa41a52d1ca95",
+          "video_sha256": "85e780b959ec47c1051bf882efc8c915165e4390eabbd7dce35fa399f4791125"
+        },
+        "export_verified": true
+      },
+      "rack_cassette": {
+        "run_id": "curve-679b334662d8ded6",
+        "sequence": 235,
+        "images": {
+          "turn": "d13a3ae92bcf546c496c9c1f80e8f64f946a3be8ec3251be8bc17cdda428e03a",
+          "overview": "2b25248fe7eb9ee9acd1523fb1dd19e86fe5e22d5fd86f5908bbfb6ba20c8b9a"
+        }
       },
       "layout_drive": {
         "doc": 390,
@@ -468,48 +546,56 @@
     }
   },
   "screenshots_sha256": {
-    "desktop-warehouse-turn": "e386d77976adb46525bfd640229a137fe06d9fc693d5a14b7073a7b98feeed45",
-    "desktop-warehouse-overview": "a5b89e56be916a07d1a7bbb304925cb163558beb1c9e95c3e50243c1fc5f83f6",
-    "desktop-warehouse-aisle": "116ccb608f71db467e04797df074f30de1aaae7b44ef123bcfef1f77796cca56",
-    "desktop-warehouse-detail": "248c111c2d8487544822a4f464a34eedbf3d533e6604c38051e1246381b99c98",
-    "desktop-drive": "446763767eab9b7db082116b4bf43ea4db71769a6550bf5bfb4a2331c62a364a",
-    "desktop-rack": "fc39b38fb0e8f8d3553efcd33e4c1b423acf3ea9d5db48780c7ddea4e3eb5105",
-    "desktop-replay": "7aa1e2124e4ba168d094c61b6a079565a0b2cc708466ad9a6b156c6203c24ad9",
-    "desktop-scoutqnx": "b2467ab5fdb5b07fab215a450da1c3fdf80dc2b39b79e7714e10e4da0976cd60",
-    "desktop-scoutqnx-transfer": "a9fd4190ef42f403034c50831bc5d1fc62fc8497d542553a380ce00f395e5360",
-    "desktop-scout-studio": "6c95663a15ca37166914a47a7c63d71eed535c6ae85e8631d962bbbe7ad6498d",
-    "desktop-scout": "9ed9fa5aaca23c0d9f031e96c6f198a01f2b1d38c9ddf956106dd0f1891491a6",
-    "desktop-results": "34ddaf29c74c8583cc27161fc645f06a5ece4e3781a30ccdc23b4646035d520d",
-    "desktop-isaac": "9ea63a7bdc2995d3dcb8504f152b9c72819d5ca151da4c133df802651675dab4",
-    "desktop-gpu-turn": "71d05d947b486ebfead8671af37798880ec012e1b27403e2dff548457003c398",
-    "desktop-results-code": "993222d66367ba6a04acb2ac3dab3f1ec472b816c361837ae97e391cbd99bc7e",
-    "desktop-results-balanced": "484c401c5b9286004a87bbaa51d53169d95887402541821f5f787c39906a579f",
-    "desktop-results-arm": "3b9215c2d8fa35d21a9572d37272b9eb0792ab3e35e87ff8cb17b83ee54ef7d1",
-    "desktop-results-scout": "f74e359794452cd2b4f6f6eb3daa840a65ffc4a0b2326c4f3e8717247eadcddb",
-    "desktop-results-service": "f1985f02550b0f790f7c1aa81160a21ebd00690d2139c1ea239fa51b5d377318",
-    "desktop-results-service-table": "b82d2e3c043a70ad0c0a0487854ed261a68f0dc39013829eb1f93749d84733b3",
-    "desktop-controller-loss": "f25989c59325d3a30baff065a5f75dbf468cd252ed1ccc795befdfb315266d0a",
-    "mobile-warehouse-turn": "3eb99219b109d97ec7c32e804f7834eca1077350ebf3366f6219f418b886e80b",
-    "mobile-warehouse-overview": "11d5467a6a7c517db2ce1e3d5b2bf226fe1632bdcea67530f23590f62be519bb",
-    "mobile-warehouse-aisle": "f4fd1c9303be813c21c6ca29aabd687d5a6a463e2e78025bac29fb03e305136d",
-    "mobile-warehouse-detail": "84fb1d1c9b5a49d6878ebf94b10f243f41a5aea7ddb5a2f283b047fd231ede75",
-    "mobile-drive": "89367422eccfd958a68cce7b48b3ac40ac4e15cbe24ec82002641b9344365ec4",
-    "mobile-rack": "4dbc7a937fc16c990f1ebb89d2a8d520ca828f2f5863845763d57838287cf8eb",
-    "mobile-replay": "a677778823d09953d801a83c28a985731c7db0e710ebcbeea7aea903075ae916",
-    "mobile-scoutqnx": "a1b473c992712edddbbd1d5ef7d26f63f7b79689c0f23f38cacdff31d526b0b8",
-    "mobile-scoutqnx-transfer": "a550c6e25780a7b1c6ade6fa909aa4476ff9a95db17c57d1707786c84f8d8798",
-    "mobile-scout-studio": "03a12685c1432f9cd4ee9c66e7298b153b17dfdb9b47bfee4c3613d879472236",
-    "mobile-scout": "cd8834c733f54ea77bd1a0b999a24b1635103503c1abd3368fe2d7840431afc9",
-    "mobile-results": "4ad195a9c59112b16f3c73b3b5796d07028842a35f3b7032f1bcf03bd686488e",
-    "mobile-isaac": "f8e3540bf74e8c8de091284d0bf3faa67aa8db6c039df58b765fdc227d9938cf",
-    "mobile-gpu-turn": "5e125c0a35624ae8a29704f1cda641861565fefe9edab5b9081c18d74daf3b91",
-    "mobile-results-code": "cf08f643875cbac088f6d28401a6b8d876138154949baa4c7655ce0b61bcb067",
-    "mobile-results-balanced": "a78e5456f874e9ff897bd4a1cf039d7a77d5c1ab5fa34fecc3867c7db9306984",
-    "mobile-results-arm": "08f3cae2370f8eaafe5160cbdb26c5401bb506e839b98b841aa34e5815304a9e",
-    "mobile-results-scout": "0eca0a79f47b598384d17d1a04d7f8f6d3e309dc2ea92f16ed1863db4ca604f5",
-    "mobile-results-service": "fbc20b356778a13a9c93fe036f8fd3181a1b18ce51c6cad28d9a8f3c4340126b",
-    "mobile-results-service-table": "2516510ea734703520060850e6128c9ccb2f70dfa8da1b4cc323810334927a40",
-    "mobile-controller-loss": "3461413ae8c3a2b19a896025febf67669a05b77485f744c735aa4df7d641022a"
+    "desktop-platform-lift": "352057db86bbaeb855c9f25c750c68e657bf50e283b7f59534991b287cb02eea",
+    "desktop-platform-linkage": "bd8506c712a803c651b902afb0cdb27854d2d3654f0e33b8f0f044489fed2174",
+    "desktop-forklift-comparison": "f37958bba15a573ac7b94187d743ee4e0a2e92c467bc1a3937f4a9236049811e",
+    "desktop-warehouse-turn": "9ab40d5a6a481707b3a469843f8212884e9f5de6696f00d86cad9282fc08ef28",
+    "desktop-warehouse-rack": "d730743ab700f41f0fcd0ce71d205516496af54b481c704a9ff7c09985852f45",
+    "desktop-warehouse-overview": "8cb73c1148dd3c828946b92c60e4a4aeb203db7158f5bdef3f98387f2c6ce87a",
+    "desktop-warehouse-aisle": "12d11ffe8f1b417723fd7c727b724ba90ed76d35231d334275af1a40e7f22e64",
+    "desktop-warehouse-detail": "c9cb178a36b53eec2405d73f664533cc6089bffced01423b60e11e99692593ac",
+    "desktop-drive": "45b6c4ad5009f62957a8b6c0bf84a7e68d242df352ef66c32c1fd035ba56baa8",
+    "desktop-rack": "07459da096f72bdf4d5d88f336920cfeb90ba30f7be59425214c1a2455fd298c",
+    "desktop-replay": "6c84c56cb009e0ee9ab8ec93413abf6334eadc0ab7eb787152d539904655969f",
+    "desktop-scoutqnx": "16356faf6ca72df13e9b46a4c6ede0e3e642dbec9a6342c1a8d08ab9d9977011",
+    "desktop-scoutqnx-transfer": "18c386d99db0f2930725bc4c622d8670c532d1fe6186350ffc7beca97dd58c5c",
+    "desktop-scout-studio": "9362f755088a8498a728aede94416f06da01705bb73737dd96743891e57158fd",
+    "desktop-scout": "90ddcc5dc7d2a6e8eabd96360e4c55721f6093e83811c4723b4bff2521807292",
+    "desktop-results": "381b6353772869ca0f4e538957c791358cd5e28c78f23cc015d2aa87f2bc1082",
+    "desktop-isaac": "7906c8b40de845aa1cdc8bf72a9c83360ee7d78668a170838ef6d17081f4189e",
+    "desktop-gpu-turn": "f02f001c9f3471ea7793db2409439628b4f0c1482c5b749b429de0cfb3759c3c",
+    "desktop-results-code": "69f479acadef0584cbba02173c216ab0d253f1eb0516cc2395830f273204e3c6",
+    "desktop-results-balanced": "0384c86422a1b77e1048f9084125faeefc4da1313178c6c12c66683209862bd5",
+    "desktop-results-arm": "c138d653b97fc92e31997d78cf56b1fa22b06b59fcfd02d961ae95e86f46008d",
+    "desktop-results-scout": "b6f24469a11f6e1d0f99e4f96bd0f6552bd995fc17afcd7e44c6f5d535e0c5f8",
+    "desktop-results-service": "ee243e2a916972adf343967229bddfc9243f1c768279edaad962006c8038beaf",
+    "desktop-results-service-table": "bdb3a906ca3cd72249811985d7ea80bf041b31b0f1298df283b1a67b97dd44c0",
+    "desktop-controller-loss": "884ba62f7386d901e54a856504288707bbf868890f526ede3897fb0a37ed2e2b",
+    "mobile-platform-lift": "1cd4708b373e5f76d409a09d40b7f3608762613e265171c971bad528570a78e5",
+    "mobile-platform-linkage": "f2d6eb019b6fa83095bcd1535b07ff32ddd36151a79d9dc54d420a98ca964daf",
+    "mobile-forklift-comparison": "1654155074ddee10ccb0ec5945c25547d1e1494c8a51a90d7fc53a36d1050bd0",
+    "mobile-warehouse-turn": "432c1f284a5b6b22487eedf3a7c806e4dd8d77a08a14ff1c6b29d0c6a2d394f7",
+    "mobile-warehouse-rack": "08477254d0f0e55445bfe189f8b912cf502798521707ca49d49b7d28396e9502",
+    "mobile-warehouse-overview": "bb6079fce8aac3b8a4216aa6197a4cb21d62d1b703730a6277ca0bda738980c0",
+    "mobile-warehouse-aisle": "77975f9a517dc97503be8ffd5c498c07d859e4004450a1a6a3f846e8c0d40547",
+    "mobile-warehouse-detail": "c32766d42254d2417ba206fd141c32589f74e116b15b4390a87d9a0c32bbad60",
+    "mobile-drive": "5246c24b3189ef6cf1a47f9afa04e97d8e8f5ee45426b733ef1e16e7c96e182b",
+    "mobile-rack": "22a471b45561fa5ae6e1851d07df272b19a35285bdbb8432ae2cd1cd9f213cac",
+    "mobile-replay": "4c7b648bd8608c32f828d392fb58a5ac002738dd2ae41cd4f4396d2edc03af04",
+    "mobile-scoutqnx": "35d37028dfa201e572234ec25d1edc50fae2459d707fa62ae29ce0bdf7498c43",
+    "mobile-scoutqnx-transfer": "cd1374cf5b70be96360dfda656f2b7553e4ab9f3e5bf364fabf3a2e890111474",
+    "mobile-scout-studio": "bc4761c9be1d2ffbf7ca6ddc1a4dfc0e06983ce5a1d01d64650ef012e13e5b2c",
+    "mobile-scout": "5f38e15701830b26a5e6ebd62953da713a170721e2cc7df1a26cad8b817a0619",
+    "mobile-results": "c42ac703b0a8a8993fa09bdc966339045a72c9a3ae98f985e232355157e43c3f",
+    "mobile-isaac": "13fafa84fd0feb78b40e4f6fff0a750512cc77a5260e223db6a1367b6da0b427",
+    "mobile-gpu-turn": "cd6354fb348ef939607f85129bcbaa020356e241fdb3674273cefbb0936cdb50",
+    "mobile-results-code": "206e5c359ec83dc8ebb29af928225ea65ba5d199a826887b0c5ecc2199f3b915",
+    "mobile-results-balanced": "0f181dba5b5ff851d8592edab1da829daabe81754312be6048c72e03d52615a2",
+    "mobile-results-arm": "48bd9e62d08e7e463e45c8882e9c257630397e64cc2abe69a87ab2601f8fa4ea",
+    "mobile-results-scout": "4b5152641c06dccc6c5f5935644117e21b05afe0862a422f7d4a86f249a5fb1b",
+    "mobile-results-service": "e98344feb550a5fc6e48c2970d571a049ecd6c71660437df813d4d9b99b74b2b",
+    "mobile-results-service-table": "2a73eaecbd826858f0a5b4a473a66882f5e611f216b1d7bb1b350f0498227b6a",
+    "mobile-controller-loss": "fd71a28260b6556ecfdca349e842f37b4ad55c146b168a5d54385fabf71d399a"
   },
   "breakpoints": {
     "320": {
@@ -568,6 +654,8 @@
     "QNX results match the native receipts",
     "history, direct links, keyboard and touch",
     "one visible view after repeated switching",
+    "physical onboard lift and set-down, native low/high turn and dock results",
+    "paired forklift and stationary lift recordings, independent source hashes, and browser telemetry download",
     "desktop and phone layouts without page scrolling",
     "no console errors",
     "offline"

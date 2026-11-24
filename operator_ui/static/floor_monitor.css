@@ -1,0 +1,71 @@
+.floor-monitor {
+  --graphite:#252b28;--stock:#f0f0e8;--print:#25302a;--rule:#c9cec4;--rust:#ac531e;
+  box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;overflow:auto;background:var(--graphite);color:#f1f2eb;
+  color-scheme:dark;font:14px/1.4 "Segoe UI",Inter,Arial,sans-serif;
+}
+.floor-monitor::backdrop{background:#1b211e}
+.floor-monitor button{border:0;border-radius:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.floor-monitor button:focus-visible,.floor-monitor input:focus-visible{outline:2px solid #e19a56;outline-offset:2px}
+.fm-head{height:62px;display:flex;align-items:center;gap:22px;padding:0 3.2vw;background:#1d221f;border-bottom:1px solid #464c44}
+.fm-head button{padding:8px 14px 8px 0;border-right:1px solid #53594f;color:#c9cec5}
+.fm-head h2{margin:0;font:600 23px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+.fm-status{margin-left:auto;color:#c8cfc6;font-size:13px}
+.fm-status::before{content:"";display:inline-block;width:6px;height:6px;background:#d99858;margin-right:8px}
+.fm-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,25%);min-height:calc(100dvh - 62px);max-width:2300px;margin:auto}
+.fm-stage{min-width:0;padding:clamp(12px,2.2vw,34px) clamp(14px,2.8vw,46px) 18px}
+.fm-lens{display:flex;align-items:center;min-height:42px;margin-bottom:10px}
+.fm-angles{display:flex;align-items:center;gap:clamp(18px,2vw,35px);border-bottom:1px solid #53594f;flex:1}
+.fm-angles button{color:#bfc6bb;padding:8px 0 11px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.fm-angles button[aria-pressed=true]{border-color:#eba85f;color:#faf8ef}
+.fm-window{position:relative;background:#151a17;overflow:hidden;aspect-ratio:16/9}
+.fm-scene,.fm-plan,.fm-camera{width:100%;height:100%;display:block}
+.fm-camera{object-fit:contain}.fm-scene canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.fm-pin{position:absolute;transform:translate(8px,-100%);font:500 12px "Segoe UI",sans-serif;color:#fff6df;background:#282c27ed;border-left:2px solid #e89a4d;padding:3px 6px;pointer-events:none}
+.fm-transport{display:flex;align-items:center;gap:15px;min-height:52px;border-bottom:1px solid #51584f}
+.fm-transport button{padding:7px 4px 7px 0;min-width:55px;text-align:left;font-weight:600}
+.fm-transport button::before{content:"";display:inline-block;margin-right:7px;border:4px solid transparent;border-left:6px solid #efaf67;border-right:0}
+.fm-transport button[data-playing=true]::before{border:0;width:6px;height:9px;border-left:2px solid #efaf67;border-right:2px solid #efaf67}
+.fm-transport input{flex:1;min-width:20px;accent-color:#e0a66a;height:25px}
+.fm-transport output,.fm-events span,.floor-monitor dd{font-variant-numeric:tabular-nums}
+.fm-transport output{min-width:6ch;text-align:right}
+.fm-events{display:flex;margin-top:13px;gap:0}
+.fm-events button{border-left:1px solid #555b51;padding:2px 12px;text-align:left;flex:1;color:#d4d8ce}
+.fm-events button:first-child{padding-left:0;border:0}
+.fm-events span{display:block;font-size:12px;color:#b4bcaf}
+.fm-events button[aria-current] {color:#ffbf78}
+.fm-run{display:block;margin-top:20px;font:11px/1.3 ui-monospace,Consolas,monospace;color:#a9afa7}
+.floor-monitor aside{color-scheme:light;background:var(--stock);color:var(--print);padding:clamp(20px,2.6vw,46px) clamp(17px,2.1vw,30px);border:0}
+.fm-title h3{font:600 clamp(25px,2.7vw,42px)/1.08 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;margin:0 0 5px}
+.fm-source,.fm-heights legend,.floor-monitor dt,.fm-legend{font-size:13px;color:#505b51}
+.fm-heights{display:flex;align-items:center;gap:0;border:0;padding:0;margin:clamp(16px,3vh,32px) 0 15px}
+.fm-heights legend{padding:0;margin-bottom:6px}
+.fm-heights button{border:1px solid #aeb7a9;color:#424c41;padding:6px 14px}
+.fm-heights button+button{border-left:0}
+.fm-heights button[aria-pressed=true]{background:#344239;color:#fff;border-color:#344239}
+.floor-monitor dl{margin:0;border-top:2px solid #596456}
+.floor-monitor dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.floor-monitor dd{margin:0;font-weight:600;white-space:nowrap}
+.floor-monitor .fm-primary{display:block;padding:14px 0}
+.fm-primary dd{font-size:clamp(24px,2.6vw,44px);line-height:1.15;letter-spacing:-.055em}
+.fm-primary .fm-approved{color:#8d4117}
+.fm-trend{margin:18px 0 0}
+.fm-trend figcaption{font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+.fm-trend figcaption span{font-size:12px;color:#515d51}
+.fm-trend canvas{width:100%;height:75px;display:block;margin:6px 0}
+.fm-legend{display:flex;gap:6px;align-items:center;font-size:11px}
+.fm-legend i{width:16px;height:2px;background:#336259}.fm-legend i+i{margin-left:10px;background:var(--rust)}
+@media(min-width:1450px){.fm-window{max-height:70vh}.fm-stage{align-self:center}}
+@media(max-width:760px){
+  .fm-head{padding:0 16px;gap:12px;height:48px}.fm-head h2{font-size:19px}.fm-head button,.fm-status{font-size:12px}
+  .fm-body{display:block;min-height:0}.fm-stage{padding:0 0 13px}.fm-lens{margin:0;min-height:42px;padding:0 16px}
+  .fm-angles{gap:24px;border:0}.fm-angles button{padding:10px 0 8px}.fm-transport{margin:0 15px;min-height:46px;gap:8px}
+  .fm-events{margin:10px 15px 0}.fm-events button{padding:1px 8px;font-size:13px}.fm-events span{font-size:11px}
+  .fm-run{margin:9px 15px 0;font-size:10px}.floor-monitor aside{padding:15px 16px 20px}
+  .fm-title{display:flex;align-items:baseline;gap:10px}.fm-title h3{font-size:25px;margin:0}.fm-source{font-size:12px}
+  .fm-heights{margin:12px 0 9px;align-items:baseline}.fm-heights legend{float:left;margin:0 10px 0 0;padding:5px 0}
+  .fm-heights button{padding:4px 12px}.floor-monitor dl{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .floor-monitor dl>div{display:block;padding:7px 0}.fm-primary dd{font-size:25px}.floor-monitor dt{font-size:12px}
+  .fm-trend{margin:9px 0 0}.fm-trend canvas{height:52px}.fm-trend figcaption{font-size:13px}
+}
+@media(max-width:350px){.fm-head{gap:7px}.fm-status{font-size:11px}.fm-events button{padding:2px 4px}}

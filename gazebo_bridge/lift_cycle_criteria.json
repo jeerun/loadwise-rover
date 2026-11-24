@@ -1,0 +1,18 @@
+{
+  "schema": "loadwise-fork-lift-cycle-criteria/1",
+  "steady_windows_s": {"low": [2.6, 3.0], "high": [6.6, 7.0], "returned_low": [10.6, 11.0], "floor": [13.6, 14.0]},
+  "target_carriage_m": {"low": 0.14, "high": 0.45, "returned_low": 0.14, "floor": 0.0},
+  "max_carriage_error_m": 0.008,
+  "max_steady_carriage_speed_mps": 0.01,
+  "expected_low_high_separation_m": 0.31,
+  "max_separation_error_m": 0.01,
+  "max_return_difference_m": 0.005,
+  "max_floor_height_error_m": 0.003,
+  "max_fork_to_deck_gap_m": 0.002,
+  "min_tine_overlap_m": 0.40,
+  "min_tine_to_runner_side_gap_m": 0.02,
+  "max_base_planar_drift_m": 0.02,
+  "max_effort_n": 750,
+  "max_timestep_steady_disagreement_m": 0.003,
+  "rationale": "The fixture reuses the recorded forklift's 2 mm loaded tine/deck tolerance, 20 mm stationary drift and original geometry clearance limits. The 8 mm mast tolerance is smaller than the original pickup interlock and the 10 mm elevation tolerance resolves a 310 mm change. Three millimetres on floor and across solver steps exceeds the expected contact penetration but is small compared with the commanded change. Mean values use only the final 0.4 s of each hold."
+}

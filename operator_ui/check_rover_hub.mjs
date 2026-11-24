@@ -9,6 +9,7 @@ import {gunzipSync} from "node:zlib";
 import {setTimeout as sleep} from "node:timers/promises";
 import {until, withBrowser} from "./chromium.mjs";
 import {checkScoutStudio} from "./check_scout_studio.mjs";
+import {checkLiftDesk} from "./check_lift_desk.mjs";
 
 const [python, chrome, html = "submission/LoadWise-Rover.html", out = "results/rover-site"] = process.argv.slice(2);
 if (!chrome) throw Error("Pass Python and Chromium executables.");
@@ -117,18 +118,30 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.match(landing.mode, /RECORDED REPLAY.*QNX 8\.0\.0.*x86_64/);
     await evaluate(`document.fonts.load('600 32px "Barlow Condensed"').then(f=>f.length)`).then(n=>assert.equal(n,1));
     seen.layout_warehouse = await layout(name + " warehouse");
-    const editorial = JSON.parse(await readFile("results/editorial-cameras/receipt.json"));
+    seen.lift_desk = await checkLiftDesk({cdp,evaluate,wait,tap,top,shot,name,records:results.lift});
+    await tap(top(".wh-floor"), "Open operations floor");
+    await wait(() => evaluate('location.hash==="#cargo/floor-monitor" && document.querySelector(".floor-monitor").open'),name+" floor monitor route");
+    await tap(top(".floor-monitor [data-close]"), "Return to warehouse");
+    await wait(() => evaluate('location.hash==="#cargo/warehouse" && !document.querySelector(".floor-monitor").open'),name+" close floor monitor");
+    const cassette = JSON.parse(await readFile("results/rack-cassette/receipt.json"));
+    seen.rack_cassette = {run_id:cassette.run_id, sequence:cassette.command.sequence, images:{}};
     for (const key of ["overview", "overhead", "aisle", "detail"]) {
       await tap(top('#warehouse-panel button[data-camera="'+key+'"]'), "Warehouse " + key);
       await wait(() => evaluate(`document.querySelector(".wh-photo").complete && document.querySelector(".wh-photo").naturalWidth >= 1920 && document.querySelector("#warehouse-panel").dataset.camera === ${JSON.stringify(key)}`), name + " warehouse photo");
       const wh = results.warehouse.shots[key === "overhead" ? "overview" : key];
+      assert.equal(await evaluate(`document.querySelector(".wh-studio").getAttribute("href")`),
+        "Simulation-Library.html?view=inspection#robot_motion/" + wh.profile + "_adaptive");
       const shown = await evaluate(`document.querySelector(".wh-photo").currentSrc`);
-      const source = key === "overview" ? "results/editorial-cameras/turn.jpg" :
-        "results/replay-cameras/industrial/" + (key === "overhead" ? "overview" : key) + ".jpg";
-      assert.equal(sha(Buffer.from(shown.split(",")[1], "base64")),sha(await readFile(source)), source);
-      if (key === "overview") {
-        assert.equal(wh.run, editorial.run_id); assert.equal(wh.sequence, editorial.command.sequence);
-        assert.equal(wh.source, editorial.command.source_seq); assert.equal(wh.time, editorial.time_sim_s);
+      const rackView = key === "overview" ? "turn" : key === "overhead" ? "overview" : null;
+      const source = rackView ? "results/rack-cassette/" + rackView + ".jpg" : "results/replay-cameras/industrial/" + key + ".jpg";
+      const digest = sha(Buffer.from(shown.split(",")[1], "base64"));
+      assert.equal(digest, sha(await readFile(source)), source);
+      assert.equal(await evaluate(`document.querySelector(".wh-compare-trigger").hidden`), !rackView);
+      if (rackView) {
+        assert.equal(wh.run, cassette.run_id); assert.equal(wh.sequence, cassette.command.sequence);
+        assert.equal(wh.source, cassette.command.source_seq); assert.equal(wh.time, cassette.time_sim_s);
+        assert.equal(digest, cassette.shots.find(s=>s.key===rackView).sha256);
+        seen.rack_cassette.images[rackView] = digest;
       }
       const inspector = await evaluate(`document.querySelector(".wh-side").textContent`);
       assert.ok(inspector.includes(wh.run) && inspector.includes(wh.reason), "Warehouse pose and authority");
@@ -140,11 +153,33 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       const [head,...rows] = (await readFile(path.join(folder, "trace.csv"),"utf8")).trim().split(/\r?\n/).map(row=>row.split(","));
       const trace = rows.find(row => +row[head.indexOf("time_s")] === wh.time);
       assert.equal(+trace[head.indexOf("command_seq")], wh.sequence);
+      const targetColumn = head.indexOf("target_mps"), measuredColumn = head.indexOf("speed_mps"), simColumn = head.indexOf("time_s");
+      assert.equal(results.warehouse.speeds[wh.profile].length,rows.length);
+      const speedSeries = results.warehouse.speeds[wh.profile].find(r=>r[0]===wh.time);
+      assert.deepEqual(speedSeries,[simColumn,targetColumn,measuredColumn].map(i=>+trace[i]));
+      assert.equal(await evaluate('document.querySelector(".wh-trend-chart").dataset.run'),wh.run);
       assert.deepEqual(speed, [+observation[16], +command[8], +trace[head.indexOf("speed_mps")]].map(n=>n.toFixed(3)));
       const field = label => evaluate(`[...document.querySelectorAll(".wh-data dt")].find(e=>e.textContent===${JSON.stringify(label)}).nextElementSibling.textContent`);
       assert.equal(await field("Requested curvature"), (+observation[20]).toFixed(3)+" m⁻¹");
       assert.equal(await field("Applied curvature"), (+command[11]).toFixed(3)+" m⁻¹");
+      await evaluate(`(document.querySelector(".wh-side").scrollTop = 0, document.getElementById("warehouse-panel").scrollTop = 0, true)`);
       await shot(name + "-warehouse-" + (key === "overview" ? "turn" : key === "overhead" ? "overview" : key));
+      if (rackView) {
+        await tap(top(".wh-technical summary"), "Command and payload details");
+        await tap(top(".wh-compare-trigger"), "Compare the recorded and revised rack");
+        await wait(() => evaluate(`document.querySelector(".wh-compare").open && [...document.querySelectorAll(".wh-compare-board img")].every(img=>img.complete && img.naturalWidth===1920)`), name + " rack comparison");
+        const pictures = await evaluate(`[...document.querySelectorAll(".wh-compare-board img")].map(i=>i.currentSrc)`);
+        const prior = rackView === "turn" ? "results/editorial-cameras/turn.jpg" : "results/replay-cameras/industrial/overview.jpg";
+        assert.deepEqual(pictures.map(uri=>sha(Buffer.from(uri.split(",")[1],"base64"))), [digest,sha(await readFile(prior))]);
+        await cdp("Input.dispatchKeyEvent", {type:"rawKeyDown",key:"ArrowRight",code:"ArrowRight",windowsVirtualKeyCode:39});
+        await cdp("Input.dispatchKeyEvent", {type:"keyUp",key:"ArrowRight",code:"ArrowRight",windowsVirtualKeyCode:39});
+        assert.equal(await evaluate(`document.querySelector(".wh-compare-board").style.getPropertyValue("--wh-split")`),
+          rackView === "turn" ? "46%" : "51%");
+        if (rackView === "turn") await shot(name + "-warehouse-rack");
+        await tap(top(".wh-compare button"), "Close rack comparison");
+        assert.equal(await evaluate(`document.querySelector(".wh-compare").open`), false);
+        await tap(top(".wh-technical summary"), "Collapse command details");
+      }
     }
     await evaluate(`([...document.querySelectorAll(".wh-tools button")].find(b=>b.textContent==="View at 100%").click(),true)`);
     await wait(() => evaluate(`document.querySelector(".wh-zoom").open && document.querySelector(".wh-scroll img").clientWidth===1920`), name + " original pixels");
@@ -649,6 +684,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     "watch controls replay measured intervals and restore the playback rate", "scout keeps Watch balance, Watch fall and the 2D inset",
     "scout falls, transfers and floor drives are the recordings their receipts name",
     "QNX results match the native receipts", "history, direct links, keyboard and touch", "one visible view after repeated switching",
+    "physical onboard lift and set-down, native low/high turn and dock results",
+    "paired forklift and stationary lift recordings, independent source hashes, and browser telemetry download",
     "desktop and phone layouts without page scrolling", "no console errors", "offline"];
   await writeFile(path.join(out, "browser.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({html_sha256: report.html_sha256, browser: report.browser, viewports: Object.keys(report.viewports), screenshots: Object.keys(report.screenshots_sha256).length}));

@@ -44,6 +44,9 @@ jobs:
       - run: python -m unittest -v operator_ui.test_rack_records
       - run: python operator_ui/export_rack.py --check
       - run: python gazebo_bridge/check_forklift.py --check
+      - run: python -m gazebo_bridge.check_lift_cycle --negative
+      - run: python -m gazebo_bridge.check_platform_lift --check --negative
+      - run: python scripts/check_floor_monitor.py
       - run: python gazebo_bridge/check_crossing.py --check
       - run: python gazebo_bridge/crossing_visibility.py --check
       - run: python operator_ui/export_crossing.py --check
@@ -131,6 +134,8 @@ jobs:
       - run: python -m isaac_bridge.check_product --negative
       - name: Verify RTX camera framing against the recorded QNX turn
         run: python -m isaac_bridge.check_editorial_camera
+      - name: Check the cassette geometry, cameras and recorded QNX command
+        run: python -m isaac_bridge.check_rack_cassette --negative
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
