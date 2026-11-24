@@ -1,0 +1,27 @@
+{
+  "schema": "loadwise-factory-framing/1",
+  "status": "PASS",
+  "method": "Project the eight optical bounds corners of each of nine recorded links at every movie time. Conservative geometry containment only.",
+  "movies": {
+    "nominal_crossing": {
+      "frames": 50,
+      "min_edge_margin_fraction": 0.06479,
+      "viewport_fraction_left_right_bottom_top": [
+        0.06497,
+        0.06479,
+        0.14848,
+        0.29162
+      ]
+    },
+    "adaptive_crossing": {
+      "frames": 50,
+      "min_edge_margin_fraction": 0.06497,
+      "viewport_fraction_left_right_bottom_top": [
+        0.06497,
+        0.2998,
+        0.18253,
+        0.29162
+      ]
+    }
+  }
+}
