@@ -34,6 +34,7 @@ await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
       }else{
         await photo();await evaluate("document.getElementById('magnify').click()");
         assert.ok(await evaluate("document.querySelector('.frame').classList.contains('zoom')"));
+        assert.ok(await evaluate("(()=>{const f=document.querySelector('.frame');return f.scrollWidth<=f.clientWidth||f.scrollLeft>0;})()"));
         await evaluate("document.getElementById('magnify').click()");
       }
       const state=await evaluate(`(()=>{const v=document.querySelector('video'),img=document.querySelector('.frame img');
@@ -41,7 +42,10 @@ await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
         dimensions:v.hidden?[img.naturalWidth,img.naturalHeight]:[v.videoWidth,v.videoHeight],film:!v.hidden,
         fits:document.documentElement.scrollWidth<=innerWidth+1,original:document.getElementById('original').protocol};})()`);
       assert.equal(state.original,"file:");assert.ok(state.source&&state.fits);
-      if(!state.title.includes("1080p and 4K detail"))assert.deepEqual(state.dimensions,[3840,2160]);
+      if(!state.title.includes("1080p and 4K detail")){
+        const expected=await evaluate(`JSON.parse(document.getElementById("catalog").textContent)[${i}].dimensions||[3840,2160]`);
+        assert.deepEqual(state.dimensions,expected);
+      }
       checked.push(state);
     }
     let compared=false;

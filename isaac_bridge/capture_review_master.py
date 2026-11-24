@@ -174,7 +174,7 @@ def capture(args,out,workspace,order,mission,rows,frames):
         rgb=rep.AnnotatorRegistry.get_annotator("rgb")
         rgb.attach([product])
         hdr=None
-        if args.hdr!="off":
+        if args.hdr!="off" and not args.direct_reference:
             hdr=rep.AnnotatorRegistry.get_annotator("HdrColor")
             hdr.attach([product])
         cfg=carb.settings.get_settings()
@@ -231,13 +231,21 @@ def capture(args,out,workspace,order,mission,rows,frames):
         film_dir=out/"frames"
         film_dir.mkdir()
         turn=min(rows,key=lambda row:abs(row["time_s"]-mission["turn"]["time_s"]))
-        hero=photograph(turn,192,out/"turn-4k.png",args.camera)
         prior=json.loads((ROOT/"results/lift-height-review/media.json").read_bytes())["clips"][
             "platform" if args.profile=="high" else "platform-low"]
         matched=min(rows,key=lambda row:abs(row["time_s"]-prior["poster_sim_time_s"]))
         compare_ref=ROOT/"results/lift-height-review"/prior["poster"]
         if digest(compare_ref)!=prior["poster_sha256"] or abs(matched["time_s"]-prior["poster_sim_time_s"])>1e-8:
             raise ValueError("Could not authenticate matched native pose and full-HD photograph")
+        direct=None
+        if args.direct_reference:
+            direct=photograph(matched,192,out/"direct-reference-4k.png","follow")
+            direct["attached_color_aovs"]=["LdrColor"]
+            hdr=rep.AnnotatorRegistry.get_annotator("HdrColor")
+            hdr.attach([product])
+            for _ in range(4):
+                app.update()
+        hero=photograph(turn,192,out/"turn-4k.png",args.camera)
         paired=photograph(matched,192,out/"matched-4k.png","follow")
         sheet=out/"inspection-1to1.png"
         ensure_room(workspace,MAX_PNG)
@@ -272,7 +280,7 @@ def capture(args,out,workspace,order,mission,rows,frames):
             hdr.detach([product])
         rgb.detach([product])
         product.destroy()
-        return dict(hero=hero,matched_still=paired,comparison=comparison,sequence=sequence,
+        return dict(hero=hero,matched_still=paired,comparison=comparison,sequence=sequence,direct_reference=direct,
                     scene=rig,renderer="Isaac Sim 6.2.0, native RGB8 render product",samples_per_step=8,
                     movie_render_mode=mode,portrait_render_mode="PathTracing",movie_aa_setting=aa,
                     movie_aa="DLAA at native resolution" if aa==4 else "Off",render_product_dimensions=list(SIZE),
@@ -300,8 +308,11 @@ def main():
     p.add_argument("--rtx-subframes",type=int,choices=(2,4,6,8),default=4)
     p.add_argument("--hdr",choices=("off","stills","all"),default="off",
                    help="Save the actual RGBA16F HdrColor buffer as RGB half OpenEXR.")
+    p.add_argument("--direct-reference",action="store_true",help="Capture the matched pose once using only the original LDR color buffer before attaching HDR.")
     p.add_argument("--ffmpeg",type=Path,default=shutil.which("ffmpeg"))
     args=p.parse_args()
+    if args.direct_reference and args.hdr=="off":
+        p.error("A direct LDR-only comparison requires HDR capture")
     if args.hdr!="off":
         os.environ.setdefault("OPENCV_IO_ENABLE_OPENEXR","1")
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,48}",args.name):
@@ -328,7 +339,7 @@ def main():
     frames=selected(rows,mission,args.shot,args.fps)
     video_cap=int(15_000_000*(len(frames)/args.fps+2))
     hdr_count=len(frames)+2 if args.hdr=="all" else 2 if args.hdr=="stills" else 0
-    reserve=MAX_PNG*(len(frames)+3)+MAX_EXR*hdr_count+180_000_000+2*video_cap
+    reserve=MAX_PNG*(len(frames)+3+int(args.direct_reference))+MAX_EXR*hdr_count+180_000_000+2*video_cap
     lock=workspace/".capture.lock"
     try:
         handle=lock.open("x",encoding="utf8")

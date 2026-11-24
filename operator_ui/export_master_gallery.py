@@ -84,6 +84,30 @@ def cargo_entries(root, manifest, data):
                                  "comparison" if field=="comparison" else "photo"))
     if data.get("hero"):
         entries[0]["poster"] = entries[1]["file"]
+    if complete and data.get("hdr") == "all":
+        display_path = manifest.parent / "display/review.json"
+        if not display_path.is_file():
+            print(f"Awaiting the display conversion for {manifest.parent.name}")
+            return []
+        display = json.loads(display_path.read_bytes())
+        with manifest.open("rb") as fp:
+            source_hash = hashlib.file_digest(fp, "sha256").hexdigest()
+        if (display["schema"] != "loadwise-uhd-display/1" or display["native_master_sha256"] != source_hash
+                or display["run_id"] != data["run_id"] or display["fps"] != data["fps"]
+                or display["dimensions"] != data["dimensions"] or len(display["sequence"]) != len(data["sequence"])):
+            raise ValueError("Display conversion does not belong to this native film")
+        for native, converted in zip(data["sequence"], display["sequence"], strict=True):
+            if (native["source_tick"] != converted["source_tick"]
+                    or native["hdr"]["sha256"] != converted["source_exr_sha256"]):
+                raise ValueError("Display frame differs from its native exposure")
+        for item, name in zip(entries, ("movie","hero","matched_still","comparison"), strict=True):
+            original = item["file"]
+            art = display[name]
+            current = entry(root, manifest, art["file"], art["sha256"], item["title"], item["group"],
+                            item["run"], item["clock"], item["kind"])
+            item.update(current, raw_file=original,
+                        display_record=quote(display_path.relative_to(root).as_posix()))
+        entries[0]["poster"] = entries[1]["file"]
     return entries
 
 
@@ -91,7 +115,7 @@ def playback_copy(root, entries, destination):
     """Copy the screenable originals and capture receipts; retain editing sequences at source."""
     names = {"index.html"}
     for item in entries:
-        for key in ("file", "manifest", "poster"):
+        for key in ("file", "manifest", "poster", "contact_sheet", "raw_file", "display_record"):
             if key in item:
                 names.add(unquote(item[key]))
     files = [(name,(root/name).resolve(strict=True)) for name in sorted(names)]
@@ -125,14 +149,47 @@ def playback_copy(root, entries, destination):
     print(f"{destination} ({len(files)} files, {destination.stat().st_size:,} bytes)")
 
 
+def inspection_manifest(root, subject):
+    native = root/f"inspection-{subject}"/"plate.json"
+    if native.is_file():
+        return native
+    archive = ROOT/"results/uhd-review"/f"inspection-{subject}"
+    source = archive/"plate.json"
+    if not source.is_file():
+        return None
+    plate = json.loads(source.read_bytes())
+    name = subject+"-8k.jpg"
+    if plate["photo"]["file"] != name:
+        raise ValueError("Unexpected inspection photo path")
+    staging = root/"repository-photos"/subject
+    staging.mkdir(exist_ok=True,parents=True)
+    for file in (name,"plate.json"):
+        original, destination = archive/file, staging/file
+        with original.open("rb") as f:
+            checksum = hashlib.file_digest(f,"sha256").hexdigest()
+        if file==name and checksum!=plate["photo"]["sha256"]:
+            raise ValueError("Archived inspection photo differs from its native capture")
+        if destination.is_file():
+            with destination.open("rb") as f:
+                if hashlib.file_digest(f,"sha256").hexdigest()!=checksum:
+                    raise ValueError(f"Different staged inspection photo or receipt in {staging}")
+        else:
+            with original.open("rb") as src, destination.open("xb") as dst:
+                shutil.copyfileobj(src,dst)
+    return staging/"plate.json"
+
+
 def build(root, playback_zip=None):
-    root = root.resolve(strict=True)
+    root = root.resolve()
+    root.mkdir(exist_ok=True,parents=True)
     entries = []
     takes = []
     for manifest in sorted(root.rglob("master.json")):
         data = json.loads(manifest.read_bytes())
         if data.get("schema") == "loadwise-review-master/1":
-            takes.append(cargo_entries(root, manifest, data))
+            take = cargo_entries(root, manifest, data)
+            if take:
+                takes.append(take)
     # Each full mission contributes its stills. Keep the separately rendered turn film.
     full_runs = {take[0]["run"] for take in takes if "mission" in take[0]}
     for take in sorted(takes, key=lambda items: "mission" not in items[0]):
@@ -155,8 +212,8 @@ def build(root, playback_zip=None):
         first, last = data["first_sim_time_s"], data["last_sim_time_s"]
         item = entry(root, action, movie["file"], movie["sha256"], "Fall, brace and recover",
                      "Two-wheel Scout", data["run_id"], f"{first:.2f}–{last:.2f} s", "film")
-        poster = data["frames"][0]["file"]
-        item["poster"] = quote((action.parent / poster).resolve().relative_to(root).as_posix())
+        poster = data["frames"][0]
+        item["poster"] = entry(root, action, poster["file"], poster["sha256"], "", "", "", "", "photo")["file"]
         entries.append(item)
     atlas = root / "trials-uhd/atlas.json"
     if atlas.is_file():
@@ -167,6 +224,8 @@ def build(root, playback_zip=None):
             raise ValueError("Unknown simulation library master receipt")
         if sorted(s["index"] for s in data["shots"]) != sorted(originals):
             raise ValueError("UHD simulation library is missing an original trial or contains a duplicate")
+        sheet = data["contact_sheet"]
+        contact = entry(root, atlas, sheet["file"], sheet["sha256"], "", "", "", "", "comparison")
         for shot in sorted(data["shots"], key=lambda s:s["index"]):
             original = originals[shot["index"]]
             if any(original[k]!=shot[k] for k in ("family","title","run","time_sim_s")):
@@ -174,14 +233,22 @@ def build(root, playback_zip=None):
             plate = entry(root, atlas, shot["file"], shot["sha256"], shot["title"], shot["family"],
                           shot["run"], f'{shot["time_sim_s"]:.2f} s', "photo")
             plate["library"] = True
+            plate["plate_index"] = shot["index"]
+            plate["contact_sheet"] = contact["file"]
             entries.append(plate)
-    seen = set()
-    unique = []
-    for item in entries:
-        if item["sha256"] not in seen:
-            unique.append(item)
-            seen.add(item["sha256"])
-    entries = unique
+    for subject, group, title in (("cargo", "Four-wheel cargo rover", "8K inspection · loaded scissor lift"),
+                                  ("scout", "Two-wheel Scout", "8K inspection · transfer station")):
+        manifest = inspection_manifest(root, subject)
+        if manifest:
+            plate = json.loads(manifest.read_bytes())
+            if (plate["schema"]!="loadwise-inspection-plate/1" or plate["dimensions"]!=[7680,4320]
+                    or len(plate["tiles"])!=4 or plate["mode"]!="RECORDED REPLAY"):
+                raise ValueError("Unexpected inspection plate")
+            src = plate["source"]
+            photo = entry(root,manifest,plate["photo"]["file"],plate["photo"]["sha256"],title,group,
+                          src["run"],f'{src["time_sim_s"]:.2f} s',"photo")
+            photo["dimensions"] = plate["dimensions"]
+            entries.append(photo)
     if not entries:
         raise ValueError("Stage the Scout portraits or render a cargo master before opening the gallery")
     page = TEMPLATE.read_text(encoding="utf-8")
