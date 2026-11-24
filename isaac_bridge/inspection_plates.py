@@ -35,8 +35,13 @@ def source(subject, frames):
                     native_sha256=digest(native),pose_sha256=mission["artifact_sha256"]["poses.json.gz"]), dict(zip(order,rows[tick]["poses"]))
     hd = json.loads((ARCHIVE/"atlas.json").read_bytes())["shots"][26]
     data,physical,sha = checked_frame(frames/"26.json",hd)
+    native = (ROOT/"results"/hd["directory"]).parent/"native.json"
+    session = json.loads(native.read_bytes())
+    if (session["session_id"] != data["run"] or session["status"] != "completed"
+            or any(session["artifact_sha256"]["motion/"+name] != h for name,h in data["inputs"].items())):
+        raise ValueError("The gripper pose does not belong to the completed native Scout experiment")
     return dict(run=data["run"],time_sim_s=physical["time_sim_s"],frame=data["frame"],
-                evaluated_sha256=sha,inputs=data["inputs"]), data
+                evaluated_sha256=sha,native_sha256=digest(native),inputs=data["inputs"]), data
 
 
 def photograph(app, subject, measured, out):

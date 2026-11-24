@@ -2,6 +2,7 @@
   "schema": "loadwise-uhd-display-plan/1",
   "exploratory_plan_registered_utc": "2026-11-24T22:52:28Z",
   "float_grade_plan_registered_utc": "2026-11-24T22:53:28Z",
+  "low_native_holdout_registered_utc": "2026-11-24T23:00:09Z",
   "scope": "Viewing copies for the two complete deck missions. Retain the original RGB8 images, HALF HdrColor data and ungraded movie.",
   "selection_evidence": "At 6.00 s the native UHD photographs with the same measured pose and camera averaged 108.54 vs 45.07 RGB levels without vs with an attached HdrColor render variable. The lower wheel-arch crop had median 54 vs 12. Applying the standard sRGB OETF shape to raw RGB8 reduced its 128x72 mean absolute difference from the approved photograph from 64.54 levels to 11.63. The writer subsequently identified selector 4 of the installed Isaac 6.2 settings as HejlHableAlu. Direct float-to-filmic evaluation at neutral exposure fit both available high-deck reference photographs more closely. No low-deck full master had been generated at this decision.",
   "grade": {
@@ -11,7 +12,7 @@
   },
   "checks": {
     "hero_high_reference": "Compare both native no-HdrColor UHD reference photographs (6.00 and 8.54 s) from deck-c858162fb7ff831d. Both were inspected during transfer selection. Record them as corroboration.",
-    "low_reference": "The held-out low trial uses the existing platform-low.jpg camera at 0.04 s from deck-9df7dc7790f1972a. Its original 1080p sampling/exposure can differ. Identify any additionally acquired low UHD reference explicitly.",
+    "low_reference": "The held-out low trial uses the existing platform-low.jpg camera at 0.04 s from deck-9df7dc7790f1972a. Its original 1080p sampling/exposure can differ. A separate native UHD reference will capture those same optics and pose using the LdrColor-only camera with 192 requested samples. Require that the fixed transfer also improves this new reference's MAE and achieves at most 25/255 mean RGB error. No new transfer parameters are fit.",
     "optical_integrity": "Compare every final H.264 frame to the same independent filmic transfer of its HALF RGB source before spatial averaging. Require all presentation timestamps and at most 8/255 mean absolute RGB error per 128x72 frame.",
     "full_resolution_stills": "Compare every RGB component in both delivered UHD PNG stills to the independently decoded and transformed HALF values; report any rounding difference.",
     "reference_method": "Use 128x72 area averages for RGB MAE and normalized mean chromaticity. Use the full-resolution RGB samples for fraction <=16 and fraction >=250. Source poses must match.",

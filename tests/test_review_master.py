@@ -33,6 +33,16 @@ class MasterEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             samples(self.FLOAT_IMAGE[:-5],4,17)
 
+    @unittest.skipUnless(find_spec('numpy'),'Tiled inspection validation uses NumPy')
+    def test_overlap_thumbnails_use_the_complete_image_edges(self):
+        import numpy as np
+        from scripts.check_inspection_plates import box
+        strip=np.full((2208,48,3),71,np.uint8)
+        strip[:,-1]=193
+        thumb=box(strip)
+        self.assertTrue(np.isfinite(thumb).all())
+        self.assertTrue((thumb[:,0]==71).all() and (thumb[:,-1]==193).all())
+
     def test_preserves_raw_half_rate_timestamps(self):
         raw=[{'tick':i,'time_s':(i+1)/50} for i in range(886)]
         ticks=required_ticks(raw,'turn',8.54,25)

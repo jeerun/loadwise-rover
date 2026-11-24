@@ -16,7 +16,7 @@ The five 1920 × 1080 images came from Isaac Sim 6.2.0 on Windows with an NVIDIA
 | [Nominal turn](roll-turn.jpg) | 2.64 | 38.92 / 96.35 / 97.43 | 38.13 / 95.93 / 97.14 | 22.31 |
 | [Nominal inspection](roll-inspection.jpg) | 2.64 | 39.07 / 50.13 / 57.14 | 37.87 / 67.93 / 97.38 | 24.36 |
 
-Each camera received 200 Kit updates, 12 synchronous warm-up frames and 32 measured captures. Capture duration includes waiting for a finished RTX frame at a frozen pose. The application used RTX Real-Time with ACES. The Windows process peaked at 4.99 GiB working set. Device-wide memory peaked at 9,889 of 16,303 MiB across 58 samples. This includes other desktop processes. Live simulation throughput and higher resolutions need separate measurements. Isaac build identity was `6.2.0-rc.14+release.52805.02189a84.gl`.
+Each camera received 200 Kit updates, 12 synchronous warm-up frames and 32 measured captures. Capture duration includes waiting for a finished RTX frame at a frozen pose. The RTX Real-Time capture selected tone operator 4. The installed Isaac 6.2 renderer identifies this setting as HejlHableAlu. The earlier `ACES` label in the archived JSON came from the capture script. The Windows process peaked at 4.99 GiB working set. Device-wide memory peaked at 9,889 of 16,303 MiB across 58 samples. This includes other desktop processes. Isaac build identity was `6.2.0-rc.14+release.52805.02189a84.gl`. [Subsequent UHD workstation measurements](../../docs/MASTER_CAPTURE.md)
 
 ## Image inspection
 

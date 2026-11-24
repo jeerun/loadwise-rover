@@ -52,14 +52,16 @@ def check_reference(take,image,raw,ref):
     # and archived Full HD. Camera and physical sample are checked by the caller.
     def small(x):
         return cv2.resize(x,(960,540),interpolation=cv2.INTER_AREA).astype(np.float32)
-    target=small(cv2.imread(str(ref)))
+    full_reference=cv2.imread(str(ref))
+    target=small(full_reference)
     native_rgb=cv2.imread(str(source_file(take,raw)))
     before=small(native_rgb)
     after=small(image)
     hdr=cv2.imread(str(source_file(take,raw['hdr'])),cv2.IMREAD_UNCHANGED)[::4,::4]
     clipped=np.rint(255*np.clip(hdr,0.,1.))
     raw_error=np.abs(clipped-native_rgb[::4,::4])
-    return dict(reference=ref.name,reference_sha256=digest(ref),reference_dimensions=[960,540],
+    return dict(reference=ref.name,reference_sha256=digest(ref),comparison_dimensions=[960,540],
+                reference_native_dimensions=list(full_reference.shape[1::-1]),
                 reference_mean_rgb=float(target.mean()),raw_mean_rgb=float(before.mean()),
                 display_mean_rgb=float(after.mean()),raw_mae_255=float(np.abs(before-target).mean()),
                 display_mae_255=float(np.abs(after-target).mean()),

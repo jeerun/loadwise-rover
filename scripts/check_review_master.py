@@ -219,7 +219,7 @@ def inspect_sheet(ff, folder, comparison, matched, profile):
     return prior
 
 
-def hdr_report(folder, capture, ff, python):
+def hdr_report(folder, capture, ff, python, use_cache):
     if capture.get('hdr','off')=='off':
         check(capture['shot']=='turn','Missing full-mission native HDR capture')
         return None
@@ -245,7 +245,7 @@ def hdr_report(folder, capture, ff, python):
     check(Path(python).is_file(),'Specify --hdr-python with NumPy for the optional full EXR numeric audit')
     job=files
     if (folder/'display/review.json').is_file():
-        job={'files':files,'folder':str(folder),'ffmpeg':ff,'ffprobe':tools_for(ff)[1]}
+        job={'files':files,'folder':str(folder),'ffmpeg':ff,'ffprobe':tools_for(ff)[1],'use_cache':use_cache}
     process=subprocess.run([str(python),str(ROOT/'scripts/check_master_hdr.py')],input=json.dumps(job),
                            text=True,capture_output=True)
     check(process.returncode==0,'HDR numeric audit failed: '+process.stderr[-2000:])
@@ -293,7 +293,7 @@ def guard_report(folder, capture):
     return {'source_sha256':digest(file),'optical_meshes':results}
 
 
-def cargo(folder, ff, probe, hdr_python=None):
+def cargo(folder, ff, probe, hdr_python=None, use_cache=True):
     capture = json.loads((folder/'master.json').read_bytes())
     check(capture['schema']=='loadwise-review-master/1' and capture['mode']=='RECORDED REPLAY'
           and tuple(capture['dimensions'])==FULL,
@@ -403,7 +403,7 @@ def cargo(folder, ff, probe, hdr_python=None):
                 capture_source_sha256_lf=normalized_source(recipe),
                 device=capture['device'],device_peak_used_mib=max(g[0] for g in gpu),
                 render_wall_s_p50=capture['frame_render_wall_s_p50'],render_wall_s_p95=capture['frame_render_wall_s_p95'],
-                stills=stills,guards=guard_report(folder,capture),hdr=hdr_report(folder,capture,ff,hdr_python),**optical)
+                stills=stills,guards=guard_report(folder,capture),hdr=hdr_report(folder,capture,ff,hdr_python,use_cache),**optical)
 
 
 def scout(folder, ff, probe):
@@ -562,6 +562,7 @@ def main():
     parser.add_argument('--workspace',type=Path,default=ROOT/'build/master-4k')
     parser.add_argument('--ffmpeg',type=Path)
     parser.add_argument('--hdr-python',type=Path,help='Python interpreter with NumPy for optional OpenEXR readback')
+    parser.add_argument('--fresh-hdr',action='store_true',help='Decode every float image again without the local numerical cache')
     parser.add_argument('--package',choices=[*EXPECTED_CARGO,'scout','scout-action','trials-uhd'],
                         help='Inspect a single completed package; omit for the complete independent handoff')
     parser.add_argument('--output',type=Path,help='Write the combined verifier report')
@@ -589,7 +590,7 @@ def main():
         elif name=='trials-uhd':
             report['atlas']=atlas(where/name,ff,probe)
         else:
-            run=cargo(where/name,ff,probe,args.hdr_python)
+            run=cargo(where/name,ff,probe,args.hdr_python,not args.fresh_hdr)
             check((run['preset'],run['shot'])==EXPECTED_CARGO[name], 'Wrong optional capture for '+name)
             report['cargo'][name]=run
             if run['shot']=='full':

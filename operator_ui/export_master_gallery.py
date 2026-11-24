@@ -12,9 +12,11 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from operator_ui.export_rover_hub import Receipts
+from operator_ui.export_sim_library import OUT as STUDIO, generate as generate_studio
 from operator_ui.lift_records import onboard
 
 TEMPLATE = ROOT / "operator_ui/static/master_gallery.html"
+TEAM = ROOT / "submission/UHD-Review"
 
 
 def entry(root, manifest, file, digest, title, group, run, clock, kind):
@@ -54,7 +56,7 @@ def recorded_instruments(data, preset):
                 or not math.isclose(t, data["first_sim_time_s"] + i / data["fps"], abs_tol=1e-7)):
             raise ValueError("UHD exposure time differs from the measured state")
         readings.append([tick, t, approved, speed, trial["samples"][tick][2]])
-    return dict(preset=preset, fps=data["fps"], release=trial["events"]["carry"],
+    return dict(preset=preset, fps=data["fps"], release=trial["events"]["carry"], lift=trial["events"]["lift"],
                 turn=trial["turn"]["time_s"], readings=readings)
 
 
@@ -113,7 +115,7 @@ def cargo_entries(root, manifest, data):
 
 def playback_copy(root, entries, destination):
     """Copy the screenable originals and capture receipts; retain editing sequences at source."""
-    names = {"index.html"}
+    names = {"index.html","motion.html"}
     for item in entries:
         for key in ("file", "manifest", "poster", "contact_sheet", "raw_file", "display_record"):
             if key in item:
@@ -153,7 +155,7 @@ def inspection_manifest(root, subject):
     native = root/f"inspection-{subject}"/"plate.json"
     if native.is_file():
         return native
-    archive = ROOT/"results/uhd-review"/f"inspection-{subject}"
+    archive = TEAM/f"inspection-{subject}"
     source = archive/"plate.json"
     if not source.is_file():
         return None
@@ -179,7 +181,112 @@ def inspection_manifest(root, subject):
     return staging/"plate.json"
 
 
-def build(root, playback_zip=None):
+def stage_motion_view(root, entries):
+    """Keep the original 30-run offline renderer and route its navigation back to this screening room."""
+    original = STUDIO.read_bytes()
+    if original != generate_studio():
+        raise ValueError("Portable 3D viewer differs from its current physical records")
+    hook = b"await select(Math.max(0,initial));window.studio="
+    options = TEMPLATE.with_name("master_studio_display.js").read_bytes().replace(b"\r\n",b"\n")
+    substitutions = {
+        b'<a href="LoadWise-Rover.html" title="Open operator console">':
+            b'<a href="index.html" title="Return to camera originals">',
+        b'<a id="analysis" class="analysis">': b'<a id="analysis" class="analysis" hidden style="display:none">',
+        hook: options+b"\nawait select(Math.max(0,initial));installStudioDisplay(renderer,()=>{dirty=true;draw();});window.studio="
+    }
+    for before,after in substitutions.items():
+        if original.count(before) != 1:
+            raise ValueError("3D viewer navigation changed. Review the portable copy.")
+        original = original.replace(before,after)
+    plates = {item["plate_index"]:item for item in entries if item.get("library")}
+    if plates:
+        tag = b'<script type="application/json" id="atlas-shots">'
+        head,marker,rest = original.partition(tag)
+        catalog,close,tail = rest.partition(b"</script>")
+        shots = json.loads(catalog)
+        if not marker or not close or len(shots)!=len(plates):
+            raise ValueError("3D studio and UHD simulation library have different recordings")
+        for shot in shots:
+            item = plates[shot["index"]]
+            if shot["title"]!=item["title"] or f'{shot["time"]:.2f} s'!=item["clock"]:
+                raise ValueError("UHD still and recorded studio frame differ")
+            shot["image"] = item["file"]
+        resolution = "1920 × 1080".encode("utf8")
+        if tail.count(resolution)!=1:
+            raise ValueError("Check the studio still resolution label")
+        original = head+marker+json.dumps(shots,separators=(",",":")).replace("<",r"\u003c").encode()+close+tail.replace(resolution,"3840 × 2160".encode("utf8"))
+    out = root/"motion.html"
+    pending = out.with_suffix(".html.tmp")
+    pending.write_bytes(original)
+    pending.replace(out)
+    archive = json.loads((ROOT/"results/vehicle-atlas/atlas.json").read_bytes())
+    by_run = {shot["run"]:shot for shot in archive["shots"]}
+    for item in entries:
+        shot = by_run.get(item["run"])
+        if shot:
+            item["motion"] = "motion.html?view=inspection#"+quote(shot["directory"],safe="/")
+            item["motion_time"] = shot["time_sim_s"]
+            item["motion_case"] = shot["index"]
+
+
+def write_index(root, entries):
+    page = TEMPLATE.read_text(encoding="utf-8")
+    if page.count("{{CATALOG}}") != 1:
+        raise ValueError("Missing camera catalog insertion point")
+    catalog = json.dumps(entries, ensure_ascii=True, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    temp = root/"index.html.tmp"
+    temp.write_text(page.replace("{{CATALOG}}", catalog), encoding="utf-8", newline="\n")
+    temp.replace(root/"index.html")
+
+
+def checksum(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source,"sha256").hexdigest()
+
+
+def team_edition(root, entries):
+    """Give a teammate all four films, both machines and the complete trial library in a private clone."""
+    selected = [dict(item) for item in entries if item["kind"]!="comparison"]
+    if (sum(i["kind"]=="film" for i in selected)!=4 or sum(i.get("library",False) for i in selected)!=30
+            or sum(i.get("dimensions")==[7680,4320] for i in selected)!=2):
+        raise ValueError("The team edition needs every completed film, trial photograph and inspection plate")
+    members = set()
+    for item in selected:
+        item.pop("raw_file",None)
+        members.update(unquote(item[k]) for k in ("file","manifest","display_record","poster","contact_sheet") if k in item)
+    TEAM.mkdir(parents=True,exist_ok=True)
+    for name in sorted(members):
+        original, copy = (root/name).resolve(strict=True), (TEAM/name).resolve()
+        if not original.is_relative_to(root) or not copy.is_relative_to(TEAM):
+            raise ValueError("A camera artifact is outside the review folders")
+        copy.parent.mkdir(parents=True,exist_ok=True)
+        if copy.exists():
+            if checksum(copy)!=checksum(original):
+                raise FileExistsError(f"A different team asset already exists at {copy}")
+        else:
+            with original.open("rb") as src, copy.open("xb") as dst:
+                shutil.copyfileobj(src,dst)
+    stage_motion_view(TEAM,selected)
+    write_index(TEAM,selected)
+    members.update(("index.html","motion.html"))
+    records = {name:{"bytes":(TEAM/name).stat().st_size,"sha256":checksum(TEAM/name)} for name in sorted(members)}
+    (TEAM/"files.json").write_text(json.dumps(records,indent=2)+"\n",encoding="utf8",newline="\n")
+    verify_team()
+
+
+def verify_team():
+    records = json.loads((TEAM/"files.json").read_bytes())
+    paths = {p.relative_to(TEAM).as_posix() for p in TEAM.rglob("*") if p.is_file()}
+    if paths!=set(records)|{"files.json"}:
+        raise ValueError("Missing or unexpected files in the team edition")
+    for name,spec in records.items():
+        path = (TEAM/name).resolve(strict=True)
+        if not path.is_relative_to(TEAM) or path.stat().st_size!=spec["bytes"] or checksum(path)!=spec["sha256"]:
+            raise ValueError(f"Shared camera artifact differs from its receipt: {name}")
+    print(f"{TEAM / 'index.html'} ({len(records)} verified files, {sum(s['bytes'] for s in records.values()):,} bytes)")
+
+
+def build(root, playback_zip=None, share=False):
     root = root.resolve()
     root.mkdir(exist_ok=True,parents=True)
     entries = []
@@ -251,14 +358,12 @@ def build(root, playback_zip=None):
             entries.append(photo)
     if not entries:
         raise ValueError("Stage the Scout portraits or render a cargo master before opening the gallery")
-    page = TEMPLATE.read_text(encoding="utf-8")
-    assert page.count("{{CATALOG}}") == 1
-    catalog = json.dumps(entries, ensure_ascii=True, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+    stage_motion_view(root,entries)
     out = root / "index.html"
-    temp = root / "index.html.tmp"
-    temp.write_text(page.replace("{{CATALOG}}", catalog), encoding="utf-8", newline="\n")
-    temp.replace(out)
+    write_index(root,entries)
     print(f"{out} ({len(entries)} verified camera assets)")
+    if share:
+        team_edition(root,entries)
     if playback_zip:
         playback_copy(root, entries, playback_zip)
 
@@ -267,5 +372,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", default=ROOT / "build/master-4k")
     parser.add_argument("--playback-zip", type=Path, help="Write a movable viewing copy outside the frame folder")
+    parser.add_argument("--team-edition", action="store_true", help="Stage the finished review for the project repository")
+    parser.add_argument("--verify-team", action="store_true", help="Verify a clone's viewing copy without Isaac, FFmpeg or a GPU")
     args = parser.parse_args()
-    build(args.directory, args.playback_zip)
+    if args.verify_team:
+        verify_team()
+    else:
+        build(args.directory, args.playback_zip, args.team_edition)

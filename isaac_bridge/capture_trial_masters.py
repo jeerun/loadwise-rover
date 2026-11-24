@@ -78,6 +78,14 @@ def draw(app, data, tex, jpg, hd):
             if mae <= MAX_RGB_MAE and 12 < observed.mean() < 233 and observed.std() > 14:
                 photo.save(jpg, quality=96, subsampling=0)
                 return mae, surface_witness
+        failure = jpg.parent / "failures"
+        failure.mkdir(exist_ok=True)
+        rejected = failure / jpg.name
+        photo.save(rejected, quality=96, subsampling=0)
+        evidence = {"index": hd["index"], "run": hd["run"], "time_sim_s": hd["time_sim_s"], "file": rejected.name,
+                    "sha256": sha(rejected), "hd_image_sha256": hd["sha256"], "observed_rgb_mae": float(mae),
+                    "max_rgb_mae": MAX_RGB_MAE, "mean_rgb": float(observed.mean()), "std_rgb": float(observed.std())}
+        rejected.with_suffix(".json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf8", newline="\n")
         raise ValueError(f"UHD image differs from the reference for case {hd['index']} (RGB MAE {mae:.2f})")
     finally:
         rgb.detach([product])
@@ -230,6 +238,8 @@ def main():
                             or sha(out / shot["file"]) != shot["sha256"] or shots[i]["sha256"] != shot["hd_image_sha256"]):
                         raise ValueError(f"Prior capture cannot be matched for case {i}")
                 result["shots"] = prior["shots"]
+            else:
+                checkpoint(out, result)
             started = time.monotonic()
             for hd in shots[len(result["shots"]):]:
                 then = time.monotonic()

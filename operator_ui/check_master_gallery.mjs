@@ -72,7 +72,47 @@ await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
       await evaluate("document.getElementById('pair-play').click()");
       compared=true;
     }
-    evidence.views[layout]={checked,compared,cover:still,cover_sha256:createHash("sha256").update(capture).digest("hex")};
+    const pose=await evaluate(`(()=>{const list=JSON.parse(document.getElementById("catalog").textContent);
+      const i=list.findIndex(s=>s.motion_case===26);if(i<0)return null;
+      document.querySelector('button[data-index="'+i+'"]').click();
+      return {url:document.querySelector('#motion').href,time:list[i].motion_time,index:list[i].motion_case,
+              hasPlates:list.some(s=>s.library)};})()`);
+    let orbit=null;
+    if(pose){
+      await cdp("Page.navigate",{url:pose.url});
+      await until(()=>evaluate(`window.studio?.state().index===${pose.index}&&Math.abs(window.studio.state().time-${pose.time})<.0001`),"orbitable recorded physical pose");
+      orbit=await evaluate("window.studio.state()");
+      assert.ok(orbit.triangles>0);
+      await evaluate("const q=document.getElementById('studio-resolution');q.value='uhd';q.dispatchEvent(new Event('change'));");
+      const fine=await evaluate("window.studio.state()");
+      assert.equal(fine.frame,orbit.frame);assert.equal(fine.time,orbit.time);
+      assert.ok(fine.renderWidth<=3840&&fine.renderHeight<=2160&&(fine.renderWidth>=3839||fine.renderHeight>=2159));
+      orbit.uhd_raster=[fine.renderWidth,fine.renderHeight];
+      if(layout==="desktop"){
+        const screen=await cdp("Page.captureScreenshot",{format:"jpeg",quality:91});
+        await writeFile(path.join(out,"desktop-orbit.jpg"),Buffer.from(screen.data,"base64"));
+      }
+      await evaluate("document.getElementById('rtx-still').click()");
+      await until(()=>evaluate("document.getElementById('atlas-photo').complete&&document.getElementById('atlas-photo').naturalWidth>0"),"photographic cross-check inside the 3D recording");
+      orbit.still_width=await evaluate("document.getElementById('atlas-photo').naturalWidth");
+      assert.equal(orbit.still_width,pose.hasPlates?3840:1920);
+      assert.equal(await evaluate("document.querySelector('header a').getAttribute('href')"),"index.html");
+      assert.equal(await evaluate("document.querySelector('#analysis').getBoundingClientRect().width"),0);
+      if(layout==="desktop"&&pose.hasPlates){
+        await evaluate("document.getElementById('rtx-still').click()");
+        orbit.trials=[];
+        for(let index=0;index<30;index++){
+          const trial=await evaluate(`(async()=>{const s=JSON.parse(document.getElementById('atlas-shots').textContent)[${index}];
+            await window.studio.select(s.index);window.studio.seek(s.frame);window.studio.camera(s.camera);
+            const v=window.studio.state();return {index:v.index,time:v.time,expected:s.time,source:v.frame===s.frame&&v.title===s.title,
+              links:v.links,triangles:v.triangles,width:v.renderWidth,height:v.renderHeight};})()`);
+          assert.ok(trial.source&&trial.triangles>0&&trial.links>0&&Math.abs(trial.time-trial.expected)<.0001);
+          assert.equal(trial.width,fine.renderWidth);assert.equal(trial.height,fine.renderHeight);
+          orbit.trials.push(trial);
+        }
+      }
+    }
+    evidence.views[layout]={checked,compared,orbit,cover:still,cover_sha256:createHash("sha256").update(capture).digest("hex")};
   }
   assert.deepEqual(exceptions,[]);
 });

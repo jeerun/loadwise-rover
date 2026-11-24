@@ -14,7 +14,7 @@ The cargo case and deck use the existing full-scale model. The optical model add
 
 The warehouse uses project-authored rack sections, slatted pallets, varied cartons, totes, shutters and roof trusses. The epoxy albedo, roughness, normal map and two labels are generated locally from deterministic code. The selected Windows font rasterizes the original artwork. The repository contains no external warehouse photography, proprietary source CAD, font binary, or vendor asset pack. The [lighting study](lighting-study.jpg) preserves the first capture and the corrected one at the same physical sample.
 
-The three stills use 1920 × 1080 NVIDIA path tracing with 64 requested samples and ACES on an RTX 5080. The encoder used RTX Real-Time for the film in the same workcell. Camera optics use the metre stage's tenths-of-a-unit convention. A 42 mm lens is authored as 0.42 USD units. Depth of field is disabled for readable instrumentation. The overview hides the roof and exterior wall for the cutaway. The clock remains stopped during each render.
+The three stills use 1920 × 1080 NVIDIA path tracing with 64 requested samples on an RTX 5080. The capture selected tone operator 4, identified by the installed Isaac 6.2 renderer as HejlHableAlu. The film used RTX Real-Time in the same workcell. Camera optics use the metre stage's tenths-of-a-unit convention. A 42 mm lens is authored as 0.42 USD units. Depth of field is disabled for readable instrumentation. The overview hides the roof and exterior wall for the cutaway. The clock remains stopped during each render. [Tone operator verification](../../../docs/MASTER_CAPTURE.md)
 
 ## Reproduce
 

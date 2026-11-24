@@ -10,6 +10,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import threading
 import time
 import traceback
 
@@ -47,6 +48,19 @@ def ensure_room(workspace,amount):
     if used+amount>BUDGET or shutil.disk_usage(workspace).free<amount+FREE_RESERVE:
         raise ValueError(f"Master workspace contains {used:,} bytes. Cannot reserve {amount:,} more.")
     return used
+
+
+def sample_gpu(executable,log,stop):
+    """Finite calls prevent an orphan GPU logger after a native renderer crash."""
+    command=[executable,"--id=0","--query-gpu=memory.used,utilization.gpu","--format=csv,noheader,nounits"]
+    while not stop.is_set():
+        try:
+            subprocess.run(command,stdout=log,stderr=subprocess.DEVNULL,timeout=4,check=True,
+                           creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            log.flush()
+        except (subprocess.SubprocessError,OSError):
+            break
+        stop.wait(.5)
 
 
 def selected(rows,mission,shot,fps):
@@ -280,11 +294,15 @@ def capture(args,out,workspace,order,mission,rows,frames):
             hdr.detach([product])
         rgb.detach([product])
         product.destroy()
-        return dict(hero=hero,matched_still=paired,comparison=comparison,sequence=sequence,direct_reference=direct,
-                    scene=rig,renderer="Isaac Sim 6.2.0, native RGB8 render product",samples_per_step=8,
-                    movie_render_mode=mode,portrait_render_mode="PathTracing",movie_aa_setting=aa,
-                    movie_aa="DLAA at native resolution" if aa==4 else "Off",render_product_dimensions=list(SIZE),
-                    journal=record_file(out,out/"capture-frames.jsonl"))
+        metadata=dict(hero=hero,matched_still=paired,comparison=comparison,direct_reference=direct,
+                      scene=rig,renderer="Isaac Sim 6.2.0, native RGB8 render product",samples_per_step=8,
+                      movie_render_mode=mode,portrait_render_mode="PathTracing",movie_aa_setting=aa,
+                      movie_aa="DLAA at native resolution" if aa==4 else "Off",render_product_dimensions=list(SIZE),
+                      journal=record_file(out,out/"capture-frames.jsonl"))
+        checkpoint=out/"rendered-samples.json"
+        checkpoint.write_text(json.dumps(dict(phase="GPU acquisition complete; encode pending",count=len(sequence),
+                                   **metadata),indent=2,allow_nan=False)+"\n",encoding="utf8",newline="\n")
+        return dict(**metadata,sequence=sequence,acquisition_checkpoint=record_file(out,checkpoint))
     except Exception:
         detail=traceback.format_exc()
         (out/"capture-error.txt").write_text(detail,encoding="utf8")
@@ -364,19 +382,20 @@ def main():
         smi=shutil.which("nvidia-smi")
         device=None
         track=None
+        stop_sampling=threading.Event()
         csv=out/"gpu.csv"
         with csv.open("w",encoding="utf8") as log:
             if smi:
                 device=subprocess.check_output([smi,"--id=0","--query-gpu=name,driver_version,memory.total",
                                                "--format=csv,noheader,nounits"],text=True).strip()
-                track=subprocess.Popen([smi,"--id=0","--query-gpu=memory.used,utilization.gpu","--format=csv,noheader,nounits",
-                                        "-lms","500"],stdout=log,stderr=subprocess.DEVNULL)
+                track=threading.Thread(target=sample_gpu,args=(smi,log,stop_sampling),daemon=True)
+                track.start()
             try:
                 report=capture(args,out,workspace,order,mission,rows,frames)
             finally:
                 if track:
-                    track.terminate()
-                    track.wait()
+                    stop_sampling.set()
+                    track.join()
         gpu_samples=[tuple(map(int,row.split(","))) for row in csv.read_text().splitlines()
                      if re.fullmatch(r"\s*\d+\s*,\s*\d+\s*",row)]
         ensure_room(workspace,2*video_cap+2_000_000)
@@ -391,6 +410,7 @@ def main():
                       budget_bytes=BUDGET,shared_workspace_bytes_before=used_before,minimum_free_reserve_bytes=FREE_RESERVE,
                       disk_free_before_bytes=available,package_bytes_before_receipt=contents(out),
                       workspace_bytes_before_receipt=contents(workspace),device=device,gpu_samples=len(gpu_samples),
+                      gpu_sample_method="finite nvidia-smi queries with 0.5 s between completions",
                       device_peak_used_mib=max((v[0] for v in gpu_samples),default=None),
                       device_peak_util_percent=max((v[1] for v in gpu_samples),default=None),
                       frame_render_wall_s_p50=statistics.median(times),

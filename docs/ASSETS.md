@@ -80,3 +80,5 @@ The practice renderer builds the yard, the exterior beyond the loading door and 
 
 
 The compact scout geometry, wheel meshes in the practice yard, physical fixtures, camera views and measured scout-replay graphics are generated from team source. The offline scout needs no external image, network service or optional CAD. Its raw SDF, Gazebo link poses, contact packets, parameters and trace digests ship with the replay. [Viewer and reproducibility](../results/scout-transfer/viewer/README.md)
+
+The UHD warehouse uses original, procedurally generated color and roughness maps for kraft cartons and wooden pallets. Shelf labels are rasterized from the aisle and bay identifiers with Pillow's bundled Aileron Regular. The project distributes rendered pixels and generator source. The installed renderer, its fonts and vendor asset libraries stay on the workstation. Each UHD trial records the digests of its 32 generated texture files. [Stockroom generator](../isaac_bridge/stockroom_finish.py) · [Pillow font documentation](https://pillow.readthedocs.io/en/stable/reference/ImageFont.html#PIL.ImageFont.load_default)

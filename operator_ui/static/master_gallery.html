@@ -11,6 +11,7 @@ body{margin:0;background:#1c211e;color:#e8e9df;font:15px/1.4 "Segoe UI",Arial,sa
 header{display:flex;align-items:center;gap:20px;min-height:56px;padding:0 3vw;border-bottom:1px solid #4b5149}
 header strong{font-size:19px;letter-spacing:-.045em}header span{border-left:1px solid #63685e;padding-left:19px;color:#c9cfc3}
 header a{display:none}
+header .studio-link{display:block;margin-left:auto;font-size:13px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,24%);min-height:calc(100dvh - 56px)}
 article{min-width:0;padding:clamp(16px,2.6vw,46px)}
 nav{background:#e9ebe1;color:#273228;padding:clamp(17px,2vw,32px);min-width:0}
@@ -33,6 +34,7 @@ code{font-size:12px;word-break:break-word}nav button{display:block;width:100%;fo
 .pair-pictures dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.pair-pictures dt,.witness{color:#bbc3b7}
 .witness{font:11px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
 #pair input{min-width:30px;flex:1;accent-color:#e4a561}#pair-note{font-size:13px;color:#c9cec5}
+#events{font:inherit;color:inherit;background:#272e28;border:1px solid #929a8d;padding:4px 8px}
 @media(max-width:740px){.pair-pictures{grid-template-columns:1fr}.pair-pictures figcaption,#pair-note{padding:0 16px}}
 nav button[aria-pressed=true]{font-weight:650;color:#843b15;border-left:3px solid #a75322;padding-left:9px}
 nav details{border-top:2px solid #707a6c;margin-top:20px;padding-top:12px}
@@ -44,23 +46,28 @@ button:focus-visible,a:focus-visible{outline:2px solid #dd944a;outline-offset:2p
 @media(max-width:740px){header{padding:0 16px;min-height:44px;gap:14px}main{display:block}
 article{padding:16px 0}.frame{width:100%}#vehicle,h1,.controls,.details{margin-left:16px;margin-right:16px}
 header a{display:block;margin-left:auto;font-size:13px}nav details button{min-height:52px}
+header .studio-link{margin-left:auto}header .jump-shots{margin-left:0}
 .controls{gap:10px}nav{padding:16px}nav h2{margin:0}nav h3{margin:12px 0 2px}}
 </style>
 </head>
 <body>
-<header><strong>LoadWise Rover</strong><span>Camera originals</span><a href="#shots">Shots ↓</a></header>
+<header><strong>LoadWise Rover</strong><span>Camera originals</span><a class="studio-link" href="motion.html?view=inspection">3D studio ↗</a><a class="jump-shots" href="#shots">Shots ↓</a></header>
 <main><article><span id="vehicle"></span><h1 id="title"></h1>
 <div class="frame" id="frame"><video controls playsinline preload="metadata" hidden></video><img alt="" hidden></div>
 <p id="media-error" role="alert" hidden></p>
 <div class="controls"><button type="button" id="magnify" aria-pressed="false">Actual pixels</button>
 <span id="clock"></span><a id="original">Open original ↗</a></div>
 <p class="details"><span>Recorded replay</span><code id="run"></code><a id="receipt">Capture record ↗</a>
-<a id="display-record" hidden>Display conversion ↗</a><a id="raw-file" hidden>Ungraded file ↗</a></p>
+<a id="display-record" hidden>Display conversion ↗</a><a id="raw-file" hidden>Ungraded file ↗</a><a id="motion" hidden></a></p>
 <section id="pair" aria-label="Synchronized platform comparison" hidden>
 <div class="pair-pictures"><figure><video muted playsinline preload="metadata"></video><figcaption>Low deck</figcaption></figure>
 <figure><video muted playsinline preload="metadata"></video><figcaption>Raised deck</figcaption></figure></div>
 <div class="controls"><button id="pair-play" type="button">Play</button><input id="pair-time" type="range" aria-label="Shared simulation time">
-<output id="pair-clock"></output></div><p id="pair-note"></p></section>
+<output id="pair-clock"></output>
+<select id="events" aria-label="Jump to the first photographed frame at or after an event">
+<option value="">Jump to event</option><option value="lift">Lift starts</option><option value="release">Both depart</option>
+<option value="lowTurn">Low deck enters turn</option><option value="highTurn">Raised deck enters turn</option></select>
+</div><p id="pair-note"></p></section>
 </article><nav id="shots" aria-label="Camera selection"><h2>Shot list</h2></nav></main>
 <script id="catalog" type="application/json">{{CATALOG}}</script>
 <script>
@@ -105,7 +112,10 @@ function select(i){
   element("receipt").href=shot.manifest;element("original").href=shot.file;
   element("original").textContent=shot.display_record?"Open display file ↗":"Open original ↗";
   element("display-record").hidden=!shot.display_record;element("raw-file").hidden=!shot.raw_file;
-  if(shot.display_record){element("display-record").href=shot.display_record;element("raw-file").href=shot.raw_file;}
+  if(shot.display_record)element("display-record").href=shot.display_record;
+  if(shot.raw_file)element("raw-file").href=shot.raw_file;
+  element("motion").hidden=!shot.motion;
+  if(shot.motion){element("motion").href=shot.motion;element("motion").textContent="Orbit recording at "+shot.motion_time.toFixed(2)+" s ↗";}
   element("clock").textContent=shot.clock+" · simulation time";element("run").textContent=shot.run;
   const film=shot.kind==="film";video.hidden=!film;image.hidden=film;magnify.hidden=film;
   if(film){image.removeAttribute("src");if(shot.poster)video.poster=shot.poster;else video.removeAttribute("poster");
@@ -176,17 +186,28 @@ function openPair(){
   const commonCount=Math.min(...complete.map(s=>s.mission.readings.length));
   range.min=0;range.max=commonCount-1;range.step=1;
   range.value=complete[0].mission.readings.findIndex(r=>Math.abs(r[1]-complete[0].mission.release)<1e-7);
+  element("events").value="release";
   paired.forEach((v,i)=>{if(v.getAttribute("src")!==complete[i].file){v.src=complete[i].file;v.onloadedmetadata=alignPair;}});
   element("pair-note").textContent="Recorded replay · Shared simulation clock · Both runs released at "+
     complete[1].mission.release.toFixed(2)+" s. Comparison ends at "+complete[0].mission.readings[commonCount-1][1].toFixed(2)+" s.";
   alignPair();
 }
-range.addEventListener("input",()=>{pausePair();alignPair();});
+range.addEventListener("input",()=>{pausePair();element("events").value="";alignPair();});
+element("events").addEventListener("change",()=>{
+  const event=element("events").value;
+  if(!event)return;
+  const low=complete[0].mission,high=complete[1].mission;
+  const t={lift:high.lift,release:high.release,lowTurn:low.turn,highTurn:high.turn}[event];
+  const index=low.readings.findIndex(r=>r[1]>=t-1e-7);
+  if(index<0||index>+range.max)return;
+  pausePair();range.value=index;alignPair();
+});
 element("pair-play").addEventListener("click",async()=>{
   if(animation){pausePair();return;}if(+range.value>=+range.max){range.value=range.min;alignPair();}
   try{await Promise.all(paired.map(v=>v.play()));}catch{pausePair();return;}
   if(pair.hidden){pausePair();return;}
   element("pair-play").textContent="Pause";
+  element("events").value="";
   const advance=()=>{
     const index=Math.min(+range.max,presented(0,paired[0].currentTime));
     range.value=index;pairClock(index);

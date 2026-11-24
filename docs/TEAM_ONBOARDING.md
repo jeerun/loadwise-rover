@@ -2,10 +2,10 @@
 
 For a first UI change, open **Warehouse → Floor monitor** and replay **Turn entry** at each deck height. The native trial folders supply command and pose samples, `operator_ui/lift_records.py` joins these to five camera receipts, and `operator_ui/static/floor_monitor.js` displays the selected run. After exporting the site, use `node operator_ui/check_floor_monitor.mjs <python> <browser> submission/LoadWise-Rover.html results/rover-site` to exercise the camera, floor plan, orbit, follow view and playback. [Source records](../results/platform-lift/README.md) · [Reviewer walkthrough](../submission/REVIEW.md)
 
-The current judge console lives on `feat/raised-rack-cassette`, which builds on the QNX native verification work. The canonical repository is private and its default branch is `main`. Review this candidate in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover)
+The UHD screening room lives on `feat/native-4k-review`, stacked on the judge console in `feat/raised-rack-cassette`. The canonical repository is private and its default branch is `main`. Review this candidate in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover) · [Screening room and capture guide](MASTER_CAPTURE.md)
 
 ```sh
-git clone --depth 1 --branch feat/raised-rack-cassette https://github.com/jeerun/loadwise-rover.git loadwise-review
+git clone --depth 1 --branch feat/native-4k-review https://github.com/jeerun/loadwise-rover.git loadwise-review
 cd loadwise-review
 python scripts/host.py preflight
 python scripts/host.py test
