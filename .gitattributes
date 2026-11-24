@@ -81,3 +81,9 @@ submission/Scout-QNX.html -text
 results/scout-arm/**/world.sdf -text
 results/scout-balanced/**/world.sdf -text
 submission/Scout-Floor.html -text
+
+# These capture and GPU control receipts are hashed as recorded bytes.
+results/replay-cameras/render.json -text
+results/replay-cameras/motion/receipt.json -text
+results/gpu-proposal/**/*.json -text
+results/gpu-proposal/audit.json -text
