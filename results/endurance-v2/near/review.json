@@ -1,0 +1,1065 @@
+{
+  "schema": "loadwise-factory-station-review/1",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "route_id": "cell-a",
+  "route": {
+    "title": "Receiving A",
+    "exit_leg_m": 1.0,
+    "stop_line_midpoint_xy_m": [
+      5.45,
+      1.95
+    ],
+    "approach_heading_rad": 1.5707963267948966,
+    "route_id": "cell-a",
+    "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+    "end_s_m": 6.992256510455151,
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "turn": {
+      "entry_x_m": 4.5,
+      "center_xy_m": [
+        4.5,
+        0.95
+      ],
+      "radius_m": 0.95,
+      "angle_rad": 1.5707963267948966
+    }
+  },
+  "plan_sha256_lf": "2e04fb4e970ac02df57d711fb4f2d4b32fc7f43f2d3342a4e80ee062d7b5213c",
+  "deployment_sha256": "9263264e77acf1350f7b7d9dbb0b0318ce83ecb6f05c3d8a15a64000a505763d",
+  "records": {
+    "low_centered-nominal": {
+      "case": "low_centered-nominal",
+      "run_id": "curve-715da9240e014da9",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "nominal",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 3.64,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.08811459042111203,
+      "max_gap_m": -7.622395770123802e-11,
+      "peak_speed_mps": 3.1499946902933083,
+      "max_cross_track_m": 0.2063290125285073,
+      "peak_abs_roll_deg": 1.2925290025803104e-06,
+      "peak_abs_pitch_deg": 2.1182391483120646e-07,
+      "peak_contact_slip_mps": 0.9955592675456787,
+      "min_predicted_margin_m": 0.06268443544135696,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "NOMINAL": 180
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "NOMINAL": 180
+      },
+      "host_expiry_samples": 2,
+      "joined": 169,
+      "source_age_upper_bound": {
+        "samples": 169,
+        "max_ms": 62.38179998379201,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 183,
+      "pose_steps": 3641,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 271,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 28,
+          "max": 41
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.83340001082979,
+          "p95": 31.469700013985857,
+          "max": 61.49589997949079
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6601238507148088,
+      "source": {
+        "receipt": "low_centered-nominal/native.json",
+        "mission": "low_centered-nominal/mission.json",
+        "trace": "low_centered-nominal/trace.csv",
+        "packets": "low_centered-nominal/packets.csv.gz",
+        "poses": "low_centered-nominal/poses.json.gz",
+        "receipt_sha256": "06408db934f769dc87eea4c19d244c6e7d872f6f5ac87e98d2d96e8b46b8a346"
+      },
+      "turn_mid": {
+        "time_s": 2.5,
+        "s_m": 5.263790682353127,
+        "requested_mps": 2.8649646256333647,
+        "approved_mps": 2.914047519482719,
+        "measured_mps": 3.004877425464261,
+        "reason": "NOMINAL",
+        "source_seq": 124,
+        "command_seq": 186
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-715da9240e014da9",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 182,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "06408db934f769dc87eea4c19d244c6e7d872f6f5ac87e98d2d96e8b46b8a346",
+        "packet_sha256": "8b9642ed3be7225f076d464519e8fd46086e258993c6b4b4e8212f87167ea0d2"
+      }
+    },
+    "low_centered-conservative": {
+      "case": "low_centered-conservative",
+      "run_id": "curve-3deb8c549c21abab",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.72,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16443061741644893,
+      "max_gap_m": -7.622395770123802e-11,
+      "peak_speed_mps": 3.1360178966707477,
+      "max_cross_track_m": 0.07214554459442546,
+      "peak_abs_roll_deg": 3.964521899170635e-07,
+      "peak_abs_pitch_deg": 1.7213122573388498e-07,
+      "peak_contact_slip_mps": 0.11006136613844168,
+      "min_predicted_margin_m": 0.19664607298317674,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 79,
+        "TURN": 91,
+        "INFEASIBLE": 8,
+        "DOCK": 56
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 224,
+        "STEER_LIMIT": 10
+      },
+      "host_expiry_samples": 2,
+      "joined": 224,
+      "source_age_upper_bound": {
+        "samples": 224,
+        "max_ms": 61.032200010027736,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 237,
+      "pose_steps": 4721,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 353,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 38
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.756899981293827,
+          "p95": 30.67089998512529,
+          "max": 32.12150000035763
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6676920899298359,
+      "source": {
+        "receipt": "low_centered-conservative/native.json",
+        "mission": "low_centered-conservative/mission.json",
+        "trace": "low_centered-conservative/trace.csv",
+        "packets": "low_centered-conservative/packets.csv.gz",
+        "poses": "low_centered-conservative/poses.json.gz",
+        "receipt_sha256": "e6ed7d1a095003a829c89c5138cda00c46efa6c2f89e73fe4d0a9d553293f9ab"
+      },
+      "turn_mid": {
+        "time_s": 2.98,
+        "s_m": 5.236829165327078,
+        "requested_mps": 2.8893290215318124,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5256662747805876,
+        "reason": "TURN",
+        "source_seq": 148,
+        "command_seq": 223
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-3deb8c549c21abab",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 236,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "e6ed7d1a095003a829c89c5138cda00c46efa6c2f89e73fe4d0a9d553293f9ab",
+        "packet_sha256": "294bcf426e734f2200b5ac92253b3ba9137b2ac1f1ba091f4b1b043da748b936"
+      }
+    },
+    "low_centered-adaptive": {
+      "case": "low_centered-adaptive",
+      "run_id": "curve-34c539e1ac8e4132",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.26,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16492893912678586,
+      "max_gap_m": -7.622395770123802e-11,
+      "peak_speed_mps": 3.1480484895339695,
+      "max_cross_track_m": 0.06643634484585448,
+      "peak_abs_roll_deg": 1.0068046224615634e-06,
+      "peak_abs_pitch_deg": 1.6404140645320717e-07,
+      "peak_contact_slip_mps": 0.3226266386341688,
+      "min_predicted_margin_m": 0.07785671634267816,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 85,
+        "TURN": 52,
+        "DOCK": 58,
+        "INFEASIBLE": 16
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 211
+      },
+      "host_expiry_samples": 2,
+      "joined": 194,
+      "source_age_upper_bound": {
+        "samples": 194,
+        "max_ms": 61.950900020543486,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 214,
+      "pose_steps": 4261,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 315,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 28,
+          "max": 44
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.71080000861548,
+          "p95": 30.825900001218542,
+          "max": 61.61400000564754
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6664493612383894,
+      "source": {
+        "receipt": "low_centered-adaptive/native.json",
+        "mission": "low_centered-adaptive/mission.json",
+        "trace": "low_centered-adaptive/trace.csv",
+        "packets": "low_centered-adaptive/packets.csv.gz",
+        "poses": "low_centered-adaptive/poses.json.gz",
+        "receipt_sha256": "ee8816df1c047c5082387fb3cc73128a17260b99f0705eae4b678ec9ed14089d"
+      },
+      "turn_mid": {
+        "time_s": 2.68,
+        "s_m": 5.2577804038174705,
+        "requested_mps": 2.8704138646745596,
+        "approved_mps": 2.282065179283887,
+        "measured_mps": 2.250143452794833,
+        "reason": "TURN",
+        "source_seq": 133,
+        "command_seq": 199
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-34c539e1ac8e4132",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 213,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "ee8816df1c047c5082387fb3cc73128a17260b99f0705eae4b678ec9ed14089d",
+        "packet_sha256": "87ae1eca7bba46009c8de0d2e34ccafb15f09a271ace901dbb93c555bb5562aa"
+      }
+    },
+    "raised_centered-nominal": {
+      "case": "raised_centered-nominal",
+      "run_id": "curve-f302662102623d64",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "nominal",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 3.82,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.12092292689677642,
+      "max_gap_m": 0.0006947319961677495,
+      "peak_speed_mps": 3.149994690280578,
+      "max_cross_track_m": 0.4569158418107371,
+      "peak_abs_roll_deg": 0.0754151588682287,
+      "peak_abs_pitch_deg": 0.0008564757853284626,
+      "peak_contact_slip_mps": 33.39432312806349,
+      "min_predicted_margin_m": -0.053275601101628545,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "NOMINAL": 189
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "NOMINAL": 189
+      },
+      "host_expiry_samples": 2,
+      "joined": 180,
+      "source_age_upper_bound": {
+        "samples": 180,
+        "max_ms": 61.864900005981326,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 192,
+      "pose_steps": 3821,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 281,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 30,
+          "max": 48
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.376099992077798,
+          "p95": 30.359099997440353,
+          "max": 59.95569998049177
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6741709172466748,
+      "source": {
+        "receipt": "raised_centered-nominal/native.json",
+        "mission": "raised_centered-nominal/mission.json",
+        "trace": "raised_centered-nominal/trace.csv",
+        "packets": "raised_centered-nominal/packets.csv.gz",
+        "poses": "raised_centered-nominal/poses.json.gz",
+        "receipt_sha256": "958f5f1ed3925770568f2b8fa6aff1b033904991e26d904b68f10d94470afc37"
+      },
+      "turn_mid": {
+        "time_s": 2.5,
+        "s_m": 5.252746981061586,
+        "requested_mps": 2.874969487289655,
+        "approved_mps": 2.921360175306062,
+        "measured_mps": 2.962129292594099,
+        "reason": "NOMINAL",
+        "source_seq": 124,
+        "command_seq": 186
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-f302662102623d64",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 191,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "958f5f1ed3925770568f2b8fa6aff1b033904991e26d904b68f10d94470afc37",
+        "packet_sha256": "5b2969ec2b171d6afcd2c2035b27a82362190b18a1ee2634549a80eac87db288"
+      }
+    },
+    "raised_centered-conservative": {
+      "case": "raised_centered-conservative",
+      "run_id": "curve-c0c87c446cc576e4",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.72,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16450900313344885,
+      "max_gap_m": -3.072636589607214e-11,
+      "peak_speed_mps": 3.1360178966000047,
+      "max_cross_track_m": 0.07265320358489369,
+      "peak_abs_roll_deg": 3.182716399248367e-07,
+      "peak_abs_pitch_deg": 1.4383658704860143e-07,
+      "peak_contact_slip_mps": 0.11426314290912976,
+      "min_predicted_margin_m": 0.12365943013447808,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 79,
+        "TURN": 92,
+        "INFEASIBLE": 8,
+        "DOCK": 55
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 224,
+        "STEER_LIMIT": 10
+      },
+      "host_expiry_samples": 2,
+      "joined": 225,
+      "source_age_upper_bound": {
+        "samples": 225,
+        "max_ms": 32.57560000545345,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 237,
+      "pose_steps": 4721,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 352,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 24,
+          "max": 27
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.530699976021424,
+          "p95": 30.736399989109486,
+          "max": 31.518600007984787
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6699311564882948,
+      "source": {
+        "receipt": "raised_centered-conservative/native.json",
+        "mission": "raised_centered-conservative/mission.json",
+        "trace": "raised_centered-conservative/trace.csv",
+        "packets": "raised_centered-conservative/packets.csv.gz",
+        "poses": "raised_centered-conservative/poses.json.gz",
+        "receipt_sha256": "5f7a1185d2e773d0b2ab6684e780ac2b048d0314041818d8e33677bd3cb8ed5d"
+      },
+      "turn_mid": {
+        "time_s": 2.98,
+        "s_m": 5.235176504599749,
+        "requested_mps": 2.8908158070773196,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.525838124873706,
+        "reason": "TURN",
+        "source_seq": 148,
+        "command_seq": 222
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-c0c87c446cc576e4",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 236,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "5f7a1185d2e773d0b2ab6684e780ac2b048d0314041818d8e33677bd3cb8ed5d",
+        "packet_sha256": "912d3e9b2ab05637f07dde51ceb02d951692f682efe5622dbbce89b37ae545b7"
+      }
+    },
+    "raised_centered-adaptive": {
+      "case": "raised_centered-adaptive",
+      "run_id": "curve-9c0e36669acfdc65",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.52,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.164969581731361,
+      "max_gap_m": -3.072636589607214e-11,
+      "peak_speed_mps": 3.142747206603851,
+      "max_cross_track_m": 0.08058218349011348,
+      "peak_abs_roll_deg": 4.4242905593435276e-07,
+      "peak_abs_pitch_deg": 1.4193240089836976e-07,
+      "peak_contact_slip_mps": 0.18387403103504366,
+      "min_predicted_margin_m": 0.07628604655979337,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 81,
+        "TURN": 80,
+        "DOCK": 55,
+        "INFEASIBLE": 8
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 222,
+        "STEER_LIMIT": 2
+      },
+      "host_expiry_samples": 2,
+      "joined": 214,
+      "source_age_upper_bound": {
+        "samples": 214,
+        "max_ms": 33.32559998286888,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 227,
+      "pose_steps": 4521,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 342,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 32
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.88699998240918,
+          "p95": 31.10480000032112,
+          "max": 32.28230000240728
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6619078742907729,
+      "source": {
+        "receipt": "raised_centered-adaptive/native.json",
+        "mission": "raised_centered-adaptive/mission.json",
+        "trace": "raised_centered-adaptive/trace.csv",
+        "packets": "raised_centered-adaptive/packets.csv.gz",
+        "poses": "raised_centered-adaptive/poses.json.gz",
+        "receipt_sha256": "bc64f124a39c7472e61f1a2676f413ea30db6d58018949a037766ce85652209e"
+      },
+      "turn_mid": {
+        "time_s": 2.86,
+        "s_m": 5.234159080317326,
+        "requested_mps": 2.8917307337849922,
+        "approved_mps": 1.7732290872840697,
+        "measured_mps": 1.7552369310101086,
+        "reason": "TURN",
+        "source_seq": 142,
+        "command_seq": 216
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-9c0e36669acfdc65",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 226,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "bc64f124a39c7472e61f1a2676f413ea30db6d58018949a037766ce85652209e",
+        "packet_sha256": "f08d2d931c3d30adb7872d096917b047c19f6d654aa6b69f3286d307b7514dca"
+      }
+    },
+    "raised_offset-nominal": {
+      "case": "raised_offset-nominal",
+      "run_id": "curve-332a16922ee3d1c1",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "nominal",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "rollover",
+      "duration_s": 2.92,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 1.0032187492399025,
+      "max_gap_m": 0.4675285531051214,
+      "peak_speed_mps": 3.1499923519340896,
+      "max_cross_track_m": 0.3190192537559195,
+      "peak_abs_roll_deg": 62.28876626879391,
+      "peak_abs_pitch_deg": 0.06866444578938262,
+      "peak_contact_slip_mps": 5.187521862827952,
+      "min_predicted_margin_m": -0.34318158696763734,
+      "wheel_gap_gt_10mm_samples": 23,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "NOMINAL": 144
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "NOMINAL": 144
+      },
+      "host_expiry_samples": 2,
+      "joined": 144,
+      "source_age_upper_bound": {
+        "samples": 144,
+        "max_ms": 33.66150000854395,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 147,
+      "pose_steps": 2921,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 211,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 24,
+          "max": 29
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.61140001914464,
+          "p95": 30.08409999893047,
+          "max": 32.68380000372417
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6884937020038608,
+      "source": {
+        "receipt": "raised_offset-nominal/native.json",
+        "mission": "raised_offset-nominal/mission.json",
+        "trace": "raised_offset-nominal/trace.csv",
+        "packets": "raised_offset-nominal/packets.csv.gz",
+        "poses": "raised_offset-nominal/poses.json.gz",
+        "receipt_sha256": "6699e8b95e1791e7579848b8b31ea36dad2fcc8240ec032885303668c3f16b97"
+      },
+      "turn_mid": {
+        "time_s": 2.5,
+        "s_m": 5.228954201338019,
+        "requested_mps": 2.8964067406718086,
+        "approved_mps": 2.940582229422407,
+        "measured_mps": 2.8294476240190405,
+        "reason": "NOMINAL",
+        "source_seq": 124,
+        "command_seq": 181
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-332a16922ee3d1c1",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 146,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": false,
+        "source_native_sha256": "6699e8b95e1791e7579848b8b31ea36dad2fcc8240ec032885303668c3f16b97",
+        "packet_sha256": "8d022e7e37491bc454bdbed6f168929a0b85945fdd580626afc5a40af477f9cd"
+      }
+    },
+    "raised_offset-conservative": {
+      "case": "raised_offset-conservative",
+      "run_id": "curve-2e7f65508c3bcbfc",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "timeout",
+      "duration_s": 25.0,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.5920164514723689,
+      "max_gap_m": 9.132897607899704e-07,
+      "peak_speed_mps": 3.1360178976683803,
+      "max_cross_track_m": 0.13218881134128235,
+      "peak_abs_roll_deg": 0.00014369748570168406,
+      "peak_abs_pitch_deg": 6.447790503145896e-07,
+      "peak_contact_slip_mps": 0.4222453254606894,
+      "min_predicted_margin_m": 0.027119049207435242,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 3,
+        "REARM": 1,
+        "CLEAR": 79,
+        "TURN": 83,
+        "INFEASIBLE": 3,
+        "HOST_REARM": 1082
+      },
+      "steering_reason_counts": {
+        "STOP": 1086,
+        "CLEAR": 144,
+        "STEER_LIMIT": 21
+      },
+      "host_expiry_samples": 3,
+      "joined": 162,
+      "source_age_upper_bound": {
+        "samples": 162,
+        "max_ms": 62.1161999986507,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 1251,
+      "pose_steps": 25001,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 1874,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 29,
+          "max": 47
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.431700007990003,
+          "p95": 30.72089998750016,
+          "max": 145.12679999461398
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6614979328072865,
+      "source": {
+        "receipt": "raised_offset-conservative/native.json",
+        "mission": "raised_offset-conservative/mission.json",
+        "trace": "raised_offset-conservative/trace.csv",
+        "packets": "raised_offset-conservative/packets.csv.gz",
+        "poses": "raised_offset-conservative/poses.json.gz",
+        "receipt_sha256": "8351ab9b46db74c48046eef492f98ba2531e68afeb6c994ac5524cb5cbf05ae9"
+      },
+      "turn_mid": {
+        "time_s": 3.0,
+        "s_m": 5.252475352161751,
+        "requested_mps": 2.875215126408054,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5305870124572658,
+        "reason": "TURN",
+        "source_seq": 149,
+        "command_seq": 224
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-2e7f65508c3bcbfc",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 1250,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": false,
+        "source_native_sha256": "8351ab9b46db74c48046eef492f98ba2531e68afeb6c994ac5524cb5cbf05ae9",
+        "packet_sha256": "f7d2bdd6a1b3c2ee2fc7e882ffa0c9f28b4703c654016a580b090790964ccb3a"
+      }
+    },
+    "raised_offset-adaptive": {
+      "case": "raised_offset-adaptive",
+      "run_id": "curve-0d532904a5ef9913",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.7,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16706986682497238,
+      "max_gap_m": -2.6979793399384278e-11,
+      "peak_speed_mps": 3.1360178965548893,
+      "max_cross_track_m": 0.09359379498524056,
+      "peak_abs_roll_deg": 4.6566484977928653e-07,
+      "peak_abs_pitch_deg": 1.4895840461220864e-07,
+      "peak_contact_slip_mps": 0.20173371279462993,
+      "min_predicted_margin_m": 0.06076781410342455,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 79,
+        "TURN": 91,
+        "INFEASIBLE": 11,
+        "DOCK": 52
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 214,
+        "STEER_LIMIT": 19
+      },
+      "host_expiry_samples": 2,
+      "joined": 222,
+      "source_age_upper_bound": {
+        "samples": 222,
+        "max_ms": 62.16240000119433,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 236,
+      "pose_steps": 4701,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 346,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 29,
+          "max": 48
+        },
+        "host_arrival_period_ms": {
+          "p50": 29.782199999317527,
+          "p95": 30.9863000002224,
+          "max": 60.55670001660474
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6654767600926078,
+      "source": {
+        "receipt": "raised_offset-adaptive/native.json",
+        "mission": "raised_offset-adaptive/mission.json",
+        "trace": "raised_offset-adaptive/trace.csv",
+        "packets": "raised_offset-adaptive/packets.csv.gz",
+        "poses": "raised_offset-adaptive/poses.json.gz",
+        "receipt_sha256": "400196171dd475980a84ff1160b749039c340757c87c24de11f55410e259b8a2"
+      },
+      "turn_mid": {
+        "time_s": 3.0,
+        "s_m": 5.252965978554338,
+        "requested_mps": 2.8747714284590056,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5323578908126971,
+        "reason": "TURN",
+        "source_seq": 149,
+        "command_seq": 221
+      },
+      "station": {
+        "schema": "loadwise-factory-station-audit/1",
+        "run_id": "curve-0d532904a5ef9913",
+        "route_id": "cell-a",
+        "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+        "checked_state_packets": 235,
+        "max_clearance_disagreement_m": 0.0,
+        "end_s_m": 6.992256510455151,
+        "stop_line_midpoint_xy_m": [
+          5.45,
+          1.95
+        ],
+        "dock_predicates_met": true,
+        "source_native_sha256": "400196171dd475980a84ff1160b749039c340757c87c24de11f55410e259b8a2",
+        "packet_sha256": "7462e4d7faad2dfc2bc5d4ece6a36bf08ff3e4d67bfde8766839c5de50a39423"
+      }
+    }
+  },
+  "ranked_docked_policies": {
+    "low_centered": [
+      {
+        "policy": "nominal",
+        "run_id": "curve-715da9240e014da9",
+        "duration_s": 3.64
+      },
+      {
+        "policy": "adaptive",
+        "run_id": "curve-34c539e1ac8e4132",
+        "duration_s": 4.26
+      },
+      {
+        "policy": "conservative",
+        "run_id": "curve-3deb8c549c21abab",
+        "duration_s": 4.72
+      }
+    ],
+    "raised_centered": [
+      {
+        "policy": "nominal",
+        "run_id": "curve-f302662102623d64",
+        "duration_s": 3.82
+      },
+      {
+        "policy": "adaptive",
+        "run_id": "curve-9c0e36669acfdc65",
+        "duration_s": 4.52
+      },
+      {
+        "policy": "conservative",
+        "run_id": "curve-c0c87c446cc576e4",
+        "duration_s": 4.72
+      }
+    ],
+    "raised_offset": [
+      {
+        "policy": "adaptive",
+        "run_id": "curve-0d532904a5ef9913",
+        "duration_s": 4.7
+      }
+    ]
+  }
+}

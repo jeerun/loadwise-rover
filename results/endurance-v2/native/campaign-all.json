@@ -1,0 +1,50 @@
+{
+  "plan_sha256": "641fc5c1afa2169b77c1e66ea56c522346e1539e5f60651367d0499148a64a82",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "trials": [
+    {
+      "case": "raised_offset-adaptive",
+      "exit": 0
+    },
+    {
+      "case": "low_centered-nominal",
+      "exit": 0
+    },
+    {
+      "case": "raised_centered-nominal",
+      "exit": 1
+    },
+    {
+      "case": "raised_offset-nominal",
+      "exit": 0
+    },
+    {
+      "case": "low_centered-conservative",
+      "exit": 0
+    },
+    {
+      "case": "raised_centered-conservative",
+      "exit": 0
+    },
+    {
+      "case": "raised_offset-conservative",
+      "exit": 0
+    },
+    {
+      "case": "low_centered-adaptive",
+      "exit": 0
+    },
+    {
+      "case": "raised_centered-adaptive",
+      "exit": 0
+    },
+    {
+      "case": "raised_offset-adaptive-loss",
+      "exit": 0
+    },
+    {
+      "case": "raised_offset-adaptive-fine",
+      "exit": 0
+    }
+  ]
+}

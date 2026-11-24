@@ -1,0 +1,27 @@
+{
+  "schema": "loadwise-endurance-nominal-repeat-plan/1",
+  "registered_before_execution": true,
+  "purpose": "Check whether the two unfavorable nominal factory-transfer outcomes reproduce under independently sampled QNX/Gazebo timing and a smaller physical timestep.",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "primary_step_s": 0.001,
+  "repeated_step_s": 0.0005,
+  "control_period_s": 0.02,
+  "common": "Same 30 kg carton, route, planner, policy, actuator caps, QNX service build, fresh run, original 25 s mission deadline and original terminal criteria. Keep every result.",
+  "cases": {
+    "raised_offset": {
+      "source_run": "curve-341361d0fd088b38",
+      "outcome": "rollover",
+      "predicate": "Observed absolute roll or pitch >=60 degrees while a live nominal moving command is applied.",
+      "time_difference_s": 0.65,
+      "max_gap_difference_m": 0.12
+    },
+    "raised_centered": {
+      "outcome": "timeout",
+      "predicate": "No dock by 25 s and a host-side rearm latch arises while moving, with the rover stopped and still disarmed at the terminal observation.",
+      "moving_threshold_mps": 0.5,
+      "terminal_speed_mps": 0.03,
+      "source_run": "curve-a2cf41c04314681f"
+    }
+  },
+  "interpretation": "Report physical outcome and stricter matching-predicate verdict separately. Smaller timestep changes host load; report guest cadence, host ingress and real-time factor. A different outcome or reason is a non-reproduction, never a replacement for the first observation."
+}

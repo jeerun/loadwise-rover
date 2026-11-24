@@ -39,6 +39,8 @@ class PoseCapture:
                     pose_components=["x", "y", "z", "qx", "qy", "qz", "qw"], link_order=LINK_ORDER,
                     physics_step_s=mission["step_s"], settle_s=0.5, world_sha256=mission["world_sha256"],
                     frames=self.frames)
+        if "model_id" in mission:
+            data.update(model_id=mission["model_id"], model_sha256=mission["model_sha256"])
         with gzip.open(path, "wt", encoding="utf-8", compresslevel=5) as out:
             json.dump(data, out, allow_nan=False, separators=(",", ":"))
         return dict(file=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),

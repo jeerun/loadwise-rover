@@ -1,0 +1,71 @@
+# Endurance native motion control
+
+The Windows host reads Gazebo link states and proposes a path-tracking speed and curvature. A QNX 8.0 x86_64 process approves target speed, signed curvature and longitudinal acceleration. Four independent steering joints and four spin joints receive bounded torques from the host's actuator adapter. The packet log binds each applied positive target to the actual QNX command and its originating observation. [Physical adapter](../gazebo_bridge/endurance_plant.py) · [Controller](../route_net/law.hpp) · [Native service](../runtime/governord.cpp)
+
+## Model identity and clocks
+
+The original route service uses LW2. A separate build configuration selects LW3, its compiled profile table and the canonical Endurance model digest. The three placement names are intentionally shared across generations. A digest is the SHA-256 of the full UTF-8 vehicle JSON encoded with sorted keys and compact separators.
+
+| LW3 UDP frame | Fields extending the corresponding LW2 frame (zero-based) |
+| --- | --- |
+| H, hello | Model ID 4, model digest 5 |
+| P, native freshness challenge | Same four-field layout |
+| S, observed state and proposed motion | Model ID 22, model digest 23 |
+| C, approved control | Model ID 17, model digest 18 |
+
+Wrong-model hello messages do not pair. A current, well-addressed state carrying the wrong configuration puts the native governor into its disarmed state. Response identity is checked again at the actuator before its source-sample lease can be updated. Rearming requires a newer deliberate generation and two distinct healthy observations. Repeated replies cannot extend a sample's 100 ms lease. The deployment probe exercised the previous correct model digest with the current run ID and `low_centered` name. [Native UDP capture](../results/endurance-v2/native-model-rejection.json) · [Versioned native law](../route_net/endurance_law.hpp) · [Host guard](../route_net/client.py)
+
+Simulation time indexes physical states. The host uses its own monotonic clock for command leases, ingress and the supervised process-exit upper bound. QNX uses guest-local time for periodic pulse releases, command age and cadence. Native message passing joins the receiver and governor. Each run retains the actual receiver/governor PIDs, thread states and governor timers reported by `pidin`. [Runtime and IPC implementation](../runtime/governord.cpp) · [Independent host lease](../runtime/wire.py)
+
+## Reproduce on the licensed workstation
+
+Use the portable repository Python, QNX SDP 8.0, C++17 and the project's locked Gazebo Harmonic environment. The experiment used the Windows-hosted QNX x86_64 compiler variant `gcc_ntox86_64`, verified by `q++ -Vgcc_ntox86_64 --version` as toolchain 12.2.0. The guest reported QNX 8.0.0, x86pc, x86_64. Start the verified target, use its own pinned known-hosts entry, and set `LW_OWNER_CONFIG` to the private per-workstation SSH config and `LW_PIXI_MANIFEST` to the existing Gazebo manifest. Use a current passed same-guest proof via `--proof` when reproducing on another target. [Guest setup](QNX_VM_WINDOWS.md) · [Source and binary evidence](../results/endurance-v2/native-build.json)
+
+From the repository root in the QNX SDP environment:
+
+```text
+python route_net/build.py --model endurance-v2 --qnx-target gcc_ntox86_64
+python -m unittest route_net.test_endurance route_net.test_client
+```
+
+In PowerShell use a new output directory for every reproduction. The reviewed native driver refuses to overwrite trials or deployment receipts. The physical plan binds the canonical model hash before execution.
+
+```powershell
+$trialRoot = 'build/my-endurance-run'
+python -m gazebo_bridge.endurance_campaign --deploy --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json"
+python -m gazebo_bridge.endurance_identity_probe --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --stale-deployment results/endurance-v2/native-attempt-01/native-build.json --out "$trialRoot/identity.json"
+pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.endurance_campaign --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --out "$trialRoot/native"
+python -m gazebo_bridge.endurance_review --folder "$trialRoot/native" --deployment "$trialRoot/deployment.json"
+```
+
+The primary comparison uses a fixed 1 ms physics step, a 20 ms control period and a separate native process per trial. The 0.5 ms validation repeat retains every intermediate physical step even when rendering is disabled. Run `--only raised_offset-adaptive-loss` to replay the scoped guest termination independently. The target supervisor accepts a stop request only for the run and PID it launched. The host continues simulation while the guest process exits and applies finite wheel braking when the last authorized command expires. The previously working LW2 host build remains available via `python route_net/build.py`.
+
+## Interpreting the record
+
+Use `mission.json` for terminal observations and `native.json` for native receipts. An experiment can have fully verified native attribution and still fail the mission. Wheel gap is the geometric signed floor clearance of the oriented physical cylinder. Contact-point speed is kinematic slip for wheels near the plane. These measurements are distinct from the analytical support margin and from load-cell forces. The test route has a virtual docking line and no obstacle impact test. Required operating conditions and the registered acceptance thresholds are in the plan. [Native trial plan](../results/endurance-v2/native-plan.json) · [Original steering failure](../results/endurance-v2/native-attempt-01/README.md)
+
+## Factory transfer results
+
+One 30 kg carton and a 61.64 kg gross vehicle followed the same left-turn approach to a virtual dock. All six conservative and profile-aware trials docked. The low configuration completed the route 0.66 simulated seconds sooner under adaptive control. The raised-offset case took the same time under both policies. Each cell below represents one run with independently sampled native decisions. [Recomputed comparison with IDs and source files](../results/endurance-v2/native/review.json)
+
+| Placement | Nominal | Fixed conservative | Profile aware |
+| --- | --- | --- | --- |
+| Low centered | Docked, 4.38 s | Docked, 5.74 s | Docked, 5.08 s |
+| Raised centered | Timed out at 25.00 s after the host rearm latch | Docked, 5.70 s | Docked, 5.46 s |
+| Raised offset | Rollover, 2.92 s | Docked, 5.72 s | Docked, 5.72 s |
+
+In the raised-centered nominal trial the host was already disarmed when the first substantial steering request arose. Its command-to-sample integrity checks passed but its governed-turn integration check failed. The original raised-offset nominal rollover reached 62.29° roll and 0.468 m maximum observed wheel clearance under an active nominal command. The preregistered 0.5 ms raised-offset adaptive repeat docked at 5.78 s and passed the four outcome, timing, speed and wheel-gap tolerances. The two additional nominal predicate repeats use a separately frozen plan. [Nominal repeat plan](../results/endurance-v2/nominal-repeat-plan.json)
+
+The additional 0.5 ms nominal trial reproduced the raised-offset rollover at 2.92 s, with 62.11° roll and 0.467 m wheel clearance. The raised-centered nominal timeout did not reproduce. That fresh run docked at 4.92 s with no moving rearm latch. [Rollover repeat](../results/endurance-v2/validation/raised_offset-nominal-fine/predicate.json) · [Docked repeat](../results/endurance-v2/validation/raised_centered-nominal-fine/predicate.json)
+
+The actual QNX process received SIGTERM at 3.113 m/s. The host lease expired 72.15 ms after the stop request. The host recorded 91 control samples after confirmed guest process exit, including 89 with finite braking. The rover covered 2.610 m along the route from the request to a terminal speed of 0.0029 m/s. The velocity at termination and the remaining lease explain why this distance includes travel before braking. [Native guest exit](../results/endurance-v2/native/raised_offset-adaptive-loss/native.json) · [Physical trace](../results/endurance-v2/native/raised_offset-adaptive-loss/trace.csv)
+
+## Receiving station selection
+
+Both missions start at (0, 0) m and share the first 4.5 m and the 0.95 m radius turn. Receiving A has a 1.00 m exit leg and a stop-line center at (5.45, 1.95) m. Receiving B has a 3.20 m exit leg and a stop-line center at (5.45, 4.15) m. The case deck is locked at 260 mm or 680 mm for the transfer. Loading takes place at an external station. [Station geometry](../sim/factory_destinations.json)
+
+Receiving A was physically rerun for all nine combinations. Its 2,915 transmitted observation packets matched the independently reconstructed station clearance and planner proposal. For a low-centered load the nominal, conservative and adaptive runs docked in 3.64, 4.72 and 4.26 s. For a raised-centered load the times were 3.82, 4.72 and 4.52 s. For the raised-offset load the nominal policy rolled over at 2.92 s, the fixed conservative trial timed out at 25.00 s, and the adaptive trial docked at 4.70 s. The job sheet can rank the observed successful runs for each specific station and placement. [Station A results and packet audits](../results/endurance-v2/near/review.json)
+
+```powershell
+pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.factory_station_campaign --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --out "$trialRoot/near"
+```

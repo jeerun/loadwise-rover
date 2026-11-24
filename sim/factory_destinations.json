@@ -1,0 +1,13 @@
+{
+  "schema": "loadwise-factory-destinations/1",
+  "vehicle_id": "endurance-v2",
+  "frame": "Factory floor R1 in metres. The vehicle departs (0,0) facing +X. +Y is to its left, +Z is up.",
+  "origin_m": [0,0,0],
+  "turn": {"entry_x_m":4.5,"center_xy_m":[4.5,0.95],"radius_m":0.95,"angle_rad":1.5707963267948966},
+  "service": "An external station handles the carton while the vehicle is stopped. Each deck level is mechanically locked for the transfer route.",
+  "deck_top_m": {"low_centered":0.260,"raised_centered":0.680,"raised_offset":0.680},
+  "stations": {
+    "cell-a": {"title":"Receiving A","exit_leg_m":1.0,"stop_line_midpoint_xy_m":[5.45,1.95],"approach_heading_rad":1.5707963267948966},
+    "cell-b": {"title":"Receiving B","exit_leg_m":3.2,"stop_line_midpoint_xy_m":[5.45,4.15],"approach_heading_rad":1.5707963267948966}
+  }
+}

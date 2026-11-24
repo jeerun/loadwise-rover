@@ -1,0 +1,97 @@
+{
+  "schema": "loadwise-endurance-native/1",
+  "status": "passed",
+  "protocol": "LW3",
+  "run_id": "curve-4a24a669de194124",
+  "profile": "raised_centered",
+  "policy": "nominal",
+  "scenario": "mission",
+  "started_utc": "2026-11-24T23:34:25+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "build_revision_declared": "d4f2e4d0ec7a8ca4b98cc6c55dc1a6b5e03f0f93",
+  "proof_run_id": "lw-577078019b0b4a56",
+  "proof_sha256": "a449f7fd5c0a9ae5d70fc4d084dabd56316eab6760b331c500581a7b16ac2f72",
+  "remote_directory": "/tmp/lw-endurance-7a19561bcc9c8888",
+  "route_governord_sha256": "ef805138db5621661da4700f4e2074af8344c015d1249f335f283d01d7573a74",
+  "launcher_source_sha256": "ff6d4d0bf7e5dfaee6f6d257922be1f8c93a1e5f1e0af42ffe6421c513e7f0df",
+  "ssh_cipher_mac": [
+    "aes256-ctr",
+    "hmac-sha2-256-etm@openssh.com"
+  ],
+  "model_id": "endurance-v2",
+  "model_sha256": "bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c",
+  "deployment_sha256": "c62b9bad02cd2e706abb12bc9ca67cd2773ff3d2e4b6308e8de5353695416e3a",
+  "build_sources_sha256": {
+    "route_net/build.py": "b244d89153514d74662c0552f8a9b33b580af18b9021504ee1d190d0e92b0d7a",
+    "route_net/endurance_law.hpp": "29d7779a54eec6f8734acd37fd50da0283e8db250241d15a4cd631b61d40c108",
+    "route_net/endurance_checks.cpp": "d0116041477a445cf38e44404e4b42236bedd12cb387f3f67a07beeb648a4415",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "runtime/governord.cpp": "eac1a0e9bece74fa837d14d1cf5566bc92cd14fad236505507ae11e0b761234c",
+    "runtime/session.hpp": "eae0e393ac9d933ee29f471ee45415c608d40bc0eaff1038a13095d471493db4",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "sim/parameters.py": "ec163b84366d388dcc767e9459be367a7b349009f3df5778cb0f3e01907c4a9e",
+    "sim/endurance.py": "a973c70f32a8a4042571852eb23960964634c1316e8c1def5727013bf0da5761",
+    "sim/endurance-v2.json": "e6d0b33b91bb83960d640701459e247a8ca5de925b33b364387880ed372e481e"
+  },
+  "guest_binary_verified_this_trial": true,
+  "ready_line": "READY 36306 curve-4a24a669de194124 qnx-pulse governor=104828952 receiver=104841242",
+  "governor_pid": 104828952,
+  "receiver_pid": 104841242,
+  "port": 36306,
+  "pidin": {
+    "commands": "echo governor_threads; pidin -p 104828952 threads; echo status=$?; echo receiver_threads; pidin -p 104841242 threads; echo status=$?; echo governor_timers; pidin -p 104828952 timers; echo status=$?",
+    "stdout": "governor_threads\n     pid tid name                         thread name          STATE          Blocked                     \n104828952   1 ./route_governord            1                    RECEIVE        1                           \nstatus=0\nreceiver_threads\n     pid tid name                         thread name          STATE          Blocked                     \n104841242   1 ./route_governord            1                    SIGWAITINFO                                \nstatus=0\ngovernor_timers\n     pid tid name                         \n104828952   1 ./route_governord            \n\t     0    0    0 MONO --a-  0/20000 0 PULSE 0x40000001:10 0:0\n\nstatus=0\n",
+    "stderr": "",
+    "ssh_exit": 0
+  },
+  "exit_line": "LWEXIT curve-4a24a669de194124 104828952 143 request",
+  "service_wait_status": 143,
+  "stop_request_to_exit_observed_ms": 8.437300013611093,
+  "mission_sha256": "89ca959a8a6a3202a1f87a6410ae054cde3a056e43407d4452e55153dd1c24e3",
+  "trace_sha256": "9694a5a6137a5352065130f8f55d727b62fb272b794dba9895324b90e544e3df",
+  "wire_sha256": "9f1527f70da08c80f72be667e5df662310159d30113bd8da60f59fe614718896",
+  "world_sha256": "f7330d0679b2ad99ae28c766328f6e4476737088946f253e7349b3906a12a0ed",
+  "packet_audit": {
+    "run_id": "curve-4a24a669de194124",
+    "source_sequences": 1013,
+    "received_commands": 1268,
+    "positive_target_samples_joined": 1011,
+    "mismatched_sample_ticks": [],
+    "max_state_send_to_apply_ms": 50.789999979315326,
+    "captured_stream_sha256_matches": true,
+    "complete_stream": true
+  },
+  "packet_timing": {
+    "unique_commands": 1268,
+    "consecutive_pairs": 1267,
+    "missing_within_observed_sequence_range": 0,
+    "duplicate_packets": 0,
+    "out_of_order_packets": 0,
+    "governor_elapsed_period_ms": {
+      "p50": 20,
+      "p95": 24,
+      "max": 29
+    },
+    "host_arrival_period_ms": {
+      "p50": 24.935899971751496,
+      "p95": 25.365699984831735,
+      "max": 51.05459998594597
+    },
+    "quantiles": "nearest rank",
+    "scope": "Consecutive received command sequence IDs; elapsed integer-ms producer stamps and host receipt clock"
+  },
+  "poses_sha256": "f4e99794e5be357e2c7c638beb7382971fb2b1cb518aa80d712f2fd2b4463ab3",
+  "service_output": [
+    "LWOWN curve-4a24a669de194124 104828952",
+    "READY 36306 curve-4a24a669de194124 qnx-pulse governor=104828952 receiver=104841242",
+    "Terminated",
+    "Terminated",
+    "LWEXIT curve-4a24a669de194124 104828952 143 request"
+  ],
+  "ended_utc": "2026-11-24T23:34:55+00:00"
+}

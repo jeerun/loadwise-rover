@@ -57,14 +57,14 @@ def write_json(path, data):
     stage.replace(path)
 
 
-def packet_timing(path):
+def packet_timing(path, version="LW2"):
     received = {}
     duplicates = reordered = 0
     high = -1
     with gzip.open(path, "rt", encoding="ascii", newline="") as stream:
         for record in csv.DictReader(stream):
             parts = record["datagram_ascii"].split()
-            if record["direction"] != "rx" or parts[:2] != ["LW2", "C"]:
+            if record["direction"] != "rx" or parts[:2] != [version, "C"]:
                 continue
             seq = int(parts[3])
             if seq in received:
@@ -220,13 +220,13 @@ class Service:
             self.proc.wait(timeout=5)
 
 
-def trial(args):
+def trial(args, target=None, model_id=None, step_s=0.002, build_proof=None, route=None):
     from gazebo_bridge.network_mission import audit_capture, run
-    from route_net.client import RouteLink
+    from route_net.client import EnduranceLink, RouteLink
 
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
-    target = Target(args)
+    target = target or Target(args)
     rid = "curve-" + secrets.token_hex(8)
     receipt = dict(schema="loadwise-native-route/1", status="in_progress", protocol="LW2", run_id=rid,
                    profile=args.profile, policy=args.policy, scenario=args.scenario, started_utc=utc(),
@@ -236,6 +236,14 @@ def trial(args):
                    launcher_source_sha256=source_sha256(Path(__file__)),
                    ssh_cipher_mac=["aes256-ctr", "hmac-sha2-256-etm@openssh.com"])
     native = out / "native.json"
+    if model_id:
+        from sim.parameters import parameters
+        params = parameters(args.profile, model_id=model_id)
+        receipt.update(schema="loadwise-endurance-native/1", protocol="LW3", model_id=model_id,
+                       model_sha256=params["model_sha256"], build_revision_declared=build_proof["source_revision"],
+                       deployment_sha256=sha(args.deployment), build_sources_sha256=build_proof["source_sha256"])
+    if route:
+        receipt.update(route_id=route["route_id"],route_sha256=route["route_sha256"])
     write_json(native, receipt)
     service = None
     try:
@@ -246,10 +254,13 @@ def trial(args):
         receipt.update(ready_line=service.ready, governor_pid=service.pid, receiver_pid=service.receiver, port=service.port)
         receipt["pidin"] = target.diagnostics(service.pid, service.receiver)
         write_json(native, receipt)
-        with RouteLink((target.guest, service.port), rid, args.profile, args.policy) as link:
+        peer = (target.guest, service.port)
+        frontend = (EnduranceLink(peer, rid, args.profile, args.policy, params) if model_id
+                    else RouteLink(peer, rid, args.profile, args.policy))
+        with frontend as link:
             passed = run(out, args.profile, args.policy, args.scenario, link, None, "qnx-pulse", None, True,
                          terminate_native=(service.stop if args.scenario == "producer-loss" else None),
-                         capture_poses=args.capture_poses)
+                         capture_poses=args.capture_poses,model_id=model_id,step_s=step_s,route=route)
         service.confirm()
         receipt.update(exit_line=service.exit_line, service_wait_status=service.exit_code,
                        stop_request_to_exit_observed_ms=1000 * (service.exit_time - service.request_time))
@@ -257,7 +268,7 @@ def trial(args):
         audit = audit_capture(out, mission)
         receipt.update(mission_sha256=sha(out/"mission.json"), trace_sha256=sha(out/"trace.csv"),
                        wire_sha256=sha(out/"packets.csv.gz"), world_sha256=sha(out/"world.sdf"), packet_audit=audit,
-                       packet_timing=packet_timing(out/"packets.csv.gz"))
+                       packet_timing=packet_timing(out/"packets.csv.gz",receipt["protocol"]))
         if args.capture_poses:
             receipt["poses_sha256"] = sha(out/"poses.json.gz")
             ensure(receipt["poses_sha256"] == mission["pose_capture"]["sha256"], "Pose capture digest mismatch")

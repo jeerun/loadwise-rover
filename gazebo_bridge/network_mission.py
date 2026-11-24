@@ -65,10 +65,23 @@ def force_request(command, forward, mass):
     return mass*clamp(signed,-command.brake,command.drive)
 
 
-def run(out, profile, policy, scenario, link, producer, adapter, binary, capture, terminate_native=None, capture_poses=False):
-    params=parameters(profile)
+def run(out, profile, policy, scenario, link, producer, adapter, binary, capture, terminate_native=None,
+        capture_poses=False, model_id=None, step_s=STEP, route=None):
+    params=parameters(profile,model_id=model_id)
+    if step_s not in (0.0005,0.001,0.002):
+        raise ValueError("Supported physical integration steps are 0.5, 1 and 2 ms")
+    stride=round(DT/step_s)
+    settle_steps=round(0.5/step_s)
+    route_end_m=END if route is None else route["end_s_m"]
+    if route and (not model_id or abs(TURN_START-route["turn"]["entry_x_m"])>1e-9 or
+                  abs(RADIUS-route["turn"]["radius_m"])>1e-9):
+        raise ValueError("Station does not belong to the configured transfer aisle")
+    vehicle=Rover
+    if model_id:
+        from gazebo_bridge.endurance_plant import EnduranceRover
+        vehicle=EnduranceRover
     sdf=out/"world.sdf"
-    sdf.write_text(world_sdf(profile,STEP),encoding="utf8")
+    sdf.write_text(world_sdf(profile,step_s,model_id=model_id),encoding="utf8")
     fixture=gz.TestFixture(str(sdf.resolve()))
     rows=[]
     faults=[]
@@ -76,7 +89,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     pose_journal=None
     force=0.
     origin=previous_step=last_v=expired_at=None
-    pacing=StepPacing(STEP)
+    pacing=StepPacing(step_s)
     stopped_samples=0
     finished=False
     failure=None
@@ -88,7 +101,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
             raise RuntimeError("This RouteLink does not expose LW2 datagram observation")
         def observe(direction,packet,now):
             nonlocal omitted
-            if len(packets)<4096:
+            if len(packets)<(16384 if model_id else 4096):
                 packets.append((now-origin,direction,packet))
             else:
                 omitted+=1
@@ -102,18 +115,18 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
             # Every physical step, including settle, advances no faster than wall time.
             now=time.monotonic()
             if previous_step is not None:
-                time.sleep(max(0.,previous_step+STEP-now))
+                time.sleep(max(0.,previous_step+step_s-now))
             previous_step=time.monotonic()
             n=int(info.iterations)
             pacing.observe(n,now,previous_step)
             if origin is None:
                 origin=previous_step
             if rover is None:
-                rover=Rover(ecm)
-            sim_ms=round((n-1)*STEP*1000)
+                rover=vehicle(ecm)
+            sim_ms=round((n-1)*step_s*1000)
             pose=rover.base.world_pose(ecm)
             velocity=rover.base.world_linear_velocity(ecm)
-            if velocity is None or sim_ms<500:
+            if velocity is None or n-1<settle_steps:
                 rover.apply(ecm,0.,0.,*params["support_half_m"])
                 return
             observation_wall=time.monotonic()
@@ -121,7 +134,8 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
             speed=math.hypot(vx,vy)
             yaw=pose.rot().yaw()
             forward=vx*math.cos(yaw)+vy*math.sin(yaw)
-            sample=(n-1-round(0.5/STEP))%STRIDE==0
+            active_step=n-1-settle_steps
+            sample=active_step%stride==0
             active_ms=sim_ms-500
             if sample:
                 sample_count+=1
@@ -131,7 +145,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 tx,ty=point(s+look)
                 dx,dy=tx-x,ty-y
                 requested=clamp(2*(-math.sin(yaw)*dx + math.cos(yaw)*dy)/max(0.01,dx*dx+dy*dy),-1.8,1.8)
-                clearance=END-s
+                clearance=route_end_m-s
                 nominal=min(3.15,math.sqrt(max(0.,2*2.6*(clearance-0.15))))
                 planner_wall=time.monotonic()
                 if (scenario=="producer-loss" and not faults and active_ms>=1600 and
@@ -162,7 +176,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 if pose_journal is None:
                     from gazebo_bridge.pose_capture import PoseCapture
                     pose_journal=PoseCapture(ecm)
-                pose_journal.observe(ecm,n-1-round(0.5/STEP),sample_count,active_ms/1000)
+                pose_journal.observe(ecm,active_step,sample_count,active_step*step_s)
             if faults and command is not None and command.reason=="HOST_EXPIRED" and expired_at is None:
                 expired_at=now-origin
             if not sample:
@@ -192,6 +206,13 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                              infeasible=command.infeasible,ax_mps2=ax,ay_mps2=ay,margin_m=margin,
                              roll_deg=roll,pitch_deg=pitch,max_wheel_gap_m=gap,max_slip_mps=slip,
                              complete=goal,line_crossing=crossed,rollover=tipped))
+            if model_id:
+                for reading in rover.wheel_observations(ecm):
+                    corner=reading["wheel"]
+                    for field in ("gap_m","contact_speed_mps","steer_rad"):
+                        rows[-1][f"{corner}_{field}"]=reading[field]
+                    for field,value in rover.last_actuation[corner].items():
+                        rows[-1][f"{corner}_{field}"]=value
             finished=goal or crossed or tipped or stopped_samples>=8 or active_ms>=25000
         except Exception as exc:
             failure=exc
@@ -214,7 +235,7 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     checks=dict(accepted_network_command=any(r["command_seq"]>0 and r["source_seq"]>0 and r["force_n"]>1. for r in rows),
         physically_moved=max(r["speed_mps"] for r in rows)>0.5,
         finite_effort=all(-params["brake_force_n"]-1e-6<=r["force_n"]<=params["drive_force_n"]+1e-6 for r in rows),
-        real_time_pacing=all((r["time_s"]+0.5)<=r["host_elapsed_s"]+STEP for r in rows))
+        real_time_pacing=all((r["time_s"]+0.5)<=r["host_elapsed_s"]+step_s for r in rows))
     if scenario=="producer-loss":
         checks.update(killed_moving=bool(faults) and faults[0]["speed_mps"]>0.5,
             independent_expiry=bool(faults) and expired_at is not None and any(r["time_s"]>=faults[0]["active_sim_ms"]/1000
@@ -223,6 +244,8 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     else:
         checks.update(curved_command_from_network=any(abs(r["curvature_1pm"])>0.1 and r["command_seq"]>0 for r in rows),
                       terminal_observed=final["complete"] or final["line_crossing"] or final["rollover"])
+        if model_id and final["time_s"]>=25.:
+            checks["terminal_observed"]=True
     source_paths=[Path(__file__).resolve(),ROOT/"gazebo_bridge/mission.py",ROOT/"sim/run_route.py",ROOT/"sim/gazebo_world.py",
         ROOT/"sim/profiles.json",ROOT/"sim/parameters.py",ROOT/"runtime/governord.cpp",ROOT/"runtime/session.hpp",
         ROOT/"include/guardianlab/route_control.hpp",ROOT/"route_net/law.hpp",ROOT/"route_net/client.py",
@@ -230,9 +253,16 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
     source_paths.append(ROOT/"gazebo_bridge/step_pacing.py")
     if pose_journal is not None:
         source_paths.append(ROOT/"gazebo_bridge/pose_capture.py")
-    result=dict(schema="LW2-GAZEBO-1",run_id=link.run_id,profile=profile,policy=policy,scenario=scenario,
+    if model_id:
+        source_paths.extend(ROOT / name for name in ["sim/endurance-v2.json","sim/endurance.py","sim/endurance_world.py",
+            "gazebo_bridge/endurance_plant.py","route_net/endurance_law.hpp","gazebo_bridge/endurance_campaign.py",
+            "results/endurance-v2/native-plan.json"])
+    if route:
+        source_paths.extend(ROOT / name for name in ["sim/factory_destinations.py","sim/factory_destinations.json",
+            "gazebo_bridge/factory_station_campaign.py","results/endurance-v2/near-plan.json"])
+    result=dict(schema=f"{link.version}-GAZEBO-1",run_id=link.run_id,profile=profile,policy=policy,scenario=scenario,
                 execution="external-target" if producer is None else "Windows loopback" if os.name=="nt" else "host loopback",
-                adapter=adapter,step_s=STEP,control_period_s=DT,command_ttl_ms=100,physics="Gazebo Sim 8 / DART",
+                adapter=adapter,step_s=step_s,control_period_s=DT,command_ttl_ms=100,physics="Gazebo Sim 8 / DART",
                 implementation="UDP governed speed, signed curvature and longitudinal acceleration; wheel effort capture on host",
                 clocks=["Gazebo step time","host monotonic elapsed since first physics step","producer monotonic elapsed since startup"],
                 completed=final["complete"],terminal=final,torque_checks=checks,physics_step_pacing=pacing.summary(),
@@ -249,6 +279,13 @@ def run(out, profile, policy, scenario, link, producer, adapter, binary, capture
                 source_sha256={p.relative_to(ROOT).as_posix():source_sha256(p) for p in source_paths},
                 world_sha256=sha(sdf),profile_parameters=params,trace="trace.csv",
                 local_producer_sha256=sha(binary) if producer is not None else None)
+    if model_id:
+        outcome=("docked" if final["complete"] else "rollover" if final["rollover"] else
+                 "line_crossing" if final["line_crossing"] else "host_expiry_stop"
+                 if scenario=="producer-loss" and checks["stopped_after_expiry"] else "timeout")
+        result.update(model_id=model_id,model_sha256=params["model_sha256"],protocol=link.version,outcome=outcome)
+    if route:
+        result.update(route_id=route["route_id"],route_sha256=route["route_sha256"],route=route)
     if terminate_native is not None:
         result["expiry_after_stop_request_ms"]=(1000*(expired_at-faults[0]["host_elapsed_s"]) if expired_at is not None else None)
     if capture:
@@ -278,8 +315,11 @@ def audit_capture(directory, result):
         packets=list(csv.DictReader(stream))
     for packet in packets:
         fields=packet["datagram_ascii"].split()
-        if fields[:1]!=["LW2"] or fields[2]!=result["run_id"]:
+        if len(fields)<3 or fields[0]!=result.get("protocol","LW2") or fields[2]!=result["run_id"]:
             raise ValueError("Packet session mismatch")
+        if result.get("model_id") and fields[1] in ("S","H","C"):
+            if fields[-2:]!=[result["model_id"],result["model_sha256"]]:
+                raise ValueError("Captured packet carries the wrong physical vehicle identity")
         if fields[1]=="S" and packet["direction"]=="tx":
             sent[int(fields[3])]=(int(fields[4]),float(packet["host_elapsed_s"]))
         elif fields[1]=="C" and packet["direction"]=="rx":

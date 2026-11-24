@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-endurance-nominal-repeat/1",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "plan_sha256_lf": "b95a0e783c0f1bf2bfefb66666a5553617b8eb93d8bb97f9c7d269109875d975",
+  "primary_run": "curve-341361d0fd088b38",
+  "run_id": "curve-253248f60b53ebc4",
+  "primary_outcome": "rollover",
+  "repeated_outcome": "rollover",
+  "physical_step_s": 0.0005,
+  "duration_s": 2.92,
+  "max_wheel_gap_m": 0.46664450710336447,
+  "max_abs_roll_deg": 62.109712487930416,
+  "governor_commands_joined": 144,
+  "achieved_sim_to_wall": 0.5341668752312381,
+  "source_reason_counts": {
+    "HOST_EXPIRED": 2,
+    "REARM": 1,
+    "NOMINAL": 144
+  },
+  "native_integration": "passed",
+  "checks": {
+    "rollover": true,
+    "live_nominal_approval": true,
+    "time_tolerance": true,
+    "gap_tolerance": true
+  },
+  "reproduced": true
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "loadwise-endurance-deploy/1",
+  "status": "passed",
+  "utc": "2026-11-24T23:32:46+00:00",
+  "source_revision": "d4f2e4d0ec7a8ca4b98cc6c55dc1a6b5e03f0f93",
+  "dirty": true,
+  "source_sha256": {
+    "route_net/build.py": "b244d89153514d74662c0552f8a9b33b580af18b9021504ee1d190d0e92b0d7a",
+    "route_net/endurance_law.hpp": "29d7779a54eec6f8734acd37fd50da0283e8db250241d15a4cd631b61d40c108",
+    "route_net/endurance_checks.cpp": "d0116041477a445cf38e44404e4b42236bedd12cb387f3f67a07beeb648a4415",
+    "route_net/law.hpp": "fe001a07bf4a3b4931ca37fde38682991bf9cad69d121a0732393951f2d54c72",
+    "runtime/governord.cpp": "eac1a0e9bece74fa837d14d1cf5566bc92cd14fad236505507ae11e0b761234c",
+    "runtime/session.hpp": "eae0e393ac9d933ee29f471ee45415c608d40bc0eaff1038a13095d471493db4",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "sim/parameters.py": "ec163b84366d388dcc767e9459be367a7b349009f3df5778cb0f3e01907c4a9e",
+    "sim/endurance.py": "a973c70f32a8a4042571852eb23960964634c1316e8c1def5727013bf0da5761",
+    "sim/endurance-v2.json": "e6d0b33b91bb83960d640701459e247a8ca5de925b33b364387880ed372e481e"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "model_id": "endurance-v2",
+  "model_sha256": "bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c",
+  "remote_directory": "/tmp/lw-endurance-7a19561bcc9c8888",
+  "original_guest_proof_sha256": "a449f7fd5c0a9ae5d70fc4d084dabd56316eab6760b331c500581a7b16ac2f72",
+  "local_elf_sha256": {
+    "route_governord": "ef805138db5621661da4700f4e2074af8344c015d1249f335f283d01d7573a74",
+    "route_checks": "bf32be436d5ec30d08deacb59077435327f5cb2d74d1e7d85701d26e4dcfab06"
+  },
+  "guest_roundtrip_sha256": {
+    "route_governord": "ef805138db5621661da4700f4e2074af8344c015d1249f335f283d01d7573a74",
+    "route_checks": "bf32be436d5ec30d08deacb59077435327f5cb2d74d1e7d85701d26e4dcfab06"
+  },
+  "generated_header_sha256": {
+    "endurance_config.inc": "8d912daa1cce3ba76217937beb0effde614eae6341587cc19397ee6e583cd68c",
+    "route_profiles.inc": "39eb32a00f00946e354aea4f9dfd2121ecbb5d661737b584b66cd7aca41b6cd2"
+  },
+  "compile_command": "python route_net/build.py --model endurance-v2 --qnx-target gcc_ntox86_64",
+  "compiler": "QNX q++ -Vgcc_ntox86_64 -std=c++17 -O2 -D_QNX_SOURCE",
+  "native_fixture_command": "./route_checks",
+  "native_fixture_exit": 0,
+  "native_fixture_output": [
+    "PASS exact model handshake",
+    "PASS old, wrong and missing model handshakes rejected",
+    "PASS INVALID",
+    "PASS REARM",
+    "PASS REARM",
+    "PASS TURN",
+    "PASS INVALID",
+    "PASS REARM",
+    "PASS REARM",
+    "PASS TURN",
+    "LW3 native model endurance-v2 bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c"
+  ]
+}

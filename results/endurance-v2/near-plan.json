@@ -1,0 +1,12 @@
+{
+  "schema":"loadwise-factory-station-trial-plan/1",
+  "model_sha256":"fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "route":"cell-a",
+  "reference_route":"cell-b",
+  "selection":"All three rigid 30 kg placements by all three policies. Fresh QNX and Gazebo reset for each case.",
+  "source":"sim/factory_destinations.json",
+  "changed":"The host subtracts the observed route coordinate from the Receiving A stop station when it proposes nominal speed and sends clearance to QNX. This is a physical trial with the shorter 1.0 m exit leg. QNX owns normal motion approval under the unchanged model digest.",
+  "unchanged":"Use the primary plan's 1 ms physics, 20 ms control, 25 s deadline, actuators, full 90-degree turn geometry, outcome predicates and independent host fallback. Retain all failures.",
+  "route_audit":"Join every transmitted state tick with the 50 Hz physical trace. Its clearance must equal the selected station's arc coordinate minus the observed arc coordinate within 0.000001 m. Preserve route hash and command/run IDs. Docking requires all three original speed, lateral and positive line-clearance conditions.",
+  "selection_rule":"Filter to the exact chosen receiving station and locked placement. Among physically docked trials with native attribution, rank by simulated mission time. Present observed failures and max wheel clearance, retain policy choice, and do not rank data from one destination as another."
+}

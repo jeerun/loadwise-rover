@@ -26,6 +26,8 @@ Start disarmed. Motion requires two successive healthy, increasing states with t
 
 ## Mechanics
 
+Endurance v2 uses a separately built LW3 route governor. The hello, observation and command each carry the canonical vehicle ID and SHA-256, including fail-closed commands. The host checks the identity before accepting any control or extending the originating sample's lease. A genuine old configuration with the same placement names was rejected in a separate native UDP fixture. The QNX pulse/IPC runtime, separate clock domains and original LW1/LW2 contracts retain their existing behavior. [LW3 field positions and native proof](ENDURANCE_NATIVE.md)
+
 Wire v1 has the experiment parameters 18 kg empty chassis, 30 kg rigid load, 120 N positive force, 200 N braking, and friction coefficient 0.90. Thus all three admitted loads have identical longitudinal bounds. The integration fixture adds 100 ms command lifetime and one 20 ms actuator step to the bounded observation age to cover reaction. It assumes drive acceleration can persist at 120/48 m/s² during that interval. The stop-distance envelope therefore includes accelerated reaction travel and braking from the resulting higher speed. The protocol does not establish tilt performance or feasibility on real hardware.
 
 

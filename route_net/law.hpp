@@ -60,5 +60,11 @@ public:
             << ' ' << speed.drive << ' ' << speed.brake << ' ' << accel << ' ' << steering.reason << ' ' << mode_;
     }
 };
-using RouteGovernor = PeriodicGovernor<RouteLaw>;
 } // namespace loadwise
+
+#ifdef LOADWISE_ENDURANCE
+#include "endurance_law.hpp"
+namespace loadwise { using RouteGovernor = EnduranceGovernor; }
+#else
+namespace loadwise { using RouteGovernor = PeriodicGovernor<RouteLaw>; }
+#endif

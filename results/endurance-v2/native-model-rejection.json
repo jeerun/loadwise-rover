@@ -1,0 +1,131 @@
+{
+  "schema": "loadwise-endurance-identity-probe/1",
+  "status": "passed",
+  "utc": "2026-11-24T23:40:00+00:00",
+  "run_id": "identity-4d98ae019284",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "deployment_sha256": "9263264e77acf1350f7b7d9dbb0b0318ce83ecb6f05c3d8a15a64000a505763d",
+  "method": "Native UDP commissioning fixture; no physical actuation",
+  "packets": [
+    {
+      "direction": "tx",
+      "elapsed_s": 0.13588660000823438,
+      "data": "LW3 H identity-4d98ae019284 adaptive endurance-v2 bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c"
+    },
+    {
+      "direction": "tx",
+      "elapsed_s": 0.38551779999397695,
+      "data": "LW3 H identity-4d98ae019284 adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.39541679999092594,
+      "data": "LW3 C identity-4d98ae019284 1 0 0 261 100 0 INVALID 0 0 0 2 -2 STOP adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.39550969999982044,
+      "data": "LW3 P identity-4d98ae019284 1"
+    },
+    {
+      "direction": "tx",
+      "elapsed_s": 0.395540900004562,
+      "data": "LW3 S identity-4d98ae019284 1 1 1 100 100 0 0 1 1 low_centered 1 .8 4 3.15 .8 0 1 1 0 endurance-v2 bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.4156063999980688,
+      "data": "LW3 C identity-4d98ae019284 2 1 1 282 100 0 INVALID 0 0 0 2 -2 STOP adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.41563929998665117,
+      "data": "LW3 P identity-4d98ae019284 2"
+    },
+    {
+      "direction": "tx",
+      "elapsed_s": 0.41569699998945,
+      "data": "LW3 S identity-4d98ae019284 2 2 2 100 100 0 0 1 1 low_centered 1 .8 4 3.15 .8 0 1 1 0 endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.4364089999871794,
+      "data": "LW3 C identity-4d98ae019284 3 2 2 302 100 0 REARM 0 0 0 2 -2 STOP adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.43645069998456165,
+      "data": "LW3 P identity-4d98ae019284 3"
+    },
+    {
+      "direction": "tx",
+      "elapsed_s": 0.43651269999099895,
+      "data": "LW3 S identity-4d98ae019284 3 3 3 100 100 0 0 1 2 low_centered 1 .8 4 3.15 .8 0 1 1 0 endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.4570489999896381,
+      "data": "LW3 C identity-4d98ae019284 4 3 3 323 100 0 REARM 0 0 0 2 -2 STOP adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.45709109999006614,
+      "data": "LW3 P identity-4d98ae019284 4"
+    },
+    {
+      "direction": "tx",
+      "elapsed_s": 0.45712609999463893,
+      "data": "LW3 S identity-4d98ae019284 4 4 4 100 100 0 0 1 2 low_centered 1 .8 4 3.15 .8 0 1 1 0 endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    {
+      "direction": "rx",
+      "elapsed_s": 0.4764322999981232,
+      "data": "LW3 C identity-4d98ae019284 5 4 4 342 100 2.341349471992594 TURN 0 1 2.1414665801427644 3.2121998702141465 2.1414665801427644 CLEAR adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    }
+  ],
+  "rejected_model_sha256": "bd533a818f2714edc7f7361ca9c25660ac2644aedda29979ed9e474e023d518c",
+  "ready": "READY 26612 identity-4d98ae019284 qnx-pulse governor=105607192 receiver=105619483",
+  "governor_pid": 105607192,
+  "receiver_pid": 105619483,
+  "witnesses": [
+    {
+      "source_seq": 1,
+      "generation": 1,
+      "reason": "INVALID",
+      "target_mps": 0.0
+    },
+    {
+      "source_seq": 2,
+      "generation": 1,
+      "reason": "REARM",
+      "target_mps": 0.0
+    },
+    {
+      "source_seq": 3,
+      "generation": 2,
+      "reason": "REARM",
+      "target_mps": 0.0
+    },
+    {
+      "source_seq": 4,
+      "generation": 2,
+      "reason": "TURN",
+      "target_mps": 2.341349471992594
+    }
+  ],
+  "exit_line": "LWEXIT identity-4d98ae019284 105607192 143 request",
+  "service_output": [
+    "LWOWN identity-4d98ae019284 105607192",
+    "READY 26612 identity-4d98ae019284 qnx-pulse governor=105607192 receiver=105619483",
+    "Terminated",
+    "Terminated",
+    "LWEXIT identity-4d98ae019284 105607192 143 request"
+  ]
+}

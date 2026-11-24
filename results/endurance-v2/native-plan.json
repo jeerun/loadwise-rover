@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-endurance-native-plan/1",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "revision": "Second commissioning plan, frozen before the calibrated native campaign. The original full-width tire needs more steering torque; the initial 2 Nm trials and plan are preserved under native-attempt-01. The bench owner selected finite 12 Nm steering and 1 ms integration with a 0.5 ms repeat after resolving floor-contact settling. Route, policy, dock criteria and comparison tolerances are unchanged.",
+  "protocol": "LW3",
+  "domain": "Level floor, rigid reset-only cassette, same 30 kg payload, left 90-degree turn and virtual docking line. Each policy receives its own Gazebo observations.",
+  "placements": ["low_centered", "raised_centered", "raised_offset"],
+  "policies": ["nominal", "conservative", "adaptive"],
+  "route": {"turn_start_m":4.5,"turn_radius_m":0.95,"turn_angle_deg":90,"exit_length_m":3.2,"max_request_mps":3.15},
+  "simulation": {"step_s":0.001,"control_period_s":0.02,"settle_s":0.5,"timeout_s":25,"intended_realtime_factor":1},
+  "dock": {"clearance_m_open_lower_closed_upper":[0,0.25],"max_cross_track_m":0.25,"max_speed_mps":0.03},
+  "failure": {"rollover_abs_roll_or_pitch_deg":60,"line_crossing_clearance_at_or_below_m":0,"instability_observation_wheel_gap_m":0.01},
+  "metrics": ["mission outcome and simulated duration","terminal clearance and cross-track error","max true cylinder separation, slip and body roll/pitch","native signed curvature and target","reason counts and physically applied force","sequence joins and source age","QNX monotonic command periods and separate host ingress periods","physics step wall timing and real-time factor"],
+  "repeat": {"profile":"raised_offset","policy":"adaptive","step_s":0.0005,"required_same_outcome":true,"max_dock_time_delta_s":0.5,"max_peak_speed_delta_mps":0.15,"max_peak_wheel_gap_delta_m":0.01},
+  "fault": {"profile":"raised_offset","policy":"adaptive","after_s":1.6,"min_speed_mps":0.5,"fault":"SIGTERM the owned native governor and receiver group through its separate SSH supervisor, observe exit and continue host physics","lease_s":0.1,"fallback_max_decel_mps2":2,"stop_threshold_mps":0.03,"consecutive_stop_samples":8},
+  "identity_negative": "Reject missing, historical and incorrect model identity before motion, even with a valid profile alias. A fresh recovery requires two new state samples and an increased generation.",
+  "attribution": "Require a captured matching source sample, model hash and native command for each positive target applied. Retain unfavorable outcomes. Each trial uses actual Gazebo geometry, separate native process and newly reset source sequence. No physical hardware or WCET claim."
+}

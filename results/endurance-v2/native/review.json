@@ -1,0 +1,1071 @@
+{
+  "schema": "loadwise-endurance-native-review/1",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "plan_sha256_lf": "641fc5c1afa2169b77c1e66ea56c522346e1539e5f60651367d0499148a64a82",
+  "deployment_sha256": "9263264e77acf1350f7b7d9dbb0b0318ce83ecb6f05c3d8a15a64000a505763d",
+  "records": {
+    "raised_offset-adaptive": {
+      "case": "raised_offset-adaptive",
+      "run_id": "curve-0110201c34775362",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.72,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16454010500228655,
+      "max_gap_m": -2.6979793399384278e-11,
+      "peak_speed_mps": 3.1399297810696716,
+      "max_cross_track_m": 0.09374698753667676,
+      "peak_abs_roll_deg": 4.6675812066455896e-07,
+      "peak_abs_pitch_deg": 1.4847751460051102e-07,
+      "peak_contact_slip_mps": 0.20681784011475182,
+      "min_predicted_margin_m": 0.0684179367706001,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 100,
+        "TURN": 90,
+        "INFEASIBLE": 25,
+        "DOCK": 69
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 266,
+        "STEER_LIMIT": 18
+      },
+      "host_expiry_samples": 2,
+      "joined": 258,
+      "source_age_upper_bound": {
+        "samples": 258,
+        "max_ms": 58.34100000699982,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 287,
+      "pose_steps": 5721,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 412,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 31
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.524499997729436,
+          "p95": 29.931800003396347,
+          "max": 56.17460000212304
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6922656024563274,
+      "source": {
+        "receipt": "raised_offset-adaptive/native.json",
+        "mission": "raised_offset-adaptive/mission.json",
+        "trace": "raised_offset-adaptive/trace.csv",
+        "packets": "raised_offset-adaptive/packets.csv.gz",
+        "poses": "raised_offset-adaptive/poses.json.gz",
+        "receipt_sha256": "b43595fdc938ec79239eb59d374feb86d89b2db50f4c2b6bfaf1689bf8e64f3d"
+      },
+      "turn_mid": {
+        "time_s": 3.0,
+        "s_m": 5.256049697569368,
+        "requested_mps": 3.15,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.530899954302525,
+        "reason": "TURN",
+        "source_seq": 149,
+        "command_seq": 217
+      }
+    },
+    "low_centered-nominal": {
+      "case": "low_centered-nominal",
+      "run_id": "curve-ab18108ec98fac62",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "nominal",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 4.38,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.07428196363468054,
+      "max_gap_m": 4.6370793316263814e-10,
+      "peak_speed_mps": 3.149994690293307,
+      "max_cross_track_m": 0.24476539840039546,
+      "peak_abs_roll_deg": 1.3852337728893831e-06,
+      "peak_abs_pitch_deg": 3.003484397038105e-07,
+      "peak_contact_slip_mps": 5.618792161846912,
+      "min_predicted_margin_m": 0.05835979309207842,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "NOMINAL": 217
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "NOMINAL": 217
+      },
+      "host_expiry_samples": 2,
+      "joined": 204,
+      "source_age_upper_bound": {
+        "samples": 204,
+        "max_ms": 31.32970000640489,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 220,
+      "pose_steps": 4381,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 315,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 29
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.510800009826198,
+          "p95": 29.745700012426823,
+          "max": 30.314000003272668
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.691187330377601,
+      "source": {
+        "receipt": "low_centered-nominal/native.json",
+        "mission": "low_centered-nominal/mission.json",
+        "trace": "low_centered-nominal/trace.csv",
+        "packets": "low_centered-nominal/packets.csv.gz",
+        "poses": "low_centered-nominal/poses.json.gz",
+        "receipt_sha256": "dfed32c87419efb33eb4b44368dda267ff240e9e9720ad4de42a0b1ed15c1b36"
+      },
+      "turn_mid": {
+        "time_s": 2.5,
+        "s_m": 5.2669460190200255,
+        "requested_mps": 3.15,
+        "approved_mps": 3.15,
+        "measured_mps": 3.079289502421037,
+        "reason": "NOMINAL",
+        "source_seq": 124,
+        "command_seq": 180
+      }
+    },
+    "raised_centered-nominal": {
+      "case": "raised_centered-nominal",
+      "run_id": "curve-a2cf41c04314681f",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "nominal",
+      "integration_status": "failed",
+      "integration_error": "Mission integration checks failed; physical observations retained",
+      "failed_integration_checks": [
+        "curved_command_from_network"
+      ],
+      "step_s": 0.001,
+      "outcome": "timeout",
+      "duration_s": 25.0,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 3.5999043242535684,
+      "max_gap_m": -3.072636589607214e-11,
+      "peak_speed_mps": 3.149992632537128,
+      "max_cross_track_m": 1.3748455692089585,
+      "peak_abs_roll_deg": 2.2906793986618024e-10,
+      "peak_abs_pitch_deg": 1.3077123215413553e-07,
+      "peak_contact_slip_mps": 5.199629318220249e-07,
+      "min_predicted_margin_m": 0.2577806612476189,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 3,
+        "NOMINAL": 103,
+        "HOST_REARM": 1145
+      },
+      "steering_reason_counts": {
+        "STOP": 1148,
+        "NOMINAL": 103
+      },
+      "host_expiry_samples": 3,
+      "joined": 103,
+      "source_age_upper_bound": {
+        "samples": 103,
+        "max_ms": 87.65179999661632,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 1251,
+      "pose_steps": 25001,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 1835,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 29,
+          "max": 48
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.957000002264977,
+          "p95": 31.10469999955967,
+          "max": 60.72540002060123
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6726031056380152,
+      "source": {
+        "receipt": "raised_centered-nominal/native.json",
+        "mission": "raised_centered-nominal/mission.json",
+        "trace": "raised_centered-nominal/trace.csv",
+        "packets": "raised_centered-nominal/packets.csv.gz",
+        "poses": "raised_centered-nominal/poses.json.gz",
+        "receipt_sha256": "39f2ab69339fc492126b85a0f89e2aaa9b544d88ad1bd3aeacb7a55caf3c37d3"
+      },
+      "turn_mid": {
+        "time_s": 2.62,
+        "s_m": 5.237964935626538,
+        "requested_mps": 3.15,
+        "approved_mps": 0.0,
+        "measured_mps": 2.151956855402847,
+        "reason": "HOST_REARM",
+        "source_seq": 130,
+        "command_seq": 193
+      }
+    },
+    "raised_offset-nominal": {
+      "case": "raised_offset-nominal",
+      "run_id": "curve-341361d0fd088b38",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "nominal",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "rollover",
+      "duration_s": 2.92,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 3.2032187845524014,
+      "max_gap_m": 0.4675285618176699,
+      "peak_speed_mps": 3.1499923645083987,
+      "max_cross_track_m": 0.31901926440677575,
+      "peak_abs_roll_deg": 62.288768411201964,
+      "peak_abs_pitch_deg": 0.06866444889539051,
+      "peak_contact_slip_mps": 5.187522294060417,
+      "min_predicted_margin_m": -0.34318158404574295,
+      "wheel_gap_gt_10mm_samples": 23,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "NOMINAL": 144
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "NOMINAL": 144
+      },
+      "host_expiry_samples": 2,
+      "joined": 144,
+      "source_age_upper_bound": {
+        "samples": 144,
+        "max_ms": 59.68479999480769,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 147,
+      "pose_steps": 2921,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 210,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 28,
+          "max": 40
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.6154999921564,
+          "p95": 29.87960001337342,
+          "max": 58.238300000084564
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6885239604526332,
+      "source": {
+        "receipt": "raised_offset-nominal/native.json",
+        "mission": "raised_offset-nominal/mission.json",
+        "trace": "raised_offset-nominal/trace.csv",
+        "packets": "raised_offset-nominal/packets.csv.gz",
+        "poses": "raised_offset-nominal/poses.json.gz",
+        "receipt_sha256": "cc39b4d9f948b9baa0c4f48c96b6891403899077392a056f2e3e617a6a4f0e62"
+      },
+      "turn_mid": {
+        "time_s": 2.5,
+        "s_m": 5.228954187651816,
+        "requested_mps": 3.15,
+        "approved_mps": 3.15,
+        "measured_mps": 2.8294475975545748,
+        "reason": "NOMINAL",
+        "source_seq": 124,
+        "command_seq": 180
+      }
+    },
+    "low_centered-conservative": {
+      "case": "low_centered-conservative",
+      "run_id": "curve-6aeb29d0d28b5330",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.74,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.1629372088437826,
+      "max_gap_m": -7.622395770123802e-11,
+      "peak_speed_mps": 3.139929781025347,
+      "max_cross_track_m": 0.0719909028953234,
+      "peak_abs_roll_deg": 3.964115728066993e-07,
+      "peak_abs_pitch_deg": 1.7233249528060707e-07,
+      "peak_contact_slip_mps": 0.11038914139296828,
+      "min_predicted_margin_m": 0.1963981249060426,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 99,
+        "TURN": 89,
+        "INFEASIBLE": 27,
+        "DOCK": 70
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 276,
+        "STEER_LIMIT": 9
+      },
+      "host_expiry_samples": 2,
+      "joined": 257,
+      "source_age_upper_bound": {
+        "samples": 257,
+        "max_ms": 31.446099990513176,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 288,
+      "pose_steps": 5741,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 411,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 36
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.36260001640767,
+          "p95": 29.756899981293827,
+          "max": 30.41590002248995
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6944571811057076,
+      "source": {
+        "receipt": "low_centered-conservative/native.json",
+        "mission": "low_centered-conservative/mission.json",
+        "trace": "low_centered-conservative/trace.csv",
+        "packets": "low_centered-conservative/packets.csv.gz",
+        "poses": "low_centered-conservative/poses.json.gz",
+        "receipt_sha256": "b4bfded15ab313034555108c5f5be5da8089f2be706ec64b7a36a16e73a51c2e"
+      },
+      "turn_mid": {
+        "time_s": 2.98,
+        "s_m": 5.236862111388007,
+        "requested_mps": 3.15,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5260669355526175,
+        "reason": "TURN",
+        "source_seq": 148,
+        "command_seq": 214
+      }
+    },
+    "raised_centered-conservative": {
+      "case": "raised_centered-conservative",
+      "run_id": "curve-b463663b6e7ed0dd",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.7,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16361286337086334,
+      "max_gap_m": -3.072636589607214e-11,
+      "peak_speed_mps": 3.1360178966000047,
+      "max_cross_track_m": 0.07439845884772733,
+      "peak_abs_roll_deg": 3.221381133517405e-07,
+      "peak_abs_pitch_deg": 1.440717179624727e-07,
+      "peak_contact_slip_mps": 0.11609234836605464,
+      "min_predicted_margin_m": 0.12475296183555973,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 97,
+        "TURN": 90,
+        "INFEASIBLE": 26,
+        "DOCK": 70
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 271,
+        "STEER_LIMIT": 12
+      },
+      "host_expiry_samples": 2,
+      "joined": 256,
+      "source_age_upper_bound": {
+        "samples": 256,
+        "max_ms": 57.83780001709238,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 286,
+      "pose_steps": 5701,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 411,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 24,
+          "max": 32
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.518800012534484,
+          "p95": 29.74609998636879,
+          "max": 58.95629999577068
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6914773883938488,
+      "source": {
+        "receipt": "raised_centered-conservative/native.json",
+        "mission": "raised_centered-conservative/mission.json",
+        "trace": "raised_centered-conservative/trace.csv",
+        "packets": "raised_centered-conservative/packets.csv.gz",
+        "poses": "raised_centered-conservative/poses.json.gz",
+        "receipt_sha256": "c7ff1144083735471c7e7d395ed8b29647b74db7fa2e7955019814076d85ab1e"
+      },
+      "turn_mid": {
+        "time_s": 2.98,
+        "s_m": 5.237398826291408,
+        "requested_mps": 3.15,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.525055760143917,
+        "reason": "TURN",
+        "source_seq": 148,
+        "command_seq": 215
+      }
+    },
+    "raised_offset-conservative": {
+      "case": "raised_offset-conservative",
+      "run_id": "curve-6e23369e4ca13b08",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "conservative",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.72,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.1642979574284844,
+      "max_gap_m": -2.6979793399384278e-11,
+      "peak_speed_mps": 3.1360178965548893,
+      "max_cross_track_m": 0.09368054461042874,
+      "peak_abs_roll_deg": 4.6675035452120323e-07,
+      "peak_abs_pitch_deg": 1.4893180478998012e-07,
+      "peak_contact_slip_mps": 0.2079478178242458,
+      "min_predicted_margin_m": 0.06293364325826917,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 98,
+        "TURN": 93,
+        "INFEASIBLE": 22,
+        "DOCK": 71
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 266,
+        "STEER_LIMIT": 18
+      },
+      "host_expiry_samples": 2,
+      "joined": 261,
+      "source_age_upper_bound": {
+        "samples": 261,
+        "max_ms": 31.527900002198294,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 287,
+      "pose_steps": 5721,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 412,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 30
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.60540000256151,
+          "p95": 29.840100003639236,
+          "max": 30.486200004816055
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6906685767317132,
+      "source": {
+        "receipt": "raised_offset-conservative/native.json",
+        "mission": "raised_offset-conservative/mission.json",
+        "trace": "raised_offset-conservative/trace.csv",
+        "packets": "raised_offset-conservative/packets.csv.gz",
+        "poses": "raised_offset-conservative/poses.json.gz",
+        "receipt_sha256": "6dfc0e6c214cc1af84eef04fc8f74f3b7dc6541c95ab4feb7410ebdd1bf18f3f"
+      },
+      "turn_mid": {
+        "time_s": 3.0,
+        "s_m": 5.255887313781386,
+        "requested_mps": 3.15,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5303070960646923,
+        "reason": "TURN",
+        "source_seq": 149,
+        "command_seq": 216
+      }
+    },
+    "low_centered-adaptive": {
+      "case": "low_centered-adaptive",
+      "run_id": "curve-94ccedcb579aff4b",
+      "model_id": "endurance-v2",
+      "profile": "low_centered",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.08,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.22833971447112267
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16445243819034872,
+      "max_gap_m": -7.622395770123802e-11,
+      "peak_speed_mps": 3.148048489533971,
+      "max_cross_track_m": 0.07589769482073905,
+      "peak_abs_roll_deg": 1.0114750475603474e-06,
+      "peak_abs_pitch_deg": 1.7255152495978615e-07,
+      "peak_contact_slip_mps": 0.3177150845767362,
+      "min_predicted_margin_m": 0.07916665397904138,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 100,
+        "TURN": 64,
+        "DOCK": 63,
+        "INFEASIBLE": 25
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 252
+      },
+      "host_expiry_samples": 2,
+      "joined": 226,
+      "source_age_upper_bound": {
+        "samples": 226,
+        "max_ms": 31.74459999334067,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 255,
+      "pose_steps": 5081,
+      "initial_pose_xyzw": [
+        6.275576336749189e-13,
+        4.210161810939296e-18,
+        -7.79637346001727e-11,
+        1.2594938728441144e-12,
+        -1.39252698131212e-12,
+        -8.341486994831342e-19,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 367,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 30
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.632600005948916,
+          "p95": 29.9654999980703,
+          "max": 58.4450000023935
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6900856336909206,
+      "source": {
+        "receipt": "low_centered-adaptive/native.json",
+        "mission": "low_centered-adaptive/mission.json",
+        "trace": "low_centered-adaptive/trace.csv",
+        "packets": "low_centered-adaptive/packets.csv.gz",
+        "poses": "low_centered-adaptive/poses.json.gz",
+        "receipt_sha256": "46e3c73cf9a2145ecb2e9a8691afe69ca863ccdde06280b6ebbb8c6669ed544b"
+      },
+      "turn_mid": {
+        "time_s": 2.68,
+        "s_m": 5.26074026507148,
+        "requested_mps": 3.15,
+        "approved_mps": 2.282065179283887,
+        "measured_mps": 2.250584459379408,
+        "reason": "TURN",
+        "source_seq": 133,
+        "command_seq": 194
+      }
+    },
+    "raised_centered-adaptive": {
+      "case": "raised_centered-adaptive",
+      "run_id": "curve-f45193486c4c5a90",
+      "model_id": "endurance-v2",
+      "profile": "raised_centered",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "docked",
+      "duration_s": 5.46,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        0.0,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.16409060789786878,
+      "max_gap_m": -3.072636589607214e-11,
+      "peak_speed_mps": 3.139929781106785,
+      "max_cross_track_m": 0.08038269550424282,
+      "peak_abs_roll_deg": 4.519252572773175e-07,
+      "peak_abs_pitch_deg": 1.514530703151736e-07,
+      "peak_contact_slip_mps": 0.18357215060754686,
+      "min_predicted_margin_m": 0.07404631547438709,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 99,
+        "TURN": 82,
+        "INFEASIBLE": 24,
+        "DOCK": 66
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 269,
+        "STEER_LIMIT": 2
+      },
+      "host_expiry_samples": 2,
+      "joined": 247,
+      "source_age_upper_bound": {
+        "samples": 247,
+        "max_ms": 59.86230000760406,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 274,
+      "pose_steps": 5461,
+      "initial_pose_xyzw": [
+        6.873676272238851e-13,
+        1.2932430163484953e-17,
+        -3.23814406469336e-11,
+        1.998994880712612e-12,
+        -7.735165587479526e-13,
+        -3.540443040832632e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 383,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 29,
+          "max": 48
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.596899996045977,
+          "p95": 29.819599993061274,
+          "max": 58.64379997365177
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6917082540779973,
+      "source": {
+        "receipt": "raised_centered-adaptive/native.json",
+        "mission": "raised_centered-adaptive/mission.json",
+        "trace": "raised_centered-adaptive/trace.csv",
+        "packets": "raised_centered-adaptive/packets.csv.gz",
+        "poses": "raised_centered-adaptive/poses.json.gz",
+        "receipt_sha256": "7cf467a4c96788f5fc7b265dccf4a39bf2a29285e91aea8125dce2edc1923ef8"
+      },
+      "turn_mid": {
+        "time_s": 2.86,
+        "s_m": 5.238246927869627,
+        "requested_mps": 3.15,
+        "approved_mps": 1.7732290872840697,
+        "measured_mps": 1.7550510613022958,
+        "reason": "TURN",
+        "source_seq": 142,
+        "command_seq": 199
+      }
+    },
+    "raised_offset-adaptive-loss": {
+      "case": "raised_offset-adaptive-loss",
+      "run_id": "curve-80c439daae020435",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.001,
+      "outcome": "host_expiry_stop",
+      "duration_s": 3.42,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 4.166184233479856,
+      "max_gap_m": -2.6979793399384278e-11,
+      "peak_speed_mps": 3.130586398788259,
+      "max_cross_track_m": 0.16692034703907635,
+      "peak_abs_roll_deg": 8.871790914153525e-08,
+      "peak_abs_pitch_deg": 1.293956568750807e-07,
+      "peak_contact_slip_mps": 5.202653808653752e-07,
+      "min_predicted_margin_m": 0.20820895443907683,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 92,
+        "REARM": 1,
+        "CLEAR": 79
+      },
+      "steering_reason_counts": {
+        "STOP": 93,
+        "CLEAR": 79
+      },
+      "host_expiry_samples": 92,
+      "joined": 79,
+      "source_age_upper_bound": {
+        "samples": 79,
+        "max_ms": 87.53450000565499,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 172,
+      "pose_steps": 3421,
+      "initial_pose_xyzw": [
+        4.2504728350271223e-13,
+        5.982149497985034e-17,
+        -3.235340708188095e-11,
+        9.443981834826588e-12,
+        -4.783171852250703e-13,
+        -1.5887355233473735e-17,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 113,
+        "guest_period_ms": {
+          "p50": 21,
+          "p95": 29,
+          "max": 37
+        },
+        "host_arrival_period_ms": {
+          "p50": 28.648600011365488,
+          "p95": 30.085100006544963,
+          "max": 58.30229999264702
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.6891253557697548,
+      "source": {
+        "receipt": "raised_offset-adaptive-loss/native.json",
+        "mission": "raised_offset-adaptive-loss/mission.json",
+        "trace": "raised_offset-adaptive-loss/trace.csv",
+        "packets": "raised_offset-adaptive-loss/packets.csv.gz",
+        "poses": "raised_offset-adaptive-loss/poses.json.gz",
+        "receipt_sha256": "cd02bd1ebc0e624e64411cbfea0c49e4277f38659b37461adfdff4376c60d85f"
+      },
+      "loss": {
+        "guest_exit_line": "LWEXIT curve-80c439daae020435 107847704 143 request",
+        "qnx_pid": 107847704,
+        "moving_speed_at_signal_mps": 3.1125740116687073,
+        "host_expiry_after_request_ms": 72.15049999649636,
+        "host_elapsed_expiry_s": 3.1256876999977976,
+        "source_seq_at_request": 78,
+        "host_elapsed_guest_exit_upper_bound_s": 3.0625787999888416,
+        "post_confirm_physics_control_samples": 91,
+        "post_confirm_samples_with_finite_braking": 89,
+        "route_distance_request_to_stop_m": 2.61049788232969,
+        "terminal_speed_mps": 0.002890692762928011,
+        "finite_braking_observed": true
+      }
+    },
+    "raised_offset-adaptive-fine": {
+      "case": "raised_offset-adaptive-fine",
+      "run_id": "curve-817db8e0275a9de3",
+      "model_id": "endurance-v2",
+      "profile": "raised_offset",
+      "policy": "adaptive",
+      "integration_status": "passed",
+      "integration_error": null,
+      "failed_integration_checks": [],
+      "step_s": 0.0005,
+      "outcome": "docked",
+      "duration_s": 5.78,
+      "mass_kg": 61.64,
+      "com_m": [
+        -0.03070717066839715,
+        -0.05679104477611941,
+        0.452580467229072
+      ],
+      "case_kg": 30.0,
+      "clearance_m": 0.1706857731064666,
+      "max_gap_m": -6.744313441053862e-12,
+      "peak_speed_mps": 3.1304355203004843,
+      "max_cross_track_m": 0.09728443246151564,
+      "peak_abs_roll_deg": 1.171024267239442e-07,
+      "peak_abs_pitch_deg": 4.0428033064208046e-08,
+      "peak_contact_slip_mps": 0.19467845085400678,
+      "min_predicted_margin_m": 0.07215079131596736,
+      "wheel_gap_gt_10mm_samples": 0,
+      "speed_reason_counts": {
+        "HOST_EXPIRED": 2,
+        "REARM": 1,
+        "CLEAR": 96,
+        "TURN": 97,
+        "DOCK": 76,
+        "INFEASIBLE": 18
+      },
+      "steering_reason_counts": {
+        "STOP": 3,
+        "CLEAR": 261,
+        "STEER_LIMIT": 26
+      },
+      "host_expiry_samples": 2,
+      "joined": 269,
+      "source_age_upper_bound": {
+        "samples": 269,
+        "max_ms": 40.410000026691705,
+        "over_100ms": 0,
+        "method": "Host send-to-apply duration plus the greater ceiled sensor/planner age in the originating state"
+      },
+      "samples": 290,
+      "pose_steps": 11561,
+      "initial_pose_xyzw": [
+        1.0626089797568378e-13,
+        1.4955590585397083e-17,
+        -8.087744989785512e-12,
+        2.3610364947830937e-12,
+        -1.195782577761116e-13,
+        -3.972123411438711e-18,
+        1.0
+      ],
+      "guest": {
+        "consecutive_commands": 537,
+        "guest_period_ms": {
+          "p50": 20,
+          "p95": 25,
+          "max": 31
+        },
+        "host_arrival_period_ms": {
+          "p50": 35.92200001003221,
+          "p95": 38.25230000074953,
+          "max": 39.34720001416281
+        },
+        "missing": 0
+      },
+      "achieved_sim_to_wall": 0.5344913343422113,
+      "source": {
+        "receipt": "raised_offset-adaptive-fine/native.json",
+        "mission": "raised_offset-adaptive-fine/mission.json",
+        "trace": "raised_offset-adaptive-fine/trace.csv",
+        "packets": "raised_offset-adaptive-fine/packets.csv.gz",
+        "poses": "raised_offset-adaptive-fine/poses.json.gz",
+        "receipt_sha256": "1fe59b775cc79fff2f2b0e9609dd2f1360e59ea8746747df901daee731ff465f"
+      },
+      "turn_mid": {
+        "time_s": 3.0,
+        "s_m": 5.236894913504761,
+        "requested_mps": 3.15,
+        "approved_mps": 1.5441720153416774,
+        "measured_mps": 1.5289775891200603,
+        "reason": "TURN",
+        "source_seq": 149,
+        "command_seq": 279
+      }
+    }
+  },
+  "matched": {
+    "low_centered": {
+      "fixed_run": "curve-6aeb29d0d28b5330",
+      "adaptive_run": "curve-94ccedcb579aff4b",
+      "fixed_outcome": "docked",
+      "adaptive_outcome": "docked",
+      "adaptive_minus_fixed_dock_s": -0.6600000000000001
+    },
+    "raised_centered": {
+      "fixed_run": "curve-b463663b6e7ed0dd",
+      "adaptive_run": "curve-f45193486c4c5a90",
+      "fixed_outcome": "docked",
+      "adaptive_outcome": "docked",
+      "adaptive_minus_fixed_dock_s": -0.2400000000000002
+    },
+    "raised_offset": {
+      "fixed_run": "curve-6e23369e4ca13b08",
+      "adaptive_run": "curve-0110201c34775362",
+      "fixed_outcome": "docked",
+      "adaptive_outcome": "docked",
+      "adaptive_minus_fixed_dock_s": 0.0
+    }
+  },
+  "finer_step": {
+    "standard": "curve-0110201c34775362",
+    "fine": "curve-817db8e0275a9de3",
+    "checks": {
+      "same_outcome": true,
+      "sim_time": true,
+      "peak_speed": true,
+      "wheel_gap": true
+    },
+    "absolute_deltas": {
+      "dock_time_delta_s": 0.0600000000000005,
+      "peak_speed_delta_mps": 0.009494260769187246,
+      "peak_gap_delta_m": 2.0235479958330416e-11
+    },
+    "passed": true
+  }
+}
