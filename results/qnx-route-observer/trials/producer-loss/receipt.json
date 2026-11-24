@@ -1,0 +1,66 @@
+{
+  "schema": "loadwise-route-thread-observer/1",
+  "run_id": "curve-d847885d775d4eed",
+  "scenario": "producer-loss",
+  "status": "passed",
+  "started_utc": "2026-11-24T20:17:04+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_run_id": "lw-577078019b0b4a56",
+  "route_governord_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+  "proof_sha256": "a449f7fd5c0a9ae5d70fc4d084dabd56316eab6760b331c500581a7b16ac2f72",
+  "observer_sha256": "664a60ab5263829e9a22759d5518ea68147f1ae4184b5e48a1d4639210dafd41",
+  "invalid_pid_exit": 2,
+  "observer_policy": "SCHED_RR priority 5",
+  "target_period_ms": 37,
+  "observer_source_sha256_lf": "3ad1e7f046126be6322f12f2d48b8bc7338e63ad8696a4c474c5e7968da1a0e0",
+  "runner_source_sha256_lf": "be25d99423cb6da3b982544c77d5fcb6e33d2e3d51df47e259145bbf03e678e5",
+  "governor_pid": 101457944,
+  "receiver_pid": 101470235,
+  "ready_line": "READY 60817 curve-d847885d775d4eed qnx-pulse governor=101457944 receiver=101470235",
+  "exit_line": "LWEXIT curve-d847885d775d4eed 101457944 143 request",
+  "service_wait_status": 143,
+  "observer_exit": 0,
+  "packet_audit": {
+    "run_id": "curve-d847885d775d4eed",
+    "source_sequences": 156,
+    "received_commands": 101,
+    "positive_target_samples_joined": 71,
+    "mismatched_sample_ticks": [],
+    "max_state_send_to_apply_ms": 53.615499986335635,
+    "captured_stream_sha256_matches": true,
+    "complete_stream": true
+  },
+  "packet_timing": {
+    "unique_commands": 101,
+    "consecutive_pairs": 100,
+    "missing_within_observed_sequence_range": 0,
+    "duplicate_packets": 0,
+    "out_of_order_packets": 0,
+    "governor_elapsed_period_ms": {
+      "p50": 20,
+      "p95": 30,
+      "max": 44
+    },
+    "host_arrival_period_ms": {
+      "p50": 24.744599999394268,
+      "p95": 49.79409999214113,
+      "max": 60.70440000621602
+    },
+    "quantiles": "nearest rank",
+    "scope": "Consecutive received command sequence IDs; elapsed integer-ms producer stamps and host receipt clock"
+  },
+  "physical_checks": true,
+  "artifacts": {
+    "threads.csv": "c8462489a6f4655666c069bca13ac48202f3faf2ec46420b97b071bb38868ccd",
+    "trace.csv": "e8250acc2c976842f5ae454e7dc15334509015e3fcfa297fa70114c2e1d11253",
+    "mission.json": "9a7345fb05f6fc619ef9e6959ac653505a5e5c9b9e820e34ae54a0c3321e883e",
+    "packets.csv.gz": "d5f95650b5da1a7540ca77cc7bb158f5245f22a9a01b12f704cbeab6acab63b3",
+    "world.sdf": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073"
+  },
+  "ended_utc": "2026-11-24T20:17:11+00:00"
+}

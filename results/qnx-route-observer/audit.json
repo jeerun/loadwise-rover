@@ -1,0 +1,160 @@
+{
+  "mission": {
+    "run_id": "curve-a59c19c435ed4dc2",
+    "threads": {
+      "governor": {
+        "idle": {
+          "samples": 21,
+          "guest_wall_ms": 740.831,
+          "tid_cpu_ms": 1.8291,
+          "state_samples": {
+            "RECEIVE": 21
+          }
+        },
+        "route": {
+          "samples": 297,
+          "guest_wall_ms": 10957.082,
+          "tid_cpu_ms": 63.7494,
+          "state_samples": {
+            "RECEIVE": 276,
+            "RUNNING": 5,
+            "REPLY": 14,
+            "READY": 2
+          }
+        },
+        "receiver_stopped": {
+          "samples": 26,
+          "guest_wall_ms": 924.189,
+          "tid_cpu_ms": 1.7466,
+          "state_samples": {
+            "RECEIVE": 26
+          }
+        }
+      },
+      "receiver": {
+        "idle": {
+          "samples": 21,
+          "guest_wall_ms": 740.829,
+          "tid_cpu_ms": 0.4014,
+          "state_samples": {
+            "SIGWAITINFO": 21
+          }
+        },
+        "route": {
+          "samples": 297,
+          "guest_wall_ms": 10957.035,
+          "tid_cpu_ms": 14.9817,
+          "state_samples": {
+            "SIGWAITINFO": 288,
+            "REPLY": 7,
+            "RUNNING": 2
+          }
+        },
+        "receiver_stopped": {
+          "samples": 26,
+          "guest_wall_ms": 924.193,
+          "tid_cpu_ms": 0.0,
+          "state_samples": {
+            "STOPPED": 26
+          }
+        }
+      }
+    },
+    "applied_positive_records": 280,
+    "example": {
+      "time_s": "3.8",
+      "source_seq": "189",
+      "command_seq": "236",
+      "target_mps": "0.9904927527026255",
+      "speed_mps": "0.9896176103268487",
+      "force_n": "0.7013239042603203",
+      "reason": "TURN",
+      "lease_remaining_ms": "75.0691999855917",
+      "originating_nominal_mps": 3.15
+    },
+    "outcome": {
+      "docked": true,
+      "terminal_sim_s": 6.56
+    }
+  },
+  "producer-loss": {
+    "run_id": "curve-d847885d775d4eed",
+    "threads": {
+      "governor": {
+        "idle": {
+          "samples": 21,
+          "guest_wall_ms": 748.365,
+          "tid_cpu_ms": 1.9188,
+          "state_samples": {
+            "RECEIVE": 21
+          }
+        },
+        "route": {
+          "samples": 76,
+          "guest_wall_ms": 2778.593,
+          "tid_cpu_ms": 18.5601,
+          "state_samples": {
+            "RECEIVE": 70,
+            "REPLY": 4,
+            "RUNNING": 2
+          }
+        },
+        "receiver_stopped": {
+          "samples": 25,
+          "guest_wall_ms": 881.571,
+          "tid_cpu_ms": 2.0821,
+          "state_samples": {
+            "RECEIVE": 24,
+            "RUNNING": 1
+          }
+        }
+      },
+      "receiver": {
+        "idle": {
+          "samples": 21,
+          "guest_wall_ms": 748.409,
+          "tid_cpu_ms": 0.3301,
+          "state_samples": {
+            "SIGWAITINFO": 21
+          }
+        },
+        "route": {
+          "samples": 76,
+          "guest_wall_ms": 2779.446,
+          "tid_cpu_ms": 4.2419,
+          "state_samples": {
+            "SIGWAITINFO": 74,
+            "RUNNING": 2
+          }
+        },
+        "receiver_stopped": {
+          "samples": 25,
+          "guest_wall_ms": 881.649,
+          "tid_cpu_ms": 0.0,
+          "state_samples": {
+            "STOPPED": 25
+          }
+        }
+      }
+    },
+    "applied_positive_records": 71,
+    "example": {
+      "time_s": "1.48",
+      "source_seq": "73",
+      "command_seq": "93",
+      "target_mps": "2.986397160194824",
+      "speed_mps": "3.0617855680416857",
+      "force_n": "-60.31072627748948",
+      "reason": "TURN",
+      "lease_remaining_ms": "75.15250000869855",
+      "originating_nominal_mps": 3.15
+    },
+    "outcome": {
+      "docked": false,
+      "kill_mps": 2.7469736870541115,
+      "terminal_mps": 0.0024890266949723436,
+      "terminal_sim_s": 3.12,
+      "expiry_after_stop_request_host_ms": 74.764
+    }
+  }
+}
