@@ -1,0 +1,234 @@
+{
+ "schema": "loadwise-scout-balanced-plan/1",
+ "registered_utc": "2026-11-24T15:14:54Z",
+ "question": "Once its one-sided lift column is dynamically balanced, does the scout with guided hands carry a specimen through the whole factory transfer: pickup, doorway, receiving support and withdrawal? And do its loaded falls still end as they did before the weights?",
+ "base_study": "results/scout-combined/plan.json",
+ "base_study_sha256_lf": "71dcaa9f5978d252e7f3e34b0f2149185bf7fc106286642a240a2f75a58b8765",
+ "factory_plan": "results/scout-live/handling/plan.json",
+ "factory_plan_sha256_lf": "4e35b254f0c403b8d8fb58e555155be61b0bd3e4400cd76d07ce445fc1bbf97c",
+ "previous_study": "results/scout-arm/plan.json",
+ "previous_study_sha256_lf": "56afaec99f81ad8e7373c3d1164be5b03f4364f7efa250da75485e4179c088b2",
+ "why": "The fall study of the guided hands ended at 29 s, before the scout reaches the receiving support. A pilot of the whole transfer with that model showed a slow turn that begins at the pickup: the scout has no heading control, and its lift column stands on one side. It reached the receiver 17 mm off its line, and its left hand came down on the receiving support and stayed there.",
+ "model": {
+  "source": "gazebo_bridge/scout_balanced_model.py",
+  "built_from": "gazebo_bridge/scout_arm_model.py, the model of results/scout-arm, unchanged",
+  "balance": {
+   "rule": "Two equal weights inside the shell, one high on the left and one low on the right, at mirrored positions along the scout. Their mass and their position along the scout follow from two conditions: the sums of x*y dm and of y*z dm over the whole scout are zero. They add nothing to the first moments, so the centre of mass stays where it is. Mass, centre of mass and inertia are then those of a mirror-symmetric vehicle.",
+   "material": "Steel, 7850 kg/m3, a bar of 6 mm by 6 mm section",
+   "placement_mm": {
+    "sideways": 50.0,
+    "high": 62.0,
+    "low": 12.0,
+    "frame": "Above the axle, in the body frame"
+   },
+   "balance_weight_g": 2.2861,
+   "balance_weight_size_mm": [
+    6.0,
+    6.0,
+    8.0897
+   ],
+   "balance_positions_mm": {
+    "balance_high": [
+     20.4167,
+     50.0,
+     62.0
+    ],
+    "balance_low": [
+     -20.4167,
+     -50.0,
+     12.0
+    ]
+   },
+   "product_moments_before_g_mm2": {
+    "xy": -4667.54,
+    "yz": -5715.36
+   },
+   "product_moments_after_g_mm2": {
+    "xy": 0.0,
+    "yz": 0.0
+   },
+   "guided_total_mass_g": 405.714,
+   "total_mass_g": 410.2863,
+   "grip_slide_friction_n": 0.006867
+  },
+  "world_sha256": {
+   "2g-2ms": "b1f7bf1871a78fece10f3f229ca0bd4efafb6ca773bdb5ba99d1111cca09d958",
+   "2g-1ms": "9a3925569647b8f221c1478e2665ddb56cdd23fd4111a2b359fd669a16b54f7f",
+   "2g-0.5ms": "0de242ebc3075062690c02a4c255ba01c517c71d8a746ebc0a8642cdb78f2782",
+   "4g-2ms": "41124c8287cb1755b8b4719d12e5e478c140cddefd711fc6010b9e1ec0db06bb",
+   "4g-1ms": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+   "4g-0.5ms": "3582cd5824e395da7d5659c5ce2fdb37f27934407262dfe0e0d6b9ddec67c0e8",
+   "8g-2ms": "e7d64cd0c7a638685959d389ac54a3c3ffb4653b80e0534c5d496c87add403e3",
+   "8g-1ms": "b890285d9b9124c2f2e305723f67379bdd165f9fec8a54a7a5244026d059c6fd",
+   "8g-0.5ms": "e2d0052463d1478d1491517989571d95bf62de51755a877869615a405acad3ea"
+  },
+  "limits": "As for the guided hands: rigid boxes, three slides per hand and no rotating joint, friction in the grip slides only, self-collision off. The weights balance the scout with both hands in mirrored positions, which the schedule always commands."
+ },
+ "unchanged": "The 100 Hz balance law and its registered gains, the rest and upright gates, the lever servo, the six hand servos, the fixtures and the specimen shape. A transfer follows the registered factory handling schedule to 38.5 s. A fall follows the combined study to 29 s.",
+ "courses": {
+  "place": "The whole factory transfer of results/scout-live/handling/plan.json: pick the specimen up at x = 0.079 m, carry it 1.03 m through the 320 mm doorway, lower it onto the receiving support at x = 1.125 m, release, withdraw and settle. Nothing pushes the scout. Its levers stay folded. Specimens of 2, 4 and 8 g.",
+  "fall": "The loaded fall of results/scout-arm on the balanced scout: the 4 g specimen, a moment of 0.08 N m about the pitch axis from 17.00 s for 0.08 s, backward or forward, then levers or wheels only."
+ },
+ "runs": {
+  "host": {
+   "place": "3 specimens x 3 solver steps (2, 1, 0.5 ms) x 2 repeats = 18",
+   "fall": "2 directions x 2 responses x 3 solver steps = 12"
+  },
+  "qnx": {
+   "place": "3 specimens x 2 solver steps (2, 1 ms) = 6",
+   "fall": "2 directions x 2 responses x 2 solver steps = 8"
+  },
+  "total": 44,
+  "order": "Host: the transfers in two passes, each by step 2, 1, 0.5 ms and then by specimen, followed by the falls by step, direction and response. QNX afterwards: transfers by specimen and step, then falls by direction, response and step. One fresh Gazebo process per run.",
+  "runner": "runtime/scout_balanced_series.py"
+ },
+ "ownership": {
+  "qnx": "In the QNX runs the governor issues the wheel torque of every 10 ms control tick. In a fall it also detects the fall and the rest, issues the lever reference and decides the wheel catch and the upright dwell. In a transfer it is configured with a disturbance time of 1000 s, which it never reaches, and balances for all 3,850 ticks. The governor binary and the guest are those of results/scout-arm.",
+  "host": "Gazebo physics, measured poses and rates, the travel and hand schedule, the six hand servos, the lever servo, the disturbance and the contact record. In the host runs also the decisions above."
+ },
+ "measures": {
+  "transfer": "The predicates registered in results/scout-live/handling/plan.json, computed as gazebo_bridge/check_factory_handling.py computes them for the earlier hands. Lift: 14 mm of rise and 12 mm of clearance throughout 5.70 to 6.55 s with both pads on the specimen. Passage: axle and specimen cross both doorway faces in order with both pads on the specimen, at least 20 mm from the door faces, no wall contact. Deposit: more than 0.90 m of net transfer, the specimen inside the footprint of the receiving support and supported by it alone in at least 90% of 36.5 to 38.4 s, within 1.5 mm of its top, the scout upright. At rest: both pads at least 6 mm clear of the specimen, specimen slower than 18 mm/s and drifting less than 8 mm, axle slower than 30 mm/s.",
+  "heading": "The largest turn of the body about the vertical and the largest sideways distance of the axle from its starting line: over the whole run for a transfer, at the push for a fall.",
+  "fall": "As registered in results/scout-arm/plan.json: carry, fall and rest, righting, retention, and what the arm touches.",
+  "qnx": "Every reply against the reference law in Python and against the host build of the same C++, as text. Doubles are bit patterns.",
+  "analysis": "runtime/check_scout_balanced.py, committed with this plan."
+ },
+ "expectations": {
+  "straight_at_fine_steps": "At 1 and 0.5 ms the scout turns less than 0.1 degree and stays within 1 mm of its line: over a whole transfer, and up to the push in a fall.",
+  "passage": "In every transfer the scout carries the specimen through the doorway as registered and touches no wall and not the carrier.",
+  "deposit_2g_4g": "With the 2 g and the 4 g specimen every transfer meets the registered deposit predicate.",
+  "hands_clear_at_fine_steps": "After those deposits at 1 and 0.5 ms both hands are withdrawn and scout and specimen are at rest.",
+  "overshoot_8g": "With the 8 g specimen the scout stands further forward, releases beyond the receiving support and the specimen ends on the floor. The balance law does not know the load. The earlier hands did the same.",
+  "lift_predicate_not_met_at_fine_steps": "At 1 and 0.5 ms the registered lift predicate is not met: the pickup pedestal holds the hands until after the proof window has begun, as it did with the earlier hands.",
+  "fall_and_rest": "Every fall run carries the specimen to the push, falls the way the moment pushes and meets the registered rest gate.",
+  "righting": "Every lever run reaches the upright dwell. No wheels-only run does.",
+  "retention": "In every fall run the specimen never touches the floor and both pads hold it at the end.",
+  "guides_clear_of_fixtures": "No guide touches the pickup or the receiving fixture in any run.",
+  "repeats_agree": "The two host repeats of a transfer cell agree on passage, deposit and where the specimen ends.",
+  "steps_agree": "For each specimen the transfers at 2, 1 and 0.5 ms agree on those three outcomes. For each direction and response the falls agree on righting, holding and floor contact.",
+  "qnx_replies": "In each QNX run every reply equals the reference law and the host build: 3,850 in a transfer, 2,900 in a fall.",
+  "qnx_outcomes": "Each QNX run agrees with the host runs of its cell on the same outcomes."
+ },
+ "rules": [
+  "All 44 runs are kept and reported. No run is excluded for its outcome.",
+  "A run that ends without a complete recording is kept under failures/ with its error. Its cell is run once more and both are reported.",
+  "An expectation that is not met is reported as not met. Neither a threshold nor this file is edited afterwards. An amendment would be a separate file that states what had been run before it."
+ ],
+ "storage": "As in results/scout-arm. Raw solver contact packets are not kept, their SHA-256 is. Kept for every run: the companion record, the summary computed while the packets existed, and every named contact pair with its times. The 14 QNX runs also keep the world, the control journal, the display frames and the exchange with the guest, and the check recomputes their summaries. So does the first host run of each cell at 0.5 ms, which keeps its world and control journal.",
+ "scope": "Gazebo Sim 8 with DART on one Windows workstation. Rigid bodies, exact simulated poses and joint readings, one flat floor. The QNX target is a QNX 8.0.0 x86_64 guest in VirtualBox. The lockstep transport makes no timing claim. No hardware.",
+ "pilots": {
+  "note": "Pilot runs on 2026-11-24, before this registration, shaped the model and the analysis. None is a result. Their summaries, computed with the analysis of this plan, are in pilot/summaries.json.",
+  "designs": [
+   "guided-without-weights, 1 transfer with the model of results/scout-arm, 4 g, 1 ms. From the pickup on the scout turned at 0.07 degrees a second. At the receiver the specimen was 18.0 mm off the centre line. The left pad ledge came down on the receiving support at 32.6 s and stayed there, the scout was pushed back and turned to 8.7 degrees. The specimen did end on the receiver, 3 mm from its edge.",
+   "weights-first-build, 1 transfer, 4 g, 1 ms, with the two weights added by a scratch script. The scout turned 0.001 degree at most and placed the specimen with both hands.",
+   "registered-model, 14 runs with gazebo_bridge/scout_balanced_model.py: every transfer cell once and five falls. The table below.",
+   "pipeline, 2 runs with the registered model, to exercise the series runner and the QNX adapter: one host transfer at 0.5 ms and one QNX-commanded transfer at 1 ms, in which all 3,850 replies equalled the host law and the governor never left its handling phase."
+  ],
+  "registered_model_pilot": {
+   "back-lever-1ms": {
+    "settled_s": 17.57,
+    "upright_hold_s": 20.9,
+    "held_at_end": true,
+    "turn_at_push_deg": -0.0
+   },
+   "back-lever-2ms": {
+    "settled_s": 17.57,
+    "upright_hold_s": 20.9,
+    "held_at_end": true,
+    "turn_at_push_deg": 0.0007
+   },
+   "back-wheels-1ms": {
+    "settled_s": 17.57,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "turn_at_push_deg": -0.0
+   },
+   "front-lever-0.5ms": {
+    "settled_s": 17.42,
+    "upright_hold_s": 20.38,
+    "held_at_end": true,
+    "turn_at_push_deg": 0.0
+   },
+   "front-lever-1ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": 20.36,
+    "held_at_end": true,
+    "turn_at_push_deg": -0.0
+   },
+   "place-2g-0.5ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 10.8,
+    "lift_rise_mm": 0.49,
+    "largest_turn_deg": 0.0019
+   },
+   "place-2g-1ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 10.7,
+    "lift_rise_mm": 0.48,
+    "largest_turn_deg": 0.0002
+   },
+   "place-2g-2ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 10.5,
+    "lift_rise_mm": 25.54,
+    "largest_turn_deg": 1.1225
+   },
+   "place-4g-0.5ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 27.9,
+    "lift_rise_mm": 0.46,
+    "largest_turn_deg": 0.0
+   },
+   "place-4g-1ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 27.8,
+    "lift_rise_mm": 0.46,
+    "largest_turn_deg": 0.0009
+   },
+   "place-4g-2ms": {
+    "through_door": true,
+    "deposited": true,
+    "rests_on": "receiver",
+    "past_receiver_centre_mm": 27.1,
+    "lift_rise_mm": 1.72,
+    "largest_turn_deg": 0.4767
+   },
+   "place-8g-0.5ms": {
+    "through_door": true,
+    "deposited": false,
+    "rests_on": "floor",
+    "past_receiver_centre_mm": 65.1,
+    "lift_rise_mm": 0.42,
+    "largest_turn_deg": 0.0
+   },
+   "place-8g-1ms": {
+    "through_door": true,
+    "deposited": false,
+    "rests_on": "floor",
+    "past_receiver_centre_mm": 63.2,
+    "lift_rise_mm": 0.41,
+    "largest_turn_deg": 0.0005
+   },
+   "place-8g-2ms": {
+    "through_door": true,
+    "deposited": false,
+    "rests_on": "floor",
+    "past_receiver_centre_mm": 73.3,
+    "lift_rise_mm": 24.31,
+    "largest_turn_deg": 13.7345
+   }
+  },
+  "what_2ms_showed": "At 2 ms the grasp is rougher. Up to the release the scout turned 0.04 degree with 2 g, 0.002 degree with 4 g and 0.8 degree with 8 g, where it also left its line by 6.9 mm. After the release it turned further while it withdrew, to 1.1, 0.5 and 13.7 degrees, and with 2 and 4 g the at-rest predicate was not met. The expectations on heading and on rest are therefore stated for 1 and 0.5 ms, and the 2 ms values are reported."
+ },
+ "registration": "Frozen before the first registered run and committed together with the model, the trial code, the QNX adapter, the series runner and the analysis. Keep every run, including failures."
+}
