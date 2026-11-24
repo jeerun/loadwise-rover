@@ -1,0 +1,39 @@
+{
+  "run_id": "isaac-ab5a109955b15a15",
+  "profile": "raised_offset",
+  "dt": 0.002,
+  "mode": "open-loop calibration",
+  "physics_device": "cpu",
+  "render_headless": true,
+  "isaac_release_requested": "6.2.0",
+  "source_sha256": "1bc02251a3a708b43b29e4dad8aaaf55b473b568b62355e6e9341ee40102bf14",
+  "stage_sha256": "8ad8e09769d0def2360e76f96f8760709d1fc78e9fc4aabeae3410e52b9f7631",
+  "status": "FAIL",
+  "rest_forward_mps": 0.08874687158305185,
+  "rest_vertical_mps": 0.04555172100663185,
+  "rest_tilt_rad": 0.001243773357595715,
+  "motion_speed_mps": 0.0728803367490022,
+  "displacement_m": -0.006445502862334251,
+  "final_speed_mps": 0.04688758021176464,
+  "braking_samples_above_0p05mps": 0,
+  "measured_rtf": 0.12416284144777373,
+  "elapsed_wall_s": 26.578000000008615,
+  "physics_steps": 1650,
+  "physics_batch_p50_ms": 61.99999999080319,
+  "physics_batch_p95_ms": 141.00000000325963,
+  "sample_period_s": 0.01,
+  "requested_wall_pacing": false,
+  "overrun_batches": 315,
+  "checks": {
+    "stable_rest": false,
+    "positive_motion": false,
+    "bounded_brake": false,
+    "tilt": true
+  },
+  "resources": {
+    "gpu_ordinal": 0,
+    "device_wide_vram_samples": 155,
+    "device_wide_vram_peak_MiB": 7111,
+    "process_peak_working_set_bytes": 7553257472
+  }
+}

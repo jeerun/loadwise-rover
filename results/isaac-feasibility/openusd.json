@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "mode": "OpenUSD composition on host",
+  "python": "3.14.5",
+  "openusd": "26.11",
+  "numpy": "2.3.4",
+  "units": "m, kg, kg m^2",
+  "absolute_tolerance": 2e-06,
+  "profiles": [
+    {
+      "profile": "empty",
+      "mass_kg": 17.999999687075615,
+      "com_m": [
+        -7.709882249486374e-19,
+        -1.9274705623715935e-19,
+        0.1900000048431696
+      ],
+      "aggregate_inertia_kg_m2": [
+        [
+          0.2694000037199723,
+          0.0,
+          -8.673617379884035e-19
+        ],
+        [
+          0.0,
+          0.6438000176197757,
+          -4.336808689942018e-19
+        ],
+        [
+          -8.673617379884035e-19,
+          -4.336808689942018e-19,
+          0.854399981461349
+        ]
+      ],
+      "tire_supports_in_model_frame_m": {
+        "wheel_fl": [
+          0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_fr": [
+          0.34,
+          -0.22,
+          0.0
+        ],
+        "wheel_rl": [
+          -0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_rr": [
+          -0.34,
+          -0.22,
+          0.0
+        ]
+      },
+      "body_count": 9,
+      "verified_revolute_joints": 8,
+      "stage_sha256": "8826f8b31d781d0c450de1d97f3c42421b6975431d056873c9190e1a04cb2698"
+    },
+    {
+      "profile": "low_centered",
+      "mass_kg": 47.999999687075615,
+      "com_m": [
+        -2.891205812143195e-19,
+        -7.228014530357988e-20,
+        0.2837499894970364
+      ],
+      "aggregate_inertia_kg_m2": [
+        [
+          0.7427750237771791,
+          0.0,
+          1.734723475976807e-18
+        ],
+        [
+          0.0,
+          1.321925024206333,
+          8.673617379884035e-19
+        ],
+        [
+          1.734723475976807e-18,
+          8.673617379884035e-19,
+          1.371649982891861
+        ]
+      ],
+      "tire_supports_in_model_frame_m": {
+        "wheel_fl": [
+          0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_fr": [
+          0.34,
+          -0.22,
+          0.0
+        ],
+        "wheel_rl": [
+          -0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_rr": [
+          -0.34,
+          -0.22,
+          0.0
+        ]
+      },
+      "body_count": 9,
+      "verified_revolute_joints": 8,
+      "stage_sha256": "16db5962cfabaf6a388ae7bf343a99f017d871e5ac10d2079bb3ab05a2beab0e"
+    },
+    {
+      "profile": "raised_centered",
+      "mass_kg": 47.999999687075615,
+      "com_m": [
+        -2.891205812143195e-19,
+        -7.228014530357988e-20,
+        0.671249982247453
+      ],
+      "aggregate_inertia_kg_m2": [
+        [
+          7.159774996798302,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.738924937622806,
+          -1.734723475976807e-18
+        ],
+        [
+          0.0,
+          -1.734723475976807e-18,
+          1.371649982891861
+        ]
+      ],
+      "tire_supports_in_model_frame_m": {
+        "wheel_fl": [
+          0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_fr": [
+          0.34,
+          -0.22,
+          0.0
+        ],
+        "wheel_rl": [
+          -0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_rr": [
+          -0.34,
+          -0.22,
+          0.0
+        ]
+      },
+      "body_count": 9,
+      "verified_revolute_joints": 8,
+      "stage_sha256": "ead5fe8d7d4c7d9af829f3511a4a7e1a2bd89d7d326006855c9a5307524c3ead"
+    },
+    {
+      "profile": "raised_offset",
+      "mass_kg": 47.999999687075615,
+      "com_m": [
+        -2.891205812143195e-19,
+        -0.08125000250784616,
+        0.671249982247453
+      ],
+      "aggregate_inertia_kg_m2": [
+        [
+          7.349898968248153,
+          4.092056853678694e-07,
+          -6.914524461332228e-08
+        ],
+        [
+          4.092056853678694e-07,
+          7.738924259875235,
+          1.126124325565214
+        ],
+        [
+          -6.914524461332228e-08,
+          1.126124325565214,
+          1.5617746393017522
+        ]
+      ],
+      "tire_supports_in_model_frame_m": {
+        "wheel_fl": [
+          0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_fr": [
+          0.34,
+          -0.22,
+          0.0
+        ],
+        "wheel_rl": [
+          -0.34,
+          0.22,
+          0.0
+        ],
+        "wheel_rr": [
+          -0.34,
+          -0.22,
+          0.0
+        ]
+      },
+      "body_count": 9,
+      "verified_revolute_joints": 8,
+      "stage_sha256": "6ed290da58f6fa012627147db0c161f01aa7b7e6e422c640a45d47ab58989cad"
+    }
+  ],
+  "sources_sha256": {
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/parameters.py": "01d87c0b7664f39e0637c29b88c9f4ebef5fd2b4688fbec0946a4169a3339291",
+    "sim/gazebo_world.py": "eb3468e327b055b92c324a50b145115ecae96e449e04f0a853944d79b36d5a8c",
+    "isaac_bridge/stage.py": "79b67f250575ea91a8d8308324b8af2e98025ffd8251e151e1882cb503a92aa9",
+    "isaac_bridge/check_stage.py": "5f9ec16dc9dcb3bac4776837ed6dea1c09c4111541b454f0b7a054a20aa5d7bf"
+  }
+}

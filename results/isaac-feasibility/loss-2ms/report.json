@@ -1,0 +1,266 @@
+{
+  "run_id": "isaac-b7c20eb5165556c2",
+  "profile": "raised_offset",
+  "dt": 0.002,
+  "mode": "native QNX",
+  "physics_device": "cpu",
+  "render_headless": true,
+  "isaac_release_requested": "6.2.0",
+  "source_sha256": "c2f0930e8fb99e8dfc4df25447f219e2a1c5568bb2afac7c33e75a7d92f71f26",
+  "stage_sha256": "6ed290da58f6fa012627147db0c161f01aa7b7e6e422c640a45d47ab58989cad",
+  "status": "PASS",
+  "git_head_at_start": "32d881062d257e58125e2874e339026c93009556",
+  "git_dirty_at_start": true,
+  "canonical_config_sha256": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+  "self_collision_enabled": false,
+  "physics_scenes": [
+    "/World/Physics"
+  ],
+  "engine_dt_s": 0.002,
+  "dof_names": [
+    "steer_fl",
+    "steer_fr",
+    "steer_rl",
+    "steer_rr",
+    "spin_fl",
+    "spin_fr",
+    "spin_rl",
+    "spin_rr"
+  ],
+  "spin_indices_fl_fr_rl_rr": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "body_names": [
+    "base",
+    "knuckle_fl",
+    "knuckle_fr",
+    "knuckle_rl",
+    "knuckle_rr",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "instantiated_mass_kg": [
+    [
+      47.31999969482422,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.11999998986721039,
+      0.11999998986721039,
+      0.11999998986721039,
+      0.11999998986721039
+    ]
+  ],
+  "instantiated_link_com_m": [
+    [
+      [
+        0.0,
+        -0.08241758495569229,
+        0.6797463893890381
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ],
+  "instantiated_link_inertias": [
+    [
+      [
+        7.070037364959717,
+        2.1720819631809718e-07,
+        -3.670260184662766e-08,
+        2.1720819631809718e-07,
+        7.417919635772705,
+        1.0929888486862183,
+        -3.670260184662766e-08,
+        1.0929887294769287,
+        1.4444323778152466
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ]
+    ]
+  ],
+  "wheel_torque_cap_Nm": [
+    [
+      2.4000000953674316,
+      2.4000000953674316,
+      2.4000000953674316,
+      2.4000000953674316
+    ]
+  ],
+  "qnx_build_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+  "qnx_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+  "ready": "READY 21775 isaac-b7c20eb5165556c2 qnx-pulse governor=98586648 receiver=98598939",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "termination": {
+    "kind": "requested_native_route_governord_termination",
+    "pid": 98586648,
+    "sim_s": 1.45,
+    "speed_mps": 0.7199776897661064
+  },
+  "native_exit": "LWEXIT isaac-b7c20eb5165556c2 98586648 143 request",
+  "rest_forward_mps": 7.323335921682883e-06,
+  "rest_vertical_mps": 0.0005455361097119749,
+  "rest_tilt_rad": 3.5762786865234566e-07,
+  "motion_speed_mps": 0.7199929004465591,
+  "displacement_m": 0.6731672659516335,
+  "final_speed_mps": 9.262295500000498e-06,
+  "braking_samples_above_0p05mps": 35,
+  "measured_rtf": 0.9556907037375251,
+  "elapsed_wall_s": 3.452999999994063,
+  "physics_steps": 1650,
+  "physics_batch_p50_ms": 14.999999999417923,
+  "physics_batch_p95_ms": 16.00000000325963,
+  "sample_period_s": 0.01,
+  "requested_wall_pacing": true,
+  "overrun_batches": 191,
+  "checks": {
+    "stable_rest": true,
+    "positive_motion": true,
+    "bounded_brake": true,
+    "tilt": true,
+    "native_command_causality": true,
+    "loss_while_moving": true,
+    "host_expiry": true
+  },
+  "resources": {
+    "gpu_ordinal": 0,
+    "device_wide_vram_samples": 28,
+    "device_wide_vram_peak_MiB": 8552,
+    "process_peak_working_set_bytes": 4944179200
+  }
+}

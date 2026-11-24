@@ -1,0 +1,181 @@
+[
+  {
+    "run_id": "isaac-7abe6bac2689d255",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "open-loop calibration",
+    "dt_s": 0.002,
+    "rtf": 0.9821428571426869,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "mission_scope": "straight feasibility runway"
+  },
+  {
+    "run_id": "isaac-53028608660fca98",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "native QNX",
+    "dt_s": 0.002,
+    "rtf": 0.9777777777777777,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "mission_scope": "straight feasibility runway",
+    "positive_target_samples_joined": 125,
+    "unique_received_command_ids": 168,
+    "joined_positive_torque_samples": 125,
+    "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a"
+  },
+  {
+    "run_id": "isaac-b7c20eb5165556c2",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "native QNX",
+    "dt_s": 0.002,
+    "rtf": 0.9556907037375251,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "mission_scope": "straight feasibility runway",
+    "positive_target_samples_joined": 90,
+    "unique_received_command_ids": 77,
+    "joined_positive_torque_samples": 90,
+    "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "fault_response": {
+      "service_exit": "LWEXIT isaac-b7c20eb5165556c2 98586648 143 request",
+      "termination_sim_s": 1.45,
+      "expiry_brake_sim_s": 1.53,
+      "observation_to_expiry_brake_host_ms": 77.99999999406282,
+      "forward_mps_at_request": 0.7199776897661064,
+      "ten_reading_stop_start_sim_s": 1.8800000000000001,
+      "distance_x_from_request_to_stop_m": 0.18729174137115479,
+      "post_request_sim_steps": 925
+    }
+  },
+  {
+    "run_id": "isaac-a4c287c4a691a5a6",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "native QNX",
+    "dt_s": 0.001,
+    "rtf": 0.5189495203651032,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "mission_scope": "straight feasibility runway",
+    "positive_target_samples_joined": 89,
+    "unique_received_command_ids": 136,
+    "joined_positive_torque_samples": 86,
+    "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "fault_response": {
+      "service_exit": "LWEXIT isaac-a4c287c4a691a5a6 98762776 143 request",
+      "termination_sim_s": 1.45,
+      "expiry_brake_sim_s": 1.5,
+      "observation_to_expiry_brake_host_ms": 93.99999999732245,
+      "forward_mps_at_request": 0.719974162303336,
+      "ten_reading_stop_start_sim_s": 1.85,
+      "distance_x_from_request_to_stop_m": 0.16603681445121765,
+      "post_request_sim_steps": 1850
+    }
+  }
+]
