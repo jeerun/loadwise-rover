@@ -9,15 +9,15 @@
     drive: {tab: "cargo", route: "cargo/drive", title: "Cargo Rover · Drive", loading: "Opening the 3D transfer yard"},
     replay: {tab: "cargo", route: "cargo/qnx", title: "Cargo Rover · QNX replay", loading: "Loading the recorded QNX and Gazebo runs"},
     scoutqnx: {tab: "scout", route: "scout/qnx", title: "Scout · QNX replay", loading: "Loading the Gazebo runs commanded by QNX"},
-    scout: {tab: "scout", route: "scout/factory", title: "Scout · Factory courses", loading: "Loading the recorded Gazebo factory runs"},
+    scout: {tab: "scout", route: "scout/floor", title: "Scout · Floor courses", loading: "Loading the recorded Gazebo floor courses"},
     results: {tab: "results", route: "qnx-results", title: "QNX results", loading: ""}
   };
   // A bare vehicle name opens the view that was last open on that tab.
   const ROUTES = {cargo: null, "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
-    qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/factory": "scout", "scout/host": "scout",
+    qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
     "qnx-results": "results", results: "results", evidence: "results"};
   const LAST = {cargo: "drive", scout: "scoutqnx"};
-  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Factory.html": "scout", "Scout-QNX.html": "scoutqnx"};
+  const SIBLINGS = {"Drive-3D.html": "drive", "Simulation-Desk.html": "replay", "Scout-Floor.html": "scout", "Scout-QNX.html": "scoutqnx"};
   // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
   const TRIM = {
     drive: "header .brand{display:none}@media(max-width:600px){body{grid-template-rows:42px minmax(0,1fr) 30px}header{display:flex;padding:0 8px;gap:6px}.simulation-tools{gap:5px}.top-actions button{padding:6px 4px}}",
@@ -50,14 +50,13 @@
         el("b", {text: "QNX replay"}), " for the measured runs."],
       replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
         el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
-      scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs of the scout with guided hands, pushed over backward and forward. A native ",
-        el("b", {text: replay.guest}), " process issued every wheel torque and lever reference: ",
-        el("b", {text: number(results.arm.rows.find(row => row.qnx).qnx.native_replies)}),
-        " replies per run, each equal to the host law. Press ", el("b", {text: "Watch balance"}), " for the 2D side view, then ",
-        el("b", {text: "Watch fall"}), "."],
-      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control: pick, carry and place, the trolley crossings and the fall. They show the earlier hands, which have no guide members. ",
-        el("b", {text: "Watch balance"}), " and ", el("b", {text: "Watch fall"}), " work here too. ", el("b", {text: "QNX replay"}),
-        " shows the guided hands, with QNX issuing the commands."]
+      scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs of the scout with guided hands: falls both ways and whole transfers, under ",
+        el("b", {text: "Course"}), ". A native ", el("b", {text: replay.guest}), " process issued every wheel torque and lever reference: ",
+        el("b", {text: number(results.balanced.falls.find(row => row.qnx).qnx.native_replies)}), " replies in a fall, ",
+        el("b", {text: number(results.balanced.transfers.find(row => row.qnx).qnx.native_replies)}),
+        " in a transfer, each equal to the host law. A fall has ", el("b", {text: "Watch balance"}), " and ", el("b", {text: "Watch fall"}), "."],
+      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 drives of the scout without its hands, under host control: the factory survey, the cable and ramp, and two trolley crossings. ",
+        el("b", {text: "QNX replay"}), " shows the scout with its hands, with QNX issuing the commands."]
     }[view];
     target.replaceChildren();
     if (!parts) return;
@@ -200,7 +199,7 @@
   function renderResults() {
     if (ready.results) return;
     ready.results = true;
-    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout, arm = r.arm;
+    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout, arm = r.arm, bal = r.balanced;
     const sv = r.service, at = name => "line " + sv.sites[name].line;
     // Below one second in milliseconds, above it in seconds. pidin appends the scheduling policy to a priority: 8r is 8, round robin.
     const ms = (ns, digits = 2) => ns >= 1e9 ? number(ns / 1e9, 2) + " s" : number(ns / 1e6, digits) + " ms";
@@ -226,6 +225,17 @@
     const armQnx = row => !row.qnx ? "Not run on QNX at this step" : (row.qnx.recovered ? "Upright " + seconds(row.qnx.upright_hold_s) : "Stayed down") + " · " +
       (row.qnx.held_at_end ? "specimen held" : row.qnx.specimen_first_floor_contact_s === null ? "specimen not held"
         : "specimen on the floor at " + number(row.qnx.specimen_first_floor_contact_s, 3) + " s");
+    // The balanced scout: one row per specimen and solver step of the transfer.
+    const both = (count, runs, yes, no) => runs === 2 && count === 2 ? yes + " in both runs" : runs === 2 && count === 0 ? no + " in both runs" : allOf(count, runs, yes, no);
+    const placeHost = row => both(row.host_through_door, row.host_runs, "Through the doorway", "Not through the doorway") + " · " +
+      (row.host_deposited === row.host_runs ? "placed on the receiver, " + span(row.host_past_centre_mm, 1) + " mm past its centre"
+        : row.host_deposited === 0 ? "released " + span(row.host_past_centre_mm, 1) + " mm past the centre, on the " + row.host_rests_on.join(" or ")
+        : "placed on the receiver in " + row.host_deposited + " of " + row.host_runs);
+    const fallHost = row => (row.host_righted ? "Upright " + seconds(row.host_upright_s[0]) : "Stayed down") + " · " + (row.host_held ? "specimen held" : "specimen lost");
+    const placeQnx = row => !row.qnx ? "Not run on QNX at this step" : row.qnx.deposited
+      ? "Placed on the receiver, " + number(row.qnx.specimen_past_receiver_centre_m * 1000, 1) + " mm past its centre"
+      : "Released " + number(row.qnx.specimen_past_receiver_centre_m * 1000, 1) + " mm past the centre, on the " + row.qnx.specimen_rests_on;
+    const heavy = bal.transfers.filter(row => row.mass_g === 8 && row.qnx).map(row => row.qnx.specimen_past_receiver_centre_m * 1000);
     const span = (pair, digits) => number(pair[0], digits) === number(pair[1], digits) ? number(pair[0], digits) : number(pair[0], digits) + " to " + number(pair[1], digits);
     const panel = $("panel-results"), site = name => r.apis.flatMap(group => group.calls).find(call => call.name === name).where.split(":")[1];
     // The hackathon asks entrants to point at the files, functions and output that show the QNX connection.
@@ -238,6 +248,7 @@
       ["Two-wheel scout", [el("code", {text: sc.source}), " · MsgSend line " + lines("MsgSend") + ", MsgReceive " + lines("MsgReceive") + ", TimerTimeout " +
         lines("TimerTimeout") + " · ", el("code", {text: sc.records[0].path})]],
       ["Scout with guided hands", [el("code", {text: arm.source}), " · ", el("code", {text: "runtime/scout_arm_qnx.py"}), " · ", el("code", {text: arm.records[0].path})]],
+      ["Balanced scout, whole transfer", [el("code", {text: bal.source}), " · ", el("code", {text: "runtime/scout_balanced_qnx.py"}), " · ", el("code", {text: bal.records[0].path})]],
       ["Status device, log and timer", [el("code", {text: sv.sites.resmgr_attach.file}), " · resmgr_attach " + at("resmgr_attach") + ", io_devctl " + at("io_devctl") + " · ",
         el("code", {text: sv.sites.shm_open.file}), " · slog2_register " + at("slog2_register") + ", timer_settime " + at("timer_settime") + " · ", el("code", {text: sv.records[0].path})]]
     ];
@@ -246,7 +257,8 @@
       [number(s.checks_total), "Native checks passed on the guest", s.checks_breakdown.join(" + ")],
       [m.governed_docked + " / " + m.governed_planned, "QNX-governed missions docked", "Three loads · three blocks · Gazebo"],
       [number(c.replies), "Exact QNX replies in the chicane replay", number(c.early.replies) + " early + " + number(c.late.replies) + " late"],
-      [number(sc.total_replies + arm.total_replies), "Scout wheel and lever commands issued on QNX", (sc.rows.length + arm.runs.qnx_runs) + " trials · equal to the host law bit for bit"],
+      [number(sc.total_replies + arm.total_replies + bal.total_replies), "Scout wheel and lever commands issued on QNX",
+        (sc.rows.length + arm.runs.qnx_runs + bal.runs.qnx_runs) + " trials · equal to the host law bit for bit"],
       [number(sv.status_reads.total), "Status reads answered beside the control path", sv.runs + " registered runs · no decision changed"],
       [number(s.reply_timeout_ms) + " ms", "Reply-blocked client returned ETIMEDOUT", "Neutrino TimerTimeout"],
       [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
@@ -309,6 +321,42 @@
           m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
         source(m.record)),
 
+      el("section", {class: "card", id: "scout-balanced"}, el("h2", {text: "The whole transfer on QNX commands, with a balanced scout"}),
+        el("p", {class: "why", text: bal.why + " Two steel weights inside the shell now balance the column. " + bal.runs.runs +
+          " runs on that scout were registered before the first of them: the transfer with specimens of 2, 4 and 8 g, the loaded falls again, and " +
+          bal.runs.qnx_runs + " runs with QNX issuing every wheel torque and lever reference."}),
+        table(["Specimen", "Solver step", "Host control, two runs", "QNX commands", "QNX replies equal to the host law"],
+          bal.transfers.map(row => [row.mass_g + " g", number(row.step_ms, row.step_ms < 1 ? 1 : 0) + " ms", placeHost(row), placeQnx(row),
+            row.qnx ? number(row.qnx.native_replies) + " of " + number(row.qnx.native_replies) : "—"]), [4]),
+        el("h2", {text: "The falls again, on the balanced scout", style: "margin-top:16px"}),
+        table(["Fall and response", "Solver step", "Host control, one run", "QNX commands", "QNX replies equal to the host law"],
+          bal.falls.map(row => [armCase(row), number(row.step_ms, row.step_ms < 1 ? 1 : 0) + " ms", fallHost(row), armQnx(row),
+            row.qnx ? number(row.qnx.native_replies) + " of " + number(row.qnx.native_replies) : "—"]), [4]),
+        el("h2", {text: "What was expected before the runs", style: "margin-top:16px"}),
+        table(["Registered expectation", "Result"], bal.expectations.map(item => [item.statement, item.met ? "Met" : "Not met by " + item.not_met_by.join(", ")])),
+        el("dl", {class: "facts", style: "margin-top:12px"},
+          el("dt", {text: "Without the weights"}), el("dd", {text: "A pilot of the transfer, which is not a result. " + bal.pilot_without_weights.split(". ").slice(1).join(". ")}),
+          el("dt", {text: "Balance weights"}), el("dd", {text: "Two steel bars of " + bal.balance.balance_weight_size_mm.map(v => number(v, 1)).join(" × ") + " mm and " +
+            number(bal.balance.balance_weight_g, 2) + " g each, inside the shell: one high on the left, one low on the right. They leave the centre of mass where it is and bring the sums of x·y dm and y·z dm of the scout from " +
+            number(bal.balance.product_moments_before_g_mm2.xy) + " and " + number(bal.balance.product_moments_before_g_mm2.yz) + " g·mm² to zero, so pitching no longer turns the scout. It weighs " +
+            number(bal.balance.total_mass_g, 1) + " g against " + number(bal.balance.guided_total_mass_g, 1) + " g."}),
+          el("dt", {text: "Heading"}), el("dd", {text: "The scout has no heading control: both wheels get the same torque. At solver steps of 1 and 0.5 ms it turned " +
+            number(bal.largest_turn_at_fine_steps_deg, 3) + "° at most over a whole transfer. At 2 ms the grasp is rougher and it turned up to " + number(bal.largest_turn_at_2ms_deg, 1) + "°."}),
+          el("dt", {text: "The 8 g specimen"}), el("dd", {text: "The balance law does not know the load. With 8 g the scout stands further forward and lets go " +
+            span([Math.min(...heavy), Math.max(...heavy)], 1) + " mm past the centre of the receiving support, beyond its edge. The earlier hands did the same."}),
+          el("dt", {text: "Lift predicate"}), el("dd", {text: "The registered lift predicate asks for 14 mm of rise from 5.70 s on. At 1 and 0.5 ms the pickup pedestal holds the hands until later, so it is not met. The specimen is lifted, carried and placed all the same."}),
+          el("dt", {text: "All four predicates"}), el("dd", {text: "Of " + bal.predicates.runs + " transfers, " + bal.predicates.passage +
+            " meet the registered passage predicate, " + bal.predicates.deposit + " the deposit, " + bal.predicates.rest + " the rest and " + bal.predicates.lift +
+            " the lift predicate. " + (bal.predicates.all_four ? bal.predicates.all_four + " meet" : "None meets") + " all four at once."}),
+          el("dt", {text: "QNX in a transfer"}), el("dd", {text: "The governor is configured with a disturbance time it never reaches. It issues the balance torque of all " +
+            bal.transfer_replies.map(count => number(count)).join(" or ") + " control ticks and never leaves its handling phase."}),
+          el("dt", {text: "Exchange cost"}), el("dd", {text: "SSH round trip, median " + span(bal.roundtrip_p50_ms, 2) + " ms on the host clock. MsgSend to reply, mean " +
+            span(bal.message_mean_ns.map(v => v / 1000), 1) + " µs on the guest cycle counter."})),
+        el("p", {class: "why", style: "margin-top:10px", text: "The plan was registered at " + bal.registered_utc.replace("T", " ").replace("Z", " UTC") +
+          ". One flat floor and one disturbance. The hand and hinge servos, the schedule and the physics ran on the host. The transport is lockstep and makes no real-time claim."}),
+        el("button", {type: "button", class: "go", text: "Watch the transfer and the falls on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
+        bal.records.map(source), [...bal.transfers, ...bal.falls].filter(row => row.qnx).map(row => source(row.qnx.record))),
+
       el("section", {class: "card", id: "scout-arm"}, el("h2", {text: "Scout with guided hands, pushed over backward and forward"}),
         el("p", {class: "why", text: "The scout's hands used to hang from three slide joints with nothing between hand and body. Each slide now has a rigid guide that collides and is sensed. " +
           arm.model.guides.lift + " " + arm.model.guides.reach + " " + arm.model.guides.grip + " The scout picks up a 4 g specimen, carries it and is pushed over at 17.00 s. " +
@@ -335,7 +383,7 @@
         el("p", {class: "why", style: "margin-top:10px", text: "The plan was registered at " + arm.registered_utc.replace("T", " ").replace("Z", " UTC") +
           ". Pilots before it dropped three designs: guides that made the hand heavier, a narrower pad ledge and frictionless grip slides. The plan describes them and none is a result. " +
           "One flat floor, one specimen, one disturbance. The transport is lockstep and makes no real-time claim."}),
-        el("button", {type: "button", class: "go", text: "Watch the falls on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
+        el("p", {class: "why", style: "margin-top:10px", text: "These runs came before the balance weights. The replay shows the balanced scout of the card above."}),
         arm.records.map(source), arm.rows.filter(row => row.qnx).map(row => source(row.qnx.record))),
 
       el("section", {class: "card", id: "scout-on-qnx"}, el("h2", {text: "Two-wheel scout with QNX in the loop"}),
@@ -412,10 +460,10 @@
           el("li", {text: "Receiver and governor are separate processes. Losing the receiver stops its governor, and a restored input needs fresh authorization before the rover moves."}))),
 
       el("section", {class: "card scope"}, el("h2", {text: "Scope of these results"}),
-        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in " + (sc.rows.length + arm.runs.qnx_runs) + " lockstep trials. Its hand and hinge servos ran on the host. The scout tab opens on the " + arm.runs.qnx_runs + " recordings with guided hands, and its second view replays host-controlled runs with the earlier hands. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
+        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in " + (sc.rows.length + arm.runs.qnx_runs + bal.runs.qnx_runs) + " lockstep trials. Its hand and hinge servos ran on the host. The scout tab opens on recordings of the balanced scout with guided hands on QNX commands: eight falls and three transfers. Its second view replays four host-controlled drives without hands. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
 
-      el("section", {class: "card"}, el("h2", {text: "More recorded QNX experiments"}),
-        el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder."}),
+      el("section", {class: "card"}, el("h2", {text: "More recorded experiments"}),
+        el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder. Each line says whether QNX or the host issued the commands."}),
         el("ul", {class: "more"}, r.more.map(item => el("li", {}, el("a", {href: item.file, target: "_blank", rel: "noopener", text: item.title}), " · " + item.note))),
         el("h2", {text: "Receipts read for this page", style: "margin-top:16px"}),
         el("div", {class: "scroll"}, el("table", {class: "receipts"}, el("tbody", {}, r.receipts.map(item => el("tr", {},

@@ -1,0 +1,81 @@
+{
+ "schema": "loadwise-scout-balanced-run/1",
+ "course": "place",
+ "started_utc": "2026-11-24T15:25:57+00:00",
+ "finished_utc": "2026-11-24T15:26:41+00:00",
+ "kept": [
+  "combined.json",
+  "contact-times.json.gz"
+ ],
+ "not_kept_sha256": {
+  "world.sdf": "41124c8287cb1755b8b4719d12e5e478c140cddefd711fc6010b9e1ec0db06bb",
+  "geometry.json": "1603544a3e3f668083050e47f79729af9af7103ff114d0086da694b2a9bc225b",
+  "control.ndjson.gz": "22828965eb1a02dc9f68263d4326c1a3d3fd14cd1d939323d3730c7ee9c823ce",
+  "frames.ndjson.gz": "494cadc3bdd3101beb948ad205e7f550f75288ce78f5e9ca2443e230443412b8",
+  "contacts.json": "40380489edc25d098c1391732d5a4872f3fd7087bc22baa6732a9c5ff9e64991",
+  "contact-packets.json.gz": "376e75407585f3f114b47b3d74415bdf33f9236c80a7ffedafae179de7be7c28",
+  "receipt.json": "17e0e9b535674ba02dabe614cf6b3ca57d091a31246dae53be43aec6f82aab08",
+  "scale.json": "13c5b27f1f5fce52dc78778a9e63c5bf16133f4cde2bd24341fbe3202655c543"
+ },
+ "contact_times_sha256": "927a819824a299ef13e1c7c18d2f004b61773c0866d0a1730d2c600f38584e29",
+ "summary": {
+  "mass_g": 4,
+  "step_s": 0.002,
+  "session_id": "scout-floor-f73f5fc9e425e72c",
+  "decision_producer": "host 100 Hz law issues wheel torque and lever reference",
+  "world_sha256": "41124c8287cb1755b8b4719d12e5e478c140cddefd711fc6010b9e1ec0db06bb",
+  "physics_observations": 3850,
+  "initial_source_fraction": 1.0,
+  "last_source_contact_s": 3.608,
+  "minimum_lift_rise_m": 0.0017219693327619606,
+  "minimum_lift_clearance_m": 0.001721154613316997,
+  "lift_bilateral_fraction": 1.0,
+  "carry_bilateral_fraction": 1.0,
+  "axle_gate_entry_exit_s": [
+   14.349400635578265,
+   22.982965126800256
+  ],
+  "item_gate_entry_exit_s": [
+   13.65107595292148,
+   21.797370027220328
+  ],
+  "gate_bilateral_fraction": 1.0,
+  "gate_exclusively_on_pads": true,
+  "minimum_wall_clearance_m": 0.042990105664454575,
+  "robot_item_wall_contact_events": 0,
+  "obstacle_contact_spans_s": {},
+  "guide_fixture_contact_spans_s": {},
+  "net_specimen_transfer_m": 1.0731296073330197,
+  "last_pad_contact_s": 33.602,
+  "first_receiver_contact_s": 33.628,
+  "first_specimen_floor_contact_s": null,
+  "specimen_rests_on": "receiver",
+  "terminal_specimen_world_xyz_m": [
+   1.1521296073619514,
+   1.0123353515994213e-05,
+   0.12999995076845544
+  ],
+  "terminal_specimen_offset_from_receiver_centre_m": [
+   0.027129607361951358,
+   1.0123353515994213e-05
+  ],
+  "receiver_only_fraction": 1.0,
+  "receiver_only_throughout_final": true,
+  "final_center_over_receiver": true,
+  "maximum_final_gap_m": 3.9190768453753466e-05,
+  "peak_specimen_speed_mps": 0.019620000000000002,
+  "final_drift_m": 3.9240575766024807e-05,
+  "maximum_final_axle_speed_mps": 0.0043571077924185134,
+  "pad_withdrawal_lower_bound_m": 0.06554426753054117,
+  "maximum_abs_body_pitch_deg": 7.123101645323986,
+  "maximum_abs_yaw_deg": 0.47665392877825774,
+  "maximum_abs_axle_y_m": 0.00013805831905838728,
+  "min_shell_clearance_m": 0.02317742649430242,
+  "final_axle_x_m": 1.0325106365592305,
+  "registered_lift": false,
+  "through_door_while_holding": true,
+  "physical_deposit": true,
+  "hands_withdrawn_and_at_rest": false,
+  "fully_qualified": false
+ }
+}

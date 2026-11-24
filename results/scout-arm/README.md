@@ -8,7 +8,7 @@ The two-wheel scout carries a loose 4 g specimen in two hands. In the model used
 |---|---|
 | ![The earlier hand model while carrying](view/earlier-hands.jpg) | ![The guided hands while carrying](view/guided-hands.jpg) |
 
-Both pictures are the recorded Gazebo link shapes at 12.00 s, drawn by the [replay page](../../submission/LoadWise-Rover.html#scout/qnx). Left: the 1 ms lever run of the [first native trials](../scout-native/README.md). Right: the 1 ms backward lever run of this study.
+Both pictures are the recorded Gazebo link shapes at 12.00 s, drawn by the [replay page](../../submission/LoadWise-Rover.html#scout/qnx) as it stood for this study. That page now shows the balanced scout of the [later study](../scout-balanced/README.md). Left: the 1 ms lever run of the [first native trials](../scout-native/README.md). Right: the 1 ms backward lever run of this study.
 
 ## What changed in the model
 
@@ -131,7 +131,7 @@ Two things the pilots showed about the model of the earlier studies:
 - The grip holds because of a declared friction of 6.9 mN in each grip slide. The value follows from a declared coefficient of 0.25. No sweep of that coefficient was run.
 - Lift and reach slides have no friction. A carriage that overhangs a column would bind on a real guide at these forces: the registered lift servo has 0.16 N.
 - Self-collision of the scout is off, because a guide overlaps its own slide. A guide can therefore pass through the scout's own body in the model.
-- The pickup still depends on the ledges rubbing the pedestal, as registered. The receiving fixture is not reached: the study ends at 29 s, before the deposit.
+- The pickup still depends on the ledges rubbing the pedestal, as registered. The receiving fixture is not reached: the study ends at 29 s, before the deposit. The [balanced-scout study](../scout-balanced/README.md) runs the whole transfer and found that this model turns slowly from the pickup on.
 - The QNX target is a VirtualBox guest. The transport is lockstep over SSH and makes no timing claim. The hand and hinge servos and the physics run on the host.
 - Raw solver contact packets are not in the repository. Their SHA-256 is in each run's record, with every named contact pair and its times.
 

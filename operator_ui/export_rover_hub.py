@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
 # The site embeds these files byte for byte. Their own browser receipts stay valid.
-PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scoutqnx": "Scout-QNX.html", "scout": "Scout-Factory.html"}
+PAGES = {"drive": "Drive-3D.html", "replay": "Simulation-Desk.html", "scoutqnx": "Scout-QNX.html", "scout": "Scout-Floor.html"}
 API_SOURCES = ("runtime/governord.cpp", "runtime/reply_probe.cpp", "runtime/scout_balance.cpp", "runtime/scout_statusd.cpp",
                "runtime/scout_probe.cpp")
 API_GROUPS = (
@@ -43,7 +43,8 @@ MORE = (("Takeover-Replay.html", "Control takeover", "six native runs, 20 ms apa
         ("Grade-Drive.html", "Uphill and downhill", "one QNX executable commands both axles on 7% grades"),
         ("Downhill-Drive.html", "Rolling downhill", "two QNX axle-reference runs on a fixed grade"),
         ("Forklift-Replay.html", "Pallet pickup", "two QNX lockstep drives with a free pallet"),
-        ("Chicane-Challenge.html", "Chicane challenge", "chase view of the chicane runs under QNX and host control"))
+        ("Chicane-Challenge.html", "Chicane challenge", "chase view of the chicane runs under QNX and host control"),
+        ("Scout-Factory.html", "Scout with the earlier hands", "host control: pick, carry and place and the first loaded falls, before the hand guides"))
 RECEIPT = ROOT / "results/rover-site/browser.json"
 
 
@@ -330,6 +331,85 @@ def arm(receipts, proof_sha, guest):
             "records": [receipts.record(base + "audit.json"), receipts.record(base + "plan.json")]}
 
 
+def balanced(receipts, proof_sha, guest):
+    """The balanced scout with guided hands: the whole factory transfer and the loaded falls, under host control and on QNX commands."""
+    base = "results/scout-balanced/"
+    audit, plan = receipts.json(base + "audit.json"), receipts.json(base + "plan.json")
+    check(audit["schema"] == "loadwise-scout-balanced-audit/1" and audit["registered_utc"] == plan["registered_utc"]
+          and audit["plan_sha256_lf"] == sha((ROOT / base / "plan.json").read_bytes().replace(b"\r\n", b"\n"))
+          and set(audit["expectations"]) - {"counts"} == set(plan["expectations"]), "The balanced scout audit does not belong to the registered plan")
+    counts = audit["expectations"]["counts"]
+    check(counts["runs"] == plan["runs"]["total"], "The balanced scout audit does not cover the registered runs")
+
+    def native(run, path, course):
+        receipt = receipts.json(path)
+        check(receipt["status"] == "completed" and receipt["proof_sha256"] == proof_sha and receipt["guest_identity"] == guest == run["guest"]
+              and run["transport"] == "neutrino-msg" and receipt["build"]["binary_sha256"] == run["guest_binary_sha256"]
+              and receipt["course"] == course and receipt["session_id"] == run["session_id"]
+              and run["native_replies"] == run["replies_equal_to_host_law"] == run["host_replay_replies"] == receipt["samples"]
+              and run["events"] == receipt["events"], "Native balanced scout trial is not a complete, fully matched QNX run: " + path)
+        return dict(native_replies=run["native_replies"], roundtrip_p50_ms=run["host_roundtrip_ms"]["p50"],
+                    message_mean_ns=run["guest_message_passing_ns"]["mean"], record=receipts.record(path))
+
+    transfers, falls = [], []
+    for name, cell in audit["place"].items():
+        _, mass, step = name.split("-")
+        host = cell["host"]
+        row = {"name": name, "mass_g": int(mass.removesuffix("g")), "step_ms": float(step.removesuffix("ms")), "host_runs": len(host),
+               "host_through_door": sum(run["through_door_while_holding"] for run in host), "host_deposited": sum(run["deposited"] for run in host),
+               "host_rests_on": sorted({run["specimen_rests_on"] for run in host}),
+               "host_largest_turn_deg": max(run["maximum_abs_yaw_deg"] for run in host),
+               "host_past_centre_mm": [min(run["specimen_past_receiver_centre_m"] for run in host) * 1000,
+                                       max(run["specimen_past_receiver_centre_m"] for run in host) * 1000],
+               "host_lifted_as_registered": sum(run["lifted_as_registered"] for run in host),
+               "host_at_rest": sum(run["hands_withdrawn_and_at_rest"] for run in host)}
+        if "qnx" in cell:
+            run = cell["qnx"]
+            row["qnx"] = {key: run[key] for key in ("through_door_while_holding", "deposited", "specimen_rests_on", "specimen_past_receiver_centre_m",
+                                                     "maximum_abs_yaw_deg", "first_receiver_contact_s", "first_specimen_floor_contact_s",
+                                                     "hands_withdrawn_and_at_rest", "lifted_as_registered")}
+            row["qnx"].update(native(run, f"{base}native/place/{mass}-{step}/native.json", "place"))
+        transfers.append(row)
+    for name, cell in audit["fall"].items():
+        _, fall, response, step = name.split("-")
+        host = cell["host"]
+        row = {"name": name, "fall": fall, "response": response, "step_ms": float(step.removesuffix("ms")), "host_runs": len(host),
+               "host_righted": sum(run["recovered"] for run in host), "host_held": sum(run["held_at_end"] for run in host),
+               "host_upright_s": sorted(run["upright_hold_s"] for run in host if run["upright_hold_s"] is not None)}
+        if "qnx" in cell:
+            run = cell["qnx"]
+            row["qnx"] = {key: run[key] for key in ("settled_s", "rest_pitch_deg", "wheel_catch_s", "upright_hold_s", "recovered", "held_at_end",
+                                                     "specimen_first_floor_contact_s", "arm_first_floor_contact_s",
+                                                     "lowest_specimen_bottom_after_disturbance_m")}
+            row["qnx"].update(native(run, f"{base}native/fall/{fall}/{response}-{step}/native.json", "fall"))
+        falls.append(row)
+    rows = [row["qnx"] for row in transfers + falls if "qnx" in row]
+    check(len(rows) == counts["qnx_runs"] and sum(row["native_replies"] for row in rows) == counts["qnx_replies_equal_to_host_law"]
+          and all(row["host_runs"] == 2 for row in transfers) and all(row["host_runs"] == 1 for row in falls),
+          "The balanced scout tables do not account for every registered run and native reply")
+    spread = lambda values: [min(values), max(values)]
+    fine = [row for row in transfers if row["step_ms"] < 2]
+    balance = plan["model"]["balance"]
+    every = [run for cell in audit["place"].values() for run in cell["host"] + ([cell["qnx"]] if "qnx" in cell else [])]
+    met = lambda key: sum(bool(run[key]) for run in every)
+    predicates = {"runs": len(every), "lift": met("lifted_as_registered"), "passage": met("through_door_while_holding"), "deposit": met("deposited"),
+                  "rest": met("hands_withdrawn_and_at_rest"), "all_four": met("fully_qualified")}
+    check(predicates["runs"] == counts["transfers"], "The balanced scout audit does not list every transfer")
+    return {"question": plan["question"], "why": plan["why"], "registered_utc": plan["registered_utc"], "transfers": transfers, "falls": falls,
+            "runs": counts, "total_replies": counts["qnx_replies_equal_to_host_law"], "predicates": predicates,
+            "transfer_replies": sorted({row["qnx"]["native_replies"] for row in transfers if "qnx" in row}),
+            "expectations": [{"id": key, "statement": text, **audit["expectations"][key]} for key, text in plan["expectations"].items()],
+            "balance": {key: balance[key] for key in ("balance_weight_g", "balance_weight_size_mm", "balance_positions_mm", "product_moments_before_g_mm2",
+                                                      "guided_total_mass_g", "total_mass_g", "material")},
+            "largest_turn_at_fine_steps_deg": max([row["host_largest_turn_deg"] for row in fine] + [row["qnx"]["maximum_abs_yaw_deg"] for row in fine if "qnx" in row]),
+            "largest_turn_at_2ms_deg": max([row["host_largest_turn_deg"] for row in transfers if row["step_ms"] == 2]
+                                           + [row["qnx"]["maximum_abs_yaw_deg"] for row in transfers if row["step_ms"] == 2 and "qnx" in row]),
+            "pilot_without_weights": plan["pilots"]["designs"][0],
+            "roundtrip_p50_ms": spread([row["roundtrip_p50_ms"] for row in rows]), "message_mean_ns": spread([row["message_mean_ns"] for row in rows]),
+            "source": "gazebo_bridge/scout_balanced_model.py",
+            "records": [receipts.record(base + "audit.json"), receipts.record(base + "plan.json")]}
+
+
 def service(receipts, guest):
     """The scout governor as a QNX service: status device, system log, timer-released period and the registered interference series."""
     base = "results/scout-interference/"
@@ -426,6 +506,7 @@ def results():
     data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
             "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
             "scout": scout(receipts, proof_sha, native["guest"]), "arm": arm(receipts, proof_sha, native["guest"]),
+            "balanced": balanced(receipts, proof_sha, native["guest"]),
             "service": service(receipts, native["guest"]),
             "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
             "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}

@@ -25,16 +25,16 @@
     <button type="button" data-view="replay" aria-pressed="false"><b>QNX replay</b><small>Gazebo runs on real QNX commands</small></button>
   </div>
   <div class="hub-modes" id="hub-modes-scout" role="group" aria-label="Scout view" hidden>
-    <button type="button" data-view="scoutqnx" aria-pressed="false"><b>QNX replay</b><small>Falls both ways on QNX commands</small></button>
-    <button type="button" data-view="scout" aria-pressed="false"><b>Factory courses</b><small>Every recorded run, host control</small></button>
+    <button type="button" data-view="scoutqnx" aria-pressed="false"><b>QNX replay</b><small>Falls and transfers on QNX commands</small></button>
+    <button type="button" data-view="scout" aria-pressed="false"><b>Floor courses</b><small>Survey, cable and trolley, host control</small></button>
   </div>
   <p class="hub-note" id="hub-note" aria-live="polite"></p>
 </div>
 <main class="hub-stage" id="hub-stage" role="tabpanel" aria-labelledby="tab-cargo">
   <iframe id="frame-drive" title="Drive the four-wheel cargo rover in the 3D transfer yard" hidden></iframe>
   <iframe id="frame-replay" title="QNX replay: recorded Gazebo runs of the four-wheel cargo rover" hidden></iframe>
-  <iframe id="frame-scoutqnx" title="Two-wheel scout with guided hands: falls backward and forward recorded with QNX issuing the commands, with the 2D side view" hidden></iframe>
-  <iframe id="frame-scout" title="Two-wheel scout: recorded Gazebo factory runs under host control, with the 2D side view" hidden></iframe>
+  <iframe id="frame-scoutqnx" title="Two-wheel scout with guided hands: falls and whole transfers recorded with QNX issuing the commands, with the 2D side view" hidden></iframe>
+  <iframe id="frame-scout" title="Two-wheel scout without its hands: recorded Gazebo floor courses under host control" hidden></iframe>
   <section id="panel-results" class="results" tabindex="-1" hidden></section>
   <div id="hub-loading" role="status" hidden><i aria-hidden="true"></i><span id="hub-loading-text">Loading</span></div>
   <noscript><p class="hub-noscript">This page needs JavaScript to show the rover demonstrations.</p></noscript>

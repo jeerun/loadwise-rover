@@ -1,0 +1,1483 @@
+{
+ "schema": "loadwise-scout-balanced-audit/1",
+ "plan_sha256_lf": "a8b37808743a65b34a7cc7acc39ea86ab6c8db2fe46dd722f02ce1dae7d10335",
+ "registered_utc": "2026-11-24T15:14:54Z",
+ "expectations": {
+  "straight_at_fine_steps": {
+   "met": true,
+   "not_met_by": []
+  },
+  "passage": {
+   "met": true,
+   "not_met_by": []
+  },
+  "deposit_2g_4g": {
+   "met": true,
+   "not_met_by": []
+  },
+  "hands_clear_at_fine_steps": {
+   "met": true,
+   "not_met_by": []
+  },
+  "overshoot_8g": {
+   "met": true,
+   "not_met_by": []
+  },
+  "lift_predicate_not_met_at_fine_steps": {
+   "met": true,
+   "not_met_by": []
+  },
+  "fall_and_rest": {
+   "met": true,
+   "not_met_by": []
+  },
+  "righting": {
+   "met": true,
+   "not_met_by": []
+  },
+  "retention": {
+   "met": true,
+   "not_met_by": []
+  },
+  "guides_clear_of_fixtures": {
+   "met": true,
+   "not_met_by": []
+  },
+  "repeats_agree": {
+   "met": true,
+   "not_met_by": []
+  },
+  "steps_agree": {
+   "met": true,
+   "not_met_by": []
+  },
+  "qnx_replies": {
+   "met": true,
+   "not_met_by": []
+  },
+  "qnx_outcomes": {
+   "met": true,
+   "not_met_by": []
+  },
+  "counts": {
+   "runs": 44,
+   "transfers": 24,
+   "falls": 20,
+   "host_runs": 30,
+   "qnx_runs": 14,
+   "qnx_replies_equal_to_host_law": 46300
+  }
+ },
+ "place": {
+  "place-2g-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-74b6f58a5b022ef9",
+     "lifted_as_registered": true,
+     "minimum_lift_rise_m": 0.025542771638381784,
+     "last_source_contact_s": 3.61,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042703164884861006,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": false,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.01047397672897854,
+     "last_pad_contact_s": 33.602,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 1.122490817111957,
+     "maximum_abs_axle_y_m": 0.0005732791707743073,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-46650aafef44b380",
+     "lifted_as_registered": true,
+     "minimum_lift_rise_m": 0.025542771638458084,
+     "last_source_contact_s": 3.61,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042703164895468645,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": false,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.010473976728772705,
+     "last_pad_contact_s": 33.602,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 1.1224908071952604,
+     "maximum_abs_axle_y_m": 0.0005732791542878424,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-6ceaef9c535d4bdb",
+    "lifted_as_registered": true,
+    "minimum_lift_rise_m": 0.025542771638381784,
+    "last_source_contact_s": 3.61,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.042703164884861006,
+    "deposited": true,
+    "hands_withdrawn_and_at_rest": false,
+    "fully_qualified": false,
+    "specimen_rests_on": "receiver",
+    "specimen_past_receiver_centre_m": 0.01047397672897854,
+    "last_pad_contact_s": 33.602,
+    "first_receiver_contact_s": 33.628,
+    "first_specimen_floor_contact_s": null,
+    "maximum_abs_yaw_deg": 1.122490817111957,
+    "maximum_abs_axle_y_m": 0.0005732791707743073,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.2212,
+     "p95": 1.6085,
+     "max": 6.7314
+    },
+    "guest_message_passing_ns": {
+     "min": 4447,
+     "mean": 44964,
+     "max": 549963
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "place-4g-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-042a3bb28c34879d",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0017219693328234253,
+     "last_source_contact_s": 3.608,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.0429901056836315,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": false,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.027129607359239527,
+     "last_pad_contact_s": 33.602,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.4766523732223894,
+     "maximum_abs_axle_y_m": 0.0001380578842096053,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-f73f5fc9e425e72c",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0017219693327619606,
+     "last_source_contact_s": 3.608,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042990105664454575,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": false,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.027129607361951358,
+     "last_pad_contact_s": 33.602,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.47665392877825774,
+     "maximum_abs_axle_y_m": 0.00013805831905838728,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-83299475403ce3df",
+    "lifted_as_registered": false,
+    "minimum_lift_rise_m": 0.0017219693328234253,
+    "last_source_contact_s": 3.608,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.0429901056836315,
+    "deposited": true,
+    "hands_withdrawn_and_at_rest": false,
+    "fully_qualified": false,
+    "specimen_rests_on": "receiver",
+    "specimen_past_receiver_centre_m": 0.027129607359239527,
+    "last_pad_contact_s": 33.602,
+    "first_receiver_contact_s": 33.628,
+    "first_specimen_floor_contact_s": null,
+    "maximum_abs_yaw_deg": 0.4766523729576004,
+    "maximum_abs_axle_y_m": 0.00013805788414096576,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.0862,
+     "p95": 1.5049,
+     "max": 2.6278
+    },
+    "guest_message_passing_ns": {
+     "min": 3554,
+     "mean": 41046,
+     "max": 536454
+    },
+    "stalled_governor_ms": 132
+   }
+  },
+  "place-8g-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-0bd89a40cb9022db",
+     "lifted_as_registered": true,
+     "minimum_lift_rise_m": 0.024313347347491243,
+     "last_source_contact_s": 3.932,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.038083603787576206,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.0732960477409641,
+     "last_pad_contact_s": 33.664,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.762,
+     "maximum_abs_yaw_deg": 13.734470431904626,
+     "maximum_abs_axle_y_m": 0.006871820241566767,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-bf3f138cd9cba647",
+     "lifted_as_registered": true,
+     "minimum_lift_rise_m": 0.024313347347331427,
+     "last_source_contact_s": 3.932,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.03808360378245651,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.0732960477336091,
+     "last_pad_contact_s": 33.664,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.762,
+     "maximum_abs_yaw_deg": 13.734470419291897,
+     "maximum_abs_axle_y_m": 0.006871820249504154,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-16d42f6fea4e1c0d",
+    "lifted_as_registered": true,
+    "minimum_lift_rise_m": 0.024313347347331427,
+    "last_source_contact_s": 3.932,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.03808360378245651,
+    "deposited": false,
+    "hands_withdrawn_and_at_rest": true,
+    "fully_qualified": false,
+    "specimen_rests_on": "floor",
+    "specimen_past_receiver_centre_m": 0.0732960477336091,
+    "last_pad_contact_s": 33.664,
+    "first_receiver_contact_s": null,
+    "first_specimen_floor_contact_s": 33.762,
+    "maximum_abs_yaw_deg": 13.734470419291897,
+    "maximum_abs_axle_y_m": 0.006871820249504154,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1002,
+     "p95": 1.5395,
+     "max": 2.6025
+    },
+    "guest_message_passing_ns": {
+     "min": 3425,
+     "mean": 40895,
+     "max": 558426
+    },
+    "stalled_governor_ms": 100
+   }
+  },
+  "place-2g-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-67e19e9e3c0e5a89",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.00048380845539755524,
+     "last_source_contact_s": 4.832,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.04299999577104334,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.010743271818857814,
+     "last_pad_contact_s": 33.601,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.00015938293612656425,
+     "maximum_abs_axle_y_m": 4.033517123080976e-08,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-d8cc4e4b42b365b1",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.00048380845539755524,
+     "last_source_contact_s": 4.832,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.04299999577104334,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.010743271818857814,
+     "last_pad_contact_s": 33.601,
+     "first_receiver_contact_s": 33.628,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.00015938293612656425,
+     "maximum_abs_axle_y_m": 4.033517123080976e-08,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-bc4b4cd5242d657c",
+    "lifted_as_registered": false,
+    "minimum_lift_rise_m": 0.00048380845539755524,
+    "last_source_contact_s": 4.832,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.04299999577104334,
+    "deposited": true,
+    "hands_withdrawn_and_at_rest": true,
+    "fully_qualified": false,
+    "specimen_rests_on": "receiver",
+    "specimen_past_receiver_centre_m": 0.010743271818857814,
+    "last_pad_contact_s": 33.601,
+    "first_receiver_contact_s": 33.628,
+    "first_specimen_floor_contact_s": null,
+    "maximum_abs_yaw_deg": 0.00015938293612656425,
+    "maximum_abs_axle_y_m": 4.033517123080976e-08,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.2179,
+     "p95": 1.5755,
+     "max": 2.5807
+    },
+    "guest_message_passing_ns": {
+     "min": 4075,
+     "mean": 44727,
+     "max": 415970
+    },
+    "stalled_governor_ms": 104
+   }
+  },
+  "place-4g-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-91ce48e90c9a38e6",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004593441344782345,
+     "last_source_contact_s": 4.826,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999978176311335,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.02776456097420299,
+     "last_pad_contact_s": 33.601,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.0008826392983312417,
+     "maximum_abs_axle_y_m": 2.64017037732156e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-00a2a36651cb1ab2",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004593441342945481,
+     "last_source_contact_s": 4.826,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999978176082254,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.027764560971940133,
+     "last_pad_contact_s": 33.601,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.0008826383888409676,
+     "maximum_abs_axle_y_m": 2.6401707159395826e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-e1fcc29599437f9a",
+    "lifted_as_registered": false,
+    "minimum_lift_rise_m": 0.0004593441344782345,
+    "last_source_contact_s": 4.826,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.042999978176311335,
+    "deposited": true,
+    "hands_withdrawn_and_at_rest": true,
+    "fully_qualified": false,
+    "specimen_rests_on": "receiver",
+    "specimen_past_receiver_centre_m": 0.02776456097420299,
+    "last_pad_contact_s": 33.601,
+    "first_receiver_contact_s": 33.627,
+    "first_specimen_floor_contact_s": null,
+    "maximum_abs_yaw_deg": 0.0008826392911211849,
+    "maximum_abs_axle_y_m": 2.6401703497047624e-07,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1723,
+     "p95": 1.5503,
+     "max": 2.6477
+    },
+    "guest_message_passing_ns": {
+     "min": 4269,
+     "mean": 44097,
+     "max": 370410
+    },
+    "stalled_governor_ms": 113
+   }
+  },
+  "place-8g-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-c754db07ee7d796b",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004131299665515453,
+     "last_source_contact_s": 4.881,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999991608160634,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.06320085701268474,
+     "last_pad_contact_s": 33.644,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.776,
+     "maximum_abs_yaw_deg": 0.0005024195926958766,
+     "maximum_abs_axle_y_m": 1.7631307133725294e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-7649c8608e449c23",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004131299665515453,
+     "last_source_contact_s": 4.881,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999991608160634,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.06320085701268474,
+     "last_pad_contact_s": 33.644,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.776,
+     "maximum_abs_yaw_deg": 0.0005024195926958766,
+     "maximum_abs_axle_y_m": 1.7631307133725294e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-2b44b49483067c7f",
+    "lifted_as_registered": false,
+    "minimum_lift_rise_m": 0.00041312996564572824,
+    "last_source_contact_s": 4.881,
+    "through_door_while_holding": true,
+    "minimum_wall_clearance_m": 0.0429999915843792,
+    "deposited": false,
+    "hands_withdrawn_and_at_rest": true,
+    "fully_qualified": false,
+    "specimen_rests_on": "floor",
+    "specimen_past_receiver_centre_m": 0.06320085706913359,
+    "last_pad_contact_s": 33.644,
+    "first_receiver_contact_s": null,
+    "first_specimen_floor_contact_s": 33.776,
+    "maximum_abs_yaw_deg": 0.0005024169002340382,
+    "maximum_abs_axle_y_m": 1.762803134991442e-07,
+    "guide_touched_fixture": false,
+    "touched_wall_or_carrier": false,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 3850,
+    "replies_equal_to_host_law": 3850,
+    "host_replay_replies": 3850,
+    "phases": [
+     "handling"
+    ],
+    "events": {
+     "settled_s": null,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1881,
+     "p95": 1.571,
+     "max": 3.78
+    },
+    "guest_message_passing_ns": {
+     "min": 4204,
+     "mean": 44780,
+     "max": 614179
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "place-2g-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-a992e6adab75fcb1",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004929903729739421,
+     "last_source_contact_s": 4.818,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999947059700894,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.01082880528731045,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.0019371473600474903,
+     "maximum_abs_axle_y_m": 4.935278621054362e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-285e458945f35f15",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004929903729739421,
+     "last_source_contact_s": 4.818,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999947059700894,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.01082880528731045,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 0.0019371473658521946,
+     "maximum_abs_axle_y_m": 4.935278635070928e-07,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ]
+  },
+  "place-4g-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-0694b6774a611075",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.00046456908426195653,
+     "last_source_contact_s": 4.8155,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.04299999968376561,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.02792748026275005,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 9.793332630131285e-06,
+     "maximum_abs_axle_y_m": 2.9950684640733805e-09,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-83e023b71c5ad153",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.00046456908426195653,
+     "last_source_contact_s": 4.8155,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.04299999968376561,
+     "deposited": true,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "receiver",
+     "specimen_past_receiver_centre_m": 0.02792748026275005,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": 33.627,
+     "first_specimen_floor_contact_s": null,
+     "maximum_abs_yaw_deg": 9.793332630131285e-06,
+     "maximum_abs_axle_y_m": 2.9950684640733805e-09,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ]
+  },
+  "place-8g-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-12b8cdf1a711da3d",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.00041688702848860504,
+     "last_source_contact_s": 4.9075,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999999684057655,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.0651209847578329,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.753,
+     "maximum_abs_yaw_deg": 1.4542716153479538e-06,
+     "maximum_abs_axle_y_m": 5.170564948420164e-10,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    },
+    {
+     "session_id": "scout-floor-5be4b69c1d290c35",
+     "lifted_as_registered": false,
+     "minimum_lift_rise_m": 0.0004168870286158227,
+     "last_source_contact_s": 4.9075,
+     "through_door_while_holding": true,
+     "minimum_wall_clearance_m": 0.042999999668166436,
+     "deposited": false,
+     "hands_withdrawn_and_at_rest": true,
+     "fully_qualified": false,
+     "specimen_rests_on": "floor",
+     "specimen_past_receiver_centre_m": 0.06512098580675896,
+     "last_pad_contact_s": 33.6005,
+     "first_receiver_contact_s": null,
+     "first_specimen_floor_contact_s": 33.753,
+     "maximum_abs_yaw_deg": 1.4542715227608931e-06,
+     "maximum_abs_axle_y_m": 5.424167781598044e-10,
+     "guide_touched_fixture": false,
+     "touched_wall_or_carrier": false
+    }
+   ]
+  }
+ },
+ "fall": {
+  "fall-back-lever-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-23567b13a3decbde",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.17754868550969,
+     "settled_s": 17.57,
+     "rest_pitch_deg": -90.00264247902972,
+     "wheel_catch_s": 18.830000000000002,
+     "upright_hold_s": 20.9,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05289448132713665,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 0.000722454292130998,
+     "axle_y_at_disturbance_m": 4.1670312352082295e-06
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-2c7d96ed2df43d13",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": -93.1775486855561,
+    "settled_s": 17.57,
+    "rest_pitch_deg": -90.00264247900326,
+    "wheel_catch_s": 18.830000000000002,
+    "upright_hold_s": 20.9,
+    "recovered": true,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.05289448131963761,
+    "arm_first_floor_contact_s": null,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": 0.0007224524978246888,
+    "axle_y_at_disturbance_m": 4.167022578480117e-06,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "deploy",
+     "wheel_catch",
+     "recovered"
+    ],
+    "events": {
+     "settled_s": 17.57,
+     "wheel_catch_s": 18.830000000000002,
+     "recovered_s": 20.900000000000002
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1303,
+     "p95": 1.5427,
+     "max": 3.7514
+    },
+    "guest_message_passing_ns": {
+     "min": 3682,
+     "mean": 44032,
+     "max": 394040
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "fall-back-wheels-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-cdc7b2b4fa157642",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.17754868515783,
+     "settled_s": 17.57,
+     "rest_pitch_deg": -90.00264247880132,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05289448132476944,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 0.0007224532314160377,
+     "axle_y_at_disturbance_m": 4.167026109169747e-06
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-863eb0e3d6a36497",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": -93.1775486855561,
+    "settled_s": 17.57,
+    "rest_pitch_deg": -90.00264247900326,
+    "wheel_catch_s": null,
+    "upright_hold_s": null,
+    "recovered": false,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.05289448131963761,
+    "arm_first_floor_contact_s": null,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": 0.0007224524978246888,
+    "axle_y_at_disturbance_m": 4.167022578480117e-06,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "wheel_only"
+    ],
+    "events": {
+     "settled_s": 17.57,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.0959,
+     "p95": 1.536,
+     "max": 3.2842
+    },
+    "guest_message_passing_ns": {
+     "min": 3819,
+     "mean": 40595,
+     "max": 625952
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "fall-front-lever-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-3ab0231a6a670389",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.40660272027857,
+     "settled_s": 17.41,
+     "rest_pitch_deg": 75.83639583594123,
+     "wheel_catch_s": 18.68,
+     "upright_hold_s": 20.36,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.013982216167791616,
+     "arm_first_floor_contact_s": 17.136,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 0.0007224538383860473,
+     "axle_y_at_disturbance_m": 4.167029048082749e-06
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-50c54d25705c474e",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": 76.40660347011381,
+    "settled_s": 17.41,
+    "rest_pitch_deg": 75.8363958540928,
+    "wheel_catch_s": 18.68,
+    "upright_hold_s": 20.36,
+    "recovered": true,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.013982236229147425,
+    "arm_first_floor_contact_s": 17.136,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": 0.000722454292130998,
+    "axle_y_at_disturbance_m": 4.1670312352082295e-06,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "deploy",
+     "wheel_catch",
+     "recovered"
+    ],
+    "events": {
+     "settled_s": 17.41,
+     "wheel_catch_s": 18.68,
+     "recovered_s": 20.36
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.082,
+     "p95": 1.5182,
+     "max": 2.8175
+    },
+    "guest_message_passing_ns": {
+     "min": 4080,
+     "mean": 41756,
+     "max": 370975
+    },
+    "stalled_governor_ms": 100
+   }
+  },
+  "fall-front-wheels-2ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-edd7ba0ec8ef3b7c",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.40660347011381,
+     "settled_s": 17.41,
+     "rest_pitch_deg": 75.8363958540928,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.013982236229147425,
+     "arm_first_floor_contact_s": 17.136,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 0.000722454292130998,
+     "axle_y_at_disturbance_m": 4.1670312352082295e-06
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-66cca9890a09e225",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": 76.40660339988735,
+    "settled_s": 17.41,
+    "rest_pitch_deg": 75.83639586054697,
+    "wheel_catch_s": null,
+    "upright_hold_s": null,
+    "recovered": false,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.013982234279587492,
+    "arm_first_floor_contact_s": 17.136,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": 0.0007224549282335148,
+    "axle_y_at_disturbance_m": 4.167034294941252e-06,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "wheel_only"
+    ],
+    "events": {
+     "settled_s": 17.41,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1166,
+     "p95": 1.534,
+     "max": 2.8293
+    },
+    "guest_message_passing_ns": {
+     "min": 4121,
+     "mean": 42482,
+     "max": 442576
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "fall-back-lever-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-8d6df43a31ab04fb",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.54645869012788,
+     "settled_s": 17.57,
+     "rest_pitch_deg": -90.00144436469324,
+     "wheel_catch_s": 18.830000000000002,
+     "upright_hold_s": 20.9,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05199121056427351,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": -1.522985708563654e-06,
+     "axle_y_at_disturbance_m": -7.293855908141467e-09
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-246c8330236cfac0",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": -93.5464586893146,
+    "settled_s": 17.57,
+    "rest_pitch_deg": -90.00144436455118,
+    "wheel_catch_s": 18.830000000000002,
+    "upright_hold_s": 20.9,
+    "recovered": true,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.05199121057096594,
+    "arm_first_floor_contact_s": null,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": -1.5230128919629265e-06,
+    "axle_y_at_disturbance_m": -7.293990994527988e-09,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "deploy",
+     "wheel_catch",
+     "recovered"
+    ],
+    "events": {
+     "settled_s": 17.57,
+     "wheel_catch_s": 18.830000000000002,
+     "recovered_s": 20.900000000000002
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1468,
+     "p95": 1.5597,
+     "max": 3.0795
+    },
+    "guest_message_passing_ns": {
+     "min": 4307,
+     "mean": 44163,
+     "max": 722810
+    },
+    "stalled_governor_ms": 102
+   }
+  },
+  "fall-back-wheels-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-fdd00d5b05e1098c",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.54645868990278,
+     "settled_s": 17.57,
+     "rest_pitch_deg": -90.00144436464629,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05199121056647281,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": -1.5229681497883984e-06,
+     "axle_y_at_disturbance_m": -7.293769227478819e-09
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-f17795a11b693068",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": -93.54645869012788,
+    "settled_s": 17.57,
+    "rest_pitch_deg": -90.00144436469324,
+    "wheel_catch_s": null,
+    "upright_hold_s": null,
+    "recovered": false,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.05199121056427351,
+    "arm_first_floor_contact_s": null,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": true,
+    "yaw_at_disturbance_deg": -1.522985708563654e-06,
+    "axle_y_at_disturbance_m": -7.293855908141467e-09,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "wheel_only"
+    ],
+    "events": {
+     "settled_s": 17.57,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.1449,
+     "p95": 1.5473,
+     "max": 2.6132
+    },
+    "guest_message_passing_ns": {
+     "min": 3964,
+     "mean": 44512,
+     "max": 461851
+    },
+    "stalled_governor_ms": 100
+   }
+  },
+  "fall-front-lever-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-b7a98e7f41be04db",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.9436991948087,
+     "settled_s": 17.41,
+     "rest_pitch_deg": 76.46404299756058,
+     "wheel_catch_s": 18.68,
+     "upright_hold_s": 20.36,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.011511580851158592,
+     "arm_first_floor_contact_s": 17.143,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": false,
+     "yaw_at_disturbance_deg": -1.5229681497883984e-06,
+     "axle_y_at_disturbance_m": -7.293769227478819e-09
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-2811080941e9605b",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": 76.9436991948087,
+    "settled_s": 17.41,
+    "rest_pitch_deg": 76.46404299756058,
+    "wheel_catch_s": 18.68,
+    "upright_hold_s": 20.36,
+    "recovered": true,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.011511580851158592,
+    "arm_first_floor_contact_s": 17.143,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": false,
+    "yaw_at_disturbance_deg": -1.5229681497883984e-06,
+    "axle_y_at_disturbance_m": -7.293769227478819e-09,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "deploy",
+     "wheel_catch",
+     "recovered"
+    ],
+    "events": {
+     "settled_s": 17.41,
+     "wheel_catch_s": 18.68,
+     "recovered_s": 20.36
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.2029,
+     "p95": 1.5623,
+     "max": 2.815
+    },
+    "guest_message_passing_ns": {
+     "min": 4389,
+     "mean": 45771,
+     "max": 441485
+    },
+    "stalled_governor_ms": 126
+   }
+  },
+  "fall-front-wheels-1ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-56f9c717f3aaa71f",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.9436991948087,
+     "settled_s": 17.41,
+     "rest_pitch_deg": 76.46404299756058,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.011511580851158592,
+     "arm_first_floor_contact_s": 17.143,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": false,
+     "yaw_at_disturbance_deg": -1.5229681497883984e-06,
+     "axle_y_at_disturbance_m": -7.293769227478819e-09
+    }
+   ],
+   "qnx": {
+    "session_id": "scout-floor-1ea651efac3248be",
+    "carried": true,
+    "fell_as_commanded": true,
+    "extreme_pitch_deg": 76.94369919487532,
+    "settled_s": 17.41,
+    "rest_pitch_deg": 76.46404299763596,
+    "wheel_catch_s": null,
+    "upright_hold_s": null,
+    "recovered": false,
+    "specimen_first_floor_contact_s": null,
+    "held_at_end": true,
+    "last_bilateral_contact_s": 29.0,
+    "lowest_specimen_bottom_after_disturbance_m": 0.011511580850664914,
+    "arm_first_floor_contact_s": 17.143,
+    "guide_touched_fixture": false,
+    "guide_touched_specimen": false,
+    "yaw_at_disturbance_deg": -1.522985708563654e-06,
+    "axle_y_at_disturbance_m": -7.293855908141467e-09,
+    "guest": {
+     "system": "QNX",
+     "release": "8.0.0",
+     "machine": "x86pc",
+     "processor": "x86_64"
+    },
+    "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "transport": "neutrino-msg",
+    "native_replies": 2900,
+    "replies_equal_to_host_law": 2900,
+    "host_replay_replies": 2900,
+    "phases": [
+     "handling",
+     "fall",
+     "wheel_only"
+    ],
+    "events": {
+     "settled_s": 17.41,
+     "wheel_catch_s": null,
+     "recovered_s": null
+    },
+    "host_roundtrip_ms": {
+     "p50": 1.2222,
+     "p95": 1.5679,
+     "max": 2.6531
+    },
+    "guest_message_passing_ns": {
+     "min": 4445,
+     "mean": 47393,
+     "max": 458924
+    },
+    "stalled_governor_ms": 101
+   }
+  },
+  "fall-back-lever-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-628bcfb45b4cce9c",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.176757805953,
+     "settled_s": 17.58,
+     "rest_pitch_deg": -90.00030027279922,
+     "wheel_catch_s": 18.84,
+     "upright_hold_s": 20.91,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05354373221384578,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 1.8593005758818173e-08,
+     "axle_y_at_disturbance_m": 1.5788666207772195e-10
+    }
+   ]
+  },
+  "fall-back-wheels-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-469c4a8738e04726",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": -93.17675780552472,
+     "settled_s": 17.58,
+     "rest_pitch_deg": -90.00030027278692,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.05354373221467863,
+     "arm_first_floor_contact_s": null,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": true,
+     "yaw_at_disturbance_deg": 1.8850314257650248e-08,
+     "axle_y_at_disturbance_m": 1.5911415240932314e-10
+    }
+   ]
+  },
+  "fall-front-lever-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-7cd3cabc285a8311",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.72696914567278,
+     "settled_s": 17.42,
+     "rest_pitch_deg": 76.30445584991082,
+     "wheel_catch_s": 18.69,
+     "upright_hold_s": 20.38,
+     "recovered": true,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.011478030360792008,
+     "arm_first_floor_contact_s": 17.1425,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": false,
+     "yaw_at_disturbance_deg": 1.8407121941387434e-08,
+     "axle_y_at_disturbance_m": 1.5699763711296555e-10
+    }
+   ]
+  },
+  "fall-front-wheels-0.5ms": {
+   "host": [
+    {
+     "session_id": "scout-floor-c95420c00ba57d27",
+     "carried": true,
+     "fell_as_commanded": true,
+     "extreme_pitch_deg": 76.72696914567278,
+     "settled_s": 17.42,
+     "rest_pitch_deg": 76.30445584991082,
+     "wheel_catch_s": null,
+     "upright_hold_s": null,
+     "recovered": false,
+     "specimen_first_floor_contact_s": null,
+     "held_at_end": true,
+     "last_bilateral_contact_s": 29.0,
+     "lowest_specimen_bottom_after_disturbance_m": 0.011478030360792008,
+     "arm_first_floor_contact_s": 17.1425,
+     "guide_touched_fixture": false,
+     "guide_touched_specimen": false,
+     "yaw_at_disturbance_deg": 1.8407121941387434e-08,
+     "axle_y_at_disturbance_m": 1.5699763711296555e-10
+    }
+   ]
+  }
+ }
+}

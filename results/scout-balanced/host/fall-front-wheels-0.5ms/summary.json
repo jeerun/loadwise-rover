@@ -1,0 +1,86 @@
+{
+ "schema": "loadwise-scout-balanced-run/1",
+ "course": "fall",
+ "started_utc": "2026-11-24T15:41:54+00:00",
+ "finished_utc": "2026-11-24T15:42:41+00:00",
+ "kept": [
+  "combined.json",
+  "contact-times.json.gz",
+  "control.ndjson.gz",
+  "world.sdf"
+ ],
+ "not_kept_sha256": {
+  "geometry.json": "48b2bd09519a6885171d8c5ccc3a1cb759b7e2725b42a645ab628385f641cf36",
+  "frames.ndjson.gz": "6e07b4d4c3e9d80ac43abee70bf01e90e3ef6f0fbbb8d97bcc9647249b0ebabe",
+  "contacts.json": "9a16f4536dec7c68a1a9d7f01e739f3db0057cc14f6b8717f9a9937e11a0d3de",
+  "contact-packets.json.gz": "e3a32b85bb1f21e8f009d3ed36aaf9c6c41cdb29e5d3d3019ea0c3f538b56230",
+  "receipt.json": "ce42a135f381a032ff7b9dde589fb4508afc2f0841ca426b134404e00377c98b",
+  "scale.json": "f7d36e7be6c0e426d878a22da008a53abd64c363a3e53277c48fae076c1460ea"
+ },
+ "contact_times_sha256": "b3bf0416fa7230aaefe6330144741467c248777cdc990a21db7ef2bfbed168f0",
+ "summary": {
+  "direction": "front",
+  "mode": "wheels",
+  "step_s": 0.0005,
+  "session_id": "scout-floor-c95420c00ba57d27",
+  "decision_producer": "host 100 Hz law issues wheel torque and lever reference",
+  "world_sha256": "3582cd5824e395da7d5659c5ce2fdb37f27934407262dfe0e0d6b9ddec67c0e8",
+  "physics_observations": 2900,
+  "confirmed_carry_at_disturbance": true,
+  "on_course_at_disturbance": true,
+  "prefall_bilateral_fraction": 1.0,
+  "prefall_item_travel_m": 0.37806275228222724,
+  "prefall_min_clearance_above_source_m": 0.025431576587549715,
+  "axle_y_at_disturbance_m": 1.5699763711296555e-10,
+  "yaw_at_disturbance_deg": 1.8407121941387434e-08,
+  "extreme_pitch_deg": 76.72696914567278,
+  "fell": true,
+  "fell_as_commanded": true,
+  "settled_s": 17.42,
+  "rest_pitch_deg": 76.30445584991082,
+  "wheel_catch_s": null,
+  "upright_hold_s": null,
+  "shell_floor_contact_span_s": [
+   17.0995,
+   29.0005
+  ],
+  "lever_tip_floor_spans_s": [
+   null,
+   null
+  ],
+  "arm_floor_contact_spans_s": {
+   "pad_l/ledge": [
+    17.1425,
+    29.0005
+   ],
+   "pad_r/ledge": [
+    17.1425,
+    29.0005
+   ]
+  },
+  "guide_specimen_contact_spans_s": {},
+  "arm_fixture_contact_spans_s": {
+   "pad_l/ledge on source_table/support": [
+    3.562,
+    5.88
+   ],
+   "pad_r/ledge on source_table/support": [
+    3.562,
+    5.88
+   ]
+  },
+  "guide_touched_fixture": false,
+  "obstacle_contact_spans_s": {},
+  "lowest_arm_shape_after_disturbance": "pad_r/ledge",
+  "lowest_arm_gap_after_disturbance_m": -5.085634609834633e-05,
+  "item_floor_contact_span_s": null,
+  "lowest_item_bottom_after_disturbance_m": 0.011478030360792008,
+  "last_bilateral_contact_s": 29.0,
+  "post_bilateral_fraction": 1.0,
+  "final_bilateral_fraction": 1.0,
+  "final_item_bottom_m": 0.01164163195908511,
+  "final_pitch_deg": 76.30431012749925,
+  "max_abs_hinge_nm": 0.019244021120954937,
+  "final_confirmed_grip": true
+ }
+}

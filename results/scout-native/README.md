@@ -9,7 +9,7 @@ The two-wheel scout picks up the loose **4 g** specimen, carries it into the 320
 | Wheels only, 1 ms | 17.57 s | — | — | Held while overturned |
 | Wheels only, 2 ms | 17.55 s | — | — | First floor contact at 18.248 s |
 
-Both lever trials recovered. Both wheel-only trials stayed on the floor. The specimen was kept at 1 ms and dropped at 2 ms. That is the pattern of the host-controlled study. [Watch the four recordings in 3D](../../submission/Scout-QNX.html)
+Both lever trials recovered. Both wheel-only trials stayed on the floor. The specimen was kept at 1 ms and dropped at 2 ms. That is the pattern of the host-controlled study. The four recordings are in this folder. The [replay page](../../submission/Scout-QNX.html) now shows the later runs with guided hands.
 
 ## What QNX owns
 
