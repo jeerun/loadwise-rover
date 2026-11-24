@@ -1,0 +1,63 @@
+// Decode originals from a local gallery and exercise the controls with the browser offline.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {pathToFileURL} from "node:url";
+import {until,withBrowser} from "./chromium.mjs";
+
+const [python,browser,root="build/master-4k",out="build/master-4k-browser"]=process.argv.slice(2);
+const html=path.join(root,"index.html");
+const evidence={page_sha256:createHash("sha256").update(await readFile(html)).digest("hex"),views:{}};
+await mkdir(out,{recursive:true});
+await withBrowser(python,browser,async({cdp,evaluate,exceptions,info})=>{
+  await cdp("Network.enable");
+  await cdp("Network.setBlockedURLs",{urls:["http://*","https://*","ws://*","wss://*"]});
+  evidence.browser=info.product;
+  for(const [layout,width,height] of [["desktop",1440,900],["mobile",390,844]]){
+    await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
+    await cdp("Page.navigate",{url:"about:blank"});
+    await cdp("Page.navigate",{url:pathToFileURL(path.resolve(html)).href});
+    await until(()=>evaluate("document.querySelectorAll('nav button').length"),"contact sheet");
+    const count=await evaluate("document.querySelectorAll('nav [data-index]').length"),checked=[];
+    const photo=async()=>until(()=>evaluate("document.querySelector('.frame img').naturalWidth > 0"),"full resolution photograph");
+    await photo();
+    const capture=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:92})).data,"base64");
+    const still=layout+"-masters.jpg";await writeFile(path.join(out,still),capture);
+    for(let i=0;i<count;i++){
+      await evaluate(`document.querySelector('nav button[data-index="${i}"]').click()`);
+      const isFilm=await evaluate("!document.querySelector('video').hidden");
+      if(isFilm){
+        await until(()=>evaluate("document.querySelector('video').readyState>=1"),"video dimensions");
+        await evaluate("document.querySelector('video').currentTime=Math.min(0.6,document.querySelector('video').duration/2)");
+        await until(()=>evaluate("document.querySelector('video').readyState>=2&&!document.querySelector('video').seeking"),"native frame");
+      }else{
+        await photo();await evaluate("document.getElementById('magnify').click()");
+        assert.ok(await evaluate("document.querySelector('.frame').classList.contains('zoom')"));
+        await evaluate("document.getElementById('magnify').click()");
+      }
+      const state=await evaluate(`(()=>{const v=document.querySelector('video'),img=document.querySelector('.frame img');
+        return {title:document.querySelector('h1').textContent,source:document.getElementById('run').textContent,
+        dimensions:v.hidden?[img.naturalWidth,img.naturalHeight]:[v.videoWidth,v.videoHeight],film:!v.hidden,
+        fits:document.documentElement.scrollWidth<=innerWidth+1,original:document.getElementById('original').protocol};})()`);
+      assert.equal(state.original,"file:");assert.ok(state.source&&state.fits);
+      if(!state.title.includes("1080p and 4K detail"))assert.deepEqual(state.dimensions,[3840,2160]);
+      checked.push(state);
+    }
+    let compared=false;
+    if(await evaluate("!!document.querySelector('nav button:not([data-index])')")){
+      await evaluate("document.querySelector('nav button:not([data-index])').click()");
+      await until(()=>evaluate("[...document.querySelectorAll('#pair video')].every(v=>v.videoWidth===3840&&v.readyState>=2&&!v.seeking)"),"paired UHD decoders");
+      await evaluate("const r=document.getElementById('pair-time');r.value=8.54;r.dispatchEvent(new Event('input'));");
+      await until(()=>evaluate("[...document.querySelectorAll('#pair video')].every(v=>!v.seeking&&Math.abs(v.currentTime-8.5)<.025)"),"matched mission clocks");
+      await evaluate("document.getElementById('pair-play').click()");
+      await until(()=>evaluate("parseFloat(document.getElementById('pair-clock').textContent)>8.64"),"paired playback");
+      await evaluate("document.getElementById('pair-play').click()");
+      compared=true;
+    }
+    evidence.views[layout]={checked,compared,cover:still,cover_sha256:createHash("sha256").update(capture).digest("hex")};
+  }
+  assert.deepEqual(exceptions,[]);
+});
+await writeFile(path.join(out,"browser.json"),JSON.stringify(evidence,null,2)+"\n");
+console.log(evidence.browser,evidence.page_sha256,evidence.views.desktop.checked.length,"decoded assets per viewport");

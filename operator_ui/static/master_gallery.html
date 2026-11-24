@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>Camera originals · LoadWise Rover</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1c211e;color:#e8e9df;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:20px;min-height:56px;padding:0 3vw;border-bottom:1px solid #4b5149}
+header strong{font-size:19px;letter-spacing:-.045em}header span{border-left:1px solid #63685e;padding-left:19px;color:#c9cfc3}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,24%);min-height:calc(100dvh - 56px)}
+article{min-width:0;padding:clamp(16px,2.6vw,46px)}
+nav{background:#e9ebe1;color:#273228;padding:clamp(17px,2vw,32px);min-width:0}
+h1{font:600 clamp(24px,2.6vw,42px)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;margin:3px 0 17px}
+h2{font-size:17px;font-weight:600;margin:0 0 15px}
+h3{font-size:13px;font-weight:600;border-top:2px solid #707a6c;padding-top:10px;margin:22px 0 6px}
+#vehicle{font-size:13px;color:#d3d8cc}.frame{background:#101411;aspect-ratio:16/9;overflow:auto;display:grid;place-items:center}
+.frame img,.frame video{width:100%;height:100%;object-fit:contain;display:block;min-width:0;min-height:0}
+.frame.zoom{display:block;max-height:75dvh;cursor:grab}.frame.zoom img{width:auto;height:auto;max-width:none;display:block}
+[hidden]{display:none!important}button,a{font:inherit}button{cursor:pointer}
+.controls{display:flex;align-items:center;gap:16px;border-bottom:1px solid #50554c;padding:12px 0;flex-wrap:wrap}
+.controls button{border:1px solid #929a8d;color:inherit;background:transparent;padding:4px 10px}.controls button[aria-pressed=true]{background:#e2e5d9;color:#1f2821}
+a{color:inherit;text-underline-offset:3px}.controls a{margin-left:auto}
+#clock{font-variant-numeric:tabular-nums}.details{display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin:12px 0;color:#bec6b8;font-size:12px}
+code{font-size:12px;word-break:break-word}nav button{display:block;width:100%;font-size:14px;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid #c3c9bd;padding:9px 3px}
+.pair-pictures{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair-pictures figure{margin:0;min-width:0}
+.pair-pictures video{display:block;width:100%;aspect-ratio:16/9;background:#101411}.pair-pictures figcaption{padding:5px 0;font-weight:600}
+#pair input{min-width:30px;flex:1;accent-color:#e4a561}#pair-note{font-size:13px;color:#c9cec5}
+@media(max-width:740px){.pair-pictures{grid-template-columns:1fr}.pair-pictures figcaption,#pair-note{padding:0 16px}}
+nav button[aria-pressed=true]{font-weight:650;color:#843b15;border-left:3px solid #a75322;padding-left:9px}
+button:focus-visible,a:focus-visible{outline:2px solid #dd944a;outline-offset:2px}
+@media(max-width:740px){header{padding:0 16px;min-height:44px;gap:14px}main{display:block}
+article{padding:16px 0}.frame{width:100%}#vehicle,h1,.controls,.details{margin-left:16px;margin-right:16px}
+.controls{gap:10px}nav{padding:16px}nav h2{margin:0}nav h3{margin:12px 0 2px}}
+</style>
+</head>
+<body>
+<header><strong>LoadWise Rover</strong><span>Camera originals</span></header>
+<main><article><span id="vehicle"></span><h1 id="title"></h1>
+<div class="frame" id="frame"><video controls playsinline preload="metadata" hidden></video><img alt="" hidden></div>
+<div class="controls"><button type="button" id="magnify" aria-pressed="false">Actual pixels</button>
+<span id="clock"></span><a id="original">Open original ↗</a></div>
+<p class="details"><span>Recorded replay</span><code id="run"></code><a id="receipt">Capture record ↗</a></p>
+<section id="pair" aria-label="Synchronized platform comparison" hidden>
+<div class="pair-pictures"><figure><video muted playsinline preload="metadata"></video><figcaption>Low deck</figcaption></figure>
+<figure><video muted playsinline preload="metadata"></video><figcaption>Raised deck</figcaption></figure></div>
+<div class="controls"><button id="pair-play" type="button">Play</button><input id="pair-time" type="range" aria-label="Shared simulation time">
+<output id="pair-clock"></output></div><p id="pair-note"></p></section>
+</article><nav aria-label="Camera selection"><h2>Shot list</h2></nav></main>
+<script id="catalog" type="application/json">{{CATALOG}}</script>
+<script>
+const catalog=JSON.parse(document.getElementById("catalog").textContent);
+const element=id=>document.getElementById(id);
+const frame=element("frame"),video=frame.querySelector("video"),image=frame.querySelector("img");
+const magnify=element("magnify"),nav=document.querySelector("nav");
+function zoom(enabled){frame.classList.toggle("zoom",enabled);magnify.setAttribute("aria-pressed",String(enabled));}
+magnify.addEventListener("click",()=>zoom(!frame.classList.contains("zoom")));
+function select(i){
+  closePair();
+  const shot=catalog[i];video.pause();zoom(false);
+  element("vehicle").textContent=shot.group;element("title").textContent=shot.title;
+  element("receipt").href=shot.manifest;element("original").href=shot.file;
+  element("clock").textContent=shot.clock+" · simulation time";element("run").textContent=shot.run;
+  const film=shot.kind==="film";video.hidden=!film;image.hidden=film;magnify.hidden=film;
+  if(film){image.removeAttribute("src");if(shot.poster)video.poster=shot.poster;else video.removeAttribute("poster");
+    video.src=shot.file;video.setAttribute("aria-label",shot.title);}
+  else {video.removeAttribute("src");video.load();image.src=shot.file;image.alt=shot.title;}
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.index===i)));
+}
+const pair=element("pair"),paired=[...pair.querySelectorAll("video")],range=element("pair-time");
+const complete=["low","high"].map(key=>catalog.find(s=>s.mission?.preset===key));
+let pairButton,animation=0;
+function pausePair(){cancelAnimationFrame(animation);animation=0;paired.forEach(v=>v.pause());element("pair-play").textContent="Play";}
+function alignPair(){
+  if(pair.hidden)return;
+  const t=+range.value;
+  paired.forEach((v,i)=>{const target=t-complete[i].mission.first;
+    if(v.readyState>=1&&Math.abs(v.currentTime-target)>.003)v.currentTime=target;});
+  element("pair-clock").textContent=t.toFixed(2)+" s";
+}
+function closePair(){
+  pausePair();pair.hidden=true;frame.hidden=false;frame.nextElementSibling.hidden=false;document.querySelector(".details").hidden=false;
+  if(pairButton)pairButton.setAttribute("aria-pressed","false");
+}
+function openPair(){
+  video.pause();zoom(false);frame.hidden=true;frame.nextElementSibling.hidden=true;document.querySelector(".details").hidden=true;pair.hidden=false;
+  element("vehicle").textContent="Four-wheel cargo rover";element("title").textContent="Same load, two deck heights";
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===pairButton)));
+  const start=Math.max(...complete.map(s=>s.mission.first)),end=Math.min(...complete.map(s=>s.mission.last));
+  range.min=start;range.max=end;range.step=.02;range.value=complete[1].mission.release;
+  paired.forEach((v,i)=>{if(v.getAttribute("src")!==complete[i].file){v.src=complete[i].file;v.onloadedmetadata=alignPair;}});
+  element("pair-note").textContent="Recorded replay · Shared simulation clock · Both runs released at "+
+    complete[1].mission.release.toFixed(2)+" s. Comparison ends at "+end.toFixed(2)+" s. Each original includes its own full mission.";
+  alignPair();
+}
+range.addEventListener("input",()=>{pausePair();alignPair();});
+element("pair-play").addEventListener("click",async()=>{
+  if(animation){pausePair();return;}if(+range.value>=+range.max){range.value=range.min;alignPair();}
+  try{await Promise.all(paired.map(v=>v.play()));}catch{pausePair();return;}
+  if(pair.hidden){pausePair();return;}
+  element("pair-play").textContent="Pause";
+  const advance=()=>{
+    const t=Math.min(+range.max,paired[0].currentTime+complete[0].mission.first);
+    range.value=t;element("pair-clock").textContent=t.toFixed(2)+" s";
+    if(t>=+range.max||paired[0].ended){pausePair();alignPair();return;}
+    if(Math.abs(paired[1].currentTime+complete[1].mission.first-t)>.10&&!paired[1].seeking)paired[1].currentTime=t-complete[1].mission.first;
+    animation=requestAnimationFrame(advance);
+  };animation=requestAnimationFrame(advance);
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pausePair();});
+for(const group of new Set(catalog.map(shot=>shot.group))){
+  const title=document.createElement("h3");title.textContent=group;nav.append(title);
+  catalog.forEach((shot,i)=>{if(shot.group!==group)return;
+    const b=document.createElement("button");b.dataset.index=i;b.type="button";b.textContent=shot.title;
+    b.addEventListener("click",()=>select(i));nav.append(b);});
+}
+if(complete.every(Boolean)){
+  pairButton=document.createElement("button");pairButton.type="button";pairButton.textContent="Compare full missions";
+  pairButton.addEventListener("click",openPair);nav.insertBefore(pairButton,nav.querySelector("h3").nextSibling);
+}
+const cover=catalog.findIndex(s=>s.kind==="photo"&&s.title==="Raised deck · Turn entry");
+select(cover<0?0:cover);
+</script></body></html>
