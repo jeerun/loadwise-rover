@@ -1,0 +1,266 @@
+{
+ "schema": "loadwise-scout-arm-plan/1",
+ "registered_utc": "2026-11-24T13:49:26Z",
+ "question": "With hand slides that have rigid, colliding guides, does the loaded two-wheel scout still pick up and carry its specimen, fall backward and forward, right itself with its levers and keep the specimen, at three solver steps and with a native QNX governor issuing every wheel torque and lever reference?",
+ "base_study": "results/scout-combined/plan.json",
+ "base_study_sha256_lf": "71dcaa9f5978d252e7f3e34b0f2149185bf7fc106286642a240a2f75a58b8765",
+ "why": "In the model of the base study each hand hangs from three prismatic joints with no member between it and the body. The lift carriage rises above the body with nothing under it, and the pickup bracket passes through that gap when the scout drives off. That model was only ever pushed backward. This study gives every slide a guide and adds the forward fall and a finer solver step.",
+ "model": {
+  "source": "gazebo_bridge/scout_arm_model.py",
+  "built_from": "gazebo_bridge/scout_combined_flush.py, the model of results/scout-native",
+  "guides": {
+   "lift": "One column on the right lever mount and a cross-arm, half on each carriage, that joins both carriages to it.",
+   "reach": "A tail on each forearm rail.",
+   "grip": "A cross rod on each pad.",
+   "column_on_right_mount": {
+    "centre_mm": [
+     17.0,
+     -35.0,
+     93.0
+    ],
+    "size_mm": [
+     4.0,
+     6.0,
+     126.0
+    ]
+   },
+   "half_cross_arm_on_left_carriage": {
+    "centre_mm": [
+     -8.0,
+     -17.5,
+     0.0
+    ],
+    "size_mm": [
+     4.0,
+     35.0,
+     4.0
+    ]
+   },
+   "tail_on_forearm": {
+    "centre_mm": [
+     -31.0,
+     0.0,
+     0.0
+    ],
+    "size_mm": [
+     22.0,
+     4.0,
+     4.0
+    ]
+   },
+   "cross_rod_on_left_pad": {
+    "centre_mm": [
+     0.0,
+     12.0,
+     0.0
+    ],
+    "size_mm": [
+     4.0,
+     24.0,
+     4.0
+    ]
+   },
+   "frames": "Millimetres in the frame of the link that carries the piece. The right side mirrors the left.",
+   "why_one_column": "The pickup and receiving brackets reach in from the scout's left, 6.5 mm above its body. A column on the left or on the centreline would have to pass through them."
+  },
+  "mass": {
+   "rule": "The column is new mass, its volume at 900 kg/m3, the declared density of the lever mounts. The pieces that ride on a hand add none: each hand link keeps its registered mass and the guide takes its share by volume at the same density. The aft trim link gains mass and moves sideways until the resting centre of mass is where it was. Because no moving mass changed, that holds in every pose of the hands.",
+   "added_mass_g": {
+    "column": 2.7216,
+    "trim": 0.5762
+   },
+   "guide_share_of_hand_link_g": {
+    "carriage_l": 0.504,
+    "forearm_l": 0.3168,
+    "pad_l": 0.3456,
+    "carriage_r": 0.504,
+    "forearm_r": 0.3168,
+    "pad_r": 0.3456
+   },
+   "hand_link_mass_g": {
+    "carriage": 1.2,
+    "forearm": 1.5,
+    "pad": 0.8
+   },
+   "trim_sideways_mm": 14.4849,
+   "total_mass_g": 405.714,
+   "earlier_total_mass_g": 402.4162
+  },
+  "grip_slide_friction": {
+   "newton": 0.006867,
+   "rule": "Sliding friction of a dry guide on each of the two grip slides: a declared coefficient of 0.25 under the weight a holding slide carries, the 0.8 g pad and half the 4 g specimen. Lift and reach slides stay frictionless as registered."
+  },
+  "world_sha256": {
+   "2ms": "f61025cf1b5b33ad969d7cfbbacf454d866deb9749d584f666747ded06ea18e1",
+   "1ms": "23bb9debac191d9fcd5af6e7011daead67ad79faf0008ca5539a33d063ff9301",
+   "0.5ms": "3ab6d87cfff61719fbcde76eaa26ae2115f684f8bfa4b1797accc6bffebbbb2a"
+  },
+  "limits": "Rigid boxes. Three slides per hand and no rotating joint, so a hand stays square to the body however the body falls. Self-collision of the scout is off: a guide overlaps its own slide by construction."
+ },
+ "unchanged": "The 100 Hz balance law and its registered gains, the rest and upright gates, the lever servo, the six hand servos with their gains, preloads and force limits, the travel and hand schedule, the fixtures, the 4 g specimen, the 29 s horizon and the disturbance window and magnitude. All are read from the plans of the base study.",
+ "factors": {
+  "direction": {
+   "back": -0.08,
+   "front": 0.08,
+   "note": "Moment about world y in newton metres, applied to the body from 17.00 s for 0.08 s. Negative tips the scout backward. The base study registered the backward value."
+  },
+  "policy": {
+   "lever": "Both levers swing toward the face the scout rests on, then fold while the wheels catch.",
+   "wheels": "The levers stay folded. Wheel balance alone. The control condition."
+  },
+  "solver_step_s": {
+   "host": [
+    0.002,
+    0.001,
+    0.0005
+   ],
+   "qnx": [
+    0.002,
+    0.001
+   ],
+   "note": "0.5 ms is new. The registered world builder accepts 1 and 2 ms. For 0.5 ms the 1 ms world is built and only its solver step is rewritten."
+  }
+ },
+ "runs": {
+  "host": 36,
+  "qnx": 8,
+  "host_repeats_per_cell": 3,
+  "order": "Host: three passes. Each pass runs every cell once, by step 2, 1, 0.5 ms, then direction back, front, then policy lever, wheels. QNX afterwards: by direction, policy, then step 2 and 1 ms. One fresh Gazebo process per run.",
+  "runner": "runtime/scout_arm_series.py"
+ },
+ "ownership": {
+  "qnx": "In the eight QNX runs: per-wheel balance torque, fall and rest detection, the lever reference, the wheel-catch decision and the upright dwell, once per 10 ms control tick. The governor binary and the guest are those of results/scout-interference.",
+  "host": "Gazebo physics, measured poses and rates, the travel and hand schedule, the six hand servos, the lever servo at each physics step, the disturbance and the contact record. In the 36 host runs also the decisions above."
+ },
+ "transport": "LWSCFG1 and LWSCOUT1 lines over synchronous SSH standard input and output, each double as its IEEE-754 bit pattern. The host waits for each reply before it advances Gazebo. On the guest an intake process passes each sample to a separate governor process with Neutrino MsgSend, bounded by TimerTimeout.",
+ "measures": {
+  "carry": "As registered in the base study: the specimen has left the pickup pedestal, is at least 10 mm above it and 100 mm along, and both pads touch it in at least 85% of the control ticks of the last half second before the disturbance. New here: the scout has touched no wall and not the carrier before the disturbance.",
+  "fall": "The largest pitch after the disturbance, its sign, and the registered rest gate: at least 75 degrees, shell within 0.6 mm of the floor, pitch rate at most 0.17 rad/s, for 21 control ticks.",
+  "righting": "The registered upright dwell after the rest: within 3 degrees, slower than 0.04 m/s, levers folded, clearances kept, for 51 control ticks. Recomputed from link poses and compared with the event the controller reported.",
+  "retention": "Named solver contacts. The specimen never touches the floor, and in the last half second both pads touch it in at least 85% of the control ticks. Also the last tick with both pads on it and its lowest height after the disturbance.",
+  "arm": "Every guide and every earlier hand shape has a contact sensor. Reported: which of them touch the floor and when, whether a guide touches the specimen, whether a guide touches a fixture, and the smallest gap between any arm shape and the floor.",
+  "qnx": "Every reply against the reference law in Python and against the host build of the same C++, as text. Doubles are bit patterns.",
+  "analysis": "runtime/check_scout_arm.py, committed with this plan."
+ },
+ "expectations": {
+  "carry": "Every run meets the carry measure at the disturbance.",
+  "fall": "Every run falls the way the moment pushes, beyond 75 degrees, and meets the registered rest gate.",
+  "righting": "Every lever run reaches the upright dwell. No wheels-only run does.",
+  "retention": "In every run the specimen never touches the floor and both pads hold it at the end.",
+  "guides_clear_of_fixtures": "No guide touches the pickup or the receiving fixture in any run.",
+  "repeats_agree": "The three host repeats of a cell agree on righting, on holding at the end and on floor contact of the specimen.",
+  "steps_agree": "For each direction and policy the runs at 2, 1 and 0.5 ms agree on the same three outcomes.",
+  "qnx_replies": "In each QNX run all 2,900 replies equal the reference law and the host build.",
+  "qnx_outcomes": "Each QNX run agrees with the host repeats of its cell on the same three outcomes."
+ },
+ "rules": [
+  "All 44 runs are kept and reported. No run is excluded for its outcome.",
+  "A run that ends without a complete recording is kept under failures/ with its error. Its cell is run once more and both are reported.",
+  "An expectation that is not met is reported as not met. Neither a threshold nor this file is edited afterwards. An amendment would be a separate file that states what had been run before it."
+ ],
+ "storage": "Raw solver contact packets are 14 to 60 MB a run and are not kept. Their SHA-256 is. Kept for every run: the companion record, the summary computed while the packets existed, and every named contact pair with its times. The eight QNX runs also keep the world, the control journal, the display frames and the exchange with the guest, and the check recomputes their summaries. So does the first host repeat of each 0.5 ms cell, which keeps its world and control journal.",
+ "scope": "Gazebo Sim 8 with DART on one Windows workstation. Rigid bodies, exact simulated poses and joint readings, one flat floor, one 4 g specimen, one disturbance magnitude. The QNX target is a QNX 8.0.0 x86_64 guest in VirtualBox. The lockstep transport makes no timing claim. No hardware.",
+ "pilots": {
+  "note": "Pilot runs on 2026-11-24, before this registration, shaped the model and the analysis. None is a result. Their summaries, computed with the analysis of this plan, are in pilot/summaries.json. The first two designs were not recorded.",
+  "designs": [
+   "Guides with their own mass on both sides and no trim correction. The scout stood about 18 mm further forward and the left pad rose into the pickup bracket. Not recorded.",
+   "The same with the trim corrected. The left lift column met the pickup bracket at 8.2 s as the scout drove off. Not recorded.",
+   "heavy-hand, 10 runs. One column on the right, guides adding 7.88 g, of which 1.17 g rode on each hand. At 1 and 0.5 ms the scout fell, righted itself and held the specimen, but the lift stalled for 2.3 s at the pickup. At 2 ms the pickup failed: the scout turned up to 58 degrees and met the south wall at 13.45 s. A hand heavier than the lift servo was registered for sags 0.6 mm and has less force left to lift.",
+   "narrow-ledge, 3 runs. Hand links kept at their registered mass and each pad ledge narrowed from 14 to 12 mm to clear the pickup pedestal. The specimen was lost before the fall at 2 and 0.5 ms and after the righting at 1 ms. The registered ledge centres the grasp against the pedestal. The ledge is as registered again.",
+   "no-friction, 3 runs. As registered here, with frictionless grip slides. The scout righted itself at all three steps. The two pads and the specimen drifted sideways as one, back and forth by 1.4 mm. After the righting at 20.91 s the specimen left the hand at 23.19 s at 1 ms and at 24.56 s at 0.5 ms and came to rest on the body. At 2 ms it was still held at 29 s, swinging about 3 mm.",
+   "registered-model, 12 runs, one per host cell. The table below.",
+   "pipeline, 2 runs with the registered model, to exercise the series runner and the QNX adapter: one host run at 0.5 ms and one QNX-commanded forward fall at 1 ms, in which all 2,900 replies equalled the host law. The fixtures of the governor and the four trials of results/scout-native contain no forward fall."
+  ],
+  "registered_model_pilot": {
+   "back-lever-0.5ms": {
+    "settled_s": 17.58,
+    "upright_hold_s": 20.92,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 52.9
+   },
+   "back-lever-1ms": {
+    "settled_s": 17.61,
+    "upright_hold_s": 20.95,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 54.2
+   },
+   "back-lever-2ms": {
+    "settled_s": 17.55,
+    "upright_hold_s": 20.89,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 50.8
+   },
+   "back-wheels-0.5ms": {
+    "settled_s": 17.58,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 52.9
+   },
+   "back-wheels-1ms": {
+    "settled_s": 17.61,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 54.2
+   },
+   "back-wheels-2ms": {
+    "settled_s": 17.55,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 50.8
+   },
+   "front-lever-0.5ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": 20.38,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 9.8
+   },
+   "front-lever-1ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": 20.37,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 10.9
+   },
+   "front-lever-2ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": 20.35,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 13.5
+   },
+   "front-wheels-0.5ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 9.8
+   },
+   "front-wheels-1ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 10.9
+   },
+   "front-wheels-2ms": {
+    "settled_s": 17.41,
+    "upright_hold_s": null,
+    "held_at_end": true,
+    "specimen_touched_floor": false,
+    "lowest_specimen_bottom_mm": 13.6
+   }
+  },
+  "two_findings_about_the_base_model": [
+   "Its pickup has no clearance between the pad ledges and the pedestal. In its own registered recording lever-1ms the lift force is at its 0.16 N limit from 5.1 to 5.2 s with the hands stopped, until the scout rocks forward.",
+   "Its hold after a fall rests on mirror symmetry. Its grip slides have no friction and both pads push with the same saturated force, so nothing restrains the pads and the specimen sideways. In lever-1ms both closures read 17.0 mm from the righting to 24.4 s."
+  ]
+ },
+ "registration": "Frozen before the first registered run and committed together with the model, the trial code, the series runner and the analysis. Keep every run, including failures."
+}
