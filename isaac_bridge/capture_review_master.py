@@ -11,6 +11,7 @@ import statistics
 import subprocess
 import sys
 import time
+import traceback
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -202,12 +203,18 @@ def capture(args,out,workspace,order,mission,rows,frames):
             app.update()
             then=time.monotonic()
             rep.orchestrator.step(rt_subframes=subframes,delta_time=0,wait_for_render=True)
-            data=np.ascontiguousarray(np.asarray(rgb.get_data())[:,:,:3])
+            raw=np.asarray(rgb.get_data())
+            if raw.ndim!=3 or raw.shape[2]<3:
+                raise ValueError(f"Native sensor missed tick {row['tick']}: {raw.shape} {raw.dtype}")
+            data=np.ascontiguousarray(raw[:,:,:3])
             elapsed=time.monotonic()-then
+            actual_mode=cfg.get("/rtx/rendermode")
+            sample=data[::8,::8]
             if (data.shape!=(2160,3840,3) or data.dtype!=np.uint8 or timeline.is_playing()
-                    or cfg.get("/rtx/rendermode")!=mode
-                    or np.std(data[::8,::8])<12 or not 12<data[::8,::8].mean()<230):
-                raise ValueError("Invalid native 4K image, renderer or running physics timeline")
+                    or actual_mode!=mode or sample.std()<12 or not 12<sample.mean()<230):
+                raise ValueError(f"Invalid frame at tick {row['tick']}: {data.shape} {data.dtype}, "
+                                 f"mode {actual_mode!r} (requested {mode!r}), playing {timeline.is_playing()}, "
+                                 f"pixel mean {sample.mean():.1f}, standard deviation {sample.std():.1f}")
             Image.fromarray(data).save(path,compress_level=2)
             if path.stat().st_size>MAX_PNG:
                 raise ValueError("PNG exceeded worst-case resource estimate")
@@ -239,9 +246,9 @@ def capture(args,out,workspace,order,mission,rows,frames):
                    source_1080p_sha256=prior["poster_sha256"],source_2160p=paired["file"],crops_in_1080p_pixels=boxes,
                    source_tick=matched["tick"],sim_time_s=matched["time_s"])
         print(f"UHD hero {hero['sim_time_s']:.2f}s; matched photograph {paired['sim_time_s']:.2f}s",flush=True)
-        mode="PathTracing" if args.movie_renderer=="path" else "RayTracedLighting"
+        mode="PathTracing" if args.movie_renderer=="path" else "RealTimePathTracing"
         aa=0
-        if mode=="RayTracedLighting":
+        if mode=="RealTimePathTracing":
             cfg.set("/rtx/rendermode",mode)
             # In the installed Isaac 6.2 RTX settings UI, AA op 4 is DLAA at
             # native pixel density. Op 3 selects lower-resolution DLSS Super Resolution.
@@ -250,6 +257,9 @@ def capture(args,out,workspace,order,mission,rows,frames):
             place(dict(zip(order,frames[0]["poses"])))
             for _ in range(6):
                 app.update()
+            for _ in range(3):
+                rep.orchestrator.step(rt_subframes=4,delta_time=0,wait_for_render=True)
+            print(f"Native motion renderer {cfg.get('/rtx/rendermode')} and AA {cfg.get('/rtx/post/aa/op')} ready",flush=True)
         sequence=[]
         with (out/"capture-frames.jsonl").open("x",encoding="utf8",newline="\n") as journal:
             for i,row in enumerate(frames):
@@ -267,6 +277,11 @@ def capture(args,out,workspace,order,mission,rows,frames):
                     movie_render_mode=mode,portrait_render_mode="PathTracing",movie_aa_setting=aa,
                     movie_aa="DLAA at native resolution" if aa==4 else "Off",render_product_dimensions=list(SIZE),
                     journal=record_file(out,out/"capture-frames.jsonl"))
+    except Exception:
+        detail=traceback.format_exc()
+        (out/"capture-error.txt").write_text(detail,encoding="utf8")
+        print(detail,flush=True)
+        raise
     finally:
         app.close()
 

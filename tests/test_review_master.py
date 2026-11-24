@@ -5,7 +5,7 @@ import base64
 from importlib.util import find_spec
 from pathlib import Path
 
-from scripts.check_master_hdr import exr_header, samples
+from scripts.check_master_hdr import blocks, exr_header, samples
 from scripts.check_review_master import THUMB, asset, digest, member, pixel_check, required_ticks, timeline
 
 
@@ -28,6 +28,8 @@ class MasterEvidenceTest(unittest.TestCase):
     @unittest.skipUnless(find_spec('numpy'),'Full HDR validation uses NumPy')
     def test_floating_values_survive_independent_decode(self):
         self.assertEqual(samples(self.FLOAT_IMAGE,4,17),(-1.,8.,34))
+        first_row=next(blocks(self.FLOAT_IMAGE,4,17))[1][0]
+        self.assertEqual(first_row.tolist(),[[0.,.25,-1.],[1.,.25,-1.],[2.,.25,-1.],[8.,.25,-1.]])
         with self.assertRaises(ValueError):
             samples(self.FLOAT_IMAGE[:-5],4,17)
 

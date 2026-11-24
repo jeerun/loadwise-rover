@@ -54,12 +54,10 @@ def exr_header(raw, width, height):
     return offsets
 
 
-def samples(raw, width, height):
+def blocks(raw, width, height):
     import numpy as np
 
     offsets=exr_header(raw,width,height)
-    low,high=math.inf,-math.inf
-    above=0
     ranges=[]
     for index, offset in enumerate(offsets):
         row,packed=struct.unpack_from('<iI',raw,offset)
@@ -79,15 +77,27 @@ def samples(raw, width, height):
             unshuffled[::2]=reordered[:size//2]
             unshuffled[1::2]=reordered[size//2:]
             decoded=unshuffled.view('<f2')
-        values=decoded.astype(np.float32)
+        ranges.append((offset,offset+packed+8))
+        # A scanline stores its B, G and R plane in channel-name order.
+        yield row,decoded.reshape(-1,3,width)[:,::-1,:].transpose(0,2,1)
+    ordered=sorted(ranges)
+    demand(ordered[-1][1]==len(raw) and all(a[1]==b[0] for a,b in zip(ordered,ordered[1:])),
+           'Overlapping, missing or trailing OpenEXR bytes')
+
+
+def samples(raw, width, height, *, image=None, lookup=None):
+    import numpy as np
+
+    low,high=math.inf,-math.inf
+    above=0
+    for row,block in blocks(raw,width,height):
+        values=block.astype(np.float32)
         a,b=float(values.min()),float(values.max())
         demand(math.isfinite(a) and math.isfinite(b),'Nonfinite renderer AOV value')
         low,high=min(low,a),max(high,b)
         above+=int(np.count_nonzero(values>1))
-        ranges.append((offset,offset+packed+8))
-    ordered=sorted(ranges)
-    demand(ordered[-1][1]==len(raw) and all(a[1]==b[0] for a,b in zip(ordered,ordered[1:])),
-           'Overlapping, missing or trailing OpenEXR bytes')
+        if image is not None:
+            image[row:row+len(block)]=lookup[block.view('<u2')]
     return low,high,above
 
 
@@ -102,15 +112,23 @@ def verify_file(spec):
 def main():
     import numpy
 
-    files=json.load(sys.stdin)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        results=list(pool.map(verify_file,files))
-    above=sum(row[2] for row in results)
+    job=json.load(sys.stdin)
+    if isinstance(job,dict):
+        # The float and display audits share a single complete EXR decoding pass.
+        from check_master_display import verify_display
+        result,display=verify_display(job)
+        files=job['files']
+    else:
+        files=job
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            result=list(pool.map(verify_file,files))
+        display=None
+    above=sum(row[2] for row in result)
     demand(above>0,'No HDR color component exceeds 1.0 across this capture')
     print(json.dumps(dict(file_count=len(files),numeric_sample_count=len(files)*3840*2160*3,
-              finite_samples_above_one=above,frames_with_values_above_one=sum(r[2]>0 for r in results),
-              decoded_min=min(row[0] for row in results),decoded_max=max(row[1] for row in results),
-              decoder='Independent ZIP and binary16 numeric readback',numpy=numpy.__version__)))
+              finite_samples_above_one=above,frames_with_values_above_one=sum(r[2]>0 for r in result),
+              decoded_min=min(row[0] for row in result),decoded_max=max(row[1] for row in result),
+              decoder='Independent ZIP and binary16 numeric readback',numpy=numpy.__version__,display=display)))
 
 
 if __name__=='__main__':

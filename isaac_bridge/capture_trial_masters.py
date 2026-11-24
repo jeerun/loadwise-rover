@@ -38,6 +38,7 @@ def draw(app, data, tex, jpg, hd):
     import omni.timeline
     import omni.usd
     from PIL import Image
+    from isaac_bridge.stockroom_finish import apply_stockroom_finish
 
     context = omni.usd.get_context()
     context.new_stage()
@@ -47,6 +48,7 @@ def draw(app, data, tex, jpg, hd):
     triangles = stage_frame(context.get_stage(), data, tex)
     if triangles != hd["triangles"]:
         raise ValueError(f"Changed triangle count in case {hd['index']}")
+    surface_witness = apply_stockroom_finish(context.get_stage(), tex / "stockroom")
     cfg = carb.settings.get_settings()
     for key, value in {"post/tonemap/op": 4, "post/tonemap/filmIso": 200., "post/tonemap/whitepoint": 6400.,
                        "post/motionblur/enabled": False, "post/dof/enabled": False, "post/aa/op": 0,
@@ -75,7 +77,7 @@ def draw(app, data, tex, jpg, hd):
             mae = float(abs(reference - observed).mean())
             if mae <= MAX_RGB_MAE and 12 < observed.mean() < 233 and observed.std() > 14:
                 photo.save(jpg, quality=96, subsampling=0)
-                return mae
+                return mae, surface_witness
         raise ValueError(f"UHD image differs from the reference for case {hd['index']} (RGB MAE {mae:.2f})")
     finally:
         rgb.detach([product])
@@ -88,20 +90,96 @@ def checkpoint(folder, result):
     temp.replace(folder / "atlas-progress.json")
 
 
+def observed_assembly(stage):
+    """Hash the original measured display geometry and camera, independently of the added facility finish."""
+    import numpy as np
+    from pxr import UsdGeom
+    fingerprint = hashlib.sha256()
+    cache = UsdGeom.XformCache()
+    count = 0
+    for prim in stage.GetPrimAtPath("/World/Frame").GetChildren():
+        mesh = UsdGeom.Mesh(prim)
+        if not mesh:
+            raise ValueError(f"Unexpected archived vehicle/environment link type at {prim.GetPath()}")
+        fingerprint.update(str(prim.GetPath()).encode())
+        for array, dtype in ((mesh.GetPointsAttr().Get(), "<f4"), (mesh.GetNormalsAttr().Get(), "<f4"),
+                             (mesh.GetFaceVertexCountsAttr().Get(), "<i4"), (mesh.GetFaceVertexIndicesAttr().Get(), "<i4"),
+                             (cache.GetLocalToWorldTransform(prim), "<f8")):
+            values = np.ascontiguousarray(array, dtype=dtype)
+            fingerprint.update(np.asarray(values.shape, dtype="<i8").tobytes())
+            fingerprint.update(values.tobytes())
+        count += 1
+    camera = UsdGeom.Camera(stage.GetPrimAtPath("/World/Capture"))
+    optics = [camera.GetFocalLengthAttr().Get(), camera.GetHorizontalApertureAttr().Get(),
+              camera.GetVerticalApertureAttr().Get(), *camera.GetClippingRangeAttr().Get()]
+    fingerprint.update(np.asarray(optics, dtype="<f8").tobytes())
+    fingerprint.update(np.asarray(cache.GetLocalToWorldTransform(camera.GetPrim()), dtype="<f8").tobytes())
+    if not count:
+        raise ValueError("Missing archived frame geometry")
+    return fingerprint.hexdigest(), count
+
+
+def check_finish(frames, shots, dest):
+    import tempfile
+    import numpy as np
+    from pxr import Usd, UsdGeom
+    from isaac_bridge.industrial_gallery import textures
+    from isaac_bridge.stockroom_finish import apply_stockroom_finish
+    cases = []
+    def rack_placements(stage):
+        digest = hashlib.sha256()
+        for row in ("NorthRow", "SouthRow"):
+            path = "/World/IndustrialHall/" + row + "/Components"
+            rig = UsdGeom.PointInstancer.Get(stage, path)
+            for attr in (rig.GetPositionsAttr(), rig.GetScalesAttr(), rig.GetOrientationsAttr()):
+                digest.update(np.ascontiguousarray(attr.Get()).tobytes())
+        return digest.hexdigest()
+
+    with tempfile.TemporaryDirectory(prefix="loadwise-stockroom-") as temporary:
+        tex = textures(Path(temporary))
+        for hd in shots:
+            stage = Usd.Stage.CreateInMemory()
+            data, _, _ = checked_frame(frames / f"{hd['index']:02}.json", hd)
+            if stage_frame(stage, data, tex) != hd["triangles"]:
+                raise ValueError(f"Unexpected geometry before applying the finish: case {hd['index']}")
+            before, meshes = observed_assembly(stage)
+            placements = rack_placements(stage)
+            witness = apply_stockroom_finish(stage, tex / "stockroom")
+            after, _ = observed_assembly(stage)
+            if before != after or placements != rack_placements(stage):
+                raise ValueError(f"Warehouse finish moved source geometry, rack placements or the camera in case {hd['index']}")
+            cases.append({"index": hd["index"], "run": hd["run"], "frame_camera_sha256": before,
+                          "rack_placements_sha256": placements, "frozen_meshes": meshes, "stockroom_finish": witness})
+    report = {"schema": "loadwise-stockroom-scene-check/1", "status": "PASS", "usd_version": list(Usd.GetVersion()),
+              "shots": cases, "hd_atlas_sha256": sha(ARCHIVE / "atlas.json")}
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf8", newline="\n")
+    print(f"Matched original display geometry and camera before/after the stockroom finish in {len(cases)} scenes.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=Path, default=ROOT / "build/final-studio-frames")
     parser.add_argument("--out", type=Path, default=ROOT / "build/master-4k/trials-uhd")
     parser.add_argument("--plan", action="store_true", help="Verify original geometry and physical pose for all 30 trials.")
+    parser.add_argument("--check-finish", type=Path, metavar="REPORT", help="Build and validate the optical finish on CPU USD.")
     parser.add_argument("--resume", action="store_true", help="Reuse matching completed shots from an interrupted capture.")
     args = parser.parse_args()
     hd_manifest = ARCHIVE / "atlas.json"
     shots = json.loads(hd_manifest.read_bytes())["shots"]
     if [s["index"] for s in shots] != list(range(30)):
         raise ValueError("The released trial set has changed")
+    missing = [s['file'].replace('.jpg', '.json') for s in shots if not (args.frames / f"{s['index']:02}.json").is_file()]
+    if missing:
+        parser.error(f"Missing {len(missing)} evaluated trial inputs in {args.frames} (first: {missing[0]}). "
+                     "Rebuild the geometry page and run operator_ui/capture_studio_sources.mjs as documented in "
+                     "results/vehicle-atlas/README.md, or select that frame directory with --frames.")
+    for shot in shots:
+        checked_frame(args.frames / f"{shot['index']:02}.json", shot)
+    if args.check_finish:
+        check_finish(args.frames, shots, args.check_finish)
+        return
     if args.plan:
-        for s in shots:
-            checked_frame(args.frames / f"{s['index']:02}.json", s)
         print(f"Matched {len(shots)} HD scenes and poses across {len({s['family'] for s in shots})} trial families.")
         return
     out = args.out.resolve()
@@ -124,7 +202,7 @@ def main():
             from isaac_bridge.render_replay import properties
             rep.orchestrator.set_capture_on_play(False)
             tex = textures(out / "textures")
-            scripts = ("capture_trial_masters.py", "capture_review_master.py", "studio_atlas.py", "industrial_gallery.py",
+            scripts = ("capture_trial_masters.py", "capture_review_master.py", "studio_atlas.py", "stockroom_finish.py", "industrial_gallery.py",
                        "industrial_racks.py", "finish.py", "resources.py", "check_atlas.py", "render_replay.py")
             source_dir = out / "source"
             source_dir.mkdir(exist_ok=args.resume)
@@ -159,11 +237,12 @@ def main():
                 data, physical, evaluated = checked_frame(path, hd)
                 ensure_room(out.parent, 18_000_000)
                 jpg = out / hd["file"]
-                mae = draw(app, data, tex, jpg, hd)
+                mae, surface_witness = draw(app, data, tex, jpg, hd)
                 shot = {k: hd[k] for k in ("index", "file", "run", "title", "family", "time_sim_s", "directory", "inputs",
                                            "frame", "camera", "eye_m", "target_m", "vertical_fov_deg", "presentation_sha256", "triangles")}
                 shot.update(sha256=sha(jpg), bytes=jpg.stat().st_size, physical=physical, evaluated_frame_sha256=evaluated,
                             hd_evaluated_frame_sha256=hd["evaluated_frame_sha256"], hd_image_sha256=hd["sha256"],
+                            stockroom_finish=surface_witness,
                             source_page_sha256=data["source_page_sha256"], rgb_mae_vs_hd=round(mae, 5),
                             elapsed_wall_s=round(time.monotonic() - then, 3))
                 result["shots"].append(shot)

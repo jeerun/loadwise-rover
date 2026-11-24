@@ -243,7 +243,10 @@ def hdr_report(folder, capture, ff, python):
             # The team's Windows FFmpeg and NumPy share one conda environment.
             python=Path(ff).parents[2]/'python.exe'
     check(Path(python).is_file(),'Specify --hdr-python with NumPy for the optional full EXR numeric audit')
-    process=subprocess.run([str(python),str(ROOT/'scripts/check_master_hdr.py')],input=json.dumps(files),
+    job=files
+    if (folder/'display/review.json').is_file():
+        job={'files':files,'folder':str(folder),'ffmpeg':ff,'ffprobe':tools_for(ff)[1]}
+    process=subprocess.run([str(python),str(ROOT/'scripts/check_master_hdr.py')],input=json.dumps(job),
                            text=True,capture_output=True)
     check(process.returncode==0,'HDR numeric audit failed: '+process.stderr[-2000:])
     return json.loads(process.stdout)
@@ -334,7 +337,7 @@ def cargo(folder, ff, probe, hdr_python=None):
     if movie_mode is None and capture['renderer']=='Isaac Sim 6.2.0 PathTracing, native RGB8 render product':
         movie_mode='PathTracing'
     portrait_mode=capture.get('portrait_render_mode', movie_mode)
-    check(movie_mode in ('PathTracing','RayTracedLighting') and portrait_mode=='PathTracing' and
+    check(movie_mode in ('PathTracing','RayTracedLighting','RealTimePathTracing') and portrait_mode=='PathTracing' and
           tuple(capture.get('render_product_dimensions',capture['dimensions']))==FULL and
           (capture['shot']!='turn' or movie_mode=='PathTracing') and
           all(capture[k]['samples_setting']==192 for k in ('hero','matched_still')),
@@ -471,8 +474,15 @@ def scout_action(folder, ff, probe):
           'Scout recovery source identity differs')
     for name,h in receipt['source_files'].items():
         check(h==native['artifact_sha256']['motion/'+name]==digest(member(archived/'motion',name)), 'Changed Scout source '+name)
+    resource_source=None
     for name,h in receipt['render_sources_sha256_lf'].items():
-        check(h==normalized_source(member(ROOT/'isaac_bridge',name)),'Scout renderer source differs: '+name)
+        current=normalized_source(member(ROOT/'isaac_bridge',name))
+        if name=='capture_review_master.py' and h!=current:
+            snapshot=folder/'source'/name
+            check(snapshot.is_file(), 'Missing historical resource-check source '+name)
+            current=normalized_source(snapshot)
+            resource_source=dict(file=snapshot.relative_to(folder).as_posix(),sha256_lf=current)
+        check(h==current,'Scout renderer source differs: '+name)
     with gzip.open(archived/'motion/frames.ndjson.gz','rt') as stream:
         frames = [json.loads(line) for line in stream]
     recorded = [f for f in frames if 16.88-1e-8<=f['time_s']<=20.56+1e-8]
@@ -489,7 +499,62 @@ def scout_action(folder, ff, probe):
     check(list(phases)==['transfer','fall','deploy','wheel_catch','recovered'] and
           math.isclose(phases['recovered'],native['events']['recovered_s'],abs_tol=1e-8), 'Missing actual recovery event')
     return dict(run=native['session_id'],native_guest=native['guest_identity'],phase_start_s=phases,
+                resource_helper_snapshot=resource_source,
                 source_range=[recorded[0]['seq'],recorded[-1]['seq']],**movie_check(folder,receipt['movie'],images,25,ff,probe))
+
+
+def atlas(folder, ff, probe):
+    from isaac_bridge.check_atlas import validate
+
+    origin=ROOT/'results/vehicle-atlas'
+    old_path=origin/'atlas.json'
+    old=json.loads(old_path.read_bytes())
+    masters=json.loads((folder/'atlas.json').read_bytes())
+    original_checks=validate(origin,old)
+    check(masters['schema']=='loadwise-uhd-atlas/1' and masters['mode']=='RECORDED REPLAY'
+          and masters['render_mode']=='PathTracing' and tuple(masters['dimensions'])==FULL
+          and masters['hd_atlas_sha256']==digest(old_path) and
+          [r['index'] for r in masters['shots']]==list(range(30)) and original_checks['source_pose_checks']==30,
+          'UHD atlas inventory differs from the verified simulation library')
+    for name,h in masters['render_sources_sha256_lf'].items():
+        check(h==normalized_source(member(ROOT/'isaac_bridge',name)),'Atlas source differs: '+name)
+    geometry=json.loads(member(folder.parent,'stockroom-cpu.json').read_bytes())
+    check(len(geometry['shots'])==30 and geometry['status']=='PASS' and geometry['hd_atlas_sha256']==digest(old_path),
+          'Missing before/after optical assembly and camera evidence')
+    shots=[]
+    textures={}
+    for shot,prior,witness in zip(masters['shots'],old['shots'],geometry['shots']):
+        keys=('index','run','title','family','file','time_sim_s','directory','inputs','frame','camera',
+              'eye_m','target_m','vertical_fov_deg','presentation_sha256','triangles','physical')
+        check(all(shot[k]==prior[k] for k in keys) and shot['hd_evaluated_frame_sha256']==prior['evaluated_frame_sha256']
+              and shot['hd_image_sha256']==prior['sha256'], 'Changed physical pose, camera or optical scene')
+        if shot['source_page_sha256']==prior['source_page_sha256']:
+            check(shot['evaluated_frame_sha256']==prior['evaluated_frame_sha256'], 'Evaluated scene hash differs')
+        finish=shot['stockroom_finish']
+        check((witness['index'],witness['run'])==(shot['index'],shot['run']) and witness['frozen_meshes']>0
+              and finish==witness['stockroom_finish'] and finish['schema']=='loadwise-stockroom-finish/1'
+              and finish['rounded_prototypes']==20 and finish['wood_and_carton_instances']==2344
+              and finish['printed_stock_labels']==238 and len(finish['texture_sha256'])==32,
+              'Stockroom optical placements or material identities differ')
+        if not textures:
+            textures={k:digest(member(folder/'textures/stockroom',k)) for k in finish['texture_sha256']}
+        check(textures==finish['texture_sha256'],'Changed stockroom texture bytes')
+        path=asset(folder,shot)
+        info=probe_media(probe,path)['streams'][0]
+        check((info['codec_name'],info['width'],info['height'])==('mjpeg',*FULL),'UHD atlas photograph dimensions differ')
+        hd=thumbnails(ff,movie=origin/prior['file'])
+        uhd=thumbnails(ff,movie=path)
+        check(len(hd)==len(uhd)==THUMB[0]*THUMB[1]*3,'Atlas still did not decode')
+        mae=sum(abs(x-y) for x,y in zip(hd,uhd))/len(hd)
+        check(mae<=17.,'UHD composition differs from the archived plate '+prior['file'])
+        shots.append(dict(index=shot['index'],run=shot['run'],time_s=shot['time_sim_s'],file=shot['file'],
+                          sha256=shot['sha256'],rgb_mae_vs_hd=round(mae,4)))
+    sheet=asset(folder,masters['contact_sheet'])
+    sheet_info=probe_media(probe,sheet)['streams'][0]
+    check(sheet_info['codec_name']=='mjpeg' and bool(thumbnails(ff,movie=sheet)), 'Invalid atlas contact sheet')
+    return dict(shots=shots,families=len({s['family'] for s in masters['shots']}),source_pose_checks=30,
+                unchanged_stage_witness_sha256=digest(folder.parent/'stockroom-cpu.json'),verified_stockroom_textures=len(textures),
+                contact_sheet=dict(file=sheet.name,sha256=digest(sheet),width=sheet_info['width'],height=sheet_info['height']))
 
 
 def main():
@@ -497,7 +562,7 @@ def main():
     parser.add_argument('--workspace',type=Path,default=ROOT/'build/master-4k')
     parser.add_argument('--ffmpeg',type=Path)
     parser.add_argument('--hdr-python',type=Path,help='Python interpreter with NumPy for optional OpenEXR readback')
-    parser.add_argument('--package',choices=[*EXPECTED_CARGO,'scout','scout-action'],
+    parser.add_argument('--package',choices=[*EXPECTED_CARGO,'scout','scout-action','trials-uhd'],
                         help='Inspect a single completed package; omit for the complete independent handoff')
     parser.add_argument('--output',type=Path,help='Write the combined verifier report')
     args=parser.parse_args()
@@ -507,8 +572,11 @@ def main():
     free=shutil.disk_usage(where).free
     check(disk<=WORKSPACE_CAP and free>=RESERVE_BYTES,'Local review footprint exceeds 500 GB or free space is below 200 GB')
     selected=[args.package] if args.package else [*EXPECTED_CARGO,'scout','scout-action']
+    if not args.package and (where/'trials-uhd/atlas.json').is_file():
+        selected.append('trials-uhd')
     for name in selected:
-        member(where,name+('/master.json' if name in EXPECTED_CARGO else '/receipt.json'))
+        manifest='master.json' if name in EXPECTED_CARGO else 'atlas.json' if name=='trials-uhd' else 'receipt.json'
+        member(where,name+'/'+manifest)
     report=dict(schema='loadwise-independent-uhd-review/1',packages_selected=selected,cargo={},
                 workspace_bytes_at_start=disk,workspace_limit_bytes=WORKSPACE_CAP,
                 free_volume_bytes_at_start=free,min_free_volume_bytes=RESERVE_BYTES,
@@ -518,10 +586,18 @@ def main():
             report['scout']=scout(where/name,ff,probe)
         elif name=='scout-action':
             report['scout_action']=scout_action(where/name,ff,probe)
+        elif name=='trials-uhd':
+            report['atlas']=atlas(where/name,ff,probe)
         else:
             run=cargo(where/name,ff,probe,args.hdr_python)
             check((run['preset'],run['shot'])==EXPECTED_CARGO[name], 'Wrong optional capture for '+name)
             report['cargo'][name]=run
+            if run['shot']=='full':
+                display=run['hdr']['display']
+                if display is not None:
+                    report['passed'] &= display['registered_visual_gates_pass']
+                elif args.package is None:
+                    raise ValueError('Missing final graded display for '+name)
     raw=json.dumps(report,indent=2,allow_nan=False)+'\n'
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
@@ -529,6 +605,8 @@ def main():
         stage.write_text(raw,encoding='utf8',newline='\n')
         os.replace(stage,args.output)
     print(raw)
+    if not report['passed']:
+        sys.exit('Registered visual criteria missed; see measured gates in the report')
 
 
 if __name__=='__main__':
