@@ -8,7 +8,7 @@ Open [Drive-3D.html](../../submission/Drive-3D.html) in a WebGL-capable browser.
 | S / Down | Brake, then reverse |
 | A or D / Left or Right | Steer |
 | Space | Apply the service brake |
-| C | Cycle chase, cockpit and orbit views |
+| C | Cycle chase, cockpit, orbit and detail views |
 | Drag the scene | Look around in any view |
 | Shift + drag | Slide the exterior camera sideways, or lean inside the cockpit |
 | Scroll | Zoom the exterior camera |
@@ -37,6 +37,8 @@ node operator_ui/check_driving_game.mjs .venv/Scripts/python.exe "C:/Program Fil
 
 The browser also audits texture uploads and image requests. After auto delivery, real pointer input slides the camera across the doorway. An offscreen depth pass draws the actual yard, vehicle and workers, then counts visible pixels from the doorway lintel and individual meshes beyond it. The receipt records their world bounds, projected centroids at both camera positions, and displacement relative to the lintel in a 384-pixel-wide view. The displayed film and screenshots use the normal materials. [Browser observations](browser.json) · [Deterministic pedestrian comparison](pedestrians.json)
 
-Chrome 157 loaded the 35,012-triangle static yard with zero image requests. With a 0.86 m sideways camera shift, the lintel moved 20.67 pixels and the dispatch canopy moved 5.42 pixels. Automatic delivery finished all four checkpoints in 19.21 simulated seconds with zero contacts and a closest pedestrian clearance of 0.224 m. A separate keyboard-driven delivery finished all four in 26.13 simulated seconds with zero contacts. In the deliberate collision run the rover reached Gate A at x = 2.15 m, stopped, and reversed away.
+Chrome 157 loaded 40,738 static yard triangles with zero image requests. The 1920 × 1080 Detail capture rendered into a 2304 × 1184 WebGL buffer before the first physics step. It shows the sprung graphite body, wheel guards, mast sheaves, chained lift carriage, roof sensor, timber load and straps. During driving, the steered guard follows its carrier, the tire tread turns with the wheel, and the damper spans the two moving attachment points. A 0.86 m sideways camera shift displaced the distant dispatch canopy by 15.19 pixels relative to the lintel in the depth probe.
 
-[Chase](chase.png) · [Cockpit](cockpit.png) · [Orbit](orbit.png) · [Dispatch apron](dock-apron.png) · [Manual delivery close-up](manual-close.png) · [Mobile touch controls](mobile.png)
+Automatic delivery finished all four checkpoints in 19.21 simulated seconds with zero contacts and a closest pedestrian clearance of 0.224 m. A separate keyboard-driven delivery finished all four in 26.09 simulated seconds with zero contacts. The deliberate collision reached Gate A at x = 2.15 m, stopped, and reversed away.
+
+[Detail, full HD](inspection-hd.png) · [Chase](chase.png) · [Cockpit](cockpit.png) · [Orbit](orbit.png) · [Dispatch apron](dock-apron.png) · [Manual delivery close-up](manual-close.png) · [Mobile touch controls](mobile.png)

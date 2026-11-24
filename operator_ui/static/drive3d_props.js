@@ -444,6 +444,78 @@
     }
   }
 
+  function serviceCanopy(m){
+    const box=(x,y,z,l,w,h,c)=>m.block([x,y,z],[l,w,h],c);
+    const beam=(a,b,w,c)=>m.beam(a,b,w,c);
+    // A covered staging bay follows the right-hand boundary. Column shoes and
+    // roof members all stand outside the drivable 4.2 m aisle.
+    const face=-2.91, rear=-5.91, ridge=3.82, eave=3.54;
+    for(const x of [-1.8,2.55,6.9,11.25]){
+      for(const y of [face,rear]){
+        const z=y===face?eave:ridge;
+        box(x,y,(z+ground)/2,.108,.14,z-ground,"45535b");
+        for(const side of [-1,1])box(x+side*.062,y,(z+ground)/2,.019,.19,z-ground,"647881");
+        box(x,y,.028,.34,.36,.16,"959b99");
+        box(x,y,.126,.225,.26,.03,"4c6065");
+        for(const i of [-1,1])for(const j of [-1,1])
+          m.cylinder([x+i*.095,y+j*.11,.151],.013,.025,"z","a0b0ad",6);
+        box(x,y,.42,.19,.204,.55,"b88c41");
+        box(x,y,.53,.191,.205,.082,"45535b");
+      }
+      beam([x,face,eave],[x,rear,ridge],.12,"5f737c");
+      beam([x,face,eave-.48],[x,face-.57,eave+.04],.093,"566970");
+      beam([x,rear,ridge-.47],[x,rear+.61,ridge-.06],.093,"566970");
+    }
+    for(let i=0;i<3;i++){
+      const x=-1.8+i*4.35;
+      box(x+2.175,face,eave,4.35,.12,.18,"51656e");
+      for(const h of [eave-.098,eave+.096])box(x+2.175,face,h,4.35,.18,.022,"7a8989");
+      for(let j=0;j<8;j++){
+        const a=x+j*.544+.004,b=a+.531;
+        const mat=j===2||j===5?"a9bcc0":"8a9ba1";
+        m.quad([a,face,eave+.13],[a,rear,ridge+.13],[b,rear,ridge+.13],[b,face,eave+.13],mat);
+        beam([a,face,eave+.145],[a,rear,ridge+.145],.026,"6f838e");
+      }
+      for(const t of [.28,.69]){
+        const xx=x+t*4.35,y=face-.48;
+        for(const side of [-1,1])beam([xx+side*.35,y,eave+.10],[xx+side*.35,y,eave-.18],.016,"62737b");
+        box(xx,y,eave-.20,.88,.13,.07,"3d4c55");
+        box(xx,y,eave-.24,.81,.098,.018,"f4ebd2");
+      }
+    }
+    // Localised pavement fittings and expansion seams do not change the road height.
+    for(const x of [-.7,1.75,4.18,6.61,9.04,11.47]){
+      box(x,face-.10,ground+.014,.018,.67,.011,"67706d");
+      for(const side of [-1,1])box(x+side*.40,face-.29,ground+.012,.175,.06,.012,"d1b263");
+    }
+    for(const x of [1.0,5.4,9.55]){
+      box(x,2.80,ground+.012,.60,.23,.024,"697976");
+      for(let j=0;j<10;j++)box(x-.25+j*.056,2.80,ground+.030,.024,.169,.010,"455354");
+    }
+  }
+  function westWorkshop(m,sign){
+    const box=(x,y,z,l,w,h,c)=>m.block([x,y,z],[l,w,h],c);
+    const face=-9.20;
+    box(face-1.8,1.2,1.75,3.55,16.1,3.64,"97a5ab");
+    box(face,1.2,.28,.075,16.2,.69,"627579");
+    for(const y of [-4.65,-.42,3.81,7.15]){
+      box(face+.035,y,1.18,.095,2.86,2.49,"34444b");
+      box(face+.097,y,1.13,.042,2.62,2.32,"79898d");
+      for(let i=0;i<14;i++)box(face+.131,y,.105+i*.159,.024,2.61,.022,"a0a9a8");
+      for(const side of [-1,1]){
+        box(face+.164,y+side*1.38,1.18,.195,.18,2.46,"44555e");
+        box(face+.18,y+side*1.21,.22,.28,.22,.43,"364246");
+      }
+    }
+    box(face+.055,1.2,2.98,.09,16.05,.52,"354852");
+    for(let y=-6.61;y<9.08;y+=.62){
+      box(face+.111,y,2.98,.019,.556,.410,"799496");
+      box(face+.14,y+.27,2.98,.049,.031,.53,"52636a");
+    }
+    box(face-.83,1.2,3.64,2.2,16.5,.13,"60737a");
+    box(face+.23,1.2,3.68,.14,16.58,.14,"87979b");
+    sign(m,[face+.153,1.70,2.05],[0,.52,0],[0,0,.21],1);
+  }
   window.LoadWiseYardProps=(mesh,sign)=>{
     deliveryTruck(mesh,sign,2.82,4.16);
     receivingBays(mesh,sign);
@@ -451,6 +523,8 @@
       [6.43,-3.42,"empty",.05],[10.48,3.61,"boxes",-.05],[11.69,3.58,"tote",.02],[-.61,4.70,"empty",.04]])
       pallet(mesh,x,y,kind,angle);
     perimeter(mesh);
+    serviceCanopy(mesh);
+    westWorkshop(mesh,sign);
     dispatchYard(mesh,sign);
   };
 })();

@@ -7,9 +7,9 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 
-const [python,chrome,out,expected]=process.argv.slice(2);
+const [python,chrome,out,expected,source="submission/Drive-3D.html"]=process.argv.slice(2);
 if(!expected)throw Error("Pass Python, Chrome, a fresh capture folder, and a frozen HTML SHA-256 (or --rehearse).");
-const source="submission/Drive-3D.html",hash=b=>createHash("sha256").update(b).digest("hex");
+const hash=b=>createHash("sha256").update(b).digest("hex");
 const html=await readFile(source),htmlHash=hash(html),rehearsal=expected==="--rehearse",fps=12;
 if(!rehearsal)assert.equal(expected,htmlHash,"The recording requires the frozen playable build");
 const rasterImages=html.toString("utf8").match(/data:image\/(?:jpeg|png|webp|avif|gif|bmp)[;,]/gi)||[];

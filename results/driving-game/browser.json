@@ -2,15 +2,28 @@
   "schema": "loadwise-driving-browser/3",
   "browser": "Chrome/157.0.8103.80",
   "renderer": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
-  "html_sha256": "bbfdbf73299895e0420f597e2fba2bda9bfd147c5abf87ed0953d3ba51fe8db5",
+  "html_sha256": "4778d015a579802988146be0c2d20906f7c35a23d284aceaee7d6088fe683ac9",
   "offline": true,
   "http_requests": 0,
   "image_requests": 0,
   "texture_sources": [
     "HTMLCanvasElement (code-drawn signage and glazing)"
   ],
-  "yard_triangles": 35012,
+  "yard_triangles": 40738,
   "static_shadow_map": true,
+  "inspection": {
+    "viewport_px": [
+      1920,
+      1080
+    ],
+    "webgl_buffer_px": [
+      2304,
+      1184
+    ],
+    "wheel_guard_triangles": 84,
+    "simulation_steps": 0,
+    "image": "inspection-hd"
+  },
   "plan": {
     "same_tick_switch": true,
     "round_trip_camera": {
@@ -20,9 +33,9 @@
       "distance": 1.865315515905901,
       "slide": 0,
       "eye": [
-        1.2997891100910524,
-        1.1902453264656894,
-        1.8658746182895967
+        1.3679513662057035,
+        1.2217513306286572,
+        1.8668590039139268
       ]
     },
     "offscreen_webgl_required": false,
@@ -34,8 +47,8 @@
     ]
   },
   "fork": {
-    "freeze_at_s": 3.57499999999999,
-    "freeze_tick": 429,
+    "freeze_at_s": 3.6416666666666564,
+    "freeze_tick": 437,
     "resume_at_same_tick": true,
     "held_input_mutations": 0,
     "picker": {
@@ -234,14 +247,14 @@
             ]
           ],
           "triangles": 228,
-          "visible_pixels": 145,
-          "u": 193.3896551724138,
-          "v": 73.77586206896552
+          "visible_pixels": 144,
+          "u": 193.32638888888889,
+          "v": 73.77083333333333
         }
       ]
     },
     "relative_to_door_px": {
-      "dispatch-canopy": 15.251094670064845
+      "dispatch-canopy": 15.187828386539934
     }
   },
   "auto": {
@@ -267,16 +280,16 @@
     "first_collision_x_m": 2.1485460909832246,
     "contact": "Gate A",
     "reverse_verified_at_x_m": 1.9336734760125651,
-    "left_gate_x_m": 3.1218983427807143,
-    "left_gate_y_m": 0.8971933519331922,
+    "left_gate_x_m": 3.135349956043286,
+    "left_gate_y_m": 0.894344387097642,
     "manual_gate_contacts": 0,
     "brake_and_reset": true,
     "full_keyboard_delivery": {
       "contacts": 0,
       "checkpoints": 4,
-      "sim_s": 26.141666666665824,
-      "final_x_m": 11.03378790310333,
-      "final_y_m": 0.014727682986472005
+      "sim_s": 26.091666666665827,
+      "final_x_m": 11.013653631321878,
+      "final_y_m": 0.01484632705549356
     }
   },
   "input": {
@@ -293,15 +306,16 @@
     "mouse_pan_and_zoom": true
   },
   "screenshots": {
-    "chase": "a274af7f7f297e937cef966c3d9f9a02aa140da3881c60c977d7de0273dba95e",
-    "cockpit": "4ba7f6c3c20a2a204352b6adb55b5e51f3410b613ab3cd159a14775f7d7a58fe",
-    "orbit": "62ac558661a452d61f2001bc532488aa889ebe0a1c908d651bdbc332504ed8c4",
-    "plan": "96a9c2052d041365a2c7fe206347efb3dbd7e3ab0ca160cc363d7a8fd17f24bb",
+    "chase": "d600030d9c6e21a74ede6ff2ef1e65e54d977fe10735f04887fa8b7e497ab544",
+    "inspection-hd": "f5c72c5a55640770f3b81d2b02d853830e6c7ffef21fef8a0cb14a6556407ac6",
+    "cockpit": "7b22fcc0007d0c6e41aba2b1bfa14c6fcaea3b89b2206e0117abcf291acf8821",
+    "orbit": "d101dbc0b8a952d3de2ff6f9dfa264d5bd01be93e3d50894906604a6d7b630bf",
+    "plan": "d26e9705ce32c23b186538646dbe368b5be29d0b1bb70d055df92c7055b40476",
     "fork": "779eb56cc3a77de508572c5c8f31fdd565435bddab8abfced1e91d57d1b17e7e",
-    "dock-apron": "84aeb631749429e859d73d5fb294f2884708f99171006abe60e63bb594c6b5c3",
-    "manual-close": "3053092dc3e3f46931748a1de9f93eebae52dee812cff92d699924e768a3aa31",
-    "mobile": "2d0942e964a8dc19a8a9ad08bc2a73ba34b0407b0401dec866329adb560f51ad",
-    "mobile-plan": "7e4f19b9d1d229959d43ac67fa8848353c9962a005b4e916c6943552df236768",
+    "dock-apron": "fbc3f5288b22ad1dcb6eb65660a766823f96bda0469cd1e283be0aae69740975",
+    "manual-close": "a4854bad180318d5dd81659d125f0930a3f794e3f2c684757b4ef843544f3878",
+    "mobile": "3f5370e5dfaf97e7fc6d732eb2a72db32663450177a5317ccabcf087e375dae2",
+    "mobile-plan": "82315839c3ea7829ae4f92abe41ccf31cae31c8bec83d30ca9dd0ea43201fb81",
     "mobile-fork": "d411076b393fd24315bff905b643d1b7277b35fceaa57f91c32d38c81e5a2cb2"
   }
 }

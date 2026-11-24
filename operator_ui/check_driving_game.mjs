@@ -41,6 +41,13 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   }
   const initial=await current();assert.ok(initial.auto&&!initial.running&&initial.contacts===0&&initial.directionalShadows);
   await snap("chase");
+  await resize(1920,1080,false);
+  await evaluate("document.querySelector('[data-camera=Detail]').click()");
+  await snap("inspection-hd");
+  const fullHD=await current();
+  assert.ok(fullHD.camera.mode==="Detail" && fullHD.renderBuffer[0]>=1920 && fullHD.guardTriangles>40 && fullHD.elapsed===0);
+  await evaluate("document.querySelector('[data-camera=Chase]').click()");
+  await resize(1280,800,false);
   await click("start");await has(s=>s.x>.55,"Auto climbs");
   await key("KeyC");await has(s=>s.camera.mode==="Cockpit"&&s.x>2.50,"Cockpit approaching worker crossing");
   await snap("cockpit");
@@ -183,6 +190,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
   const report={schema:"loadwise-driving-browser/3",browser:info.product,renderer:initial.glVersion,html_sha256:sha(artifact),
     offline:true,http_requests:0,image_requests:0,texture_sources:["HTMLCanvasElement (code-drawn signage and glazing)"],
     yard_triangles:initial.yardTriangles,static_shadow_map:initial.directionalShadows,
+    inspection:{viewport_px:[1920,1080],webgl_buffer_px:fullHD.renderBuffer,
+      wheel_guard_triangles:fullHD.guardTriangles,simulation_steps:fullHD.simulationSteps,image:"inspection-hd"},
     plan:{same_tick_switch:true,round_trip_camera:backInScene.camera,offscreen_webgl_required:false,
       mobile_plan_height_px:mobileGeometry.plan.height,plan_without_webgl_drives:true,images:["plan","mobile-plan"]},
     fork:{freeze_at_s:source.elapsed,freeze_tick:source.simulationSteps,resume_at_same_tick:resumed.simulationSteps===source.simulationSteps,

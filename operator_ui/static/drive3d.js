@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   const run=new Run(), walker=LoadWisePedestrians.create(), keys=new Set();
   const camera={mode:"Chase",pan:0,tilt:0,distance:2.25,slide:0};
-  const cameraOrder=["Chase","Cockpit","Orbit"], input={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
+  const cameraOrder=["Chase","Cockpit","Orbit","Detail"], input={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
   let running=false,auto=true,snapshot={people:walker.people,tracks:[],path:[],action:"clear"};
   let previous=0,acc=0,rendered=0,iterations=0,touchId=null,peopleContacts=0,actionLog=new Set(),maxStroke=0,minStroke=0;
   let distanceToPeople=null,paintTime=0,uiNotice="",pointer=null,noticeUntil=0;
@@ -21,6 +21,8 @@
       people:snapshot.people.map(p=>({id:p.id,x:p.x,y:p.y,yaw:p.yaw,gait:p.gait,visible:p.visible})),
       visibleTracks:snapshot.tracks.length,minPedestrianClearance:distanceToPeople,simulationSteps:iterations,
       renderedFrames:rendered,yardTriangles:renderer?renderer.yard.n/3:0,directionalShadows:renderer?.shadowOK||false,
+      renderBuffer:renderer?[renderer.gl.drawingBufferWidth,renderer.gl.drawingBufferHeight]:null,
+      guardTriangles:renderer?renderer.guard.n/3:0,
       glVersion:renderer?renderer.gl.getParameter(renderer.gl.VERSION):null};
   }
   window.drive3d={state,probeScene:()=>renderer?.probeScene()||null};
@@ -69,7 +71,7 @@
   }
   function message(s,duration=1600){uiNotice=s;noticeUntil=performance.now()+duration;}
   function choose(mode){
-    camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=2.25;camera.slide=0;
+    camera.mode=mode;camera.pan=0;camera.tilt=0;camera.distance=mode==="Detail"?1.88:2.25;camera.slide=0;
     for(const b of document.querySelectorAll("[data-camera]"))b.setAttribute("aria-pressed",String(b.dataset.camera===mode));
   }
   function takeControl(){
@@ -163,7 +165,7 @@
       if(on&&!run.delivered){takeControl();keys.add(input[e.code]);}else keys.delete(input[e.code]); return;
     }
     if(!on||e.repeat)return;
-    if(e.code==="KeyC"&&view==="3d")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%3]);
+    if(e.code==="KeyC"&&view==="3d")choose(cameraOrder[(cameraOrder.indexOf(camera.mode)+1)%cameraOrder.length]);
     if(e.code==="KeyR")reset();
     if(e.key==="?")$("help").click();
     if(e.key==="Escape"){$("guide").hidden=true;$("help").setAttribute("aria-expanded","false");}

@@ -1,6 +1,6 @@
 # Transfer Yard practice film
 
-[Play the 32.5-second captioned film](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Interactive yard](../../submission/Drive-3D.html)
+[Play the 32.5-second captioned film](../../submission/Drive-Practice.mp4) · [Encoder and control receipt](../../submission/Drive-Practice.json) · [Exact build used for filming](film-source.html) · [Current interactive yard](../../submission/Drive-3D.html)
 
 A loaded rover approaches its first crossing. At 3.492 simulated seconds, the driver pauses the live browser model, compares two continuations from its exact current state, then resumes the original delivery. The route-only continuation touches the picker once. The assisted continuation keeps clear throughout the eight-second preview. The plan and 3D views share the same vehicle. The browser practice model and its pedestrian forecast are separate from the [recorded native QNX and Gazebo runs](../../submission/Simulation-Desk.html).
 
@@ -24,7 +24,7 @@ $python = '.\.venv\Scripts\python.exe'
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $ffmpeg = Join-Path $env:LOCALAPPDATA 'LoadWise/gazebo-harmonic/.pixi/envs/default/Library/bin/ffmpeg.exe'
 $frozenGame = (Get-Content -Raw submission/Drive-Practice.json | ConvertFrom-Json).evidence.html_sha256
-node operator_ui/record_drive_practice.mjs $python $chrome build/practice-film-repeat $frozenGame
+node operator_ui/record_drive_practice.mjs $python $chrome build/practice-film-repeat $frozenGame results/driving-game/film-source.html
 & $python operator_ui/encode_demo.py build/practice-film-repeat build/practice-repeat.mp4 --ffmpeg $ffmpeg --font "$env:WINDIR/Fonts/segoeui.ttf" --crf 20
 & $ffmpeg -v error -xerror -i build/practice-repeat.mp4 -f null -
 ```
