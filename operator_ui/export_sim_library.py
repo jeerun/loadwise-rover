@@ -245,7 +245,7 @@ def generate(with_stills=True):
              "LICENSE":(ROOT/"operator_ui/vendor/three-r160/LICENSE").read_text(encoding="utf8")}
     # The geometry-only source page is retained for reproducible historical RTX photographs.
     # The published inspection player also loads the replacement optical base batches.
-    rack_hook = "    /* OPTIONAL_RACK_CASSETTE */\n"
+    rack_hook = '    const art=JSON.parse(new TextDecoder().decode(await unpack($("art").textContent)));\n'
     if slots["JS"].count(rack_hook) != 1:
         raise ValueError("Missing vehicle material initialization point")
     install = ""
@@ -263,7 +263,7 @@ def generate(with_stills=True):
     Object.assign(art.vehicle.materials,rack.materials);
     art.vehicle.profiles[rack.profile].base=rack.base;
 '''
-    slots["JS"] = slots["JS"].replace(rack_hook, install)
+    slots["JS"] = slots["JS"].replace(rack_hook, rack_hook + install)
     for key,val in slots.items():
         tpl=tpl.replace("{{"+key+"}}",val)
     return (attach(tpl, cases) if with_stills else tpl).encode()
