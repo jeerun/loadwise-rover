@@ -8,6 +8,7 @@ import json
 import math
 import struct
 import sys
+import zlib
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -172,8 +173,36 @@ def trial(entry):
                 motion=pack_motion(numbers))
 
 
+def reuse_verified_motion(cases, published):
+    """Keep the released gzip encoding when all regenerated Float32 pose bytes match."""
+    tag = b'<script type="application/json" id="recordings">'
+    if published.count(tag) != 1:
+        raise ValueError("Expected a single published recording catalog")
+    begin = published.index(tag) + len(tag)
+    previous = json.loads(published[begin:published.index(b"</script>", begin)])
+    prior = {case["directory"]:case for case in previous}
+    if len(prior) != len(previous):
+        raise ValueError("Duplicate published recording")
+    for case in cases:
+        old = prior.get(case["directory"])
+        if old is None or old["inputs"] != case["inputs"]:
+            continue
+        # zlib-ng and standard zlib can encode the same byte string differently.
+        # Decode precisely one gzip member, bounding output to the known fresh
+        # sample count. Rebuild all other fields, scripts, assets and HTML.
+        expected = gzip.decompress(base64.b64decode(case["motion"], validate=True))
+        encoded = base64.b64decode(old["motion"], validate=True)
+        decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        observed = decoder.decompress(encoded, len(expected) + 1)
+        if not decoder.eof or decoder.unconsumed_tail or decoder.unused_data or observed != expected:
+            raise ValueError("Published motion differs from regenerated physics in " + case["directory"])
+        case["motion"] = old["motion"]
+
+
 def generate(with_stills=True):
     cases = [trial(entry) for entry in CASES]
+    if OUT.is_file():
+        reuse_verified_motion(cases, OUT.read_bytes())
     tpl = (STATIC/"sim_library.html").read_text(encoding="utf-8")
     three = (ROOT/"operator_ui/vendor/three-r160/three.min.js").read_bytes()
     if sha(three) != "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa":
