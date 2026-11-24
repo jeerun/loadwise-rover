@@ -38,3 +38,15 @@ For a new run on the verified Windows Gazebo installation, use its locked Pixi e
 ```
 
 Each directory includes the actual SDF, link geometry, raw finger/lever/shell solver packets, 100 Hz control records, 25 Hz world-pose frames and SHA-256 source and artifact hashes in `combined.json`. The gzip source snapshots in [sources](sources/) preserve the exact first-attempt producer. The repository contains the complete compressed packets. The original runs also record their 100 Hz hand feedback despite the inhibited recovery trigger.
+
+### Verify the recorded and current browser views
+
+The loaded-fall film was captured with the standalone factory page stored in Git at `a96ec3f005cd17ebcb3b66829cf40f1f37b67b83`. The verifier inserts the eleven original compressed Gazebo journals into the [archived page template](view/offline-page-template.html.gz) and checks the SHA-256 of all 7,461,880 reconstructed bytes against the [film receipt](view/offline.json). The current factory page has its own Chromium screenshot, page digest, session ID and physical frame time in the [Scout visuals receipt](../scout-visuals/browser.json).
+
+The earlier Scout Live film retains four exact UI assets from Git revision `6487b3e208b08c734ea329b8edb94c0c3eb20147`, including the original line endings recorded at capture. Its verifier checks them alongside the physics-worker source, physical journal, movie and captured endpoints. Both checks run from the extracted source package with standard Python and no Git history. [Filmed UI source](../scout-live/browser/filmed/ui-source.json.gz) · [Capture receipt](../scout-live/browser/browser.json)
+
+```sh
+python operator_ui/check_scout_live_evidence.py
+python operator_ui/check_combined_browser_evidence.py
+python -m unittest operator_ui.test_scout_capture_sources -v
+```

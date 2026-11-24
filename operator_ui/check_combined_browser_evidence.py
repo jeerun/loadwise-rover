@@ -1,8 +1,10 @@
-"""Check selected 3D recovery views against the sealed standalone and Gazebo journals."""
+"""Check filmed 3D recovery views and the current standalone against their own capture receipts."""
+import base64
 import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "results/scout-combined"
@@ -11,6 +13,41 @@ VIEW = STUDY / "view"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def check_filmed_page(expected):
+    """Rebuild and hash the historical HTML with its eleven exact compressed journals."""
+    live = ROOT / "results/scout-live"
+    index = json.loads((live / "factory-recordings.json").read_bytes())
+    journals = {key: live / record["journal"] for key, record in index.items()}
+    for policy in ("lever", "wheels"):
+        for step in (1, 2):
+            trial = f"{policy}-{step}ms"
+            journals["recovery-" + trial] = STUDY / trial / "frames.ndjson.gz"
+    template = gzip.decompress((VIEW / "offline-page-template.html.gz").read_bytes())
+    markers = re.compile(rb"@LOADWISE_JOURNAL\[([a-z0-9-]+)\]@")
+    keys = [name.decode("ascii") for name in markers.findall(template)]
+    assert len(keys) == len(set(keys)) == 11 and set(keys) == set(journals), "Filmed page journal catalog"
+    page = markers.sub(lambda m: base64.b64encode(journals[m[1].decode("ascii")].read_bytes()), template)
+    assert sha(page) == expected, "Historical factory page differs from its film receipt"
+
+
+def check_current_factory():
+    visual = ROOT / "results/scout-visuals"
+    witness = json.loads((visual / "browser.json").read_bytes())
+    assert witness["mode"] == "RECORDED REPLAY" and len(witness["shots"]) > 0
+    shots = [shot for shot in witness["shots"] if shot["page"] == "Scout-Factory"]
+    assert shots, "Missing current factory browser capture"
+    page = (ROOT / "submission/Scout-Factory.html").read_bytes()
+    start = b'<script type="application/json" id="factory-recordings">'
+    assert page.count(start) == 1
+    records = json.loads(page.split(start, 1)[1].split(b"</script>", 1)[0])
+    for shot in shots:
+        assert sha(page) == shot["page_sha256"], "Current factory page differs from its browser capture"
+        assert sha((visual / shot["image"]).read_bytes()) == shot["image_sha256"], shot["image"]
+        raw = gzip.decompress(base64.b64decode(records[shot["key"]]["frames_gzip"], validate=True))
+        sample = next(row for row in map(json.loads, raw.splitlines()) if row["time_s"] == shot["sim_time_s"])
+        assert sample["session_id"] == shot["run"] and len(sample["poses"]) == shot["measured_links"]
 
 
 def main():
@@ -48,12 +85,13 @@ def main():
             assert detail["t"] in samples[detail["run"]]
             assert sha((VIEW / name).read_bytes()) == detail["sha256"]
         if kind == "offline":
-            assert sha((ROOT / "submission/Scout-Factory.html").read_bytes()) == receipt["standalone_sha256"]
+            check_filmed_page(receipt["standalone_sha256"])
             movie = receipt["movie"]
             assert movie["session"] == receipt["runs"]["recovery-lever-1ms"]["run_id"]
             assert movie["first_s"] < .4 and 17 < movie["last_s"] and movie["captures"] >= 50
             assert sha((VIEW / movie["name"]).read_bytes()) == movie["sha256"]
-    print("Verified combined scout browser frames, original journals and continuous loaded-fall film.")
+    check_current_factory()
+    print("Verified filmed Scout renderer, physical journals, loaded-fall film and current factory browser capture.")
 
 
 if __name__ == "__main__":

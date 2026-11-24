@@ -101,6 +101,7 @@ jobs:
       - run: python runtime/check_scout_arm.py --check
       - run: python runtime/check_scout_balanced.py --check
       - run: python operator_ui/check_combined_browser_evidence.py
+      - run: python -m unittest -v operator_ui.test_scout_capture_sources
       - run: node operator_ui/check_factory_camera_geometry.mjs
       - run: node operator_ui/check_scout_art_clearance.cjs --check
       - run: python operator_ui/export_scout_floor.py --check

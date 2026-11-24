@@ -47,10 +47,14 @@ def attach(browser,sessions):
                    "last":{"time_s":18.5,"display":dict(timer="18.50 s",left="0.00",right="0.00",speed="0.0",pitch="-2.56",height="0.0")}}
         origin="Read from original unmodified first and last capture JPEGs"
     endings={}
+    ui_sources={}
     for name,captured_hash in report["source_sha256"].items():
         b=(ROOT/"operator_ui/static"/name).read_bytes()
         assert sha(b)==captured_hash
         endings[name]=[n for n,line in enumerate(b.split(b"\n")) if line.endswith(b"\r")]
+        ui_sources[name]=b.decode("utf-8")
+    source_bytes=json.dumps(ui_sources,ensure_ascii=False,separators=(",",":")).encode("utf-8")
+    (archive/"ui-source.json.gz").write_bytes(gzip.compress(source_bytes,mtime=0))
     worker=ROOT/"gazebo_bridge/scout_live.py"
     original=archive/"worker-source.py.gz"
     if not original.exists():
@@ -61,6 +65,16 @@ def attach(browser,sessions):
               "receipt_sha256":sha(matches[0].read_bytes()),
               "jpeg_sha256":{n:sha((archive/(n+".jpg")).read_bytes()) for n in ("first","last")}}
     (archive/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf8")
+
+
+def check_filmed_ui(archive,report,manifest):
+    ui_sources=json.loads(gzip.decompress((archive/"ui-source.json.gz").read_bytes()))
+    assert set(ui_sources)==set(report["source_sha256"])==set(manifest["capture_source_crlf_lines"])
+    for name,captured in report["source_sha256"].items():
+        original=ui_sources[name].encode("utf-8")
+        assert sha(original)==captured, f"Filmed UI source differs: {name}"
+        crlf=[n for n,line in enumerate(original.split(b"\n")) if line.endswith(b"\r")]
+        assert crlf==manifest["capture_source_crlf_lines"][name], name
 
 
 def check(browser):
@@ -80,10 +94,7 @@ def check(browser):
     assert all(f["session_id"]==film["run_id"] and len(f["poses"])==len(f["links"])==14 for f in frames)
     assert all(a["time_s"]<b["time_s"] and a["seq"]<b["seq"] for a,b in zip(frames,frames[1:]))
     assert report["world_sha256"]==receipt["artifact_sha256"]["world.sdf"]==sha((ROOT/"results/scout-place/both-2ms/world.sdf").read_bytes())
-    for name,captured in report["source_sha256"].items():
-        canon=(ROOT/"operator_ui/static"/name).read_bytes().replace(b"\r\n",b"\n").split(b"\n")
-        crlf=set(manifest["capture_source_crlf_lines"][name])
-        assert sha(b"\n".join(l+(b"\r" if n in crlf else b"") for n,l in enumerate(canon)))==captured
+    check_filmed_ui(archive,report,manifest)
     for name,digest in receipt["source_sha256_lf"].items():
         if name=="gazebo_bridge/scout_live.py":
             data=gzip.decompress((archive/"worker-source.py.gz").read_bytes())
