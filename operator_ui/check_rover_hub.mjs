@@ -29,6 +29,11 @@ for (const key of ["early", "late"]) {
     poses: JSON.parse(gunzipSync(await readFile(folder + "poses.json.gz"))).frames};
 }
 const proof = JSON.parse(await readFile("results/qnx_native/trial04/proof.json"));
+const observedFolder = "results/qnx-route-observer/trials/producer-loss/";
+const lossMission = JSON.parse(await readFile(observedFolder + "mission.json"));
+const lossAudit = JSON.parse(await readFile("results/qnx-route-observer/audit.json"))["producer-loss"];
+const plotBytes = await readFile("results/qnx-route-observer/timeline.png");
+assert.equal(sha(Buffer.from(results.observed_loss.timeline.split(",")[1], "base64")), sha(plotBytes));
 // The scout's QNX replay must show the native trials of the balanced-scout study: eight falls and three transfers.
 // Its second view must show the archived floor drives.
 const nativeFrames = {}, nativeReceipts = {}, armReceipts = [];
@@ -105,6 +110,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await cdp("Page.navigate", {url: file});
     await wait(async () => (await hub())?.ready.warehouse, name + " warehouse opens by default");
     assert.deepEqual((await hub()).visible, ["warehouse"]);
+    const landing = await evaluate(`({camera:document.querySelector("#warehouse-panel").dataset.camera,
+      heading:document.querySelector(".wh-heading h1").textContent,mode:document.querySelector(".wh-heading .wh-eyebrow").textContent})`);
+    assert.equal(landing.camera, "overview"); assert.equal(landing.heading, "QNX motion governor");
+    assert.match(landing.mode, /RECORDED REPLAY.*QNX 8\.0\.0.*x86_64/);
     seen.layout_warehouse = await layout(name + " warehouse");
     for (const key of ["aisle", "overview", "detail"]) {
       await tap(top('#warehouse-panel button[data-camera="'+key+'"]'), "Warehouse " + key);
@@ -112,6 +121,18 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       const wh = results.warehouse.shots[key];
       const inspector = await evaluate(`document.querySelector(".wh-side").textContent`);
       assert.ok(inspector.includes(wh.run) && inspector.includes(wh.reason), "Warehouse pose and authority");
+      const speed = await evaluate(`[...document.querySelectorAll(".wh-decision strong")].map(e=>e.textContent)`);
+      const folder = path.join("results/robot_motion", wh.profile + "_adaptive");
+      const packets = gunzipSync(await readFile(path.join(folder, "packets.csv.gz"))).toString().split(/\r?\n/);
+      const packet = (direction, kind, id) => packets.find(line => line.includes("," + direction + ",LW2 " + kind + " " + wh.run + " " + id + " ")).split(",")[2].split(" ");
+      const command = packet("rx", "C", wh.sequence), observation = packet("tx", "S", +command[4]);
+      const [head,...rows] = (await readFile(path.join(folder, "trace.csv"),"utf8")).trim().split(/\r?\n/).map(row=>row.split(","));
+      const trace = rows.find(row => +row[head.indexOf("time_s")] === wh.time);
+      assert.equal(+trace[head.indexOf("command_seq")], wh.sequence);
+      assert.deepEqual(speed, [+observation[16], +command[8], +trace[head.indexOf("speed_mps")]].map(n=>n.toFixed(3)));
+      const field = label => evaluate(`[...document.querySelectorAll(".wh-data dt")].find(e=>e.textContent===${JSON.stringify(label)}).nextElementSibling.textContent`);
+      assert.equal(await field("Requested curvature"), (+observation[20]).toFixed(3)+" m⁻¹");
+      assert.equal(await field("Applied curvature"), (+command[11]).toFixed(3)+" m⁻¹");
       await shot(name + "-warehouse-" + key);
     }
     await evaluate(`([...document.querySelectorAll(".wh-tools button")].find(b=>b.textContent==="View at 100%").click(),true)`);
@@ -552,6 +573,37 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       assert.deepEqual(Object.entries(state.ready).filter(([, ok]) => ok).map(([key]) => key), [view]);
       assert.equal(await evaluate(`document.querySelector('[role=tab][aria-selected="true"]').id`), tab);
     }
+    await cdp("Page.navigate", {url: file + "#cargo/warehouse"});
+    for (const id of ["guest-terminal", "controller-loss"]) {
+      await wait(async () => (await hub())?.ready.warehouse && (await hub()).view === "warehouse", name + " QNX landing actions");
+      await tap(top('.wh-evidence a[href="#qnx-results/'+id+'"]'), name + " " + id);
+      await wait(() => evaluate(`!document.getElementById("panel-results").hidden && document.activeElement.id === ${JSON.stringify(id)}`), name + " focused source " + id);
+      const heading = await evaluate(`document.activeElement.getBoundingClientRect().top`);
+      assert.ok(heading>=0 && heading<height, name + " source heading in view");
+      if (id === "controller-loss") {
+        const metricText = await evaluate(`[...document.querySelectorAll(".loss-measures dd")].map(e=>e.textContent)`);
+        assert.deepEqual(metricText, [lossMission.termination[0].speed_mps.toFixed(5) + " m/s",
+          lossMission.expiry_after_stop_request_ms.toFixed(1) + " ms", lossMission.terminal.speed_mps.toFixed(6) + " m/s"]);
+        assert.equal(await evaluate('document.querySelector(".loss-inspector").dataset.run'), lossMission.run_id);
+        await wait(() => evaluate('document.querySelector(".loss-chart img").naturalWidth > 1000'), "offline thread timeline");
+        await evaluate('document.getElementById("controller-loss").scrollIntoView({behavior:"instant",block:"start"});true');
+        await shot(name + "-controller-loss");
+        await tap(top(".loss-zoom"), "Enlarge native timeline");
+        assert.ok(await evaluate('document.querySelector(".loss-chart").scrollWidth > document.querySelector(".loss-chart").clientWidth'));
+        await tap(top(".loss-zoom"), "Fit native timeline");
+        await tap(top(".loss-detail summary"), "Inspect native samples");
+        assert.ok(await evaluate('document.querySelector(".loss-detail").open'));
+        const detail = await evaluate('document.querySelector(".loss-detail").innerText');
+        assert.ok(detail.includes("STOPPED " + lossAudit.threads.receiver.receiver_stopped.state_samples.STOPPED + " times"));
+        assert.ok(detail.includes("QNX command #" + lossAudit.example.command_seq));
+        assert.ok(detail.includes("state #" + lossAudit.example.source_seq));
+        assert.equal(await evaluate('document.querySelectorAll(".loss-detail .source a").length'), 4);
+        seen.controller_loss = {run_id:lossMission.run_id, metrics:metricText, sample:lossAudit.example.source_seq,
+          command:lossAudit.example.command_seq, receiver_stopped_samples:lossAudit.threads.receiver.receiver_stopped.samples};
+      }
+      await evaluate("history.back();true");
+    }
+    seen.qnx_landing = {camera:landing.camera, mode:landing.mode, checked_source_links:["guest-terminal","controller-loss"]};
     assert.equal(await evaluate(`performance.getEntriesByType("resource").filter(r=>/^https?:/.test(r.name)).length+
       [...document.querySelectorAll("iframe")].reduce((n,f)=>n+(f.contentWindow.performance.getEntriesByType("resource").filter(r=>/^https?:/.test(r.name)).length),0)`), 0);
     report.viewports[name] = {width, height, mobile, ...seen};

@@ -1,28 +1,20 @@
 # LoadWise Rover
 
-**Video for review:** [Core Trials, 166 seconds](Core-Trials.mp4) · [English captions](Core-Trials.srt) · [Shot list and evidence](../results/core-film/README.md). At 0:30 the captured target shell runs native code. At 1:30 the host brakes during a recorded interruption of the native command producer. Owner publication and the final YouTube URL are pending.
-
-**Flat-route experiment.** Open **4-wheel Cargo Rover → Compare loads**, choose the raised, offset rack and inspect the turn. The same rigid 30 kg load takes different times to dock depending on placement. The measured benefit of adaptation ranges from more than a second for the low rack to a mixed result across three offset pairs. Every export includes the native command and simulated trajectory identifiers. [Open the comparison](LoadWise-Rover.html#cargo/loads) · [New native confirmation](../results/native-recheck-20261124/route01/report.md) · [Independent stability experiment](../results/rollover_validation/report.md)
-
-[Open the single page](LoadWise-Rover.html). The four-wheel cargo rover opens first with **Drive** and **QNX replay**. The two-wheel scout and the recorded [QNX results](LoadWise-Rover.html#qnx-results) are the other two tabs.
-
-[Drive the yard](Drive-3D.html) for a hands-on introduction to the load, slope and crossing decisions. Then open the [native chicane experiment](Chicane-Challenge.html) to follow the 80 ms command-to-wheel delay, recorded vehicle motion and first solver contact.
-
-[Compare ascent and descent](Grade-Drive.html) to see the same QNX executable reverse the direction of axle travel as the grade changes. The cargo and controller settings stay fixed.
-
-The traveling suspension demonstrator carries a rigid 30 kg load down a fixed 7% grade. Watch the front axle extend and the rear axle retract as the load platform stays nearly level on the straight face. QNX issued the displacement references in the native pair of trials. [Replay the descent](Downhill-Drive.html) · [Open the mechanical assembly](../cad/leveling/README.md)
-
-[Open the small scout and measured pick-and-place experiment](Scout-Transfer.html#pick-place) · [Watch the current English field report](LoadWise-Field-Report.mp4) · [Inspect the crossing comparison](Crossing-Timing.html) · [Inspect the adjustable-axle bench](Suspension-Lab.html). Native QNX drive receipts, host-only floor and suspension trials, and synthetic tabletop data each identify their own execution environment.
-
-The RTX 5080 also proposed steering during a short, independently recorded Isaac Sim trial. Its CUDA planner evaluated 65 arcs per request. Native QNX command #87 approved 0.80 m/s and reduced the proposed curvature. The workstation applied the approved command through finite wheel torque. The archived run stopped early after a missed planner deadline. [Native approval and physical observation](../results/gpu-proposal/audit.json) · [Recorded turn from the full Gazebo missions](../results/replay-cameras/motion/QNX-Turn.mp4)
-
 **Tagline**
 
-One cargo rack, three outcomes. Replay the control tick that changes a delivery on a QNX-governed rover.
+QNX decides how fast the same cargo robot can take a turn when its load moves up or to one side.
+
+**Watch the QNX governor.** In the opening warehouse view, the raised-offset rover requests 3.15 m/s. Native QNX command 235 approves 0.99049 m/s. Gazebo measures 0.99282 m/s at that instant. The page replays the physical trial and lets the reviewer inspect the target and the host's original records. [Open the recorded decision](LoadWise-Rover.html#cargo/warehouse) · [Judge's evidence guide](../docs/JUDGES.md)
+
+**Video for review.** In the 166-second English film, 0:30–0:40 shows the QNX guest running compiled code. At 0:40–1:12 the matched native trials compare payload policies. At 1:22–1:40 a reply-blocked client times out on QNX, then a separate experiment shows the host braking when the native producer is stopped. The owner will supply the public YouTube URL at release. [Core Trials](Core-Trials.mp4) · [English captions](Core-Trials.srt) · [Shot sources](../results/core-film/README.md)
+
+**Try a second decision.** Change the declared rack in **Compare loads** to see how the benefit varies across the three paired trial blocks. The same guest also approves steering and speed from an RTX-generated proposal in a separate Isaac Sim short bend. [Payload comparison](LoadWise-Rover.html#cargo/loads) · [GPU proposal and native reply](../results/gpu-proposal/audit.json)
 
 **Category**
 
 Robotics & Medical
+
+**Native diagnostics and tutorial.** An independently scheduled QNX process reads the receiver and governor's CPU clocks and procfs thread status while a four-wheel trial runs. The two observations can be traced back to the target PIDs, the run's packet capture and the applied wheel commands. The team's QNX 8.0 tutorial uses a second vehicle to teach reading a resource manager and distinguishing observer loss from governor failure. Public URLs can be supplied after owner-authorized release. [Kernel and physical records](../results/qnx-route-observer/README.md) · [Status-device codelab](../docs/QNX_STATUS_LAB.md)
 
 **Development during the submission period.** The team started with the supplied MIT-licensed GuardianLab braking governor, a one-dimensional plant and historical host experiment records. Work recorded from November 23 onward added native QNX 8.0 execution and IPC, the versioned route protocol, finite Gazebo wheel actuation, matched payload trials, real process and guest faults, pose-based replay and this operator workflow. Development used AI-assisted implementation and debugging. The tracked code, run receipts and source attributions are available for team review. [Original kickoff](../docs/kickoff.json) · [Native implementation and receipts](../results/native-recheck-20261124/README.md) · [Assets and attribution](../docs/ASSETS.md)
 
@@ -32,7 +24,7 @@ A delivery operator moves a 30 kg box from the deck to a higher rack. The invent
 
 People who drive loaded trucks die this way. In the 1991–1992 U.S. census of fatal occupational injuries the largest class of forklift deaths was an overturned truck: 41 of 170. From 2011 to 2017 forklifts were involved in 614 worker deaths in the United States, and in 9,050 injuries with days away from work in 2017 alone. Driverless trucks and mobile robots now take over this work. The International Federation of Robotics counts 117,500 professional service robots sold for transportation and logistics in 2025, and ISO 3691-4 sets safety requirements for driverless industrial trucks. Those figures describe trucks driven by people. No tip-over rate for driverless trucks was found. [Sources and their limits](../docs/SOURCES.md#who-this-is-for--checked-2026-11-23)
 
-A robot cannot be tested with every load it will carry. LoadWise is the part that knows the declared load and bounds speed, steering and braking for it, on a schedule that other software cannot delay. That last requirement is why it runs on QNX: the decision has a deadline, a missed deadline has to end in a bounded stop, and the planner that asks for motion must not be able to stall the process that limits it.
+An engineer needs to know whether requested motion suits the declared load, even when the planner is late. A periodic governor on QNX computes its own decision from the latest valid state. Normal actuation requires the guest's reply. If new commands stop arriving, the host lets its lease expire and applies finite braking while its physics loop continues.
 
 ## What we built
 

@@ -1,8 +1,10 @@
 # Demonstrate LoadWise Rover
 
-Start with **Warehouse → Aisle camera** for a close view of the low-centered rack. Select **Warehouse overview** for the raised-offset load. The run inspector switches to the exact trial and command visible in each shot. **Chassis detail** returns to the low rack. The downloadable page carries the photographs, records and clip for offline review. [Open Warehouse](../submission/LoadWise-Rover.html#cargo/warehouse)
+Open the downloaded console in Chrome or Edge. **Warehouse** starts on the raised-offset rack as it takes the turn at 3.80 simulation seconds. Read left to right: the planner requests 3.150 m/s, native QNX command 235 approves 0.990 m/s, and Gazebo measures 0.993 m/s. Choose **Guest terminal** to identify the binary and guest. Choose **Controller loss** for a separate trial that removes motion approval mid-run. The console carries these records offline. [Opening view](../submission/LoadWise-Rover.html#cargo/warehouse) · [Guest terminal](../submission/LoadWise-Rover.html#qnx-results/guest-terminal) · [Fault evidence](../submission/LoadWise-Rover.html#qnx-results/controller-loss)
 
 **Judging film, 2 min 46 s.** The four-wheel cut follows measured cargo motion, the native target, three independent pairs per rack, genuine producer loss, and GuardianLab's reduction and replay. The gallery pairs each chapter with its run or source footage. [Film](../submission/Core-Trials.mp4) · [English captions](../submission/Core-Trials.srt) · [Narration and capture provenance](../results/core-film/README.md)
+
+In **Controller loss**, inspect run `curve-d847885d775d4eed`. The vehicle was already slowing when the target supervisor requested termination at 2.747 m/s. The host took over 74.8 host milliseconds later and the vehicle reached 0.00249 m/s at 3.12 simulation seconds. Read the two plots on their own time axes. The thread CPU traces include a separate receiver hold before the first route traffic. [Raw thread samples and Gazebo speed](../results/qnx-route-observer/README.md)
 
 For the RTX planner, open **QNX results → Inspect GPU steering and QNX approval**. The inspector opens on QNX command #87. Read which CUDA observation generated the turn, what speed and curvature QNX approved, and how much torque went to each wheel. Scrub forward to see the early stop on this archived run. The matching source packet is distinct from the later actuator tick.
 
@@ -43,7 +45,7 @@ The 2:53 English judging film opens with the same question, then shows the live 
 
 ## Shot list for the three-minute film
 
-Record this after the feature freeze. The rules ask for less than three minutes, public on YouTube, with the project shown working on QNX. No third-party logo or copyrighted music may appear, so crop every capture to the page or the terminal text and leave out window frames, the taskbar and the virtual machine's own window.
+The table below is an earlier rehearsal plan for a two-vehicle cut. The selected English judging film runs 166 seconds. Its 17 shot records identify the actual source footage and captions. The QNX shell appears at 0:30, the blocked IPC experiment at 1:22, and the independent host brake at 1:30. [Selected film and capture record](../results/core-film/README.md) · [Reviewer guide](../submission/REVIEW.md)
 
 | Time | On screen | Say | Source |
 |---|---|---|---|

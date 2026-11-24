@@ -19,6 +19,10 @@
     "cargo/loads": "rack", qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
     "qnx-results": "results", results: "results", evidence: "results"};
   const LAST = {cargo: "warehouse", scout: "scoutqnx"};
+  const NATIVE_SECTIONS = {
+    "guest-terminal": "Guest terminal", "native-apis": "Message passing and timers",
+    "scout-service": "Service under load", "controller-loss": "Controller loss"
+  };
   const SIBLINGS = Object.fromEntries(manifest.pages.map(page => [page.file, page.view]));
   // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
   const TRIM = {
@@ -157,7 +161,7 @@
     document.title = info.title + " · LoadWise Rover";
     if (view === "results") renderResults();
     else if (view === "warehouse") {
-      if (!ready.warehouse) window.loadwiseWarehouse($("warehouse-panel"), results.warehouse, results.warehouse.movie, show);
+      if (!ready.warehouse) window.loadwiseWarehouse($("warehouse-panel"), results.warehouse, results.warehouse.movie, show, results.platform.guest);
       ready.warehouse = true;
     }
     else { open(view); if (ready[view]) focus(view); }
@@ -168,7 +172,24 @@
   function resolve() {
     const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/\/+$/, "");
     if (!key) return "warehouse";
+    if (nativeSection()) return "results";
     return Object.hasOwn(ROUTES, key) ? ROUTES[key] || LAST[key] : null;
+  }
+
+  function nativeSection() {
+    const key = location.hash.slice(1).toLowerCase().split("/");
+    return key.length === 2 && key[0] === "qnx-results" && Object.hasOwn(NATIVE_SECTIONS, key[1]) ? key[1] : null;
+  }
+
+  function openLocation() {
+    const view = resolve();
+    if (!view) return;
+    show(view, {fromHash: true});
+    const heading = $(nativeSection());
+    if (heading) {
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: "start"});
+    }
   }
 
   // ---- QNX results ---------------------------------------------------------------------------
@@ -206,6 +227,41 @@
     const text = run.outcome === "docked" ? "Docked " + seconds(run.terminal_sim_s) : run.outcome === "rollover"
       ? "Rollover " + seconds(run.terminal_sim_s) + " · " + number(run.roll_deg, 1) + "°" : run.outcome + " " + seconds(run.terminal_sim_s);
     return el("span", {class: run.outcome === "docked" ? "docked" : "rolled", text});
+  }
+
+  function lossInspector(run) {
+    const o = run.outcome, cmd = run.example;
+    const held = run.threads.receiver.receiver_stopped, active = run.threads.governor.receiver_stopped;
+    const chart = el("div", {class: "loss-chart", tabindex: "0", role: "region", "aria-label": "Recorded physics and QNX thread timeline"},
+      el("img", {src: run.timeline, alt: "The rover was slowing before SIGTERM and continued slowing after host expiry. The governor accumulated CPU time while its receiver was held before the drive."}));
+    const zoom = el("button", {type: "button", class: "loss-zoom", "aria-pressed": "false", text: "Enlarge chart", onclick: () => {
+      const enlarged = chart.classList.toggle("enlarged");
+      zoom.setAttribute("aria-pressed", String(enlarged));
+      zoom.textContent = enlarged ? "Fit chart" : "Enlarge chart";
+      if (!enlarged) chart.scrollLeft = 0;
+    }});
+    const measure = (label, value) => el("div", {}, el("dt", {text: label}), el("dd", {text: value}));
+    return el("section", {class: "card loss-inspector", "data-run": run.run_id},
+      el("h2", {id: "controller-loss", tabindex: "-1", text: "Controller loss on the curved route"}),
+      el("p", {class: "loss-run", text: "RECORDED QNX " + run.guest.release + " · " + run.guest.processor + " · " + run.run_id}),
+      el("p", {class: "loss-lede", text: "The rover was already slowing for the turn when the host requested termination of the native governor. Its command lease expired, the host took over braking, and the rover stopped short of delivery."}),
+      el("dl", {class: "loss-measures"},
+        measure("Speed at SIGTERM request", number(o.kill_mps, 5) + " m/s"),
+        measure("Host takeover after request", number(o.expiry_after_stop_request_host_ms, 1) + " ms"),
+        measure("Last measured speed", number(o.terminal_mps, 6) + " m/s")),
+      el("figure", {class: "loss-figure"}, chart, el("figcaption", {},
+        el("span", {text: "Gazebo simulation time at left. QNX guest monotonic time at right. Host takeover timing uses the host clock."}), zoom)),
+      el("details", {class: "loss-detail"}, el("summary", {text: "Inspect the native decision and thread samples"}),
+        el("h3", {text: "Before motion · receiver held"}), el("p", {text: "A " + run.observer_policy +
+          " guest observer sampled the receiver as STOPPED " + held.state_samples.STOPPED + " times. The receiver consumed " +
+          number(held.tid_cpu_ms, 4) + " ms of thread CPU while the governor accumulated " + number(active.tid_cpu_ms, 4) +
+          " ms over " + number(active.guest_wall_ms, 1) + " ms on the guest clock."}),
+        el("h3", {text: "On the route · positive target before termination"}), el("p", {text: "At " + seconds(cmd.time_s) +
+          " simulation time, state #" + cmd.source_seq + " requested " + number(cmd.originating_nominal_mps, 3) +
+          " m/s. QNX command #" + cmd.command_seq + " approved " + number(cmd.target_mps, 3) + " m/s (" + cmd.reason +
+          "). The host applied " + number(cmd.force_n, 2) + " N with " + number(cmd.lease_remaining_ms, 1) +
+          " ms remaining on the lease. " + run.applied_positive_records + " positive-target trace samples match their state and command packets."}),
+        run.records.map(source)));
   }
 
   function renderResults() {
@@ -280,6 +336,8 @@
       el("h1", {text: "What ran on QNX"}),
       el("p", {class: "lede", text: "Two C++17 programs are cross-built with the QNX SDP and executed on a QNX OS " + p.guest.release + " " + p.guest.processor +
         " guest: the motion governor of the four-wheel cargo rover and the balance governor of the two-wheel scout. The Windows host supplied the physical plant. Each result below links to its recorded trial."}),
+      el("nav", {class: "native-sections", "aria-label": "Native execution evidence"}, Object.entries(NATIVE_SECTIONS).map(([id,label]) =>
+        el("a", {href: "#qnx-results/" + id, text: label}))),
       el("button", {type: "button", class: "go", text: "Inspect GPU steering and QNX approval →",
         onclick: () => $("gpu-turn").scrollIntoView({block: "start"})}),
       el("button", {type: "button", class: "go", text: "Watch the loaded turn and inspect its QNX command →",
@@ -289,7 +347,7 @@
         el("dl", {class: "facts"}, verify.map(([name, where]) => [el("dt", {text: name}), el("dd", {}, where)]))),
 
       el("div", {class: "pair"},
-        el("section", {class: "card"}, el("h2", {text: "Guest terminal"}),
+        el("section", {class: "card"}, el("h2", {id: "guest-terminal", tabindex: "-1", text: "Guest terminal"}),
           el("p", {class: "why", text: r.terminal.capture + ". Captured " + r.terminal.started_utc.replace("T", " ").replace("+00:00", " UTC") + "."}),
           terminal(r.terminal.commands), source(r.terminal.record)),
         el("section", {class: "card"}, el("h2", {text: "Toolchain and target"}),
@@ -307,7 +365,7 @@
           el("p", {class: "why", text: "pidin on the running route governor: one thread blocked in RECEIVE and a monotonic " + number(loss.timer_period_us / 1000) + " ms pulse timer."}),
           el("pre", {class: "term raw", tabindex: "0", "aria-label": "pidin output for the governor and receiver processes", text: loss.pidin.trim()}), source(loss.native_record))),
 
-      el("section", {class: "card"}, el("h2", {text: "QNX-specific code a reviewer can open"}),
+      el("section", {class: "card"}, el("h2", {id: "native-apis", tabindex: "-1", text: "QNX-specific code a reviewer can open"}),
         el("p", {class: "why", text: "Two native processes exchange validated state by synchronous Neutrino message passing. A monotonic timer pulse wakes the governor and every blocking call is bounded. Counts are code lines in the sources that were built for the guest."}),
         table(["QNX service", "Calls and flags in the source", "First call site"], r.apis.map(group => [group.title,
           group.calls.map(call => call.name + " ×" + call.count).join(" · "), el("code", {text: group.calls[0].where})])),
@@ -445,7 +503,7 @@
           "The transport is lockstep and makes no real-time claim. Hand and hinge servos stay on the host."}),
         sc.records.map(source), sc.rows.map(row => source(row.record))),
 
-      el("section", {class: "card", id: "scout-service"}, el("h2", {text: "The scout governor as a QNX service"}),
+      el("section", {class: "card", id: "scout-service", tabindex: "-1"}, el("h2", {text: "The scout governor as a QNX service"}),
         el("p", {class: "why", text: "On the target the scout governor is a service. A resource manager publishes its last decision at /dev/loadwise/scout, both of its processes write their events to slog2, and a timer pulse releases one control period every 10 ms. " +
           "A registered series of " + sv.runs + " runs replayed the " + number(sv.recorded_requests) + " recorded requests of one native trial on the guest's own clock while something else interfered. In every run each reply equals the recorded reply."}),
         shell(sv.terminal, "Commands and output quoted from the raw guest record of two runs"),
@@ -475,6 +533,7 @@
           "Wake-up times include the hypervisor's timer delivery. The replay does not close the loop with the physics, so no real-time bound is claimed."}),
         sv.records.map(source), sv.boot.records.map(source)),
 
+      lossInspector(r.observed_loss),
       el("div", {class: "pair"},
         el("section", {class: "card"}, el("h2", {text: "Chicane replay"}),
           el("p", {class: "why", text: "Interface " + c.interface + ". The host waited for each QNX reply before it advanced Gazebo."}),
@@ -482,11 +541,11 @@
             number(c[key].replies), c[key].roundtrip_ms.map(v => number(v, 2)).join(" / ") + " ms", c[key].result]), [1]),
           el("button", {type: "button", class: "go", text: "Open the QNX replay →", onclick: () => show("replay", {user: true})}),
           source(c.early.record), source(c.late.record)),
-        el("section", {class: "card"}, el("h2", {text: "When the controller disappears"}),
+        el("section", {class: "card"}, el("h2", {text: "Earlier controller-loss recordings"}),
           el("dl", {class: "facts"},
-            el("dt", {text: "Governor killed"}), el("dd", {text: "Moving at " + number(loss.kill_speed_mps, 2) + " m/s on the curved route. The host brake engaged " + number(loss.expiry_after_stop_request_ms, 2) + " ms after the stop request and the rover stopped upright at " + seconds(loss.stop_s) + ". The delivery stayed incomplete."}),
+            el("dt", {text: "Governor killed"}), el("dd", {text: loss.run_id + " · Moving at " + number(loss.kill_speed_mps, 2) + " m/s on the curved route. The host brake engaged " + number(loss.expiry_after_stop_request_ms, 2) + " ms after the stop request and the rover stopped upright at " + seconds(loss.stop_s) + ". The delivery stayed incomplete."}),
             el("dt", {text: "Timer period"}), el("dd", {text: "Governor period p50 " + loss.period_ms.p50 + " ms, p95 " + loss.period_ms.p95 + " ms, max " + loss.period_ms.max + " ms over " + loss.commands + " commands."}),
-            el("dt", {text: "Whole guest paused"}), el("dd", {text: "VirtualBox held the guest for " + number(freeze.pause_s, 3) + " s. " + freeze.passed + " of " + freeze.total + " checks passed: the host stopped the rover, received no new decisions and required fresh authorization after resume."})),
+            el("dt", {text: "Whole guest paused"}), el("dd", {text: freeze.run_id + " · VirtualBox held the guest for " + number(freeze.pause_s, 3) + " s. " + freeze.passed + " of " + freeze.total + " checks passed. The host stopped the rover, received no new decisions and required fresh authorization after resume."})),
           source(loss.record), source(freeze.record))),
 
       el("section", {class: "card"}, el("h2", {text: "Why a real-time operating system here"}),
@@ -530,11 +589,11 @@
     const next = tabs[(index + step + tabs.length) % tabs.length];
     next.focus(); next.click();
   });
-  addEventListener("hashchange", () => { const view = resolve(); if (view) show(view, {fromHash: true}); });
+  addEventListener("hashchange", openLocation);
   Object.defineProperty(window, "loadwiseHub", {value: Object.freeze({
     show: view => show(view, {user: true}),
     state: () => ({view: current, vehicle: VIEWS[current].tab, route: VIEWS[current].route, ready: {...ready}, switches,
       visible: current === "warehouse" ? ["warehouse"] : Object.entries(frames).filter(([, frame]) => !frame.hidden).map(([name]) => name)})
   })});
-  show(resolve() || "warehouse", {fromHash: true});
+  if (resolve()) openLocation(); else show("warehouse", {fromHash: true});
 })();

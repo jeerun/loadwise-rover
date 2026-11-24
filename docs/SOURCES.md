@@ -2,6 +2,8 @@
 
 ### November 24, 2026 recheck
 
+Section 6 gives equal weight to technical implementation, product design, potential impact and innovation. For Robotics & Medical our demonstrations link a changed rack to a native motion decision and a measured mission outcome. The separate QNX-specific technology prize considers how the platform's capabilities serve the application. A tutorial bonus requires a URL for an entrant-authored tutorial teaching a QNX 8.0 task. [Official judging criteria and bonus terms](https://qnx.devpost.com/rules) · [Category and evidence requirements](https://qnx.devpost.com/)
+
 The rules allow teams of eligible individuals and call for one authorized representative. They include an innovation/AI-creativity judging criterion and retain the entrants' originality, ownership and third-party permission obligations. Evaluate asset and contribution rights independently of that judging criterion. [Official rules, sections 3–5](https://qnx.devpost.com/rules)
 
 The two selected bundled NVIDIA skills, `usd-articulation` and `isaac-sim-rendering`, declare Apache-2.0 and ship with the Windows 6.2.0 distribution. The stage/physics and camera workflows use the package-matched APIs. Only those two directories were copied to the user skills directory. All installed files matched the bundle by SHA-256, and a fresh Codex `skills/list` returned both with `enabled: true`. The broader installation, agent instructions and other skills were preserved. [Isaac Sim 6.2.0 source](https://github.com/isaac-sim/IsaacSim/tree/v6.2.0/skills)

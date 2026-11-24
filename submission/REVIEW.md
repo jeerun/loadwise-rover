@@ -1,6 +1,13 @@
 # Private reviewer walkthrough
 
-For the **current four-wheel candidate**, check out the [PR #44 review branch](../docs/TEAM_ONBOARDING.md), then open [LoadWise-Rover.html](LoadWise-Rover.html) locally. Watch [the English judging film](Core-Trials.mp4). Under **QNX results**, choose **Watch the loaded turn and inspect its QNX command**. Play the embedded clip, then record which policy requested a change at 2.64 s, the speed the rover actually reached, and which computer issued the approval. Open **Cargo Rover → Compare loads**, change one profile and export a decision. Record the branch revision, OS, browser and any playback or export failure in the team's existing review issue. These steps work from a private clone without the SDK or GPU simulator.
+Open the offline hub from the extracted private kit or [PR #44 review branch](../docs/TEAM_ONBOARDING.md). These checks use recorded target execution and physical observations. A browser and a video player suffice.
+
+1. **Read a real motion decision.** Open the warehouse governor view. In the raised-offset trial at 3.80 simulated seconds, find the run ID, state 189 and command 235. Confirm that requested speed (3.15 m/s), QNX approval (0.99049 m/s) and Gazebo speed (0.99282 m/s) have distinct sources. [Governor view](LoadWise-Rover.html#cargo/warehouse) · [Physical trace](../results/robot_motion/raised_offset_adaptive/trace.csv)
+2. **Identify the target.** At 0:30–0:40 of the film, watch the shell identify the QNX guest and execute the compiled braking governor. Inspect the target transcript and find the processor architecture. [Judging film](Core-Trials.mp4) · [Guest output](../results/robot_motion/target-screen.json)
+3. **Interrupt the producer.** At 1:22–1:40, identify where the IPC timeout occurs and which system brakes during the separate process-loss run. Inspect the command lease, the terminal reason and whether the delivery finished. [Native IPC probe](../results/qnx_native/trial04/proof.json) · [Gazebo mission and host-expiry trace](../results/qnx_curved/raised_offset_adaptive_producer-loss/mission.json)
+4. **Make a load decision.** Compare the low, centered and raised, offset racks with the fixed policy. Find the block where adaptive control took 0.08 simulated seconds longer. Export the matched decision. [Compare loads](LoadWise-Rover.html#cargo/loads) · [Three-block results](../results/qnx_curved_replicates/report.md)
+
+Record the kit revision, OS, browser and any playback or export failure in the team's existing review issue. The [QNX implementation and evidence guide](../docs/JUDGES.md) identifies the cargo governor, two-wheel Scout service and GPU proposal experiment separately.
 
 ## Earlier field-report rehearsal
 

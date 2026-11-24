@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from runtime.check_route_observer import ROOT, decisions, probe_rows, verify
+from runtime.check_route_observer import ROOT, decisions, probe_rows, producer_loss_outcome, verify
 
 
 class RouteObserverTests(unittest.TestCase):
@@ -48,3 +48,29 @@ class RouteObserverTests(unittest.TestCase):
         (self.folder / "receipt.json").write_text(json.dumps(self.receipt))
         with self.assertRaisesRegex(ValueError, "provenance"):
             verify(self.folder)
+
+    def test_false_docking_with_matching_summary_flags_is_rejected(self):
+        mission = json.loads((self.folder / "mission.json").read_bytes())
+        mission["terminal"]["clearance_m"] = .7
+        self.change_csv("trace.csv", lambda rows: rows[-1].update(clearance_m=".7"))
+        with self.assertRaisesRegex(ValueError, "docking window"):
+            decisions(self.folder, mission, self.receipt)
+
+    def test_fault_time_and_braking_must_match_continuing_plant(self):
+        folder = ROOT / "results/qnx-route-observer/trials/producer-loss"
+        receipt = json.loads((folder / "receipt.json").read_bytes())
+        mission = json.loads((folder / "mission.json").read_bytes())
+        with (folder / "trace.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        with self.subTest("expiry before the request"):
+            altered = dict(mission, host_expiry_s=mission["termination"][0]["host_elapsed_s"] - .1)
+            with self.assertRaisesRegex(ValueError, "expiry outside"):
+                producer_loss_outcome(rows, altered, receipt)
+        with self.subTest("resumed controller near the end"):
+            altered = [*rows[:-2], dict(rows[-2], reason="DOCK", lease_remaining_ms="25"), rows[-1]]
+            with self.assertRaisesRegex(ValueError, "retain authority"):
+                producer_loss_outcome(altered, mission, receipt)
+        with self.subTest("unsettled rover"):
+            altered = [*rows[:-6], dict(rows[-6], speed_mps=".095"), *rows[-5:]]
+            with self.assertRaisesRegex(ValueError, "sustained stop"):
+                producer_loss_outcome(altered, mission, receipt)

@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from isaac_bridge.command_witness import for_frame
 from operator_ui.gpu_turn_records import build as gpu_turn_records
 from operator_ui.warehouse_records import build as warehouse_records
+from runtime.check_route_observer import ARCHIVED_PROOF, verify as verify_route_observer
 
 STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
@@ -201,6 +202,25 @@ def producer_loss(receipts, proof_sha):
             "stop_s": mission["terminal"]["time_s"], "pidin": native["pidin"]["stdout"], "timer_period_us": int(timer.group(2)),
             "period_ms": period, "commands": native["packet_timing"]["unique_commands"],
             "record": receipts.record(folder + "mission.json"), "native_record": receipts.record(folder + "native.json")}
+
+
+def observed_controller_loss(receipts):
+    base = "results/qnx-route-observer/"
+    folder = base + "trials/producer-loss/"
+    trial = receipts.json(folder + "receipt.json")
+    audit = receipts.json(base + "audit.json")["producer-loss"]
+    verified = verify_route_observer(ROOT / folder)
+    check(verified == audit, "Thread-observed controller loss differs from its raw records")
+    mission = receipts.json(folder + "mission.json")
+    for name in (*trial["artifacts"], mission["physics_step_pacing"]["interval_capture"]["file"]):
+        receipts.raw(folder + name)
+    receipts.raw(ARCHIVED_PROOF.relative_to(ROOT).as_posix())
+    for name in ("runtime/route_observer.cpp", "runtime/run_route_observer.py"):
+        receipts.raw(name)
+    image = receipts.raw(base + "timeline.png")
+    return {**verified, "observer_policy": trial["observer_policy"], "lease_ms": mission["command_ttl_ms"],
+            "guest": trial["guest_identity"], "timeline": "data:image/png;base64," + base64.b64encode(image).decode("ascii"),
+            "records": [receipts.record(folder + name) for name in ("receipt.json", "threads.csv", "packets.csv.gz", "trace.csv")]}
 
 
 def freeze(receipts, proof_sha):
@@ -555,6 +575,7 @@ def results():
     groups, sources = apis(receipts)
     data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
             "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
+            "observed_loss": observed_controller_loss(receipts),
             "scout": scout(receipts, proof_sha, native["guest"]), "arm": arm(receipts, proof_sha, native["guest"]),
             "balanced": balanced(receipts, proof_sha, native["guest"]),
             "service": service(receipts, native["guest"]),

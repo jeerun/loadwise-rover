@@ -43,7 +43,7 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/scout-balanced/", "results/core-film/", "results/rollover_validation/", "results/docking_diagnostics/")
 # Include the committed contents once, so each new recorded shot, packet trace
 # or optional GPU proposal carries its corresponding receipt into the outer kit.
-CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/isaac-feasibility/",
+CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-observer/", "results/isaac-feasibility/",
                       "results/replay-cameras/", "results/gpu-proposal/",
                       "results/onboarding/four-wheel-gate/", "results/studio/",
                       "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
@@ -106,6 +106,12 @@ EXPANDED = (
     "LICENSE", "submission/ENTRY.md", "submission/HANDOFF.md", MOVIE, FILM_RECEIPT, THUMBNAIL,
     "docs/ASSETS.md", "docs/RELEASE_REVIEW.md", "docs/DEMO.md", "docs/JUDGES.md", "docs/SOURCES.md",
     "README.md", "docs/ISAAC.md", "docs/ARCHITECTURE.md", "docs/PROTOCOL.md", "docs/QNX_RUNTIME.md",
+    "docs/QNX_STATUS_LAB.md", "runtime/route_observer.cpp", "runtime/run_route_observer.py",
+    "operator_ui/plot_route_observer.py",
+    "runtime/check_route_observer.py", "runtime/test_route_observer.py", "runtime/check_scout_interference.py",
+    "runtime/scout_interference.py",
+    "runtime/scout_interference.sh", "runtime/scout_balance.cpp", "runtime/scout_statusd.cpp",
+    "runtime/scout_probe.cpp", "include/loadwise/scout_status.hpp", "include/loadwise/scout_balance.hpp",
     "docs/STATUS.md", "docs/TEAM_ONBOARDING.md", "docs/NEXT_ACTIONS.md",
     "results/native-recheck-20261124/proof01/proof.json", "results/isaac-feasibility/audit.json",
     *("results/gpu-proposal/" + name for name in package_source.GPU_AUDITS),

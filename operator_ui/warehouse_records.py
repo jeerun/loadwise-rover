@@ -49,14 +49,17 @@ def build(receipts):
         row = trace[shot["time_sim_s"]]
         active = row["reason"] not in ("HOST_EXPIRED", "HOST_REARM")
         command = commands[int(row["command_seq"])] if active else None
+        state = states[int(command[4])] if active else None
         mass = parameters(profile)
         shots[key] = {"image": "data:image/jpeg;base64," + base64.b64encode(picture).decode("ascii"),
                       "profile": profile, "time": shot["time_sim_s"], "run": shot["run_id"],
                       "mass_kg": mass["mass_kg"], "com_z_m": mass["com_m"][2],
                       "authority": "QNX" if active else "HOST", "sequence": int(command[3]) if active else 0,
                       "source": int(command[4]) if active else 0, "reason": row["reason"],
-                      "requested": float(states[int(command[4])][16]) if active else float(row["nominal_mps"]),
+                      "requested": float(state[16]) if active else float(row["nominal_mps"]),
                       "approved": float(command[8]) if active else 0, "speed": float(row["speed_mps"]),
+                      "requested_curvature": float(state[20]) if active else float(row["requested_curvature_1pm"]),
+                      "applied_curvature": float(row["curvature_1pm"]),
                       "position": [float(row["x_m"]), float(row["y_m"])], "resolution": shot["resolution"]}
     movie = gallery["movie"]
     raw = receipts.raw(BASE + "industrial/Aisle-Run.mp4")

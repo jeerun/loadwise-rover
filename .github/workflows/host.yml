@@ -20,6 +20,10 @@ jobs:
       - run: python gazebo_bridge/docking_diagnostics.py --check
       - run: python results/native-recheck-20261124/verify.py
       - run: python results/native-recheck-20261124/timing.py
+      - name: Verify archived QNX route observer and controller-loss trials
+        run: |
+          python runtime/check_route_observer.py results/qnx-route-observer/trials
+          python -m unittest -v runtime.test_route_observer
       - run: python -m unittest discover -s gazebo_bridge -p test_step_pacing.py -v
       - run: python -m unittest isaac_bridge.test_audit isaac_bridge.test_command_witness isaac_bridge.test_gpu_proposal -v
       - run: python -m isaac_bridge.audit results/isaac-feasibility/calibration-02 results/isaac-feasibility/native-2ms results/isaac-feasibility/loss-2ms results/isaac-feasibility/loss-1ms results/isaac-feasibility/turn-left-2ms results/isaac-feasibility/turn-right-2ms --out build/isaac-audit.json
@@ -98,6 +102,11 @@ jobs:
       - run: python runtime/build_scout.py
       - run: python runtime/check_scout_qnx.py --check
       - run: python runtime/check_scout_interference.py --check
+      - name: Exercise the offline QNX status codelab
+        run: |
+          python runtime/check_scout_interference.py --inspect block1-clients-below
+          python runtime/check_scout_interference.py --inspect block1-observer-loss
+          python runtime/check_scout_interference.py --inspect block1-governor-stall
       - run: python runtime/check_scout_boot.py --check
       - run: python runtime/check_scout_arm.py --check
       - run: python runtime/check_scout_balanced.py --check

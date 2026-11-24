@@ -1,14 +1,16 @@
 # Join the LoadWise Rover team
 
-The four-wheel verification and operator changes are on `feat/four-wheel-evidence-gate`, stacked on the factory candidate. The canonical private repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover), default branch `main`. To review this increment in a separate directory:
+The QNX-first judge console and native diagnostics are on `feat/qnx-first-review`, stacked on the four-wheel verification branch. The canonical private repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). Its default branch is `main`. Review this candidate in a separate directory.
 
 ```sh
-git clone --depth 1 --branch feat/four-wheel-evidence-gate https://github.com/jeerun/loadwise-rover.git loadwise-review
+git clone --depth 1 --branch feat/qnx-first-review https://github.com/jeerun/loadwise-rover.git loadwise-review
 cd loadwise-review
 python scripts/host.py preflight
 python scripts/host.py test
 python sim/validate_rollover_case.py --verify results/rollover_validation
 python gazebo_bridge/docking_diagnostics.py --check
+python runtime/check_route_observer.py results/qnx-route-observer/trials
+python runtime/check_scout_interference.py --inspect block1-governor-stall
 python operator_ui/export_rover_hub.py --check
 ```
 

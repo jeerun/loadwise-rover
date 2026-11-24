@@ -26,6 +26,9 @@ def verify_recorded_trials(extracted, scratch):
     for script in ("scripts/check_demo.py", "results/native-recheck-20261124/verify.py",
                    "results/native-recheck-20261124/timing.py"):
         subprocess.run([sys.executable, "-I", script], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "runtime/check_route_observer.py", "results/qnx-route-observer/trials"],
+                   cwd=extracted, check=True)
+    subprocess.run([sys.executable, "runtime/check_scout_interference.py", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "unittest", "operator_ui.test_recorded_encoding"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_rover_hub.py", "--check"], cwd=extracted, check=True)

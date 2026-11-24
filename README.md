@@ -1,5 +1,19 @@
 # LoadWise Rover
 
+A warehouse engineer moves the same 30 kg box from a low central mount to a higher, offset rack. How quickly can the rover still deliver it? LoadWise runs the mission with a **QNX 8.0 motion governor**. GuardianLab records the request, the command QNX approved and the motion the physics engine measured, so the engineer can compare racks and replay a failure.
+
+[![The recorded QNX turn with requested, approved and measured speed beside the rover](results/rover-site/desktop-warehouse-overview.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
+
+**Inspect a native decision.** Open the offline console at 3.80 simulation seconds. The raised-offset rover requests **3.150 m/s**, QNX approves **0.990 m/s** for the turn, and Gazebo measures **0.993 m/s**. Follow observation **189** to command **235**. Select **Guest terminal** for the target evidence or **Controller loss** for the separate trial that stopped the native process while the plant kept moving. [Open the console](submission/LoadWise-Rover.html#cargo/warehouse) · [Watch the 2:46 judging film](submission/Core-Trials.mp4) · [Judge’s guide](docs/JUDGES.md)
+
+**Choose a rack.** Across three matched blocks on the same route, both the fixed conservative policy and the adaptive policy docked in all nine runs apiece. The median paired time saving was **1.66 simulated seconds** for the low rack and **0.62 seconds** for the raised, centered rack. For the raised, offset rack, adaptation was **0.08 seconds slower in one block**. Each vehicle ran its own trajectory. [Compare payloads](submission/LoadWise-Rover.html#cargo/loads) · [All nine paired results](results/qnx_curved_replicates/report.md)
+
+**Inspect the platform.** A 20 ms QNX timer releases the four-wheel governor independently of its network receiver. The two processes exchange native messages. The host applies the approved motion through finite wheel effort and brakes if the command lease expires. A separate two-wheel experiment exposes read-only status through a QNX resource manager. [Governor and native timeout proof](results/native-recheck-20261124/README.md) · [Controller-loss replay](submission/LoadWise-Rover.html#qnx-results/controller-loss) · [Scout status device](submission/LoadWise-Rover.html#qnx-results/scout-service)
+
+To see what runs inside the guest, follow the two four-wheel threads across a receiver suspension and an actual producer termination. In the completed trial the suspended receiver's CPU counter stayed flat while the governor's advanced. In the termination trial the host took over braking and the delivery remained incomplete. The English codelab lets a teammate investigate a related fault on the Scout from its original device reads and QNX system logs. [Thread and motion records](results/qnx-route-observer/README.md) · [QNX status-device lab](docs/QNX_STATUS_LAB.md)
+
+## Inspect the vehicles
+
 **Two mechanisms to inspect.** In Vehicle Studio, open **Scout handling → Pick and place · 4 g** to see the guided jaws above station A. The color-coded base, cantilever and small steel support explain where the specimen rests. In **Suspension → Active platforms**, scrub through the descent to see the plated test tables and telescoping front and rear axle guides. The two front rods share one physical axle command, as do the two rear rods. [Scout and station at 6.00 s](results/vehicle-atlas/26.jpg) · [Axle guides and floor pit](results/vehicle-atlas/17.jpg) · [Offline studio](submission/Simulation-Library.html) · [Before and after the station redesign](results/vehicle-atlas/station-before-after.jpg) · [Before and after the axle redesign](results/vehicle-atlas/leveling-before-after.jpg)
 
 **Machine crossing.** Two industrial transfer vehicles cross the playable yard. A separate Gazebo trial records a 48 kg rail-guided shuttle meeting a QNX-governed forklift. Early visibility left 217.35 mm of projected clearance and the forklift docked at 23.52 s. Late visibility produced right-tine contact at 10.598 s. [Drive the yard](submission/Drive-3D.html) · [Compare the physical trials](submission/Shuttle-Crossing.html)
@@ -8,13 +22,7 @@
 
 **Inspect the vehicles.** The offline Vehicle Studio lets you orbit the four-wheel rover, forklift, leveling axles and balancing scout across 30 archived physical trials. Use **Vehicle detail**, move the time slider and toggle **Show source shapes** to compare the rendered panels with the original experiment geometry. [Vehicle Studio](submission/Simulation-Library.html) · [Full-resolution chassis camera](results/replay-cameras/industrial/detail.jpg) · [Aisle film](results/replay-cameras/industrial/Aisle-Run.mp4)
 
-A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that same box to a higher rack changes how hard the rover can turn or brake. An engineer selects a declared rack, runs a mission, and inspects what the **QNX motion governor** commanded and what happened to the load.
-
-[![A floor camera observes the low-centered cargo rover in the warehouse aisle](results/replay-cameras/industrial/aisle.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
-
-Open **Warehouse** in the offline console to change cameras, inspect the selected rack and see the native QNX command at the instant pictured. **Drive** opens the practice yard. **Compare loads** opens the measured missions. [Offline console](submission/LoadWise-Rover.html#cargo/warehouse) · [Original 3D scene and camera records](results/replay-cameras/industrial/gallery.json)
-
-**Compare loads** in the Cargo Rover tab to replay matched deliveries, inspect the first governed turn and export the two trajectories. In a fresh native trial the low rack docked in 4.94 simulated seconds with the adaptive policy and 6.62 with the fixed policy. For the raised, offset rack the times were 6.60 and 6.62 seconds. In the earlier three-block campaign that pair changed order between runs. [Open the offline comparison](submission/LoadWise-Rover.html#cargo/loads) · [New native runs](results/native-recheck-20261124/route01/report.md) · [Three-block campaign](results/qnx_curved_replicates/report.md)
+Switch the Warehouse camera to inspect the body at floor level, the rack overhead or the chassis in detail. Each image carries its own native run and command. [Camera records](results/replay-cameras/industrial/gallery.json) · [Separate nine-trial native recheck](results/native-recheck-20261124/route01/report.md)
 
 **A matched turn.** [View the split-screen frame](results/replay-cameras/motion/matched-turn.jpg)
 
@@ -82,10 +90,10 @@ The [four-corner witness deck](hardware/witness-deck/README.md) is a separate pr
 
 ## Start on Windows x64
 
-Use an account with access to the private repository. In PowerShell, clone into a local directory outside cloud-sync folders. The default branch is `main`. The bootstrap builds a C++17 test executable, runs it and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
+Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out the judging candidate. The repository's default branch is `main`. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
 
 ```powershell
-git clone https://github.com/jeerun/loadwise-rover.git
+git clone --depth 1 --branch feat/qnx-first-review https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
 .\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe runtime/build.py

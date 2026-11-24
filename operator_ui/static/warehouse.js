@@ -1,5 +1,5 @@
 // The warehouse view shows native recorded trials, with each lens fixed at its own source sample.
-window.loadwiseWarehouse = function (host, data, movie, navigate) {
+window.loadwiseWarehouse = function (host, data, movie, navigate, guest) {
   const make = (tag, css, text) => {
     const node = document.createElement(tag);
     if (css) node.className = css;
@@ -14,7 +14,9 @@ window.loadwiseWarehouse = function (host, data, movie, navigate) {
   const profileName = {low_centered: "Low · centered", raised_offset: "Raised · offset right"};
   const shell = make("div", "wh-layout"), viewer = make("section", "wh-view"), inspector = make("aside", "wh-side");
   const top = make("header", "wh-heading");
-  top.append(make("p", "wh-eyebrow", "RECORDED REPLAY"), make("h1", "", "Warehouse floor"));
+  top.append(make("p", "wh-eyebrow", "RECORDED REPLAY  /  " + guest.system + " " + guest.release + "  /  " + guest.processor),
+    make("h1", "", "QNX motion governor"),
+    make("p", "wh-purpose", "QNX approves speed and steering for the loaded rover. Gazebo applies the command through the wheel actuators."));
   const studio = make("a", "wh-studio", "Open vehicle studio ↗");
   studio.href = "Simulation-Library.html";
   top.append(studio);
@@ -22,10 +24,12 @@ window.loadwiseWarehouse = function (host, data, movie, navigate) {
   video.controls = true; video.playsInline = true; video.preload = "none"; video.hidden = true;
   video.setAttribute("aria-label", "Low centered load, complete aisle run with native QNX control");
   const media = make("div", "wh-media"), capture = make("div", "wh-time");
+  const decision = make("dl", "wh-decision");
+  decision.setAttribute("aria-label", "Motion command at the selected camera sample");
   const selectors = make("div", "wh-select");
   selectors.setAttribute("aria-label", "Recorded warehouse cameras");
   selectors.setAttribute("role", "group");
-  const replay = action("▶  Play aisle run", () => {
+  const replay = action("▶  Play low-rack run", () => {
     if (!video.hidden) { choose(current); return; }
     picture.hidden = true; capture.hidden = true; video.hidden = false; full.hidden = true;
     if (!video.hasAttribute("src")) video.src = movie;
@@ -49,7 +53,7 @@ window.loadwiseWarehouse = function (host, data, movie, navigate) {
     closeZoom.focus();
   });
   const toolbar = make("div", "wh-tools"); toolbar.append(selectors, full, replay);
-  media.append(picture, video, capture); viewer.append(top, media, toolbar);
+  media.append(picture, video, capture); viewer.append(top, decision, media, toolbar);
   const title = make("h2"), info = make("p", "wh-id"), stats = make("dl", "wh-data");
   const route = make("canvas", "wh-map"); route.width = 580; route.height = 196; route.setAttribute("role", "img");
   const nav = make("div", "wh-nav");
@@ -61,9 +65,14 @@ window.loadwiseWarehouse = function (host, data, movie, navigate) {
   const bench = make("a", "wh-shuttle", "Inspect axle test stand ↗");
   bench.href = "Simulation-Library.html?view=inspection#leveling-study/active-2ms";
   nav.append(traffic, bench);
-  inspector.append(make("p", "wh-eyebrow", "RUN INSPECTOR"), title, info, route, stats, nav);
+  const evidence = make("nav", "wh-evidence");
+  evidence.setAttribute("aria-label", "Inspect QNX execution");
+  for (const [label, key] of [["Guest terminal", "guest-terminal"], ["Controller loss", "controller-loss"]]) {
+    const link = make("a", "", label); link.href = "#qnx-results/" + key; evidence.append(link);
+  }
+  inspector.append(make("p", "wh-eyebrow", "RUN INSPECTOR"), title, info, route, stats, evidence, nav);
   shell.append(viewer, inspector); host.append(shell, zoom);
-  let current = "aisle";
+  let current = "overview";
 
   function routeMap(shot) {
     const path = data.tracks[shot.profile], ctx = route.getContext("2d");
@@ -94,16 +103,24 @@ window.loadwiseWarehouse = function (host, data, movie, navigate) {
   function choose(key) {
     const shot = data.shots[key]; current = key;
     video.pause(); video.hidden = true; picture.hidden = false; capture.hidden = false; full.hidden = false;
-    inspector.hidden = false; shell.classList.remove("wh-playing"); replay.textContent = "▶  Play aisle run";
+    inspector.hidden = false; shell.classList.remove("wh-playing"); replay.textContent = "▶  Play low-rack run";
     picture.src = shot.image;
     picture.alt = names[key] + " of the four-wheel cargo rover with the " + profileName[shot.profile] + " rack";
     capture.textContent = names[key] + "   /   " + shot.time.toFixed(2) + " s";
     title.textContent = profileName[shot.profile]; info.textContent = shot.run;
     host.dataset.camera = key; host.dataset.run = shot.run;
+    decision.replaceChildren();
+    const approvedBy = shot.authority === "QNX" ? "QNX approved" : "Host fallback";
+    for (const [label, speed] of [["Requested", shot.requested], [approvedBy, shot.approved], ["Measured in Gazebo", shot.speed]]) {
+      const cell = make("div"), value = make("dd");
+      value.append(make("strong", "", speed.toFixed(3)), make("small", "", "m/s"));
+      cell.append(make("dt", "", label), value); decision.append(cell);
+    }
     stats.replaceChildren();
     const values = [["Total mass",shot.mass_kg.toFixed(1)+" kg"], ["Center of mass height",shot.com_z_m.toFixed(3)+" m"],
-      ["Speed request",shot.requested.toFixed(2)+" m/s"], [shot.authority==="QNX"?"QNX approval":"Host brake",shot.approved.toFixed(2)+" m/s"],
-      ["Measured speed",shot.speed.toFixed(2)+" m/s"],["Decision",shot.reason],["Source",shot.authority==="QNX"?"QNX #"+shot.sequence+" · state #"+shot.source:"Host expiry"]];
+      ["Decision",shot.reason],["Source state",shot.authority==="QNX"?"#"+shot.source:"Expired"],
+      ["Applied command",shot.authority==="QNX"?"QNX #"+shot.sequence:"Host brake"],
+      ["Requested curvature",shot.requested_curvature.toFixed(3)+" m⁻¹"],["Applied curvature",shot.applied_curvature.toFixed(3)+" m⁻¹"]];
     for(const [name,value] of values) stats.append(make("dt","",name),make("dd","",value));
     selectors.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.camera === key)));
     routeMap(shot);

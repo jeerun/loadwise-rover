@@ -55,10 +55,57 @@ def probe_rows(folder, receipt):
     hold_set = set(hold)
     output = {}
     for role, valid in valid_by_role.items():
+        paired = [r for r in valid if int(r["index"]) in hold_set]
+        require([int(r["index"]) for r in paired] == hold, "Missing paired thread samples during hold")
+        if role == "receiver":
+            require(all(r["state_id"] == "3" and r["thread_cpu_ns"] == paired[0]["thread_cpu_ns"] for r in paired),
+                    "Stopped receiver state or CPU counter changed")
         output[role] = {phase: thread_window([r for r in valid if r["phase"] == phase]) for phase in ("idle","route")}
-        output[role]["receiver_stopped"] = thread_window([r for r in valid if int(r["index"]) in hold_set])
+        output[role]["receiver_stopped"] = thread_window(paired)
     require(output["governor"]["receiver_stopped"]["tid_cpu_ms"] > 0, "No governor CPU progress during receiver hold")
     return output
+
+
+def terminal_docked(trace, mission):
+    """Evaluate the registered docking window directly from measured plant samples."""
+    for previous, current in zip(trace, trace[1:]):
+        require(all(float(previous[key]) < float(current[key]) for key in ("time_s", "host_elapsed_s")),
+                "Physical sample clocks do not advance")
+    for row in trace:
+        require(float(row["clearance_m"]) > 0 and
+                max(abs(float(row["roll_deg"])), abs(float(row["pitch_deg"]))) < 60 and
+                row["line_crossing"] == row["rollover"] == "False", "Observed line crossing or rollover")
+    last = trace[-1]
+    docked = (0 < float(last["clearance_m"]) <= .25 and 0 <= float(last["cross_track_m"]) <= .25 and
+              0 <= float(last["speed_mps"]) <= .03)
+    summary = mission["terminal"]
+    require(last["complete"] == str(docked) and mission["completed"] is docked and summary["complete"] is docked and
+            all(float(last[key]) == summary[key] for key in ("time_s", "speed_mps", "clearance_m", "cross_track_m")),
+            "Terminal summary disagrees with measured docking window or final sample")
+    return docked
+
+
+def producer_loss_outcome(trace, mission, receipt):
+    event, = mission["termination"]
+    require(event["pid"] == receipt["governor_pid"] and event["kind"] == "requested_native_route_governord_termination",
+            "Missing owned moving-producer loss")
+    event_index = next((i for i, row in enumerate(trace) if float(row["time_s"]) == event["active_sim_ms"] / 1000), None)
+    require(event_index is not None and event_index > 0, "Termination sample missing")
+    kill = trace[event_index]
+    require(float(kill["speed_mps"]) == event["speed_mps"] > .5 and float(kill["lease_remaining_ms"]) > 0 and
+            float(trace[event_index-1]["host_elapsed_s"]) <= event["host_elapsed_s"] <= float(kill["host_elapsed_s"]),
+            "Termination does not match moving plant sample")
+    first = next((i for i in range(event_index + 1, len(trace)) if trace[i]["reason"] == "HOST_EXPIRED"), None)
+    require(first is not None and float(trace[first-1]["host_elapsed_s"]) < mission["host_expiry_s"] <=
+            float(trace[first]["host_elapsed_s"]), "Host expiry outside observed transition")
+    tail = trace[first:]
+    require(len(tail) >= 8 and all(r["reason"] == "HOST_EXPIRED" and float(r["lease_remaining_ms"]) == 0 and
+            float(r["target_mps"]) == 0 for r in tail), "Host brake did not retain authority until the final sample")
+    require(float(tail[0]["speed_mps"]) > .5 and any(float(r["force_n"]) < -1 for r in tail) and
+            all(0 <= float(r["speed_mps"]) <= .03 for r in tail[-8:]), "Missing finite braking and sustained stop")
+    return dict(docked=False, kill_mps=event["speed_mps"], terminal_mps=float(tail[-1]["speed_mps"]),
+                terminal_sim_s=float(tail[-1]["time_s"]), expiry_after_stop_request_host_ms=round(
+                1000 * (mission["host_expiry_s"] - event["host_elapsed_s"]), 3))
 
 
 def decisions(folder, mission, receipt):
@@ -74,6 +121,8 @@ def decisions(folder, mission, receipt):
             states[int(parts[3])] = parts, float(packet["host_elapsed_s"])
     with (folder / "trace.csv").open(newline="") as stream:
         trace = list(csv.DictReader(stream))
+    require(len(trace) > 1, "Insufficient physical samples")
+    docked = terminal_docked(trace, mission)
     kept = []
     for r in trace:
         if float(r["target_mps"]) <= 0:
@@ -90,20 +139,14 @@ def decisions(folder, mission, receipt):
     require(len(kept) == receipt["packet_audit"]["positive_target_samples_joined"] and kept, "Unmatched applied records")
     if mission["scenario"] == "mission":
         turns = [entry for entry in kept if entry[0]["reason"] == "TURN"]
-        require(turns and mission["completed"], "Missing physical turn and docking")
+        require(turns and docked, "Missing physical turn and docking")
         exemplar, state = min(turns, key=lambda entry: abs(float(entry[0]["time_s"]) - 3.8))
-        outcome = dict(docked=True, terminal_sim_s=mission["terminal"]["time_s"])
+        outcome = dict(docked=True, terminal_sim_s=float(trace[-1]["time_s"]))
     else:
-        event, = mission["termination"]
-        require(event["pid"] == receipt["governor_pid"] and event["kind"] == "requested_native_route_governord_termination"
-                and event["speed_mps"] > .5 and not mission["completed"], "Missing owned moving-producer loss")
-        after = [r for r in trace if float(r["host_elapsed_s"]) >= mission["host_expiry_s"] and r["reason"] == "HOST_EXPIRED"]
-        require(len(after) >= 3 and float(after[0]["speed_mps"]) > .5 and float(after[-1]["speed_mps"]) < .03 and
-                float(after[-1]["time_s"]) > float(after[0]["time_s"]), "Missing continued physics and finite stopping")
-        exemplar, state = [entry for entry in kept if float(entry[0]["host_elapsed_s"]) < event["host_elapsed_s"]][-1]
-        outcome = dict(docked=False, kill_mps=event["speed_mps"], terminal_mps=float(after[-1]["speed_mps"]),
-                       terminal_sim_s=float(after[-1]["time_s"]), expiry_after_stop_request_host_ms=round(
-                       1000 * (mission["host_expiry_s"] - event["host_elapsed_s"]), 3))
+        require(not docked, "Producer loss unexpectedly completed the mission")
+        outcome = producer_loss_outcome(trace, mission, receipt)
+        request_time = mission["termination"][0]["host_elapsed_s"]
+        exemplar, state = [entry for entry in kept if float(entry[0]["host_elapsed_s"]) < request_time][-1]
     exemplar = {k: exemplar[k] for k in ("time_s","source_seq","command_seq","target_mps","speed_mps","force_n","reason","lease_remaining_ms")}
     exemplar["originating_nominal_mps"] = float(state[16])
     return dict(applied_positive_records=len(kept), example=exemplar, outcome=outcome)

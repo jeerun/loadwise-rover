@@ -149,6 +149,41 @@ def run_folder(block, condition):
     return STUDY / "runs" / f"block{block}-{condition}"
 
 
+def verified_run(folder, expected, session_digest, plan_digest):
+    record = json.loads((folder / "run.json").read_bytes())
+    if folder.name != f"block{record['block']}-{record['condition']}" or record["session_sha256"] != session_digest or record["plan_sha256"] != plan_digest:
+        raise ValueError(f"Trial label, replay input or registered plan differs: {folder.name}")
+    if record["artifact_sha256"] != {name: sha(folder / name) for name in ("guest.txt.gz", "ticks.csv.gz")}:
+        raise ValueError(f"Stored digest differs: {folder.name}")
+    text = gzip.decompress((folder / "guest.txt.gz").read_bytes()).decode("utf-8")
+    if record["summary"] != summarise(text, expected):
+        raise ValueError(f"Stored summary differs from the raw record: {folder.name}")
+    if gzip.decompress((folder / "ticks.csv.gz").read_bytes()) != ticks_csv(text):
+        raise ValueError(f"Tick table differs from the raw record: {folder.name}")
+    return record, text
+
+
+def inspect_run(name):
+    folder = STUDY / "runs" / name
+    requests, expected = session()
+    record, text = verified_run(folder, expected, hashlib.sha256(requests).hexdigest(), sha(STUDY / "plan.json"))
+    part = sections(text)
+    guest = record["guest_identity"]
+    print(f"RECORDED QNX {guest['release']} {guest['processor']} | {name} | {record['started_utc']}")
+    print("Verified guest transcript and tick table against run.json and the recorded requests.")
+    for label in ("device", "during", "load", "after", "log"):
+        print(f"\n===== {label} =====")
+        print("\n".join(part[label]))
+    print("\n===== intake =====")
+    for line in part["replay"]:
+        if line.startswith(("LWSACK1 ", "LWSFAIL1 ")):
+            print(line)
+    summary = record["summary"]
+    print(f"Replies {summary['replies']}/{len(expected)}, emitted replies equal to the reference "
+          f"{summary['replies_equal_to_recorded']}, exit {summary['exit_code']}, "
+          f"commands after next release {summary['commands_after_next_release']}")
+
+
 def median(values):
     return statistics.median(values)
 
@@ -178,19 +213,14 @@ def overruns(text):
 
 def audit():
     plan = json.loads((STUDY / "plan.json").read_bytes())
-    _, expected = session()
+    requests, expected = session()
+    session_digest = hashlib.sha256(requests).hexdigest()
+    plan_digest = sha(STUDY / "plan.json")
     runs, by_condition = {}, {}
     for block in range(1, BLOCKS + 1):
         for condition in CONDITIONS:
             folder = run_folder(block, condition)
-            record = json.loads((folder / "run.json").read_bytes())
-            text = gzip.decompress((folder / "guest.txt.gz").read_bytes()).decode("utf-8")
-            if record["summary"] != summarise(text, expected):
-                raise ValueError(f"Stored summary differs from the raw record: {folder.name}")
-            if record["artifact_sha256"] != {name: sha(folder / name) for name in ("guest.txt.gz", "ticks.csv.gz")}:
-                raise ValueError(f"Stored digest differs: {folder.name}")
-            if gzip.decompress((folder / "ticks.csv.gz").read_bytes()) != ticks_csv(text):
-                raise ValueError(f"Tick table differs from the raw record: {folder.name}")
+            record, text = verified_run(folder, expected, session_digest, plan_digest)
             if record["started_utc"] <= plan["registered_utc"]:
                 raise ValueError(f"Run precedes the registration: {folder.name}")
             runs[folder.name] = record
@@ -249,7 +279,15 @@ def main():
     parser.add_argument("--check", action="store_true", help="Recompute everything and compare with the stored audit")
     parser.add_argument("--write", action="store_true", help="Write audit.json from the stored runs")
     parser.add_argument("--session", type=Path, help="Write the replayed input (one configuration line and the recorded requests) and stop")
+    parser.add_argument("--inspect", choices=[run_folder(block, condition).name for block in range(1, BLOCKS + 1)
+                                               for condition in CONDITIONS], metavar="blockN-CONDITION",
+                        help="Verify one recording and print its status, fault and intake evidence")
     args = parser.parse_args()
+    if args.inspect:
+        if args.check or args.write or args.session:
+            parser.error("--inspect reads one recording and must be used on its own")
+        inspect_run(args.inspect)
+        return
     if args.session:
         args.session.write_bytes(session()[0])
         print(f"{args.session}: {len(session()[1]):,} recorded requests of results/scout-native/{SOURCE_TRIAL}")
