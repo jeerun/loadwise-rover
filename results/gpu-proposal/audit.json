@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "mode": "CUDA proposal / QNX final command / CPU PhysX",
+  "example": {
+    "gpu_source_tick": 148,
+    "gpu_winner_index": 57,
+    "observation_tick": 152,
+    "source_sample": 150,
+    "native_command_seq": 87,
+    "actuator_tick": 153,
+    "actuator_sim_s": 1.52,
+    "requested_speed_mps": 1.55,
+    "approved_speed_mps": 0.8001756739728326,
+    "requested_curvature_per_m": 1.40625,
+    "approved_curvature_per_m": 1.2032356170424248,
+    "curvature_reduction_per_m": 0.20301438295757523,
+    "native_speed_reason": "TURN",
+    "native_steer_reason": "STEER_LIMIT",
+    "actual_forward_mps_before_step": 0.7993489789671089,
+    "applied_torque_per_wheel_Nm": 0.013227120091579891,
+    "fl_target_rad": 0.5077287833846122,
+    "fl_measured_rad_after_step": 0.5072667002677917
+  },
+  "scheduled_cruise": {
+    "requested_stop_sim_s": 1.85,
+    "last_cruise_sample_sim_s": 1.84,
+    "first_motion_approval_sim_s": 0.61,
+    "first_early_zero_sim_s": 1.54,
+    "first_early_zero_reason": "REARM",
+    "reached_scheduled_brake": false
+  },
+  "worker_shutdown": null,
+  "run_id": "isaac-ea6816cfe04c110b",
+  "device": "NVIDIA GeForce RTX 5080",
+  "warp": "1.17.0",
+  "candidates_per_proposal": 65,
+  "cpu_checked_proposals": 245,
+  "applied_active_rows_joined_to_gpu_and_qnx": 126,
+  "native_speed_reductions_over_0p10_mps": 93,
+  "native_curvature_reductions_over_0p05_per_m": 15,
+  "measured_yaw_change_rad": 0.4921524264539689,
+  "measured_lateral_displacement_m": 0.1769852340221405,
+  "dispatch_readback_us": {
+    "p50": 13808.1,
+    "p95": 24691.4,
+    "max": 33644.6
+  },
+  "native_evidence": {
+    "run_id": "isaac-ea6816cfe04c110b",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "native QNX",
+    "dt_s": 0.002,
+    "rtf": 0.8727849775185567,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "matched_stage": "raised-offset-native.usda",
+    "mission_scope": "short GPU-proposed bend and stop",
+    "native_owned_samples_joined": 326,
+    "host_fallback_samples": 4,
+    "positive_target_samples_joined": 93,
+    "unique_received_command_ids": 188,
+    "joined_positive_torque_samples": 93,
+    "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "matched_native_proof": "lw-db528d35b7fe7f3e"
+  },
+  "input_sha256": {
+    "packets.csv.gz": "5da1f8ec7b501c8b6ee5fb278e62231f34561b66b3846f145ae04d5f4e585552",
+    "proposals.csv.gz": "44e75beeb67f3ee89380b51de34691cf75523bfce615d331c9df39eec7eef817",
+    "report.json": "93f81639f568c6bec1521fdacb0af4e34b8931c4a5bd17c870edc6fa6dcbfa23",
+    "trace.csv.gz": "5316f965c57b1f4b833732cf44f2ca4cfa1edeb70bdd2a417e902c9c6733f406"
+  }
+}

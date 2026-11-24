@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "mode": "CUDA proposal / QNX final command / CPU PhysX",
+  "example": {
+    "gpu_source_tick": 145,
+    "gpu_winner_index": 56,
+    "observation_tick": 149,
+    "source_sample": 147,
+    "native_command_seq": 86,
+    "actuator_tick": 151,
+    "actuator_sim_s": 1.5,
+    "requested_speed_mps": 1.55,
+    "approved_speed_mps": 0.8001756739728326,
+    "requested_curvature_per_m": 1.35,
+    "approved_curvature_per_m": 1.1144298390429621,
+    "curvature_reduction_per_m": 0.23557016095703798,
+    "native_speed_reason": "TURN",
+    "native_steer_reason": "STEER_LIMIT",
+    "actual_forward_mps_before_step": 0.798938001886527,
+    "applied_torque_per_wheel_Nm": 0.018908300041770687,
+    "fl_target_rad": 0.46522916180692203,
+    "fl_measured_rad_after_step": 0.49479204416275024
+  },
+  "scheduled_cruise": {
+    "requested_stop_sim_s": 1.85,
+    "last_cruise_sample_sim_s": 1.84,
+    "first_motion_approval_sim_s": 0.62,
+    "first_early_zero_sim_s": 1.51,
+    "first_early_zero_reason": "INVALID",
+    "reached_scheduled_brake": false
+  },
+  "worker_shutdown": {
+    "event": "ordered CUDA planner thread shutdown",
+    "shutdown_sim_s": 1.45,
+    "shutdown_forward_mps": 0.7984875125764963,
+    "first_native_stop_sim_s": 1.51,
+    "first_native_reason": "INVALID",
+    "first_native_stop_effort_Nm": -1.92,
+    "final_speed_mps": 6.666650546148045e-05,
+    "post_shutdown_physics_steps": 925
+  },
+  "run_id": "isaac-30247366cc8f0cbf",
+  "device": "NVIDIA GeForce RTX 5080",
+  "warp": "1.17.0",
+  "candidates_per_proposal": 65,
+  "cpu_checked_proposals": 103,
+  "applied_active_rows_joined_to_gpu_and_qnx": 89,
+  "native_speed_reductions_over_0p10_mps": 89,
+  "native_curvature_reductions_over_0p05_per_m": 11,
+  "measured_yaw_change_rad": 0.4565304933690037,
+  "measured_lateral_displacement_m": 0.15896762907505035,
+  "dispatch_readback_us": {
+    "p50": 14865.4,
+    "p95": 24086.6,
+    "max": 30084.6
+  },
+  "native_evidence": {
+    "run_id": "isaac-30247366cc8f0cbf",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "native QNX",
+    "dt_s": 0.002,
+    "rtf": 0.8691071898853937,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        -0.0812500025582928,
+        0.6712499826145494
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          7.349899750093464,
+          2.1720819631809718e-07,
+          -3.670260184662766e-08
+        ],
+        [
+          2.1720819631809718e-07,
+          7.738924446922307,
+          1.1261248359134708
+        ],
+        [
+          -3.670260184662766e-08,
+          1.1261247167041812,
+          1.56177474316007
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "matched_stage": "raised-offset-native.usda",
+    "mission_scope": "short GPU-proposed bend and stop",
+    "native_owned_samples_joined": 326,
+    "host_fallback_samples": 4,
+    "positive_target_samples_joined": 89,
+    "unique_received_command_ids": 189,
+    "joined_positive_torque_samples": 89,
+    "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "matched_native_proof": "lw-db528d35b7fe7f3e"
+  },
+  "input_sha256": {
+    "packets.csv.gz": "60456c59d0c4c648fc7b54603a32d135eab0ef70e44881f290a642565616a019",
+    "proposals.csv.gz": "9317a60fc5a4fc8046c15084bf1e77df17105bd6b85c4585aa5737389bf062d9",
+    "report.json": "d89c028284005dddf241d30b08f458f2079dda0448306a9f8e4353172935b4db",
+    "trace.csv.gz": "2fc395d741f69ef8b657eb3d130b9bb7a9f5434fdb14628f9244ca7975c6a9ae"
+  }
+}

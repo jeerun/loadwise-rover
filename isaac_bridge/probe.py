@@ -91,6 +91,18 @@ def run(args, app, report):
     report["instantiated_link_inertias"] = base.get_link_inertias().numpy().tolist()
     report["wheel_torque_cap_Nm"] = base.get_dof_max_efforts(dof_indices=dofs).numpy().tolist()
     mass = parameters(args.profile)["mass_kg"]
+    planner = None
+    if args.gpu_proposal:
+        import warp
+        from isaac_bridge.gpu_proposal import CANDIDATES, ENTRY_X, MAX_AGE, RADIUS, Planner, Sample
+        from isaac_bridge.gpu_proposal_warp import CudaArcs
+        backend = CudaArcs()
+        planner = Planner(backend)
+        report["gpu_planner"] = dict(device=str(backend.device), device_name=backend.device.name,
+                                     warp_version=warp.__version__, candidates=CANDIDATES, source_limit_s=MAX_AGE,
+                                     proposal="constant-curvature arc waypoint tracker", policy=args.policy,
+                                     trajectory="0.28 m straight into a 0.62 m radius left quarter-circle",
+                                     kernel_sha256=hashlib.sha256((ROOT/"isaac_bridge/gpu_proposal_warp.py").read_bytes()).hexdigest())
     service = link = None
     data, packets = [], []
     try:
@@ -101,9 +113,12 @@ def run(args, app, report):
         if link:
             link.packet_observer = lambda direction, packet, wall: packets.append([wall-start, direction, packet])
         period = 0.010
+        previous_sample_perf = None
         stride = round(period / args.dt)
         spin = 0.0
         command = None
+        generation = 1
+        fresh_before_start = set()
         hx, hy = parameters(args.profile)["support_half_m"]
         steer_targets = [math.atan2(args.turn * x, 1 - args.turn * y)
                          for x,y in ((hx,hy),(hx,-hy),(-hx,hy),(-hx,-hy))]
@@ -111,7 +126,12 @@ def run(args, app, report):
             sim_time = i * period
             # Align asynchronous QNX/host leases to wall time without dropping physical steps.
             if link:
-                time.sleep(max(0.0, start + sim_time - time.monotonic()))
+                if planner:
+                    if previous_sample_perf is not None:
+                        time.sleep(max(0.0, previous_sample_perf + period - time.perf_counter()))
+                    previous_sample_perf = time.perf_counter()
+                else:
+                    time.sleep(max(0.0, start + sim_time - time.monotonic()))
             pos, quat = base.get_world_poses()
             x, y, z = map(float, pos.numpy()[0])
             qw, qx, qy, qz = map(float, quat.numpy()[0])
@@ -122,14 +142,44 @@ def run(args, app, report):
             tilt = math.acos(max(-1., min(1., 1 - 2 * (qx*qx + qy*qy))))
             forward = vx * math.cos(yaw) + vy * math.sin(yaw)
             request = 0.72 if 0.6 <= sim_time < 1.85 else 0.0
+            requested_curve = route_curve = 0.
+            to_turn = 10.
+            planner_wall = observed
+            plan = None
+            if planner:
+                if args.planner_stop and sim_time >= 1.45 and "planner_stop" not in report:
+                    planner.request_stop()
+                    report["planner_stop"] = {"kind":"ordered CUDA planner thread shutdown", "sim_s":sim_time,
+                                              "host_s":observed-start, "forward_mps":forward}
+                plan = planner.submit(Sample(i+1, observed, x, y, yaw, math.hypot(vx,vy)))
+                # Relinquish the Python interpreter after signaling the worker.
+                # This never waits for a proposal; physics consumes the last fresh result.
+                time.sleep(0)
+                # Explicit one-time start at rest. A later planner/controller fault
+                # leaves the same generation latched until a new run is requested.
+                if sim_time < 0.60 and generation == 1:
+                    if not plan or abs(forward) >= 0.02:
+                        fresh_before_start.clear()
+                    else:
+                        fresh_before_start.add(plan["tick"])
+                    if sim_time >= 0.50 and len(fresh_before_start) >= 3:
+                        generation = 2
+                        report["gpu_planner"]["rearm_at_rest_sim_s"] = sim_time
+                request = 1.55 if generation == 2 and 0.6 <= sim_time < 1.85 and plan else 0.
+                if plan:
+                    planner_wall = plan["source_wall"]
+                    requested_curve = plan["curvature_per_m"] if request else 0.
+                    to_turn = ENTRY_X - plan["progress_m"]
+                    route_curve = 1/RADIUS if plan["progress_m"] <= ENTRY_X+math.pi*RADIUS/2 else 0.
             if link:
                 if args.fault and service.request_time is None and sim_time >= 1.45:
                     report["termination"] = {**service.stop(), "sim_s": sim_time, "speed_mps": forward}
                 command = link.exchange(tick=i + 1, sim_ms=round(1000 * sim_time),
                                         measured_ms=round(1000 * sim_time), sample_wall=observed,
-                                        planner_wall=observed, speed=math.hypot(vx, vy), nominal=request,
-                                        clearance=max(0., 4.0-x), generation=1, forward=forward,
-                                        to_turn=10., route_curvature=0., requested_curvature=0.,
+                                        planner_wall=planner_wall, speed=math.hypot(vx, vy), nominal=request,
+                                        clearance=max(0., 4.0-x), generation=generation, forward=forward,
+                                        to_turn=to_turn, route_curvature=route_curve, requested_curvature=requested_curve,
+                                        valid=(not planner or plan is not None),
                                         previous_ax=spin*4/(SPEC["wheel_radius_m"]*mass))
                 command.expire(time.monotonic())
                 target, signed = command.target, command.accel
@@ -145,6 +195,11 @@ def run(args, app, report):
             effort = np.full((1, 4), spin, dtype=np.float32)
             if args.turn and sim_time >= 0.6:
                 base.set_dof_position_targets(np.array([steer_targets], dtype=np.float32), dof_indices=steer_dofs)
+            if planner:
+                approved = command.curvature
+                steer_targets = [math.atan2(approved*a, 1-approved*b)
+                                for a,b in ((hx,hy),(hx,-hy),(-hx,hy),(-hx,-hy))]
+                base.set_dof_position_targets(np.array([steer_targets], dtype=np.float32), dof_indices=steer_dofs)
             for _ in range(stride):
                 # Hold the same measured-sample command across every finite integration step.
                 base.set_dof_efforts(effort, dof_indices=dofs)
@@ -155,6 +210,8 @@ def run(args, app, report):
             wheel_angles = base.get_dof_positions(dof_indices=steer_dofs).numpy()[0].tolist()
             data.append([i+1, sim_time, observed-start, request, sample, command_id, target, reason,
                          spin, x, y, z, forward, vz, tilt, step_wall, *wheel_speeds, *wheel_gaps, yaw, *wheel_angles])
+            if planner:
+                data[-1].extend([plan["tick"] if plan else 0, requested_curve, approved, *steer_targets])
         wall = time.monotonic() - start
         if service:
             service.confirm()
@@ -167,7 +224,7 @@ def run(args, app, report):
         rest_tilt = float(max(abs(resting[:, 14].astype(float))))
         speed = float(max(moving[:, 12]))
         stop_speed = float(max(abs(matrix[-10:, 12].astype(float))))
-        decel_start = 1.45 if args.fault else 1.85
+        decel_start = 1.45 if args.fault or args.planner_stop else 1.85
         braking = [row for row in data if row[1] >= decel_start and row[12] > 0.05 and row[8] < 0]
         first_x = float(resting[0, 9])
         displacement = float(matrix[-1, 9]) - first_x
@@ -187,6 +244,15 @@ def run(args, app, report):
                           measured_mean_steer_fl_fr_rl_rr_rad=actual_angles.tolist())
         if link:
             tests["native_command_causality"] = any(row[4] > 0 and row[5] > 0 and row[8] > 0 for row in data)
+        if planner:
+            tests["gpu_bent_path"] = float(matrix[-1,24]-resting[0,24]) > 0.15 and float(matrix[-1,10]-resting[0,10]) > 0.035
+            tests["qnx_limited_motion"] = any(row[4] and row[3] > row[6]+0.10 and row[6] > 0 and row[8] > 0 for row in data)
+            tests["gpu_valid"] = planner.error is None and len(planner.completed) > 100
+            if args.planner_stop:
+                after = [r for r in data if r[1] > report["planner_stop"]["sim_s"]+0.20]
+                tests["worker_stopped_in_motion"] = not planner.worker.is_alive() and report["planner_stop"]["forward_mps"] > .15
+                tests["native_stopped_on_lost_proposal"] = any(r[7] in {"INVALID","STALE_PLANNER"} and r[8]<0 for r in after)
+                tests["no_restart"] = all(r[6] == 0 and r[29] == 0 for r in after)
         if args.fault:
             tests["loss_while_moving"] = report["termination"]["speed_mps"] > 0.15
             tests["host_expiry"] = any(row[1]>1.45 and row[7]=="HOST_EXPIRED" and row[8]<0 for row in data)
@@ -200,6 +266,15 @@ def run(args, app, report):
                       overrun_batches=sum(row[15] > period for row in data), checks=tests,
                       status="PASS" if all(tests.values()) else "FAIL")
     finally:
+        if planner:
+            planner.close()
+            report["gpu_planner"]["error"] = planner.error
+            if planner.completed:
+                with (args.out/"proposals.csv").open("w", newline="", encoding="utf-8") as out:
+                    writer = csv.DictWriter(out, fieldnames=planner.completed[0].keys())
+                    writer.writeheader()
+                    for result in planner.completed:
+                        writer.writerow({**result, "source_wall":result["source_wall"]-start})
         if link:
             link.sock.close()
         if service:
@@ -209,7 +284,9 @@ def run(args, app, report):
             writer = csv.writer(out)
             writer.writerow("tick sim_s host_s request_mps source_sample command_seq target_mps reason wheel_torque_Nm x_m y_m z_m forward_mps vz_mps tilt_rad batch_wall_s".split() +
                             [f"post_{name}_{corner}" for name in ("spin_radps", "tire_gap_m") for corner in corners] +
-                            ["yaw_rad"] + [f"post_steer_rad_{corner}" for corner in corners])
+                            ["yaw_rad"] + [f"post_steer_rad_{corner}" for corner in corners] +
+                            (["gpu_source_tick","requested_curvature_per_m","approved_curvature_per_m"] +
+                             [f"steer_target_rad_{corner}" for corner in corners] if planner else []))
             writer.writerows(data)
         if packets:
             with (args.out/"packets.csv").open("w", newline="", encoding="utf-8") as out:
@@ -228,6 +305,8 @@ def main():
     parser.add_argument("--operator", type=Path, help="Ignored local target configuration")
     parser.add_argument("--policy", choices=("adaptive", "conservative", "nominal"), default="adaptive")
     parser.add_argument("--fault", action="store_true")
+    parser.add_argument("--gpu-proposal", action="store_true", help="RTX CUDA arc proposal with required native QNX approval")
+    parser.add_argument("--planner-stop", action="store_true", help="Stop the CUDA worker while physics and the QNX governor continue")
     parser.add_argument("--turn", type=float, default=0.0, choices=(-0.8, 0.0, 0.8),
                         help="Open-loop signed-curvature calibration in inverse metres")
     args = parser.parse_args()
@@ -235,6 +314,10 @@ def main():
         parser.error("Native runs require both --proof and --operator; --fault requires a native run")
     if args.turn and args.proof:
         parser.error("--turn is an open-loop steering calibration; native tests use the straight runway")
+    if args.gpu_proposal and (not args.proof or args.turn or args.policy != "adaptive" or args.profile != "raised_offset"):
+        parser.error("--gpu-proposal requires the calibrated raised_offset profile and a verified native adaptive target")
+    if args.planner_stop and (not args.gpu_proposal or args.fault):
+        parser.error("--planner-stop requires --gpu-proposal and an available native governor")
     args.out.mkdir(parents=True, exist_ok=False)
     report = {"run_id":"isaac-"+secrets.token_hex(8), "profile":args.profile, "dt":args.dt,
               "mode":"native QNX" if args.proof else "open-loop calibration",
