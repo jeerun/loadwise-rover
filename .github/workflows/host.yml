@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python operator_ui/export_sim_library.py --check
       - run: python scripts/host.py preflight
       - run: make test
       - run: make build/route_governor

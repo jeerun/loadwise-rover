@@ -216,6 +216,26 @@ def generate(with_stills=True):
     return (attach(tpl, cases) if with_stills else tpl).encode()
 
 
+def mismatch_detail(archived, generated):
+    limit = min(len(archived), len(generated))
+    at = next((n for n in range(limit) if archived[n] != generated[n]), limit)
+    tag = b'<script type="application/json" id="recordings">'
+    start = generated.index(tag) + len(tag)
+    end = generated.index(b"</script>", start)
+    section = "HTML/template or assets"
+    if start <= at < end:
+        section = "recordings catalog"
+        prefix = generated[start:at]
+        keys = (b'"directory":"', b'"name":"')
+        for key in keys:
+            pos = prefix.rfind(key)
+            if pos >= 0:
+                section += " / " + generated[start+pos+len(key):].split(b'"', 1)[0].decode()[:120]
+    return (f"{section} at byte {at}; shipped {len(archived)} bytes {sha(archived)}, "
+            f"regenerated {len(generated)} bytes {sha(generated)}. "
+            f"Shipped context {archived[max(0,at-36):at+36]!r}; regenerated {generated[max(0,at-36):at+36]!r}")
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
@@ -229,8 +249,9 @@ if __name__ == "__main__":
         print("Archived geometry page", sha(page))
         sys.exit(0)
     if args.check:
-        if OUT.read_bytes()!=page:
-            raise SystemExit("Stale simulation library")
+        archived = OUT.read_bytes()
+        if archived != page:
+            raise SystemExit("Stale simulation library: " + mismatch_detail(archived, page))
     else:
         OUT.write_bytes(page)
     print(len(CASES),"physical recordings;",len(page),"bytes",sha(page))
