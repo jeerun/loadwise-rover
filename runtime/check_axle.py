@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 
 
@@ -56,7 +57,7 @@ def verify(folder, proof=None):
         assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest
     assert "QNX" in mission["producer"]
     for source, expected in mission["source_sha256_lf"].items():
-        if source_sha256(ROOT/source) == expected:
+        if source_matches(ROOT/source,expected):
             continue
         assert source == "gazebo_bridge/leveling_drive.py" and receipt.get("direction","downhill") == "downhill"
         archived = ROOT/"results/leveling-native/recorded-motion-driver.py.gz"

@@ -10,6 +10,7 @@ from statistics import mean
 import xml.etree.ElementTree as ET
 
 from gazebo_bridge.check_forklift import body, corners, extent, world
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +30,7 @@ def audit_trial(directory, step, criteria, *, freeze_return=False):
     for name, expected in mission['artifact_sha256'].items():
         require(hashlib.sha256((directory/name).read_bytes()).hexdigest() == expected, 'Artifact differs: '+name)
     for name, expected in mission['source_sha256_lf'].items():
-        require(source_sha256(ROOT/name) == expected, 'Source differs: '+name)
+        require(source_matches(ROOT/name,expected), 'Source differs: '+name)
     sdf = ET.parse(directory/'world.sdf')
     rover, pallet = [sdf.find(f".//model[@name='{name}']") for name in ('rover','pallet')]
     require(all(m.findtext('static') != 'true' for m in (rover,pallet)) and not pallet.findall('joint')

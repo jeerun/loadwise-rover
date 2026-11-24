@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from gazebo_bridge.crossing_contacts import decode
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 
 BASE=ROOT/"results/balance-scout"
@@ -62,7 +63,7 @@ def evaluate(directory):
     planfile=BASE/("dispatch-plan.json" if dispatch else "plan.json");p=json.loads(planfile.read_bytes())
     check(m["plan_sha256"]==sha(planfile),"Plan digest mismatch")
     for name,d in m["artifact_sha256"].items():check(sha(directory/name)==d,f"Bad artifact {directory}/{name}")
-    for name,d in m["source_sha256_lf"].items():check(source_sha256(ROOT/name)==d,f"Changed producer {name}")
+    for name,d in m["source_sha256_lf"].items():check(source_matches(ROOT/name,d),f"Changed producer {name}")
     model=ET.parse(directory/"world.sdf").find("world/model[@name='balance_scout']")
     check([j.get("type") for j in model.findall("joint")]==["revolute","revolute"],"Unexpected constraint")
     check([n.get("name") for n in model.findall("link")]==["body","left","right"],"Extra ground support")

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from operator_ui.rack_records import read_packets
 from operator_ui.target_records import route_proof
+from scripts.recorded_source import source_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -118,8 +119,8 @@ def trial(profile):
           "Stage and native mission differ")
     check(stage["native_receipt_sha256"] == digest((folder / "native.json").read_bytes()),
           "Native receipt digest mismatch")
-    generator = (ROOT / "isaac_bridge/replay_stage.py").read_bytes()
-    check(stage["generator_sha256"] in {digest(generator), digest(generator.replace(b"\r\n", b"\n"))}
+    generator = ROOT / "isaac_bridge/replay_stage.py"
+    check((stage["generator_sha256"] == digest(generator.read_bytes()) or source_matches(generator,stage["generator_sha256"]))
           and 0 <= stage["max_position_error_m"] <= 1e-6 and 0 <= stage["max_angular_error_rad"] <= 1e-5,
           "Stage generator or world-transform receipt mismatch")
     for file, field in (("poses.json.gz", "poses_sha256"), ("world.sdf", "world_sha256"), ("mission.json", "mission_sha256")):

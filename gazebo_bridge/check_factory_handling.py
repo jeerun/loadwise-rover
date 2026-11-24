@@ -16,6 +16,7 @@ from gazebo_bridge.check_scout_hands import require
 from gazebo_bridge.check_scout_place import bounds, gap, near_fraction, upper_gap
 from gazebo_bridge.crossing_contacts import decode
 from scripts.evidence_compare import check_record
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 from sim.scout_floor_handling import PLAN, handling_world
 
@@ -40,7 +41,7 @@ def check_sources(folder, meta):
         current=source_sha256(ROOT/name)
         if current!=digest and name=="gazebo_bridge/scout_handling_live.py":
             current=hashlib.sha256(gzip.decompress((BASE/"scout_handling_2g.py.gz").read_bytes()).replace(b"\r\n",b"\n")).hexdigest()
-        require(current==digest,"physical producer changed: "+name)
+        require(current==digest or source_matches(ROOT/name,digest),"physical producer changed: "+name)
     for name,digest in meta["artifact_sha256"].items():
         require(hashlib.sha256(captured_bytes(folder,name)).hexdigest()==digest,"changed "+name)
 

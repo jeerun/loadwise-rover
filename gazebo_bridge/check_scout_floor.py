@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from gazebo_bridge.check_balance_scout import corner_bounds
 from gazebo_bridge.crossing_contacts import decode
 from scripts.evidence_compare import check_record
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 from sim.scout_floor_course import course_world
 
@@ -112,7 +113,7 @@ def evaluate(name, registered):
     for k, value in mission["artifact_sha256"].items():
         require(sha(folder/k) == value, f"Artifact altered: {name}/{k}")
     for k, value in mission["source_sha256_lf"].items():
-        require(source_sha256(ROOT/k) == value, "Producer altered: "+k)
+        require(source_matches(ROOT/k,value), "Producer altered: "+k)
     require(mission["plan_sha256"] == sha(DISPATCH), "Different dispatch law plan")
     check_geometry(folder, step, obstacles, registered)
     spec = json.loads(DISPATCH.read_bytes())

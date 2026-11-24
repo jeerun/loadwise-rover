@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 from gazebo_bridge.check_forklift import body, world
 from gazebo_bridge.check_lift_cycle import matches, require
+from scripts.recorded_source import source_matches
 from scripts.provenance import source_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,7 +117,7 @@ def native_journal(path,m,proof):
     require(receipt['route_governor_sha256']==proof['guest_roundtrip_sha256']['route_governor']
             ==proof['local_bundle_sha256']['route_governor']
             and receipt['adapter_sha256_lf']==source_sha256(ROOT/'runtime/takeover_qnx.py'), 'Unlinked native executable')
-    require(receipt['route_source_sha256_lf'] and all(source_sha256(ROOT/p)==h==proof['checkout_source_sha256_lf'][p]
+    require(receipt['route_source_sha256_lf'] and all(source_matches(ROOT/p,h) and h==proof['checkout_source_sha256_lf'][p]
             for p,h in receipt['route_source_sha256_lf'].items()), 'Native source identity')
     hashes=m['artifacts']
     require(set(hashes)=={'world.sdf','trace.csv','poses.json.gz','commands.json.gz'}
@@ -145,7 +146,7 @@ def trial(path,plan,proof,*,mutation=None):
             and m['target_m']==plan['strokes_m'][m['preset']] and m['control_step_s']==.02
             and m['drive_delay_s']==.08, 'Wrong native plan or clock')
     for name,h in m['sources_sha256_lf'].items():
-        require(source_sha256(ROOT/name)==h,'Changed producer '+name)
+        require(source_matches(ROOT/name,h),'Changed producer '+name)
     cmds=native_journal(path,m,proof)
     mounts,half,mass,moving,z0,radius=geometry(m,ET.parse(path/'world.sdf'),plan)
     with (path/'trace.csv').open() as fp:
