@@ -68,8 +68,20 @@ def assemble(run, source_stage, output):
     if not (receipt["status"] == "passed" and poses["run_id"] == mission["run_id"] == receipt["run_id"]
             and poses["profile"] == mission["profile"] == receipt["profile"]):
         raise ValueError("Run identity or verified native receipt mismatch")
+    model_id = mission.get("model_id")
+    if any(item.get("model_id") != model_id for item in (receipt,poses)):
+        raise ValueError("Replay sources identify different vehicle versions")
+    if model_id:
+        from sim.endurance import MODEL_ID, model_sha256, CORNERS
+        order=["base", *(prefix+"_"+tag for tag in CORNERS for prefix in ("knuckle","wheel"))]
+        if (model_id != MODEL_ID or receipt["protocol"] != "LW3" or poses["link_order"] != order or
+                any(item.get("model_sha256") != model_sha256() for item in (receipt,mission,poses)) or
+                not (poses["world_sha256"] == mission["world_sha256"] == files["world.sdf"])):
+            raise ValueError("Unverified model-bound physical trajectory")
     archived = ET.parse(run / "world.sdf").find(".//model[@name='rover']")
-    canonical = ET.fromstring(world_sdf(mission["profile"])).find(".//model[@name='rover']")
+    canonical = ET.fromstring(world_sdf(mission["profile"],model_id=model_id)).find(".//model[@name='rover']")
+    if model_id and ET.canonicalize(ET.tostring(archived),strip_text=True) != ET.canonicalize(ET.tostring(canonical),strip_text=True):
+        raise ValueError("Versioned rover geometry, joints or inertial identities differ")
     for link in poses["link_order"]:
         for component in ("pose", "inertial", "collision"):
             path = f"link[@name='{link}']/{component}"
@@ -78,7 +90,10 @@ def assemble(run, source_stage, output):
             ]:
                 raise ValueError(f"Recorded and canonical rover differ at {path}")
     src = Usd.Stage.Open(str(source_stage.resolve()))
-    if src.GetPrimAtPath("/World/Rover").GetAttribute("loadwise:profile").Get() != mission["profile"]:
+    source_rover = src.GetPrimAtPath("/World/Rover")
+    if (source_rover.GetAttribute("loadwise:profile").Get() != mission["profile"] or
+            source_rover.GetAttribute("loadwise:modelId").Get() != model_id or
+            (model_id and source_rover.GetAttribute("loadwise:modelSha256").Get() != model_sha256())):
         raise ValueError("The recorded rack and the visual model differ")
     if output.exists() or output.resolve() == source_stage.resolve():
         raise ValueError("Choose a new replay file")
@@ -169,7 +184,8 @@ def assemble(run, source_stage, output):
             "export_stride":10, "duration_sim_s":frames[-1]["time_s"], "camera_presets":list(camera_ops),
             "max_position_error_m":max_position, "max_angular_error_rad":max_angle, "source_files":files,
             "native_receipt_sha256":sha(run/"native.json"), "source_stage_sha256":sha(source_stage),
-            "stage_sha256":sha(output), "generator_sha256":sha(Path(__file__))}
+            "stage_sha256":sha(output), "generator_sha256":sha(Path(__file__)),
+            **({"model_id":model_id,"model_sha256":model_sha256()} if model_id else {})}
 
 
 if __name__ == "__main__":

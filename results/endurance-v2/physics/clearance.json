@@ -1,0 +1,82 @@
+{
+  "schema": "loadwise-fixed-geometry-clearance/1",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "frames": "wheel post-steer axis, all other parts in neutral vehicle frame",
+  "profiles": [
+    {
+      "profile": "empty",
+      "passed": true,
+      "body_floor_clearance_m": 0.045000000000000005,
+      "minimum_certified_sweep_clearance_m": 0.006401669699420272,
+      "limiting_wheel": "fl",
+      "limiting_component": "front_crossmember",
+      "angle_rad": -0.7,
+      "steering_range_rad": [
+        -0.7,
+        0.7
+      ],
+      "angle_samples_per_wheel": 141,
+      "between_sample_padding_m": 0.0005265216044950102,
+      "fixed_body_colliders": 23,
+      "cargo_tray_vertical_gap_m": null,
+      "tray_edge_margin_m": null
+    },
+    {
+      "profile": "low_centered",
+      "passed": true,
+      "body_floor_clearance_m": 0.045000000000000005,
+      "minimum_certified_sweep_clearance_m": 0.006401669699420272,
+      "limiting_wheel": "fl",
+      "limiting_component": "front_crossmember",
+      "angle_rad": -0.7,
+      "steering_range_rad": [
+        -0.7,
+        0.7
+      ],
+      "angle_samples_per_wheel": 141,
+      "between_sample_padding_m": 0.0005265216044950102,
+      "fixed_body_colliders": 24,
+      "cargo_tray_vertical_gap_m": 8.673617379884035e-18,
+      "tray_edge_margin_m": 0.044999999999999984
+    },
+    {
+      "profile": "raised_centered",
+      "passed": true,
+      "body_floor_clearance_m": 0.045000000000000005,
+      "minimum_certified_sweep_clearance_m": 0.006401669699420272,
+      "limiting_wheel": "fl",
+      "limiting_component": "front_crossmember",
+      "angle_rad": -0.7,
+      "steering_range_rad": [
+        -0.7,
+        0.7
+      ],
+      "angle_samples_per_wheel": 141,
+      "between_sample_padding_m": 0.0005265216044950102,
+      "fixed_body_colliders": 24,
+      "cargo_tray_vertical_gap_m": 8.673617379884035e-18,
+      "tray_edge_margin_m": 0.044999999999999984
+    },
+    {
+      "profile": "raised_offset",
+      "passed": true,
+      "body_floor_clearance_m": 0.045000000000000005,
+      "minimum_certified_sweep_clearance_m": 0.006401669699420272,
+      "limiting_wheel": "fl",
+      "limiting_component": "front_crossmember",
+      "angle_rad": -0.7,
+      "steering_range_rad": [
+        -0.7,
+        0.7
+      ],
+      "angle_samples_per_wheel": 141,
+      "between_sample_padding_m": 0.0005265216044950102,
+      "fixed_body_colliders": 24,
+      "cargo_tray_vertical_gap_m": 8.673617379884035e-18,
+      "tray_edge_margin_m": 0.010000000000000009
+    }
+  ],
+  "scope": "fixed body against each cylindrical tire across its complete steering angle; associated hub bearings excluded",
+  "passed": true
+}

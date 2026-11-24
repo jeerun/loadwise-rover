@@ -1,0 +1,58 @@
+{
+  "profile": "low_centered",
+  "direction": -1,
+  "dt_s": 0.0005,
+  "frames": 249,
+  "sdf": "low_centered-right-500us.sdf",
+  "sdf_sha256": "0bd1cbc051d1f24841276d41de72e165fb076b27bbd333df21d5c5353d3a6b73",
+  "csv": "low_centered-right-500us.csv",
+  "trace_sha256": "6589571bd82c5a5ef5123fec1e717ba8cd1d300db2f43cf3e937561afbe0288b",
+  "instantiated": {
+    "mass_kg": 61.64,
+    "com_m": [
+      -0.030707170668353538,
+      0.0,
+      0.22833971447124204
+    ],
+    "inertia_kg_m2": [
+      [
+        1.5915771110370902,
+        -1.3877787807814457e-17,
+        0.27625929184597775
+      ],
+      [
+        -1.3877787807814457e-17,
+        3.486068251645351,
+        0.0
+      ],
+      [
+        0.27625929184597775,
+        0.0,
+        3.2963155322749285
+      ]
+    ],
+    "max_abs_error": 2.6965096822095802e-12,
+    "body_count": 9
+  },
+  "measures": {
+    "rest_peak_speed_mps": 0.004903325000000002,
+    "rest_peak_tilt_rad": 6.690779983575608e-11,
+    "rest_abs_gap_m": 1.969902671539181e-09,
+    "accel_forward_mps": 0.992024357980319,
+    "brake_entry_mps": 1.0290063885829082,
+    "brake_distance_m": 0.34686375683969267,
+    "moving_negative_force_samples": 39,
+    "final_mps": -8.194762765446738e-06,
+    "signed_yaw_rad": 1.1782477628809047,
+    "signed_lateral_m": 0.8035592711647932,
+    "front_steer_times_direction_rad": [
+      0.15359484673001095,
+      0.2638748983289717
+    ],
+    "rear_steer_times_direction_rad": [
+      -0.29856808876383834,
+      -0.3859507810901215
+    ]
+  },
+  "passed": true
+}
