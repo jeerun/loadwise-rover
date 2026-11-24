@@ -197,6 +197,38 @@ def reuse_verified_motion(cases, published):
         if not decoder.eof or decoder.unconsumed_tail or decoder.unused_data or observed != expected:
             raise ValueError("Published motion differs from regenerated physics in " + case["directory"])
         case["motion"] = old["motion"]
+        if "world.sdf" in case["inputs"] and "geometry.json" not in case["inputs"]:
+            reuse_sdf_roundoff(case["shapes"], old["shapes"])
+
+
+def reuse_sdf_roundoff(shapes, published_shapes):
+    """Preserve at most two representable floats of libm rounding on SDF rotations."""
+    if len(shapes) != len(published_shapes):
+        return
+    for shape, previous in zip(shapes, published_shapes):
+        if ({key: val for key, val in shape.items() if key != "chain"} !=
+            {key: val for key, val in previous.items() if key != "chain"}):
+            continue
+        if len(shape["chain"]) != len(previous["chain"]):
+            continue
+        for pose, old in zip(shape["chain"], previous["chain"]):
+            if isinstance(pose, dict) or isinstance(old, dict):
+                if not (isinstance(pose, dict) and isinstance(old, dict) and set(pose) == set(old) == {"inverse"}):
+                    continue
+                pose, old = pose["inverse"], old["inverse"]
+            if not (isinstance(old, list) and len(pose) == len(old) == 7 and pose[:3] == old[:3]):
+                continue
+            # Only authored Euler -> quaternion conversion calls libm. Recorded
+            # motion, XYZ, dimensions and attachment structure always come from source.
+            for component in range(3, 7):
+                fresh, archived = pose[component], old[component]
+                if type(fresh) is not float or type(archived) is not float or fresh == archived:
+                    continue
+                if not (math.isfinite(archived) and math.isfinite(fresh)) or fresh == 0 or archived == 0:
+                    continue
+                neighbor = math.nextafter(fresh, archived)
+                if neighbor == archived or math.nextafter(neighbor, archived) == archived:
+                    pose[component] = archived
 
 
 def generate(with_stills=True):
