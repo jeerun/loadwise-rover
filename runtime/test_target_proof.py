@@ -24,6 +24,13 @@ class TargetProofTests(unittest.TestCase):
             arch="x86_64", bundle=self.folder, source_revision="0" * 40, ssh_port=22,
             identity_file=None, known_hosts=None, qnx_ssh_sha2=False, build_log=None, starter_suite=False, dock=False, faults=False))
 
+    def test_ipc_witness_must_match_requested_blocking_state(self):
+        row = "received_before_stall=0 send_rc=-1 errno=260 ETIMEDOUT=260 elapsed_ms=101"
+        self.assertTrue(proof.stall_ok(row, False))
+        self.assertFalse(proof.stall_ok(row, True))
+        self.assertFalse(proof.stall_ok(row.replace("errno=260", "errno=4"), False))
+        self.assertFalse(proof.stall_ok(row.replace("elapsed_ms=101", "elapsed_ms=3000"), False))
+
     def test_missing_and_empty_pin_rejected_before_network(self):
         pin = self.folder / "known hosts"
         self.runner.args.known_hosts = pin

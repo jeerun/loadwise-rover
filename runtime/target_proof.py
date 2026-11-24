@@ -139,6 +139,11 @@ def transport_reason(data):
     return "remote_transfer_or_connection_failed"
 
 
+def stall_ok(text, received):
+    match = re.fullmatch(r"received_before_stall=([01]) send_rc=-1 errno=(\d+) ETIMEDOUT=\2 elapsed_ms=(\d+)", text)
+    return bool(match and int(match[1]) == received and 80 <= int(match[3]) <= 500)
+
+
 class Proof:
     def __init__(self, args):
         self.args = args
@@ -302,9 +307,8 @@ class Proof:
         self.test("lw1_checks", "5 ./protocol_checks", lambda t: t == "32 protocol checks passed")
         self.test("lw2_checks", "5 ./route_checks", lambda t: t == "39 LW2 checks passed")
         self.test("route_and_steering", "5 ./route_governor < route_cases.txt", route_ok)
-        self.test("reply_after_receive", "5 ./reply_probe",
-                  lambda t: re.fullmatch(r"received_before_stall=1 send_rc=-1 errno=(\d+) ETIMEDOUT=\1 elapsed_ms=(\d+)", t)
-                  and 80 <= int(t.split("elapsed_ms=")[1]) <= 500)
+        self.test("send_before_receive", "5 ./reply_probe --before-receive", lambda t: stall_ok(t, False))
+        self.test("reply_after_receive", "5 ./reply_probe", lambda t: stall_ok(t, True))
         try:
             self.test("receiver_supervision", "22 sh receiver_supervision_test.sh supervision",
                       lambda t: "PASS: startup failure suppressed READY" in t, timeout=28)
