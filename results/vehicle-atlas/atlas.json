@@ -1,0 +1,1531 @@
+{
+  "schema": "loadwise-vehicle-atlas/1",
+  "mode": "RECORDED REPLAY",
+  "renderer": "Isaac Sim 6.2.0",
+  "render_mode": "PathTracing",
+  "samples": 64,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303",
+  "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+  "exporter_sha256_lf": "8ec62c4e9171de4808534547716210d39a70b645e83b8428d940d7b26df8cc8f",
+  "renderer_sources_sha256_lf": {
+    "studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+    "industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833"
+  },
+  "shots": [
+    {
+      "index": 0,
+      "file": "00.jpg",
+      "sha256": "8f412d031a14feaa0bcb015f1d61c43b2f48a03e85268a6c88d85c60286668d7",
+      "family": "Rack and turn",
+      "title": "Low centered \u00b7 adaptive",
+      "directory": "robot_motion/low_centered_adaptive",
+      "run": "curve-83ba55817859f315",
+      "frame": 34,
+      "time_sim_s": 1.36,
+      "inputs": {
+        "poses.json.gz": "3c792c276ca914699bd1e76119de110be9bb0a4fac6c0db88bf7d012b4a664cd",
+        "world.sdf": "7e9e01c89e1443d71a9d29eca9c0ec9087172ea96a56dd0a4814265d9ae76cc8"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.0409677196927998,
+          -1.3227668499228293e-19,
+          -1.2326732296447268e-07,
+          -7.019653285080657e-18,
+          -2.1858657654424055e-08,
+          1.8133744099912673e-19,
+          0.9999999999999998
+        ],
+        "time_sim_s": 1.36,
+        "native_route_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+      },
+      "evaluated_frame_sha256": "b0f0106eb8239b890763f8e1296251d7e83aac5a9d025e86a47b3ca6c1288d00",
+      "camera": "follow",
+      "eye_m": [
+        3.1957806040156207,
+        -1.3145616362969974,
+        0.7585137183555379
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "e2827bdc6e297d87f57df57bf896f7777e5778b1e91767f135f0de836245810f",
+      "target_m": [
+        2.567256498630572,
+        -0.5990920860845573,
+        0.4534550819120942
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 251,
+      "triangles": 60528,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 100.61881172839506,
+      "std_rgb": 46.44075102193131,
+      "elapsed_wall_s": 5.188
+    },
+    {
+      "index": 1,
+      "file": "01.jpg",
+      "sha256": "725f9f37ce57c5ff902c8177a8f579b47d108a6a2bab32d39fee01f1b260d4ec",
+      "family": "Rack and turn",
+      "title": "Raised offset \u00b7 adaptive",
+      "directory": "robot_motion/raised_offset_adaptive",
+      "run": "curve-679b334662d8ded6",
+      "frame": 95,
+      "time_sim_s": 3.8,
+      "inputs": {
+        "poses.json.gz": "388cc31c3d18898c3db54a7df97a2ac7f17bf20c0b9e8fdc84dff99482eda167",
+        "world.sdf": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          5.443778212429983,
+          0.6131701589534133,
+          -1.9683762584790018e-08,
+          2.2770818519380133e-08,
+          1.3380976072945088e-08,
+          0.5065532549501993,
+          0.8622086753793177
+        ],
+        "time_sim_s": 3.8,
+        "native_route_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+      },
+      "evaluated_frame_sha256": "09f72d60e3910c6c5aef2cff26a3f1d62764c647144b01d79baf10e25e2a4e23",
+      "camera": "follow",
+      "eye_m": [
+        7.067333810753907,
+        -1.2565906614377442,
+        1.3005015679911196
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "582dd1109d474277ef574e8cf8e63bf4b12e03e60c6064fa9afd3a794f04b51c",
+      "target_m": [
+        6.438809705368858,
+        -0.5411211112253043,
+        0.995442931547676
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 253,
+      "triangles": 60672,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 106.75800282921811,
+      "std_rgb": 47.76527060197104,
+      "elapsed_wall_s": 4.921
+    },
+    {
+      "index": 2,
+      "file": "02.jpg",
+      "sha256": "4881a63dcf0f56a21b9a11deeca7683471f842d9c08b0f4c5d823e23736f8acb",
+      "family": "Rack and turn",
+      "title": "Raised offset \u00b7 rollover",
+      "directory": "robot_motion/raised_offset_nominal",
+      "run": "curve-dc9c01b008fe61b5",
+      "frame": 66,
+      "time_sim_s": 2.64,
+      "inputs": {
+        "poses.json.gz": "197f0cc1ea5739d392e57084abef1c98ff4c17401f21c3ef7d465df335fee09b",
+        "world.sdf": "9c54899d7c237af844478ba539285d793e671a59c6cb6024400227cea42a3073"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          5.545966069101969,
+          0.6331347932511244,
+          0.2343026480524572,
+          0.41678999577200077,
+          0.29216328018284005,
+          0.49475623351508824,
+          0.704374180769811
+        ],
+        "time_sim_s": 2.64,
+        "native_route_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+      },
+      "evaluated_frame_sha256": "622140eb0384e152236903662281f9efbfba637b2f48c42135b76fcbb39899e0",
+      "camera": "follow",
+      "eye_m": [
+        7.061934109548791,
+        -0.6814366327924329,
+        0.888840611032381
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "0d665f9fe4e133e9a3f6517d3b8ccd9d05fdb782e8774535a572b58ada640171",
+      "target_m": [
+        6.4334100041637425,
+        0.034032917420007136,
+        0.5837819745889378
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 253,
+      "triangles": 60672,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 105.10504902906379,
+      "std_rgb": 45.977975290086704,
+      "elapsed_wall_s": 4.688
+    },
+    {
+      "index": 3,
+      "file": "03.jpg",
+      "sha256": "8a21334c2ea58de36702b0a37278ec18faa6a8322735e4a032791690e02e2f9c",
+      "family": "Control takeover",
+      "title": "Earlier intervention",
+      "directory": "takeover-native/earlier_1",
+      "run": "takeover-d310a969ac7fcd9e",
+      "frame": 68,
+      "time_sim_s": 2.72,
+      "inputs": {
+        "poses.json.gz": "129d25d6d7221fad091ee52c26ac94481ec62e5ee1f14c2520de3d8fd969ab46",
+        "world.sdf": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          5.775288461705959,
+          0.2392882977678976,
+          -4.730607140033951e-08,
+          -3.943235684711379e-08,
+          1.5132661276138705e-08,
+          0.16010887793690526,
+          0.9870993603512178
+        ],
+        "time_sim_s": 2.72,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "5eda3b336551c6387c5edff3647c2f59634667e503b9a8a2573e1495df939b14",
+      "camera": "follow",
+      "eye_m": [
+        7.4287526484709305,
+        -1.6240740344502438,
+        1.3054520939365075
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "2a35e110379071b2e91a7e6ff24a4680a642703a8dcac6582d3db6a68941cd18",
+      "target_m": [
+        6.800228543085882,
+        -0.9086044842378038,
+        1.000393457493064
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 253,
+      "triangles": 60672,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 105.69303594393004,
+      "std_rgb": 48.93368766833215,
+      "elapsed_wall_s": 4.422
+    },
+    {
+      "index": 4,
+      "file": "04.jpg",
+      "sha256": "430967be5a7e7cc8794edbe46f6d1771fbb0a2d43107d6d1fb016f58a1a37d67",
+      "family": "Control takeover",
+      "title": "Nominal route",
+      "directory": "takeover-native/never",
+      "run": "takeover-c92887c06999a00d",
+      "frame": 31,
+      "time_sim_s": 1.24,
+      "inputs": {
+        "poses.json.gz": "809c2926c45379f5c0c945758e7cfe0857da331b3b76664c80229b031b18f7cd",
+        "world.sdf": "003c3bcaf904619caffc3cc804dd3e7d04e509d53099724cf4933353d2eda2b1"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          1.6783418057156894,
+          -4.7042655657795924e-09,
+          -9.634799364767164e-08,
+          1.2579368807164982e-08,
+          -1.5398510649203655e-08,
+          -1.925158188052668e-09,
+          0.9999999999999998
+        ],
+        "time_sim_s": 1.24,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "8a8bfdc1276f04e3a490ebb25d978409d9ecfe7e2e2e7145bdef688b97641172",
+      "camera": "follow",
+      "eye_m": [
+        3.423589963078393,
+        -1.986673151879359,
+        1.3519371186078537
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "130eda0588373ab3b1a91041d9fc53bf800d2cdc74556d841800f4b826812f2e",
+      "target_m": [
+        2.795065857693344,
+        -1.2712036016669188,
+        1.0468784821644097
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 253,
+      "triangles": 60672,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 91.93687483924897,
+      "std_rgb": 44.8999056194341,
+      "elapsed_wall_s": 4.5
+    },
+    {
+      "index": 5,
+      "file": "05.jpg",
+      "sha256": "b80070fc44d7b737cf188095c4764c45b9051c30ef628187ed793cebe3867ef6",
+      "family": "Chicane",
+      "title": "Early steering",
+      "directory": "chicane/qnx-early-2ms",
+      "run": "chicane-cab8283bcd43f68e",
+      "frame": 150,
+      "time_sim_s": 6.0200000000000005,
+      "inputs": {
+        "poses.json.gz": "060144f3160e8db27a77e08f994dc68194e25b7d328701f204c494584a32dd65",
+        "world.sdf": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          5.160793613277513,
+          -0.13133461707525645,
+          -2.0021179007117286e-08,
+          -4.0738851287483934e-10,
+          1.7613139651796506e-10,
+          -0.3815465636937231,
+          0.9243496198590183
+        ],
+        "time_sim_s": 6.0200000000000005,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "499d36da978c429d5c71bbaadef2ae5939c2c05fa25db7497b3ad42331028cd5",
+      "camera": "follow",
+      "eye_m": [
+        6.8096343586607695,
+        -1.9918139886933326,
+        1.3012293556794043
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "43f265095913da69620df7732e3f29d7eed53ea2aee31bcc21f61d4e94f9203c",
+      "target_m": [
+        6.181110253275721,
+        -1.2763444384808924,
+        0.9961707192359606
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 252,
+      "triangles": 59940,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 112.41607220936214,
+      "std_rgb": 52.51900563459515,
+      "elapsed_wall_s": 4.438
+    },
+    {
+      "index": 6,
+      "file": "06.jpg",
+      "sha256": "9349cba1656fdb054492de420ce4a36b8da7d19c6a27cf174f1a79096711bb68",
+      "family": "Chicane",
+      "title": "Late steering",
+      "directory": "chicane/qnx-late-2ms",
+      "run": "chicane-68c243e7539d5ffd",
+      "frame": 57,
+      "time_sim_s": 2.3000000000000003,
+      "inputs": {
+        "poses.json.gz": "a0d46cd2da9b2102e9fe6fce5dcd34d998b2fed53340156ae643122b485dd12e",
+        "world.sdf": "31b8fe6d28aa252537d3fbff1d7e6d40c687ac420c1db4b075a9ac74bcd95651"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          1.6499909119804044,
+          1.83396694779055e-19,
+          -2.457846375031688e-08,
+          4.858455888762752e-18,
+          -2.0256051641078363e-11,
+          -1.6851249191415947e-19,
+          1.0
+        ],
+        "time_sim_s": 2.3000000000000003,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "ad8169b29e6895539787705c60182fce95b247bc816616b0c129ed7be7843f88",
+      "camera": "follow",
+      "eye_m": [
+        3.41652884315328,
+        -2.010907950148029,
+        1.3700976278313926
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "c54e451c2d764ecf4cb29e78e61860e3a88f0c739208c2192f3b6be687b513c2",
+      "target_m": [
+        2.7880047377682313,
+        -1.295438399935589,
+        1.0650389913879494
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 252,
+      "triangles": 59940,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 95.33887651105967,
+      "std_rgb": 54.768943651082665,
+      "elapsed_wall_s": 4.485
+    },
+    {
+      "index": 7,
+      "file": "07.jpg",
+      "sha256": "61293138dabbafb096e1feab78d86c91cccf94436edf7e359d15ebbe7d31eb5b",
+      "family": "Forklift",
+      "title": "Low lift",
+      "directory": "forklift/qnx-low",
+      "run": "fork-02a86d3849884de9",
+      "frame": 204,
+      "time_sim_s": 8.18,
+      "inputs": {
+        "poses.json.gz": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+        "world.sdf": "0945de8cafe6b889091b3ba432f296b096782e22e307a88b0b893798a29b9b09"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.2507874468743485,
+          2.8497865313063827e-12,
+          -9.062204652011344e-08,
+          -5.3504803763268096e-17,
+          1.0776779211766646e-07,
+          -3.103126063317148e-12,
+          0.9999999999999942
+        ],
+        "time_sim_s": 8.18,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "5c0d6e57ab8d5d9dccdebd84fbc85388a0b49be48a5fe48f3a37a226c3be5020",
+      "camera": "follow",
+      "eye_m": [
+        4.0595450764585825,
+        -1.7560461977992123,
+        1.1935948834023267
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "50fe5f8662d30c7bc0a6bd9e577c0b4e037f833164937098e0164688bceddc67",
+      "target_m": [
+        3.4310209710735338,
+        -1.0405766475867722,
+        0.8885362469588833
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 317,
+      "triangles": 69258,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 98.86554446373457,
+      "std_rgb": 48.26768937136081,
+      "elapsed_wall_s": 4.735
+    },
+    {
+      "index": 8,
+      "file": "08.jpg",
+      "sha256": "644cff09c8ca11c7d83c75fa996a614fcad466819bfcf926785781d9652797e3",
+      "family": "Forklift",
+      "title": "High lift",
+      "directory": "forklift/qnx-high",
+      "run": "fork-404d8e551c819d46",
+      "frame": 224,
+      "time_sim_s": 8.98,
+      "inputs": {
+        "poses.json.gz": "c9aa3536baa87b794e5306bc27142d1195ed9fe560991dc33eddedc058ebe834",
+        "world.sdf": "0945de8cafe6b889091b3ba432f296b096782e22e307a88b0b893798a29b9b09"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          1.1799921683412562,
+          -3.804753314466193e-11,
+          -8.463448791218349e-08,
+          -6.993818441726505e-17,
+          9.768887546326784e-08,
+          6.479989923783915e-11,
+          0.9999999999999952
+        ],
+        "time_sim_s": 8.98,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "73522e3bb9b40243e7c3eea3e391f3239e9989895b773d7e00f0fb7dcf91750c",
+      "camera": "follow",
+      "eye_m": [
+        2.785107625926088,
+        -1.5362963556946587,
+        1.089273806447957
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "28ced6a4c09baebfacea4d5e4c68e0d7523651fae88f56003246d737c4febdf1",
+      "target_m": [
+        2.156583520541039,
+        -0.8208268054822188,
+        0.7842151700045135
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 317,
+      "triangles": 69258,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 84.52938351980453,
+      "std_rgb": 44.861002373835866,
+      "elapsed_wall_s": 4.688
+    },
+    {
+      "index": 9,
+      "file": "09.jpg",
+      "sha256": "b65bda48beae0e31f73e355a1b54eb811fab25016c8d196fd18829f336625552",
+      "family": "Aisle crossing",
+      "title": "Yield to crossing cart",
+      "directory": "crossing/qnx-yield",
+      "run": "cross-c91090d5364a3158",
+      "frame": 275,
+      "time_sim_s": 11.02,
+      "inputs": {
+        "poses.json.gz": "36d292204bb79be6c2b81cfeebbf7cc7351f2fdc571541ab1781236211291981",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.36872765205541,
+          2.1374445981899592e-12,
+          -8.600289918739358e-08,
+          -4.736255467994538e-17,
+          1.0754914489717884e-07,
+          -3.0200933474301153e-12,
+          0.9999999999999942
+        ],
+        "time_sim_s": 11.02,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "19080ca394efac7dd89c4708ba879af434836c6c96e474f98fa6326aa9bba82d",
+      "camera": "follow",
+      "eye_m": [
+        3.964064947092502,
+        -1.5166078456471512,
+        1.088425156093356
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "c3d58bf13850639f3dff03dd96b2ece85e7b9bf7f25ac2aa39d026f996c3da85",
+      "target_m": [
+        3.335540841707453,
+        -0.8011382954347113,
+        0.7833665196499124
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 104.94390271347737,
+      "std_rgb": 57.00959530361891,
+      "elapsed_wall_s": 4.719
+    },
+    {
+      "index": 10,
+      "file": "10.jpg",
+      "sha256": "45befeed22c304fb9b0aa5e6fbe4dc78aa20dfeaadb6d6a92eaa98cf29655709",
+      "family": "Aisle crossing",
+      "title": "Late crossing",
+      "directory": "crossing/qnx-late",
+      "run": "cross-57a33aec709b2087",
+      "frame": 129,
+      "time_sim_s": 5.18,
+      "inputs": {
+        "poses.json.gz": "d4588728b498365a62385750f125724043d19880597d39db5121f46a4374dbb4",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          0.6056073965179621,
+          -8.236820388313633e-11,
+          -8.158592444843709e-08,
+          -4.058729309899986e-17,
+          9.020283569536933e-08,
+          -7.531180512692321e-11,
+          0.9999999999999959
+        ],
+        "time_sim_s": 5.18,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "f2c026327b2515dba103f49aeb552fec178634b575f53fbf19cafed4ac54c07a",
+      "camera": "follow",
+      "eye_m": [
+        2.451834549275848,
+        -1.8037517884047776,
+        1.2094964239019865
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "5f6deef715ed4e8d8b14b9e5e83bde82135c0e478827fd25888f459c549f88ea",
+      "target_m": [
+        1.8233104438907994,
+        -1.0882822381923376,
+        0.904437787458543
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 79.99315554269548,
+      "std_rgb": 42.85184829418071,
+      "elapsed_wall_s": 4.484
+    },
+    {
+      "index": 11,
+      "file": "11.jpg",
+      "sha256": "b2624724abd9ac43effabf99a933ed3227e9bed56546b870ba81641bce6f7533",
+      "family": "Blind corner",
+      "title": "Ordinary approach",
+      "directory": "blind-corner/qnx-blind-ordinary",
+      "run": "cross-6a15c8c68358fd12",
+      "frame": 130,
+      "time_sim_s": 5.22,
+      "inputs": {
+        "poses.json.gz": "3be9dcf976b3b24fee6081c52bdebfa5dcdd39e441098252aa555d4792b8c1ee",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          0.6056073965179621,
+          -8.236820372483501e-11,
+          -8.15859244485551e-08,
+          -4.0818179472494775e-17,
+          9.020283569607361e-08,
+          -7.531180509961923e-11,
+          0.9999999999999959
+        ],
+        "time_sim_s": 5.22,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "6e71716bc8f99d89a0fe9eb400c866fa047087f9e6f8ab10cc12c165cb6f02b5",
+      "camera": "follow",
+      "eye_m": [
+        2.4399394456435024,
+        -1.790210563692479,
+        1.2037229225748198
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "02885ba55ebed5f838944ccedb41b8b627e7f43b987fca3ba3fbd311b6c2162e",
+      "target_m": [
+        1.8114153402584536,
+        -1.0747410134800388,
+        0.8986642861313761
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 79.79577353395062,
+      "std_rgb": 42.809879376849935,
+      "elapsed_wall_s": 4.703
+    },
+    {
+      "index": 12,
+      "file": "12.jpg",
+      "sha256": "ba908c9c9380f21ddca14d00acd1fcf9db3ef0115e0d7a476a3b02f97749e3e6",
+      "family": "Blind corner",
+      "title": "Speed-limited approach",
+      "directory": "blind-corner/qnx-blind-zoned",
+      "run": "cross-b7b31a36cce682e2",
+      "frame": 310,
+      "time_sim_s": 12.42,
+      "inputs": {
+        "poses.json.gz": "20fa6d4ffd9cfd5c25150ef0d2412861973193e1c046602489885d3c2a4f6da0",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.3682212173078065,
+          2.215781693951219e-12,
+          -8.513186834043723e-08,
+          -4.6894608202282754e-17,
+          1.0127086065789325e-07,
+          -3.0451037151987625e-12,
+          0.9999999999999949
+        ],
+        "time_sim_s": 12.42,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "0c4d23047511ed1157ef014faeb06b043dbe3e7c6547e047f1c66b0031177787",
+      "camera": "follow",
+      "eye_m": [
+        3.9623779858100443,
+        -1.5154762936681985,
+        1.0877562912703436
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "9f9626d69363aafd11d495d888910154b316fabd5e41c76e07e227b0816ae214",
+      "target_m": [
+        3.3338538804249955,
+        -0.8000067434557583,
+        0.7826976548269002
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 100.54583478009259,
+      "std_rgb": 52.15494311906271,
+      "elapsed_wall_s": 4.86
+    },
+    {
+      "index": 13,
+      "file": "13.jpg",
+      "sha256": "9c1c229733300ac188e2de43d3b4d083a3760a604dfc06eb7f54614a47fa66d9",
+      "family": "Crossing timing",
+      "title": "Delayed departure \u00b7 ordinary",
+      "directory": "timing-sweep/runs/qnx-2ms/m1000-ordinary",
+      "run": "cross-14ccfb56e7bbc232",
+      "frame": 261,
+      "time_sim_s": 10.46,
+      "inputs": {
+        "poses.json.gz": "d3ff7dfb7fbd4de527f7c59b63d8a83737bed66d73848a946822942b41337a4c",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.4047006699756195,
+          1.894698037459536e-12,
+          -8.649482231856745e-08,
+          -6.483706072693786e-17,
+          1.1109486854060094e-07,
+          -2.965818207154358e-12,
+          0.9999999999999938
+        ],
+        "time_sim_s": 10.46,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "d9f6f60870ee85c70685148d9597638da75e86054c408fbebb0de0ee5c1976e5",
+      "camera": "follow",
+      "eye_m": [
+        4.035783352956209,
+        -1.5565930924665097,
+        1.106002286460983
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "f364eecbc09864d1e83ec6298d02cb572c8af94a1232d08a32af5085a9ec299f",
+      "target_m": [
+        3.40725924757116,
+        -0.8411235422540695,
+        0.8009436500175398
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 105.91197723765433,
+      "std_rgb": 56.59136399072527,
+      "elapsed_wall_s": 4.657
+    },
+    {
+      "index": 14,
+      "file": "14.jpg",
+      "sha256": "18a25956ff70037e73b506fd3a747836802b81c8e5092d657c07bb1958c2b1ed",
+      "family": "Crossing timing",
+      "title": "Delayed departure \u00b7 limited",
+      "directory": "timing-sweep/runs/qnx-2ms/m1000-zoned",
+      "run": "cross-a28680179d5efc62",
+      "frame": 298,
+      "time_sim_s": 11.94,
+      "inputs": {
+        "poses.json.gz": "5a80d57fd7dfb4ee5e9828561c5d6e8aa7b0748e4f0f55543442bcf689703862",
+        "world.sdf": "653fd7bfcf6db9c85e93bfe575f3d477aa30ed59ad0f4920219cd59ace0a68a5"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.3682084188677406,
+          2.215858040941578e-12,
+          -8.519415666213226e-08,
+          -4.695178142862648e-17,
+          1.0171982811678844e-07,
+          -3.0451279821893203e-12,
+          0.9999999999999948
+        ],
+        "time_sim_s": 11.94,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "ccdbc5b599522ea34e880bf8b5fd05bc4fbb2b5c3d5d01acf4450540e897c2d5",
+      "camera": "follow",
+      "eye_m": [
+        3.9623370678239644,
+        -1.515449231510546,
+        1.0877402441483612
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "3aac21d12abdc578c8d312cbca337de72988e8c8b08609dd0eed3c8e1ddb88aa",
+      "target_m": [
+        3.333812962438916,
+        -0.7999796812981058,
+        0.7826816077049172
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 350,
+      "triangles": 108646,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 99.81348942258231,
+      "std_rgb": 50.84447231579092,
+      "elapsed_wall_s": 4.688
+    },
+    {
+      "index": 15,
+      "file": "15.jpg",
+      "sha256": "92ea44beb0b493a21a2d70981b73e7ff15bd459a585e7f5efe2e403aa2f0c131",
+      "family": "Floor trials",
+      "title": "Raised cable seam",
+      "directory": "terrain-study/seam-2ms",
+      "run": "terrain-c415b1242d71dc0e",
+      "frame": 300,
+      "time_sim_s": 12.02,
+      "inputs": {
+        "poses.json.gz": "cda9582aec05edeeea4d9f77691dd6a1b134414f577e0a5c5decb521aa587fe2",
+        "world.sdf": "c7d813a35bf51144864504b39cc0748572dd848c0a476093a9725a9831776a34"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.641426739351043,
+          -3.5699542816423726e-10,
+          0.01917262309742003,
+          3.42719762703041e-12,
+          0.013209664103378066,
+          -1.1325291454892953e-10,
+          0.9999127485807329
+        ],
+        "time_sim_s": 12.02,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "9296efcf7e2e0722132e833e7f85b22022fa49e7d01a4f32e95a30fe2370a351",
+      "camera": "follow",
+      "eye_m": [
+        4.27904770912653,
+        -1.5475390393719266,
+        1.1172464930132853
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "936e91fe687ff8d2e60bdd56f486f32e6c076eb9743b6cf59d6116c8a743442a",
+      "target_m": [
+        3.6505236037414814,
+        -0.8320694891594865,
+        0.8121878565698416
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 318,
+      "triangles": 69270,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 103.68825987011317,
+      "std_rgb": 50.968971824950536,
+      "elapsed_wall_s": 4.907
+    },
+    {
+      "index": 16,
+      "file": "16.jpg",
+      "sha256": "fe00d0adaa5230fa442ffc9e3bba67ae4a657a9a96eac556080cec49bcfbd446",
+      "family": "Floor trials",
+      "title": "Ramp",
+      "directory": "terrain-study/ramp-2ms",
+      "run": "terrain-e60308ea9f8daabc",
+      "frame": 306,
+      "time_sim_s": 12.26,
+      "inputs": {
+        "poses.json.gz": "bcb4e669ffb9cff4de038acfd80eb7a7d2f47cfc56b9debecbb36434a65e3c63",
+        "world.sdf": "cc8d95aaf5b0e543a693439049617cecb6973abcc54c6d33cc2f7a6dbe3f6adf"
+      },
+      "physical": {
+        "anchor": "base",
+        "anchor_pose_m_xyzw": [
+          2.566216386234961,
+          0.02656946577478283,
+          0.02331613418083281,
+          -0.0007048263665351153,
+          -0.03319869480271847,
+          0.01921023488550491,
+          0.9992638874485722
+        ],
+        "time_sim_s": 12.26,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "dcad008866f8719af78b541657a9dabf3f1ac0c0817a53c2fe74a016d7e60853",
+      "camera": "follow",
+      "eye_m": [
+        4.105191896767585,
+        -1.4590529664237855,
+        1.0906758704101494
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "549102a746eec4875d1485c77a0132ac7f0710408ee90364877adcd13dab6cc0",
+      "target_m": [
+        3.4766677913825363,
+        -0.7435834162113454,
+        0.7856172339667056
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 319,
+      "triangles": 69282,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 114.81982044110082,
+      "std_rgb": 62.14056217215666,
+      "elapsed_wall_s": 4.797
+    },
+    {
+      "index": 17,
+      "file": "17.jpg",
+      "sha256": "62658e2d205fa83eef09b0c3e0ef68afb00dcecb0c909ffb1c115001e67d1ed8",
+      "family": "Suspension",
+      "title": "Active platforms",
+      "directory": "leveling-study/active-2ms",
+      "run": "leveling-cfaa42e0ad2c83dd",
+      "frame": 100,
+      "time_sim_s": 4.0200000000000005,
+      "inputs": {
+        "poses.json.gz": "229ed04d631c97f4e4574dcb1d8487dac6373a0c735652c40240ed1ef0613e30",
+        "world.sdf": "356c215401c8c5bf2f8ab7109abc1852ff4325411cab1870be16aaa0fca90f3e"
+      },
+      "physical": {
+        "anchor": "deck",
+        "anchor_pose_m_xyzw": [
+          0.0,
+          0.0,
+          0.375569244106432,
+          0.0,
+          6.37192871644758e-05,
+          0.0,
+          0.9999999979699262
+        ],
+        "time_sim_s": 4.0200000000000005,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "4a40ba2dc1863e8fb41e1512d89fe5e692dc9d912ce2a8941c2bdde6bdb7c39c",
+      "camera": "detail",
+      "eye_m": [
+        1.3089013259876612,
+        -0.9745514817949078,
+        0.6559822671015201
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "07e31072c1bfd503dd9a7812521f1a0a0ae83bad3370f7c63e85defdcb0e2f7c",
+      "target_m": [
+        0.522007151959674,
+        -0.38867428578070184,
+        0.46221573213909806
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 472,
+      "triangles": 71780,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 76.039665155607,
+      "std_rgb": 47.32127748419718,
+      "elapsed_wall_s": 4.672
+    },
+    {
+      "index": 18,
+      "file": "18.jpg",
+      "sha256": "3c43696c4d642aa82519cd02f4ebc52e1227f81f43c4815ee7a05ea4a5c6ce12",
+      "family": "Suspension",
+      "title": "Locked platforms",
+      "directory": "leveling-study/locked-2ms",
+      "run": "leveling-ad10b9f7edd17d93",
+      "frame": 100,
+      "time_sim_s": 4.0200000000000005,
+      "inputs": {
+        "poses.json.gz": "2f32a34516308342bbaea44923a23b352e6be1b148ad7c992309488ddf0b1118",
+        "world.sdf": "5ed6f326dac4d76ec0520adc30970bc271c8994e10a3b09a05a1bd610a886f5c"
+      },
+      "physical": {
+        "anchor": "deck",
+        "anchor_pose_m_xyzw": [
+          0.0,
+          0.0,
+          0.37514622140213566,
+          0.0,
+          0.035158719304125126,
+          0.0,
+          0.9993817411064171
+        ],
+        "time_sim_s": 4.0200000000000005,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "cd408023ff0bb60d0cecb7246ff1ad88ec466203fe259f48db7cfd5669caa84d",
+      "camera": "detail",
+      "eye_m": [
+        1.3097773073308492,
+        -0.9846045702215263,
+        0.6627760868761619
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "5a8d91fe038855a74563f99da8b78aad988221e51088a3acd624ace65b7c851a",
+      "target_m": [
+        0.5228831333028618,
+        -0.3987273742073204,
+        0.46900955191373994
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 472,
+      "triangles": 71780,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 76.21731256430041,
+      "std_rgb": 47.193222212989035,
+      "elapsed_wall_s": 4.609
+    },
+    {
+      "index": 19,
+      "file": "19.jpg",
+      "sha256": "8aced8318de0d44abc23e6ae2711796a9bc26d094d49b142a102041e73cad4fc",
+      "family": "Grade",
+      "title": "Uphill",
+      "directory": "leveling-climb-native/motion",
+      "run": "rolling-d9ad77943f24529e",
+      "frame": 156,
+      "time_sim_s": 6.26,
+      "inputs": {
+        "poses.json.gz": "ec5b7323186a891e7ea930a2c6283de00e8d539ddef2c81048eba3e2a178326a",
+        "world.sdf": "29c775f7d8635ba8453cf4e1ef84e34cbc5219c2b750084899e1da3d25bc4e3f"
+      },
+      "physical": {
+        "anchor": "deck",
+        "anchor_pose_m_xyzw": [
+          2.381327514325266,
+          2.3566266040655692e-18,
+          0.39689861355043476,
+          -1.6529417466005914e-18,
+          -0.00040861928203798686,
+          -1.3643425784156319e-18,
+          0.9999999165151516
+        ],
+        "time_sim_s": 6.26,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "617d430c2c15170392f3f8c1079aa78795e1d4450c1f20173bb8afa57d906bcd",
+      "camera": "follow",
+      "eye_m": [
+        3.8237890298758774,
+        -1.642718087287762,
+        1.0537902307176195
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "0df78d1b43764d06a446146ba70ea7e3b728edfdf9c69462778e478a37429cef",
+      "target_m": [
+        3.1952649244908287,
+        -0.927248537075322,
+        0.7487315942741757
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 411,
+      "triangles": 62152,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 138.90883841306584,
+      "std_rgb": 70.01020009739443,
+      "elapsed_wall_s": 4.609
+    },
+    {
+      "index": 20,
+      "file": "20.jpg",
+      "sha256": "7845c02defdf936acd3dad17540f66c02cf3dce37ca5c6fa860bf39743b22688",
+      "family": "Grade",
+      "title": "Downhill",
+      "directory": "leveling-native/motion",
+      "run": "rolling-997a522c890702ee",
+      "frame": 156,
+      "time_sim_s": 6.26,
+      "inputs": {
+        "poses.json.gz": "ae3f0f7e05907ae18b18346526b5839ddb01e57e27ca73c73e45f017f576a10a",
+        "world.sdf": "dfc8dd29ed574d8dfc14fa2057a512cfbcdd1b03275703a3f45bfe849e3e8e78"
+      },
+      "physical": {
+        "anchor": "deck",
+        "anchor_pose_m_xyzw": [
+          2.387964955717112,
+          2.8795886127102994e-18,
+          0.3430480985213829,
+          -1.9086168964370713e-18,
+          0.0004093732917503142,
+          -1.4435912481809086e-19,
+          0.9999999162067645
+        ],
+        "time_sim_s": 6.26,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "6023b31f5f7eda938efcda516f23ffae5f70543b74a0d91f8074e1737f323250",
+      "camera": "follow",
+      "eye_m": [
+        3.832106865168906,
+        -1.642718087287762,
+        0.9985606304139872
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "7b7568c5d9c72a3fd6e85d2b0b3b5245ce1f065672a246cb33db8800e68142c9",
+      "target_m": [
+        3.203582759783857,
+        -0.927248537075322,
+        0.6935019939705436
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 411,
+      "triangles": 62152,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 143.1563459683642,
+      "std_rgb": 69.51605321558077,
+      "elapsed_wall_s": 4.578
+    },
+    {
+      "index": 21,
+      "file": "21.jpg",
+      "sha256": "0e0399fc59394316a4e41d3e1bab5d08ad868a0db394527020874dea0e2d034a",
+      "family": "Scout inspection",
+      "title": "Tight aisle",
+      "directory": "scout-transfer/clear-2ms",
+      "run": "scout-0584c4e91c471636",
+      "frame": 273,
+      "time_sim_s": 10.94,
+      "inputs": {
+        "poses.json.gz": "3571b1a11435b713d0b55c104c2de7312492cc23e592ad269250fbdc9113f673",
+        "world.sdf": "047e4494c8faae8c6d43e0c41770045443ddaa382777b21bf83b9d9fbda55543"
+      },
+      "physical": {
+        "anchor": "scout",
+        "anchor_pose_m_xyzw": [
+          2.4386936477834444,
+          -3.202209125833465e-17,
+          0.04799995431086727,
+          2.3057395504695442e-17,
+          9.930520250008315e-08,
+          1.8516017617185073e-16,
+          0.999999999999995
+        ],
+        "time_sim_s": 10.94,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "ade88b414aa233b40539ccc3ceb6635a0ce2ccd9c3c0bec65dac107dff61be9e",
+      "camera": "follow",
+      "eye_m": [
+        2.7672547379155956,
+        -0.37401170737355294,
+        0.1879886619611505
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "491a0c86c6ecc58133d13ca5989c6a13049027d34d8ae91c5f46e1b618d1cbba",
+      "target_m": [
+        2.138730632530547,
+        0.34145784283888714,
+        -0.11706997448229345
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 385,
+      "triangles": 100950,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 125.92599022633745,
+      "std_rgb": 53.03696420786376,
+      "elapsed_wall_s": 4.812
+    },
+    {
+      "index": 22,
+      "file": "22.jpg",
+      "sha256": "5cfdb65b416b437471c9043aac1f4a44607800e2f317c13b3b0439072039f12b",
+      "family": "Scout inspection",
+      "title": "Obstruction",
+      "directory": "scout-floor-course/obstacles-2ms",
+      "run": "scout-floor-course/obstacles-2ms",
+      "frame": 305,
+      "time_sim_s": 12.21,
+      "inputs": {
+        "poses.json.gz": "2aa86f527060a736b76e0f4509a6d074549582b45f0e7fc7d33aef56a1a01611",
+        "world.sdf": "080724c4bef7aedb0276b507d3eac2316d1e416aae4acafcd7cac104e259bf5a"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          2.5047643017181174,
+          -1.5317653191462444e-11,
+          0.023999931175486273,
+          1.1414846785266385e-13,
+          0.0016678882056194735,
+          -6.844549636996276e-11,
+          0.9999986090734995
+        ],
+        "time_sim_s": 12.21,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "7c24d3e79aa82308324c3cddbf64ea94c5733fbb1db43bc1270fb3973d057f84",
+      "camera": "follow",
+      "eye_m": [
+        2.7185011436273343,
+        -0.24316312303048646,
+        0.14595959675840545
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "295c1beba97b7d8484c47d384136656608a81ca659e9ae190819d347a8ae41b6",
+      "target_m": [
+        2.0899770382422855,
+        0.4723064271819535,
+        -0.1590990396850381
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 397,
+      "triangles": 77346,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 121.25646138760288,
+      "std_rgb": 50.994755243424414,
+      "elapsed_wall_s": 4.5
+    },
+    {
+      "index": 23,
+      "file": "23.jpg",
+      "sha256": "62c8092c3483adf9883982ae7da527d82b82ea95f8552c5485c8aee3ba337daf",
+      "family": "Scout recovery",
+      "title": "Front fall \u00b7 levers",
+      "directory": "scout-balanced/native/fall/front/lever-1ms/motion",
+      "run": "scout-floor-2811080941e9605b",
+      "frame": 435,
+      "time_sim_s": 17.44,
+      "inputs": {
+        "frames.ndjson.gz": "b0213287228b5c236e8d26b1faa49d588d47e1faa4838503be9aba3978a8b33e",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.4392767010231712,
+          -7.2796942776934906e-09,
+          0.036003338833918326,
+          8.384819652955118e-09,
+          0.618753132434692,
+          -1.0645571422169033e-08,
+          0.7855854893658973
+        ],
+        "time_sim_s": 17.44,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "daed4fe5573e8a2eaf32124906cca7472552dc9ff6c930f6dfcfa79761c17a74",
+      "camera": "follow",
+      "eye_m": [
+        0.7919904243599498,
+        -0.15349906844620553,
+        0.19411110849552812
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "4606804d79feb120d5a95d73f9676907e215af11ab8fdbd3c2adc9fcb2cd47c9",
+      "target_m": [
+        -0.010019923929383778,
+        0.27428374481169987,
+        -0.22275969393368258
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 585,
+      "triangles": 142150,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 69.359252186214,
+      "std_rgb": 36.07121878675957,
+      "elapsed_wall_s": 5.281
+    },
+    {
+      "index": 24,
+      "file": "24.jpg",
+      "sha256": "b4ae68bc15e94502b98ab56b7ef5a5e27baebe269bd0eff8632112a859e39959",
+      "family": "Scout recovery",
+      "title": "Rear fall \u00b7 wheels only",
+      "directory": "scout-balanced/native/fall/back/wheels-1ms/motion",
+      "run": "scout-floor-f17795a11b693068",
+      "frame": 435,
+      "time_sim_s": 17.44,
+      "inputs": {
+        "frames.ndjson.gz": "d82738b947725ebe309f343f6840a4f25e8370707bf6a681b73dff8dbc2a7a93",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.4402312522901103,
+          -7.432776900815655e-09,
+          0.03799534614348383,
+          -9.502147548533496e-09,
+          -0.7071400218926626,
+          -9.501373382812433e-09,
+          0.7070735389177313
+        ],
+        "time_sim_s": 17.44,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "9d240d28aefc65ab684a7cbb97bf42f49d99f2b35facc29be60d5254af1efa6c",
+      "camera": "follow",
+      "eye_m": [
+        0.7221177712080364,
+        -0.05186723717148698,
+        0.2753994920691566
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "ae085a7b0d3066effacc6e830b24030ab8189eace0314b6931d89b5397258596",
+      "target_m": [
+        -0.12595976621917337,
+        0.07630714637791622,
+        -0.2387364995839567
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 585,
+      "triangles": 142150,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 58.41665219907407,
+      "std_rgb": 33.50125229668341,
+      "elapsed_wall_s": 5.454
+    },
+    {
+      "index": 25,
+      "file": "25.jpg",
+      "sha256": "4e6bfaf3b25009544c6e67620d2031b33ce9f2f38ddeb246c802241cb474d6b1",
+      "family": "Scout handling",
+      "title": "Pick and place \u00b7 2 g",
+      "directory": "scout-balanced/native/place/2g-1ms/motion",
+      "run": "scout-floor-bc4b4cd5242d657c",
+      "frame": 149,
+      "time_sim_s": 6.0,
+      "inputs": {
+        "frames.ndjson.gz": "db0f08ea1282ef97772ce55dd007972b62fd7edba1af952ec82cda9fdca902ca",
+        "world.sdf": "9a3925569647b8f221c1478e2665ddb56cdd23fd4111a2b359fd669a16b54f7f",
+        "geometry.json": "403a46d2621a4e8e12aebb95f7f449b5da08f26cdc8982754a3739e59cc3ab1e"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.024683106726981333,
+          1.1006409335709233e-10,
+          0.023999984426309785,
+          1.612397004435929e-13,
+          -0.0050298853031831205,
+          3.1984532064646215e-11,
+          0.9999873500469078
+        ],
+        "time_sim_s": 6.0,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "6c0359c3a7e01131818a757441cc54340452b7b045313658b96ae92da5a365f6",
+      "camera": "follow",
+      "eye_m": [
+        0.349393172866634,
+        -0.15687234325733215,
+        0.23911527388487186
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "6286aab231f3efed1ecf27164f78b42670da93ce2c3757e551c0042f2ab8fd65",
+      "target_m": [
+        -0.4526171754226996,
+        0.2709104700005732,
+        -0.17775552854433885
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 585,
+      "triangles": 142150,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 79.83278710133744,
+      "std_rgb": 30.48918977926281,
+      "elapsed_wall_s": 5.703
+    },
+    {
+      "index": 26,
+      "file": "26.jpg",
+      "sha256": "760116cf17c1edd8c3fa899b3efed449080f6d059a2c893d94d4cfb979f6a9f3",
+      "family": "Scout handling",
+      "title": "Pick and place \u00b7 4 g",
+      "directory": "scout-balanced/native/place/4g-1ms/motion",
+      "run": "scout-floor-e1fcc29599437f9a",
+      "frame": 149,
+      "time_sim_s": 6.0,
+      "inputs": {
+        "frames.ndjson.gz": "06e4359dc58f6813892c1f94ff11955ee81b836aef6ed17b7f75c0a6b1ef1ba8",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.026534398263486483,
+          -2.12437125210182e-12,
+          0.023999984403716215,
+          -1.4367684396034382e-12,
+          -0.00989458992647348,
+          -1.4643958983988445e-10,
+          0.9999510473469123
+        ],
+        "time_sim_s": 6.0,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "32278b76b65daa54d114795c6f011480df49ef499416cf6746986665e704d0ae",
+      "camera": "follow",
+      "eye_m": [
+        0.3482973225690454,
+        -0.1560876735280125,
+        0.23894674543677136
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "3eee40fe308333fb1b2af6665b237387a78f00b2f13778e4c367bc21a777f0e2",
+      "target_m": [
+        -0.4537130257202881,
+        0.27169513972989295,
+        -0.17792405699243935
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 585,
+      "triangles": 142150,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 79.99952980324075,
+      "std_rgb": 30.653047749928866,
+      "elapsed_wall_s": 5.344
+    },
+    {
+      "index": 27,
+      "file": "27.jpg",
+      "sha256": "43a1ee7de2b824c64ff23ab399eefab032b4b2b1acb5d040f9c6ad71327c864a",
+      "family": "Scout handling",
+      "title": "Pick and place \u00b7 8 g",
+      "directory": "scout-balanced/native/place/8g-1ms/motion",
+      "run": "scout-floor-2b44b49483067c7f",
+      "frame": 149,
+      "time_sim_s": 6.0,
+      "inputs": {
+        "frames.ndjson.gz": "b2fc9e325a316ee75fc00194dae5077eb383c2da11ffb7dfe328ccb660651258",
+        "world.sdf": "b890285d9b9124c2f2e305723f67379bdd165f9fec8a54a7a5244026d059c6fd",
+        "geometry.json": "920f49d4abe4c2955889b4609f1d241d89e9e7c3d9ee6c86941f227d956d5344"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.02350475787473846,
+          -1.8407006681168819e-13,
+          0.02399998371206748,
+          1.9576830406242265e-16,
+          0.0009771541663464868,
+          -1.4222269532171827e-14,
+          0.9999995225847537
+        ],
+        "time_sim_s": 6.0,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "34d318862ac12c38fb47888367a89e69b00f0d10dea2a2706b2baec67a697b4a",
+      "camera": "follow",
+      "eye_m": [
+        0.3452359178533122,
+        -0.15668858440473535,
+        0.23855086969866057
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "388ba7514a7afc064bf371e14e3af4e995e6334598e430c09948c5945a39cefa",
+      "target_m": [
+        -0.4567744304360213,
+        0.2710942288531699,
+        -0.17831993273055013
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 585,
+      "triangles": 142150,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 79.7262360146605,
+      "std_rgb": 30.394724503713093,
+      "elapsed_wall_s": 5.375
+    },
+    {
+      "index": 28,
+      "file": "28.jpg",
+      "sha256": "01e4358063a49b1f5a965729b501c1f9bd5f291347a00e3be1cc8f640bbf8d06",
+      "family": "Scout factory",
+      "title": "Loaded fall \u00b7 levers",
+      "directory": "scout-combined/lever-1ms",
+      "run": "scout-floor-82f2b54f352930b8",
+      "frame": 435,
+      "time_sim_s": 17.44,
+      "inputs": {
+        "frames.ndjson.gz": "cce00172f7de98f127a4bfc50bb7820edb9028c192cfd287373568d37a121463",
+        "world.sdf": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+        "geometry.json": "727e3a83999db5fa849d2b048574e02a03ca2c8a84f2c48fa508c9d5e76a9317"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.4410765684477159,
+          3.460768817043771e-05,
+          0.03794427584825796,
+          4.787879277091718e-05,
+          -0.7068865183552315,
+          4.791170810013005e-05,
+          0.7073269721845112
+        ],
+        "time_sim_s": 17.44,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "0f071bd8164a59960171f459f0dc9fc802deb35096c06232cfcfec78742a64db",
+      "camera": "follow",
+      "eye_m": [
+        0.7133659618724364,
+        -0.049640172189955985,
+        0.2665531426681891
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "b38b3fea81e647e537eb22e96f7ec0ccf4034b5cf6e97dade8496d0cc1471ab6",
+      "target_m": [
+        -0.13471157555477364,
+        0.07853421135944721,
+        -0.2475828489849239
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 557,
+      "triangles": 130862,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 58.93109905478395,
+      "std_rgb": 33.691544023497485,
+      "elapsed_wall_s": 5.297
+    },
+    {
+      "index": 29,
+      "file": "29.jpg",
+      "sha256": "f11b25523a1821d6ec2c65c4a9cebefde86dc56a76dc417d24ac5238123e18de",
+      "family": "Scout factory",
+      "title": "Two-hand grip",
+      "directory": "scout-hands-lipped/both-1ms",
+      "run": "hands-893e3b977848a5d5",
+      "frame": 94,
+      "time_sim_s": 3.77,
+      "inputs": {
+        "poses.json.gz": "11f2f57a4769bd5c02620d82348e3facfe90ea141fcc4fb0b666f82482ac8907",
+        "world.sdf": "f6101055feb3ed483a811d321d8ce70779594a82baeec0b05c1af49376de197f"
+      },
+      "physical": {
+        "anchor": "body",
+        "anchor_pose_m_xyzw": [
+          0.013261195358214944,
+          -4.717367323114544e-08,
+          0.023999982504040528,
+          -1.8283633455227615e-06,
+          -0.004067666122395894,
+          -0.0004494872975926036,
+          0.9999916259900095
+        ],
+        "time_sim_s": 3.77,
+        "native_route_proof_sha256": null
+      },
+      "evaluated_frame_sha256": "c3c7eb271e74d1564d5a34cc52c7f2d0213f31509766fcbc53e4812c40a984c2",
+      "camera": "follow",
+      "eye_m": [
+        0.2489259564020633,
+        -0.2335292958493136,
+        0.14185113872298621
+      ],
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "presentation_sha256": "39e61a551988088d9042b91963af94c14f5e24372cfda3b8bfcec252d8801eeb",
+      "target_m": [
+        -0.3795981489829854,
+        0.4819402543631266,
+        -0.16320749772045712
+      ],
+      "vertical_fov_deg": 40,
+      "instances": 330,
+      "triangles": 44766,
+      "render_mode_setting": "PathTracing",
+      "mean_rgb": 91.85921312371399,
+      "std_rgb": 43.593939572629836,
+      "elapsed_wall_s": 4.813
+    }
+  ],
+  "source_page_sha256s": [
+    "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62"
+  ]
+}

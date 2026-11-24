@@ -243,6 +243,12 @@
     }
    }
   }
+  housing=(center,size,color,material=5)=>{
+   const original=this.pose;
+   this.pose=[...add(original.slice(0,3),rot(original.slice(3),center)),...original.slice(3)];
+   this.machinedBox(size,color,material);
+   this.pose=original;
+  };
   beam=(a,b,width,color)=>{const v=unit(sub(b,a)),side=unit(cross(v,Math.abs(v[2])>.9?[0,1,0]:[0,0,1])),up=cross(v,side),points=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>add(p,add(mul(side,i*width/2),mul(up,j*width/2))));const l=points(a),r=points(b);for(let i=0;i<4;i++){const j=(i+1)%4;this.quad(l[i],l[j],r[j],r[i],color);}this.quad(...r,color);this.quad(...l.reverse(),color);};
   cyl=(c,r,len,axis,color)=>{const n=20,along=d=>axis==="z"?[0,0,d]:axis==="x"?[d,0,0]:[0,d,0],pt=(i,d)=>{const a=2*Math.PI*i/n,u=Math.cos(a)*r,v=Math.sin(a)*r;return add(c,axis==="z"?[u,v,d]:axis==="x"?[d,u,v]:[u,d,-v]);};
    for(let i=0;i<n;i++){const a=pt(i,-len/2),b=pt(i+1,-len/2),d=pt(i,len/2),e=pt(i+1,len/2);this.quad(a,b,e,d,color);
@@ -301,6 +307,9 @@
      const rail=v.name==="rail"||v.name.includes("rod")||v.name.includes("guide");
      const finish=grip?"#32515a":rail?"#a4adb0":link.name.includes("lever")?"#ba883b":"#596b72";
      m.machinedBox(v.size,finish,grip?6:5);
+    }else if(v.type==="box"&&(link.name==="source"||link.name==="receiver")){
+     const skin={support:"#b9c3bc",bracket:"#596d70",post:"#46565a",stand_off:"#889899"};
+     m.box([0,0,0],v.size,skin[v.name]||v.color,5);
     }else if(v.type==="box")m.box([0,0,0],v.size,v.color,mat);
     else if(v.type==="sphere")m.sphere(v.radius,v.color.slice(0,3),mat);
     else if(v.type==="cylinder")m.cyl([0,0,0],v.radius,v.length,"z",v.color);}

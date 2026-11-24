@@ -1,0 +1,84 @@
+{
+  "schema": "loadwise-leveling-photo/1",
+  "mode": "RECORDED REPLAY",
+  "case": 17,
+  "source": {
+    "run": "leveling-cfaa42e0ad2c83dd",
+    "frame": 100,
+    "time_sim_s": 4.0200000000000005,
+    "physical": {
+      "anchor": "deck",
+      "anchor_pose_m_xyzw": [
+        0.0,
+        0.0,
+        0.375569244106432,
+        0.0,
+        6.37192871644758e-05,
+        0.0,
+        0.9999999979699262
+      ],
+      "time_sim_s": 4.0200000000000005,
+      "native_route_proof_sha256": null
+    },
+    "inputs": {
+      "poses.json.gz": "229ed04d631c97f4e4574dcb1d8487dac6373a0c735652c40240ed1ef0613e30",
+      "world.sdf": "356c215401c8c5bf2f8ab7109abc1852ff4325411cab1870be16aaa0fca90f3e"
+    }
+  },
+  "crop_xyxy": [
+    [
+      800,
+      505,
+      1380,
+      860
+    ],
+    [
+      825,
+      555,
+      1425,
+      930
+    ]
+  ],
+  "optics": {
+    "before": {
+      "camera": "follow",
+      "eye_m": [
+        1.443068398175833,
+        -1.642718087287762,
+        1.0340845328725912
+      ],
+      "target_m": [
+        0.8145442927907843,
+        -0.927248537075322,
+        0.7290258964291474
+      ],
+      "vertical_fov_deg": 40
+    },
+    "after": {
+      "camera": "detail",
+      "eye_m": [
+        1.3089013259876612,
+        -0.9745514817949078,
+        0.6559822671015201
+      ],
+      "target_m": [
+        0.522007151959674,
+        -0.38867428578070184,
+        0.46221573213909806
+      ],
+      "vertical_fov_deg": 40
+    }
+  },
+  "before": {
+    "file": "leveling-before.jpg",
+    "sha256": "911d87a5561848c805f99235f975896b4d4d85b4789db65dc8ad7ad873df2699",
+    "source_page_sha256": "06b00f79106d7f907cebdc676146d438da0012b909bb7b51d8362446dc635ead"
+  },
+  "after": {
+    "file": "17.jpg",
+    "sha256": "62658e2d205fa83eef09b0c3e0ef68afb00dcecb0c909ffb1c115001e67d1ed8",
+    "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62"
+  },
+  "comparison_file": "leveling-before-after.jpg",
+  "comparison_sha256": "db4944398a163db170402c79b3ddb9cceb5d935affe3fc143741d8b6f3e6f751"
+}

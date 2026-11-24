@@ -1,7 +1,8 @@
 """Build or verify a private, history-free submission kit from the current committed HEAD."""
 import argparse
+import base64
+import gzip
 import hashlib
-import io
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -23,6 +24,9 @@ FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
 LIVE = "results/robot_motion/live-terminal.json"
 FRAMES = "results/robot_motion/live-terminal-frames/"
+STUDIO = "submission/Simulation-Library.html"
+STUDIO_RIG = "operator_ui/static/studio-assets.json.gz"
+THREE = "operator_ui/vendor/three-r160/"
 SOURCE = "source.zip"
 MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
@@ -37,10 +41,30 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
               "results/scout-live/", "results/scout-combined/", "results/scout-floor-course/", "results/rover-site/",
               "results/scout-native/", "results/scout-interference/", "results/scout-boot/", "results/scout-arm/",
               "results/scout-balanced/", "results/core-film/", "results/rollover_validation/", "results/docking_diagnostics/")
+# Include the committed contents once, so each new recorded shot, packet trace
+# or optional GPU proposal carries its corresponding receipt into the outer kit.
+CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/isaac-feasibility/",
+                      "results/replay-cameras/", "results/gpu-proposal/",
+                      "results/onboarding/four-wheel-gate/", "results/studio/",
+                      "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/")
 EXPANDED = (
     capture_core_film.FILM, capture_core_film.CAPTIONS,
     *(entry[-1] for entry in capture_core_film.EDITS),
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
+    "submission/Shuttle-Crossing.html", "operator_ui/export_shuttle.py", "gazebo_bridge/check_shuttle.py",
+    "operator_ui/static/shuttle_warehouse.js", "operator_ui/static/shuttle_warehouse_child.js",
+    STUDIO, STUDIO_RIG, THREE+"LICENSE", THREE+"three.min.js", "results/studio/browser.json",
+    "operator_ui/export_sim_library.py", "operator_ui/export_studio_assets.py", "operator_ui/check_sim_library.mjs",
+    "operator_ui/check_scout_finish.mjs", "operator_ui/capture_studio_sources.mjs", "operator_ui/check_leveling_rig.cjs",
+    "operator_ui/static/studio_leveling.js", "operator_ui/static/studio_station.js", "operator_ui/static/studio_environment.js",
+    "operator_ui/studio_gallery.py", "operator_ui/static/studio_stills.css", "isaac_bridge/studio_atlas.py",
+    "isaac_bridge/check_atlas.py", "isaac_bridge/check_station.py", "isaac_bridge/check_product.py",
+    "isaac_bridge/product_portraits.py", "isaac_bridge/product_motion.py",
+    "results/vehicle-atlas/atlas.json", "results/scout-visuals/browser.json",
+    "operator_ui/static/sim_library.html", "operator_ui/static/sim_library.js", "operator_ui/static/sim_library.css",
+    "sim/profiles.json", "sim/parameters.py", "sim/gazebo_world.py", "isaac_bridge/stage.py",
+    "isaac_bridge/industrial_racks.py", "isaac_bridge/industrial_vehicle.py", "isaac_bridge/industrial_gallery.py",
+    "isaac_bridge/finish.py", "isaac_bridge/render_replay.py",
     "submission/Scout-Factory.html", "submission/Scout-Transfer.html", "submission/Simulation-Desk.html",
     "submission/REVIEW.md", "submission/LoadWise-Field-Report.mp4", "submission/LoadWise-Field-Report.json",
     "submission/Crossing-Timing.html", "submission/Floor-Trials.html", "submission/Suspension-Lab.html",
@@ -79,6 +103,14 @@ EXPANDED = (
     "results/takeover/sensitivity_1ms/sensitivity.json",
     "LICENSE", "submission/ENTRY.md", "submission/HANDOFF.md", MOVIE, FILM_RECEIPT, THUMBNAIL,
     "docs/ASSETS.md", "docs/RELEASE_REVIEW.md", "docs/DEMO.md", "docs/JUDGES.md", "docs/SOURCES.md",
+    "README.md", "docs/ISAAC.md", "docs/ARCHITECTURE.md", "docs/PROTOCOL.md", "docs/QNX_RUNTIME.md",
+    "docs/STATUS.md", "docs/TEAM_ONBOARDING.md", "docs/NEXT_ACTIONS.md",
+    "results/native-recheck-20261124/proof01/proof.json", "results/isaac-feasibility/audit.json",
+    *("results/gpu-proposal/" + name for name in package_source.GPU_AUDITS),
+    "results/replay-cameras/render.json", "results/replay-cameras/motion/receipt.json",
+    "results/replay-cameras/motion/QNX-Turn.mp4",
+    "results/replay-cameras/industrial/gallery.json", "results/replay-cameras/industrial/audit.json",
+    "results/replay-cameras/industrial/Aisle-Run.mp4", "results/driving-game/film-source.html",
     "docs/SETUP.md", "docs/QNX_VM_WINDOWS.md", "results/rollover_replay/report.md",
     "cad/README.md", "results/cad_step/roundtrip.json", "results/robot_motion/rover-driving.gif",
     "results/robot_motion/target-screen.json", LIVE,
@@ -131,13 +163,158 @@ def source_members(archive, revision):
     return result
 
 
+def studio_cases(page):
+    tag = re.search(rb"""<script\b(?=[^>]*\bid=["']recordings["'])[^>]*>""", page, re.I)
+    check(tag is not None, "Simulation library has no recorded-case catalog")
+    end = page.index(b"</script>", tag.end())
+    cases = json.loads(page[tag.end():end])
+    check(cases and len({case["directory"] for case in cases}) == len(cases), "Invalid studio case inventory")
+    for case in cases:
+        check(all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", part)
+                  for part in case["directory"].split("/")), "Unexpected studio source directory")
+        inputs = set(case["inputs"])
+        check(inputs in ({"world.sdf", "poses.json.gz"}, {"world.sdf", "frames.ndjson.gz", "geometry.json"}),
+              "Studio recording lacks its physical inputs")
+    return cases
+
+
+def studio_evidence(archive, files):
+    studio = archive.read(STUDIO)
+    cases = studio_cases(studio)
+    receipt = json.loads(archive.read("results/studio/browser.json"))
+    check(receipt["page_sha256"] == files[STUDIO]["sha256"] and receipt["mode"] == "RECORDED REPLAY"
+          and len(receipt["trials"]) == len(cases) and receipt["camera_checks"] >= 3*len(cases),
+          "Studio browser receipt does not cover the archived page and camera set")
+    for case, seen in zip(cases, receipt["trials"]):
+        motion = "poses.json.gz" if "poses.json.gz" in case["inputs"] else "frames.ndjson.gz"
+        check(seen["source"] == case["directory"] and seen["archive_sha256"] == case["inputs"][motion]
+              and seen["frames"] == case["count"] and seen["links"] == len(case["links"]),
+              "Studio browser data differs from its recorded motion")
+        for name, digest in case["inputs"].items():
+            source = f"results/{case['directory']}/{name}"
+            check(files[source]["sha256"] == digest, "Studio recording differs from physical evidence: " + source)
+    rig = archive.read(STUDIO_RIG)
+    check(archive.read(THREE+"LICENSE").replace(b"\r\n", b"\n") in studio
+          and archive.read(THREE+"three.min.js") in studio and base64.b64encode(rig) in studio,
+          "Studio renderer, rig or third-party notice differs from the shipped page")
+    assets = json.loads(gzip.decompress(rig))
+    vehicle = assets["vehicle"]
+    check(vehicle["schema"] == "loadwise-render-meshes/1" and set(vehicle["profiles"]) == set(PROFILES),
+          "Studio rig does not cover every canonical payload")
+    links = {"base"} | {kind + "_" + corner for kind in ("wheel", "knuckle") for corner in ("fl", "fr", "rl", "rr")}
+    for profile, groups in vehicle["profiles"].items():
+        check(set(groups) == links == set(vehicle["bind"])
+              and all(groups[link] and all(batch in vehicle["geometry"] for batch in groups[link]) for link in links),
+              "Studio link-local meshes are incomplete: " + profile)
+        for corner in ("fl", "fr", "rl", "rr"):
+            check(vehicle["bind"]["wheel_" + corner] == vehicle["bind"]["knuckle_" + corner]
+                  and "ChevronBlocks" in vehicle["parts"][profile]["wheel_" + corner]
+                  and "TireGuard" in vehicle["parts"][profile]["knuckle_" + corner],
+                  "Studio wheel or knuckle detaches from its recorded link: " + profile)
+    for path, expected in vehicle["sources"].items():
+        normalized = archive.read(path).decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n").encode()
+        check(sha(normalized) == expected, "Vehicle rig differs from authored geometry: " + path)
+    textures = assets["textures"]
+    original = json.loads(archive.read("results/replay-cameras/industrial/gallery.json"))["texture_sha256"]
+    from_export = {}
+    for name, texture in textures.items():
+        data = texture.removeprefix("data:image/png;base64,")
+        from_export[name+".png"] = sha(base64.b64decode(data, validate=True))
+    check(from_export == original, "Studio textures differ from the original industrial gallery")
+    images = {name: shot["sha256"] for name, shot in receipt["images"].items()}
+    images.update({"mobile.jpg": receipt["mobile_sha256"], "contact-sheet.jpg": receipt["contact_sheet_sha256"]})
+    for name, digest in images.items():
+        check(re.fullmatch(r"[a-z0-9-]+\.jpg", name) and files["results/studio/"+name]["sha256"] == digest,
+              "Studio screenshot differs from its browser capture")
+    photos = json.loads(archive.read("results/vehicle-atlas/atlas.json"))
+    check(photos["schema"] == "loadwise-vehicle-atlas/1" and photos["mode"] == "RECORDED REPLAY"
+          and photos["resolution"] == [1920,1080] and len(photos["shots"]) == len(cases),
+          "Incomplete recorded RTX photo series")
+    for seen, shot in enumerate(sorted(photos["shots"], key=lambda s: s["index"])):
+        case = cases[seen]
+        filename = f"{seen:02}.jpg"
+        check(shot["index"] == seen and shot["file"] == filename and shot["inputs"] == case["inputs"]
+              and shot["directory"] == case["directory"] and shot["run"] == case["run"]
+              and shot["render_mode_setting"] == "PathTracing"
+              and files["results/vehicle-atlas/" + filename]["sha256"] == shot["sha256"],
+              "RTX asset or physical source differs from the replay case: " + filename)
+        stride = 4 + len(case["links"]) * 28
+        pose = gzip.decompress(base64.b64decode(case["motion"], validate=True))
+        frame = shot["frame"]
+        check(0 <= frame < case["count"], "Unknown RTX source sample: " + filename)
+        start = frame * stride
+        anchor = case["links"].index(case["anchor"])
+        stamp = struct.unpack_from("<f", pose, start)[0]
+        coordinates = struct.unpack_from("<7f", pose, start + 4 + 28 * anchor)
+        check(abs(stamp - shot["time_sim_s"]) < 2e-5 and shot["physical"]["anchor"] == case["anchor"]
+              and all(abs(a-b) < 2e-5 for a,b in zip(coordinates, shot["physical"]["anchor_pose_m_xyzw"], strict=True)),
+              "RTX photo pose differs from measured position or orientation: " + filename)
+    for shot in json.loads(archive.read("results/scout-visuals/browser.json"))["shots"]:
+        check(files["results/scout-visuals/" + shot["image"]]["sha256"] == shot["image_sha256"]
+              and files["submission/" + shot["page"] + ".html"]["sha256"] == shot["page_sha256"],
+              "Scout capture differs from the tested offline page")
+    rig_dir = "results/scout-visuals/rig/"
+    angles = json.loads(archive.read(rig_dir + "angles.json"))
+    clearance = json.loads(archive.read(rig_dir + "clearance.json"))
+    check(angles["page_sha256"] == clearance["geometry_page_sha256"] == photos["source_page_sha256"]
+          and clearance["samples"] == sum(t["samples"] for t in clearance["trials"])
+          and clearance["maximum_additional_floor_mm"] <= .01 and clearance["maximum_additional_fixture_mm"] <= .10,
+          "Scout clearance or viewpoint receipt differs from the photographed experiment")
+    check({s["name"] for s in angles["shots"]} == {"grip-front","grip-side","grip-rear"}
+          and all(files[rig_dir + s["name"] + ".jpg"]["sha256"] == s["sha256"] for s in angles["shots"]),
+          "Scout viewpoint differs from the recorded image")
+
+
+def product_evidence(archive, files):
+    """Trace product photography and the recovery movie back to their recorded samples."""
+    records = json.loads(archive.read("results/vehicle-atlas/atlas.json"))["shots"]
+    root = "results/product-studio/"
+    for name in files:
+        if not name.startswith(root):
+            continue
+        folder = name.rsplit("/", 1)[0] + "/"
+        if name.endswith("/portraits.json"):
+            shot_list = json.loads(archive.read(name))
+            check(shot_list["mode"] == "RECORDED REPLAY" and shot_list["photos"], "Missing product photographs")
+            for photo in shot_list["photos"]:
+                source = records[photo["index"]]
+                check(photo["inputs"] == source["inputs"] and photo["directory"] == source["directory"]
+                      and photo["run"] == source["run"] and photo["frame"] == source["frame"]
+                      and abs(photo["time_sim_s"] - source["time_sim_s"]) < 2e-5
+                      and photo["render_mode"] == "PathTracing"
+                      and files[folder + photo["file"]]["sha256"] == photo["sha256"],
+                      "Product photograph differs from its source trial: " + photo["file"])
+        if name.endswith("/motion.json"):
+            film = json.loads(archive.read(name))
+            source = next(s for s in records if s["directory"] == film["directory"])
+            original = "results/" + film["directory"] + "/"
+            source_frames = [json.loads(line) for line in
+                             gzip.decompress(archive.read(original + "frames.ndjson.gz")).splitlines()]
+            frames = {f["seq"]:f for f in source_frames}
+            check(film["schema"] == "loadwise-product-motion/1" and film["mode"] == "RECORDED REPLAY"
+                  and film["run"] == source["run"] and film["inputs"] == source["inputs"]
+                  and film["native_receipt_sha256"] == files[original.rsplit("/motion/",1)[0] + "/native.json"]["sha256"]
+                  and files[folder + film["file"]]["sha256"] == film["sha256"]
+                  and len(film["frames"]) == 100 and abs(video_duration(archive.read(folder + film["file"])) - 4.) < .01,
+                  "Scout recovery clip differs from the native trial or recorded duration")
+            for i, shown in enumerate(film["frames"]):
+                observed = frames[shown["source_seq"]]
+                check(shown["frame"] == i and abs(shown["time_sim_s"] - (16. + i*.04)) < 2e-5
+                      and shown["time_sim_s"] == observed["time_s"] and shown["phase"] == observed["phase"]
+                      and shown["poses_sha256"] == sha(json.dumps(observed["poses"],separators=(",",":")).encode()),
+                      "Scout recovery clip has an unobserved physical frame")
+
+
 def expanded_assets(archive,prefix=""):
     check(prefix+LIVE in archive.namelist(), "Missing committed live-terminal receipt")
     frames = json.loads(archive.read(prefix+LIVE))["frame_sha256"]
     check(frames and all(re.fullmatch(r"frame-[0-9]+\.jpg",name) for name in frames),
           "Unexpected terminal screenshot path")
-    field = sorted(name[len(prefix):] for name in archive.namelist()
-                   if name.startswith(prefix) and name[len(prefix):].startswith(FIELD_DIRS) and not name.endswith("/"))
+    cases = studio_cases(archive.read(prefix + STUDIO))
+    directories = FIELD_DIRS + CORE_EVIDENCE_DIRS + tuple("results/" + case["directory"] + "/" for case in cases)
+    paths = (name[len(prefix):] for name in archive.namelist() if name.startswith(prefix) and not name.endswith("/"))
+    field = sorted(name for name in paths if name.startswith(directories)
+                   or re.fullmatch(r"operator_ui/static/studio_[a-z0-9_]+\.js", name))
     return tuple(dict.fromkeys((*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)))
 
 
@@ -202,6 +379,44 @@ def motion_evidence(outer, files):
         for name,field in (("world.sdf","world_sha256"),("trace.csv","trace_sha256"),("mission.json","mission_sha256"),
                            ("poses.json.gz","poses_sha256"),("packets.csv.gz","wire_sha256")):
             check(files[path+name]["sha256"]==receipt[field],"Native asset mismatch: "+path+name)
+
+
+def replay_evidence(outer, files):
+    prefix = "results/replay-cameras/"
+    render = json.loads(outer.read(prefix + "render.json"))
+    check(render["mode"] == "RECORDED REPLAY" and render["shots"], "Missing recorded renderer output")
+    by_run = {}
+    for label, policy in (("dock", "adaptive"), ("roll", "nominal")):
+        camera = json.loads(outer.read(prefix + label + ".json"))
+        run = "results/robot_motion/raised_offset_" + policy + "/"
+        native = json.loads(outer.read(run + "native.json"))
+        check(camera["run_id"] == native["run_id"] and camera["policy"] == policy
+              and camera["native_receipt_sha256"] == files[run + "native.json"]["sha256"],
+              "Replay points to another native run: " + label)
+        for asset in ("world.sdf", "poses.json.gz", "mission.json"):
+            check(camera["source_files"][asset] == files[run + asset]["sha256"], "Replay source differs: " + asset)
+        by_run[native["run_id"]] = camera
+    seen = set()
+    for shot in render["shots"]:
+        camera = by_run.get(shot["run_id"])
+        filename = shot["file"]
+        check(re.fullmatch(r"[a-zA-Z0-9_-]+\.jpg", filename) and filename not in seen, "Invalid replay shot name")
+        check(camera and camera["stage_sha256"] == shot["stage_sha256"]
+              and camera["native_receipt_sha256"] == shot["native_receipt_sha256"]
+              and camera["source_files"]["poses.json.gz"] == shot["pose_sha256"]
+              and shot["sha256"] == files[prefix + filename]["sha256"], "Replay shot differs: " + filename)
+        seen.add(filename)
+    check(set(by_run) == {shot["run_id"] for shot in render["shots"]}, "Missing matched replay policy")
+    motion = prefix + "motion/"
+    movie = motion + "QNX-Turn.mp4"
+    receipt = json.loads(outer.read(motion + "receipt.json"))
+    check(receipt["mode"] == "RECORDED REPLAY" and receipt["physics_steps"] == 0
+          and receipt["movie_sha256"] == files[movie]["sha256"]
+          and abs(video_duration(outer.read(movie)) - len(receipt["edit"]) / receipt["fps"]) <= 0.05,
+          "RTX motion edit differs from the recorded evidence")
+    for filename, digest in receipt["poster_sha256"].items():
+        check(re.fullmatch(r"[a-zA-Z0-9_-]+\.jpg", filename)
+              and files[motion + filename]["sha256"] == digest, "RTX motion poster differs")
 
 
 def crossing_evidence(outer, files):
@@ -289,14 +504,23 @@ def verify(path):
               and outer.comment == revision.encode("ascii"), "Invalid manifest or revision")
         check(set(manifest["files"]) == set(expanded)|{SOURCE}, "Incomplete manifest")
         for name,facts in manifest["files"].items():
-            check(facts == {"bytes":entries[name].file_size, "sha256":sha(outer.read(name))}, "Digest mismatch: "+name)
-        with zipfile.ZipFile(io.BytesIO(outer.read(SOURCE))) as source:
-            contents = source_members(source,revision)
-            check(set(expanded) == set(expanded_assets(source, "loadwise-rover/")), "Incomplete field evidence")
-            check(len(contents) == manifest["source_file_count"], "Source inventory count differs")
-            for name in expanded:
-                check(sha(source.read("loadwise-rover/"+name)) == manifest["files"][name]["sha256"],
-                      "Expanded file differs from committed source: "+name)
+            with outer.open(name) as member:
+                check(facts == {"bytes":entries[name].file_size, "sha256":package_source.stream_sha256(member)},
+                      "Digest mismatch: "+name)
+        # Stage the nested Git archive in a seekable temporary file. Keeping the
+        # complete source and reviewer archives in RAM can exhaust a small runner.
+        with tempfile.TemporaryFile() as embedded:
+            with outer.open(SOURCE) as member:
+                shutil.copyfileobj(member, embedded)
+            embedded.seek(0)
+            with zipfile.ZipFile(embedded) as source:
+                contents = source_members(source,revision)
+                check(set(expanded) == set(expanded_assets(source, "loadwise-rover/")), "Incomplete field evidence")
+                check(len(contents) == manifest["source_file_count"], "Source inventory count differs")
+                for name in expanded:
+                    with source.open("loadwise-rover/"+name) as member:
+                        check(package_source.stream_sha256(member) == manifest["files"][name]["sha256"],
+                              "Expanded file differs from committed source: "+name)
         movie = outer.read(MOVIE)
         seconds = video_duration(movie)
         receipt = json.loads(outer.read(FILM_RECEIPT))
@@ -313,6 +537,8 @@ def verify(path):
               and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
               "Packaged takeover replay or film does not match its verified experiment")
         files = manifest["files"]
+        studio_evidence(outer, files)
+        product_evidence(outer, files)
         crossing_evidence(outer,files)
         blind_corner_evidence(outer,files)
         field = json.loads(outer.read("submission/LoadWise-Field-Report.json"))
@@ -330,13 +556,14 @@ def verify(path):
         game = "submission/Drive-3D.html"
         clip = "submission/Drive-Practice.mp4"
         check(driving["sha256"] == files[clip]["sha256"] and driving["evidence"]["source"] == game
-              and driving["evidence"]["html_sha256"] == files[game]["sha256"]
+              and driving["evidence"]["html_sha256"] == files["results/driving-game/film-source.html"]["sha256"]
               and driving["evidence"]["embedded_raster_images"] == 0
               and abs(video_duration(outer.read(clip))-float(driving["probe"]["format"]["duration"])) <= .05,
-              "Driving film differs from the tested interactive build")
+              "Driving film differs from its archived recording build")
         for asset, digest in field["evidence"]["assets"].items():
             check(files[asset]["sha256"] == digest, "Field report used a different source: " + asset)
         for page, receipt_path in (("Crossing-Timing", "timing-sweep/browser.json"),
+                                   ("Shuttle-Crossing", "shuttle-crossing/browser.json"),
                                    ("Floor-Trials", "terrain-study/playback.json"),
                                    ("Suspension-Lab", "leveling-study/playback.json"),
                                    ("Downhill-Drive", "leveling-drive-approach/rolling-playback.json"),
@@ -347,6 +574,16 @@ def verify(path):
             browser = json.loads(outer.read("results/" + receipt_path))
             check(browser["html_sha256"] == files["submission/" + page + ".html"]["sha256"]
                   and browser["http_requests"] == 0, "Offline recording differs from the browser check: " + page)
+        root = "results/shuttle-crossing/"
+        shuttle = json.loads(outer.read(root + "browser.json"))
+        painted = shuttle["warehouse"]
+        native = json.loads(outer.read(root + "qnx-yield-2ms/native-session/native.json"))
+        poses = json.loads(gzip.decompress(outer.read(root + "qnx-yield-2ms/poses.json.gz")))
+        check(shuttle["screenshot_sha256"] == files[root + "preview.png"]["sha256"]
+              and painted["run"] == native["run_id"] == poses["run_id"] and painted["links"] == len(poses["link_order"])
+              and 0 <= painted["frame"] < len(poses["frames"]) and painted["triangles"] > 1000
+              and abs(poses["frames"][painted["frame"]]["time_s"] - painted["time_s"]) < 2e-5,
+              "Transfer-shuttle warehouse picture differs from the native physical sample")
         desk = json.loads(outer.read("results/chicane/simulation-desk/browser.json"))
         check(desk["html_sha256"] == files["submission/Simulation-Desk.html"]["sha256"]
               and "offline" in desk["checks"] and desk["exported_rows"] == 880,
@@ -393,13 +630,15 @@ def verify(path):
             check(cad[profile]["sha256"] == manifest["files"][f"cad/step/{profile}.step"]["sha256"],
                   "STEP differs from validated assembly: "+profile)
         motion_evidence(outer,manifest["files"])
+        replay_evidence(outer,manifest["files"])
         check(outer.read("results/robot_motion/rover-driving.gif")[:6] in (b"GIF87a",b"GIF89a"),
               "Invalid motion GIF")
         thumb = outer.read(THUMBNAIL)
         check(len(thumb)>=24 and thumb.startswith(b"\x89PNG\r\n\x1a\n") and thumb[12:16]==b"IHDR" and
               all(struct.unpack(">II",thumb[16:24])), "Invalid gallery thumbnail")
-        return dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
-                    kit_files=len(entries), bytes=path.stat().st_size, sha256=sha(path.read_bytes()))
+        with path.open("rb") as kit:
+            return dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
+                        kit_files=len(entries), bytes=path.stat().st_size, sha256=package_source.stream_sha256(kit))
 
 
 def package(destination):
@@ -420,22 +659,25 @@ def package(destination):
             date = available["loadwise-rover/"+MOVIE].date_time
             files = {}
             with zipfile.ZipFile(kit,"x") as outer:
-                def add(name,data):
+                def member_info(name):
                     info = zipfile.ZipInfo(name,date_time=date)
                     info.create_system = 3
                     info.external_attr = 0o100644 << 16
                     info.compress_type = (zipfile.ZIP_STORED if name.endswith((".mp4",".zip",".gz",".gif",".png"))
                                           else zipfile.ZIP_DEFLATED)
-                    outer.writestr(info,data)
-                for name in (*expanded,SOURCE):
-                    data = source_file.read_bytes() if name==SOURCE else source.read("loadwise-rover/"+name)
-                    add(name,data)
+                    return info
+                for name in expanded:
+                    data = source.read("loadwise-rover/"+name)
+                    outer.writestr(member_info(name),data)
                     files[name] = dict(bytes=len(data),sha256=sha(data))
+                with source_file.open("rb") as data, outer.open(member_info(SOURCE),"w",force_zip64=True) as member:
+                    shutil.copyfileobj(data, member)
+                files[SOURCE] = dict(bytes=facts["bytes"],sha256=facts["sha256"])
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
                                 recommended_film=dict(path=capture_core_film.FILM, seconds=video_duration(source.read("loadwise-rover/"+capture_core_film.FILM))),
                                 files=files)
-                add(MANIFEST,(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
+                outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
         report = verify(kit)
         with destination.open("xb") as output:

@@ -315,6 +315,64 @@
   m.section?.("inspection sign");
   for(const y of [-.54,.54]){box([2.55,y,.15],[.036,.036,.30],paint);sign([2.526,y,.27],[0,-.092,0],[0,0,.047],3);}
  }
+ // Positions below are in millimetres relative to the measured distal support.
+ // Slice the web plate through its polygon and apertures so the openings also
+ // appear from behind or at an oblique angle. Only the last 75 mm gains braces.
+ function bracketWeb(m,origin,side){
+  const at=(x,y,z)=>[origin[0]+x*.001,origin[1]+.110+y*.00072,origin[2]-.0026+z*.001];
+  if(m.webBounds){m.webBounds(at(side*8.4,-52,-17.5),[.0028,.07488,.039]);return;}
+  const outline=[[-104,0],[-101,2],[0,2],[0,-37],[-19,-34],[-68,-13],[-102,-4]];
+  const loops=[outline,[[-83,-2],[-64,-2],[-64,-9]],[[-56,-4],[-34,-4],[-34,-18]],[[-26,-4],[-9,-4],[-9,-27]]];
+  const edges=loops.flatMap(loop=>loop.map((a,i)=>[a,loop[(i+1)%loop.length]]));
+  const cuts=[...new Set(loops.flat().map(p=>p[0]))].sort((a,b)=>a-b);
+  const front=side*8.4-1.4,back=side*8.4+1.4;
+  const height=([a,b],y)=>a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);
+  for(let k=1;k<cuts.length;k++){
+   const left=cuts[k-1],right=cuts[k],mid=(left+right)/2;
+   const crossings=edges.filter(([a,b])=>(a[0]<mid)!==(b[0]<mid)).sort((a,b)=>height(a,mid)-height(b,mid));
+   for(let i=0;i<crossings.length;i+=2){
+    const lower=crossings[i],upper=crossings[i+1];
+    const band=[[left,height(lower,left)],[right,height(lower,right)],[right,height(upper,right)],[left,height(upper,left)]];
+    for(const x of [front,back]){
+     const points=band.map(([y,z])=>at(x,y,z));
+     m.quad(...(x===front?points.reverse():points),"#53676b",5);
+    }
+   }
+  }
+  for(const [a,b] of edges)m.quad(at(front,...a),at(back,...a),at(back,...b),at(front,...b),"#8b9998",5);
+ }
+ function transferNest(m,link,shapes){
+  const post=shapes.find(v=>v.name==="post"),rail=shapes.find(v=>v.name==="bracket");
+  if(!post)return;
+  const [x,y,z]=post.pose,at=(dx,dy,dz)=>[x+.001*dx,y+.001*dy,z+.001*dz];
+  if(Math.abs(post.size[2]-.104)>.00005){
+   m.sign([x,y-post.size[1]*.5-.0021,z+.042],[.014,0,0],[0,0,.014],link==="source"?8:9);
+   return;
+  }
+  const mm=d=>d.map(n=>n*.001),slab=(p,d,c)=>m.housing(at(...p),mm(d),c);
+  slab([0,0,-49.25],[76,59,5.5],"#283539");
+  slab([0,0,-44.8],[66,52,4],"#919e9c");
+  slab([0,0,-39],[53,40,9],"#46595c");
+  slab([0,0,1.8],[37,33,85],"#596e71");
+  for(const side of [-1,1]){
+   slab([side*16.8,0,2],[4,32,80],"#293639");
+   slab([side*10,-16.5,3],[2,1.2,74],"#46595c");
+   for(const end of [-1,1])m.cyl(at(side*29,19*end,-43.4),.0021,.0015,"z","#bcc4bc");
+  }
+  slab([0,0,44.5],[45,38,13],"#283539");
+  slab([0,0,49.1],[38,33,5.4],"#596e71");
+  slab([0,-17.2,-14],[28,1.7,13],"#253539");
+  m.sign(at(0,-18.1,-14),[.0125,0,0],[0,0,.0047],link==="source"?8:9);
+  slab([0,-17.1,29],[25,1.2,2.7],gold);
+  if(!rail||Math.abs(rail.size[1]-.220)>.00005)return;
+  const [rx,ry,rz]=rail.pose;
+  for(const side of [-1,1]){
+   bracketWeb(m,rail.pose,side);
+   for(const [u,h] of [[95,-13],[63,-12],[19,-5]])
+    m.cyl([rx+side*.010,ry+.110+(u-110)*.00072,rz+h*.001],.0016,.0013,"x","#bcc4bc");
+  }
+  m.housing([rx,ry+.090,rz-.0142],mm([22.5,13,14]),"#29373a");
+ }
  function dress(m,link,shapes,armed){
   const {box,beam,cyl,sign}=m;
   if(link==="body"){
@@ -354,13 +412,7 @@
     for(const [i,j] of [[-1,-1],[1,-1],[0,0],[-1,1]])box([i*x*.21,j*y*.19,z*.5+.00024],[x*.20,y*.18,.00012],"#314849");
    }
   }
-  if(link==="source"||link==="receiver"){
-   const post=shapes.find(s=>s.name==="post");
-   if(post){const [x,y,z]=post.pose;
-    box([x,y-post.size[1]*.5-.001,z+.042],[.031,.002,.031],steel);
-    sign([x,y-post.size[1]*.5-.0021,z+.042],[.014,0,0],[0,0,.014],link==="source"?8:9);
-   }
-  }
+  if(link==="source"||link==="receiver")transferNest(m,link,shapes);
   if(link==="trolley"){
    const tray=shapes.find(s=>s.name==="trolley_shell");if(!tray)return;
    const [dx,dy,dz]=tray.size,[x,y,z]=tray.pose;
@@ -422,6 +474,8 @@
   draw({
    section:s=>{section=s;},
    box:(c,d)=>extent("box",c,d.map(v=>v/2)),
+   housing:(c,d)=>extent("housing",c,d.map(v=>v/2)),
+   webBounds:(c,d)=>extent("bracket web",c,d.map(v=>v/2)),
    cyl:(c,r,len,axis)=>extent("cylinder",c,["x","y","z"].map(k=>k===axis?len/2:r)),
    quad:(a,b,c,d)=>corners("quad",[a,b,c,d]),
    sign:(c,right,up)=>extent("sign",c,right.map((v,i)=>Math.abs(v)+Math.abs(up[i]))),
@@ -685,6 +739,12 @@
     }
    }
   }
+  housing=(center,size,color,material=5)=>{
+   const original=this.pose;
+   this.pose=[...add(original.slice(0,3),rot(original.slice(3),center)),...original.slice(3)];
+   this.machinedBox(size,color,material);
+   this.pose=original;
+  };
   beam=(a,b,width,color)=>{const v=unit(sub(b,a)),side=unit(cross(v,Math.abs(v[2])>.9?[0,1,0]:[0,0,1])),up=cross(v,side),points=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>add(p,add(mul(side,i*width/2),mul(up,j*width/2))));const l=points(a),r=points(b);for(let i=0;i<4;i++){const j=(i+1)%4;this.quad(l[i],l[j],r[j],r[i],color);}this.quad(...r,color);this.quad(...l.reverse(),color);};
   cyl=(c,r,len,axis,color)=>{const n=20,along=d=>axis==="z"?[0,0,d]:axis==="x"?[d,0,0]:[0,d,0],pt=(i,d)=>{const a=2*Math.PI*i/n,u=Math.cos(a)*r,v=Math.sin(a)*r;return add(c,axis==="z"?[u,v,d]:axis==="x"?[d,u,v]:[u,d,-v]);};
    for(let i=0;i<n;i++){const a=pt(i,-len/2),b=pt(i+1,-len/2),d=pt(i,len/2),e=pt(i+1,len/2);this.quad(a,b,e,d,color);
@@ -743,6 +803,9 @@
      const rail=v.name==="rail"||v.name.includes("rod")||v.name.includes("guide");
      const finish=grip?"#32515a":rail?"#a4adb0":link.name.includes("lever")?"#ba883b":"#596b72";
      m.machinedBox(v.size,finish,grip?6:5);
+    }else if(v.type==="box"&&(link.name==="source"||link.name==="receiver")){
+     const skin={support:"#b9c3bc",bracket:"#596d70",post:"#46565a",stand_off:"#889899"};
+     m.box([0,0,0],v.size,skin[v.name]||v.color,5);
     }else if(v.type==="box")m.box([0,0,0],v.size,v.color,mat);
     else if(v.type==="sphere")m.sphere(v.radius,v.color.slice(0,3),mat);
     else if(v.type==="cylinder")m.cyl([0,0,0],v.radius,v.length,"z",v.color);}

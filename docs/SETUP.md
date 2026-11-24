@@ -1,5 +1,7 @@
 # Build and run LoadWise Rover
 
+For Isaac Sim on the Windows RTX workstation, see the [pinned installation, verified compatibility check, PhysX runs and local QNX configuration](ISAAC.md). The specialty runtime is optional for reviewing native evidence, using the cargo console or reproducing host tests.
+
 To review the four-wheel experiment offline, open `submission/LoadWise-Rover.html` in Chrome or Edge and choose **Compare loads**. A teammate can inspect all nine matched pairs and export evidence on a machine without QNX, Gazebo or an RTX GPU. To repeat the physics, use the pinned Gazebo setup below. The native run uses the Windows SDP and the generated VirtualBox target. [Native run](../results/native-recheck-20261124/route01/report.md) · [Reduced-case physics checks](../results/rollover_validation/execution.md)
 
 For the factory driving demo on a review computer, download [Scout-Factory.html](../submission/Scout-Factory.html) and open it in Chrome or Edge with WebGL 2. It replays measured Gazebo courses, including grasping and driving through the aisle. To start new physics runs on Windows, follow the live scout instructions below. [Watch the recorded crossing](../results/scout-live/factory-view/Factory-Crossing.mp4)

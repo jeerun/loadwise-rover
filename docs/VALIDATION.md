@@ -1,5 +1,7 @@
 # Executed starter validation — 22 November 2026
 
+For the current four-wheel prototype see the [fresh QNX/Gazebo missions and real faults](../results/native-recheck-20261124/README.md), [registered twelve-run stress experiment](../results/rollover_validation/report.md) and [command-to-observation diagnostics](../results/docking_diagnostics/report.md). The sections below preserve the historical starter contract and its original results.
+
 These results belong to the **GuardianLab foundation of LoadWise Rover**. They were measured in a Linux x86_64 development environment using the portable C++ implementation and a simplified Python one-dimensional plant. No QNX guest, Gazebo simulation, physical robot, CAD dynamics, turning controller or anti-tip controller was executed.
 
 ## Commands actually executed

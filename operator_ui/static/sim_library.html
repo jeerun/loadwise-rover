@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle studio · LoadWise Rover</title><style>{{CSS}}</style></head>
+<body><header class="mast"><a href="LoadWise-Rover.html" title="Open operator console">LoadWise <b>Rover</b></a><span>Vehicle studio</span><span class="mode">Recorded physics</span></header>
+<main><section id="stage" aria-label="Recorded vehicle view"><canvas id="viewport" aria-label="Orbitable vehicle replay"></canvas><div class="stage-heading"><h1 id="title">Vehicle studio</h1><small id="subtitle"></small></div>
+<div id="notice" role="status">Loading recorded geometry…</div><div class="camera-controls" aria-label="Camera"><button id="camera-follow" aria-pressed="true">Follow</button><button id="camera-detail">Vehicle detail</button><button id="camera-overview">Overview</button></div></section>
+<aside><h2>Trial setup</h2><label for="family">Experiment</label><select id="family"></select><label for="trial">Recording</label><select id="trial"></select>
+<h2>Inspection</h2><label class="switch"><input id="engineering" type="checkbox"> Show source shapes</label><dl><dt>Simulation time</dt><dd id="time"></dd><dt>Recorded links</dt><dd id="links"></dd><dt>Body position · m</dt><dd id="position"></dd></dl>
+<details><summary>Recording source</summary><p id="source"></p><p id="record-id"></p><p id="digest"></p></details><a id="analysis" class="analysis">Open trial analysis ↗</a></aside>
+<footer><button id="play" aria-label="Play recording">▶ Play</button><div><label for="frame" id="stamp">Simulation time</label><input type="range" id="frame" min="0" max="1" value="0" step="1"></div><span class="help">Drag to orbit · scroll to zoom</span></footer></main>
+<script type="application/json" id="recordings">{{CASES}}</script><script type="application/octet-stream" id="art">{{ART}}</script>
+<!-- Three.js license
+{{LICENSE}}
+-->
+<script>{{ENGINE}}</script><script>{{JS}}</script></body></html>

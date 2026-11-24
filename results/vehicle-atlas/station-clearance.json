@@ -1,0 +1,378 @@
+{
+  "schema": "loadwise-studio-transfer-clearance/1",
+  "method": "Conservative world-axis gaps at every archived pose; added pedestal region versus all recorded-link presentation bounds except floor and the fixtures themselves.",
+  "scope": "Presentation inspection. Intermediate unobserved motion and new physical tests are outside this check.",
+  "source_sha256_lf": "bb94ce0addd6ca3b9018feafaf85a2b8368c2b863f49df261eb6755fcb04ee94",
+  "trials": [
+    {
+      "source": "scout-balanced/native/fall/front/lever-1ms/motion",
+      "run": "scout-floor-2811080941e9605b",
+      "inputs": {
+        "frames.ndjson.gz": "b0213287228b5c236e8d26b1faa49d588d47e1faa4838503be9aba3978a8b33e",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "frames": 726,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "daed4fe5573e8a2eaf32124906cca7472552dc9ff6c930f6dfcfa79761c17a74",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 34848,
+      "minimum_separating_axis_gap_m": 0.023920005461203098,
+      "nearest": {
+        "fixture": "source",
+        "other_link": "left_lever",
+        "time_sim_s": 3.92
+      }
+    },
+    {
+      "source": "scout-balanced/native/fall/back/wheels-1ms/motion",
+      "run": "scout-floor-f17795a11b693068",
+      "inputs": {
+        "frames.ndjson.gz": "d82738b947725ebe309f343f6840a4f25e8370707bf6a681b73dff8dbc2a7a93",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "frames": 726,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "9d240d28aefc65ab684a7cbb97bf42f49d99f2b35facc29be60d5254af1efa6c",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 34848,
+      "minimum_separating_axis_gap_m": 0.023920005627457386,
+      "nearest": {
+        "fixture": "source",
+        "other_link": "left_lever",
+        "time_sim_s": 3.92
+      }
+    },
+    {
+      "source": "scout-balanced/native/place/2g-1ms/motion",
+      "run": "scout-floor-bc4b4cd5242d657c",
+      "inputs": {
+        "frames.ndjson.gz": "db0f08ea1282ef97772ce55dd007972b62fd7edba1af952ec82cda9fdca902ca",
+        "world.sdf": "9a3925569647b8f221c1478e2665ddb56cdd23fd4111a2b359fd669a16b54f7f",
+        "geometry.json": "403a46d2621a4e8e12aebb95f7f449b5da08f26cdc8982754a3739e59cc3ab1e"
+      },
+      "frames": 964,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "6c0359c3a7e01131818a757441cc54340452b7b045313658b96ae92da5a365f6",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 46272,
+      "minimum_separating_axis_gap_m": 0.023919989287758264,
+      "nearest": {
+        "fixture": "receiver",
+        "other_link": "left_lever",
+        "time_sim_s": 34.92
+      }
+    },
+    {
+      "source": "scout-balanced/native/place/4g-1ms/motion",
+      "run": "scout-floor-e1fcc29599437f9a",
+      "inputs": {
+        "frames.ndjson.gz": "06e4359dc58f6813892c1f94ff11955ee81b836aef6ed17b7f75c0a6b1ef1ba8",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "frames": 964,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "32278b76b65daa54d114795c6f011480df49ef499416cf6746986665e704d0ae",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 46272,
+      "minimum_separating_axis_gap_m": 0.023920005446314424,
+      "nearest": {
+        "fixture": "source",
+        "other_link": "left_lever",
+        "time_sim_s": 3.92
+      }
+    },
+    {
+      "source": "scout-balanced/native/place/8g-1ms/motion",
+      "run": "scout-floor-2b44b49483067c7f",
+      "inputs": {
+        "frames.ndjson.gz": "b2fc9e325a316ee75fc00194dae5077eb383c2da11ffb7dfe328ccb660651258",
+        "world.sdf": "b890285d9b9124c2f2e305723f67379bdd165f9fec8a54a7a5244026d059c6fd",
+        "geometry.json": "920f49d4abe4c2955889b4609f1d241d89e9e7c3d9ee6c86941f227d956d5344"
+      },
+      "frames": 964,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "34d318862ac12c38fb47888367a89e69b00f0d10dea2a2706b2baec67a697b4a",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 46272,
+      "minimum_separating_axis_gap_m": 0.023919990981437794,
+      "nearest": {
+        "fixture": "receiver",
+        "other_link": "left_lever",
+        "time_sim_s": 33.76
+      }
+    },
+    {
+      "source": "scout-combined/lever-1ms",
+      "run": "scout-floor-82f2b54f352930b8",
+      "inputs": {
+        "frames.ndjson.gz": "cce00172f7de98f127a4bfc50bb7820edb9028c192cfd287373568d37a121463",
+        "world.sdf": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+        "geometry.json": "727e3a83999db5fa849d2b048574e02a03ca2c8a84f2c48fa508c9d5e76a9317"
+      },
+      "frames": 726,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "0f071bd8164a59960171f459f0dc9fc802deb35096c06232cfcfec78742a64db",
+      "station": {
+        "source": {
+          "original_support_dimensions_m": [
+            0.026,
+            0.011,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999514222145,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03800000241398811,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        },
+        "receiver": {
+          "original_support_dimensions_m": [
+            0.085,
+            0.042,
+            0.005
+          ],
+          "support_plane_local_z_m": 0.0025,
+          "render_meshes": 39,
+          "expanded_local_bounds_m": [
+            -0.03799999877810478,
+            0.14512000352144241,
+            -0.11750000028312206,
+            0.03799999877810478,
+            0.24950000017881394,
+            -0.013700000227987758
+          ],
+          "max_pose_displacement_m": 0.0
+        }
+      },
+      "aabb_tests": 31944,
+      "minimum_separating_axis_gap_m": 0.023914497858586153,
+      "nearest": {
+        "fixture": "source",
+        "other_link": "left_lever",
+        "time_sim_s": 3.68
+      }
+    },
+    {
+      "source": "scout-hands-lipped/both-1ms",
+      "run": "hands-893e3b977848a5d5",
+      "inputs": {
+        "poses.json.gz": "11f2f57a4769bd5c02620d82348e3facfe90ea141fcc4fb0b666f82482ac8907",
+        "world.sdf": "f6101055feb3ed483a811d321d8ce70779594a82baeec0b05c1af49376de197f"
+      },
+      "frames": 800,
+      "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+      "evaluated_frame_sha256": "c3c7eb271e74d1564d5a34cc52c7f2d0213f31509766fcbc53e4812c40a984c2",
+      "station": {
+        "shelf": {
+          "original_support_dimensions_m": [
+            0.028,
+            0.011,
+            0.004
+          ],
+          "support_plane_local_z_m": 0.002,
+          "render_meshes": 7,
+          "expanded_local_bounds_m": null,
+          "max_pose_displacement_m": 0.0257503133493105
+        }
+      },
+      "aabb_tests": 0,
+      "minimum_separating_axis_gap_m": null,
+      "nearest": null
+    }
+  ],
+  "passed": true
+}

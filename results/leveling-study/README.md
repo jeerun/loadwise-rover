@@ -1,5 +1,9 @@
 # Two-axle downhill suspension bench
 
+[Inspect the active rig in 3D](../../submission/Simulation-Library.html?view=inspection#leveling-study/active-2ms) · [Full-resolution active test stand](../vehicle-atlas/17.jpg) · [Locked stand](../vehicle-atlas/18.jpg)
+
+The two road tables support the four tires. Four visible telescopic guides connect the two physical axle bodies to the sprung deck. The chrome rods follow each measured axle, and the sleeves follow the deck. Replaying all 1,092 displayed instants across the bench and traveling grade cases leaves at least 52.62 mm of engagement between each rod and sleeve. The surrounding pit, cabinet and covers are visual assembly details. The force limit and travel measured by Gazebo are described below. [Check the display geometry](../../operator_ui/check_leveling_rig.cjs) · [Per-run measurements](visual-engagement.json)
+
 The bench asks how much a finite-stroke leveling mechanism can reduce deck tilt when the front wheels descend before the rear wheels. Two physical plates move under four collision tires. A vertical guide and a free pitch bearing support an 18 kg deck carrying a secured central 30 kg load. The plates follow the wheel heights of a constant 7% descent over 2 m at an equivalent speed of 0.50 m/s. The vehicle stays at a fixed world x coordinate throughout. Each axle links its two wheel centers together. [Declared parameters and acceptance criteria](plan.json)
 
 | Physics step | Locked common-grade RMS | Active common-grade RMS | Active peak over full input | Front / rear mean travel on grade |

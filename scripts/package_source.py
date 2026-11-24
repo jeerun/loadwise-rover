@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,6 +11,75 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+GPU_AUDITS = ("audit.json", "paced-audit.json", "planner-stop-audit.json")
+
+
+def stream_sha256(stream):
+    digest = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_recorded_trials(extracted, scratch):
+    """Run portable checks against the archive's own code and files."""
+    for script in ("scripts/check_demo.py", "results/native-recheck-20261124/verify.py",
+                   "results/native-recheck-20261124/timing.py"):
+        subprocess.run([sys.executable, "-I", script], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--check"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "gazebo_bridge.check_shuttle", "--check"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "operator_ui/export_shuttle.py", "--check"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_atlas", "--negative"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_station", "--saved", "results/vehicle-atlas"],
+                   cwd=extracted, check=True)
+    if (extracted/"results/product-studio").is_dir():
+        subprocess.run([sys.executable, "-m", "isaac_bridge.check_product", "--negative"], cwd=extracted, check=True)
+    geometry_page = scratch / "atlas-source.html"
+    subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--geometry-page", str(geometry_page)],
+                   cwd=extracted, check=True)
+    atlas = json.loads((extracted / "results/vehicle-atlas/atlas.json").read_bytes())
+    with geometry_page.open("rb") as page:
+        if stream_sha256(page) != atlas["source_page_sha256"]:
+            raise ValueError("The geometry-only camera capture page differs from the archived source")
+
+    base = extracted / "results/isaac-feasibility"
+    published = json.loads((base / "audit.json").read_bytes())
+    # Include every published run, preserving its report order. The failed first
+    # calibration remains archived separately with the original failure receipt.
+    trials = {json.loads(path.read_bytes())["run_id"]: path.parent for path in base.glob("*/report.json")}
+    if not published or any(item["run_id"] not in trials for item in published):
+        raise ValueError("Published Isaac audit has a missing trial")
+    regenerated = scratch / "isaac-audit.json"
+    subprocess.run([sys.executable, "-m", "isaac_bridge.audit",
+                    *(str(trials[item["run_id"]]) for item in published), "--out", str(regenerated)],
+                   cwd=extracted, check=True)
+    if json.loads(regenerated.read_bytes()) != published:
+        raise ValueError("Published Isaac audit differs from the packaged traces")
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_motion"], cwd=extracted, check=True)
+    gallery = scratch / "industrial-replay.json"
+    subprocess.run([sys.executable, "-m", "isaac_bridge.check_industrial", "--negative-checks",
+                    "--output", str(gallery)], cwd=extracted, check=True, stdout=subprocess.DEVNULL)
+    recorded = json.loads((extracted / "results/replay-cameras/industrial/audit.json").read_bytes())
+    portable = json.loads(gallery.read_bytes())
+    # USD and texture hashes were separately witnessed on the RTX host. The
+    # portable verifier can repeat every released image, movie and control join.
+    for key in ("mode", "schema", "status", "gallery_sha256", "shots", "movie", "rejected_mutations"):
+        if portable[key] != recorded[key]:
+            raise ValueError("Industrial replay audit differs on " + key)
+    print("Verified industrial replay stills, film and negative checks")
+
+    proposal = extracted / "results/gpu-proposal"
+    for audit_name in GPU_AUDITS:
+        candidate = json.loads((proposal / audit_name).read_bytes())
+        runs = [path.parent for path in proposal.glob("*/report.json")
+                if json.loads(path.read_bytes()).get("run_id") == candidate["run_id"]]
+        if len(runs) != 1:
+            raise ValueError("GPU audit requires exactly one matching recorded trial")
+        verified = scratch / ("gpu-proposal-" + audit_name)
+        subprocess.run([sys.executable, "-m", "isaac_bridge.gpu_proposal_audit", str(runs[0]),
+                        "--out", str(verified)], cwd=extracted, check=True)
+        if json.loads(verified.read_bytes()) != candidate:
+            raise ValueError(f"Published {audit_name} differs from the packaged GPU proposal trial")
 
 
 def package(destination):
@@ -33,12 +103,19 @@ def package(destination):
                 raise ValueError("Unexpected source archive path")
             zipped.extractall(scratch)
         extracted = scratch / "loadwise-rover"
-        subprocess.run([sys.executable, "-I", "scripts/check_demo.py"], cwd=extracted, check=True)
-        data = archive.read_bytes()
-        with destination.open("xb") as target:
-            target.write(data)
+        verify_recorded_trials(extracted, scratch)
+        with archive.open("rb") as verified:
+            checksum = stream_sha256(verified)
+            verified.seek(0)
+            with destination.open("xb") as target:
+                try:
+                    shutil.copyfileobj(verified, target)
+                except BaseException:
+                    target.close()
+                    destination.unlink()
+                    raise
     return {"source_commit": revision, "filename": destination.name, "files": len(entries),
-            "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": destination.stat().st_size, "sha256": checksum,
             "extracted_native_receipts_verified": True}
 
 

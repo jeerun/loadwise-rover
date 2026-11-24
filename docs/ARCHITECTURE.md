@@ -1,5 +1,9 @@
 # Execution architecture
 
+## Steering proposals on the workstation
+
+The optional Isaac experiment measures pose and speed in PhysX on the Windows host. A single CUDA worker on the RTX 5080 evaluates 65 constant-curvature arcs against a lookahead waypoint and selects the lowest squared endpoint error. Only one observation can wait in the planner queue. The host attaches the originating observation time to the request and rejects a proposal older than 60 ms. A native QNX governor in an x86_64 guest approves speed, curvature and acceleration over LW2. The host maps the approved curvature to four physical steering joints and applies finite wheel torque. Each sample records the applied command sequence, proposal tick, requested and approved curvature, wheel torque, velocity and pose. The [archived trial](../results/gpu-proposal/README.md) documents one raised-offset rack on a short bend. The matched delivery campaign uses Gazebo.
+
 ## Flat-route control and replay
 
 Gazebo advances the four-wheel plant on Windows. Each trial sends that plant's observations and proposed motion over LW2 UDP to an x86-64 QNX guest. The independently scheduled native governor chooses the final approved acceleration, speed and curvature. Acknowledged sample IDs let the host validate freshness on its own monotonic clock. The host converts the active command to bounded wheel efforts; when its lease expires it brakes while physics continues. Separate recordings expose IPC, whole-guest freeze, physical poses and the final mission outcome. [Native source and trials](../results/native-recheck-20261124/README.md) · [Clock measurements](../results/native-recheck-20261124/route01/timing.md) · [Wire format](PROTOCOL.md)
@@ -17,7 +21,7 @@ The inspection scout has a free rigid body above one transverse axle and two ind
 
 The static scout viewer reads measured link poses, contacts and events embedded at export time. It can play from disk. The separate local factory desk can also launch two fresh Gazebo worlds from the loopback operator server, record the controller for each, and export the paired evidence. [Recorded operator launch](../results/chicane/simulation-desk/local-launch.json)
 
-The browser practice scene integrates a finite bicycle model locally. The route follower and crossing predictor observe current pedestrian tracks, compare steering alternatives and can request a finite stop. Geometry-derived sight and position come from the simulated scene. The native physical chicane experiments run separately, with measured wheel forces, a QNX-issued speed/curvature stream and Gazebo solver contact journals. [Browser control evidence](../results/driving-game/pedestrians.json) · [Native obstacle course](../results/chicane/README.md)
+The browser practice scene integrates a finite bicycle model locally. The route follower and crossing predictor observe the other vehicles crossing the aisle, compare steering alternatives and can request a finite stop. Geometry-derived sight and position come from the simulated scene. The native physical chicane experiments run separately, with measured wheel forces, a QNX-issued speed/curvature stream and Gazebo solver contact journals. [Browser control evidence](../results/driving-game/README.md) · [Native obstacle course](../results/chicane/README.md)
 
 During the active downhill QNX runs, the host measures front and rear axle elevations and sends them with a sequential simulation tick to the guest C++ axle process. The guest applies travel and slew limits and returns opposed reference displacements. Four ticks later the host applies the reference through finite-force joint servos. Wheel torques and braking remain in Gazebo on the host for this study. Each process has a journal and a checked ELF digest. [Axle interface](AXLE_REFERENCE.md)
 
@@ -47,7 +51,7 @@ The tested live path is Gazebo observation → sequenced UDP state → separate 
 
 ## Driving practice and its measured counterparts
 
-The local practice page renders the yard from metre-scale meshes and advances a finite bicycle model at 120 simulation ticks per second. An autonomous route follower and the keyboard or touch controls act on the same vehicle. A visibility cone and static occluders determine which worker observations reach the predictor. A bounded track history estimates velocity and evaluates candidate steering paths ahead of the rover. The browser updates its view after each integration step. The recorded QNX chicane and graded rover are separately driven Gazebo fixtures with measured poses and target responses. [Interactive model and checks](../results/driving-game/README.md) · [Native steering evidence](../results/chicane/README.md) · [Axle interface](AXLE_REFERENCE.md)
+The local practice page renders the yard from metre-scale meshes and advances a finite bicycle model at 120 simulation ticks per second. An autonomous route follower and the keyboard or touch controls act on the same vehicle. A visibility cone and static occluders determine which crossing-vehicle observations reach the predictor. A bounded track history estimates velocity and evaluates candidate steering paths ahead of the rover. The browser updates its view after each integration step. The recorded QNX chicane and graded rover are separately driven Gazebo fixtures with measured poses and target responses. [Interactive model and checks](../results/driving-game/README.md) · [Native steering evidence](../results/chicane/README.md) · [Axle interface](AXLE_REFERENCE.md)
 
 ## Time and faults
 

@@ -2,6 +2,8 @@
 
 ### November 24, 2026 recheck
 
+The rules allow teams of eligible individuals and call for one authorized representative. They include an innovation/AI-creativity judging criterion and retain the entrants' originality, ownership and third-party permission obligations. Evaluate asset and contribution rights independently of that judging criterion. [Official rules, sections 3–5](https://qnx.devpost.com/rules)
+
 The two selected bundled NVIDIA skills, `usd-articulation` and `isaac-sim-rendering`, declare Apache-2.0 and ship with the Windows 6.2.0 distribution. The stage/physics and camera workflows use the package-matched APIs. Only those two directories were copied to the user skills directory. All installed files matched the bundle by SHA-256, and a fresh Codex `skills/list` returned both with `enabled: true`. The broader installation, agent instructions and other skills were preserved. [Isaac Sim 6.2.0 source](https://github.com/isaac-sim/IsaacSim/tree/v6.2.0/skills)
 
 - The Robotics & Medical category admits qualifying QNX 8.0 applications. The rules also admit qualifying host tools. Public licensed source, build and target details, and a public YouTube video are required for release. A prior project must explain significant work during the contest. The new-repository condition concerns the Ports category. Use the December 15, 14:00 Eastern deadline: 19:00 UTC, noon in Vancouver under BC's UTC−7 rule, and 02:00 December 16 in Bangkok. [Event](https://qnx.devpost.com/) · [Rules, sections 1–4](https://qnx.devpost.com/rules) · [BC timezone change](https://news.gov.bc.ca/releases/2026AG0013-000209)
@@ -205,3 +207,7 @@ Read in a browser on November 23, 2026. Each line states what the project took f
 ## Two-wheel balancing
 
 Reviewed on 2026-11-23. The underactuated cart-pole provides the reference for local feedback around an upright equilibrium. The scout uses a rolling axle and a finite wheel-motor reaction on its freely pitching chassis. Its own model parameters determine its pole-placement gains. [MIT Underactuated Robotics, cart-pole dynamics](https://underactuated.mit.edu/acrobot.html) · [Team derivation and measurements](../results/balance-scout/README.md)
+
+The GPU proposal uses the explicit CUDA device in NVIDIA Warp. The public guide shows how initialization identifies CUDA hardware and how each kernel launch selects a device. The archived run identifies the Isaac Sim bundle as Warp 1.17.0 on cuda:0. The linked guide is the separately versioned public reference; launch compatibility was verified against the installed bundle. Consulted 2026-11-24. [NVIDIA Warp basics](https://nvidia.github.io/warp/stable/user_guide/basics.html)
+
+On 2026-11-24 we pinned Three.js r160 for the offline orbitable vehicle viewer. The classic browser distribution can be embedded in a file opened directly from disk. The MIT notice travels with both the source and generated page. Bundled JS SHA-256 is `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa`. [Versioned upstream release](https://github.com/mrdoob/three.js/releases/tag/r160) · [License at r160](https://github.com/mrdoob/three.js/blob/r160/LICENSE)

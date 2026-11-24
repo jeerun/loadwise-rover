@@ -6,6 +6,7 @@
   const read = id => JSON.parse($(id).textContent);
   const manifest = read("hub-manifest"), results = read("hub-results-data");
   const VIEWS = {
+    warehouse: {tab: "cargo", route: "cargo/warehouse", title: "Warehouse floor", loading: ""},
     drive: {tab: "cargo", route: "cargo/drive", title: "Cargo Rover · Drive", loading: "Opening the 3D transfer yard"},
     rack: {tab: "cargo", route: "cargo/loads", title: "Cargo Rover · Compare loads", loading: "Reading the matched cargo trials"},
     replay: {tab: "cargo", route: "cargo/qnx", title: "Cargo Rover · QNX replay", loading: "Loading the recorded QNX and Gazebo runs"},
@@ -14,10 +15,10 @@
     results: {tab: "results", route: "qnx-results", title: "QNX results", loading: ""}
   };
   // A bare vehicle name opens the view that was last open on that tab.
-  const ROUTES = {cargo: null, "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
+  const ROUTES = {cargo: null, "cargo/warehouse": "warehouse", warehouse: "warehouse", "cargo/drive": "drive", drive: "drive", "cargo/qnx": "replay", "cargo/replay": "replay",
     "cargo/loads": "rack", qnx: "replay", replay: "replay", scout: null, "scout/qnx": "scoutqnx", "scout/floor": "scout", "scout/factory": "scout", "scout/host": "scout",
     "qnx-results": "results", results: "results", evidence: "results"};
-  const LAST = {cargo: "drive", scout: "scoutqnx"};
+  const LAST = {cargo: "warehouse", scout: "scoutqnx"};
   const SIBLINGS = Object.fromEntries(manifest.pages.map(page => [page.file, page.view]));
   // Presentation only: the page chrome that this bar replaces. Recorded data and scripts are untouched.
   const TRIM = {
@@ -132,6 +133,8 @@
     const previous = current, info = VIEWS[view];
     byPointer = Boolean(options.pointer);
     if (previous) suspend(previous);
+    if (previous === "warehouse") $("warehouse-panel").querySelector("video")?.pause();
+    if (previous === "results") $("turn-film")?.pause();
     current = view;
     if (Object.hasOwn(LAST, info.tab)) LAST[info.tab] = view;
     if (previous) switches++;
@@ -147,11 +150,16 @@
     for (const tab of Object.keys(LAST)) $("hub-modes-" + tab).hidden = tab !== info.tab;
     for (const [name, frame] of Object.entries(frames)) frame.hidden = name !== view;
     $("panel-results").hidden = view !== "results";
+    $("warehouse-panel").hidden = view !== "warehouse";
     $("hub-loading-text").textContent = info.loading;
-    $("hub-loading").hidden = view === "results" || ready[view];
+    $("hub-loading").hidden = view === "results" || view === "warehouse" || ready[view];
     note(view);
     document.title = info.title + " · LoadWise Rover";
     if (view === "results") renderResults();
+    else if (view === "warehouse") {
+      if (!ready.warehouse) window.loadwiseWarehouse($("warehouse-panel"), results.warehouse, results.warehouse.movie, show);
+      ready.warehouse = true;
+    }
     else { open(view); if (ready[view]) focus(view); }
     // A file:// page may not rewrite its own address, so the first view keeps the address it was opened with.
     if (!options.fromHash && previous && location.hash.slice(1) !== info.route) location.hash = info.route;
@@ -159,7 +167,7 @@
 
   function resolve() {
     const key = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/\/+$/, "");
-    if (!key) return "drive";
+    if (!key) return "warehouse";
     return Object.hasOwn(ROUTES, key) ? ROUTES[key] || LAST[key] : null;
   }
 
@@ -271,7 +279,11 @@
       el("p", {class: "kicker", text: "Recorded results · QNX Global Hackathon"}),
       el("h1", {text: "What ran on QNX"}),
       el("p", {class: "lede", text: "Two C++17 programs are cross-built with the QNX SDP and executed on a QNX OS " + p.guest.release + " " + p.guest.processor +
-        " guest: the motion governor of the four-wheel cargo rover and the balance governor of the two-wheel scout. Gazebo supplied the physics on the Windows host. Every number below is read from a receipt in this repository."}),
+        " guest: the motion governor of the four-wheel cargo rover and the balance governor of the two-wheel scout. The Windows host supplied the physical plant. Each result below links to its recorded trial."}),
+      el("button", {type: "button", class: "go", text: "Inspect GPU steering and QNX approval →",
+        onclick: () => $("gpu-turn").scrollIntoView({block: "start"})}),
+      el("button", {type: "button", class: "go", text: "Watch the loaded turn and inspect its QNX command →",
+        onclick: () => $("isaac-trials").scrollIntoView({block: "start"})}),
       el("ul", {class: "tiles"}, tiles.map(([value, label, detail]) => el("li", {}, el("strong", {text: value}), el("span", {text: label}), el("small", {text: detail})))),
       el("section", {class: "card verify"}, el("h2", {text: "Where to verify it"}),
         el("dl", {class: "facts"}, verify.map(([name, where]) => [el("dt", {text: name}), el("dd", {}, where)]))),
@@ -325,6 +337,27 @@
           m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
         el("button", {type: "button", class: "go", text: "Compare the recorded rack trials →", onclick: () => show("rack", {user: true})}),
         source(m.record)),
+
+      window.loadwiseGpuTurn(r.gpu_turn),
+      el("section", {class: "card", id: "isaac-trials"}, el("h2", {text: "The native governor in Isaac Sim"}),
+        el("p", {class: "why", text: "These straight-line trials used the raised, offset rack. QNX approved motion while PhysX advanced on the Windows host CPU. Two trials terminated the QNX process in motion and continued stepping until the host brake stopped the rover."}),
+        table(["Native run", "Physics step", "Native command samples", "Host fallback samples", "Sim / wall rate", "Outcome"],
+          r.isaac.rows.map(row => [row.id, number(row.step_ms) + " ms", number(row.native_samples), number(row.host_samples), number(row.rtf, 2) + "×",
+            row.fault ? "Host brake, stopped" : number(row.displacement, 3) + " m traveled"]), [1, 2, 3, 4]),
+        r.isaac.rows.map(row => source(row.record)),
+        el("h3", {text: "Recorded replay · same instant in a loaded turn"}),
+        el("p", {class: "why", text: "These RTX images replay two earlier Gazebo trajectories from the same camera. The load and route match. The nominal rover crossed the rollover threshold; the adaptive rover went on to dock."}),
+        el("div", {class: "pose-pair"}, r.isaac.photos.map(photo => el("figure", {},
+          el("img", {src: photo.data, alt: photo.policy + " four-wheel rover during the turn", loading: "lazy"}),
+          el("figcaption", {},
+            el("strong", {text: photo.policy + " · QNX command #" + photo.decision.sequence + " · " + photo.decision.reason}),
+            el("span", {text: "Requested " + number(photo.decision.requested_speed_mps, 2) + " m/s · approved " +
+              number(photo.decision.approved_speed_mps, 2) + " m/s · measured " + number(photo.decision.observed_speed_mps, 2) + " m/s"}),
+            el("small", {text: number(photo.sim_s, 2) + " simulation s · state #" + photo.decision.source_seq + " · " + photo.id}))))),
+        el("video", {id: "turn-film", controls: true, playsinline: true, preload: "metadata", poster: r.isaac.photos[0].data,
+          src: r.isaac.film, "aria-label": "12-second recorded QNX turn comparison with speed approvals and playback-rate labels"}),
+        el("p", {class: "source", text: "Recorded in Gazebo · rendered in Isaac Sim · 1080p · silent"}),
+        source(r.isaac.render)),
 
       el("section", {class: "card", id: "scout-balanced"}, el("h2", {text: "The whole transfer on QNX commands, with a balanced scout"}),
         el("p", {class: "why", text: bal.why + " Two steel weights inside the shell now balance the column. " + bal.runs.runs +
@@ -501,7 +534,7 @@
   Object.defineProperty(window, "loadwiseHub", {value: Object.freeze({
     show: view => show(view, {user: true}),
     state: () => ({view: current, vehicle: VIEWS[current].tab, route: VIEWS[current].route, ready: {...ready}, switches,
-      visible: Object.entries(frames).filter(([, frame]) => !frame.hidden).map(([name]) => name)})
+      visible: current === "warehouse" ? ["warehouse"] : Object.entries(frames).filter(([, frame]) => !frame.hidden).map(([name]) => name)})
   })});
-  show(resolve() || "drive", {fromHash: true});
+  show(resolve() || "warehouse", {fromHash: true});
 })();

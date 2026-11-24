@@ -1,0 +1,97 @@
+{
+  "schema": "loadwise-station-photo/1",
+  "mode": "RECORDED REPLAY",
+  "case": 26,
+  "source": {
+    "run": "scout-floor-e1fcc29599437f9a",
+    "frame": 149,
+    "time_sim_s": 6.0,
+    "physical": {
+      "anchor": "body",
+      "anchor_pose_m_xyzw": [
+        0.026534398263486483,
+        -2.12437125210182e-12,
+        0.023999984403716215,
+        -1.4367684396034382e-12,
+        -0.00989458992647348,
+        -1.4643958983988445e-10,
+        0.9999510473469123
+      ],
+      "time_sim_s": 6.0,
+      "native_route_proof_sha256": null
+    },
+    "inputs": {
+      "frames.ndjson.gz": "06e4359dc58f6813892c1f94ff11955ee81b836aef6ed17b7f75c0a6b1ef1ba8",
+      "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+      "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+    },
+    "camera": "follow",
+    "eye_m": [
+      0.3482973225690454,
+      -0.1560876735280125,
+      0.23894674543677136
+    ],
+    "target_m": [
+      -0.4537130257202881,
+      0.27169513972989295,
+      -0.17792405699243935
+    ],
+    "vertical_fov_deg": 40
+  },
+  "crop_xyxy": [
+    [
+      960,
+      295,
+      1820,
+      800
+    ],
+    [
+      960,
+      295,
+      1820,
+      800
+    ]
+  ],
+  "optics": {
+    "before": {
+      "camera": "follow",
+      "eye_m": [
+        0.3482973225690454,
+        -0.1560876735280125,
+        0.23894674543677136
+      ],
+      "target_m": [
+        -0.4537130257202881,
+        0.27169513972989295,
+        -0.17792405699243935
+      ],
+      "vertical_fov_deg": 40
+    },
+    "after": {
+      "camera": "follow",
+      "eye_m": [
+        0.3482973225690454,
+        -0.1560876735280125,
+        0.23894674543677136
+      ],
+      "target_m": [
+        -0.4537130257202881,
+        0.27169513972989295,
+        -0.17792405699243935
+      ],
+      "vertical_fov_deg": 40
+    }
+  },
+  "before": {
+    "file": "station-before.jpg",
+    "sha256": "460910be5d9c863a3a69679d69bc0d7d1015bdc8706ab3d0803f42c128cfba2b",
+    "source_page_sha256": "06b00f79106d7f907cebdc676146d438da0012b909bb7b51d8362446dc635ead"
+  },
+  "after": {
+    "file": "26.jpg",
+    "sha256": "760116cf17c1edd8c3fa899b3efed449080f6d059a2c893d94d4cfb979f6a9f3",
+    "source_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62"
+  },
+  "comparison_file": "station-before-after.jpg",
+  "comparison_sha256": "75466eddfe3d4287f961f2d06c4746de991ea7a6b0279d22f215003fd59a72ab"
+}

@@ -1,19 +1,42 @@
 {
   "schema": "loadwise-rover-site-browser/1",
-  "html_sha256": "da82cac88f08ae115b9572978e7608158d4b3c1fea481cde6baf0e2697bba121",
-  "html_bytes": 13486508,
+  "html_sha256": "1b99b0ec8540f510b063ca74d9204df77eb6386cd2385ecaf1bdadf27df06529",
+  "html_bytes": 32799346,
   "embedded_pages": {
-    "Drive-3D.html": "bbfdbf73299895e0420f597e2fba2bda9bfd147c5abf87ed0953d3ba51fe8db5",
+    "Drive-3D.html": "4bb36fca2ce6208012a9ac4225c97861c96e1adbad75268b50c93049a8077fad",
     "Rack-Decision.html": "cb4421387ec11dd3e6d3de9606dacc08ceac3f2e17e1f43b5e02628a9380f1d2",
     "Simulation-Desk.html": "e733c9d27caf69ecd90f18c063601eb79f5bd6ae422bc14a468c40c75146c7dc",
-    "Scout-QNX.html": "63969b282bebe5bd537793e68acf07b4a428c2b80a760a8a4a9e4f9a2e561dc0",
-    "Scout-Floor.html": "9b743efdab950af263576408e1ac62f7b97c353a9d72c72bc6208419316ccc5e"
+    "Scout-QNX.html": "9bff1cb227bd409007536d67a9a0ea470740c041276592955a12f69cb3c2e8d9",
+    "Scout-Floor.html": "9ebe28c11b1ebd1f1ecbd2931c86294c71802b38cd622f46d1485982f9cfa00f"
   },
   "viewports": {
     "desktop": {
       "width": 1280,
       "height": 900,
       "mobile": false,
+      "layout_warehouse": {
+        "doc": 1280,
+        "vw": 1280,
+        "vh": 900,
+        "body": 900,
+        "bar": 58,
+        "stage": {
+          "w": 1280,
+          "h": 781.71875,
+          "bottom": 900
+        },
+        "active": [
+          {
+            "w": 1280,
+            "h": 781.71875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
       "layout_drive": {
         "doc": 1280,
         "vw": 1280,
@@ -111,13 +134,13 @@
         "bar": 58,
         "stage": {
           "w": 1280,
-          "h": 775.25,
+          "h": 758.375,
           "bottom": 900
         },
         "active": [
           {
             "w": 1280,
-            "h": 775.25
+            "h": 758.375
           }
         ],
         "tabs": [
@@ -134,13 +157,13 @@
         "bar": 58,
         "stage": {
           "w": 1280,
-          "h": 781.71875,
+          "h": 775.25,
           "bottom": 900
         },
         "active": [
           {
             "w": 1280,
-            "h": 781.71875
+            "h": 775.25
           }
         ],
         "tabs": [
@@ -173,13 +196,36 @@
         ]
       },
       "keyboard": {
-        "manual_x_m": 0.046467450882507234
+        "manual_x_m": 0.044044827414802895
       }
     },
     "mobile": {
       "width": 390,
       "height": 844,
       "mobile": true,
+      "layout_warehouse": {
+        "doc": 390,
+        "vw": 390,
+        "vh": 844,
+        "body": 844,
+        "bar": 73.78125,
+        "stage": {
+          "w": 390,
+          "h": 723.421875,
+          "bottom": 844
+        },
+        "active": [
+          {
+            "w": 390,
+            "h": 723.421875
+          }
+        ],
+        "tabs": [
+          true,
+          true,
+          true
+        ]
+      },
       "layout_drive": {
         "doc": 390,
         "vw": 390,
@@ -188,13 +234,13 @@
         "bar": 73.78125,
         "stage": {
           "w": 390,
-          "h": 667.828125,
+          "h": 693.625,
           "bottom": 844
         },
         "active": [
           {
             "w": 390,
-            "h": 667.828125
+            "h": 693.625
           }
         ],
         "tabs": [
@@ -211,13 +257,13 @@
         "bar": 73.78125,
         "stage": {
           "w": 390,
-          "h": 653.53125,
+          "h": 679.328125,
           "bottom": 844
         },
         "active": [
           {
             "w": 390,
-            "h": 653.53125
+            "h": 679.328125
           }
         ],
         "tabs": [
@@ -234,13 +280,13 @@
         "bar": 73.78125,
         "stage": {
           "w": 390,
-          "h": 653.53125,
+          "h": 679.328125,
           "bottom": 844
         },
         "active": [
           {
             "w": 390,
-            "h": 653.53125
+            "h": 679.328125
           }
         ],
         "tabs": [
@@ -340,40 +386,50 @@
       },
       "touch": {
         "shown": true,
-        "bottom": 628,
-        "vh": 668,
+        "bottom": 654,
+        "vh": 694,
         "right": 380,
         "vw": 390
       }
     }
   },
   "screenshots_sha256": {
-    "desktop-drive": "8806268ffb6912eed141f94ab702eb891aa4eb783ec834af195ebdc51c5a7cb3",
-    "desktop-rack": "4f514e5542d2e6aca73b405e901c2f39ee9e808b93f37b3a714ff93ca4e2ccf8",
-    "desktop-replay": "5a4bcaf2cb6a644ca8c26408c715bb9b6e560ca01543aee861d136c7a2d48db0",
-    "desktop-scoutqnx": "2e33133a81cb475d360c383a9ffcb804eddddef05968ca7ab38c257069d1f3e1",
-    "desktop-scoutqnx-transfer": "a89e3e6d014bf3d993537c0888466633465f49acaf423b02dbdbce9ef00bbeac",
-    "desktop-scout": "b40bbee97c9ece72a4e90ed33c29f95f023b95092c6e8ffe486006bcd68fe008",
-    "desktop-results": "1b92290373c5eb8814f8ee7983ea56b8c5aebd0f8d82df81f4283cd55d41df71",
-    "desktop-results-code": "b3e47c635bebde60ef5fb33b2dac295fceeb46719c8d6ae1820d5040e05e0f75",
-    "desktop-results-balanced": "3cfd2ce8c9ebbb772ee30f0c3f59c31c60165095203b5eecdf40377b1cf6e8e5",
-    "desktop-results-arm": "27fc7290adae5a0e56ec109dbca6d7e680718e3f40cdfb69fcc2b60327d85a14",
-    "desktop-results-scout": "faa24a6a3bcc524bb6890e3461a916e94f18cfde06048080720ec3e1fba449f1",
-    "desktop-results-service": "50bcb1ba9c018a21ea8bae4d2cddd0fb3a65d353833ae10045f9a4297050414a",
-    "desktop-results-service-table": "fc6c1e9e82862370451d03b40feff6eec5f5d455cd0125e24bfa15aadbac7169",
-    "mobile-drive": "90bd2f042a3826f299425eabe8e68fb45efe075920f5f8b82ff6ade32fff13a6",
-    "mobile-rack": "1a4e35d77535cfbbb60c5cc8d3b0d81b8c01246f8595102d942394b87e67b51e",
-    "mobile-replay": "a3869056341eb4b6d622bcf04c47d6f8dab6dc0505e8f0c82708c70c056fda00",
-    "mobile-scoutqnx": "c346751ec742a0075f3b3d9dbd47ec53799587423d70e909e5dc565bbdb414e5",
-    "mobile-scoutqnx-transfer": "14a8a1a2656e701c3ebe213aa41b694077a982c404e3b50f6fa8fa3f5fcf1515",
-    "mobile-scout": "66f287822bf7710807e940584421f3a5f322be761ba42165b7790c12db778ca5",
-    "mobile-results": "6d63562a90c97566dc7804b96b7470bdcdb5213241ccdfa5d4d24be0591eb3f0",
-    "mobile-results-code": "dee839973742f5f9c16d83c8cc5385246f21414dd809eef788610cba427fc229",
-    "mobile-results-balanced": "c21521d9f64856f1a4a259db3ae771281136eabed2bc223ef5b80e684349f04f",
-    "mobile-results-arm": "db02edeb306c51fd6c1112f2987791322f5532d521e5a41dfa1111381900665b",
-    "mobile-results-scout": "0419c4037c789084233b2a9d09d5d73ba7c7e37cab9156e87d8bc70c9151aae1",
-    "mobile-results-service": "e39287861dc2ab2b096e8b82e08bae35bc72aacc80c3026661650bb5a807aa7c",
-    "mobile-results-service-table": "762923c952b638476d0ac029c8f89f21d72178c604d45e602dba95306951b8a5"
+    "desktop-warehouse-aisle": "a61259afc59bd8bd8653b073539bbf7d92fffb3279c3ff2066dfd2bc96e20ea4",
+    "desktop-warehouse-overview": "41047410f1fa1463bc657eea53d5666daa0f21bc11c7597f19796881e27fc08c",
+    "desktop-warehouse-detail": "6226f9a6a5d3f6f5a2eff202245b9a655e95c983ee139ea56b32bf1703632961",
+    "desktop-drive": "a77d2131f3d7356b8f051865323867d7f0bf737b51938397729e7fc082e046d4",
+    "desktop-rack": "4496b77f5f7fcac4d92ff2faaec917af942ced0ead2beeed5c1e442243974c4f",
+    "desktop-replay": "1c08d8562d1d85ef48dc4586acdfcac02ffaaf13bdd213002de945572262ea27",
+    "desktop-scoutqnx": "24c673caf56be19cf990cb7d3568533fd9e74db424cec543eea3224415f01553",
+    "desktop-scoutqnx-transfer": "77153b72dfa7eec23d89559be0e4a4c276e699c8c66b40da69897ee13d5f448c",
+    "desktop-scout": "4b424b514987262cd100679d92c0ae9b36d52448b10598e07eb3e63b7d1da969",
+    "desktop-isaac": "eba3f51a6078f544cff9dc7bf29750095f85fcf2c5259df90500880bfa285c95",
+    "desktop-gpu-turn": "e65d19dbc83731704f5f81e61f5f62be2cff8c2c4e134467aad77bf9c250e63d",
+    "desktop-results": "44281f8e0880f90359ccfded1975a5e10d64b94fd976ea05cd0d6d34eb2996e8",
+    "desktop-results-code": "dadff6fec0a4fe2973332431d4e351524784213a34da35b3ecba6f43aca06a71",
+    "desktop-results-balanced": "b6f70efa5ad4371c34b01d7344d53dd74b441e3adb73c3cd91f985935c636cdc",
+    "desktop-results-arm": "71e054384866cf3a50524df281df30cce398c107af45f0d1454276366c1105da",
+    "desktop-results-scout": "63ac1e87d09cfcd8ee3b97c60e4ed15610872deb63b095da6fd3dbb89cd1b9f0",
+    "desktop-results-service": "f0050804826e24f34ed33a5099ef5121a5b51a52617e34d2e8a82fb7421683f9",
+    "desktop-results-service-table": "49fdf0fb634168caa7b840b6a30846c7bc28cda2f450954ce96420bd83ea5e59",
+    "mobile-warehouse-aisle": "c9af6d23c6e78ecb00b09c86a0417bbb579cb6bb7a11deec1b86ed5882fa1d4c",
+    "mobile-warehouse-overview": "5dcbdd646aaebfc793e3ff8714225c471f94331fbf456b77569656f1cbe924d1",
+    "mobile-warehouse-detail": "762bbf56124a4ad44bcc20468da9b26cb53f0683e1fdf22f31c5aab373720239",
+    "mobile-drive": "384ef3e96fe9a07cd1828ff30735588e25457a6fdfc94dafa35309c252451412",
+    "mobile-rack": "0394f6b010a1ceb747e36dbd93233698cdf5560930a6f342b54c7971bbc3797b",
+    "mobile-replay": "7075059ae7fcce5abaaf02f8483f10f1f9c3ac99010376acf612b0dd8311d07f",
+    "mobile-scoutqnx": "5f8128b3da737e79c257387a70018e71f40536c570c5ea736a02241c8a87a710",
+    "mobile-scoutqnx-transfer": "55c20811967f736ce388ef46ee3f841319fec4f9ec8169bf22d2ac93e9bb96ab",
+    "mobile-scout": "af4cf1254f98ec93a0308d7468be8e785f196d0000f34031908c162777f0189e",
+    "mobile-isaac": "e4fff3b5f082241f17eec573f3e9a75d9dd8094224d7086ae6119c030ed8b87d",
+    "mobile-gpu-turn": "5c092609f2f8215fbde8fb7ab2783faf9e0222f37b116a5cee0f6a2d35a000bb",
+    "mobile-results": "11574ffa8e23a5f0ecd9e487eaf01c1dbafd824d8639833477f42efa6f6035ac",
+    "mobile-results-code": "1bcf6791e0316e05a31fd3e11cad5d37180fb1a97297cb3f2e70be08f6a55c77",
+    "mobile-results-balanced": "a4559c6c9149b9798840e2654c56aea1d1e53e357be51014fb65a2a49999f07b",
+    "mobile-results-arm": "4ff71a63e5f26924b1ccbbafad50db8d5a38c93b49f14381dc77dd5702da5b60",
+    "mobile-results-scout": "356cbac2c84020479ddee24174a3cb790b2ae26f2246020abedc93bede288662",
+    "mobile-results-service": "44398050c0f73e44c8150d64dc987ed606ed1bf35d767b005f39fe3bd2110726",
+    "mobile-results-service-table": "f01802fc69af06f28e73a48d4b41ad5e040fb8b10928ceddfdde6603a037c6b2"
   },
   "browser": "Chrome/157.0.8103.80",
   "http_requests": 0,

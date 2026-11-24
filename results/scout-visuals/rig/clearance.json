@@ -1,0 +1,207 @@
+{
+  "schema": "loadwise-scout-skin-clearance/1",
+  "mode": "RECORDED REPLAY",
+  "geometry_page_sha256": "ec616245ec8282c8c6e6404e287d828300100f5cf4e7d4f9b2d40cc6da08af62",
+  "units": "millimetres for reported penetration depths",
+  "method": "Reference box corners and 36 by 20 sphere samples versus all unique rig vertices rounded to one micrometre; sampled source poses only.",
+  "trials": [
+    {
+      "index": 23,
+      "run": "scout-floor-2811080941e9605b",
+      "directory": "scout-balanced/native/fall/front/lever-1ms/motion",
+      "samples": 726,
+      "source_sha256": {
+        "frames.ndjson.gz": "b0213287228b5c236e8d26b1faa49d588d47e1faa4838503be9aba3978a8b33e",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 25,
+      "floor": {
+        "part": "left_lever/pad",
+        "time_s": 18.32,
+        "art_depth_mm": 0.000972561,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.000972561
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 3.92,
+        "art_depth_mm": 0.091511,
+        "reference_depth_mm": 0.091511,
+        "additional_mm": 0.0
+      }
+    },
+    {
+      "index": 24,
+      "run": "scout-floor-f17795a11b693068",
+      "directory": "scout-balanced/native/fall/back/wheels-1ms/motion",
+      "samples": 726,
+      "source_sha256": {
+        "frames.ndjson.gz": "d82738b947725ebe309f343f6840a4f25e8370707bf6a681b73dff8dbc2a7a93",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 25,
+      "floor": {
+        "part": "forearm_l/rail",
+        "time_s": 0.01,
+        "art_depth_mm": 0.0,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.0
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 3.92,
+        "art_depth_mm": 0.091511,
+        "reference_depth_mm": 0.091511,
+        "additional_mm": 0.0
+      }
+    },
+    {
+      "index": 25,
+      "run": "scout-floor-bc4b4cd5242d657c",
+      "directory": "scout-balanced/native/place/2g-1ms/motion",
+      "samples": 964,
+      "source_sha256": {
+        "frames.ndjson.gz": "db0f08ea1282ef97772ce55dd007972b62fd7edba1af952ec82cda9fdca902ca",
+        "world.sdf": "9a3925569647b8f221c1478e2665ddb56cdd23fd4111a2b359fd669a16b54f7f",
+        "geometry.json": "403a46d2621a4e8e12aebb95f7f449b5da08f26cdc8982754a3739e59cc3ab1e"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 25,
+      "floor": {
+        "part": "forearm_l/rail",
+        "time_s": 0.01,
+        "art_depth_mm": 0.0,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.0
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 4.04,
+        "art_depth_mm": 0.149527,
+        "reference_depth_mm": 0.149527,
+        "additional_mm": 0.0
+      }
+    },
+    {
+      "index": 26,
+      "run": "scout-floor-e1fcc29599437f9a",
+      "directory": "scout-balanced/native/place/4g-1ms/motion",
+      "samples": 964,
+      "source_sha256": {
+        "frames.ndjson.gz": "06e4359dc58f6813892c1f94ff11955ee81b836aef6ed17b7f75c0a6b1ef1ba8",
+        "world.sdf": "b97f14064a837b05466e31ae997089546b2249d6a0220300162f36305beff840",
+        "geometry.json": "142e7a4b887cbd893ac13005a0fff09e66fcf2cb15ec61325723bb1e502beddc"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 25,
+      "floor": {
+        "part": "forearm_l/rail",
+        "time_s": 0.01,
+        "art_depth_mm": 0.0,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.0
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 3.92,
+        "art_depth_mm": 0.091511,
+        "reference_depth_mm": 0.091511,
+        "additional_mm": 0.0
+      }
+    },
+    {
+      "index": 27,
+      "run": "scout-floor-2b44b49483067c7f",
+      "directory": "scout-balanced/native/place/8g-1ms/motion",
+      "samples": 964,
+      "source_sha256": {
+        "frames.ndjson.gz": "b2fc9e325a316ee75fc00194dae5077eb383c2da11ffb7dfe328ccb660651258",
+        "world.sdf": "b890285d9b9124c2f2e305723f67379bdd165f9fec8a54a7a5244026d059c6fd",
+        "geometry.json": "920f49d4abe4c2955889b4609f1d241d89e9e7c3d9ee6c86941f227d956d5344"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 25,
+      "floor": {
+        "part": "forearm_l/rail",
+        "time_s": 0.01,
+        "art_depth_mm": 0.0,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.0
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 3.92,
+        "art_depth_mm": 0.002572,
+        "reference_depth_mm": 0.002572,
+        "additional_mm": 0.0
+      }
+    },
+    {
+      "index": 28,
+      "run": "scout-floor-82f2b54f352930b8",
+      "directory": "scout-combined/lever-1ms",
+      "samples": 726,
+      "source_sha256": {
+        "frames.ndjson.gz": "cce00172f7de98f127a4bfc50bb7820edb9028c192cfd287373568d37a121463",
+        "world.sdf": "8429f6b33257c0a956342747ed6f6c816b4ca5fab0414a37e8e60c2c746ec13d",
+        "geometry.json": "727e3a83999db5fa849d2b048574e02a03ca2c8a84f2c48fa508c9d5e76a9317"
+      },
+      "fixture_boxes": 9,
+      "shape_groups": 18,
+      "floor": {
+        "part": "left_lever/pad",
+        "time_s": 18.48,
+        "art_depth_mm": 0.000157086,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.000157086
+      },
+      "fixture": {
+        "part": "pad_r/ledge",
+        "target": "source/support",
+        "time_s": 4.0,
+        "art_depth_mm": 0.544979,
+        "reference_depth_mm": 0.544588,
+        "additional_mm": 0.000391
+      }
+    },
+    {
+      "index": 29,
+      "run": "hands-893e3b977848a5d5",
+      "directory": "scout-hands-lipped/both-1ms",
+      "samples": 800,
+      "source_sha256": {
+        "poses.json.gz": "11f2f57a4769bd5c02620d82348e3facfe90ea141fcc4fb0b666f82482ac8907",
+        "world.sdf": "f6101055feb3ed483a811d321d8ce70779594a82baeec0b05c1af49376de197f"
+      },
+      "fixture_boxes": 2,
+      "shape_groups": 6,
+      "floor": {
+        "part": "forearm_l/rail",
+        "time_s": 0.01,
+        "art_depth_mm": 0.0,
+        "reference_depth_mm": 0.0,
+        "additional_mm": 0.0
+      },
+      "fixture": {
+        "part": "pad_l/ledge",
+        "target": "shelf/support",
+        "time_s": 2.84,
+        "art_depth_mm": 1.081786,
+        "reference_depth_mm": 1.081334,
+        "additional_mm": 0.000452
+      }
+    }
+  ],
+  "samples": 5870,
+  "maximum_additional_floor_mm": 0.000972561,
+  "maximum_additional_fixture_mm": 0.000452
+}

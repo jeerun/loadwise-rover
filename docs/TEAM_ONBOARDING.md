@@ -53,6 +53,8 @@ For the judging candidate, start with the [English handoff](../submission/HANDOF
 
 The canonical repository is [jeerun/loadwise-rover](https://github.com/jeerun/loadwise-rover). It is private and its default branch is `main`. The owner grants access using confirmed GitHub handles. Each teammate uses their own clone and their own authorized QNX account if target access is needed.
 
+For the GPU steering trial and English demo footage, open **QNX results** from the downloaded HTML. The steering trace and the 1080p replay are embedded. For packet-level reproduction use [the CUDA/QNX trial](../results/gpu-proposal/README.md) and [film verification](../results/replay-cameras/motion/README.md).
+
 ## First working session
 
 On a Windows x86-64 development machine, choose an ordinary local folder outside Drive, OneDrive and iCloud. Authenticate to GitHub with the account granted access. Run these commands in PowerShell.

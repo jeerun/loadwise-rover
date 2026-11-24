@@ -1,7 +1,11 @@
 # Engineering decisions
 
+The November 24 integration retains Gazebo Harmonic/DART for the judged flat-route comparison. The Isaac Sim 6.2.0 feasibility track derives its articulation from the same canonical SDF and uses the same native LW2 command source. Promotion requires turn/contact and timestep validation across all three loads. The recorded camera path has independent trace provenance and does not advance either physics backend. [Gazebo evidence](../results/native-recheck-20261124/README.md) · [Isaac checks](ISAAC.md) · [Camera transform validation](../results/replay-cameras/README.md)
+
 | Decision | Rationale and consequence |
 |---|---|
+| Give the workstation GPU the proposal and QNX the final motion decision | The CUDA kernels evaluate candidate arcs in parallel. QNX can cap the proposed curvature and the requested speed independently. A separate worker-shutdown trial verifies the invalid-input brake while physics continues. [Run records](../results/gpu-proposal/README.md) |
+| Photograph documented payload configurations in a warehouse built from original 3D geometry | A low camera can show tires, sensor housings and metal finishes on the low-centered rig. The overview shows the raised-offset rig. The physical path, profile and active native command are linked to the chosen image. [Source and camera record](../results/replay-cameras/industrial/gallery.json) |
 | Test one predeclared approach speed at the retained 0.45 m crossing | The normal and limited planners see traffic at the same range and request final commands from the same QNX binary. Parked-cart controls measure the delivery time cost. The moving trial must show an actual stopped encounter during overlap. [Plan and evaluation](../results/blind-corner/README.md) |
 | Add a counterbalanced fork experiment and keep the rack decision as the primary engineering comparison | A physically separate free pallet gives the loading sequence a measurable support test. The fork changes mass, COM and timing, so the 89 kg handling results have a separate dataset. The original three-profile rack campaign supplies the 48 kg mission comparisons. |
 | Preserve GuardianLab v0.1 | The MIT starter has an existing numerical suite, an independent plant, six reason codes and historical counterexamples. New route and wire interfaces are separately versioned. |

@@ -4,9 +4,9 @@
 <meta name="description" content="LoadWise Rover: drive the four-wheel cargo rover, replay the Gazebo runs steered by native QNX commands, watch the two-wheel scout balance and recover, and read the recorded QNX results.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3832'/%3E%3Cpath d='M6 25l5-18M13.5 25l5-18M21 25l5-18' stroke='%23e8b451' stroke-width='3.4'/%3E%3C/svg%3E">
 <title>LoadWise Rover</title><style>{{STYLE}}</style></head>
-<body data-view="drive" data-vehicle="cargo">
+<body data-view="warehouse" data-vehicle="cargo">
 <header class="hub-bar">
-  <a class="hub-brand" href="#cargo/drive" aria-label="LoadWise Rover, open the cargo rover"><span class="hub-mark" aria-hidden="true">///</span><strong>LoadWise</strong><span class="hub-word">Rover</span></a>
+  <a class="hub-brand" href="#cargo/warehouse" aria-label="LoadWise Rover, open the cargo rover"><span class="hub-mark" aria-hidden="true">///</span><strong>LoadWise</strong><span class="hub-word">Rover</span></a>
   <div class="hub-tabs" role="tablist" aria-label="Choose a vehicle or the QNX results">
     <button type="button" role="tab" id="tab-cargo" data-tab="cargo" aria-selected="true" aria-controls="hub-stage">
       <svg viewBox="0 0 34 22" aria-hidden="true"><rect x="7" y="4" width="20" height="14" rx="2"/><rect class="w" x="3" y="2" width="7" height="4" rx="1"/><rect class="w" x="24" y="2" width="7" height="4" rx="1"/><rect class="w" x="3" y="16" width="7" height="4" rx="1"/><rect class="w" x="24" y="16" width="7" height="4" rx="1"/></svg>
@@ -21,17 +21,20 @@
 </header>
 <div class="hub-sub" id="hub-sub">
   <div class="hub-modes" id="hub-modes-cargo" role="group" aria-label="Cargo rover view">
-    <button type="button" data-view="drive" aria-pressed="true"><b>Drive</b><small>Try the 3D yard yourself</small></button>
+    <button type="button" data-view="warehouse" aria-pressed="true"><b>Warehouse</b><small>Recorded floor cameras</small></button>
+    <button type="button" data-view="drive" aria-pressed="false"><b>Drive</b><small>Try the 3D yard yourself</small></button>
     <button type="button" data-view="rack" aria-pressed="false"><b>Compare loads</b><small>Same 30 kg, three racks</small></button>
     <button type="button" data-view="replay" aria-pressed="false"><b>QNX replay</b><small>Gazebo runs on real QNX commands</small></button>
   </div>
   <div class="hub-modes" id="hub-modes-scout" role="group" aria-label="Scout view" hidden>
+    <a class="wh-scout-inspect" href="Simulation-Library.html?view=inspection#scout-balanced/native/place/4g-1ms/motion">Inspect Scout in 3D ↗</a>
     <button type="button" data-view="scoutqnx" aria-pressed="false"><b>QNX replay</b><small>Falls and transfers on QNX commands</small></button>
     <button type="button" data-view="scout" aria-pressed="false"><b>Floor courses</b><small>Survey, cable and trolley, host control</small></button>
   </div>
   <p class="hub-note" id="hub-note" aria-live="polite"></p>
 </div>
 <main class="hub-stage" id="hub-stage" role="tabpanel" aria-labelledby="tab-cargo">
+  <section id="warehouse-panel" aria-label="Warehouse cameras and native trial inspector" tabindex="-1" hidden></section>
   <iframe id="frame-drive" title="Drive the four-wheel cargo rover in the 3D transfer yard" hidden></iframe>
   <iframe id="frame-rack" title="Recorded native QNX trials comparing payloads and motion policies" hidden></iframe>
   <iframe id="frame-replay" title="QNX replay: recorded Gazebo runs of the four-wheel cargo rover" hidden></iframe>

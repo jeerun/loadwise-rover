@@ -1,15 +1,16 @@
 # Single-page site
 
-Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on the **4-wheel Cargo Rover**. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab opens on its own **QNX replay**: recordings of the balanced scout with guided hands in which the QNX guest issued every wheel torque and lever reference. Its fall course holds eight falls, backward and forward, with **Watch balance**, **Watch fall** and the 2D side-view inset. Its transfer course holds three whole transfers, pick, carry and place, with specimens of 2, 4 and 8 g. **Floor courses** holds four recorded drives of the scout without its hands, under host control. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
+Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on **Warehouse**, with floor-level, overhead and chassis cameras. The run inspector shows the payload, recorded path and native QNX command for the selected shot. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab opens on its own **QNX replay**: recordings of the balanced scout with guided hands in which the QNX guest issued every wheel torque and lever reference. Its fall course holds eight falls, backward and forward, with **Watch balance**, **Watch fall** and the 2D side-view inset. Its transfer course holds three whole transfers, pick, carry and place, with specimens of 2, 4 and 8 g. **Floor courses** holds four recorded drives of the scout without its hands, under host control. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
 
 | View | Address | Source |
 | --- | --- | --- |
+| Cargo Rover · Warehouse | `#cargo/warehouse` | [Industrial camera captures](../replay-cameras/industrial/gallery.json), linked to two native QNX runs |
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
 | Cargo Rover · Compare loads | `#cargo/loads` | [Rack-Decision.html](../../submission/Rack-Decision.html), nine paired deliveries with native QNX commands and three nominal controls |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
 | Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), eleven native QNX / Gazebo trials with guided hands |
 | Scout · Floor courses | `#scout/floor` | [Scout-Floor.html](../../submission/Scout-Floor.html), four host-controlled Gazebo drives without hands |
-| QNX results | `#qnx-results` | Fifty-nine repository records read by the exporter |
+| QNX results | `#qnx-results` | Per-source hashes below each experiment, including the CUDA steering trial |
 
 The five demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D and Simulation-Desk stay valid. Scout-QNX and Scout-Floor are built for this page, and this folder's check is their browser evidence. [Scout-Factory.html](../../submission/Scout-Factory.html), the page with the earlier hands, is no longer embedded. It stays in the submission folder with its own receipt, and the results tab links to it. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
@@ -69,4 +70,6 @@ Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout fa
 
 ## Limits
 
-One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 13.5 MB because it carries the recordings. The local operator console does not serve this page.
+One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The browser receipt reports the exact file size. The page embeds the warehouse photos, native samples and 1080p turn film. The local operator console does not serve this page.
+
+**Warehouse and Vehicle Studio.** The landing page embeds the 140-frame industrial aisle movie and three full-resolution photos with an original-size inspection mode. The toolbar opens the [standalone studio](../../submission/Simulation-Library.html) by its sibling filename. Keep the two HTML files together when copying the console. [Industrial rendering and command alignment](../replay-cameras/industrial/README.md) · [Studio browser check](../studio/browser.json)

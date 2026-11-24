@@ -90,7 +90,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     const framed = (view, id) => `document.getElementById("frame-${view}").contentDocument.getElementById(${JSON.stringify(id)})`;
     const layout = async label => {
       const m = await evaluate(`(()=>{const stage=document.getElementById("hub-stage").getBoundingClientRect(),bar=document.querySelector(".hub-bar").getBoundingClientRect();
-        const active=[...document.querySelectorAll("#hub-stage>iframe:not([hidden]),#panel-results:not([hidden])")].map(e=>e.getBoundingClientRect());
+        const active=[...document.querySelectorAll("#hub-stage>iframe:not([hidden]),#panel-results:not([hidden]),#warehouse-panel:not([hidden])")].map(e=>e.getBoundingClientRect());
         return {doc:document.documentElement.scrollWidth,vw:innerWidth,vh:innerHeight,body:document.body.scrollHeight,bar:bar.height,stage:{w:stage.width,h:stage.height,bottom:stage.bottom},
           active:active.map(r=>({w:r.width,h:r.height})),tabs:[...document.querySelectorAll("[role=tab]")].map(t=>{const r=t.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth+.5&&r.height>=36;})};})()`);
       assert.ok(m.doc <= m.vw && m.body <= m.vh + 1, label + ": the page itself never scrolls");
@@ -103,16 +103,31 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
 
     // 1. The cargo rover is the first page.
     await cdp("Page.navigate", {url: file});
+    await wait(async () => (await hub())?.ready.warehouse, name + " warehouse opens by default");
+    assert.deepEqual((await hub()).visible, ["warehouse"]);
+    seen.layout_warehouse = await layout(name + " warehouse");
+    for (const key of ["aisle", "overview", "detail"]) {
+      await tap(top('#warehouse-panel button[data-camera="'+key+'"]'), "Warehouse " + key);
+      await wait(() => evaluate(`document.querySelector(".wh-photo").complete && document.querySelector(".wh-photo").naturalWidth >= 1920 && document.querySelector("#warehouse-panel").dataset.camera === ${JSON.stringify(key)}`), name + " warehouse photo");
+      const wh = results.warehouse.shots[key];
+      const inspector = await evaluate(`document.querySelector(".wh-side").textContent`);
+      assert.ok(inspector.includes(wh.run) && inspector.includes(wh.reason), "Warehouse pose and authority");
+      await shot(name + "-warehouse-" + key);
+    }
+    await evaluate(`([...document.querySelectorAll(".wh-tools button")].find(b=>b.textContent==="View at 100%").click(),true)`);
+    await wait(() => evaluate(`document.querySelector(".wh-zoom").open && document.querySelector(".wh-scroll img").clientWidth===1920`), name + " original pixels");
+    await evaluate(`(document.querySelector(".wh-zoom button").click(),true)`);
+    await tap(top('#hub-modes-cargo [data-view="drive"]'), "Manual drive");
     await wait(async () => (await hub())?.ready.drive, name + " drive ready");
     let state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["drive", "cargo", "cargo/drive", ["drive"]]);
-    assert.deepEqual(state.ready, {drive: true, rack: false, replay: false, scoutqnx: false, scout: false, results: false});
+    assert.deepEqual(state.ready, {warehouse: true, drive: true, rack: false, replay: false, scoutqnx: false, scout: false, results: false});
     assert.deepEqual(await evaluate(`[...document.querySelectorAll("[role=tab]")].map(t=>[t.id,t.getAttribute("aria-selected")])`),
       [["tab-cargo", "true"], ["tab-scout", "false"], ["tab-results", "false"]]);
     assert.match(await evaluate(`document.getElementById("tab-cargo").textContent`), /4-wheel Cargo Rover/);
     assert.match(await evaluate(`document.getElementById("tab-scout").textContent`), /2-wheel Scout/);
     assert.deepEqual(await evaluate(`[document.getElementById("hub-modes-scout").hidden,...[...document.querySelectorAll("#hub-modes-cargo button")].map(b=>[b.querySelector("b").textContent,b.getAttribute("aria-pressed")])]`),
-      [true, ["Drive", "true"], ["Compare loads", "false"], ["QNX replay", "false"]]);
+      [true, ["Warehouse", "false"], ["Drive", "true"], ["Compare loads", "false"], ["QNX replay", "false"]]);
     assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /not a Gazebo or QNX measurement/);
     await wait(() => inside("drive", "w.drive3d.state().yardTriangles>1000&&w.drive3d.state().renderedFrames>3"), name + " yard rendered");
     seen.layout_drive = await layout(name + " drive");
@@ -431,6 +446,25 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .tiles li").length`), 8);
     assert.equal(await evaluate(`document.querySelectorAll("#scout-on-qnx tbody tr").length`), 4);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .receipts tr").length`), results.receipts.length);
+    await evaluate(`(document.getElementById("isaac-trials").scrollIntoView({block:"start"}),true)`);
+    await wait(() => evaluate(`[...document.querySelectorAll("#isaac-trials img")].filter(img=>img.complete&&img.naturalWidth===1920).length === 2`), name + " offline RTX pair");
+    for (const row of results.isaac.rows) {
+      assert.ok((await evaluate(`document.getElementById("isaac-trials").textContent`)).includes(row.id));
+    }
+    for (const photo of results.isaac.photos) {
+      const caption = await evaluate(`[...document.querySelectorAll("#isaac-trials figcaption")].find(x=>x.textContent.includes(${JSON.stringify(photo.id)})).textContent`);
+      assert.ok(caption.includes("QNX command #" + photo.decision.sequence) && caption.includes(photo.decision.reason));
+    }
+    await wait(() => evaluate(`document.getElementById("turn-film").videoWidth === 1920 && Math.abs(document.getElementById("turn-film").duration - 11.96) < .05`), name + " offline film metadata");
+    await evaluate(`(document.getElementById("turn-film").currentTime = 3, true)`);
+    await wait(() => evaluate(`document.getElementById("turn-film").readyState >= 2 && !document.getElementById("turn-film").seeking`), name + " decoded offline film");
+    await shot(name + "-isaac");
+    await evaluate(`(document.getElementById("gpu-turn").scrollIntoView({block:"start"}),true)`);
+    const focus = results.gpu_turn.frames[results.gpu_turn.focus_index];
+    assert.ok((await evaluate(`document.querySelector("#gpu-turn [data-command]").textContent`)).includes("QNX command #" + focus.command_seq));
+    await shot(name + "-gpu-turn");
+    await evaluate(`(()=>{const el=document.getElementById("gpu-turn-timeline");el.value="0";el.dispatchEvent(new Event("input"));return true})()`);
+    assert.equal(await evaluate(`document.getElementById("gpu-turn").dataset.authority`),"HOST");
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .docked").length`), 7);
     assert.equal(await evaluate(`document.querySelectorAll("#panel-results .rolled").length`), 2);
     assert.ok(await evaluate(`(()=>{const p=document.getElementById("panel-results");return p.scrollWidth<=p.clientWidth&&p.scrollHeight>p.clientHeight;})()`), "results scroll vertically only");

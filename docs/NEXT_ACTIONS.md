@@ -1,5 +1,7 @@
 # Next executable work
 
+Open the [standing transfer](../submission/Simulation-Library.html?view=inspection#scout-balanced/native/place/4g-1ms/motion), [front fall](../submission/Simulation-Library.html?view=inspection#scout-balanced/native/fall/front/lever-1ms/motion) and [axle bench](../submission/Simulation-Library.html?view=inspection#leveling-study/active-2ms) on a second computer. Orbit near the moving support, pause and toggle the source shapes. Use the engineering inspector to compare the failure against the [shuttle's independent contact journal](../results/shuttle-crossing/README.md). Record the screen resolution, run ID, time and camera if a mesh appears to clip.
+
 ## Four-wheel review queue
 
 | Owner | Start here | Acceptance evidence |
@@ -9,6 +11,8 @@
 | Control and experiments | Review the turn-entry and stopping-distance flags in the [packet audit](../results/docking_diagnostics/report.md) before proposing a change to lookahead. | Show both flagged commands and their later physical outcomes, plus the fixed-policy reference. |
 | Operator UI | Open the [comparison](../submission/LoadWise-Rover.html#cargo/loads) on a second computer, switch all three profiles and export the offset run. | Two distinct trajectory IDs, a visible replay label and a legible chart on the reviewer’s display. |
 | Integration and release | Reproduce the feature branch independently, review the English cut, reconcile the Devpost fields and secure the owner's public-release instruction. | File checksums, runtime under 180 s, review signoff. Reserve December 13 from 19:00 UTC through the December 15 deadline for final reproduction and delivery. |
+
+The GPU team should begin from the 60 ms proposal-age cutoff in the [short bend and native packet trace](../results/gpu-proposal/README.md), reproduce the observed early stop, and measure the distribution on the intended workstation before changing its cadence. The next Isaac physics gate is a matched full-route trial with three rack profiles, independent wheel unloading, and a smaller-timestep repeat. The straight, signed steering, native expiry and static property results have separate [receipts](ISAAC.md). The [RTX replay](../results/replay-cameras/render.md) follows the existing Gazebo missions.
 
 The records below describe earlier work packages and their acceptance criteria.
 

@@ -110,6 +110,9 @@ jobs:
       - run: node operator_ui/check_pedestrians.cjs
       - run: python operator_ui/export_driving.py --check
       - run: python operator_ui/export_scout_native.py --check
+      - run: python -m gazebo_bridge.check_shuttle --check
+      - run: python operator_ui/export_shuttle.py --check
+      - run: node operator_ui/check_leveling_rig.cjs
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit

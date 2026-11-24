@@ -14,6 +14,8 @@ The traveling suspension demonstrator carries a rigid 30 kg load down a fixed 7%
 
 [Open the small scout and measured pick-and-place experiment](Scout-Transfer.html#pick-place) · [Watch the current English field report](LoadWise-Field-Report.mp4) · [Inspect the crossing comparison](Crossing-Timing.html) · [Inspect the adjustable-axle bench](Suspension-Lab.html). Native QNX drive receipts, host-only floor and suspension trials, and synthetic tabletop data each identify their own execution environment.
 
+The RTX 5080 also proposed steering during a short, independently recorded Isaac Sim trial. Its CUDA planner evaluated 65 arcs per request. Native QNX command #87 approved 0.80 m/s and reduced the proposed curvature. The workstation applied the approved command through finite wheel torque. The archived run stopped early after a missed planner deadline. [Native approval and physical observation](../results/gpu-proposal/audit.json) · [Recorded turn from the full Gazebo missions](../results/replay-cameras/motion/QNX-Turn.mp4)
+
 **Tagline**
 
 One cargo rack, three outcomes. Replay the control tick that changes a delivery on a QNX-governed rover.
@@ -21,6 +23,8 @@ One cargo rack, three outcomes. Replay the control tick that changes a delivery 
 **Category**
 
 Robotics & Medical
+
+**Development during the submission period.** The team started with the supplied MIT-licensed GuardianLab braking governor, a one-dimensional plant and historical host experiment records. Work recorded from November 23 onward added native QNX 8.0 execution and IPC, the versioned route protocol, finite Gazebo wheel actuation, matched payload trials, real process and guest faults, pose-based replay and this operator workflow. Development used AI-assisted implementation and debugging. The tracked code, run receipts and source attributions are available for team review. [Original kickoff](../docs/kickoff.json) · [Native implementation and receipts](../results/native-recheck-20261124/README.md) · [Assets and attribution](../docs/ASSETS.md)
 
 ## The problem
 

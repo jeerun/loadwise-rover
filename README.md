@@ -1,10 +1,26 @@
 # LoadWise Rover
 
+**Two mechanisms to inspect.** In Vehicle Studio, open **Scout handling → Pick and place · 4 g** to see the guided jaws above station A. The color-coded base, cantilever and small steel support explain where the specimen rests. In **Suspension → Active platforms**, scrub through the descent to see the plated test tables and telescoping front and rear axle guides. The two front rods share one physical axle command, as do the two rear rods. [Scout and station at 6.00 s](results/vehicle-atlas/26.jpg) · [Axle guides and floor pit](results/vehicle-atlas/17.jpg) · [Offline studio](submission/Simulation-Library.html) · [Before and after the station redesign](results/vehicle-atlas/station-before-after.jpg) · [Before and after the axle redesign](results/vehicle-atlas/leveling-before-after.jpg)
+
+**Machine crossing.** Two industrial transfer vehicles cross the playable yard. A separate Gazebo trial records a 48 kg rail-guided shuttle meeting a QNX-governed forklift. Early visibility left 217.35 mm of projected clearance and the forklift docked at 23.52 s. Late visibility produced right-tine contact at 10.598 s. [Drive the yard](submission/Drive-3D.html) · [Compare the physical trials](submission/Shuttle-Crossing.html)
+
+**Inspect the vehicles.** The offline Vehicle Studio lets you orbit the four-wheel rover, forklift, leveling axles and balancing scout across 30 archived physical trials. Use **Vehicle detail**, move the time slider and toggle **Show source shapes** to compare the rendered panels with the original experiment geometry. [Vehicle Studio](submission/Simulation-Library.html) · [Full-resolution chassis camera](results/replay-cameras/industrial/detail.jpg) · [Aisle film](results/replay-cameras/industrial/Aisle-Run.mp4)
+
 A warehouse rover carries a 30 kg box through a turn and a crossing. Moving that same box to a higher rack changes how hard the rover can turn or brake. An engineer selects a declared rack, runs a mission, and inspects what the **QNX motion governor** commanded and what happened to the load.
+
+[![A floor camera observes the low-centered cargo rover in the warehouse aisle](results/replay-cameras/industrial/aisle.jpg)](submission/LoadWise-Rover.html#cargo/warehouse)
+
+Open **Warehouse** in the offline console to change cameras, inspect the selected rack and see the native QNX command at the instant pictured. **Drive** opens the practice yard. **Compare loads** opens the measured missions. [Offline console](submission/LoadWise-Rover.html#cargo/warehouse) · [Original 3D scene and camera records](results/replay-cameras/industrial/gallery.json)
 
 **Compare loads** in the Cargo Rover tab to replay matched deliveries, inspect the first governed turn and export the two trajectories. In a fresh native trial the low rack docked in 4.94 simulated seconds with the adaptive policy and 6.62 with the fixed policy. For the raised, offset rack the times were 6.60 and 6.62 seconds. In the earlier three-block campaign that pair changed order between runs. [Open the offline comparison](submission/LoadWise-Rover.html#cargo/loads) · [New native runs](results/native-recheck-20261124/route01/report.md) · [Three-block campaign](results/qnx_curved_replicates/report.md)
 
-[![Recorded decisions for the raised, offset rack](results/rover-site/desktop-rack.jpg)](submission/LoadWise-Rover.html#cargo/loads)
+**A matched turn.** [View the split-screen frame](results/replay-cameras/motion/matched-turn.jpg)
+
+At 2.64 s both runs requested 3.15 m/s. With the offset rack, the adaptive QNX governor approved 0.99 m/s and the rover docked. The nominal ablation approved 3.15 m/s and the body rolled. Each image uses its own recorded trajectory and LW2 command #164. [Play the matched turn in 1080p](results/replay-cameras/motion/QNX-Turn.mp4) · [Inspect the commands and images](submission/LoadWise-Rover.html#qnx-results) · [Camera and source records](results/replay-cameras/render.md)
+
+**GPU steering, native QNX approval.** On the RTX 5080, a CUDA kernel scored 65 possible steering arcs for each proposal. In a short Isaac Sim bend with the raised, offset rack, native QNX command #87 reduced a 1.55 m/s request to 0.80 m/s and limited curvature from 1.406 to 1.203 m⁻¹. PhysX measured 0.799 m/s at that sample. The CPU independently checked all 245 GPU choices. The run stopped early when a proposal exceeded its 60 ms age limit. A paced repeat reached the scheduled brake with the same limit. [Repeat](results/gpu-proposal/paced-audit.json) The operator can scrub the recorded trial under **QNX results → Inspect GPU steering and QNX approval**. [Recorded proposals, native packets and measurements](results/gpu-proposal/README.md)
+
+**Isaac Sim feasibility.** A separate RTX workstation trial ran the same QNX binary against an Isaac Sim 6.2.0 PhysX articulation. The 48 kg rover traveled 0.885 m in the straight-line trial. Killing the native process during motion triggered a finite host brake at both tested timesteps. Gazebo remains the source for the full three-profile mission results. [Installation and measured scope](docs/ISAAC.md) · [Native packet-to-actuation audit](results/isaac-feasibility/audit.json)
 
 [Watch the 2:46 English judging film](submission/Core-Trials.mp4) · [English captions](submission/Core-Trials.srt) · [Earlier field report](submission/LoadWise-Field-Report.mp4) · [Second-computer walkthrough](submission/REVIEW.md) · [Judge entry](submission/ENTRY.md)
 
@@ -42,7 +58,7 @@ Two small arms close around a free 2 g specimen while the scout balances. Flat f
 
 ## Drive the yard
 
-[Download the playable 3D yard](https://github.com/jeerun/loadwise-rover/raw/refs/heads/main/submission/Drive-3D.html) and open it in Chrome or Edge. Start an autonomous delivery through slalom gates with pedestrians, then take the controls with WASD or the on-screen pedals. Use **Cockpit**, **Chase** or **Orbit** and drag to look around. The doorway opens onto a modeled dispatch apron with real camera parallax. The yard runs a local, finite-motion browser model. [See the dock from the driver station](results/driving-game/dock-apron.png). The [QNX chicane experiment](submission/Chicane-Challenge.html) replays the native vehicle physics with its original decisions and contact evidence. [Watch the 32.5-second practice run](submission/Drive-Practice.mp4) · [Control tests and camera views](results/driving-game/README.md)
+[Open the playable 3D yard](submission/Drive-3D.html) and open it in Chrome or Edge. Start an autonomous delivery through slalom gates with crossing industrial vehicles, then take the controls with WASD or the on-screen pedals. Use **Cockpit**, **Chase** or **Orbit** and drag to look around. The doorway opens onto a modeled dispatch apron with real camera parallax. The yard runs a local, finite-motion browser model. [See the dock from the driver station](results/driving-game/dock-apron.png). The [QNX chicane experiment](submission/Chicane-Challenge.html) replays the native vehicle physics with its original decisions and contact evidence. [Watch the archived 32.5-second pedestrian practice run](submission/Drive-Practice.mp4) · [Control tests and camera views](results/driving-game/README.md)
 
 ## Open the experiments
 

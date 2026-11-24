@@ -1,0 +1,36 @@
+{
+  "schema": "loadwise-leveling-visual-guide/1",
+  "status": "PASS",
+  "units": "mm",
+  "checked_struts_per_sample": 4,
+  "cases": [
+    {
+      "directory": "leveling-study/active-2ms",
+      "samples": 213,
+      "engagement_min_mm": 52.628177722473694,
+      "engagement_max_mm": 87,
+      "max_axis_error_mm": 0.00008020857207095284
+    },
+    {
+      "directory": "leveling-study/locked-2ms",
+      "samples": 213,
+      "engagement_min_mm": 76.49997037339362,
+      "engagement_max_mm": 76.50087223302928,
+      "max_axis_error_mm": 0.00011974708380893796
+    },
+    {
+      "directory": "leveling-climb-native/motion",
+      "samples": 333,
+      "engagement_min_mm": 52.70155128080433,
+      "engagement_max_mm": 87,
+      "max_axis_error_mm": 0.000435134138140363
+    },
+    {
+      "directory": "leveling-native/motion",
+      "samples": 333,
+      "engagement_min_mm": 52.97366271536955,
+      "engagement_max_mm": 87,
+      "max_axis_error_mm": 0.0004605055211474744
+    }
+  ]
+}

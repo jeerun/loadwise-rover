@@ -6,8 +6,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from isaac_bridge.command_witness import for_frame
+from operator_ui.gpu_turn_records import build as gpu_turn_records
+from operator_ui.warehouse_records import build as warehouse_records
+
 STATIC = ROOT / "operator_ui/static"
 OUTPUT = ROOT / "submission/LoadWise-Rover.html"
 # The site embeds these files byte for byte. Their own browser receipts stay valid.
@@ -497,6 +503,49 @@ def service(receipts, guest):
                         receipts.record(stall_path)]}
 
 
+def isaac_trials(receipts):
+    base = "results/isaac-feasibility/"
+    audit = {row["run_id"]: row for row in receipts.json(base + "audit.json")}
+    proof = receipts.json("results/native-recheck-20261124/proof01/proof.json")
+    rows = []
+    for directory in ("native-2ms", "loss-2ms", "loss-1ms"):
+        path = base + directory + "/report.json"
+        trial = receipts.json(path)
+        row = audit[trial["run_id"]]
+        check(trial["status"] == row["status"] == "PASS" and row["mode"] == "native QNX"
+              and row["matched_native_proof"] == proof["run_id"]
+              and trial["qnx_sha256"] == row["native_sha256"] == proof["local_bundle_sha256"]["route_governord"]
+              and trial["physics_device"] == "cpu" and all(trial["checks"].values()), "Invalid Isaac witness: " + path)
+        rows.append({"id": trial["run_id"], "step_ms": trial["dt"] * 1000, "rtf": row["rtf"],
+                     "native_samples": row["native_owned_samples_joined"], "host_samples": row["host_fallback_samples"],
+                     "displacement": trial["displacement_m"],
+                     "fault": row.get("fault_response"), "record": receipts.record(path)})
+    photos = []
+    render = receipts.json("results/replay-cameras/render.json")
+    for key in ("dock", "roll"):
+        pose = receipts.json("results/replay-cameras/" + key + ".json")
+        shot, = [s for s in render["shots"] if s["run_id"] == pose["run_id"] and s["camera"] == "Turn"]
+        check(shot["stage_sha256"] == pose["stage_sha256"] and shot["file"] == key + "-turn.jpg",
+              "Render and recorded trajectory disagree: " + key)
+        photo = receipts.raw("results/replay-cameras/" + shot["file"])
+        check(sha(photo) == shot["sha256"], "Rendered image digest mismatch")
+        decision = for_frame(pose["policy"], shot["time_sim_s"])
+        check(decision["run_id"] == pose["run_id"] and decision["authority"] == "QNX"
+              and decision["sample_time_s"] == shot["time_sim_s"], "No matching native decision for the exposed frame")
+        photos.append({"decision": decision, "id": pose["run_id"], "policy": pose["policy"], "sim_s": shot["time_sim_s"],
+                       "data": "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii")})
+    turns = [s for s in render["shots"] if s["camera"] == "Turn"]
+    check(len(turns) == 2 and turns[0]["camera_world_matrix"] == turns[1]["camera_world_matrix"]
+          and photos[0]["sim_s"] == photos[1]["sim_s"], "Unmatched turn camera or sample time")
+    directory = "results/replay-cameras/motion/"
+    capture = receipts.json(directory + "receipt.json")
+    film = receipts.raw(directory + "QNX-Turn.mp4")
+    check(capture["mode"] == "RECORDED REPLAY" and capture["physics_steps"] == 0
+          and capture["movie_sha256"] == sha(film), "Recorded turn film differs from its receipt")
+    return {"rows": rows, "photos": photos, "render": receipts.record("results/replay-cameras/render.json"),
+            "film": "data:video/mp4;base64," + base64.b64encode(film).decode("ascii")}
+
+
 def results():
     receipts = Receipts()
     native = suite(receipts)
@@ -511,6 +560,9 @@ def results():
             "service": service(receipts, native["guest"]),
             "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
             "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}
+    data["isaac"] = isaac_trials(receipts)
+    data["gpu_turn"] = gpu_turn_records(receipts)
+    data["warehouse"] = warehouse_records(receipts)
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]
     return data
 
@@ -543,10 +595,10 @@ def render():
         if key == "replay":
             summary = replay_summary(text, evidence["chicane"])
     side = (STATIC / "rover_hub_side.js").read_text(encoding="utf-8")
-    script = (STATIC / "rover_hub.js").read_text(encoding="utf-8")
+    script = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in ("gpu_turn.js", "warehouse.js", "rover_hub.js"))
     check("</script" not in side.lower() and "</script" not in script.lower(), "Unexpected script boundary in the site sources")
     manifest = {"schema": "loadwise-rover-site/1", "pages": pages, "replay": summary}
-    values = {"STYLE": (STATIC / "rover_hub.css").read_text(encoding="utf-8"), "MANIFEST": embed(manifest),
+    values = {"STYLE": "\n".join((STATIC / n).read_text(encoding="utf-8") for n in ("rover_hub.css", "warehouse.css")), "MANIFEST": embed(manifest),
               "RESULTS": embed(evidence), "SIDE": embed(side), "PAGES": "\n".join(blocks), "SCRIPT": script}
     template = (STATIC / "rover_hub.html").read_text(encoding="utf-8")
     check(sorted(re.findall(r"\{\{([A-Z]+)\}\}", template)) == sorted(values), "Template markers differ from the site parts")
