@@ -1,0 +1,199 @@
+{
+  "schema": "loadwise-shuttle-crossing-audit/1",
+  "runs": {
+    "host-late-1ms": {
+      "run_id": "cross-1c52eac36b583f66",
+      "scenario": "late",
+      "step_s": 0.001,
+      "outcome": "protected_boundary_overrun",
+      "mission_pass": false,
+      "source_dirty": true,
+      "ticks": 548,
+      "native_replies": null,
+      "first_contact_sim_s": 10.596,
+      "first_contact_pair": [
+        "cross_cart::cart::cart_body",
+        "rover::fork::tine_right"
+      ],
+      "contact_packets": 105,
+      "shuttle_y_range_m": [
+        -1.38,
+        -0.2249978142013629
+      ],
+      "min_gap_m": 0.0,
+      "sensor_sim_s": 10.42,
+      "reserve_crossed_sim_s": 10.46,
+      "stopped_sim_s": 10.66,
+      "dock_sim_s": null,
+      "visual_parts": 54,
+      "trace_sha256": "65b983c5961e3e2aa165ff270783ead173652676ce13fe777aee24cca3a14145"
+    },
+    "host-late-1ms-repeat": {
+      "run_id": "cross-9a53a6368ca37373",
+      "scenario": "late",
+      "step_s": 0.001,
+      "outcome": "protected_boundary_overrun",
+      "mission_pass": false,
+      "source_dirty": true,
+      "ticks": 548,
+      "native_replies": null,
+      "first_contact_sim_s": 10.596,
+      "first_contact_pair": [
+        "cross_cart::cart::cart_body",
+        "rover::fork::tine_right"
+      ],
+      "contact_packets": 105,
+      "shuttle_y_range_m": [
+        -1.38,
+        -0.22499781420137643
+      ],
+      "min_gap_m": 0.0,
+      "sensor_sim_s": 10.42,
+      "reserve_crossed_sim_s": 10.46,
+      "stopped_sim_s": 10.66,
+      "dock_sim_s": null,
+      "visual_parts": 54,
+      "trace_sha256": "d36621f974bac648d4485ac54874b393cb889823ac3fbed79904f09fdc24fc0f"
+    },
+    "host-late-2ms": {
+      "run_id": "cross-47d3a1a31aa9c643",
+      "scenario": "late",
+      "step_s": 0.002,
+      "outcome": "protected_boundary_overrun",
+      "mission_pass": false,
+      "source_dirty": true,
+      "ticks": 548,
+      "native_replies": null,
+      "first_contact_sim_s": 10.598,
+      "first_contact_pair": [
+        "cross_cart::cart::cart_body",
+        "rover::fork::tine_right"
+      ],
+      "contact_packets": 202,
+      "shuttle_y_range_m": [
+        -1.38,
+        -0.21025773106345835
+      ],
+      "min_gap_m": 0.0,
+      "sensor_sim_s": 10.42,
+      "reserve_crossed_sim_s": 10.46,
+      "stopped_sim_s": 10.64,
+      "dock_sim_s": null,
+      "visual_parts": 54,
+      "trace_sha256": "c25a0ff697c39889412ab3fc2c3ac52165475776fb801f061335a27ab67102ef"
+    },
+    "host-yield-1ms": {
+      "run_id": "cross-bc050bc41710ef67",
+      "scenario": "yield",
+      "step_s": 0.001,
+      "outcome": "docked",
+      "mission_pass": true,
+      "source_dirty": true,
+      "ticks": 1176,
+      "native_replies": null,
+      "first_contact_sim_s": null,
+      "first_contact_pair": null,
+      "contact_packets": 0,
+      "shuttle_y_range_m": [
+        -1.38,
+        1.490683046549556
+      ],
+      "min_gap_m": 0.21719776586277417,
+      "sensor_sim_s": 8.94,
+      "reserve_crossed_sim_s": null,
+      "stopped_sim_s": 10.88,
+      "dock_sim_s": 23.52,
+      "visual_parts": 54,
+      "trace_sha256": "17b57ac8ba675c8152083125f41b67bf5047c6816df412d486f00db6c278cf64"
+    },
+    "host-yield-2ms": {
+      "run_id": "cross-be97e964f8911351",
+      "scenario": "yield",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "mission_pass": true,
+      "source_dirty": true,
+      "ticks": 1176,
+      "native_replies": null,
+      "first_contact_sim_s": null,
+      "first_contact_pair": null,
+      "contact_packets": 0,
+      "shuttle_y_range_m": [
+        -1.38,
+        1.4906225517139569
+      ],
+      "min_gap_m": 0.21734929092369226,
+      "sensor_sim_s": 8.94,
+      "reserve_crossed_sim_s": null,
+      "stopped_sim_s": 10.88,
+      "dock_sim_s": 23.52,
+      "visual_parts": 54,
+      "trace_sha256": "c625754f417d124531de0d5ef79bd666793850dda0dac55c8b1779b84eba1dc3"
+    },
+    "qnx-late-2ms": {
+      "run_id": "cross-9f03cd1702037f36",
+      "scenario": "late",
+      "step_s": 0.002,
+      "outcome": "protected_boundary_overrun",
+      "mission_pass": false,
+      "source_dirty": true,
+      "ticks": 548,
+      "native_replies": 1096,
+      "first_contact_sim_s": 10.598,
+      "first_contact_pair": [
+        "cross_cart::cart::cart_body",
+        "rover::fork::tine_right"
+      ],
+      "contact_packets": 202,
+      "shuttle_y_range_m": [
+        -1.38,
+        -0.2102577310634588
+      ],
+      "min_gap_m": 0.0,
+      "sensor_sim_s": 10.42,
+      "reserve_crossed_sim_s": 10.46,
+      "stopped_sim_s": 10.64,
+      "dock_sim_s": null,
+      "visual_parts": 54,
+      "trace_sha256": "b6034851d9aff9fbc98227bc55ec01fd1790daf8685948111dc48a0acbbb868e"
+    },
+    "qnx-yield-2ms": {
+      "run_id": "cross-13d3105f4877b55c",
+      "scenario": "yield",
+      "step_s": 0.002,
+      "outcome": "docked",
+      "mission_pass": true,
+      "source_dirty": true,
+      "ticks": 1176,
+      "native_replies": 2352,
+      "first_contact_sim_s": null,
+      "first_contact_pair": null,
+      "contact_packets": 0,
+      "shuttle_y_range_m": [
+        -1.38,
+        1.4906225517139569
+      ],
+      "min_gap_m": 0.21734929092369226,
+      "sensor_sim_s": 8.94,
+      "reserve_crossed_sim_s": null,
+      "stopped_sim_s": 10.88,
+      "dock_sim_s": 23.52,
+      "visual_parts": 54,
+      "trace_sha256": "7c6cd8e24b55355a5e801e1974810e587bb5ad3ae4dd260fd4a9ba41bbcd3436"
+    }
+  },
+  "comparisons": {
+    "yield": {
+      "host_native_trace_bytes_equal": false,
+      "max_host_native_rover_xy_difference_m": 1.1049304053588488e-13,
+      "timestep_gap_delta_m": 0.0001515250609180896,
+      "timestep_consistent": true
+    },
+    "late": {
+      "host_native_trace_bytes_equal": false,
+      "max_host_native_rover_xy_difference_m": 6.661340120310587e-16,
+      "timestep_gap_delta_m": 0.0,
+      "timestep_consistent": true
+    }
+  }
+}

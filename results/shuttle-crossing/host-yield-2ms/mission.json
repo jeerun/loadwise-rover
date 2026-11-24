@@ -1,0 +1,189 @@
+{
+  "schema": "loadwise-crossing-mission/1",
+  "scenario": "yield",
+  "profile": "high",
+  "run_id": "cross-be97e964f8911351",
+  "producer": "host-cpp-lockstep",
+  "step_s": 0.002,
+  "control_step_s": 0.02,
+  "clock": "Gazebo simulation seconds since initial release",
+  "drive_command_delay_s": 0.08,
+  "reveal_gap_m": 1.5,
+  "engine": "Gazebo Sim 8 / DART",
+  "policy": "adaptive",
+  "events": {
+    "detect": 8.94,
+    "brake": 9.74,
+    "stop": 10.88,
+    "closest": 12.42,
+    "clear": 13.92,
+    "resume": 14.040000000000001,
+    "dock": 23.52,
+    "overrun": null
+  },
+  "phase_transitions": [
+    {
+      "phase": "settle",
+      "time_s": 0.02
+    },
+    {
+      "phase": "insert",
+      "time_s": 0.5
+    },
+    {
+      "phase": "lift",
+      "time_s": 4.34
+    },
+    {
+      "phase": "carry",
+      "time_s": 7.9
+    }
+  ],
+  "outcome": "docked",
+  "terminal": {
+    "tick": 1175,
+    "time_s": 23.52,
+    "phase": "carry",
+    "x_m": 6.060022494820732,
+    "y_m": 4.029492714344535,
+    "s_m": 9.071749224799685,
+    "yaw_deg": 90.00321307097859,
+    "roll_deg": -2.959788671206166e-11,
+    "pitch_deg": 1.2596770285518232e-05,
+    "speed_mps": 0.02675613654165439,
+    "fork_q_m": 0.44999999933471707,
+    "pallet_bottom_m": 0.42799964678537494,
+    "pallet_forward_m": 0.6952351597523933,
+    "pallet_left_m": -9.68123745589989e-07,
+    "cart_x_m": 3.8,
+    "cart_y_m": 1.4200031316615114,
+    "front_gap_m": -2.79499680856462,
+    "lateral_gap_m": 2.5269784741635313,
+    "gap_m": 3.0595994996369775,
+    "sensor_visible": false,
+    "occupied": false,
+    "hold": false,
+    "clear_samples": 5,
+    "stop_distance_input_m": 0.1205072856554672,
+    "nominal_mps": 0.0,
+    "issued_target_mps": 0.0,
+    "issued_reason": "CLEAR",
+    "applied_tick": 1171,
+    "target_mps": 0.0,
+    "reason": "CLEAR",
+    "force_n": -19.844134601727003,
+    "steer_reason": "CLEAR",
+    "curvature_1pm": -1.19979559262e-05,
+    "rail_force_n": -0.004852144323957634
+  },
+  "samples": 1176,
+  "commands": 2352,
+  "checks": {
+    "docked": true,
+    "load_retained": true,
+    "protected_margin_respected": true,
+    "stopped_and_rearmed": true
+  },
+  "passed": true,
+  "contacts": {
+    "schema": "loadwise-crossing-contacts/1",
+    "topic": "/loadwise/crossing/contact",
+    "transport": "gz-transport13",
+    "message_type": "gz.msgs.Contacts",
+    "message_count": 0,
+    "contacts": [],
+    "entities": {
+      "7": "ground::floor::ground",
+      "11": "rover::base::deck",
+      "15": "rover::wheel_fl::tire",
+      "19": "rover::wheel_fr::tire",
+      "23": "rover::wheel_rl::tire",
+      "27": "rover::wheel_rr::tire",
+      "32": "rover::mast_assembly::counterweight",
+      "33": "rover::mast_assembly::mast_left",
+      "34": "rover::mast_assembly::mast_right",
+      "39": "rover::fork::carriage",
+      "40": "rover::fork::tine_left",
+      "41": "rover::fork::tine_right",
+      "59": "pallet::load::pallet_deck",
+      "60": "pallet::load::runner_left",
+      "61": "pallet::load::runner_center",
+      "62": "pallet::load::runner_right",
+      "63": "pallet::load::cargo",
+      "120": "cross_cart::cart::cart_body"
+    },
+    "packets_sha256": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+    "clock": "Gazebo contact message header in simulated seconds",
+    "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation."
+  },
+  "min_projected_gap_m": 0.21734929092369226,
+  "min_carry_pallet_clearance_m": 0.4279813245932173,
+  "loaded_parameters": {
+    "mass_kg": 89.0,
+    "com_m": [
+      0.24416292134831463,
+      0.0,
+      0.43113483146067416
+    ],
+    "inertia_kg_m2": [
+      [
+        3.7173899236891392,
+        0.0,
+        -4.610025794943821
+      ],
+      [
+        0.0,
+        17.50370435299625,
+        0.0
+      ],
+      [
+        -4.610025794943821,
+        0.0,
+        15.840362845973786
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "controller_sha256": "f01bbf10c48c533daababf760f3bba25cab0d3f4ef5fac5fa65d3f44d66e68b2",
+  "source_revision": "a96ec3f005cd17ebcb3b66829cf40f1f37b67b83",
+  "source_sha256_lf": {
+    "sim/crossing_world.py": "dd54994dfddf1e7017d4c7899b2330f521f84d05c770a0c243345a9f9df788b1",
+    "gazebo_bridge/crossing_trial.py": "9652779e8db37012ccb488044fc47b7874583eb8ac6af91be212af5c795d35ae",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "results/crossing/plan.json": "13357d44b8327f387c8ef656d74922a0a2a8fa0a79ea32b09dba503dcca49ea4",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d"
+  },
+  "artifact_sha256": {
+    "world.sdf": "c28328d6a9bb4cd4ddba7d657faf7071ca243161648ca15968d617c33d74019d",
+    "trace.csv": "c625754f417d124531de0d5ef79bd666793850dda0dac55c8b1779b84eba1dc3",
+    "commands.json.gz": "97c7ceeddc1006206c8fa0b2012ec1f5f2bb66ce6c7d3c1cbc8056cb5a0201bd",
+    "poses.json.gz": "1d30021157eb58a344429ff2bd12a9185a611509ed1951753644d2680a85d117",
+    "contacts.json": "b0cd15601f562ad33bcc2ace211ca142d510067e8ebac083b6b7611a478e9fd4"
+  },
+  "crossing_actor": "shuttle",
+  "actor_mass_kg": 48.0,
+  "actor_dimensions_m": [
+    0.58,
+    0.82,
+    0.5
+  ],
+  "actor_com_m": [
+    0.0,
+    0.0,
+    0.33
+  ],
+  "experiment_plan_sha256": "b9f0db0f15638d135c2b00f4de1fb074a05e396d8839322d0502757767321232",
+  "source_dirty": true
+}

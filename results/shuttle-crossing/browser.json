@@ -1,0 +1,50 @@
+{
+  "schema": "loadwise-offline-crossing-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "html_sha256": "52e70aa342adee040ba0fbd378962c031963208dd506f12885c5615b1b41e874",
+  "screenshot_sha256": "a6fcf5284f14594e2b7049b57d2d3aeefd0975cb96f0f4986238069f16ab7a7e",
+  "http_requests": 0,
+  "mobile_viewport_px": 390,
+  "horizontal_overflow": false,
+  "keyboard_selector_and_scrub": true,
+  "exported_run_id": "cross-13d3105f4877b55c",
+  "cases": {
+    "yield": {
+      "run_id": "cross-13d3105f4877b55c",
+      "outcome": "docked",
+      "markers": {
+        "detect": 8.94,
+        "brake": 9.74,
+        "stop": 10.88,
+        "closest": 12.42,
+        "clear": 13.92,
+        "resume": 14.040000000000001,
+        "dock": 23.52,
+        "reply": 9.66
+      }
+    },
+    "late": {
+      "run_id": "cross-9f03cd1702037f36",
+      "outcome": "protected_boundary_overrun",
+      "markers": {
+        "detect": 10.42,
+        "brake": 10.5,
+        "stop": 10.64,
+        "closest": 10.6,
+        "overrun": 10.46,
+        "reply": 10.42,
+        "contact": 10.598
+      }
+    }
+  },
+  "warehouse": {
+    "type": "shuttle-painted",
+    "caseName": "yield",
+    "run": "cross-13d3105f4877b55c",
+    "frame": 543,
+    "time_s": 10.880000114440918,
+    "camera": "follow",
+    "triangles": 136054,
+    "links": 8
+  }
+}

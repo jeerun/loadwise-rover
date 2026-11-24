@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--proof", type=Path, default=ROOT / "results/qnx_native/trial04/proof.json")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--scenario", choices=("clear", "yield", "late"), required=True)
+    parser.add_argument("--actor", choices=("cart", "shuttle"), default="cart")
     parser.add_argument("--step", type=float, choices=(.001, .002), default=.002)
     parser.add_argument("--blind-corner", choices=("ordinary", "zoned"))
     parser.add_argument("--cart-offset", type=float, help="Use a predeclared cart start offset in simulated seconds")
@@ -31,7 +32,7 @@ def main():
             native.receipt.update(blind_strategy=args.blind_corner, zone_owner="Host route planner")
         run_trial(args.out, args.scenario, args.step, native.exchange, "qnx-lockstep", run_id,
                   native.receipt["route_governor_sha256"], blind_strategy=args.blind_corner,
-                  timing_offset=args.cart_offset)
+                  timing_offset=args.cart_offset, actor=args.actor)
         native.bind_trial(args.out)
         mission = json.loads((args.out/"mission.json").read_bytes())
         for name, expected in mission["artifact_sha256"].items():

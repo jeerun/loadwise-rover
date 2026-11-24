@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from gazebo_bridge.forklift_trial import (CommandLog, Rover, clamp, compressed_json, digest, gz,
                                          lowest_runner, nearest, point, pose_vector, speed_command, write_json)
 from scripts.provenance import source_sha256
-from sim.crossing_world import BODY, CART_X, START_Y, crossing_world
+from sim.crossing_world import ACTORS, BODY, CART_X, START_Y, crossing_world
 from sim.forklift_world import FORK, HEIGHTS, LOAD, PALLET_X, PICKUP_X, loaded_parameters
 from sim.run_route import BINARY, DELAY, DT, END, TURN_START, govern_curvature
 
@@ -38,12 +38,12 @@ def projected_bounds(pose, parts, axis):
     return low, high
 
 
-def crossing_gaps(poses):
+def crossing_gaps(poses, body=BODY):
     boxes = []
     for axis in (0,1):
         fork = projected_bounds(poses[1], FORK, axis)
         load = projected_bounds(poses[2], LOAD, axis)
-        cart = projected_bounds(poses[-1], (BODY,), axis)
+        cart = projected_bounds(poses[-1], (body,), axis)
         boxes.append((min(fork[0],load[0]),max(fork[1],load[1]),*cart))
     rx0,rx1,cx0,cx1 = boxes[0]
     ry0,ry1,cy0,cy1 = boxes[1]
@@ -93,7 +93,7 @@ class Pickup:
 
 
 def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256, reveal_gap=None,
-              blind_strategy=None, timing_offset=None):
+              blind_strategy=None, timing_offset=None, actor="cart"):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     plan = json.loads(PLAN.read_bytes())
     case = plan["scenarios"][scenario]
@@ -120,7 +120,8 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
     out = Path(out)
     if not out.is_dir() or any((out/f).exists() for f in ("trace.csv","world.sdf","mission.json","contacts.json")):
         raise ValueError("Choose a new trial directory")
-    (out/"world.sdf").write_bytes(crossing_world(step).encode())
+    body = ACTORS[actor]
+    (out/"world.sdf").write_bytes(crossing_world(step, actor).encode())
     contact = ContactRecorder()
     fixture = gz.TestFixture(str((out/"world.sdf").resolve()))
     p = loaded_parameters("high")
@@ -184,7 +185,7 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                 longitudinal,lateral=co*(px-x)+si*(py-y),-si*(px-x)+co*(py-y)
                 clearance=lowest_runner(poses[2])
                 s,cross=nearest(x-PICKUP_X,y)
-                front,side,gap=crossing_gaps(poses)
+                front,side,gap=crossing_gaps(poses, body)
                 nominal=pickup.update(t,x,speed,q,dq,clearance,longitudinal,lateral)
                 requested=0.
                 carry=pickup.phase=="carry"
@@ -311,6 +312,11 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
                 artifact_sha256={name:digest(out/name) for name in ("world.sdf","trace.csv","commands.json.gz","poses.json.gz","contacts.json")})
     if blind_strategy:
         result.update(blind_strategy=blind_strategy, approach_zone=zone, blind_plan_sha256=digest(BLIND_PLAN))
+    if actor == "shuttle":
+        plan_path = ROOT/"results/shuttle-crossing/plan.json"
+        result.update(crossing_actor=actor, actor_mass_kg=body[1], actor_dimensions_m=body[2], actor_com_m=body[3],
+                      experiment_plan_sha256=digest(plan_path),
+                      source_dirty=bool(subprocess.check_output(["git","status","--porcelain","--untracked-files=normal"],cwd=ROOT)))
     if timing_offset is not None:
         result.update(timing_offset_s=timing_offset, cart_start_s=cart_start, timing_plan_sha256=digest(TIMING_PLAN))
     write_json(out/"mission.json",result)
@@ -320,6 +326,7 @@ def run_trial(out, scenario, step, exchange, producer, run_id, controller_sha256
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario",choices=CASES,required=True)
+    parser.add_argument("--actor",choices=ACTORS,default="cart")
     parser.add_argument("--step",type=float,choices=(.001,.002),default=.002)
     parser.add_argument("--reveal-gap",type=float)
     parser.add_argument("--blind-corner",choices=("ordinary","zoned"))
@@ -334,7 +341,7 @@ if __name__=="__main__":
             proc.stdin.flush()
             return proc.stdout.readline()
         result=run_trial(args.out,args.scenario,args.step,exchange,"host-cpp-lockstep","cross-"+secrets.token_hex(8),
-                         digest(args.binary),args.reveal_gap,args.blind_corner,args.cart_offset)
+                         digest(args.binary),args.reveal_gap,args.blind_corner,args.cart_offset,args.actor)
         proc.stdin.close()
     if proc.returncode:
         sys.exit(proc.returncode)

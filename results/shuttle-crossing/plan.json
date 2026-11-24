@@ -1,0 +1,10 @@
+{
+  "schema": "loadwise-transfer-shuttle-plan/1",
+  "baseline_criteria": "results/crossing/plan.json",
+  "actor": {"name": "Guided pallet-transfer shuttle", "mass_kg": 48, "collision_dimensions_m": [0.58, 0.82, 0.50], "collision_center_m": [0, 0, 0.33]},
+  "guidance": "One force-driven Y prismatic joint. The box is a deliberately conservative swept equipment envelope. Rigid belt and housing visuals fit inside it. This carrier has neither its own onboard navigation nor independently powered belts.",
+  "frozen_cases": {"yield": 1.50, "late": 0.15},
+  "physics_steps_s": {"primary": 0.002, "host_sensitivity": 0.001},
+  "physics": "Same raised 30 kg load and free 3 kg pallet, flat Gazebo DART route, 50 Hz observation, 80 ms drive delay, lateral departure at 8.12 simulation seconds, 0.45 m/s reference and 120 N force cap as the original crossing trials.",
+  "outcomes": "Evaluate both cases with the unchanged docking, retained-load, stop/rearm and 120 mm reserve criteria. Report actual contact packets separately from reserve incursion. Keep passing and failing trials. A changed pass/fail classification or more than 50 mm change of measured minimum gap at 1 ms flags timestep sensitivity. The tolerance is below half the 120 mm protective reserve."
+}

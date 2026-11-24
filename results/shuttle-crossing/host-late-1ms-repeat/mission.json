@@ -1,0 +1,1450 @@
+{
+  "schema": "loadwise-crossing-mission/1",
+  "scenario": "late",
+  "profile": "high",
+  "run_id": "cross-9a53a6368ca37373",
+  "producer": "host-cpp-lockstep",
+  "step_s": 0.001,
+  "control_step_s": 0.02,
+  "clock": "Gazebo simulation seconds since initial release",
+  "drive_command_delay_s": 0.08,
+  "reveal_gap_m": 0.15,
+  "engine": "Gazebo Sim 8 / DART",
+  "policy": "adaptive",
+  "events": {
+    "detect": 10.42,
+    "brake": 10.5,
+    "stop": 10.66,
+    "closest": 10.6,
+    "clear": null,
+    "resume": null,
+    "dock": null,
+    "overrun": 10.46
+  },
+  "phase_transitions": [
+    {
+      "phase": "settle",
+      "time_s": 0.02
+    },
+    {
+      "phase": "insert",
+      "time_s": 0.5
+    },
+    {
+      "phase": "lift",
+      "time_s": 4.34
+    },
+    {
+      "phase": "carry",
+      "time_s": 7.9
+    }
+  ],
+  "outcome": "protected_boundary_overrun",
+  "terminal": {
+    "tick": 547,
+    "time_s": 10.96,
+    "phase": "carry",
+    "x_m": 2.5471794780883337,
+    "y_m": 0.0018645922634072506,
+    "s_m": 1.9371794780883338,
+    "yaw_deg": 0.12103479314971263,
+    "roll_deg": -0.00035699831209404237,
+    "pitch_deg": 0.00014351371459778015,
+    "speed_mps": 2.1919977622381013e-05,
+    "fork_q_m": 0.4500385778133964,
+    "pallet_bottom_m": 0.42803465151142384,
+    "pallet_forward_m": 0.723021885295911,
+    "pallet_left_m": -0.002023890172144846,
+    "cart_x_m": 3.8,
+    "cart_y_m": -0.22499781420137643,
+    "front_gap_m": 1.0684335743693651e-05,
+    "lateral_gap_m": -0.43269769665545216,
+    "gap_m": 1.0684335743693651e-05,
+    "sensor_visible": true,
+    "occupied": true,
+    "hold": true,
+    "clear_samples": 0,
+    "stop_distance_input_m": -0.09998931566425631,
+    "nominal_mps": 0.85,
+    "issued_target_mps": 0.0,
+    "issued_reason": "INFEASIBLE",
+    "applied_tick": 543,
+    "target_mps": 0.0,
+    "reason": "INFEASIBLE",
+    "force_n": 0.01625731673642076,
+    "steer_reason": "CLEAR",
+    "curvature_1pm": -0.03119914491,
+    "rail_force_n": 33.63633175719149
+  },
+  "samples": 548,
+  "commands": 1096,
+  "checks": {
+    "docked": false,
+    "load_retained": true,
+    "protected_margin_respected": false,
+    "stopped_and_rearmed": false
+  },
+  "passed": false,
+  "contacts": {
+    "schema": "loadwise-crossing-contacts/1",
+    "topic": "/loadwise/crossing/contact",
+    "transport": "gz-transport13",
+    "message_type": "gz.msgs.Contacts",
+    "message_count": 105,
+    "contacts": [
+      {
+        "sim_s": 10.596,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.597,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.598,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.599,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.6,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.601,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.602,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.603,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.604,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.605,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.606,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.607,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.608,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 4
+      },
+      {
+        "sim_s": 10.609,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 3
+      },
+      {
+        "sim_s": 10.61,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.611,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.612,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.635,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.636,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.637,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.638,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.639,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.64,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.641,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.642,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.643,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.644,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.645,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.646,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.647,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.648,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.651,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.652,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.653,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.654,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.655,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.656,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.657,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.658,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.659,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.66,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.661,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.662,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.663,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.664,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.665,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.666,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.667,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.668,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.669,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.67,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.671,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.672,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.673,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.674,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.675,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.676,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.677,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.678,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.679,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.68,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.681000000000001,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.682,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.683,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.684,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.685,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.686,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.687,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.688,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.689,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.69,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.691,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.692,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.693,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.694,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.695,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.696,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.697,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.698,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.699,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.7,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.701,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.702,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.703,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.704,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.705,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.706,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.707,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.708,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.709,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.71,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.711,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.712,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.713000000000001,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.714,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.715,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.716,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.717,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.718,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.719,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.72,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 1
+      },
+      {
+        "sim_s": 10.972,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.973,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.974,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      },
+      {
+        "sim_s": 10.975,
+        "collision1": {
+          "id": 120,
+          "name": "cross_cart::cart::cart_body"
+        },
+        "collision2": {
+          "id": 41,
+          "name": "rover::fork::tine_right"
+        },
+        "points": 2
+      }
+    ],
+    "entities": {
+      "7": "ground::floor::ground",
+      "11": "rover::base::deck",
+      "15": "rover::wheel_fl::tire",
+      "19": "rover::wheel_fr::tire",
+      "23": "rover::wheel_rl::tire",
+      "27": "rover::wheel_rr::tire",
+      "32": "rover::mast_assembly::counterweight",
+      "33": "rover::mast_assembly::mast_left",
+      "34": "rover::mast_assembly::mast_right",
+      "39": "rover::fork::carriage",
+      "40": "rover::fork::tine_left",
+      "41": "rover::fork::tine_right",
+      "59": "pallet::load::pallet_deck",
+      "60": "pallet::load::runner_left",
+      "61": "pallet::load::runner_center",
+      "62": "pallet::load::runner_right",
+      "63": "pallet::load::cargo",
+      "120": "cross_cart::cart::cart_body"
+    },
+    "packets_sha256": "a1046495790fc24c494fd9239c99ea26eb285c4ae03e60b21021e5834301942f",
+    "clock": "Gazebo contact message header in simulated seconds",
+    "interpretation": "The Gazebo contact sensor reports positive solver events. An empty journal alone does not prove separation."
+  },
+  "min_projected_gap_m": 0.0,
+  "min_carry_pallet_clearance_m": 0.4275297271774952,
+  "loaded_parameters": {
+    "mass_kg": 89.0,
+    "com_m": [
+      0.24416292134831463,
+      0.0,
+      0.43113483146067416
+    ],
+    "inertia_kg_m2": [
+      [
+        3.7173899236891392,
+        0.0,
+        -4.610025794943821
+      ],
+      [
+        0.0,
+        17.50370435299625,
+        0.0
+      ],
+      [
+        -4.610025794943821,
+        0.0,
+        15.840362845973786
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.34,
+      0.22
+    ],
+    "friction_mu": 0.9,
+    "drive_force_n": 120.0,
+    "brake_force_n": 200.0
+  },
+  "controller_sha256": "f01bbf10c48c533daababf760f3bba25cab0d3f4ef5fac5fa65d3f44d66e68b2",
+  "source_revision": "a96ec3f005cd17ebcb3b66829cf40f1f37b67b83",
+  "source_sha256_lf": {
+    "sim/crossing_world.py": "dd54994dfddf1e7017d4c7899b2330f521f84d05c770a0c243345a9f9df788b1",
+    "gazebo_bridge/crossing_trial.py": "9652779e8db37012ccb488044fc47b7874583eb8ac6af91be212af5c795d35ae",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/run_route.py": "f6f02a16183c27a96fa0deb5947221e667ff0b2b3e0b2a0e49f516c2a4d2a09c",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "results/crossing/plan.json": "13357d44b8327f387c8ef656d74922a0a2a8fa0a79ea32b09dba503dcca49ea4",
+    "include/guardianlab/route_control.hpp": "dfb0c2849b62d01a71130914947895b481d8099f9ce7bb14fecc4dbbed6b91fd",
+    "src/route_governor.cpp": "eb9bcb9634ec38a464e77e964e02938d00d1f68b8fa71768efbf39ebc389b53d"
+  },
+  "artifact_sha256": {
+    "world.sdf": "d42eae82783b4abb575510d8f8fe4899b958b9d03ee483e0227af002cbc4a27d",
+    "trace.csv": "d36621f974bac648d4485ac54874b393cb889823ac3fbed79904f09fdc24fc0f",
+    "commands.json.gz": "c67633582ef50221a260cbb6e31965d4d7d8543216dbd89bfe90d70ac7a5600a",
+    "poses.json.gz": "ba9e0a4507aba4504152e2a06c7c509dde2313f7461378cfc64bc3d637ed6845",
+    "contacts.json": "830291b53daa89d54527f640c5502cd1aa7cd32391778f92ad5522d1d0425ced"
+  },
+  "crossing_actor": "shuttle",
+  "actor_mass_kg": 48.0,
+  "actor_dimensions_m": [
+    0.58,
+    0.82,
+    0.5
+  ],
+  "actor_com_m": [
+    0.0,
+    0.0,
+    0.33
+  ],
+  "experiment_plan_sha256": "b9f0db0f15638d135c2b00f4de1fb074a05e396d8839322d0502757767321232",
+  "source_dirty": true
+}

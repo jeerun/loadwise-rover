@@ -133,20 +133,26 @@ def trial(folder, case):
 def build(out, verify=False):
     records = {case:trial(ROOT/"results/crossing"/("qnx-"+case), case) for case in CASES}
     check(len({r["mission"]["run_id"] for r in records.values()})==len(CASES),"Duplicate native run")
-    payload = gzip.compress(json.dumps(records, allow_nan=False, separators=(",",":")).encode(), compresslevel=9, mtime=0)
     html = (STATIC/"crossing.html").read_text(encoding="utf-8")
+    controls = (STATIC/"crossing.js").read_text(encoding="utf-8")
+    write_page(out, verify, records, html, controls, paint_cart=True)
+
+
+def write_page(out, verify, records, html, controls, paint_cart=False):
+    payload = gzip.compress(json.dumps(records, allow_nan=False, separators=(",",":")).encode(), compresslevel=9, mtime=0)
     renderer = (STATIC/"robot_scene.js").read_text(encoding="utf-8").replace("export class RobotScene","class RobotScene")
     # Apply the crossing exhibit's paint treatment in the sorted visible-face pass. The source
     # renderer and previous, independently hashed offline exhibits keep their original bytes.
     face_hook = "if(f.side===1){"
     scale_label = 'c.fillText("0.25 m at focus",x,y-8);'
     check(renderer.count(face_hook)==1 and renderer.count(scale_label)==1, "Review the crossing renderer hooks")
-    renderer = renderer.replace(face_hook, "if(f.name==='cart_body') paintCartFace(f.side,uv,poly);\n      "+face_hook)
+    if paint_cart:
+        renderer = renderer.replace(face_hook, "if(f.name==='cart_body') paintCartFace(f.side,uv,poly);\n      "+face_hook)
     renderer = renderer.replace(scale_label,
         'c.save();c.textAlign="right";c.fillText("0.25 m at focus",w-18,y-8);c.restore();')
     assets = {"DATA":base64.b64encode(payload).decode(),"STYLE":(STATIC/"crossing.css").read_text(encoding="utf-8"),
               "RENDERER":renderer,
-              "CONTROLS":(STATIC/"crossing.js").read_text(encoding="utf-8")}
+              "CONTROLS":controls}
     for name, data in assets.items():
         key = "{{"+name+"}}"
         check(html.count(key)==1, "Missing template field "+key)

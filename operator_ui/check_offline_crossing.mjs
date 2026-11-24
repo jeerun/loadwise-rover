@@ -7,12 +7,13 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {withBrowser,until} from './chromium.mjs';
 
-const [python,chrome,html='submission/Aisle-Crossing.html',out='results/crossing']=process.argv.slice(2);
+const [python,chrome,html='submission/Aisle-Crossing.html',out='results/crossing',variant='cart']=process.argv.slice(2);
+assert.ok(['cart','shuttle'].includes(variant));
 if(!chrome)throw Error('Pass project Python, Chrome, optional HTML and output directory.');
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const source={};
-for(const scenario of ['clear','yield','late']){
-  const dir=path.join('results/crossing','qnx-'+scenario);
+for(const scenario of (variant==='shuttle'?['yield','late']:['clear','yield','late'])){
+  const dir=variant==='shuttle'?path.join('results/shuttle-crossing','qnx-'+scenario+'-2ms'):path.join('results/crossing','qnx-'+scenario);
   const mission=JSON.parse(await readFile(path.join(dir,'mission.json'),'utf8'));
   const lines=(await readFile(path.join(dir,'trace.csv'),'utf8')).trim().split(/\r?\n/);
   const fields=lines.shift().split(',');
@@ -31,6 +32,13 @@ try{
     await until(()=>evaluate('Boolean(window.crossingReplay)'), 'crossing API',10000);
     await evaluate('window.crossingReplay.ready.then(()=>true)');
     assert.equal(await evaluate('navigator.onLine'),false);
+    if(variant==='shuttle'){
+      await until(()=>evaluate('!!window.shuttleWarehouse?.painted'),'same-sample WebGL renderer',30000);
+      await evaluate("document.getElementById('diagram-mode').click()");
+      assert.equal(await evaluate('shuttleWarehouse.displayed'),false);
+      await evaluate("document.getElementById('warehouse-mode').click()");
+      assert.equal(await evaluate('shuttleWarehouse.displayed'),true);
+    }
     const cases={};
     for(const [scenario,{mission,rows}] of Object.entries(source)){
       await evaluate(`document.querySelector('[data-case=${scenario}]').click()`);
@@ -61,6 +69,11 @@ try{
           assert.equal(state[key],Number(raw[key]),scenario+'/'+event+'/'+key);
         assert.equal(state.issued_reason,raw.issued_reason);
         assert.equal(state.selected_event,event);
+        if(variant==='shuttle'){
+          const seen=await until(()=>evaluate("shuttleWarehouse.painted?.run===crossingReplay.state().run_id&&shuttleWarehouse.painted?.frame===crossingReplay.state().index&&shuttleWarehouse.painted"),
+            'warehouse render at '+scenario+'/'+event,5000);
+          assert.ok(Math.abs(seen.time_s-state.time_s)<2e-5&&seen.triangles>1000&&seen.links===8);
+        }
         assert.equal(await evaluate("document.getElementById('pallet').textContent"),String(Math.round(1000*Number(raw.pallet_bottom_m))));
         seen[event]=at;
       }
@@ -87,7 +100,24 @@ try{
     assert.equal(evidence.mission.run_id,source.yield.mission.run_id);
     assert.equal(evidence.source_sha256['trace.csv'],source.yield.mission.artifact_sha256['trace.csv']);
     await evaluate('document.activeElement.blur();true');
+    const captureState=variant==='shuttle'?await until(()=>evaluate('shuttleWarehouse.painted?.run===crossingReplay.state().run_id&&shuttleWarehouse.painted.frame===crossingReplay.state().index&&shuttleWarehouse.painted'),
+      'warehouse screenshot synchronization',5000):null;
     const screenshot=Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64');
+    const extraShots={};
+    if(variant==='shuttle'){
+      async function still(name,state){
+        const bytes=Buffer.from((await cdp('Page.captureScreenshot',{format:'jpeg',quality:88})).data,'base64');
+        const filename=name+'.jpg';
+        await mkdir(out,{recursive:true});await writeFile(path.join(out,filename),bytes);
+        extraShots[name]={file:filename,sha256:digest(bytes),run:state.run_id,time_s:state.time_s,frame:state.index};
+      }
+      await evaluate("document.getElementById('diagram-mode').click()");
+      await still('diagram',await evaluate('crossingReplay.state()'));
+      await evaluate("document.getElementById('warehouse-mode').click();crossingReplay.select('late');crossingReplay.jump('contact')");
+      await until(()=>evaluate('shuttleWarehouse.painted?.run===crossingReplay.state().run_id&&shuttleWarehouse.painted.frame===crossingReplay.state().index'),
+        'late contact camera',5000);
+      await still('late-contact',await evaluate('crossingReplay.state()'));
+    }
     await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,mobile:true,deviceScaleFactor:1});
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
     assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
@@ -101,6 +131,7 @@ try{
       html_sha256:digest(await readFile(html)),screenshot_sha256:digest(screenshot),http_requests:requests,
       mobile_viewport_px:390,horizontal_overflow:false,keyboard_selector_and_scrub:true,
       exported_run_id:evidence.mission.run_id,cases};
+    if(variant==='shuttle'){receipt.warehouse=captureState;receipt.additional_views=extraShots;}
     await writeFile(path.join(out,'browser.json'),JSON.stringify(receipt,null,2)+'\n');
     console.log(JSON.stringify(receipt,null,2));
   });
