@@ -1,0 +1,265 @@
+{
+  "run_id": "isaac-bba15d600a71e6e5",
+  "profile": "low_centered",
+  "dt": 0.002,
+  "mode": "open-loop calibration",
+  "physics_device": "cpu",
+  "render_headless": true,
+  "isaac_release_requested": "6.2.0",
+  "source_sha256": "34799dd258b17030913a9f088a72bb2fe36ca16a8e76d773d77dafca1845a5b7",
+  "stage_sha256": "16db5962cfabaf6a388ae7bf343a99f017d871e5ac10d2079bb3ab05a2beab0e",
+  "status": "PASS",
+  "git_head_at_start": "78b8f86490944ecc04123c59bc66d2afba88bc79",
+  "git_dirty_at_start": true,
+  "canonical_config_sha256": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+  "self_collision_enabled": false,
+  "physics_scenes": [
+    "/World/Physics"
+  ],
+  "engine_dt_s": 0.002,
+  "dof_names": [
+    "steer_fl",
+    "steer_fr",
+    "steer_rl",
+    "steer_rr",
+    "spin_fl",
+    "spin_fr",
+    "spin_rl",
+    "spin_rr"
+  ],
+  "spin_indices_fl_fr_rl_rr": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "body_names": [
+    "base",
+    "knuckle_fl",
+    "knuckle_fr",
+    "knuckle_rl",
+    "knuckle_rr",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr"
+  ],
+  "instantiated_mass_kg": [
+    [
+      47.31999969482422,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.11999998986721039,
+      0.11999998986721039,
+      0.11999998986721039,
+      0.11999998986721039
+    ]
+  ],
+  "instantiated_link_com_m": [
+    [
+      [
+        0.0,
+        0.0,
+        0.28667792677879333
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  ],
+  "instantiated_link_inertias": [
+    [
+      [
+        0.6799589991569519,
+        0.0,
+        0.0,
+        0.0,
+        1.2134130001068115,
+        0.0,
+        0.0,
+        0.0,
+        1.2588611841201782
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06,
+        0.0,
+        0.0,
+        0.0,
+        9.999999747378752e-06
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ],
+      [
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674,
+        0.0,
+        0.0,
+        0.0,
+        0.00030720001086592674
+      ]
+    ]
+  ],
+  "wheel_torque_cap_Nm": [
+    [
+      2.4000000953674316,
+      2.4000000953674316,
+      2.4000000953674316,
+      2.4000000953674316
+    ]
+  ],
+  "requested_curvature_per_m": 0.8,
+  "measured_yaw_change_rad": 0.6481539617444763,
+  "measured_lateral_displacement_m": 0.25312597945291593,
+  "steer_targets_fl_fr_rl_rr_rad": [
+    0.3188351107618671,
+    0.22729561900159556,
+    -0.3188351107618671,
+    -0.22729561900159556
+  ],
+  "measured_mean_steer_fl_fr_rl_rr_rad": [
+    0.3177276949087779,
+    0.22605926990509034,
+    -0.31969019571940105,
+    -0.22885196506977082
+  ],
+  "rest_forward_mps": 1.8577172632382598e-06,
+  "rest_vertical_mps": 0.0001313947286689654,
+  "rest_tilt_rad": 6.828569911354543e-08,
+  "motion_speed_mps": 0.7177411126350375,
+  "displacement_m": 0.7557818958291183,
+  "final_speed_mps": 3.873399028920361e-05,
+  "braking_samples_above_0p05mps": 45,
+  "measured_rtf": 0.9556907037334975,
+  "elapsed_wall_s": 3.4530000000086147,
+  "physics_steps": 1650,
+  "physics_batch_p50_ms": 14.999999999417923,
+  "physics_batch_p95_ms": 16.00000000325963,
+  "sample_period_s": 0.01,
+  "requested_wall_pacing": false,
+  "overrun_batches": 195,
+  "checks": {
+    "stable_rest": true,
+    "positive_motion": true,
+    "bounded_brake": true,
+    "tilt": true,
+    "signed_yaw": true,
+    "signed_lateral": true,
+    "steer_tracking": true
+  },
+  "resources": {
+    "gpu_ordinal": 0,
+    "device_wide_vram_samples": 26,
+    "device_wide_vram_peak_MiB": 8557,
+    "process_peak_working_set_bytes": 4915122176
+  }
+}

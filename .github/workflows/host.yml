@@ -19,6 +19,9 @@ jobs:
       - run: python gazebo_bridge/docking_diagnostics.py --check
       - run: python results/native-recheck-20261124/verify.py
       - run: python results/native-recheck-20261124/timing.py
+      - run: python -m unittest discover -s gazebo_bridge -p test_step_pacing.py -v
+      - run: python -m unittest isaac_bridge.test_audit isaac_bridge.test_command_witness -v
+      - run: python -m isaac_bridge.audit results/isaac-feasibility/calibration-02 results/isaac-feasibility/native-2ms results/isaac-feasibility/loss-2ms results/isaac-feasibility/loss-1ms results/isaac-feasibility/turn-left-2ms results/isaac-feasibility/turn-right-2ms --out build/isaac-audit.json
       - run: python scripts/capture_core_film.py --check
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
       - run: python runtime/build.py

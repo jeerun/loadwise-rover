@@ -77,6 +77,7 @@ def run(args, app, report):
     base = Articulation("/World/Rover/base")
     corners = ("fl", "fr", "rl", "rr")
     dofs = base.get_dof_indices(["spin_" + c for c in corners])
+    steer_dofs = base.get_dof_indices(["steer_" + c for c in corners])
     wheels = [RigidPrim("/World/Rover/wheel_" + c) for c in corners]
     report["physics_scenes"] = [str(p.GetPath()) for p in stage.Traverse() if p.IsA(UsdPhysics.Scene)]
     report["engine_dt_s"] = SimulationManager.get_physics_dt()
@@ -103,6 +104,9 @@ def run(args, app, report):
         stride = round(period / args.dt)
         spin = 0.0
         command = None
+        hx, hy = parameters(args.profile)["support_half_m"]
+        steer_targets = [math.atan2(args.turn * x, 1 - args.turn * y)
+                         for x,y in ((hx,hy),(hx,-hy),(-hx,hy),(-hx,-hy))]
         for i in range(round(3.3 / period)):
             sim_time = i * period
             # Align asynchronous QNX/host leases to wall time without dropping physical steps.
@@ -139,6 +143,8 @@ def run(args, app, report):
                 spin = 0.0
             interval = time.monotonic()
             effort = np.full((1, 4), spin, dtype=np.float32)
+            if args.turn and sim_time >= 0.6:
+                base.set_dof_position_targets(np.array([steer_targets], dtype=np.float32), dof_indices=steer_dofs)
             for _ in range(stride):
                 # Hold the same measured-sample command across every finite integration step.
                 base.set_dof_efforts(effort, dof_indices=dofs)
@@ -146,8 +152,9 @@ def run(args, app, report):
             step_wall = time.monotonic() - interval
             wheel_speeds = base.get_dof_velocities(dof_indices=dofs).numpy()[0].tolist()
             wheel_gaps = [float(wheel.get_world_poses()[0].numpy()[0, 2])-SPEC["wheel_radius_m"] for wheel in wheels]
+            wheel_angles = base.get_dof_positions(dof_indices=steer_dofs).numpy()[0].tolist()
             data.append([i+1, sim_time, observed-start, request, sample, command_id, target, reason,
-                         spin, x, y, z, forward, vz, tilt, step_wall, *wheel_speeds, *wheel_gaps])
+                         spin, x, y, z, forward, vz, tilt, step_wall, *wheel_speeds, *wheel_gaps, yaw, *wheel_angles])
         wall = time.monotonic() - start
         if service:
             service.confirm()
@@ -168,6 +175,16 @@ def run(args, app, report):
                  "positive_motion": speed > 0.15 and displacement > 0.15,
                  "bounded_brake": stop_speed < 0.05 and len(braking) >= 3,
                  "tilt": float(max(matrix[:, 14])) < 0.12}
+        if args.turn:
+            yaw_change = float(matrix[-1, 24] - resting[0, 24])
+            lateral = float(matrix[-1, 10] - resting[0, 10])
+            actual_angles = np.mean(matrix[130:145,25:29].astype(float), axis=0)
+            side = math.copysign(1, args.turn)
+            tests.update(signed_yaw=side*yaw_change >= 0.20, signed_lateral=side*lateral >= 0.05,
+                         steer_tracking=bool(max(abs(actual_angles - steer_targets)) < 0.08))
+            report.update(requested_curvature_per_m=args.turn, measured_yaw_change_rad=yaw_change,
+                          measured_lateral_displacement_m=lateral, steer_targets_fl_fr_rl_rr_rad=steer_targets,
+                          measured_mean_steer_fl_fr_rl_rr_rad=actual_angles.tolist())
         if link:
             tests["native_command_causality"] = any(row[4] > 0 and row[5] > 0 and row[8] > 0 for row in data)
         if args.fault:
@@ -191,7 +208,8 @@ def run(args, app, report):
         with (args.out/"trace.csv").open("w", newline="", encoding="utf-8") as out:
             writer = csv.writer(out)
             writer.writerow("tick sim_s host_s request_mps source_sample command_seq target_mps reason wheel_torque_Nm x_m y_m z_m forward_mps vz_mps tilt_rad batch_wall_s".split() +
-                            [f"post_{name}_{corner}" for name in ("spin_radps", "tire_gap_m") for corner in corners])
+                            [f"post_{name}_{corner}" for name in ("spin_radps", "tire_gap_m") for corner in corners] +
+                            ["yaw_rad"] + [f"post_steer_rad_{corner}" for corner in corners])
             writer.writerows(data)
         if packets:
             with (args.out/"packets.csv").open("w", newline="", encoding="utf-8") as out:
@@ -210,9 +228,13 @@ def main():
     parser.add_argument("--operator", type=Path, help="Ignored local target configuration")
     parser.add_argument("--policy", choices=("adaptive", "conservative", "nominal"), default="adaptive")
     parser.add_argument("--fault", action="store_true")
+    parser.add_argument("--turn", type=float, default=0.0, choices=(-0.8, 0.0, 0.8),
+                        help="Open-loop signed-curvature calibration in inverse metres")
     args = parser.parse_args()
     if bool(args.proof) != bool(args.operator) or (args.fault and not args.proof):
         parser.error("Native runs require both --proof and --operator; --fault requires a native run")
+    if args.turn and args.proof:
+        parser.error("--turn is an open-loop steering calibration; native tests use the straight runway")
     args.out.mkdir(parents=True, exist_ok=False)
     report = {"run_id":"isaac-"+secrets.token_hex(8), "profile":args.profile, "dt":args.dt,
               "mode":"native QNX" if args.proof else "open-loop calibration",

@@ -1,0 +1,553 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 5000
+    framesPerSecond = 60
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 1000
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.80665
+    }
+
+    def Material "ContactMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.9
+        float physics:restitution = 0
+        float physics:staticFriction = 0.9
+    }
+
+    def Cube "ground" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        rel material:binding:physics = </World/ContactMaterial>
+        color3f[] primvars:displayColor = [(0.12, 0.15, 0.17)]
+        double size = 1
+        float3 xformOp:scale = (120, 120, 0.2)
+        double3 xformOp:translate = (0, 0, -0.1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Rover"
+    {
+        custom string loadwise:profile = "raised_offset"
+        double3 xformOp:translate = (0, 0, 0.005)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "base" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, -0.082417585, 0.6797464)
+            float3 physics:diagonalInertia = (1.2507262, 7.0700374, 7.6116266)
+            float physics:mass = 47.32
+            quatf physics:principalAxes = (0.45428324, 0.54187334, 0.54187334, -0.45428324)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "deck" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                color3f[] primvars:displayColor = [(0.095, 0.12, 0.14)]
+                double size = 1
+                float3 xformOp:scale = (0.64, 0.4, 0.14)
+                double3 xformOp:translate = (0, 0, 0.19)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "cargo" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                color3f[] primvars:displayColor = [(0.83, 0.35, 0.065)]
+                double size = 1
+                float3 xformOp:scale = (0.38, 0.25, 0.16)
+                double3 xformOp:translate = (0, -0.13, 0.96)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RailL"
+            {
+                color3f[] primvars:displayColor = [(0.92, 0.41, 0.055)]
+                double size = 1
+                float3 xformOp:scale = (0.52, 0.008, 0.019)
+                double3 xformOp:translate = (0, 0.198, 0.207)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RailR"
+            {
+                color3f[] primvars:displayColor = [(0.92, 0.41, 0.055)]
+                double size = 1
+                float3 xformOp:scale = (0.52, 0.008, 0.019)
+                double3 xformOp:translate = (0, -0.198, 0.207)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Scanner"
+            {
+                color3f[] primvars:displayColor = [(0.045, 0.06, 0.065)]
+                double size = 1
+                float3 xformOp:scale = (0.065, 0.15, 0.035)
+                double3 xformOp:translate = (0.27, 0, 0.27)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "ScannerWindow"
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.48, 0.55)]
+                double size = 1
+                float3 xformOp:scale = (0.003, 0.121, 0.011)
+                double3 xformOp:translate = (0.304, 0, 0.27)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "UprightLFront"
+            {
+                color3f[] primvars:displayColor = [(0.22, 0.25, 0.26)]
+                double size = 1
+                float3 xformOp:scale = (0.019, 0.019, 0.62)
+                double3 xformOp:translate = (0.128, -0.06, 0.5700000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "UprightLRear"
+            {
+                color3f[] primvars:displayColor = [(0.22, 0.25, 0.26)]
+                double size = 1
+                float3 xformOp:scale = (0.019, 0.019, 0.62)
+                double3 xformOp:translate = (-0.128, -0.06, 0.5700000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "CrateBandL"
+            {
+                color3f[] primvars:displayColor = [(0.15, 0.13, 0.11)]
+                double size = 1
+                float3 xformOp:scale = (0.365, 0.021, 0.002)
+                double3 xformOp:translate = (0, -0.06, 1.0405)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "UprightRFront"
+            {
+                color3f[] primvars:displayColor = [(0.22, 0.25, 0.26)]
+                double size = 1
+                float3 xformOp:scale = (0.019, 0.019, 0.62)
+                double3 xformOp:translate = (0.128, -0.2, 0.5700000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "UprightRRear"
+            {
+                color3f[] primvars:displayColor = [(0.22, 0.25, 0.26)]
+                double size = 1
+                float3 xformOp:scale = (0.019, 0.019, 0.62)
+                double3 xformOp:translate = (-0.128, -0.2, 0.5700000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "CrateBandR"
+            {
+                color3f[] primvars:displayColor = [(0.15, 0.13, 0.11)]
+                double size = 1
+                float3 xformOp:scale = (0.365, 0.021, 0.002)
+                double3 xformOp:translate = (0, -0.2, 1.0405)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Xform "knuckle_fl" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.00001, 0.00001, 0.00001)
+            float physics:mass = 0.05
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.34, 0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "wheel_fl" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.0003072, 0.0003072, 0.0003072)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.34, 0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "tire" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                uniform token purpose = "guide"
+                double radius = 0.08
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Tread"
+            {
+                uniform token axis = "Y"
+                double height = 0.047
+                color3f[] primvars:displayColor = [(0.03, 0.034, 0.034)]
+                double radius = 0.08
+            }
+
+            def Cylinder "Hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.049
+                color3f[] primvars:displayColor = [(0.26, 0.29, 0.29)]
+                double radius = 0.034
+            }
+        }
+
+        def Xform "knuckle_fr" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.00001, 0.00001, 0.00001)
+            float physics:mass = 0.05
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.34, -0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "wheel_fr" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.0003072, 0.0003072, 0.0003072)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.34, -0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "tire" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                uniform token purpose = "guide"
+                double radius = 0.08
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Tread"
+            {
+                uniform token axis = "Y"
+                double height = 0.047
+                color3f[] primvars:displayColor = [(0.03, 0.034, 0.034)]
+                double radius = 0.08
+            }
+
+            def Cylinder "Hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.049
+                color3f[] primvars:displayColor = [(0.26, 0.29, 0.29)]
+                double radius = 0.034
+            }
+        }
+
+        def Xform "knuckle_rl" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.00001, 0.00001, 0.00001)
+            float physics:mass = 0.05
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.34, 0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "wheel_rl" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.0003072, 0.0003072, 0.0003072)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.34, 0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "tire" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                uniform token purpose = "guide"
+                double radius = 0.08
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Tread"
+            {
+                uniform token axis = "Y"
+                double height = 0.047
+                color3f[] primvars:displayColor = [(0.03, 0.034, 0.034)]
+                double radius = 0.08
+            }
+
+            def Cylinder "Hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.049
+                color3f[] primvars:displayColor = [(0.26, 0.29, 0.29)]
+                double radius = 0.034
+            }
+        }
+
+        def Xform "knuckle_rr" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.00001, 0.00001, 0.00001)
+            float physics:mass = 0.05
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.34, -0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "wheel_rr" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (0, 0, 0)
+            float3 physics:diagonalInertia = (0.0003072, 0.0003072, 0.0003072)
+            float physics:mass = 0.12
+            quatf physics:principalAxes = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.34, -0.22, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Sphere "tire" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/ContactMaterial>
+                uniform token purpose = "guide"
+                double radius = 0.08
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Tread"
+            {
+                uniform token axis = "Y"
+                double height = 0.047
+                color3f[] primvars:displayColor = [(0.03, 0.034, 0.034)]
+                double radius = 0.08
+            }
+
+            def Cylinder "Hub"
+            {
+                uniform token axis = "Y"
+                double height = 0.049
+                color3f[] primvars:displayColor = [(0.26, 0.29, 0.29)]
+                double radius = 0.034
+            }
+        }
+
+        def PhysicsRevoluteJoint "steer_fl" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02
+            float drive:angular:physics:maxForce = 2
+            float drive:angular:physics:stiffness = 0.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/Rover/base>
+            rel physics:body1 = </World/Rover/knuckle_fl>
+            point3f physics:localPos0 = (0.34, 0.22, 0.08)
+            point3f physics:localPos1 = (0, 0, 0)
+            float physics:lowerLimit = -80.21409
+            float physics:upperLimit = 80.21409
+        }
+
+        def PhysicsRevoluteJoint "spin_fl" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = 2.4
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Rover/knuckle_fl>
+            rel physics:body1 = </World/Rover/wheel_fl>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "steer_fr" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02
+            float drive:angular:physics:maxForce = 2
+            float drive:angular:physics:stiffness = 0.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/Rover/base>
+            rel physics:body1 = </World/Rover/knuckle_fr>
+            point3f physics:localPos0 = (0.34, -0.22, 0.08)
+            point3f physics:localPos1 = (0, 0, 0)
+            float physics:lowerLimit = -80.21409
+            float physics:upperLimit = 80.21409
+        }
+
+        def PhysicsRevoluteJoint "spin_fr" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = 2.4
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Rover/knuckle_fr>
+            rel physics:body1 = </World/Rover/wheel_fr>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "steer_rl" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02
+            float drive:angular:physics:maxForce = 2
+            float drive:angular:physics:stiffness = 0.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/Rover/base>
+            rel physics:body1 = </World/Rover/knuckle_rl>
+            point3f physics:localPos0 = (-0.34, 0.22, 0.08)
+            point3f physics:localPos1 = (0, 0, 0)
+            float physics:lowerLimit = -80.21409
+            float physics:upperLimit = 80.21409
+        }
+
+        def PhysicsRevoluteJoint "spin_rl" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = 2.4
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Rover/knuckle_rl>
+            rel physics:body1 = </World/Rover/wheel_rl>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+
+        def PhysicsRevoluteJoint "steer_rr" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.02
+            float drive:angular:physics:maxForce = 2
+            float drive:angular:physics:stiffness = 0.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </World/Rover/base>
+            rel physics:body1 = </World/Rover/knuckle_rr>
+            point3f physics:localPos0 = (-0.34, -0.22, 0.08)
+            point3f physics:localPos1 = (0, 0, 0)
+            float physics:lowerLimit = -80.21409
+            float physics:upperLimit = 80.21409
+        }
+
+        def PhysicsRevoluteJoint "spin_rr" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0
+            float drive:angular:physics:maxForce = 2.4
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Rover/knuckle_rr>
+            rel physics:body1 = </World/Rover/wheel_rr>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+        }
+    }
+
+    def Cube "StripeRight"
+    {
+        color3f[] primvars:displayColor = [(0.71, 0.56, 0.17)]
+        double size = 1
+        float3 xformOp:scale = (7, 0.025, 0.001)
+        double3 xformOp:translate = (2.5, -0.72, 0.001)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "StripeLeft"
+    {
+        color3f[] primvars:displayColor = [(0.71, 0.56, 0.17)]
+        double size = 1
+        float3 xformOp:scale = (7, 0.025, 0.001)
+        double3 xformOp:translate = (2.5, 0.72, 0.001)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def DomeLight "Fill"
+    {
+        float inputs:intensity = 550
+    }
+
+    def DistantLight "Key"
+    {
+        float inputs:intensity = 1600
+        float3 xformOp:rotateXYZ = (30, -33, -15)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Camera "Inspection"
+    {
+        float2 clippingRange = (0.01, 100)
+        float focalLength = 36
+        matrix4d xformOp:transform = ( (0.7904150521752437, 0.6125716654358139, 0, 0), (-0.2153130731993834, 0.2778233202572689, 0.9361914778669285, -0), (0.5734843727637603, -0.7399798358242069, 0.35149042201649827, 0), (1.6, -2, 1.3499999999999999, 0.9999999999999998) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

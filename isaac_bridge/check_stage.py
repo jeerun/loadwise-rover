@@ -21,6 +21,9 @@ def verify(stage_path, profile):
     if UsdPhysics.GetStageKilogramsPerUnit(stage) != 1.0:
         raise ValueError("Expected kilograms")
     rover = stage.GetPrimAtPath("/World/Rover")
+    if (rover.GetChild("base").GetAttribute("physxArticulation:enabledSelfCollisions").Get() is not False or
+            stage.GetPrimAtPath("/World/Physics").GetAttribute("physxScene:timeStepsPerSecond").Get() != 500):
+        raise ValueError("Missing the tested Isaac contact filtering and 2 ms scene defaults")
     cache = UsdGeom.XformCache()
     root_pos = np.array(cache.GetLocalToWorldTransform(rover).ExtractTranslation())
     parts = []

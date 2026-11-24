@@ -33,6 +33,7 @@
       "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
       "within_2e-6_absolute_SI": true
     },
+    "matched_stage": "raised-offset-native.usda",
     "mission_scope": "straight feasibility runway"
   },
   {
@@ -69,12 +70,16 @@
       "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
       "within_2e-6_absolute_SI": true
     },
+    "matched_stage": "raised-offset-native.usda",
     "mission_scope": "straight feasibility runway",
+    "native_owned_samples_joined": 327,
+    "host_fallback_samples": 3,
     "positive_target_samples_joined": 125,
     "unique_received_command_ids": 168,
     "joined_positive_torque_samples": 125,
     "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
-    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a"
+    "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "matched_native_proof": "lw-db528d35b7fe7f3e"
   },
   {
     "run_id": "isaac-b7c20eb5165556c2",
@@ -110,12 +115,16 @@
       "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
       "within_2e-6_absolute_SI": true
     },
+    "matched_stage": "raised-offset-native.usda",
     "mission_scope": "straight feasibility runway",
+    "native_owned_samples_joined": 149,
+    "host_fallback_samples": 181,
     "positive_target_samples_joined": 90,
     "unique_received_command_ids": 77,
     "joined_positive_torque_samples": 90,
     "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
     "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "matched_native_proof": "lw-db528d35b7fe7f3e",
     "fault_response": {
       "service_exit": "LWEXIT isaac-b7c20eb5165556c2 98586648 143 request",
       "termination_sim_s": 1.45,
@@ -161,12 +170,16 @@
       "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
       "within_2e-6_absolute_SI": true
     },
+    "matched_stage": "raised-offset-native.usda",
     "mission_scope": "straight feasibility runway",
+    "native_owned_samples_joined": 148,
+    "host_fallback_samples": 182,
     "positive_target_samples_joined": 89,
     "unique_received_command_ids": 136,
     "joined_positive_torque_samples": 86,
     "native_sha256": "fa3a19fd09e63587a72eb352585fc34ce6b8f73aed703bc0812db341c035c487",
     "native_revision": "a858e8f0dfe06aff44732898c94c08c75a6c202a",
+    "matched_native_proof": "lw-db528d35b7fe7f3e",
     "fault_response": {
       "service_exit": "LWEXIT isaac-a4c287c4a691a5a6 98762776 143 request",
       "termination_sim_s": 1.45,
@@ -177,5 +190,83 @@
       "distance_x_from_request_to_stop_m": 0.16603681445121765,
       "post_request_sim_steps": 1850
     }
+  },
+  {
+    "run_id": "isaac-bba15d600a71e6e5",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "open-loop calibration",
+    "dt_s": 0.002,
+    "rtf": 0.9556907037334975,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        0.0,
+        0.283749989623541
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          0.7427750210975317,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3219250195239685,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.37164997800428
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "matched_stage": "low-centered-steer.usda",
+    "mission_scope": "open-loop signed steering calibration",
+    "measured_yaw_change_rad": 0.6481539617444763,
+    "measured_lateral_displacement_m": 0.25312597945291593
+  },
+  {
+    "run_id": "isaac-5deedf3c7114ec13",
+    "status": "PASS",
+    "trace_samples": 330,
+    "mode": "open-loop calibration",
+    "dt_s": 0.002,
+    "rtf": 0.9220452640407745,
+    "assembly": {
+      "mass_kg": 47.99999965727329,
+      "com_m_at_reset": [
+        0.0,
+        0.0,
+        0.283749989623541
+      ],
+      "inertia_kg_m2_at_reset": [
+        [
+          0.7427750210975317,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.3219250195239685,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.37164997800428
+        ]
+      ],
+      "source": "PhysX tensor link masses, local COM and inertia composed at the declared reset joint positions",
+      "within_2e-6_absolute_SI": true
+    },
+    "matched_stage": "low-centered-steer.usda",
+    "mission_scope": "open-loop signed steering calibration",
+    "measured_yaw_change_rad": -0.6476541060235692,
+    "measured_lateral_displacement_m": -0.2528723637763779
   }
 ]

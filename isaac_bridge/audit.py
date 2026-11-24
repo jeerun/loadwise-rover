@@ -2,11 +2,15 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
 
 from sim.parameters import SPEC, parameters
+
+DEFAULT_PROOF = Path(__file__).resolve().parents[1]/"results/native-recheck-20261124/proof01/proof.json"
+DEFAULT_STAGES = Path(__file__).resolve().parents[1]/"results/isaac-feasibility"
 
 
 def rows(path):
@@ -44,40 +48,110 @@ def measured_assembly(report):
             "within_2e-6_absolute_SI":max(errors) <= 2e-6}
 
 
-def audit(folder):
+def join_native_samples(trace, datagrams, report, mass):
+    states, commands = {}, {}
+    last_packet_wall = -1.
+    for packet in datagrams:
+        fields = packet["datagram"].split()
+        wall = float(packet["host_s"])
+        if (len(fields) < 3 or fields[0] != "LW2" or fields[2] != report["run_id"] or
+                not math.isfinite(wall) or wall < last_packet_wall):
+            raise ValueError("Invalid packet chronology or protocol/session")
+        last_packet_wall = wall
+        if (packet["direction"], fields[1]) == ("tx", "S"):
+            index = states
+        elif (packet["direction"], fields[1]) == ("rx", "C"):
+            index = commands
+        else:
+            continue
+        seq = int(fields[3])
+        if seq in index and index[seq][1] != fields:
+            raise ValueError("Conflicting duplicate packet ID")
+        index.setdefault(seq, (wall, fields))
+
+    joins = positive = powered = fallback = 0
+    radius = SPEC["wheel_radius_m"]
+    prev_source = prev_command = 0
+    for i,row in enumerate(trace):
+        reason = row["reason"]
+        effort, target = float(row["wheel_torque_Nm"]), float(row["target_mps"])
+        forward = float(row["forward_mps"])
+        source_id, command_id = int(row["source_sample"]), int(row["command_seq"])
+        if source_id < prev_source or command_id < prev_command:
+            raise ValueError("Command/source-state sequence went backwards")
+        prev_source, prev_command = source_id, command_id
+        next_wall = float(trace[i+1]["host_s"]) if i+1 < len(trace) else report["elapsed_wall_s"]
+        if reason in {"HOST_EXPIRED", "HOST_REARM", "NO_COMMAND"}:
+            if (target != 0 or effort*forward > 1e-8 or
+                    abs(effort) > min(2*mass,SPEC["brake_force_n"])*radius/4 + 1e-7):
+                raise ValueError("Host fallback must request zero and apply bounded opposing torque")
+            if reason == "HOST_EXPIRED" and command_id:
+                if source_id not in states or command_id not in commands:
+                    raise ValueError("Host expiry has no previous command/source-state")
+                origin_tick = int(states[source_id][1][4])
+                if not 1 <= origin_tick <= len(trace) or float(trace[origin_tick-1]["host_s"])+0.100 > next_wall+1e-8:
+                    raise ValueError("Host expiry precedes the originating observation's lease boundary")
+            fallback += 1
+            continue
+        if command_id not in commands or source_id not in states:
+            raise ValueError("Missing command/source-state packet")
+        tx_wall, state = states[source_id]
+        rx_wall, command = commands[command_id]
+        # Acquisition precedes the nonblocking receive, so a command may arrive
+        # after this row's observation time. The next acquisition bounds application.
+        if (int(state[4]) != int(command[5]) or source_id != int(command[4]) or
+                int(command[5]) > int(row["tick"]) or tx_wall > rx_wall or rx_wall > next_wall or
+                command[9] != reason or not math.isclose(target, float(command[8]), abs_tol=1e-9)):
+            raise ValueError("Command/source-state/approved-target mismatch")
+        approved = float(command[14])
+        if (not math.isfinite(approved) or effort * approved < -1e-9 or
+                abs(effort) > abs(approved)*mass*radius/4 + 1e-7):
+            raise ValueError("Applied wheel torque exceeds or opposes the received acceleration")
+        joins += 1
+        positive += int(target > 0)
+        powered += int(target > 0 and effort > 0)
+    if not powered:
+        raise ValueError("No native positive torque was applied")
+    return {"native_owned_samples_joined":joins, "host_fallback_samples":fallback,
+            "positive_target_samples_joined":positive, "unique_received_command_ids":len(commands),
+            "joined_positive_torque_samples":powered}
+
+
+def audit(folder, proof_path=DEFAULT_PROOF, stage_directory=DEFAULT_STAGES):
     report = json.loads((folder/"report.json").read_bytes())
+    stage = next((p for p in stage_directory.glob("*.usda")
+                  if hashlib.sha256(p.read_bytes()).hexdigest() == report["stage_sha256"]), None)
+    if stage is None:
+        raise ValueError("Stage digest does not match an archived USD asset")
     trace = rows(folder/"trace.csv")
-    if len(trace) != len({int(row["tick"]) for row in trace}) or len(trace) != round(3.3/report["sample_period_s"]):
+    if not all(math.isfinite(float(value)) for row in trace for key,value in row.items() if key != "reason"):
+        raise ValueError("Non-finite physical trace value")
+    if ([int(r["tick"]) for r in trace] != list(range(1, len(trace)+1)) or
+            len(trace) != round(3.3/report["sample_period_s"])):
         raise ValueError("Missing or repeated physical sample")
     assembly = measured_assembly(report)
     if not assembly["within_2e-6_absolute_SI"]:
         raise ValueError("Instantiated aggregate departs from canonical profile")
     result = {"run_id":report["run_id"], "status":report["status"], "trace_samples":len(trace),
               "mode":report["mode"], "dt_s":report["engine_dt_s"], "rtf":report["measured_rtf"],
-              "assembly":assembly, "mission_scope":"straight feasibility runway"}
+              "assembly":assembly, "matched_stage":stage.name, "mission_scope":"straight feasibility runway"}
+    if report.get("requested_curvature_per_m"):
+        start = next(row for row in trace if float(row["sim_s"]) >= 0.45)
+        result.update(mission_scope="open-loop signed steering calibration",
+                      measured_yaw_change_rad=float(trace[-1]["yaw_rad"])-float(start["yaw_rad"]),
+                      measured_lateral_displacement_m=float(trace[-1]["y_m"])-float(start["y_m"]))
     if report["mode"] != "native QNX":
         return result
-    sent, returned = {}, {}
-    for packet in rows(folder/"packets.csv"):
-        fields = packet["datagram"].split()
-        if fields[:1] != ["LW2"] or fields[2] != report["run_id"]:
-            raise ValueError("Wrong protocol/session in packet evidence")
-        if packet["direction"] == "tx" and fields[1] == "S":
-            sent[int(fields[3])] = int(fields[4])
-        if packet["direction"] == "rx" and fields[1] == "C":
-            returned[int(fields[3])] = fields
-    positive = [row for row in trace if float(row["target_mps"]) > 0]
-    if not positive:
-        raise ValueError("No positive applied commands")
-    for row in positive:
-        seq, cid = int(row["source_sample"]), int(row["command_seq"])
-        packet = returned[cid]
-        if (sent[seq] != int(packet[5]) or seq != int(packet[4]) or
-                not math.isclose(float(row["target_mps"]), float(packet[8]), abs_tol=1e-9)):
-            raise ValueError("Command/source-state/approved-target mismatch")
-    result.update(positive_target_samples_joined=len(positive), unique_received_command_ids=len(returned),
-                  joined_positive_torque_samples=sum(float(r["wheel_torque_Nm"]) > 0 for r in positive),
-                  native_sha256=report["qnx_sha256"], native_revision=report["qnx_build_revision"])
+    proof = json.loads(proof_path.read_bytes())
+    if (proof.get("status") != "passed" or proof.get("native_suite") != "passed" or
+            proof.get("guest_roundtrip_sha256", {}).get("route_governord") != report["qnx_sha256"] or
+            proof.get("local_bundle_sha256", {}).get("route_governord") != report["qnx_sha256"] or
+            proof.get("guest_identity") != report["guest_identity"] or
+            proof.get("build_revision_declared") != report["qnx_build_revision"]):
+        raise ValueError("Native run does not match the passed target proof")
+    result.update(join_native_samples(trace, rows(folder/"packets.csv"), report, assembly["mass_kg"]))
+    result.update(native_sha256=report["qnx_sha256"], native_revision=report["qnx_build_revision"],
+                  matched_native_proof=proof["run_id"])
     fault = report.get("termination")
     if fault:
         index = next(i for i,row in enumerate(trace) if float(row["sim_s"]) >= fault["sim_s"])
@@ -97,9 +171,11 @@ def audit(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trials", nargs="+", type=Path)
+    parser.add_argument("--proof", type=Path, default=DEFAULT_PROOF, help="Native target proof for the selected trials")
+    parser.add_argument("--stage-dir", type=Path, default=DEFAULT_STAGES, help="Directory containing the trial USD stages")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    results = [audit(t) for t in args.trials]
+    results = [audit(t, args.proof, args.stage_dir) for t in args.trials]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     for result in results:

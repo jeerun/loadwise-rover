@@ -107,6 +107,11 @@ def build_stage(profile, path):
     scene = UsdPhysics.Scene.Define(stage, "/World/Physics")
     scene.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
     scene.CreateGravityMagnitudeAttr(SPEC["gravity_mps2"])
+    # Author the installed Isaac 6.2 PhysX schema by name as well as standard
+    # UsdPhysics, so a GUI-opened stage inherits the tested 2 ms defaults.
+    scene.GetPrim().AddAppliedSchema("PhysxSceneAPI")
+    scene.GetPrim().CreateAttribute("physxScene:timeStepsPerSecond", Sdf.ValueTypeNames.Int,
+                                    custom=False).Set(500)
     material = UsdShade.Material.Define(stage, "/World/ContactMaterial")
     contact = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
     contact.CreateStaticFrictionAttr(SPEC["friction_mu"])
@@ -128,6 +133,9 @@ def build_stage(profile, path):
         UsdPhysics.RigidBodyAPI.Apply(frame.GetPrim())
         if name == "base":
             UsdPhysics.ArticulationRootAPI.Apply(frame.GetPrim())
+            frame.GetPrim().AddAppliedSchema("PhysxArticulationAPI")
+            frame.GetPrim().CreateAttribute("physxArticulation:enabledSelfCollisions", Sdf.ValueTypeNames.Bool,
+                                            custom=False).Set(False)
         mass_properties(frame.GetPrim(), link)
         for element in link.findall("collision"):
             color = (0.83, 0.35, 0.065) if element.attrib["name"] == "cargo" else (0.095, 0.12, 0.14)
