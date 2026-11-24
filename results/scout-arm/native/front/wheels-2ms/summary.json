@@ -1,0 +1,93 @@
+{
+ "schema": "loadwise-scout-arm-run/1",
+ "started_utc": "2026-11-24T14:22:45+00:00",
+ "finished_utc": "2026-11-24T14:23:19+00:00",
+ "kept": [
+  "combined.json",
+  "contact-times.json.gz",
+  "contacts.json",
+  "control.ndjson.gz",
+  "frames.ndjson.gz",
+  "geometry.json",
+  "receipt.json",
+  "scale.json",
+  "world.sdf"
+ ],
+ "not_kept_sha256": {
+  "motion/contact-packets.json.gz": "ce3e9743c3cd53246dc914b93968b8d1cab83fa567ccd13791861429187d002a"
+ },
+ "contact_times_sha256": "9c7b267ee33696235f0ff1115da519ed09aeb5d1cb4d92fad07e95e1a6b37d69",
+ "summary": {
+  "direction": "front",
+  "mode": "wheels",
+  "step_s": 0.002,
+  "session_id": "scout-floor-d00ea9f7b6182a1c",
+  "decision_producer": "QNX scout governor issues wheel torque and lever reference at 100 Hz; host measures, schedules travel and servos hands and hinges",
+  "world_sha256": "f61025cf1b5b33ad969d7cfbbacf454d866deb9749d584f666747ded06ea18e1",
+  "physics_observations": 2900,
+  "confirmed_carry_at_disturbance": true,
+  "on_course_at_disturbance": true,
+  "prefall_bilateral_fraction": 1.0,
+  "prefall_item_travel_m": 0.3773818309322454,
+  "prefall_min_clearance_above_source_m": 0.02458608822777103,
+  "axle_y_at_disturbance_m": 0.00029629922209693793,
+  "yaw_at_disturbance_deg": 0.07954985876193012,
+  "extreme_pitch_deg": 76.76460111695393,
+  "fell": true,
+  "fell_as_commanded": true,
+  "settled_s": 17.41,
+  "rest_pitch_deg": 76.4381017920356,
+  "wheel_catch_s": null,
+  "upright_hold_s": null,
+  "shell_floor_contact_span_s": [
+   17.1,
+   29.002
+  ],
+  "lever_tip_floor_spans_s": [
+   null,
+   null
+  ],
+  "arm_floor_contact_spans_s": {
+   "pad_l/ledge": [
+    17.142,
+    29.002
+   ],
+   "pad_r/ledge": [
+    17.142,
+    29.002
+   ]
+  },
+  "guide_specimen_contact_spans_s": {},
+  "arm_fixture_contact_spans_s": {
+   "pad_l/ledge on source_table/stand_off": [
+    3.564,
+    4.456
+   ],
+   "pad_l/ledge on source_table/support": [
+    3.564,
+    5.064
+   ],
+   "pad_r/ledge on source_table/stand_off": [
+    3.564,
+    4.456
+   ],
+   "pad_r/ledge on source_table/support": [
+    3.564,
+    5.064
+   ]
+  },
+  "guide_touched_fixture": false,
+  "obstacle_contact_spans_s": {},
+  "lowest_arm_shape_after_disturbance": "pad_r/ledge",
+  "lowest_arm_gap_after_disturbance_m": -0.00013189241532221563,
+  "item_floor_contact_span_s": null,
+  "lowest_item_bottom_after_disturbance_m": 0.013592532718826395,
+  "last_bilateral_contact_s": 29.0,
+  "post_bilateral_fraction": 1.0,
+  "final_bilateral_fraction": 1.0,
+  "final_item_bottom_m": 0.014662908763622012,
+  "final_pitch_deg": 76.43256315688627,
+  "max_abs_hinge_nm": 0.02494715363520459,
+  "final_confirmed_grip": true
+ }
+}

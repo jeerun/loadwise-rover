@@ -87,6 +87,7 @@ jobs:
       - run: python runtime/check_scout_qnx.py --check
       - run: python runtime/check_scout_interference.py --check
       - run: python runtime/check_scout_boot.py --check
+      - run: python runtime/check_scout_arm.py --check
       - run: python operator_ui/check_combined_browser_evidence.py
       - run: node operator_ui/check_factory_camera_geometry.mjs
       - run: node operator_ui/check_scout_art_clearance.cjs --check

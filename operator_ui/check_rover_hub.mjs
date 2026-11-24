@@ -29,14 +29,16 @@ for (const key of ["early", "late"]) {
     poses: JSON.parse(gunzipSync(await readFile(folder + "poses.json.gz"))).frames};
 }
 const proof = JSON.parse(await readFile("results/qnx_native/trial04/proof.json"));
-// The scout's QNX replay must show the native trials. Its factory view must show the archived host runs.
-const nativeFrames = {}, nativeReceipts = {}, hostSessions = {};
-for (const run of ["lever-1ms", "lever-2ms", "wheels-1ms", "wheels-2ms"]) {
-  nativeFrames[run] = gunzipSync(await readFile("results/scout-native/" + run + "/motion/frames.ndjson.gz")).toString().trim().split("\n").map(line => JSON.parse(line));
-  nativeReceipts[run] = JSON.parse(await readFile("results/scout-native/" + run + "/native.json"));
-  hostSessions[run] = JSON.parse(await readFile("results/scout-combined/" + run + "/combined.json")).session_id;
-  assert.equal(nativeFrames[run][0].session_id, nativeReceipts[run].session_id);
+// The scout's QNX replay must show the native trials of the arm study. Its factory view must show the archived host runs.
+const nativeFrames = {}, nativeReceipts = {};
+for (const fall of ["back", "front"]) for (const run of ["lever-1ms", "lever-2ms", "wheels-1ms", "wheels-2ms"]) {
+  const key = fall + "-" + run, folder = "results/scout-arm/native/" + fall + "/" + run;
+  nativeFrames[key] = gunzipSync(await readFile(folder + "/motion/frames.ndjson.gz")).toString().trim().split("\n").map(line => JSON.parse(line));
+  nativeReceipts[key] = JSON.parse(await readFile(folder + "/native.json"));
+  assert.equal(nativeFrames[key][0].session_id, nativeReceipts[key].session_id);
+  assert.equal(nativeReceipts[key].direction, fall);
 }
+const hostSessions = {"lever-1ms": JSON.parse(await readFile("results/scout-combined/lever-1ms/combined.json")).session_id};
 const target = JSON.parse(await readFile("results/robot_motion/target-screen.json"));
 const profiles = [{name: "desktop", width: 1280, height: 900, mobile: false}, {name: "mobile", width: 390, height: 844, mobile: true}];
 const file = pathToFileURL(path.resolve(html)).href;
@@ -212,13 +214,18 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       assert.deepEqual(shown.poses, Object.fromEntries(row.links.map((id, i) => [id, row.poses[i]])));
       return shown;
     };
-    const nativeLever = nativeFrames["lever-1ms"], near = (rows, t) => rows.reduce((a, b) => Math.abs(a.time_s - t) <= Math.abs(b.time_s - t) ? a : b);
-    assert.equal((await qnxScout()).run_id, nativeReceipts["lever-1ms"].session_id);
-    for (const t of [.01, 16.96, 17.48, 18.82, 20.92, 29]) await seekTo("scoutqnx", near(nativeLever, t), "recovery-lever-1ms");
+    const nativeLever = nativeFrames["back-lever-1ms"], near = (rows, t) => rows.reduce((a, b) => Math.abs(a.time_s - t) <= Math.abs(b.time_s - t) ? a : b);
+    assert.equal((await qnxScout()).run_id, nativeReceipts["back-lever-1ms"].session_id);
+    for (const t of [.01, 16.96, 17.48, 18.82, 20.92, 29]) await seekTo("scoutqnx", near(nativeLever, t), "recovery-back-lever-1ms");
+    // The guides are drawn from the recorded world: the lift column on the right mount and a guide on every hand link.
+    const guided = await inside("scoutqnx", `w.scoutFloorRecording.request("scene","GET").then(scene=>Object.fromEntries(scene.links.map(l=>[l.name,l.visuals.map(v=>v.name)])))`);
+    assert.ok(guided.right_mount.includes("column") && guided.carriage_l.includes("arm") && guided.carriage_r.includes("arm") && guided.forearm_l.includes("tail")
+      && guided.pad_r.includes("cross"), "the replay draws the guide members");
+    assert.deepEqual(await inside("scoutqnx", `[...d.getElementById("recoveryPolicy").options].map(o=>o.value)`), ["back-lever", "front-lever", "back-wheels", "front-wheels"]);
     const qnxCorner = await watched("scoutqnx", "QNX replay");
     assert.equal(qnxCorner.course, "none", "the QNX replay has one course and hides the course selector");
     // Every native recording is selectable, and each is the trial its receipt names.
-    for (const [policy, step] of [["wheels", "2"], ["lever", "2"], ["wheels", "1"]]) {
+    for (const [policy, step] of [["front-lever", "1"], ["front-wheels", "2"], ["back-wheels", "1"], ["front-lever", "2"], ["back-lever", "2"], ["front-wheels", "1"], ["back-wheels", "2"]]) {
       await inside("scoutqnx", `(()=>{for(const [id,v] of [["recoveryPolicy",${JSON.stringify(policy)}],["recoveryStep",${JSON.stringify(step)}]]){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}d.getElementById("again").click();return true;})()`);
       const key = "recovery-" + policy + "-" + step + "ms", run = policy + "-" + step + "ms";
       const playing = await wait(async () => { const s = await qnxScout(); return s.record_key === key && s.status === "running" ? s : null; }, name + " native " + key);
@@ -233,11 +240,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await wait(async () => (await hub()).ready.scout && (await scout())?.poses, name + " scout factory ready", 60000);
     state = await hub();
     assert.deepEqual([state.view, state.vehicle, state.route, state.visible], ["scout", "scout", "scout/factory", ["scout"]]);
-    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /under host control.*Watch balance.*Watch fall.*QNX replay shows the fall with QNX issuing the commands/);
+    assert.match(await evaluate(`document.getElementById("hub-note").textContent`), /under host control.*earlier hands.*Watch balance.*Watch fall.*QNX replay shows the guided hands, with QNX issuing the commands/);
     const archived = (await scout());
     assert.equal(archived.record_key, "recovery-lever-1ms");
     assert.equal(archived.run_id, hostSessions["lever-1ms"]);
-    assert.notEqual(archived.run_id, nativeReceipts["lever-1ms"].session_id);
+    assert.notEqual(archived.run_id, nativeReceipts["back-lever-1ms"].session_id);
     const hostCorner = await watched("scout", "Factory courses");
     assert.notEqual(hostCorner.course, "none");
     assert.equal(await inside("scout", `d.getElementById("floorCourse").options.length`), 6);
@@ -273,7 +280,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       proof.run_id, "GCC " + results.platform.compiler_version, "VirtualBox " + results.platform.virtualbox_version, "MsgSend", "TimerTimeout", "SIGEV_PULSE_INIT",
       "ETIMEDOUT", "Where to verify it", "runtime/governord.cpp:" + 147,
       results.build.image_command, results.build.compile_command, ...results.build.invocations,
-      "Two-wheel scout with QNX in the loop", "11,600", "runtime/scout_balance.cpp", "The scout tab opens on those four recordings",
+      "Two-wheel scout with QNX in the loop", (results.scout.total_replies + results.arm.total_replies).toLocaleString("en-US"), "runtime/scout_balance.cpp",
+      "The scout tab opens on the 8 recordings with guided hands", "Scout with guided hands, pushed over backward and forward", "What was expected before the runs",
+      "Forward, levers", "Backward, wheels only", "Not run on QNX at this step", "registered before the first of them", "gazebo_bridge/scout_arm_model.py",
       "Identical to the same-session host repeat on all 2,900 control ticks", "Identical to the archived host run on all 2,900 control ticks",
       "Identical to the archived host run for 356 ticks", "upright 20.91 s", "upright 20.87 s", "Floor contact at 17.716 s", "Floor contact at 18.248 s"];
     // The scout table is the audit of the four native trials, row for row.
@@ -282,6 +291,17 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
       Object.entries(nativeAudit.runs).map(([key, run]) => [key, run.native_replies, run.events.settled_s, run.events.wheel_catch_s, run.events.recovered_s,
         run.comparison.outcomes.qnx.specimen_first_floor_contact_s]));
     assert.ok(Object.values(nativeAudit.runs).every(run => run.native_replies === 2900 && run.replies_equal_to_host_law === 2900 && run.host_replay_replies === 2900));
+    // The arm table is the audit of the registered arm study, cell for cell, and its expectations are those of the plan.
+    const armAudit = JSON.parse(await readFile("results/scout-arm/audit.json", "utf8")), armPlan = JSON.parse(await readFile("results/scout-arm/plan.json", "utf8"));
+    assert.deepEqual(results.arm.rows.map(row => [row.name, row.host_righted, row.host_held, row.qnx?.native_replies ?? null, row.qnx?.upright_hold_s ?? null, row.qnx?.held_at_end ?? null]),
+      Object.entries(armAudit.cells).map(([key, cell]) => [key, cell.host.filter(run => run.recovered).length, cell.host.filter(run => run.held_at_end).length,
+        cell.qnx?.native_replies ?? null, cell.qnx?.upright_hold_s ?? null, cell.qnx?.held_at_end ?? null]));
+    assert.deepEqual(results.arm.expectations.map(item => [item.id, item.statement, item.met]),
+      Object.entries(armPlan.expectations).map(([key, statement]) => [key, statement, armAudit.expectations[key].met]));
+    assert.ok(Object.values(armAudit.cells).filter(cell => cell.qnx).every(cell => cell.qnx.native_replies === 2900 && cell.qnx.replies_equal_to_host_law === 2900 && cell.qnx.host_replay_replies === 2900));
+    assert.ok(results.arm.registered_utc === armPlan.registered_utc && Object.values(nativeReceipts).every(receipt => receipt.started_utc.slice(0, 19) > armPlan.registered_utc.slice(0, 19)),
+      "every native arm trial started after the registration");
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll("#scout-arm table")].map(t=>t.querySelectorAll("tbody tr").length)`), [12, Object.keys(armPlan.expectations).length]);
     const scoutSource = (await readFile(results.scout.source, "utf8")).split(/\r?\n/);
     for (const [call, sites] of Object.entries(results.scout.call_sites))
       for (const line of sites) assert.ok(scoutSource[line - 1].split("//")[0].includes(call + "("), call + " at line " + line);
@@ -332,6 +352,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await evaluate(`(document.querySelector("#panel-results .verify").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-code");
+    await evaluate(`(document.getElementById("scout-arm").scrollIntoView({block:"start"}),true)`);
+    await sleep(200);
+    await shot(name + "-results-arm");
     await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-scout");
@@ -341,9 +364,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await evaluate(`(document.querySelector("#scout-service .scroll").scrollIntoView({block:"start"}),true)`);
     await sleep(200);
     await shot(name + "-results-service-table");
-    await evaluate(`(document.getElementById("scout-on-qnx").scrollIntoView({block:"start"}),true)`);
+    await evaluate(`(document.querySelector("#scout-arm .go").scrollIntoView({block:"center"}),true)`);
     await sleep(200);
-    await tap(top("#scout-on-qnx .go"), "Watch the fall on QNX commands");
+    await tap(top("#scout-arm .go"), "Watch the falls on QNX commands");
     assert.equal((await hub()).view, "scoutqnx");
     await tap(top("#tab-results"), "QNX results again");
     await tap(top("#panel-results .pair .go"), "Open the QNX replay");

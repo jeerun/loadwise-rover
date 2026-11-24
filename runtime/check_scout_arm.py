@@ -431,6 +431,18 @@ def verify_native(folder, executable=None):
                 host_roundtrip_ms=receipt["host_roundtrip_ms"], guest_message_passing_ns=ipc, stalled_governor_ms=stalled["elapsed_ms"])
 
 
+ANGLES = ("extreme_pitch_deg", "rest_pitch_deg", "final_pitch_deg", "yaw_at_disturbance_deg")
+LENGTHS = ("prefall_item_travel_m", "prefall_min_clearance_above_source_m", "axle_y_at_disturbance_m", "lowest_arm_gap_after_disturbance_m",
+           "lowest_item_bottom_after_disturbance_m", "final_item_bottom_m")
+
+
+def agreement(summaries, contact_digests):
+    """How far apart the runs of one cell are. A description added after the runs. It is not a registered expectation."""
+    gap = lambda keys: max(max(s[key] for s in summaries) - min(s[key] for s in summaries) for key in keys)
+    return dict(runs=len(summaries), contact_times_identical=len(set(contact_digests)) == 1,
+                largest_angle_difference_deg=gap(ANGLES), largest_length_difference_m=gap(LENGTHS))
+
+
 def expectations(cells):
     """Each registered expectation with the runs that did not meet it. Nothing here changes a result."""
     runs = [(f"{name}/host-r{i}", name, row) for name, cell in cells.items() for i, row in enumerate(cell["host"], 1)]
@@ -467,12 +479,14 @@ def audit(executable=None):
         for policy in POLICIES:
             for step in HOST_STEPS:
                 name = cell_name(direction, policy, step)
-                host = []
+                host, summaries, digests = [], [], []
                 for repeat in range(1, REPEATS + 1):
-                    recording = keeps_recording(step, repeat)
-                    summary = stored(STUDY / "host" / f"{name}-r{repeat}", [*HOST_KEPT, *(HOST_RECORDING if recording else ())], h, plan, recording)
+                    recording, folder = keeps_recording(step, repeat), STUDY / "host" / f"{name}-r{repeat}"
+                    summary = stored(folder, [*HOST_KEPT, *(HOST_RECORDING if recording else ())], h, plan, recording)
                     assert (summary["direction"], summary["mode"], summary["step_s"]) == (direction, policy, step)
                     host.append(outcome(summary))
+                    summaries.append(summary)
+                    digests.append(sha(folder / TIMES))
                 assert len({row["session_id"] for row in host}) == REPEATS
                 cell = dict(host=host)
                 if step in NATIVE_STEPS:
@@ -480,11 +494,18 @@ def audit(executable=None):
                     summary = stored(folder / "motion", NATIVE_KEPT, h, plan, True)
                     assert (summary["direction"], summary["mode"], summary["step_s"]) == (direction, policy, step)
                     cell["qnx"] = outcome(summary) | verify_native(folder, executable)
+                    summaries.append(summary)
+                    digests.append(sha(folder / "motion" / TIMES))
+                cell["agreement"] = agreement(summaries, digests)
                 cells[name] = cell
     result = expectations(cells)
     assert set(result) - {"counts"} == set(plan["expectations"])
+    within = dict(cells_whose_runs_report_identical_contact_times=sum(cell["agreement"]["contact_times_identical"] for cell in cells.values()),
+                  cells=len(cells), largest_angle_difference_deg=max(cell["agreement"]["largest_angle_difference_deg"] for cell in cells.values()),
+                  largest_length_difference_m=max(cell["agreement"]["largest_length_difference_m"] for cell in cells.values()),
+                  note="Between the runs of one cell: three host repeats and, at 1 and 2 ms, the QNX run. Added after the runs as a description.")
     return dict(schema="loadwise-scout-arm-audit/1", plan_sha256_lf=source_sha256(PLAN), registered_utc=plan["registered_utc"],
-                expectations=result, cells=cells)
+                expectations=result, agreement_within_cells=within, cells=cells)
 
 
 def main():

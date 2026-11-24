@@ -1,0 +1,167 @@
+{
+  "schema": "loadwise-scout-arm-native/1",
+  "status": "completed",
+  "started_utc": "2026-11-24T14:22:45+00:00",
+  "mode": "wheels",
+  "direction": "front",
+  "step_s": 0.002,
+  "build": {
+    "compiler": "q++.EXE",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-ffp-contract=off"
+    ],
+    "target": "gcc_ntox86_64",
+    "source_lf_sha256": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78"
+    },
+    "binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "libraries": [
+      "slog2"
+    ],
+    "service_source_lf_sha256": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+      "runtime/scout_statusd.cpp": "912c31b24a92cfa313df20705757c968be9e16dd9aed94f0ba36c122bed1b584",
+      "runtime/scout_probe.cpp": "4309bd66b0d553250ec3c0187cae6fa9924f6099aa99d4065234b33e1fe70796"
+    },
+    "tools_sha256": {
+      "scout_statusd": "ac2080296ba5b5b96f0a31d8ac5751a097d8320ca8a85407049a9b92919c4ec9",
+      "scout_probe": "40fb942d5693d4542cab435c18ba0ac965aa7c781da2582b148ded2e945def3d"
+    }
+  },
+  "interface": "LWSCFG1/LWSCOUT1 synchronous SSH stdio; IEEE-754 bit patterns",
+  "decision_owner": "QNX x86_64: wheel torque, lever reference, fall, catch and upright decisions",
+  "observation_owner": "Gazebo host: poses, rates, travel schedule, hand and hinge servos, disturbance",
+  "clocks": [
+    "Gazebo simulation steps",
+    "host monotonic nanoseconds for the SSH round trip",
+    "guest ClockCycles for the message-passing exchange"
+  ],
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "plan_sha256_lf": "56afaec99f81ad8e7373c3d1164be5b03f4364f7efa250da75485e4179c088b2",
+  "adapter_lf_sha256": {
+    "runtime/scout_arm_qnx.py": "dece0a9f919d4a640fd0e036abfb6b9df700e32afd89bb220ab92bf9c5901438",
+    "runtime/scout_qnx.py": "26dc7426057371670c2a297858415d94cb090a18892b08671ec8335e0b9c4c7d"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "downloaded_guest_elf_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+  "guest_checks": {
+    "matched_replies": 440,
+    "phases": {
+      "lever": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "wheels": [
+        "handling",
+        "fall",
+        "wheel_only",
+        "recovered"
+      ]
+    },
+    "rejected_streams": 21,
+    "transport": "neutrino-msg",
+    "stalled_governor": {
+      "tick": 3,
+      "error": "ETIMEDOUT",
+      "elapsed_ms": 117,
+      "wheel_torque_nm": 0.0
+    }
+  },
+  "finished_utc": "2026-11-24T14:23:23+00:00",
+  "session_id": "scout-floor-d00ea9f7b6182a1c",
+  "samples": 2900,
+  "configuration": {
+    "policy": "wheels",
+    "request": "LWSCFG1 wheels bfab4a355830c39b bfa67863e053adbb bfbdcbe2824305eb bf7f0fa59c7df5b7 3f96872b020c49ba 3f847ae147ae147b 4031000000000000 4052c00000000000 3fc5c28f5c28f5c3 3f43a92a30553261 3fc999999999999a 4008000000000000 3fa47ae147ae147b 3faeb851eb851eb8 3f747ae147ae147b 3f60624dd2f1a9fc 3f50624dd2f1a9fc 3fe0000000000000 400599999999999a 3ff7333333333333 4030000000000000 3ffccccccccccccd",
+    "values": {
+      "gain_x": -0.05330053998512271,
+      "gain_v": -0.04388725388875111,
+      "gain_pitch": -0.11639228515834758,
+      "gain_rate": -0.007583281439904103,
+      "torque_limit_nm": 0.022,
+      "control_s": 0.01,
+      "disturbance_start_s": 17.0,
+      "fallen_deg": 75.0,
+      "rest_rate_radps": 0.17,
+      "rest_gap_m": 0.0006,
+      "rest_dwell_s": 0.2,
+      "upright_deg": 3.0,
+      "stop_mps": 0.04,
+      "folded_rad": 0.06,
+      "body_clearance_m": 0.005,
+      "pad_clearance_m": 0.002,
+      "tire_gap_abs_m": 0.001,
+      "hold_s": 0.5,
+      "angle_limit_rad": 2.7,
+      "swing_rate_radps": 1.45,
+      "catch_deg": 16.0,
+      "retract_rate_radps": 1.8
+    }
+  },
+  "acknowledgement": {
+    "reply": "LWSACK1 21 51 neutrino-msg intake=71925784 governor=71917591 reply_timeout_ms=100",
+    "rest_ticks": 21,
+    "hold_ticks": 51,
+    "transport": "neutrino-msg",
+    "intake_process": 71925784,
+    "governor_process": 71917591,
+    "reply_timeout_ms": 100
+  },
+  "host_shadow": {
+    "law": "unmodified CombinedPhysics.control on the same inputs",
+    "compared_ticks": 2900,
+    "equal_ticks": 2900,
+    "bitwise_equal_ticks": 2900
+  },
+  "host_roundtrip_ms": {
+    "p50": 1.136,
+    "p95": 1.5455,
+    "max": 5.2735
+  },
+  "guest_message_passing_ns": {
+    "min": 4281,
+    "mean": 44247,
+    "max": 492596
+  },
+  "guest_message_passing_samples": 2900,
+  "events": {
+    "settled_s": 17.41,
+    "wheel_catch_s": null,
+    "recovered_s": null
+  },
+  "artifact_sha256": {
+    "exchange.jsonl.gz": "02555551af94389c7bc7b543d5b8c0ecfe3a9d4c83b3687738f0971af8b1792c",
+    "summary.json": "cd53c59a5c14263cb338851e4ab83fb8473f7329d4c2034bf8c49cd7b80e61c3",
+    "motion/combined.json": "8371069f592050ee7c1ba7c34d4401296e725e9b72d5f5666c12fabef1e0a302",
+    "motion/world.sdf": "f61025cf1b5b33ad969d7cfbbacf454d866deb9749d584f666747ded06ea18e1",
+    "motion/geometry.json": "1d380282f37ba9fa5c234cbbdc4768ef914bb68d44624ec98259c93e01b96228",
+    "motion/control.ndjson.gz": "5798592db3063ee9c1efcbd8bb343ca38c5a0a1dc0172e1e5bf6f7b2c574a24b",
+    "motion/frames.ndjson.gz": "474bdac1138f8b5f8c47ee6ed1029f07690d3781bce8b8c7c4b09bbbac5ac390",
+    "motion/contacts.json": "f30a906c32c3ad9c265eb1c2ff227b21e89101381a05f8509828b195a13c8561",
+    "motion/receipt.json": "51061f03d1e7185412e4ea0ad727c70e0e6820b334560431918e09685330d55f",
+    "motion/scale.json": "13c5b27f1f5fce52dc78778a9e63c5bf16133f4cde2bd24341fbe3202655c543",
+    "motion/contact-times.json.gz": "9c7b267ee33696235f0ff1115da519ed09aeb5d1cb4d92fad07e95e1a6b37d69"
+  },
+  "not_kept_sha256": {
+    "motion/contact-packets.json.gz": "ce3e9743c3cd53246dc914b93968b8d1cab83fa567ccd13791861429187d002a"
+  }
+}

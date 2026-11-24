@@ -274,6 +274,62 @@ def scout(receipts, proof_sha, guest):
             "records": [receipts.record("results/scout-native/audit.json"), receipts.record("results/scout-native/plan.json")]}
 
 
+def arm(receipts, proof_sha, guest):
+    """The scout with guide members on its hand slides: registered falls backward and forward, under host control and on QNX commands."""
+    base = "results/scout-arm/"
+    audit, plan = receipts.json(base + "audit.json"), receipts.json(base + "plan.json")
+    check(audit["schema"] == "loadwise-scout-arm-audit/1" and audit["registered_utc"] == plan["registered_utc"]
+          and audit["plan_sha256_lf"] == sha((ROOT / base / "plan.json").read_bytes().replace(b"\r\n", b"\n"))
+          and set(audit["expectations"]) - {"counts"} == set(plan["expectations"]), "The scout arm audit does not belong to the registered plan")
+    counts = audit["expectations"]["counts"]
+    check(counts["host_runs"] == plan["runs"]["host"] and counts["qnx_runs"] == plan["runs"]["qnx"], "The scout arm audit does not cover the registered runs")
+    rows = []
+    for name, cell in audit["cells"].items():
+        fall, response, step = name.split("-")
+        host = cell["host"]
+        check(len(host) == plan["runs"]["host_repeats_per_cell"] and (response == "lever") == all(run["recovered"] for run in host)
+              or not audit["expectations"]["righting"]["met"], "Host repeats of a scout arm cell disagree with the audit: " + name)
+        row = {"name": name, "fall": fall, "response": response, "step_ms": float(step.removesuffix("ms")), "host_runs": len(host),
+               "host_righted": sum(run["recovered"] for run in host), "host_held": sum(run["held_at_end"] for run in host),
+               "host_specimen_on_floor": sum(run["specimen_first_floor_contact_s"] is not None for run in host),
+               "host_upright_s": sorted(run["upright_hold_s"] for run in host if run["upright_hold_s"] is not None)}
+        if "qnx" in cell:
+            run = cell["qnx"]
+            path = f"{base}native/{fall}/{response}-{step}/native.json"
+            receipt = receipts.json(path)
+            check(receipt["status"] == "completed" and receipt["proof_sha256"] == proof_sha and receipt["guest_identity"] == guest == run["guest"]
+                  and run["transport"] == "neutrino-msg" and receipt["build"]["binary_sha256"] == run["guest_binary_sha256"]
+                  and (receipt["direction"], receipt["mode"]) == (fall, response) and receipt["session_id"] == run["session_id"]
+                  and run["native_replies"] == run["replies_equal_to_host_law"] == run["host_replay_replies"] == receipt["samples"]
+                  and run["events"] == receipt["events"], "Native scout arm trial is not a complete, fully matched QNX run: " + name)
+            row["qnx"] = {key: run[key] for key in ("native_replies", "settled_s", "rest_pitch_deg", "wheel_catch_s", "upright_hold_s", "recovered",
+                                                     "held_at_end", "specimen_first_floor_contact_s", "arm_first_floor_contact_s",
+                                                     "lowest_specimen_bottom_after_disturbance_m", "guide_touched_specimen")}
+            row["qnx"].update(roundtrip_p50_ms=run["host_roundtrip_ms"]["p50"], message_mean_ns=run["guest_message_passing_ns"]["mean"],
+                              record=receipts.record(path))
+        rows.append(row)
+    native = [row["qnx"] for row in rows if "qnx" in row]
+    check(len(native) == counts["qnx_runs"] and sum(row["native_replies"] for row in native) == counts["qnx_replies_equal_to_host_law"],
+          "The scout arm table does not account for every native reply")
+    spread = lambda values: [min(values), max(values)]
+    forward = [row["qnx"] for row in rows if row["fall"] == "front" and "qnx" in row]
+    model = plan["model"]
+    return {"question": plan["question"], "registered_utc": plan["registered_utc"], "rows": rows, "runs": counts,
+            "total_replies": counts["qnx_replies_equal_to_host_law"],
+            "expectations": [{"id": key, "statement": text, **audit["expectations"][key]} for key, text in plan["expectations"].items()],
+            "model": {"added_mass_g": model["mass"]["added_mass_g"], "total_mass_g": model["mass"]["total_mass_g"],
+                      "earlier_total_mass_g": model["mass"]["earlier_total_mass_g"], "hand_link_mass_g": model["mass"]["hand_link_mass_g"],
+                      "grip_slide_friction_n": model["grip_slide_friction"]["newton"], "guides": {k: model["guides"][k] for k in ("lift", "reach", "grip")},
+                      "why_one_column": model["guides"]["why_one_column"], "limits": model["limits"]},
+            "forward": {"hands_on_floor_s": spread([row["arm_first_floor_contact_s"] for row in forward]),
+                        "rest_pitch_deg": spread([row["rest_pitch_deg"] for row in forward]),
+                        "lowest_specimen_mm": spread([row["lowest_specimen_bottom_after_disturbance_m"] * 1000 for row in forward])},
+            "backward_rest_pitch_deg": spread([row["qnx"]["rest_pitch_deg"] for row in rows if row["fall"] == "back" and "qnx" in row]),
+            "roundtrip_p50_ms": spread([row["roundtrip_p50_ms"] for row in native]), "message_mean_ns": spread([row["message_mean_ns"] for row in native]),
+            "pilots": plan["pilots"]["designs"], "source": "gazebo_bridge/scout_arm_model.py",
+            "records": [receipts.record(base + "audit.json"), receipts.record(base + "plan.json")]}
+
+
 def service(receipts, guest):
     """The scout governor as a QNX service: status device, system log, timer-released period and the registered interference series."""
     base = "results/scout-interference/"
@@ -369,7 +425,8 @@ def results():
     groups, sources = apis(receipts)
     data = {"schema": "loadwise-rover-site-results/1", "platform": target, "suite": native, "terminal": terminal(receipts, proof_sha),
             "missions": missions(receipts), "chicane": chicane(receipts, proof_sha), "producer_loss": producer_loss(receipts, proof_sha),
-            "scout": scout(receipts, proof_sha, native["guest"]), "service": service(receipts, native["guest"]),
+            "scout": scout(receipts, proof_sha, native["guest"]), "arm": arm(receipts, proof_sha, native["guest"]),
+            "service": service(receipts, native["guest"]),
             "freeze": freeze(receipts, proof_sha), "apis": groups, "api_sources": sources, "build": build(receipts, native["build_log_sha256"]),
             "more": [{"file": file, "title": title, "note": note} for file, title, note in MORE if (ROOT / "submission" / file).is_file()]}
     data["receipts"] = [{"path": path, "sha256": digest} for path, digest in sorted(receipts.used.items())]

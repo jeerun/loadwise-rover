@@ -50,13 +50,14 @@
         el("b", {text: "QNX replay"}), " for the measured runs."],
       replay: [["qnx", "Measured"], "Two recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}), " executable returned all ",
         el("b", {text: number(replay.replies)}), " speed and steering replies. The side view adds pitch and wheel lift."],
-      scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs. A native ", el("b", {text: replay.guest}),
-        " process issued every wheel torque and lever reference: ", el("b", {text: number(results.scout.rows[0].replies)}),
+      scoutqnx: [["qnx", "Measured · QNX commands"], "Recorded Gazebo Sim 8 runs of the scout with guided hands, pushed over backward and forward. A native ",
+        el("b", {text: replay.guest}), " process issued every wheel torque and lever reference: ",
+        el("b", {text: number(results.arm.rows.find(row => row.qnx).qnx.native_replies)}),
         " replies per run, each equal to the host law. Press ", el("b", {text: "Watch balance"}), " for the 2D side view, then ",
         el("b", {text: "Watch fall"}), "."],
-      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control: pick, carry and place, the trolley crossings and the fall. ",
+      scout: [["host", "Measured · host control"], "Recorded Gazebo Sim 8 runs under host control: pick, carry and place, the trolley crossings and the fall. They show the earlier hands, which have no guide members. ",
         el("b", {text: "Watch balance"}), " and ", el("b", {text: "Watch fall"}), " work here too. ", el("b", {text: "QNX replay"}),
-        " shows the fall with QNX issuing the commands."]
+        " shows the guided hands, with QNX issuing the commands."]
     }[view];
     target.replaceChildren();
     if (!parts) return;
@@ -199,7 +200,7 @@
   function renderResults() {
     if (ready.results) return;
     ready.results = true;
-    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout;
+    const r = results, p = r.platform, s = r.suite, m = r.missions, c = r.chicane, loss = r.producer_loss, freeze = r.freeze, b = r.build, sc = r.scout, arm = r.arm;
     const sv = r.service, at = name => "line " + sv.sites[name].line;
     // Below one second in milliseconds, above it in seconds. pidin appends the scheduling policy to a priority: 8r is 8, round robin.
     const ms = (ns, digits = 2) => ns >= 1e9 ? number(ns / 1e9, 2) + " s" : number(ns / 1e6, digits) + " ms";
@@ -218,6 +219,14 @@
       : "Settled " + seconds(row.settled_s) + ", catch " + seconds(row.wheel_catch_s) + ", upright " + seconds(row.upright_hold_s);
     const specimen = row => row.specimen_first_floor_contact_s === null ? "Held at the end" : "Floor contact at " + number(row.specimen_first_floor_contact_s, 3) + " s";
     const lines = name => sc.call_sites[name].join(", ");
+    // The scout with guided hands: one row per fall, response and solver step.
+    const allOf = (count, runs, yes, no) => count === runs ? yes + " in all " + runs : count === 0 ? no + " in all " + runs : yes + " in " + count + " of " + runs;
+    const armCase = row => (row.fall === "back" ? "Backward" : "Forward") + ", " + (row.response === "lever" ? "levers" : "wheels only");
+    const armHost = row => allOf(row.host_righted, row.host_runs, "Upright", "Stayed down") + " · " + allOf(row.host_held, row.host_runs, "specimen held", "specimen lost");
+    const armQnx = row => !row.qnx ? "Not run on QNX at this step" : (row.qnx.recovered ? "Upright " + seconds(row.qnx.upright_hold_s) : "Stayed down") + " · " +
+      (row.qnx.held_at_end ? "specimen held" : row.qnx.specimen_first_floor_contact_s === null ? "specimen not held"
+        : "specimen on the floor at " + number(row.qnx.specimen_first_floor_contact_s, 3) + " s");
+    const span = (pair, digits) => number(pair[0], digits) === number(pair[1], digits) ? number(pair[0], digits) : number(pair[0], digits) + " to " + number(pair[1], digits);
     const panel = $("panel-results"), site = name => r.apis.flatMap(group => group.calls).find(call => call.name === name).where.split(":")[1];
     // The hackathon asks entrants to point at the files, functions and output that show the QNX connection.
     const verify = [
@@ -228,6 +237,7 @@
       ["Running on QNX " + p.guest.release, ["Guest terminal capture, " + number(s.checks_total) + " native checks and " + number(c.replies) + " replayed replies on this page"]],
       ["Two-wheel scout", [el("code", {text: sc.source}), " · MsgSend line " + lines("MsgSend") + ", MsgReceive " + lines("MsgReceive") + ", TimerTimeout " +
         lines("TimerTimeout") + " · ", el("code", {text: sc.records[0].path})]],
+      ["Scout with guided hands", [el("code", {text: arm.source}), " · ", el("code", {text: "runtime/scout_arm_qnx.py"}), " · ", el("code", {text: arm.records[0].path})]],
       ["Status device, log and timer", [el("code", {text: sv.sites.resmgr_attach.file}), " · resmgr_attach " + at("resmgr_attach") + ", io_devctl " + at("io_devctl") + " · ",
         el("code", {text: sv.sites.shm_open.file}), " · slog2_register " + at("slog2_register") + ", timer_settime " + at("timer_settime") + " · ", el("code", {text: sv.records[0].path})]]
     ];
@@ -236,7 +246,7 @@
       [number(s.checks_total), "Native checks passed on the guest", s.checks_breakdown.join(" + ")],
       [m.governed_docked + " / " + m.governed_planned, "QNX-governed missions docked", "Three loads · three blocks · Gazebo"],
       [number(c.replies), "Exact QNX replies in the chicane replay", number(c.early.replies) + " early + " + number(c.late.replies) + " late"],
-      [number(sc.total_replies), "Scout wheel and lever commands issued on QNX", sc.rows.length + " trials · equal to the host law bit for bit"],
+      [number(sc.total_replies + arm.total_replies), "Scout wheel and lever commands issued on QNX", (sc.rows.length + arm.runs.qnx_runs) + " trials · equal to the host law bit for bit"],
       [number(sv.status_reads.total), "Status reads answered beside the control path", sv.runs + " registered runs · no decision changed"],
       [number(s.reply_timeout_ms) + " ms", "Reply-blocked client returned ETIMEDOUT", "Neutrino TimerTimeout"],
       [number(loss.expiry_after_stop_request_ms, 1) + " ms", "Host brake after the governor was killed", "Rover stopped upright at " + seconds(loss.stop_s)]
@@ -299,8 +309,37 @@
           m.paired.map(item => item.label.toLowerCase() + " " + number(-item.median_s, 2) + " s").join(", ") + ". The nominal ablation rolled both raised loads."}),
         source(m.record)),
 
+      el("section", {class: "card", id: "scout-arm"}, el("h2", {text: "Scout with guided hands, pushed over backward and forward"}),
+        el("p", {class: "why", text: "The scout's hands used to hang from three slide joints with nothing between hand and body. Each slide now has a rigid guide that collides and is sensed. " +
+          arm.model.guides.lift + " " + arm.model.guides.reach + " " + arm.model.guides.grip + " The scout picks up a 4 g specimen, carries it and is pushed over at 17.00 s. " +
+          arm.runs.host_runs + " runs under host control and " + arm.runs.qnx_runs + " runs with QNX issuing every wheel torque and lever reference were registered before the first of them."}),
+        table(["Fall and response", "Solver step", "Host control, three runs", "QNX commands", "QNX replies equal to the host law"],
+          arm.rows.map(row => [armCase(row), number(row.step_ms, row.step_ms < 1 ? 1 : 0) + " ms", armHost(row), armQnx(row),
+            row.qnx ? number(row.qnx.native_replies) + " of " + number(row.qnx.native_replies) : "—"]), [4]),
+        el("h2", {text: "What was expected before the runs", style: "margin-top:16px"}),
+        table(["Registered expectation", "Result"], arm.expectations.map(item => [item.statement, item.met ? "Met" : "Not met by " + item.not_met_by.join(", ")])),
+        el("dl", {class: "facts", style: "margin-top:12px"},
+          el("dt", {text: "Mass"}), el("dd", {text: "The column adds " + number(arm.model.added_mass_g.column, 2) + " g and the aft trim " + number(arm.model.added_mass_g.trim, 2) +
+            " g to bring the centre of mass back: " + number(arm.model.total_mass_g, 1) + " g against " + number(arm.model.earlier_total_mass_g, 1) +
+            " g. The pieces that ride on a hand take their share of the hand's registered mass, so the lift servo carries what it was registered for."}),
+          el("dt", {text: "One column"}), el("dd", {text: arm.model.why_one_column}),
+          el("dt", {text: "Grip slides"}), el("dd", {text: "Each grip slide has the friction of a dry guide, " + number(arm.model.grip_slide_friction_n * 1000, 1) +
+            " mN. Without it nothing restrains the two pads and the specimen sideways. In a pilot they drifted as one and the specimen left the hand after the scout had stood up."}),
+          el("dt", {text: "Backward fall"}), el("dd", {text: "The scout comes to rest on its back at " + span(arm.backward_rest_pitch_deg, 1) + "°." +
+            (arm.rows.filter(row => row.fall === "back" && row.qnx).every(row => row.qnx.guide_touched_specimen) ? " At the impact the specimen meets the cross-arm behind it." : "")}),
+          el("dt", {text: "Forward fall"}), el("dd", {text: "The pad ledges meet the floor at " + span(arm.forward.hands_on_floor_s, 2) + " s and the scout rests on hands and wheels at " +
+            span(arm.forward.rest_pitch_deg, 1) + "°. The specimen comes within " + span(arm.forward.lowest_specimen_mm, 1) + " mm of the floor."}),
+          el("dt", {text: "Hands stay square"}), el("dd", {text: arm.model.limits}),
+          el("dt", {text: "Exchange cost"}), el("dd", {text: "SSH round trip, median " + span(arm.roundtrip_p50_ms, 2) + " ms on the host clock. MsgSend to reply, mean " +
+            span(arm.message_mean_ns.map(v => v / 1000), 1) + " µs on the guest cycle counter."})),
+        el("p", {class: "why", style: "margin-top:10px", text: "The plan was registered at " + arm.registered_utc.replace("T", " ").replace("Z", " UTC") +
+          ". Pilots before it dropped three designs: guides that made the hand heavier, a narrower pad ledge and frictionless grip slides. The plan describes them and none is a result. " +
+          "One flat floor, one specimen, one disturbance. The transport is lockstep and makes no real-time claim."}),
+        el("button", {type: "button", class: "go", text: "Watch the falls on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
+        arm.records.map(source), arm.rows.filter(row => row.qnx).map(row => source(row.qnx.record))),
+
       el("section", {class: "card", id: "scout-on-qnx"}, el("h2", {text: "Two-wheel scout with QNX in the loop"}),
-        el("p", {class: "why", text: "The loaded scout is tipped backwards at 17.00 s. In these four trials a native process issued every wheel torque and every lever reference: " +
+        el("p", {class: "why", text: "The first native trials of the scout, with the earlier hands that have no guide members. The loaded scout is tipped backwards at 17.00 s. In these four trials a native process issued every wheel torque and every lever reference: " +
           number(sc.rows[0].replies) + " replies per trial. An intake process hands each sample to a separate governor process with MsgSend, bounded by TimerTimeout. " +
           "The unmodified host law ran as a shadow, and every reply equals it bit for bit. Gazebo waited for each reply."}),
         table(["Policy and physics step", "QNX replies", "Fall and recovery", "Specimen", "Link poses against host control"],
@@ -318,7 +357,6 @@
             ", MsgReceive " + lines("MsgReceive") + ", MsgReply " + lines("MsgReply") + ", TimerTimeout " + lines("TimerTimeout") + ", sched_setscheduler " + lines("sched_setscheduler"))),
         el("p", {class: "why", style: "margin-top:10px", text: "Host-controlled repeats also differ from each other at the last bit. At 2 ms the fall amplifies that difference and the specimen's first floor contact moved between runs. " +
           "The transport is lockstep and makes no real-time claim. Hand and hinge servos stay on the host."}),
-        el("button", {type: "button", class: "go", text: "Watch the fall on QNX commands →", onclick: () => show("scoutqnx", {user: true})}),
         sc.records.map(source), sc.rows.map(row => source(row.record))),
 
       el("section", {class: "card", id: "scout-service"}, el("h2", {text: "The scout governor as a QNX service"}),
@@ -374,7 +412,7 @@
           el("li", {text: "Receiver and governor are separate processes. Losing the receiver stops its governor, and a restored input needs fresh authorization before the rover moves."}))),
 
       el("section", {class: "card scope"}, el("h2", {text: "Scope of these results"}),
-        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in four lockstep trials. Its hand and hinge servos ran on the host. The scout tab opens on those four recordings, and its second view replays host-controlled runs. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
+        el("p", {class: "why", style: "margin:0", text: "The four-wheel results cover three declared rigid loads on the recorded routes. For the two-wheel scout, QNX issued the wheel torque and lever reference in " + (sc.rows.length + arm.runs.qnx_runs) + " lockstep trials. Its hand and hinge servos ran on the host. The scout tab opens on the " + arm.runs.qnx_runs + " recordings with guided hands, and its second view replays host-controlled runs with the earlier hands. Timings describe one virtual machine on one Windows host. Hardware performance is outside this validation."})),
 
       el("section", {class: "card"}, el("h2", {text: "More recorded QNX experiments"}),
         el("p", {class: "why", text: "These offline pages sit next to this file in the submission folder."}),

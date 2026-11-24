@@ -1,14 +1,14 @@
 # Single-page site
 
-Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on the **4-wheel Cargo Rover**. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab opens on its own **QNX replay**: the four loaded fall-and-recovery runs in which the QNX guest issued every wheel torque and lever reference, with **Watch balance**, **Watch fall** and the 2D side-view inset. **Factory courses** holds every recorded scout run under host control with the same controls. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
+Open [LoadWise-Rover.html](../../submission/LoadWise-Rover.html) in Chrome or Edge. The file is self-contained and works offline. It opens on the **4-wheel Cargo Rover**. **Drive** is the playable 3D yard. **QNX replay** shows the two Gazebo chicane runs whose speed and steering replies came from the native QNX x86-64 executable. The **2-wheel Scout** tab opens on its own **QNX replay**: eight falls of the scout with guided hands, backward and forward, in which the QNX guest issued every wheel torque and lever reference, with **Watch balance**, **Watch fall** and the 2D side-view inset. **Factory courses** holds the recorded scout runs under host control, with the earlier hands and the same controls. **QNX results** lists what ran on QNX OS 8.0 and names the record behind each figure.
 
 | View | Address | Source |
 | --- | --- | --- |
 | Cargo Rover · Drive | `#cargo/drive` | [Drive-3D.html](../../submission/Drive-3D.html), a browser practice model |
 | Cargo Rover · QNX replay | `#cargo/qnx` | [Simulation-Desk.html](../../submission/Simulation-Desk.html), two native QNX / Gazebo trials |
-| Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), four native QNX / Gazebo trials |
+| Scout · QNX replay | `#scout/qnx` or `#scout` | [Scout-QNX.html](../../submission/Scout-QNX.html), eight native QNX / Gazebo trials with guided hands |
 | Scout · Factory courses | `#scout/factory` | [Scout-Factory.html](../../submission/Scout-Factory.html), host-controlled Gazebo trials |
-| QNX results | `#qnx-results` | Thirty-three repository records read by the exporter |
+| QNX results | `#qnx-results` | Forty-three repository records read by the exporter |
 
 The four demonstrations are embedded byte for byte. The browser receipts and digests of Drive-3D, Simulation-Desk and Scout-Factory stay valid. Scout-QNX is new and this folder's check is its browser evidence. The page starts each one in its own frame the first time it is opened, pauses it when another view is selected and restores it unchanged on return. Links between the standalone pages switch views inside this page.
 
@@ -26,13 +26,13 @@ At 4.34 s the early run reads within 0.001° of level and within 0.01 mm of the 
 
 ## QNX results on the page
 
-The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts, the audit and registration of the [scout service series](../scout-interference/README.md) with two of its raw guest records, the [boot audit](../scout-boot/README.md) with its raw record, the five sources built for the guest and the status header. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
+The exporter reads the native proof, the preflight, the guest terminal capture, the three-policy mission comparison, both chicane receipts, the producer-loss run, the whole-guest pause, the native scout audit with its four receipts, the audit and plan of the [guided-hands study](../scout-arm/README.md) with its eight receipts, the audit and registration of the [scout service series](../scout-interference/README.md) with two of its raw guest records, the [boot audit](../scout-boot/README.md) with its raw record, the five sources built for the guest and the status header. It refuses to build when a receipt fails its own status, when a digest does not match the native proof or when a listed QNX call is absent from the code. Call counts ignore comments. Each reference names the first call site, for example `runtime/governord.cpp:147` for `MsgSend`.
 
 ## The scout on QNX commands
 
-`operator_ui/export_scout_native.py` builds [Scout-QNX.html](../../submission/Scout-QNX.html) from the factory viewer's sources and the recordings of the [four native trials](../scout-native/README.md). It refuses a trial whose receipt is incomplete, whose session differs from the audit or whose 2,900 replies do not all equal the host law. The viewer code is unchanged. The page holds one course, so its course selector is hidden, and a line under the watch controls states who issued the commands.
+`operator_ui/export_scout_native.py` builds [Scout-QNX.html](../../submission/Scout-QNX.html) from the factory viewer's sources and the recordings of the eight native trials of the [guided-hands study](../scout-arm/README.md). It refuses a trial whose receipt is incomplete, whose session differs from the audit or whose 2,900 replies do not all equal the host law. The viewer code is unchanged apart from the name of the recording the page opens on. A **Fall** selector carries the fall direction and the response. The page holds one course, so its course selector is hidden, and a line under the watch controls states who issued the commands. The four recordings of the [first native trials](../scout-native/README.md), with the earlier hands, are no longer on the page. They stay in their folder.
 
-The check reads the recording on screen back from the page. In the 1 ms lever run all 25 link poses equal the native trial's frame at 0.01, 16.96, 17.48, 18.80, 20.92 and 29.00 s, and the session is the one in the trial's receipt. The other three recordings are selected in turn and compared at their last frame. **Factory courses** shows the archived host-controlled session instead and says so. The QNX results tab keeps the row-by-row comparison against host control.
+The check reads the recording on screen back from the page. In the 1 ms backward lever run all 25 link poses equal the native trial's frame at 0.01, 16.96, 17.48, 18.80, 20.92 and 29.00 s, and the session is the one in the trial's receipt. The recorded world on the page contains the column, the cross-arm, a rail tail and a pad rod. The other seven recordings are selected in turn and compared at their last frame. **Factory courses** shows the archived host-controlled session with the earlier hands and says so. The QNX results tab has a card for the guided-hands study, whose twelve rows and nine expectations the check compares with the audit and the plan, and keeps the card of the first trials.
 
 ## Reproduce the check
 
@@ -50,10 +50,10 @@ The last two commands also run in host CI. Each rebuilds its page in memory and 
 
 The card **The scout governor as a QNX service** quotes the target's own output from those raw records and lists the seven conditions of the series from the audit. The check compares every row with the audit and every quoted line with the raw record.
 
-Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout on QNX commands](desktop-scoutqnx.jpg) · [Scout factory courses](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg) · [Scout trial table](desktop-results-scout.jpg) · [Scout service](desktop-results-service.jpg) · [Service series](desktop-results-service-table.jpg)
-Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout on QNX commands](mobile-scoutqnx.jpg) · [Scout factory courses](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg) · [Scout trial table](mobile-results-scout.jpg) · [Scout service](mobile-results-service.jpg) · [Service series](mobile-results-service-table.jpg)
+Desktop: [Drive](desktop-drive.jpg) · [QNX replay](desktop-replay.jpg) · [Scout on QNX commands](desktop-scoutqnx.jpg) · [Scout factory courses](desktop-scout.jpg) · [QNX results](desktop-results.jpg) · [Source references](desktop-results-code.jpg) · [Guided hands](desktop-results-arm.jpg) · [Scout trial table](desktop-results-scout.jpg) · [Scout service](desktop-results-service.jpg) · [Service series](desktop-results-service-table.jpg)
+Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout on QNX commands](mobile-scoutqnx.jpg) · [Scout factory courses](mobile-scout.jpg) · [QNX results](mobile-results.jpg) · [Source references](mobile-results-code.jpg) · [Guided hands](mobile-results-arm.jpg) · [Scout trial table](mobile-results-scout.jpg) · [Scout service](mobile-results-service.jpg) · [Service series](mobile-results-service-table.jpg)
 [Browser receipt and checksums](browser.json)
 
 ## Limits
 
-One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 11.6 MB because it carries the recordings. The local operator console does not serve this page.
+One Chrome version on one Windows workstation ran this check. Safari, Firefox and a physical phone are untested. The page is about 14.9 MB because it carries the recordings. The local operator console does not serve this page.
