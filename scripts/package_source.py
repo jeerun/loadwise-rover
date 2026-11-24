@@ -26,8 +26,10 @@ def verify_recorded_trials(extracted, scratch):
     for script in ("scripts/check_demo.py", "results/native-recheck-20261124/verify.py",
                    "results/native-recheck-20261124/timing.py"):
         subprocess.run([sys.executable, "-I", script], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "unittest", "operator_ui.test_recorded_encoding"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_shuttle", "--check"], cwd=extracted, check=True)
+    subprocess.run([sys.executable, "-m", "scripts.check_crossing_sources"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "operator_ui/export_shuttle.py", "--check"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "isaac_bridge.check_atlas", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "isaac_bridge.check_station", "--saved", "results/vehicle-atlas"],

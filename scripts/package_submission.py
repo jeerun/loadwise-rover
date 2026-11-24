@@ -46,12 +46,14 @@ FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveli
 CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/isaac-feasibility/",
                       "results/replay-cameras/", "results/gpu-proposal/",
                       "results/onboarding/four-wheel-gate/", "results/studio/",
-                      "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/")
+                      "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
+                      "results/crossing/sources/")
 EXPANDED = (
     capture_core_film.FILM, capture_core_film.CAPTIONS,
     *(entry[-1] for entry in capture_core_film.EDITS),
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
     "submission/Shuttle-Crossing.html", "operator_ui/export_shuttle.py", "gazebo_bridge/check_shuttle.py",
+    "scripts/check_crossing_sources.py", "scripts/recorded_source.py", "scripts/provenance.py",
     "operator_ui/static/shuttle_warehouse.js", "operator_ui/static/shuttle_warehouse_child.js",
     STUDIO, STUDIO_RIG, THREE+"LICENSE", THREE+"three.min.js", "results/studio/browser.json",
     "operator_ui/export_sim_library.py", "operator_ui/export_studio_assets.py", "operator_ui/check_sim_library.mjs",
@@ -560,8 +562,13 @@ def verify(path):
               and driving["evidence"]["embedded_raster_images"] == 0
               and abs(video_duration(outer.read(clip))-float(driving["probe"]["format"]["duration"])) <= .05,
               "Driving film differs from its archived recording build")
+        scout_film_hash = sha(gzip.decompress(outer.read("results/field-console/film-source/Scout-Transfer.html.gz")))
+        scout_film_browser = json.loads(outer.read("results/scout-transfer/viewer/browser.json"))
+        check(scout_film_browser["html_sha256"] == scout_film_hash and scout_film_browser["http_requests"] == 0,
+              "Original Scout recording source differs from its offline browser check")
         for asset, digest in field["evidence"]["assets"].items():
-            check(files[asset]["sha256"] == digest, "Field report used a different source: " + asset)
+            source_hash = scout_film_hash if asset == "submission/Scout-Transfer.html" else files[asset]["sha256"]
+            check(source_hash == digest, "Field report used a different source: " + asset)
         for page, receipt_path in (("Crossing-Timing", "timing-sweep/browser.json"),
                                    ("Shuttle-Crossing", "shuttle-crossing/browser.json"),
                                    ("Floor-Trials", "terrain-study/playback.json"),
@@ -569,7 +576,7 @@ def verify(path):
                                    ("Downhill-Drive", "leveling-drive-approach/rolling-playback.json"),
                                    ("Grade-Drive", "leveling-climb/grade-playback.json"),
                                    ("Chicane-Challenge", "chicane/browser.json"),
-                                   ("Scout-Transfer", "scout-transfer/viewer/browser.json"),
+                                   ("Scout-Transfer", "scout-transfer/current-viewer/browser.json"),
                                    ("Drive-3D", "driving-game/browser.json")):
             browser = json.loads(outer.read("results/" + receipt_path))
             check(browser["html_sha256"] == files["submission/" + page + ".html"]["sha256"]
