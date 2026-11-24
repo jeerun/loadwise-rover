@@ -90,8 +90,8 @@ body[data-group=pick] .geometry svg{height:228px}
     const label=(xx,yy,txt,attr={})=>svg(s,"text",{x:X(xx),y:Y(yy),"font-family":"Segoe UI,Arial","font-size":mobile?9:11,fill:"#516757",...attr},txt);
     function box(x0,y0,l,b,attr){svg(s,"rect",{x:X(x0),y:Y(y0+b),width:l*z,height:b*z,...attr});}
     function line(x0,y0,x1,y1,attr){svg(s,"line",{x1:X(x0),y1:Y(y0),x2:X(x1),y2:Y(y1),...attr});}
-    const ink=(l)=>l==="mother"?"#a9b5a4":l==="source"?"#99a89e":l==="receiver"?"#7795a2":l==="shelf"?"#89948c":l==="specimen"?"#efbf4f":l.includes("pad")?"#97664d":
-      l.includes("forearm")||l.includes("lever")?"#b98153":l.includes("wheel")||["left","right","caster"].includes(l)?"#37524a":"#80a698";
+    const ink=(l)=>l==="mother"?"#a5afb1":l==="source"?"#929d9f":l==="receiver"?"#718e9c":l==="shelf"?"#88949a":l==="specimen"?"#e1aa42":l.includes("pad")?"#33515e":
+      l.includes("forearm")?"#889a9c":l.includes("lever")?"#b88746":l.includes("wheel")||["left","right","caster"].includes(l)?"#354047":"#61737a";
     if(elevation&&g==="pick"){svg(s,"rect",{x:0,y:Y(0),width:w,height:Math.max(0,h-Y(0)),fill:"#cbd5c4"});
       svg(s,"line",{x1:0,x2:w,y1:Y(0),y2:Y(0),stroke:"#7f9481"});}
     else if(elevation){box(cx-span,-.7,span*2,.7,{fill:"#cbd5c4"});line(cx-span,0,cx+span,0,{stroke:"#7f9481"});}
@@ -132,7 +132,11 @@ body[data-group=pick] .geometry svg{height:228px}
       const pose=row[2][part.link],c=part.local,d=part.dims;
       if(d.length===1){
         const center=transform(pose,...c);svg(s,"circle",{cx:X(center[0]),cy:Y(center[axis]),r:z*d[0],fill:ink(name),stroke:"#375949","stroke-width":1.0,"data-part":name});
-        const marker=transform(pose,c[0]+d[0]*.8,c[1],c[2]);line(center[0],center[axis],marker[0],marker[axis],{stroke:"#e6d3ae"});
+        if(["left","right","caster"].includes(name)&&elevation&&z*d[0]>6){
+          svg(s,"circle",{cx:X(center[0]),cy:Y(center[axis]),r:z*d[0]*.55,fill:"#78898e",stroke:"#2d3c44","stroke-width":1});
+          svg(s,"circle",{cx:X(center[0]),cy:Y(center[axis]),r:z*d[0]*.25,fill:"#303d43"});
+        }
+        const marker=transform(pose,c[0]+d[0]*.8,c[1],c[2]);line(center[0],center[axis],marker[0],marker[axis],{stroke:"#e9be74","stroke-width":1.4});
       }else{
         const outer=[];
         for(const a of [-.5,.5])for(const b of [-.5,.5])for(const h of [-.5,.5]){

@@ -1,0 +1,4728 @@
+{
+  "schema": "loadwise-industrial-gallery/1",
+  "mode": "RECORDED REPLAY",
+  "renderer": "Isaac Sim 6.2.0",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303",
+  "render_mode": "PathTracing",
+  "requested_samples": 64,
+  "source_hashes_lf": {
+    "industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "render_replay.py": "80e8f4837793039af4fc124f2d8ab1d34b9a10694746162309c95a34608b051f"
+  },
+  "render_source_sha256_lf": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+  "texture_sha256": {
+    "consignment.png": "d81c34491cd2c2c36e7930463912c2de22d3f0b717a2f3aedf5cf16025955676",
+    "epoxy-normal.png": "be0bc27b34083df47756522568f5d56251e1c7ba19d745d1b84fb5eefc31384f",
+    "epoxy-roughness.png": "1144bc27f1a797e46197f2d20a9a5782a56a385e4aa80ee931c4495cab6aab3c",
+    "epoxy-srgb.png": "ff7113d91b5c03cabf79e45169a86e1eeeb43e5d5046cf361a9aae0255f9b703",
+    "plate.png": "29f7dc01ddb4ebba012dd0c7bb9dca18a225ace0765f8f6e6f38970c7948fee4"
+  },
+  "shots": [
+    {
+      "key": "aisle",
+      "file": "aisle.jpg",
+      "sha256": "ef4b79c44d0cba01af32e1f454c34fe2aded231199e4b844625033000b2432a6",
+      "policy": "adaptive",
+      "profile": "low_centered",
+      "run_id": "curve-83ba55817859f315",
+      "time_sim_s": 1.36,
+      "stage_sha256": "e584dce459e8e690ebdff3330b0514d0389b0b75fd162b4213aa2e3554d0f2e9",
+      "pose_sha256": "3c792c276ca914699bd1e76119de110be9bb0a4fac6c0db88bf7d012b4a664cd",
+      "native_receipt_sha256": "28e5edd764d480a3c10b73c1befcfc691202d9c42af8d7ce74e986d3322c14bc",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "camera": {
+        "eye_m": [
+          3.5909677062058067,
+          -0.76,
+          0.319999942060292
+        ],
+        "target_m": [
+          2.040967710673374,
+          2.7642067760701982e-18,
+          0.21399987673267684
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "focal_mm": 42.0,
+        "horizontal_aperture_mm": 36.0,
+        "vertical_aperture_mm": 20.25,
+        "f_stop": 0.0,
+        "focus_distance_m": 1.7295478582382202
+      },
+      "overlay": "none",
+      "command": {
+        "authority": "QNX",
+        "run_id": "curve-83ba55817859f315",
+        "sequence": 83,
+        "source_seq": 67,
+        "source_tick": 68,
+        "sample_time_s": 1.36,
+        "reason": "CLEAR",
+        "steer_reason": "CLEAR",
+        "requested_speed_mps": 3.15,
+        "approved_speed_mps": 3.15,
+        "observed_speed_mps": 3.1078966009752946,
+        "applied_target_mps": 3.15,
+        "curvature_1pm": -6.50081649049607e-19
+      },
+      "mean_rgb": 88.83379083076132,
+      "recorded_wheel_gap_m": {
+        "fl": -1.0840343583895518e-07,
+        "fr": -1.0840343583895518e-07,
+        "rl": -1.3813121024774944e-07,
+        "rr": -1.3813121024774944e-07
+      },
+      "render_mode_setting": "PathTracing"
+    },
+    {
+      "key": "overview",
+      "file": "overview.jpg",
+      "sha256": "1e66fcec5b55117127945078705d25828a507a0c0dd4ef2d9be9c99caf483a31",
+      "policy": "adaptive",
+      "profile": "raised_offset",
+      "run_id": "curve-679b334662d8ded6",
+      "time_sim_s": 3.8,
+      "stage_sha256": "3e4eec6350b9f4a0c1f77c9bfba33d635390e516623b37fa0b323173a28989ce",
+      "pose_sha256": "388cc31c3d18898c3db54a7df97a2ac7f17bf20c0b9e8fdc84dff99482eda167",
+      "native_receipt_sha256": "abcf977e8cd63342a9a9e02f4ca9a39001e6f12e8a29f8bfd1dd2e50c1fb347d",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "camera": {
+        "eye_m": [
+          9.6,
+          -2.35,
+          7.25
+        ],
+        "target_m": [
+          2.35,
+          1.5,
+          0.2
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "focal_mm": 25.0,
+        "horizontal_aperture_mm": 36.0,
+        "vertical_aperture_mm": 20.25,
+        "f_stop": 0.0,
+        "focus_distance_m": 10.820697784423828
+      },
+      "overlay": "recorded world-space base trajectory",
+      "command": {
+        "authority": "QNX",
+        "run_id": "curve-679b334662d8ded6",
+        "sequence": 235,
+        "source_seq": 189,
+        "source_tick": 190,
+        "sample_time_s": 3.8,
+        "reason": "TURN",
+        "steer_reason": "STEER_REQUEST_INFEASIBLE",
+        "requested_speed_mps": 3.15,
+        "approved_speed_mps": 0.9904927527026255,
+        "observed_speed_mps": 0.9928248598143383,
+        "applied_target_mps": 0.9904927527026255,
+        "curvature_1pm": 0.8648328644597381
+      },
+      "mean_rgb": 95.90481256430041,
+      "recorded_wheel_gap_m": {
+        "fl": -8.064499776305745e-09,
+        "fr": -3.130650912119837e-08,
+        "rl": -8.061016257276954e-09,
+        "rr": -3.1303025602169576e-08
+      },
+      "render_mode_setting": "PathTracing"
+    },
+    {
+      "key": "detail",
+      "file": "detail.jpg",
+      "sha256": "1db4c5ea5faeda6ce86a3cdd61ee85d1b85e31d2200c4fbf9cb0e8e6d9f728c3",
+      "policy": "adaptive",
+      "profile": "low_centered",
+      "run_id": "curve-83ba55817859f315",
+      "time_sim_s": 1.36,
+      "stage_sha256": "e584dce459e8e690ebdff3330b0514d0389b0b75fd162b4213aa2e3554d0f2e9",
+      "pose_sha256": "3c792c276ca914699bd1e76119de110be9bb0a4fac6c0db88bf7d012b4a664cd",
+      "native_receipt_sha256": "28e5edd764d480a3c10b73c1befcfc691202d9c42af8d7ce74e986d3322c14bc",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "camera": {
+        "eye_m": [
+          2.8309677028340596,
+          -0.42,
+          0.39999991002868707
+        ],
+        "target_m": [
+          2.2259677097461434,
+          -0.023999999999999997,
+          0.23599988452984377
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "focal_mm": 57.0,
+        "horizontal_aperture_mm": 36.0,
+        "vertical_aperture_mm": 20.25,
+        "f_stop": 0.0,
+        "focus_distance_m": 0.7414425015449524
+      },
+      "overlay": "none",
+      "command": {
+        "authority": "QNX",
+        "run_id": "curve-83ba55817859f315",
+        "sequence": 83,
+        "source_seq": 67,
+        "source_tick": 68,
+        "sample_time_s": 1.36,
+        "reason": "CLEAR",
+        "steer_reason": "CLEAR",
+        "requested_speed_mps": 3.15,
+        "approved_speed_mps": 3.15,
+        "observed_speed_mps": 3.1078966009752946,
+        "applied_target_mps": 3.15,
+        "curvature_1pm": -6.50081649049607e-19
+      },
+      "mean_rgb": 86.91410429526749,
+      "recorded_wheel_gap_m": {
+        "fl": -1.0840343583895518e-07,
+        "fr": -1.0840343583895518e-07,
+        "rl": -1.3813121024774944e-07,
+        "rr": -1.3813121024774944e-07
+      },
+      "render_mode_setting": "PathTracing"
+    }
+  ],
+  "movie": {
+    "file": "Aisle-Run.mp4",
+    "sha256": "1e2c585d588411be9a660eaa15dde61ab12e9be2b1d8f878a0adc9c939864a5a",
+    "duration_s": 5.6,
+    "fps": 25,
+    "frame_count": 140,
+    "frames": [
+      {
+        "index": 0,
+        "time_sim_s": 0.0,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.55,
+          -0.76,
+          0.31996167125230696
+        ],
+        "target_m": [
+          1.8829389181396636e-17,
+          1.1186105179811572e-18,
+          0.21396167125230695
+        ],
+        "command": {
+          "authority": "HOST",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 0,
+          "source_seq": 0,
+          "source_tick": 0,
+          "sample_time_s": 0.0,
+          "reason": "HOST_EXPIRED",
+          "steer_reason": "STOP",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 1.883718075320064e-16,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.0
+        }
+      },
+      {
+        "index": 1,
+        "time_sim_s": 0.04,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.55,
+          -0.76,
+          0.31996799739270726
+        ],
+        "target_m": [
+          2.562127698728833e-17,
+          1.1266192199530732e-18,
+          0.21396799739270728
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 3,
+          "source_seq": 1,
+          "source_tick": 2,
+          "sample_time_s": 0.04,
+          "reason": "REARM",
+          "steer_reason": "STOP",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 1.6915134158689373e-20,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.0
+        }
+      },
+      {
+        "index": 2,
+        "time_sim_s": 0.08,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.55,
+          -0.76,
+          0.3199738092926572
+        ],
+        "target_m": [
+          2.5840679518962745e-17,
+          1.1355564931278315e-18,
+          0.2139738092926572
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 5,
+          "source_seq": 3,
+          "source_tick": 4,
+          "sample_time_s": 0.08,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.2388860173648546e-17,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.4921933976445667e-17
+        }
+      },
+      {
+        "index": 3,
+        "time_sim_s": 0.12,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.5520922663723822,
+          -0.76,
+          0.3199787771136885
+        ],
+        "target_m": [
+          0.0020922663723820386,
+          1.233567232166177e-18,
+          0.21397877711368846
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 7,
+          "source_seq": 5,
+          "source_tick": 6,
+          "sample_time_s": 0.12,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.09963079001498522,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.5242389874028685e-17
+        }
+      },
+      {
+        "index": 4,
+        "time_sim_s": 0.16,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.5581696491203518,
+          -0.76,
+          0.31998262678122896
+        ],
+        "target_m": [
+          0.008169649120351813,
+          1.233552040100057e-18,
+          0.21398262678122898
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 10,
+          "source_seq": 7,
+          "source_tick": 8,
+          "sample_time_s": 0.16,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.1992562811558497,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.390845640465354e-17
+        }
+      },
+      {
+        "index": 5,
+        "time_sim_s": 0.2,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.5682319484200076,
+          -0.76,
+          0.3199858216444836
+        ],
+        "target_m": [
+          0.018231951579054304,
+          1.6857491256157977e-18,
+          0.21398577545088393
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 12,
+          "source_seq": 9,
+          "source_tick": 10,
+          "sample_time_s": 0.2,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.2988774540357546,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.198285917157597e-17
+        }
+      },
+      {
+        "index": 6,
+        "time_sim_s": 0.24,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.582279027594414,
+          -0.76,
+          0.31998839696312925
+        ],
+        "target_m": [
+          0.03227903075346095,
+          1.3097277916445203e-18,
+          0.2139883507695296
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 15,
+          "source_seq": 11,
+          "source_tick": 12,
+          "sample_time_s": 0.24,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.3984950923825359,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.0618698949027827e-17
+        }
+      },
+      {
+        "index": 7,
+        "time_sim_s": 0.28,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.6003107496228868,
+          -0.76,
+          0.31999050333402657
+        ],
+        "target_m": [
+          0.050310752781933504,
+          1.1245864772223043e-18,
+          0.21399045714042692
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 17,
+          "source_seq": 13,
+          "source_tick": 14,
+          "sample_time_s": 0.28,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.4981098376450893,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -9.631829966586429e-18
+        }
+      },
+      {
+        "index": 8,
+        "time_sim_s": 0.32,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.6223270062064872,
+          -0.76,
+          0.3199922452833388
+        ],
+        "target_m": [
+          0.07232701067405445,
+          5.17559618599927e-19,
+          0.21399217995572364
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 20,
+          "source_seq": 15,
+          "source_tick": 16,
+          "sample_time_s": 0.32,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.5977222148359823,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -8.270012835054693e-18
+        }
+      },
+      {
+        "index": 9,
+        "time_sim_s": 0.36,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.6483277198329496,
+          -0.76,
+          0.3199936543858624
+        ],
+        "target_m": [
+          0.09832772430051684,
+          2.0396661350997517e-18,
+          0.2139935890582473
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 22,
+          "source_seq": 17,
+          "source_tick": 18,
+          "sample_time_s": 0.36,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.6973326536758176,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -7.894461747075588e-18
+        }
+      },
+      {
+        "index": 10,
+        "time_sim_s": 0.4,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.6783128166383714,
+          -0.76,
+          0.3199948069005433
+        ],
+        "target_m": [
+          0.1283128211059386,
+          3.2796658681097055e-18,
+          0.2139947415729282
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 24,
+          "source_seq": 18,
+          "source_tick": 19,
+          "sample_time_s": 0.4,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.7969415058949405,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -6.618349636396058e-18
+        }
+      },
+      {
+        "index": 11,
+        "time_sim_s": 0.44,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.712282239395356,
+          -0.76,
+          0.31999574955025645
+        ],
+        "target_m": [
+          0.16228224386292323,
+          3.7553747178926005e-18,
+          0.21399568422264134
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 27,
+          "source_seq": 21,
+          "source_tick": 22,
+          "sample_time_s": 0.44,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.8965490593918075,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -4.8311399635679484e-18
+        }
+      },
+      {
+        "index": 12,
+        "time_sim_s": 0.48,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.7502359412605264,
+          -0.76,
+          0.3199965205499638
+        ],
+        "target_m": [
+          0.2002359457280937,
+          3.491947436500903e-18,
+          0.2139964552223487
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 28,
+          "source_seq": 22,
+          "source_tick": 23,
+          "sample_time_s": 0.48,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 0.9961555498197422,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -4.130103277397713e-18
+        }
+      },
+      {
+        "index": 13,
+        "time_sim_s": 0.52,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.7921738838901695,
+          -0.76,
+          0.31999715115594657
+        ],
+        "target_m": [
+          0.2421738883577368,
+          3.3262703137556286e-18,
+          0.2139970858283314
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 31,
+          "source_seq": 25,
+          "source_tick": 26,
+          "sample_time_s": 0.52,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.0957611700695955,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -2.274522034945971e-18
+        }
+      },
+      {
+        "index": 14,
+        "time_sim_s": 0.56,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.83809603286675,
+          -0.76,
+          0.3199976816149791
+        ],
+        "target_m": [
+          0.28809603833838054,
+          3.692218106756043e-18,
+          0.21399760160531758
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 33,
+          "source_seq": 27,
+          "source_tick": 28,
+          "sample_time_s": 0.56,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.1953660780306874,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -9.359322294064067e-19
+        }
+      },
+      {
+        "index": 15,
+        "time_sim_s": 0.6,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.888002368561002,
+          -0.76,
+          0.3199981034725365
+        ],
+        "target_m": [
+          0.3380023740326325,
+          4.237588687096168e-18,
+          0.21399802346287497
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 36,
+          "source_seq": 29,
+          "source_tick": 30,
+          "sample_time_s": 0.6,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.294970402942846,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -9.353462108163896e-21
+        }
+      },
+      {
+        "index": 16,
+        "time_sim_s": 0.64,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.941892866911791,
+          -0.76,
+          0.31999844851274467
+        ],
+        "target_m": [
+          0.3918928723834215,
+          3.6732329206673086e-18,
+          0.21399836850308318
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 38,
+          "source_seq": 31,
+          "source_tick": 32,
+          "sample_time_s": 0.64,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.3945742505954233,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 1.3829620471090984e-18
+        }
+      },
+      {
+        "index": 17,
+        "time_sim_s": 0.68,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          1.9997675107048218,
+          -0.76,
+          0.31999873072351276
+        ],
+        "target_m": [
+          0.4497675161764522,
+          3.501657913739866e-18,
+          0.2139986507138512
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 41,
+          "source_seq": 33,
+          "source_tick": 34,
+          "sample_time_s": 0.68,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.4941777075826799,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 2.04116532068468e-18
+        }
+      },
+      {
+        "index": 18,
+        "time_sim_s": 0.72,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.061626285849164,
+          -0.76,
+          0.319998961545648
+        ],
+        "target_m": [
+          0.5116262913207943,
+          3.444458390987881e-18,
+          0.21399888153598648
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 44,
+          "source_seq": 35,
+          "source_tick": 36,
+          "sample_time_s": 0.72,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.5937808447868687,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.1887392768089147e-18
+        }
+      },
+      {
+        "index": 19,
+        "time_sim_s": 0.76,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.127469180810539,
+          -0.76,
+          0.31999915033666576
+        ],
+        "target_m": [
+          0.5774691862821695,
+          3.143295482851791e-18,
+          0.21399907032700421
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 46,
+          "source_seq": 37,
+          "source_tick": 38,
+          "sample_time_s": 0.76,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.6933837202292072,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.6020434475296096e-18
+        }
+      },
+      {
+        "index": 20,
+        "time_sim_s": 0.8,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.1972961861474385,
+          -0.76,
+          0.3199993047501423
+        ],
+        "target_m": [
+          0.6472961916190687,
+          3.0679829195830062e-18,
+          0.21399922474048083
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 48,
+          "source_seq": 39,
+          "source_tick": 40,
+          "sample_time_s": 0.8,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.7929863814034956,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.678371164256025e-18
+        }
+      },
+      {
+        "index": 21,
+        "time_sim_s": 0.84,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.2711072941314097,
+          -0.76,
+          0.31999943104599077
+        ],
+        "target_m": [
+          0.7211072996030399,
+          3.0815751340498927e-18,
+          0.21399935103632925
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 51,
+          "source_seq": 41,
+          "source_tick": 42,
+          "sample_time_s": 0.84,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.8925888671862714,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.924610042268199e-18
+        }
+      },
+      {
+        "index": 22,
+        "time_sim_s": 0.88,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.348902498436241,
+          -0.76,
+          0.31999953434423695
+        ],
+        "target_m": [
+          0.7989025039078713,
+          3.0105717405824405e-18,
+          0.21399945433457546
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 54,
+          "source_seq": 43,
+          "source_tick": 44,
+          "sample_time_s": 0.88,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 1.9921912094003462,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.4425833950841597e-18
+        }
+      },
+      {
+        "index": 23,
+        "time_sim_s": 0.92,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.430681793883541,
+          -0.76,
+          0.3199996188325856
+        ],
+        "target_m": [
+          0.8806817993551713,
+          2.6906439710717405e-18,
+          0.21399953882292408
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 56,
+          "source_seq": 45,
+          "source_tick": 46,
+          "sample_time_s": 0.92,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.091793434094652,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.2823652236330696e-18
+        }
+      },
+      {
+        "index": 24,
+        "time_sim_s": 0.96,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.516445176234479,
+          -0.76,
+          0.31999968793618916
+        ],
+        "target_m": [
+          0.9664451817061096,
+          2.4235264149212223e-18,
+          0.21399960792652764
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 58,
+          "source_seq": 47,
+          "source_tick": 48,
+          "sample_time_s": 0.96,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.191395562591852,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 2.9686950039128606e-18
+        }
+      },
+      {
+        "index": 25,
+        "time_sim_s": 1.0,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.606192642019315,
+          -0.76,
+          0.31999974445650353
+        ],
+        "target_m": [
+          1.0561926474909455,
+          2.246908168029635e-18,
+          0.21399966444684201
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 61,
+          "source_seq": 49,
+          "source_tick": 50,
+          "sample_time_s": 1.0,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.2909976123458606,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 2.613550733192181e-18
+        }
+      },
+      {
+        "index": 26,
+        "time_sim_s": 1.04,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.699924188397855,
+          -0.76,
+          0.3199997906848588
+        ],
+        "target_m": [
+          1.1499241938694853,
+          2.1282124494235413e-18,
+          0.21399971067519727
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 63,
+          "source_seq": 51,
+          "source_tick": 52,
+          "sample_time_s": 1.04,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.3905995976437966,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 2.0147012017866815e-18
+        }
+      },
+      {
+        "index": 27,
+        "time_sim_s": 1.08,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.797639813045228,
+          -0.76,
+          0.31999982849534964
+        ],
+        "target_m": [
+          1.2476398185168585,
+          2.4452746996971885e-18,
+          0.21399974848568815
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 66,
+          "source_seq": 53,
+          "source_tick": 54,
+          "sample_time_s": 1.08,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.4902015301805545,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 1.0062949225909434e-18
+        }
+      },
+      {
+        "index": 28,
+        "time_sim_s": 1.12,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          2.899339514058388,
+          -0.76,
+          0.31999985942081116
+        ],
+        "target_m": [
+          1.3493395195300188,
+          2.5770739879529226e-18,
+          0.21399977941114962
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 68,
+          "source_seq": 55,
+          "source_tick": 56,
+          "sample_time_s": 1.12,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.5898034195291193,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -4.867193270632312e-19
+        }
+      },
+      {
+        "index": 29,
+        "time_sim_s": 1.16,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.0050232898795786,
+          -0.76,
+          0.31999988471495955
+        ],
+        "target_m": [
+          1.4550232953512092,
+          2.8556317830770625e-18,
+          0.21399980470529806
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 70,
+          "source_seq": 56,
+          "source_tick": 57,
+          "sample_time_s": 1.16,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.6894052735255767,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -7.985891114655745e-19
+        }
+      },
+      {
+        "index": 30,
+        "time_sim_s": 1.2,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.114691139233683,
+          -0.76,
+          0.3199999054032182
+        ],
+        "target_m": [
+          1.5646911447053133,
+          3.0189564929541798e-18,
+          0.21399982539355666
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 73,
+          "source_seq": 59,
+          "source_tick": 60,
+          "sample_time_s": 1.2,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.7890070985842446,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -6.58338402626698e-19
+        }
+      },
+      {
+        "index": 31,
+        "time_sim_s": 1.24,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.228343061076943,
+          -0.76,
+          0.3199999223242877
+        ],
+        "target_m": [
+          1.6783430665485732,
+          2.7102441383862657e-18,
+          0.21399984231462618
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 76,
+          "source_seq": 61,
+          "source_tick": 62,
+          "sample_time_s": 1.24,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.888608899955627,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -6.665662369792937e-19
+        }
+      },
+      {
+        "index": 32,
+        "time_sim_s": 1.28,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.3459790545549817,
+          -0.76,
+          0.3199999361641473
+        ],
+        "target_m": [
+          1.7959790600266121,
+          2.6287762886160277e-18,
+          0.21399985615448577
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 78,
+          "source_seq": 63,
+          "source_tick": 64,
+          "sample_time_s": 1.28,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.988210681937592,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -8.636030089071236e-19
+        }
+      },
+      {
+        "index": 33,
+        "time_sim_s": 1.32,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.4673329777399906,
+          -0.76,
+          0.31999994748386396
+        ],
+        "target_m": [
+          1.917332983211621,
+          3.1582786865374213e-18,
+          0.21399986747420244
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 81,
+          "source_seq": 65,
+          "source_tick": 66,
+          "sample_time_s": 1.32,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.067283987551171,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -9.339641658493437e-19
+        }
+      },
+      {
+        "index": 34,
+        "time_sim_s": 1.36,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.5909677062058067,
+          -0.76,
+          0.319999942060292
+        ],
+        "target_m": [
+          2.040967710673374,
+          2.7642067760701982e-18,
+          0.21399987673267684
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 83,
+          "source_seq": 67,
+          "source_tick": 68,
+          "sample_time_s": 1.36,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.1078966009752946,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -6.50081649049607e-19
+        }
+      },
+      {
+        "index": 35,
+        "time_sim_s": 1.4,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.7157637543767867,
+          -0.76,
+          0.319999949632862
+        ],
+        "target_m": [
+          2.1657637588443537,
+          3.2583068814038694e-18,
+          0.21399988430524683
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 85,
+          "source_seq": 68,
+          "source_tick": 69,
+          "sample_time_s": 1.4,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.1285688893821386,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -4.9634631516747675e-19
+        }
+      },
+      {
+        "index": 36,
+        "time_sim_s": 1.44,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.841150933165564,
+          -0.76,
+          0.31999993669250393
+        ],
+        "target_m": [
+          2.2911509363246108,
+          2.8956503867433494e-18,
+          0.21399989049890425
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 88,
+          "source_seq": 71,
+          "source_tick": 72,
+          "sample_time_s": 1.44,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.139091322671104,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -1.7377559696949328e-19
+        }
+      },
+      {
+        "index": 37,
+        "time_sim_s": 1.48,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          3.966838998293639,
+          -0.76,
+          0.31999994175833896
+        ],
+        "target_m": [
+          2.416839001452686,
+          3.4166841401079435e-18,
+          0.21399989556473928
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 91,
+          "source_seq": 73,
+          "source_tick": 74,
+          "sample_time_s": 1.48,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.1444473623995313,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -2.3455185442603258e-20
+        }
+      },
+      {
+        "index": 38,
+        "time_sim_s": 1.52,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.092680220037103,
+          -0.76,
+          0.3199999459017204
+        ],
+        "target_m": [
+          2.5426802231961494,
+          4.553931570859809e-18,
+          0.21399989970812075
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 93,
+          "source_seq": 75,
+          "source_tick": 76,
+          "sample_time_s": 1.52,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.1471736479840065,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 3.404704282892444e-19
+        }
+      },
+      {
+        "index": 39,
+        "time_sim_s": 1.56,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.218599409781563,
+          -0.76,
+          0.31999990309702114
+        ],
+        "target_m": [
+          2.6685994097815624,
+          -2.3706672246500783e-19,
+          0.21399990309702116
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 94,
+          "source_seq": 76,
+          "source_tick": 77,
+          "sample_time_s": 1.56,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.1485613582554235,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 1.916606985806226e-19
+        }
+      },
+      {
+        "index": 40,
+        "time_sim_s": 1.6,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.344558271724458,
+          -0.76,
+          0.31999990586882615
+        ],
+        "target_m": [
+          2.7945582717244584,
+          -2.3861703871942567e-19,
+          0.2139999058688261
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 97,
+          "source_seq": 79,
+          "source_tick": 80,
+          "sample_time_s": 1.6,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.149267718224419,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 8.479647086758429e-19
+        }
+      },
+      {
+        "index": 41,
+        "time_sim_s": 1.64,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.470537332106098,
+          -0.76,
+          0.31999990813590456
+        ],
+        "target_m": [
+          2.9205373321060986,
+          -3.1133576196045584e-19,
+          0.21399990813590453
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 100,
+          "source_seq": 81,
+          "source_tick": 82,
+          "sample_time_s": 1.64,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.149627263058435,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 6.669922132937736e-19
+        }
+      },
+      {
+        "index": 42,
+        "time_sim_s": 1.68,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.596526673705635,
+          -0.76,
+          0.3199999099901636
+        ],
+        "target_m": [
+          3.046526673705635,
+          -3.7475737495108333e-19,
+          0.21399990999016358
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 102,
+          "source_seq": 83,
+          "source_tick": 84,
+          "sample_time_s": 1.68,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.1050484742958924,
+          "observed_speed_mps": 3.1498102750436274,
+          "applied_target_mps": 3.1050484742958924,
+          "curvature_1pm": 1.2649224450275059e-18
+        }
+      },
+      {
+        "index": 43,
+        "time_sim_s": 1.72,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.7221144130996295,
+          -0.76,
+          0.31999991150677487
+        ],
+        "target_m": [
+          3.1721144130996293,
+          -4.65687649688985e-19,
+          0.2139999115067749
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 104,
+          "source_seq": 85,
+          "source_tick": 86,
+          "sample_time_s": 1.72,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.084381883015913,
+          "observed_speed_mps": 3.136985677315882,
+          "applied_target_mps": 3.084381883015913,
+          "curvature_1pm": 1.2448022844998433e-18
+        }
+      },
+      {
+        "index": 44,
+        "time_sim_s": 1.76,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.8463688338449025,
+          -0.76,
+          0.3199999127472217
+        ],
+        "target_m": [
+          3.296368833844902,
+          -5.464822327878269e-19,
+          0.21399991274722172
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 107,
+          "source_seq": 87,
+          "source_tick": 88,
+          "sample_time_s": 1.76,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.9581488631062793,
+          "observed_speed_mps": 3.057067820186095,
+          "applied_target_mps": 2.9581488631062793,
+          "curvature_1pm": 1.2827189797168526e-18
+        }
+      },
+      {
+        "index": 45,
+        "time_sim_s": 1.8,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          4.967321500823654,
+          -0.76,
+          0.3199999137617917
+        ],
+        "target_m": [
+          3.417321500823654,
+          -5.584102051950391e-19,
+          0.21399991376179173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 109,
+          "source_seq": 89,
+          "source_tick": 90,
+          "sample_time_s": 1.8,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.7854459806206124,
+          "observed_speed_mps": 2.9910294167233946,
+          "applied_target_mps": 2.7854459806206124,
+          "curvature_1pm": 1.3390062859787183e-18
+        }
+      },
+      {
+        "index": 46,
+        "time_sim_s": 1.84,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.084268812665885,
+          -0.76,
+          0.3199998683980158
+        ],
+        "target_m": [
+          3.5342688095068393,
+          8.689025044586487e-18,
+          0.21399991459161555
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 111,
+          "source_seq": 90,
+          "source_tick": 91,
+          "sample_time_s": 1.84,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.679538127228482,
+          "observed_speed_mps": 2.859805764426348,
+          "applied_target_mps": 2.679538127228482,
+          "curvature_1pm": 1.0962958790834672e-18
+        }
+      },
+      {
+        "index": 47,
+        "time_sim_s": 1.88,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.196123086197981,
+          -0.76,
+          0.3199998690767345
+        ],
+        "target_m": [
+          3.646123083038936,
+          5.717913673022751e-18,
+          0.21399991527033424
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 114,
+          "source_seq": 93,
+          "source_tick": 94,
+          "sample_time_s": 1.88,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.544904127713531,
+          "observed_speed_mps": 2.726687777335687,
+          "applied_target_mps": 2.544904127713531,
+          "curvature_1pm": 1.4444456609794082e-18
+        }
+      },
+      {
+        "index": 48,
+        "time_sim_s": 1.92,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.30289692906038,
+          -0.76,
+          0.31999986963186317
+        ],
+        "target_m": [
+          3.752896925901335,
+          4.641828628480845e-18,
+          0.21399991582546293
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 117,
+          "source_seq": 95,
+          "source_tick": 96,
+          "sample_time_s": 1.92,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.2984614693431276,
+          "observed_speed_mps": 2.6183575858802053,
+          "applied_target_mps": 2.2984614693431276,
+          "curvature_1pm": 1.6757683474156783e-18
+        }
+      },
+      {
+        "index": 49,
+        "time_sim_s": 1.96,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.40450637525312,
+          -0.76,
+          0.31999985095189126
+        ],
+        "target_m": [
+          3.854506370785555,
+          5.923325132814063e-18,
+          0.21399991627950646
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 119,
+          "source_seq": 97,
+          "source_tick": 98,
+          "sample_time_s": 1.96,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.2855506892846345,
+          "observed_speed_mps": 2.487460599515797,
+          "applied_target_mps": 2.2855506892846345,
+          "curvature_1pm": 0.00013281892607442425
+        }
+      },
+      {
+        "index": 50,
+        "time_sim_s": 2.0,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.501578839142253,
+          -0.7597340363677542,
+          0.31999984991881036
+        ],
+        "target_m": [
+          3.95144939816216,
+          1.924577848414913e-06,
+          0.21399991665087195
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 122,
+          "source_seq": 99,
+          "source_tick": 100,
+          "sample_time_s": 2.0,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.0641028516518105,
+          "observed_speed_mps": 2.366462946873871,
+          "applied_target_mps": 2.0641028516518105,
+          "curvature_1pm": 0.020413851897084466
+        }
+      },
+      {
+        "index": 51,
+        "time_sim_s": 2.04,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.5941489287527135,
+          -0.7572419298228571,
+          0.3199998410218591
+        ],
+        "target_m": [
+          4.042835374993406,
+          7.324500226754724e-05,
+          0.2139999169546142
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 124,
+          "source_seq": 101,
+          "source_tick": 102,
+          "sample_time_s": 2.04,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.2215716985748704,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.06857473334911285
+        }
+      },
+      {
+        "index": 52,
+        "time_sim_s": 2.08,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.684986520278884,
+          -0.7479351614973297,
+          0.3199998384927485
+        ],
+        "target_m": [
+          4.129320858479826,
+          0.000399232597899666,
+          0.21399991720304584
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 127,
+          "source_seq": 103,
+          "source_tick": 104,
+          "sample_time_s": 2.08,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.1192405185085517,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.13937457143731746
+        }
+      },
+      {
+        "index": 53,
+        "time_sim_s": 2.12,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.776617783097025,
+          -0.7298667362977078,
+          0.3199998417359669
+        ],
+        "target_m": [
+          4.2128718389117665,
+          0.0014325444938471591,
+          0.21399991740623658
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 129,
+          "source_seq": 105,
+          "source_tick": 106,
+          "sample_time_s": 2.12,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.067198396493892,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.2228309737285169
+        }
+      },
+      {
+        "index": 54,
+        "time_sim_s": 2.16,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.871441199349597,
+          -0.6997192150214645,
+          0.3199998457429714
+        ],
+        "target_m": [
+          4.294890200983,
+          0.0035495563434549877,
+          0.21399991757241918
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 131,
+          "source_seq": 106,
+          "source_tick": 107,
+          "sample_time_s": 2.16,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.039713786526621,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.27172224085405045
+        }
+      },
+      {
+        "index": 55,
+        "time_sim_s": 2.2,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          5.969261885234351,
+          -0.6573477237547349,
+          0.31999984869316406
+        ],
+        "target_m": [
+          4.376068849293963,
+          0.007359704263231592,
+          0.21399991770833
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 134,
+          "source_seq": 109,
+          "source_tick": 110,
+          "sample_time_s": 2.2,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0253275413134557,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.4246762802846258
+        }
+      },
+      {
+        "index": 56,
+        "time_sim_s": 2.24,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.071829211271339,
+          -0.5958724927786946,
+          0.31999984855178376
+        ],
+        "target_m": [
+          4.456661377933305,
+          0.013498399892480707,
+          0.213999917819468
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 137,
+          "source_seq": 111,
+          "source_tick": 112,
+          "sample_time_s": 2.24,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0175791138683556,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.5263322283497027
+        }
+      },
+      {
+        "index": 57,
+        "time_sim_s": 2.28,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.176376268305077,
+          -0.5173543516941144,
+          0.31999984626813066
+        ],
+        "target_m": [
+          4.536731088882434,
+          0.022704627292655596,
+          0.213999917910343
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 139,
+          "source_seq": 113,
+          "source_tick": 114,
+          "sample_time_s": 2.28,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.013408600568153,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.6205615718785967
+        }
+      },
+      {
+        "index": 58,
+        "time_sim_s": 2.32,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.280778272733944,
+          -0.42170649352443806,
+          0.3199998419917621
+        ],
+        "target_m": [
+          4.616148298476581,
+          0.035575766042250566,
+          0.2139999179846416
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 141,
+          "source_seq": 115,
+          "source_tick": 116,
+          "sample_time_s": 2.32,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0100596514808267,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.7100234434659258
+        }
+      },
+      {
+        "index": 59,
+        "time_sim_s": 2.36,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.382373709779294,
+          -0.3103365429442745,
+          0.3199998367299433
+        ],
+        "target_m": [
+          4.6946707134027355,
+          0.05264914996999608,
+          0.21399991804538449
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 143,
+          "source_seq": 116,
+          "source_tick": 117,
+          "sample_time_s": 2.36,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0093285465535753,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.7520274708891415
+        }
+      },
+      {
+        "index": 60,
+        "time_sim_s": 2.4,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.47884034252577,
+          -0.18440491158682687,
+          0.31999983057515957
+        ],
+        "target_m": [
+          4.772029583112148,
+          0.07423972899963474,
+          0.21399991809504038
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 147,
+          "source_seq": 119,
+          "source_tick": 120,
+          "sample_time_s": 2.4,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0066409086839716,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.8724117383774069
+        }
+      },
+      {
+        "index": 61,
+        "time_sim_s": 2.44,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.568444396855718,
+          -0.03775002917685717,
+          0.3199998228918313
+        ],
+        "target_m": [
+          4.847720501756151,
+          0.10084757911797994,
+          0.2139999181356087
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 149,
+          "source_seq": 121,
+          "source_tick": 122,
+          "sample_time_s": 2.44,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0065655202073236,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.9363518945391146
+        }
+      },
+      {
+        "index": 62,
+        "time_sim_s": 2.48,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.647584994803299,
+          0.12399589956686789,
+          0.3199998150384486
+        ],
+        "target_m": [
+          4.921311319067254,
+          0.1328963672163111,
+          0.21399991816875988
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 151,
+          "source_seq": 123,
+          "source_tick": 124,
+          "sample_time_s": 2.48,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0077935467608214,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.9858737986288998
+        }
+      },
+      {
+        "index": 63,
+        "time_sim_s": 2.52,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.713810024239205,
+          0.29829999711755184,
+          0.31999980719604254
+        ],
+        "target_m": [
+          4.992247053842984,
+          0.17054647469062215,
+          0.21399991819585
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 154,
+          "source_seq": 125,
+          "source_tick": 126,
+          "sample_time_s": 2.52,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.008747900430882,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.025066296508229
+        }
+      },
+      {
+        "index": 64,
+        "time_sim_s": 2.56,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.765146798375211,
+          0.48283444765549854,
+          0.3199997996628501
+        ],
+        "target_m": [
+          5.059939935903537,
+          0.2138184977321089,
+          0.21399991821798717
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 157,
+          "source_seq": 127,
+          "source_tick": 128,
+          "sample_time_s": 2.56,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.009547032205458,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.0552129508616195
+        }
+      },
+      {
+        "index": 65,
+        "time_sim_s": 2.6,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.800080610588625,
+          0.6751633206510417,
+          0.3199997926393771
+        ],
+        "target_m": [
+          5.12380455198858,
+          0.26261198809861547,
+          0.21399991823607756
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 158,
+          "source_seq": 128,
+          "source_tick": 129,
+          "sample_time_s": 2.6,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0102577303286755,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.0672504953191289
+        }
+      },
+      {
+        "index": 66,
+        "time_sim_s": 2.64,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.817793616397569,
+          0.8721393252549801,
+          0.3199997863711058
+        ],
+        "target_m": [
+          5.1832913575210515,
+          0.3167094073660946,
+          0.21399991825086467
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 161,
+          "source_seq": 131,
+          "source_tick": 132,
+          "sample_time_s": 2.64,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0107919532237535,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.0936681179783927
+        }
+      },
+      {
+        "index": 67,
+        "time_sim_s": 2.68,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.817335880542561,
+          1.072446639921199,
+          0.31999978071375695
+        ],
+        "target_m": [
+          5.237854331462879,
+          0.3757845516192307,
+          0.2139999182629487
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 164,
+          "source_seq": 133,
+          "source_tick": 134,
+          "sample_time_s": 2.68,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.011588089481849,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.104175591391106
+        }
+      },
+      {
+        "index": 68,
+        "time_sim_s": 2.72,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.798567119777322,
+          1.2733019550834366,
+          0.3199997757281909
+        ],
+        "target_m": [
+          5.287012622539708,
+          0.4394536282876183,
+          0.21399991827282647
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 166,
+          "source_seq": 135,
+          "source_tick": 136,
+          "sample_time_s": 2.72,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0118602257569655,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.0995373208656032
+        }
+      },
+      {
+        "index": 69,
+        "time_sim_s": 2.76,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.762515306366853,
+          1.4711257435206213,
+          0.31999977192454326
+        ],
+        "target_m": [
+          5.330355803299005,
+          0.5072693284877695,
+          0.21399991828090922
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 169,
+          "source_seq": 137,
+          "source_tick": 138,
+          "sample_time_s": 2.76,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.013550248970937,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 1.0580420552132814
+        }
+      },
+      {
+        "index": 70,
+        "time_sim_s": 2.8,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.712828973774298,
+          1.6606676785372225,
+          0.3199997700396784
+        ],
+        "target_m": [
+          5.367687072942298,
+          0.5786818662205362,
+          0.21399991828754322
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 171,
+          "source_seq": 139,
+          "source_tick": 140,
+          "sample_time_s": 2.8,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0165588656676565,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.9879186262771316
+        }
+      },
+      {
+        "index": 71,
+        "time_sim_s": 2.84,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.654019993768746,
+          1.8384388188444778,
+          0.3199997702655185
+        ],
+        "target_m": [
+          5.399049536927173,
+          0.6530489319985264,
+          0.21399991829300583
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 174,
+          "source_seq": 141,
+          "source_tick": 142,
+          "sample_time_s": 2.84,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0193497667579936,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.8994385132483147
+        }
+      },
+      {
+        "index": 72,
+        "time_sim_s": 2.88,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.590562349159444,
+          2.002780301930149,
+          0.3199997725678909
+        ],
+        "target_m": [
+          5.4246805883178455,
+          0.7296661080608186,
+          0.21399991829751672
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 176,
+          "source_seq": 143,
+          "source_tick": 144,
+          "sample_time_s": 2.88,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.020482855898469,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.8012086546470433
+        }
+      },
+      {
+        "index": 73,
+        "time_sim_s": 2.92,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.52479631614987,
+          2.154747196034514,
+          0.3199997763951002
+        ],
+        "target_m": [
+          5.4449789107593265,
+          0.8078639787139785,
+          0.21399991830124326
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 179,
+          "source_seq": 145,
+          "source_tick": 146,
+          "sample_time_s": 2.92,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0186153740834123,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.6996810616515315
+        }
+      },
+      {
+        "index": 74,
+        "time_sim_s": 2.96,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.461453282380745,
+          2.29358061460387,
+          0.3199997828554258
+        ],
+        "target_m": [
+          5.460364691017114,
+          0.8871945861761374,
+          0.21399991830433351
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 181,
+          "source_seq": 147,
+          "source_tick": 148,
+          "sample_time_s": 2.96,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.021031508642873,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.5930731812371205
+        }
+      },
+      {
+        "index": 75,
+        "time_sim_s": 3.0,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.404299772890918,
+          2.41985751206893,
+          0.31999979092330677
+        ],
+        "target_m": [
+          5.4715762755018185,
+          0.9672299257882784,
+          0.21399991830690052
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 184,
+          "source_seq": 149,
+          "source_tick": 150,
+          "sample_time_s": 3.0,
+          "reason": "TURN",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 2.013667144799272,
+          "observed_speed_mps": 2.0198940974649755,
+          "applied_target_mps": 2.013667144799272,
+          "curvature_1pm": 0.49732320148744363
+        }
+      },
+      {
+        "index": 76,
+        "time_sim_s": 3.04,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.352752549052044,
+          2.5372185690141267,
+          0.31999980791580035
+        ],
+        "target_m": [
+          5.479293775633882,
+          1.0482021841001816,
+          0.21399991830902756
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 186,
+          "source_seq": 151,
+          "source_tick": 152,
+          "sample_time_s": 3.04,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.0706039431299623,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.4082023181539881
+        }
+      },
+      {
+        "index": 77,
+        "time_sim_s": 3.08,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.305899796897194,
+          2.651215277182927,
+          0.3199998303717836
+        ],
+        "target_m": [
+          5.484179930764991,
+          1.133033311723339,
+          0.2139999183107885
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 188,
+          "source_seq": 152,
+          "source_tick": 153,
+          "sample_time_s": 3.08,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.172861699832648,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.36157090854178336
+        }
+      },
+      {
+        "index": 78,
+        "time_sim_s": 3.12,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.262268421749666,
+          2.7641659943003702,
+          0.31999984968367684
+        ],
+        "target_m": [
+          5.486420781052617,
+          1.2220374481103728,
+          0.21399991831224202
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 191,
+          "source_seq": 155,
+          "source_tick": 156,
+          "sample_time_s": 3.12,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.2744866982728844,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.22923321710166172
+        }
+      },
+      {
+        "index": 79,
+        "time_sim_s": 3.16,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.2293097225292104,
+          2.873387181309778,
+          0.31999986838295263
+        ],
+        "target_m": [
+          5.4863596303989155,
+          1.3151429221549915,
+          0.2139999183134469
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 194,
+          "source_seq": 157,
+          "source_tick": 158,
+          "sample_time_s": 3.16,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.3755812615473397,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.15322726644428328
+        }
+      },
+      {
+        "index": 80,
+        "time_sim_s": 3.2,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.2043688587227175,
+          2.981321462267885,
+          0.31999988583687705
+        ],
+        "target_m": [
+          5.484547332897203,
+          1.4122590104057964,
+          0.21399991831443987
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 196,
+          "source_seq": 159,
+          "source_tick": 160,
+          "sample_time_s": 3.2,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.47596880589235,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.09319674844829362
+        }
+      },
+      {
+        "index": 81,
+        "time_sim_s": 3.24,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.1865481722640405,
+          3.0890784430279385,
+          0.31999990213422125
+        ],
+        "target_m": [
+          5.481436452022055,
+          1.513350844295287,
+          0.21399991831525578
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 198,
+          "source_seq": 160,
+          "source_tick": 161,
+          "sample_time_s": 3.24,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.5759628346498316,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.0679185232073227
+        }
+      },
+      {
+        "index": 82,
+        "time_sim_s": 3.28,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.1731858121872545,
+          3.198273135145897,
+          0.3199999167784579
+        ],
+        "target_m": [
+          5.47739963248264,
+          1.6184055481443789,
+          0.21399991831592452
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 201,
+          "source_seq": 163,
+          "source_tick": 164,
+          "sample_time_s": 3.28,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.67571467592188,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": 0.007677475606805237
+        }
+      },
+      {
+        "index": 83,
+        "time_sim_s": 3.32,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.167309112986286,
+          3.3078762974817866,
+          0.31999993104436614
+        ],
+        "target_m": [
+          5.472835648763083,
+          1.7274312320677712,
+          0.2139999183164723
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 204,
+          "source_seq": 165,
+          "source_tick": 166,
+          "sample_time_s": 3.32,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.7753432356419245,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -0.019683279224450657
+        }
+      },
+      {
+        "index": 84,
+        "time_sim_s": 3.36,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.166162999723409,
+          3.4193445092121904,
+          0.3199999441416499
+        ],
+        "target_m": [
+          5.468192770620184,
+          1.8404406002263556,
+          0.2139999183169202
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 206,
+          "source_seq": 167,
+          "source_tick": 168,
+          "sample_time_s": 3.36,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.874913424669347,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -0.03566677583027747
+        }
+      },
+      {
+        "index": 85,
+        "time_sim_s": 3.4,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.168290111934288,
+          3.533434281819831,
+          0.31999995586119284
+        ],
+        "target_m": [
+          5.463765323778657,
+          1.9574441755961427,
+          0.2139999183172863
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 208,
+          "source_seq": 168,
+          "source_tick": 169,
+          "sample_time_s": 3.4,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 2.9744817649531843,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -0.04061276046637511
+        }
+      },
+      {
+        "index": 86,
+        "time_sim_s": 3.44,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.172279164066577,
+          3.6506447664310233,
+          0.31999996331624525
+        ],
+        "target_m": [
+          5.459758974747307,
+          2.078253285192107,
+          0.2139999183175856
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 211,
+          "source_seq": 171,
+          "source_tick": 172,
+          "sample_time_s": 3.44,
+          "reason": "CLEAR",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.15,
+          "approved_speed_mps": 3.15,
+          "observed_speed_mps": 3.0564279638802323,
+          "applied_target_mps": 3.15,
+          "curvature_1pm": -0.046525780983399316
+        }
+      },
+      {
+        "index": 87,
+        "time_sim_s": 3.48,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.177816463475547,
+          3.7698326966791704,
+          0.3199999646665887
+        ],
+        "target_m": [
+          5.456341265093261,
+          2.2015299426506942,
+          0.2139999183178303
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 214,
+          "source_seq": 173,
+          "source_tick": 174,
+          "sample_time_s": 3.48,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.1102635381281614,
+          "approved_speed_mps": 2.9797767552242114,
+          "observed_speed_mps": 3.102368725225733,
+          "applied_target_mps": 2.9797767552242114,
+          "curvature_1pm": -0.04501938821464239
+        }
+      },
+      {
+        "index": 88,
+        "time_sim_s": 3.52,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.18372517060847,
+          3.888760811088906,
+          0.3199999532339122
+        ],
+        "target_m": [
+          5.453630157258819,
+          2.3244522532654166,
+          0.2139999183180305
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 216,
+          "source_seq": 175,
+          "source_tick": 176,
+          "sample_time_s": 3.52,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 3.0052344516418845,
+          "approved_speed_mps": 2.9514514055902255,
+          "observed_speed_mps": 3.0604021906678054,
+          "applied_target_mps": 2.9514514055902255,
+          "curvature_1pm": -0.0407626159543659
+        }
+      },
+      {
+        "index": 89,
+        "time_sim_s": 3.56,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.189335891900016,
+          4.005674470357886,
+          0.31999993253227227
+        ],
+        "target_m": [
+          5.45160343638235,
+          2.444953220082075,
+          0.21399991831819426
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 218,
+          "source_seq": 177,
+          "source_tick": 178,
+          "sample_time_s": 3.56,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.897670383838128,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.9461904398701697,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.03532114022100797
+        }
+      },
+      {
+        "index": 90,
+        "time_sim_s": 3.6,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.1942101323413254,
+          4.11704137820203,
+          0.31999990794026256
+        ],
+        "target_m": [
+          5.450193200493308,
+          2.5593062250634695,
+          0.21399991831832832
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 221,
+          "source_seq": 179,
+          "source_tick": 180,
+          "sample_time_s": 3.6,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.7900920478707927,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.780196591544265,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.030059715706773793
+        }
+      },
+      {
+        "index": 91,
+        "time_sim_s": 3.64,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.198300609607462,
+          4.222348479000605,
+          0.31999988734359913
+        ],
+        "target_m": [
+          5.44925718218042,
+          2.6670240914868564,
+          0.21399991831843806
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 224,
+          "source_seq": 181,
+          "source_tick": 182,
+          "sample_time_s": 3.64,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.6846279891527836,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.6142009874161003,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.02509224894884658
+        }
+      },
+      {
+        "index": 92,
+        "time_sim_s": 3.68,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.201673885927742,
+          4.3223603664814085,
+          0.31999988183736044
+        ],
+        "target_m": [
+          5.448666877908758,
+          2.7689510663906995,
+          0.2139999183185279
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 226,
+          "source_seq": 183,
+          "source_tick": 184,
+          "sample_time_s": 3.68,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.5815404034436096,
+          "approved_speed_mps": 2.448554182316296,
+          "observed_speed_mps": 2.52545748812037,
+          "applied_target_mps": 2.448554182316296,
+          "curvature_1pm": -0.020584556943928575
+        }
+      },
+      {
+        "index": 93,
+        "time_sim_s": 3.72,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.204482618975421,
+          4.420235984638938,
+          0.3199998737423351
+        ],
+        "target_m": [
+          5.448319707235488,
+          2.868360454720655,
+          0.21399991831860152
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 228,
+          "source_seq": 185,
+          "source_tick": 186,
+          "sample_time_s": 3.72,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.47792918286338,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.420424262518831,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.01602917018226175
+        }
+      },
+      {
+        "index": 94,
+        "time_sim_s": 3.76,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.206644422072238,
+          4.512433086588254,
+          0.3199998584840911
+        ],
+        "target_m": [
+          5.448159138786235,
+          2.961691300305483,
+          0.21399991831866175
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 231,
+          "source_seq": 187,
+          "source_tick": 188,
+          "sample_time_s": 3.76,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.374352468585289,
+          "approved_speed_mps": 2.212656171306306,
+          "observed_speed_mps": 2.2544246313310756,
+          "applied_target_mps": 2.212656171306306,
+          "curvature_1pm": -0.012483757555395287
+        }
+      },
+      {
+        "index": 95,
+        "time_sim_s": 3.8,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.208334095206703,
+          4.601048168082832,
+          0.3199998637381635
+        ],
+        "target_m": [
+          5.448121858000787,
+          3.0511522470696013,
+          0.21399991831871099
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 233,
+          "source_seq": 189,
+          "source_tick": 190,
+          "sample_time_s": 3.8,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.2727657851452623,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.213175325684332,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.009368145022566278
+        }
+      },
+      {
+        "index": 96,
+        "time_sim_s": 3.84,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.209664924867115,
+          4.685458500773954,
+          0.3199998500028319
+        ],
+        "target_m": [
+          5.448168322950063,
+          3.1361932104663994,
+          0.21399991831875131
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 235,
+          "source_seq": 190,
+          "source_tick": 191,
+          "sample_time_s": 3.84,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.2212627840525303,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 2.0471730868802434,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.007926924726796044
+        }
+      },
+      {
+        "index": 97,
+        "time_sim_s": 3.88,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.210691053652192,
+          4.7634039651849465,
+          0.3199998386734209
+        ],
+        "target_m": [
+          5.44826871578701,
+          3.214594036365725,
+          0.21399991831878437
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 238,
+          "source_seq": 193,
+          "source_tick": 194,
+          "sample_time_s": 3.88,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 2.069694938170384,
+          "approved_speed_mps": 1.8342012281043938,
+          "observed_speed_mps": 1.8811715071083652,
+          "applied_target_mps": 1.8342012281043938,
+          "curvature_1pm": -0.004502093050129479
+        }
+      },
+      {
+        "index": 98,
+        "time_sim_s": 3.92,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211336888259113,
+          4.837058227339266,
+          0.31999983885132227
+        ],
+        "target_m": [
+          5.448397242157607,
+          3.2885030577525924,
+          0.21399991831881135
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 241,
+          "source_seq": 195,
+          "source_tick": 196,
+          "sample_time_s": 3.92,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.972125317397385,
+          "approved_speed_mps": 1.7071850336965895,
+          "observed_speed_mps": 1.7847111990847988,
+          "applied_target_mps": 1.7071850336965895,
+          "curvature_1pm": -0.0027331426702623452
+        }
+      },
+      {
+        "index": 99,
+        "time_sim_s": 3.96,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211777461844188,
+          4.907223036694319,
+          0.3199998454373093
+        ],
+        "target_m": [
+          5.448537937167798,
+          3.3588156473349686,
+          0.21399991831883342
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 242,
+          "source_seq": 196,
+          "source_tick": 197,
+          "sample_time_s": 3.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.9234822998523933,
+          "approved_speed_mps": 1.6493403421277226,
+          "observed_speed_mps": 1.7300715479994446,
+          "applied_target_mps": 1.6493403421277226,
+          "curvature_1pm": -0.002077456996824056
+        }
+      },
+      {
+        "index": 100,
+        "time_sim_s": 4.0,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21212171110228,
+          4.974684862232837,
+          0.31999984299233764
+        ],
+        "target_m": [
+          5.4486836808199355,
+          3.4263753357208317,
+          0.2139999183188515
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 245,
+          "source_seq": 199,
+          "source_tick": 200,
+          "sample_time_s": 4.0,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.7764069839660093,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 1.6239366762414413,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": -0.00024267885062513635
+        }
+      },
+      {
+        "index": 101,
+        "time_sim_s": 4.04,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212296685197984,
+          5.0361377737523165,
+          0.3199998327415396
+        ],
+        "target_m": [
+          5.448821449920352,
+          3.487846592074868,
+          0.2139999183188663
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 247,
+          "source_seq": 201,
+          "source_tick": 202,
+          "sample_time_s": 4.04,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.6789005279359395,
+          "approved_speed_mps": 1.4064795862440884,
+          "observed_speed_mps": 1.4579339029012797,
+          "applied_target_mps": 1.4064795862440884,
+          "curvature_1pm": 0.0006002742374404559
+        }
+      },
+      {
+        "index": 102,
+        "time_sim_s": 4.08,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212371622332863,
+          5.093102400171567,
+          0.3199998337106894
+        ],
+        "target_m": [
+          5.448948500811262,
+          3.544785521925016,
+          0.2139999183188784
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 250,
+          "source_seq": 203,
+          "source_tick": 204,
+          "sample_time_s": 4.08,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.585073825924002,
+          "approved_speed_mps": 1.252534953823917,
+          "observed_speed_mps": 1.3601882602661381,
+          "applied_target_mps": 1.252534953823917,
+          "curvature_1pm": 0.0012015203265279659
+        }
+      },
+      {
+        "index": 103,
+        "time_sim_s": 4.12,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21238980352397,
+          5.146168604973834,
+          0.3199998394409068
+        ],
+        "target_m": [
+          5.449064218944114,
+          3.597803638743989,
+          0.2139999183188883
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 253,
+          "source_seq": 205,
+          "source_tick": 206,
+          "sample_time_s": 4.12,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.4924844402033883,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 1.293355109074665,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.0016420809701438836
+        }
+      },
+      {
+        "index": 104,
+        "time_sim_s": 4.16,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.2123688200352625,
+          5.195003366006559,
+          0.31999983733205284
+        ],
+        "target_m": [
+          5.449167162969815,
+          3.646577311000457,
+          0.21399991831889636
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 255,
+          "source_seq": 207,
+          "source_tick": 208,
+          "sample_time_s": 4.16,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.4005927969212995,
+          "approved_speed_mps": 1.0464380660783537,
+          "observed_speed_mps": 1.176831916396899,
+          "applied_target_mps": 1.0464380660783537,
+          "curvature_1pm": 0.0019704247120681476
+        }
+      },
+      {
+        "index": 105,
+        "time_sim_s": 4.2,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212321716008192,
+          5.240536744497467,
+          0.3199998413317603
+        ],
+        "target_m": [
+          5.449259237288302,
+          3.6920420981098445,
+          0.21399991831890297
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 257,
+          "source_seq": 209,
+          "source_tick": 210,
+          "sample_time_s": 4.2,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.31059263240195,
+          "approved_speed_mps": 0.9226519584519263,
+          "observed_speed_mps": 1.1023159595091436,
+          "applied_target_mps": 0.9226519584519263,
+          "curvature_1pm": 0.0022329156840775427
+        }
+      },
+      {
+        "index": 106,
+        "time_sim_s": 4.24,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212260262115422,
+          5.282161571814261,
+          0.3199998357030226
+        ],
+        "target_m": [
+          5.449339587811826,
+          3.733597055161917,
+          0.21399991831890838
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 260,
+          "source_seq": 211,
+          "source_tick": 212,
+          "sample_time_s": 4.24,
+          "reason": "INFEASIBLE",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.2205876308577834,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.9678318857428188,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002418084351155759
+        }
+      },
+      {
+        "index": 107,
+        "time_sim_s": 4.28,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212193935063253,
+          5.317951104171211,
+          0.3199998339065655
+        ],
+        "target_m": [
+          5.449405506475403,
+          3.769321441821982,
+          0.21399991831891282
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 263,
+          "source_seq": 213,
+          "source_tick": 214,
+          "sample_time_s": 4.28,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.1355125298576405,
+          "approved_speed_mps": 0.7107992470384159,
+          "observed_speed_mps": 0.8488506699113346,
+          "applied_target_mps": 0.7107992470384159,
+          "curvature_1pm": 0.002524055823191216
+        }
+      },
+      {
+        "index": 108,
+        "time_sim_s": 4.32,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212124331377609,
+          5.35036404386738,
+          0.3199998392079109
+        ],
+        "target_m": [
+          5.449462480177205,
+          3.8016720417265097,
+          0.21399991831891643
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 265,
+          "source_seq": 215,
+          "source_tick": 216,
+          "sample_time_s": 4.32,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 1.05528449294335,
+          "approved_speed_mps": 0.6726244717670621,
+          "observed_speed_mps": 0.7785667080787312,
+          "applied_target_mps": 0.6726244717670621,
+          "curvature_1pm": 0.0026147884054545647
+        }
+      },
+      {
+        "index": 109,
+        "time_sim_s": 4.36,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.212053754339791,
+          5.380220036063476,
+          0.3199998443716909
+        ],
+        "target_m": [
+          5.449512572423717,
+          3.8314686158675673,
+          0.21399991831891935
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 267,
+          "source_seq": 217,
+          "source_tick": 218,
+          "sample_time_s": 4.36,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.9757862748867792,
+          "approved_speed_mps": 0.5817333826929939,
+          "observed_speed_mps": 0.7146263722013677,
+          "applied_target_mps": 0.5817333826929939,
+          "curvature_1pm": 0.0026814752718253643
+        }
+      },
+      {
+        "index": 110,
+        "time_sim_s": 4.4,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.2119857829578065,
+          5.406978532971756,
+          0.31999984372718016
+        ],
+        "target_m": [
+          5.449555461120659,
+          3.8581725347406195,
+          0.21399991831892176
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 270,
+          "source_seq": 219,
+          "source_tick": 220,
+          "sample_time_s": 4.4,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.8968447524986534,
+          "approved_speed_mps": 0.47489200581005975,
+          "observed_speed_mps": 0.6177512603447346,
+          "applied_target_mps": 0.47489200581005975,
+          "curvature_1pm": 0.002723878527154336
+        }
+      },
+      {
+        "index": 111,
+        "time_sim_s": 4.44,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211923744207357,
+          5.4301909773936075,
+          0.3199998483812759
+        ],
+        "target_m": [
+          5.449591099185527,
+          3.8813368999670734,
+          0.21399991831892373
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 273,
+          "source_seq": 221,
+          "source_tick": 222,
+          "sample_time_s": 4.44,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.8220199107384335,
+          "approved_speed_mps": 0.35946363715055685,
+          "observed_speed_mps": 0.5548463125896266,
+          "applied_target_mps": 0.35946363715055685,
+          "curvature_1pm": 0.002745937025859411
+        }
+      },
+      {
+        "index": 112,
+        "time_sim_s": 4.48,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211868036927147,
+          5.450314846357365,
+          0.3199998489343077
+        ],
+        "target_m": [
+          5.449620802902141,
+          3.901418733336623,
+          0.21399991831892534
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 275,
+          "source_seq": 223,
+          "source_tick": 224,
+          "sample_time_s": 4.48,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.7501390157691965,
+          "approved_speed_mps": 0.36172456774897743,
+          "observed_speed_mps": 0.46898122844289725,
+          "applied_target_mps": 0.36172456774897743,
+          "curvature_1pm": 0.0027608509851421103
+        }
+      },
+      {
+        "index": 113,
+        "time_sim_s": 4.52,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211818366586275,
+          5.46778472455888,
+          0.31999985269922054
+        ],
+        "target_m": [
+          5.449645686077705,
+          3.918851924532438,
+          0.21399991831892665
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 278,
+          "source_seq": 225,
+          "source_tick": 226,
+          "sample_time_s": 4.52,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.6824188655711511,
+          "approved_speed_mps": 0.2465710279297133,
+          "observed_speed_mps": 0.4074244587342498,
+          "applied_target_mps": 0.2465710279297133,
+          "curvature_1pm": 0.0027696848829305166
+        }
+      },
+      {
+        "index": 114,
+        "time_sim_s": 4.56,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211776243601033,
+          5.482307362314384,
+          0.3199998537543357
+        ],
+        "target_m": [
+          5.449665727984859,
+          3.933343974859749,
+          0.2139999183189277
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 280,
+          "source_seq": 227,
+          "source_tick": 228,
+          "sample_time_s": 4.56,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.6183588741691762,
+          "approved_speed_mps": 0.26659652775852094,
+          "observed_speed_mps": 0.3310086452876713,
+          "applied_target_mps": 0.26659652775852094,
+          "curvature_1pm": 0.0027733389249927996
+        }
+      },
+      {
+        "index": 115,
+        "time_sim_s": 4.6,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211739979054574,
+          5.49462653051662,
+          0.3199998582111427
+        ],
+        "target_m": [
+          5.449682271591607,
+          3.9456371621737842,
+          0.2139999183189286
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 283,
+          "source_seq": 229,
+          "source_tick": 230,
+          "sample_time_s": 4.6,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.5597281763927365,
+          "approved_speed_mps": 0.16112713287363967,
+          "observed_speed_mps": 0.2809913961494625,
+          "applied_target_mps": 0.16112713287363967,
+          "curvature_1pm": 0.0027750549316466013
+        }
+      },
+      {
+        "index": 116,
+        "time_sim_s": 4.64,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211710302046773,
+          5.504594483083967,
+          0.31999986172315303
+        ],
+        "target_m": [
+          5.44969534897795,
+          3.955584081796157,
+          0.21399991831892928
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 285,
+          "source_seq": 231,
+          "source_tick": 232,
+          "sample_time_s": 4.64,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.5054974595073066,
+          "approved_speed_mps": 0.15769314825053937,
+          "observed_speed_mps": 0.22856980213642888,
+          "applied_target_mps": 0.15769314825053937,
+          "curvature_1pm": 0.0027752568803021222
+        }
+      },
+      {
+        "index": 117,
+        "time_sim_s": 4.68,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211685399582142,
+          5.512886922619913,
+          0.31999986627951554
+        ],
+        "target_m": [
+          5.449706018368447,
+          3.963859023052721,
+          0.21399991831892987
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 288,
+          "source_seq": 233,
+          "source_tick": 234,
+          "sample_time_s": 4.68,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.4565216447204636,
+          "approved_speed_mps": 0.07412680469683575,
+          "observed_speed_mps": 0.188621022807665,
+          "applied_target_mps": 0.07412680469683575,
+          "curvature_1pm": 0.0027747813261271488
+        }
+      },
+      {
+        "index": 118,
+        "time_sim_s": 4.72,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211666282417373,
+          5.519211448520055,
+          0.3199998686711646
+        ],
+        "target_m": [
+          5.449714026907929,
+          3.970170206057674,
+          0.2139999183189303
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 290,
+          "source_seq": 235,
+          "source_tick": 236,
+          "sample_time_s": 4.72,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.41265971603631296,
+          "approved_speed_mps": 0.09401033081956645,
+          "observed_speed_mps": 0.13864828230922702,
+          "applied_target_mps": 0.09401033081956645,
+          "curvature_1pm": 0.0027743966503270536
+        }
+      },
+      {
+        "index": 119,
+        "time_sim_s": 4.76,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21165123706719,
+          5.524164278537214,
+          0.3199998733452322
+        ],
+        "target_m": [
+          5.449720221168218,
+          3.9751125891008727,
+          0.2139999183189307
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 292,
+          "source_seq": 237,
+          "source_tick": 238,
+          "sample_time_s": 4.76,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.3761172450215911,
+          "approved_speed_mps": 0.08856355677602501,
+          "observed_speed_mps": 0.10855805131321888,
+          "applied_target_mps": 0.08856355677602501,
+          "curvature_1pm": 0.002773761227705186
+        }
+      },
+      {
+        "index": 120,
+        "time_sim_s": 4.8,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211639285893877,
+          5.528083669105344,
+          0.31999987747346564
+        ],
+        "target_m": [
+          5.449725074675731,
+          3.9790237143576057,
+          0.213999918318931
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 295,
+          "source_seq": 239,
+          "source_tick": 240,
+          "sample_time_s": 4.8,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.34419301045008194,
+          "approved_speed_mps": 0.06153793572067556,
+          "observed_speed_mps": 0.08116070430586253,
+          "applied_target_mps": 0.06153793572067556,
+          "curvature_1pm": 0.0027730967959066527
+        }
+      },
+      {
+        "index": 121,
+        "time_sim_s": 4.84,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211630237705374,
+          5.531042545537741,
+          0.31999988261905254
+        ],
+        "target_m": [
+          5.449728710505742,
+          3.981976352497805,
+          0.21399991831893125
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 298,
+          "source_seq": 241,
+          "source_tick": 242,
+          "sample_time_s": 4.84,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.3177638981097757,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.06546941162018742,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.0027728722617977814
+        }
+      },
+      {
+        "index": 122,
+        "time_sim_s": 4.88,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.211624177236284,
+          5.533020315398177,
+          0.3199998858575614
+        ],
+        "target_m": [
+          5.44973112705404,
+          3.9839499532242035,
+          0.21399991831893142
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 300,
+          "source_seq": 243,
+          "source_tick": 244,
+          "sample_time_s": 4.88,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.2967178918375698,
+          "approved_speed_mps": 0.02340843965931061,
+          "observed_speed_mps": 0.04210767820655831,
+          "applied_target_mps": 0.02340843965931061,
+          "curvature_1pm": 0.00277301508684785
+        }
+      },
+      {
+        "index": 123,
+        "time_sim_s": 4.92,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161951686543,
+          5.534538735943478,
+          0.3199998910355816
+        ],
+        "target_m": [
+          5.449732975101415,
+          3.985465173047597,
+          0.21399991831893161
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 302,
+          "source_seq": 245,
+          "source_tick": 246,
+          "sample_time_s": 4.92,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.2817854796256923,
+          "approved_speed_mps": 0.024105019189015198,
+          "observed_speed_mps": 0.036749418275803615,
+          "applied_target_mps": 0.024105019189015198,
+          "curvature_1pm": 0.002772774624568863
+        }
+      },
+      {
+        "index": 124,
+        "time_sim_s": 4.96,
+        "hold": false,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 125,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 126,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 127,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 128,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 129,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 130,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 131,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 132,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 133,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 134,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 135,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 136,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 137,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 138,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      },
+      {
+        "index": 139,
+        "time_sim_s": 4.96,
+        "hold": true,
+        "run_id": "curve-83ba55817859f315",
+        "key": "aisle",
+        "eye_m": [
+          6.21161568024108,
+          5.535787314357795,
+          0.31999989407235097
+        ],
+        "target_m": [
+          5.449734489881385,
+          3.986711119680345,
+          0.21399991831893173
+        ],
+        "command": {
+          "authority": "QNX",
+          "run_id": "curve-83ba55817859f315",
+          "sequence": 305,
+          "source_seq": 247,
+          "source_tick": 248,
+          "sample_time_s": 4.96,
+          "reason": "DOCK",
+          "steer_reason": "CLEAR",
+          "requested_speed_mps": 0.26828512666363313,
+          "approved_speed_mps": 0.0,
+          "observed_speed_mps": 0.023633879844256956,
+          "applied_target_mps": 0.0,
+          "curvature_1pm": 0.002772361470377145
+        }
+      }
+    ],
+    "run_id": "curve-83ba55817859f315",
+    "policy": "adaptive",
+    "profile": "low_centered",
+    "mode": "RECORDED REPLAY",
+    "render_mode": "RayTracedLighting",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "source_duration_s": 4.96,
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "25/1",
+          "nb_frames": "140"
+        }
+      ],
+      "format": {
+        "duration": "5.600000",
+        "size": "5393851"
+      }
+    },
+    "stage_sha256": "e584dce459e8e690ebdff3330b0514d0389b0b75fd162b4213aa2e3554d0f2e9",
+    "pose_sha256": "3c792c276ca914699bd1e76119de110be9bb0a4fac6c0db88bf7d012b4a664cd",
+    "native_receipt_sha256": "28e5edd764d480a3c10b73c1befcfc691202d9c42af8d7ce74e986d3322c14bc"
+  }
+}

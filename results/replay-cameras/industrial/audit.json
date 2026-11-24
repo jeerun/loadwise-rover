@@ -1,0 +1,86 @@
+{
+  "schema": "loadwise-industrial-audit/1",
+  "status": "PASS",
+  "mode": "RECORDED REPLAY",
+  "gallery_sha256": "9d96093446f529bd4637e4c7c131319c9a6a71909be1a9e7a38f7ac95638f084",
+  "shots": [
+    {
+      "key": "aisle",
+      "bytes": 470023,
+      "sha256": "ef4b79c44d0cba01af32e1f454c34fe2aded231199e4b844625033000b2432a6",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "run_id": "curve-83ba55817859f315",
+      "sim_time_s": 1.36,
+      "physics_step": 680,
+      "control_tick": 69,
+      "state_seq": 67,
+      "command_seq": 83,
+      "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+    },
+    {
+      "key": "overview",
+      "bytes": 609862,
+      "sha256": "1e66fcec5b55117127945078705d25828a507a0c0dd4ef2d9be9c99caf483a31",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "run_id": "curve-679b334662d8ded6",
+      "sim_time_s": 3.8,
+      "physics_step": 1900,
+      "control_tick": 191,
+      "state_seq": 189,
+      "command_seq": 235,
+      "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+    },
+    {
+      "key": "detail",
+      "bytes": 385442,
+      "sha256": "1db4c5ea5faeda6ce86a3cdd61ee85d1b85e31d2200c4fbf9cb0e8e6d9f728c3",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "run_id": "curve-83ba55817859f315",
+      "sim_time_s": 1.36,
+      "physics_step": 680,
+      "control_tick": 69,
+      "state_seq": 67,
+      "command_seq": 83,
+      "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c"
+    }
+  ],
+  "movie": {
+    "file": "Aisle-Run.mp4",
+    "sha256": "1e2c585d588411be9a660eaa15dde61ab12e9be2b1d8f878a0adc9c939864a5a",
+    "bytes": 5393851,
+    "encoded_frames": 140,
+    "fps": 25,
+    "unique_physical_samples": 125,
+    "final_holds": 15,
+    "host_authority_frames": 1,
+    "qnx_authority_frames": 139
+  },
+  "local_stage_bytes_verified": true,
+  "local_texture_bytes_verified": true,
+  "rejected_mutations": [
+    "mode",
+    "renderer digest",
+    "sample clock",
+    "pose digest",
+    "native digest",
+    "wrong profile",
+    "lens",
+    "eye transform",
+    "command sequence",
+    "false actuation",
+    "image traversal",
+    "misattributed startup frame",
+    "invented terminal motion",
+    "truncated image",
+    "rehashed image with false dimensions"
+  ]
+}

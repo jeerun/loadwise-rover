@@ -1,5 +1,5 @@
 {
-  "warehouse_bounds": 615,
+  "warehouse_bounds": 825,
   "overlap_tolerance_mm": 0.1,
   "runs": {
     "floor": {
@@ -8,7 +8,7 @@
       "physical_shapes": 9,
       "world_sha256": "87e5b6703a4c468a8abe18c0ba1a77af601462b28df8b06cd81d17f94f7d9221",
       "attached_scene_shapes": 84,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -25,14 +25,14 @@
       "physical_shapes": 9,
       "world_sha256": "080724c4bef7aedb0276b507d3eac2316d1e416aae4acafcd7cac104e259bf5a",
       "attached_scene_shapes": 84,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
         "hits": {}
       },
       "rendered": {
-        "broad_phase_candidates": 12,
+        "broad_phase_candidates": 16,
         "hits": {
           "left/finish/cylinder-1 vs floor_cable/jacket": {
             "hits": 0,
@@ -55,22 +55,36 @@
           },
           "left/finish/cylinder-2 vs floor_cable/jacket": {
             "hits": 0,
-            "sweeps": 1,
+            "sweeps": 4,
             "max_depth_mm": 0
           },
           "left/finish/cylinder-2 vs floor_ramp/up": {
-            "hits": 4,
-            "sweeps": 13,
+            "hits": 5,
+            "sweeps": 17,
             "first_s": 7.76,
             "last_s": 17.76,
-            "max_depth_mm": 3
+            "max_depth_mm": 1.7
           },
           "left/finish/cylinder-2 vs floor_ramp/down": {
-            "hits": 6,
-            "sweeps": 16,
+            "hits": 11,
+            "sweeps": 18,
+            "first_s": 8.52,
+            "last_s": 17,
+            "max_depth_mm": 1.7
+          },
+          "left/finish/cylinder-3 vs floor_ramp/up": {
+            "hits": 4,
+            "sweeps": 10,
+            "first_s": 7.76,
+            "last_s": 17.76,
+            "max_depth_mm": 1
+          },
+          "left/finish/cylinder-3 vs floor_ramp/down": {
+            "hits": 5,
+            "sweeps": 11,
             "first_s": 8.64,
             "last_s": 16.88,
-            "max_depth_mm": 3
+            "max_depth_mm": 1
           },
           "right/finish/cylinder-1 vs floor_cable/jacket": {
             "hits": 0,
@@ -93,22 +107,36 @@
           },
           "right/finish/cylinder-2 vs floor_cable/jacket": {
             "hits": 0,
-            "sweeps": 1,
+            "sweeps": 4,
             "max_depth_mm": 0
           },
           "right/finish/cylinder-2 vs floor_ramp/up": {
-            "hits": 4,
-            "sweeps": 13,
+            "hits": 5,
+            "sweeps": 17,
             "first_s": 7.76,
             "last_s": 17.76,
-            "max_depth_mm": 3
+            "max_depth_mm": 1.7
           },
           "right/finish/cylinder-2 vs floor_ramp/down": {
-            "hits": 6,
-            "sweeps": 16,
+            "hits": 11,
+            "sweeps": 18,
+            "first_s": 8.52,
+            "last_s": 17,
+            "max_depth_mm": 1.7
+          },
+          "right/finish/cylinder-3 vs floor_ramp/up": {
+            "hits": 4,
+            "sweeps": 10,
+            "first_s": 7.76,
+            "last_s": 17.76,
+            "max_depth_mm": 1
+          },
+          "right/finish/cylinder-3 vs floor_ramp/down": {
+            "hits": 5,
+            "sweeps": 11,
             "first_s": 8.64,
             "last_s": 16.88,
-            "max_depth_mm": 3
+            "max_depth_mm": 1
           }
         }
       }
@@ -119,14 +147,14 @@
       "physical_shapes": 9,
       "world_sha256": "3a952ffeccd6508c2a97bb61fd067bf1e88348015d3479092075a5eea74df8c2",
       "attached_scene_shapes": 91,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 17,
         "hits": {}
       },
       "rendered": {
-        "broad_phase_candidates": 891,
+        "broad_phase_candidates": 1238,
         "hits": {}
       }
     },
@@ -136,14 +164,14 @@
       "physical_shapes": 9,
       "world_sha256": "b921b29f2498c32fbf155d367361995fd31cf9d0e3e1d49b8da8cac4ca319f53",
       "attached_scene_shapes": 91,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 17,
         "hits": {}
       },
       "rendered": {
-        "broad_phase_candidates": 891,
+        "broad_phase_candidates": 1238,
         "hits": {}
       }
     },
@@ -153,7 +181,7 @@
       "physical_shapes": 9,
       "world_sha256": "3a952ffeccd6508c2a97bb61fd067bf1e88348015d3479092075a5eea74df8c2",
       "attached_scene_shapes": 91,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 8,
@@ -180,7 +208,7 @@
         }
       },
       "rendered": {
-        "broad_phase_candidates": 264,
+        "broad_phase_candidates": 400,
         "hits": {
           "body/finish/quad-19 vs trolley/trolley_shell": {
             "hits": 0,
@@ -234,19 +262,43 @@
             "last_s": 9.44,
             "max_depth_mm": 2.957
           },
-          "body/finish/box-68 vs trolley/finish/sign-3": {
+          "body/finish/cylinder-82 vs trolley/finish/sign-3": {
             "hits": 1,
             "sweeps": 2,
             "first_s": 8.4,
             "last_s": 8.4,
             "max_depth_mm": 0
           },
-          "body/finish/box-68 vs trolley/trolley_shell": {
+          "body/finish/cylinder-82 vs trolley/trolley_shell": {
             "hits": 1,
             "sweeps": 2,
             "first_s": 8.4,
             "last_s": 8.4,
-            "max_depth_mm": 0.11
+            "max_depth_mm": 0.117
+          },
+          "body/finish/cylinder-83 vs trolley/finish/sign-3": {
+            "hits": 0,
+            "sweeps": 2,
+            "max_depth_mm": 0
+          },
+          "body/finish/cylinder-83 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.248
+          },
+          "body/finish/cylinder-84 vs trolley/finish/sign-3": {
+            "hits": 0,
+            "sweeps": 2,
+            "max_depth_mm": 0
+          },
+          "body/finish/cylinder-84 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.149
           },
           "right/finish/cylinder-1 vs trolley/finish/quad-4": {
             "hits": 0,
@@ -268,7 +320,22 @@
             "sweeps": 1,
             "max_depth_mm": 0
           },
+          "right/finish/cylinder-3 vs trolley/finish/quad-4": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
           "right/finish/cylinder-3 vs trolley/trolley_shell": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
+          "right/finish/cylinder-22 vs trolley/trolley_shell": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
+          "right/finish/cylinder-23 vs trolley/trolley_shell": {
             "hits": 0,
             "sweeps": 1,
             "max_depth_mm": 0
@@ -282,7 +349,7 @@
       "physical_shapes": 9,
       "world_sha256": "b921b29f2498c32fbf155d367361995fd31cf9d0e3e1d49b8da8cac4ca319f53",
       "attached_scene_shapes": 91,
-      "mobile_finish_shapes": 100,
+      "mobile_finish_shapes": 146,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 8,
@@ -309,7 +376,7 @@
         }
       },
       "rendered": {
-        "broad_phase_candidates": 264,
+        "broad_phase_candidates": 400,
         "hits": {
           "body/finish/quad-19 vs trolley/trolley_shell": {
             "hits": 0,
@@ -363,19 +430,127 @@
             "last_s": 9.44,
             "max_depth_mm": 2.852
           },
-          "body/finish/box-68 vs trolley/finish/sign-3": {
+          "body/finish/box-73 vs trolley/finish/sign-3": {
             "hits": 1,
             "sweeps": 2,
             "first_s": 8.4,
             "last_s": 8.4,
             "max_depth_mm": 0
           },
-          "body/finish/box-68 vs trolley/trolley_shell": {
+          "body/finish/box-73 vs trolley/trolley_shell": {
             "hits": 1,
             "sweeps": 2,
             "first_s": 8.4,
             "last_s": 8.4,
-            "max_depth_mm": 0.2
+            "max_depth_mm": 0.116
+          },
+          "body/finish/box-74 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/box-74 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.115
+          },
+          "body/finish/box-75 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/box-75 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.113
+          },
+          "body/finish/box-76 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/box-76 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.112
+          },
+          "body/finish/box-77 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/box-77 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.111
+          },
+          "body/finish/box-78 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/box-78 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.11
+          },
+          "body/finish/cylinder-82 vs trolley/finish/sign-3": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0
+          },
+          "body/finish/cylinder-82 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.211
+          },
+          "body/finish/cylinder-83 vs trolley/finish/sign-3": {
+            "hits": 0,
+            "sweeps": 2,
+            "max_depth_mm": 0
+          },
+          "body/finish/cylinder-83 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.275
+          },
+          "body/finish/cylinder-84 vs trolley/finish/sign-3": {
+            "hits": 0,
+            "sweeps": 2,
+            "max_depth_mm": 0
+          },
+          "body/finish/cylinder-84 vs trolley/trolley_shell": {
+            "hits": 1,
+            "sweeps": 2,
+            "first_s": 8.4,
+            "last_s": 8.4,
+            "max_depth_mm": 0.149
           },
           "right/finish/cylinder-1 vs trolley/finish/quad-4": {
             "hits": 0,
@@ -397,7 +572,22 @@
             "sweeps": 1,
             "max_depth_mm": 0
           },
+          "right/finish/cylinder-3 vs trolley/finish/quad-4": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
           "right/finish/cylinder-3 vs trolley/trolley_shell": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
+          "right/finish/cylinder-22 vs trolley/trolley_shell": {
+            "hits": 0,
+            "sweeps": 1,
+            "max_depth_mm": 0
+          },
+          "right/finish/cylinder-23 vs trolley/trolley_shell": {
             "hits": 0,
             "sweeps": 1,
             "max_depth_mm": 0
@@ -411,7 +601,7 @@
       "physical_shapes": 19,
       "world_sha256": "36b0a39296c3090fa0878d8d16c2423ef305f7b3c8497d9178211a7450424812",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -428,7 +618,7 @@
       "physical_shapes": 19,
       "world_sha256": "dbbe5ad66c27c471c725b83035274a9eb8b2c3874dca1b9c1987527c81ea6296",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -445,7 +635,7 @@
       "physical_shapes": 19,
       "world_sha256": "36b0a39296c3090fa0878d8d16c2423ef305f7b3c8497d9178211a7450424812",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -462,7 +652,7 @@
       "physical_shapes": 19,
       "world_sha256": "dbbe5ad66c27c471c725b83035274a9eb8b2c3874dca1b9c1987527c81ea6296",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 34,
@@ -531,7 +721,7 @@
         }
       },
       "rendered": {
-        "broad_phase_candidates": 17,
+        "broad_phase_candidates": 25,
         "hits": {
           "right/finish/cylinder-1 vs south_wall/finish/sign-30": {
             "hits": 1567,
@@ -548,18 +738,53 @@
             "max_depth_mm": 4.727
           },
           "right/finish/cylinder-2 vs south_wall/finish/sign-30": {
-            "hits": 1550,
-            "sweeps": 1559,
-            "first_s": 20.490000000000002,
+            "hits": 1537,
+            "sweeps": 1546,
+            "first_s": 20.56,
             "last_s": 38.5,
             "max_depth_mm": 0
           },
           "right/finish/cylinder-2 vs south_wall/housing": {
-            "hits": 1547,
-            "sweeps": 1556,
-            "first_s": 20.5,
+            "hits": 1531,
+            "sweeps": 1541,
+            "first_s": 20.57,
             "last_s": 38.5,
-            "max_depth_mm": 3.57
+            "max_depth_mm": 3.349
+          },
+          "right/finish/cylinder-3 vs south_wall/finish/sign-30": {
+            "hits": 1504,
+            "sweeps": 1514,
+            "first_s": 20.55,
+            "last_s": 38.5,
+            "max_depth_mm": 0
+          },
+          "right/finish/cylinder-3 vs south_wall/housing": {
+            "hits": 1499,
+            "sweeps": 1510,
+            "first_s": 20.56,
+            "last_s": 38.5,
+            "max_depth_mm": 2.517
+          },
+          "right/finish/beam-13 vs south_wall/housing": {
+            "hits": 27,
+            "sweeps": 29,
+            "first_s": 20.59,
+            "last_s": 21.5,
+            "max_depth_mm": 0.455
+          },
+          "right/finish/cylinder-14 vs south_wall/housing": {
+            "hits": 38,
+            "sweeps": 41,
+            "first_s": 20.55,
+            "last_s": 22.13,
+            "max_depth_mm": 0.588
+          },
+          "right/finish/cylinder-15 vs south_wall/housing": {
+            "hits": 18,
+            "sweeps": 19,
+            "first_s": 20.59,
+            "last_s": 20.76,
+            "max_depth_mm": 0.327
           }
         }
       }
@@ -570,7 +795,7 @@
       "physical_shapes": 19,
       "world_sha256": "0fd8b53ab9bcfb999f1018c4ef5f1066e491068e46564d19a78be3f8e7aa53ed",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -587,7 +812,7 @@
       "physical_shapes": 19,
       "world_sha256": "ab41b22184a8ea7fa036ec573e8b444ca2401eb318ae530f25a946c3e9c907c4",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -604,7 +829,7 @@
       "physical_shapes": 19,
       "world_sha256": "444be9fc1f7a0ce7ecd390d74c997e31951ee11bc20395cf467a8448c6f48564",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -621,7 +846,7 @@
       "physical_shapes": 19,
       "world_sha256": "0e02420a37b3db100289b4e47f983d644e37fcc0738147804279941256ac6c69",
       "attached_scene_shapes": 88,
-      "mobile_finish_shapes": 105,
+      "mobile_finish_shapes": 151,
       "arm_finish_shapes": 0,
       "physical": {
         "broad_phase_candidates": 0,
@@ -633,7 +858,7 @@
       }
     }
   },
-  "source_lf_sha256": "1b1078a6a8c9027f28a8f3b09bc8316fa11d2fac8b9cd5a9202244fb48548c20",
+  "source_lf_sha256": "68ec2a247b419a235bc89db3d553f264586b142d03faffed5f84cf18317fe96f",
   "archives": {
     "floor": "1736083bd519c65267ff560e6feafb354c23e19f3d78ba0f870b2db066bee978",
     "factory-view/terrain": "677d0601401bddb7dd3a7c056a4fe1286d5a624f7aa4d29c9c8e9d34974130f4",

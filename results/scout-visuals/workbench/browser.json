@@ -1,0 +1,136 @@
+{
+  "schema": "loadwise-live-scout-browser/1",
+  "browser": "Chrome/157.0.8103.80",
+  "real_dynamics": "Gazebo Harmonic / DART on Windows",
+  "world_sha256": "2c69bd65d1aee8db36bba04188cf007b023ffa9551c065f454c5530f60f34069",
+  "source_sha256": {
+    "scout_live.html": "6ed3d6956eae03d8198a5285558d23e2edafbd51dfa1ccca2ed8f75877d54e5a",
+    "scout_live.css": "40434c718393319c023bab0ad52387570574fced11f4bf5be623570465f28936",
+    "scout_live.js": "c9b36130502e1c07c6795136514263d6728474b747903dc97d5a2b254e8a49b8",
+    "scout_live_scene.js": "96025b6abae9e0992030d51867c316febee6bc70c2d12062773d949c907d92a0"
+  },
+  "rendered_meshes": 22,
+  "rendered_triangles": 2544,
+  "wheel_separation_px": 141.24928516598453,
+  "pause_holds_physics": true,
+  "orbit_and_zoom": true,
+  "desktop": [
+    1180,
+    780
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "matched": [
+    {
+      "kind": "first",
+      "run_id": "scout-live-2d7fb1db9a15cc79",
+      "time_s": 0.01,
+      "links": 14,
+      "specimen": [
+        0.079,
+        0,
+        0.12998228,
+        0,
+        0,
+        0,
+        1
+      ],
+      "pitch_deg": 7.074903902160025,
+      "sha256_journal": "d6719995357420ee69db4e36042a385c77e0aaab660ce5c46c766cc556480cd3"
+    },
+    {
+      "kind": "paused lift",
+      "run_id": "scout-live-2d7fb1db9a15cc79",
+      "time_s": 5.28,
+      "links": 14,
+      "specimen": [
+        0.0892673799752495,
+        0.0001073603938982082,
+        0.15020031151460253,
+        0.00004343263809775882,
+        -0.001265814722452479,
+        -0.0006594925153210814,
+        0.9999989804476386
+      ],
+      "pitch_deg": -1.8674969408212558,
+      "sha256_journal": "d6719995357420ee69db4e36042a385c77e0aaab660ce5c46c766cc556480cd3"
+    },
+    {
+      "kind": "carrying",
+      "run_id": "scout-live-2d7fb1db9a15cc79",
+      "time_s": 9.4,
+      "links": 14,
+      "specimen": [
+        0.20703109934659647,
+        -0.0035856452645257344,
+        0.15532870363627846,
+        -0.000011532609440803408,
+        -0.0008494655748170215,
+        -0.014218452100277525,
+        0.9998985518016856
+      ],
+      "pitch_deg": -1.5467656936882497,
+      "sha256_journal": "d6719995357420ee69db4e36042a385c77e0aaab660ce5c46c766cc556480cd3"
+    },
+    {
+      "kind": "deposited",
+      "run_id": "scout-live-2d7fb1db9a15cc79",
+      "time_s": 18.5,
+      "links": 14,
+      "specimen": [
+        0.23278491411931532,
+        -0.0072269671658451865,
+        0.12999995241629297,
+        1.4978188930618937e-8,
+        8.446031414342624e-9,
+        0.006280394320669491,
+        0.9999802781291122
+      ],
+      "pitch_deg": -2.5624229684466053,
+      "sha256_journal": "d6719995357420ee69db4e36042a385c77e0aaab660ce5c46c766cc556480cd3"
+    },
+    {
+      "kind": "open control",
+      "run_id": "scout-live-33b149d977870402",
+      "time_s": 0.01,
+      "links": 14,
+      "specimen": [
+        0.079,
+        0,
+        0.12998228,
+        0,
+        0,
+        0,
+        1
+      ],
+      "pitch_deg": 7.074903902160025,
+      "sha256_journal": "95647a5201c63efac44ae9b125840cd0c7fc7a621ad61d01dc5eab888464162d"
+    },
+    {
+      "kind": "open final",
+      "run_id": "scout-live-33b149d977870402",
+      "time_s": 18.5,
+      "links": 14,
+      "specimen": [
+        0.079,
+        -8.142240686655746e-19,
+        0.1299999698023554,
+        1.9137586537589438e-17,
+        -7.969292458562265e-18,
+        -1.6648970462378963e-17,
+        1
+      ],
+      "pitch_deg": 0.0156432977631238,
+      "sha256_journal": "95647a5201c63efac44ae9b125840cd0c7fc7a621ad61d01dc5eab888464162d"
+    }
+  ],
+  "screenshots": {
+    "initial": "2cd95dc31807dcbded5a5d08cdb677e537bfd01879185bdf21f8e4cc5e45befa",
+    "lift": "bdec607f6536edddcec419820f97c1cd128036c809f4e51490df68c51d35cc56",
+    "mobile": "f7cce321a7000287108c3b6e4ad3f1a34acb6984023ea7d35aa92d7ab54a0d15",
+    "complete": "8525132ca56d7a169be2537c72833105c85f9098116ce354893e374a0f0e9343"
+  },
+  "movie": null
+}

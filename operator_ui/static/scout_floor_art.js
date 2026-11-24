@@ -1,7 +1,7 @@
 // Original factory set and vehicle finish. Decorative geometry is outside the scout driving lane.
 (() => {
  "use strict";
- const steel="#344b4b", galv="#788d89", paint="#34736a", cream="#dbd4ae", gold="#d7a34b", rubber="#233130", rust="#a55e40";
+ const steel="#36444c", galv="#8d999e", paint="#475c66", cream="#dcd8c6", gold="#d79f48", rubber="#252a2d", rust="#b76c42";
  function panel(m,center,right,up,color){
   const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>center.map((v,i)=>v+a*right[i]+b*up[i]));
   m.quad(...points,color);
@@ -59,14 +59,21 @@
   for(const y of [-1.8,2.12])for(let col=0;col<3;col++){
    const x=.35+col*1.28;
    for(const h of [.08,.74,1.40]){
-    box([x,y,h],[1.11,.55,.048],"#ac704c");box([x,y,h+.035],[1.06,.52,.023],"#947b59");
+    for(const dy of [-.27,.27])box([x,y+dy,h],[1.15,.047,.066],"#c97332");
+    for(const dx of [-.43,0,.43])box([x+dx,y,h+.047],[.073,.49,.046],"#705b45");
+    for(let slat=0;slat<6;slat++)box([x-.445+slat*.178,y,h+.081],[.15,.51,.021],slat%3===0?"#aa8a61":"#957a58");
     for(let i=0;i<2;i++){const bx=x+(i-.5)*.49;
-     box([bx,y,h+.27],[.44,.44,.43],i?"#a3835d":"#c7ae84");
-     for(const d of [-.12,.12])box([bx+d,y,h+.27],[.015,.443,.434],"#817558");
-     box([bx,y-Math.sign(y)*.223,h+.28],[.12,.005,.087],"#ddd3ad");
+     const boxHeight=.43-((col+i)%3)*.047,zc=h+.092+boxHeight/2;
+     box([bx,y,zc],[.44,.44,boxHeight],i?"#a8855f":"#c0a177");
+     for(const d of [-.12,.12])box([bx+d,y,zc],[.014,.442,boxHeight+.001],"#8b7156");
+     box([bx,y-Math.sign(y)*.222,zc],[.12,.003,.087],"#e2dcc8");
     }
    }
-   for(const dx of [-.57,.57])for(const dy of [-.30,.30])box([x+dx,y+dy,.89],[.032,.032,1.78],paint);
+   for(const dx of [-.57,.57]){
+    for(const dy of [-.30,.30]){box([x+dx,y+dy,.89],[.036,.043,1.78],paint);box([x+dx,y+dy,.10],[.054,.052,.20],gold);}
+    beam([x+dx,y-.28,.16],[x+dx,y+.28,.76],.018,galv);
+    beam([x+dx,y+.28,.76],[x+dx,y-.28,1.37],.018,galv);
+   }
   }
   // Inspection station floor paint, drain, movement witness and machine-area boundary.
   m.section?.("floor marking");
@@ -91,15 +98,27 @@
    const rings=[perimeter(.031,.053,.004,.008),perimeter(.038,.064,.015,.010),perimeter(.038,.064,.029,.009),
     perimeter(.036,.062,.033,.008),perimeter(.037,.063,.055,.009),perimeter(.030,.054,.069,.008)];
    for(let n=0;n<rings.length-1;n++)for(let j=0;j<8;j++){const k=(j+1)%8;
-    m.quad(rings[n][j],rings[n][k],rings[n+1][k],rings[n+1][j],["#2c4142","#405253","#b16d33","#ca9241","#cc9a45"][n]);}
-   for(let j=0;j<8;j++){const k=(j+1)%8;m.quad(rings[5][j],rings[5][k],[0,0,.069],[0,0,.069],"#d4a342");}
-   box([-.0371,0,.042],[.0018,.105,.019],"#283c3b");box([.0371,0,.042],[.0018,.106,.019],"#314949");
-   box([0,0,.0693],[.047,.080,.0011],"#a77d43");
+    m.quad(rings[n][j],rings[n][k],rings[n+1][k],rings[n+1][j],["#252d32","#4c565d","#d1953e","#56656b","#6d7a7e"][n]);}
+   for(let j=0;j<8;j++){const k=(j+1)%8;m.quad(rings[5][j],rings[5][k],[0,0,.069],[0,0,.069],"#839094",5);}
+   box([-.0371,0,.042],[.0018,.105,.019],"#273237");box([.0371,0,.042],[.0018,.106,.019],"#202b30");
+   box([0,0,.0692],[.047,.080,.0009],"#414c52");
+   box([0,0,.0697],[.044,.076,.0007],"#849095",5);
    for(const y of [-.056,.056]){box([0,y,.061],[.065,.010,.008],rubber);box([0,y,.018],[.072,.010,.010],rubber);}
    for(let i=0;i<9;i++)box([-.0382,(-.026+i*.0065),.043],[.0009,.002,.013],"#77827a");
-   for(const y of [-.047,.047]){box([-.0376,y,.044],[.0012,.019,.009],"#d66d43",3);box([.0376,y,.044],[.0012,.019,.009],"#f4dfa4",3);}
+   for(const y of [-.047,.047]){
+    box([-.0376,y,.044],[.0012,.017,.006],"#903b32");
+    for(let i=-2;i<=2;i++)box([.0378,y+i*.0028,.044],[.00065,.0019,.005],"#e8e6d5",3);
+   }
+   // Black optical glass, retaining rings and inset windows lie on the existing face.
+   box([.0378,0,.044],[.00055,.056,.0105],"#101b24",5);
+   for(const y of [-.016,.015]){
+    cyl([.0380,y,.044],.0041,.0004,"x","#52636c");
+    cyl([.03821,y,.044],.0030,.00025,"x","#12222d");
+    cyl([.03833,y-.0006,.0447],.0011,.00014,"x","#5a829b");
+   }
+   for(const y of [-.039,.039])box([.025,y,.0653],[.003,.018,.004],gold);
    for(const x of [-.026,.026])for(const y of [-.046,.046])cyl([x,y,.0698],.0025,.0014,"z",steel);
-   box([.006,0,.0698],[.046,.063,.001],cream);sign([.006,0,.0705],[0,-.028,0],[.020,0,0],5);
+   box([.005,0,.0701],[.031,.045,.0006],steel);sign([.005,0,.0705],[0,-.021,0],[.014,0,0],5);
    for(const side of [-1,1]){box([0,side*.0638,.042],[.058,.001,.021],steel);sign([0,side*.0644,.042],[side*.024,0,0],[0,0,.008],5);}
    for(const s of [-1,1]){box([0,s*.051,.010],[.024,.015,.027],steel);cyl([0,s*.064,0],.0055,.029,"y",galv);}
   }
@@ -131,9 +150,16 @@
   if(link==="left"||link==="right"){
    const s=link==="left"?1:-1;
    // The bands, fasteners and tread follow this wheel's measured quaternion alone.
-   cyl([0,s*.0164,0],.016,.006,"y","#364747");
-   cyl([0,s*.0200,0],.0128,.003,"y","#9baba0");cyl([0,s*.0217,0],.006,.002,"y","#3c5555");
-   for(let i=0;i<6;i++){const a=i*Math.PI/3;cyl([.0089*Math.cos(a),s*.0212,.0089*Math.sin(a)],.00135,.0011,"y",i?"#354641":"#f0b851");}
+   cyl([0,s*.0164,0],.016,.006,"y","#354046");
+   cyl([0,s*.01975,0],.0134,.0017,"y","#a0a9aa");cyl([0,s*.0207,0],.0118,.0010,"y","#39464e");
+   for(let i=0;i<6;i++){
+    const a=i*Math.PI/3,dx=Math.cos(a),dz=Math.sin(a);
+    beam([.0040*dx,s*.02115,.0040*dz],[.0108*dx,s*.02115,.0108*dz],.00175,"#77848a");
+    cyl([.0092*dx,s*.02191,.0092*dz],.00128,.0007,"y",i?"#c2c7c5":"#dcad59");
+    cyl([.0092*dx,s*.02230,.0092*dz],.00052,.00017,"y","#303a3d");
+   }
+   cyl([0,s*.02175,0],.00485,.002,"y","#9aa5a8");
+   cyl([0,s*.02285,0],.00245,.00055,"y","#37424a");
   }
   if(["north_wall","south_wall"].includes(link)){
    const v=shapes.find(k=>k.name==="housing");if(!v)return;

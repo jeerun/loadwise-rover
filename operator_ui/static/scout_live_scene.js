@@ -53,26 +53,51 @@
   uniform mat4 vp,lightVP;uniform vec4 q;uniform vec3 pos;out vec3 world;out vec3 normal;out vec3 localN;out vec4 shadow;
   vec3 rot(vec3 v){return v+2.0*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
   void main(){world=pos+rot(p);normal=rot(n);localN=n;shadow=lightVP*vec4(world,1);gl_Position=vp*vec4(world,1);}`;
+  // Both WebGL views shade the measured rolling envelope in the rotating wheel's local frame.
+  const surface=`
+  float scoutGroove(float phase,float halfWidth) {
+    float d=abs(fract(phase+.5)-.5);
+    float aa=clamp(fwidth(phase)*.65,.008,.40);
+    return (1.-smoothstep(halfWidth-aa,halfWidth+aa,d))*(1.-smoothstep(.22,.62,aa));
+  }
+  vec3 scoutTire(vec3 direction) {
+    vec3 s=normalize(direction);
+    float angle=atan(s.z,s.x)/6.2831853, side=abs(s.y);
+    float block=scoutGroove(angle*30.+abs(s.y)*4.,.100);
+    float circum=scoutGroove(side*8.5,.065);
+    vec3 rubber=mix(vec3(.168,.177,.177),vec3(.066,.077,.077),max(block*.84,circum*.58));
+    float shoulder=smoothstep(.67,.78,side);
+    vec3 sidewall=mix(vec3(.15,.16,.16),vec3(.29,.31,.30),scoutGroove(side*34.,.13)*.55);
+    vec3 result=mix(rubber,sidewall,shoulder);
+    float witness=(1.-smoothstep(.006,.014,abs(angle)))*smoothstep(.72,.79,side)*(1.-smoothstep(.89,.94,side));
+    return mix(result,vec3(.89,.60,.22),witness);
+  }
+  vec3 scoutLit(vec3 base, vec3 n, vec3 v, vec3 light, float shadow, float roughness) {
+    vec3 halfVector=normalize(v+light);
+    float direct=max(dot(n,light),0.), sky=smoothstep(-.8,.65,n.z);
+    vec3 ambient=mix(vec3(.43,.42,.40),vec3(.74,.78,.82),sky);
+    vec3 diffuse=base*(ambient+vec3(.46,.44,.39)*direct*(1.-shadow))*(1.-.30*shadow);
+    vec3 reflected=reflect(-v,n);
+    float stripe=exp(-13.*abs(reflected.y+.38))*smoothstep(.06,.60,reflected.z);
+    float spec=pow(max(0.,dot(n,halfVector)),mix(115.,11.,roughness));
+    return diffuse+vec3(.78,.85,.89)*stripe*(1.-roughness)*.22
+                  +vec3(.99,.94,.81)*spec*(1.-roughness)*.22*(1.-shadow);
+  }`;
+  window.scoutFactorySurface=surface;
   const fragment=`#version 300 es
   precision highp float;
   in vec3 world;in vec3 normal;in vec3 localN;in vec4 shadow;
   uniform vec3 color,eye,sun;uniform int material;uniform sampler2D depthTex;out vec4 outColor;
   vec2 grid(vec2 p){vec2 width=max(fwidth(p),vec2(.0001));return 1.-smoothstep(.15,1.0,abs(fract(p-.5)-.5)/width);}
+  ${surface}
   void main(){
     vec3 N=normalize(normal),V=normalize(eye-world),L=normalize(sun);float direct=max(0.,dot(N,L));
     vec3 base=color;
     if(material==1 && N.z>.6){
       vec2 a=grid(world.xy/.025),b=grid(world.xy/.1);float fine=max(a.x,a.y),major=max(b.x,b.y);
-      base=mix(vec3(.79,.815,.77),vec3(.62,.66,.61),fine*.33+major*.27);
+      base=mix(vec3(.70,.72,.72),vec3(.48,.52,.53),fine*.30+major*.32);
     }else if(material==2){
-      vec3 n=normalize(localN);float side=abs(n.y),ang=atan(n.z,n.x);
-      float tread=smoothstep(.19,.35,abs(sin(ang*17.+n.y*2.)));
-      base=mix(base*.80,base*1.15,tread);
-      float rim=smoothstep(.77,.80,side)*(1.-smoothstep(.87,.90,side));
-      base=mix(base,vec3(.51,.60,.51),rim*.85);
-      float stripe=(1.-smoothstep(.045,.10,abs(ang)))*smoothstep(.48,.75,side)*(1.-smoothstep(.93,.985,side));
-      base=mix(base,vec3(.99,.77,.29),stripe);
-      base=mix(base,vec3(.25,.32,.28),smoothstep(.968,.982,side));
+      base=scoutTire(localN);
     }
     vec3 sc=shadow.xyz/shadow.w*.5+.5;float occ=0.;
     if(all(greaterThan(sc,vec3(0.)))&&all(lessThan(sc,vec3(1.)))){
@@ -80,8 +105,7 @@
       for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)occ+=sc.z-bias>texture(depthTex,sc.xy+vec2(x,y)*pixel*1.2).r?1.:0.;
       occ/=9.;
     }
-    float light=.69+.19*(N.z*.5+.5)+.24*direct*(1.-occ);
-    vec3 shaded=base*light*(1.-.23*occ)+vec3(.09,.092,.075)*pow(max(dot(reflect(-L,N),V),0.),28.)*(1.-occ);
+    vec3 shaded=scoutLit(base,N,V,L,occ,material==2?.84:material==1?.60:.30);
     outColor=vec4(shaded,1);
   }`;
   const depthFragment=`#version 300 es
@@ -93,7 +117,8 @@
       this.gl=gl;this.main=this.binding(program(gl,vertex,fragment));this.depth=this.binding(program(gl,vertex,depthFragment));
       this.sun=unit([-.52,-.70,1.35]);this.sunVP=product(ortho(.60,.05,2.6),view(add([.12,.03,.05],mul(this.sun,1.05)),[.12,.03,.05]));
       this.depthTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.depthTexture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1024,1024,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+      this.shadowPixels=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),canvas.clientWidth>720?2048:1024);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,this.shadowPixels,this.shadowPixels,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
       for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);
       for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
       this.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.depthTexture,0);
@@ -162,7 +187,7 @@
           gl.drawArrays(gl.TRIANGLES,s.first,s.count);
         }
       };
-      gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,1024,1024);gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,this.shadowPixels,this.shadowPixels);gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);pass(this.depth,this.sunVP,true);gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height);gl.clearColor(.78,.81,.76,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);pass(this.main,vp,false);
       if(this.current){
