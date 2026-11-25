@@ -21,3 +21,12 @@ python -m gazebo_bridge.check_industrial_retention
 ```
 
 The verifier re-decodes collision packets and tests the eight world-space case corners at each exported pose. During acquisition, each solver step supplied the box orientation and centre used for its minimum body-local and ground margins. This experiment addresses one guided longitudinal impact in simulation. All versions, including the open keeper with a different fall outcome, remain in the report.
+
+## Offline operator replay
+
+Open [Recovery bench](../../submission/Recovery.html) to inspect the impact, scrubbing each measured link pose and case clearance or orbiting the machine. The station camera is an Isaac Sim photograph of a single Gazebo pose. Playing a trial or moving its time slider switches to its physical pose history. Source shapes reveal the original rigid geometry and hide the optical crash-carriage guide. The [threshold view](../../submission/Recovery.html#steps) includes the actual QNX-controlled 10 mm crossing and its separate host comparison. The [push-off view](../../submission/Recovery.html#push) exposes strut torque, shaft power and the measured limit on whole-vehicle flight.
+
+```sh
+python -m operator_ui.export_recovery --check
+node operator_ui/check_recovery.mjs <python-executable> <chromium-executable> submission/Recovery.html build/recovery-browser
+```
