@@ -1,0 +1,32 @@
+{
+  "schema": "loadwise-scout-optical-floor-clearance/1",
+  "model": "industrial-scout-linear-foot-v1",
+  "run_id": "linear-hop-9526490bf9850b00",
+  "mode": "Recorded Gazebo host reference",
+  "mechanism_sha256": "6f9660fdbd0577d66ef8aa178bf18e5688849b0e490d16024f985fe3a0e3e6bb",
+  "source_world_sha256": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed",
+  "source_poses_sha256": "7e0a2db60fe6b2a0d8fb93d4798b2a9772ddc6a6a2f858421e29c37d104aea23",
+  "source_receipt_sha256": "161ca87a68293e476f7756fd620d40784120af07bfa282863cad972878fb8bf9",
+  "pose_count": 150,
+  "sampling": "All recorded frames from 0.04 to 6.00 s at 25 Hz; deterministic, no sampling seed.",
+  "criterion": "Per frame, the lowest presentation vertex and lowest physical collision surface must agree within tolerance.",
+  "scope": "Vertical floor clearance only. Internal, lateral and inter-link clearances are outside this check.",
+  "tolerance_mm": 0.1,
+  "instances": 401,
+  "moving_links": 13,
+  "unique_link_local_vertices": 52462,
+  "worst_frame": {
+    "seq": 24,
+    "time_s": 0.96,
+    "lowest_mesh_mm": 0.0159253,
+    "lowest_collider_mm": -9.2e-06,
+    "difference_mm": 0.0159345
+  },
+  "photograph_frame": {
+    "seq": 46,
+    "time_s": 1.84,
+    "lowest_mesh_mm": 121.3037626,
+    "lowest_collider_mm": 121.3019191,
+    "difference_mm": 0.0018435
+  }
+}

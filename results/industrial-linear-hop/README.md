@@ -36,3 +36,7 @@ python -m runtime.build_linear_hop --qnx
 # From the project's Gazebo environment with a registered local QNX guest.
 python -m runtime.linear_hop_qnx --owner-config /path/to/operator-local.json --out build/new-qnx-hop
 ```
+
+## Production geometry floor clearance
+
+`python operator_ui/check_scout_floor_clearance.py --check` verifies the floor gap across all 150 recorded frames of the enabled 1 ms host trial. It uses every vertex of the presentation geometry, the measured transforms of all 13 moving links and the dimensions of every physical collision shape. The check uses a fixed 0.1 mm tolerance and takes all frames in order without random sampling. The largest difference was 0.01594 mm. In the photographed frame at 1.84 s, the lowest visible vertex measured 121.30376 mm above the floor and the lowest collider measured 121.30192 mm. This covers the vertical distance to the floor. Side clearance and self-interference require other measurements. [Geometry and pose hashes](production-clearance.json)
