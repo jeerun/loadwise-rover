@@ -89,3 +89,36 @@ python -m runtime.check_factory_traffic --negative --check
 ```
 
 The final command reconstructs the audit of the five checked-in trials from their recorded native packets and plant measurements on a portable host.
+
+## QNX receiving-station interlock
+
+Receiving A has a passive shelf. Receiving B has an outgoing conveyor. Both workcells use the same C++ interlock on the QNX 8.0.0 x86_64 guest. The host checks a completed native approach against the selected station's fixed docking pocket, 0.15 m before its stop line. Every input and reply carries the original arrival ID, a new cell-specific transfer session and sequence/tick. The model hash binds the trial to its chassis calibration. The guest verifies these identities before issuing a pusher or conveyor command. [Interlock and fixtures](../runtime/factory_handoff.cpp) · [Station binding and native adapter](../runtime/factory_handoff.py)
+
+The pusher requires six consecutive 20 ms samples within 0.12 m of the pocket, chassis speed at most 0.04 m/s, and a deck-to-receiver height error within 12 mm. The receiving surface must be clear and observation age at most 100 ms. QNX permits a 0.13 m/s pusher target. Near the receiving center it removes forward demand and requires 11 consecutive retained-contact samples before releasing the shelf. For the conveyor it must also see a withdrawn pusher and a free downstream zone before issuing a separate 0.11 m/s belt permit. The downstream arrival sensor removes this permit. A workcell fault during active transfer latches the drives off until a new session.
+
+Each physical run stages the previous drive's measured planar docking pose in a fresh, level DART world and releases a 30 kg rigid case at rest. Gazebo solves contacts and applies finite actuator forces. The conveyor uses bounded tangential force at the supported cargo. A stationary command inhibits or holds the corresponding actuator through its finite dynamics. The control exchange is synchronous, with an observation from the current Gazebo tick. A separate synthetic wire stream exercises delayed and replayed state; it uses no plant and makes no asynchronous loss claim. [QNX ELF and self-test](../results/endurance-v2/handoff-build.json) · [Matched host and QNX protocol probes](../results/endurance-v2/handoff-wire.json)
+
+```powershell
+python -m runtime.factory_handoff --build-host
+python -m runtime.factory_handoff --build-qnx
+python -m runtime.factory_handoff --deploy --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --handoff-build "$trialRoot/handoff-build.json"
+python -m runtime.check_handoff_wire --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --handoff-build "$trialRoot/handoff-build.json" --out "$trialRoot/handoff-wire.json"
+python -m runtime.check_handoff_wire --check
+```
+
+The portable wire check replays 16 recorded QNX replies against the local C++ binary, including an active transfer interrupted by a stale sample and the subsequent latched zero command. The native receiving executable was built with QNX SDP's GCC 12.2.0 x86_64 target and copied back from the guest to verify its bytes. Its SHA-256 is `91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7`.
+
+| Workcell and setup | QNX station outcome | Measured case travel |
+| --- | --- | --- |
+| A, 260 mm deck | Shelf retained at 6.56 s | 0.708 m |
+| A, 680 mm deck | Shelf retained at 6.52 s | 0.709 m |
+| A, shelf 90 mm above the deck | Height interlock held for all 151 samples | 0.000 m |
+| B, clear outgoing conveyor | Downstream receipt at 12.28 s | 1.125 m |
+| B, physically occupied receiving line | Occupancy interlock held for all 151 samples | 0.000 m |
+
+All three successful deposits left the receiving surface supporting the free carton as the empty carrier retreated 0.750 m. In the conveyor trial, QNX requested pusher withdrawal for 108 samples and granted 172 outgoing belt commands. The portable auditor joined all 3,055 native replies to free-body poses, station observations and bounded physical drive targets. It can rerun the portable C++ binary against every original input. [Station and actuator audit](../results/endurance-v2/shelf/native-audit.json) · [Independent physical verification](../gazebo_bridge/check_factory_shelf.py)
+
+```powershell
+pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.factory_shelf --case conveyor --out "$trialRoot/cell-b-conveyor" --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --handoff-build "$trialRoot/handoff-build.json"
+python -m runtime.check_factory_handoff --negative --check --replay-host
+```

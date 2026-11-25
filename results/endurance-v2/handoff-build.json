@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-handoff-deployment/1",
+  "status": "passed",
+  "utc": "2026-11-25T00:09:24+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "local_elf_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "guest_roundtrip_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "source_sha256_lf": "4e5f1ac72780c63e6f7e81525e4e2303d31c97f8d80fbc5892b93126457c0944",
+  "remote": "/tmp/lw-endurance-bfa9c890fdab0765/factory_handoff-91f1c2d8a3fcc043",
+  "parent_deployment_sha256": "9263264e77acf1350f7b7d9dbb0b0318ce83ecb6f05c3d8a15a64000a505763d",
+  "compiler": "q++ -Vgcc_ntox86_64 -std=c++17 -O2 -D_QNX_SOURCE",
+  "fixture_stdout": [
+    "PASS dock pose, speed, height, occupation, age, transfer, support, retention, fault latch, outfeed lock and receive"
+  ],
+  "fixture_exit": 0
+}

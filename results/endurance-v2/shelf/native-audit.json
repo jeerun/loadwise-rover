@@ -1,0 +1,198 @@
+{
+  "schema": "loadwise-station-interlock-audit/1",
+  "trials": {
+    "low": {
+      "run_id": "handoff-cell-a-f2eca1c706c59aaa",
+      "station_id": "cell-a",
+      "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+      "source_arrival": "curve-34c539e1ac8e4132",
+      "guest_pid": 112713751,
+      "joined_decisions": 801,
+      "phases": {
+        "WAIT": 5,
+        "TRANSFER": 305,
+        "SETTLE": 18,
+        "COMPLETE": 473
+      },
+      "reasons": {
+        "DOCK_SETTLING": 5,
+        "DRIVE_RECEIVER": 305,
+        "VERIFY_RETENTION": 18,
+        "SHELF_RETAINED": 473
+      },
+      "physical_outcome": "PASS",
+      "deposited": true,
+      "first_complete_s": 6.5600000000000005,
+      "final_box_progress_m": 0.7078361463161125,
+      "final_empty_retreat_m": 0.7499986864755117,
+      "solver_shelf_contact_packets": 13100,
+      "host_roundtrip_ms": {
+        "p50": 1.2777999800164253,
+        "p95": 1.6056000022217631,
+        "max": 2.203999989433214
+      },
+      "native_sha256": "e9ba8d51570225abf2fa769aaae39f0a01925f6bc869a76dc8ca92709347033f",
+      "physical_sha256": "ab039f9967fb81a27776c7d9842408b4d8ab39cf040976cf803a726bc652e33f",
+      "negative_rejections": [
+        "detached_case",
+        "wrong_origin",
+        "false_extension",
+        "replayed_command",
+        "false_outfeed"
+      ]
+    },
+    "raised": {
+      "run_id": "handoff-cell-a-934dda19e684131b",
+      "station_id": "cell-a",
+      "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+      "source_arrival": "curve-9c0e36669acfdc65",
+      "guest_pid": 112820247,
+      "joined_decisions": 801,
+      "phases": {
+        "WAIT": 5,
+        "TRANSFER": 303,
+        "SETTLE": 18,
+        "COMPLETE": 475
+      },
+      "reasons": {
+        "DOCK_SETTLING": 5,
+        "DRIVE_RECEIVER": 303,
+        "VERIFY_RETENTION": 18,
+        "SHELF_RETAINED": 475
+      },
+      "physical_outcome": "PASS",
+      "deposited": true,
+      "first_complete_s": 6.5200000000000005,
+      "final_box_progress_m": 0.7085705146006784,
+      "final_empty_retreat_m": 0.7499999067228118,
+      "solver_shelf_contact_packets": 13143,
+      "host_roundtrip_ms": {
+        "p50": 1.2789999891538173,
+        "p95": 1.5918999852146953,
+        "max": 2.009400021051988
+      },
+      "native_sha256": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+      "physical_sha256": "e70ceae759c9a58da120caadd58f829f8353260d46544116bd17b921e689e281",
+      "negative_rejections": [
+        "detached_case",
+        "wrong_origin",
+        "false_extension",
+        "replayed_command",
+        "false_outfeed"
+      ]
+    },
+    "misaligned": {
+      "run_id": "handoff-cell-a-673ecdc316d7fe50",
+      "station_id": "cell-a",
+      "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+      "source_arrival": "curve-34c539e1ac8e4132",
+      "guest_pid": 112926743,
+      "joined_decisions": 151,
+      "phases": {
+        "WAIT": 151
+      },
+      "reasons": {
+        "DECK_HEIGHT": 151
+      },
+      "physical_outcome": "PASS",
+      "deposited": false,
+      "first_complete_s": null,
+      "final_box_progress_m": 0.0,
+      "final_empty_retreat_m": 0.0,
+      "solver_shelf_contact_packets": 0,
+      "host_roundtrip_ms": {
+        "p50": 1.22969999210909,
+        "p95": 1.5642000071238726,
+        "max": 1.9361000158824027
+      },
+      "native_sha256": "c054a6c0da1dbaf2a5d8b772298963126384f7800f9f8ef39b990781f983475e",
+      "physical_sha256": "3155b3e5536841e8b0ef00ea1b686ef2e900c53778a5745e9c440474206497e5",
+      "negative_rejections": [
+        "detached_case",
+        "wrong_origin",
+        "false_extension",
+        "replayed_command",
+        "false_outfeed"
+      ]
+    },
+    "conveyor": {
+      "run_id": "handoff-cell-b-a86c894ab18f4370",
+      "station_id": "cell-b",
+      "route_sha256": "72155424be29632bf32a3d359ef2f240fc003d9b04cdffaf388f0782e0730306",
+      "source_arrival": "curve-94ccedcb579aff4b",
+      "guest_pid": 112607255,
+      "joined_decisions": 1151,
+      "phases": {
+        "WAIT": 5,
+        "TRANSFER": 311,
+        "SETTLE": 126,
+        "CONVEY": 172,
+        "COMPLETE": 537
+      },
+      "reasons": {
+        "DOCK_SETTLING": 5,
+        "DRIVE_RECEIVER": 311,
+        "VERIFY_RETENTION": 18,
+        "WITHDRAW_PUSHER": 108,
+        "OUTFEED_DRIVE": 172,
+        "OUTBOUND_RECEIVED": 537
+      },
+      "physical_outcome": "PASS",
+      "deposited": true,
+      "first_complete_s": 12.280000000000001,
+      "final_box_progress_m": 1.1251930901961034,
+      "final_empty_retreat_m": 0.7500021983372207,
+      "solver_shelf_contact_packets": 20003,
+      "host_roundtrip_ms": {
+        "p50": 1.2546999787446111,
+        "p95": 1.6479000041726977,
+        "max": 3.5272999957669526
+      },
+      "native_sha256": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+      "physical_sha256": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+      "negative_rejections": [
+        "detached_case",
+        "wrong_origin",
+        "false_extension",
+        "replayed_command",
+        "false_outfeed"
+      ]
+    },
+    "occupied": {
+      "run_id": "handoff-cell-b-bba9771d6421cd7f",
+      "station_id": "cell-b",
+      "route_sha256": "72155424be29632bf32a3d359ef2f240fc003d9b04cdffaf388f0782e0730306",
+      "source_arrival": "curve-94ccedcb579aff4b",
+      "guest_pid": 113033239,
+      "joined_decisions": 151,
+      "phases": {
+        "WAIT": 151
+      },
+      "reasons": {
+        "SHELF_OCCUPIED": 151
+      },
+      "physical_outcome": "PASS",
+      "deposited": false,
+      "first_complete_s": null,
+      "final_box_progress_m": 0.0,
+      "final_empty_retreat_m": 0.0,
+      "solver_shelf_contact_packets": 0,
+      "host_roundtrip_ms": {
+        "p50": 1.2405000161379576,
+        "p95": 1.5159000176936388,
+        "max": 2.4821999832056463
+      },
+      "native_sha256": "6815824c51e41630c7d9badd47711e5d328502b8d000020315715016e73746ca",
+      "physical_sha256": "c66b4e02a09ac3c4e650171009a2fbe1a78e691dfb92fd5aea54adc4acc623ee",
+      "negative_rejections": [
+        "detached_case",
+        "wrong_origin",
+        "false_extension",
+        "replayed_command",
+        "false_outfeed"
+      ]
+    }
+  },
+  "guest_elf_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "deployment_sha256": "5d2a150486204b2dff87fc5e1661ef811316dd6ba90d531fe4a52164a0af0050"
+}

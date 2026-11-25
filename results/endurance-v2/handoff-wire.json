@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-station-wire-probes/1",
+  "utc": "2026-11-25T00:13:37+00:00",
+  "kind": "Synthetic protocol inputs",
+  "session": "handoff-cell-a-1633089d999a45dc",
+  "source_binding": {
+    "station_id": "cell-a",
+    "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+    "registered_dock_xy_m": [
+      5.45,
+      1.8
+    ],
+    "arrival_run_id": "curve-34c539e1ac8e4132",
+    "arrival_mission_sha256": "9c4942698fa7f8675304b7b879a221a74a27f99e9c774fb8a68e775edf1036f9",
+    "arrival_native_sha256": "ee8816df1c047c5082387fb3cc73128a17260b99f0705eae4b678ec9ed14089d",
+    "arrival_poses_sha256": "6fedc8f881641e44f14e64f88c58df2a74fa13af2c74b144b812cec0bb3645e4"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "deployment_sha256": "5d2a150486204b2dff87fc5e1661ef811316dd6ba90d531fe4a52164a0af0050",
+  "requests": [
+    "LWHANDOFF1 S handoff-cell-b-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 another-arrival .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 0000000000000000000000000000000000000000000000000000000000000000 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 3 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 2 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 nan .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 -1 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 1 1 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 2 2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 3 3 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 4 4 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 5 5 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 6 6 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 7 7 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 101 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 8 8 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0",
+    "LWHANDOFF1 S handoff-cell-a-1633089d999a45dc 8 8 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63 curve-34c539e1ac8e4132 .015 .002 .001 1 0 0 .02 0 0 1 0"
+  ],
+  "native_stdout": [
+    "LWHANDOFF1 READY handoff-cell-a-1633089d999a45dc curve-34c539e1ac8e4132 shelf endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 3 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 1 INVALID 0",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 1 1 curve-34c539e1ac8e4132 WAIT 0 0 DOCK_SETTLING 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 2 2 curve-34c539e1ac8e4132 WAIT 0 0 DOCK_SETTLING 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 3 3 curve-34c539e1ac8e4132 WAIT 0 0 DOCK_SETTLING 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 4 4 curve-34c539e1ac8e4132 WAIT 0 0 DOCK_SETTLING 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 5 5 curve-34c539e1ac8e4132 WAIT 0 0 DOCK_SETTLING 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 6 6 curve-34c539e1ac8e4132 TRANSFER 1 0.13 DRIVE_RECEIVER 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 7 7 curve-34c539e1ac8e4132 FAULT 0 0 STALE 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 C handoff-cell-a-1633089d999a45dc 8 8 curve-34c539e1ac8e4132 FAULT 0 0 RESET_REQUIRED 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "LWHANDOFF1 STOP handoff-cell-a-1633089d999a45dc 8 INVALID 0"
+  ],
+  "probes": [
+    "wrong_station",
+    "wrong_source",
+    "wrong_model",
+    "future_sequence",
+    "invalid_sensor",
+    "nonfinite",
+    "negative_age",
+    "fresh_1",
+    "fresh_2",
+    "fresh_3",
+    "fresh_4",
+    "fresh_5",
+    "fresh_6",
+    "stale_during_push",
+    "no_automatic_rearm",
+    "duplicate"
+  ],
+  "host_matched": true,
+  "rejected_mismatched_station_arrival": true
+}
