@@ -1,0 +1,25 @@
+{
+  "schema": "loadwise-factory-traffic/1",
+  "status": "passed",
+  "run_id": "traffic-d3acfc6ed5d1f95e",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "mode": "hold",
+  "priority": "a",
+  "utc": "2026-11-24T23:56:32+00:00",
+  "execution": "HOST REFERENCE",
+  "coupling": "Synchronous: physics waits for the native decision at each control sample",
+  "source_sha256_lf": "b9baeda1f892f08e2bb7ca7be44e38135bdfc1fc6847d4602d2580c07997f5c6",
+  "adapter_sha256_lf": "361ac3ef4cfee3f0b7c180088dd2b6cf7b4b882c769b3f5236b0dc5db702289c",
+  "host_binary_sha256": "fa3c804748898102549021276d4274fde3a7220340ff013c4ba5389df9593769",
+  "ready": "LWTRAFFIC1 READY traffic-d3acfc6ed5d1f95e endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "exchange_sha256": "3383023486a95111f1fea59b7fd21a2b3b0d5ef7fd6799c5b30b29cfcc5b57ad",
+  "process_exit": 0,
+  "responses": 3,
+  "ended_utc": "2026-11-24T23:56:32+00:00",
+  "host_roundtrip_ms": {
+    "p50": 0.09650000720284879,
+    "p95": 0.19379999139346182,
+    "max": 0.19379999139346182
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema": "loadwise-factory-native-permit-audit/1",
+  "native_elf_sha256": "631accc03257e15263f492903d4977814a137436d9da858cd7738154ca01c35b",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "coupling": "Synchronous QNX decision before each 20 ms physical control update",
+  "trials": {
+    "rolling-pass": {
+      "run_id": "traffic-0b5646146d8b1bcc",
+      "profile": "low_centered",
+      "mode": "rolling",
+      "priority": "a",
+      "bay_blocked": false,
+      "joined_native_commands": 585,
+      "joined_vehicle_actuations": 1170,
+      "joined_vehicle_poses": 1170,
+      "native_reason_counts": {
+        "ROLLING_PASS": 323,
+        "PRIORITY_CLEAR": 262
+      },
+      "guest_pid": 111202327,
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "roundtrip_ms": {
+        "p50": 1.2713999894913286,
+        "p95": 1.6308999911416322,
+        "max": 2.1899999992456287
+      },
+      "trial_result": "PASS",
+      "dock_times_s": [
+        10.94,
+        11.68
+      ],
+      "makespan_s": 11.68,
+      "min_measured_clearance_m": 0.45201421620838467,
+      "encounter_min_mps": {
+        "a": 1.0499999593012321,
+        "b": 1.0065580684710234
+      },
+      "coupler": "Synchronous: physics waits for the native decision at each control sample",
+      "native_sha256": "626cdec2a2dc1e582bfbf20f66f9fd52cc7f81335a953d9a30d85a12e21df70f",
+      "physical_trial_sha256": "55734f3dd8814bf19b257ab789dcaa48b48c0e6a521043612a37987034ff792a",
+      "negative_rejections": [
+        "ungoverned_target",
+        "changed_lane",
+        "mismatched_state",
+        "reused_command",
+        "detached_carrier"
+      ]
+    },
+    "hold-release": {
+      "run_id": "traffic-a201c75641206a91",
+      "profile": "low_centered",
+      "mode": "hold",
+      "priority": "a",
+      "bay_blocked": false,
+      "joined_native_commands": 673,
+      "joined_vehicle_actuations": 1346,
+      "joined_vehicle_poses": 1346,
+      "native_reason_counts": {
+        "YIELD_AT_BAY": 323,
+        "PRIORITY_CLEAR": 350
+      },
+      "guest_pid": 111308823,
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "roundtrip_ms": {
+        "p50": 1.2435000098776072,
+        "p95": 1.6156999918166548,
+        "max": 2.7501000149641186
+      },
+      "trial_result": "PASS",
+      "dock_times_s": [
+        10.94,
+        13.44
+      ],
+      "makespan_s": 13.44,
+      "min_measured_clearance_m": 0.4525133579474032,
+      "encounter_min_mps": {
+        "a": 1.0499999593012321,
+        "b": 0.00036255984012748823
+      },
+      "coupler": "Synchronous: physics waits for the native decision at each control sample",
+      "native_sha256": "828966238b384210272b95fab1bce2468a36a8967355aa2a60611a146725fa60",
+      "physical_trial_sha256": "9d3c7bac0fb895abc46d877705a7cc183ae347f44d5dfe3a2855cc62b7110a71",
+      "negative_rejections": [
+        "ungoverned_target",
+        "changed_lane",
+        "mismatched_state",
+        "reused_command",
+        "detached_carrier"
+      ]
+    },
+    "swapped-pass": {
+      "run_id": "traffic-f45a398fa9932b12",
+      "profile": "low_centered",
+      "mode": "rolling",
+      "priority": "b",
+      "bay_blocked": false,
+      "joined_native_commands": 585,
+      "joined_vehicle_actuations": 1170,
+      "joined_vehicle_poses": 1170,
+      "native_reason_counts": {
+        "ROLLING_PASS": 323,
+        "PRIORITY_CLEAR": 262
+      },
+      "guest_pid": 111521815,
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "roundtrip_ms": {
+        "p50": 1.3143999967724085,
+        "p95": 1.6479000041726977,
+        "max": 2.1960999874863774
+      },
+      "trial_result": "PASS",
+      "dock_times_s": [
+        11.68,
+        10.94
+      ],
+      "makespan_s": 11.68,
+      "min_measured_clearance_m": 0.4520135343068607,
+      "encounter_min_mps": {
+        "a": 1.0065585489051272,
+        "b": 1.049999959301233
+      },
+      "coupler": "Synchronous: physics waits for the native decision at each control sample",
+      "native_sha256": "51600662796f834bd60326d92ac133e38162e4fae89241c899b29dbe1e641292",
+      "physical_trial_sha256": "0916442f3f0dee7fd6d679d7e12f895afd4d2d8d20737f04000a84947b2a9b24",
+      "negative_rejections": [
+        "ungoverned_target",
+        "changed_lane",
+        "mismatched_state",
+        "reused_command",
+        "detached_carrier"
+      ]
+    },
+    "blocked-bay": {
+      "run_id": "traffic-14b979d9d20fcfdf",
+      "profile": "low_centered",
+      "mode": "rolling",
+      "priority": "a",
+      "bay_blocked": true,
+      "joined_native_commands": 351,
+      "joined_vehicle_actuations": 702,
+      "joined_vehicle_poses": 702,
+      "native_reason_counts": {
+        "BAY_BLOCKED": 351
+      },
+      "guest_pid": 111415319,
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "roundtrip_ms": {
+        "p50": 1.2023999879602343,
+        "p95": 1.5452999796252698,
+        "max": 2.5228000013157725
+      },
+      "trial_result": "PASS",
+      "dock_times_s": [
+        null,
+        null
+      ],
+      "makespan_s": null,
+      "min_measured_clearance_m": 6.380653039716886,
+      "encounter_min_mps": {
+        "a": null,
+        "b": null
+      },
+      "coupler": "Synchronous: physics waits for the native decision at each control sample",
+      "native_sha256": "d9552157ec8a3d36902e94929c32e28b8130b82587649562145b8a4d82c42273",
+      "physical_trial_sha256": "484086ef9a0ad8d5286422e819c6beaa3ba6523f15504af222eb169f915feb47",
+      "negative_rejections": [
+        "ungoverned_target",
+        "changed_lane",
+        "mismatched_state",
+        "reused_command",
+        "detached_carrier"
+      ]
+    },
+    "rolling-fine": {
+      "run_id": "traffic-de0d9a30854c37fd",
+      "profile": "low_centered",
+      "mode": "rolling",
+      "priority": "a",
+      "bay_blocked": false,
+      "joined_native_commands": 585,
+      "joined_vehicle_actuations": 1170,
+      "joined_vehicle_poses": 1170,
+      "native_reason_counts": {
+        "ROLLING_PASS": 323,
+        "PRIORITY_CLEAR": 262
+      },
+      "guest_pid": 111628311,
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "roundtrip_ms": {
+        "p50": 1.4548000181093812,
+        "p95": 1.8093000107910484,
+        "max": 3.1416999991051853
+      },
+      "trial_result": "PASS",
+      "dock_times_s": [
+        10.94,
+        11.68
+      ],
+      "makespan_s": 11.68,
+      "min_measured_clearance_m": 0.4520184909962921,
+      "encounter_min_mps": {
+        "a": 1.0499999593849312,
+        "b": 1.006595260174034
+      },
+      "coupler": "Synchronous: physics waits for the native decision at each control sample",
+      "native_sha256": "ff9676b31917c031b7d924277ea75afa9d7ec3a57ef31ee2879aa61d0d79c0a9",
+      "physical_trial_sha256": "e1282ba676067cd3b9d8dbb9e7baf9f3c981e9ebf81720c2c6b0a35f6bd99a53",
+      "negative_rejections": [
+        "ungoverned_target",
+        "changed_lane",
+        "mismatched_state",
+        "reused_command",
+        "detached_carrier"
+      ]
+    }
+  }
+}

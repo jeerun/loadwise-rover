@@ -1,0 +1,22 @@
+{
+  "schema": "loadwise-traffic-deployment/1",
+  "status": "passed",
+  "utc": "2026-11-24T23:56:01+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "traffic_source_sha256_lf": "b9baeda1f892f08e2bb7ca7be44e38135bdfc1fc6847d4602d2580c07997f5c6",
+  "local_elf_sha256": "631accc03257e15263f492903d4977814a137436d9da858cd7738154ca01c35b",
+  "guest_roundtrip_sha256": "631accc03257e15263f492903d4977814a137436d9da858cd7738154ca01c35b",
+  "remote": "/tmp/lw-endurance-bfa9c890fdab0765/factory_traffic-631accc03257e152",
+  "parent_deployment_sha256": "9263264e77acf1350f7b7d9dbb0b0318ce83ecb6f05c3d8a15a64000a505763d",
+  "compiler": "q++ -Vgcc_ntox86_64 -std=c++17 -O2 -D_QNX_SOURCE",
+  "fixture_output": [
+    "PASS rolling, reversed priority, holding, release, blocked, clearance, no-return"
+  ],
+  "exit": 0
+}

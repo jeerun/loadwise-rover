@@ -69,3 +69,23 @@ Receiving A was physically rerun for all nine combinations. Its 2,915 transmitte
 ```powershell
 pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.factory_station_campaign --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --out "$trialRoot/near"
 ```
+
+## QNX passing-bay admission
+
+The two-carrier aisle experiment uses a separate native C++ process on the same QNX guest. Every 20 ms of simulated time each carrier reports its measured position and speed. The process predicts an encounter from their signed progress, checks available lateral clearance, assigns the through lane and recessed bay, then returns an individual speed ceiling and hold decision for each carrier. Once assigned, its selected bay persists for the transfer. Reversing priority swaps which carrier takes the bay. A blocked bay brings both carriers to a finite stop before the entry. The host follows the selected lane and applies the returned limits through bounded steering and wheel torque. [Native arbiter](../runtime/factory_traffic.cpp) · [Adapter and start-up checks](../runtime/factory_traffic.py)
+
+All five trials used a byte-verified QNX x86_64 executable. A rolling pass delivered both loads by 11.68 simulated seconds with a minimum inter-vehicle clearance of 0.452 m. A stop-and-release pass took 13.44 s. The swapped-priority and smaller-timestep rolling trials also took 11.68 s. In the blocked-bay trial both vehicles stopped and neither delivered. The independent checker joined 2,779 replies to 5,558 physical carrier states and actuator inputs. It rejected altered source positions, replayed command IDs, detached vehicle poses, replacement lane assignments and targets above a native speed cap. [Traffic audit](../results/endurance-v2/traffic/native-audit.json) · [QNX deployment](../results/endurance-v2/traffic-build.json)
+
+The passing experiment waits for the native decision at each control sample. Independent host expiry during an actual native process failure is demonstrated by the separate asynchronous station-transfer experiment above. Guest process and timing evidence lives in each traffic trial's `receipt.json` and `exchange.ndjson.gz`.
+
+Build both forms from the QNX SDP shell using the previously configured host C++ compiler. The shipping deployment command creates a new local receipt and checks guest ELF round-trip bytes plus the native self-test. Use a new output path when repeating these commands.
+
+```powershell
+python -m runtime.factory_traffic --build-host
+python -m runtime.factory_traffic --build-qnx
+python -m runtime.factory_traffic --deploy --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --traffic-build "$trialRoot/traffic-build.json"
+pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.endurance_traffic --out "$trialRoot/rolling-pass" --mode rolling --owner-config $env:LW_OWNER_CONFIG --deployment "$trialRoot/deployment.json" --traffic-build "$trialRoot/traffic-build.json"
+python -m runtime.check_factory_traffic --negative --check
+```
+
+The final command reconstructs the audit of the five checked-in trials from their recorded native packets and plant measurements on a portable host.
