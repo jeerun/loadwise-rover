@@ -1,0 +1,296 @@
+{
+  "schema": "loadwise-outbound-physical-layout/1",
+  "axes": "metres; +X east, +Y north, +Z up",
+  "source": "operator_ui/mixed_dispatch.json",
+  "extension": {
+    "name": "Outbound E",
+    "length_m": 18.0,
+    "entry_width_m": 2.0,
+    "racks": [
+      [
+        27.15,
+        7.27
+      ],
+      [
+        32.35,
+        7.27
+      ],
+      [
+        37.55,
+        7.27
+      ]
+    ],
+    "rack_size_m": [
+      4.6,
+      1.36,
+      3.65
+    ],
+    "dock_xy_m": [
+      37.3,
+      -2.7
+    ],
+    "belt_xy_m": [
+      29.2,
+      3.5
+    ],
+    "service_xy_m": [
+      35.7,
+      -2.0
+    ],
+    "service_gap_m": 0.98,
+    "envelopes": {
+      "portal_clear_height_m": 2.7,
+      "portal_wall_thickness_m": 0.16,
+      "portal_lintel_depth_m": 0.24,
+      "rack_base_allowance_xy_m": [
+        0.21,
+        0.2
+      ],
+      "belt_relative_xy_bounds_m": [
+        -2.25,
+        2.25,
+        -0.51,
+        0.9
+      ],
+      "belt_top_m": 1.03,
+      "service_side_center_offset_from_gap_m": 0.41,
+      "service_side_size_m": [
+        0.86,
+        1.76,
+        1.53
+      ],
+      "pallet_spacing_m": 1.34,
+      "pallet_size_m": [
+        1.14,
+        0.9,
+        0.96
+      ],
+      "bench_centers_xy_m": [
+        [
+          32.35,
+          4.95
+        ],
+        [
+          39.6,
+          4.95
+        ]
+      ],
+      "bench_size_m": [
+        1.61,
+        0.83,
+        1.11
+      ],
+      "north_wall_depth_m": 0.32,
+      "north_wall_height_m": 4.12
+    }
+  },
+  "nodes": {
+    "d-east": [
+      23.35,
+      1.5
+    ],
+    "e-belt-lane": [
+      29.2,
+      1.5
+    ],
+    "e-ship-lane": [
+      39.6,
+      1.5
+    ]
+  },
+  "bounds_xy_m": [
+    24.6,
+    42.6,
+    -5.55,
+    9.35
+  ],
+  "portal_xy_m": [
+    24.6,
+    1.5
+  ],
+  "base_world_sha256": "d40f33577c9ffbdc328caaed9f74219b7d2febb63b82282c3ead7b3ffee1f607",
+  "fixtures": [
+    {
+      "name": "e_jamb_south",
+      "center_m": [
+        24.6,
+        -2.525,
+        1.4700000000000002
+      ],
+      "size_m": [
+        0.16,
+        6.05,
+        2.9400000000000004
+      ]
+    },
+    {
+      "name": "e_jamb_north",
+      "center_m": [
+        24.6,
+        5.925,
+        1.4700000000000002
+      ],
+      "size_m": [
+        0.16,
+        6.85,
+        2.9400000000000004
+      ]
+    },
+    {
+      "name": "e_lintel",
+      "center_m": [
+        24.6,
+        1.5,
+        2.8200000000000003
+      ],
+      "size_m": [
+        0.16,
+        2.0,
+        0.24
+      ]
+    },
+    {
+      "name": "e_north_wall",
+      "center_m": [
+        33.6,
+        9.19,
+        2.06
+      ],
+      "size_m": [
+        18.0,
+        0.32,
+        4.12
+      ]
+    },
+    {
+      "name": "e_rack_1",
+      "center_m": [
+        27.15,
+        7.27,
+        1.825
+      ],
+      "size_m": [
+        4.81,
+        1.56,
+        3.65
+      ]
+    },
+    {
+      "name": "e_rack_2",
+      "center_m": [
+        32.35,
+        7.27,
+        1.825
+      ],
+      "size_m": [
+        4.81,
+        1.56,
+        3.65
+      ]
+    },
+    {
+      "name": "e_rack_3",
+      "center_m": [
+        37.55,
+        7.27,
+        1.825
+      ],
+      "size_m": [
+        4.81,
+        1.56,
+        3.65
+      ]
+    },
+    {
+      "name": "e_belt",
+      "center_m": [
+        29.2,
+        3.695,
+        0.515
+      ],
+      "size_m": [
+        4.5,
+        1.4100000000000001,
+        1.03
+      ]
+    },
+    {
+      "name": "e_service_west",
+      "center_m": [
+        34.800000000000004,
+        -2.0,
+        0.765
+      ],
+      "size_m": [
+        0.86,
+        1.76,
+        1.53
+      ]
+    },
+    {
+      "name": "e_service_east",
+      "center_m": [
+        36.6,
+        -2.0,
+        0.765
+      ],
+      "size_m": [
+        0.86,
+        1.76,
+        1.53
+      ]
+    },
+    {
+      "name": "e_pallet_1",
+      "center_m": [
+        37.3,
+        -2.7,
+        0.48
+      ],
+      "size_m": [
+        1.14,
+        0.9,
+        0.96
+      ]
+    },
+    {
+      "name": "e_pallet_2",
+      "center_m": [
+        38.64,
+        -2.7,
+        0.48
+      ],
+      "size_m": [
+        1.14,
+        0.9,
+        0.96
+      ]
+    },
+    {
+      "name": "e_bench_1",
+      "center_m": [
+        32.35,
+        4.95,
+        0.555
+      ],
+      "size_m": [
+        1.61,
+        0.83,
+        1.11
+      ]
+    },
+    {
+      "name": "e_bench_2",
+      "center_m": [
+        39.6,
+        4.95,
+        0.555
+      ],
+      "size_m": [
+        1.61,
+        0.83,
+        1.11
+      ]
+    }
+  ]
+}

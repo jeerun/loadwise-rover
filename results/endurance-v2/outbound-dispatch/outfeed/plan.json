@@ -1,0 +1,46 @@
+{
+  "schema": "loadwise-outbound-dispatch-plan/1",
+  "profile": "low_centered",
+  "policy": "adaptive",
+  "payload_per_carrier_kg": 30,
+  "start_node": "d-east",
+  "destinations": {
+    "outfeed": "e-belt-lane",
+    "shipping": "e-ship-lane"
+  },
+  "step_s": 0.001,
+  "control_period_s": 0.02,
+  "settle_s": 0.5,
+  "cruise_mps": 0.85,
+  "timeout_s": 35,
+  "goal_error_m": 0.22,
+  "goal_speed_mps": 0.04,
+  "required_settled_samples": 10,
+  "minimum_pair_clearance_m": 0.1,
+  "minimum_fixture_clearance_m": 0.15,
+  "maximum_aisle_error_m": 0.12,
+  "maximum_tire_gap_m": 0.005,
+  "maximum_parked_drift_m": 0.015,
+  "minimum_measured_destinations_apart_m": 10.0,
+  "scope": "Arrival in the central aisle beside the selected station. Each destination is a new independent Gazebo and native QNX session; transfer onto a belt or pallet is outside this trial.",
+  "spawn_xy_m": {
+    "transfer": [
+      23.35,
+      1.5
+    ],
+    "standby_1": [
+      14.15,
+      -0.66
+    ],
+    "standby_2": [
+      15.85,
+      -0.66
+    ],
+    "standby_3": [
+      17.55,
+      -0.66
+    ]
+  },
+  "destination": "outfeed",
+  "target_x_m": 29.2
+}

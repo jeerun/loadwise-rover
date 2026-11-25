@@ -1,0 +1,123 @@
+{
+  "schema": "loadwise-outbound-dispatch-audit/1",
+  "status": "PASS",
+  "plan_sha256": "c0ce9f47871bf47800efdff43e34234077590a4205831dd45f13a056c77d1d26",
+  "layout_sha256": "86e8672f3020c584d310bd4427d7e3581b69890d7ebac3068f30a652461f89b7",
+  "runs": {
+    "outfeed": {
+      "run_id": "outbound-dd135f5893f048e6",
+      "goal_xy_m": [
+        29.2,
+        1.5
+      ],
+      "start_xy_m": [
+        23.35,
+        1.5
+      ],
+      "final_xy_m": [
+        29.0451814,
+        1.5
+      ],
+      "duration_s": 7.6,
+      "final_speed_mps": 0.00280329,
+      "minimum_fixture_clearance_m": 0.6296957,
+      "minimum_door_side_clearance_m": 0.6296957,
+      "minimum_lintel_clearance_m": 2.28,
+      "minimum_vehicle_separation_m": 0.62,
+      "minimum_service_lane_width_m": 0.94,
+      "front_at_portal_s": 1.04,
+      "rear_clear_s": 2.5,
+      "first_native_dock_s": 6.68,
+      "physical_samples": 381,
+      "native_applied_samples": 377,
+      "distinct_native_commands": 307,
+      "final_dock_command": 329,
+      "settled_samples": 10,
+      "max_parked_drift_m": 0.0,
+      "max_abs_geometric_tire_gap_m": 9.8e-06,
+      "max_lateral_aisle_error_m": 0.0,
+      "host_wall_span_s": 6.589192,
+      "trial_sha256": "5347edbae9ab37ccf5ff75ac95ce5da663851c2487fdc78d86222217569f7486",
+      "elf_sha256": "aa939897646e6beb4fb1e25445aea73a963d8c691950a7b18b58a6a3140dd43a",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      }
+    },
+    "shipping": {
+      "run_id": "outbound-70ae7764916434b6",
+      "goal_xy_m": [
+        39.6,
+        1.5
+      ],
+      "start_xy_m": [
+        23.35,
+        1.5
+      ],
+      "final_xy_m": [
+        39.4400047,
+        1.5
+      ],
+      "duration_s": 19.76,
+      "final_speed_mps": 0.02182286,
+      "minimum_fixture_clearance_m": 0.6296957,
+      "minimum_door_side_clearance_m": 0.6296957,
+      "minimum_lintel_clearance_m": 2.28,
+      "minimum_vehicle_separation_m": 0.62,
+      "minimum_service_lane_width_m": 0.94,
+      "front_at_portal_s": 0.98,
+      "rear_clear_s": 2.44,
+      "first_native_dock_s": 18.86,
+      "physical_samples": 989,
+      "native_applied_samples": 986,
+      "distinct_native_commands": 777,
+      "final_dock_command": 921,
+      "settled_samples": 10,
+      "max_parked_drift_m": 0.0,
+      "max_abs_geometric_tire_gap_m": 9.8e-06,
+      "max_lateral_aisle_error_m": 0.0,
+      "host_wall_span_s": 18.431197,
+      "trial_sha256": "4e7a97188519131ec859bf0a040d2d21e94d15d20ffbd4f81ced29158df267f2",
+      "elf_sha256": "aa939897646e6beb4fb1e25445aea73a963d8c691950a7b18b58a6a3140dd43a",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      }
+    }
+  },
+  "attempts": {
+    "shipping_01": {
+      "run_id": "outbound-8f7863173a6b02aa",
+      "status": "FAILED_MISSION",
+      "audit_status": "VERIFIED",
+      "first_host_latch": {
+        "tick": 41,
+        "time_s": 0.8,
+        "previous_lease_ms": 54.725,
+        "control_interval_ms": 57.0644,
+        "physical_speed_mps": 0.8498032
+      },
+      "goal_xy_m": [
+        39.6,
+        1.5
+      ],
+      "final_xy_m": [
+        23.9908751,
+        1.5
+      ],
+      "duration_s": 35.0,
+      "final_speed_mps": 1.02e-05,
+      "host_masked_samples": 1711,
+      "positive_native_targets_masked": 1711,
+      "physical_samples": 1751,
+      "native_applied_samples": 38,
+      "source_dir": "attempts/shipping-01",
+      "trial_sha256": "12dc973e20c3bc7649c74ef9d80d7ea787ca1b25146702a79795e5bbdcbd173e"
+    }
+  },
+  "measured_destinations_apart_m": 10.3948233
+}

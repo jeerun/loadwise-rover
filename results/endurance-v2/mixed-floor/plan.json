@@ -1,0 +1,31 @@
+{
+  "schema": "loadwise-mixed-floor-plan/1",
+  "axes": "+X east, +Y north, +Z up, SI units",
+  "layout_source": "results/endurance-v2/portal-fleet/layout.json",
+  "facility_source": "results/endurance-v2/portal-fleet/world.sdf",
+  "layout_sha256": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+  "facility_sha256": "d40f33577c9ffbdc328caaed9f74219b7d2febb63b82282c3ead7b3ffee1f607",
+  "spawn_xy_m": {"rover":[14.35,-0.62],"pallet":[15.65,-0.62],"carrier":[16.95,-0.18],"balance_scout":[15.90,-1.67]},
+  "forklift_height": "high",
+  "forklift_insert_x_m": 14.96,
+  "forklift_stop_line_x_m": 15.30,
+  "carrier_profile": "low_centered",
+  "scout_model": "scout-industrial-shoulder-v2",
+  "step_s": 0.001,
+  "control_period_s": 0.020,
+  "scout_control_period_s": 0.010,
+  "horizon_s": 12.0,
+  "hold_window_s": [11.0,12.0],
+  "gates": {
+    "minimum_fork_truck_advance_m": 0.58,
+    "minimum_held_runner_clearance_m": 0.395,
+    "maximum_held_mast_error_m": 0.012,
+    "maximum_held_pallet_offset_m": 0.040,
+    "minimum_hold_contact_fraction_per_tine": 0.80,
+    "maximum_scout_pitch_deg": 6.0,
+    "maximum_scout_axle_displacement_m": 0.12,
+    "maximum_parked_carrier_displacement_m": 0.010,
+    "maximum_wheel_floor_gap_m": 0.005,
+    "minimum_planar_machine_separation_m": 0.09
+  }
+}

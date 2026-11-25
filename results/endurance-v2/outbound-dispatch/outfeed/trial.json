@@ -1,0 +1,29 @@
+{
+  "schema": "loadwise-outbound-trial/1",
+  "run_id": "outbound-dd135f5893f048e6",
+  "destination": "outfeed",
+  "model": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "reached_pose_goal": true,
+  "layout_sha256": "86e8672f3020c584d310bd4427d7e3581b69890d7ebac3068f30a652461f89b7",
+  "parent_plan_sha256": "c0ce9f47871bf47800efdff43e34234077590a4205831dd45f13a056c77d1d26",
+  "sources_sha256_lf": {
+    "gazebo_bridge/outbound_dispatch.py": "884013fe88f61caac3ad7dba0f788b7d86caa1ecca74cff5dc9d2800db926cba",
+    "gazebo_bridge/outbound_dispatch_world.py": "4fdef03e65b78ff1c06398145235f4e7e0b3f485911dc9aaccd0174768f7df8a",
+    "gazebo_bridge/packing_passage.py": "c6df034f415cddf9e46b1a1fb0ad09bb503df55309257ccb9b4485198bb7857b",
+    "gazebo_bridge/endurance_plant.py": "8ac60bf77b553abdd14e7532a0f9ee276e010f77fe90327397b81388e9bbae09",
+    "gazebo_bridge/endurance_traffic.py": "22a27bc9bcfd73f066234fc5ee0d11530e3666fad1677a762d4f39d66df53654",
+    "gazebo_bridge/network_mission.py": "a316b90bb3ca2b7e2933a2c74e0c866ada5f0212303ecbaca0a31b68eb7a699f",
+    "route_net/client.py": "c8048d7abe32ce30a4bb679ca5c4d7b7f79372dfd1e16907dea86de61a91fc00"
+  },
+  "source_revision": "f9544549656db65d32ea0d0f3c57d8e96636fc9d",
+  "dirty": true,
+  "files": {
+    "plan.json": "42e1f208839cd815ac8a491ecd38ab62f3c21c2863686005233d5e9a2dad59c4",
+    "world.sdf": "9ef22b4e23efafea390b34acd7fcc72cb3a8c8fe2dc70db234f86f096b94ea7c",
+    "native.json": "7c9d95b6d4161a62f32d00f73e086dbed3d0eeeeb13bd2d7ebdb080e02aff5f0",
+    "poses.json.gz": "19f6f4f67fd6705fbd4a23d92b4638ec073518929eb53d8692377e03937155ec",
+    "trace.csv": "01a4e910e8dac22e06e228a07106080d239ca9296b3fb2a6068b9d3c703f800c",
+    "wire.json.gz": "e9c2bb81680e085cef3fda345a6163f0ef55d0a7319300b9ab866adcc0ee0e0d"
+  }
+}

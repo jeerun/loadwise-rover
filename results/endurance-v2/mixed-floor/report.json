@@ -1,0 +1,55 @@
+{
+  "schema": "loadwise-mixed-floor-audit/1",
+  "status": "PASS",
+  "run_id": "mixed-d6a58c1a61c2bafb",
+  "producer": "qnx-lockstep",
+  "trial_sha256": "4d5ebf825785ff8430e23dd3fabe28b7574f493d97bffda2951f46075d273bd7",
+  "gates": {
+    "inserted": true,
+    "lifted": true,
+    "mast": true,
+    "retained": true,
+    "bilateral": true,
+    "balanced": true,
+    "parked": true,
+    "wheel_support": true,
+    "separated": true
+  },
+  "physical_samples": 600,
+  "world_poses": 20400,
+  "native_decisions": 1200,
+  "mass_kg": {
+    "rover": 56.0,
+    "pallet": 33.0,
+    "carrier": 61.64,
+    "balance_scout": 70.964
+  },
+  "scout_balance_samples": 1200,
+  "solver_contact_packets": 38930,
+  "hold_samples": 51,
+  "hold_tine_contacts": {
+    "left": 51,
+    "right": 51
+  },
+  "hold_tine_coverage": {
+    "left": 1.0,
+    "right": 1.0
+  },
+  "scout_tire_contact_windows": {
+    "left": 600,
+    "right": 600
+  },
+  "actual_forklift_advance_m": 0.6056587,
+  "minimum_held_runner_height_m": 0.4279999,
+  "held_free_pallet_max_xy_shift_m": 2.71e-05,
+  "peak_scout_pitch_deg": 0.8247861,
+  "peak_scout_axle_displacement_m": 0.0337776,
+  "max_parked_carrier_drift_m": 0.0,
+  "maximum_absolute_wheel_elevation_error_m": 0.0030712,
+  "minimum_fixture_separation_m": 0.245,
+  "conservative_minimum_machine_xy_clearance_m": {
+    "rover/carrier": 0.5168386,
+    "rover/balance_scout": 0.365,
+    "carrier/balance_scout": 0.8181984
+  }
+}
