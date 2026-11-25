@@ -62,7 +62,7 @@ def evaluate(samples,hits):
     return gates,metrics
 
 
-def run(out,step,opened):
+def run(out,step,opened,authority=None):
     import gzip
     from gazebo_bridge.crossing_contacts import ContactRecorder
     from gazebo_bridge.forklift_trial import gz,pose_vector
@@ -73,7 +73,7 @@ def run(out,step,opened):
     from sim.scout_floor_scene import scene_from_world
     assert json.loads((DEST/"plan.json").read_bytes())==PLAN
     out.mkdir(parents=True,exist_ok=False)
-    rid="shoulder-transfer-"+secrets.token_hex(8)
+    rid=authority.run_id if authority else "shoulder-transfer-"+secrets.token_hex(8)
     os.environ["GZ_PARTITION"]=rid
     world=world_sdf(step);plant=derive_plant(world)
     path=out/"world.sdf";path.write_bytes(world)
@@ -93,22 +93,44 @@ def run(out,step,opened):
             if not joints["left_drive"].velocity(ecm):return
             pitch=links["body"].world_pose(ecm).rot().pitch()
             arm={k:(joints[k].position(ecm)[0],joints[k].velocity(ecm)[0]) for k in arm_names}
-            lift=ramp(t,PLAN["lift_schedule_s"]);grip=0. if opened else ramp(t,PLAN["grip_schedule_s"])
-            efforts.update(arm_forces(plant,arm,pitch,lift,grip))
-            if n and n%cadence==0:
+            sampled = bool(n and n%cadence==0)
+            if authority:
+                authority.advance(t)
+            else:
+                lift=ramp(t,PLAN["lift_schedule_s"]);grip=0. if opened else ramp(t,PLAN["grip_schedule_s"])
+                efforts.update(arm_forces(plant,arm,pitch,lift,grip))
+            if sampled:
                 poses={k:pose_vector(v,ecm) for k,v in links.items()};case=poses["specimen"]
                 axle=sum(poses[k][0] for k in ("left","right"))/2
                 vx=sum(links[k].world_linear_velocity(ecm).x() for k in ("left","right"))/2
                 omega=links["body"].world_angular_velocity(ecm).y()
                 move,vel=displacement(t,*PLAN["wheel_travel_s"],-DISTANCE)
                 depart,depart_v=displacement(t,*PLAN["withdrawal_s"],-PLAN["withdrawal_m"])
-                torque=wheel_command(plant.config,axle,vx,pitch,omega,move+depart,vel+depart_v)
-                efforts["left_drive"]=efforts["right_drive"]=torque
-                telemetry=dict(axle_x_m=axle,axle_speed_mps=vx,axle_goal_m=move+depart,axle_reference_velocity_mps=vel+depart_v,
+                clearance=case[2]-half_z(case,plant.specimen_size)-plant.support_top
+                goal,goal_v=move+depart,vel+depart_v
+                if authority:
+                    authority.observe(dict(tick=n//cadence,time_s=t,axle_x_m=axle,axle_speed_mps=vx,
+                        pitch_rad=pitch,pitch_rate_radps=omega,case_x_m=case[0],case_clearance_m=clearance))
+                else:
+                    torque=wheel_command(plant.config,axle,vx,pitch,omega,goal,goal_v)
+                    efforts["left_drive"]=efforts["right_drive"]=torque
+            if authority:
+                lift,grip=authority.arm_targets
+                efforts.update(arm_forces(plant,arm,pitch,lift,grip))
+                for side in ("left_drive","right_drive"):
+                    efforts[side]=authority.motor(joints[side].velocity(ecm)[0],plant.limits[side])
+                if sampled:
+                    goal,goal_v=authority.position_reference
+                    torque=efforts["left_drive"]
+            if sampled:
+                telemetry=dict(axle_x_m=axle,axle_speed_mps=vx,axle_goal_m=goal,axle_reference_velocity_mps=goal_v,
                     pitch_deg=math.degrees(pitch),wheel_torque_nm=torque,case_x_m=case[0],case_xyz_m=case[:3],
-                    case_clearance_m=case[2]-half_z(case,plant.specimen_size)-plant.support_top,
+                    case_clearance_m=clearance,
                     wheel_radius_error_m=max(abs(poses[k][2]-plant.wheel_radius) for k in ("left","right")),
                     lift_fraction=lift,grip_fraction=grip,applied_efforts=dict(efforts))
+                if authority:
+                    telemetry.update(authority.fields(),pitch_rad=pitch,pitch_rate_radps=omega,
+                                     wheel_rates_radps=[joints[k].velocity(ecm)[0] for k in ("left_drive","right_drive")])
                 tick=n//cadence;samples.append(dict(tick=tick,time_s=t,**telemetry))
                 if tick%4==0:frames.append(dict(seq=len(frames)+1,time_s=t,session_id=rid,links=list(poses),poses=list(poses.values()),telemetry=telemetry))
             for k,value in efforts.items():joints[k].set_force(ecm,[value])
@@ -121,11 +143,14 @@ def run(out,step,opened):
     for k,rows in (("frames",frames),("control",samples)):save_rows(out/(k+".ndjson.gz"),rows)
     hits=pairs(raw["contacts"]);(out/"contact-times.json.gz").write_bytes(gzip.compress(json.dumps(hits,separators=(",",":")).encode(),mtime=0))
     gates,metrics=evaluate(samples,hits)
-    receipt=dict(schema="loadwise-shoulder-transfer/1",run_id=rid,model=MODEL,mode="HOST REFERENCE",
+    receipt=dict(schema="loadwise-shoulder-transfer/1",run_id=rid,model=MODEL,mode=authority.mode if authority else "HOST REFERENCE",
                  status="PASS" if all(gates.values()) else "FAIL",policy="open-gripper" if opened else "opposed-grip",
                  timestep_s=step,physics="Gazebo Sim 8 / DART",plant=plant.mechanics,frames=len(frames),control_samples=len(samples),
                  plan_sha256=digest(DEST/"plan.json"),source_sha256_lf={k:source_sha256(ROOT/k) for k in SOURCES},
                  files_sha256={p.name:digest(p) for p in out.iterdir() if p.is_file()},gates=gates,metrics=metrics)
+    if authority:
+        receipt.update(authority=authority.summary(),policy="registered-transfer",source_sha256_lf={**receipt["source_sha256_lf"],
+            "gazebo_bridge/transfer_authority.py":source_sha256(ROOT/"gazebo_bridge/transfer_authority.py")})
     save(out/"receipt.json",receipt)
     print(json.dumps({k:receipt[k] for k in ("run_id","status","policy","gates","metrics")}),flush=True)
     return receipt

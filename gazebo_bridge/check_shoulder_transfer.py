@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from gazebo_bridge.crossing_contacts import decode
 from gazebo_bridge.industrial_floor_course import pairs,load_rows
 from gazebo_bridge.shoulder_transfer import DEST,ROOT,SOURCES,digest,evaluate,save
-from scripts.provenance import source_sha256
+from scripts.recorded_source import source_matches
 from sim.shoulder_transfer import MODEL,PLAN,world_sdf
 
 
@@ -17,7 +17,8 @@ def replay(folder,raw_check):
     receipt=json.loads((folder/"receipt.json").read_bytes())
     assert receipt["model"]==MODEL and receipt["mode"]=="HOST REFERENCE"
     assert receipt["plan_sha256"]==digest(DEST/"plan.json")
-    assert receipt["source_sha256_lf"]=={k:source_sha256(ROOT/k) for k in SOURCES}
+    hashes = receipt["source_sha256_lf"]
+    assert set(hashes) == set(SOURCES) and all(source_matches(ROOT/k, h) for k,h in hashes.items())
     assert receipt["files_sha256"]=={p.name:digest(p) for p in folder.iterdir() if p.is_file() and p.name!="receipt.json"}
     world=(folder/"world.sdf").read_bytes()
     assert world==world_sdf(receipt["timestep_s"])

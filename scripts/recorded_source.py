@@ -22,6 +22,8 @@ def snapshot_path(name, expected):
         return None
     if name in PRE_ENDURANCE_PATHS:
         archive = PRE_ENDURANCE
+    elif name == "gazebo_bridge/shoulder_transfer.py":
+        archive = ROOT / "results/shoulder-transfer/sources"
     elif name in CROSSING_PATHS:
         archive = ARCHIVE
     else:
