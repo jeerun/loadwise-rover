@@ -1,0 +1,224 @@
+{
+  "schema": "loadwise-dispatch-execution/1",
+  "batch_id": "dispatch-d330aa1408f0dc40",
+  "sheet_sha256": "29c5d1632143cf206ffaec0a18c36eabb3873b30888aa4570de65222a064d698",
+  "dispatch_sha256": "2a2a4955cc9446d2bcd3772f851031f74d83e8259f55f69fb1dea5f97b2e211b",
+  "selected_machines": [
+    "endurance",
+    "forklift",
+    "scout"
+  ],
+  "status": "PASS",
+  "jobs": [
+    {
+      "machine": "endurance",
+      "destination": "belt-arrival",
+      "routing": "main",
+      "stage": "Drive the loaded carrier from (23.35,1.50) to the belt approach at (29.20,1.50) m; QNX owns final motion approval.",
+      "status": "PASS",
+      "run_id": "outbound-d61a413c377d6de0",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "applied_native_samples": 376,
+      "files_sha256": {
+        "trial": "d9e06d254f429e840772a974c4349c8b8dada96bfd52f32b840e8c098c8b51ad",
+        "native": "7c8d957081b7dcd98d45c13c542fc0c76758026bcc63096e786f39acc5901628",
+        "poses": "3d1f58816e7f8f4a024115dd8f1025e0e8e6ba57d1455ddabc7d2b1778fe33b7",
+        "world": "9ef22b4e23efafea390b34acd7fcc72cb3a8c8fe2dc70db234f86f096b94ea7c",
+        "trace": "fd9a6e1cb1c954543a300938863e3f3e1cb2f21cc90fd008e704ee8b2795ccc0"
+      },
+      "audit": {
+        "run_id": "outbound-d61a413c377d6de0",
+        "goal_xy_m": [
+          29.2,
+          1.5
+        ],
+        "start_xy_m": [
+          23.35,
+          1.5
+        ],
+        "final_xy_m": [
+          29.0447834,
+          1.5
+        ],
+        "duration_s": 7.54,
+        "final_speed_mps": 0.0064256,
+        "minimum_fixture_clearance_m": 0.6296957,
+        "minimum_door_side_clearance_m": 0.6296957,
+        "minimum_lintel_clearance_m": 2.28,
+        "minimum_vehicle_separation_m": 0.62,
+        "minimum_service_lane_width_m": 0.94,
+        "front_at_portal_s": 0.98,
+        "rear_clear_s": 2.44,
+        "first_native_dock_s": 6.62,
+        "physical_samples": 378,
+        "native_applied_samples": 376,
+        "distinct_native_commands": 307,
+        "final_dock_command": 310,
+        "settled_samples": 10,
+        "max_parked_drift_m": 0.0,
+        "max_abs_geometric_tire_gap_m": 9.8e-06,
+        "max_lateral_aisle_error_m": 0.0,
+        "host_wall_span_s": 6.196385,
+        "trial_sha256": "d9e06d254f429e840772a974c4349c8b8dada96bfd52f32b840e8c098c8b51ad",
+        "elf_sha256": "aa939897646e6beb4fb1e25445aea73a963d8c691950a7b18b58a6a3140dd43a",
+        "guest_identity": {
+          "system": "QNX",
+          "release": "8.0.0",
+          "machine": "x86pc",
+          "processor": "x86_64"
+        }
+      }
+    },
+    {
+      "machine": "forklift",
+      "destination": "pickup",
+      "routing": "main",
+      "stage": "Local pallet insertion and lift, truck x=14.35 to x=14.96 m on y=-0.62; QNX approves speed and steering.",
+      "status": "PASS",
+      "run_id": "mixed-8bf2dbd6e9ebe2d2",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "applied_native_samples": 1200,
+      "files_sha256": {
+        "trial": "2fef0798b8d07d083f7b26533a128efad173af00ef1dfb52f183bb15d1894c3e",
+        "native": "f25282ad170e4cbdf715827050d0926a58a7b5401cd1dc6ea679cfab0ebe7cb0",
+        "poses": "90e9ee2fb277ea8c2cad572181b3b1c28302fe850c815d120320646da257d0d3",
+        "world": "016c361d231ef8542ca48b175c86387929a136457a3775d965db7e1afdc33360",
+        "trace": "686c1dc6a5fb7f1dfd344f3f276217a74010c26bf9c5f1684455b62a30111031"
+      },
+      "audit": {
+        "schema": "loadwise-mixed-floor-audit/1",
+        "status": "PASS",
+        "run_id": "mixed-8bf2dbd6e9ebe2d2",
+        "producer": "qnx-lockstep",
+        "trial_sha256": "2fef0798b8d07d083f7b26533a128efad173af00ef1dfb52f183bb15d1894c3e",
+        "gates": {
+          "inserted": true,
+          "lifted": true,
+          "mast": true,
+          "retained": true,
+          "bilateral": true,
+          "balanced": true,
+          "parked": true,
+          "wheel_support": true,
+          "separated": true
+        },
+        "physical_samples": 600,
+        "world_poses": 20400,
+        "native_decisions": 1200,
+        "mass_kg": {
+          "rover": 56.0,
+          "pallet": 33.0,
+          "carrier": 61.64,
+          "balance_scout": 70.964
+        },
+        "scout_balance_samples": 1200,
+        "solver_contact_packets": 38930,
+        "hold_samples": 51,
+        "hold_tine_contacts": {
+          "left": 51,
+          "right": 51
+        },
+        "hold_tine_coverage": {
+          "left": 1.0,
+          "right": 1.0
+        },
+        "scout_tire_contact_windows": {
+          "left": 600,
+          "right": 600
+        },
+        "actual_forklift_advance_m": 0.6056587,
+        "minimum_held_runner_height_m": 0.4279999,
+        "held_free_pallet_max_xy_shift_m": 2.71e-05,
+        "peak_scout_pitch_deg": 0.8247861,
+        "peak_scout_axle_displacement_m": 0.0337776,
+        "max_parked_carrier_drift_m": 0.0,
+        "maximum_absolute_wheel_elevation_error_m": 0.0030712,
+        "minimum_fixture_separation_m": 0.245,
+        "conservative_minimum_machine_xy_clearance_m": {
+          "rover/carrier": 0.5168386,
+          "rover/balance_scout": 0.365,
+          "carrier/balance_scout": 0.8181984
+        }
+      }
+    },
+    {
+      "machine": "scout",
+      "destination": "maintenance",
+      "routing": "main",
+      "stage": "Final empty-Scout approach from (35.70,0.20) to (35.70,-2.00) m inside the machine opening; QNX supplies both wheel torques.",
+      "status": "PASS",
+      "run_id": "scout-service-e7e24e4b9d838093",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "applied_native_samples": 1300,
+      "files_sha256": {
+        "trial": "6b02a7963dc5eba86dc964d1471c3ccfb3263e742b5baea650ec8ec9b821c680",
+        "native": "be276561415e617f4b680ba77a523f1b36c4edd416dc3b0ebd430b7d08cb5f10",
+        "poses": "1aa815e5a92592fe431976f74d9a5ea02e6b1573cbb93c6121a4854671f6bea1",
+        "world": "f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308",
+        "trace": "6bdca53ecb5b90730cb4e36d87d687dcc00457d49183e4e295c52981c3787781"
+      },
+      "audit": {
+        "schema": "loadwise-outbound-service-audit/1",
+        "status": "PASS",
+        "run_id": "scout-service-e7e24e4b9d838093",
+        "mode": "native-lockstep",
+        "wheel_owner": "QNX",
+        "arm_owner": "host neutral finite joint servos",
+        "gates": {
+          "entered": true,
+          "clearance": true,
+          "held": true,
+          "balanced": true,
+          "wheel_support": true
+        },
+        "physical_samples": 650,
+        "native_wheel_decisions": 1300,
+        "control_samples": 1300,
+        "links_per_frame": 13,
+        "duration_s": 13.0,
+        "body_mass_kg": 70.964,
+        "cargo_kg": 0,
+        "slot_width_m": 0.94,
+        "final_axle_xy_m": [
+          35.7,
+          -1.9662614
+        ],
+        "axle_travel_m": 2.1662614,
+        "endpoint_error_m": 0.0337386,
+        "first_whole_machine_inside_s": 6.24,
+        "peak_pitch_deg": 2.711551,
+        "maximum_hold_speed_mps": 0.0019248,
+        "minimum_clearance_m": {
+          "west": 0.085,
+          "east": 0.085
+        },
+        "minimum_fixture_clearance_m": 0.085,
+        "maximum_tire_floor_gap_m": 2.72e-05,
+        "tire_contact_windows": {
+          "left": 650,
+          "right": 650
+        },
+        "peak_wheel_torque_nm": 0.943298,
+        "trial_sha256": "6b02a7963dc5eba86dc964d1471c3ccfb3263e742b5baea650ec8ec9b821c680",
+        "native_sha256": "be276561415e617f4b680ba77a523f1b36c4edd416dc3b0ebd430b7d08cb5f10",
+        "plan_sha256": "791761786ed569f8c3a54aac4681e95b68cd6d8352d7fe62c609bb6177ed5425",
+        "world_sha256": "f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308"
+      }
+    }
+  ]
+}

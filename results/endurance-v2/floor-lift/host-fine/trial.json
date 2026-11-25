@@ -1,0 +1,69 @@
+{
+  "schema": "loadwise-floor-lift-trial/1",
+  "run_id": "floor-lift-fad56edbab8c91bd",
+  "case": "nominal",
+  "step_s": 0.0005,
+  "mode": "HOST REFERENCE",
+  "owner": "Station C++ interlock sets final wheel speed and lift-permitted target; Gazebo host applies finite torques and hoist force.",
+  "git_revision": "1e3061ccf1198df6b460109296c6eddc1a5c25d1",
+  "dirty": true,
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "plan_sha256": "cd9581be16a97387e519c484ed0df01ae33d08b2e74168f8bbbf5c4ab5a54ca3",
+  "files": {
+    "world.sdf": "b1b3bbd3f3936e304e2dc1624e99f842299fba544bc95857291407a6d41274d8",
+    "poses.json.gz": "fe019337d2a87552c462905cc472c8c1490e1a6b0ad3d4b69e8fcc6107ba1165",
+    "trace.csv": "a08a4fe279710e9397d52d4d098a45b9655da6cb84b8db80967ff2f39da9d0a2",
+    "wire.json.gz": "bfe7b92f395607bdf4d617fae2d1c757ae2dd46f8f4764cae85d7cdc8043a7c0",
+    "actuation.json.gz": "821e2fff9a776afe268a505f7219306597182d70071d11ca0f407c1bab33ef68",
+    "contact-packets.json.gz": "64f5fa75fcdbc87470ba3b8a7643ba31b3ddcf052d103ec6466d08287baf9ff6",
+    "controller.json": "7e104c2658345e258fa896289ac7c6ed20f67c5d1e8074e674cc3cf35e97728a"
+  },
+  "sources_sha256_lf": {
+    "sim/floor_lift.py": "45d787db41cfb63e227387d26dd6c26507d55ddfd10821ae739f02ce2e37dee2",
+    "runtime/floor_lift.cpp": "724fd8c3dcf40e5fabb6326cd1156109ec4fd45ff7ad5495fb83aee230951b50",
+    "runtime/floor_lift_station.py": "8a356c713edd62eb37be665eac55204025282e4ac853b4df8d690e86b0033565",
+    "gazebo_bridge/floor_lift_trial.py": "348fdd8b84ebc7000d4e9a9768b6d731b0ad45ed6ff7524050e2adcc3258281b",
+    "gazebo_bridge/endurance_plant.py": "8ac60bf77b553abdd14e7532a0f9ee276e010f77fe90327397b81388e9bbae09"
+  },
+  "samples": 850,
+  "contact_packets": 34001,
+  "physics_steps": 34000,
+  "vehicle": {
+    "model_id": "endurance-v2",
+    "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "version": 2,
+    "profile": "low_centered",
+    "mass_kg": 61.64,
+    "com_m": [
+      -0.03070717066839715,
+      0.0,
+      0.22833971447112267
+    ],
+    "inertia_kg_m2": [
+      [
+        1.5915771110373083,
+        0.0,
+        0.2762592918462038
+      ],
+      [
+        0.0,
+        3.4860682516428736,
+        0.0
+      ],
+      [
+        0.2762592918462038,
+        0.0,
+        3.296315532272232
+      ]
+    ],
+    "payload_mass_kg": 30.0,
+    "support_half_m": [
+      0.385,
+      0.265
+    ],
+    "friction_mu": 0.86,
+    "drive_force_n": 132.0,
+    "brake_force_n": 198.0
+  }
+}

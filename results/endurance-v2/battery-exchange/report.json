@@ -1,0 +1,187 @@
+{
+  "schema": "loadwise-battery-exchange-audit/1",
+  "status": "PASS",
+  "run_id": "exchange-a6fd79f39825c411",
+  "runs": {
+    "native": {
+      "run_id": "exchange-a6fd79f39825c411",
+      "mode": "native-lockstep",
+      "outcome": "DEPARTURE_PERMITTED",
+      "fixed_fixture": true,
+      "pack_mass_kg": 6.0,
+      "pack_ids": {
+        "outgoing": "PACK-OUT-61",
+        "replacement": "PACK-ORANGE-72",
+        "registered_replacement": "PACK-ORANGE-72"
+      },
+      "control_samples": 1800,
+      "pose_frames": 900,
+      "first_action_s": {
+        "ISOLATE": 0.01,
+        "UNLOCK": 0.14,
+        "EXTRACT": 1.06,
+        "INDEX": 3.91,
+        "INSERT": 6.94,
+        "LATCH": 9.77,
+        "ENERGIZE": 10.68,
+        "DEPART": 10.86
+      },
+      "first_replacement_to_backstop_s": 9.769,
+      "positive_seating_ticks": 8233,
+      "contact_packets": 8534,
+      "final_replacement_center_m": [
+        30.699999999999978,
+        -2.799999612216925,
+        0.081
+      ],
+      "final_outgoing_center_m": [
+        30.160000142248958,
+        -3.2600000000000002,
+        0.081
+      ],
+      "seat_error_m": 3.8778307498432754e-07,
+      "peak_axis_speed_mps": {
+        "index_axis": 0.20010574264677183,
+        "withdraw": 0.1993424206636295,
+        "insert": 0.19934242066362945,
+        "unlock": 0.07510446310911248
+      },
+      "wrong_id_refusals": 0
+    },
+    "native-wrong-id": {
+      "run_id": "exchange-90c53d5519956dee",
+      "mode": "native-lockstep",
+      "outcome": "WRONG_ID_HELD",
+      "fixed_fixture": true,
+      "pack_mass_kg": 6.0,
+      "pack_ids": {
+        "outgoing": "PACK-OUT-61",
+        "replacement": "PACK-BLUE-19",
+        "registered_replacement": "PACK-ORANGE-72"
+      },
+      "control_samples": 1800,
+      "pose_frames": 900,
+      "first_action_s": {
+        "ISOLATE": 0.01,
+        "UNLOCK": 0.14,
+        "EXTRACT": 1.06,
+        "INDEX": 3.91,
+        "INSERT": 6.94,
+        "HOLD": 9.77
+      },
+      "first_replacement_to_backstop_s": 9.769,
+      "positive_seating_ticks": 8233,
+      "contact_packets": 8520,
+      "final_replacement_center_m": [
+        30.699999999999978,
+        -2.7999996124650885,
+        0.081
+      ],
+      "final_outgoing_center_m": [
+        30.160000142248958,
+        -3.2600000000000002,
+        0.081
+      ],
+      "seat_error_m": 3.875349112725252e-07,
+      "peak_axis_speed_mps": {
+        "index_axis": 0.20010574264677183,
+        "withdraw": 0.19934242066362942,
+        "insert": 0.19934242066362945,
+        "unlock": 0.07510446310911248
+      },
+      "wrong_id_refusals": 824
+    },
+    "host-1ms": {
+      "run_id": "exchange-974e336b19840746",
+      "mode": "host-reference",
+      "outcome": "DEPARTURE_PERMITTED",
+      "fixed_fixture": true,
+      "pack_mass_kg": 6.0,
+      "pack_ids": {
+        "outgoing": "PACK-OUT-61",
+        "replacement": "PACK-ORANGE-72",
+        "registered_replacement": "PACK-ORANGE-72"
+      },
+      "control_samples": 1800,
+      "pose_frames": 900,
+      "first_action_s": {
+        "ISOLATE": 0.01,
+        "UNLOCK": 0.14,
+        "EXTRACT": 1.06,
+        "INDEX": 3.91,
+        "INSERT": 6.94,
+        "LATCH": 9.77,
+        "ENERGIZE": 10.68,
+        "DEPART": 10.86
+      },
+      "first_replacement_to_backstop_s": 9.769,
+      "positive_seating_ticks": 8233,
+      "contact_packets": 8520,
+      "final_replacement_center_m": [
+        30.699999999999978,
+        -2.799999612216925,
+        0.081
+      ],
+      "final_outgoing_center_m": [
+        30.160000142248958,
+        -3.2600000000000002,
+        0.081
+      ],
+      "seat_error_m": 3.8778307498432754e-07,
+      "peak_axis_speed_mps": {
+        "index_axis": 0.20010574264677183,
+        "withdraw": 0.19934242066362942,
+        "insert": 0.19934242066362945,
+        "unlock": 0.07510446310911248
+      },
+      "wrong_id_refusals": 0
+    },
+    "host-0p5ms": {
+      "run_id": "exchange-24952a872f868bb0",
+      "mode": "host-reference",
+      "outcome": "DEPARTURE_PERMITTED",
+      "fixed_fixture": true,
+      "pack_mass_kg": 6.0,
+      "pack_ids": {
+        "outgoing": "PACK-OUT-61",
+        "replacement": "PACK-ORANGE-72",
+        "registered_replacement": "PACK-ORANGE-72"
+      },
+      "control_samples": 1800,
+      "pose_frames": 900,
+      "first_action_s": {
+        "ISOLATE": 0.01,
+        "UNLOCK": 0.14,
+        "EXTRACT": 1.06,
+        "INDEX": 3.91,
+        "INSERT": 6.94,
+        "LATCH": 9.77,
+        "ENERGIZE": 10.68,
+        "DEPART": 10.86
+      },
+      "first_replacement_to_backstop_s": 9.768,
+      "positive_seating_ticks": 16466,
+      "contact_packets": 16752,
+      "final_replacement_center_m": [
+        30.699999999999974,
+        -2.7999991721894357,
+        0.081
+      ],
+      "final_outgoing_center_m": [
+        30.160000063477767,
+        -3.2599999999999985,
+        0.081
+      ],
+      "seat_error_m": 8.278105640968651e-07,
+      "peak_axis_speed_mps": {
+        "index_axis": 0.20022453781552796,
+        "withdraw": 0.1994966437160477,
+        "insert": 0.19949664371604806,
+        "unlock": 0.07523248278277836
+      },
+      "wrong_id_refusals": 0
+    }
+  },
+  "fine_departure_difference_s": 0.0,
+  "registered_tolerance_s": 0.1
+}

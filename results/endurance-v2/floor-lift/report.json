@@ -1,0 +1,161 @@
+{
+  "schema": "loadwise-floor-lift-audit/1",
+  "status": "PASS",
+  "plan_sha256": "cd9581be16a97387e519c484ed0df01ae33d08b2e74168f8bbbf5c4ab5a54ca3",
+  "runs": {
+    "nominal": {
+      "run_id": "floor-lift-e91ca43935b36458",
+      "mode": "QNX 8.0 lockstep",
+      "step_s": 0.001,
+      "gates": {
+        "approached_from_floor": true,
+        "physically_climbed_ramp": true,
+        "ended_on_all_wheels": true,
+        "physically_stationary": true,
+        "qualified_boarding": true,
+        "shelf_alignment": true,
+        "held_at_shelf": true
+      },
+      "commands": 850,
+      "actuator_steps": 17000,
+      "native_wheel_and_hoist_authority": true,
+      "host_round_trip_ms": {
+        "samples": 850,
+        "p50": 1.32605,
+        "p95": 1.6675
+      },
+      "events_s": {
+        "BOARD": 0.02,
+        "SETTLE": 7.2,
+        "RAISE": 7.96,
+        "HEIGHT_HOLD": 12.84
+      },
+      "support_hold_samples": 0,
+      "positive_solver_tire_contacts": {
+        "fl": 13494,
+        "fr": 12005,
+        "rl": 10978,
+        "rr": 10900
+      },
+      "terminal_support_fractions": {
+        "fl": 1.0,
+        "fr": 1.0,
+        "rl": 1.0,
+        "rr": 1.0
+      },
+      "peak_body_climb_deg": 4.0960323730869055,
+      "terminal_platform_top_m": 0.6899991663936798,
+      "terminal_tray_top_m": 0.9499991563875774,
+      "requested_height_m": 0.95,
+      "physical_shelf_top_m": 0.95,
+      "terminal_stroke_m": 0.6349999999396362,
+      "peak_last_second_shelf_alignment_error_m": 8.436124225852382e-07,
+      "vehicle_mass_kg": 61.64,
+      "secured_payload_kg": 30.0,
+      "trial_sha256": "c2edc2a4cef68740e4971cbc128aed8b953d14b72793d3ca13f183f9e59a2ff0"
+    },
+    "host-fine": {
+      "run_id": "floor-lift-fad56edbab8c91bd",
+      "mode": "HOST REFERENCE",
+      "step_s": 0.0005,
+      "gates": {
+        "approached_from_floor": true,
+        "physically_climbed_ramp": true,
+        "ended_on_all_wheels": true,
+        "physically_stationary": true,
+        "qualified_boarding": true,
+        "shelf_alignment": true,
+        "held_at_shelf": true
+      },
+      "commands": 850,
+      "actuator_steps": 34000,
+      "native_wheel_and_hoist_authority": false,
+      "host_round_trip_ms": {
+        "samples": 850,
+        "p50": 0.11424999999999999,
+        "p95": 0.1542
+      },
+      "events_s": {
+        "BOARD": 0.02,
+        "SETTLE": 7.18,
+        "RAISE": 8.0,
+        "SUPPORT_HOLD": 8.14,
+        "HEIGHT_HOLD": 13.0
+      },
+      "support_hold_samples": 6,
+      "positive_solver_tire_contacts": {
+        "fl": 26755,
+        "fr": 22045,
+        "rl": 21932,
+        "rr": 21679
+      },
+      "terminal_support_fractions": {
+        "fl": 1.0,
+        "fr": 1.0,
+        "rl": 1.0,
+        "rr": 1.0
+      },
+      "peak_body_climb_deg": 4.096024280688267,
+      "terminal_platform_top_m": 0.6899992293017663,
+      "terminal_tray_top_m": 0.9499992268002417,
+      "requested_height_m": 0.95,
+      "physical_shelf_top_m": 0.95,
+      "terminal_stroke_m": 0.634999999883557,
+      "peak_last_second_shelf_alignment_error_m": 7.731997582194339e-07,
+      "vehicle_mass_kg": 61.64,
+      "secured_payload_kg": 30.0,
+      "trial_sha256": "0f4a59f12c1c8beba9e26f37728bca258c8eee5f588d59e3e16566d3f311a0c2"
+    },
+    "too-high": {
+      "run_id": "floor-lift-ccf16e21b4c6a61b",
+      "mode": "QNX 8.0 lockstep",
+      "step_s": 0.001,
+      "gates": {
+        "approached_from_floor": true,
+        "physically_climbed_ramp": true,
+        "ended_on_all_wheels": true,
+        "physically_stationary": true,
+        "rejected": true,
+        "remained_low": true
+      },
+      "commands": 850,
+      "actuator_steps": 17000,
+      "native_wheel_and_hoist_authority": true,
+      "host_round_trip_ms": {
+        "samples": 850,
+        "p50": 1.1373,
+        "p95": 1.5207
+      },
+      "events_s": {
+        "BOARD": 0.02,
+        "SETTLE": 7.16,
+        "UNREACHABLE": 8.06
+      },
+      "support_hold_samples": 0,
+      "positive_solver_tire_contacts": {
+        "fl": 12363,
+        "fr": 12415,
+        "rl": 10936,
+        "rr": 10855
+      },
+      "terminal_support_fractions": {
+        "fl": 1.0,
+        "fr": 1.0,
+        "rl": 1.0,
+        "rr": 1.0
+      },
+      "peak_body_climb_deg": 4.096114360285263,
+      "terminal_platform_top_m": 0.054999999999990196,
+      "terminal_tray_top_m": 0.31499998774814836,
+      "requested_height_m": 1.2,
+      "physical_shelf_top_m": 0.95,
+      "terminal_stroke_m": -2.707756414921383e-14,
+      "peak_last_second_shelf_alignment_error_m": 0.6350000122868451,
+      "vehicle_mass_kg": 61.64,
+      "secured_payload_kg": 30.0,
+      "trial_sha256": "8f0e71b42eedfc797a90c43d0596b970ace968f6d6eecf63c215fe1719b60907"
+    }
+  },
+  "nominal_fine_endpoint_difference_m": 7.041266436580429e-08,
+  "scope": "Fixed shelf registration and loaded vehicle elevation. The 30 kg cargo remained latched on the rover."
+}

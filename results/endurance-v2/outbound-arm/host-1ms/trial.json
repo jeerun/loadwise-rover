@@ -1,0 +1,28 @@
+{
+  "schema": "loadwise-outbound-arm/1",
+  "run_id": "bench-arm-f45ae79345cbcfe5",
+  "mode": "host-reference",
+  "simulator": "Gazebo Harmonic / DART",
+  "phase_owner": "host",
+  "servo_owner": "host finite joint efforts",
+  "source_revision": "1e3061ccf1198df6b460109296c6eddc1a5c25d1",
+  "dirty": true,
+  "physics_step_s": 0.001,
+  "open_fault": false,
+  "control_samples": 2400,
+  "pose_frames": 1200,
+  "sources_sha256_lf": {
+    "sim/outbound_arm.py": "cd60a53be7b09a51f5442bf0747ef96450bb61e53fb116386d8d3273a7140d95",
+    "gazebo_bridge/outbound_arm.py": "41869fcf98de21965ee5a55c1c1d3074cbe8f5c94841b582bee89955e34dbb51",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "runtime/outbound_arm_qnx.py": "fd441cd13dbcc263341fee712a3c6a8433c2aeb397ca4f0c9731a3173e575df7",
+    "runtime/outbound_arm_qnx.cpp": "96ef2270457c303e1119d323fbc2012c9b710f121d8b9e195252d1d0db9c121f"
+  },
+  "files": {
+    "plan.json": "b737c4dd4597a9558c99a080b623fc5bd8eea5935e84a52c01f95d3767c3c386",
+    "world.sdf": "99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7",
+    "trace.csv": "0506a596654feb55bb243f54880ee63176547ae8ccd11840ba892d73af169d04",
+    "poses.json.gz": "f78daa0c63bd6f6716a637a343883b1bd5e3afe161d899fe7c28199e233240d0",
+    "contact-packets.json.gz": "dc5aac1db78b6fab706f9bffb65edd0aa2cabec8466a39f6b2b1d071d7ee478d"
+  }
+}

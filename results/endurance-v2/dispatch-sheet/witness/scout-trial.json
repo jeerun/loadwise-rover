@@ -1,0 +1,52 @@
+{
+  "schema": "loadwise-outbound-service-trial/1",
+  "run_id": "scout-service-e7e24e4b9d838093",
+  "mode": "native-lockstep",
+  "wheel_owner": "QNX",
+  "arm_owner": "host neutral finite joint servos",
+  "simulation": "Gazebo Harmonic / DART",
+  "source_revision": "1e3061ccf1198df6b460109296c6eddc1a5c25d1",
+  "dirty": true,
+  "config": [
+    -56.10496687472455,
+    -58.646675404224844,
+    -183.2846311329171,
+    -31.924802489798594,
+    24.0,
+    0.01,
+    1000.0,
+    75.0,
+    0.17,
+    0.0006,
+    0.2,
+    3.0,
+    0.04,
+    0.06,
+    0.005,
+    0.002,
+    0.001,
+    0.5,
+    2.7,
+    1.45,
+    16.0,
+    1.8
+  ],
+  "sources_sha256_lf": {
+    "gazebo_bridge/outbound_service.py": "0db67e6b828c1dba767763051b091a6cd268cfee7d5837f1e084c6bfcefe6561",
+    "runtime/outbound_service_qnx.py": "8b653f315a49f092248db7fd6aca9d8b8d15cd6fc67805848583f8292445fe89",
+    "gazebo_bridge/scout_shoulder_control.py": "34fe68f8e35ff5c16df8288b623365bc0c0614b521d2d741e1b854ed15f42229",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97"
+  },
+  "physical_control_samples": 1300,
+  "link_frames": 650,
+  "contact_messages": 25978,
+  "files": {
+    "plan.json": "791761786ed569f8c3a54aac4681e95b68cd6d8352d7fe62c609bb6177ed5425",
+    "world.sdf": "f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308",
+    "poses.json.gz": "1aa815e5a92592fe431976f74d9a5ea02e6b1573cbb93c6121a4854671f6bea1",
+    "trace.csv": "6bdca53ecb5b90730cb4e36d87d687dcc00457d49183e4e295c52981c3787781",
+    "contact-packets.json.gz": "557455ef683d39abb861ce750fb4f18a1c96f32454fb2e9a229ab1a15bb1e6db"
+  }
+}

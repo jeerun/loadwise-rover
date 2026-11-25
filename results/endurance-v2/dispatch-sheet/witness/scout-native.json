@@ -1,0 +1,95 @@
+{
+  "schema": "loadwise-outbound-service-qnx/1",
+  "run_id": "scout-service-e7e24e4b9d838093",
+  "status": "completed",
+  "mode": "lockstep",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "build": {
+    "target": "gcc_ntox86_64",
+    "toolchain": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-Ibuild/outbound-service-qnx/include",
+      "-Iinclude",
+      "runtime/industrial_scout_entry.cpp",
+      "-o",
+      "build/outbound-service-qnx/scout_balance",
+      "-lslog2"
+    ],
+    "model": "scout-shoulder-v2-empty-service",
+    "world_sha256": "f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308",
+    "elf_sha256": "073b34dc014f74efb1bc8ba690e655b87729544845f33aec98f2c17d1bc88a11",
+    "header_sha256": "e8b59de14f9c262dd1b193c8711e318874b73c893fb600f84fa57411660db679",
+    "source_sha256_lf": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "runtime/industrial_scout_entry.cpp": "225f7ddc417b841c9045be63a7070c740c0ffc7207fc2e17c32e8d6c963d3fc3",
+      "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+      "runtime/build_industrial_scout.py": "668c67eabf8cb689a5a8d98b6d83a8d53ebbb510cfc8babaea0894067dc49835",
+      "runtime/outbound_service_qnx.py": "8b653f315a49f092248db7fd6aca9d8b8d15cd6fc67805848583f8292445fe89"
+    }
+  },
+  "elapsed_clocks": "ipc in guest cycles converted to ns; round trip host monotonic ns; trajectory simulation seconds",
+  "downloaded_guest_elf_sha256": "073b34dc014f74efb1bc8ba690e655b87729544845f33aec98f2c17d1bc88a11",
+  "identity_reply": "LWPLANT1 scout-shoulder-v2-empty-service f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308",
+  "wrong_scene_exit": 6,
+  "guest_pid": 137703447,
+  "exit_code": 0,
+  "configuration": {
+    "policy": "wheels",
+    "request": "LWSCFG1 wheels c04c0d6f8df70d7a c04d52c6427822fb c066e91bb2bfe9ad c03fecbfdb20f1c0 4038000000000000 3f847ae147ae147b 408f400000000000 4052c00000000000 3fc5c28f5c28f5c3 3f43a92a30553261 3fc999999999999a 4008000000000000 3fa47ae147ae147b 3faeb851eb851eb8 3f747ae147ae147b 3f60624dd2f1a9fc 3f50624dd2f1a9fc 3fe0000000000000 400599999999999a 3ff7333333333333 4030000000000000 3ffccccccccccccd",
+    "values": {
+      "gain_x": -56.10496687472455,
+      "gain_v": -58.646675404224844,
+      "gain_pitch": -183.2846311329171,
+      "gain_rate": -31.924802489798594,
+      "torque_limit_nm": 24.0,
+      "control_s": 0.01,
+      "disturbance_start_s": 1000.0,
+      "fallen_deg": 75.0,
+      "rest_rate_radps": 0.17,
+      "rest_gap_m": 0.0006,
+      "rest_dwell_s": 0.2,
+      "upright_deg": 3.0,
+      "stop_mps": 0.04,
+      "folded_rad": 0.06,
+      "body_clearance_m": 0.005,
+      "pad_clearance_m": 0.002,
+      "tire_gap_abs_m": 0.001,
+      "hold_s": 0.5,
+      "angle_limit_rad": 2.7,
+      "swing_rate_radps": 1.45,
+      "catch_deg": 16.0,
+      "retract_rate_radps": 1.8
+    }
+  },
+  "ack": {
+    "reply": "LWSACK1 21 51 neutrino-msg intake=137711640 governor=137703447 reply_timeout_ms=100",
+    "rest_ticks": 21,
+    "hold_ticks": 51,
+    "transport": "neutrino-msg",
+    "intake_process": 137711640,
+    "governor_process": 137703447,
+    "reply_timeout_ms": 100
+  },
+  "stats": {
+    "replies": "1300",
+    "transport": "neutrino-msg",
+    "ipc_samples": "1300",
+    "ipc_min_ns": "4579",
+    "ipc_mean_ns": "44387",
+    "ipc_max_ns": "450529"
+  },
+  "trial_sha256": "6b02a7963dc5eba86dc964d1471c3ccfb3263e742b5baea650ec8ec9b821c680",
+  "wire_sha256": "a3ebdc834db5f9789d3626f1988aec9fd0f29f697eefcea1e5dee6a05185bf0a"
+}

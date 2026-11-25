@@ -1,0 +1,73 @@
+{
+  "schema": "loadwise-outbound-arm-plan/1",
+  "bench_xy_m": [
+    39.6,
+    4.95
+  ],
+  "base_xyz_m": [
+    39.6,
+    5.18,
+    1.11
+  ],
+  "nest_xy_m": {
+    "A": [
+      39.24,
+      4.84
+    ],
+    "B": [
+      39.96,
+      4.84
+    ]
+  },
+  "seat_z_m": 1.145,
+  "part_size_m": [
+    0.072,
+    0.076,
+    0.06
+  ],
+  "part_mass_kg": 0.18,
+  "stages": [
+    "align",
+    "lower",
+    "close",
+    "raise",
+    "pick_gate",
+    "transfer",
+    "seat",
+    "release_gate",
+    "open",
+    "retract"
+  ],
+  "requested_sequence": [
+    "A",
+    "B",
+    "A"
+  ],
+  "control_period_s": 0.01,
+  "transfer_min_clearance_m": 0.075,
+  "release_xy_tolerance_m": 0.02,
+  "contact_max_age_s": 0.045,
+  "supported_window_s": 0.16,
+  "required_bilateral_fraction": 0.9,
+  "terminal_error_m": 0.02,
+  "joints": [
+    "shoulder",
+    "elbow",
+    "slide",
+    "clocking",
+    "grip_l",
+    "grip_r"
+  ],
+  "effort_limits_N_or_Nm": [
+    46.0,
+    28.0,
+    115.0,
+    7.0,
+    18.0,
+    18.0
+  ],
+  "step_s": 0.001,
+  "open_fault": true,
+  "hall": "results/endurance-v2/outbound-dispatch/outfeed/world.sdf",
+  "hall_sha256": "9ef22b4e23efafea390b34acd7fcc72cb3a8c8fe2dc70db234f86f096b94ea7c"
+}

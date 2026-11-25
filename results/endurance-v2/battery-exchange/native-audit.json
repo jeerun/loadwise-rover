@@ -1,0 +1,128 @@
+{
+  "schema": "loadwise-battery-native-audit/1",
+  "status": "PASS",
+  "fixture_sha256": "eef753722a5a30ab004e3fa4c57255656cbb947fdc0ab447282c5888e2e23bd4",
+  "fixture": {
+    "native_semantic_cases": 15,
+    "invalid_wire_cases": 5,
+    "wrong_world_exit": 6,
+    "paused_host_ms": 650.1843,
+    "guest_pulses_during_pause": 13,
+    "resumed_reason": "GUEST_TIMEOUT",
+    "subsequent_reason": "GUEST_TIMEOUT"
+  },
+  "runs": {
+    "native": {
+      "run_id": "exchange-a6fd79f39825c411",
+      "native_sha256": "3a00f531dba11cef260eb7647ba01f9700ac7aa13bdedb84f4206d06a0df7b91",
+      "trial_sha256": "55d393f3a743306383a67daf7a1eb6ab710b556be9224d4a7e26de5e89476f9b",
+      "wrong_id": false,
+      "inputs_and_permits": 1800,
+      "physical_pack_pose_joins": 1800,
+      "guest_periodic_pulses": 124,
+      "pack_id_denials": 0,
+      "host_expired": 0,
+      "last_action": "DEPART",
+      "changes": [
+        {
+          "seq": 1,
+          "t": 0.01,
+          "action": "ISOLATE",
+          "reason": "READY"
+        },
+        {
+          "seq": 14,
+          "t": 0.14,
+          "action": "UNLOCK",
+          "reason": "READY"
+        },
+        {
+          "seq": 106,
+          "t": 1.06,
+          "action": "EXTRACT",
+          "reason": "READY"
+        },
+        {
+          "seq": 391,
+          "t": 3.91,
+          "action": "INDEX",
+          "reason": "READY"
+        },
+        {
+          "seq": 694,
+          "t": 6.94,
+          "action": "INSERT",
+          "reason": "READY"
+        },
+        {
+          "seq": 977,
+          "t": 9.77,
+          "action": "LATCH",
+          "reason": "READY"
+        },
+        {
+          "seq": 1068,
+          "t": 10.68,
+          "action": "ENERGIZE",
+          "reason": "READY"
+        },
+        {
+          "seq": 1086,
+          "t": 10.86,
+          "action": "DEPART",
+          "reason": "READY"
+        }
+      ]
+    },
+    "native-wrong-id": {
+      "run_id": "exchange-90c53d5519956dee",
+      "native_sha256": "616fc01c9fa290931a4123898a6a2fda5b58fe2f60401b96843da0b3bd31a6a1",
+      "trial_sha256": "5ed1aec4286ca106b096374ba1b3ed13660578c63e31d2c4d3d8eb9aafd6c930",
+      "wrong_id": true,
+      "inputs_and_permits": 1800,
+      "physical_pack_pose_joins": 1800,
+      "guest_periodic_pulses": 122,
+      "pack_id_denials": 824,
+      "host_expired": 0,
+      "last_action": "HOLD",
+      "changes": [
+        {
+          "seq": 1,
+          "t": 0.01,
+          "action": "ISOLATE",
+          "reason": "READY"
+        },
+        {
+          "seq": 14,
+          "t": 0.14,
+          "action": "UNLOCK",
+          "reason": "READY"
+        },
+        {
+          "seq": 106,
+          "t": 1.06,
+          "action": "EXTRACT",
+          "reason": "READY"
+        },
+        {
+          "seq": 391,
+          "t": 3.91,
+          "action": "INDEX",
+          "reason": "READY"
+        },
+        {
+          "seq": 694,
+          "t": 6.94,
+          "action": "INSERT",
+          "reason": "READY"
+        },
+        {
+          "seq": 977,
+          "t": 9.77,
+          "action": "HOLD",
+          "reason": "PACK_ID"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "loadwise-outbound-arm-qnx/1",
+  "status": "completed",
+  "run_id": "bench-arm-df60802af7791ddd",
+  "world_sha256": "99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7",
+  "build": {
+    "target": "gcc_ntox86_64",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/outbound-arm-qnx",
+      "runtime/outbound_arm_qnx.cpp",
+      "-o",
+      "build/outbound-arm-qnx/outbound_arm"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "source_sha256_lf": "96ef2270457c303e1119d323fbc2012c9b710f121d8b9e195252d1d0db9c121f",
+    "world_sha256": "99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7",
+    "elf_sha256": "ad8da0bf6a2354dc96330c0adb7a7987c55d8cb32485ae570c6f59f2479390d3"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "guest_binary_sha256": "ad8da0bf6a2354dc96330c0adb7a7987c55d8cb32485ae570c6f59f2479390d3",
+  "wire_fixtures": {
+    "requests": [
+      "LWARM1 old-session 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 1 0.01 OPEN A B 1 0.10000000000000001 1 1 1 0",
+      "LWARM1 arm-wire-fixture 0000000000000000000000000000000000000000000000000000000000000000 1 0.01 OPEN A B 1 0.10000000000000001 1 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 9 0.01 OPEN A B 1 0.10000000000000001 1 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 1 0.01 OPEN A B 1 0.10000000000000001 1 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 2 0.02 MOVE A B 0 0.10000000000000001 0 0 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 3 0.029999999999999999 MOVE A B 1 0.074899999999999994 0 0 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 4 0.040000000000000001 MOVE A B 1 0.10000000000000001 0 0 0 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 5 0.050000000000000003 MOVE A B 1 0.10000000000000001 0 0 1 101",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 6 0.059999999999999998 MOVE A B 1 0.10000000000000001 0 0 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 7 0.070000000000000007 OPEN A B 1 0.01 0 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 8 0.080000000000000002 OPEN A B 1 0.01 1 0 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 9 0.089999999999999997 OPEN A B 1 0.01 1 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 10 0.10000000000000001 MOVE B A 1 0.10000000000000001 0 0 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 11 0.11 OPEN B A 1 0.01 1 1 1 0",
+      "LWARM1 arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 11 0.11 OPEN B A 1 0.01 1 1 1 0"
+    ],
+    "replies": [
+      "LWARM1 READY arm-wire-fixture 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 136482840 136474647",
+      "LWARM1 STOP arm-wire-fixture 1 INVALID",
+      "LWARM1 STOP arm-wire-fixture 1 INVALID",
+      "LWARM1 STOP arm-wire-fixture 9 INVALID",
+      "LWARM1 C arm-wire-fixture 1 0 0 PHASE_ORDER",
+      "LWARM1 C arm-wire-fixture 2 0 0 BILATERAL_GRIP",
+      "LWARM1 C arm-wire-fixture 3 0 0 LIFT_CLEARANCE",
+      "LWARM1 C arm-wire-fixture 4 0 0 STATION_OCCUPIED",
+      "LWARM1 C arm-wire-fixture 5 0 0 STALE_SAMPLE",
+      "LWARM1 C arm-wire-fixture 6 1 0 TRAVEL_GRANTED",
+      "LWARM1 C arm-wire-fixture 7 0 0 ALIGNMENT",
+      "LWARM1 C arm-wire-fixture 8 0 0 RECEIVER_SUPPORT",
+      "LWARM1 C arm-wire-fixture 9 0 1 RELEASE_GRANTED",
+      "LWARM1 C arm-wire-fixture 10 1 0 TRAVEL_GRANTED",
+      "LWARM1 C arm-wire-fixture 11 0 1 RELEASE_GRANTED",
+      "LWARM1 STOP arm-wire-fixture 11 INVALID",
+      "LWARM1 END arm-wire-fixture 11"
+    ],
+    "wrong_world_exit": 6
+  },
+  "host_lease_ms": 100,
+  "transport": "QNX Neutrino MsgSend/MsgReceive/MsgReply; 100 ms send/reply TimerTimeout",
+  "intake_pid": 136552472,
+  "governor_pid": 136544279,
+  "ready_line": "LWARM1 READY bench-arm-df60802af7791ddd 99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7 136552472 136544279",
+  "end_line": "LWARM1 END bench-arm-df60802af7791ddd 2400",
+  "samples": 2400,
+  "transition_grants": [
+    {
+      "seq": 571,
+      "sim_s": 5.71,
+      "request": "MOVE",
+      "origin": "A",
+      "destination": "B"
+    },
+    {
+      "seq": 972,
+      "sim_s": 9.72,
+      "request": "OPEN",
+      "origin": "A",
+      "destination": "B"
+    },
+    {
+      "seq": 1443,
+      "sim_s": 14.43,
+      "request": "MOVE",
+      "origin": "B",
+      "destination": "A"
+    },
+    {
+      "seq": 1844,
+      "sim_s": 18.44,
+      "request": "OPEN",
+      "origin": "B",
+      "destination": "A"
+    }
+  ],
+  "process_exit": 0,
+  "wire_sha256": "2485521b77be5d8e6f7f99bb84dbc698621e43403941ffe876f130fbc6e49d84"
+}

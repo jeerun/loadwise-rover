@@ -1,0 +1,236 @@
+{
+  "schema": "loadwise-outbound-arm-audit/1",
+  "status": "PASS",
+  "run_id": "bench-arm-df60802af7791ddd",
+  "runs": {
+    "native": {
+      "run_id": "bench-arm-df60802af7791ddd",
+      "mode": "native-lockstep",
+      "step_s": 0.001,
+      "part_mass_kg": 0.18,
+      "samples": 2400,
+      "frames": 1200,
+      "contact_packets": 19418,
+      "transition_grants": [
+        [
+          "MOVE",
+          "A",
+          "B",
+          5.71
+        ],
+        [
+          "OPEN",
+          "A",
+          "B",
+          9.72
+        ],
+        [
+          "MOVE",
+          "B",
+          "A",
+          14.43
+        ],
+        [
+          "OPEN",
+          "B",
+          "A",
+          18.44
+        ]
+      ],
+      "legs": [
+        {
+          "origin": "A",
+          "destination": "B",
+          "min_carry_clearance_m": 0.11757681540263842,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7196112092023179,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.96002428107582,
+            4.840500844908566
+          ],
+          "target_error_m": 0.0005014331391913018,
+          "release_s": 9.72
+        },
+        {
+          "origin": "B",
+          "destination": "A",
+          "min_carry_clearance_m": 0.11757682192294694,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7194193411532653,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.239845927258905,
+            4.840955109989809
+          ],
+          "target_error_m": 0.0009674572353251901,
+          "release_s": 18.44
+        }
+      ],
+      "mission": "A TO B TO A"
+    },
+    "native-clamp-open": {
+      "run_id": "bench-arm-d8982cb743a66a61",
+      "mode": "native-lockstep",
+      "step_s": 0.001,
+      "part_mass_kg": 0.18,
+      "samples": 2400,
+      "frames": 1200,
+      "contact_packets": 9035,
+      "transition_grants": [],
+      "legs": [],
+      "mission": "HELD AT A",
+      "max_planar_motion_m": 7.160723346098895e-15,
+      "blocked_attempts": 1830
+    },
+    "host-1ms": {
+      "run_id": "bench-arm-f45ae79345cbcfe5",
+      "mode": "host-reference",
+      "step_s": 0.001,
+      "part_mass_kg": 0.18,
+      "samples": 2400,
+      "frames": 1200,
+      "contact_packets": 19418,
+      "transition_grants": [
+        [
+          "MOVE",
+          "A",
+          "B",
+          5.71
+        ],
+        [
+          "OPEN",
+          "A",
+          "B",
+          9.72
+        ],
+        [
+          "MOVE",
+          "B",
+          "A",
+          14.43
+        ],
+        [
+          "OPEN",
+          "B",
+          "A",
+          18.44
+        ]
+      ],
+      "legs": [
+        {
+          "origin": "A",
+          "destination": "B",
+          "min_carry_clearance_m": 0.1175768154026382,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7196112092023108,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.96002428107581,
+            4.840500844908566
+          ],
+          "target_error_m": 0.0005014331391909578,
+          "release_s": 9.72
+        },
+        {
+          "origin": "B",
+          "destination": "A",
+          "min_carry_clearance_m": 0.11757682192294694,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7194193411532653,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.2398459272589,
+            4.840955109989809
+          ],
+          "target_error_m": 0.0009674572353263217,
+          "release_s": 18.44
+        }
+      ],
+      "mission": "A TO B TO A"
+    },
+    "host-0p5ms": {
+      "run_id": "bench-arm-55e2da0ae29aab1b",
+      "mode": "host-reference",
+      "step_s": 0.0005,
+      "part_mass_kg": 0.18,
+      "samples": 2400,
+      "frames": 1200,
+      "contact_packets": 38842,
+      "transition_grants": [
+        [
+          "MOVE",
+          "A",
+          "B",
+          5.71
+        ],
+        [
+          "OPEN",
+          "A",
+          "B",
+          9.72
+        ],
+        [
+          "MOVE",
+          "B",
+          "A",
+          14.43
+        ],
+        [
+          "OPEN",
+          "B",
+          "A",
+          18.44
+        ]
+      ],
+      "legs": [
+        {
+          "origin": "A",
+          "destination": "B",
+          "min_carry_clearance_m": 0.11757705103681726,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7196046439439373,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.960012179577944,
+            4.842997963564111
+          ],
+          "target_error_m": 0.0029979883044893925,
+          "release_s": 9.72
+        },
+        {
+          "origin": "B",
+          "destination": "A",
+          "min_carry_clearance_m": 0.11757705023124898,
+          "bilateral_fraction": 1.0,
+          "carried_planar_m": 0.7194089667503355,
+          "carry_samples": 280,
+          "seated_ungripped_samples": 16,
+          "released_xy_m": [
+            39.2399992310826,
+            4.842857819064456
+          ],
+          "target_error_m": 0.002857819167897386,
+          "release_s": 18.44
+        }
+      ],
+      "mission": "A TO B TO A"
+    }
+  },
+  "step_comparison": {
+    "max_carry_height_change_m": 2.3563417883565307e-07,
+    "max_setdown_xy_change_m": 0.002497147978418825,
+    "max_transition_time_change_s": 0.0,
+    "bounds_m_m_s": [
+      0.004,
+      0.012,
+      0.1
+    ]
+  },
+  "native_audit_sha256": "71dc771c6155545cc926ff44ddcbb88261f116b9ee7dfcf6a8161d562f548cc5"
+}

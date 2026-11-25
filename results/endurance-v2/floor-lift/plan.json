@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-floor-lift-plan/1",
+  "frame": "Factory metres, east +X, north +Y and up +Z; the shelf height is its upper surface.",
+  "hall": "results/endurance-v2/outbound-dispatch/outfeed/world.sdf",
+  "model": "endurance-v2",
+  "profile": "low_centered",
+  "start_xy_m": [25.35, -2.8],
+  "platform_center_xy_m": [27.65, -2.8],
+  "platform_size_m": [1.52, 1.06, 0.045],
+  "platform_mass_kg": 35.0,
+  "platform_low_top_m": 0.055,
+  "platform_max_stroke_m": 0.70,
+  "platform_effort_limit_n": 1650,
+  "platform_speed_limit_mps": 0.18,
+  "ramp_top_xz_m": [[26.17, 0.0], [26.89, 0.055]],
+  "ramp_width_m": 1.06,
+  "shelf_top_xyz_m": [27.65, -1.79, 0.95],
+  "shelf_size_m": [1.28, 0.58, 0.06],
+  "cargo_deck_above_floor_m": 0.26,
+  "request_heights_m": {"nominal": 0.95, "too-high": 1.20},
+  "duration_s": 17.0,
+  "control_interval_s": 0.02,
+  "physics_step_s": 0.001,
+  "gates": {
+    "max_chassis_speed_to_start_mps": 0.030, "min_stationary_time_s": 0.32,
+    "max_board_centre_error_m": 0.040, "wheel_edge_margin_m": 0.030,
+    "max_tire_deck_gap_m": 0.004, "wheel_contact_memory_s": 0.10,
+    "height_tolerance_m": 0.010, "max_hold_speed_mps": 0.012,
+    "terminal_hold_s": 1.0, "min_all_wheel_contact_fraction": 0.95,
+    "refused_max_motion_m": 0.003,
+    "scope": "All four tires board by their finite wheel efforts. Only the detachable-free mechanism is the guided whole-vehicle platform. Cargo stays locked on the rover. No shelf unloading is modeled."
+  }
+}

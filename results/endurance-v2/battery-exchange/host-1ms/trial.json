@@ -1,0 +1,29 @@
+{
+  "schema": "loadwise-battery-exchange/1",
+  "run_id": "exchange-974e336b19840746",
+  "mode": "host-reference",
+  "controller": "host commission reference",
+  "actuator_owner": "host bounded force servos",
+  "simulation": "Gazebo Harmonic / DART",
+  "step_s": 0.001,
+  "wrong_id": false,
+  "physical_samples": 1800,
+  "pose_frames": 900,
+  "source_revision": "1e3061ccf1198df6b460109296c6eddc1a5c25d1",
+  "dirty": true,
+  "sources_sha256_lf": {
+    "sim/battery_exchange.py": "66323c575f816b852c848ec549668cd914acb1fa703ee5e8cc2668bc401a30f4",
+    "sim/outbound_arm.py": "cd60a53be7b09a51f5442bf0747ef96450bb61e53fb116386d8d3273a7140d95",
+    "gazebo_bridge/battery_exchange.py": "9a0fb7b672c7f812a6e35989211cf09f1beeb11c2b1562344e6b4f34f5d5cb14",
+    "runtime/battery_interlock.py": "8500763da796dda2f49180858a424ca17c403ecdfa63e7facbe818810c6e78cc",
+    "runtime/battery_interlock.cpp": "160ab7806580dc8b4e6f45c0209250d5a7bbb9ad95f24c9ca0065699cbfd9b49",
+    "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553"
+  },
+  "files": {
+    "world.sdf": "d4dda602263fe9f62b3693b4e308d922cc227e8447a72ab649891a0b218039fc",
+    "plan.json": "852200776897d43f7cf7c6c9076d31fbc6bfcf924c941ea13c9e810388329eeb",
+    "trace.csv": "5f8a0de0434716a465ec43dd7c7eede2d413ca0514f80a9dfe2b30a361a0eb8f",
+    "poses.json.gz": "708c8a29902499cc8f73a21e4ada800fa6e6241e355bf6e6b3fd5b759ff242e7",
+    "contact-packets.json.gz": "0f8b5d940b50e502301837c34e07d62accfe6a477621d1791adf48101e9bceb9"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "loadwise-scara-permit-audit/1",
+  "status": "PASS",
+  "runs": {
+    "native": {
+      "run_id": "bench-arm-df60802af7791ddd",
+      "world_sha256": "99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7",
+      "native_sha256": "d52c48406479fa4a2255b8566a3195b4924a438f26b0d9f05f8f6b33a69d2f44",
+      "trial_sha256": "c27e7fb207d4587cf25788c324b9d092405b8c3f5e3b995794c1366a9c843504",
+      "guest_elf_sha256": "ad8da0bf6a2354dc96330c0adb7a7987c55d8cb32485ae570c6f59f2479390d3",
+      "control_samples": 2400,
+      "physical_part_pose_joins": 1200,
+      "approved_transitions": [
+        {
+          "seq": 571,
+          "sim_s": 5.71,
+          "request": "MOVE",
+          "origin": "A",
+          "destination": "B"
+        },
+        {
+          "seq": 972,
+          "sim_s": 9.72,
+          "request": "OPEN",
+          "origin": "A",
+          "destination": "B"
+        },
+        {
+          "seq": 1443,
+          "sim_s": 14.43,
+          "request": "MOVE",
+          "origin": "B",
+          "destination": "A"
+        },
+        {
+          "seq": 1844,
+          "sim_s": 18.44,
+          "request": "OPEN",
+          "origin": "B",
+          "destination": "A"
+        }
+      ],
+      "denied_transition_ticks": 0,
+      "host_expired": 0,
+      "open_fault": false
+    },
+    "native-clamp-open": {
+      "run_id": "bench-arm-d8982cb743a66a61",
+      "world_sha256": "99ee80645b63b2964e78fcadf3dae619cc5319028f1fa75fc924f690a0cc6da7",
+      "native_sha256": "4e83cee897869812a46799e89ac2220f2e0fd09b4f662ae6bebbe36f3b583ea5",
+      "trial_sha256": "d806daf5fa57be4b53b0242103f9c9d2de21d3ab743e9318d3cde7bdffe589ed",
+      "guest_elf_sha256": "ad8da0bf6a2354dc96330c0adb7a7987c55d8cb32485ae570c6f59f2479390d3",
+      "control_samples": 2400,
+      "physical_part_pose_joins": 1200,
+      "approved_transitions": [],
+      "denied_transition_ticks": 1830,
+      "host_expired": 0,
+      "open_fault": true
+    }
+  }
+}

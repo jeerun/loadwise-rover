@@ -1,0 +1,46 @@
+{
+  "schema": "loadwise-battery-station-qnx/1",
+  "run_id": "exchange-a6fd79f39825c411",
+  "world_sha256": "d4dda602263fe9f62b3693b4e308d922cc227e8447a72ab649891a0b218039fc",
+  "status": "complete",
+  "guest_clock": "CLOCK_MONOTONIC",
+  "pulse_interval_ms": 50,
+  "watchdog_ms": 500,
+  "host_lease_ms": 100,
+  "build": {
+    "model": "outbound-e-exchange/1",
+    "world_sha256": "d4dda602263fe9f62b3693b4e308d922cc227e8447a72ab649891a0b218039fc",
+    "elf_sha256": "00ff9638e419e810e619912d77cc91a9cb497b59f8c9bf7146d61e8030bc42e4",
+    "source_sha256_lf": "160ab7806580dc8b4e6f45c0209250d5a7bbb9ad95f24c9ca0065699cbfd9b49",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "target": "gcc_ntox86_64",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/outbound-battery-qnx",
+      "runtime/battery_interlock.cpp",
+      "-o",
+      "build/outbound-battery-qnx/battery_interlock"
+    ]
+  },
+  "guest_elf_sha256": "00ff9638e419e810e619912d77cc91a9cb497b59f8c9bf7146d61e8030bc42e4",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "ready": "LWBAT1 READY exchange-a6fd79f39825c411 d4dda602263fe9f62b3693b4e308d922cc227e8447a72ab649891a0b218039fc 139165720 139157527",
+  "intake_pid": 139165720,
+  "governor_pid": 139157527,
+  "end": "LWBAT1 END exchange-a6fd79f39825c411 1800 124",
+  "guest_pulses": 124,
+  "samples": 1800,
+  "exit_code": 0,
+  "wire_sha256": "47e1d8ae28662e519b99b28941564f4a2eeebbb2ecf8093a1c46ca5fb2ba646f"
+}

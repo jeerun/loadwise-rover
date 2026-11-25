@@ -1,0 +1,47 @@
+{
+  "schema": "loadwise-outbound-service-audit/1",
+  "status": "PASS",
+  "run_id": "scout-service-4f943f9a1d7db455",
+  "mode": "native-lockstep",
+  "wheel_owner": "QNX",
+  "arm_owner": "host neutral finite joint servos",
+  "gates": {
+    "entered": true,
+    "clearance": true,
+    "held": true,
+    "balanced": true,
+    "wheel_support": true
+  },
+  "physical_samples": 650,
+  "native_wheel_decisions": 1300,
+  "control_samples": 1300,
+  "links_per_frame": 13,
+  "duration_s": 13.0,
+  "body_mass_kg": 70.964,
+  "cargo_kg": 0,
+  "slot_width_m": 0.94,
+  "final_axle_xy_m": [
+    35.7,
+    -1.9662614
+  ],
+  "axle_travel_m": 2.1662614,
+  "endpoint_error_m": 0.0337386,
+  "first_whole_machine_inside_s": 6.24,
+  "peak_pitch_deg": 2.711551,
+  "maximum_hold_speed_mps": 0.0019248,
+  "minimum_clearance_m": {
+    "west": 0.085,
+    "east": 0.085
+  },
+  "minimum_fixture_clearance_m": 0.085,
+  "maximum_tire_floor_gap_m": 2.72e-05,
+  "tire_contact_windows": {
+    "left": 650,
+    "right": 650
+  },
+  "peak_wheel_torque_nm": 0.943298,
+  "trial_sha256": "35b485f82dfb5d454b1df488ae97efcac5d01a5a7afbf8fe9d9a03f0f2b74b27",
+  "native_sha256": "355795d79651788c55e942cbdbfb604ccdce5e695f2382c81f5bf0613a372f1a",
+  "plan_sha256": "791761786ed569f8c3a54aac4681e95b68cd6d8352d7fe62c609bb6177ed5425",
+  "world_sha256": "f4ed957b67ef5f8a7690c723d219ee07ed9ffc5d7148573fdf538f47e87aa308"
+}
