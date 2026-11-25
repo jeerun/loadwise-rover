@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carton transfer · LoadWise Rover</title>
+<style>
+:root{color-scheme:dark;--floor:#132021;--panel:#1b2a2b;--line:#42504e;--light:#f4f1e7;--mute:#bfcbc4;--amber:#efb173;--active:#b9d6bd;font:15px/1.45 system-ui,sans-serif;color:var(--light);background:var(--floor)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{min-height:52px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(14px,3.5vw,60px)}
+.brand{white-space:nowrap;font-weight:750}.brand b{display:inline-block;background:var(--amber);color:#172021;padding:0 5px;margin-right:8px;font:italic 700 15px monospace}header nav{display:flex;gap:clamp(12px,2vw,30px);font-size:13px}header a{display:inline-flex;align-items:center;min-height:44px}
+main{max-width:1840px;margin:auto;padding:clamp(14px,2.5vw,38px) clamp(10px,3.5vw,60px) 36px}h1,h2,h3,p,dl,figure{margin:0}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}.intro .address{font:600 12px/1.45 ui-monospace,monospace;color:var(--amber)}
+h1{font:500 clamp(36px,4.3vw,69px)/1.05 Georgia,serif;letter-spacing:-.05em;margin-top:3px}
+.tabs,.switch,.scenes{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.tabs button,.switch button,.scenes button{background:none;color:var(--mute);border:1px solid var(--line);border-radius:3px;min-height:40px;padding:6px 13px;font-size:13px;font-weight:600}
+button[aria-pressed=true]{background:#e5d9be;color:#162222;border-color:#e5d9be}button:disabled{opacity:.48;cursor:default}
+.station{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,23vw,365px);border:1px solid var(--line);background:var(--panel)}
+.record{min-width:0;border-right:1px solid var(--line)}#screen{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:#0d1515}
+#screen video,#screen img,#screen svg{width:100%;height:100%;display:block;object-fit:contain}#elevation{background:#e8e8da}
+.viewbar{min-height:47px;padding:4px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#viewCaption{font:13px/1.3 ui-monospace,monospace;color:var(--mute)}.switch button{min-height:35px}
+.transport{display:grid;grid-template-columns:auto minmax(30px,1fr) auto;gap:12px;align-items:center;padding:10px 12px}.transport button{background:var(--amber);color:#142223;font-weight:700;width:85px;border:0;border-radius:3px;min-height:44px}.transport input{width:100%;height:36px;accent-color:var(--amber);cursor:pointer}
+#clock{font:600 15px ui-monospace,monospace;min-width:68px;text-align:right}.scenes{padding:0 12px 11px;gap:7px}.scenes button{min-height:32px;padding:3px 9px;font-size:12px}
+.telemetry{padding:clamp(14px,1.55vw,25px);min-width:0}.label,dt,.note{color:var(--mute)}.label{font-size:13px}.phaseTitle{font:550 clamp(24px,2.3vw,39px)/1.12 Georgia,serif;letter-spacing:-.035em;margin-top:5px}#phase{display:inline-block;color:var(--amber);font:650 12px/1.4 ui-monospace,monospace;margin:6px 0 11px}.why{min-height:2.9em;line-height:1.4}
+.telemetry h3,.outcome h2{font-size:15px}.telemetry h3{margin-top:19px;margin-bottom:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.grid>div{border-top:1px solid var(--line);padding:7px 0}.grid dt,.contacts dt{font-size:12px}.grid dd,.contacts dd{margin:4px 0 0;font:600 15px/1.25 ui-monospace,monospace}
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}.contacts>div{border-top:1px solid var(--line);padding:6px 0}.contacts dd{font:600 13px/1.2 system-ui}.contacts dd::before{content:"";display:inline-block;width:7px;height:7px;border:1px solid #91a09b;margin-right:6px;border-radius:50%}.contacts dd[data-contact="1"]{color:var(--active)}.contacts dd[data-contact="1"]::before{background:var(--active);border-color:var(--active)}.note{font-size:12px;margin-top:5px}
+.outcome{display:grid;grid-template-columns:1.5fr repeat(3,1fr);margin:18px 0 0;border-block:1px solid var(--line)}.outcome>div{padding:12px clamp(6px,1vw,16px);border-left:1px solid var(--line)}.outcome>div:first-child{border:0;padding-left:0}.outcome p{color:var(--mute);margin-top:3px;font-size:13px}.outcome span{display:block;font-size:12px;color:var(--mute)}.outcome strong{font:600 clamp(18px,1.7vw,28px)/1.3 ui-monospace,monospace;letter-spacing:-.035em}
+details{margin-top:12px}summary{padding:8px 0;cursor:pointer;font-weight:650}details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:13px}details dd{overflow-wrap:anywhere;margin:0;font-family:ui-monospace,monospace}.scope{margin-top:10px;color:var(--mute);font-size:13px;max-width:100ch}
+.history{border-top:1px solid var(--line);padding:9px 12px 5px}.history figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--mute);font-size:12px}.history output{color:var(--light);font:600 13px ui-monospace,monospace}#heightPlot{width:100%;height:90px;display:block;overflow:visible;touch-action:pan-y}
+[hidden]{display:none!important}
+@media(max-width:850px){.station{grid-template-columns:minmax(0,1fr)}.record{border-right:0;border-bottom:1px solid var(--line)}.telemetry{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.state{grid-column:1/-1}.why{min-height:0}.telemetry h3{margin-top:12px}.tabs button,.switch button,.scenes button{min-height:44px}}
+@media(max-width:540px){header{padding:0 10px;gap:8px;font-size:13px}header nav{gap:9px;font-size:11px}main{padding:14px 7px 24px}.intro{margin-bottom:8px;gap:12px}.intro h1{font-size:37px}.tabs button{font-size:12px;padding:5px 10px}.telemetry{grid-template-columns:1fr}.transport{padding:7px;gap:7px}.transport button{width:68px}.scenes{padding:0 7px 8px;gap:4px}.scenes button{padding:3px 6px}.viewbar{padding:3px 6px}.switch button{padding:4px 8px;font-size:12px}#viewCaption{font-size:10px}.outcome{grid-template-columns:repeat(3,1fr)}.outcome>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:8px 0}.outcome>div:nth-child(2){border-left:0;padding-left:0}.outcome span{font-size:11px}.outcome strong{font-size:16px}details dl{grid-template-columns:1fr;gap:2px}details dd{margin-bottom:5px}}
+</style></head><body>
+<header><span class="brand"><b>///</b>LoadWise Rover</span><nav aria-label="Workcell navigation"><a id="backRack" href="Shipping-Rack-Camera.html?carton=F-N1-L1-B1">Rack camera</a><a id="openFleet" href="Fleet-Dispatch.html?section=F&amp;carton=F-N1-L1-B1">Fleet map</a></nav></header>
+<main id="desk"><div class="intro"><div><p class="address">Shipping F / Rack N1 / Tier 1 / Bay 1</p><h1>Carton transfer</h1></div>
+<div class="tabs" role="group" aria-label="Recorded shelf trial"><button id="adapted">Slotted shelf</button><button id="flat">Original flat shelf</button></div></div>
+<section class="station" aria-label="Recorded QNX and Gazebo transfer">
+<div class="record"><figure><div id="screen"><img id="still" width="3840" height="2160" alt="Recorded Shipping F station carrying the selected carton toward the receiver"><video id="movie" muted playsinline preload="metadata" hidden aria-label="Path-traced replay of the Gazebo transfer"></video>
+<svg id="elevation" hidden viewBox="0 0 960 540" role="img" aria-label="Side elevation using recorded link poses and the physical shelf and fork geometry"></svg></div>
+<figcaption class="viewbar"><span id="viewCaption"></span><div class="switch" role="group" aria-label="Camera view"><button id="heroFrame">4K still</button><button id="filmView">RTX film</button><button id="sideView">Side elevation</button></div></figcaption></figure>
+<div class="transport"><button id="play" type="button">Play</button><input id="scrub" type="range" min="0" max="519" step="1" aria-label="Recorded simulation time"><output id="clock" for="scrub"></output></div>
+<div class="scenes" id="events" role="group" aria-label="Jump to recorded phase"></div>
+<figure class="history"><figcaption><span id="heightDatum"></span><output id="heightValue"></output></figcaption>
+<svg id="heightPlot" role="img" aria-label="Measured carton height over the recorded run. The marker follows the selected instant."></svg></figure></div>
+<aside class="telemetry"><div class="state"><p class="label">QNX motion command</p><h2 id="phaseTitle" class="phaseTitle"></h2><code id="phase"></code><p id="why" class="why"></p></div>
+<div><h3>Applied actuation</h3><dl class="grid"><div><dt>Reach effort</dt><dd id="reachForce"></dd></div><div><dt>Mast effort</dt><dd id="mastForce"></dd></div><div><dt>Carton bottom</dt><dd id="bottom"></dd></div><div><dt>QNX sequence</dt><dd id="seq"></dd></div></dl></div>
+<div><h3>Observed contact</h3><dl class="contacts"><div><dt>Left tine</dt><dd id="contact-left"></dd></div><div><dt>Right tine</dt><dd id="contact-right"></dd></div><div><dt>Shelf</dt><dd id="contact-donor"></dd></div><div><dt>Receiver</dt><dd id="contact-receiver"></dd></div></dl><p class="note" id="contactNote"></p></div></aside></section>
+<section class="outcome" aria-label="Measured trial outcome"><div><h2>Measured outcome</h2><p id="outcome"></p></div><div><span>Channel clearance</span><strong id="clearance"></strong></div><div><span>Carton travel</span><strong id="travel"></strong></div><div><span>Peak rise from stock height</span><strong id="lift"></strong></div></section>
+<details id="evidence"><summary>Recording and native reply</summary><dl><dt>Run ID</dt><dd id="runId"></dd><dt>Recorded guest</dt><dd id="guest"></dd><dt>Compiler</dt><dd id="compiler"></dd><dt>QNX reply</dt><dd id="wire"></dd><dt>World SHA-256</dt><dd id="worldHash"></dd><dt>QNX executable SHA-256</dt><dd id="elfHash"></dd><dt>Wire journal SHA-256</dt><dd id="wireHash"></dd></dl></details>
+<p class="scope" id="scope"></p></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id),data=JSON.parse(byId("data").textContent),desk=byId("desk"),movie=byId("movie"),still=byId("still"),diagram=byId("elevation");
+const labels={CHECK:["Inspect the shelf","The governor is waiting for the carton to settle on its source support."],INSERT:["Insert the forks","The shelf has enough clearance for the tines. QNX extends the horizontal carriage."],LIFT:["Lift the carton","The carriage has reached the source. QNX raises the fork assembly."],RETRACT:["Carry to the receiver","Both tines have registered contact. QNX draws the raised carton out of the rack."],LOWER:["Lower onto the receiver","The carriage has reached the receiving bay. QNX lowers the mast."],WITHDRAW:["Withdraw the forks","The receiver is supporting the carton. QNX retracts the empty forks."],PLACED:["Transfer complete","The receiver supports the carton and the fork carriage has returned home."],CLEARANCE_HOLD:["Hold position","The original shelf leaves too little space for the tines. QNX holds the carriage at home."]};
+let active="native",view="film",index=data.hero,showStill=true,playing=false,start=0,token=0;
+const ns="http://www.w3.org/2000/svg";
+function svg(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n}
+const chart=byId("heightPlot");
+const heightMm=f=>(f.bottom-data.support_top_m)*1000;
+const recordedRows=Object.values(data.cases).flatMap(c=>c.frames);
+const minMm=Math.min(0,Math.floor(Math.min(...recordedRows.map(heightMm))/25)*25);
+const maxMm=Math.max(25,Math.ceil(Math.max(...recordedRows.map(heightMm))/25)*25);
+const chartEnd=Math.ceil(Math.max(...recordedRows.map(f=>f.t)));
+let chartX,chartY,chartCursor;
+function buildChart(){
+  const width=Math.max(200,chart.clientWidth),left=31,right=width-12,top=9,bottom=65;
+  const rows=data.cases[active].frames;
+  chartX=t=>left+(right-left)*t/chartEnd;
+  chartY=h=>bottom-(bottom-top)*(h-minMm)/(maxMm-minMm);
+  chart.replaceChildren();chart.setAttribute("viewBox","0 0 "+width+" 90");
+  Object.assign(chart.dataset,{minMm,maxMm,case:active,startS:0,endS:chartEnd});
+  const axis=svg("g",{fill:"#c0cac2","font-size":10,"font-family":"ui-monospace,monospace"});
+  for(let mm=minMm;mm<=maxMm;mm+=25){
+    const y=chartY(mm);
+    axis.append(svg("path",{d:"M"+left+" "+y+" H"+right,stroke:mm?"#3a4747":"#798681","stroke-width":1}),
+                svg("text",{x:left-5,y:y+3,"text-anchor":"end"},mm));
+  }
+  for(const t of [0,Math.round(chartEnd/2),chartEnd]){
+    const align=t===0?"start":t===chartEnd?"end":"middle";
+    axis.append(svg("text",{x:chartX(t),y:82,"text-anchor":align},t+" s"));
+  }
+  const points=rows.map(f=>chartX(f.t)+","+chartY(heightMm(f))).join(" ");
+  chart.append(axis,svg("polyline",{id:"heightTrace",points,fill:"none",stroke:"#a4c8ba","stroke-width":2}));
+  chartCursor=svg("g",{id:"heightCursor"});chartCursor.append(svg("line",{"y1":top,"y2":bottom,stroke:"#e9ba85","stroke-width":1}),svg("circle",{r:3.4,fill:"#e9ba85",stroke:"#142223"}));
+  chart.append(chartCursor);
+  cursor(rows[index]);
+}
+function cursor(f){
+  const x=chartX(f.t),y=chartY(heightMm(f));
+  chartCursor.setAttribute("transform","translate("+x+" 0)");chartCursor.lastChild.setAttribute("cy",y);
+  Object.assign(chartCursor.dataset,{index,seq:f.seq,timeS:f.t,heightMm:heightMm(f)});
+  byId("heightValue").textContent=heightMm(f).toFixed(1)+" mm";
+}
+const X=y=>38+(y-2.72)*172,Z=z=>413-z*172;
+function hull(points){
+  const ordered=points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const edge=pts=>{const h=[];for(const p of pts){while(h.length>1&&cross(h.at(-2),h.at(-1),p)<=0)h.pop();h.push(p)}return h.slice(0,-1)};
+  return edge(ordered).concat(edge([...ordered].reverse()));
+}
+function point(v,p){
+  if(!p)return [X(v[1]),Z(v[2])];
+  const [x,y,z]=v,[,py,pz,a,b,c,w]=p,tx=2*(b*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-b*x);
+  return [X(py+y+w*ty+c*tx-a*tz),Z(pz+z+w*tz+a*ty-b*tx)];
+}
+let parts=[],cartonText,leader;
+function initDiagram(){
+  diagram.replaceChildren();const group=svg("g",{"font-family":"system-ui","font-size":18,fill:"#455655"});
+  group.append(svg("text",{x:36,y:47,"font-size":26,"font-weight":620,fill:"#243738"},"Station side elevation"));
+  group.append(svg("text",{x:36,y:76},"Longitudinal section · world Y / Z"));
+  for(const elev of [0,.5,1]){group.append(svg("path",{d:"M40 "+Z(elev)+" H929",stroke:elev?"#c8ccbe":"#64716b","stroke-dasharray":elev?"4 7":"none"}));group.append(svg("text",{x:41,y:Z(elev)-6,"font-size":13},elev.toFixed(1)+" m"))}
+  diagram.append(group);parts=[];
+  const palette={donor:"#597f78",receiver:"#62857d",travel:"#334c50",fork:"#455c65",selected_carton:"#bd8957"};
+  for(const shape of data.cases[active].parts){
+    const color=palette[shape.model]||palette[shape.link];const poly=svg("polygon",{fill:color,stroke:"#253c3e","stroke-width":1.05});
+    const item={shape,poly};parts.push(item);diagram.append(poly);
+  }
+  const signs=svg("g",{"font-family":"system-ui","font-size":17,"font-weight":650,fill:"#3c5652"});
+  for(const [y,name] of [[data.receiver_y,"Receiver"],[data.source_y,"Rack N1"]]){
+    signs.append(svg("path",{d:"M"+X(y)+" 421 v12",stroke:"#4e655e"}));signs.append(svg("text",{x:X(y),y:457,"text-anchor":"middle"},name))}
+  signs.append(svg("text",{x:36,y:511,"font-size":15,"font-weight":500},"Forks and carton projected from their measured poses"));
+  diagram.append(signs);leader=svg("path",{stroke:"#965523","stroke-width":1.5,fill:"none"});cartonText=svg("text",{"text-anchor":"middle",fill:"#78451f","font-family":"ui-monospace,monospace","font-size":18,"font-weight":700},data.slot);
+  diagram.append(leader,cartonText);
+}
+function draw(f){for(const {shape,poly} of parts){const p=shape.i<0?null:f.poses[shape.model][shape.i],corners=shape.corners.map(v=>point(v,p));
+  poly.setAttribute("points",hull(corners).map(pair=>pair.join(",")).join(" "));
+  if(shape.model==="selected_carton"){const x=X(p[1]),y=Math.min(...corners.map(c=>c[1]));cartonText.setAttribute("x",x);cartonText.setAttribute("y",y-27);leader.setAttribute("d","M"+x+" "+(y-22)+" V"+(y-2));}}}
+function paint(){
+  const current=data.cases[active],f=current.frames[index];desk.dataset.case=active;desk.dataset.view=view;desk.dataset.index=String(index);
+  byId("scrub").value=index;byId("clock").textContent=f.t.toFixed(2)+" s";byId("scrub").setAttribute("aria-valuetext",byId("clock").textContent);
+  byId("phaseTitle").textContent=labels[f.phase][0];byId("why").textContent=f.phase==="CLEARANCE_HOLD"?
+    "The shelf leaves "+Math.round(1000*current.stats.insertion_clearance_m)+" mm beneath the carton. QNX requires "+Math.round(1000*data.minimum_channel_m)+" mm for the "+Math.round(1000*data.fork_thickness_m)+" mm tines.":labels[f.phase][1];
+  byId("phase").textContent=f.phase;byId("seq").textContent=f.seq;
+  cursor(f);
+  byId("reachForce").textContent=f.fy.toFixed(1)+" N";byId("mastForce").textContent=f.fz.toFixed(1)+" N";byId("bottom").textContent=f.bottom.toFixed(3)+" m";
+  for(const [i,c] of ["left","right","donor","receiver"].entries()){const d=byId("contact-"+c);d.dataset.contact=String(f.contacts[i]);d.textContent=f.contacts[i]?"Contact":"Clear"}
+  byId("wire").textContent=f.wire;byId("play").textContent=playing?"Pause":index===current.frames.length-1?"Replay":"Play";
+  still.hidden=view!=="film"||index!==data.hero||!showStill||playing;movie.hidden=view!=="film"||!still.hidden;diagram.toggleAttribute("hidden",view!=="side");
+  if(view==="side")draw(f);
+  byId("viewCaption").textContent=active==="native-flat"?"Original shelf · side recording only":view==="side"?"Recorded simulation · Gazebo side view":still.hidden?"Recorded simulation · RTX film":"Recorded simulation · 4K still";
+  for(const [id,enabled] of [["adapted",active==="native"],["flat",active==="native-flat"],["heroFrame",!still.hidden],["filmView",view==="film"&&still.hidden],["sideView",view==="side"]])
+    byId(id).setAttribute("aria-pressed",String(enabled));
+  byId("filmView").disabled=active!=="native";byId("heroFrame").hidden=active!=="native";
+}
+function stop(){playing=false;token++;movie.pause()}
+function alignVideo(){if(active==="native"&&view==="film"&&movie.readyState>=1&&Math.abs(movie.currentTime-index/data.fps)>1e-5)movie.currentTime=index/data.fps;}
+function go(i){stop();showStill=false;index=Math.max(0,Math.min(data.cases[active].frames.length-1,Number(i)));alignVideo();paint()}
+function setTrial(value){
+  stop();active=value;view=value==="native"?"film":"side";showStill=value==="native"&&index===data.hero;initDiagram();buildChart();const c=data.cases[active],s=c.stats;
+  byId("outcome").textContent=s.transferred?"Carton placed on the receiver.":"Carton stayed on the original shelf.";
+  byId("travel").textContent=s.measured_horizontal_travel_m.toFixed(3)+" m";byId("clearance").textContent=(s.insertion_clearance_m*1000).toFixed(0)+" mm";
+  byId("lift").textContent=s.transferred?(s.peak_bottom_above_nominal_donor_m*1000).toFixed(1)+" mm":"No lift";
+  for(const [id,v] of [["runId",c.run],["worldHash",c.world],["elfHash",c.elf],["wireHash",c.wire_sha256]])byId(id).textContent=v;
+  byId("guest").textContent=c.guest.system+" "+c.guest.release+" · "+c.guest.processor+" · PID "+c.pid;
+  byId("compiler").textContent=c.toolchain;
+  const ev=byId("events");ev.replaceChildren();
+  const picks=s.transferred?[["INSERT","Insertion"],["LIFT","Lift"],["RETRACT","Carry"],["LOWER","Set down"],["WITHDRAW","Withdraw"],["PLACED","Placed"]]:[["CLEARANCE_HOLD","Refusal"]];
+  for(const [phase,label] of picks){const i=c.frames.findIndex(row=>row.phase===phase);if(i<0)continue;const b=document.createElement("button");b.type="button";b.dataset.phase=phase;b.textContent=label;b.onclick=()=>go(i);ev.append(b)}
+  alignVideo();paint();
+}
+function setView(next){if(next==="film"&&active!=="native")return;stop();showStill=false;view=next;alignVideo();paint()}
+async function toggle(){
+  if(playing){stop();paint();return}
+  const last=data.cases[active].frames.length-1;if(index===last)index=0;
+  const session=++token;showStill=false;playing=true;paint();
+  if(view==="film"){
+    alignVideo();
+    try{await movie.play()}catch{if(session===token){setView("side");byId("viewCaption").textContent="Movie unavailable · recorded side view"}return}
+    if(session!==token)return;
+    const next=(_,meta)=>{if(!playing||session!==token)return;
+      index=Math.min(last,Math.floor((meta?.mediaTime??movie.currentTime)*data.fps+1e-6));paint();
+      if("requestVideoFrameCallback" in movie)movie.requestVideoFrameCallback(next);else requestAnimationFrame(next)};
+    if("requestVideoFrameCallback" in movie)movie.requestVideoFrameCallback(next);else requestAnimationFrame(next);
+  }else{
+    start=performance.now()-index*1000/data.fps;
+    const tick=now=>{if(!playing||session!==token)return;index=Math.min(last,Math.floor((now-start)*data.fps/1000));if(index===last)stop();paint();if(playing)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  }
+}
+movie.addEventListener("loadedmetadata",alignVideo);movie.addEventListener("ended",()=>{if(view==="film"&&playing){index=data.cases.native.frames.length-1;stop();paint()}});
+movie.addEventListener("error",()=>{if(active==="native"&&view==="film"&&(playing||index!==data.hero)){setView("side");byId("viewCaption").textContent="Movie unavailable · recorded side view"}});
+byId("adapted").onclick=()=>setTrial("native");byId("flat").onclick=()=>setTrial("native-flat");byId("filmView").onclick=()=>setView("film");byId("sideView").onclick=()=>setView("side");
+byId("heroFrame").onclick=()=>{stop();view="film";index=data.hero;showStill=true;alignVideo();paint()};
+chart.addEventListener("click",e=>{
+  const rows=data.cases[active].frames,x=e.clientX-chart.getBoundingClientRect().left;
+  const t=(x-chartX(0))*chartEnd/(chartX(chartEnd)-chartX(0));
+  go(Math.round((t-rows[0].t)*data.fps));
+});
+new ResizeObserver(buildChart).observe(chart);
+byId("play").onclick=toggle;byId("scrub").oninput=e=>go(e.target.value);
+byId("contactNote").textContent="Solver contacts in the preceding "+Math.round(1000*data.contact_memory_s)+" ms.";
+byId("heightDatum").textContent="Carton bottom relative to "+Math.round(1000*data.support_top_m)+" mm datum";
+byId("scope").textContent="This station-guided fork carriage handled one free "+data.carton_mass_kg+" kg test carton in Gazebo. QNX 8.0 issued reach and mast efforts at 100 Hz. The player shows one registered sample every 50 ms. Carton mass and friction are engineering assumptions.";
+still.src=data.still;movie.src=data.movie;setTrial("native");
+</script></body></html>

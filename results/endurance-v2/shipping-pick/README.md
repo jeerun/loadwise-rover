@@ -8,7 +8,7 @@ A guided fork station retrieved one free carton from slot **F-N1-L1-B1** and pla
 | Original flat shelf surface at this address | Same QNX executable | 1 ms | Insertion held on all 2,600 samples | 0 m |
 | Slotted source and receiver | Windows host build of the controller | 0.5 ms | Carton supported on receiver, fork withdrawn | 1.319926 m |
 
-In the positive native trial, both tines first touched the carton at 7.370 simulated seconds. Its underside rose **72.76 mm above the source support**. Both tines and the receiver registered contact at the 13.529 s handoff. The controller reached `PLACED` at 16.67 s after withdrawing. At the end of the 26 s recording, the carton centre was 0.074 mm from the receiver centre in plan, with at least 100.6 mm of separation from the fork. Changing to the finer host solver changed the peak measured lift by 0.019 mm. These are single-trial simulation results. [Independent physical audit](report.json)
+In the positive native trial, both tines first touched the carton at 7.370 simulated seconds. Its underside reached 0.413755 m above floor, **72.755 mm above its surveyed starting height** (0.341 m) and **73.755 mm above the physical shelf surface** (0.340 m). Both tines and the receiver registered contact at the 13.529 s handoff. The controller reached `PLACED` at 16.67 s after withdrawing. At the end of the 26 s recording, the carton centre was 0.074 mm from the receiver centre in plan, with at least 100.6 mm of separation from the fork. Changing to the finer host solver changed the peak measured lift by 0.019 mm. These are single-trial simulation results. [Independent physical audit](report.json)
 
 The workcell assumes a rigid, uniformly loaded **12 kg** carton measuring 680 × 790 × 490 mm, and a dry contact coefficient of 0.8. Gazebo reported 12 kg for the carton, 18 kg for the reach carriage and 7 kg for the fork assembly. The carton has its own dynamic model, gravity and box collision. During transfer its load path changes from shelf to tines to receiver through solver contacts. The experiment covers the station stroke and the receiving stand. It does not establish carton crush strength, payload capacity, wheeled travel, upper-rack reach or a whole-factory production rate. [Geometry and control assumptions](plan.json) · [Criteria set before acquisition](acceptance.json)
 
@@ -56,7 +56,10 @@ Verify the packaged capture, regenerate the page and check its local browser evi
 
 ```sh
 python -m isaac_bridge.capture_shipping_pick --check
+python -m isaac_bridge.check_shipping_pick_film --check
 python -m operator_ui.export_shipping_pick
 python -m operator_ui.export_shipping_pick --check
 node operator_ui/check_shipping_pick.mjs --check
 ```
+
+The film check compares projected and decoded carton-label positions at three recorded instants. To repeat the decode, pass `--ffmpeg /path/to/ffmpeg` to `isaac_bridge.check_shipping_pick_film`.

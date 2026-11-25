@@ -1,0 +1,393 @@
+{
+  "schema": "loadwise-qnx-coverage-browser/1",
+  "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html",
+  "page_sha256": "e5aaf0475c9dd125ac2435eb0f68ea2c4082bc8e363b658b58c0d2f3e6240190",
+  "fleet_sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
+  "images": {
+    "desktop.jpg": "03252c1caa812cedd1b757b6ad00f6081ec26bdaac0bd743316aaa14111755f7",
+    "phone.jpg": "f5e647d5864e1b39805e1760e693febbad61ca98d3255cfb8a3809fb059457dc"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "fits": true,
+      "opened_groups": [
+        "dispatch",
+        "handling",
+        "rail",
+        "vehicles",
+        "platform"
+      ],
+      "evidence_open": true,
+      "arrived_from_fleet": true,
+      "replay_loaded": true,
+      "shipping_pick": {
+        "placed_run": "shipping-pick-c417f4a540e510ea",
+        "held_run": "shipping-pick-232b1ddf5e46cb05",
+        "phase": "CLEARANCE_HOLD",
+        "slot": "F-N1-L1-B1",
+        "page_sha256": "032cccc644a25a0d4f7a9350bbb7e313274781aca196f84fbd18a2f107f20178"
+      }
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "fits": true,
+      "opened_groups": [
+        "dispatch",
+        "handling",
+        "rail",
+        "vehicles",
+        "platform"
+      ],
+      "evidence_open": true,
+      "arrived_from_fleet": true,
+      "replay_loaded": true,
+      "shipping_pick": {
+        "placed_run": "shipping-pick-c417f4a540e510ea",
+        "held_run": "shipping-pick-232b1ddf5e46cb05",
+        "phase": "CLEARANCE_HOLD",
+        "slot": "F-N1-L1-B1",
+        "page_sha256": "032cccc644a25a0d4f7a9350bbb7e313274781aca196f84fbd18a2f107f20178"
+      }
+    }
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "groups": [
+    "dispatch",
+    "handling",
+    "rail",
+    "vehicles",
+    "platform"
+  ],
+  "items": [
+    {
+      "id": "factory-routes",
+      "group": "dispatch",
+      "measurement": "Across 186 recorded requests, the guest admitted 114 and held 72.",
+      "sources": [
+        "results/endurance-v2/square-dispatch/report.json",
+        "results/endurance-v2/square-dispatch/README.md",
+        "results/endurance-v2/square-dispatch-live/receipt.json"
+      ]
+    },
+    {
+      "id": "passing-bay",
+      "group": "dispatch",
+      "measurement": "Both docked in 11.68 s using the passing bay, versus 13.44 s with hold and release.",
+      "sources": [
+        "results/endurance-v2/traffic/comparison.json",
+        "results/endurance-v2/traffic/README.md"
+      ]
+    },
+    {
+      "id": "shipping-door",
+      "group": "dispatch",
+      "measurement": "The obstruction triggered reopening at 12.22 s. A mechanical jam produced 1,302 hold replies.",
+      "sources": [
+        "results/endurance-v2/shipping-door/native-audit.json",
+        "results/endurance-v2/shipping-door/README.md"
+      ]
+    },
+    {
+      "id": "ground-freight",
+      "group": "dispatch",
+      "measurement": "QNX permitted release of the 120 kg pallet at 29.94 s with a clear doorway and 33.34 s after the obstruction.",
+      "sources": [
+        "results/endurance-v2/ground-freight/audit.json",
+        "results/endurance-v2/ground-freight/README.md"
+      ]
+    },
+    {
+      "id": "packing-passage",
+      "group": "dispatch",
+      "measurement": "The active carrier travelled 6.64 m. Its tail cleared the opening at 3.44 s.",
+      "sources": [
+        "results/endurance-v2/portal-fleet/report.json",
+        "results/endurance-v2/portal-fleet/README.md"
+      ]
+    },
+    {
+      "id": "blind-crossing",
+      "group": "dispatch",
+      "measurement": "With the cart parked, the capped approach cost 3.80 s. With a crossing cart, it stopped and subsequently docked.",
+      "sources": [
+        "results/blind-corner/audit.json",
+        "results/blind-corner/README.md"
+      ]
+    },
+    {
+      "id": "shipping-pick",
+      "group": "handling",
+      "measurement": "The 12 kg carton travelled 1.320 m onto the receiver. The same guest executable held insertion for all 2,600 flat-shelf decisions.",
+      "sources": [
+        "results/endurance-v2/shipping-pick/report.json",
+        "results/endurance-v2/shipping-pick/README.md",
+        "results/endurance-v2/shipping-pick/native/native.json"
+      ]
+    },
+    {
+      "id": "twin-lifts",
+      "group": "handling",
+      "measurement": "Both rose together for 2.20 s. With B displaced, B stayed down through 1,100 decisions while A lifted.",
+      "sources": [
+        "results/endurance-v2/twin-forklift/report.json",
+        "results/endurance-v2/twin-forklift/README.md"
+      ]
+    },
+    {
+      "id": "shelf-outfeed",
+      "group": "handling",
+      "measurement": "The outfeed moved the case another 0.418 m. The blocked receiver allowed 0.0 m of transfer.",
+      "sources": [
+        "results/endurance-v2/shelf/review.json",
+        "results/endurance-v2/shelf/README.md"
+      ]
+    },
+    {
+      "id": "floor-lift",
+      "group": "handling",
+      "measurement": "The tray reached 0.950 m. The 1.20 m request was refused.",
+      "sources": [
+        "results/endurance-v2/floor-lift/report.json",
+        "results/endurance-v2/floor-lift/README.md"
+      ]
+    },
+    {
+      "id": "tooling-arm",
+      "group": "handling",
+      "measurement": "With a jaw stuck open, the guest denied 1,830 movement requests. The part stayed at its source.",
+      "sources": [
+        "results/endurance-v2/outbound-arm/report.json",
+        "results/endurance-v2/outbound-arm/README.md"
+      ]
+    },
+    {
+      "id": "battery-exchange",
+      "group": "handling",
+      "measurement": "The matched pack allowed 1.058 m of onward travel. A wrong ID produced 1,633 hold samples.",
+      "sources": [
+        "results/endurance-v2/mobile-battery/report.json",
+        "results/endurance-v2/mobile-battery/README.md"
+      ]
+    },
+    {
+      "id": "rail-loading",
+      "group": "rail",
+      "measurement": "The pallet moved 1.496 m across the joint onto the 2.88 m deck.",
+      "sources": [
+        "results/endurance-v2/freight-berth/audit.json",
+        "results/endurance-v2/freight-berth/README.md"
+      ]
+    },
+    {
+      "id": "rail-transfer",
+      "group": "rail",
+      "measurement": "The guest issued 3,699 decisions across eight scenarios. Eastbound berth release came at 17.36 s.",
+      "sources": [
+        "results/endurance-v2/rail-transfer/audit.json",
+        "results/endurance-v2/rail-transfer/README.md"
+      ]
+    },
+    {
+      "id": "rail-bend",
+      "group": "rail",
+      "measurement": "On the northbound run, speed peaked at 0.593 m/s with a bogie in the bend. Berth release came at 40.96 s.",
+      "sources": [
+        "results/endurance-v2/rail-curve/audit.json",
+        "results/endurance-v2/rail-curve/README.md"
+      ]
+    },
+    {
+      "id": "cargo-governor",
+      "group": "vehicles",
+      "measurement": "The raised-offset Endurance with a 30 kg case docked in 5.72 s with the adaptive policy.",
+      "sources": [
+        "results/endurance-v2/native/review.json",
+        "docs/ENDURANCE_NATIVE.md"
+      ]
+    },
+    {
+      "id": "policy-takeover",
+      "group": "vehicles",
+      "measurement": "In matched trials the rover docked with a switch at 2.04 s, crossed the terminal line at the 2.06 s setting, and rolled at the 2.08 s setting.",
+      "sources": [
+        "results/takeover-native/three-outcomes.json",
+        "results/takeover-native/README.md"
+      ]
+    },
+    {
+      "id": "scout-recovery",
+      "group": "vehicles",
+      "measurement": "At a 1 ms solver step, the lever run regained balance at 20.91 s from trial start. It used 2,900 replies.",
+      "sources": [
+        "results/scout-native/audit.json",
+        "results/scout-native/README.md"
+      ]
+    },
+    {
+      "id": "scout-carry",
+      "group": "vehicles",
+      "measurement": "The free case travelled 0.720 m. The Scout then withdrew 0.198 m.",
+      "sources": [
+        "results/shoulder-transfer/native/review.json",
+        "results/shoulder-transfer/QNX.md"
+      ]
+    },
+    {
+      "id": "thresholds",
+      "group": "vehicles",
+      "measurement": "The guest sent 2,300 paired commands over three 0.01 m rises and the matching descent.",
+      "sources": [
+        "results/industrial-steps/native-10mm/review.json",
+        "results/industrial-steps/README.md"
+      ]
+    },
+    {
+      "id": "airborne-wheels",
+      "group": "vehicles",
+      "measurement": "The guest issued 37 coasting commands in 600 decisions. The whole vehicle was airborne for 0.244 s.",
+      "sources": [
+        "results/industrial-linear-hop/native/review.json",
+        "results/industrial-linear-hop/README.md"
+      ]
+    },
+    {
+      "id": "grade-leveling",
+      "group": "vehicles",
+      "measurement": "At the 2 ms step, uphill RMS pitch was 0.044° with active leveling and 4.00° with locked axles.",
+      "sources": [
+        "results/leveling-climb-native/comparison.json",
+        "docs/AXLE_REFERENCE.md"
+      ]
+    },
+    {
+      "id": "gpu-approval",
+      "group": "vehicles",
+      "measurement": "Native command 87 reduced the request from 1.55 to 0.800 m/s.",
+      "sources": [
+        "results/gpu-proposal/audit.json",
+        "results/gpu-proposal/README.md"
+      ]
+    },
+    {
+      "id": "native-ipc",
+      "group": "platform",
+      "measurement": "With a 20 ms target, a measured route had a 20 ms median and 27 ms maximum between commands.",
+      "sources": [
+        "results/native-recheck-20261124/proof02/proof.json",
+        "results/native-recheck-20261124/README.md",
+        "results/qnx-route-observer/trials/mission/receipt.json"
+      ]
+    },
+    {
+      "id": "status-service",
+      "group": "platform",
+      "measurement": "Across 21 guest runs, all 55,197 returned replies matched the reference. The stalled-governor runs ended early.",
+      "sources": [
+        "results/scout-interference/audit.json",
+        "results/scout-interference/README.md"
+      ]
+    },
+    {
+      "id": "boot-privileges",
+      "group": "platform",
+      "measurement": "The status server appeared 4.46 s after boot in the working image.",
+      "sources": [
+        "results/scout-boot/audit.json",
+        "results/scout-boot/README.md"
+      ]
+    },
+    {
+      "id": "model-binding",
+      "group": "platform",
+      "measurement": "In the mismatched-model probe, witness 1 received INVALID and a 0.0 m/s target.",
+      "sources": [
+        "results/endurance-v2/native-model-rejection.json",
+        "docs/ENDURANCE_NATIVE.md"
+      ]
+    },
+    {
+      "id": "producer-loss",
+      "group": "platform",
+      "measurement": "The governor was terminated at 2.747 m/s. The host recorded expiry 74.8 ms after the request.",
+      "sources": [
+        "results/qnx-route-observer/audit.json",
+        "results/qnx-route-observer/README.md"
+      ]
+    },
+    {
+      "id": "thread-observer",
+      "group": "platform",
+      "measurement": "Over 10,957.1 ms, their CPU clocks advanced 63.75 and 14.98 ms respectively.",
+      "sources": [
+        "results/qnx-route-observer/audit.json",
+        "results/qnx-route-observer/README.md"
+      ]
+    }
+  ],
+  "sources": {
+    "results/endurance-v2/square-dispatch/report.json": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888",
+    "results/endurance-v2/square-dispatch/README.md": "ed356192b6860a434e110b42b9cdad439eda8c6263496ad5683badb3913ad7b5",
+    "results/endurance-v2/square-dispatch-live/receipt.json": "eb492233fae339c2683c207018e6f82f68fb4d3ec12c094342acf22748f3e0f6",
+    "results/endurance-v2/traffic/comparison.json": "828b60b119a137b60a41d2424fbaf30915dcc32655f3bf4568450acd15d51df4",
+    "results/endurance-v2/traffic/README.md": "a161c5c810ed49d00d4d012b7a3c3f5393d3e0f6b8f4c05ae82ad0f5425157f8",
+    "results/endurance-v2/shipping-door/native-audit.json": "650706bdc139a6ae2daf4109839b47884e8aeb3e70296f8e631050a3bb3873d5",
+    "results/endurance-v2/shipping-door/README.md": "74b34fc6a1e581ac0405160bb68aa25bbcf4f00daeb9379e2dc8c44a6f3ecfec",
+    "results/endurance-v2/ground-freight/audit.json": "d74b93ad9a19cc61d0ab07bf19dac1efd94729a12244e48a598dc0225eccac45",
+    "results/endurance-v2/ground-freight/README.md": "d979301480dfeb0acfde8d921a0e8f43bdfb73b0829d72f4ff474a70cbc2fe97",
+    "results/endurance-v2/portal-fleet/report.json": "e3316c252ebad26d102eaec0641505c72f55c22e2ad6e408d6afb751491d3b16",
+    "results/endurance-v2/portal-fleet/README.md": "810679499627c5658702eddb8cd56bfb5cedbf77344acbd5a85eb1ad86c032cd",
+    "results/blind-corner/audit.json": "6331358d6fa3ced144e2490a1042d26ec74a18ca267cb43011e2862c29f40e44",
+    "results/blind-corner/README.md": "cee46b7bf15dabe739519af5bebaff551548c75226d47fcf9e27e7b01fbe35c8",
+    "results/endurance-v2/shipping-pick/report.json": "1800513be57f0ec63b0317bb3ea3ac357c2c4f02a7439b6c7f99308e83a9bcd0",
+    "results/endurance-v2/shipping-pick/README.md": "ad764b18189aef83240988e8755afff19954cec38dbdddd74e1696c6f25aa0c2",
+    "results/endurance-v2/shipping-pick/native/native.json": "d106d02ad3d61f96b0ed0f34536ba2be411f2e38776cc642cc97e7372b8f9901",
+    "results/endurance-v2/twin-forklift/report.json": "534a03736f3151517ef973584442df67a78d192f850d787b8f2a07223cb8ddd5",
+    "results/endurance-v2/twin-forklift/README.md": "2fda3f1a0090f3aef8d31338716ae305a620e423a2ebc5e75008d78e84e8b5bf",
+    "results/endurance-v2/shelf/review.json": "85c28fc91ce121bb7f5b9885c373774ac6b238a48e2a1555d15612bf5f0d8c2d",
+    "results/endurance-v2/shelf/README.md": "dcfb2df5970a01f21a415194154bd4cd387c8f1bf9b597b35ac690e14bfbc65a",
+    "results/endurance-v2/floor-lift/report.json": "0296e0deeb41034e73ca51dc292ad2e0a87d191c655d6795ba4db932d7b6e86c",
+    "results/endurance-v2/floor-lift/README.md": "a0ca0f83c1b9d3d8cbe3aecd880cb6b9f4c740d52a8cbabbeb10c3cfd41f7967",
+    "results/endurance-v2/outbound-arm/report.json": "75d64f0d0767b2b7f3cdc9be3bbc65ffe40ea7dab644012c490892fc7f27ee27",
+    "results/endurance-v2/outbound-arm/README.md": "5a5a5501bf0b67f2c6f957eb19f81d357f062beed295d19927e111ff9a3b3b96",
+    "results/endurance-v2/mobile-battery/report.json": "d0adcb7e02dccdda8e3c3ad10801c1b9edb6473eee09d77c2ae558f4b7f9d89d",
+    "results/endurance-v2/mobile-battery/README.md": "839c20b6ab5a0d6710d5e9062b857db0dd5f4245a0595d6a2d27ece1a4d8332e",
+    "results/endurance-v2/freight-berth/audit.json": "ca444b18c4487c8c0e4f91f99f2283a5d1ddfed08a8bf89f6d453c9ad9bea958",
+    "results/endurance-v2/freight-berth/README.md": "dfd884d8ee2ab8e5c78d966fc5f11f9fb32bbee8dd5d73784b3f4189c75302fb",
+    "results/endurance-v2/rail-transfer/audit.json": "8d6b51c53964a7bc2894d37f12d25e183248f50d5e5c6ee5d5b0f2dc70f08b3d",
+    "results/endurance-v2/rail-transfer/README.md": "fd25dcaf7e58319fea48cd91af12c005872c1742f17e3c8b54f0ec7c2737ff18",
+    "results/endurance-v2/rail-curve/audit.json": "8d37cb3d20f27e109aba9adadbb3dbaa7c840441f80117687d168fff6e198d9f",
+    "results/endurance-v2/rail-curve/README.md": "b817e7ebded1c61a0b051c87210a29ba1956121dbb256ec70e74a3f64052efcd",
+    "results/endurance-v2/native/review.json": "631f6460d1d5a1a1c943a81df49ab380e68d2ba94f4a87b91507365946e037e1",
+    "docs/ENDURANCE_NATIVE.md": "508029432738c0d98ed967605adb24a8abc199d5af0e7b0b1be8ceff81b8370d",
+    "results/takeover-native/three-outcomes.json": "765cbe0f5ad20621873930f6ef18231b1f4e1e14223395c7d100e880d66c8d75",
+    "results/takeover-native/README.md": "a6339f97f0fd4be64562a4326462a77f0bd15b8fee911a60a8478f5816c848ca",
+    "results/scout-native/audit.json": "1de66109c8899a09c9859ddd99058ba46bc291fba810e1d7cf9bf165ece9f81f",
+    "results/scout-native/README.md": "26dfe6dea1298489eb861162e3c86e0100fe5a5388062d0ad86c06ff58a86ea0",
+    "results/shoulder-transfer/native/review.json": "3f4ae069084f54c576f8a5f22a0cad29a7d179c7956e1823e6f57b4ba05fd57c",
+    "results/shoulder-transfer/QNX.md": "b658f5549f35683d0c0baaa6e3e73e24c3a395ca728548b27573b48ab2604926",
+    "results/industrial-steps/native-10mm/review.json": "4f6aa52030d14232e48419fc369fcc585c96e3dd0bfe912fbfea84b900f10df0",
+    "results/industrial-steps/README.md": "1f6bc9d018a2c065f28ada29a164b14f598437f6484a99d1b80e9e9bf4bb2002",
+    "results/industrial-linear-hop/native/review.json": "5bf77557efc34f2f89a66d05bcc5c28384b4af96e9facb0f6b3484025a4535b3",
+    "results/industrial-linear-hop/README.md": "d7a9ea331fffd307dfe5e2ea4673eb61efa93648c4710f19d6fe7f9421048931",
+    "results/leveling-climb-native/comparison.json": "3d34fcc6423c0d0d0d33ea6182be28e423b830b4efa4b2be1fbcc89ae3284004",
+    "docs/AXLE_REFERENCE.md": "d3a53975515c6570cb7a80c7493fb7e18bb67ae2ba1d070c5de081c505679e97",
+    "results/gpu-proposal/audit.json": "310dcb4f17a4e5f8f168727fa147383c46ac7acbee8ad12f713e08e78c68d77c",
+    "results/gpu-proposal/README.md": "3fe9b3a572b53069c4785ce67e14f4b338f01a74b48a82549a46c115f535010f",
+    "results/native-recheck-20261124/proof02/proof.json": "886320f341af0fc0ab7006a4a5b579b34d8903b42f2d10179e8d81749f87fbf1",
+    "results/native-recheck-20261124/README.md": "6ad2b9e3abca28c0d46efa6d6dd3b82f6678a488debd1d68fb85149a9dbf7e4c",
+    "results/qnx-route-observer/trials/mission/receipt.json": "337ba41ac9b32e9f7b6ff2edfc42ef4c11995ca0544936e16f14a3d7c6dcc88c",
+    "results/scout-interference/audit.json": "55b4d67dc9bebbea2907740584244307947f924191b98bc5db7efdb581c62672",
+    "results/scout-interference/README.md": "e8abe38b168cbd6b0336748676a9576dfd370c8ef2bc12316844bdb9b2e6f0fd",
+    "results/scout-boot/audit.json": "4602a921174cc85fed5bc919abf98e8a204147c82692339fba24361d312235a9",
+    "results/scout-boot/README.md": "21cd69939186b5aa7c3a7ed7634ed4aaa5fbc368f2743fe146860691014ac4ed",
+    "results/endurance-v2/native-model-rejection.json": "d4c3d22801d32443fe875f6cf3aa1f65814c63294ecc41b39520f065e4a4dc11",
+    "results/qnx-route-observer/audit.json": "d1aed9f7ea26e0da1741c57a3c893cb5d01a21473d49bcd30f844f54f77f3419",
+    "results/qnx-route-observer/README.md": "f52cc3fdbbc914a2a02ac49c9136093f6c132b931b51d7f4c47f16b0ccfb68ef"
+  },
+  "served_page_sha256": "e5aaf0475c9dd125ac2435eb0f68ea2c4082bc8e363b658b58c0d2f3e6240190",
+  "application_html_sha256": "e5aaf0475c9dd125ac2435eb0f68ea2c4082bc8e363b658b58c0d2f3e6240190",
+  "edge_script_bytes": 0
+}

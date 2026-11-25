@@ -1,0 +1,112 @@
+{
+  "schema": "loadwise-shipping-pick-label/1",
+  "run_id": "shipping-pick-c417f4a540e510ea",
+  "slot": "F-N1-L1-B1",
+  "camera_sha256": "03a8d554cf271d23d79f6eae28c736dc2c6c65c5281f1f0aa1bbeeb68ab10e82",
+  "film_sha256": "be8eeeb4c2e1a978c34ec7ab16cddc9830bde0a8f105e999d22999dc79435ba7",
+  "poses_sha256": "2aba7c228af26cdfc81fb3d2f269b0b03c39b04b47f88514b70f25dfc6f62f24",
+  "trace_sha256": "e518d017e4f59673dd295f2ce8aed9f121a10da544d83e2b3fb87550ed7cdb6b",
+  "artwork_sha256_lf": "f3d79d5695fd26408237d71b58dce9d02d764a816b19499e60f072764a753eda",
+  "checker_sha256_lf": "97914485ebbd226faa63d8e4858e5f509742f410bc8c6944ac3a9248187498d1",
+  "edge_order": [
+    "top",
+    "right",
+    "bottom",
+    "left"
+  ],
+  "criteria": {
+    "search_radius_px": 12,
+    "minimum_green_contrast": 10,
+    "max_edge_error_px": 3,
+    "max_center_error_px": 3,
+    "min_displacement_px": 30,
+    "max_displacement_error_px": 6
+  },
+  "decoder": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "frames": [
+    {
+      "index": 0,
+      "seq": 1,
+      "time_s": 0.01,
+      "phase": "CHECK",
+      "projected_center_px": [
+        920.0109442457981,
+        413.179803993209
+      ],
+      "measured_center_px": [
+        920.0121275225304,
+        413.30557084957866
+      ],
+      "edge_offsets_px": [
+        0.0,
+        -0.25,
+        -0.25,
+        -0.25
+      ],
+      "edge_green_contrast": [
+        51.151932992068964,
+        51.45760587217549,
+        52.87838046985465,
+        53.08835055080118
+      ],
+      "max_edge_error_px": 0.25,
+      "center_error_px": 0.12577242267256372
+    },
+    {
+      "index": 202,
+      "seq": 1011,
+      "time_s": 10.11,
+      "phase": "RETRACT",
+      "projected_center_px": [
+        1067.359751882415,
+        457.0717583170197
+      ],
+      "measured_center_px": [
+        1067.485319555007,
+        457.0572233767669
+      ],
+      "edge_offsets_px": [
+        -0.25,
+        -0.25,
+        -0.25,
+        0.0
+      ],
+      "edge_green_contrast": [
+        46.57181427560795,
+        47.76368522648477,
+        51.45957807845599,
+        51.71538249070488
+      ],
+      "max_edge_error_px": 0.25,
+      "center_error_px": 0.12640611096122703
+    },
+    {
+      "index": 519,
+      "seq": 2596,
+      "time_s": 25.96,
+      "phase": "PLACED",
+      "projected_center_px": [
+        1283.1652699195831,
+        621.6912693439829
+      ],
+      "measured_center_px": [
+        1283.0392117080253,
+        621.7137253047483
+      ],
+      "edge_offsets_px": [
+        -0.25,
+        0.0,
+        -0.25,
+        -0.25
+      ],
+      "edge_green_contrast": [
+        46.76700171688125,
+        49.19604420387941,
+        55.75007203948198,
+        50.13063663193023
+      ],
+      "max_edge_error_px": 0.25,
+      "center_error_px": 0.12804273847064757
+    }
+  ]
+}

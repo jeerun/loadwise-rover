@@ -57,6 +57,12 @@ GROUPS = (
               "With a crossing cart, it stopped and subsequently docked."),
     )),
     ("handling", "Lifting and workstations", (
+        Entry("shipping-pick", "Retrieve a selected Shipping F carton", V2 + "shipping-pick/report.json",
+              "Check the slot and fork opening, then command reach and mast force through insertion, lift, withdrawal and placement.",
+              "A QNX 8.0 x86-64 guest controlled the guided fork station. Gazebo applied both forces and measured contact on the free carton, tines and receiver.",
+              "The {r[cases][native][carton_mass_kg]:g} kg carton travelled {r[cases][native][measured_horizontal_travel_m]:.3f} m onto the receiver. "
+              "The same guest executable held insertion for all {r[cases][native-flat][phase_counts][CLEARANCE_HOLD]:,} flat-shelf decisions.",
+              "Shipping-Pick.html", run="cases.native.run_id", extra=V2 + "shipping-pick/native/native.json"),
         Entry("twin-lifts", "Two forklift masts", V2 + "twin-forklift/report.json",
               "Compute an independent lift force for each parked forklift from a shared observation.",
               "Gazebo applies both commands to the two masts and measures two free 33 kg pallets.",
@@ -217,6 +223,17 @@ def build_coverage(root: Path) -> dict:
                 if relative.suffix == ".json":
                     values["r" if relative == path else "extra"] = json.loads(content)
             record = values["r"]
+            if entry.id == "shipping-pick":
+                placed, held = (record["cases"][key] for key in ("native","native-flat"))
+                guest = values["extra"]
+                if not (placed["transferred"] and not held["transferred"] and
+                        held["phase_counts"] == {"CLEARANCE_HOLD":held["samples"]} and
+                        placed["mode"] == held["mode"] == guest["mode"] == "QNX" and
+                        guest["guest_identity"]["system"] == "QNX" and guest["guest_identity"]["release"] == "8.0.0" and
+                        guest["guest_identity"]["processor"] == "x86_64" and guest["status"] == "complete" and
+                        placed["run_id"] == guest["run_id"] and placed["world_sha256"] == guest["world_sha256"] and
+                        placed["control_elf_sha256"] == held["control_elf_sha256"] == guest["guest_elf_sha256"]):
+                    raise ValueError("Shipping F results do not identify a matched native pair")
             if entry.id == "factory-routes":
                 values["route_count"] = len(record["cases"])
                 if sum(record["counts"].values()) != values["route_count"]:

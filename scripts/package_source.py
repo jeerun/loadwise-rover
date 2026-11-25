@@ -116,6 +116,13 @@ def verify_recorded_trials(extracted, scratch):
         subprocess.run([sys.executable,"-m","operator_ui.export_factory_square","--fleet","--check"],cwd=extracted,check=True)
         for option in ("--check","--check-public"):
             subprocess.run(["node","operator_ui/check_fleet_operations.mjs",option],cwd=extracted,check=True)
+    if (extracted/"submission/Shipping-Pick.html").is_file():
+        for module in ("gazebo_bridge.check_shipping_pick","isaac_bridge.capture_shipping_pick",
+                       "isaac_bridge.check_shipping_pick_film","operator_ui.export_shipping_pick","operator_ui.export_qnx_coverage"):
+            subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)
+        for checker in ("check_shipping_pick.mjs","check_qnx_coverage.mjs"):
+            for option in ("--check","--check-public"):
+                subprocess.run(["node","operator_ui/"+checker,option],cwd=extracted,check=True)
     if (extracted/"submission/Twin-Lifts.html").is_file():
         subprocess.run([sys.executable,"-m","gazebo_bridge.check_twin_forklift","--check"],cwd=extracted,check=True)
         if (extracted/"results/endurance-review/factory-square/twin-optics/camera.json").is_file():

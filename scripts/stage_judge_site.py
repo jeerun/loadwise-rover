@@ -146,6 +146,7 @@ def stage(out,check,optics=None,gallery=None):
     ground_camera=None
     ground_guide=None
     ground_media={}
+    pick_media={}
     fleet_page="submission/Fleet-Dispatch.html"
     if b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
         files[fleet_page]=(ROOT/fleet_page).read_bytes()
@@ -168,6 +169,17 @@ def stage(out,check,optics=None,gallery=None):
                 need(path.parent.as_posix() == "results/endurance-review/factory-square/shipping-stock-optics"
                      and path.suffix == ".jpg", "Unexpected Shipping F camera resource")
                 files[path.as_posix()] = (ROOT / path).read_bytes()
+            if b'href="Shipping-Pick.html"' in files[viewer]:
+                from operator_ui.export_shipping_pick import assets as pick_assets, render as pick_page
+                pick = "submission/Shipping-Pick.html"
+                files[pick] = (ROOT / pick).read_bytes()
+                need(files[pick] == pick_page(), "Shipping transfer differs from its QNX and camera records")
+                for name in pick_assets():
+                    path = PurePosixPath(name)
+                    need(path.parent.as_posix() == "results/endurance-review/shipping-pick"
+                         and path.name in ("withdrawal.jpg", "transfer.mp4"), "Unexpected transfer resource")
+                    pick_media[name] = (ROOT / path).read_bytes()
+                files.update(pick_media)
         if b'liftLink.href="Twin-Lifts.html"' in files[fleet_page]:
             twin="submission/Twin-Lifts.html"
             files[twin]=(ROOT/twin).read_bytes()
@@ -301,7 +313,12 @@ def stage(out,check,optics=None,gallery=None):
          "https://polyhaven.com/a/machine_shop_01\nConcrete Floor 02 and Plywood by Rob Tuytel, "
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
     check_links(files)
-    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media)
+    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media)
+    if pick_media:
+        desk_bytes = len(files["submission/Shipping-Pick.html"])
+        need(desk_bytes <= 3*1024*1024 and sum(map(len,pick_media.values())) <= CAP,
+             "Unexpected on-demand shipping workcell size")
+        core_bytes -= desk_bytes
     if fleet_page in files:
         core_bytes-=len(files[fleet_page])
     if section_replay:
@@ -323,6 +340,8 @@ def stage(out,check,optics=None,gallery=None):
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
     if drive_hash:
         manifest["drive_camera_sha256"]=drive_hash
+    if pick_media:
+        manifest["shipping_pick_camera_sha256"] = digest((ROOT/"results/endurance-review/shipping-pick/camera.json").read_bytes())
     if fleet_hash:
         manifest["fleet_browser_sha256"]=fleet_hash
     if rail_hash:

@@ -42,6 +42,7 @@ async function verify(){
   for(const [w,mobile] of [[1440,false],[390,true]]){
     const v=r.views[w];assert.equal(v.mobile,mobile);assert.equal(v.blank_cleared,true);assert.deepEqual(v.blank_pixel,blank);
     assert.equal(v.mouse_or_touch_pick,requested.id);assert.deepEqual(v.pick_pixel,point);assert.equal(v.keyboard_pick,ids[0]);
+    assert.equal(v.cleared_after_selection,true);
     assert.ok(Math.abs(v.source_pixels_per_device_pixel-1)<.001);assert.equal(v.overflow,0);assert.equal(v.pristine,true);
     assert.equal(v.fleet.id,requested.id);assert.equal(v.fleet.lens,"carton");assert.equal(v.fleet.submitted,0);assert.equal(v.fleet.queued,0);
     assert.equal(v.fleet.source,"link");assert.ok(v.trusted_event_count>=3);
@@ -87,7 +88,9 @@ await withBrowser(args[0],args[1],async({cdp,evaluate,exceptions,info})=>{
     assert.deepEqual(shown,{id:requested.id,base:slot.bottom_m.toFixed(3)+" m",rack:match[1],level:match[2],bay:match[3]});
     if(mobile)await evaluate("scrollTo(0,0)");await shot(mobile?"phone.jpg":"selected.jpg");
     await button("pixels");state.source_pixels_per_device_pixel=await evaluate("photo.naturalWidth/(stage.getBoundingClientRect().width*devicePixelRatio)");
-    await button("fit");await evaluate("stock.focus()");
+    await button("fit");await photoPoint(blank);
+    await until(()=>evaluate("stock.value===''&&detail.hidden&&!testedWorkcell.hidden"),"empty shelf pixel clears prior carton");
+    state.cleared_after_selection=true;await evaluate("stock.focus()");
     for(const [key,num] of [["Home",36],["ArrowDown",40]]){
       for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key,code:key,windowsVirtualKeyCode:num});
     }

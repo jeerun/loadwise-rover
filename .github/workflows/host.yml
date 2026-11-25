@@ -39,6 +39,14 @@ jobs:
           python -m runtime.outbound_arm_qnx_check --check --negative
           python -m gazebo_bridge.check_floor_lift
           python -m gazebo_bridge.check_shipping_door --check --negative
+          python -m gazebo_bridge.check_shipping_pick --check
+          python -m runtime.shipping_pick
+          python -m runtime.replay_shipping_pick
+          python -m isaac_bridge.capture_shipping_pick --check
+          python -m isaac_bridge.check_shipping_pick_film --check
+          python -m operator_ui.export_shipping_pick --check
+          node operator_ui/check_shipping_pick.mjs --check
+          node operator_ui/check_shipping_pick.mjs --check-public
           python -m runtime.check_shipping_door_qnx --check --negative
           python -m operator_ui.export_shipping_door --check
           node operator_ui/check_shipping_door.mjs --check

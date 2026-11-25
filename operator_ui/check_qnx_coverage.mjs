@@ -13,9 +13,11 @@ const remote=python==="--check-public"||url?.startsWith("https://");
 const page="submission/QNX-Coverage.html";
 const fleet="submission/Fleet-Dispatch.html";
 const target=url||pathToFileURL(resolve(page)).href;
-const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"));
+const pageData=await readFile(page);
+const hasShippingPick=pageData.includes('id="item-shipping-pick"');
+const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+(hasShippingPick?"/shipping-pick":"")));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
-const pageHash=sha(await readFile(page)),fleetHash=sha(await readFile(fleet));
+const pageHash=sha(pageData),fleetHash=sha(await readFile(fleet));
 const labels=[["desktop",1440,900],["phone",390,844]];
 const receiptPath=join(dir,"browser.json");
 const sourceJSON=async path=>JSON.parse(await readFile(path,"utf8"));
@@ -38,8 +40,17 @@ async function verify(r){
   }
   const route=await sourceJSON("results/endurance-v2/square-dispatch/report.json");
   const twin=await sourceJSON("results/endurance-v2/twin-forklift/report.json");
-  for(const [id,expected] of [["factory-routes",[route.counts.ADMIT,route.counts.HOLD]],
-        ["twin-lifts",[twin.cases.native.longest_simultaneous_loaded_ascent_s]]]){
+  const measures=[["factory-routes",[route.counts.ADMIT,route.counts.HOLD]],
+                 ["twin-lifts",[twin.cases.native.longest_simultaneous_loaded_ascent_s]]];
+  if(hasShippingPick){
+    const pick=await sourceJSON("results/endurance-v2/shipping-pick/report.json");
+    const linkedPageHash=sha(await readFile("submission/Shipping-Pick.html"));
+    measures.push(["shipping-pick",[pick.cases.native.carton_mass_kg,Number(pick.cases.native.measured_horizontal_travel_m.toFixed(3)),
+                                     pick.cases["native-flat"].phase_counts.CLEARANCE_HOLD]]);
+    for(const [label] of labels)assert.deepEqual(r.views[label].shipping_pick,{placed_run:pick.cases.native.run_id,
+      held_run:pick.cases["native-flat"].run_id,phase:"CLEARANCE_HOLD",slot:pick.slot,page_sha256:linkedPageHash});
+  }
+  for(const [id,expected] of measures){
     const row=r.items.find(i=>i.id===id);
     assert.ok(row,id);
     const values=(row.measurement.replaceAll(",","").match(/\d+(?:\.\d+)?/g)||[]).map(Number);
@@ -140,6 +151,20 @@ if(checking){
       await until(()=>evaluate("!!window.twinLiftInspection"),"real recorded fork replay");
       r.views[label]={width,height,fits:state.fits,opened_groups:opened,evidence_open:evidence,
         arrived_from_fleet:true,replay_loaded:await evaluate("twinLiftInspection().trial==='native'")};
+      if(hasShippingPick){
+        await cdp("Page.navigate",{url:target});
+        await until(()=>evaluate("!!document.querySelector('#item-shipping-pick a.replay')"),"Shipping F responsibility");
+        await activate("#item-shipping-pick a.replay");
+        await until(()=>evaluate("document.getElementById('desk')?.dataset.case==='native'"),"registered carton workcell");
+        const {frameTree:{frame:workcell}}=await cdp("Page.getResourceTree");
+        const body=await cdp("Page.getResourceContent",{frameId:workcell.id,url:workcell.url});
+        const linked=await publicSquareIdentity(Buffer.from(body.content,body.base64Encoded?"base64":"utf8"));
+        const placed_run=await evaluate("document.getElementById('runId').textContent.trim()");
+        await activate("#flat");
+        await until(()=>evaluate("document.getElementById('desk')?.dataset.case==='native-flat'"),"original shelf clearance hold");
+        const held=await evaluate("(()=>({held_run:document.getElementById('runId').textContent.trim(),phase:document.getElementById('phase').textContent.trim(),slot:JSON.parse(document.getElementById('data').textContent).slot}))()");
+        r.views[label].shipping_pick={placed_run,...held,page_sha256:linked.application_html_sha256};
+      }
     }
     assert.deepEqual(exceptions,[]);
   });

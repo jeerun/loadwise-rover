@@ -1,0 +1,459 @@
+{
+  "schema": "loadwise-shipping-pick-browser/1",
+  "page": "submission/Shipping-Pick.html",
+  "source": "submission/Shipping-Pick.html",
+  "page_sha256": "032cccc644a25a0d4f7a9350bbb7e313274781aca196f84fbd18a2f107f20178",
+  "rack_page_sha256": "5e35c2ee474be4a53963c3451236bc8266dc85e1318c1f7a7166e8dbe79b7593",
+  "camera_sha256": "03a8d554cf271d23d79f6eae28c736dc2c6c65c5281f1f0aa1bbeeb68ab10e82",
+  "report_sha256": "1800513be57f0ec63b0317bb3ea3ac357c2c4f02a7439b6c7f99308e83a9bcd0",
+  "media": {
+    "film": {
+      "file": "transfer.mp4",
+      "sha256": "be8eeeb4c2e1a978c34ec7ab16cddc9830bde0a8f105e999d22999dc79435ba7"
+    },
+    "still": {
+      "file": "withdrawal.jpg",
+      "sha256": "2f614be9cff3ecdad6cdc7f253faeadb769cf21513521604a9494ad2ba26d1f2"
+    }
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "emulated_touch": false,
+      "rack_pristine": true,
+      "other_has_no_physical_pick": true,
+      "slot_link": true,
+      "entry_url": "/submission/Shipping-Pick.html",
+      "media_paths": {
+        "film": "results/endurance-review/shipping-pick/transfer.mp4",
+        "still": "results/endurance-review/shipping-pick/withdrawal.jpg"
+      },
+      "initial": {
+        "key": "native",
+        "index": 202,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 1011,
+        "phase": "RETRACT",
+        "time": 10.11,
+        "bottom": 0.412,
+        "fy": 0.2,
+        "fz": 186.3,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "Both tines have registered contact. QNX draws the raised carton out of the rack.",
+        "graph": {
+          "index": 202,
+          "seq": 1011,
+          "t": 10.11,
+          "height": 71.99999417177766,
+          "width": 966,
+          "x": 389.9049987792969,
+          "y": 10.680003263804508
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 1011 RETRACT 1.5154999999999996 0.105 0.17375458523388176 186.32634999999982",
+        "contacts": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "charts": {
+        "native": {
+          "key": "native",
+          "width": 966,
+          "axis": {
+            "min": -25,
+            "max": 75,
+            "end": 26
+          },
+          "count": 520,
+          "points_sha256": "78bfcb4e75d525c0f34499ec5d160d0d83975d53b5e39545200695a1e9af1a5c"
+        },
+        "flat": {
+          "key": "native-flat",
+          "width": 966,
+          "axis": {
+            "min": -25,
+            "max": 75,
+            "end": 26
+          },
+          "count": 520,
+          "points_sha256": "3a37eb259b3756c8c755672b3ccb6871d5bfcee82b1407731442b590652bfe1d"
+        }
+      },
+      "original_pixels": [
+        3840,
+        2160
+      ],
+      "film_paused_initially": true,
+      "same_pose_movie": true,
+      "still_restored": true,
+      "evidence_opened": true,
+      "movie_sample": {
+        "key": "native",
+        "index": 206,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 1031,
+        "phase": "RETRACT",
+        "time": 10.31,
+        "bottom": 0.412,
+        "fy": 0,
+        "fz": 186.3,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "Both tines have registered contact. QNX draws the raised carton out of the rack.",
+        "graph": {
+          "index": 206,
+          "seq": 1031,
+          "t": 10.31,
+          "height": 71.99999417105346,
+          "width": 966,
+          "x": 397.0050048828125,
+          "y": 10.680003264210065
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 1031 RETRACT 1.4454999999999985 0.105 0.044301017152692523 186.32634999999968",
+        "contacts": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "presented_film_time_s": 10.3,
+      "encoded_dimensions": [
+        1920,
+        1080
+      ],
+      "pause_held": true,
+      "flat_without_movie": true,
+      "elevation_shown": true,
+      "chart_tap": {
+        "key": "native-flat",
+        "index": 254,
+        "run": "shipping-pick-232b1ddf5e46cb05",
+        "seq": 1271,
+        "phase": "CLEARANCE_HOLD",
+        "time": 12.71,
+        "bottom": 0.336,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 5,
+        "travel": 0,
+        "lift": "No lift",
+        "why": "The shelf leaves 5 mm beneath the carton. QNX requires 35 mm for the 25 mm tines.",
+        "graph": {
+          "index": 254,
+          "seq": 1271,
+          "t": 12.71,
+          "height": -4.000012605266223,
+          "width": 966,
+          "x": 482.2049865722656,
+          "y": 53.24000705894908
+        },
+        "reply": "LWSP1 C shipping-pick-232b1ddf5e46cb05 1271 CLEARANCE_HOLD 0 -0.00053936574999999991 0 68.646549999999991",
+        "contacts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "saw_side_playback": true,
+      "flat": {
+        "key": "native-flat",
+        "index": 519,
+        "run": "shipping-pick-232b1ddf5e46cb05",
+        "seq": 2596,
+        "phase": "CLEARANCE_HOLD",
+        "time": 25.96,
+        "bottom": 0.336,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 5,
+        "travel": 0,
+        "lift": "No lift",
+        "why": "The shelf leaves 5 mm beneath the carton. QNX requires 35 mm for the 25 mm tines.",
+        "graph": {
+          "index": 519,
+          "seq": 2596,
+          "t": 25.96,
+          "height": -4.000012605266223,
+          "width": 966,
+          "x": 952.5800170898438,
+          "y": 53.24000705894908
+        },
+        "reply": "LWSP1 C shipping-pick-232b1ddf5e46cb05 2596 CLEARANCE_HOLD 0 -0.00053936574999999991 0 68.646549999999991",
+        "contacts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "placed": {
+        "key": "native",
+        "index": 519,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 2596,
+        "phase": "PLACED",
+        "time": 25.96,
+        "bottom": 0.34,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "The receiver supports the carton and the fork carriage has returned home.",
+        "graph": {
+          "index": 519,
+          "seq": 2596,
+          "t": 25.96,
+          "height": -0.0000031714488257783557,
+          "width": 966,
+          "x": 952.5800170898438,
+          "y": 51.00000177601134
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 2596 PLACED 0 0 7.618769729612036e-21 68.646549999999976",
+        "contacts": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "overflow": 0,
+      "trusted_actions": 14,
+      "fleet": {
+        "selected": "F-N1-L1-B1",
+        "orders": 0,
+        "requests": 0
+      }
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "emulated_touch": true,
+      "rack_pristine": true,
+      "other_has_no_physical_pick": true,
+      "slot_link": true,
+      "entry_url": "/submission/Shipping-Pick.html",
+      "media_paths": {
+        "film": "results/endurance-review/shipping-pick/transfer.mp4",
+        "still": "results/endurance-review/shipping-pick/withdrawal.jpg"
+      },
+      "initial": {
+        "key": "native",
+        "index": 202,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 1011,
+        "phase": "RETRACT",
+        "time": 10.11,
+        "bottom": 0.412,
+        "fy": 0.2,
+        "fz": 186.3,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "Both tines have registered contact. QNX draws the raised carton out of the rack.",
+        "graph": {
+          "index": 202,
+          "seq": 1011,
+          "t": 10.11,
+          "height": 71.99999417177766,
+          "width": 350,
+          "x": 150.37576293945312,
+          "y": 10.680003263804508
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 1011 RETRACT 1.5154999999999996 0.105 0.17375458523388176 186.32634999999982",
+        "contacts": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "charts": {
+        "native": {
+          "key": "native",
+          "width": 350,
+          "axis": {
+            "min": -25,
+            "max": 75,
+            "end": 26
+          },
+          "count": 520,
+          "points_sha256": "8623c339425c152d031c6e4c606f881c371f9de11d8df89ea5aea66a8d07bdc0"
+        },
+        "flat": {
+          "key": "native-flat",
+          "width": 350,
+          "axis": {
+            "min": -25,
+            "max": 75,
+            "end": 26
+          },
+          "count": 520,
+          "points_sha256": "7bd3e6c4dd2bd0c0efeec5a02cff29c9bbbedfe7fd3a0d2f00080a02e78d9bdb"
+        }
+      },
+      "original_pixels": [
+        3840,
+        2160
+      ],
+      "film_paused_initially": true,
+      "same_pose_movie": true,
+      "still_restored": true,
+      "evidence_opened": true,
+      "movie_sample": {
+        "key": "native",
+        "index": 207,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 1036,
+        "phase": "RETRACT",
+        "time": 10.36,
+        "bottom": 0.412,
+        "fy": 0,
+        "fz": 186.3,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "Both tines have registered contact. QNX draws the raised carton out of the rack.",
+        "graph": {
+          "index": 207,
+          "seq": 1036,
+          "t": 10.36,
+          "height": 71.99999417073644,
+          "width": 350,
+          "x": 153.32769775390625,
+          "y": 10.680003264387594
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 1036 RETRACT 1.4279999999999982 0.105 0.019469311259059929 186.32634999999982",
+        "contacts": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "presented_film_time_s": 10.35,
+      "encoded_dimensions": [
+        1920,
+        1080
+      ],
+      "pause_held": true,
+      "flat_without_movie": true,
+      "elevation_shown": true,
+      "chart_tap": {
+        "key": "native-flat",
+        "index": 244,
+        "run": "shipping-pick-232b1ddf5e46cb05",
+        "seq": 1221,
+        "phase": "CLEARANCE_HOLD",
+        "time": 12.21,
+        "bottom": 0.336,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 5,
+        "travel": 0,
+        "lift": "No lift",
+        "why": "The shelf leaves 5 mm beneath the carton. QNX requires 35 mm for the 25 mm tines.",
+        "graph": {
+          "index": 244,
+          "seq": 1221,
+          "t": 12.21,
+          "height": -4.000012605266223,
+          "width": 350,
+          "x": 175.1719207763672,
+          "y": 53.24000705894908
+        },
+        "reply": "LWSP1 C shipping-pick-232b1ddf5e46cb05 1221 CLEARANCE_HOLD 0 -0.00053936574999999991 0 68.646549999999991",
+        "contacts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "saw_side_playback": true,
+      "flat": {
+        "key": "native-flat",
+        "index": 519,
+        "run": "shipping-pick-232b1ddf5e46cb05",
+        "seq": 2596,
+        "phase": "CLEARANCE_HOLD",
+        "time": 25.96,
+        "bottom": 0.336,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 5,
+        "travel": 0,
+        "lift": "No lift",
+        "why": "The shelf leaves 5 mm beneath the carton. QNX requires 35 mm for the 25 mm tines.",
+        "graph": {
+          "index": 519,
+          "seq": 2596,
+          "t": 25.96,
+          "height": -4.000012605266223,
+          "width": 350,
+          "x": 337.5276794433594,
+          "y": 53.24000705894908
+        },
+        "reply": "LWSP1 C shipping-pick-232b1ddf5e46cb05 2596 CLEARANCE_HOLD 0 -0.00053936574999999991 0 68.646549999999991",
+        "contacts": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "placed": {
+        "key": "native",
+        "index": 519,
+        "run": "shipping-pick-c417f4a540e510ea",
+        "seq": 2596,
+        "phase": "PLACED",
+        "time": 25.96,
+        "bottom": 0.34,
+        "fy": 0,
+        "fz": 68.6,
+        "clearance": 251,
+        "travel": 1.32,
+        "lift": "72.8 mm",
+        "why": "The receiver supports the carton and the fork carriage has returned home.",
+        "graph": {
+          "index": 519,
+          "seq": 2596,
+          "t": 25.96,
+          "height": -0.0000031714488257783557,
+          "width": 350,
+          "x": 337.5276794433594,
+          "y": 51.00000177601134
+        },
+        "reply": "LWSP1 C shipping-pick-c417f4a540e510ea 2596 PLACED 0 0 7.618769729612036e-21 68.646549999999976",
+        "contacts": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "overflow": 0,
+      "trusted_actions": 14,
+      "fleet": {
+        "selected": "F-N1-L1-B1",
+        "orders": 0,
+        "requests": 0
+      }
+    }
+  },
+  "images": {
+    "desktop.jpg": "2ede3c3c39b388f041a44a72d1096e1d6b7b0c0611c78c956e6a88eb149b66f9",
+    "flat.jpg": "a55810a9cf6d495ee37398bd1e05d09d9e2867708d8e6da0adbb0fc4433df581",
+    "phone.jpg": "ef8b239dd5e14afc82a725104c1d2b28acfa95a78bb35e1b8ba009fff2736cdc"
+  },
+  "browser": "Chrome/157.0.8103.80"
+}

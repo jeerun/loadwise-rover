@@ -498,7 +498,8 @@ def expanded_assets(archive,prefix=""):
             studio_code+=("submission/QNX-Coverage.html","operator_ui/qnx_coverage.py",
                           "operator_ui/export_qnx_coverage.py","operator_ui/static/qnx_coverage.html",
                           "operator_ui/check_qnx_coverage.mjs")
-            coverage=json.loads(archive.read(prefix+"results/endurance-review/factory-square/qnx-coverage/browser.json"))
+            folder = coverage_receipt_folder(archive.read(prefix+"submission/QNX-Coverage.html"))
+            coverage=json.loads(archive.read(prefix+"results/endurance-review/factory-square/"+folder+"browser.json"))
             studio_code+=tuple(coverage["sources"])
     if prefix+"submission/Twin-Lifts.html" in archive.namelist():
         studio_code+=("submission/Twin-Lifts.html","operator_ui/static/twin_lifts.html","operator_ui/export_twin_lifts.py",
@@ -512,6 +513,17 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_rack_camera.mjs","operator_ui/static/rack_camera.html",
                       "isaac_bridge/capture_shipping_stock.py","isaac_bridge/shipping_stock_picks.py",
                       "isaac_bridge/export_shipping_stock.mjs")
+    if prefix+"submission/Shipping-Pick.html" in archive.namelist():
+        studio_code+=("submission/Shipping-Pick.html","operator_ui/export_shipping_pick.py",
+                      "operator_ui/static/shipping_pick.html","operator_ui/check_shipping_pick.mjs",
+                      "gazebo_bridge/shipping_pick.py","gazebo_bridge/shipping_pick_world.py",
+                      "gazebo_bridge/check_shipping_pick.py","runtime/shipping_pick.cpp",
+                      "runtime/shipping_pick.py","runtime/replay_shipping_pick.py",
+                      "gazebo_bridge/crossing_contacts.py","gazebo_bridge/leveling_trial.py","scripts/host.py",
+                      "sim/balancing_scout.py","sim/scout_hands.py","sim/scout_world.py",
+                      "runtime/check_scout_arm.py","runtime/check_scout_qnx.py","scripts/evidence_compare.py",
+                      "isaac_bridge/shipping_pick_optics.py","isaac_bridge/capture_shipping_pick.py",
+                      "isaac_bridge/check_shipping_pick_film.py")
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
@@ -977,6 +989,10 @@ def factory_entry(files):
     return next(path for path in (JUDGE_PAGE, SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
 
 
+def coverage_receipt_folder(page):
+    return "qnx-coverage/shipping-pick/" if b'id="item-shipping-pick"' in page else "qnx-coverage/"
+
+
 def rack_camera_evidence(archive, files, folder, landing):
     page = "submission/Shipping-Rack-Camera.html"
     optics = folder + "shipping-stock-optics/"
@@ -1028,6 +1044,96 @@ def rack_camera_evidence(archive, files, folder, landing):
                   and abs(view["source_pixels_per_device_pixel"] - 1) < .001
                   and view["fleet"]["id"] == chosen and view["fleet"]["submitted"] == view["fleet"]["queued"] == 0,
                   "The rack visitor did not open the selected carton without dispatch")
+
+
+def shipping_pick_evidence(archive, files):
+    """Join the selected stock address, native trials, solver poses, film and visitor receipts in the ZIP."""
+    raw = "results/endurance-v2/shipping-pick/"
+    optics = "results/endurance-review/shipping-pick/"
+    page = "submission/Shipping-Pick.html"
+    def read(name):
+        return json.loads(archive.read(name))
+
+    match = re.search(rb'<script id="data" type="application/json">([^<]+)</script>', archive.read(page))
+    check(match, "Missing physical trial data in the Shipping F viewer")
+    player = json.loads(match[1])
+    camera = read(optics+"camera.json")
+    audit = read(raw+"report.json")
+    slot = read(raw+"plan.json")["slot"]
+    check(slot == audit["slot"] == player["slot"] == camera["slot"] == "F-N1-L1-B1"
+          and audit["plan_sha256"] == camera["plan_sha256"] == files[raw+"plan.json"]["sha256"]
+          and audit["acceptance_sha256"] == files[raw+"acceptance.json"]["sha256"]
+          and set(audit["cases"]) == {"native","native-flat","host-fine"}
+          and set(player["cases"]) == {"native","native-flat"}, "Wrong physical carton or trial selection")
+    for name, outcome in audit["cases"].items():
+        folder = raw+name+"/"
+        trial = read(folder+"trial.json")
+        check(trial["run_id"] == outcome["run_id"] and trial["plan_sha256"] == audit["plan_sha256"]
+              and trial["acceptance_sha256"] == audit["acceptance_sha256"]
+              and trial["world_sha256"] == outcome["world_sha256"] == files[folder+"world.sdf"]["sha256"]
+              and outcome["transferred"] == (name != "native-flat")
+              and all(files[folder+path]["sha256"] == value for path,value in trial["files"].items()),
+              "Changed Shipping F trial or physical outcome: "+name)
+        if name in player["cases"]:
+            case = player["cases"][name]
+            guest = read(folder+"native.json")
+            check(guest["mode"] == trial["mode"] == "QNX" and case["run"] == guest["run_id"] == trial["run_id"]
+                  and case["world"] == guest["world_sha256"] == trial["world_sha256"]
+                  and case["elf"] == guest["guest_elf_sha256"] == outcome["control_elf_sha256"]
+                  and case["wire_sha256"] == trial["files"]["wire.json.gz"] and case["stats"] == outcome,
+                  "Viewer did not use the acquired guest transcript for "+name)
+    actual = player["cases"]["native"]
+    still,film = camera["still"],camera["film"]
+    frames = actual["frames"]
+    pose_samples = [[f["seq"],f["t"],sha(json.dumps(f["poses"],separators=(",",":")).encode())] for f in frames]
+    check(camera["run_id"] == actual["run"] and camera["world_sha256"] == actual["world"]
+          and camera["optical_physics_steps"] == 0 and camera["renderer"] == "PathTracing"
+          and camera["source_files"] == {k:files[raw+"native/"+k]["sha256"]
+                                         for k in ("world.sdf","trace.csv","poses.json.gz","wire.json.gz")}
+          and pose_samples == film["source_samples"] and pose_samples[player["hero"]] == [still["seq"],still["time_s"],still["pose_sha256"]]
+          and still["dimensions"] == [3840,2160] and film["dimensions"] == [1920,1080]
+          and film["frames"] == len(frames) and film["fps"] == player["fps"]
+          and abs(video_duration(archive.read(optics+film["file"]))-len(frames)/film["fps"]) < .05,
+          "Shipping F optics and displayed link poses differ")
+    tracked = read(optics+"label-track.json")
+    tags = tracked["frames"]
+    check(tracked["schema"] == "loadwise-shipping-pick-label/1" and tracked["run_id"] == actual["run"]
+          and tracked["slot"] == slot and tracked["film_sha256"] == film["sha256"]
+          and tracked["camera_sha256"] == files[optics+"camera.json"]["sha256"]
+          and tracked["poses_sha256"] == camera["source_files"]["poses.json.gz"]
+          and [f["index"] for f in tags] == [0,player["hero"],len(frames)-1]
+          and all([f["seq"],f["time_s"],f["phase"]] == [frames[f["index"]][k] for k in ("seq","t","phase")] for f in tags),
+          "Decoded carton-label evidence refers to different frames, poses or optical media")
+    for path,key in (("isaac_bridge/check_shipping_pick_film.py","checker_sha256_lf"),
+                     ("operator_ui/static/fleet_carton_finish.js","artwork_sha256_lf")):
+        check(sha(archive.read(path).replace(b"\r\n",b"\n")) == tracked[key], "Changed carton label registration: "+path)
+    media = {key:{k:camera[key][k] for k in ("file","sha256")} for key in ("still","film")}
+    for key,asset in media.items():
+        player_key = "movie" if key == "film" else "still"
+        check(player[player_key] == "../"+optics+asset["file"]
+              and files[optics+asset["file"]]["sha256"] == asset["sha256"] == player[player_key+"_sha256"],
+              "Changed Shipping F optical asset: "+key)
+    for mode in ("browser","online"):
+        folder = optics+mode+"/"
+        proof = read(folder+"browser.json")
+        check(proof["page"] == page and proof["page_sha256"] == files[page]["sha256"]
+              and proof["rack_page_sha256"] == files["submission/Shipping-Rack-Camera.html"]["sha256"]
+              and proof["report_sha256"] == files[raw+"report.json"]["sha256"]
+              and proof["camera_sha256"] == player["camera_sha256"] == files[optics+"camera.json"]["sha256"]
+              and proof["media"] == media and set(proof["views"]) == {"phone","desktop"}
+              and set(proof["images"]) == {"desktop.jpg","phone.jpg","flat.jpg"}
+              and all(files[folder+image]["sha256"] == h for image,h in proof["images"].items()),
+              "Shipping F browser evidence refers to a different viewer, physical trial or photograph")
+        if mode == "online":
+            check(proof["source"].startswith("https://") and proof["source"].endswith("/"+page)
+                  and proof["application_html_sha256"] == proof["page_sha256"]
+                  and proof["public_media"] == {key:asset["sha256"] for key,asset in media.items()},
+                  "Online Shipping F film, still or application differs")
+        for view in proof["views"].values():
+            check(view["slot_link"] and view["other_has_no_physical_pick"] and view["flat_without_movie"]
+                  and view["initial"]["seq"] == still["seq"] and view["placed"]["phase"] == "PLACED"
+                  and view["flat"]["phase"] == "CLEARANCE_HOLD" and view["fleet"] == {"selected":slot,"orders":0,"requests":0},
+                  "Visitor did not inspect both physical results for this stock address")
 
 
 def square_judge_evidence(archive, files, data, photo):
@@ -1097,8 +1203,9 @@ def square_judge_evidence(archive, files, data, photo):
             verify_fleet_edition(archive.read,public=True)
             if b'href="QNX-Coverage.html"' in archive.read("submission/Fleet-Dispatch.html"):
                 coverage="submission/QNX-Coverage.html"
-                local=loaded(folder+"qnx-coverage/browser.json")
-                public=loaded(folder+"online/qnx-coverage/browser.json")
+                coverage_dir=coverage_receipt_folder(archive.read(coverage))
+                local=loaded(folder+coverage_dir+"browser.json")
+                public=loaded(folder+"online/"+coverage_dir+"browser.json")
                 for prefix,receipt in (("",local),("online/",public)):
                     check(receipt["schema"]=="loadwise-qnx-coverage-browser/1"
                           and receipt["page_sha256"]==files[coverage]["sha256"]
@@ -1108,8 +1215,16 @@ def square_judge_evidence(archive, files, data, photo):
                               and v["fits"] and v["opened_groups"]==receipt["groups"] for v in receipt["views"].values()),
                           "Coverage inspection differs from the map, index or recorded replay")
                     for screen in ("desktop.jpg","phone.jpg"):
-                        check(receipt["images"][screen]==files[folder+prefix+"qnx-coverage/"+screen]["sha256"],
+                        check(receipt["images"][screen]==files[folder+prefix+coverage_dir+screen]["sha256"],
                               "Coverage screen differs: "+screen)
+                    if "submission/Shipping-Pick.html" in files:
+                        recorded=loaded("results/endurance-v2/shipping-pick/report.json")
+                        expected=dict(placed_run=recorded["cases"]["native"]["run_id"],
+                                      held_run=recorded["cases"]["native-flat"]["run_id"],phase="CLEARANCE_HOLD",slot=recorded["slot"],
+                                      page_sha256=files["submission/Shipping-Pick.html"]["sha256"])
+                        check(any(i["id"]=="shipping-pick" for i in receipt["items"])
+                              and all(v["shipping_pick"]==expected for v in receipt["views"].values()),
+                              "QNX index did not reach the recorded carton cases")
                 check(public["sources"]==local["sources"] and public["items"]==local["items"]
                       and public["application_html_sha256"]==files[coverage]["sha256"],
                       "Published QNX responsibilities differ from the local application")
@@ -1164,6 +1279,8 @@ def square_judge_evidence(archive, files, data, photo):
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
         if b'href="Shipping-Rack-Camera.html"' in landing:
             rack_camera_evidence(archive, files, folder, inspection["rack_camera"])
+        if "submission/Shipping-Pick.html" in files:
+            shipping_pick_evidence(archive, files)
         if b'href="Fleet-Dispatch.html"' in landing:
             check(inspection["fleet_href"]=="submission/Fleet-Dispatch.html"
                   and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],

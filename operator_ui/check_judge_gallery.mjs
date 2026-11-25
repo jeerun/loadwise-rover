@@ -60,6 +60,10 @@ async function checkSaved(){
     const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
   if(hasRackCamera)await checkRackCamera(r.rack_camera);
+  if(standalone.includes('id="pickTransfer"')){
+    assert.equal(r.pick_href,"submission/Shipping-Pick.html");
+    assert.equal(r.pick_page_sha256,sha(await readFile(path.join(root,r.pick_href))));
+  }
   if(standalone.includes('href="QNX-Coverage.html"')){
     assert.equal(r.coverage_href,"submission/QNX-Coverage.html");
     assert.equal(r.coverage_sha256,sha(await readFile(path.join(root,r.coverage_href))));
@@ -150,6 +154,14 @@ if(!args.includes("--check")){
     }
     await dist(1440,900,1,false);await nav();
     if(hasRackCamera)await openRackCamera("desktop");
+    if(standalone.includes('id="pickTransfer"')){
+      proof.pick_href=await evaluate("document.getElementById('pickTransfer').getAttribute('href')");
+      assert.equal(proof.pick_href,"submission/Shipping-Pick.html");
+      const response=await fetch(origin+"/"+proof.pick_href);
+      assert.equal(response.status,200);
+      proof.pick_page_sha256=sha(Buffer.from(await response.arrayBuffer()));
+      assert.equal(proof.pick_page_sha256,manifest.files[proof.pick_href].sha256);
+    }
     if(standalone.includes('href="QNX-Coverage.html"')){
       proof.coverage_href=await evaluate("document.querySelector('header a[href$=\"QNX-Coverage.html\"]').getAttribute('href')");
       assert.equal(proof.coverage_href,"submission/QNX-Coverage.html");
