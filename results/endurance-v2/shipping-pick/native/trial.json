@@ -1,0 +1,53 @@
+{
+  "schema": "loadwise-shipping-pick-trial/1",
+  "model_id": "shipping-f-guided-pick-v1",
+  "run_id": "shipping-pick-c417f4a540e510ea",
+  "slot": "F-N1-L1-B1",
+  "engine": "Gazebo Sim 8 / DART",
+  "physics_steps": 26000,
+  "step_s": 0.001,
+  "control_s": 0.01,
+  "samples": 2600,
+  "case": "adapter",
+  "mode": "QNX",
+  "contact_packets": 25911,
+  "channel_free_m": 0.251,
+  "mass_readback_kg": {
+    "station": {
+      "travel": 18.0,
+      "fork": 7.0
+    },
+    "selected_carton": {
+      "parcel": 12.0
+    }
+  },
+  "world_sha256": "a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924",
+  "plan_sha256": "3f76228c9bf0e494d106d26a7eac0d101fa9064d328615524418f84957422640",
+  "acceptance_sha256": "ca918b55c66bbf7053fd915f36489a7c84b143c1b0237aace399468c14a654a3",
+  "files": {
+    "actuation.json.gz": "a1f2e9e6ea3ebe97358ae21a287204e69117f1068fd8b07c53c23a26e1a6f35d",
+    "contact-packets.json.gz": "05576127786ce9060e48e5d0cbb5735ba1ee2a154d91205e893c349a61403666",
+    "native.json": "d106d02ad3d61f96b0ed0f34536ba2be411f2e38776cc642cc97e7372b8f9901",
+    "poses.json.gz": "2aba7c228af26cdfc81fb3d2f269b0b03c39b04b47f88514b70f25dfc6f62f24",
+    "trace.csv": "e518d017e4f59673dd295f2ce8aed9f121a10da544d83e2b3fb87550ed7cdb6b",
+    "wire.json.gz": "c7bc0e32535950843cc1c95008642c1ee3166a08a8194fb4b78ed6d7817d85f6",
+    "world.sdf": "a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924"
+  },
+  "source_sha256_lf": {
+    "gazebo_bridge/shipping_pick.py": "ae2df42a02a87c6886aa19decf70bd179d7f32510fc6d27c7cf6cf2a23a5899a",
+    "gazebo_bridge/shipping_pick_world.py": "917ad46ffc87599f6386695f5e515e8924a75cb3b7cd0f3bf31dc4e596c0fe1d",
+    "runtime/shipping_pick.py": "3f2fab4a89e07d40e75d915856ded07f8cf19cbbd706935bbd52c3d3f3aec18a",
+    "runtime/shipping_pick.cpp": "aa179b0ccf913df176495531ca1450f76f5d78c1fe2d9c8ddc522d842406280d",
+    "sim/scout_hands.py": "07fd851167e15272d3066f183298d3677ece7960f0f45e50ec432dae0fe11145",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/mixed_floor.py": "293bb890b9a8b2bce7d2ba59fe6f7d27f804a61d06d6bf1c85704dd5435680ee"
+  },
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10"
+}

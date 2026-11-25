@@ -1,0 +1,241 @@
+{
+  "schema": "loadwise-shipping-pick-audit/1",
+  "slot": "F-N1-L1-B1",
+  "acceptance_sha256": "ca918b55c66bbf7053fd915f36489a7c84b143c1b0237aace399468c14a654a3",
+  "plan_sha256": "3f76228c9bf0e494d106d26a7eac0d101fa9064d328615524418f84957422640",
+  "cases": {
+    "native": {
+      "run_id": "shipping-pick-c417f4a540e510ea",
+      "mode": "QNX",
+      "case": "adapter",
+      "step_s": 0.001,
+      "samples": 2600,
+      "world_sha256": "a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924",
+      "control_elf_sha256": "50a0a272a25935833a1be939cffe0a267c029f9604ad5c11c9c98ee9669bbfbb",
+      "slot": "F-N1-L1-B1",
+      "carton_mass_kg": 12.0,
+      "physics_steps": 26000,
+      "phases": [
+        "CHECK",
+        "INSERT",
+        "LIFT",
+        "RETRACT",
+        "LOWER",
+        "WITHDRAW",
+        "PLACED"
+      ],
+      "phase_counts": {
+        "CHECK": 24,
+        "INSERT": 674,
+        "LIFT": 126,
+        "RETRACT": 444,
+        "LOWER": 118,
+        "WITHDRAW": 280,
+        "PLACED": 934
+      },
+      "insertion_clearance_m": 0.251,
+      "contact_packet_count": 25911,
+      "peak_abs_reach_effort_n": 92.50227176712676,
+      "peak_abs_mast_effort_n": 236.5490070031366,
+      "measured_horizontal_travel_m": 1.3199260980152596,
+      "peak_bottom_above_nominal_donor_m": 0.07275514448981801,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 0.004524732078136284,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 6160,
+        "right": 6160,
+        "donor": 7328,
+        "receiver": 12425
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.5854606342499997
+      ],
+      "final_center_m": [
+        44.43,
+        6.02007390198474,
+        0.5849999968285512
+      ],
+      "terminal_bottom_m": 0.3399999968285512,
+      "first_last_contact_s": {
+        "left": [
+          7.37,
+          13.529
+        ],
+        "right": [
+          7.37,
+          13.529
+        ],
+        "donor": [
+          0.015,
+          7.37
+        ],
+        "receiver": [
+          13.529,
+          26.001
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.3513515328233172,
+      "receiver_center_error_m": 7.390198474066523e-05,
+      "terminal_surface_error_m": 3.1714488257783557e-09,
+      "terminal_min_separation_from_fork_m": 0.10063774324853673
+    },
+    "native-flat": {
+      "run_id": "shipping-pick-232b1ddf5e46cb05",
+      "mode": "QNX",
+      "case": "flat",
+      "step_s": 0.001,
+      "samples": 2600,
+      "world_sha256": "252171c55d5cfc21413f3a65610bdc3e63c0e2f6b2befb948099ffcbaac3b24d",
+      "control_elf_sha256": "50a0a272a25935833a1be939cffe0a267c029f9604ad5c11c9c98ee9669bbfbb",
+      "slot": "F-N1-L1-B1",
+      "carton_mass_kg": 12.0,
+      "physics_steps": 26000,
+      "phases": [
+        "CLEARANCE_HOLD"
+      ],
+      "phase_counts": {
+        "CLEARANCE_HOLD": 2600
+      },
+      "insertion_clearance_m": 0.004999999999999949,
+      "contact_packet_count": 25867,
+      "peak_abs_reach_effort_n": 0.0,
+      "peak_abs_mast_effort_n": 115.72358346749996,
+      "measured_horizontal_travel_m": 0.0,
+      "peak_bottom_above_nominal_donor_m": -0.0005393657500002424,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 0.002500695750000115,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 0,
+        "right": 0,
+        "donor": 25867,
+        "receiver": 0
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.5854606342499997
+      ],
+      "final_center_m": [
+        44.43,
+        7.34,
+        0.5809999873947338
+      ],
+      "terminal_bottom_m": 0.3359999873947338,
+      "first_last_contact_s": {
+        "donor": [
+          0.033,
+          26.001
+        ]
+      },
+      "transferred": false
+    },
+    "host-fine": {
+      "run_id": "shipping-pick-a4fbf59e6536fb00",
+      "mode": "HOST",
+      "case": "adapter",
+      "step_s": 0.0005,
+      "samples": 2600,
+      "world_sha256": "92d6d461741aea32fde51b8a585a344b4cf0ee08e03b56f2787504173752e953",
+      "control_elf_sha256": "d0bc939d26f29ef1ce7d077b5de8be6268e90a1f72e68efc0075b6a17317d21a",
+      "slot": "F-N1-L1-B1",
+      "carton_mass_kg": 12.0,
+      "physics_steps": 52000,
+      "phases": [
+        "CHECK",
+        "INSERT",
+        "LIFT",
+        "RETRACT",
+        "LOWER",
+        "WITHDRAW",
+        "PLACED"
+      ],
+      "phase_counts": {
+        "CHECK": 24,
+        "INSERT": 674,
+        "LIFT": 126,
+        "RETRACT": 444,
+        "LOWER": 118,
+        "WITHDRAW": 279,
+        "PLACED": 935
+      },
+      "insertion_clearance_m": 0.251,
+      "contact_packet_count": 51896,
+      "peak_abs_reach_effort_n": 92.50308257251821,
+      "peak_abs_mast_effort_n": 239.36371027140268,
+      "measured_horizontal_travel_m": 1.3199259503702452,
+      "peak_bottom_above_nominal_donor_m": 0.07277404946362387,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 0.004527814170127402,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 12319,
+        "right": 12319,
+        "donor": 14681,
+        "receiver": 24898
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.5854851508749997
+      ],
+      "final_center_m": [
+        44.43,
+        6.020074049629755,
+        0.5849999992071853
+      ],
+      "terminal_bottom_m": 0.33999999920718527,
+      "first_last_contact_s": {
+        "left": [
+          7.369,
+          13.528
+        ],
+        "right": [
+          7.369,
+          13.528
+        ],
+        "donor": [
+          0.015,
+          7.369
+        ],
+        "receiver": [
+          13.528,
+          26.0005
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.3514259994948787,
+      "receiver_center_error_m": 7.404962975510188e-05,
+      "terminal_surface_error_m": 7.92814758288074e-10,
+      "terminal_min_separation_from_fork_m": 0.10063817539674576
+    }
+  },
+  "finer_step_comparison": {
+    "native_step_s": 0.001,
+    "host_step_s": 0.0005,
+    "terminal_center_distance_m": 1.4766417367806267e-07,
+    "absolute_peak_lift_difference_m": 1.890497380585554e-05
+  },
+  "rejected_mutations": [
+    {
+      "mutation": "applied force",
+      "reason": "Actual per-step actuator effort differs from its own controller reply"
+    },
+    {
+      "mutation": "foreign reply",
+      "reason": "Request, actual reply or world identity mismatch"
+    },
+    {
+      "mutation": "frozen carton",
+      "reason": "Controller state and measured poses differ"
+    },
+    {
+      "mutation": "missing left-tine contacts",
+      "reason": "Positive controller feedback lacks a recent named solver contact"
+    }
+  ]
+}

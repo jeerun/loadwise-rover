@@ -1,0 +1,72 @@
+{
+  "schema": "loadwise-shipping-pick-controller/1",
+  "run_id": "shipping-pick-232b1ddf5e46cb05",
+  "world_sha256": "252171c55d5cfc21413f3a65610bdc3e63c0e2f6b2befb948099ffcbaac3b24d",
+  "build": {
+    "target": "QNX x86_64",
+    "elf_sha256": "50a0a272a25935833a1be939cffe0a267c029f9604ad5c11c9c98ee9669bbfbb",
+    "header_sha256": "12bef97adcab2b614cac86741ec42cd9f63f079b6d352364083942b493aaa9d7",
+    "registrations": [
+      {
+        "step_s": 0.001,
+        "case": "adapter",
+        "world_sha256": "a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924"
+      },
+      {
+        "step_s": 0.001,
+        "case": "flat",
+        "world_sha256": "252171c55d5cfc21413f3a65610bdc3e63c0e2f6b2befb948099ffcbaac3b24d"
+      },
+      {
+        "step_s": 0.0005,
+        "case": "adapter",
+        "world_sha256": "92d6d461741aea32fde51b8a585a344b4cf0ee08e03b56f2787504173752e953"
+      },
+      {
+        "step_s": 0.0005,
+        "case": "flat",
+        "world_sha256": "ba31ad1577e8cc37bdb5637ce65d6f86a8451cbf24ea657901d10eb286dcf6ce"
+      },
+      {
+        "step_s": 0.002,
+        "case": "adapter",
+        "world_sha256": "26fefc0b7e4f00b5d75776ef7a582d4b68e33f915af70ca8f168cdc90effc39a"
+      },
+      {
+        "step_s": 0.002,
+        "case": "flat",
+        "world_sha256": "19a2634922a16e692bbf55a2aae67a730619b701bf55059c0d1895c5cd1dadf5"
+      }
+    ],
+    "source_sha256_lf": "aa179b0ccf913df176495531ca1450f76f5d78c1fe2d9c8ddc522d842406280d",
+    "plan_sha256": "3f76228c9bf0e494d106d26a7eac0d101fa9064d328615524418f84957422640",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/shipping-pick-qnx",
+      "runtime/shipping_pick.cpp",
+      "-o",
+      "build/shipping-pick-qnx/picker"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "mode": "QNX",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "50a0a272a25935833a1be939cffe0a267c029f9604ad5c11c9c98ee9669bbfbb",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "ready": "LWSP1 READY shipping-pick-232b1ddf5e46cb05 252171c55d5cfc21413f3a65610bdc3e63c0e2f6b2befb948099ffcbaac3b24d 154529815",
+  "pid": 154529815,
+  "end": "LWSP1 END shipping-pick-232b1ddf5e46cb05 2600",
+  "status": "complete"
+}

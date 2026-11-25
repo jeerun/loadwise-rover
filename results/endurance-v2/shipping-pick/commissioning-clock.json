@@ -1,0 +1,89 @@
+{
+  "schema": "loadwise-shipping-clock-commissioning/1",
+  "run_id": "shipping-pick-3f78f80b16398c5c",
+  "trial_receipt_sha256": "dee0cf6eb104e125660a0dec7c692a85bfeb4847a8dd10f55068032801dec534",
+  "acquisition_source_sha256_lf": "63252da1101784075613a5b4610c11385fdddd50d778ea20a1f02279b3e97308",
+  "verified_files": {
+    "actuation.json.gz": "d694f68c7f7530c0e6f48ab1bcf8e80ab4c563cf2aa3edb5480c057103321455",
+    "contact-packets.json.gz": "1d799cb230e58266d19cedd2f757b6589e8b9f823ebf887387dfed6ee8f90a0f",
+    "controller.json": "0fbb00867cbe82ee78d38209faa2622d9bf88252347bf4596d578e3192115691",
+    "poses.json.gz": "9e70b1a31bba041d724a2566ddbc8922fe4fee5ef80552ea1a687373cccb3e6d",
+    "trace.csv": "1c053af70bccc7b85c2c2bad2ecaa176831141e7b07fb11b00efb475a63fd4af",
+    "wire.json.gz": "57f317ee55d249457e371ca5bbcf5c5a8727b7ee1c092ae662bb335c493ce6a9",
+    "world.sdf": "a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924"
+  },
+  "extract_scope": "Two host decisions from the unsuccessful first commissioning acquisition, one original solver packet delivered before the refusal, and the full-run file hashes.",
+  "rows": [
+    {
+      "seq": "28",
+      "time_s": "0.28",
+      "phase": "INSERT",
+      "reach_m": "0.0016695297032753918",
+      "reach_mps": "0.10531419477734398",
+      "mast_m": "-6.62295261281629e-06",
+      "mast_mps": "0.00012257459684553184",
+      "box_x_m": "44.43",
+      "box_y_m": "7.34",
+      "box_z_m": "0.5849971412682862",
+      "box_bottom_m": "0.3399971412682862",
+      "channel_free_m": "0.251",
+      "contact_packets_seen": "266",
+      "left_contact": "0",
+      "right_contact": "0",
+      "donor_contact": "1",
+      "receiver_contact": "0",
+      "left_last_s": "-1.0",
+      "right_last_s": "-1.0",
+      "donor_last_s": "0.28",
+      "receiver_last_s": "-1.0",
+      "reach_goal_m": "0.013999999999999999",
+      "mast_goal_m": "0.0",
+      "reach_force_n": "78.43410972107844",
+      "mast_force_n": "68.63213721455327"
+    },
+    {
+      "seq": "29",
+      "time_s": "0.29",
+      "phase": "DONOR_HOLD",
+      "reach_m": "0.0028952266924352045",
+      "reach_mps": "0.13668783866577536",
+      "mast_m": "-5.5104499585852235e-06",
+      "mast_mps": "0.00010198490335021348",
+      "box_x_m": "44.43",
+      "box_y_m": "7.34",
+      "box_z_m": "0.584998143276978",
+      "box_bottom_m": "0.33999814327697797",
+      "channel_free_m": "0.251",
+      "contact_packets_seen": "276",
+      "left_contact": "0",
+      "right_contact": "0",
+      "donor_contact": "0",
+      "receiver_contact": "0",
+      "left_last_s": "-1.0",
+      "right_last_s": "-1.0",
+      "donor_last_s": "0.29000000000000004",
+      "receiver_last_s": "-1.0",
+      "reach_goal_m": "0.010499999999999999",
+      "mast_goal_m": "-5.5104499585852235e-06",
+      "reach_force_n": "-111.02527703585312",
+      "mast_force_n": "68.11106548264883"
+    }
+  ],
+  "wire": [
+    {
+      "seq": 28,
+      "request": "LWSP1 shipping-pick-3f78f80b16398c5c a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924 28 0.28000000000000003 F-N1-L1-B1 0.251 0.0016695297032753918 0.10531419477734398 -6.6229526128162903e-06 0.00012257459684553184 44.43 7.3399999999999999 0.33999714126828617 0 0 1 0",
+      "command": "LWSP1 C shipping-pick-3f78f80b16398c5c 28 INSERT 0.013999999999999999 0 78.434109721078443 68.632137214553268",
+      "host_roundtrip_ns": 106700
+    },
+    {
+      "seq": 29,
+      "request": "LWSP1 shipping-pick-3f78f80b16398c5c a84f4ecde4757ec80e825eb312041a503b609cff98cee8011f4d4317cc7d9924 29 0.28999999999999998 F-N1-L1-B1 0.251 0.0028952266924352045 0.13668783866577536 -5.5104499585852235e-06 0.00010198490335021348 44.43 7.3399999999999999 0.33999814327697797 0 0 0 0",
+      "command": "LWSP1 C shipping-pick-3f78f80b16398c5c 29 DONOR_HOLD 0.010499999999999999 -5.5104499585852235e-06 -111.02527703585312 68.111065482648826",
+      "host_roundtrip_ns": 140300
+    }
+  ],
+  "packet_index_zero_based": 275,
+  "packet_base64": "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",
+  "result": "The float contact timestamp exceeded the observation time by rounding alone. The host reported contact absent and its controller latched DONOR_HOLD. The corrected acquisition compares both timestamps on Gazebo's nanosecond clock."
+}
