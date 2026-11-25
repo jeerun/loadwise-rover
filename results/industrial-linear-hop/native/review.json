@@ -1,0 +1,26 @@
+{
+  "schema": "loadwise-linear-hop-native-review/1",
+  "run_id": "linear-hop-4b58e6e551fb75e4",
+  "model": "industrial-scout-linear-foot-v1",
+  "guest": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "mass_kg": 79.844,
+  "native_sha256": "1663e1e73e20ce99daea77bac7ede97e6f866834b28b75631f6ddad28002a9ea",
+  "guest_binary_sha256": "45666797d673a857179a77ec490fc8eff83aac324f3a5df12076a852087aea8f",
+  "source_wire_sha256": "a7209c1d5574c3ef62ecc7c1ed87228c7d567456d8e06e00b2707e96a495d02c",
+  "host_roundtrip_ms": {
+    "p50": 1.2956,
+    "p95": 1.6437,
+    "max": 4.3578
+  },
+  "paired_wheel_decisions": 600,
+  "native_airborne_coast_samples": 37,
+  "nonzero_grounded_samples": 563,
+  "peak_all_collider_clearance_m": 0.12297847749015574,
+  "full_vehicle_airborne_s": 0.244,
+  "terminal_balance": true
+}

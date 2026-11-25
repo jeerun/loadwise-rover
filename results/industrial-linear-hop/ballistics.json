@@ -1,0 +1,55 @@
+{
+  "schema": "loadwise-linear-foot-ballistics/1",
+  "method": "Mass-weighted world positions of all 13 link inertia centers, centered 40 ms second differences wholly inside verified takeoff/landing.",
+  "interpretation": "Clearance and center-of-mass rise are different measurements. Shaft work includes positive work before and after flight.",
+  "gravity_check_tolerance_mps2": 0.15,
+  "cases": {
+    "active-1ms": {
+      "run_id": "linear-hop-9526490bf9850b00",
+      "mass_kg": 79.844,
+      "articulated_links": 13,
+      "com_height_rise_m": 0.12176544100437658,
+      "foot_positive_shaft_work_j": 140.44379486210696,
+      "airborne_second_differences_mps2": [
+        -9.810010054733652,
+        -9.80997883464096,
+        -9.809968158499357,
+        -9.809978354850314
+      ]
+    },
+    "active-0p5ms": {
+      "run_id": "linear-hop-ccdcabe8b8c96414",
+      "mass_kg": 79.844,
+      "articulated_links": 13,
+      "com_height_rise_m": 0.12229207012765808,
+      "foot_positive_shaft_work_j": 141.0661451615535,
+      "airborne_second_differences_mps2": [
+        -9.8100056654425,
+        -9.809989788908211,
+        -9.80998407147238,
+        -9.809989030339764
+      ]
+    },
+    "off-1ms": {
+      "run_id": "linear-hop-89a3a330602a74b0",
+      "mass_kg": 79.844,
+      "articulated_links": 13,
+      "com_height_rise_m": 2.3625562622420215e-05,
+      "foot_positive_shaft_work_j": 0.007595499295278455,
+      "airborne_second_differences_mps2": []
+    },
+    "native/motion": {
+      "run_id": "linear-hop-4b58e6e551fb75e4",
+      "mass_kg": 79.844,
+      "articulated_links": 13,
+      "com_height_rise_m": 0.12176544100437658,
+      "foot_positive_shaft_work_j": 140.44379486210696,
+      "airborne_second_differences_mps2": [
+        -9.810010054733652,
+        -9.80997883464096,
+        -9.809968158499357,
+        -9.809978354850314
+      ]
+    }
+  }
+}

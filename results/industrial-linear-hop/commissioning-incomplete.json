@@ -1,0 +1,12 @@
+{
+  "run_id": "linear-hop-ca27e3fd983169a1",
+  "status": "INCOMPLETE",
+  "motion_receipt_sha256": "da2a9cbefd5a65ae356d4e92fbc6f6f53a140af3221780a6622cbf84135a595e",
+  "world_sha256": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed",
+  "control_trace_sha256": "4600f04d4a7cabe19b45aa35b9a8ff5f5f2099e220e4c0765274fdd8ab50df98",
+  "persisted_wire_bytes": 0,
+  "receipt_status_on_exit": "started",
+  "failure": "The Windows acquisition process exited with code 1 after writing physical results and before final guest statistics and the compressed exchange journal were persisted.",
+  "correction": "Finalize the wire and read guest IPC statistics while the live Gazebo fixture is in scope.",
+  "replacement": "linear-hop-4b58e6e551fb75e4"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "loadwise-industrial-linear-hop/1",
+  "model": "industrial-scout-linear-foot-v1",
+  "mode": "LIVE QNX",
+  "run_id": "linear-hop-4b58e6e551fb75e4",
+  "step_s": 0.001,
+  "enabled": true,
+  "mass_kg": 79.844,
+  "outcome": {
+    "whole_machine_airborne": true,
+    "terminal_balance": true,
+    "full_vehicle_airborne_intervals_s": [
+      [
+        1.734,
+        1.978
+      ]
+    ],
+    "longest_full_vehicle_airborne_s": 0.244,
+    "max_minimum_whole_machine_gap_m": 0.12297847749015574,
+    "apex_time_s": 1.822,
+    "maximum_lower_tyre_floor_gap_m": 0.12297847749015574,
+    "maximum_foot_force_n": 750.0,
+    "peak_abs_motor_power_w": 850.0,
+    "peak_abs_pitch_deg": 1.9546225234776948,
+    "end_wheel_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "end_max_abs_speed_mps": 0.004614218494801151,
+    "first_shoe_ground_contact_s": {
+      "left": 1.114,
+      "right": 1.114
+    },
+    "first_drive_s": 1.55
+  },
+  "poses": 150,
+  "control_samples": 3000,
+  "plan_sha256": "e761a215e37a66f368e1600c275a21b5786a23e7d01b109691f5d996954bfb38",
+  "source_sha256_lf": {
+    "gazebo_bridge/industrial_linear_hop.py": "d704172c7591de6d687765ff06ff810bb5bbbb12881640e4c15382fadefb41e7",
+    "gazebo_bridge/industrial_push_off.py": "3cdf5139d593f03c6a60cf14b0c083aea2338836588f99a7299d93c50cae2257",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "f5dd3512a89f87d6cc5ed0a7c2d9c198a900e1b5c92bdd58cad531539408c09e",
+    "control.ndjson.gz": "4600f04d4a7cabe19b45aa35b9a8ff5f5f2099e220e4c0765274fdd8ab50df98",
+    "frames.ndjson.gz": "98519d1dbe10a0c61c53f20d544c6ff0ec866c78a490fcd49829e6048fd7166d",
+    "geometry.json": "ea726bebf808abd7efc7b61189376c6cee88e9bbcd910e964e484b057047fe0a",
+    "wheel-applications.ndjson.gz": "0c911b59e5aff6e3ab0dd2f946564576116a6963e970b4ce0b24c690ed19a105",
+    "world.sdf": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed"
+  }
+}

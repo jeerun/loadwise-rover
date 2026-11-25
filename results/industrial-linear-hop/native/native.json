@@ -1,0 +1,125 @@
+{
+  "schema": "loadwise-linear-hop-qnx/1",
+  "status": "completed",
+  "started_utc": "2026-11-25T02:27:55+00:00",
+  "ids": [
+    "--plant",
+    "industrial-scout-linear-foot-v1",
+    "dfa96364ca858b43f318a6f0d33cdf80c1d3df7922b73d0c1c6debde5fb3102a"
+  ],
+  "build": {
+    "model": "industrial-scout-linear-foot-v1",
+    "robot_sha256": "dfa96364ca858b43f318a6f0d33cdf80c1d3df7922b73d0c1c6debde5fb3102a",
+    "compiler": "q++.EXE",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/linear-hop-qnx/include",
+      "-Iinclude"
+    ],
+    "target": "gcc_ntox86_64",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "binary_sha256": "45666797d673a857179a77ec490fc8eff83aac324f3a5df12076a852087aea8f",
+    "header_sha256": "6631db0b2f0052d7ac83c3165d2f7dad8df683aa44425d6aa1ee47a36e039ca9",
+    "sources_sha256_lf": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "runtime/build_industrial_scout.py": "668c67eabf8cb689a5a8d98b6d83a8d53ebbb510cfc8babaea0894067dc49835",
+      "runtime/industrial_scout_entry.cpp": "225f7ddc417b841c9045be63a7070c740c0ffc7207fc2e17c32e8d6c963d3fc3",
+      "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+      "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+      "runtime/build_linear_hop.py": "cc9ab6ab7fa86448b1254cda37e9e6e0dba9965f06c4c32a636c754b20d36a24",
+      "gazebo_bridge/industrial_linear_hop.py": "d704172c7591de6d687765ff06ff810bb5bbbb12881640e4c15382fadefb41e7"
+    }
+  },
+  "guest_readback_sha256": "45666797d673a857179a77ec490fc8eff83aac324f3a5df12076a852087aea8f",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "host_gate_sha256": "161ca87a68293e476f7756fd620d40784120af07bfa282863cad972878fb8bf9",
+  "fixtures": {
+    "identity": "LWPLANT1 industrial-scout-linear-foot-v1 dfa96364ca858b43f318a6f0d33cdf80c1d3df7922b73d0c1c6debde5fb3102a",
+    "refused": {
+      "no_identity": 6,
+      "other_robot": 6,
+      "other_digest": 6
+    },
+    "wheel_nm_for_0_2_2p001_mm": [
+      1.4888377279186122,
+      1.4888377279186122,
+      0.0
+    ],
+    "torque_ceiling": {
+      "24.0": {
+        "accepted": true,
+        "exit": 0
+      },
+      "24.001": {
+        "accepted": false,
+        "exit": 2
+      }
+    }
+  },
+  "decision_owner": "QNX fielded final bilateral wheel torque, including measured airborne coasting.",
+  "foot_owner": "Host simulation runs finite foot actuation, launch phase and neutral arm servos.",
+  "pacing": "Lockstep 100 Hz in simulation time; no wall-clock control guarantee.",
+  "finished_utc": "2026-11-25T02:28:02+00:00",
+  "guest_process": 126185495,
+  "ack": {
+    "reply": "LWSACK1 21 51 neutrino-msg intake=126193688 governor=126185495 reply_timeout_ms=100",
+    "rest_ticks": 21,
+    "hold_ticks": 51,
+    "transport": "neutrino-msg",
+    "intake_process": 126193688,
+    "governor_process": 126185495,
+    "reply_timeout_ms": 100
+  },
+  "configuration": {
+    "policy": "wheels",
+    "request": "LWSCFG1 wheels c032bd482b4cd81f c03edc1704a5a651 c0629c47dde0c46f c0370d75ec582b41 4038000000000000 3f847ae147ae147b 408f400000000000 4052c00000000000 3fc5c28f5c28f5c3 3f43a92a30553261 3fc999999999999a 4008000000000000 3fa47ae147ae147b 3faeb851eb851eb8 3f747ae147ae147b 3f60624dd2f1a9fc 3f50624dd2f1a9fc 3fe0000000000000 400599999999999a 3ff7333333333333 4030000000000000 3ffccccccccccccd",
+    "values": {
+      "gain_x": -18.739382463703915,
+      "gain_v": -30.859726229135337,
+      "gain_pitch": -148.88377279186122,
+      "gain_rate": -23.052580615544915,
+      "torque_limit_nm": 24.0,
+      "control_s": 0.01,
+      "disturbance_start_s": 1000.0,
+      "fallen_deg": 75.0,
+      "rest_rate_radps": 0.17,
+      "rest_gap_m": 0.0006,
+      "rest_dwell_s": 0.2,
+      "upright_deg": 3.0,
+      "stop_mps": 0.04,
+      "folded_rad": 0.06,
+      "body_clearance_m": 0.005,
+      "pad_clearance_m": 0.002,
+      "tire_gap_abs_m": 0.001,
+      "hold_s": 0.5,
+      "angle_limit_rad": 2.7,
+      "swing_rate_radps": 1.45,
+      "catch_deg": 16.0,
+      "retract_rate_radps": 1.8
+    }
+  },
+  "guest_stats": {
+    "replies": "600",
+    "transport": "neutrino-msg",
+    "ipc_samples": "600",
+    "ipc_min_ns": "5279",
+    "ipc_mean_ns": "46217",
+    "ipc_max_ns": "210186"
+  },
+  "run_id": "linear-hop-4b58e6e551fb75e4",
+  "wire_sha256": "a7209c1d5574c3ef62ecc7c1ed87228c7d567456d8e06e00b2707e96a495d02c",
+  "motion_sha256": "4c06e6fdc773b341a49ab6c062c81979a90300864abbddfe25bc2e676c8fbf58"
+}

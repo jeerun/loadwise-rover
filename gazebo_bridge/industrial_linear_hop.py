@@ -102,7 +102,7 @@ def evaluate(rows,events,dt):
                 first_drive_s=next((r["t"] for r in rows if r["phase"]=="push"),None))
 
 
-def run(out,dt,enabled):
+def run(out,dt,enabled,session=None,on_completed=None):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     from gazebo_bridge.forklift_trial import gz,pose_vector
     from gazebo_bridge.leveling_trial import joint_handle
@@ -115,9 +115,11 @@ def run(out,dt,enabled):
     if ET.tostring(ET.fromstring(sdf).find(robot_path))!=ET.tostring(ET.fromstring(qualified).find(robot_path)):
         raise ValueError("Balance model and simulated robot differ")
     plant=derive_plant(qualified);path=out/"world.sdf";path.write_bytes(sdf)
+    if session is not None:session.configure("wheels",plant.config)
     scene=scene_from_world(sdf);scene["scenarios"]=["industrial-linear-hop"];scene.pop("trajectory",None);files.write(out/"geometry.json",scene)
     fixture=gz.TestFixture(str(path.resolve()));rec=ContactRecorder();solids=shapes(sdf)
     links={};joints={};forces={};rows=[];frames=[];errors=[];phase="rest";wheel=0.;launched_at=None
+    native_commands=[]
     sides=("left","right");arms=[key+"_"+s for s in ("r","l") for key in ("shoulder","elbow","wrist_pitch","close")]
     def tick(info,ecm):
         nonlocal phase,wheel,launched_at
@@ -135,8 +137,17 @@ def run(out,dt,enabled):
             vx=sum(links[s].world_linear_velocity(ecm).x() for s in sides)/2
             q=[joints[s+"_extension"].position(ecm)[0] for s in sides];v=[joints[s+"_extension"].velocity(ecm)[0] for s in sides]
             if n%round(.01/dt)==0:
-                air=min(links[s].world_pose(ecm).pos().z() for s in sides)>base.WHEEL_RADIUS+.002
-                wheel=0. if air else wheel_command(plant.config,x,vx,pitch,rate)
+                tire_gap=max(0.,min(links[s].world_pose(ecm).pos().z() for s in sides)-base.WHEEL_RADIUS)
+                if session is None:
+                    wheel=0. if tire_gap>.002 else wheel_command(plant.config,x,vx,pitch,rate)
+                elif n:
+                    measured={k:pose_vector(v,ecm) for k,v in links.items()}
+                    gaps=ground_gaps(measured,solids)
+                    # This model has two prismatic feet and no rotary righting hinges.
+                    obs=(t,x,vx,pitch,rate,0.,0.,pitch,gaps["body"],
+                         min(gaps[s+"_foot"] for s in sides),tire_gap,0.,0.)
+                    cmd=session.decide(n//round(.01/dt),obs)
+                    wheel=cmd["wheel_torque_nm"]
             if enabled and .45<=t<1.55:phase="place"
             if enabled and phase=="place" and t>=1.55:
                 shoes=[links[s+"_foot"].world_pose(ecm).pos().z()-.088*math.cos(pitch) for s in sides]
@@ -153,6 +164,9 @@ def run(out,dt,enabled):
                 forces[joint]=min(cap,max(-cap,command));forces[s+"_drive"]=wheel
                 outforce.append(forces[joint]);power.append(forces[joint]*v[k])
             for key,effort in forces.items():joints[key].set_force(ecm,[effort])
+            if session is not None and n and n%round(.01/dt)==0:
+                native_commands.append(dict(tick=cmd["tick"],t=t,observation=obs,left_drive_nm=forces["left_drive"],
+                                            right_drive_nm=forces["right_drive"],tire_gap_m=tire_gap))
             if n and n%round(.002/dt)==0:
                 poses={k:pose_vector(v,ecm) for k,v in links.items()};gap=ground_gaps(poses,solids)
                 r=dict(t=t,phase=phase,x_m=x,vx_mps=vx,pitch_deg=math.degrees(pitch),minimum_collider_z_m=min(gap.values()),
@@ -166,12 +180,18 @@ def run(out,dt,enabled):
     if not done or len(rows)!=round(T_END/.002):raise ValueError("Missing physics samples")
     contacts=files.pairs(raw["contacts"]);(out/"contacts.json").unlink()
     files.save_rows(out/"control.ndjson.gz",rows);files.save_rows(out/"frames.ndjson.gz",frames)
+    if session is not None:files.save_rows(out/"wheel-applications.ndjson.gz",native_commands)
     results=evaluate(rows,contacts,dt)
-    r=dict(schema="loadwise-industrial-linear-hop/1",model=MODEL,mode="HOST REFERENCE",run_id=sid,step_s=dt,enabled=enabled,
+    r=dict(schema="loadwise-industrial-linear-hop/1",model=MODEL,mode="LIVE QNX" if session is not None else "HOST REFERENCE",run_id=sid,step_s=dt,enabled=enabled,
            mass_kg=plant.mechanics["unloaded_mass_kg"],outcome=results,poses=len(frames),control_samples=len(rows),
            plan_sha256=files.sha(DEST/"plan.json"),source_sha256_lf={k:files.source_sha256(base.ROOT/k) for k in ("gazebo_bridge/industrial_linear_hop.py","gazebo_bridge/industrial_push_off.py","sim/scout_industrial_pickup.py","gazebo_bridge/industrial_control.py")},
            recorded_sha256={p.name:files.sha(p) for p in out.iterdir() if p.is_file()})
-    files.write(out/"receipt.json",r);print(json.dumps(dict(run_id=sid,mass_kg=r["mass_kg"],**results)),flush=True)
+    files.write(out/"receipt.json",r)
+    # Close the native wire and persist the final guest IPC counters while the
+    # Gazebo fixture and its transport subscriptions are still alive.
+    if on_completed is not None:on_completed(r)
+    print(json.dumps(dict(run_id=sid,mass_kg=r["mass_kg"],**results)),flush=True)
+    return r
 
 
 def verify():
