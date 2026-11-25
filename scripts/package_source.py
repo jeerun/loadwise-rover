@@ -104,6 +104,8 @@ def verify_recorded_trials(extracted, scratch):
             subprocess.run([sys.executable,"-m",module,*arguments],cwd=extracted,check=True)
     if (extracted / "submission/Mobile-Battery.html").is_file():
         subprocess.run([sys.executable, "-m", "operator_ui.export_mobile_battery", "--check"], cwd=extracted, check=True)
+    if (extracted / "results/endurance-review/mobile-battery/isaac/camera.json").is_file():
+        subprocess.run([sys.executable, "-m", "isaac_bridge.capture_mobile_battery", "--check"], cwd=extracted, check=True)
     if (extracted / "submission/Industrial-Scout.html").is_file():
         for exporter, flags in (
             ("export_endurance.py", []),

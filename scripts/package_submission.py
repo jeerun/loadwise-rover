@@ -450,6 +450,11 @@ def expanded_assets(archive,prefix=""):
         studio_code += ("submission/Mobile-Battery.html","operator_ui/export_mobile_battery.py",
                         "operator_ui/check_mobile_battery.mjs","operator_ui/static/mobile_battery.html",
                         "operator_ui/static/mobile_battery.js","operator_ui/static/mobile_battery_optics.js")
+    if prefix+"results/endurance-review/mobile-battery/isaac/camera.json" in archive.namelist():
+        studio_code += ("isaac_bridge/capture_mobile_battery.py","isaac_bridge/export_mobile_stage.mjs",
+                        "isaac_bridge/scout_material_studio.py")
+    if prefix+"docs/QNX_RUNTIME.c3d7676.md" in archive.namelist():
+        studio_code += ("docs/QNX_RUNTIME.c3d7676.md",)
     if prefix+"results/endurance-review/mixed-floor/tour/receipt.json" in archive.namelist():
         studio_code += ("operator_ui/capture_dispatch_tour.mjs",)
     grip_code = ()
@@ -898,6 +903,40 @@ def mobile_battery_evidence(archive, files):
         frames,digest = views[view["run_id"]]
         check(view["sha256"] == files[optics+file]["sha256"] and view["poses_sha256"] == digest and
               frames[view["tick"]]["time_s"] == view["time_s"], "The battery camera uses different source data: "+file)
+    receipt = optics+"isaac/camera.json"
+    jpeg = optics+"isaac/insert.jpg"
+    check((receipt in files) == (jpeg in files), "Incomplete optional Isaac battery photograph")
+    if receipt in files:
+        from isaac_bridge.check_industrial import jpeg_size
+        photo = json.loads(archive.read(receipt))
+        trial_path = root+"native/"
+        recorded = embedded["runs"][0]["poses"]
+        frame = {f["tick"]:f for f in recorded["frames"]}[photo["tick"]]
+        mounts = {model+"/"+link:p for model,links in recorded["link_order"].items()
+                  for link,p in zip(links, frame["poses"][model], strict=True)}
+        data = archive.read(jpeg)
+        check(photo["schema"] == "loadwise-mobile-battery-isaac/1" and photo["file"] == "insert.jpg"
+              and photo["sha256"] == files[jpeg]["sha256"] == sha(data)
+              and tuple(photo["dimensions"]) == jpeg_size(data) == (3840,2160)
+              and photo["settings"]["rendermode"] == "PathTracing" and photo["settings"]["pathtracing/totalSpp"] == photo["spp"] == 256,
+              "Different Isaac render or output dimensions")
+        check(photo["source_page"] == sha(page) and photo["run_id"] == recorded["run_id"] and
+              photo["time_s"] == frame["time_s"] and photo["link_pose"] == mounts and len(mounts) == 14 and
+              0 <= photo["max_matrix_error"] < 1e-9, "Incorrect mobile battery pose or offline scene source")
+        for key,file in (("poses_sha256","poses.json.gz"),("world_sha256","world.sdf"),("native_sha256","mobile-native.json")):
+            check(photo[key] == files[trial_path+file]["sha256"], "Isaac photograph uses a different battery trial")
+        import csv
+        row = next(r for r in csv.DictReader(io.StringIO(archive.read(trial_path+"trace.csv").decode("utf8")))
+                   if int(r["tick"]) == frame["tick"])
+        check(photo["control"] == {k:row[k] for k in ("action","reason","old_surface","new_surface","id_ok","approved_mps")}
+              and row["action"] == "INSERT", "Battery photograph and observed insertion differ")
+        check({"isaac_bridge/capture_mobile_battery.py","isaac_bridge/export_mobile_stage.mjs"} <= photo["code_sha256_lf"].keys()
+              and "assets/factory-optics/machine_shop_01_1k.hdr" in photo["texture_sha256"],
+              "Missing camera, optical model or environment provenance")
+        for file, digest in photo["code_sha256_lf"].items():
+            verify_recorded_producer(archive, file, digest)
+        for file, digest in photo["texture_sha256"].items():
+            check(files[file]["sha256"] == digest, "Changed battery studio material: "+file)
 
 
 def factory_camera_evidence(archive,files):

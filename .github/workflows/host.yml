@@ -45,6 +45,9 @@ jobs:
           python -m runtime.mobile_battery_timing --check
           python -m operator_ui.export_mobile_battery --check
           node operator_ui/check_mobile_battery.mjs --check
+          if [ -f results/endurance-review/mobile-battery/isaac/camera.json ]; then
+            python -m isaac_bridge.capture_mobile_battery --check
+          fi
           python operator_ui/export_mixed_floor.py --check
           python operator_ui/export_mixed_orbit.py --check
           node operator_ui/check_mixed_floor.mjs --check
