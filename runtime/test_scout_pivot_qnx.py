@@ -1,0 +1,50 @@
+"""Reject physically or temporally altered Scout evidence even after its local digests are recomputed."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+import unittest
+
+from runtime.scout_pivot_qnx import ROOT, read, sha, store, verify
+
+
+class PivotReplayTests(unittest.TestCase):
+    def altered(self, change, field=None):
+        source = ROOT / "results/scout-pivot-grip/native"
+        with TemporaryDirectory() as temp:
+            trial = Path(temp) / "native"
+            shutil.copytree(source,trial)
+            motion = trial / "motion"
+            receipt = read(motion / "receipt.json")
+            native = read(trial / "native.json")
+            if field:
+                path = motion / "control.ndjson.gz"
+                samples = [json.loads(line) for line in gzip.decompress(path.read_bytes()).splitlines()]
+                samples[210][field] += .001
+                payload = "".join(json.dumps(row)+"\n" for row in samples).encode("ascii")
+                path.write_bytes(gzip.compress(payload))
+            else:
+                path = motion / "world.sdf"
+                with path.open("ab") as f:
+                    f.write(b"\n")
+            receipt["recorded_sha256"][path.name] = sha(path)
+            store(motion / "receipt.json", receipt)
+            native["artifact_sha256"]["motion/"+path.name] = sha(path)
+            native["artifact_sha256"]["motion/receipt.json"] = sha(motion / "receipt.json")
+            store(trial / "native.json",native)
+            with self.assertRaisesRegex(ValueError,change):
+                verify(trial)
+
+    def test_changed_model(self):
+        self.altered("Physical world differs")
+
+    def test_changed_command_with_original_order(self):
+        self.altered("Applied wheel torque differs", "wheel_torque_nm")
+
+    def test_changed_measured_pitch_rate(self):
+        self.altered("Wrong state/tick", "pitch_rate_radps")
+
+
+if __name__=="__main__":
+    unittest.main()

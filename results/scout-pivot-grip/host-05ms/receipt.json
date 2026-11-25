@@ -1,0 +1,42 @@
+{
+  "schema": "loadwise-scout-pivot-pickup/1",
+  "model": "scout-pivot-pickup-v1",
+  "run_id": "pivot-d00c93bad544fc50",
+  "step_s": 0.0005,
+  "decision_owner": "Host reference wheel torque",
+  "hand_owner": "Host joint torque and closure force servos",
+  "pose_count": 225,
+  "control_samples": 900,
+  "mass_g": 2,
+  "minimum_hold_clearance_m": 0.04482849288297083,
+  "peak_pitch_deg": 1.0977770984366872,
+  "hold_contact_fraction": {
+    "l": 1.0,
+    "r": 1.0
+  },
+  "gate": {
+    "bilateral": true,
+    "unsupported": true,
+    "lifted": true,
+    "balanced": true,
+    "returned": true
+  },
+  "hold_window_s": [
+    4.0,
+    5.5
+  ],
+  "max_wheel_floor_gap_m": 1.3655144542538966e-05,
+  "recorded_sha256": {
+    "contact-packets.json.gz": "3c4e4a52c60b3aa0e1d811394b0a1ce562feaccdbcb0dfa5fe19b0564c4aad20",
+    "contact-times.json.gz": "c132f5977d14737ac987d0f25a14c62f1b7ec0e246c75ff0340648d2f81bf1cc",
+    "contacts.json": "fe29f575ebdee34dee4f7e2251a225a10fdf12e0d341029cf565fd2b946b5f91",
+    "control.ndjson.gz": "4b42128aa5356d1493681c7747832a36273c5e86aa0cea727c0d60127ea9f88a",
+    "frames.ndjson.gz": "ff8920c57b801bc4d0e0c1b5636dfcf7e781edc2c5777594fa5c317f9d5d71e2",
+    "geometry.json": "4c380f26ad147e585fe14664d303c18b025eb4c536be6b408a1bbb5d12900f6d",
+    "world.sdf": "1ef1507ece74a2b29dba712ae37302cb18496d91ca425ab9c14d76d51f52d4aa"
+  },
+  "source_sha256_lf": {
+    "sim/scout_pivot_grip.py": "b26a226ff2cb0180a4f81558e396bb333c3db90958f9358bfeb7edbb5c7e06bc",
+    "gazebo_bridge/scout_pivot_pickup.py": "6bc52fb0c4a78cc59922b4130558b71f19c52f94ebc2c8323546307ef9555f70"
+  }
+}

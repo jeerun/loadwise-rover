@@ -1,0 +1,42 @@
+{
+  "schema": "loadwise-scout-pivot-pickup/1",
+  "model": "scout-pivot-pickup-v1",
+  "run_id": "pivot-28677752ed96fceb",
+  "step_s": 0.001,
+  "decision_owner": "QNX wheel torque",
+  "hand_owner": "Host joint torque and closure force servos",
+  "pose_count": 225,
+  "control_samples": 900,
+  "mass_g": 2,
+  "minimum_hold_clearance_m": 0.04481849128962037,
+  "peak_pitch_deg": 1.1365635135236702,
+  "hold_contact_fraction": {
+    "l": 1.0,
+    "r": 1.0
+  },
+  "gate": {
+    "bilateral": true,
+    "unsupported": true,
+    "lifted": true,
+    "balanced": true,
+    "returned": true
+  },
+  "hold_window_s": [
+    4.0,
+    5.5
+  ],
+  "max_wheel_floor_gap_m": 5.6885615973698705e-05,
+  "recorded_sha256": {
+    "contact-packets.json.gz": "91508150a035643b5c936981ba7b5c057610848bd6d6c97746054fda0adffd30",
+    "contact-times.json.gz": "0bad1a2513170252762a17401e7dd89a8eea7cbb49893ccaa244769b48e3f044",
+    "contacts.json": "d94d67a9d3ca1bedb8ea2c5a9a5562eef2afe20f5231c0efb41de910ff2d1f72",
+    "control.ndjson.gz": "104f6af224b97a33afd6aa4413c37aef08cd714579577d5bbf323422484aca01",
+    "frames.ndjson.gz": "e8132cb4a28e9065b06d5f21d8a3ee862c4da400c3defb743f7fad78e93b984b",
+    "geometry.json": "d7410b0a1fc6660e3fd4500d621656a6e7bfb15f2eb9bd40e4fb4b75063671ae",
+    "world.sdf": "fa96914c198ae5401dcaeb0417500043cc1050947830f37616016e0ac2da6092"
+  },
+  "source_sha256_lf": {
+    "sim/scout_pivot_grip.py": "b26a226ff2cb0180a4f81558e396bb333c3db90958f9358bfeb7edbb5c7e06bc",
+    "gazebo_bridge/scout_pivot_pickup.py": "6bc52fb0c4a78cc59922b4130558b71f19c52f94ebc2c8323546307ef9555f70"
+  }
+}
