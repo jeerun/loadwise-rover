@@ -1,5 +1,5 @@
 /* Original cutaway furniture. All physical overlays use metres in their declared fixture frame. */
-function factoryHall(T,scene,scout){
+function factoryHall(T,scene,scout,{receivers=true,inspection=true}={}){
   const cache=new Map(), box=new T.BoxGeometry(1,1,1),tube=new T.CylinderGeometry(.5,.5,1,16);
   const matrix=new T.Object3D(),unitY=new T.Vector3(0,1,0);
   const materials={steel:0x2d464f,beam:0xa45428,ivory:0xb9beb4,store:0x535f56,line:0x475e64,
@@ -50,15 +50,65 @@ function factoryHall(T,scene,scout){
     for(let xx=x-len/2+.2;xx<x+len/2;xx+=1.4)for(const yy of [-.36,.36]){
       part("steel",xx,y+yy,.22,.07,.07,.44);part("graphite",xx,y+yy,.028,.15,.16,.052);
     }
-    part("motor",x+len*.33,y+.51,.36,.28,.24,.22);
+    const drive=x+len/2-.16;
+    part("line",x,y+.479,.45,len-.14,.065,.17);
+    for(let i=0;i<Math.floor(len/.15);i++){
+      const xx=x-len/2+.075+i*.15;
+      for(const yy of [-.46,.46])rod("graphite",[xx,y+yy-.012,.493],[xx,y+yy+.012,.493],.048);
+    }
+    for(const yy of [-.42,.42]){
+      for(let i=0;i<3;i++){const xx=x-len/2+.20+i*(len-.40)/2;
+        part("zinc",xx,y+yy,.64,.028,.012,.21);}
+      rod("zinc",[x-len/2+.05,y+yy,.72],[x+len/2-.05,y+yy,.72],.021);
+    }
+    part("steel",drive,y+.50,.407,.17,.18,.157);
+    rod("motor",[drive,y+.53,.413],[drive,y+.79,.413],.141);
+    for(let i=0;i<7;i++)rod("zinc",[drive,y+.572+i*.028,.413],[drive,y+.579+i*.028,.413],.151);
+    rod("graphite",[drive,y+.78,.413],[drive,y+.806,.413],.143);
+    part("line",drive,y+.65,.49,.089,.089,.045);
+    for(const end of [-1,1]){
+      const xx=x+end*(len/2-.15);
+      rod("steel",[xx,y-.36,.16],[xx,y+.36,.16],.046,true);
+      for(const yy of [-.36,.36])rod("zinc",[xx,y+yy,.024],[xx,y+yy,.088],.041);
+    }
   }
   function machine(x,y,index){
-    part("graphite",x,y,.12,1.15,1.01,.22);part("ivory",x,y,.75,1.23,1.08,1.18);
-    part("glass",x,y-.55,.93,.79,.032,.50);part("steel",x,y-.58,.61,.94,.07,.09);
-    part("line",x+.43,y-.60,.85,.16,.07,.19);part("yellow",x-.54,y-.55,.56,.055,.035,.65);
-    part("zinc",x,y,1.38,1.13,.95,.065);part("motor",x-.18,y+.10,1.45,.45,.48,.14);
-    for(const xx of [-.42,.42])part("zinc",x+xx,y+.35,1.55,.06,.06,.29);
-    if(index%2===0)rod("yellow",[x+.38,y-.34,1.4],[x+.38,y-.34,1.64],.06);
+    // Stationary, doors parked. The spindle and clamping table occupy a real
+    // recess behind two sliding door leaves. Exterior parts are optical only.
+    part("graphite",x,y,.14,1.16,1.01,.24);
+    part("ivory",x,y,.42,1.23,1.08,.42);
+    part("steel",x,y+.42,.92,1.14,.075,.65);
+    for(const sign of [-1,1]){
+      part("ivory",x+sign*.573,y,1.00,.084,1.07,.77);
+      part("ivory",x+sign*.462,y-.538,.97,.196,.072,.69);
+      part("glass",x+sign*.455,y-.579,1.018,.143,.009,.351);
+      part("graphite",x+sign*.350,y-.559,.963,.017,.041,.56);
+      for(const z of [.80,1.04])rod("zinc",[x+sign*.390,y-.577,z],[x+sign*.390,y-.631,z],.016);
+      rod("graphite",[x+sign*.390,y-.631,.80],[x+sign*.390,y-.631,1.04],.024);
+    }
+    part("ivory",x,y-.51,1.326,1.20,.11,.111);
+    part("steel",x,y-.56,1.250,1.035,.035,.028);
+    part("graphite",x,y-.544,.640,.995,.052,.045);
+    part("zinc",x,y,1.387,1.23,1.08,.071);
+    part("motor",x-.12,y+.102,1.475,.47,.48,.115);
+    part("steel",x,y+.24,.921,.255,.25,.60);
+    part("paint",x-.038,y+.04,1.12,.216,.29,.261);
+    rod("zinc",[x-.038,y-.030,1.046],[x-.038,y-.030,.987],.114);
+    part("graphite",x,y-.055,.675,.68,.40,.068);
+    for(let j=0;j<6;j++)part("zinc",x,y-.231+j*.068,.721,.73,.054,.028);
+    part("steel",x-.05,y-.025,.761,.254,.19,.060);
+    for(const j of [-1,1])part("zinc",x-.05+j*.092,y-.025,.806,.052,.157,.031);
+    // Control pendant hangs clear of the sliding leaves.
+    rod("steel",[x+.55,y-.47,1.12],[x+.65,y-.65,1.12],.042);
+    part("graphite",x+.62,y-.625,1.012,.217,.085,.344);
+    part("zinc",x+.62,y-.674,1.013,.198,.014,.322);
+    part("glass",x+.62,y-.684,1.072,.165,.011,.112);
+    for(let row=0;row<3;row++)for(let col=0;col<4;col++)part("graphite",x+.554+col*.026,y-.685,.991-row*.023,.015,.010,.013);
+    rod("red",[x+.682,y-.678,.93],[x+.682,y-.698,.93],.036);
+    rod("zinc",[x+.34,y+.36,1.39],[x+.34,y+.36,1.60],.024);
+    for(const [j,m] of ["paint","yellow","red"].entries())
+      rod(m,[x+.34,y+.36,1.60+j*.043],[x+.34,y+.36,1.639+j*.043],.058);
+
   }
   // Retained walls and roof trusses on the far edge, with the observer's side cut away.
   part("steel",3,1.9,-.16,19.2,14.9,.28);
@@ -80,9 +130,35 @@ function factoryHall(T,scene,scout){
   }
   for(let row=0;row<2;row++)racks(-5.45,3.0+row*2.03,4,3);
   racks(-5.4,7.49,5,3);
+  for(const [end,y,digit] of [[1.35,3.0,1],[1.35,5.03,2],[3.10,7.49,3]]){
+    const x=end+.065,z=2.15;
+    part("steel",x-.039,y,z,.070,.19,.065);
+    part("light",x,y,z,.013,.32,.34);
+    const strokes=["abcdef","bc","abdeg","abcdg"];
+    function numeral(value,middle){
+      const a=.083,b=.006,start=x+.009;
+      for(const k of strokes[value]){
+        const pos={a:[0,.078],b:[.037,.041],c:[.037,-.041],d:[0,-.079],e:[-.037,-.041],f:[-.037,.041],g:[0,0]}[k];
+        const horizontal="adg".includes(k);part("graphite",start,middle+pos[0],z+pos[1],.004,horizontal?a:b,horizontal?b:a);
+      }
+    }
+    numeral(0,y-.071);numeral(digit,y+.071);
+  }
   for(let i=0;i<3;i++){machine(7.0+i*1.67,7.46,i);machine(7.0+i*1.67,3.7,i+1);}
   conveyor(8.73,5.57,4.25);
-  for(let i=0;i<4;i++)part("blue",7.08+i*.92,5.56,.70,.42,.55,.32);
+  for(const i of [0,1,3]){
+    const x=7.08+i*.92,y=5.56,base=.532; // Roller radius and centre give the physical top.
+    part("blue",x,y,base+.019,.42,.54,.038);
+    for(const sign of [-1,1]){
+      part("blue",x+sign*.201,y,base+.160,.018,.54,.284);
+      part("blue",x,y+sign*.261,base+.160,.385,.018,.284);
+      part("line",x+sign*.206,y,base+.303,.026,.55,.027);
+      part("line",x,y+sign*.266,base+.303,.407,.025,.027);
+      for(const u of [-.14,0,.14])part("blue",x+u,y+sign*.273,base+.117,.013,.012,.173);
+      part("graphite",x,y+sign*.271,base+.25,.107,.004,.027);
+    }
+    part("light",x+.11,y-.272,base+.202,.081,.004,.045);
+  }
   // Service cabinets flank the separate scout fixture, leaving its measured throat clear.
   machine(-5.45,-2.56,1);machine(-2.0,-2.55,0);
   for(let i=0;i<6;i++){const x=5.9+i*.13;part("light",x,-2.75,.011,.065,1.12,.008);}
@@ -91,34 +167,28 @@ function factoryHall(T,scene,scout){
     part("graphite",x,y,.036,.17,.17,.07);rod("yellow",[x,y,.05],[x,y,.64],.081);
     part("light",x,y,.55,.083,.083,.06);
   }
-  // Receiving equipment faces the vehicle's left side at its two distinct registered stops.
-  for(const [y,top,isBelt] of [[1.80,.26,false],[4.0,.26,true]]){
-    const x=4.50,span=isBelt?1.32:.9;
-    if(isBelt){conveyor(x,y-.07,span);}
-    else{
-      for(const z of [top,.68]){
-        part("steel",x,y-.07,z-.024,span,.68,.048);
-        part("beam",x,y-.41,z-.047,span,.044,.078);
-      }
-      for(const dx of [-.42,.42])for(const dy of [-.34,.34])part("paint",x+dx,y-.07+dy,.41,.046,.046,.82);
-    }
-  }
+  factoryEquipment(part,rod);
+  factoryTooling(T,scene);
+  if(receivers)installFactoryReceivers(T,data.handoffs,box,tube,instance);
   for(const {g,key,transforms} of cache.values()){
-    const m=new T.MeshStandardMaterial({color:materials[key],metalness:["zinc","steel","beam"].includes(key)?.48:.09,roughness:key==="glass"?.22:.67});
+    const m=new T.MeshStandardMaterial({name:key,color:materials[key],metalness:["zinc","steel","beam"].includes(key)?.48:.09,roughness:key==="glass"?.22:.67});
     const mesh=new T.InstancedMesh(g,m,transforms.length);transforms.forEach((v,i)=>mesh.setMatrixAt(i,v));mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
   }
-  return factoryScout(T,scene,scout);
+  return inspection?factoryScout(T,scene,scout):null;
 }
 
 function factoryScout(T,scene,scout){
   const group=new T.Group();group.position.set(-5,-1.23,0);scene.add(group);
   const links={};for(const name of scout.links){links[name]=new T.Group();group.add(links[name]);}
   for(const p of scout.meshes){
+    if(p.link)continue;
+    if(p.shape==="box" && p.size[2]>.20){factoryServiceHousing(T,group,p);continue;}
     const g=p.shape==="box"?new T.BoxGeometry(...p.size):p.shape==="sphere"?new T.SphereGeometry(p.radius,22,14):new T.CylinderGeometry(p.radius,p.radius,p.length,18);
     if(p.shape==="cylinder")g.rotateX(Math.PI/2);
     const mesh=new T.Mesh(g,new T.MeshStandardMaterial({color:p.color,metalness:.24,roughness:.6}));
     mesh.position.fromArray(p.pose);mesh.rotation.set(...p.pose.slice(3),"ZYX");mesh.castShadow=true;mesh.receiveShadow=true;(links[p.link]||group).add(mesh);
   }
+  factoryScoutMechanism(T,links,scout);
   const vertices=scout.frames.map(f=>new T.Vector3(f[1][0][0],f[1][0][1],.008));
   group.add(new T.Line(new T.BufferGeometry().setFromPoints(vertices),new T.LineBasicMaterial({color:0xc17c24})));
   return (t,visible)=>{const i=idx({samples:scout.frames},t),frame=scout.frames[i];for(let j=0;j<scout.links.length;j++){

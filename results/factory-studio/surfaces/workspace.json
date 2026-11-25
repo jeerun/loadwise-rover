@@ -1,0 +1,162 @@
+{
+  "schema": "loadwise-immersive-workspace/1",
+  "html_sha256": "f76da500232f1be9569d63c50e80911b8df6e4bf46b23a314e43eac16ad0e277",
+  "hdr_sha256": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+  "studio_sha256": "22c356dc954878ac78c70d69029e716d964eafdc72780c83ead3be20d5ed2796",
+  "sources_sha256_lf": {
+    "factory_surface.js": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
+    "endurance_scene.js": "6ce77dae07544df88ec30c30d221f024f6a4aafa0f0d828b48ebbed5d8f9e1fb",
+    "factory_interior.js": "c53183c155285ebcdb375c3c8afefbbc1eb4a143e5ea3816c70be7d37e385999",
+    "factory_floor_tools.js": "17e8cd8a0b5ee582dd2cb2a20b6c43aaab6c7a759e978caddc5c9d2410a4fcef",
+    "factory_map.js": "32a2976bcec95c2395f865b34215d7a8c49615da3c056a743dddec4fafde2f3c",
+    "endurance.js": "5b16bf6526e0ef474697554812b7ee4cff11ff8707daada038c5493ea97a0c08"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "fullscreen": {
+    "native_element": "floor",
+    "button_exit_under_default_policy": true,
+    "escape_exit": true,
+    "restored_focus": "mapExpand",
+    "permission": "Fullscreen granted only to this disposable loopback test origin after the default fallback was verified"
+  },
+  "scrub": {
+    "run_id": "curve-0110201c34775362",
+    "render_index": 140,
+    "source_frame_index": 2800,
+    "time_s": 2.8,
+    "command_seq": 202,
+    "reason": "TURN"
+  },
+  "turn": {
+    "run_id": "curve-0110201c34775362",
+    "render_index": 113,
+    "source_frame_index": 2260,
+    "time_s": 2.26,
+    "command_seq": 164,
+    "reason": "TURN"
+  },
+  "detail": {
+    "perspective": true,
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "position": [
+      5.747815051675209,
+      -1.1973086831668651,
+      1.1607326628571428
+    ],
+    "fov": 39,
+    "left": null,
+    "right": null,
+    "zoom": 1
+  },
+  "line": {
+    "run_id": "curve-94ccedcb579aff4b",
+    "render_index": 254,
+    "source_frame_index": 5080,
+    "time_s": 5.08,
+    "command_seq": 368,
+    "reason": "DOCK",
+    "camera": {
+      "perspective": true,
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "position": [
+        7.580359127099536,
+        4.43120985847089,
+        1.6985412558175246
+      ],
+      "fov": 47,
+      "left": null,
+      "right": null,
+      "zoom": 1
+    }
+  },
+  "aisle": {
+    "perspective": true,
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "position": [
+      6.552213933956597,
+      5.953700194697219,
+      0.9376476042387055
+    ],
+    "fov": 36,
+    "left": null,
+    "right": null,
+    "zoom": 1
+  },
+  "scout": {
+    "run": "results/scout-floor-course/obstacles-1ms",
+    "index": 2599,
+    "time_s": 26,
+    "axle_x_m": -0.00023019297128192083,
+    "scale_m": 2,
+    "projected_css_px": 49.42313364636466,
+    "bar_css_px": 49.421875
+  },
+  "lighting": {
+    "floorMap": {
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "source_size": [
+        1024,
+        512
+      ],
+      "input_peak": 198.75,
+      "input_channels_above_one": 65321,
+      "convolved_size": [
+        768,
+        1024
+      ],
+      "log_byte_peak": 230,
+      "convolved_channels_certainly_above_one": 812,
+      "convolved_sample_channels": 18432,
+      "lighting_used_in_measured_scene": true,
+      "gl_error": 0
+    },
+    "handoffMap": {
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "source_size": [
+        1024,
+        512
+      ],
+      "input_peak": 198.75,
+      "input_channels_above_one": 65321,
+      "convolved_size": [
+        768,
+        1024
+      ],
+      "log_byte_peak": 230,
+      "convolved_channels_certainly_above_one": 812,
+      "convolved_sample_channels": 18432,
+      "lighting_used_in_measured_scene": true,
+      "gl_error": 0
+    },
+    "vehicleView": {
+      "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "source_size": [
+        1024,
+        512
+      ],
+      "input_peak": 198.75,
+      "input_channels_above_one": 65321,
+      "convolved_size": [
+        768,
+        1024
+      ],
+      "log_byte_peak": 230,
+      "convolved_channels_certainly_above_one": 812,
+      "convolved_sample_channels": 18432,
+      "lighting_used_in_measured_scene": true,
+      "gl_error": 0
+    }
+  }
+}

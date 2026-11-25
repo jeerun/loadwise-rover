@@ -1,5 +1,8 @@
 # Assets, attribution and access
 
+The factory material library uses a photographed workshop light probe and CC0 concrete and plywood images. The rotary-jaw Scout uses original procedural link-local geometry. Isaac and Three.js consume the same mesh archive. [Texture licenses and hashes](../assets/factory-optics/README.md) · [Rotary optics and capture](../results/scout-pivot-grip/OPTICAL.md)
+
+
 The current station map, part carrier and warehouses use team-authored geometry. The physical model, visual model and camera records are available separately so a reviewer can change the appearance and still identify the plant that generated each measurement. [Dispatch desk](../submission/index.html#floor) · [Model and physical gates](../results/endurance-v2/physics/README.md)
 
 | Asset | Origin, build and use |

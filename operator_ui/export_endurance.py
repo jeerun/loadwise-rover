@@ -4,6 +4,7 @@ import base64
 import gzip
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 import sys
@@ -22,7 +23,64 @@ def encode(raw):
     return base64.b64encode(raw).decode("ascii")
 
 
-def build():
+def factory_hdr_loader():
+    loader=(ROOT/"operator_ui/vendor/three-r160/RGBELoader.js").read_text("utf8")
+    # Bind the release-matched addon to the same Three r160 instance as the
+    # recorded renderer. Keep the original licensed ES module intact on disk.
+    loader,count=re.subn(r"^import\s*\{([^}]+)\}\s*from 'three';",
+                         r"const {\1} = window.THREE;",loader,count=1)
+    require(count==1 and loader.count("export { RGBELoader };")==1,"Unexpected Three RGBE module")
+    return "function factoryHDRLoader(){"+loader.replace("export { RGBELoader };","return new RGBELoader();")+"}"
+
+
+def factory_cameras(folder,catalog):
+    receipt=folder/"studio.json"
+    if not receipt.is_file():
+        return None,""
+    raw_receipt=receipt.read_bytes()
+    rig=json.loads(raw_receipt)
+    require(rig["schema"]=="loadwise-factory-studio/1","Unknown factory camera receipt")
+    expected=("hall","aisle","storage","outfeed","line","inspection")
+    require(set(rig["views"])==set(expected),"The factory layout needs six complete cameras")
+    views={}
+    photos=[]
+    cargo={run["run_id"]:run for run in catalog["runs"]}
+    arrival={handoff["key"]:handoff["arrival"] for handoff in catalog["handoffs"]}
+    for key in expected:
+        shot=rig["views"][key]
+        require(shot["file"]==key+".jpg" and shot["width"]>0 and shot["height"]>0,"Invalid factory photo")
+        raw=(folder/shot["file"]).read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==shot["sha256"] and raw.startswith(b"\xff\xd8\xff"),
+                "Factory camera file differs from its rendering record")
+        require(set(shot["anchors"])=={"cell-a","cell-b","service"},"Missing station projection")
+        for mark in shot["anchors"].values():
+            require(type(mark["visible"]) is bool and len(mark["world_m"])==3 and len(mark["uv"])==2 and
+                    all(math.isfinite(x) for x in list(mark["world_m"])+list(mark["uv"])) and
+                    (not mark["visible"] or all(0<=x<=1 for x in mark["uv"])),"Invalid camera projection")
+        source=shot["pose_source"]
+        if key=="inspection":
+            scout=catalog["scout"]
+            require(source["run_id"]==scout["mission"] and source["source"]==scout["source"] and
+                    source["model_sha256"] is None,"Factory inspection camera has the wrong Scout recording")
+            poses=scout["frames"]
+        else:
+            trial=cargo.get(source["run_id"])
+            require(trial and trial["station"]==("cell-a" if key=="storage" else "cell-b") and
+                    trial["source"]==source["source"] and source["model_sha256"]==catalog["model_sha256"],
+                    "Factory camera does not belong to the selected receiving trial")
+            if key!="hall":
+                require(source["run_id"]==arrival["raised" if key=="storage" else "conveyor"],
+                        "Photographed deck differs from the receiving workcell arrival")
+            poses=trial["poses"]
+        frame=source["frame"]
+        require(type(frame) is int and 0<=frame<len(poses) and abs(poses[frame][0]-source["simulation_s"])<1e-7,
+                "Factory camera frame differs from its measured source")
+        views[key]={k:shot[k] for k in ("file","width","height","sha256","camera","anchors","pose_source")}
+        photos.append(f'<script type="application/octet-stream" id="layoutPhoto-{key}">{encode(raw)}</script>')
+    return dict(views=views,receipt_sha256=hashlib.sha256(raw_receipt).hexdigest()),"\n".join(photos)
+
+
+def build(studio_dir=ROOT/"results/factory-studio"):
     catalog = load_catalog()
     meshes = (STATIC / "endurance-v2.json.gz").read_bytes()
     model = json.loads(gzip.decompress(meshes))
@@ -77,13 +135,32 @@ def build():
                     abs(f["time_s"]-seq[0]["time_s"]-i/25)<1e-6,"Camera frame differs from measured station time")
         station_media[key]=dict(element=element,run_id=trial["run_id"],sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
     catalog["station_cameras"]=station_media
-    js = [(STATIC / name).read_text("utf-8") for name in ("endurance_scene.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","endurance.js")]
+    catalog["factory_studio"], studio_images = factory_cameras(studio_dir,catalog)
+    js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","endurance.js")]
+    probe=(ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()
+    require(hashlib.sha256(probe).hexdigest()=="0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+            "Changed factory reflection source")
+    optics=ROOT/"assets/factory-optics"
+    texture_sources={
+        "floorGrain":("concrete_floor_02_diff_1k.jpg","6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5"),
+        "floorRelief":("concrete_floor_02_nor_gl_1k.jpg","fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"),
+        "palletGrain":("plywood_diff_1k.jpg","800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"),
+    }
+    optical_maps=[]
+    for element,(filename,expected) in texture_sources.items():
+        raw=(optics/filename).read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==expected,"Changed surface material "+filename)
+        optical_maps.append(f'<script type="application/octet-stream" id="{element}">{encode(raw)}</script>')
+    js.insert(0,factory_hdr_loader())
     data = json.dumps(catalog, separators=(",", ":"), allow_nan=False).encode()
     # Embed the verified still and both geometry/data archives. No file:// fetch or remote assets.
     text = (STATIC / "endurance.html").read_text("utf-8")
     values = {
         "/* STYLE */": (STATIC / "endurance.css").read_text("utf-8"),
+        "<!-- COATINGS -->": "\n".join(optical_maps),
+        "<!-- HDR -->": encode(probe),
         "<!-- RECORDS -->": encode(gzip.compress(data, compresslevel=6, mtime=0)),
+        "<!-- FACTORY PHOTOS -->": studio_images,
         "<!-- STATIONMESH -->": encode((STATIC/"factory-station-mesh.json.gz").read_bytes()),
         "<!-- MESHES -->": encode(meshes),
         "<!-- THREE -->": encode(gzip.compress((ROOT / "operator_ui/vendor/three-r160/three.min.js").read_bytes(), mtime=0)),

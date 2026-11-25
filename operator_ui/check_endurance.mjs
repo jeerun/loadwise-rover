@@ -38,6 +38,12 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     const film=await evaluate("({width:document.getElementById('cornerFilm').videoWidth,left:run.run_id,right:other().run_id,times:data.corner.frames})");
     assert.equal(film.width,1920);assert.equal(film.times,50);assert.notEqual(film.left,film.right);
     await evaluate("document.getElementById('floor').scrollIntoView()");
+    if(data.factory_studio){
+      await until(()=>evaluate("document.getElementById('factoryPlate').dataset.ready==='true'"),"static factory camera");
+      assert.equal(await evaluate("document.getElementById('floor').dataset.display"),"studio");
+      await click("factoryOrbitMode");
+      assert.equal(await evaluate("document.getElementById('floor').dataset.display"),"orbit");
+    }
     await until(()=>evaluate("!!document.getElementById('floorMap').dataset.run"),"3D floor rendered");
     await evaluate("document.querySelector('[data-pin=cell-a]').click()");
     await until(()=>evaluate("document.getElementById('floorMap').dataset.run===run.run_id"),"map-selected receiving A");

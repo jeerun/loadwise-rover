@@ -7,12 +7,14 @@ async function bytes(id){const s=atob($(id).textContent.trim());const b=Uint8Arr
 let data, fields, run, time=0, playing=false, pairMode="policy", view="follow", raw=false, scene, opening=true, filming=false, clock=0, last=0;
 let mapJob="cargo",scoutTime=0,scoutRaf=0,scoutStart=null;
 let activeStation="cell-b", floorScene, sharedAssets, floorVisible=false;
+let floorCameras,updateFloorTools;
 const primary=(p,k,destination=activeStation)=>data.runs.find(r=>r.key===p+"-"+k&&r.station===destination);
 function assets(){
   if(!sharedAssets)sharedAssets=(async()=>{
     const [model,engine]=await Promise.all([bytes("meshData").then(JSON.parse),bytes("threeSource")]);
     if(model.vehicle_id!==data.model||model.canonical_sha256!==data.model_sha256)throw Error("Mesh identity differs from trial.");
     const tag=document.createElement("script");tag.textContent=engine;document.head.append(tag);
+    await prepareFactoryStock(window.THREE);
     return model;
   })();
   return sharedAssets;
@@ -125,6 +127,8 @@ function plot(){
 function speed(id,v){$(id).replaceChildren(document.createTextNode(v===null?"—":v.toFixed(3)));if(v!==null){const unit=document.createElement("small");unit.textContent=" m/s";$(id).append(unit);}}
 function update(){
   if(!run)return;const s=point(run,idx(run,time));$("scrub").value=time;$("stamp").textContent=secs(time);
+  floorCameras?.syncSelection();
+  updateFloorTools?.();
   speed("request",s.requested);speed("approval",s.approved);speed("measured",s.measured);
   $("reason").textContent=(reasons[s.reason]||s.reason)+(time>run.event_s+.001?" Trial ended at "+secs(run.event_s)+".":"");
   $("proof").textContent=JSON.stringify({model:data.model,model_sha256:data.model_sha256,run_id:run.run_id,
@@ -178,6 +182,8 @@ function exportDecision(){
   $("sendScout").onclick=dispatchScout;
   $("handoffLink").onclick=()=>window.factoryHandoffSelect(activeStation==="cell-b"?"conveyor":$("deck").value==="low"?"low":"raised",true);
   $("mapReplay").onclick=()=>{if(mapJob==="scout"){dispatchScout();return;}if(playing){stop();return;}stop();inspect();time=0;last=0;playing=true;$("play").textContent="Ⅱ Pause";clock=requestAnimationFrame(animate);};
+  updateFloorTools=factoryFloorTools();updateFloorTools();
+  floorCameras=factoryCameraDesk(data.factory_studio);
   let floorInit;
   new IntersectionObserver(async entries=>{
     floorVisible=entries[0].isIntersecting;

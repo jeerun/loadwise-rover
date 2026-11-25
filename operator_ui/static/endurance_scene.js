@@ -20,34 +20,13 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
     m.position.set(...center); m.scale.set(...size);
     m.receiveShadow = true; m.castShadow = true; parent.add(m);
   }
-  const concrete=material(0x9b9d97), stripe=material(0xd8b358), steel=material(0x414c50);
-  const rubberFoot=material(0x232b2d);
-  const shelf=material(0xad592f), wood=material(0x927653);
-  const cartons=[0xb49a73,0xb5a287,0xb19678].map(material);
-  if(!stations)block(scene,[2,2,-.052],[38,27,.10], concrete);
-  const seam=material(0x797f78);
-  for(let i=-5;!stations&&i<=6;i++) {
-    block(scene,[i*2,2,-.001],[.008,24,.002],seam);
-    block(scene,[2,i*2,-.001],[33,.008,.002],seam);
-  }
-  for(let i=-3;i<13;i++) block(scene,[i*.8,-.95,.002],[.46,.035,.003],stripe);
-  for(let i=0;i<3;i++) block(scene,[5.45,4.3+i*.13,.002],[1.42,.057,.003],stripe);
-  for(let bay=0;!stations&&bay<7;bay++) {
-    const x=-4.8+bay*2.15;
-    for(const dx of [-1.02,1.02]) for(const y of [5.8,6.7]) {
-      block(scene,[x+dx,y,1.58],[.060,.063,3.16],steel);
-      block(scene,[x+dx,y,.15],[.11,.12,.30],stripe);
-    }
-    for(let row=0;row<3;row++) {
-      const z=.22+row*1.12;
-      block(scene,[x,6.25,z],[2.13,.98,.095],shelf);
-      for(let i=0;i<3;i++) {
-        const h=.38+((bay+row+i)%3)*.1;
-        block(scene,[x+(i-1)*.61,6.24,z+.065],[.57,.66,.035],wood);
-        block(scene,[x+(i-1)*.61,6.24,z+.085+h/2],[.54,.64,h],cartons[(bay+i+row)%3]);
-      }
-    }
-  }
+  // Route and station views share the dispatch hall. Each station recording
+  // supplies its own shelf, conveyor and pusher through its measured link poses.
+  if(!stations)factoryHall(T,scene,data.scout,{receivers:canvas.id==="vehicleView",inspection:false});
+  const interior=factoryInterior(T,scene);
+  const stripe=material(0xd8b358);
+  for(let i=-3;i<13;i++)block(scene,[i*.8,-.95,.002],[.46,.035,.003],stripe);
+  for(let i=0;i<3;i++)block(scene,[5.45,4.3+i*.13,.002],[1.42,.057,.003],stripe);
   scene.add(new T.HemisphereLight(0xedf5ff,0x60584d,stations?1.2:2.0));
   const sun=new T.DirectionalLight(0xffe4c3,3.7);
   sun.position.set(2.5,-5,8);sun.target.position.set(2,1,0);
@@ -56,15 +35,16 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
   if(stations)sun.position.set(-2,-7,16);
   sun.shadow.bias=-.00025; sun.shadow.normalBias=.006; scene.add(sun,sun.target);
   const side=new T.DirectionalLight(0xdcefff,1.4);side.position.set(-3,4,3);scene.add(side);
-  // Studio light banks also produce shaped highlights on graphite and machined alloy.
-  const lightRoom=new T.Scene();lightRoom.background=new T.Color(0x939995);
-  const lightPanel=new T.MeshBasicMaterial({color:new T.Color(3.8,3.8,3.8),side:T.DoubleSide});
-  block(lightRoom,[0,-3,4],[6,.4,1],lightPanel);block(lightRoom,[-3,1,2],[.3,4,1],lightPanel);
-  const pmrem=new T.PMREMGenerator(renderer);const env=pmrem.fromScene(lightRoom,.08);scene.environment=env.texture;pmrem.dispose();
+  // Convolve measured shop radiance for the materials; the background is the
+  // actual navigable building. No photograph is placed behind the geometry.
+  const generator=new T.PMREMGenerator(renderer);
+  const source=factoryShopLight(T);
+  const environment=generator.fromEquirectangular(source);
+  scene.environment=environment.texture;generator.dispose();
 
   const mats={}, geometries={}, models={};
   for(const [id,data] of Object.entries(asset.materials)) {
-    mats[id]=new T.MeshStandardMaterial({color:new T.Color(...data.color),metalness:data.metalness,
+    mats[id]=new T.MeshStandardMaterial({name:id,color:new T.Color(...data.color),metalness:data.metalness,
       roughness:data.roughness,emissive:new T.Color(...data.emissive),side:data.doubleSided?T.DoubleSide:T.FrontSide});
   }
   for(const [id,data] of Object.entries(asset.geometry)) {
@@ -96,18 +76,18 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
           const mesh=new T.Mesh(g,tex);mesh.position.set(...part.pose.slice(0,3));
           mesh.rotation.set(...part.pose.slice(3),"ZYX");mesh.castShadow=true;mesh.receiveShadow=true;links[part.link].add(mesh);
           if(part.link==="shelf"&&part.pose.every(v=>v===0)&&part.shape==="box"){
-            const support=links.shelf, [a,b,c]=part.size, h=run.height_m-c/2;
-            for(const dx of [-a*.41,a*.41])for(const dy of [-b*.42,b*.42]){
-              block(support,[dx,dy,-h/2],[.046,.052,h],steel);
-              block(support,[dx,dy,-h+.017],[.10,.115,.035],rubberFoot);
-            }
-            for(const side of [-1,1])block(support,[side*a*.48,0,-.035],[.036,b,.065],shelf);
-            if(run.key==="conveyor"||run.key==="occupied"){
-              const belt=material(0x304c4d);
-              block(support,[0,0,c/2+.0005],[a-.045,b-.015,.001],belt);
-              for(const end of [-1,1])block(support,[0,end*b*.487,c/2+.001],[a-.04,.028,.002],steel);
-              block(support,[a*.54,b*.33,-.06],[.13,.18,.13],steel);
-            }
+            const tube=new T.CylinderGeometry(.5,.5,1,24), palette={
+              graphite:0x273437,zinc:0x859699,steel:0x2d464f,beam:0xa45428,store:0x535f56,motor:0x47686e,line:0x475e64};
+            const finishes={};
+            const local=(g,name,x,y,z,a,b,c,q)=>{
+              if(!finishes[name])finishes[name]=new T.MeshStandardMaterial({name,color:palette[name],
+                roughness:name==="graphite"?.76:.48,metalness:["zinc","steel","beam"].includes(name)?.49:.12});
+              const m=new T.Mesh(g,finishes[name]);m.position.set(x,y,z);m.scale.set(a,b,c);
+              if(q)m.quaternion.copy(q);m.castShadow=true;m.receiveShadow=true;links.shelf.add(m);
+            };
+            const height=run.poses[0][1][run.links.indexOf("shelf")][2];
+            receiverFittings(T,cube,tube,local,...part.size,height,run.key==="conveyor"||run.key==="occupied");
+
           }
         }
       }
@@ -126,9 +106,11 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
         m.rotation.set(...s.pose.slice(3),"ZYX");links[s.link].add(m);
       }
     }
+    if(!raw)surface.decorate(group);
     group.visible=false; scene.add(group);return models[key]={group,links};
   }
   const dispatch = stations ? factoryFloor({T,scene,canvas,stations,block,material,redraw}) : null;
+  const surface=finishFactorySurface(T,scene,renderer,stations?"floor":"cargo");
   return (panes,view,raw) => {
     const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;
     renderer.setSize(width,height,false);renderer.setScissorTest(true);
@@ -148,10 +130,18 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
       }
       else if(view==="turn"){camera.position.set(7.95,-3.4,2.0);camera.lookAt(4.65,.38,.4);}
       else if(view==="overhead"){camera.position.set(2.85,1.55,10.6);camera.lookAt(2.8,1.55,0);}
-      else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
+      else if(view==="detail"){
+        // Use the measured heading but keep the camera upright if a trial rolls.
+        const base=pose[0],q=new T.Quaternion().fromArray(base,3);
+        const forward=new T.Vector3(1,0,0).applyQuaternion(q);
+        const heading=Math.atan2(forward.y,forward.x)-.86;
+        const distance=1.48*Math.max(1,1.02/camera.aspect);
+        camera.position.set(x+distance*Math.cos(heading),y+distance*Math.sin(heading),.43+distance*.43);
+        camera.lookAt(x,y,.43);
+      }else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
       camera.updateProjectionMatrix();renderer.setViewport(left,0,right-left,height);renderer.setScissor(left,0,right-left,height);
-      if(dispatch){if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);renderer.render(scene,mapCamera);}
-      else renderer.render(scene,camera);
+      if(dispatch){if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=Boolean(mapCamera.isPerspectiveCamera);renderer.render(scene,mapCamera);}
+      else{interior.visible=view!=="overhead";renderer.render(scene,camera);}
     });renderer.setScissorTest(false);
   };
 }
