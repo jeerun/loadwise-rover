@@ -1,0 +1,1923 @@
+{
+  "seq": 46,
+  "time_s": 1.84,
+  "telemetry": {
+    "t": 1.84,
+    "phase": "retract",
+    "x_m": 0.0001038212583509905,
+    "vx_mps": -0.025588449703673542,
+    "pitch_deg": 1.030339871132251,
+    "minimum_collider_z_m": 0.12130191908006249,
+    "min_tire_z_m": 0.12130191908006249,
+    "min_foot_z_m": 0.2164540147980619,
+    "slider_m": [
+      0.0009167148887092104,
+      0.0009167148887092169
+    ],
+    "slider_rate_mps": [
+      -0.08467765458187013,
+      -0.08467765458187085
+    ],
+    "slider_force_n": [
+      2.8540714910804175,
+      2.8540714910804486
+    ],
+    "mechanical_power_w": [
+      -0.24167607987367062,
+      -0.24167607987367531
+    ],
+    "wheel_torque_nm": 0.0
+  },
+  "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e",
+  "file": "production-apex.jpg",
+  "sha256": "e711dea4aae1796d5e124b172437e081524950816f82aa7de98d93ab82f2a639",
+  "width": 3840,
+  "height": 2160,
+  "samples_setting": 320,
+  "camera": {
+    "eye_m": [
+      2.1,
+      -1.06,
+      0.385
+    ],
+    "target_m": [
+      0.02,
+      0,
+      0.437
+    ],
+    "focal_length_mm": 43.0,
+    "world_matrix": [
+      [
+        0.45405411309080657,
+        0.8909741087064883,
+        0.0,
+        0.0
+      ],
+      [
+        0.019840950158135973,
+        -0.010111253445973141,
+        0.9997520188779685,
+        0.0
+      ],
+      [
+        0.8907531639473102,
+        -0.4539415162423792,
+        -0.02226882909868275,
+        0.0
+      ],
+      [
+        2.1000000000000005,
+        -1.06,
+        0.385,
+        1.0
+      ]
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "vertical_aperture_mm": 20.25
+  },
+  "render_wall_s": 32.91734020001604,
+  "schema": "loadwise-production-hop-camera/1",
+  "run_id": "linear-hop-9526490bf9850b00",
+  "mode": "HOST REFERENCE",
+  "source": "results/industrial-linear-hop/active-1ms",
+  "physical_model": "industrial-scout-linear-foot-v1",
+  "source_files_sha256": {
+    "contact-packets.json.gz": "f5dd3512a89f87d6cc5ed0a7c2d9c198a900e1b5c92bdd58cad531539408c09e",
+    "control.ndjson.gz": "4600f04d4a7cabe19b45aa35b9a8ff5f5f2099e220e4c0765274fdd8ab50df98",
+    "frames.ndjson.gz": "7e0a2db60fe6b2a0d8fb93d4798b2a9772ddc6a6a2f858421e29c37d104aea23",
+    "geometry.json": "ea726bebf808abd7efc7b61189376c6cee88e9bbcd910e964e484b057047fe0a",
+    "world.sdf": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed"
+  },
+  "mechanism_sha256": "6f9660fdbd0577d66ef8aa178bf18e5688849b0e490d16024f985fe3a0e3e6bb",
+  "geometry_producer_sha256_lf": {
+    "operator_ui/bake_industrial_scout.py": "7189bdac08d0d4aec0d92c220122274e66e0f2861ff97ccd30fc9334de48fb60",
+    "operator_ui/bake_linear_scout.py": "c26a376feec77844aef2f5604f92679337afdd8e292aa23e99212a09585b7b8a"
+  },
+  "optical_model": "results/industrial-linear-hop/production-mechanism.json.gz",
+  "code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "operator_ui/bake_industrial_scout.py": "7189bdac08d0d4aec0d92c220122274e66e0f2861ff97ccd30fc9334de48fb60",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/scout_factory_station.py": "16246c634c2152f60cf9f8d942240c34f8dbc8661b65d2afcf928fbbc90a0890",
+    "isaac_bridge/capture_recovery_contact.py": "f8e5c8682b8dd85d6b3a45a0b683fe4c729ffe91f59829a55b677518e536c217",
+    "isaac_bridge/industrial_shoulder_lighting.py": "226e0204864cfc50de148ef887d9c8cac7e514d6a32fe6406a4482e9f82b9b33",
+    "isaac_bridge/capture_hop_production.py": "c293f1143bae12c55eedd1a036afaa4dd0f053a7294261265d0d4e46518bf8b7"
+  },
+  "optical_assets_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63"
+  },
+  "optical_revision": "Factory service shell and twin powered shoes",
+  "photographic_gap_m": 0.12130191908006249,
+  "full_resolution_solver": {
+    "whole_machine_airborne": true,
+    "terminal_balance": true,
+    "full_vehicle_airborne_intervals_s": [
+      [
+        1.734,
+        1.978
+      ]
+    ],
+    "longest_full_vehicle_airborne_s": 0.244,
+    "max_minimum_whole_machine_gap_m": 0.12297847749015574,
+    "apex_time_s": 1.822,
+    "maximum_lower_tyre_floor_gap_m": 0.12297847749015574,
+    "maximum_foot_force_n": 750.0,
+    "peak_abs_motor_power_w": 850.0,
+    "peak_abs_pitch_deg": 1.9546225234776948,
+    "end_wheel_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "end_max_abs_speed_mps": 0.004614218494801151,
+    "first_shoe_ground_contact_s": {
+      "left": 1.114,
+      "right": 1.114
+    },
+    "first_drive_s": 1.55
+  },
+  "transform_worst_abs": 0.0,
+  "matched_scene": {
+    "eye_m": [
+      2.1,
+      -1.06,
+      0.385
+    ],
+    "target_m": [
+      0.02,
+      0,
+      0.437
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "focal_length_mm": 43.0,
+    "links": [
+      "body",
+      "left",
+      "left_foot",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "right",
+      "right_foot",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ],
+    "link_material_batches": 83,
+    "instances": 401,
+    "optical_backdrop": {
+      "kind": "Optical maintenance cell",
+      "front_face_x_m": -0.534,
+      "nearest_physical_pickup_link": "/World/Rig/source",
+      "collision": false
+    },
+    "station": {
+      "name": "Line-side kitting and assembly",
+      "authored_geometry": "Original optical dressing",
+      "door_leaf_height_m": 2.016,
+      "work_surface_top_m": 0.9,
+      "bin_inside_width_m": 0.38,
+      "workstation_center_xy_m": [
+        -1.62,
+        3.62
+      ],
+      "floor_height_m": 0.0,
+      "observed_contact": "Gazebo raw source and robot"
+    }
+  },
+  "render_settings": {
+    "rendermode": "PathTracing",
+    "pathtracing/spp": 8,
+    "pathtracing/totalSpp": 320,
+    "pathtracing/maxBounces": 8,
+    "pathtracing/optixDenoiser/enabled": true,
+    "post/tonemap/op": 4,
+    "post/tonemap/whitepoint": 6200.0,
+    "post/tonemap/filmIso": 225.0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "post/aa/op": 0
+  },
+  "before": {
+    "file": "../apex.jpg",
+    "sha256": "f33c413a99c8ff02ad684e5f1925f6c555f6a902d2866491dd092c2c64925615",
+    "receipt": "../apex-camera.json",
+    "receipt_sha256": "c455b3ebcd590d3d45803b3a0b4fa708f8897f1cf82da3b3712a0a53519c2c03",
+    "seq": 46,
+    "time_s": 1.84,
+    "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e",
+    "background_comparison": {
+      "left_wall": {
+        "pixel_box": [
+          96,
+          713,
+          365,
+          1015
+        ],
+        "median_absolute_rgb": 0.0,
+        "p95_absolute_rgb": 1.0
+      },
+      "back_shelves": {
+        "pixel_box": [
+          3241,
+          378,
+          3667,
+          605
+        ],
+        "median_absolute_rgb": 0.0,
+        "p95_absolute_rgb": 2.0
+      },
+      "left_floor": {
+        "pixel_box": [
+          77,
+          1894,
+          499,
+          2067
+        ],
+        "median_absolute_rgb": 1.0,
+        "p95_absolute_rgb": 2.0
+      }
+    }
+  },
+  "hero": {
+    "seq": 46,
+    "time_s": 1.84,
+    "telemetry": {
+      "t": 1.84,
+      "phase": "retract",
+      "x_m": 0.0001038212583509905,
+      "vx_mps": -0.025588449703673542,
+      "pitch_deg": 1.030339871132251,
+      "minimum_collider_z_m": 0.12130191908006249,
+      "min_tire_z_m": 0.12130191908006249,
+      "min_foot_z_m": 0.2164540147980619,
+      "slider_m": [
+        0.0009167148887092104,
+        0.0009167148887092169
+      ],
+      "slider_rate_mps": [
+        -0.08467765458187013,
+        -0.08467765458187085
+      ],
+      "slider_force_n": [
+        2.8540714910804175,
+        2.8540714910804486
+      ],
+      "mechanical_power_w": [
+        -0.24167607987367062,
+        -0.24167607987367531
+      ],
+      "wheel_torque_nm": 0.0
+    },
+    "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e",
+    "file": "hero.jpg",
+    "sha256": "260ca45630c41afc1ec3c3253e7a39a7f0cf04391f2a30b4bc25ab85d39b6cd0",
+    "width": 3840,
+    "height": 2160,
+    "samples_setting": 400,
+    "camera": {
+      "eye_m": [
+        1.73,
+        -2.03,
+        0.805
+      ],
+      "target_m": [
+        0.036,
+        0,
+        0.449
+      ],
+      "focal_length_mm": 49.0,
+      "world_matrix": [
+        [
+          0.7677870798235172,
+          0.6407050804044524,
+          1.3877787807814457e-17,
+          0.0
+        ],
+        [
+          -0.0854970999773506,
+          0.10245520245219697,
+          0.9910565964595273,
+          0.0
+        ],
+        [
+          0.6349749963199645,
+          -0.7609204501354945,
+          0.13344220701883552,
+          0.0
+        ],
+        [
+          1.7299999999999998,
+          -2.0299999999999994,
+          0.8050000000000002,
+          1.0
+        ]
+      ],
+      "horizontal_aperture_mm": 36.0,
+      "vertical_aperture_mm": 20.25
+    },
+    "render_wall_s": 32.70525840000482
+  },
+  "detail": {
+    "seq": 46,
+    "time_s": 1.84,
+    "telemetry": {
+      "t": 1.84,
+      "phase": "retract",
+      "x_m": 0.0001038212583509905,
+      "vx_mps": -0.025588449703673542,
+      "pitch_deg": 1.030339871132251,
+      "minimum_collider_z_m": 0.12130191908006249,
+      "min_tire_z_m": 0.12130191908006249,
+      "min_foot_z_m": 0.2164540147980619,
+      "slider_m": [
+        0.0009167148887092104,
+        0.0009167148887092169
+      ],
+      "slider_rate_mps": [
+        -0.08467765458187013,
+        -0.08467765458187085
+      ],
+      "slider_force_n": [
+        2.8540714910804175,
+        2.8540714910804486
+      ],
+      "mechanical_power_w": [
+        -0.24167607987367062,
+        -0.24167607987367531
+      ],
+      "wheel_torque_nm": 0.0
+    },
+    "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e",
+    "file": "drive-detail.jpg",
+    "sha256": "966c43634fe9994468ac94734ea52d7de2ea2d37e11412b29137906f3c5eefc5",
+    "width": 3840,
+    "height": 2160,
+    "samples_setting": 384,
+    "camera": {
+      "eye_m": [
+        0.925,
+        -1.05,
+        0.388
+      ],
+      "target_m": [
+        0.01,
+        -0.21,
+        0.323
+      ],
+      "focal_length_mm": 47.0,
+      "world_matrix": [
+        [
+          0.6762712926848299,
+          0.7366526581031181,
+          0.0,
+          0.0
+        ],
+        [
+          -0.038496738929723974,
+          0.03534126852564824,
+          0.998633564342184,
+          0.0
+        ],
+        [
+          0.7356460696436611,
+          -0.6753472114761478,
+          0.052259010411844775,
+          0.0
+        ],
+        [
+          0.9250000000000005,
+          -1.0500000000000003,
+          0.3880000000000001,
+          1.0000000000000002
+        ]
+      ],
+      "horizontal_aperture_mm": 36.0,
+      "vertical_aperture_mm": 20.25
+    },
+    "render_wall_s": 29.810481399996206
+  },
+  "sequence": {
+    "file": "jump-sequence.jpg",
+    "sha256": "22535aaf888d25ad0ea298a7beb2bd215fff0d524a4b2e8cdffa0a6018a502d9",
+    "width": 3840,
+    "height": 720,
+    "panel_size": [
+      1280,
+      720
+    ],
+    "frames": [
+      {
+        "seq": 42,
+        "time_s": 1.68,
+        "telemetry": {
+          "t": 1.68,
+          "phase": "push",
+          "x_m": 0.0024943034658347404,
+          "vx_mps": 2.3346108342509053e-06,
+          "pitch_deg": -0.00018461674001982016,
+          "minimum_collider_z_m": -6.091463941454434e-07,
+          "min_tire_z_m": 0.038655854893613825,
+          "min_foot_z_m": -6.091463941454434e-07,
+          "slider_m": [
+            0.1356562964882129,
+            0.1356562964882201
+          ],
+          "slider_rate_mps": [
+            0.8480733793610082,
+            0.8480733793609351
+          ],
+          "slider_force_n": [
+            750.0,
+            750.0
+          ],
+          "mechanical_power_w": [
+            636.0550345207562,
+            636.0550345207013
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "5c4b83362a4ebabad162d0ceffc2c88faf46d522ce504da0e1a59d6339b6ba71"
+      },
+      {
+        "seq": 46,
+        "time_s": 1.84,
+        "telemetry": {
+          "t": 1.84,
+          "phase": "retract",
+          "x_m": 0.0001038212583509905,
+          "vx_mps": -0.025588449703673542,
+          "pitch_deg": 1.030339871132251,
+          "minimum_collider_z_m": 0.12130191908006249,
+          "min_tire_z_m": 0.12130191908006249,
+          "min_foot_z_m": 0.2164540147980619,
+          "slider_m": [
+            0.0009167148887092104,
+            0.0009167148887092169
+          ],
+          "slider_rate_mps": [
+            -0.08467765458187013,
+            -0.08467765458187085
+          ],
+          "slider_force_n": [
+            2.8540714910804175,
+            2.8540714910804486
+          ],
+          "mechanical_power_w": [
+            -0.24167607987367062,
+            -0.24167607987367531
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e"
+      },
+      {
+        "seq": 50,
+        "time_s": 2.0,
+        "telemetry": {
+          "t": 2.0,
+          "phase": "retract",
+          "x_m": -0.001630251092189974,
+          "vx_mps": 0.020909971183522204,
+          "pitch_deg": 1.933956159551478,
+          "minimum_collider_z_m": -0.0007000246748553318,
+          "min_tire_z_m": -0.0007000246748553318,
+          "min_foot_z_m": 0.07574817076151037,
+          "slider_m": [
+            0.018820756376854157,
+            0.01882075637685471
+          ],
+          "slider_rate_mps": [
+            0.0885910362245892,
+            0.08859103622458275
+          ],
+          "slider_force_n": [
+            -105.84112641985463,
+            -105.84112641985695
+          ],
+          "mechanical_power_w": [
+            -9.376575064712668,
+            -9.37657506471219
+          ],
+          "wheel_torque_nm": 1.8807316273267511
+        },
+        "pose_sha256": "783716ed33dc6b03db7c7853623593f7854f6c1f1577d8bdc8a489cdebdc2767"
+      }
+    ]
+  },
+  "movie": {
+    "file": "powered-jump.mp4",
+    "sha256": "7e08b405b08a574ccd07c097531e1927c1cae43c0c59f22fa8019adc7e27ba36",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "frames": 43,
+    "first_seq": 28,
+    "last_seq": 70,
+    "first_time_s": 1.12,
+    "last_time_s": 2.8000000000000003,
+    "samples": [
+      {
+        "seq": 28,
+        "time_s": 1.12,
+        "telemetry": {
+          "t": 1.12,
+          "phase": "place",
+          "x_m": 0.00239548723001414,
+          "vx_mps": 0.0006299656905250524,
+          "pitch_deg": -0.04738373830874067,
+          "minimum_collider_z_m": -0.00013106658807867863,
+          "min_tire_z_m": -7.545603461500683e-09,
+          "min_foot_z_m": -0.00013106658807867863,
+          "slider_m": [
+            0.0970880959969198,
+            0.09708809599692084
+          ],
+          "slider_rate_mps": [
+            -0.0007280425522665501,
+            -0.0007280425521679935
+          ],
+          "slider_force_n": [
+            8.129646867943407,
+            8.129646867929123
+          ],
+          "mechanical_power_w": [
+            -0.005918728854763283,
+            -0.005918728853951654
+          ],
+          "wheel_torque_nm": 0.030987127887160792
+        },
+        "pose_sha256": "c94e625c69ef7851d34dab52839f4633613cfc6b564eae3e858bef67eab85912"
+      },
+      {
+        "seq": 29,
+        "time_s": 1.16,
+        "telemetry": {
+          "t": 1.16,
+          "phase": "place",
+          "x_m": 0.002424076043223943,
+          "vx_mps": 0.0007150402717936526,
+          "pitch_deg": -0.033755549833066195,
+          "minimum_collider_z_m": -9.141624162222438e-05,
+          "min_tire_z_m": -7.2040856613497795e-09,
+          "min_foot_z_m": -9.141624162222438e-05,
+          "slider_m": [
+            0.09706079431037971,
+            0.09706079431038492
+          ],
+          "slider_rate_mps": [
+            -0.0006142496212670212,
+            -0.0006142496211103618
+          ],
+          "slider_force_n": [
+            38.88359649638395,
+            38.88359649634279
+          ],
+          "mechanical_power_w": [
+            -0.023884234421403513,
+            -0.02388423441528675
+          ],
+          "wheel_torque_nm": 0.05848313345026495
+        },
+        "pose_sha256": "9de802fb09f8261c9cb3ecee2d11b182a23b8d4d929394929e96aa535e4c160f"
+      },
+      {
+        "seq": 30,
+        "time_s": 1.2,
+        "telemetry": {
+          "t": 1.2,
+          "phase": "place",
+          "x_m": 0.002447503949938743,
+          "vx_mps": 0.00047813240173940133,
+          "pitch_deg": -0.022581250711129496,
+          "minimum_collider_z_m": -6.115885803130786e-05,
+          "min_tire_z_m": -6.845454730841638e-09,
+          "min_foot_z_m": -6.115885803130786e-05,
+          "slider_m": [
+            0.09704066724312993,
+            0.09704066724314027
+          ],
+          "slider_rate_mps": [
+            -0.00041080604837807205,
+            -0.00041080604827327394
+          ],
+          "slider_force_n": [
+            46.62550288007838,
+            46.625502880015176
+          ],
+          "mechanical_power_w": [
+            -0.019154038591805415,
+            -0.01915403858689319
+          ],
+          "wheel_torque_nm": 0.046858700073042076
+        },
+        "pose_sha256": "00d127cf6716ad9fac8bb4695ebf1590ea7029e2b7ed13fb2d19c287caffeaa8"
+      },
+      {
+        "seq": 31,
+        "time_s": 1.24,
+        "telemetry": {
+          "t": 1.24,
+          "phase": "place",
+          "x_m": 0.0024631707772923093,
+          "vx_mps": 0.00031975939142130626,
+          "pitch_deg": -0.015105979613879269,
+          "minimum_collider_z_m": -4.0917638082751256e-05,
+          "min_tire_z_m": -6.599809823648606e-09,
+          "min_foot_z_m": -4.0917638082751256e-05,
+          "slider_m": [
+            0.0970272054580339,
+            0.09702720545804762
+          ],
+          "slider_rate_mps": [
+            -0.0002747751594541631,
+            -0.0002747751593836084
+          ],
+          "slider_force_n": [
+            46.68326138257461,
+            46.683261382496894
+          ],
+          "mechanical_power_w": [
+            -0.012827400590237311,
+            -0.012827400586922236
+          ],
+          "wheel_torque_nm": 0.03908376855242381
+        },
+        "pose_sha256": "23a49d6164756ccc15e6519cd5edd99a9c1056533fa0f270b9c96929b4d3208c"
+      },
+      {
+        "seq": 32,
+        "time_s": 1.28,
+        "telemetry": {
+          "t": 1.28,
+          "phase": "place",
+          "x_m": 0.0024736486974423584,
+          "vx_mps": 0.0002138626674168979,
+          "pitch_deg": -0.01010527504592959,
+          "minimum_collider_z_m": -2.73768855392955e-05,
+          "min_tire_z_m": -6.435276353466968e-09,
+          "min_foot_z_m": -2.73768855392955e-05,
+          "slider_m": [
+            0.09701820106049014,
+            0.09701820106050618
+          ],
+          "slider_rate_mps": [
+            -0.00018379778856333906,
+            -0.00018379778851639744
+          ],
+          "slider_force_n": [
+            46.72189628642196,
+            46.72189628633432
+          ],
+          "mechanical_power_w": [
+            -0.008587381214930039,
+            -0.00858738121272073
+          ],
+          "wheel_torque_nm": 0.033883276785880906
+        },
+        "pose_sha256": "a2f9b5eb3ee34c25bf2f76675b95e2d284cf2af8cd6c8884eed410c1b76b2584"
+      },
+      {
+        "seq": 33,
+        "time_s": 1.32,
+        "telemetry": {
+          "t": 1.32,
+          "phase": "place",
+          "x_m": 0.0024806568694733726,
+          "vx_mps": 0.00014304981046545705,
+          "pitch_deg": -0.006759980561910387,
+          "minimum_collider_z_m": -1.8318544398987502e-05,
+          "min_tire_z_m": -6.325071175150576e-09,
+          "min_foot_z_m": -1.8318544398987502e-05,
+          "slider_m": [
+            0.09701217789111238,
+            0.09701217789112997
+          ],
+          "slider_rate_mps": [
+            -0.00012294699624029737,
+            -0.00012294699620868377
+          ],
+          "slider_force_n": [
+            46.74774019587721,
+            46.74774019578294
+          ],
+          "mechanical_power_w": [
+            -0.005747494238104914,
+            -0.005747494236615459
+          ],
+          "wheel_torque_nm": 0.03040473741055993
+        },
+        "pose_sha256": "eeb5179552ff4828ad2c680c4207f74bab7c1b6dfcdae002933e2fa18e6e7acb"
+      },
+      {
+        "seq": 34,
+        "time_s": 1.36,
+        "telemetry": {
+          "t": 1.36,
+          "phase": "place",
+          "x_m": 0.0024853446773656766,
+          "vx_mps": 9.568856493448585e-05,
+          "pitch_deg": -0.004522100143752822,
+          "minimum_collider_z_m": -1.2258798528300141e-05,
+          "min_tire_z_m": -6.251237444354629e-09,
+          "min_foot_z_m": -1.2258798528300141e-05,
+          "slider_m": [
+            0.09700814879338945,
+            0.09700814879340808
+          ],
+          "slider_rate_mps": [
+            -8.224423771480138e-05,
+            -8.224423769370715e-05
+          ],
+          "slider_force_n": [
+            46.76502825576915,
+            46.765028255670416
+          ],
+          "mechanical_power_w": [
+            -0.003846154100606882,
+            -0.0038461540996122885
+          ],
+          "wheel_torque_nm": 0.028077857618980177
+        },
+        "pose_sha256": "e956fea4a36a32216f81e12595c7027cd016e1b2af1a9a90601022dcbfb897de"
+      },
+      {
+        "seq": 35,
+        "time_s": 1.4000000000000001,
+        "telemetry": {
+          "t": 1.4000000000000001,
+          "phase": "place",
+          "x_m": 0.0024883518045881264,
+          "vx_mps": 6.530894361451398e-05,
+          "pitch_deg": -0.0030864689912318537,
+          "minimum_collider_z_m": -8.37135554511946e-06,
+          "min_tire_z_m": -6.203784916336552e-09,
+          "min_foot_z_m": -8.37135554511946e-06,
+          "slider_m": [
+            0.09700545354523404,
+            0.09700545354525335
+          ],
+          "slider_rate_mps": [
+            -5.501734991347068e-05,
+            -5.501734989905166e-05
+          ],
+          "slider_force_n": [
+            46.776593126275166,
+            46.77659312617349
+          ],
+          "mechanical_power_w": [
+            -0.0025735241917883285,
+            -0.0025735241911082614
+          ],
+          "wheel_torque_nm": 0.02658517046660167
+        },
+        "pose_sha256": "ec8e50d8557f9d2df41ffe85b1dab66d13dfff6467c08ffb4237eb8eeeab4316"
+      },
+      {
+        "seq": 36,
+        "time_s": 1.44,
+        "telemetry": {
+          "t": 1.44,
+          "phase": "place",
+          "x_m": 0.0024904920461836086,
+          "vx_mps": 4.368780162887848e-05,
+          "pitch_deg": -0.002064659698289959,
+          "minimum_collider_z_m": -5.60444517820613e-06,
+          "min_tire_z_m": -6.16993485469397e-09,
+          "min_foot_z_m": -5.60444517820613e-06,
+          "slider_m": [
+            0.09700365054734332,
+            0.09700365054736312
+          ],
+          "slider_rate_mps": [
+            -3.680427689752713e-05,
+            -3.6804276888111054e-05
+          ],
+          "slider_force_n": [
+            46.78432953873549,
+            46.78432953863167
+          ],
+          "mechanical_power_w": [
+            -0.0017218634188087788,
+            -0.0017218634183644326
+          ],
+          "wheel_torque_nm": 0.025522766584687905
+        },
+        "pose_sha256": "72a4e2568014e5b14757bba3b60fd2e60801bec80193d2c4299878ec89af295f"
+      },
+      {
+        "seq": 37,
+        "time_s": 1.48,
+        "telemetry": {
+          "t": 1.48,
+          "phase": "place",
+          "x_m": 0.0024917746411015768,
+          "vx_mps": 3.0731067575314825e-05,
+          "pitch_deg": -0.001452299314100071,
+          "minimum_collider_z_m": -3.946246008718068e-06,
+          "min_tire_z_m": -6.149597969740128e-09,
+          "min_foot_z_m": -3.946246008718068e-06,
+          "slider_m": [
+            0.09700244441389512,
+            0.09700244441391524
+          ],
+          "slider_rate_mps": [
+            -2.462067060152867e-05,
+            -2.4620670595429384e-05
+          ],
+          "slider_force_n": [
+            46.789504908099495,
+            46.78950490799431
+          ],
+          "mechanical_power_w": [
+            -0.0011519889879509266,
+            -0.0011519889876629545
+          ],
+          "wheel_torque_nm": 0.024886083965580785
+        },
+        "pose_sha256": "f1048d9533b64bc09c361a2f610efe9314f0d7e6f3bf6fe1b187c9af591e5b7f"
+      },
+      {
+        "seq": 38,
+        "time_s": 1.52,
+        "telemetry": {
+          "t": 1.52,
+          "phase": "place",
+          "x_m": 0.002492761180333366,
+          "vx_mps": 2.076524686981195e-05,
+          "pitch_deg": -0.000981279944210432,
+          "minimum_collider_z_m": -2.6707685049018326e-06,
+          "min_tire_z_m": -6.133914196015944e-09,
+          "min_foot_z_m": -2.6707685049018326e-06,
+          "slider_m": [
+            0.09700163755430112,
+            0.09700163755432144
+          ],
+          "slider_rate_mps": [
+            -1.647037363982501e-05,
+            -1.6470373635661673e-05
+          ],
+          "slider_force_n": [
+            46.79296705126174,
+            46.79296705115572
+          ],
+          "mechanical_power_w": [
+            -0.0007706976510503015,
+            -0.0007706976508537405
+          ],
+          "wheel_torque_nm": 0.024396360876397998
+        },
+        "pose_sha256": "cfdd11edbe8211ff36ef9de717a7f8f98948c7ac97a14845771309ec6aa86705"
+      },
+      {
+        "seq": 39,
+        "time_s": 1.56,
+        "telemetry": {
+          "t": 1.56,
+          "phase": "push",
+          "x_m": 0.002493509084843063,
+          "vx_mps": 1.3210063688177959e-05,
+          "pitch_deg": -0.0006241917025512303,
+          "minimum_collider_z_m": -1.7045754010947683e-06,
+          "min_tire_z_m": -6.0594397693902735e-09,
+          "min_foot_z_m": -1.7045754010947683e-06,
+          "slider_m": [
+            0.0970010994320632,
+            0.0970010994320837
+          ],
+          "slider_rate_mps": [
+            -1.0724448675114573e-05,
+            -1.0724448672755349e-05
+          ],
+          "slider_force_n": [
+            184.29473597953643,
+            184.29473597942976
+          ],
+          "mechanical_power_w": [
+            -0.0019764594371063293,
+            -0.001976459436670393
+          ],
+          "wheel_torque_nm": 0.02402508439977582
+        },
+        "pose_sha256": "4275dd59972a15a80843f74432405fb2d9ff181fe5451099fbca8319d36dd33c"
+      },
+      {
+        "seq": 40,
+        "time_s": 1.6,
+        "telemetry": {
+          "t": 1.6,
+          "phase": "push",
+          "x_m": 0.0024939613548917846,
+          "vx_mps": 7.867322886900103e-06,
+          "pitch_deg": -0.0004056053182217934,
+          "minimum_collider_z_m": -1.1419168189745477e-06,
+          "min_tire_z_m": 0.0007751174079865947,
+          "min_foot_z_m": -1.1419168189745477e-06,
+          "slider_m": [
+            0.09777589121234087,
+            0.097775891212357
+          ],
+          "slider_rate_mps": [
+            0.09203174504135125,
+            0.09203174504118816
+          ],
+          "slider_force_n": [
+            684.2947359795364,
+            684.2947359794298
+          ],
+          "mechanical_power_w": [
+            62.97683867480747,
+            62.97683867468605
+          ],
+          "wheel_torque_nm": 0.023776291344103667
+        },
+        "pose_sha256": "9e4d999569ae3a45aad7c5cea094138b2863cbc4be5fa28ccae7294194f6e4fd"
+      },
+      {
+        "seq": 41,
+        "time_s": 1.6400000000000001,
+        "telemetry": {
+          "t": 1.6400000000000001,
+          "phase": "push",
+          "x_m": 0.0024941843044211827,
+          "vx_mps": 3.920357186351815e-06,
+          "pitch_deg": -0.00027384059998750496,
+          "minimum_collider_z_m": -8.231169359891599e-07,
+          "min_tire_z_m": 0.012109169775174844,
+          "min_foot_z_m": -8.231169359891599e-07,
+          "slider_m": [
+            0.10910974436399405,
+            0.10910974436400482
+          ],
+          "slider_rate_mps": [
+            0.46929269066030577,
+            0.46929269066019474
+          ],
+          "slider_force_n": [
+            750.0,
+            750.0
+          ],
+          "mechanical_power_w": [
+            351.96951799522935,
+            351.9695179951461
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "340efe8a7906e3c41c8e1c196350f77ead2ba241a8d77e21b46fc4ec93143958"
+      },
+      {
+        "seq": 42,
+        "time_s": 1.68,
+        "telemetry": {
+          "t": 1.68,
+          "phase": "push",
+          "x_m": 0.0024943034658347404,
+          "vx_mps": 2.3346108342509053e-06,
+          "pitch_deg": -0.00018461674001982016,
+          "minimum_collider_z_m": -6.091463941454434e-07,
+          "min_tire_z_m": 0.038655854893613825,
+          "min_foot_z_m": -6.091463941454434e-07,
+          "slider_m": [
+            0.1356562964882129,
+            0.1356562964882201
+          ],
+          "slider_rate_mps": [
+            0.8480733793610082,
+            0.8480733793609351
+          ],
+          "slider_force_n": [
+            750.0,
+            750.0
+          ],
+          "mechanical_power_w": [
+            636.0550345207562,
+            636.0550345207013
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "5c4b83362a4ebabad162d0ceffc2c88faf46d522ce504da0e1a59d6339b6ba71"
+      },
+      {
+        "seq": 43,
+        "time_s": 1.72,
+        "telemetry": {
+          "t": 1.72,
+          "phase": "retract",
+          "x_m": 0.002494395372301773,
+          "vx_mps": 2.5324226408697526e-06,
+          "pitch_deg": -0.00012159959292332,
+          "minimum_collider_z_m": -4.4425720385939116e-07,
+          "min_tire_z_m": 0.07707510972686352,
+          "min_foot_z_m": -4.4425720385939116e-07,
+          "slider_m": [
+            0.17407544362444125,
+            0.1740754436244461
+          ],
+          "slider_rate_mps": [
+            0.9827850299598782,
+            0.9827850299598284
+          ],
+          "slider_force_n": [
+            262.5,
+            262.5
+          ],
+          "mechanical_power_w": [
+            257.981070364468,
+            257.981070364455
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "0bce3bab4e97cce06df2b97fec427195dcb2392019220179206ef06c397f7c80"
+      },
+      {
+        "seq": 44,
+        "time_s": 1.76,
+        "telemetry": {
+          "t": 1.76,
+          "phase": "retract",
+          "x_m": 0.0022324045007629527,
+          "vx_mps": -0.016811941765743424,
+          "pitch_deg": 0.111710160438169,
+          "minimum_collider_z_m": 0.0342011243081986,
+          "min_tire_z_m": 0.10903760895653469,
+          "min_foot_z_m": 0.0342011243081986,
+          "slider_m": [
+            0.17173546991781674,
+            0.17173546991781674
+          ],
+          "slider_rate_mps": [
+            -1.9831690398089303,
+            -1.9831690398089308
+          ],
+          "slider_force_n": [
+            -237.5,
+            -237.5
+          ],
+          "mechanical_power_w": [
+            471.00264695462096,
+            471.00264695462107
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "2dff7ba0b3a1ced6dd28e38d5a35dd218ac4715fc474169de20efe9e44c4d4db"
+      },
+      {
+        "seq": 45,
+        "time_s": 1.8,
+        "telemetry": {
+          "t": 1.8,
+          "phase": "retract",
+          "x_m": 0.0011732264553041209,
+          "vx_mps": -0.026882569373079278,
+          "pitch_deg": 0.5571061051149887,
+          "minimum_collider_z_m": 0.12061141655458164,
+          "min_tire_z_m": 0.12061141655458164,
+          "min_foot_z_m": 0.2164980528376076,
+          "slider_m": [
+            0.0006088742428869327,
+            0.000608874242886941
+          ],
+          "slider_rate_mps": [
+            0.22004072159247584,
+            0.22004072159247773
+          ],
+          "slider_force_n": [
+            27.85172033167271,
+            27.851720331672738
+          ],
+          "mechanical_power_w": [
+            6.128512639373094,
+            6.128512639373152
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "ae40e7a692c0b0a483372dbedd1e687b3f994f29008da7618525fbd775e02eff"
+      },
+      {
+        "seq": 46,
+        "time_s": 1.84,
+        "telemetry": {
+          "t": 1.84,
+          "phase": "retract",
+          "x_m": 0.0001038212583509905,
+          "vx_mps": -0.025588449703673542,
+          "pitch_deg": 1.030339871132251,
+          "minimum_collider_z_m": 0.12130191908006249,
+          "min_tire_z_m": 0.12130191908006249,
+          "min_foot_z_m": 0.2164540147980619,
+          "slider_m": [
+            0.0009167148887092104,
+            0.0009167148887092169
+          ],
+          "slider_rate_mps": [
+            -0.08467765458187013,
+            -0.08467765458187085
+          ],
+          "slider_force_n": [
+            2.8540714910804175,
+            2.8540714910804486
+          ],
+          "mechanical_power_w": [
+            -0.24167607987367062,
+            -0.24167607987367531
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e"
+      },
+      {
+        "seq": 47,
+        "time_s": 1.8800000000000001,
+        "telemetry": {
+          "t": 1.8800000000000001,
+          "phase": "retract",
+          "x_m": -0.0007960147226823526,
+          "vx_mps": -0.019039507759800654,
+          "pitch_deg": 1.4359284162700385,
+          "minimum_collider_z_m": 0.10634494572954095,
+          "min_tire_z_m": 0.10634494572954095,
+          "min_foot_z_m": 0.20203875820426548,
+          "slider_m": [
+            1.0342529697518075e-05,
+            1.0342529697518387e-05
+          ],
+          "slider_rate_mps": [
+            0.0005335237676843856,
+            0.000533523767684412
+          ],
+          "slider_force_n": [
+            -0.10179829351868869,
+            -0.10179829351869268
+          ],
+          "mechanical_power_w": [
+            -5.4311809101931764e-05,
+            -5.4311809101936575e-05
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "d5f1442754cec4d4a8f785d1b7f684ba82b6e0d3d6748c3bf3b69f9d3a4c0a64"
+      },
+      {
+        "seq": 48,
+        "time_s": 1.92,
+        "telemetry": {
+          "t": 1.92,
+          "phase": "retract",
+          "x_m": -0.0013910234495031267,
+          "vx_mps": -0.010899145488995336,
+          "pitch_deg": 1.7159609876160684,
+          "minimum_collider_z_m": 0.07583646667042336,
+          "min_tire_z_m": 0.07583646667042336,
+          "min_foot_z_m": 0.17127184706748394,
+          "slider_m": [
+            1.7817789317841196e-05,
+            1.7817789317841657e-05
+          ],
+          "slider_rate_mps": [
+            -7.31170445772854e-05,
+            -7.31170445772883e-05
+          ],
+          "slider_force_n": [
+            -0.08607197044081853,
+            -0.08607197044082067
+          ],
+          "mechanical_power_w": [
+            6.2933280995761195e-06,
+            6.293328099576525e-06
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "2ba6ab7d0d3ef571073d73f444597336d6aec14d57936a9e8e4030912ec0d098"
+      },
+      {
+        "seq": 49,
+        "time_s": 1.96,
+        "telemetry": {
+          "t": 1.96,
+          "phase": "retract",
+          "x_m": -0.0016756194344605822,
+          "vx_mps": -0.0038548445986942917,
+          "pitch_deg": 1.8643110836228975,
+          "minimum_collider_z_m": 0.029736240322309787,
+          "min_tire_z_m": 0.029736240322309787,
+          "min_foot_z_m": 0.1250439930913144,
+          "slider_m": [
+            1.2731948985059967e-05,
+            1.2731948985060102e-05
+          ],
+          "slider_rate_mps": [
+            -0.0001374618719720594,
+            -0.00013746187197206515
+          ],
+          "slider_force_n": [
+            -0.05383456624482648,
+            -0.053834566244826666
+          ],
+          "mechanical_power_w": [
+            7.400200252817689e-06,
+            7.400200252818023e-06
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "9b1c47d27a3bc4800a14392485a06a2f5ed0599d2143b66e02cfdaf7dec6acff"
+      },
+      {
+        "seq": 50,
+        "time_s": 2.0,
+        "telemetry": {
+          "t": 2.0,
+          "phase": "retract",
+          "x_m": -0.001630251092189974,
+          "vx_mps": 0.020909971183522204,
+          "pitch_deg": 1.933956159551478,
+          "minimum_collider_z_m": -0.0007000246748553318,
+          "min_tire_z_m": -0.0007000246748553318,
+          "min_foot_z_m": 0.07574817076151037,
+          "slider_m": [
+            0.018820756376854157,
+            0.01882075637685471
+          ],
+          "slider_rate_mps": [
+            0.0885910362245892,
+            0.08859103622458275
+          ],
+          "slider_force_n": [
+            -105.84112641985463,
+            -105.84112641985695
+          ],
+          "mechanical_power_w": [
+            -9.376575064712668,
+            -9.37657506471219
+          ],
+          "wheel_torque_nm": 1.8807316273267511
+        },
+        "pose_sha256": "783716ed33dc6b03db7c7853623593f7854f6c1f1577d8bdc8a489cdebdc2767"
+      },
+      {
+        "seq": 51,
+        "time_s": 2.04,
+        "telemetry": {
+          "t": 2.04,
+          "phase": "retract",
+          "x_m": -0.00048420544065208847,
+          "vx_mps": 0.030753408043472645,
+          "pitch_deg": 1.6742341966908139,
+          "minimum_collider_z_m": -0.0006600277034891633,
+          "min_tire_z_m": -0.0006600277034891633,
+          "min_foot_z_m": 0.09252844761447857,
+          "slider_m": [
+            0.002303056031046255,
+            0.0023030560310461907
+          ],
+          "slider_rate_mps": [
+            -0.23060210727403457,
+            -0.2306021072740382
+          ],
+          "slider_force_n": [
+            8.778298293222585,
+            8.778298293223246
+          ],
+          "mechanical_power_w": [
+            -2.024294084697189,
+            -2.0242940846973734
+          ],
+          "wheel_torque_nm": 1.6011917782262137
+        },
+        "pose_sha256": "b2d6fddd928778042bfeb65389cc0136fed02a047077abb1174951f24b0f9d86"
+      },
+      {
+        "seq": 52,
+        "time_s": 2.08,
+        "telemetry": {
+          "t": 2.08,
+          "phase": "retract",
+          "x_m": 0.0009085514088946615,
+          "vx_mps": 0.04143059635428582,
+          "pitch_deg": 1.5447681886664875,
+          "minimum_collider_z_m": -0.0006200305993186855,
+          "min_tire_z_m": -0.0006200305993186855,
+          "min_foot_z_m": 0.09347478851074544,
+          "slider_m": [
+            0.0015122721847127215,
+            0.001512272184712657
+          ],
+          "slider_rate_mps": [
+            0.04562496764681139,
+            0.04562496764681073
+          ],
+          "slider_force_n": [
+            -11.970062448719176,
+            -11.970062448718782
+          ],
+          "mechanical_power_w": [
+            -0.5461337119531243,
+            -0.5461337119530985
+          ],
+          "wheel_torque_nm": 2.2334507068382656
+        },
+        "pose_sha256": "255e31077ac88eafbec738e770689f31bacc6e7578f5074758e1f47e2aac2b6c"
+      },
+      {
+        "seq": 53,
+        "time_s": 2.12,
+        "telemetry": {
+          "t": 2.12,
+          "phase": "retract",
+          "x_m": 0.0030499887559378718,
+          "vx_mps": 0.06642738831482502,
+          "pitch_deg": 1.442920140295301,
+          "minimum_collider_z_m": -0.0005800335460991873,
+          "min_tire_z_m": -0.0005800335460991873,
+          "min_foot_z_m": 0.09292541313718848,
+          "slider_m": [
+            0.0021931275165557327,
+            0.0021931275165556104
+          ],
+          "slider_rate_mps": [
+            -0.0023607441103459404,
+            -0.002360744110347132
+          ],
+          "slider_force_n": [
+            -11.191796116158674,
+            -11.191796116157931
+          ],
+          "mechanical_power_w": [
+            0.02642096676541416,
+            0.026420966765425744
+          ],
+          "wheel_torque_nm": 2.2163693250275323
+        },
+        "pose_sha256": "764112685ae088f084e484062138d8e650c8e6259e5b2f843e3361b06ad478de"
+      },
+      {
+        "seq": 54,
+        "time_s": 2.16,
+        "telemetry": {
+          "t": 2.16,
+          "phase": "retract",
+          "x_m": 0.006275063535710322,
+          "vx_mps": 0.09373368669234913,
+          "pitch_deg": 1.2344168322759301,
+          "minimum_collider_z_m": -0.0005400364634826071,
+          "min_tire_z_m": -0.0005400364634826071,
+          "min_foot_z_m": 0.09327015331809017,
+          "slider_m": [
+            0.0020753951233136434,
+            0.0020753951233135203
+          ],
+          "slider_rate_mps": [
+            -0.0009366157319633545,
+            -0.0009366157319625965
+          ],
+          "slider_force_n": [
+            -10.707759225354245,
+            -10.707759225353671
+          ],
+          "mechanical_power_w": [
+            0.010029055744542529,
+            0.010029055744533874
+          ],
+          "wheel_torque_nm": 1.7151721179881223
+        },
+        "pose_sha256": "0e1adad2c5378e6dd6d242b3f4552912d8f931d02f7859bf3dca0bddaac0ba6b"
+      },
+      {
+        "seq": 55,
+        "time_s": 2.2,
+        "telemetry": {
+          "t": 2.2,
+          "phase": "retract",
+          "x_m": 0.010479110689279909,
+          "vx_mps": 0.11464226100837892,
+          "pitch_deg": 0.8915006079127561,
+          "minimum_collider_z_m": -0.0005000393624118304,
+          "min_tire_z_m": -0.0005000393624118304,
+          "min_foot_z_m": 0.09361632470632363,
+          "slider_m": [
+            0.002077603897468293,
+            0.002077603897468219
+          ],
+          "slider_rate_mps": [
+            0.00022924787504902296,
+            0.0002292478750503691
+          ],
+          "slider_force_n": [
+            -10.824172575589536,
+            -10.824172575589273
+          ],
+          "mechanical_power_w": [
+            -0.002481418562117811,
+            -0.0024814185621323216
+          ],
+          "wheel_torque_nm": 1.0077499217672945
+        },
+        "pose_sha256": "0898138e000a2278974c8ad49acd46ffe2ff82896047ead3c9d8b7d64a3a9cab"
+      },
+      {
+        "seq": 56,
+        "time_s": 2.24,
+        "telemetry": {
+          "t": 2.24,
+          "phase": "retract",
+          "x_m": 0.015321523467183453,
+          "vx_mps": 0.1256490269784607,
+          "pitch_deg": 0.4490598582312309,
+          "minimum_collider_z_m": -0.00046004224801406146,
+          "min_tire_z_m": -0.00046004224801406146,
+          "min_foot_z_m": 0.09405399228749035,
+          "slider_m": [
+            0.0020791861103965996,
+            0.0020791861103965754
+          ],
+          "slider_rate_mps": [
+            -5.187575011042153e-05,
+            -5.187575010952815e-05
+          ],
+          "slider_force_n": [
+            -10.80709895655238,
+            -10.807098956552334
+          ],
+          "mechanical_power_w": [
+            0.0005606263648887086,
+            0.0005606263648790513
+          ],
+          "wheel_torque_nm": 0.2819002389476194
+        },
+        "pose_sha256": "9de1133c32a173674d58b2fdb212a0b48bc20919cdfcd6d409b40e158b1f395e"
+      },
+      {
+        "seq": 57,
+        "time_s": 2.2800000000000002,
+        "telemetry": {
+          "t": 2.2800000000000002,
+          "phase": "retract",
+          "x_m": 0.02039382945997004,
+          "vx_mps": 0.1265220720540615,
+          "pitch_deg": -0.035090060676964525,
+          "minimum_collider_z_m": -0.00042004512633321556,
+          "min_tire_z_m": -0.00042004512633321556,
+          "min_foot_z_m": 0.09447021524429544,
+          "slider_m": [
+            0.0020778976058118846,
+            0.0020778976058118816
+          ],
+          "slider_rate_mps": [
+            -6.039682651034009e-06,
+            -6.039682650888292e-06
+          ],
+          "slider_force_n": [
+            -10.804523978783207,
+            -10.804523978783203
+          ],
+          "mechanical_power_w": [
+            6.525589602733788e-05,
+            6.525589602576346e-05
+          ],
+          "wheel_torque_nm": -0.3462710975920797
+        },
+        "pose_sha256": "9eddde37acddba1a90ffc27a5254075238761ca6947498fb3f744aa31b1c39e1"
+      },
+      {
+        "seq": 58,
+        "time_s": 2.32,
+        "telemetry": {
+          "t": 2.32,
+          "phase": "retract",
+          "x_m": 0.025320951998619497,
+          "vx_mps": 0.1189468754799473,
+          "pitch_deg": -0.5027922210072975,
+          "minimum_collider_z_m": -0.0003800480030888287,
+          "min_tire_z_m": -0.0003800480030888287,
+          "min_foot_z_m": 0.09408640869861719,
+          "slider_m": [
+            0.0020781950059307656,
+            0.0020781950059307543
+          ],
+          "slider_rate_mps": [
+            1.4125393808068001e-05,
+            1.4125393807656872e-05
+          ],
+          "slider_force_n": [
+            -10.807885316282707,
+            -10.807885316282611
+          ],
+          "mechanical_power_w": [
+            -0.00015266563632492883,
+            -0.00015266563632048403
+          ],
+          "wheel_torque_nm": -0.8141627695838052
+        },
+        "pose_sha256": "c518a8f618fcc5e6e3d3df9fbe3b54214e1fe61960740f3cfb1d206a7bcf5e66"
+      },
+      {
+        "seq": 59,
+        "time_s": 2.36,
+        "telemetry": {
+          "t": 2.36,
+          "phase": "retract",
+          "x_m": 0.029817362832961932,
+          "vx_mps": 0.10556045061388694,
+          "pitch_deg": -0.9079124224913508,
+          "minimum_collider_z_m": -0.00034005088195712685,
+          "min_tire_z_m": -0.00034005088195712685,
+          "min_foot_z_m": 0.09376026206622652,
+          "slider_m": [
+            0.002078874916093738,
+            0.0020788749160937053
+          ],
+          "slider_rate_mps": [
+            1.745672441789102e-05,
+            1.7456724417250907e-05
+          ],
+          "slider_force_n": [
+            -10.811720668885048,
+            -10.81172066888482
+          ],
+          "mechanical_power_w": [
+            -0.00018873722819994266,
+            -0.00018873722819301797
+          ],
+          "wheel_torque_nm": -1.1034528025508348
+        },
+        "pose_sha256": "eb756604c4dd8656399fa4826223525b1cea5f6627c048baa3b7350498a4ee12"
+      },
+      {
+        "seq": 60,
+        "time_s": 2.4,
+        "telemetry": {
+          "t": 2.4,
+          "phase": "retract",
+          "x_m": 0.033708792456399524,
+          "vx_mps": 0.08918032683644606,
+          "pitch_deg": -1.222072740152594,
+          "minimum_collider_z_m": -0.00030005376450049914,
+          "min_tire_z_m": -0.00030005376450049914,
+          "min_foot_z_m": 0.0935171007496211,
+          "slider_m": [
+            0.0020795160953908033,
+            0.002079516095390747
+          ],
+          "slider_rate_mps": [
+            1.278060401907824e-05,
+            1.2780604018587313e-05
+          ],
+          "slider_force_n": [
+            -10.814633950393894,
+            -10.814633950393556
+          ],
+          "mechanical_power_w": [
+            -0.00013821755413126417,
+            -0.00013821755412595069
+          ],
+          "wheel_torque_nm": -1.2301937125060485
+        },
+        "pose_sha256": "95c022d63c52047a9a3e19392633ead50639f8ee82f0ced16687c762f02723ed"
+      },
+      {
+        "seq": 61,
+        "time_s": 2.44,
+        "telemetry": {
+          "t": 2.44,
+          "phase": "retract",
+          "x_m": 0.03692713382411544,
+          "vx_mps": 0.0722387244063255,
+          "pitch_deg": -1.4352314127513763,
+          "minimum_collider_z_m": -0.00026005665070547024,
+          "min_tire_z_m": -0.00026005665070547024,
+          "min_foot_z_m": 0.09336552419914204,
+          "slider_m": [
+            0.0020798487744934243,
+            0.002079848774493356
+          ],
+          "slider_rate_mps": [
+            3.7913453604376812e-06,
+            3.791345360293699e-06
+          ],
+          "slider_force_n": [
+            -10.815554848448246,
+            -10.815554848447878
+          ],
+          "mechanical_power_w": [
+            -4.100550369522352e-05,
+            -4.1005503693664887e-05
+          ],
+          "wheel_torque_nm": -1.2314262669536322
+        },
+        "pose_sha256": "c6401f826c26e9a630e49f198a1b8539ba6c9b82cf139b31028133b74307eeed"
+      },
+      {
+        "seq": 62,
+        "time_s": 2.48,
+        "telemetry": {
+          "t": 2.48,
+          "phase": "retract",
+          "x_m": 0.03948784725264079,
+          "vx_mps": 0.05647148520315308,
+          "pitch_deg": -1.5524956308308673,
+          "minimum_collider_z_m": -0.00022005953972432934,
+          "min_tire_z_m": -0.00022005953972432934,
+          "min_foot_z_m": 0.09330049894323356,
+          "slider_m": [
+            0.002079819848729389,
+            0.0020798198487293196
+          ],
+          "slider_rate_mps": [
+            -4.031605931448939e-06,
+            -4.03160593135353e-06
+          ],
+          "slider_force_n": [
+            -10.814700368858992,
+            -10.81470036885864
+          ],
+          "mechanical_power_w": [
+            4.360061015393494e-05,
+            4.3600610152901696e-05
+          ],
+          "wheel_torque_nm": -1.1512725919423128
+        },
+        "pose_sha256": "7de085278ad3e8d4f355d2c3230433b755044a48f44a770295d0ec7c6ccfe89b"
+      },
+      {
+        "seq": 63,
+        "time_s": 2.52,
+        "telemetry": {
+          "t": 2.52,
+          "phase": "retract",
+          "x_m": 0.04146009408497152,
+          "vx_mps": 0.04285264951898378,
+          "pitch_deg": -1.5889524527682883,
+          "minimum_collider_z_m": -0.0001800624304885423,
+          "min_tire_z_m": -0.0001800624304885423,
+          "min_foot_z_m": 0.09330813536338357,
+          "slider_m": [
+            0.0020795431272209804,
+            0.0020795431272209205
+          ],
+          "slider_rate_mps": [
+            -8.165075744767311e-06,
+            -8.165075744548736e-06
+          ],
+          "slider_force_n": [
+            -10.812889404732068,
+            -10.812889404731777
+          ],
+          "mechanical_power_w": [
+            8.828806100942926e-05,
+            8.828806100706345e-05
+          ],
+          "wheel_torque_nm": -1.0301246464586435
+        },
+        "pose_sha256": "9b8a37d5182edf1a3df117ff6b640f43158155b67238bff94ba7dcbe0188020a"
+      },
+      {
+        "seq": 64,
+        "time_s": 2.56,
+        "telemetry": {
+          "t": 2.56,
+          "phase": "retract",
+          "x_m": 0.0429381338443615,
+          "vx_mps": 0.03170525558490658,
+          "pitch_deg": -1.5642645563272533,
+          "minimum_collider_z_m": -0.0001400653220647724,
+          "min_tire_z_m": -0.0001400653220647724,
+          "min_foot_z_m": 0.0933706003715177,
+          "slider_m": [
+            0.0020791753097997596,
+            0.00207917530979971
+          ],
+          "slider_rate_mps": [
+            -8.740033154645832e-06,
+            -8.740033154267662e-06
+          ],
+          "slider_force_n": [
+            -10.81092500797483,
+            -10.810925007974609
+          ],
+          "mechanical_power_w": [
+            9.448784300208977e-05,
+            9.448784299799947e-05
+          ],
+          "wheel_torque_nm": -0.8986143343068632
+        },
+        "pose_sha256": "1d6b53fe9ba960cd8903b2920e021528cd5716471f8785b831dee873e7c03359"
+      },
+      {
+        "seq": 65,
+        "time_s": 2.6,
+        "telemetry": {
+          "t": 2.6,
+          "phase": "retract",
+          "x_m": 0.04401918032132531,
+          "vx_mps": 0.022897777017238913,
+          "pitch_deg": -1.498263618681724,
+          "minimum_collider_z_m": -0.00010006821378621966,
+          "min_tire_z_m": -0.00010006821378621966,
+          "min_foot_z_m": 0.09347004406036463,
+          "slider_m": [
+            0.0020788357712911688,
+            0.0020788357712911328
+          ],
+          "slider_rate_mps": [
+            -7.147318576868761e-06,
+            -7.1473185765946745e-06
+          ],
+          "slider_force_n": [
+            -10.809302752042159,
+            -10.809302752041997
+          ],
+          "mechanical_power_w": [
+            7.725753036266955e-05,
+            7.72575303597057e-05
+          ],
+          "wheel_torque_nm": -0.7760209538551051
+        },
+        "pose_sha256": "555e52c41f91e3fbdb58791736ebedc9da1c81122b1ba6b0b307790ab9f9662b"
+      },
+      {
+        "seq": 66,
+        "time_s": 2.64,
+        "telemetry": {
+          "t": 2.64,
+          "phase": "retract",
+          "x_m": 0.04478924818227088,
+          "vx_mps": 0.01604234078186114,
+          "pitch_deg": -1.4079799053412836,
+          "minimum_collider_z_m": -6.694566090401088e-05,
+          "min_tire_z_m": -6.694566090401088e-05,
+          "min_foot_z_m": 0.09358605986865902,
+          "slider_m": [
+            0.0020768523201024455,
+            0.002076852320102746
+          ],
+          "slider_rate_mps": [
+            -1.6968086398746682e-05,
+            -1.696808646682764e-05
+          ],
+          "slider_force_n": [
+            -10.798104936756829,
+            -10.798104936752265
+          ],
+          "mechanical_power_w": [
+            0.00018322317750962296,
+            0.00018322317824469083
+          ],
+          "wheel_torque_nm": -0.6707910626203777
+        },
+        "pose_sha256": "b992e00b18624ed79399f1e3ac5c9f85c57d3692791c531772401aa7be3622d6"
+      },
+      {
+        "seq": 67,
+        "time_s": 2.68,
+        "telemetry": {
+          "t": 2.68,
+          "phase": "retract",
+          "x_m": 0.045317682487056796,
+          "vx_mps": 0.01070253965224744,
+          "pitch_deg": -1.306624847315165,
+          "minimum_collider_z_m": -4.4787147711805586e-05,
+          "min_tire_z_m": -4.4787147711805586e-05,
+          "min_foot_z_m": 0.09369876817780497,
+          "slider_m": [
+            0.002077212955427047,
+            0.0020772129554265354
+          ],
+          "slider_rate_mps": [
+            1.5263592962033376e-05,
+            1.526359297062546e-05
+          ],
+          "slider_force_n": [
+            -10.802881091587228,
+            -10.80288109158534
+          ],
+          "mechanical_power_w": [
+            -0.00016489077979923425,
+            -0.0001648907798920247
+          ],
+          "wheel_torque_nm": -0.5868213564128875
+        },
+        "pose_sha256": "91b84cd973a4712eebc042b9bfc8428f68656669f4fe20aa76986f4959efb21e"
+      },
+      {
+        "seq": 68,
+        "time_s": 2.72,
+        "telemetry": {
+          "t": 2.72,
+          "phase": "retract",
+          "x_m": 0.045655532915971575,
+          "vx_mps": 0.006422858346647225,
+          "pitch_deg": -1.2032820253229972,
+          "minimum_collider_z_m": -2.9963728185811167e-05,
+          "min_tire_z_m": -2.9963728185811167e-05,
+          "min_foot_z_m": 0.09380598926190271,
+          "slider_m": [
+            0.002077593215029509,
+            0.002077593215029298
+          ],
+          "slider_rate_mps": [
+            6.026204800601079e-06,
+            6.0262048038207255e-06
+          ],
+          "slider_force_n": [
+            -10.804027076585502,
+            -10.804027076584696
+          ],
+          "mechanical_power_w": [
+            -6.510727983474359e-05,
+            -6.510727986952388e-05
+          ],
+          "wheel_torque_nm": -0.521344676305007
+        },
+        "pose_sha256": "e2ed3254ee73e40a39f5ed357db2709dc158761416b610815046ed18c655a5bd"
+      },
+      {
+        "seq": 69,
+        "time_s": 2.7600000000000002,
+        "telemetry": {
+          "t": 2.7600000000000002,
+          "phase": "retract",
+          "x_m": 0.04583752976958931,
+          "vx_mps": 0.0028458989518680986,
+          "pitch_deg": -1.1032683295855996,
+          "minimum_collider_z_m": -2.004727904866832e-05,
+          "min_tire_z_m": -2.004727904866832e-05,
+          "min_foot_z_m": 0.0939055740062655,
+          "slider_m": [
+            0.0020777950532050926,
+            0.002077795053204943
+          ],
+          "slider_rate_mps": [
+            4.760094323000286e-06,
+            4.760094324079284e-06
+          ],
+          "slider_force_n": [
+            -10.804962685155552,
+            -10.804962685154871
+          ],
+          "mechanical_power_w": [
+            -5.143264153783886e-05,
+            -5.143264154949416e-05
+          ],
+          "wheel_torque_nm": -0.46985600932114824
+        },
+        "pose_sha256": "553d3562df0d3194c36b5e35caf8dd4a5c783fec00dec0d4703f7bae6822d17d"
+      },
+      {
+        "seq": 70,
+        "time_s": 2.8000000000000003,
+        "telemetry": {
+          "t": 2.8000000000000003,
+          "phase": "retract",
+          "x_m": 0.0458863906558589,
+          "vx_mps": -0.0002751291684355785,
+          "pitch_deg": -1.0091278300435649,
+          "minimum_collider_z_m": -1.3413454486299603e-05,
+          "min_tire_z_m": -1.3413454486299603e-05,
+          "min_foot_z_m": 0.09399670856187325,
+          "slider_m": [
+            0.002077959505119194,
+            0.002077959505119091
+          ],
+          "slider_rate_mps": [
+            3.6465195031483433e-06,
+            3.646519504041726e-06
+          ],
+          "slider_force_n": [
+            -10.805717613375093,
+            -10.805717613374638
+          ],
+          "mechanical_power_w": [
+            -3.9403260022685846e-05,
+            -3.940326003233783e-05
+          ],
+          "wheel_torque_nm": -0.42780654421716297
+        },
+        "pose_sha256": "664b473ffa85a61b7982dc37b03c694c1c5dd4ac86447293f5dc42995f4cd668"
+      }
+    ],
+    "samples_setting": 40,
+    "p95_render_s": 1.1617693100008182,
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "25/1",
+          "nb_frames": "43"
+        }
+      ],
+      "format": {
+        "duration": "1.720000"
+      }
+    }
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB"
+}
