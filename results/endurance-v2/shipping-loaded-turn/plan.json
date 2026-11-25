@@ -1,0 +1,43 @@
+{
+  "schema": "loadwise-shipping-loaded-turn-plan/1",
+  "baseline_git": "112caa38e53a63ec345f0ad2cc07a7a307f40ff8",
+  "donor_run": "matrix-pick-6b9d0d6f8e5bd174",
+  "donor_slot": "F-N2-L3-B5",
+  "donor_pose_seq": 1743,
+  "donor_pose_sim_s": 34.86,
+  "site": "Isolated level pad with open space for a left turn. The loaded truck starts stationary. Use the donor fork-relative pallet and carton geometry; both loads remain free bodies.",
+  "load": {"carton_kg": 12, "pallet_kg": 4, "longitudinal_and_lateral_offset": "same recorded centered pickup at both heights"},
+  "cases": [
+    {"initial": "low", "authority": "host direct", "purpose": "turn at travel height"},
+    {"initial": "high", "authority": "host direct", "purpose": "turn at retrieval height"},
+    {"initial": "low", "authority": "native QNX", "purpose": "test admission at travel height"},
+    {"initial": "high", "authority": "native QNX", "purpose": "test hold, lowering and subsequent admission"}
+  ],
+  "initial_mast_stroke_m": {"low": 0.455, "high": 2.8317},
+  "floor_grade": 0,
+  "requested_speed_mps": 0.65,
+  "requested_left_curvature_per_m": 0.6666666666666666,
+  "comparison_scope": "New open-aisle experiment. The archived 0.22 m/s straight shelf pickup uses its own governor. Report realized speed, heading and curvature for each run.",
+  "warmup_s": 1.5,
+  "requested_heading_change_deg": 90,
+  "request_stop": "Latch zero speed and curvature on first observation at or past the heading target, or at 30 s, whichever comes first.",
+  "end_s": 33,
+  "controller_step_s": 0.02,
+  "physics_step_s": 0.001,
+  "repeat_step_s": 0.0005,
+  "repeat_rule": "Repeat a case with a physical failure or a narrow threshold result at the finer timestep before attributing it to mast height. Retain initial runs and any setup failures.",
+  "measured_outcomes": {
+    "corner_exercised_min_yaw_deg": 60,
+    "rest_window_s": 1,
+    "rest_max_horizontal_speed_mps": 0.025,
+    "overturn_definition": "Base local up vector becomes horizontal or points down relative to the floor. Separately report wheel lift, roll and pallet movement.",
+    "wheel_lift_gap_m": 0.002,
+    "sustained_lift_s": 0.10,
+    "static_calibration_window_s": [0.8, 1.4],
+    "static_vertical_force_relative_error_limit": 0.05,
+    "turn_comparison_yaw_deg": [15, 60],
+    "normal_force": "Use measured tire-to-floor contact wrenches resolved along the world vertical. Deduplicate repeated sensor publications. Report sample coverage and missing wheels separately. Sum the left pair as inside, right pair as outside; do not equate contact presence with load in newtons.",
+    "load_retention": "Report maximum horizontal pallet displacement relative to the fork and carton displacement relative to the pallet, plus observed support or release."
+  },
+  "interpretation": "Workstation Gazebo and a QNX guest where indicated. A completed mild turn applies to its measured speed, radius, level floor and centered load. Report an unsuccessful run explicitly."
+}
