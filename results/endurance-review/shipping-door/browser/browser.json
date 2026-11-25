@@ -1,0 +1,797 @@
+{
+  "schema": "loadwise-shipping-f-browser/1",
+  "html_sha256": "7662bf6d8626f0da800d62dcc3ddb636332b65db73c8849b4f4495085c45f9fc",
+  "survey_sha256": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+  "trials": {
+    "nominal": {
+      "APPROACH": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 1,
+        "time_s": 0.02,
+        "phase": "APPROACH",
+        "seq": 1,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.55,
+        "top_m": 0.8399999999683039,
+        "bottom_m": 0.009999999999990239,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "e54b42aa51b0b24bbdc62320516a3d7e44cb140810730d91feebbb10420af90e",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "OPEN": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 218,
+        "time_s": 4.36,
+        "phase": "OPEN",
+        "seq": 218,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0,
+        "top_m": 0.8399999967669487,
+        "bottom_m": 0.009999999999990239,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "9632026b568478d353066ecd52a58ddd8e45b419d27ca996ec2ea1235c249dee",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "LOCK": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 413,
+        "time_s": 8.26,
+        "phase": "LOCK",
+        "seq": 413,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0,
+        "top_m": 0.8399999967834728,
+        "bottom_m": 1.6729124432845874,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "f6c453489700a5deed554c3364730b3a835f574378adfde0ffc8360f4c94a1c0",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "CROSS": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 419,
+        "time_s": 8.38,
+        "phase": "CROSS",
+        "seq": 419,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967834728,
+        "bottom_m": 1.676194164013316,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "9986a98063b4be9846ee5fca57e743341ec44da2df5f85ee538a37ea0d0322b6",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "ENTERED": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 482,
+        "time_s": 9.64,
+        "phase": "CROSS",
+        "seq": 482,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967922129,
+        "bottom_m": 1.6799944205938417,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": true,
+        "pose_sha256": "d85b706879305adf32e56f9da43ebf2db2476c5feee5840f78210846ee17c4be",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "CLEARED": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 571,
+        "time_s": 11.42,
+        "phase": "CROSS",
+        "seq": 571,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967835065,
+        "bottom_m": 1.6799994583951583,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": true,
+        "pose_sha256": "c8630945370bd2ffc634e82e322018a505b1390316af5ca36358f8ba886e83b1",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "SECURED": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 793,
+        "time_s": 15.86,
+        "phase": "SECURED",
+        "seq": 793,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.332544865523451,
+        "top_m": 0.8399999968411815,
+        "bottom_m": 0.0165839930693783,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "5595a425001315e4371baa4c15027958d4ecbbbc8bd0ceb4c44c3dcea3d5d62e",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "END": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 1600,
+        "time_s": 32,
+        "phase": "SECURED",
+        "seq": 1600,
+        "condition": "nominal",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": -7.524273044623442e-8,
+        "top_m": 0.8399999967834737,
+        "bottom_m": 0.010000259152042279,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "f8f22260fcd19abe715d89c0273df310f703f3b160c7ace8c399c3f3bc341b72",
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      }
+    },
+    "jammed": {
+      "APPROACH": {
+        "run_id": "shipping-door-853285e7bec34968",
+        "tick": 1,
+        "time_s": 0.02,
+        "phase": "APPROACH",
+        "seq": 1,
+        "condition": "jammed",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          37.991,
+          -0.9694999999999994,
+          2.8789999999999996
+        ],
+        "camera_quaternion": [
+          0.5171619260147094,
+          -0.2912160649317266,
+          -0.3948943547703469,
+          0.7012811093826413
+        ],
+        "approved_mps": 0.55,
+        "top_m": 0.8399999999683039,
+        "bottom_m": 0.009999999999990239,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "cdeece545dca648be727f13c12dce6c685e15018ec5da23235f2226696878b01",
+        "poses_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+        "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8"
+      },
+      "OPEN": {
+        "run_id": "shipping-door-853285e7bec34968",
+        "tick": 218,
+        "time_s": 4.36,
+        "phase": "OPEN",
+        "seq": 218,
+        "condition": "jammed",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          37.991,
+          -0.9694999999999994,
+          2.8789999999999996
+        ],
+        "camera_quaternion": [
+          0.5171619260147094,
+          -0.2912160649317266,
+          -0.3948943547703469,
+          0.7012811093826413
+        ],
+        "approved_mps": 0,
+        "top_m": 0.8399999967669487,
+        "bottom_m": 0.009999999999990239,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "a762c9c2e6cba69ca40c25e1678cf2ae6596f52cef66d55e6543cc40aad60939",
+        "poses_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+        "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8"
+      },
+      "JAM_HOLD": {
+        "run_id": "shipping-door-853285e7bec34968",
+        "tick": 299,
+        "time_s": 5.98,
+        "phase": "JAM_HOLD",
+        "seq": 299,
+        "condition": "jammed",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          37.991,
+          -0.9694999999999994,
+          2.8789999999999996
+        ],
+        "camera_quaternion": [
+          0.5171619260147094,
+          -0.2912160649317266,
+          -0.3948943547703469,
+          0.7012811093826413
+        ],
+        "approved_mps": 0,
+        "top_m": 0.8399999967834594,
+        "bottom_m": 0.37600111116383095,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "ee84fd5bcecf2e350d276b47e31383fea468798bde27f6f240d68aa78032efe3",
+        "poses_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+        "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8"
+      },
+      "END": {
+        "run_id": "shipping-door-853285e7bec34968",
+        "tick": 1600,
+        "time_s": 32,
+        "phase": "JAM_HOLD",
+        "seq": 1600,
+        "condition": "jammed",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          37.991,
+          -0.9694999999999994,
+          2.8789999999999996
+        ],
+        "camera_quaternion": [
+          0.5171619260147094,
+          -0.2912160649317266,
+          -0.3948943547703469,
+          0.7012811093826413
+        ],
+        "approved_mps": 0,
+        "top_m": 0.839999996783471,
+        "bottom_m": 0.37600011115981735,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "2242f6ff999e63d6472c3e30763673a2bc2d18dfa2edb56efbc09f87968069ba",
+        "poses_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+        "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8"
+      }
+    },
+    "obstruction": {
+      "APPROACH": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 1,
+        "time_s": 0.02,
+        "phase": "APPROACH",
+        "seq": 1,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.55,
+        "top_m": 0.8399999999683039,
+        "bottom_m": 0.009999999999990239,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "e54b42aa51b0b24bbdc62320516a3d7e44cb140810730d91feebbb10420af90e",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "CROSS": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 419,
+        "time_s": 8.38,
+        "phase": "CROSS",
+        "seq": 419,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967834728,
+        "bottom_m": 1.676194164013316,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "9986a98063b4be9846ee5fca57e743341ec44da2df5f85ee538a37ea0d0322b6",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "ENTERED": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 482,
+        "time_s": 9.64,
+        "phase": "CROSS",
+        "seq": 482,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967922129,
+        "bottom_m": 1.6799944205938417,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": true,
+        "pose_sha256": "d85b706879305adf32e56f9da43ebf2db2476c5feee5840f78210846ee17c4be",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "CLEARED": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 571,
+        "time_s": 11.42,
+        "phase": "CROSS",
+        "seq": 571,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967835065,
+        "bottom_m": 1.6799994583951583,
+        "latch_engaged": true,
+        "external": false,
+        "beam_occupied": true,
+        "pose_sha256": "c8630945370bd2ffc634e82e322018a505b1390316af5ca36358f8ba886e83b1",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "OBSTRUCTION": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 611,
+        "time_s": 12.22,
+        "phase": "REOPEN",
+        "seq": 611,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967834768,
+        "bottom_m": 1.511075736506505,
+        "latch_engaged": false,
+        "external": true,
+        "beam_occupied": true,
+        "pose_sha256": "5f42c7dcda3af2612dd8a3e8b2e2a4f6e51ad425e29865224d078446c27aef75",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "REOPEN": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 611,
+        "time_s": 12.22,
+        "phase": "REOPEN",
+        "seq": 611,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967834768,
+        "bottom_m": 1.511075736506505,
+        "latch_engaged": false,
+        "external": true,
+        "beam_occupied": true,
+        "pose_sha256": "5f42c7dcda3af2612dd8a3e8b2e2a4f6e51ad425e29865224d078446c27aef75",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "CURTAIN_HOLD": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 650,
+        "time_s": 13,
+        "phase": "CURTAIN_HOLD",
+        "seq": 650,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": 0.66,
+        "top_m": 0.8399999967834719,
+        "bottom_m": 1.6728130741588343,
+        "latch_engaged": false,
+        "external": true,
+        "beam_occupied": true,
+        "pose_sha256": "9a269d250af54e68182a3459ced2f3123ba52305dd2b2863517f8ff2d7201c23",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      },
+      "END": {
+        "run_id": "shipping-door-1cec381a644bc4f6",
+        "tick": 1600,
+        "time_s": 32,
+        "phase": "SECURED",
+        "seq": 1600,
+        "condition": "obstruction",
+        "scope": "QNX",
+        "mode": "orbit",
+        "place": "gate",
+        "camera": [
+          46.181,
+          -1.1604999999999994,
+          2.8955
+        ],
+        "camera_quaternion": [
+          0.5292688587375539,
+          0.2683685689158142,
+          0.36400528365018825,
+          0.7178808674588499
+        ],
+        "approved_mps": -7.524273044623442e-8,
+        "top_m": 0.8399999967834737,
+        "bottom_m": 0.010000257809687607,
+        "latch_engaged": false,
+        "external": false,
+        "beam_occupied": false,
+        "pose_sha256": "8f4a8fbd2c75e0de4e35f1eca332f49681ea1eaba93f8366d7f796d9086ecf2b",
+        "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+        "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc"
+      }
+    }
+  },
+  "views": {
+    "desktop.jpg": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "tick": 526,
+      "time_s": 10.52,
+      "phase": "CROSS",
+      "seq": 526,
+      "condition": "nominal",
+      "scope": "QNX",
+      "mode": "orbit",
+      "place": "gate",
+      "camera": [
+        46.181,
+        -1.1604999999999994,
+        2.8955
+      ],
+      "camera_quaternion": [
+        0.5292688587375539,
+        0.2683685689158142,
+        0.36400528365018825,
+        0.7178808674588499
+      ],
+      "approved_mps": 0.66,
+      "top_m": 0.8399999967840436,
+      "bottom_m": 1.6799994583951583,
+      "latch_engaged": true,
+      "external": false,
+      "beam_occupied": true,
+      "pose_sha256": "126b2171b11fe70646771e665e487f9ae085e48ccd6975ac255faeb17c350732",
+      "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e",
+      "sha256": "456eab400208c1f4beff6cdcb8ce2715bdecdeaaa7393d911f4a5aacccf0dd15"
+    },
+    "whole-factory.jpg": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "tick": 526,
+      "time_s": 10.52,
+      "phase": "CROSS",
+      "seq": 526,
+      "condition": "nominal",
+      "scope": "QNX",
+      "mode": "orbit",
+      "place": "site",
+      "camera": [
+        29.34,
+        -28.359999999999996,
+        32.339999999999996
+      ],
+      "camera_quaternion": [
+        0.3715835350031427,
+        0.03253542101290097,
+        0.08093001279219521,
+        0.9242929491906432
+      ],
+      "approved_mps": 0.66,
+      "top_m": 0.8399999967840436,
+      "bottom_m": 1.6799994583951583,
+      "latch_engaged": true,
+      "external": false,
+      "beam_occupied": true,
+      "pose_sha256": "126b2171b11fe70646771e665e487f9ae085e48ccd6975ac255faeb17c350732",
+      "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e",
+      "sha256": "23dbb7f533398ba8ecbc961d17e666791a64cb1dd3bf4335563512bef3319321"
+    },
+    "plan.jpg": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "tick": 526,
+      "time_s": 10.52,
+      "phase": "CROSS",
+      "seq": 526,
+      "condition": "nominal",
+      "scope": "QNX",
+      "mode": "plan",
+      "place": "site",
+      "camera": [
+        29.34,
+        -28.359999999999996,
+        32.339999999999996
+      ],
+      "camera_quaternion": [
+        0.3715835350031427,
+        0.03253542101290097,
+        0.08093001279219521,
+        0.9242929491906432
+      ],
+      "approved_mps": 0.66,
+      "top_m": 0.8399999967840436,
+      "bottom_m": 1.6799994583951583,
+      "latch_engaged": true,
+      "external": false,
+      "beam_occupied": true,
+      "pose_sha256": "126b2171b11fe70646771e665e487f9ae085e48ccd6975ac255faeb17c350732",
+      "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e",
+      "sha256": "f48ae4b08a087f71175b8646b78a78222ed4380d48708d11fbcc73bfba2c631b"
+    },
+    "curtain.jpg": {
+      "run_id": "shipping-door-1cec381a644bc4f6",
+      "tick": 611,
+      "time_s": 12.22,
+      "phase": "REOPEN",
+      "seq": 611,
+      "condition": "obstruction",
+      "scope": "QNX",
+      "mode": "orbit",
+      "place": "gate",
+      "camera": [
+        46.181,
+        -1.1604999999999994,
+        2.8955
+      ],
+      "camera_quaternion": [
+        0.5292688587375539,
+        0.2683685689158142,
+        0.36400528365018825,
+        0.7178808674588499
+      ],
+      "approved_mps": 0.66,
+      "top_m": 0.8399999967834768,
+      "bottom_m": 1.511075736506505,
+      "latch_engaged": false,
+      "external": true,
+      "beam_occupied": true,
+      "pose_sha256": "5f42c7dcda3af2612dd8a3e8b2e2a4f6e51ad425e29865224d078446c27aef75",
+      "poses_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+      "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc",
+      "sha256": "e0f77bdb1983c93cad8642181f73353fa56f07ddbef5d4f9b743acc406169254"
+    },
+    "phone.jpg": {
+      "run_id": "shipping-door-853285e7bec34968",
+      "tick": 299,
+      "time_s": 5.98,
+      "phase": "JAM_HOLD",
+      "seq": 299,
+      "condition": "jammed",
+      "scope": "QNX",
+      "mode": "orbit",
+      "place": "gate",
+      "camera": [
+        36.89949570200573,
+        -1.6313696275071619,
+        3.2737994269340964
+      ],
+      "camera_quaternion": [
+        0.5171619260147094,
+        -0.29121606493172664,
+        -0.39489435477034696,
+        0.7012811093826413
+      ],
+      "approved_mps": 0,
+      "top_m": 0.8399999967834594,
+      "bottom_m": 0.37600111116383095,
+      "latch_engaged": false,
+      "external": false,
+      "beam_occupied": false,
+      "pose_sha256": "ee84fd5bcecf2e350d276b47e31383fea468798bde27f6f240d68aa78032efe3",
+      "poses_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+      "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8",
+      "sha256": "9f910c55a21fb0dd7408ec92dbd89efdf410d140ecb590c5aef0f4a260272615"
+    }
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
