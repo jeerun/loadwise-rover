@@ -1,0 +1,15 @@
+{
+  "schema":"loadwise-square-inventory/1",
+  "units":"m, degrees; xy_m is the display anchor. envelope_m is a conservative layout allowance in local length, width and height.",
+  "scope":"Equipment positions describe parked or display arrangements in the square layout. Linked experiments retain their own source coordinates and clocks. The E/F recorded crossing is shown at its original world position.",
+  "equipment":[
+    {"id":"forklift_d","name":"Pallet forklift","kind":"forklift","department":"D","xy_m":[46.15,20.48],"yaw_deg":0,"envelope_m":[2.15,1.26,2.05],"state":"Parked","href":"Packing-Fleet.html","purpose":"Insert both tines and raise a pallet."},
+    {"id":"scout_c","name":"Two-wheel service Scout","kind":"scout","department":"C","xy_m":[27.5,18.8],"yaw_deg":90,"envelope_m":[1.16,0.64,1.1],"state":"Parked","href":"Industrial-Scout.html#native-transfer","purpose":"Carry a small case between service stands."},
+    {"id":"carrier_e","name":"Side-loading service carrier","kind":"battery_carrier","department":"E","xy_m":[30.7,-1.7],"yaw_deg":0,"envelope_m":[1.32,0.78,1.04],"state":"At service bay","href":"Mobile-Battery.html","purpose":"Exchange a cassette at the energy dock."},
+    {"id":"arm_e","name":"Pick-and-place arm","kind":"arm","department":"E","xy_m":[32.35,4.95],"yaw_deg":0,"envelope_m":[1.65,1.25,2.08],"state":"Workcell","href":"Mixed-Floor-3D.html#arm","purpose":"Transfer workpieces on the tooling bench."},
+    {"id":"lift_e","name":"Vehicle lift table","kind":"lift","department":"E","xy_m":[26.65,-2.8],"yaw_deg":0,"envelope_m":[2.35,1.42,1.1],"state":"Workcell","href":"Mixed-Floor-3D.html#lift","purpose":"Raise the carrier to the selected handoff height."},
+    {"id":"sorter_b","name":"Roller infeed","kind":"roller","department":"B","xy_m":[37.75,25.25],"yaw_deg":0,"envelope_m":[2.2,0.8,0.95],"state":"Workcell","href":"index.html#conveyor","purpose":"Receive a case at the production line."},
+    {"id":"carrier_f","name":"Loaded Endurance carrier","kind":"carrier","department":"F","xy_m":[42.602783,1.5],"yaw_deg":0,"envelope_m":[1.22,0.6,0.84],"state":"Recorded crossing","href":"Shipping-F.html","purpose":"Carry the secured 30 kg case through the transfer door."},
+    {"id":"van_f","name":"Dispatch box truck","kind":"van","department":"F","xy_m":[50.24425,-4.40],"yaw_deg":0,"envelope_m":[5.82,1.96,2.64],"state":"Parked scenery","href":"Shipping-F.html","purpose":"Identify the outbound vehicle loading bay."}
+  ]
+}

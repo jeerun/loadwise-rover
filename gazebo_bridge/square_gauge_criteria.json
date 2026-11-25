@@ -1,0 +1,13 @@
+{
+  "schema": "loadwise-square-gauge-criteria/1",
+  "portal": "north_c",
+  "test_width_m": {"narrow": 0.70, "wide": 1.20},
+  "duration_s": 6.0,
+  "solver_step_s": 0.001,
+  "sample_interval_s": 0.02,
+  "target_travel_m": 1.95,
+  "max_push_n": 22.0,
+  "narrow": {"last_0_5s_min_rear_beyond_wall_m": 0.45, "maximum_positive_contacts": 0},
+  "wide": {"last_0_5s_max_front_past_wall_m": 0.01, "minimum_travel_m": 0.80, "minimum_contact_timestamps": 20},
+  "scope": "Two rigid width gauges move along a linear guide. Only the width and inertia of the test gauge change. These tests check the actual C entrance on the square collision layout."
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "loadwise-square-layout-audit/1",
+  "dimensions_m": [
+    36.0,
+    36.0
+  ],
+  "footprint_m2": 1296.0,
+  "portal_count": 11,
+  "equipment_count": 8,
+  "nodes": 27,
+  "edges": {
+    "lo_west_c": {
+      "length_m": 3.8,
+      "closest_solid": "wall_000",
+      "centreline_to_solid_m": 0.84,
+      "admitted_lane_width_m": 1.6
+    },
+    "lo_c_a": {
+      "length_m": 9.1,
+      "closest_solid": "west_sort",
+      "centreline_to_solid_m": 1.28,
+      "admitted_lane_width_m": 2
+    },
+    "lo_a_ej": {
+      "length_m": 4.5,
+      "closest_solid": "wall_024",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2
+    },
+    "lo_ej_b": {
+      "length_m": 0.5,
+      "closest_solid": "wall_026",
+      "centreline_to_solid_m": 1.45059,
+      "admitted_lane_width_m": 2
+    },
+    "lo_b_d": {
+      "length_m": 7.9,
+      "closest_solid": "east_transfer",
+      "centreline_to_solid_m": 1.28,
+      "admitted_lane_width_m": 2
+    },
+    "lo_d_east": {
+      "length_m": 7.8,
+      "closest_solid": "returns_bench",
+      "centreline_to_solid_m": 1.28,
+      "admitted_lane_width_m": 2
+    },
+    "hi_west_c": {
+      "length_m": 3.8,
+      "closest_solid": "wall_000",
+      "centreline_to_solid_m": 0.84,
+      "admitted_lane_width_m": 1.6
+    },
+    "hi_c_a": {
+      "length_m": 9.1,
+      "closest_solid": "west_sort",
+      "centreline_to_solid_m": 1.25,
+      "admitted_lane_width_m": 1.8
+    },
+    "hi_a_ej": {
+      "length_m": 4.5,
+      "closest_solid": "wall_032",
+      "centreline_to_solid_m": 1.69,
+      "admitted_lane_width_m": 1.8
+    },
+    "hi_ej_b": {
+      "length_m": 0.5,
+      "closest_solid": "wall_032",
+      "centreline_to_solid_m": 1.73669,
+      "admitted_lane_width_m": 1.8
+    },
+    "hi_b_d": {
+      "length_m": 7.9,
+      "closest_solid": "east_transfer",
+      "centreline_to_solid_m": 1.25,
+      "admitted_lane_width_m": 1.8
+    },
+    "hi_d_east": {
+      "length_m": 7.8,
+      "closest_solid": "returns_bench",
+      "centreline_to_solid_m": 1.25,
+      "admitted_lane_width_m": 1.8
+    },
+    "court_west": {
+      "length_m": 2.95,
+      "closest_solid": "wall_000",
+      "centreline_to_solid_m": 0.84,
+      "admitted_lane_width_m": 1.6
+    },
+    "court_a": {
+      "length_m": 2.95,
+      "closest_solid": "wall_024",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2
+    },
+    "court_d": {
+      "length_m": 2.95,
+      "closest_solid": "wall_027",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2
+    },
+    "court_east": {
+      "length_m": 2.95,
+      "closest_solid": "wall_019",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2
+    },
+    "sw_arcade": {
+      "length_m": 9.35,
+      "closest_solid": "wall_000",
+      "centreline_to_solid_m": 0.84,
+      "admitted_lane_width_m": 1.6
+    },
+    "nw_arcade": {
+      "length_m": 8.8,
+      "closest_solid": "wall_000",
+      "centreline_to_solid_m": 0.84,
+      "admitted_lane_width_m": 1.6
+    },
+    "se_arcade": {
+      "length_m": 9.35,
+      "closest_solid": "wall_019",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2.4
+    },
+    "ne_arcade": {
+      "length_m": 8.8,
+      "closest_solid": "wall_019",
+      "centreline_to_solid_m": 1.44,
+      "admitted_lane_width_m": 2.4
+    },
+    "outbound_west": {
+      "length_m": 15.9,
+      "closest_solid": "wall_003",
+      "centreline_to_solid_m": 0.8,
+      "admitted_lane_width_m": 1.6
+    },
+    "outbound_approach": {
+      "length_m": 1.5,
+      "closest_solid": "wall_007",
+      "centreline_to_solid_m": 1.87446,
+      "admitted_lane_width_m": 2
+    },
+    "ef_gate": {
+      "length_m": 5.2,
+      "closest_solid": "wall_007",
+      "centreline_to_solid_m": 1.2,
+      "admitted_lane_width_m": 2.4
+    },
+    "shipping_east": {
+      "length_m": 11.0,
+      "closest_solid": "wall_013",
+      "centreline_to_solid_m": 1.2,
+      "admitted_lane_width_m": 2.4
+    },
+    "north_main": {
+      "length_m": 20.1,
+      "closest_solid": "wall_004",
+      "centreline_to_solid_m": 0.8,
+      "admitted_lane_width_m": 1.6
+    },
+    "north_packing": {
+      "length_m": 9.5,
+      "closest_solid": "wall_010",
+      "centreline_to_solid_m": 1.0,
+      "admitted_lane_width_m": 2
+    },
+    "packing_east": {
+      "length_m": 4.0,
+      "closest_solid": "wall_016",
+      "centreline_to_solid_m": 1.2,
+      "admitted_lane_width_m": 2.4
+    },
+    "outbound_court": {
+      "length_m": 9.35,
+      "closest_solid": "wall_024",
+      "centreline_to_solid_m": 0.675,
+      "admitted_lane_width_m": 1.35
+    },
+    "shelf_dock": {
+      "length_m": 2.32,
+      "closest_solid": "wall_030",
+      "centreline_to_solid_m": 1.0,
+      "admitted_lane_width_m": 2
+    },
+    "conveyor_dock": {
+      "length_m": 2.32,
+      "closest_solid": "wall_032",
+      "centreline_to_solid_m": 0.9,
+      "admitted_lane_width_m": 1.8
+    },
+    "scout_dock": {
+      "length_m": 2.32,
+      "closest_solid": "wall_028",
+      "centreline_to_solid_m": 0.55,
+      "admitted_lane_width_m": 1.1
+    },
+    "packing_dock": {
+      "length_m": 2.32,
+      "closest_solid": "wall_035",
+      "centreline_to_solid_m": 1.0,
+      "admitted_lane_width_m": 2
+    }
+  },
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "inventory_sha256": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67",
+  "world_sha256": "e8cc49e1fb16c6fb182fc580a850ba213dd239f356d4b324bd5b1a048f36b07f"
+}
