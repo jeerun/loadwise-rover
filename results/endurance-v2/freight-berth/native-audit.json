@@ -1,0 +1,56 @@
+{
+  "schema": "loadwise-freight-berth-native-audit/1",
+  "status": "PASS",
+  "cases": {
+    "native": {
+      "run_id": "berth-9008f339f4c16384",
+      "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+      "guest_elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04",
+      "samples": 3600,
+      "actions": {
+        "RAISE": {
+          "first_s": 0.01,
+          "samples": 930
+        },
+        "HOLD": {
+          "first_s": 0.03,
+          "samples": 53
+        },
+        "HOLD_HOIST": {
+          "first_s": 9.72,
+          "samples": 5
+        },
+        "FEED": {
+          "first_s": 9.77,
+          "samples": 817
+        },
+        "RETRACT": {
+          "first_s": 18.06,
+          "samples": 409
+        },
+        "LOWER": {
+          "first_s": 22.15,
+          "samples": 783
+        },
+        "COMPLETE": {
+          "first_s": 29.98,
+          "samples": 603
+        }
+      },
+      "wire_sha256": "512875602505ef2f7160271b7440909d55d37a1c4af377a8b28046ce1a121c66"
+    },
+    "native-offset": {
+      "run_id": "berth-b37dc914f385b611",
+      "world_sha256": "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5",
+      "guest_elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04",
+      "samples": 3600,
+      "actions": {
+        "HOLD": {
+          "first_s": 0.01,
+          "samples": 3600
+        }
+      },
+      "wire_sha256": "00492a161dc6f936cef8f713a7ca931ecca5f76768a0dc3172e64395bb811a9b"
+    }
+  }
+}

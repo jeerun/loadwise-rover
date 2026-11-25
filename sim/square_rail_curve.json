@@ -1,0 +1,23 @@
+{
+  "schema":"loadwise-square-rail-curve/1",
+  "id":"court-north-curve",
+  "parent_rail_sha256_lf":"33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+  "frame":"Site XY metres, +X east, +Y north, positive yaw counterclockwise from east. Path station increases from west to north.",
+  "stations":[{"id":"west","name":"West receiving berth","xy_m":[30.45,12.34],"s_m":0},{"id":"north","name":"North packing berth","xy_m":[57.60,24.00],"s_m":36.92150383789755}],
+  "segments":[
+    {"kind":"line","start_xy_m":[30.45,12.34],"end_xy_m":[53.20,12.34]},
+    {"kind":"arc","center_xy_m":[53.20,16.74],"radius_m":4.40,"start_bearing_rad":-1.5707963267948966,"sweep_rad":1.5707963267948966},
+    {"kind":"line","start_xy_m":[57.60,16.74],"end_xy_m":[57.60,24.00]}
+  ],
+  "control":{"curve_speed_mps":0.60,"max_lateral_acceleration_mps2":0.080,"curve_entry_s_m":22.75,"curve_exit_s_m":29.66150383789755,"protection_margin_m":1.78},
+  "supports":[
+    {"id":"outer-1","s_m":25.30,"column_xy_m":[58.66,13.06]},
+    {"id":"outer-2","s_m":31.96,"column_xy_m":[58.66,19.04]},
+    {"id":"outer-3","s_m":34.35,"column_xy_m":[58.66,21.43]},
+    {"id":"outer-4","s_m":38.70,"column_xy_m":[58.66,25.78]}
+  ],
+  "support_details":{"shoe_xy_m":[0.22,0.34],"column_xy_m":[0.16,0.22],"crosshead_half_span_m":0.78,"member_width_m":0.18,"underface_m":3.98,"top_m":4.21},
+  "track_end_allowance_m":2.45,
+  "mesh_check":{"station_step_m":0.025,"swept_padding_m":0.030},
+  "scope":"A separate freight alignment in the east arcade. Its rigid 4.40 m deck yaws on two swivelling bogies, each tied to the same new track. This registration leaves the earlier straight shuttle and the ground vehicle map intact."
+}

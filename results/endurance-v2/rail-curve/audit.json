@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-rail-curve-audit/1",
+  "run_id": "rail-curve-473e50b4f7f2902a",
+  "status": "PASS",
+  "native_decisions": 6551,
+  "site_sha256": "a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0",
+  "max_allowed_on_curve_mps": 0.593,
+  "cases": {
+    "corner_north": {
+      "samples": 2070,
+      "first_release_s": 40.96,
+      "first_preview_tick": 857,
+      "first_bogie_on_arc_tick": 923,
+      "last_bogie_on_arc_tick": 1757,
+      "max_speed_while_bogie_on_arc_mps": 0.593,
+      "max_deck_to_centerline_m": 0.263576424,
+      "reason_counts": {
+        "LINE": 1054,
+        "BRAKE_FOR_CURVE": 42,
+        "CURVE_LIMIT": 883,
+        "BERTH_APPROACH": 69,
+        "ARRIVED": 22
+      }
+    },
+    "corner_west": {
+      "samples": 2070,
+      "first_release_s": 40.98,
+      "first_preview_tick": 238,
+      "first_bogie_on_arc_tick": 303,
+      "last_bogie_on_arc_tick": 1138,
+      "max_speed_while_bogie_on_arc_mps": 0.593,
+      "max_deck_to_centerline_m": 0.263576424,
+      "reason_counts": {
+        "LINE": 1054,
+        "BRAKE_FOR_CURVE": 42,
+        "CURVE_LIMIT": 883,
+        "BERTH_APPROACH": 70,
+        "ARRIVED": 21
+      }
+    },
+    "obstructed": {
+      "samples": 2209,
+      "first_release_s": 43.74,
+      "first_preview_tick": 857,
+      "first_bogie_on_arc_tick": 923,
+      "last_bogie_on_arc_tick": 1896,
+      "max_speed_while_bogie_on_arc_mps": 0.593,
+      "max_deck_to_centerline_m": 0.263576424,
+      "reason_counts": {
+        "LINE": 1053,
+        "BRAKE_FOR_CURVE": 42,
+        "CURVE_LIMIT": 897,
+        "OCCUPIED": 125,
+        "BERTH_APPROACH": 70,
+        "ARRIVED": 22
+      }
+    },
+    "stale": {
+      "samples": 101,
+      "first_release_s": null,
+      "first_preview_tick": null,
+      "first_bogie_on_arc_tick": null,
+      "last_bogie_on_arc_tick": null,
+      "max_speed_while_bogie_on_arc_mps": 0.0,
+      "max_deck_to_centerline_m": 0.0,
+      "reason_counts": {
+        "STALE_INPUT": 101
+      }
+    },
+    "overspeed": {
+      "samples": 101,
+      "first_release_s": null,
+      "first_preview_tick": null,
+      "first_bogie_on_arc_tick": 0,
+      "last_bogie_on_arc_tick": 100,
+      "max_speed_while_bogie_on_arc_mps": 1.25,
+      "max_deck_to_centerline_m": 0.263576424,
+      "reason_counts": {
+        "OVERSPEED": 101
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "loadwise-freight-berth-audit/1",
+  "plan_sha256": "c7b1df395051128fb04c2624203429ec9cedc504c8f2df96be37a6c26ed93016",
+  "cases": {
+    "host-1ms": {
+      "run_id": "berth-a511f9a9c427bc84",
+      "mode": "HOST REFERENCE",
+      "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+      "step_s": 0.001,
+      "samples": 3600,
+      "final_xyz_m": [
+        29.096455804958065,
+        12.340000019216278,
+        2.8800294105068294
+      ],
+      "max_rise_m": 2.8830434485002723,
+      "x_travel_m": 1.4964558049580639,
+      "max_tilt_deg": 0.1379405243317628,
+      "final_drift_m": 4.0523584488028064e-11,
+      "final_hoist_m": -1.2489285910803738e-30,
+      "final_pusher_m": 0.0,
+      "peak_hoist_n": 4255.155587984631,
+      "peak_pusher_n": 563.1205681803443,
+      "phase_at_s": {
+        "RAISE": 0.01,
+        "FEED": 9.77,
+        "RETRACT": 18.06,
+        "LOWER": 22.16,
+        "COMPLETE": 29.99
+      },
+      "receiver_contact_mask": 7,
+      "reason_counts": {
+        "FLOOR_SUPPORT": 1,
+        "LIFT_TRAVEL": 928,
+        "SUPPORT_LOST": 42,
+        "LEVEL_SETTLE": 5,
+        "PALLET_FEED": 817,
+        "PLATFORM_POSITION": 12,
+        "RECEIVER_SUPPORTED": 410,
+        "EMPTY_RETURN": 783,
+        "LOAD_SEATED": 602
+      },
+      "outcome": "LOADED"
+    },
+    "host-0p5ms": {
+      "run_id": "berth-8194908554f224a0",
+      "mode": "HOST REFERENCE",
+      "world_sha256": "23a5c904bd968069ef1e8dfb08c8def289a4a1d1c97fea14c1a2e4130b81d31b",
+      "step_s": 0.0005,
+      "samples": 3600,
+      "final_xyz_m": [
+        29.09645086369782,
+        12.340000043907777,
+        2.880004900968525
+      ],
+      "max_rise_m": 2.8830173280838016,
+      "x_travel_m": 1.4964508636978202,
+      "max_tilt_deg": 0.13840790463257865,
+      "final_drift_m": 0.0,
+      "final_hoist_m": -3.122792849044492e-31,
+      "final_pusher_m": 0.0,
+      "peak_hoist_n": 4265.9836398833095,
+      "peak_pusher_n": 563.0137044161049,
+      "phase_at_s": {
+        "RAISE": 0.01,
+        "FEED": 9.77,
+        "RETRACT": 18.08,
+        "LOWER": 22.18,
+        "COMPLETE": 30.01
+      },
+      "receiver_contact_mask": 7,
+      "reason_counts": {
+        "FLOOR_SUPPORT": 1,
+        "LIFT_TRAVEL": 928,
+        "SUPPORT_LOST": 42,
+        "LEVEL_SETTLE": 5,
+        "PALLET_FEED": 818,
+        "PLATFORM_POSITION": 13,
+        "RECEIVER_SUPPORTED": 410,
+        "EMPTY_RETURN": 783,
+        "LOAD_SEATED": 600
+      },
+      "outcome": "LOADED"
+    },
+    "native": {
+      "run_id": "berth-9008f339f4c16384",
+      "mode": "QNX",
+      "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+      "step_s": 0.001,
+      "samples": 3600,
+      "final_xyz_m": [
+        29.09597540124715,
+        12.340000002794364,
+        2.8800294105068294
+      ],
+      "max_rise_m": 2.883027050181427,
+      "x_travel_m": 1.4959754012471471,
+      "max_tilt_deg": 0.137794692006834,
+      "final_drift_m": 4.0523584488028064e-11,
+      "final_hoist_m": -1.2489285910803738e-30,
+      "final_pusher_m": 0.0014835869756657251,
+      "peak_hoist_n": 4255.155587984631,
+      "peak_pusher_n": 563.4144854559389,
+      "phase_at_s": {
+        "RAISE": 0.01,
+        "FEED": 9.77,
+        "RETRACT": 18.06,
+        "LOWER": 22.15,
+        "COMPLETE": 29.98
+      },
+      "receiver_contact_mask": 7,
+      "reason_counts": {
+        "FLOOR_SUPPORT": 1,
+        "LIFT_TRAVEL": 929,
+        "SUPPORT_LOST": 41,
+        "LEVEL_SETTLE": 5,
+        "PALLET_FEED": 817,
+        "PLATFORM_POSITION": 12,
+        "RECEIVER_SUPPORTED": 409,
+        "EMPTY_RETURN": 783,
+        "LOAD_SEATED": 603
+      },
+      "outcome": "LOADED"
+    },
+    "native-offset": {
+      "run_id": "berth-b37dc914f385b611",
+      "mode": "QNX",
+      "world_sha256": "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5",
+      "step_s": 0.001,
+      "samples": 3600,
+      "final_xyz_m": [
+        27.6,
+        12.34,
+        3.179874561872824e-05
+      ],
+      "max_rise_m": 6.783135897816838e-05,
+      "x_travel_m": 0.0,
+      "max_tilt_deg": 0,
+      "final_drift_m": 0.0,
+      "final_hoist_m": 3.1732425629232834e-05,
+      "final_pusher_m": 0.0,
+      "peak_hoist_n": 3006.52840650322,
+      "peak_pusher_n": 0.0,
+      "phase_at_s": {
+        "RAISE": null,
+        "FEED": null,
+        "RETRACT": null,
+        "LOWER": null,
+        "COMPLETE": null
+      },
+      "receiver_contact_mask": 0,
+      "reason_counts": {
+        "UNDOCKED": 3600
+      },
+      "outcome": "OFFSET_HELD"
+    },
+    "commissioning/flush-lip": {
+      "run_id": "berth-594ae28eb9a6c9a4",
+      "mode": "HOST REFERENCE",
+      "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+      "step_s": 0.001,
+      "samples": 3600,
+      "final_xyz_m": [
+        27.737500116139152,
+        12.34,
+        2.879866948456468
+      ],
+      "max_rise_m": 2.8805191804449772,
+      "x_travel_m": 0.13750011613915092,
+      "max_tilt_deg": 0.018835906572051954,
+      "final_drift_m": 0.0,
+      "final_hoist_m": 2.8798676302414776,
+      "final_pusher_m": 0.15250004100950496,
+      "peak_hoist_n": 4255.155587984631,
+      "peak_pusher_n": 1300.0,
+      "phase_at_s": {
+        "RAISE": 0.01,
+        "FEED": 9.78,
+        "RETRACT": null,
+        "LOWER": null,
+        "COMPLETE": null
+      },
+      "receiver_contact_mask": 4,
+      "reason_counts": {
+        "FLOOR_SUPPORT": 1,
+        "LIFT_TRAVEL": 929,
+        "SUPPORT_LOST": 42,
+        "LEVEL_SETTLE": 5,
+        "PALLET_FEED": 2621,
+        "PLATFORM_POSITION": 2
+      },
+      "outcome": "FLUSH_LIP_JAM"
+    }
+  },
+  "cross_step_endpoint_difference_m": 0.0004760937524881651,
+  "geometric_entry": {
+    "fork_direction": "from south along +Y",
+    "runner_channel_width_m": 0.355,
+    "clear_fork_height_m": 0.105,
+    "nominal_fork_center_spacing_m": 0.46,
+    "floor_apron_gap_m": 0.01,
+    "physical_pallet_truck_tested": false
+  }
+}

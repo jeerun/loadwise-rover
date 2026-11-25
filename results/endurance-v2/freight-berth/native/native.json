@@ -1,0 +1,90 @@
+{
+  "schema": "loadwise-freight-berth-control/1",
+  "run_id": "berth-9008f339f4c16384",
+  "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+  "mode": "QNX",
+  "status": "complete",
+  "build": {
+    "registered_world_sha256": [
+      "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5",
+      "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15"
+    ],
+    "elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04",
+    "source_sha256_lf": "9288a1488b3a3044e2fe0caa69b7a63f624a88345346095900a40e1aedad6d4d",
+    "header_sha256": "0349cf943b20e4a26eff49484bde5f763d6f9488ade62464176fb71fdcad97d9",
+    "options": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/freight-berth-qnx",
+      "runtime/freight_berth.cpp",
+      "-o",
+      "build/freight-berth-qnx/freight-berth"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "guest_elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "ready": "LWBERTH1 READY berth-9008f339f4c16384 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 149913627 149905434",
+  "ipc_deadline_ms": 100,
+  "adapter_sha256_lf": "05eca38b4bf711154e156966a150b2d9cf67af8f547e66f46e3f2686b92b1bad",
+  "fixtures": {
+    "requests": [
+      "LWBERTH1 wrong-run 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 0 1 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 0000000000000000000000000000000000000000000000000000000000000000 1 0.01 0 1 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 2 0.01 0 1 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 0 1 1 0 1 0 0 1 1 1 nan 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 0 1 1 0 1 0 0 1 1 1 inf 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 0 1 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 2 0.02 1 1 1 0 1 0 0 1 1 1 120.0 101.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 3 0.03 1 0 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 4 0.04 1 1 1 0 1 0 0 1 1 1 121.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 5 0.05 1 1 1 0 1 0 0 1 1 0 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 6 0.06 1 1 0 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 7 0.07 1 1 1 0 1 0 0 1 1 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 8 0.08 1 1 1 0 1 0 0 1 0 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 9 0.09 1 1 1 1 0 0 0 1 0 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 10 0.1 1 1 1 1 1 0 0 1 0 1 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 11 0.11 1 1 0 1 1 1 1 0 0 0 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 12 0.12 1 1 0 1 1 1 1 1 0 0 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 13 0.13 1 1 0 0 1 1 1 1 1 0 120.0 0.0",
+      "LWBERTH1 berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 13 0.13 1 1 0 0 1 1 1 1 1 0 120.0 0.0"
+    ],
+    "replies": [
+      "LWBERTH1 READY berth-probe 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 149843995 149835802",
+      "LWBERTH1 STOP berth-probe 1 INVALID",
+      "LWBERTH1 STOP berth-probe 1 INVALID",
+      "LWBERTH1 STOP berth-probe 2 INVALID",
+      "LWBERTH1 STOP berth-probe 1 INVALID",
+      "LWBERTH1 STOP berth-probe 1 INVALID",
+      "LWBERTH1 C berth-probe 1 HOLD UNDOCKED",
+      "LWBERTH1 C berth-probe 2 HOLD STALE",
+      "LWBERTH1 C berth-probe 3 HOLD UNLOCKED",
+      "LWBERTH1 C berth-probe 4 HOLD LOAD_MASS",
+      "LWBERTH1 C berth-probe 5 HOLD RECEIVER_OCCUPIED",
+      "LWBERTH1 C berth-probe 6 HOLD FLOOR_SUPPORT",
+      "LWBERTH1 C berth-probe 7 RAISE FLOOR_SUPPORT",
+      "LWBERTH1 C berth-probe 8 RAISE LIFT_TRAVEL",
+      "LWBERTH1 C berth-probe 9 HOLD_HOIST LEVEL_SETTLE",
+      "LWBERTH1 C berth-probe 10 FEED PALLET_FEED",
+      "LWBERTH1 C berth-probe 11 RETRACT RECEIVER_SUPPORTED",
+      "LWBERTH1 C berth-probe 12 LOWER EMPTY_RETURN",
+      "LWBERTH1 C berth-probe 13 COMPLETE LOAD_SEATED",
+      "LWBERTH1 STOP berth-probe 13 INVALID",
+      "LWBERTH1 END berth-probe 13"
+    ],
+    "wrong_world_exit": 6
+  },
+  "end": "LWBERTH1 END berth-9008f339f4c16384 3600",
+  "exit_code": 0,
+  "samples": 3600,
+  "wire_sha256": "512875602505ef2f7160271b7440909d55d37a1c4af377a8b28046ce1a121c66"
+}

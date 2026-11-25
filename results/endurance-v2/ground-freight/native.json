@@ -1,0 +1,112 @@
+{
+  "schema": "loadwise-ground-freight-native/1",
+  "run_id": "ground-freight-ce2f0dd17c897d11",
+  "site_sha256": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+  "build": {
+    "site_sha256": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "source_sha256_lf": "9dc61bc415d07f749d6a0d55726c45db3e900a62164bfb438b3d91b482dbca74",
+    "header_sha256": "1a4c78066c5e87ada6468b54ca79b053454348bb2500afb6cf97cf71f6722356",
+    "elf_sha256": "2513483fd1a5b01095e05aeab0406a816fd7581e9ee4b4d9bad5969fb41552c5",
+    "options": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/ground-freight-qnx",
+      "runtime/ground_freight.cpp",
+      "-o",
+      "build/ground-freight-qnx/ground-freight"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "mode": "QNX",
+  "status": "complete",
+  "source_sha256_lf": {
+    "runtime/ground_freight.cpp": "9dc61bc415d07f749d6a0d55726c45db3e900a62164bfb438b3d91b482dbca74",
+    "runtime/ground_freight.py": "a4e0f179f5c72f180e506c7186144752b33d3278278e4abd1a5fb306bc3daa72",
+    "runtime/rail_transfer.py": "97c4e1dc797f643df1f834a6f48017dca0fa5b2c9a6c0076cb632fefc1fb9a68",
+    "sim/ground_freight.py": "036305128cd28eaf9c90f975169a93c7e78991b800b7087dae109515185ab616"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "2513483fd1a5b01095e05aeab0406a816fd7581e9ee4b4d9bad5969fb41552c5",
+  "target_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "sessions": {
+    "clear": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150798359 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-clear 1519",
+      "samples": 1519
+    },
+    "occupied": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-occupied 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150831127 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-occupied 1689",
+      "samples": 1689
+    },
+    "off_berth_load": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-off_berth_load 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150863895 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-off_berth_load 101",
+      "samples": 101
+    },
+    "closed_door": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-closed_door 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150896663 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-closed_door 997",
+      "samples": 997
+    },
+    "unreserved": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-unreserved 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150929431 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-unreserved 101",
+      "samples": 101
+    },
+    "stale": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-stale 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150962199 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-stale 101",
+      "samples": 101
+    },
+    "unsecured": {
+      "ready": "LWFRT1 READY ground-freight-ce2f0dd17c897d11-unsecured 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 150994967 1",
+      "end": "LWFRT1 END ground-freight-ce2f0dd17c897d11-unsecured 101",
+      "samples": 101
+    }
+  },
+  "samples": 4609,
+  "probes": {
+    "duplicate": {
+      "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1 WAIT 0 0 0 0 1 1 1 120\nLWFRT1 ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1 WAIT 0 0 0 0 1 1 1 120",
+      "reply": [
+        "LWFRT1 READY ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 151027735 1",
+        "LWFRT1 C ground-freight-ce2f0dd17c897d11-clear 1 AWAIT_LOAD 0 0 0 350"
+      ],
+      "exit": 3
+    },
+    "wrong_site": {
+      "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1 WAIT 0 0 0 0 1 1 1 120",
+      "reply": [],
+      "exit": 6
+    },
+    "wrong_request_site": {
+      "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-clear 1111111111111111111111111111111111111111111111111111111111111111 1 WAIT 0 0 0 0 1 1 1 120",
+      "reply": [
+        "LWFRT1 READY ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 151093271 1"
+      ],
+      "exit": 3
+    },
+    "invalid_input": {
+      "request": "LWFRT1 ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 1 WAIT nan 0 0 0 1 1 1 120",
+      "reply": [
+        "LWFRT1 READY ground-freight-ce2f0dd17c897d11-clear 00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a 151126039 1"
+      ],
+      "exit": 3
+    }
+  },
+  "files": {
+    "report.json": "906ba16336fe0f5ac28b56366ec5aeff1b4084c8244a8a522614f6741b451fbd",
+    "wire.jsonl.gz": "7699e9c25107961f6c2b8d1cd211df08971c53a11c36718740382f7da0408a80",
+    "site.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a"
+  }
+}

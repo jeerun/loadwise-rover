@@ -1,0 +1,82 @@
+{
+  "schema": "loadwise-ground-freight-survey/1",
+  "id": "ground-pallet-e-f",
+  "path_length_m": 25.13920921,
+  "source_sha256_lf": {
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "sim/square_equipment.json": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67",
+    "results/endurance-v2/shipping-door/nominal/world.sdf": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+    "results/endurance-v2/freight-berth/native/world.sdf": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15"
+  },
+  "loaded_envelope_m": [
+    1.85,
+    1.2,
+    0.93
+  ],
+  "pallet_mass_kg": 120,
+  "minimum_fork_side_margin_m": 0.1025,
+  "lowered_fork_top_margin_m": 0.03,
+  "minimum_turn_radius_m": 3,
+  "pockets": {
+    "outbound": {
+      "closest_road": "outbound_west",
+      "paint_to_road_m": 1.17,
+      "closest_fixed": "lift_e",
+      "paint_to_fixed_lower_bound_m": 0.16
+    },
+    "shipping": {
+      "closest_road": "shipping_east",
+      "paint_to_road_m": 0.77,
+      "closest_fixed": "f_stage_2/facility/envelope",
+      "paint_to_fixed_lower_bound_m": 0.43
+    }
+  },
+  "static_envelopes": 32,
+  "sampled_poses": 2013,
+  "sample_spacing_m": 0.01249464,
+  "between_sample_displacement_bound_m": 0.00854332,
+  "nearest_fixed_solid": "lift_e",
+  "nearest_station_m": 0.74968,
+  "minimum_continuous_fixed_clearance_lower_bound_m": 0.164524,
+  "shared_lane_s_intervals_conservative_m": {
+    "ef_gate": [
+      13.48796,
+      20.80982
+    ],
+    "outbound_approach": [
+      11.9886,
+      15.34966
+    ],
+    "outbound_court": [
+      12.81325,
+      16.02437
+    ],
+    "outbound_west": [
+      2.26778,
+      13.8503
+    ],
+    "shipping_east": [
+      18.68573,
+      23.4087
+    ]
+  },
+  "gate_half_side_clearance_m": 0.6,
+  "gate_headroom_m": 0.75,
+  "front_to_gate_at_hold_m": 0.475,
+  "historic_west": {
+    "road": "lo_c_a",
+    "old_deck_xy_m": [
+      27.6,
+      12.34
+    ],
+    "old_deck_size_xy_m": [
+      1.28,
+      1.06
+    ],
+    "old_deck_plan_overlap_m": 0.04,
+    "apron_intersects_road_in_plan": true,
+    "scope": "The former platform projected into the lower court road. Its approach apron was flush with that road. The independent West experiment kept other traffic out; it did not validate feeding through a live lane."
+  },
+  "scope": "The bounded planar sweep encloses the low-lift carrier and offset 120 kg pallet. It checks the registered E/F fixture solids and parked inventory with the independently operated gate fully open. Other traffic must honour the whole-route reservation. Paint has no height. Traction, fork pickup, pallet slip, sensor latency and interactions with unscheduled traffic require separate validation."
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "loadwise-rail-curve-native/1",
+  "run_id": "rail-curve-473e50b4f7f2902a",
+  "site_sha256": "a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0",
+  "mode": "QNX",
+  "status": "complete",
+  "build": {
+    "site_sha256": "a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0",
+    "binary_sha256": "2495c31cb95fb594eb61876785a131b4ac148a5953592221350355b1bc7569ce",
+    "source_sha256_lf": "42524936f320d41b13231600d5bb3b49aa39cb9ceba7ba267b10a649bde28e3e",
+    "header_sha256": "c013365d8fd56cafdff71797613f8e4ea5bda0676f072ebdc2bee1bc40c31299",
+    "target": "gcc_ntox86_64",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "-Ibuild/rail-curve-qnx",
+      "runtime/rail_curve.cpp",
+      "-o",
+      "build/rail-curve-qnx/curve"
+    ]
+  },
+  "source_sha256_lf": {
+    "runtime/rail_curve.cpp": "42524936f320d41b13231600d5bb3b49aa39cb9ceba7ba267b10a649bde28e3e",
+    "runtime/rail_curve.py": "30b9705d0fb4c9d54e9379905630b19fb9d0f227ad241ad8d070b8499f37555e",
+    "runtime/rail_transfer.py": "97c4e1dc797f643df1f834a6f48017dca0fa5b2c9a6c0076cb632fefc1fb9a68",
+    "sim/square_rail_curve.py": "00858129414db935f7a263223d9ce42ab9e450d29ed0bc9507782f215de21f49"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "2495c31cb95fb594eb61876785a131b4ac148a5953592221350355b1bc7569ce",
+  "target_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "ready": "LWCURVE1 READY rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 149221402 1",
+  "pid": 149221402,
+  "channel": 1,
+  "end": "LWCURVE1 END rail-curve-473e50b4f7f2902a 6551",
+  "exit_code": 0,
+  "samples": 6551,
+  "probes": {
+    "wrong_site": {
+      "exit": 6,
+      "input": "LWCURVE1 rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 1 north 0 0 0 0",
+      "output": []
+    },
+    "wrong_row": {
+      "exit": 3,
+      "input": "LWCURVE1 rail-curve-473e50b4f7f2902a 1111111111111111111111111111111111111111111111111111111111111111 1 north 0 0 0 0",
+      "output": [
+        "LWCURVE1 READY rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 149286938 1"
+      ]
+    },
+    "duplicate": {
+      "exit": 3,
+      "input": "LWCURVE1 rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 1 north 0 0 0 0\nLWCURVE1 rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 1 north 0 0 0 0",
+      "output": [
+        "LWCURVE1 READY rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 149319706 1",
+        "LWCURVE1 C rail-curve-473e50b4f7f2902a 1 LINE 1250 0 496"
+      ]
+    },
+    "malformed": {
+      "exit": 3,
+      "input": "LWCURVE1 rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 1 north NaN 0 0 0",
+      "output": [
+        "LWCURVE1 READY rail-curve-473e50b4f7f2902a a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0 149352474 1"
+      ]
+    }
+  },
+  "files": {
+    "site.json": "a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0",
+    "wire.jsonl.gz": "d32a5e55b96e446492e39a7d973c7af48dcbeee137f05b05b5970d0f5bd7938f",
+    "report.json": "bc3a0b2971f507da297f5ac4f20bff31eb0f9b58a90d5f72dc31f58ddfc68eb3"
+  }
+}

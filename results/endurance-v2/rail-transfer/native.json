@@ -1,0 +1,80 @@
+{
+  "schema": "loadwise-rail-transfer-native/1",
+  "run_id": "rail-transfer-552a040ba12809e8",
+  "site_sha256": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+  "build": {
+    "target": "gcc_ntox86_64",
+    "site_sha256": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+    "source_sha256_lf": "4a25e69b8a2ac454704a4326389144cf8c3551ccef94cb1cf26c7c72e2d69373",
+    "generated_header_sha256": "8d8c4aa0d7ae2ba5fce4ba1435f5c3b16805d6ea648ff54a2611a2ec42d54022",
+    "binary_sha256": "1ecc49081ef34054e5803bb0715170daa4ae704d72a3730dc9de9ce1221ec018",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/rail-transfer-qnx",
+      "runtime/rail_transfer.cpp",
+      "-o",
+      "build/rail-transfer-qnx/rail-transfer"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "mode": "QNX",
+  "status": "complete",
+  "plant": "Finite one-dimensional host rail model",
+  "source_sha256_lf": {
+    "runtime/rail_transfer.cpp": "4a25e69b8a2ac454704a4326389144cf8c3551ccef94cb1cf26c7c72e2d69373",
+    "runtime/rail_transfer.py": "97c4e1dc797f643df1f834a6f48017dca0fa5b2c9a6c0076cb632fefc1fb9a68"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "1ecc49081ef34054e5803bb0715170daa4ae704d72a3730dc9de9ce1221ec018",
+  "target_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "ready": "LWRAIL1 READY rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 148496407 1",
+  "pid": 148496407,
+  "channel": 1,
+  "end": "LWRAIL1 END rail-transfer-552a040ba12809e8 3699",
+  "exit_code": 0,
+  "samples": 3699,
+  "probes": {
+    "wrong_site": {
+      "exit": 6,
+      "input": "",
+      "output": []
+    },
+    "wrong_row_site": {
+      "exit": 3,
+      "input": "LWRAIL1 rail-transfer-552a040ba12809e8 0000000000000000000000000000000000000000000000000000000000000000 1 east 30450 0 0 0 1 0 360",
+      "output": [
+        "LWRAIL1 READY rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 148561943 1"
+      ]
+    },
+    "duplicate": {
+      "exit": 3,
+      "input": "LWRAIL1 rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 1 east 30450 0 0 0 1 0 360\nLWRAIL1 rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 1 east 30450 0 0 0 1 0 360",
+      "output": [
+        "LWRAIL1 READY rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 148594711 1",
+        "LWRAIL1 C rail-transfer-552a040ba12809e8 1 TRAVEL 1250 0 378"
+      ]
+    },
+    "malformed": {
+      "exit": 3,
+      "input": "LWRAIL1 rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 1 east NaN 0 0 0 1 0 360",
+      "output": [
+        "LWRAIL1 READY rail-transfer-552a040ba12809e8 33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13 148627479 1"
+      ]
+    }
+  },
+  "files": {
+    "site.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+    "wire.jsonl.gz": "a7c8ee72b21c6f3dd02b43c0d6f1e85b73e42f07f16e2fda350da8dc4dae53e9",
+    "report.json": "ac89cfa27ea1b3723471b7331500c8851f7d74ca92e142cf830ebca4a0fd73de"
+  }
+}

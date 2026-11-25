@@ -1,0 +1,131 @@
+{
+  "schema": "loadwise-ground-freight-audit/1",
+  "status": "PASS",
+  "run_id": "ground-freight-ce2f0dd17c897d11",
+  "site_sha256": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+  "native_decisions": 4609,
+  "load_kg": 120,
+  "cases": {
+    "clear": {
+      "samples": 1519,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "LOAD_ACCEPTED": 1,
+        "TRAVEL": 1415,
+        "APPROACH": 61,
+        "ARRIVED": 22
+      },
+      "accept_s": 0.4,
+      "release_s": 29.94,
+      "stopped_blocked_s": 0.0,
+      "front_gap_to_door_m": null,
+      "last_xyz_yaw": [
+        50.888390815,
+        -1.199977538,
+        -0.003869738
+      ]
+    },
+    "occupied": {
+      "samples": 1689,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "LOAD_ACCEPTED": 1,
+        "TRAVEL": 1435,
+        "CROSSING_OCCUPIED": 150,
+        "APPROACH": 61,
+        "ARRIVED": 22
+      },
+      "accept_s": 0.4,
+      "release_s": 33.34,
+      "stopped_blocked_s": 1.8,
+      "front_gap_to_door_m": 0.684605,
+      "last_xyz_yaw": [
+        50.888390815,
+        -1.199977538,
+        -0.003869738
+      ]
+    },
+    "off_berth_load": {
+      "samples": 101,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "OFF_BERTH": 81
+      },
+      "accept_s": null,
+      "release_s": null,
+      "stopped_blocked_s": 0.0,
+      "front_gap_to_door_m": null,
+      "last_xyz_yaw": [
+        41.2,
+        1.5,
+        0.0
+      ]
+    },
+    "closed_door": {
+      "samples": 997,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "LOAD_ACCEPTED": 1,
+        "TRAVEL": 815,
+        "DOOR_CLOSED": 161
+      },
+      "accept_s": 0.4,
+      "release_s": null,
+      "stopped_blocked_s": 2.02,
+      "front_gap_to_door_m": 0.684605,
+      "last_xyz_yaw": [
+        40.990395393,
+        1.5,
+        0.0
+      ]
+    },
+    "unreserved": {
+      "samples": 101,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "LOAD_ACCEPTED": 1,
+        "ROUTE_BLOCKED": 80
+      },
+      "accept_s": 0.4,
+      "release_s": null,
+      "stopped_blocked_s": 0.0,
+      "front_gap_to_door_m": null,
+      "last_xyz_yaw": [
+        27.6,
+        -1.2,
+        0.0
+      ]
+    },
+    "stale": {
+      "samples": 101,
+      "actions": {
+        "STALE_INPUT": 101
+      },
+      "accept_s": null,
+      "release_s": null,
+      "stopped_blocked_s": 0.0,
+      "front_gap_to_door_m": null,
+      "last_xyz_yaw": [
+        27.6,
+        -1.2,
+        0.0
+      ]
+    },
+    "unsecured": {
+      "samples": 101,
+      "actions": {
+        "AWAIT_LOAD": 20,
+        "LOAD_UNLOCKED": 81
+      },
+      "accept_s": null,
+      "release_s": null,
+      "stopped_blocked_s": 0.0,
+      "front_gap_to_door_m": null,
+      "last_xyz_yaw": [
+        27.6,
+        -1.2,
+        0.0
+      ]
+    }
+  }
+}

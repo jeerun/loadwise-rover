@@ -1,0 +1,102 @@
+{
+  "schema": "loadwise-rail-transfer-audit/1",
+  "run_id": "rail-transfer-552a040ba12809e8",
+  "site_sha256": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+  "status": "PASS",
+  "native_decisions": 3699,
+  "cases": {
+    "eastbound": {
+      "samples": 889,
+      "first_release_s": 17.36,
+      "terminal_x_m": 50.0883,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "TRAVEL": 798,
+        "APPROACH": 70,
+        "ARRIVED": 21
+      }
+    },
+    "westbound": {
+      "samples": 889,
+      "first_release_s": 17.36,
+      "terminal_x_m": 30.4617,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "TRAVEL": 798,
+        "APPROACH": 70,
+        "ARRIVED": 21
+      }
+    },
+    "obstruction": {
+      "samples": 1069,
+      "first_release_s": 20.94,
+      "terminal_x_m": 50.08844,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": 1.2386400000000037,
+      "reason_counts": {
+        "TRAVEL": 827,
+        "OCCUPIED": 150,
+        "APPROACH": 70,
+        "ARRIVED": 22
+      }
+    },
+    "stale": {
+      "samples": 51,
+      "first_release_s": null,
+      "terminal_x_m": 30.45,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "STALE_INPUT": 51
+      }
+    },
+    "unsecured": {
+      "samples": 51,
+      "first_release_s": null,
+      "terminal_x_m": 30.45,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "LOAD_UNLOCKED": 51
+      }
+    },
+    "overload": {
+      "samples": 51,
+      "first_release_s": null,
+      "terminal_x_m": 30.45,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "OVERLOAD": 51
+      }
+    },
+    "emergency": {
+      "samples": 400,
+      "first_release_s": null,
+      "terminal_x_m": 37.21136,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "TRAVEL": 299,
+        "EMERGENCY_STOP": 101
+      }
+    },
+    "bridge_loss": {
+      "samples": 400,
+      "first_release_s": null,
+      "terminal_x_m": 37.21136,
+      "terminal_v_m_s": 0.0,
+      "minimum_clearance_m": null,
+      "reason_counts": {
+        "TRAVEL": 299,
+        "HOST_DISCONNECTED": 101
+      }
+    }
+  },
+  "guest_decision_ns": {
+    "median": 181,
+    "maximum": 188326
+  }
+}

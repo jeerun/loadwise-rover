@@ -1,0 +1,156 @@
+{
+  "schema": "loadwise-ground-freight/1",
+  "id": "ground-pallet-e-f",
+  "frame": "Metres. X east, Y north. The vehicle reference is the half-length envelope centre at floor z=0; yaw positive counterclockwise from +X.",
+  "stations": [
+    {
+      "id": "outbound",
+      "name": "Outbound E floor pocket",
+      "xy_m": [
+        27.6,
+        -1.2
+      ],
+      "s_m": 0
+    },
+    {
+      "id": "shipping",
+      "name": "Shipping F floor pocket",
+      "xy_m": [
+        50.9,
+        -1.2
+      ],
+      "s_m": 25.139209214019793
+    }
+  ],
+  "segments": [
+    {
+      "kind": "arc",
+      "center_xy_m": [
+        27.6,
+        1.8
+      ],
+      "radius_m": 3,
+      "start_bearing_rad": -1.5707963267948966,
+      "sweep_rad": 0.9884320889261531
+    },
+    {
+      "kind": "arc",
+      "center_xy_m": [
+        32.61098792654702,
+        -1.5
+      ],
+      "radius_m": 3,
+      "start_bearing_rad": 2.5592284157210496,
+      "sweep_rad": -0.9884320889261531
+    },
+    {
+      "kind": "line",
+      "start_xy_m": [
+        32.61098792654702,
+        1.5
+      ],
+      "end_xy_m": [
+        45.88901207345298,
+        1.5
+      ]
+    },
+    {
+      "kind": "arc",
+      "center_xy_m": [
+        45.88901207345298,
+        -1.5
+      ],
+      "radius_m": 3,
+      "start_bearing_rad": 1.5707963267948966,
+      "sweep_rad": -0.9884320889261531
+    },
+    {
+      "kind": "arc",
+      "center_xy_m": [
+        50.9,
+        1.8
+      ],
+      "radius_m": 3,
+      "start_bearing_rad": -2.5592284157210496,
+      "sweep_rad": 0.9884320889261531
+    }
+  ],
+  "vehicle": {
+    "name": "Low-lift pallet AGV",
+    "length_m": 1.85,
+    "width_m": 0.98,
+    "top_m": 0.93,
+    "orientation": "+X is fork-forward.",
+    "fork": {
+      "length_m": 0.8,
+      "width_m": 0.15,
+      "thickness_m": 0.05,
+      "center_y_m": [
+        -0.23,
+        0.23
+      ],
+      "heel_x_m": -0.05,
+      "lowered_top_m": 0.075,
+      "raised_top_m": 0.225
+    },
+    "guide_radius_m": 3
+  },
+  "load": {
+    "mass_kg": 120,
+    "size_m": [
+      0.8,
+      1.2,
+      0.66
+    ],
+    "offset_xy_m": [
+      0.35,
+      0
+    ],
+    "runner_center_y_m": [
+      -0.46,
+      0,
+      0.46
+    ],
+    "runner_width_m": 0.105,
+    "entry_top_m": 0.105,
+    "transport_bottom_m": 0.12,
+    "load_center_m": 0.4,
+    "form": "The same gross 120 kg geometry as the West berth, yawed to put the 0.800 m through-pockets along the tines. Loading and unloading are declared handling events in the finite route model."
+  },
+  "pockets": {
+    "size_xy_m": [
+      2.15,
+      1.46
+    ],
+    "fixed_installations": [],
+    "surface": "Painted reservation on the existing level floor."
+  },
+  "shared": {
+    "s_m": [
+      0,
+      25.139209214019793
+    ],
+    "portal_id": "shipping_gate",
+    "portal_x_m": 42.6,
+    "portal_s_m": 15.919604607009898,
+    "stop_x_m": 41.2,
+    "stop_s_m": 14.519604607009898,
+    "control": "Reserve the original E/F shared aisle before entering; release after the entire loaded vehicle enters the destination pocket. The crossing sensor and gate proof are explicit inputs."
+  },
+  "control": {
+    "step_s": 0.02,
+    "max_speed_mps": 0.9,
+    "acceleration_mps2": 0.45,
+    "service_brake_mps2": 0.75,
+    "emergency_brake_mps2": 1.1,
+    "berth_tolerance_m": 0.025,
+    "stopped_tolerance_mps": 0.012,
+    "max_observation_age_ms": 100
+  },
+  "sweep": {
+    "max_station_step_m": 0.0125,
+    "minimum_fixed_gap_m": 0.1,
+    "minimum_pocket_road_gap_m": 0.2
+  },
+  "scope": "A surveyed, finite kinematic low-lift pallet AGV concept at floor level. No civil works, rails or elevated loading installation are added. Gate and traffic proofs are separate inputs; the earlier native gate and overhead station retain their own clocks. Stability, tyre slip, payload retention and autonomous pickup require dynamic commissioning."
+}

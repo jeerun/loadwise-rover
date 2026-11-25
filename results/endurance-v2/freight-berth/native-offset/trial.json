@@ -1,0 +1,38 @@
+{
+  "schema": "loadwise-ground-freight-berth/1",
+  "run_id": "berth-b37dc914f385b611",
+  "mode": "QNX",
+  "step_s": 0.001,
+  "world_sha256": "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5",
+  "offset_m": 0.18,
+  "fixture": "Fixed and locked deck surrogate at the registered west berth",
+  "gross_pallet_mass_kg": 120.0,
+  "landing_xyz_m": [
+    29.11,
+    12.34,
+    2.88
+  ],
+  "initial_xyz_m": [
+    27.6,
+    12.34,
+    0.0
+  ],
+  "last_action": "HOLD",
+  "control_samples": 3600,
+  "pose_samples": 1800,
+  "files": {
+    "contact-packets.json.gz": "39cc95973a0578509c20b4595b8f932a91012dedc13f3cec6100fb57609b0350",
+    "efforts.json.gz": "702ee631669446b79722aa818057e4f508dade9677b8a86a0b10c5fead8e4dda",
+    "native.json": "38cf1a8840bb1adc15a482481387a44ed6e5a76d92bc0be3f8fb721a89c53fdd",
+    "poses.json.gz": "8dd59d9705ec0ca0cf2ab3650eaf1fd43cf11a09b70057b3a4b21e7ba79fb2f1",
+    "trace.csv": "5e66d312edd8861edfdfb41cec04eabdfb9746955b81142f1a477a3de69939af",
+    "wire.jsonl.gz": "00492a161dc6f936cef8f713a7ca931ecca5f76768a0dc3172e64395bb811a9b",
+    "world.sdf": "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5"
+  },
+  "sources_sha256_lf": {
+    "gazebo_bridge/freight_berth_world.py": "b097a84eb5237cd2ef4c3d91e436389ac9aa6d6265ce5822f41af339303cf189",
+    "gazebo_bridge/freight_berth.py": "a0b06973ef4d6cdf2e4f052be6fba1dc4404b504d66c075e5b4ed84e435df803",
+    "sim/outbound_arm.py": "cd60a53be7b09a51f5442bf0747ef96450bb61e53fb116386d8d3273a7140d95",
+    "sim/square_rail.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13"
+  }
+}
