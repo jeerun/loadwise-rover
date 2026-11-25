@@ -1,0 +1,717 @@
+{
+  "schema": "loadwise-qnx-coverage-browser/1",
+  "source": "submission/QNX-Coverage.html",
+  "page_sha256": "2e72eca7123603a77fa69df36c59a89676633f3878794bee19338f3ac891abfd",
+  "fleet_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+  "images": {
+    "desktop.jpg": "15ed642ede4b7a5df772626d7e269b9e8ba8d0193c9d883c9444042e5a3c1c48",
+    "phone.jpg": "176204c2feb48c4ff7d5ad8486b58b52af1bde9a4ee393758095ffc2bf4f5c58"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "fits": true,
+      "opened_groups": [
+        "dispatch",
+        "handling",
+        "rail",
+        "vehicles",
+        "platform"
+      ],
+      "evidence_open": true,
+      "arrived_from_fleet": true,
+      "replay_loaded": true,
+      "shipping_pick": {
+        "placed_run": "shipping-pick-c417f4a540e510ea",
+        "held_run": "shipping-pick-232b1ddf5e46cb05",
+        "phase": "CLEARANCE_HOLD",
+        "slot": "F-N1-L1-B1",
+        "page_sha256": "a4127784424d84ac015cb7593ba1addd7394b048107354ccd4d480b962baec4f"
+      },
+      "shipping_forklift": {
+        "run_ids": [
+          "mobile-pick-21297990a5b4c74d",
+          "mobile-pick-692c592ab5560864",
+          "mobile-pick-6e4babaa4054b3a9",
+          "mobile-pick-73ffc7ec44fc3cf9",
+          "mobile-pick-a28d383c2772e1ab",
+          "pallet-pick-4a4d0ad5f7ec08ba",
+          "pallet-pick-a53d188af6f4e1e5"
+        ],
+        "page_sha256": "021b92d490543a5448304f891a84380527c3ae73b1127641086367818f206339"
+      },
+      "pallet_rack": {
+        "slot": "F-N2-L3-B5",
+        "run": "matrix-pick-6b9d0d6f8e5bd174",
+        "world": "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387",
+        "view": "carry",
+        "seq": 1743,
+        "phase": "RETRACT",
+        "command": "LWPM1 C matrix-pick-6b9d0d6f8e5bd174 1743 RETRACT 5.3700000000000001 2.8250000000000002 -1.2397490441647583e-12 215.74630000000104",
+        "records": {
+          "F-N1-L1-B1": [
+            "matrix-pick-2d767c6bb1fa374e",
+            "4960e5de113e6bee0cc9890a57535be96c462587287749dca585f50a2deeaa22"
+          ],
+          "F-N1-L1-B2": [
+            "matrix-pick-cb60b4730d536947",
+            "b91c76e4299b22ee593638420f30d9450b7537e9e139b883d766d88664f9005c"
+          ],
+          "F-N1-L1-B3": [
+            "matrix-pick-fc9fecc564734c33",
+            "a8f29002c2ee6dd6cf0b5aef8d78c75f5a64922b05ea74ec88d7457d4a8e325e"
+          ],
+          "F-N1-L1-B4": [
+            "matrix-pick-b13816d978a26d53",
+            "20fba467c27a9a6183e94175d7dbb24d20a7865c3a0da1260eee9bf1e3e7c00c"
+          ],
+          "F-N1-L1-B5": [
+            "matrix-pick-70d0f8c84d2b3dcc",
+            "0d24bd0cc6224ad08e89582b3426064f4bbbd04403ea67e7f3274fecb001483e"
+          ],
+          "F-N1-L2-B1": [
+            "matrix-pick-644b908ee613e15d",
+            "e294b37a43e4e80bde3a4bfadc84e1866ed9ed2e9554df54b167bd668f6a95d7"
+          ],
+          "F-N1-L2-B2": [
+            "matrix-pick-97dbf64e06d1f426",
+            "8e01288518e2189c07fabf3d389abba8fd464e4bd58cc60d345b50ba3ba298ec"
+          ],
+          "F-N1-L2-B3": [
+            "matrix-pick-60951e4133a37063",
+            "62fb90dfd4f69888f3eb4e9af60e4b9676189510f6324759cf925a6bee1ecd6d"
+          ],
+          "F-N1-L2-B4": [
+            "matrix-pick-0ee51873c4d2ff06",
+            "fadeb512f0579c6119d118e5f57b744ae833c9da659dfc3ed5d45b73cc0c3d5d"
+          ],
+          "F-N1-L2-B5": [
+            "matrix-pick-a6c26b7b4d092a10",
+            "0da6b4b6f2f1865d1bf2b3e20c10b2ed867aa6ae8dc478c273819038b595229a"
+          ],
+          "F-N1-L3-B1": [
+            "matrix-pick-e4433833590734cd",
+            "f8cc77c8e0cfb16fe48a5367c6736a8c83d43cf79327e8d2467442338991a80f"
+          ],
+          "F-N1-L3-B2": [
+            "matrix-pick-d3990b2bfc4b00ae",
+            "5034566500f03ec8f24c7b55b280945222a6bd2d39d559064c90692595d620fe"
+          ],
+          "F-N1-L3-B3": [
+            "matrix-pick-f8fbcd203c6ee5dc",
+            "f0bb6710333814003662efd3fa3f735475b845128eb4892558d04981b25c9527"
+          ],
+          "F-N1-L3-B4": [
+            "matrix-pick-56a6a73ee5bb58bf",
+            "a10fc6ee8888ee11b06f360917e73fb00696413058489ef1d156393f1acfe9dd"
+          ],
+          "F-N1-L3-B5": [
+            "matrix-pick-62e2a67ec0d2a463",
+            "b98be13e7f72dc753102fc450a399e39d934a1e37a037c3efc9422c75f91b00b"
+          ],
+          "F-N2-L1-B1": [
+            "matrix-pick-7f87afdc98982be1",
+            "e3e1f2a6637577f89586f32a63f5fd68f77db26393cdf7aa01e922210479f0b0"
+          ],
+          "F-N2-L1-B2": [
+            "matrix-pick-33b6f5c418e7ea9e",
+            "6eb4b0c42853eb3fe9114406e3d62a83fbbb370c73213d0958820a5cfdeefeba"
+          ],
+          "F-N2-L1-B3": [
+            "matrix-pick-d2951c49958f53c1",
+            "aaf2aa29c49fd1e479b5f6ac4f6fdfcce4c637335bbcc4300ba9308da73a9836"
+          ],
+          "F-N2-L1-B4": [
+            "matrix-pick-6aada443cfa91549",
+            "727f3a1235c1b1233c0042158dd4c669a5074d5944a6f1a7f0a62f91b1f72c82"
+          ],
+          "F-N2-L1-B5": [
+            "matrix-pick-c57e1f48adc99c0c",
+            "1affcb9c73f2dbfb37714ba58b06fe827caa760cae90ea7d14710c59071334fd"
+          ],
+          "F-N2-L2-B1": [
+            "matrix-pick-e80cabaa9c570a35",
+            "1d75071bb2b43a4c708b0d37864afc01e50a49dc2c3057b966191f6b99c33382"
+          ],
+          "F-N2-L2-B2": [
+            "matrix-pick-8e5e4fddccfb69cd",
+            "e4493e7a9aa94a8284ee3cf2da506f48aac695c69c6a9e73a3e9f6e14ce67c57"
+          ],
+          "F-N2-L2-B3": [
+            "matrix-pick-70884177f84a7d1c",
+            "4cfdac7ee365999081980bb8e8fe25bca8492b8ef39bc2e2562590363a365ba5"
+          ],
+          "F-N2-L2-B4": [
+            "matrix-pick-7c0f9fa6d991eeef",
+            "455b9a246a9d6ee825225cf1ef124ab36e06ac77efd4fe0275930385420a8232"
+          ],
+          "F-N2-L2-B5": [
+            "matrix-pick-0ff13a8a99b0c214",
+            "6826dd81852e03c582ed0aed42e4813bcdec553a0e401996937880a3cba18063"
+          ],
+          "F-N2-L3-B1": [
+            "matrix-pick-bf87146015f7964e",
+            "d5a248f7503a80d0966cc6aa80ce4f15a9b4602b23f46aabc0f1d7babac12641"
+          ],
+          "F-N2-L3-B2": [
+            "matrix-pick-2416cc59562c1a8c",
+            "e333432f1cf003194b7e359d4a1c2a24119e1cfc2baf8a9d4e2daaf1d1e4f0bb"
+          ],
+          "F-N2-L3-B3": [
+            "matrix-pick-aa4c8b345d1bc39d",
+            "14518d053dfe7cc8c4ba2d71b5d1fbf11d46d60d1ccc805c14704cd353f9d48f"
+          ],
+          "F-N2-L3-B4": [
+            "matrix-pick-110b506549abc422",
+            "eabf429af65721825fb87bc9203df52bdc5f84d436a0fd6c29c39559d3c6e174"
+          ],
+          "F-N2-L3-B5": [
+            "matrix-pick-6b9d0d6f8e5bd174",
+            "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387"
+          ]
+        },
+        "page_sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718"
+      }
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "fits": true,
+      "opened_groups": [
+        "dispatch",
+        "handling",
+        "rail",
+        "vehicles",
+        "platform"
+      ],
+      "evidence_open": true,
+      "arrived_from_fleet": true,
+      "replay_loaded": true,
+      "shipping_pick": {
+        "placed_run": "shipping-pick-c417f4a540e510ea",
+        "held_run": "shipping-pick-232b1ddf5e46cb05",
+        "phase": "CLEARANCE_HOLD",
+        "slot": "F-N1-L1-B1",
+        "page_sha256": "a4127784424d84ac015cb7593ba1addd7394b048107354ccd4d480b962baec4f"
+      },
+      "shipping_forklift": {
+        "run_ids": [
+          "mobile-pick-21297990a5b4c74d",
+          "mobile-pick-692c592ab5560864",
+          "mobile-pick-6e4babaa4054b3a9",
+          "mobile-pick-73ffc7ec44fc3cf9",
+          "mobile-pick-a28d383c2772e1ab",
+          "pallet-pick-4a4d0ad5f7ec08ba",
+          "pallet-pick-a53d188af6f4e1e5"
+        ],
+        "page_sha256": "021b92d490543a5448304f891a84380527c3ae73b1127641086367818f206339"
+      },
+      "pallet_rack": {
+        "slot": "F-N2-L3-B5",
+        "run": "matrix-pick-6b9d0d6f8e5bd174",
+        "world": "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387",
+        "view": "carry",
+        "seq": 1743,
+        "phase": "RETRACT",
+        "command": "LWPM1 C matrix-pick-6b9d0d6f8e5bd174 1743 RETRACT 5.3700000000000001 2.8250000000000002 -1.2397490441647583e-12 215.74630000000104",
+        "records": {
+          "F-N1-L1-B1": [
+            "matrix-pick-2d767c6bb1fa374e",
+            "4960e5de113e6bee0cc9890a57535be96c462587287749dca585f50a2deeaa22"
+          ],
+          "F-N1-L1-B2": [
+            "matrix-pick-cb60b4730d536947",
+            "b91c76e4299b22ee593638420f30d9450b7537e9e139b883d766d88664f9005c"
+          ],
+          "F-N1-L1-B3": [
+            "matrix-pick-fc9fecc564734c33",
+            "a8f29002c2ee6dd6cf0b5aef8d78c75f5a64922b05ea74ec88d7457d4a8e325e"
+          ],
+          "F-N1-L1-B4": [
+            "matrix-pick-b13816d978a26d53",
+            "20fba467c27a9a6183e94175d7dbb24d20a7865c3a0da1260eee9bf1e3e7c00c"
+          ],
+          "F-N1-L1-B5": [
+            "matrix-pick-70d0f8c84d2b3dcc",
+            "0d24bd0cc6224ad08e89582b3426064f4bbbd04403ea67e7f3274fecb001483e"
+          ],
+          "F-N1-L2-B1": [
+            "matrix-pick-644b908ee613e15d",
+            "e294b37a43e4e80bde3a4bfadc84e1866ed9ed2e9554df54b167bd668f6a95d7"
+          ],
+          "F-N1-L2-B2": [
+            "matrix-pick-97dbf64e06d1f426",
+            "8e01288518e2189c07fabf3d389abba8fd464e4bd58cc60d345b50ba3ba298ec"
+          ],
+          "F-N1-L2-B3": [
+            "matrix-pick-60951e4133a37063",
+            "62fb90dfd4f69888f3eb4e9af60e4b9676189510f6324759cf925a6bee1ecd6d"
+          ],
+          "F-N1-L2-B4": [
+            "matrix-pick-0ee51873c4d2ff06",
+            "fadeb512f0579c6119d118e5f57b744ae833c9da659dfc3ed5d45b73cc0c3d5d"
+          ],
+          "F-N1-L2-B5": [
+            "matrix-pick-a6c26b7b4d092a10",
+            "0da6b4b6f2f1865d1bf2b3e20c10b2ed867aa6ae8dc478c273819038b595229a"
+          ],
+          "F-N1-L3-B1": [
+            "matrix-pick-e4433833590734cd",
+            "f8cc77c8e0cfb16fe48a5367c6736a8c83d43cf79327e8d2467442338991a80f"
+          ],
+          "F-N1-L3-B2": [
+            "matrix-pick-d3990b2bfc4b00ae",
+            "5034566500f03ec8f24c7b55b280945222a6bd2d39d559064c90692595d620fe"
+          ],
+          "F-N1-L3-B3": [
+            "matrix-pick-f8fbcd203c6ee5dc",
+            "f0bb6710333814003662efd3fa3f735475b845128eb4892558d04981b25c9527"
+          ],
+          "F-N1-L3-B4": [
+            "matrix-pick-56a6a73ee5bb58bf",
+            "a10fc6ee8888ee11b06f360917e73fb00696413058489ef1d156393f1acfe9dd"
+          ],
+          "F-N1-L3-B5": [
+            "matrix-pick-62e2a67ec0d2a463",
+            "b98be13e7f72dc753102fc450a399e39d934a1e37a037c3efc9422c75f91b00b"
+          ],
+          "F-N2-L1-B1": [
+            "matrix-pick-7f87afdc98982be1",
+            "e3e1f2a6637577f89586f32a63f5fd68f77db26393cdf7aa01e922210479f0b0"
+          ],
+          "F-N2-L1-B2": [
+            "matrix-pick-33b6f5c418e7ea9e",
+            "6eb4b0c42853eb3fe9114406e3d62a83fbbb370c73213d0958820a5cfdeefeba"
+          ],
+          "F-N2-L1-B3": [
+            "matrix-pick-d2951c49958f53c1",
+            "aaf2aa29c49fd1e479b5f6ac4f6fdfcce4c637335bbcc4300ba9308da73a9836"
+          ],
+          "F-N2-L1-B4": [
+            "matrix-pick-6aada443cfa91549",
+            "727f3a1235c1b1233c0042158dd4c669a5074d5944a6f1a7f0a62f91b1f72c82"
+          ],
+          "F-N2-L1-B5": [
+            "matrix-pick-c57e1f48adc99c0c",
+            "1affcb9c73f2dbfb37714ba58b06fe827caa760cae90ea7d14710c59071334fd"
+          ],
+          "F-N2-L2-B1": [
+            "matrix-pick-e80cabaa9c570a35",
+            "1d75071bb2b43a4c708b0d37864afc01e50a49dc2c3057b966191f6b99c33382"
+          ],
+          "F-N2-L2-B2": [
+            "matrix-pick-8e5e4fddccfb69cd",
+            "e4493e7a9aa94a8284ee3cf2da506f48aac695c69c6a9e73a3e9f6e14ce67c57"
+          ],
+          "F-N2-L2-B3": [
+            "matrix-pick-70884177f84a7d1c",
+            "4cfdac7ee365999081980bb8e8fe25bca8492b8ef39bc2e2562590363a365ba5"
+          ],
+          "F-N2-L2-B4": [
+            "matrix-pick-7c0f9fa6d991eeef",
+            "455b9a246a9d6ee825225cf1ef124ab36e06ac77efd4fe0275930385420a8232"
+          ],
+          "F-N2-L2-B5": [
+            "matrix-pick-0ff13a8a99b0c214",
+            "6826dd81852e03c582ed0aed42e4813bcdec553a0e401996937880a3cba18063"
+          ],
+          "F-N2-L3-B1": [
+            "matrix-pick-bf87146015f7964e",
+            "d5a248f7503a80d0966cc6aa80ce4f15a9b4602b23f46aabc0f1d7babac12641"
+          ],
+          "F-N2-L3-B2": [
+            "matrix-pick-2416cc59562c1a8c",
+            "e333432f1cf003194b7e359d4a1c2a24119e1cfc2baf8a9d4e2daaf1d1e4f0bb"
+          ],
+          "F-N2-L3-B3": [
+            "matrix-pick-aa4c8b345d1bc39d",
+            "14518d053dfe7cc8c4ba2d71b5d1fbf11d46d60d1ccc805c14704cd353f9d48f"
+          ],
+          "F-N2-L3-B4": [
+            "matrix-pick-110b506549abc422",
+            "eabf429af65721825fb87bc9203df52bdc5f84d436a0fd6c29c39559d3c6e174"
+          ],
+          "F-N2-L3-B5": [
+            "matrix-pick-6b9d0d6f8e5bd174",
+            "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387"
+          ]
+        },
+        "page_sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718"
+      }
+    }
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "groups": [
+    "dispatch",
+    "handling",
+    "rail",
+    "vehicles",
+    "platform"
+  ],
+  "items": [
+    {
+      "id": "factory-routes",
+      "group": "dispatch",
+      "measurement": "Across 186 recorded requests, the guest admitted 114 and held 72.",
+      "sources": [
+        "results/endurance-v2/square-dispatch/report.json",
+        "results/endurance-v2/square-dispatch/README.md",
+        "results/endurance-v2/square-dispatch-live/receipt.json"
+      ]
+    },
+    {
+      "id": "passing-bay",
+      "group": "dispatch",
+      "measurement": "Both docked in 11.68 s using the passing bay, versus 13.44 s with hold and release.",
+      "sources": [
+        "results/endurance-v2/traffic/comparison.json",
+        "results/endurance-v2/traffic/README.md"
+      ]
+    },
+    {
+      "id": "shipping-door",
+      "group": "dispatch",
+      "measurement": "The obstruction triggered reopening at 12.22 s. A mechanical jam produced 1,302 hold replies.",
+      "sources": [
+        "results/endurance-v2/shipping-door/native-audit.json",
+        "results/endurance-v2/shipping-door/README.md"
+      ]
+    },
+    {
+      "id": "ground-freight",
+      "group": "dispatch",
+      "measurement": "QNX permitted release of the 120 kg pallet at 29.94 s with a clear doorway and 33.34 s after the obstruction.",
+      "sources": [
+        "results/endurance-v2/ground-freight/audit.json",
+        "results/endurance-v2/ground-freight/README.md"
+      ]
+    },
+    {
+      "id": "packing-passage",
+      "group": "dispatch",
+      "measurement": "The active carrier travelled 6.64 m. Its tail cleared the opening at 3.44 s.",
+      "sources": [
+        "results/endurance-v2/portal-fleet/report.json",
+        "results/endurance-v2/portal-fleet/README.md"
+      ]
+    },
+    {
+      "id": "blind-crossing",
+      "group": "dispatch",
+      "measurement": "With the cart parked, the capped approach cost 3.80 s. With a crossing cart, it stopped and subsequently docked.",
+      "sources": [
+        "results/blind-corner/audit.json",
+        "results/blind-corner/README.md"
+      ]
+    },
+    {
+      "id": "shipping-pallet-matrix",
+      "group": "handling",
+      "measurement": "The QNX guest issued 129,000 replies in 30 independent address trials. 30 ended with the forklift parked after release. The highest measured mast travel was 2.832 m.",
+      "sources": [
+        "results/endurance-v2/shipping-pallet-matrix/report.json",
+        "results/endurance-v2/shipping-pallet-matrix/README.md",
+        "results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/native.json"
+      ]
+    },
+    {
+      "id": "shipping-pallet",
+      "group": "handling",
+      "measurement": "A free 12 kg carton rode on a separate 4 kg pallet for 1.886 m. The same native executable held the bare carton on the original board.",
+      "sources": [
+        "results/endurance-v2/shipping-pallet-pick/report.json",
+        "results/endurance-v2/shipping-pallet-pick/README.md",
+        "results/endurance-v2/shipping-pallet-pick/native/native.json"
+      ]
+    },
+    {
+      "id": "shipping-forklift",
+      "group": "handling",
+      "measurement": "The forklift carried the 12 kg carton from B1 and B5 in separate trials. Their measured horizontal displacements were 1.886 and 1.886 m. The guest also held the flat shelf, blocked aisle and upper shelf.",
+      "sources": [
+        "results/endurance-v2/shipping-mobile-pick/report.json",
+        "results/endurance-v2/shipping-mobile-pick/README.md",
+        "results/endurance-v2/shipping-mobile-pick/native/native.json"
+      ]
+    },
+    {
+      "id": "shipping-pick",
+      "group": "handling",
+      "measurement": "The 12 kg carton travelled 1.320 m onto the receiver. The same guest executable held insertion for all 2,600 flat-shelf decisions.",
+      "sources": [
+        "results/endurance-v2/shipping-pick/report.json",
+        "results/endurance-v2/shipping-pick/README.md",
+        "results/endurance-v2/shipping-pick/native/native.json"
+      ]
+    },
+    {
+      "id": "twin-lifts",
+      "group": "handling",
+      "measurement": "Both rose together for 2.20 s. With B displaced, B stayed down through 1,100 decisions while A lifted.",
+      "sources": [
+        "results/endurance-v2/twin-forklift/report.json",
+        "results/endurance-v2/twin-forklift/README.md"
+      ]
+    },
+    {
+      "id": "shelf-outfeed",
+      "group": "handling",
+      "measurement": "The outfeed moved the case another 0.418 m. The blocked receiver allowed 0.0 m of transfer.",
+      "sources": [
+        "results/endurance-v2/shelf/review.json",
+        "results/endurance-v2/shelf/README.md"
+      ]
+    },
+    {
+      "id": "floor-lift",
+      "group": "handling",
+      "measurement": "The tray reached 0.950 m. The 1.20 m request was refused.",
+      "sources": [
+        "results/endurance-v2/floor-lift/report.json",
+        "results/endurance-v2/floor-lift/README.md"
+      ]
+    },
+    {
+      "id": "tooling-arm",
+      "group": "handling",
+      "measurement": "With a jaw stuck open, the guest denied 1,830 movement requests. The part stayed at its source.",
+      "sources": [
+        "results/endurance-v2/outbound-arm/report.json",
+        "results/endurance-v2/outbound-arm/README.md"
+      ]
+    },
+    {
+      "id": "battery-exchange",
+      "group": "handling",
+      "measurement": "The matched pack allowed 1.058 m of onward travel. A wrong ID produced 1,633 hold samples.",
+      "sources": [
+        "results/endurance-v2/mobile-battery/report.json",
+        "results/endurance-v2/mobile-battery/README.md"
+      ]
+    },
+    {
+      "id": "rail-loading",
+      "group": "rail",
+      "measurement": "The pallet moved 1.496 m across the joint onto the 2.88 m deck.",
+      "sources": [
+        "results/endurance-v2/freight-berth/audit.json",
+        "results/endurance-v2/freight-berth/README.md"
+      ]
+    },
+    {
+      "id": "rail-transfer",
+      "group": "rail",
+      "measurement": "The guest issued 3,699 decisions across eight scenarios. Eastbound berth release came at 17.36 s.",
+      "sources": [
+        "results/endurance-v2/rail-transfer/audit.json",
+        "results/endurance-v2/rail-transfer/README.md"
+      ]
+    },
+    {
+      "id": "rail-bend",
+      "group": "rail",
+      "measurement": "On the northbound run, speed peaked at 0.593 m/s with a bogie in the bend. Berth release came at 40.96 s.",
+      "sources": [
+        "results/endurance-v2/rail-curve/audit.json",
+        "results/endurance-v2/rail-curve/README.md"
+      ]
+    },
+    {
+      "id": "cargo-governor",
+      "group": "vehicles",
+      "measurement": "The raised-offset Endurance with a 30 kg case docked in 5.72 s with the adaptive policy.",
+      "sources": [
+        "results/endurance-v2/native/review.json",
+        "docs/ENDURANCE_NATIVE.md"
+      ]
+    },
+    {
+      "id": "policy-takeover",
+      "group": "vehicles",
+      "measurement": "In matched trials the rover docked with a switch at 2.04 s, crossed the terminal line at the 2.06 s setting, and rolled at the 2.08 s setting.",
+      "sources": [
+        "results/takeover-native/three-outcomes.json",
+        "results/takeover-native/README.md"
+      ]
+    },
+    {
+      "id": "scout-recovery",
+      "group": "vehicles",
+      "measurement": "At a 1 ms solver step, the lever run regained balance at 20.91 s from trial start. It used 2,900 replies.",
+      "sources": [
+        "results/scout-native/audit.json",
+        "results/scout-native/README.md"
+      ]
+    },
+    {
+      "id": "scout-carry",
+      "group": "vehicles",
+      "measurement": "The free case travelled 0.720 m. The Scout then withdrew 0.198 m.",
+      "sources": [
+        "results/shoulder-transfer/native/review.json",
+        "results/shoulder-transfer/QNX.md"
+      ]
+    },
+    {
+      "id": "thresholds",
+      "group": "vehicles",
+      "measurement": "The guest sent 2,300 paired commands over three 0.01 m rises and the matching descent.",
+      "sources": [
+        "results/industrial-steps/native-10mm/review.json",
+        "results/industrial-steps/README.md"
+      ]
+    },
+    {
+      "id": "airborne-wheels",
+      "group": "vehicles",
+      "measurement": "The guest issued 37 coasting commands in 600 decisions. The whole vehicle was airborne for 0.244 s.",
+      "sources": [
+        "results/industrial-linear-hop/native/review.json",
+        "results/industrial-linear-hop/README.md"
+      ]
+    },
+    {
+      "id": "grade-leveling",
+      "group": "vehicles",
+      "measurement": "At the 2 ms step, uphill RMS pitch was 0.044° with active leveling and 4.00° with locked axles.",
+      "sources": [
+        "results/leveling-climb-native/comparison.json",
+        "docs/AXLE_REFERENCE.md"
+      ]
+    },
+    {
+      "id": "gpu-approval",
+      "group": "vehicles",
+      "measurement": "Native command 87 reduced the request from 1.55 to 0.800 m/s.",
+      "sources": [
+        "results/gpu-proposal/audit.json",
+        "results/gpu-proposal/README.md"
+      ]
+    },
+    {
+      "id": "native-ipc",
+      "group": "platform",
+      "measurement": "With a 20 ms target, a measured route had a 20 ms median and 27 ms maximum between commands.",
+      "sources": [
+        "results/native-recheck-20261124/proof02/proof.json",
+        "results/native-recheck-20261124/README.md",
+        "results/qnx-route-observer/trials/mission/receipt.json"
+      ]
+    },
+    {
+      "id": "status-service",
+      "group": "platform",
+      "measurement": "Across 21 guest runs, all 55,197 returned replies matched the reference. The stalled-governor runs ended early.",
+      "sources": [
+        "results/scout-interference/audit.json",
+        "results/scout-interference/README.md"
+      ]
+    },
+    {
+      "id": "boot-privileges",
+      "group": "platform",
+      "measurement": "The status server appeared 4.46 s after boot in the working image.",
+      "sources": [
+        "results/scout-boot/audit.json",
+        "results/scout-boot/README.md"
+      ]
+    },
+    {
+      "id": "model-binding",
+      "group": "platform",
+      "measurement": "In the mismatched-model probe, witness 1 received INVALID and a 0.0 m/s target.",
+      "sources": [
+        "results/endurance-v2/native-model-rejection.json",
+        "docs/ENDURANCE_NATIVE.md"
+      ]
+    },
+    {
+      "id": "producer-loss",
+      "group": "platform",
+      "measurement": "The governor was terminated at 2.747 m/s. The host recorded expiry 74.8 ms after the request.",
+      "sources": [
+        "results/qnx-route-observer/audit.json",
+        "results/qnx-route-observer/README.md"
+      ]
+    },
+    {
+      "id": "thread-observer",
+      "group": "platform",
+      "measurement": "Over 10,957.1 ms, their CPU clocks advanced 63.75 and 14.98 ms respectively.",
+      "sources": [
+        "results/qnx-route-observer/audit.json",
+        "results/qnx-route-observer/README.md"
+      ]
+    }
+  ],
+  "sources": {
+    "results/endurance-v2/square-dispatch/report.json": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888",
+    "results/endurance-v2/square-dispatch/README.md": "ed356192b6860a434e110b42b9cdad439eda8c6263496ad5683badb3913ad7b5",
+    "results/endurance-v2/square-dispatch-live/receipt.json": "eb492233fae339c2683c207018e6f82f68fb4d3ec12c094342acf22748f3e0f6",
+    "results/endurance-v2/traffic/comparison.json": "828b60b119a137b60a41d2424fbaf30915dcc32655f3bf4568450acd15d51df4",
+    "results/endurance-v2/traffic/README.md": "a161c5c810ed49d00d4d012b7a3c3f5393d3e0f6b8f4c05ae82ad0f5425157f8",
+    "results/endurance-v2/shipping-door/native-audit.json": "650706bdc139a6ae2daf4109839b47884e8aeb3e70296f8e631050a3bb3873d5",
+    "results/endurance-v2/shipping-door/README.md": "74b34fc6a1e581ac0405160bb68aa25bbcf4f00daeb9379e2dc8c44a6f3ecfec",
+    "results/endurance-v2/ground-freight/audit.json": "d74b93ad9a19cc61d0ab07bf19dac1efd94729a12244e48a598dc0225eccac45",
+    "results/endurance-v2/ground-freight/README.md": "d979301480dfeb0acfde8d921a0e8f43bdfb73b0829d72f4ff474a70cbc2fe97",
+    "results/endurance-v2/portal-fleet/report.json": "e3316c252ebad26d102eaec0641505c72f55c22e2ad6e408d6afb751491d3b16",
+    "results/endurance-v2/portal-fleet/README.md": "810679499627c5658702eddb8cd56bfb5cedbf77344acbd5a85eb1ad86c032cd",
+    "results/blind-corner/audit.json": "6331358d6fa3ced144e2490a1042d26ec74a18ca267cb43011e2862c29f40e44",
+    "results/blind-corner/README.md": "cee46b7bf15dabe739519af5bebaff551548c75226d47fcf9e27e7b01fbe35c8",
+    "results/endurance-v2/shipping-pallet-matrix/report.json": "e67cf2cf9d0589740907b42314fcd2f4babdaf95930cdd847dc17f134934c2a1",
+    "results/endurance-v2/shipping-pallet-matrix/README.md": "38027ccb4e12e78a99329b9bedf924c063beb404167f8819a2ad658cb0c45ed2",
+    "results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/native.json": "c4691bd20ff5be173a3e13075c767e6bbe44ed5e98aa021470a9a1410eea61aa",
+    "results/endurance-v2/shipping-pallet-pick/report.json": "5d268d7f6b65e74b4ae8ece8a3e3bd6fe1dc5bcdc20791d822bfb8c3779e244e",
+    "results/endurance-v2/shipping-pallet-pick/README.md": "ae712d7036a3705df78c9c65e54690713a1b0ca6daed8497669763a5e66d90b6",
+    "results/endurance-v2/shipping-pallet-pick/native/native.json": "9f53d06ea75410f05e2a5f85b4ea24a5eb3bb9023a81292c7989e9e495c70c15",
+    "results/endurance-v2/shipping-mobile-pick/report.json": "b900c6888a6f0a8e13b57b41ffc331eb207fdf04564d5845a54593419c838169",
+    "results/endurance-v2/shipping-mobile-pick/README.md": "bbbf0c2f019817f1942da0fd32d73406692e7f5bde3a102347566b2327b26236",
+    "results/endurance-v2/shipping-mobile-pick/native/native.json": "ced252109d8d94064aaf764c67fe41b3baf207b53d6966d7d6d4b703bfe9e076",
+    "results/endurance-v2/shipping-pick/report.json": "1800513be57f0ec63b0317bb3ea3ac357c2c4f02a7439b6c7f99308e83a9bcd0",
+    "results/endurance-v2/shipping-pick/README.md": "ad764b18189aef83240988e8755afff19954cec38dbdddd74e1696c6f25aa0c2",
+    "results/endurance-v2/shipping-pick/native/native.json": "d106d02ad3d61f96b0ed0f34536ba2be411f2e38776cc642cc97e7372b8f9901",
+    "results/endurance-v2/twin-forklift/report.json": "534a03736f3151517ef973584442df67a78d192f850d787b8f2a07223cb8ddd5",
+    "results/endurance-v2/twin-forklift/README.md": "2fda3f1a0090f3aef8d31338716ae305a620e423a2ebc5e75008d78e84e8b5bf",
+    "results/endurance-v2/shelf/review.json": "85c28fc91ce121bb7f5b9885c373774ac6b238a48e2a1555d15612bf5f0d8c2d",
+    "results/endurance-v2/shelf/README.md": "dcfb2df5970a01f21a415194154bd4cd387c8f1bf9b597b35ac690e14bfbc65a",
+    "results/endurance-v2/floor-lift/report.json": "0296e0deeb41034e73ca51dc292ad2e0a87d191c655d6795ba4db932d7b6e86c",
+    "results/endurance-v2/floor-lift/README.md": "a0ca0f83c1b9d3d8cbe3aecd880cb6b9f4c740d52a8cbabbeb10c3cfd41f7967",
+    "results/endurance-v2/outbound-arm/report.json": "75d64f0d0767b2b7f3cdc9be3bbc65ffe40ea7dab644012c490892fc7f27ee27",
+    "results/endurance-v2/outbound-arm/README.md": "5a5a5501bf0b67f2c6f957eb19f81d357f062beed295d19927e111ff9a3b3b96",
+    "results/endurance-v2/mobile-battery/report.json": "d0adcb7e02dccdda8e3c3ad10801c1b9edb6473eee09d77c2ae558f4b7f9d89d",
+    "results/endurance-v2/mobile-battery/README.md": "839c20b6ab5a0d6710d5e9062b857db0dd5f4245a0595d6a2d27ece1a4d8332e",
+    "results/endurance-v2/freight-berth/audit.json": "ca444b18c4487c8c0e4f91f99f2283a5d1ddfed08a8bf89f6d453c9ad9bea958",
+    "results/endurance-v2/freight-berth/README.md": "dfd884d8ee2ab8e5c78d966fc5f11f9fb32bbee8dd5d73784b3f4189c75302fb",
+    "results/endurance-v2/rail-transfer/audit.json": "8d6b51c53964a7bc2894d37f12d25e183248f50d5e5c6ee5d5b0f2dc70f08b3d",
+    "results/endurance-v2/rail-transfer/README.md": "fd25dcaf7e58319fea48cd91af12c005872c1742f17e3c8b54f0ec7c2737ff18",
+    "results/endurance-v2/rail-curve/audit.json": "8d37cb3d20f27e109aba9adadbb3dbaa7c840441f80117687d168fff6e198d9f",
+    "results/endurance-v2/rail-curve/README.md": "b817e7ebded1c61a0b051c87210a29ba1956121dbb256ec70e74a3f64052efcd",
+    "results/endurance-v2/native/review.json": "631f6460d1d5a1a1c943a81df49ab380e68d2ba94f4a87b91507365946e037e1",
+    "docs/ENDURANCE_NATIVE.md": "508029432738c0d98ed967605adb24a8abc199d5af0e7b0b1be8ceff81b8370d",
+    "results/takeover-native/three-outcomes.json": "765cbe0f5ad20621873930f6ef18231b1f4e1e14223395c7d100e880d66c8d75",
+    "results/takeover-native/README.md": "a6339f97f0fd4be64562a4326462a77f0bd15b8fee911a60a8478f5816c848ca",
+    "results/scout-native/audit.json": "1de66109c8899a09c9859ddd99058ba46bc291fba810e1d7cf9bf165ece9f81f",
+    "results/scout-native/README.md": "26dfe6dea1298489eb861162e3c86e0100fe5a5388062d0ad86c06ff58a86ea0",
+    "results/shoulder-transfer/native/review.json": "3f4ae069084f54c576f8a5f22a0cad29a7d179c7956e1823e6f57b4ba05fd57c",
+    "results/shoulder-transfer/QNX.md": "b658f5549f35683d0c0baaa6e3e73e24c3a395ca728548b27573b48ab2604926",
+    "results/industrial-steps/native-10mm/review.json": "4f6aa52030d14232e48419fc369fcc585c96e3dd0bfe912fbfea84b900f10df0",
+    "results/industrial-steps/README.md": "1f6bc9d018a2c065f28ada29a164b14f598437f6484a99d1b80e9e9bf4bb2002",
+    "results/industrial-linear-hop/native/review.json": "5bf77557efc34f2f89a66d05bcc5c28384b4af96e9facb0f6b3484025a4535b3",
+    "results/industrial-linear-hop/README.md": "d7a9ea331fffd307dfe5e2ea4673eb61efa93648c4710f19d6fe7f9421048931",
+    "results/leveling-climb-native/comparison.json": "3d34fcc6423c0d0d0d33ea6182be28e423b830b4efa4b2be1fbcc89ae3284004",
+    "docs/AXLE_REFERENCE.md": "d3a53975515c6570cb7a80c7493fb7e18bb67ae2ba1d070c5de081c505679e97",
+    "results/gpu-proposal/audit.json": "310dcb4f17a4e5f8f168727fa147383c46ac7acbee8ad12f713e08e78c68d77c",
+    "results/gpu-proposal/README.md": "3fe9b3a572b53069c4785ce67e14f4b338f01a74b48a82549a46c115f535010f",
+    "results/native-recheck-20261124/proof02/proof.json": "886320f341af0fc0ab7006a4a5b579b34d8903b42f2d10179e8d81749f87fbf1",
+    "results/native-recheck-20261124/README.md": "6ad2b9e3abca28c0d46efa6d6dd3b82f6678a488debd1d68fb85149a9dbf7e4c",
+    "results/qnx-route-observer/trials/mission/receipt.json": "337ba41ac9b32e9f7b6ff2edfc42ef4c11995ca0544936e16f14a3d7c6dcc88c",
+    "results/scout-interference/audit.json": "55b4d67dc9bebbea2907740584244307947f924191b98bc5db7efdb581c62672",
+    "results/scout-interference/README.md": "e8abe38b168cbd6b0336748676a9576dfd370c8ef2bc12316844bdb9b2e6f0fd",
+    "results/scout-boot/audit.json": "4602a921174cc85fed5bc919abf98e8a204147c82692339fba24361d312235a9",
+    "results/scout-boot/README.md": "21cd69939186b5aa7c3a7ed7634ed4aaa5fbc368f2743fe146860691014ac4ed",
+    "results/endurance-v2/native-model-rejection.json": "d4c3d22801d32443fe875f6cf3aa1f65814c63294ecc41b39520f065e4a4dc11",
+    "results/qnx-route-observer/audit.json": "d1aed9f7ea26e0da1741c57a3c893cb5d01a21473d49bcd30f844f54f77f3419",
+    "results/qnx-route-observer/README.md": "f52cc3fdbbc914a2a02ac49c9136093f6c132b931b51d7f4c47f16b0ccfb68ef"
+  }
+}

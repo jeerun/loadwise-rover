@@ -524,6 +524,36 @@ def expanded_assets(archive,prefix=""):
                       "runtime/check_scout_arm.py","runtime/check_scout_qnx.py","scripts/evidence_compare.py",
                       "isaac_bridge/shipping_pick_optics.py","isaac_bridge/capture_shipping_pick.py",
                       "isaac_bridge/check_shipping_pick_film.py")
+    if prefix+"submission/Shipping-Forklift.html" in archive.namelist():
+        studio_code+=("submission/Shipping-Forklift.html","operator_ui/export_mobile_shipping.py",
+                      "operator_ui/static/mobile_shipping.html","operator_ui/check_mobile_shipping.mjs",
+                      "runtime/shipping_mobile.cpp","runtime/shipping_mobile.py","runtime/replay_shipping_mobile.py",
+                      "gazebo_bridge/shipping_mobile.py","gazebo_bridge/shipping_mobile_world.py",
+                      "gazebo_bridge/check_shipping_mobile_pick.py","isaac_bridge/capture_mobile_shipping.py",
+                      "isaac_bridge/mobile_shipping_scene.py","sim/forklift_world.py","sim/shipping_f.json",
+                      "runtime/shipping_pallet.py","runtime/shipping_pallet.cpp","gazebo_bridge/shipping_pallet_pick.py","gazebo_bridge/pallet_weight.py",
+                      "gazebo_bridge/shipping_pallet_world.py","gazebo_bridge/check_shipping_pallet_pick.py",
+                      "isaac_bridge/pallet_shipping_scene.py","operator_ui/shipping_pocket.py")
+    if prefix+"submission/Pallet-Rack.html" in archive.namelist():
+        studio_code+=("submission/Pallet-Rack.html","operator_ui/export_pallet_rack.py","operator_ui/export_pallet_truck.py",
+                      "operator_ui/pallet_rack_record.py","operator_ui/pallet_rack_camera.py",
+                      "operator_ui/plot_pallet_stability.py",
+                      "operator_ui/static/pallet_rack.html","operator_ui/static/pallet_rack_viewer.js",
+                      "operator_ui/static/pallet_rack_orbit.js","operator_ui/check_pallet_rack.mjs",
+                      "gazebo_bridge/shipping_matrix_world.py","gazebo_bridge/shipping_matrix_pick.py",
+                      "gazebo_bridge/shipping_matrix_batch.py","gazebo_bridge/shipping_matrix_mechanics.py",
+                      "gazebo_bridge/check_shipping_matrix.py","runtime/shipping_matrix.cpp","runtime/shipping_matrix.py",
+                      "runtime/replay_shipping_matrix.py",
+                      "isaac_bridge/pallet_rack_optics.py","isaac_bridge/capture_pallet_rack.py",
+                      "isaac_bridge/check_pallet_shutters.py")
+    if prefix+"submission/Pallet-Fleet.html" in archive.namelist():
+        studio_code+=("submission/Pallet-Fleet.html","operator_ui/export_pallet_fleet.py",
+                      "operator_ui/static/pallet_fleet.js","operator_ui/check_pallet_fleet.mjs")
+    for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
+                          ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
+                          ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):
+        if prefix+"submission/"+film+".mp4" in archive.namelist():
+            studio_code+=tuple("submission/"+film+ext for ext in (".mp4",".json",".srt"))+(producer,)
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
@@ -702,7 +732,7 @@ def boxes(data):
         offset += size
 
 
-def video_duration(data):
+def video_duration(data, *, submission_cut=True):
     roots = dict(boxes(memoryview(data)))
     check(b"ftyp" in roots and b"moov" in roots, "Missing MP4 movie header")
     moov = list(boxes(roots[b"moov"]))
@@ -718,7 +748,9 @@ def video_duration(data):
     video = any(handler[8:12] == b"vide" for tag,track in moov if tag == b"trak"
                 for media,contents in boxes(track) if media == b"mdia"
                 for child,handler in boxes(contents) if child == b"hdlr")
-    check(rate and 0 < ticks < 180*rate and video, "The MP4 must contain video and run under three minutes")
+    check(rate and ticks>0 and video, "The MP4 must contain video with a positive duration")
+    if submission_cut:
+        check(ticks<180*rate,"The submission cut must run under three minutes")
     return ticks/rate
 
 
@@ -986,10 +1018,19 @@ def mixed_floor_evidence(archive, files):
 
 
 def factory_entry(files):
-    return next(path for path in (JUDGE_PAGE, SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
+    return next(path for path in ("submission/Pallet-Fleet.html",JUDGE_PAGE,SQUARE_PAGE,SHIPPING_PAGE,FACTORY_PAGE)
+                if path in files)
+
+
+def recommended_film(files):
+    return "submission/LoadWise-Rack-Dispatch.mp4" if "submission/LoadWise-Rack-Dispatch.mp4" in files else FACTORY_MOVIE
 
 
 def coverage_receipt_folder(page):
+    if b'id="item-shipping-pallet-matrix"' in page:
+        return "qnx-coverage/pallet-rack/"
+    if b'id="item-shipping-forklift"' in page:
+        return "qnx-coverage/shipping-forklift/"
     return "qnx-coverage/shipping-pick/" if b'id="item-shipping-pick"' in page else "qnx-coverage/"
 
 
@@ -1136,6 +1177,360 @@ def shipping_pick_evidence(archive, files):
                   "Visitor did not inspect both physical results for this stock address")
 
 
+def mobile_shipping_evidence(archive, files):
+    """Join the selected inventory address, five guest processes, two optical runs and the visitor records."""
+    page = "submission/Shipping-Forklift.html"
+    raw = "results/endurance-v2/shipping-mobile-pick/"
+    optics = "results/endurance-review/shipping-mobile-pick/"
+    stock = "results/endurance-review/factory-square/shipping-stock-optics/"
+
+    def read(path):
+        return json.loads(archive.read(path))
+
+    found = re.search(rb'<script[^>]*type="application/json"[^>]*>([^<]+)</script>', archive.read(page))
+    check(found, "Missing recorded forklift cases in the standalone page")
+    player = json.loads(found[1])
+    roster = read(raw+"slots-acceptance.json")["cases"]
+    audit = read(raw+"report.json")
+    cases = player["cases"]
+    check(set(roster) == set(audit["cases"]) == {"native","native-east","native-flat","native-blocked","native-upper","host-fine"}
+          and set(cases) == ((set(roster)-{"host-fine"})|{"pallet","bare"}) and player["audit_sha256"] == files[raw+"report.json"]["sha256"]
+          and player["photo_sha256"] == files[stock+"rack.jpg"]["sha256"] and player["picks_sha256"] == files[stock+"picks.json"]["sha256"]
+          and {slot["id"] for slot in player["slots"]} == {s["id"] for s in read(stock+"camera.json")["slots"]},
+          "Wrong forklift trials or rack inventory")
+    cameras = {}
+    media = {"rack":{"file":stock+"rack.jpg","sha256":files[stock+"rack.jpg"]["sha256"]}}
+    pallet_raw = "results/endurance-v2/shipping-pallet-pick/"
+    pallet_optics = "results/endurance-review/shipping-pallet-pick/"
+    pallet_report = read(pallet_raw+"report.json")
+    pallet_gate = read(pallet_raw+"acceptance.json")
+    probe = read(pallet_raw+"free-drop/receipt.json")
+    check(probe["world_sha256"] == files[pallet_raw+"free-drop/drop.sdf"]["sha256"] and probe["elapsed_s"] == .1
+          and set(probe["measured_vz_mps"]) == {"pallet","selected_carton","implicit_reference"}
+          and all(abs(v+probe["gravity_mps2"]*.1)<1e-6 for v in probe["measured_vz_mps"].values()),
+          "Explicit free-body weight did not match native Gazebo gravity")
+    check(player["pallet_audit_sha256"] == files[pallet_raw+"report.json"]["sha256"]
+          and len(pallet_report["cases"]) == 3 and player["bench_delta_xy_m"] == [0,-2.02], "Different intact-rack test layout")
+    trials = [(key,key,raw,optics,audit,condition) for key,condition in roster.items()]
+    for folder,label in (("native","pallet"),("native-bare","bare"),("host-fine","host-fine")):
+        condition = pallet_gate["cases"][folder]
+        trials.append((label,folder,pallet_raw,pallet_optics,pallet_report,
+                       dict(case=condition["condition"],endpoint=condition["endpoint"],slot=pallet_gate["slot"])))
+    for key,folder,physical,camera_dir,summary,condition in trials:
+        directory = physical+folder+"/"
+        tr = read(directory+"trial.json")
+        result = summary["cases"][folder]
+        fields = [("plan.json","plan_sha256"),("acceptance.json","acceptance_sha256")]
+        if physical == raw:
+            fields.append(("slots-acceptance.json","slots_acceptance_sha256"))
+        for source,field in fields:
+            check(tr[field] == summary[field] == files[physical+source]["sha256"], "Unregistered forklift test: "+key)
+        check(tr["run_id"] == result["run_id"] and tr["world_sha256"] == result["world_sha256"] == files[directory+"world.sdf"]["sha256"]
+              and result["slot"] == tr["slot"] == condition["slot"] and tr["case"] == condition["case"]
+              and result["phases"][-1] == ("PARKED" if condition["endpoint"] == "placed" else condition["endpoint"])
+              and all(files[directory+name]["sha256"] == digest for name,digest in tr["files"].items()),
+              "Physical records or outcome differ: "+key)
+        if physical == pallet_raw:
+            weight = read(directory+"gravity.json")
+            check(weight["run_id"] == tr["run_id"] and weight["first_iteration"] == 0 and
+                  weight["application_count"] == tr["physics_steps"]+1 and
+                  all(item["world_force_n"] == [0,0,-item["mass_kg"]*probe["gravity_mps2"]]
+                      for item in weight["bodies"].values()), "Wrong B4 free-body weight or application interval")
+        if key == "host-fine":
+            check(result["mode"] == tr["mode"] == "HOST", "Finer confirmation has an incorrect owner")
+            continue
+        item = cases[key]
+        guest = read(directory+"native.json")
+        check(guest["mode"] == tr["mode"] == result["mode"] == "QNX" and item["stats"] == result
+              and guest["run_id"] == item["run"] == tr["run_id"] and item["pid"] == guest["pid"]
+              and guest["world_sha256"] == item["world"] == tr["world_sha256"]
+              and guest["guest_elf_sha256"] == item["elf"] == result["control_elf_sha256"]
+              and item["wire_sha256"] == tr["files"]["wire.json.gz"], "Different wheeled QNX authority: "+key)
+        if key not in ("native","native-east","pallet"):
+            check("movie" not in item and "still" not in item, "A refused bay borrows another bay's movie")
+            continue
+        photo = camera_dir+folder+"/"
+        camera = read(photo+"camera.json")
+        cameras[key] = files[photo+"camera.json"]["sha256"]
+        check(camera["run_id"] == tr["run_id"] and camera["slot"] == tr["slot"] and camera["optical_physics_steps"] == 0
+              and camera["source_files"] == {n:tr["files"][n] for n in ("world.sdf","trace.csv","poses.json.gz","wire.json.gz")}
+              and item["camera_sha256"] == cameras[key], "Different truck or poses in the optical replay: "+key)
+        poses = json.loads(gzip.decompress(archive.read(directory+"poses.json.gz")))["frames"]
+        chain = [[f["seq"],f["time_s"],sha(json.dumps(f["poses"],separators=(",",":")).encode())]
+                 for f in poses[::round(1/(tr["control_s"]*camera["film"]["fps"]))]]
+        check(chain == camera["film"]["observations"] and chain[item["hero"]] == camera["still"]["observation"]
+              and [row[:2] for row in item["frames"]] == [f[:2] for f in chain], "Misregistered forklift optical clock")
+        for role,field in (("film","movie"),("still","still")):
+            asset = camera[role]
+            path = photo+asset["file"]
+            check(item[field] == "../"+path and item[field+"_sha256"] == asset["sha256"] == files[path]["sha256"],
+                  "Changed forklift optical media: "+path)
+            media[key+"/"+role] = {"file":path,"sha256":asset["sha256"]}
+        for producer,digest in camera["source_sha256_lf"].items():
+            verify_recorded_producer(archive,"isaac_bridge/"+producer,digest)
+    for mode in ("browser","online"):
+        directory = optics+mode+"/"
+        receipt = read(directory+"browser.json")
+        check(receipt["schema"] == "loadwise-shipping-mobile-browser/1" and receipt["page"] == page
+              and receipt["page_sha256"] == files[page]["sha256"] and receipt["report_sha256"] == files[raw+"report.json"]["sha256"]
+              and receipt["rack_page_sha256"] == files["submission/Shipping-Rack-Camera.html"]["sha256"]
+              and receipt["pallet_report_sha256"] == files[pallet_raw+"report.json"]["sha256"]
+              and receipt["camera_sha256"] == cameras and receipt["media"] == media
+              and set(receipt["images"]) == {"desktop.jpg","phone.jpg","second-bay.jpg","refusal.jpg","pallet.jpg"}
+              and set(receipt["views"]) == {"desktop","phone"} and
+              all(files[directory+n]["sha256"] == h for n,h in receipt["images"].items()),
+              "Forklift visitor evidence does not match the shipped build")
+        if mode == "online":
+            check(receipt["source"].endswith("/"+page) and receipt["source"].startswith("https://")
+                  and receipt["application_html_sha256"] == files[page]["sha256"]
+                  and receipt["public_media"] == {k:v["sha256"] for k,v in media.items()}, "Published forklift page differs")
+
+
+def pallet_rack_evidence(archive, files):
+    """Bind the inventory selection, individual recordings and optical witnesses inside a kit."""
+    page="submission/Pallet-Rack.html"
+    raw="results/endurance-v2/shipping-pallet-matrix/"
+    optics="results/endurance-review/pallet-rack/"
+    read=lambda name:json.loads(archive.read(name))
+    plot=optics+"slots/F-N2-L3-B5/stability.png"
+    chart=archive.read(plot)
+    check(plot.encode() in archive.read("docs/DEMO.md") and
+          "operator_ui/plot_pallet_stability.py" in files and chart.startswith(b"\x89PNG\r\n\x1a\n") and
+          len(chart)>24 and int.from_bytes(chart[16:20],"big")>=1600 and int.from_bytes(chart[20:24],"big")>=900,
+          "The high-bay stability plot or its reproduction instructions are missing")
+    report=read(raw+"report.json")
+    plan=read(raw+"plan.json")
+    stock={f"F-N{r}-L{l}-B{b}" for r in (1,2) for l in (1,2,3) for b in range(1,6)}
+    isolation=read(optics+"isolation.json")
+    check(isolation["schema"]=="loadwise-isolated-pallet-shutters/1" and set(isolation["cases"])==stock
+          and isolation["addresses"]==isolation["independent_capture_processes"]==len(stock) and isolation["shutters"]==90
+          and set(isolation["rejected_controls"])=={"foreign_sku","extra_deposit"},"Incomplete independent stock shutter audit")
+    found=re.search(rb'<script[^>]*\bid="index"[^>]*>([^<]+)</script>',archive.read(page))
+    check(found,"Missing native pallet address index")
+    index=json.loads(found[1])
+    entries={s["id"]:s for s in index["slots"]}
+    view=read(optics+"camera.json")
+    check(set(entries)==set(report["cases"])==set(plan["conditions"])=={s["id"] for s in view["slots"]}==stock
+          and report["native_trials"]==len(stock) and report["plan_sha256"]==files[raw+"plan.json"]["sha256"]
+          and report["completed_addresses"]==sum(c["transferred"] for c in report["cases"].values())
+          and report["acceptance_sha256"]==files[raw+"acceptance.json"]["sha256"]
+          and index["reportSha256"]==files[raw+"report.json"]["sha256"]
+          and index["isolationSha256"]==files[optics+"isolation.json"]["sha256"]
+          and index["planSha256"]==report["plan_sha256"] and index["photoSha256"]==view["views"]["rack"]["sha256"],
+          "The pallet rack, native records and warehouse inventory differ")
+    mesh=read(optics+"truck.json")
+    check(mesh["file_sha256"]==files[optics+"truck.js"]["sha256"] and mesh["payload_sha256"]==index["truckSha256"]
+          and len(mesh["links"])==11 and mesh["triangles"]>0,"Different interactive reach-truck asset")
+    for item in view["views"].values():
+        check(item["sha256"]==files[optics+item["file"]]["sha256"] and item["dimensions"]==[3840,2160],
+              "Wrong registered warehouse overview image")
+    picks=read(optics+"picks.json")
+    check(view["views"]["rack"]["picks_sha256"]==files[optics+"picks.json"]["sha256"] and
+          picks["depth_sha256"]==files[optics+picks["depth_file"]]["sha256"] and
+          {i["id"] for i in picks["items"] if i["visible"]}==stock,"A palletized carton has no visible selection")
+    assets={optics+"rack.jpg",optics+"truck.js",plot}
+    run_ids,worlds=set(),set()
+    movies=[]
+    for slot in sorted(stock):
+        d=raw+slot+"/"
+        artifact=optics+"slots/"+slot+"/"
+        t=read(d+"trial.json")
+        native=read(d+"native.json")
+        case=report["cases"][slot]
+        item=entries[slot]
+        camera=read(artifact+"camera.json")
+        shutter=isolation["cases"][slot]
+        run=t["run_id"]
+        world=t["world_sha256"]
+        check(run==native["run_id"]==case["run_id"]==camera["run_id"]==item["run"]
+              and world==native["world_sha256"]==case["world_sha256"]==camera["world_sha256"]==item["world"]
+              and native["guest_elf_sha256"]==case["control_elf_sha256"]==item["elf"]
+              and case["mode"]==t["mode"]==native["mode"]=="QNX" and native["pid"]>1
+              and t["slot"]==case["slot"]==camera["slot"]==slot and native["status"]=="complete"
+              and t["files"]["world.sdf"]==world and all(files[d+n]["sha256"]==h for n,h in t["files"].items())
+              and t["plan_sha256"]==report["plan_sha256"] and t["acceptance_sha256"]==report["acceptance_sha256"]
+              and camera["poses_sha256"]==t["files"]["poses.json.gz"] and camera["optical_physics_steps"]==0,
+              "Wrong addressed forklift, controller or measured stock in "+slot)
+        run_ids.add(run)
+        worlds.add(world)
+        if slot=="F-N2-L3-B5":
+            check(item["stability"]==dict(url="../"+plot, sha256=files[plot]["sha256"], run=run,
+                  seq=camera["photos"]["carry"]["seq"], traceSha256=t["files"]["trace.csv"]),
+                  "Upper-bay stability plot uses a different source reading")
+        else:
+            check(item["stability"] is None,"Stability plot displayed for an unrecorded bay: "+slot)
+        record_path=posixpath.normpath(posixpath.join("submission",item["dataPath"]))
+        assets.add(record_path)
+        reg=read(artifact+"record.json")
+        check(files[record_path]["sha256"]==reg["script_sha256"] and reg["slot"]==slot and reg["run"]==run
+              and reg["payload_sha256"]==item["dataSha256"],"Changed address replay: "+slot)
+        script=archive.read(record_path)
+        match=re.fullmatch(rb'window\.LoadWiseRackRun\(("F-N[12]-L[123]-B[1-5]"),"([A-Za-z0-9+/=]+)"\);\s*',script)
+        check(match and json.loads(match[1])==slot,"Wrong lazy-load address: "+slot)
+        packed=base64.b64decode(match[2],validate=True)
+        check(sha(packed)==item["dataSha256"],"Wrong compressed replay payload: "+slot)
+        replay=json.loads(gzip.decompress(packed))
+        check(replay["slot"]==slot and replay["run"]==run and replay["world"]==world and replay["elf"]==item["elf"]
+              and replay["wire_sha256"]==t["files"]["wire.json.gz"] and replay["poses_sha256"]==camera["poses_sha256"],
+              "A replay refers to different live inputs: "+slot)
+        frames=json.loads(gzip.decompress(archive.read(d+"poses.json.gz")))["frames"]
+        wire=json.loads(gzip.decompress(archive.read(d+"wire.json.gz")))
+        stride=round(1/(t["control_s"]*replay["fps"]))
+        check(len(replay["samples"])==len(frames[::stride]) and all(row[:2]==[pose["seq"],pose["time_s"]] and
+              row[-1]==cmd["command"] for row,pose,cmd in zip(replay["samples"],frames[::stride],wire[::stride])),
+              "Displayed QNX reply differs from its measured physics frame: "+slot)
+        check(set(item["photos"])==set(camera["photos"])=={"entry","carry","placed"},"Missing native slot photographs")
+        check(shutter["run_id"]==run and shutter["camera_sha256"]==files[artifact+"camera.json"]["sha256"],
+              "Different isolated camera process: "+slot)
+        for key,photo in camera["photos"].items():
+            assets.add(artifact+photo["file"])
+            f=frames[photo["seq"]-1]
+            check(f["seq"]==photo["seq"] and f["time_s"]==photo["time_s"]
+                  and item["photos"][key]["url"]=="../"+artifact+photo["file"]
+                  and all(item["photos"][key][k]==v for k,v in photo.items())
+                  and files[artifact+photo["file"]]["sha256"]==photo["sha256"],
+                  "Wrong photographed address or observation: "+slot)
+            depth=shutter["shutters"][key]
+            check(photo["depth_file"]==key+"-depth.u16.gz" and depth["seq"]==photo["seq"]
+                  and depth["rgb_sha256"]==photo["sha256"]
+                  and files[artifact+photo["depth_file"]]["sha256"]==photo["depth_sha256"]==depth["depth_sha256"],
+                  "The recorded photograph has a different depth exposure: "+slot)
+        check(bool(item["film"])==("film" in camera),"The page links a different slot's film")
+        if "film" in camera:
+            film=camera["film"]
+            movies.append(slot)
+            assets.add(artifact+film["file"])
+            check(item["film"]["url"]=="../"+artifact+film["file"]
+                  and all(item["film"][k]==v for k,v in film.items())
+                  and files[artifact+film["file"]]["sha256"]==film["sha256"] and film["playback_rate"]==4
+                  and film["fps"]==25 and film["seq"]==list(range(1,film["seq"][-1]+1,8))
+                  and all(frames[s-1]["seq"]==s for s in film["seq"]),"Wrong registered pallet transfer film")
+            original=read(artifact+film["original_receipt"])
+            check(files[artifact+film["original_receipt"]]["sha256"]==film["original_receipt_sha256"]
+                  and original["slot"]==slot and original["run_id"]==run and original["world_sha256"]==world
+                  and original["film"]["sha256"]==film["sha256"] and original["film"]["seq"]==film["seq"],
+                  "The retained upper-bay movie has a different physics or camera registration")
+    check(len(run_ids)==len(worlds)==len(stock),"Stock addresses share a physics or native session")
+    check(movies==["F-N2-L3-B5"],"Different physical run used for the upper-tier pallet film")
+    rep=raw+"repetitions/"
+    if rep+"report.json" in files:
+        measured=read(rep+"report.json")
+        observed=read(rep+"original-launch.json")
+        check(measured["primary_report_sha256"]==files[raw+"report.json"]["sha256"]
+              and measured["launcher_sha256"]==files[rep+"batch.json"]["sha256"]
+              and set(measured["cases"])==set(observed["affected_slots"]) and measured["repeat_count"]==3,
+              "The independently repeated launches do not match the initial caveat")
+        for slot,case in measured["cases"].items():
+            trial=read(rep+slot+"/trial.json")
+            check(case["original_run_id"]==report["cases"][slot]["run_id"] and case["repeated_run_id"]==trial["run_id"]
+                  and case["repeated_trial_sha256"]==files[rep+slot+"/trial.json"]["sha256"]
+                  and trial["world_sha256"]==case["world_sha256"] and
+                  all(files[rep+slot+"/"+n]["sha256"]==h for n,h in trial["files"].items()),
+                  "Serial native repeat is missing its recorded source: "+slot)
+    for mode in ("browser","online"):
+        directory=optics+mode+"/"
+        b=read(directory+"browser.json")
+        check(b["schema"]=="loadwise-pallet-rack-browser/1" and b["page"]==page
+              and b["page_sha256"]==files[page]["sha256"] and b["report_sha256"]==files[raw+"report.json"]["sha256"]
+              and b["camera_sha256"]==files[optics+"camera.json"]["sha256"] and set(b["media"])==assets
+              and set(b["views"])=={"desktop","phone"} and all(files[directory+n]["sha256"]==h for n,h in b["images"].items())
+              and all(files[n]["sha256"]==h for n,h in b["media"].items()),
+              "Pallet-rack browser evidence differs from the release")
+        if mode=="online":
+            check(b["application_html_sha256"]==files[page]["sha256"] and b["public_media"]==b["media"],
+                  "The served rack application differs from the local release")
+
+
+def pallet_fleet_evidence(archive,files):
+    page="submission/Pallet-Fleet.html"
+    base="submission/Fleet-Dispatch.html"
+    rack="submission/Pallet-Rack.html"
+    code=archive.read("operator_ui/static/pallet_fleet.js").replace(b"\r\n",b"\n")
+    block=(b'<script id="palletFleetEdition" data-fleet-sha256="'+files[base]["sha256"].encode("ascii")+
+           b'">\n'+code+b'\n</script>\n')
+    original=archive.read(base)
+    check(original.count(b"</body>")==1 and archive.read(page)==original.replace(b"</body>",block+b"</body>"),
+          "The integrated rack launcher differs from the signed five-vehicle map")
+    for edition in ("fleet-browser","fleet-online"):
+        directory="results/endurance-review/pallet-rack/"+edition+"/"
+        b=json.loads(archive.read(directory+"browser.json"))
+        check(b["schema"]=="loadwise-pallet-fleet-visit/1" and b["page_sha256"]==files[page]["sha256"]
+              and b["fleet_source_sha256"]==files[base]["sha256"] and b["rack_page_sha256"]==files[rack]["sha256"]
+              and set(b["views"])=={"desktop","phone"} and set(b["images"])==
+              {"desktop-map.jpg","desktop-pickup.jpg","phone-map.jpg","phone-pickup.jpg"}
+              and all(files[directory+n]["sha256"]==h for n,h in b["images"].items()),
+              "The fleet-to-rack visit refers to a different operator page")
+        for device,slot in (("desktop","F-N1-L3-B3"),("phone","F-N1-L1-B4")):
+            v=b["views"][device]
+            trial=json.loads(archive.read("results/endurance-v2/shipping-pallet-matrix/"+slot+"/trial.json"))
+            check(v["slot"]==slot and v["run"]==trial["run_id"] and v["world"]==trial["world_sha256"]
+                  and v["orders_before"]==v["orders_after"] and len({o[1] for o in v["orders_after"]})==5
+                  and v["queue_before"]==v["queue_after"] and v["queue_before"][0][1:]==[slot,"carrier",False]
+                  and v["retained_document"] and v["returned_focus"] and v["dialog_within_viewport"]
+                  and v["moving_before"]>=2,"Pallet dialog lost the selected slot or concurrent fleet orders")
+        if edition=="fleet-online":
+            check(b["application_html_sha256"]==files[page]["sha256"],"Public pallet-fleet page differs")
+
+
+def private_edit_evidence(archive,files):
+    for title in ("LoadWise-First-Look","LoadWise-Rack-Dispatch","LoadWise-Factory-Tour"):
+        path="submission/"+title
+        movie=path+".mp4"
+        if movie not in files:
+            continue
+        cut=json.loads(archive.read(path+".json"))
+        seconds=video_duration(archive.read(movie),submission_cut=title!="LoadWise-Factory-Tour")
+        caption=files[path+".srt"]["sha256"]
+        check(abs(seconds-cut["seconds"])<.13 and cut["seconds"]>0,"Changed editorial duration: "+title)
+        if title=="LoadWise-First-Look":
+            check(cut["schema"]=="loadwise-first-look/1" and cut["video_sha256"]==files[movie]["sha256"]
+                  and cut["subtitle_sha256"]==caption and cut["bytes"]==files[movie]["bytes"]
+                  and cut["editorial_source_sha256"]==files["scripts/capture_factory_trailer.py"]["sha256"]
+                  and cut["frames"]==sum(s["duration_frames"] for s in cut["shots"])
+                  and abs(cut["frames"]/25-seconds)<.13 and cut["score"]["peak_dbfs"]<0,
+                  "First-look film differs from the documented edit")
+            for shot in cut["shots"]:
+                check(files[shot["source"]]["sha256"]==shot["source_sha256"]
+                      and files[shot["receipt"]]["sha256"]==shot["receipt_sha256"]
+                      and shot["duration_frames"]>0,"Missing registered First Look shot")
+        else:
+            producer="scripts/capture_dispatch_edit.py"
+            check(cut["schema"]=="loadwise-factory-dispatch-edit/1" and cut["sha256"]==files[movie]["sha256"]
+                  and cut["film"]==title+".mp4" and cut["captions_sha256"]==caption and cut["frame_rate"]==25
+                  and cut["source_sha256_lf"]==sha(archive.read(producer).replace(b"\r\n",b"\n"))
+                  and cut["edition"]==("jury" if title=="LoadWise-Rack-Dispatch" else "tour")
+                  and (cut["edition"]!="jury" or seconds<180),"Recorded presentation cut differs: "+title)
+            cursor=0.
+            for s in cut["cuts"]:
+                check(abs(s["start_s"]-cursor)<.001 and s["end_s"]>cursor
+                      and 0<s["voice_s"]<s["end_s"]-s["start_s"]
+                      and files[s["source"]]["sha256"]==s["source_sha256"]
+                      and files[s["evidence"]]["sha256"]==s["evidence_sha256"],"Different dispatch shot: "+s["title"])
+                cursor=s["end_s"]
+            check(abs(cursor-seconds)<.13,"Dispatch chapter timeline and film differ")
+            workcell="results/endurance-review/factory-square/dispatch-film-screen/workcell.json"
+            take=json.loads(archive.read(workcell))
+            selected=take["workcell"]
+            leg=take["takes"]["workcell"]
+            trial=json.loads(archive.read("results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/trial.json"))
+            check(any(s["evidence"]==workcell and s["source_sha256"]==leg["sha256"] for s in cut["cuts"])
+                  and take["page"]=="submission/Pallet-Fleet.html" and take["page_sha256"]==files[take["page"]]["sha256"]
+                  and selected["page"]=="submission/Pallet-Rack.html" and selected["page_sha256"]==files[selected["page"]]["sha256"]
+                  and selected["address"]==trial["slot"] and selected["run"]==trial["run_id"]
+                  and len({r[1] for r in selected["retained_orders"]})==5 and selected["clock_s"][0]<selected["clock_s"][1],
+                  "Filmed selection does not match the delivered desk, active fleet or native high-bay trial")
+            if cut["edition"]=="jury":
+                preview=cut["preview"]
+                frames=preview["frames"]
+                chapters={s["title"]:s for s in cut["cuts"]}
+                check(preview["path"]=="results/endurance-review/factory-square/dispatch-film-screen/judge-preview.jpg"
+                      and preview["sha256"]==files[preview["path"]]["sha256"]
+                      and archive.read(preview["path"]).startswith(b"\xff\xd8\xff")
+                      and len(frames)==len({f["chapter"] for f in frames})==6
+                      and all(chapters[f["chapter"]]["start_s"]<=f["time_s"]<chapters[f["chapter"]]["end_s"] for f in frames),
+                      "The judge-cut contact sheet differs from its six registered chapter frames")
+
+
 def square_judge_evidence(archive, files, data, photo):
     """Join the public driving practice, static photographs and optional local QNX presenter."""
     folder = "results/endurance-review/factory-square/"
@@ -1198,10 +1593,12 @@ def square_judge_evidence(archive, files, data, photo):
               "The fleet operator view refers to another survey or permission journal")
         for name in ("desktop.jpg","desktop-plan.jpg","phone.jpg"):
             check(fleet["images"][name]==files[folder+"fleet/"+name]["sha256"],"Changed fleet operator view: "+name)
-        if b'href="Fleet-Dispatch.html"' in landing:
+        integrated=b'id="dispatchFleet" href="Pallet-Fleet.html"' in landing
+        if integrated or b'href="Fleet-Dispatch.html"' in landing:
             verify_fleet_edition(archive.read)
             verify_fleet_edition(archive.read,public=True)
-            if b'href="QNX-Coverage.html"' in archive.read("submission/Fleet-Dispatch.html"):
+            fleet_page="submission/Pallet-Fleet.html" if integrated else "submission/Fleet-Dispatch.html"
+            if b'href="QNX-Coverage.html"' in archive.read(fleet_page):
                 coverage="submission/QNX-Coverage.html"
                 coverage_dir=coverage_receipt_folder(archive.read(coverage))
                 local=loaded(folder+coverage_dir+"browser.json")
@@ -1209,7 +1606,7 @@ def square_judge_evidence(archive, files, data, photo):
                 for prefix,receipt in (("",local),("online/",public)):
                     check(receipt["schema"]=="loadwise-qnx-coverage-browser/1"
                           and receipt["page_sha256"]==files[coverage]["sha256"]
-                          and receipt["fleet_sha256"]==files["submission/Fleet-Dispatch.html"]["sha256"]
+                          and receipt["fleet_sha256"]==files[fleet_page]["sha256"]
                           and set(receipt["views"])=={"desktop","phone"} and all(
                               v["evidence_open"] and v["arrived_from_fleet"] and v["replay_loaded"]
                               and v["fits"] and v["opened_groups"]==receipt["groups"] for v in receipt["views"].values()),
@@ -1225,6 +1622,26 @@ def square_judge_evidence(archive, files, data, photo):
                         check(any(i["id"]=="shipping-pick" for i in receipt["items"])
                               and all(v["shipping_pick"]==expected for v in receipt["views"].values()),
                               "QNX index did not reach the recorded carton cases")
+                    if "submission/Shipping-Forklift.html" in files:
+                        recorded=loaded("results/endurance-v2/shipping-mobile-pick/report.json")["cases"]
+                        palleted=loaded("results/endurance-v2/shipping-pallet-pick/report.json")["cases"]
+                        expected=dict(run_ids=sorted(c["run_id"] for c in (*recorded.values(),*palleted.values()) if c["mode"]=="QNX"),
+                                      page_sha256=files["submission/Shipping-Forklift.html"]["sha256"])
+                        check(any(i["id"]=="shipping-forklift" for i in receipt["items"])
+                              and all(v["shipping_forklift"]==expected for v in receipt["views"].values()),
+                              "QNX index did not open the independently recorded forklift trials")
+                    if "submission/Pallet-Rack.html" in files:
+                        cases=loaded("results/endurance-v2/shipping-pallet-matrix/report.json")["cases"]
+                        top=cases["F-N2-L3-B5"]
+                        shutter=loaded("results/endurance-review/pallet-rack/slots/F-N2-L3-B5/camera.json")["photos"]["carry"]
+                        wire=json.loads(gzip.decompress(archive.read("results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/wire.json.gz")))
+                        expected=dict(slot=top["slot"],run=top["run_id"],world=top["world_sha256"],
+                                      view="carry",seq=shutter["seq"],phase=shutter["phase"],command=wire[shutter["seq"]-1]["command"],
+                                      records={s:[c["run_id"],c["world_sha256"]] for s,c in cases.items()},
+                                      page_sha256=files["submission/Pallet-Rack.html"]["sha256"])
+                        check(any(i["id"]=="shipping-pallet-matrix" for i in receipt["items"])
+                              and all(v["pallet_rack"]==expected for v in receipt["views"].values()),
+                              "QNX index did not open the registered high-bay transfer")
                 check(public["sources"]==local["sources"] and public["items"]==local["items"]
                       and public["application_html_sha256"]==files[coverage]["sha256"],
                       "Published QNX responsibilities differ from the local application")
@@ -1281,10 +1698,22 @@ def square_judge_evidence(archive, files, data, photo):
             rack_camera_evidence(archive, files, folder, inspection["rack_camera"])
         if "submission/Shipping-Pick.html" in files:
             shipping_pick_evidence(archive, files)
-        if b'href="Fleet-Dispatch.html"' in landing:
-            check(inspection["fleet_href"]=="submission/Fleet-Dispatch.html"
+        if "submission/Shipping-Forklift.html" in files:
+            mobile_shipping_evidence(archive, files)
+        if "submission/Pallet-Rack.html" in files:
+            pallet_rack_evidence(archive, files)
+        if "submission/Pallet-Fleet.html" in files:
+            pallet_fleet_evidence(archive,files)
+        integrated=b'id="dispatchFleet" href="Pallet-Fleet.html"' in landing
+        if integrated or b'href="Fleet-Dispatch.html"' in landing:
+            fleet_page="submission/Pallet-Fleet.html" if integrated else "submission/Fleet-Dispatch.html"
+            check(inspection["fleet_href"]==fleet_page
                   and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],
                   "Judge entrance opened another fleet application")
+        if b'id="pickTransfer"' in landing:
+            pick="submission/Pallet-Rack.html" if b'id="pickTransfer" href="Pallet-Rack.html"' in landing else "submission/Shipping-Forklift.html"
+            check(inspection["pick_href"]==pick and inspection["pick_page_sha256"]==files[pick]["sha256"],
+                  "Judge entrance opened another pickup recording")
         if b'id="groundFreight"' in landing:
             check(inspection["ground_href"]=="submission/Ground-Freight.html" and inspection["ground_before_rail"]
                   and inspection["ground_page_sha256"]==files[inspection["ground_href"]]["sha256"],
@@ -2281,6 +2710,7 @@ def verify(path):
               and receipt["preview"]["sha256"] == manifest["files"]["submission/takeover-preview.gif"]["sha256"],
               "Packaged takeover replay or film does not match its verified experiment")
         files = manifest["files"]
+        private_edit_evidence(outer,files)
         studio_evidence(outer, files)
         product_evidence(outer, files)
         crossing_evidence(outer,files)
@@ -2300,7 +2730,9 @@ def verify(path):
         shipping_door_evidence(outer, files)
         square_factory_evidence(outer, files)
         entry = factory_entry(files)
-        check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
+        film=recommended_film(files)
+        length=factory_duration if film==FACTORY_MOVIE else video_duration(outer.read(film))
+        check(manifest["recommended_film"] == dict(path=film,seconds=length)
               and manifest["entry"]==entry, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
         game = "submission/Drive-3D.html"
@@ -2467,10 +2899,11 @@ def package(destination):
                     data = source.read("loadwise-rover/"+name)
                     outer.writestr(kit_member(name,date),data)
                     files[name] = dict(bytes=len(data),sha256=sha(data))
+                film=recommended_film(files)
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                entry=factory_entry(files), recommended_film=dict(path=FACTORY_MOVIE,
-                                    seconds=video_duration(source.read("loadwise-rover/"+FACTORY_MOVIE))),
+                                entry=factory_entry(files), recommended_film=dict(path=film,
+                                    seconds=video_duration(source.read("loadwise-rover/"+film))),
                                 files=files)
                 outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")

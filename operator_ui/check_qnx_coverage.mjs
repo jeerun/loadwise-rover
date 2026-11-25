@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 
@@ -11,11 +12,14 @@ const [python,chrome,url,output]=process.argv.slice(2);
 const checking=python==="--check"||python==="--check-public";
 const remote=python==="--check-public"||url?.startsWith("https://");
 const page="submission/QNX-Coverage.html";
-const fleet="submission/Fleet-Dispatch.html";
 const target=url||pathToFileURL(resolve(page)).href;
 const pageData=await readFile(page);
 const hasShippingPick=pageData.includes('id="item-shipping-pick"');
-const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+(hasShippingPick?"/shipping-pick":"")));
+const hasForklift=pageData.includes('id="item-shipping-forklift"');
+const hasMatrix=pageData.includes('id="item-shipping-pallet-matrix"');
+const fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
+const edition=hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
+const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+edition));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const pageHash=sha(pageData),fleetHash=sha(await readFile(fleet));
 const labels=[["desktop",1440,900],["phone",390,844]];
@@ -49,6 +53,33 @@ async function verify(r){
                                      pick.cases["native-flat"].phase_counts.CLEARANCE_HOLD]]);
     for(const [label] of labels)assert.deepEqual(r.views[label].shipping_pick,{placed_run:pick.cases.native.run_id,
       held_run:pick.cases["native-flat"].run_id,phase:"CLEARANCE_HOLD",slot:pick.slot,page_sha256:linkedPageHash});
+  }
+  if(hasForklift){
+    const cases=(await sourceJSON("results/endurance-v2/shipping-mobile-pick/report.json")).cases;
+    const pallet=(await sourceJSON("results/endurance-v2/shipping-pallet-pick/report.json")).cases;
+    const selected=[...Object.values(cases),...Object.values(pallet)].filter(c=>c.mode==="QNX");
+    const page_sha256=sha(await readFile("submission/Shipping-Forklift.html"));
+    measures.push(["shipping-forklift",[cases.native.carton_mass_kg,Number(cases.native.measured_horizontal_travel_m.toFixed(3)),
+                                        Number(cases["native-east"].measured_horizontal_travel_m.toFixed(3))]]);
+    measures.push(["shipping-pallet",[pallet.native.carton_mass_kg,pallet.native.pallet_mass_kg,
+                                      Number(pallet.native.measured_horizontal_travel_m.toFixed(3))]]);
+    for(const [label] of labels)assert.deepEqual(r.views[label].shipping_forklift,
+      {run_ids:selected.map(c=>c.run_id).sort(),page_sha256});
+  }
+  if(hasMatrix){
+    const {cases,completed_addresses}=await sourceJSON("results/endurance-v2/shipping-pallet-matrix/report.json");
+    const selected=Object.values(cases);
+    const top=cases["F-N2-L3-B5"];
+    const shutter=(await sourceJSON("results/endurance-review/pallet-rack/slots/F-N2-L3-B5/camera.json")).photos.carry;
+    const commands=JSON.parse(gunzipSync(await readFile("results/endurance-v2/shipping-pallet-matrix/F-N2-L3-B5/wire.json.gz")));
+    const expected={slot:top.slot,run:top.run_id,world:top.world_sha256,
+      view:"carry",seq:shutter.seq,phase:shutter.phase,command:commands[shutter.seq-1].command,
+      records:Object.fromEntries(selected.map(c=>[c.slot,[c.run_id,c.world_sha256]])),
+      page_sha256:sha(await readFile("submission/Pallet-Rack.html"))};
+    measures.push(["shipping-pallet-matrix",[selected.length,completed_addresses,
+      selected.reduce((n,c)=>n+c.samples,0),Number(Math.max(...selected.filter(c=>c.transferred)
+        .map(c=>c.maximum_measured_mast_m)).toFixed(3))]]);
+    for(const [label] of labels)assert.deepEqual(r.views[label].pallet_rack,expected);
   }
   for(const [id,expected] of measures){
     const row=r.items.find(i=>i.id===id);
@@ -95,7 +126,7 @@ if(checking){
         }else for(const type of ["mousePressed","mouseReleased"])
           await cdp("Input.dispatchMouseEvent",{type,button:"left",clickCount:1,...xy});
       }
-      await cdp("Page.navigate",{url:new URL("Fleet-Dispatch.html",target).href});
+      await cdp("Page.navigate",{url:new URL(fleet.split("/").at(-1),target).href});
       await until(()=>evaluate("window.squareFleetInspection?.().active"),"factory map");
       await activate('a[href="QNX-Coverage.html"]');
       await until(()=>evaluate("!!document.querySelector('article.coverage-item')"),"QNX coverage index");
@@ -164,6 +195,33 @@ if(checking){
         await until(()=>evaluate("document.getElementById('desk')?.dataset.case==='native-flat'"),"original shelf clearance hold");
         const held=await evaluate("(()=>({held_run:document.getElementById('runId').textContent.trim(),phase:document.getElementById('phase').textContent.trim(),slot:JSON.parse(document.getElementById('data').textContent).slot}))()");
         r.views[label].shipping_pick={placed_run,...held,page_sha256:linked.application_html_sha256};
+      }
+      if(hasForklift){
+        await cdp("Page.navigate",{url:target});
+        await until(()=>evaluate("!!document.querySelector('#item-shipping-forklift a.replay')"),"wheeled forklift responsibility");
+        await activate("#item-shipping-forklift a.replay");
+        await until(()=>evaluate("location.pathname.endsWith('/Shipping-Forklift.html') && !!document.querySelector('script[type=\"application/json\"]')"),"registered forklift trials");
+        const {frameTree:{frame}}=await cdp("Page.getResourceTree");
+        const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
+        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        const run_ids=await evaluate(`[...new Set([...document.querySelectorAll('script[type="application/json"]')].flatMap(s=>s.textContent.match(/(?:mobile|pallet)-pick-[0-9a-f]{16}/g)||[]))].sort()`);
+        r.views[label].shipping_forklift={run_ids,page_sha256:linked.application_html_sha256};
+      }
+      if(hasMatrix){
+        await cdp("Page.navigate",{url:target});
+        await until(()=>evaluate("!!document.querySelector('#item-shipping-pallet-matrix a.replay')"),"pallet rack native control");
+        await activate("#item-shipping-pallet-matrix a.replay");
+        await until(()=>evaluate("document.getElementById('rackDesk')?.dataset.view==='carry' && document.getElementById('wire')?.textContent.startsWith('LWPM1 C ')"),"native decision at the loaded upper-tier shutter");
+        const {frameTree:{frame}}=await cdp("Page.getResourceTree");
+        const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
+        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        const selection=await evaluate(`(()=>{const slots=JSON.parse(document.getElementById('index').textContent).slots;
+          return {slot:document.getElementById('stock').value,run:document.getElementById('runId').textContent.trim(),
+            world:document.getElementById('worldId').textContent.trim(),
+            view:document.getElementById('rackDesk').dataset.view,seq:Number(document.getElementById('seq').textContent),
+            phase:document.getElementById('phase').textContent.trim(),command:document.getElementById('wire').textContent.trim(),
+            records:Object.fromEntries(slots.map(s=>[s.id,[s.run,s.world]]))};})()`);
+        r.views[label].pallet_rack={...selection,page_sha256:linked.application_html_sha256};
       }
     }
     assert.deepEqual(exceptions,[]);

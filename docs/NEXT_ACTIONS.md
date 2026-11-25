@@ -1,6 +1,6 @@
 # Next executable work
 
-At Shipping F, repeat the low-slot pick and inspect the support change before assigning another physical bay. A next experiment could introduce measured placement offsets or known carton masses, predeclare refusal thresholds, and repeat both the fork-entry and flat-shelf cases. Connecting the receiver to a mobile vehicle requires new evidence of approach, withdrawal and retention. [Current workcell and repeat commands](../results/endurance-v2/shipping-pick/README.md)
+The palletized Shipping F racks have independent level, straight retrieval trials for all thirty addresses. The next physical experiment starts in the cross aisle, turns a loaded truck into its lane and measures wheel unloading as well as contact. Register a turning speed, floor slope, payload offset and stopping criterion before execution. Existing pickups start aligned with their target. [Independent shelf and wheel-contact audit](../results/endurance-v2/shipping-pallet-matrix/report.json)
 
 Reproduce the concurrent shift using **Lift two pallets**, then **Place pallet** at Storage A and Shipping F. The two-station QNX workcell starts with each truck parked and its tines inserted. A future combined physics experiment can add the two approaches and wheeled departures before repeating the same offset challenge. Record new contacts, routes and mast decisions together so the evidence covers the moving handoff. [Interactive shift](../submission/Fleet-Dispatch.html) · [Native workcell plan and commands](../results/endurance-v2/twin-forklift/README.md)
 

@@ -222,6 +222,14 @@ def run(args):
             raise ValueError(f"Truncated source for {s['title']}: {available=} {start=} {length=}")
         if screen and digest(src)!=evidence["takes"][src.stem]["sha256"]:
             raise ValueError("Screen recording differs from the operator session")
+        if screen and digest(ROOT/evidence["page"])!=evidence["page_sha256"]:
+            raise ValueError("The dispatch desk has changed since the screen recording")
+        if screen and src.stem=="workcell":
+            child=evidence["workcell"]
+            if (digest(ROOT/child["page"])!=child["page_sha256"] or child["address"]!=TOP or
+                    child["run"]!=json.loads((ROOT/RAW/"trial.json").read_bytes())["run_id"] or
+                    len(child["retained_orders"])!=5):
+                raise ValueError("The recorded inspector or its five orders differ from this release")
         if s["scene"]==SLOT+"reach.mp4" and digest(src)!=evidence["film"]["sha256"]:
             raise ValueError("Unregistered high shelf movie")
         note=None

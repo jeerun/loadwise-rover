@@ -147,13 +147,35 @@ def stage(out,check,optics=None,gallery=None):
     ground_guide=None
     ground_media={}
     pick_media={}
+    forklift_media={}
+    pallet_media={}
     fleet_page="submission/Fleet-Dispatch.html"
-    if b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
+    pallet_fleet="submission/Pallet-Fleet.html"
+    has_pallet_fleet=b'href="Pallet-Fleet.html"' in files["submission/Factory-Photographs.html"]
+    if has_pallet_fleet or b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
         files[fleet_page]=(ROOT/fleet_page).read_bytes()
         verify_fleet_edition(lambda name:(ROOT/name).read_bytes())
         # Both applications work as direct entries without fetching the other. The new operations
         # page carries the full factory geometry and original Three.js runtime for offline use.
         need(len(files[fleet_page])<=12*1024*1024,"Unexpected standalone fleet operations size")
+        if has_pallet_fleet:
+            from operator_ui.export_pallet_fleet import render as render_pallet_fleet
+            from operator_ui.export_pallet_rack import assets as pallet_assets, render as render_pallet_rack
+            rack_page_name="submission/Pallet-Rack.html"
+            for page,builder in ((pallet_fleet,render_pallet_fleet),(rack_page_name,render_pallet_rack)):
+                files[page]=(ROOT/page).read_bytes()
+                need(files[page]==builder(),"Regenerate the one-map edition or its recorded workcell")
+            base="results/endurance-review/pallet-rack"
+            allowed={base+"/rack.jpg",base+"/truck.js",base+"/slots/F-N2-L3-B5/reach.mp4",
+                     base+"/slots/F-N2-L3-B5/stability.png"}
+            for r in (1,2):
+                for l in (1,2,3):
+                    for b in range(1,6):
+                        allowed.update(f"{base}/slots/F-N{r}-L{l}-B{b}/{n}" for n in
+                                       ("entry.jpg","carry.jpg","placed.jpg","replay.js"))
+            need(set(pallet_assets())==allowed,"Unexpected stock workcell runtime resource")
+            pallet_media={path:(ROOT/path).read_bytes() for path in sorted(allowed)}
+            files.update(pallet_media)
         if b'href="QNX-Coverage.html"' in files[fleet_page]:
             from operator_ui.export_qnx_coverage import render as render_coverage
             overview="submission/QNX-Coverage.html"
@@ -180,6 +202,22 @@ def stage(out,check,optics=None,gallery=None):
                          and path.name in ("withdrawal.jpg", "transfer.mp4"), "Unexpected transfer resource")
                     pick_media[name] = (ROOT / path).read_bytes()
                 files.update(pick_media)
+            if b'href="Shipping-Forklift.html"' in files[viewer]:
+                from operator_ui.export_mobile_shipping import assets as forklift_assets, render as forklift_page
+                page = "submission/Shipping-Forklift.html"
+                files[page] = (ROOT/page).read_bytes()
+                need(files[page] == forklift_page(), "Forklift desk differs from the independent recorded bays")
+                base = "results/endurance-review/shipping-mobile-pick"
+                allowed = {f"{base}/{run}/{asset}" for run in ("native", "native-east")
+                           for asset in ("forklift.jpg", "pickup.mp4")}
+                pallet_camera = "results/endurance-review/shipping-pallet-pick/native"
+                if pallet_camera.encode() in files[page]:
+                    allowed.update(f"{pallet_camera}/{asset}" for asset in ("forklift.jpg","pickup.mp4"))
+                paths = set(map(str, forklift_assets()))
+                need(paths - set(rack_assets()) == allowed, "Unexpected mobile forklift runtime resources")
+                for name in sorted(allowed):
+                    forklift_media[name] = (ROOT/name).read_bytes()
+                files.update(forklift_media)
         if b'liftLink.href="Twin-Lifts.html"' in files[fleet_page]:
             twin="submission/Twin-Lifts.html"
             files[twin]=(ROOT/twin).read_bytes()
@@ -313,7 +351,16 @@ def stage(out,check,optics=None,gallery=None):
          "https://polyhaven.com/a/machine_shop_01\nConcrete Floor 02 and Plywood by Rob Tuytel, "
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
     check_links(files)
-    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media)
+    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media)
+    if pallet_media:
+        need(len(files[pallet_fleet])<=12*1024*1024 and len(files[rack_page_name])<=4*1024*1024
+             and sum(map(len,pallet_media.values()))<=120*1024*1024,"Unexpected recorded rack edition size")
+        core_bytes-=len(files[pallet_fleet])+len(files[rack_page_name])
+    if forklift_media:
+        desk_bytes = len(files["submission/Shipping-Forklift.html"])
+        need(desk_bytes <= 5*1024*1024 and sum(map(len,forklift_media.values())) <= (len(forklift_media)//2)*CAP,
+             "Unexpected on-demand forklift payload")
+        core_bytes -= desk_bytes
     if pick_media:
         desk_bytes = len(files["submission/Shipping-Pick.html"])
         need(desk_bytes <= 3*1024*1024 and sum(map(len,pick_media.values())) <= CAP,
@@ -342,6 +389,12 @@ def stage(out,check,optics=None,gallery=None):
         manifest["drive_camera_sha256"]=drive_hash
     if pick_media:
         manifest["shipping_pick_camera_sha256"] = digest((ROOT/"results/endurance-review/shipping-pick/camera.json").read_bytes())
+    if forklift_media:
+        manifest["shipping_forklift_camera_sha256"] = {
+            run: digest((ROOT/"results/endurance-review/shipping-mobile-pick"/run/"camera.json").read_bytes())
+            for run in ("native", "native-east")}
+        if pallet_camera+"/forklift.jpg" in forklift_media:
+            manifest["shipping_pallet_camera_sha256"] = digest((ROOT/pallet_camera/"camera.json").read_bytes())
     if fleet_hash:
         manifest["fleet_browser_sha256"]=fleet_hash
     if rail_hash:
@@ -352,6 +405,9 @@ def stage(out,check,optics=None,gallery=None):
         manifest["ground_guide_sha256"]=ground_guide
     if fleet_page in files:
         manifest["fleet_operations_sha256"]=digest(files[fleet_page])
+    if pallet_media:
+        manifest["pallet_fleet_sha256"]=digest(files[pallet_fleet])
+        manifest["pallet_rack_camera_sha256"]=digest((ROOT/"results/endurance-review/pallet-rack/camera.json").read_bytes())
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

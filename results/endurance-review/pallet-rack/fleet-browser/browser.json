@@ -1,0 +1,227 @@
+{
+  "schema": "loadwise-pallet-fleet-visit/1",
+  "page_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+  "fleet_source_sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
+  "rack_page_sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718",
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "touch_emulated": false,
+      "slot": "F-N1-L3-B3",
+      "run": "matrix-pick-f8fbcd203c6ee5dc",
+      "world": "f0bb6710333814003662efd3fa3f735475b845128eb4892558d04981b25c9527",
+      "pick_method": "mesh",
+      "moving_before": 3,
+      "orders_before": [
+        [
+          1,
+          "carrier",
+          "square-dispatch-4f26b7cb870805aa",
+          49,
+          "ADMIT"
+        ],
+        [
+          2,
+          "forklift-2",
+          "square-dispatch-4f26b7cb870805aa",
+          67,
+          "ADMIT"
+        ],
+        [
+          3,
+          "forklift",
+          "square-dispatch-4f26b7cb870805aa",
+          91,
+          "ADMIT"
+        ],
+        [
+          4,
+          "scout",
+          "square-dispatch-4f26b7cb870805aa",
+          145,
+          "ADMIT"
+        ],
+        [
+          5,
+          "carrier-2",
+          "square-dispatch-4f26b7cb870805aa",
+          19,
+          "ADMIT"
+        ]
+      ],
+      "orders_after": [
+        [
+          1,
+          "carrier",
+          "square-dispatch-4f26b7cb870805aa",
+          49,
+          "ADMIT"
+        ],
+        [
+          2,
+          "forklift-2",
+          "square-dispatch-4f26b7cb870805aa",
+          67,
+          "ADMIT"
+        ],
+        [
+          3,
+          "forklift",
+          "square-dispatch-4f26b7cb870805aa",
+          91,
+          "ADMIT"
+        ],
+        [
+          4,
+          "scout",
+          "square-dispatch-4f26b7cb870805aa",
+          145,
+          "ADMIT"
+        ],
+        [
+          5,
+          "carrier-2",
+          "square-dispatch-4f26b7cb870805aa",
+          19,
+          "ADMIT"
+        ]
+      ],
+      "queue_before": [
+        [
+          "P1",
+          "F-N1-L3-B3",
+          "carrier",
+          false
+        ]
+      ],
+      "queue_after": [
+        [
+          "P1",
+          "F-N1-L3-B3",
+          "carrier",
+          false
+        ]
+      ],
+      "map_time_before_s": 4.326199999999986,
+      "map_time_inside_s": 4.793199999999981,
+      "map_time_after_s": 4.88779999999998,
+      "retained_document": true,
+      "dialog_within_viewport": true,
+      "returned_focus": true
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "touch_emulated": true,
+      "slot": "F-N1-L1-B4",
+      "run": "matrix-pick-b13816d978a26d53",
+      "world": "20fba467c27a9a6183e94175d7dbb24d20a7865c3a0da1260eee9bf1e3e7c00c",
+      "pick_method": "plan",
+      "moving_before": 3,
+      "orders_before": [
+        [
+          1,
+          "carrier",
+          "square-dispatch-4f26b7cb870805aa",
+          49,
+          "ADMIT"
+        ],
+        [
+          2,
+          "forklift-2",
+          "square-dispatch-4f26b7cb870805aa",
+          67,
+          "ADMIT"
+        ],
+        [
+          3,
+          "forklift",
+          "square-dispatch-4f26b7cb870805aa",
+          91,
+          "ADMIT"
+        ],
+        [
+          4,
+          "scout",
+          "square-dispatch-4f26b7cb870805aa",
+          145,
+          "ADMIT"
+        ],
+        [
+          5,
+          "carrier-2",
+          "square-dispatch-4f26b7cb870805aa",
+          19,
+          "ADMIT"
+        ]
+      ],
+      "orders_after": [
+        [
+          1,
+          "carrier",
+          "square-dispatch-4f26b7cb870805aa",
+          49,
+          "ADMIT"
+        ],
+        [
+          2,
+          "forklift-2",
+          "square-dispatch-4f26b7cb870805aa",
+          67,
+          "ADMIT"
+        ],
+        [
+          3,
+          "forklift",
+          "square-dispatch-4f26b7cb870805aa",
+          91,
+          "ADMIT"
+        ],
+        [
+          4,
+          "scout",
+          "square-dispatch-4f26b7cb870805aa",
+          145,
+          "ADMIT"
+        ],
+        [
+          5,
+          "carrier-2",
+          "square-dispatch-4f26b7cb870805aa",
+          19,
+          "ADMIT"
+        ]
+      ],
+      "queue_before": [
+        [
+          "P1",
+          "F-N1-L1-B4",
+          "carrier",
+          false
+        ]
+      ],
+      "queue_after": [
+        [
+          "P1",
+          "F-N1-L1-B4",
+          "carrier",
+          false
+        ]
+      ],
+      "map_time_before_s": 4.498299999999984,
+      "map_time_inside_s": 4.837399999999975,
+      "map_time_after_s": 4.904099999999973,
+      "retained_document": true,
+      "dialog_within_viewport": true,
+      "returned_focus": true
+    }
+  },
+  "images": {
+    "desktop-map.jpg": "3464a62c4dc966e4b5b086ad8329f94ff74b7d3a1683a80653301c1c96e24c90",
+    "desktop-pickup.jpg": "6b8ea6192557a8b8265f951ab097a86d19e0c3110c183936e012e050a6ccf0ab",
+    "phone-map.jpg": "56ca4e6f955aa6c675bf966f1f57a1a6cf8e646429e27d19b5403486b1d04d97",
+    "phone-pickup.jpg": "44d783158559a3e659363d85f0d126c21ac22233c5de22cd7c491c1468c0d562"
+  },
+  "browser": "Chrome/157.0.8103.80"
+}

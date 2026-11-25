@@ -123,6 +123,39 @@ def verify_recorded_trials(extracted, scratch):
         for checker in ("check_shipping_pick.mjs","check_qnx_coverage.mjs"):
             for option in ("--check","--check-public"):
                 subprocess.run(["node","operator_ui/"+checker,option],cwd=extracted,check=True)
+    if (extracted/"submission/Shipping-Forklift.html").is_file():
+        subprocess.run([sys.executable,"-m","gazebo_bridge.check_shipping_mobile_pick","--check"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","gazebo_bridge.check_shipping_pallet_pick","--check"],cwd=extracted,check=True)
+        for directory,case in (("shipping-mobile-pick","native"),("shipping-mobile-pick","native-east"),("shipping-pallet-pick","native")):
+            subprocess.run([sys.executable,"-m","isaac_bridge.capture_mobile_shipping","--check",
+                            "--trial","results/endurance-v2/"+directory+"/"+case,
+                            "--out","results/endurance-review/"+directory+"/"+case],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","operator_ui.export_mobile_shipping","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_mobile_shipping.mjs",option],cwd=extracted,check=True)
+    if (extracted/"submission/Pallet-Rack.html").is_file():
+        for module in ("gazebo_bridge.shipping_matrix_mechanics","gazebo_bridge.check_shipping_matrix",
+                       "isaac_bridge.capture_pallet_rack", "isaac_bridge.check_pallet_shutters"):
+            subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)
+        if (extracted/"results/endurance-v2/shipping-pallet-matrix/repetitions/report.json").is_file():
+            subprocess.run([sys.executable,"-m","gazebo_bridge.check_shipping_matrix","--repetitions","--check"],
+                           cwd=extracted,check=True)
+        plan=json.loads((extracted/"results/endurance-v2/shipping-pallet-matrix/plan.json").read_bytes())
+        subprocess.run([sys.executable,"-m","isaac_bridge.capture_pallet_rack","--check","--slots",*plan["conditions"]],
+                       cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","operator_ui.export_pallet_rack","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_pallet_rack.mjs",option],cwd=extracted,check=True)
+    if (extracted/"submission/Pallet-Fleet.html").is_file():
+        subprocess.run([sys.executable,"-m","operator_ui.export_pallet_fleet","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_pallet_fleet.mjs",option],cwd=extracted,check=True)
+    if (extracted/"submission/LoadWise-First-Look.mp4").is_file():
+        subprocess.run([sys.executable,"-m","scripts.capture_factory_trailer","--check"],cwd=extracted,check=True)
+    for edition, name in (("jury", "Rack-Dispatch"), ("tour", "Factory-Tour")):
+        if (extracted/f"submission/LoadWise-{name}.mp4").is_file():
+            subprocess.run([sys.executable,"-m","scripts.capture_dispatch_edit","--edition",edition,"--check"],
+                           cwd=extracted,check=True)
     if (extracted/"submission/Twin-Lifts.html").is_file():
         subprocess.run([sys.executable,"-m","gazebo_bridge.check_twin_forklift","--check"],cwd=extracted,check=True)
         if (extracted/"results/endurance-review/factory-square/twin-optics/camera.json").is_file():

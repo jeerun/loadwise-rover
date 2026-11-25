@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carton transfer · LoadWise Rover</title>
+<title>Fixed fork station · LoadWise Rover</title>
 <style>
 :root{color-scheme:dark;--floor:#132021;--panel:#1b2a2b;--line:#42504e;--light:#f4f1e7;--mute:#bfcbc4;--amber:#efb173;--active:#b9d6bd;font:15px/1.45 system-ui,sans-serif;color:var(--light);background:var(--floor)}
 *{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -28,8 +28,8 @@ details{margin-top:12px}summary{padding:8px 0;cursor:pointer;font-weight:650}det
 @media(max-width:850px){.station{grid-template-columns:minmax(0,1fr)}.record{border-right:0;border-bottom:1px solid var(--line)}.telemetry{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.state{grid-column:1/-1}.why{min-height:0}.telemetry h3{margin-top:12px}.tabs button,.switch button,.scenes button{min-height:44px}}
 @media(max-width:540px){header{padding:0 10px;gap:8px;font-size:13px}header nav{gap:9px;font-size:11px}main{padding:14px 7px 24px}.intro{margin-bottom:8px;gap:12px}.intro h1{font-size:37px}.tabs button{font-size:12px;padding:5px 10px}.telemetry{grid-template-columns:1fr}.transport{padding:7px;gap:7px}.transport button{width:68px}.scenes{padding:0 7px 8px;gap:4px}.scenes button{padding:3px 6px}.viewbar{padding:3px 6px}.switch button{padding:4px 8px;font-size:12px}#viewCaption{font-size:10px}.outcome{grid-template-columns:repeat(3,1fr)}.outcome>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding:8px 0}.outcome>div:nth-child(2){border-left:0;padding-left:0}.outcome span{font-size:11px}.outcome strong{font-size:16px}details dl{grid-template-columns:1fr;gap:2px}details dd{margin-bottom:5px}}
 </style></head><body>
-<header><span class="brand"><b>///</b>LoadWise Rover</span><nav aria-label="Workcell navigation"><a id="backRack" href="Shipping-Rack-Camera.html?carton=F-N1-L1-B1">Rack camera</a><a id="openFleet" href="Fleet-Dispatch.html?section=F&amp;carton=F-N1-L1-B1">Fleet map</a></nav></header>
-<main id="desk"><div class="intro"><div><p class="address">Shipping F / Rack N1 / Tier 1 / Bay 1</p><h1>Carton transfer</h1></div>
+<header><span class="brand"><b>///</b>LoadWise Rover</span><nav aria-label="Workcell navigation"><a href="Shipping-Forklift.html">Wheeled forklift ↗</a><a id="backRack" href="Shipping-Rack-Camera.html?carton=F-N1-L1-B1">Rack camera</a><a id="openFleet" href="Fleet-Dispatch.html?section=F&amp;carton=F-N1-L1-B1">Fleet map</a></nav></header>
+<main id="desk"><div class="intro"><div><p class="address">Shipping F / Rack N1 / Tier 1 / Bay 1</p><h1>Fixed fork station</h1></div>
 <div class="tabs" role="group" aria-label="Recorded shelf trial"><button id="adapted">Slotted shelf</button><button id="flat">Original flat shelf</button></div></div>
 <section class="station" aria-label="Recorded QNX and Gazebo transfer">
 <div class="record"><figure><div id="screen"><img id="still" width="3840" height="2160" alt="Recorded Shipping F station carrying the selected carton toward the receiver"><video id="movie" muted playsinline preload="metadata" hidden aria-label="Path-traced replay of the Gazebo transfer"></video>
@@ -170,7 +170,7 @@ async function toggle(){
     if("requestVideoFrameCallback" in movie)movie.requestVideoFrameCallback(next);else requestAnimationFrame(next);
   }else{
     start=performance.now()-index*1000/data.fps;
-    const tick=now=>{if(!playing||session!==token)return;index=Math.min(last,Math.floor((now-start)*data.fps/1000));if(index===last)stop();paint();if(playing)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+    const tick=now=>{if(!playing||session!==token)return;index=Math.max(0,Math.min(last,Math.floor((now-start)*data.fps/1000)));if(index===last)stop();paint();if(playing)requestAnimationFrame(tick)};requestAnimationFrame(tick);
   }
 }
 movie.addEventListener("loadedmetadata",alignVideo);movie.addEventListener("ended",()=>{if(view==="film"&&playing){index=data.cases.native.frames.length-1;stop();paint()}});

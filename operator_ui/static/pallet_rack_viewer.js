@@ -263,9 +263,32 @@ for(const slot of book.slots){
   const path=elementNS("path",{"data-id":slot.id,d:slot.hit+(slot.beam_hit?" "+slot.beam_hit:"")});
   path.addEventListener("click",()=>select(slot.id,"entry"));rackElement("hotspots").append(path);
 }
-for(const key of ["entry","carry","placed"])rackElement(key).onclick=()=>show(key);
-rackElement("rackHome").onclick=()=>show("rack");rackElement("orbitView").onclick=()=>show("orbit");
-rackElement("filmView").onclick=()=>show("film");
+const viewButtons={rackHome:"rack",entry:"entry",carry:"carry",placed:"placed",orbitView:"orbit",filmView:"film"};
+let pendingView=null;
+async function chooseView(button){
+  const next=viewButtons[button.id];
+  if(!next||button.disabled||button.hidden)return;
+  if((view===next&&!loading&&!playing)||(pendingView?.key===next&&pendingView.slot===selected.id))return;
+  const request={key:next,slot:selected.id};pendingView=request;
+  try{await show(next)}finally{if(pendingView===request)pendingView=null}
+}
+for(const id of Object.keys(viewButtons)){
+  const button=rackElement(id);button.onclick=()=>chooseView(button);
+}
+// Touch after an orbit drag can deliver pointerup on a view button without a synthesized click.
+const viewBar=document.querySelector(".views");
+let viewTouch=null;
+viewBar.addEventListener("pointerdown",e=>{
+  const button=e.target.closest("button");
+  if(button&&e.isPrimary&&e.pointerType==="touch")
+    viewTouch={button,id:e.pointerId,x:e.clientX,y:e.clientY,scroll:scrollY};
+});
+viewBar.addEventListener("pointercancel",()=>{viewTouch=null});
+viewBar.addEventListener("pointerup",e=>{
+  const start=viewTouch;viewTouch=null;
+  if(!start||e.pointerId!==start.id||Math.abs(scrollY-start.scroll)>2||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;
+  if(start.button.contains(document.elementFromPoint(e.clientX,e.clientY)))chooseView(start.button);
+});
 movie.addEventListener("ended",()=>{if(view==="film"){stop();index=(selected.film.seq.at(-1)-1)/2;renderFrame()}});
 rackElement("inspect").onclick=()=>show("entry");rackElement("play").onclick=toggle;
 rackElement("stock").onchange=e=>select(e.target.value,"entry");

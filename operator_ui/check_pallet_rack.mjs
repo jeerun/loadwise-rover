@@ -128,6 +128,7 @@ async function stored(r){
   for(const [name,w,mobile] of [["desktop",1440,false],["phone",390,true]]){
     const v=r.views[name];assert.equal(v.width,w);assert.equal(v.touch_emulated,mobile);assert.equal(v.overflow,0);
     assert.deepEqual(Object.keys(v.selections),ids);assert.ok(v.trusted_events>=8);
+    if(mobile)assert.equal(v.cancelled_camera_drag,true);
     for(const id of ids){
       const at=v.selections[id];sample(at,id);assert.equal(at.seq,cases[id].shots[at.view].seq);
       assert.equal(at.image,cases[id].shots[at.view].file);
@@ -167,13 +168,14 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:mobile,maxTouchPoints:2});await cdp("Page.navigate",{url:location});
     await until(()=>evaluate("document.getElementById('rackPhoto')?.naturalWidth===3840&&typeof window.inspectPalletRack==='function'"),"palletized rack shutter and controls");
     if(remote&&!mobile)Object.assign(proof,await evaluate("("+publicSquareIdentity.toString()+")()"));
-    await evaluate("window.trustedRack=0;for(const e of ['click','keydown','pointerup'])document.addEventListener(e,x=>{if(x.isTrusted)trustedRack++},true)");
+    await evaluate("window.trustedRack=0;window.rackInput=[];for(const e of ['click','keydown','pointerup','pointerdown','pointercancel'])document.addEventListener(e,x=>{if(x.isTrusted){trustedRack++;rackInput.push([x.type,x.target.id||x.target.tagName,x.clientX,x.clientY,Math.round(performance.now())]);if(rackInput.length>16)rackInput.shift()}},true)");
     async function input(point){
       if(mobile){await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});}
       else for(const type of ["mousePressed","mouseReleased"])await cdp("Input.dispatchMouseEvent",{type,button:"left",clickCount:1,...point});
     }
     async function tap(id){
-      const pos=await evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});e.scrollIntoView({block:"center",behavior:"instant"});
+      const pos=await evaluate(`(async()=>{const e=document.getElementById(${JSON.stringify(id)});e.scrollIntoView({block:"center",behavior:"instant"});
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         const b=e.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;return e.contains(document.elementFromPoint(x,y))?{x,y}:false})()`);
       assert.ok(pos,id+" cannot receive pointer");await input(pos);
     }
@@ -184,6 +186,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     }
     async function photo(id,bar=false){
       await tap("rackHome");
+      try{
+        await until(()=>evaluate("inspectPalletRack().view==='rack'&&!document.getElementById('hotspots').hasAttribute('hidden')"),"rack visible before physical tap "+id,4000);
+      }catch(error){
+        throw Error(error.message+" "+JSON.stringify(await evaluate("({view:inspectPalletRack().view,scroll:scrollY,scale:visualViewport.scale,button:document.getElementById('rackHome').getBoundingClientRect().toJSON(),events:rackInput})")));
+      }
+      await evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))");
       const row=cases[id].s;
       // Return a real pixel from the visible strip on the original-depth shutter, not from the label bounding box.
       const pos=await evaluate(`(()=>{const svg=document.getElementById('hotspots'),target=svg.querySelector('[data-id="'+${JSON.stringify(id)}+'"]');
@@ -195,8 +203,10 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
             const dx=(x+.5-b.x)/b.width-.5,dy=(y+.5-b.y)/b.height-.5,quality=-(dx*dx+dy*dy);
             if(quality>best){point=[x+.5,y+.5];best=quality}}
           path.remove();if(best===-Infinity)return null}
-        const q=new DOMPoint(...point).matrixTransform(svg.getScreenCTM());return document.elementFromPoint(q.x,q.y)===target?{x:q.x,y:q.y,pixel:point}:null})()`);
-      assert.ok(pos,"Registered "+(bar?"orange label":"carton")+" inaccessible for "+id);
+        const q=new DOMPoint(...point).matrixTransform(svg.getScreenCTM()),hit=document.elementFromPoint(q.x,q.y);
+        return {x:q.x,y:q.y,pixel:point,matched:hit===target,hit:hit?.id||hit?.dataset.id||hit?.tagName,
+          viewport:[visualViewport.offsetLeft,visualViewport.offsetTop,visualViewport.scale],stage:svg.getBoundingClientRect().toJSON()}})()`);
+      assert.ok(pos?.matched,"Registered "+(bar?"orange label":"carton")+" inaccessible for "+id+" "+JSON.stringify(pos));
       await input({x:pos.x,y:pos.y});await until(()=>evaluate("document.getElementById('stock').value==="+JSON.stringify(id)),"physical slot "+id);
       return pos.pixel;
     }
@@ -235,6 +245,9 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
       if(mobile){
         await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[pos]});
         await cdp("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:pos.x+38,y:pos.y-12}]});await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+        // Chrome can classify a second touch only 5 ms after a drag as the same gesture and suppress its click.
+        // Leave time for a finger to reach the remote Stock rack control before the next trusted tap.
+        await new Promise(resolve=>setTimeout(resolve,350));
       }else{
         await cdp("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",clickCount:1,...pos});
         await cdp("Input.dispatchMouseEvent",{type:"mouseMoved",buttons:1,x:pos.x+38,y:pos.y-12});
@@ -242,6 +255,16 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
       }
       const cam=await evaluate("inspectPalletRack().orbit.camera");
       d.camera_drag_m=Math.hypot(...cam.slice(0,3).map((x,i)=>x-d.geometry.orbit.camera[i]));
+      if(mobile&&id==="F-N1-L1-B4"){
+        const xy=await evaluate(`(async()=>{const e=document.getElementById("rackHome");e.scrollIntoView({block:"center",behavior:"instant"});
+          await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));const b=e.getBoundingClientRect();
+          return {x:b.x+b.width/2,y:b.y+b.height/2}})()`);
+        await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[xy]});
+        await cdp("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:xy.x+82,y:xy.y}]});
+        await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+        await new Promise(resolve=>setTimeout(resolve,350));
+        v.cancelled_camera_drag=await evaluate("inspectPalletRack().view==='orbit'");
+      }
       if(!mobile&&id==="F-N2-L3-B5")await screen("orbit.jpg");
     }
     const last="F-N2-L3-B5";

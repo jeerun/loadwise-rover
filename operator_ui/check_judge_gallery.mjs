@@ -61,7 +61,7 @@ async function checkSaved(){
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
   if(hasRackCamera)await checkRackCamera(r.rack_camera);
   if(standalone.includes('id="pickTransfer"')){
-    assert.equal(r.pick_href,"submission/Shipping-Pick.html");
+    assert.equal(r.pick_href,standalone.includes('id="pickTransfer" href="Pallet-Rack.html"')?"submission/Pallet-Rack.html":"submission/Shipping-Forklift.html");
     assert.equal(r.pick_page_sha256,sha(await readFile(path.join(root,r.pick_href))));
   }
   if(standalone.includes('href="QNX-Coverage.html"')){
@@ -70,8 +70,9 @@ async function checkSaved(){
   }
   if(standalone.includes('id="dispatchFleet"')){
     const fleet=await json(path.join(root,rel,"fleet","browser.json"));
-    const separate=standalone.includes('id="dispatchFleet" href="Fleet-Dispatch.html"');
-    assert.equal(r.fleet_href,separate?"submission/Fleet-Dispatch.html":"submission/Factory-Square.html#fleet");
+    const integrated=standalone.includes('id="dispatchFleet" href="Pallet-Fleet.html"');
+    const separate=integrated||standalone.includes('id="dispatchFleet" href="Fleet-Dispatch.html"');
+    assert.equal(r.fleet_href,integrated?"submission/Pallet-Fleet.html":separate?"submission/Fleet-Dispatch.html":"submission/Factory-Square.html#fleet");
     if(separate)assert.equal(r.fleet_operations_sha256,sha(await readFile(path.join(root,r.fleet_href))));
     assert.deepEqual(r.fleet_snapshots,Object.fromEntries(["desktop.jpg","desktop-plan.jpg"].map(name=>[name,fleet.images[name]])));
     assert.equal(r.phone_fleet_links,2);
@@ -156,7 +157,7 @@ if(!args.includes("--check")){
     if(hasRackCamera)await openRackCamera("desktop");
     if(standalone.includes('id="pickTransfer"')){
       proof.pick_href=await evaluate("document.getElementById('pickTransfer').getAttribute('href')");
-      assert.equal(proof.pick_href,"submission/Shipping-Pick.html");
+      assert.equal(proof.pick_href,standalone.includes('id="pickTransfer" href="Pallet-Rack.html"')?"submission/Pallet-Rack.html":"submission/Shipping-Forklift.html");
       const response=await fetch(origin+"/"+proof.pick_href);
       assert.equal(response.status,200);
       proof.pick_page_sha256=sha(Buffer.from(await response.arrayBuffer()));
@@ -208,11 +209,11 @@ if(!args.includes("--check")){
     }
     if(standalone.includes('id="dispatchFleet"')){
       proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
-      if(proof.fleet_href==="submission/Fleet-Dispatch.html"){
+      if(["submission/Fleet-Dispatch.html","submission/Pallet-Fleet.html"].includes(proof.fleet_href)){
         const response=await fetch(origin+"/"+proof.fleet_href);
         assert.equal(response.status,200);
         proof.fleet_operations_sha256=sha(Buffer.from(await response.arrayBuffer()));
-        assert.equal(proof.fleet_operations_sha256,manifest.fleet_operations_sha256);
+        assert.equal(proof.fleet_operations_sha256,proof.fleet_href==="submission/Pallet-Fleet.html"?manifest.pallet_fleet_sha256:manifest.fleet_operations_sha256);
       }
       proof.fleet_snapshots={};
       for(const name of ["desktop.jpg","desktop-plan.jpg"]){

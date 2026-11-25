@@ -40,6 +40,19 @@ jobs:
           python -m gazebo_bridge.check_floor_lift
           python -m gazebo_bridge.check_shipping_door --check --negative
           python -m gazebo_bridge.check_shipping_pick --check
+          python -m gazebo_bridge.check_shipping_mobile_pick --check
+          python -m gazebo_bridge.check_shipping_pallet_pick --check
+          python -m gazebo_bridge.check_shipping_matrix --geometry
+          python -m gazebo_bridge.check_shipping_matrix --check
+          python -m gazebo_bridge.check_shipping_matrix --repetitions --check
+          python -m isaac_bridge.check_pallet_shutters --check
+          python -m operator_ui.export_pallet_rack --check
+          node operator_ui/check_pallet_rack.mjs --check
+          node operator_ui/check_pallet_rack.mjs --check-public
+          python -m scripts.capture_factory_trailer --check
+          python -m operator_ui.export_mobile_shipping --check
+          node operator_ui/check_mobile_shipping.mjs --check
+          node operator_ui/check_mobile_shipping.mjs --check-public
           python -m runtime.shipping_pick
           python -m runtime.replay_shipping_pick
           python -m isaac_bridge.capture_shipping_pick --check

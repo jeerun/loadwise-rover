@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -34,9 +35,14 @@ def item_html(root, item):
     link = ""
     if item.get("replay"):
         replay = item["replay"]
-        if not re.fullmatch(r"[A-Za-z0-9_-]+\.html(?:#[A-Za-z0-9_./-]+)?", replay):
+        location = urlsplit(replay)
+        local_page = re.fullmatch(r"[A-Za-z0-9_-]+\.html", location.path)
+        query = location.query.split("&") if location.query else []
+        if (location.scheme or location.netloc or not local_page
+                or any(not re.fullmatch(r"[A-Za-z0-9_-]+=[A-Za-z0-9_-]+", field) for field in query)
+                or not re.fullmatch(r"[A-Za-z0-9_./-]*", location.fragment)):
             raise ValueError(f"Expected a local study page for {item['id']}")
-        if not (root / "submission" / replay.partition("#")[0]).is_file():
+        if not (root / "submission" / location.path).is_file():
             raise FileNotFoundError(replay)
         link = f'<a class="replay" href="{escape(replay)}" aria-label="Open study for {title}">Open study</a>'
     return f'''<article class="coverage-item" data-item="{item["id"]}" id="item-{item["id"]}">

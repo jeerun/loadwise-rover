@@ -104,6 +104,8 @@ def recorded_case(name,stats):
 def add_camera(result,camera_dir,trial_dir):
     camera=camera_verify(camera_dir,trial_dir)
     film,still=camera["film"],camera["still"]
+    require((camera_dir/film["file"]).stat().st_size<=24*1024*1024,
+            "Registered film exceeds the site asset limit; generate a verified streaming rendition for "+result["slot"])
     frames=result["frames"]
     require(result["run"]==camera["run_id"] and result["slot"]==camera["slot"] and
             len(frames)==len(film["observations"]) and

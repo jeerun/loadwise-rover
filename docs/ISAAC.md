@@ -1,5 +1,33 @@
 # Isaac Sim · current capture and physical feasibility
 
+The all-pallet installation reads each carton and all four pieces of its separate timber carrier from the selected trial's SDF. The original continuous orange beams, individual labels and both racks are visible in the overview. Each address has three shutters registered to its own native run. The fixed-view upper-tier film samples every eighth 50 Hz measurement at 25 fps, giving exactly four times simulated speed. The camera covers the full mast and wheels at both ends of the approach. Isaac advances its renderer with physics paused. [Optical construction](../isaac_bridge/pallet_rack_optics.py) · [Capture and independent shutter checks](../isaac_bridge/capture_pallet_rack.py)
+
+The selected carton, pallet and truck use their measured link poses at each exposure. Each address opens in a fresh Kit process with its own SDF, receiver and thirty registered carton/pallet pairs. Each shutter includes a 16-bit camera-depth image and the thirty pairs' USD world positions. Multiple addresses passed to `--slots` launch independent processes in sequence. An earlier renderer reused one stage and left previously delivered cartons visible in other bays' photographs. The sealed upper-tier film was captured in its own process; the film receipt preserves that capture's source revision.
+
+After acquiring the native matrix, run the following with the registered factory hall and stock export in place. The first command captures the two 4K stock photographs. The second captures all per-address shutters and the continuous film. Use a fresh output directory to keep another camera edition.
+
+```powershell
+$kit = Join-Path $env:USERPROFILE "isaac62/python.bat"
+$addresses = (Get-Content results/endurance-v2/shipping-pallet-matrix/plan.json -Raw | ConvertFrom-Json).conditions
+& $kit -m isaac_bridge.capture_pallet_rack
+& $kit -m isaac_bridge.capture_pallet_rack --slots @addresses --movie F-N2-L3-B5 --ffmpeg (Get-Command ffmpeg).Source
+.venv/Scripts/python.exe -m isaac_bridge.capture_pallet_rack --check
+.venv/Scripts/python.exe -m isaac_bridge.capture_pallet_rack --check --slots @addresses
+.venv/Scripts/python.exe -m isaac_bridge.check_pallet_shutters
+.venv/Scripts/python.exe -m isaac_bridge.check_pallet_shutters --check
+```
+
+Across the thirty receiver positions, 20,589 image-space depth rays passed through the expected carton surface on entry. At placement all 20,589 matched its measured surface. The checker uses recorded link poses to locate the active load and checks the world positions of neighboring stock at every exposure. [Image-depth and world-position evidence](../results/endurance-review/pallet-rack/isolation.json)
+
+The Shipping F forklift films register each truck link, the selected printed carton and, for B4, the independent timber pallet against a sampled Gazebo pose. The B4 scene retains the full shelf boards and orange beams, and reads the relocated manifest table position and timber pallet geometry from its recorded SDF. The GPU renders with the physics timeline paused. Each bay has its own UHD still, 25 fps film and camera receipt. [Editable optical scene](../isaac_bridge/mobile_shipping_scene.py) · [B4 pallet and table](../isaac_bridge/pallet_shipping_scene.py)
+
+On the Windows presentation workstation run the following from the repository root after preparing the registered hall and stock scene exports used by `isaac_bridge.capture_shipping_stock`. Choose a new output directory and pass the installed FFmpeg executable. FFprobe must be in the same directory. Change the trial path to `results/endurance-v2/shipping-mobile-pick/native` or `native-east` for the slotted shelf runs.
+
+```powershell
+& "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_mobile_shipping --trial results/endurance-v2/shipping-pallet-pick/native --out build/b4-review --ffmpeg (Get-Command ffmpeg).Source
+python -m isaac_bridge.capture_mobile_shipping --check --trial results/endurance-v2/shipping-pallet-pick/native --out build/b4-review
+```
+
 The twin-forklift photograph uses the actual 24 link transforms at sample 525 of the aligned Gazebo workcell. Both forklifts and their free pallets share one camera and one simulation time of 5.25 s. Isaac Sim 6.2 rendered the 3840 × 2160 frame on the workstation RTX 5080. The offline chart embeds its 1440 × 810 rendition and opens the same QNX reply when the photograph is selected. Recheck it with `python -m isaac_bridge.capture_twin_forklift --check`. [Camera and optics](../results/endurance-review/factory-square/twin-optics/) · [Inspect the measurement](../submission/Twin-Lifts.html)
 
 The station-transfer experiments use Gazebo Sim 8 / DART on the host and a native QNX OS 8.0.0 controller. Isaac Sim 6.2.0 on a Windows RTX 5080 supplies the optics. Each render repositions the vehicle from the recorded Gazebo link transforms while the Isaac physics timeline is paused. The job sheet and overlay use the original QNX and plant data. [Factory evidence](../results/endurance-v2/README.md) · [Native motion path](ENDURANCE_NATIVE.md)

@@ -9,27 +9,27 @@
   "actions": [
     {
       "selector": "#fleetStockPick",
-      "sim_s": 0.16659999999999991
+      "sim_s": 0.16669999999999985
     },
     {
       "selector": "#fleetShift",
-      "sim_s": 0.1945
+      "sim_s": 0.19450000000000003
     },
     {
       "selector": "#palletWorkcell",
-      "sim_s": 1.3565999999999976
+      "sim_s": 1.2953999999999988
     },
     {
       "selector": "#palletClose",
-      "sim_s": 8.301499999999931
+      "sim_s": 8.312599999999879
     }
   ],
   "takes": {
     "workcell": {
       "file": "workcell.mp4",
-      "sha256": "8050495b771709d8984df86ae31d21ae322af7bca4ff68dc9b6b0f85566b8685",
-      "captured": 116,
-      "represented_s": 9.948226633333334,
+      "sha256": "ddbeeb51d8cc3117b5d49e512101d0f78dbae014b9994487556671eb31ab5ee9",
+      "captured": 119,
+      "represented_s": 9.965464333333333,
       "history": [
         {
           "order": 1,
@@ -58,9 +58,9 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1835,
-          "loaded_at": 3.3835,
-          "arrived_at": 9.212186956521734
+          "requested_at": 0.18340000000000012,
+          "loaded_at": 3.3834000000000004,
+          "arrived_at": 9.212286956521734
         },
         {
           "order": 2,
@@ -89,8 +89,8 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1835,
-          "loaded_at": 4.1835
+          "requested_at": 0.18340000000000012,
+          "loaded_at": 4.1834
         },
         {
           "order": 3,
@@ -119,8 +119,8 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1835,
-          "loaded_at": 4.1835
+          "requested_at": 0.18340000000000012,
+          "loaded_at": 4.1834
         },
         {
           "order": 4,
@@ -149,7 +149,7 @@
             "source_href": "Industrial-Scout.html#native-transfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1835
+          "requested_at": 0.18340000000000012
         },
         {
           "order": 5,
@@ -178,8 +178,8 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1835,
-          "loaded_at": 3.3835
+          "requested_at": 0.18340000000000012,
+          "loaded_at": 3.3834000000000004
         }
       ],
       "arrivals": [
@@ -190,16 +190,18 @@
           "to": "shipping",
           "seq": 49,
           "run_id": "square-dispatch-4f26b7cb870805aa",
-          "arrived_at": 9.212186956521734
+          "arrived_at": 9.212286956521734
         }
       ],
-      "clock": 11.548700000000043
+      "clock": 11.404200000000033
     }
   },
   "browser": "Chrome/157.0.8103.80",
   "workcell": {
     "address": "F-N2-L3-B5",
     "run": "matrix-pick-6b9d0d6f8e5bd174",
+    "page": "submission/Pallet-Rack.html",
+    "page_sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718",
     "retained_orders": [
       [
         1,
@@ -233,8 +235,8 @@
       ]
     ],
     "clock_s": [
-      0.2445,
-      11.565400000000045
+      0.23909999999999995,
+      11.415200000000032
     ]
   }
 }

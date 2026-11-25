@@ -82,6 +82,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{
       assert.equal(identity.address,address);
       assert.equal(identity.run,native.run_id);
       proof.workcell=identity;
+      proof.workcell.page="submission/Pallet-Rack.html";
+      proof.workcell.page_sha256=sha(await readFile(resolve(proof.workcell.page)));
     }],[8,()=>click("#palletClose")]]);
     assert.ok(!await evaluate("document.getElementById('palletWorkcellDialog').open"));
     const after=await state();

@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,25 @@ GROUPS = (
               "With a crossing cart, it stopped and subsequently docked."),
     )),
     ("handling", "Lifting and workstations", (
+        Entry("shipping-pallet-matrix", "Retrieve a pallet by rack, tier and bay", V2 + "shipping-pallet-matrix/report.json",
+              "Resolve the addressed world, command finite drive and lift forces, and wait for measured rack clearance before lowering the load to travel height.",
+              "Gazebo measures a separately free pallet and carton, four rolling wheel contacts, both fork contacts and the receiving rails. Each address starts a separate aligned trial.",
+              "The QNX guest issued {decisions:,} replies in {addresses} independent address trials. "
+              "{parked} ended with the forklift parked after release. The highest measured mast travel was {peak:.3f} m.",
+              "Pallet-Rack.html?carton=F-N2-L3-B5&view=carry", run="cases.F-N2-L3-B5.run_id", extra=V2 + "shipping-pallet-matrix/F-N2-L3-B5/native.json"),
+        Entry("shipping-pallet", "Lift a separately supported carton from the intact rack", V2 + "shipping-pallet-pick/report.json",
+              "Check the pallet pocket and carton support, limit wheel and mast forces, then release only after the receiver takes the pallet.",
+              "The guest received separate poses for the carton and pallet. Gazebo measured the changing contacts at the full timber board, both tines and receiving rails. This layout moves the manifest table south to open the bay.",
+              "A free {r[cases][native][carton_mass_kg]:g} kg carton rode on a separate {r[cases][native][pallet_mass_kg]:g} kg pallet for "
+              "{r[cases][native][measured_horizontal_travel_m]:.3f} m. The same native executable held the bare carton on the original board.",
+              "Shipping-Forklift.html", run="cases.native.run_id", extra=V2 + "shipping-pallet-pick/native/native.json"),
+        Entry("shipping-forklift", "Drive a forklift to the selected carton", V2 + "shipping-mobile-pick/report.json",
+              "Admit the selected shelf and aisle, then use wheel and fork contact to govern drive and mast forces through pickup, reverse carry and release.",
+              "The QNX 8.0 x86-64 guest sent both effort commands every 20 ms of simulation. Gazebo applied wheel torque and mast force and measured the free carton at its receiving rails.",
+              "The forklift carried the {r[cases][native][carton_mass_kg]:g} kg carton from B1 and B5 in separate trials. "
+              "Their measured horizontal displacements were {r[cases][native][measured_horizontal_travel_m]:.3f} and "
+              "{r[cases][native-east][measured_horizontal_travel_m]:.3f} m. The guest also held the flat shelf, blocked aisle and upper shelf.",
+              "Shipping-Forklift.html", run="cases.native.run_id", extra=V2 + "shipping-mobile-pick/native/native.json"),
         Entry("shipping-pick", "Retrieve a selected Shipping F carton", V2 + "shipping-pick/report.json",
               "Check the slot and fork opening, then command reach and mast force through insertion, lift, withdrawal and placement.",
               "A QNX 8.0 x86-64 guest controlled the guided fork station. Gazebo applied both forces and measured contact on the free carton, tines and receiver.",
@@ -206,6 +226,8 @@ def build_coverage(root: Path) -> dict:
     for group_id, title, entries in GROUPS:
         items = []
         for entry in entries:
+            if entry.id == "shipping-pallet-matrix" and not (root / "submission/Pallet-Rack.html").exists():
+                continue
             if entry.id in identifiers:
                 raise ValueError(f"Duplicate QNX responsibility {entry.id}")
             identifiers.add(entry.id)
@@ -223,6 +245,42 @@ def build_coverage(root: Path) -> dict:
                 if relative.suffix == ".json":
                     values["r" if relative == path else "extra"] = json.loads(content)
             record = values["r"]
+            if entry.id == "shipping-pallet-matrix":
+                guest, cases = values["extra"], record["cases"]
+                slots={f"F-N{rack}-L{tier}-B{bay}" for rack in (1,2) for tier in (1,2,3) for bay in range(1,6)}
+                if not (set(cases)==slots and len({c["run_id"] for c in cases.values()})==len(slots)
+                        and len({c["world_sha256"] for c in cases.values()})==len(slots)
+                        and guest["run_id"]==cases["F-N2-L3-B5"]["run_id"]
+                        and guest["world_sha256"]==cases["F-N2-L3-B5"]["world_sha256"]
+                        and guest["status"]=="complete" and guest["guest_identity"]["release"]=="8.0.0"
+                        and guest["guest_identity"]["processor"]=="x86_64" and all(
+                            c["mode"]=="QNX" and c["slot"]==slot and c["control_elf_sha256"]==guest["guest_elf_sha256"]
+                            for slot,c in cases.items())):
+                    raise ValueError("The pallet rack needs a native trial bound to every registered address")
+                parked=[c for c in cases.values() if c["phases"][-1]=="PARKED"]
+                values.update(decisions=sum(c["samples"] for c in cases.values()),addresses=len(cases),parked=len(parked),
+                              peak=max(c["maximum_measured_mast_m"] for c in parked))
+            if entry.id == "shipping-pallet":
+                loaded, bare = (record["cases"][k] for k in ("native","native-bare"))
+                guest = values["extra"]
+                if not (guest["mode"] == loaded["mode"] == bare["mode"] == "QNX" and guest["status"] == "complete" and
+                        guest["run_id"] == loaded["run_id"] and bare["run_id"] != loaded["run_id"] and
+                        loaded["world_sha256"] == guest["world_sha256"] and
+                        loaded["control_elf_sha256"] == bare["control_elf_sha256"] == guest["guest_elf_sha256"] and
+                        loaded["phases"][-1] == "PARKED" and bare["phases"] == ["CLEARANCE_HOLD"]):
+                    raise ValueError("Original rack comparison differs from the two native trials")
+            if entry.id == "shipping-forklift":
+                guest = values["extra"]
+                expected = {"native":"PARKED","native-east":"PARKED","native-flat":"CLEARANCE_HOLD",
+                            "native-blocked":"AISLE_HOLD","native-upper":"HEIGHT_HOLD"}
+                cases = record["cases"]
+                if not (guest["mode"] == "QNX" and guest["status"] == "complete" and
+                        guest["guest_identity"]["release"] == "8.0.0" and guest["guest_identity"]["processor"] == "x86_64" and
+                        cases["native"]["run_id"] == guest["run_id"] and cases["native"]["world_sha256"] == guest["world_sha256"] and
+                        len({cases[key]["run_id"] for key in expected}) == len(expected) and
+                        all(cases[key]["phases"][-1] == phase and cases[key]["mode"] == "QNX" and
+                            cases[key]["control_elf_sha256"] == guest["guest_elf_sha256"] for key,phase in expected.items())):
+                    raise ValueError("Wheeled carton results do not identify five registered native trials")
             if entry.id == "shipping-pick":
                 placed, held = (record["cases"][key] for key in ("native","native-flat"))
                 guest = values["extra"]
@@ -248,7 +306,7 @@ def build_coverage(root: Path) -> dict:
             row = {"id": entry.id, "title": entry.title, "decision": entry.decision, "host": entry.host,
                    "measurement": entry.measurement.format(**values), "sources": sources}
             if entry.replay:
-                if not (root / "submission" / entry.replay.split("#", 1)[0]).is_file():
+                if not (root / "submission" / urlsplit(entry.replay).path).is_file():
                     raise ValueError(f"Missing {entry.replay}")
                 row["replay"] = entry.replay
             run = record

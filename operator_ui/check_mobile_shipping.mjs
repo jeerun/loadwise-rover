@@ -145,9 +145,9 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     async function key(id,symbol,code){await evaluate("document.getElementById("+JSON.stringify(id)+").focus()");
       for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key:symbol,code:symbol,windowsVirtualKeyCode:code});}
     async function photoPoint(id,p){
-      const xy=await evaluate(`(()=>{const svg=document.querySelector("#targets"),s=svg.querySelector('[data-id="'+${JSON.stringify(id)}+'"]');
+      const xy=await evaluate(`(()=>{const svg=document.querySelector("#targets");
         svg.scrollIntoView({block:"center",behavior:"instant"});const pt=new DOMPoint(...${JSON.stringify(p)}).matrixTransform(svg.getScreenCTM());
-        return document.elementFromPoint(pt.x,pt.y)===s?{x:pt.x,y:pt.y}:null})()`);
+        return document.elementFromPoint(pt.x,pt.y)?.dataset.id===${JSON.stringify(id)}?{x:pt.x,y:pt.y}:null})()`);
       assert.ok(xy,"Registered photograph pixel must target "+id);await pointer(xy);
     }
     async function photoPick(id,beam=false){
