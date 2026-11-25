@@ -245,6 +245,13 @@ def build():
                          frames=[{k:v[k] for k in ("seq","time_s")} for v in seq["frames"]])
             photos.append(f'<script type="application/octet-stream" id="strip-{tag}">{packed(strip)}</script>')
     data["camera"]=data["cameras"].get("active-1ms")
+    from isaac_bridge.capture_self_right import verify as verify_self_right
+    film_folder=RET/"motion"
+    movie=verify_self_right(film_folder)
+    data["self_right_film"]={k:movie[k] for k in ("run_id","width","height","frame_count","fps","sha256","events_s")}
+    data["self_right_film"]["floor_contact_bits"]=[f["floor_contact_bits"] for f in movie["frames"]]
+    film_bytes=(film_folder/movie["file"]).read_bytes()
+    photos.append(f'<script type="application/octet-stream" id="selfRightFile">{packed(film_bytes)}</script>')
     finish_root=ROOT/"assets/factory-optics/rover-finish-v1"
     data["surface_spec"]=read(finish_root/"materials.json")
     require(set(data["surface_spec"]["bindings"])<=set(linear["materials"]),"Surface finish bound to an unknown part")

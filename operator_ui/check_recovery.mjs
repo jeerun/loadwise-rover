@@ -15,6 +15,11 @@ assert.equal(rec.schema,"loadwise-recovery-desk/1");
 assert.ok(rec.trials["hop-qnx"]&&rec.trials["native-10mm"],"Missing a registered QNX physical experiment");
 assert.equal(rec.cameras["hop-active-1ms"].id,"photo-production-apex");
 assert.ok(rec.cameras["active-1ms"]&&rec.cameras["hop-active-1ms"].sequence,"Missing registered optics");
+const physicalFilm=JSON.parse(await readFile("results/industrial-retention/motion/camera.json","utf8"));
+const movie=Buffer.from(raw.toString().match(/id="selfRightFile">([^<]+)</)[1],"base64");
+assert.equal(sha(movie),physicalFilm.sha256);
+assert.equal(physicalFilm.sha256,rec.self_right_film.sha256);
+assert.equal(physicalFilm.run_id,rec.trials["active-1ms"].run_id);
 const installedMesh=await readFile("results/industrial-linear-hop/production-mechanism.json.gz");
 const stagedMesh=gunzipSync(Buffer.from(raw.toString().match(/id="linearMesh">([^<]+)</)[1],"base64"));
 assert.equal(sha(stagedMesh),sha(gunzipSync(installedMesh)));
@@ -60,6 +65,19 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
   async function snap(n){const r=await cdp("Page.captureScreenshot",{format:"jpeg",quality:89});await writeFile(path.join(out,n+".jpg"),Buffer.from(r.data,"base64"));}
   const query="({seq:+document.querySelector('#stamp').dataset.seq,metrics:document.querySelector('#metrics').innerText,case:document.querySelector('#trial').value,phase:document.querySelector('#phase').innerText,failed:[...document.querySelectorAll('#gates .failed')].map(x=>x.textContent)})";
   assert.ok(await evaluate("document.querySelector('#start').textContent==='Restart' && document.title==='Scout recovery · LoadWise Rover'"));
+  await click("watchSelfRight");
+  await until(()=>evaluate("document.querySelector('#recoveryFilm').open && document.querySelector('#selfRightPlayer').videoWidth===1920"),"recorded 1080p recovery film");
+  assert.equal(await evaluate("document.querySelector('#selfRightPlayer').videoHeight"),1080);
+  assert.ok(Math.abs(await evaluate("document.querySelector('#selfRightPlayer').duration")-physicalFilm.frame_count/physicalFilm.fps)<.001);
+  await evaluate("Array.from(document.querySelector('#filmEvents').children).find(b=>b.textContent==='Struts on floor').click()");
+  await until(()=>evaluate("document.querySelector('#filmState').dataset.seq==='76' && document.querySelector('#filmState').textContent.includes('2/2 struts touching')"),"recorded two-foot phase");
+  await until(()=>evaluate("!document.querySelector('#selfRightPlayer').seeking && document.querySelector('#selfRightPlayer').readyState>=3"),"decoded frame after seek");
+  await evaluate("new Promise(resolve=>setTimeout(resolve,650))");
+  await snap("self-righting");
+  await evaluate("Array.from(document.querySelector('#filmEvents').children).find(b=>b.textContent==='Upright hold').click()");
+  await until(()=>evaluate("document.querySelector('#filmState').dataset.seq==='166' && document.querySelector('#filmState').textContent.includes('0/2 struts touching')"),"first qualified stable pose");
+  await click("closeFilm");
+  assert.ok(await evaluate("!document.querySelector('#recoveryFilm').open && document.querySelector('#selfRightPlayer').paused"));
   if(rec.camera){
     assert.ok(await evaluate("!document.querySelector('#space').disabled && !document.querySelector('#cameraImage').hidden && document.querySelector('#cameraImage').naturalWidth===3840"));
     assert.equal((await evaluate(query)).seq,rec.camera.seq);await snap("station-camera");
@@ -139,7 +157,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
   assert.deepEqual(exceptions,[]);
   const receipt={schema:"loadwise-recovery-browser/1",page_sha256:sha(raw),product:info.product,offline:true,webgl2:true,
     viewports:[[1512,982],[390,844]],camera_sha256:rec.camera?.sha256??null,camera_frame:rec.camera?.seq??null,native_replies:rec.trials["native-10mm"].native.commands,
-    fall_and_upright_frames:[fallen.seq,upright.seq],stalled_threshold_frame:stalled.seq,push_off_peak_frame:push.seq,
+    fall_and_upright_frames:[fallen.seq,upright.seq],self_right_movie_sha256:sha(movie),self_right_movie_frames:physicalFilm.frame_count,
+    stalled_threshold_frame:stalled.seq,push_off_peak_frame:push.seq,
     hop_apex_pose:apex.seq,hop_longest_flight_s:jump.summary.longest_full_vehicle_airborne_s,
     hop_native_wheel_replies:nativeJump?.native.commands??null,hop_native_coast_replies:nativeJump?.native.coast??null,
     hop_registered_shell_sha256:sha(installedMesh),hop_optical_links:Object.keys(finish.replaces).length,

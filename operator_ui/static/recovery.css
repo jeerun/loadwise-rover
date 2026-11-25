@@ -596,3 +596,36 @@ details dd {
 .scene:has(#stage[hidden]) #caseMarker {
   display: none;
 }
+
+#events #watchSelfRight {
+  color: #141c18;
+  border-color: #dfad70;
+  background: #e9b877;
+}
+#recoveryFilm {
+  width: min(92vw, 1050px);
+  max-height: 94dvh;
+  overflow: auto;
+  border: 1px solid #617067;
+  color: #e6eee9;
+  background: #18211e;
+  padding: 0;
+}
+#recoveryFilm::backdrop { background: #07100de6; }
+#recoveryFilm>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .65rem .85rem;
+}
+#selfRightPlayer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1310;
+}
+#recoveryFilm .filmLegend { flex-wrap: wrap; font-size: .875rem; }
+#filmState { font-variant-numeric: tabular-nums; }
+#recoveryFilm #filmEvents { justify-content: flex-start; flex-wrap: wrap; }
+#filmEvents button { padding: .40rem .6rem; }

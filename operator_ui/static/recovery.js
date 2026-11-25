@@ -134,6 +134,37 @@
     if(in3D&&stage)stage.position(trial,f);else section(f);trend();
   }
   function pause(){playing=false;el("play").textContent="Play";}
+  const film=records.self_right_film,player=el("selfRightPlayer"),filmDialog=el("recoveryFilm");
+  const filmStages=[
+    ["Cart approach",0],["Cart impact",film.events_s.impact_s],["Fallen",film.events_s.first_settled_fall_s],
+    ["Struts on floor",records.camera.time_s],["Wheel catch",film.events_s.first_wheel_catch_s],
+    ["Upright hold",film.events_s.continuous_qualified_upright_from_s],
+  ];
+  const filmIndex=()=>Math.min(film.frame_count-1,Math.floor(player.currentTime*film.fps+1e-7));
+  function reportFilm(){
+    const stamp=(filmIndex()+1)/film.fps;
+    const name=filmStages.filter(([,t])=>t<=stamp+1e-8).at(-1)[0];
+    const mask=film.floor_contact_bits[filmIndex()], feet=((mask&1)?1:0)+((mask&2)?1:0);
+    el("filmState").textContent=name+" · "+stamp.toFixed(2)+" s · "+feet+"/2 struts touching";
+    el("filmState").dataset.seq=String(filmIndex()+1);
+  }
+  function showFilm(play){
+    pause();
+    if(!player.getAttribute("src")){
+      const bytes=Uint8Array.from(atob(el("selfRightFile").textContent.trim()),v=>v.charCodeAt(0));
+      player.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+      player.preload="auto";player.load();
+    }
+    if(!filmDialog.open)filmDialog.showModal();
+    if(play)player.play().catch(()=>{});
+  }
+  for(const [label,t] of filmStages){
+    const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.onclick=()=>{player.pause();player.currentTime=Math.max(0,Math.ceil(t*film.fps-1e-8)-1)/film.fps+.0001;};
+    el("filmEvents").append(b);
+  }
+  player.ontimeupdate=reportFilm;player.onseeked=reportFilm;player.onloadedmetadata=reportFilm;
+  el("closeFilm").onclick=()=>filmDialog.close();filmDialog.onclose=()=>player.pause();
   function go(index){i=Math.max(0,Math.min(trial.frames.length-1,index));paint();}
   function jump(t){
     pause();if(inCamera)view(!el("space").disabled);let j=trial.frames.findIndex(f=>f[0]>=t-1e-7);go(j<0?trial.frames.length-1:j);
@@ -150,6 +181,10 @@
     el("events").replaceChildren();
     for(const [text,time] of items){if(time==null)continue;const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=()=>jump(time);el("events").append(b);}
     if(camera?.sequence){const b=document.createElement("button");b.type="button";b.textContent="Photo sequence ↗";b.onclick=()=>openPhoto(true);el("events").append(b);}
+    if(mode==="impact"&&trial.run_id===film.run_id){
+      const b=document.createElement("button");b.type="button";b.id="watchSelfRight";
+      b.textContent="Watch self-righting";b.onclick=()=>showFilm(true);el("events").append(b);
+    }
     if(mode==="hop"&&document.getElementById("finishReview")){
       const b=document.createElement("button");b.type="button";b.textContent="Finish inspection";
       b.onclick=()=>{const target=el("finishReview");if(target.tagName==="DETAILS")target.open=true;target.scrollIntoView({block:"start"});};el("events").append(b);
@@ -234,6 +269,11 @@
   if(initial==="hop-qnx"&&records.trials[initial]){switchMode("hop");select(initial);}
   else if(initial==="finishReview")switchMode("hop");
   else switchMode(Object.hasOwn(selectors,initial)?initial:"impact");
+  if(initial==="self-right")showFilm(false);
+  window.addEventListener("hashchange",()=>{
+    if(location.hash!=="#self-right"||filmDialog.open)return;
+    switchMode("impact");showFilm(false);
+  });
   try{stage=await recoveryStage(unpack,records);paint();}
   catch(err){el("space").disabled=true;el("space").title="3D unavailable on this browser";if(!inCamera)view(false);console.warn("Using the side elevation:",err.message);}
   document.body.dataset.ready="true";
