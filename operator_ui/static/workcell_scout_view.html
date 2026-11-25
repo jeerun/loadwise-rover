@@ -1,0 +1,103 @@
+<div class="transfer-view-tools" id="transfer-3d">
+  <div role="group" aria-label="Transfer view">
+    <button id="relayOrbitOpen" type="button" aria-pressed="false">Inspect arms in 3D</button>
+    <button id="relayPlaneOpen" type="button" aria-pressed="true">Side trace</button>
+    <button id="relayHome" type="button" hidden>Reset camera</button>
+  </div>
+  <output id="relayOrbitStatus" aria-live="polite"></output>
+</div>
+<canvas id="relayOrbit" tabindex="0" hidden aria-label="Two-wheel Scout and free case. Drag or use arrow keys to orbit; plus and minus zoom."></canvas>
+<style>
+.transfer-view-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem;padding:.4rem 0}
+.transfer-view-tools>div{display:flex;gap:.25rem;flex-wrap:wrap}
+.transfer-view-tools button{font:inherit;font-size:.84rem;padding:.38rem .66rem;color:#dae3df;background:#29363a;border:1px solid #5a6968;cursor:pointer}
+.transfer-view-tools [aria-pressed=true]{color:#151d1d;background:#dddacb;border-color:#dddacb}
+#relayOrbitStatus{font:normal .77rem ui-monospace,monospace;color:#c2cecc}
+#relayOrbit{display:block;width:100%;height:clamp(275px,48vw,540px);touch-action:none;background:#9da6a1}
+#relayOrbit[hidden],#relayDrawing[hidden],#relayHome[hidden]{display:none}
+#relayOrbit:focus-visible{outline:2px solid #f2a56c;outline-offset:2px}
+</style>
+<script type="application/octet-stream" id="relayOrbitMesh"><!-- MODEL --></script>
+<script type="application/octet-stream" id="relayOrbitMotion"><!-- MOTION --></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const $=id=>document.getElementById(id),canvas=$("relayOrbit"),plane=$("relayDrawing"),status=$("relayOrbitStatus");
+  let scenePromise,paint,showing=false;
+  async function text(id){
+    const bytes=Uint8Array.from(atob($(id).textContent.trim()),v=>v.charCodeAt(0));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+  async function openScene(){
+    const [art,motion,engine]=await Promise.all([text("relayOrbitMesh").then(JSON.parse),text("relayOrbitMotion").then(JSON.parse),
+      window.THREE?null:text("threeSource")]);
+    if(!window.THREE){const tag=document.createElement("script");tag.text=engine;document.head.append(tag);}
+    if(art.run_id!==motion.run_id||art.model_id!==motion.model)throw Error("Transfer mesh and motion identity differ.");
+    const T=window.THREE,renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=T.SRGBColorSpace;
+    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    const scene=new T.Scene();scene.background=new T.Color(0xa3b3ad);scene.fog=new T.FogExp2(0xa3b3ad,.18);
+    scene.add(new T.HemisphereLight(0xf3f5fa,0x8e816b,1.65));
+    const sun=new T.DirectionalLight(0xffe1b8,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+    Object.assign(sun.shadow.camera,{left:-1.8,right:1.8,top:1.6,bottom:-1.6,near:.1,far:11});
+    sun.position.set(2.1,-2.5,3.3);sun.shadow.normalBias=.001;scene.add(sun,sun.target);
+    const bounce=new T.DirectionalLight(0xd7eaf8,1);bounce.position.set(-1,1,2);scene.add(bounce);
+    const source=factoryShopLight(T),generator=new T.PMREMGenerator(renderer);
+    const environment=generator.fromEquirectangular(source);scene.environment=environment.texture;generator.dispose();source.dispose();
+    const links=Object.fromEntries(motion.links.map(name=>{const group=new T.Group();group.name=name;scene.add(group);return [name,group]}));
+    const tooling=factoryGripperMechanism(T,links,{mechanism:art});
+    if(tooling.replacedLinks.length!==15)throw Error("Missing measured articulated links.");
+    const cube=new T.BoxGeometry(1,1,1);
+    for(const fixture of motion.fixtures)for(const entry of fixture.visuals){
+      if(entry.type!=="box")throw Error("Unsupported receiving fixture shape.");
+      const material=new T.MeshStandardMaterial({color:new T.Color(...entry.color.slice(0,3)),roughness:fixture.name==="floor"?.75:.47,
+        metalness:fixture.name==="floor"?.08:.47});
+      const mesh=new T.Mesh(cube,material);mesh.scale.fromArray(entry.size);mesh.position.fromArray(entry.pose);
+      mesh.quaternion.fromArray(entry.pose,3);mesh.receiveShadow=true;mesh.castShadow=fixture.name!=="floor";links[fixture.name].add(mesh);
+    }
+    const camera=new T.PerspectiveCamera(37,1,.014,25),aim=new T.Vector3();
+    camera.up.set(0,0,1);
+    let az=-.82,pitch=.23,range=1.84,drag;
+    function draw(){
+      if(!showing||!canvas.clientWidth||!canvas.clientHeight)return;
+      const frame=motion.frames[Number($("relayFrame").value)], [seq,time,poses]=frame;
+      for(const [i,name] of motion.links.entries()){links[name].position.fromArray(poses[i]);links[name].quaternion.fromArray(poses[i],3);}
+      const body=links.body.position, casePosition=links.specimen.position;
+      aim.copy(body).lerp(casePosition,.36);aim.z=.49;
+      const width=canvas.clientWidth,height=canvas.clientHeight;
+      renderer.setSize(width,height,false);camera.aspect=width/height;
+      const d=range*Math.max(1,1.18/camera.aspect);
+      camera.position.set(aim.x+d*Math.cos(az)*Math.cos(pitch),aim.y+d*Math.sin(az)*Math.cos(pitch),aim.z+d*Math.sin(pitch));
+      camera.lookAt(aim);camera.updateProjectionMatrix();renderer.render(scene,camera);
+      Object.assign(canvas.dataset,{seq:String(seq),time:String(time),run:motion.run_id,links:String(motion.links.length),
+        specimen:casePosition.toArray().join(","),shoulder:links.upper_l.position.toArray().join(",")});
+    }
+    $("relayHome").onclick=()=>{az=-.82;pitch=.23;range=1.84;draw()};
+    canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+    canvas.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.009;pitch=Math.max(.06,Math.min(1.30,pitch+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];draw()};
+    canvas.onpointerup=canvas.onpointercancel=()=>{drag=null};
+    canvas.onkeydown=e=>{
+      if(!["ArrowLeft","ArrowRight","ArrowDown","ArrowUp","+","=","-"].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==="ArrowLeft"||e.key==="ArrowRight")az+=e.key==="ArrowLeft"?-.12:.12;
+      else if(e.key==="ArrowDown"||e.key==="ArrowUp")pitch=Math.min(1.30,Math.max(.06,pitch+(e.key==="ArrowUp"?.08:-.08)));
+      else range=Math.min(3,Math.max(.9,range*(e.key==="-"?1.1:.9)));
+      draw();
+    };
+    new ResizeObserver(draw).observe(canvas);
+    new MutationObserver(draw).observe($("relayClock"),{childList:true,subtree:true});
+    return draw;
+  }
+  async function select(three){
+    showing=three;canvas.hidden=!three;plane.hidden=three;$("relayHome").hidden=!three;
+    $("relayOrbitOpen").setAttribute("aria-pressed",String(three));$("relayPlaneOpen").setAttribute("aria-pressed",String(!three));
+    if(!three){status.textContent="";return}
+    status.textContent="Opening recorded poses…";
+    try{scenePromise??=openScene();paint=await scenePromise;if(showing){paint();status.textContent="Recorded transfer · drag to orbit"}}
+    catch(e){await select(false);status.textContent="3D unavailable · "+e.message}
+  }
+  $("relayOrbitOpen").onclick=()=>select(true);$("relayPlaneOpen").onclick=()=>select(false);
+  function followHash(){if(location.hash==="#transfer-3d"){select(true);$("transfer-3d").scrollIntoView()}}
+  window.addEventListener("hashchange",followHash);followHash();
+});
+</script>
