@@ -1,0 +1,252 @@
+{
+  "run_id": "linear-hop-9526490bf9850b00",
+  "seq": 46,
+  "time_s": 1.84,
+  "width": 3840,
+  "height": 2160,
+  "file": "apex.jpg",
+  "sha256": "f33c413a99c8ff02ad684e5f1925f6c555f6a902d2866491dd092c2c64925615",
+  "mode": "HOST REFERENCE",
+  "source": "results/industrial-linear-hop/active-1ms",
+  "source_files_sha256": {
+    "contact-packets.json.gz": "f5dd3512a89f87d6cc5ed0a7c2d9c198a900e1b5c92bdd58cad531539408c09e",
+    "control.ndjson.gz": "4600f04d4a7cabe19b45aa35b9a8ff5f5f2099e220e4c0765274fdd8ab50df98",
+    "frames.ndjson.gz": "7e0a2db60fe6b2a0d8fb93d4798b2a9772ddc6a6a2f858421e29c37d104aea23",
+    "geometry.json": "ea726bebf808abd7efc7b61189376c6cee88e9bbcd910e964e484b057047fe0a",
+    "world.sdf": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed"
+  },
+  "mechanism_sha256": "8e7c2771d3b6ad073e909965aa188313640a627a772c282b9f8d23c2f6d7c5c8",
+  "source_code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "operator_ui/bake_industrial_scout.py": "7189bdac08d0d4aec0d92c220122274e66e0f2861ff97ccd30fc9334de48fb60",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/scout_factory_station.py": "16246c634c2152f60cf9f8d942240c34f8dbc8661b65d2afcf928fbbc90a0890",
+    "isaac_bridge/capture_recovery_contact.py": "f8e5c8682b8dd85d6b3a45a0b683fe4c729ffe91f59829a55b677518e536c217"
+  },
+  "optical_assets": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63"
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "samples_setting": 320,
+  "camera": {
+    "eye_m": [
+      2.1,
+      -1.06,
+      0.385
+    ],
+    "target_m": [
+      0.02,
+      0,
+      0.437
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "focal_length_mm": 43.0,
+    "links": [
+      "body",
+      "left",
+      "left_foot",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "right",
+      "right_foot",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ],
+    "link_material_batches": 74,
+    "instances": 325,
+    "optical_backdrop": {
+      "kind": "Optical maintenance cell",
+      "front_face_x_m": -0.534,
+      "nearest_physical_pickup_link": "/World/Rig/source",
+      "collision": false
+    }
+  },
+  "station": {
+    "name": "Line-side kitting and assembly",
+    "authored_geometry": "Original optical dressing",
+    "door_leaf_height_m": 2.016,
+    "work_surface_top_m": 0.9,
+    "bin_inside_width_m": 0.38,
+    "workstation_center_xy_m": [
+      -1.62,
+      3.62
+    ],
+    "floor_height_m": 0.0,
+    "observed_contact": "Gazebo raw source and robot"
+  },
+  "telemetry": {
+    "t": 1.84,
+    "phase": "retract",
+    "x_m": 0.0001038212583509905,
+    "vx_mps": -0.025588449703673542,
+    "pitch_deg": 1.030339871132251,
+    "minimum_collider_z_m": 0.12130191908006249,
+    "min_tire_z_m": 0.12130191908006249,
+    "min_foot_z_m": 0.2164540147980619,
+    "slider_m": [
+      0.0009167148887092104,
+      0.0009167148887092169
+    ],
+    "slider_rate_mps": [
+      -0.08467765458187013,
+      -0.08467765458187085
+    ],
+    "slider_force_n": [
+      2.8540714910804175,
+      2.8540714910804486
+    ],
+    "mechanical_power_w": [
+      -0.24167607987367062,
+      -0.24167607987367531
+    ],
+    "wheel_torque_nm": 0.0
+  },
+  "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e",
+  "full_resolution_solver": {
+    "whole_machine_airborne": true,
+    "terminal_balance": true,
+    "full_vehicle_airborne_intervals_s": [
+      [
+        1.734,
+        1.978
+      ]
+    ],
+    "longest_full_vehicle_airborne_s": 0.244,
+    "max_minimum_whole_machine_gap_m": 0.12297847749015574,
+    "apex_time_s": 1.822,
+    "maximum_lower_tyre_floor_gap_m": 0.12297847749015574,
+    "maximum_foot_force_n": 750.0,
+    "peak_abs_motor_power_w": 850.0,
+    "peak_abs_pitch_deg": 1.9546225234776948,
+    "end_wheel_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "end_max_abs_speed_mps": 0.004614218494801151,
+    "first_shoe_ground_contact_s": {
+      "left": 1.114,
+      "right": 1.114
+    },
+    "first_drive_s": 1.55
+  },
+  "photographic_gap_m": 0.12130191908006249,
+  "sequence": {
+    "file": "jump-sequence.jpg",
+    "sha256": "bff5e681d5391da333bea639b81876ea1c41666101c8f630011db1b2bcd9ab45",
+    "width": 3840,
+    "height": 720,
+    "panel_size": [
+      1280,
+      720
+    ],
+    "sequence": "Powered feet / highest sampled flight / wheel landing",
+    "frames": [
+      {
+        "seq": 42,
+        "time_s": 1.68,
+        "telemetry": {
+          "t": 1.68,
+          "phase": "push",
+          "x_m": 0.0024943034658347404,
+          "vx_mps": 2.3346108342509053e-06,
+          "pitch_deg": -0.00018461674001982016,
+          "minimum_collider_z_m": -6.091463941454434e-07,
+          "min_tire_z_m": 0.038655854893613825,
+          "min_foot_z_m": -6.091463941454434e-07,
+          "slider_m": [
+            0.1356562964882129,
+            0.1356562964882201
+          ],
+          "slider_rate_mps": [
+            0.8480733793610082,
+            0.8480733793609351
+          ],
+          "slider_force_n": [
+            750.0,
+            750.0
+          ],
+          "mechanical_power_w": [
+            636.0550345207562,
+            636.0550345207013
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "5c4b83362a4ebabad162d0ceffc2c88faf46d522ce504da0e1a59d6339b6ba71"
+      },
+      {
+        "seq": 46,
+        "time_s": 1.84,
+        "telemetry": {
+          "t": 1.84,
+          "phase": "retract",
+          "x_m": 0.0001038212583509905,
+          "vx_mps": -0.025588449703673542,
+          "pitch_deg": 1.030339871132251,
+          "minimum_collider_z_m": 0.12130191908006249,
+          "min_tire_z_m": 0.12130191908006249,
+          "min_foot_z_m": 0.2164540147980619,
+          "slider_m": [
+            0.0009167148887092104,
+            0.0009167148887092169
+          ],
+          "slider_rate_mps": [
+            -0.08467765458187013,
+            -0.08467765458187085
+          ],
+          "slider_force_n": [
+            2.8540714910804175,
+            2.8540714910804486
+          ],
+          "mechanical_power_w": [
+            -0.24167607987367062,
+            -0.24167607987367531
+          ],
+          "wheel_torque_nm": 0.0
+        },
+        "pose_sha256": "b630fffe80786cdf2a0af134951244c245eed8545af0fe03aff841ffc895a46e"
+      },
+      {
+        "seq": 50,
+        "time_s": 2.0,
+        "telemetry": {
+          "t": 2.0,
+          "phase": "retract",
+          "x_m": -0.001630251092189974,
+          "vx_mps": 0.020909971183522204,
+          "pitch_deg": 1.933956159551478,
+          "minimum_collider_z_m": -0.0007000246748553318,
+          "min_tire_z_m": -0.0007000246748553318,
+          "min_foot_z_m": 0.07574817076151037,
+          "slider_m": [
+            0.018820756376854157,
+            0.01882075637685471
+          ],
+          "slider_rate_mps": [
+            0.0885910362245892,
+            0.08859103622458275
+          ],
+          "slider_force_n": [
+            -105.84112641985463,
+            -105.84112641985695
+          ],
+          "mechanical_power_w": [
+            -9.376575064712668,
+            -9.37657506471219
+          ],
+          "wheel_torque_nm": 1.8807316273267511
+        },
+        "pose_sha256": "783716ed33dc6b03db7c7853623593f7854f6c1f1577d8bdc8a489cdebdc2767"
+      }
+    ]
+  }
+}
