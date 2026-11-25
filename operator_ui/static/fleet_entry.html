@@ -1,0 +1,33 @@
+<main><div class="mast fleetMast">
+  <div><h1><span class="dispatchOn">Fleet dispatch</span><span class="dispatchOff">Factory floor</span></h1>
+  <p class="fleetDirections dispatchOn">Select a robot and a destination, or start a shift.</p></div>
+  <div id="fleetLaunch" class="dispatchOn"></div>
+</div>
+<div class="workspace"><section id="drawing" aria-label="Factory map">
+<div class="toolbar fleetTools">
+  <button type="button" id="whole" aria-label="Fit whole site">Fit map</button>
+  <div class="modes" aria-label="Map projection"><button type="button" data-mode="orbit">3D map</button><button type="button" data-mode="plan">2D plan</button></div>
+  <details id="viewTools"><summary>Other views</summary><div class="toolMenu">
+    <button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false"><span class="dispatchOn">Route planner</span><span class="dispatchOff">Fleet dispatch</span></button>
+    <button type="button" id="railMode" aria-controls="railPanel" aria-pressed="false">Freight rail</button>
+    <button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Drive the aisle</button>
+  </div></details>
+  <output id="focusName">Departments A–F</output>
+</div>
+<script>
+(() => {
+  const menu = document.getElementById("viewTools");
+  menu.addEventListener("click", event => {
+    if (event.target.closest("button")) menu.open = false;
+  });
+  document.addEventListener("click", event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (menu.open && event.key === "Escape") {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+})();
+</script>

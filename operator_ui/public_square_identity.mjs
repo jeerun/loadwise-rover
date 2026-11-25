@@ -1,8 +1,11 @@
 // Preserve the full network digest. Recognize only the narrow, trailing Cloudflare JS detector.
-export async function publicSquareIdentity(){
-  const response=await fetch(location.pathname,{credentials:"omit",cache:"reload"});
-  if(!response.ok)throw Error("Public map unavailable");
-  const raw=await response.arrayBuffer(),html=new TextDecoder().decode(raw);
+export async function publicSquareIdentity(raw){
+  if(raw===undefined){
+    const response=await fetch(location.pathname,{credentials:"omit",cache:"reload"});
+    if(!response.ok)throw Error("Public map unavailable");
+    raw=await response.arrayBuffer();
+  }
+  const html=new TextDecoder().decode(raw);
   const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),v=>v.toString(16).padStart(2,"0")).join("");
   const wire=await digest(raw),suffix="</body></html>\n",start=html.lastIndexOf("<script>");
   let origin=html,edgeBytes=0;

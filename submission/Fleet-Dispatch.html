@@ -167,13 +167,80 @@ body[data-rail] .mapLegend>span:not(#mapUnit){display:none}
 .railPinLeader[hidden]{display:none}
 @media(max-width:660px){body[data-fleet=true] #railPin{min-width:44px;min-height:30px}}
 @media(max-width:660px){.toolbar{flex-wrap:wrap}.railActions button,.railJob select{min-height:42px}#railPin{font-size:10px}}
+
+body.fleetEdition{background:#101b1c;color:#edf0e8}
+.fleetEdition header{background:#142122;border-bottom-color:#344549}
+.fleetEdition .brand b{background:#edae6a;color:#1d2727}
+.fleetEdition main{max-width:1740px;margin-inline:auto;padding:clamp(9px,2vw,24px) clamp(10px,2.8vw,48px) 22px}
+.fleetEdition .mast{margin:0 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fleetEdition .mast h1{margin:0;font-size:clamp(34px,4.3vw,64px);line-height:1.04}
+.fleetDirections{font:14px/1.45 system-ui,sans-serif;color:#bdcac7;margin:5px 0 0}
+.fleetEdition:not([data-fleet=true]) .dispatchOn,.fleetEdition[data-fleet=true] .dispatchOff{display:none}
+#fleetLaunch .fleetPresets{display:flex;margin:0;gap:8px}
+#fleetLaunch button{min-height:44px;padding:9px 15px;border:1px solid #71837e;border-radius:4px;font:650 14px/1.2 system-ui,sans-serif;background:#223232;color:#eaf0e9}
+#fleetLaunch #fleetShift{background:#efb575;border-color:#efb575;color:#192324}
+#fleetLaunch button:disabled{background:#263535;color:#9baaa5;border-color:#516361;cursor:not-allowed}
+.fleetEdition .workspace{background:#19282a;border-color:#3c5052;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,390px);align-items:start}
+.fleetEdition #drawing{background:#162527;min-width:0}
+.fleetEdition #map{background:radial-gradient(ellipse at 52% 44%,#526568 0%,#34484c 57%,#25363a 100%)}
+.fleetEdition aside{min-width:0;background:#19292b;border-color:#435658}
+.fleetEdition #fleetPanel{background:#19292b;color:#eef2ea;border-top:0}
+.fleetEdition .fleetHeading h2{font-size:22px}
+.fleetEdition #fleetRoster button{border-color:#435557;background:#203030;color:#eef3ec}
+.fleetEdition #fleetRoster button[aria-pressed=true]{color:#fff7e8;background:#303c38;border-color:#f1b875}
+.fleetEdition .fleetTools{align-items:center;justify-content:flex-start;gap:8px;padding:6px 9px;background:#233336;border-bottom:1px solid #46575b;position:relative;z-index:5;overflow:visible}
+.fleetTools button,.fleetTools summary{box-sizing:border-box;min-height:38px;touch-action:manipulation}
+.fleetTools .modes{border:1px solid #516466;border-radius:4px;display:flex;padding:1px}
+.fleetEdition .fleetTools .modes [data-mode]{padding-inline:12px;border:0;border-radius:2px}
+.fleetEdition #viewTools{position:relative;margin:0;padding:0;border:0;color:inherit}
+#viewTools summary{display:flex;align-items:center;gap:7px;cursor:pointer;font:600 13px/1.2 system-ui;padding:6px 9px;color:#ecf0e9;list-style:none}
+#viewTools summary::-webkit-details-marker{display:none}
+#viewTools summary::after{content:"";width:6px;height:6px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+#viewTools[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#viewTools .toolMenu{position:absolute;z-index:12;top:calc(100% + 5px);right:0;min-width:158px;background:#1a292c;border:1px solid #607275;border-radius:4px;padding:4px;box-shadow:0 8px 16px #070f1165;display:grid;gap:2px}
+#viewTools:not([open]) .toolMenu{display:none}
+#viewTools .toolMenu button{width:100%;min-height:42px;text-align:left;background:transparent;color:#e7ece8;border:0}
+#viewTools .toolMenu button:hover,#viewTools .toolMenu button:focus-visible{background:#334444}
+.fleetTools #focusName{margin-left:auto;font:12px system-ui;color:#c0cdca}
+.fleetEdition .mapLegend{background:#1c2a2d;color:#c8d4cf;border-top:1px solid #3f5052}
+@media(max-width:800px){.fleetEdition .workspace{grid-template-columns:1fr}.fleetEdition .mast h1{font-size:40px}.fleetEdition .fleetTools button,.fleetEdition .fleetTools summary{min-height:44px}}
+@media(max-width:620px){.fleetEdition main{padding:10px 7px 20px}.fleetEdition .mast{display:grid;gap:10px;margin:0 3px 11px}.fleetEdition .mast h1{font-size:35px}.fleetDirections{font-size:13px;margin-top:3px}#fleetLaunch .fleetPresets{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fleetLaunch button{font-size:13px;padding-inline:7px}.fleetEdition .fleetTools{gap:3px;padding:2px 4px;flex-wrap:nowrap}.fleetEdition .fleetTools .modes [data-mode]{padding-inline:9px}#viewTools{margin-left:auto!important}.fleetEdition .fleetTools #focusName{display:none}#viewTools summary{font-size:12px;padding:4px 6px}.fleetEdition #fleetPanel{padding:11px}.fleetEdition .workspace{border-radius:3px}}
+@media(prefers-reduced-motion:reduce){.fleetEdition *{scroll-behavior:auto!important}}
 </style></head>
-<body><header><a class="brand" href="Mixed-Floor.html"><b>///</b><strong>LoadWise</strong> Rover</a><span class="sectionName">Operations</span><nav aria-label="Factory evidence"><a href="Factory-Photographs.html">4K photographs</a><a class="shippingLink" href="Shipping-F.html">Door replay ↗</a></nav></header>
-<main><div class="mast"><div><p class="eyebrow">Dispatch / site planning</p><h1>Factory floor</h1></div>
-<div class="registry"><strong>36 × 36 <small>m</small></strong><span>Two production banks · Six departments</span></div></div>
-<div class="workspace"><section id="drawing" aria-label="Factory map"><div class="toolbar"><div>
-<button type="button" id="whole" aria-label="Fit whole site">Whole site</button><button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Shipping aisle</button><output id="focusName">Departments A–F</output></div>
-<div class="modes"><button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false">Fleet dispatch</button><button type="button" id="railMode" aria-controls="railPanel" aria-pressed="false">Freight rail</button><button type="button" data-mode="orbit">3D orbit</button><button type="button" data-mode="plan">2D plan</button></div></div>
+<body class="fleetEdition"><header><a class="brand" href="Mixed-Floor.html"><b>///</b><strong>LoadWise</strong> Rover</a><span class="sectionName">Operations</span><nav aria-label="Factory evidence"><a href="Factory-Photographs.html">4K photographs</a><a class="shippingLink" href="Shipping-F.html">Door replay ↗</a></nav></header>
+<main><div class="mast fleetMast">
+  <div><h1><span class="dispatchOn">Fleet dispatch</span><span class="dispatchOff">Factory floor</span></h1>
+  <p class="fleetDirections dispatchOn">Select a robot and a destination, or start a shift.</p></div>
+  <div id="fleetLaunch" class="dispatchOn"></div>
+</div>
+<div class="workspace"><section id="drawing" aria-label="Factory map">
+<div class="toolbar fleetTools">
+  <button type="button" id="whole" aria-label="Fit whole site">Fit map</button>
+  <div class="modes" aria-label="Map projection"><button type="button" data-mode="orbit">3D map</button><button type="button" data-mode="plan">2D plan</button></div>
+  <details id="viewTools"><summary>Other views</summary><div class="toolMenu">
+    <button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false"><span class="dispatchOn">Route planner</span><span class="dispatchOff">Fleet dispatch</span></button>
+    <button type="button" id="railMode" aria-controls="railPanel" aria-pressed="false">Freight rail</button>
+    <button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Drive the aisle</button>
+  </div></details>
+  <output id="focusName">Departments A–F</output>
+</div>
+<script>
+(() => {
+  const menu = document.getElementById("viewTools");
+  menu.addEventListener("click", event => {
+    if (event.target.closest("button")) menu.open = false;
+  });
+  document.addEventListener("click", event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (menu.open && event.key === "Escape") {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+})();
+</script>
 <div id="map"><canvas id="world" aria-label="Three-dimensional site. Drag to orbit, use arrow keys to rotate or select a department." tabindex="0"></canvas><canvas id="diagram" aria-label="Registered department plan and route" hidden></canvas><div id="pins"></div>
 <output id="mapCaption">Loading layout…</output></div>
 <div class="mapLegend"><span><i class="legendRoute"></i>Approved path</span><span><i class="legendBlocked"></i>Closed link</span><span id="mapUnit"><i id="scaleBar"></i><output id="scaleLabel">metres</output></span></div>
@@ -4284,6 +4351,8 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     <p class="fleetNote">QNX approves routes. Travel, pickup and placement use the browser simulation clock. The handling links open separately recorded physical trials.</p>
     <div id="fleetNativeLifts"></div>
     <details><summary>Order history</summary><ol id="fleetHistory"></ol></details>`;
+  const launch=$("fleetLaunch");
+  if(launch){launch.append(panel.querySelector(".fleetPresets"));panel.querySelector(".fleetHeading h2").textContent="Vehicles & orders";}
   const style=document.createElement("style");style.textContent=`
     #fleetPanel{color:#e4e9df;background:#192520;border-top:3px solid #efb069;padding:14px 16px;min-width:0}
     #fleetPanel h2{font-size:25px;color:#f3f0e7}#fleetPanel .eyebrow{color:#a9b5af}#fleetPanel[hidden],#fleetLayer[hidden]{display:none}
@@ -4322,8 +4391,31 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
       #fleetLayer .fleetStationPin::after{content:"";position:absolute;inset:-7px}#fleetLayer .fleetCarPin{min-height:26px;min-width:34px;transform:translate(-65%,calc(-100% - 10px))}
       #fleetRoster{grid-template-columns:repeat(2,minmax(0,1fr))}#fleetRoster button{grid-template-columns:26px 1fr;gap:3px 6px;padding:5px}#fleetRoster small{grid-column:2}}
     @media(max-width:700px){#fleetRoster [data-fleet-eta]{grid-column:1/-1}#fleetArrivals button,.fleetHeading #fleetShift{min-height:44px}}
+    #fleetLayer .fleetCarPin[aria-pressed=true]{background:#201c15;border:2px solid #ffd18c;color:#fff2db;z-index:1;box-shadow:0 0 0 1px #24231b,0 2px 5px #0009}
+    #fleetLayer .fleetCarPin[aria-pressed=true] b{color:#ffe0a2}
+    #fleetSelectionRing{position:absolute;width:30px;height:15px;box-sizing:border-box;border:2px solid #ffcb77;border-radius:50%;
+      transform:translate(-50%,-50%);box-shadow:0 0 0 1px #29302a, inset 0 0 0 1px #363b31;pointer-events:none}
+    #fleetMapFocus{display:none}
+    body[data-fleet=true] #fleetMapFocus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+      gap:12px;box-sizing:border-box;background:#1c272b;color:#f1f3ef;border-left:3px solid #efb568;padding:8px 12px;min-width:0}
+    .fleetFocusCode{display:grid;place-items:center;font:750 14px/1 ui-monospace,monospace;min-width:38px;height:32px;
+      border:1px solid #9f865f;color:#ffd598;border-radius:3px}
+    .fleetMapReadout{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;min-width:0;font:500 12px/1.3 system-ui}
+    #fleetMapUnit{font-size:14px;font-weight:700;color:#f2f3ec}
+    #fleetMapRoute{color:#d0d8d8}#fleetMapStatus{color:#ffd399;font-variant-numeric:tabular-nums}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder{display:inline-flex;position:static;align-items:center;justify-content:center;
+      min-height:44px;min-width:80px;box-sizing:border-box;margin:0;padding:6px 11px;border:1px solid #72817f;border-radius:4px;
+      color:#f5f5ee;background:#303d40;font:650 12px/1.2 system-ui;cursor:pointer}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder:is([data-action=next],[data-action=place]){background:#f4bd75;border-color:#efb46b;color:#202527}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder:disabled{background:#2d3537;border:1px dashed #727c7c;color:#afb9b8;cursor:not-allowed}
+    #fleetMapFocus button:focus-visible{outline:2px solid #ffe9b8;outline-offset:2px}
+    @media(max-width:700px){body[data-fleet=true] #fleetMapFocus{gap:7px;padding:7px 8px}
+      .fleetMapReadout{display:grid;gap:1px;font-size:11px}.fleetFocusCode{min-width:32px;font-size:12px}
+      #fleetMapUnit{font-size:13px}#fleetSelectionRing{width:22px;height:12px}
+      body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder{min-width:70px;max-width:100px;padding:6px 8px}}
   `;document.head.append(style);
   const layer=document.createElement("div");layer.id="fleetLayer";layer.hidden=true;map.append(layer);
+  const ring=document.createElement("span");ring.id="fleetSelectionRing";ring.setAttribute("aria-hidden","true");layer.append(ring);
   const loadRigs=new Map(),placedRigs=new Map();
   function detachCarrierCase(base){
     // The hall archive batches geometry by material. Split just the case
@@ -4380,6 +4472,53 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function choose(id){selected=id;const a=model.actors.get(id);if(a.station===destination)destination=site.stations.find(s=>s.id!==a.station).id;paint(true);}
   const orders=typeof installSquareFleetOrders==="function"?installSquareFleetOrders({panel,site,units:[...model.actors.values()],shipping,changed:()=>paint(true)}):null;
+  const focus=document.createElement("section");focus.id="fleetMapFocus";focus.setAttribute("aria-label","Selected vehicle");
+  focus.innerHTML='<b class="fleetFocusCode"></b><div class="fleetMapReadout"><strong id="fleetMapUnit"></strong><span id="fleetMapRoute"></span><span id="fleetMapStatus"></span></div>';
+  map.after(focus);
+  const code=focus.firstChild,unitName=$("fleetMapUnit"),stationName=$("fleetMapRoute"),activity=$("fleetMapStatus");
+  const mapAction=$("fleetEditMapOrder");
+  if(mapAction){
+    const edit=mapAction.onclick;focus.append(mapAction);
+    mapAction.onclick=()=>{
+      const a=model.actors.get(selected);
+      if(mapAction.dataset.action==="place"){
+        if(model.place(a.id)){paint(true);render();}
+      }else if(mapAction.dataset.action==="next"){
+        const event=model.arrivals().find(e=>e.order===a.job?.ordinal);
+        if(event)nextOrder(event);
+      }else edit();
+    };
+  }
+  function changeText(node,text){if(node.textContent!==text)node.textContent=text;}
+  function updateMapFocus(a){
+    const h=model.handlingState(a),eta=model.eta(a),place=model.placeOption(a);
+    const going=!!a.job&&["Lifting","Loading","Waiting","Moving","QNX hold"].includes(a.state);
+    const station=stations.get(going?a.job.route.destination:a.station);
+    let state=a.state,action="edit",label="Edit order",disabled=false;
+    if(h){
+      state=a.state+" "+h.mass_kg+" kg · "+Math.ceil(h.remaining_s)+" s remaining";action="review";label="View order";
+    }else if(eta!==null){
+      const wait=Math.ceil(a.plan[0].t0-model.time);
+      state=(wait>0?"Starts in "+wait+" s · ":"")+"ETA "+Math.ceil(eta)+" s";action="review";label="View order";
+    }else if(a.state==="Waiting"){
+      state="Waiting for "+(model.actors.get(a.waitFor)?.name||"aisle clearance");action="review";label="View order";
+    }else if(a.state==="Arrived"||a.state==="Placed"){
+      state=a.state==="Placed"?"Placed · vehicle empty":"Arrived"+(a.load?" · "+a.load.mass_kg+" kg aboard":"");
+      if(place&&!place.occupied){action="place";label=place.label;}
+      else{if(place?.occupied)state+=" · Receiver occupied";action="next";label="Next order";}
+    }else if(a.state==="QNX hold"){state="QNX hold · "+a.job.route.reason.replaceAll("_"," ").toLowerCase();}
+    else if(a.state==="Live hold"){state="Live QNX unavailable";}
+    else if(requesting.has(a.id)){state="Awaiting QNX";label="Request sent";disabled=true;}
+    changeText(code,a.code);changeText(unitName,a.name);changeText(activity,state);
+    changeText(stationName,(going?"To ":"At ")+station.department+" · "+station.name);
+    if(focus.dataset.vehicle!==a.id)focus.dataset.vehicle=a.id;
+    if(focus.dataset.state!==a.state)focus.dataset.state=a.state;
+    if(mapAction){
+      changeText(mapAction,label);if(mapAction.dataset.action!==action)mapAction.dataset.action=action;
+      const title=label+" for "+a.name;if(mapAction.getAttribute("aria-label")!==title)mapAction.setAttribute("aria-label",title);
+      if(mapAction.disabled!==disabled)mapAction.disabled=disabled;
+    }
+  }
   const announced=new Set();
   function nextOrder(event){
     const a=model.actors.get(event.vehicle);
@@ -4448,9 +4587,11 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     const c=model.record(selected,destination,opened);
     updateEstimates();
     const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal,v.plan?.[0].t0]))+selected+destination+opened+paused;
-    if(!force&&sig===rendered)return;rendered=sig;
+    if(!force&&sig===rendered){updateMapFocus(a);return;}rendered=sig;
     for(const v of model.actors.values()){
       const b=buttons.get(v.id);b.setAttribute("aria-pressed",String(v.id===selected));
+      pins.get(v.id).setAttribute("aria-pressed",String(v.id===selected));
+      if(v.id===selected)pins.get(v.id).setAttribute("aria-describedby","fleetMapStatus");else pins.get(v.id).removeAttribute("aria-describedby");
       b.children[2].textContent=v.state+(v.job&&["Waiting","Moving"].includes(v.state)?" → "+stations.get(v.job.route.destination).department:"");
       const ticket=v.job?.manifest;
       const abbrev=ticket?stations.get(v.job.route.destination).department+(ticket.shelf_level==="raised"?"↑":ticket.shelf_level==="low"?"↓":""):"";
@@ -4466,6 +4607,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(a.station===destination)destination=$("fleetDestination").value;$("fleetDestination").value=destination;
     const blocked=!!a.plan||!!a.handling||a.state==="Waiting";
     orders?.sync(a,stations.get(destination),blocked||requesting.has(a.id));
+    updateMapFocus(a);
     const proposed=orders?.manifest(a,stations.get(destination));
     if(proposed?.ok&&proposed.source_href){
       const note=$("fleetLoadEvidence"),link=note.querySelector("a");
@@ -4530,6 +4672,9 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function positionPins(){
     if(!active)return;
+    const floor=project(...model.actors.get(selected).xy,.025);
+    ring.hidden=!floor||floor[0]<0||floor[1]<0||floor[0]>map.clientWidth||floor[1]>map.clientHeight;
+    if(!ring.hidden){ring.style.left=floor[0]+"px";ring.style.top=floor[1]+"px";}
     for(const [id,pin] of pins){
       const a=model.actors.get(id),p=a?a.xy:nodes.get(stations.get(id).node),xy=project(...p,a ? .7 : 0);
       pin.hidden=!xy||xy[0]<3||xy[1]<3||xy[0]>map.clientWidth-4||xy[1]>map.clientHeight-4;

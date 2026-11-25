@@ -69,11 +69,17 @@ function verify(v){
     assert.equal(received?.mass_kg,33);
   }
   assert.equal(v.forks_unloaded,true);
+  assert.equal(v.first_screen_actions,true);
+  assert.equal(v.menu_escape,true);
+  assert.equal(v.selected_map_status,true);
+  assert.equal(v.next_from_map,true);
+  assert.equal(v.place_from_map,true);
 }
 async function verifyFile(r){
   for(const k of ["schema","page_sha256","route_run_id","wire_sha256"])assert.equal(r[k],proof[k]);
   if(remote){assert.match(r.source,/^https:\/\/.+\/submission\/Fleet-Dispatch\.html$/);assert.equal(r.application_html_sha256,proof.page_sha256);assert.match(r.served_page_sha256,/^[a-f0-9]{64}$/);}
   for(const [name,width] of [["desktop",1440],["phone",390]]){assert.equal(r.views[name].width,width);verify(r.views[name]);}
+  assert.deepEqual(r.narrow,{width:320,buttons_in_view:true,map_action_in_view:true,overflow:false});
   for(const file of ["dispatch-desktop.jpg","lifting-desktop.jpg","arrived-phone.jpg"]){
     const b=await readFile(join(out,file));assert.equal(b.readUInt16BE(),0xffd8);assert.equal(sha(b),r.images[file]);
   }
@@ -88,7 +94,14 @@ await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
     await cdp("Emulation.setTouchEmulationEnabled",{enabled:mobile,maxTouchPoints:2});
     await cdp("Page.navigate",{url:target});
     await until(()=>evaluate("window.squareFleetInspection?.().active"),"default fleet map");
-    if(remote&&!mobile)Object.assign(proof,await evaluate("("+publicSquareIdentity.toString()+")()"));
+    if(remote){
+      // Sign the main document this visitor actually opened. A second request can hit a different edge cache.
+      const {frameTree:{frame}}=await cdp("Page.getResourceTree");
+      const {content,base64Encoded}=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
+      const identity=await publicSquareIdentity(Buffer.from(content,base64Encoded?"base64":"utf8"));
+      assert.equal(identity.application_html_sha256,proof.page_sha256,"Public navigation must serve the current fleet edition");
+      if(!mobile)Object.assign(proof,identity);
+    }
     await evaluate("window.opsInputs=[];document.addEventListener('click',e=>{if(e.isTrusted){let t=e.target.closest('button');if(t)opsInputs.push(t.id||t.dataset.nextOrder||t.dataset.placeOrder||'button');}},true)");
     const snap=()=>evaluate("({...squareFleetInspection(),labels:Object.fromEntries([...document.querySelectorAll('#fleetRoster [data-fleet-vehicle]')].map(e=>[e.dataset.fleetVehicle,e.querySelector('[data-fleet-eta]').textContent]))})");
     async function tap(selector){
@@ -103,19 +116,33 @@ await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
       await writeFile(join(out,file),bytes);proof.images[file]=sha(bytes);
     }
     const view={width,height};
+    view.first_screen_actions=await evaluate(`['fleetShift','fleetTwinLift'].every(id=>{
+      const e=document.getElementById(id),r=e.getBoundingClientRect();
+      return !!e.closest('#fleetLaunch')&&r.top>=0&&r.bottom<=innerHeight&&r.height>=44;
+    })`);
+    await tap("#viewTools summary");
+    assert.equal(await evaluate("document.getElementById('viewTools').open"),true);
+    for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+    view.menu_escape=await evaluate("!document.getElementById('viewTools').open&&document.activeElement===document.querySelector('#viewTools summary')");
     await tap("#fleetShift");
     await until(async()=>{const s=await snap();return s.vehicles.filter(v=>v.state==="Moving").length>=2&&s.history.length===5;},"five independent route orders");
     await tap("#fleetPause");view.dispatch=await snap();assert.ok(view.dispatch.paused);estimates(view.dispatch);
-    if(!mobile)await shot("dispatch-desktop.jpg",".workspace");
+    const selectedVehicle=view.dispatch.vehicles.find(v=>v.id===view.dispatch.selected);
+    const etaLabel="ETA "+Math.ceil(selectedVehicle.eta_remaining_s)+" s";
+    view.selected_map_status=await evaluate(`(()=>{const el=document.getElementById('fleetMapFocus'),ring=document.getElementById('fleetSelectionRing');
+      return el?.dataset.vehicle===${JSON.stringify(selectedVehicle.id)}&&el.offsetHeight>0&&
+        document.getElementById('fleetMapStatus').textContent.includes(${JSON.stringify(etaLabel)})&&ring?.offsetWidth>0;})()`);
+    if(!mobile)await shot("dispatch-desktop.jpg",".fleetMast");
     await tap('[data-mode="plan"]');const plan=await snap();
     assert.equal(plan.mode,"plan");assert.deepEqual(plan.vehicles,view.dispatch.vehicles);
     view.paused_time=plan.time_s;view.travel_after_pause_frozen=true;view.projection_preserved=true;
     await tap("#fleetPause");
     await until(()=>evaluate("!!document.querySelector('[data-next-order]')"),"first arrival and its next order",120000);
     const event=(await snap()).arrivals[0];view.arrival=event;
-    if(mobile)await shot("arrived-phone.jpg","#fleetArrivals");
-    await tap('[data-next-order="'+event.order+'"]');
+    if(mobile)await shot("arrived-phone.jpg",".fleetTools");
+    assert.equal(event.vehicle,(await snap()).selected);await tap("#fleetEditMapOrder");
     let q=await snap();assert.equal(q.selected,event.vehicle);assert.equal(q.history.length,5);
+    view.next_from_map=await evaluate("document.activeElement===document.getElementById('fleetDestination')");
     assert.equal(q.destination,event.from);
     await tap("#fleetAssign");
     q=await snap();assert.equal(q.history.length,6);view.follow_up=q.history.at(-1);
@@ -133,16 +160,29 @@ await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
     for(let i=0;i<2;i++){
       await until(()=>evaluate("!!document.querySelector('[data-place-order]:not(:disabled)')"),"free receiver at next station");
       const order=await evaluate("Number(document.querySelector('[data-place-order]:not(:disabled)').dataset.placeOrder)");
-      await tap('[data-place-order="'+order+'"]');
+      const arrived=(await snap()).history.find(j=>j.order===order).vehicle;
+      await tap('[data-fleet-actor="'+arrived+'"]');await tap("#fleetEditMapOrder");
       await until(async()=>{const s=await snap();return s.history.find(j=>j.order===order)?.placed_at!==undefined;},"load on receiver");
     }
     const done=await snap();view.placed=done.history.filter(j=>j.placed_at!==undefined);
     view.station_inventory=done.station_inventory;
     view.forks_unloaded=done.vehicles.filter(a=>a.kind==="forklift").every(a=>a.cargo_aboard===null&&a.state==="Placed");
+    view.place_from_map=view.placed.length===2;
     view.trusted=await evaluate("['fleetShift','fleetTwinLift','fleetAssign','fleetPause'].every(id=>opsInputs.includes(id))");
     view.fits=await evaluate("document.documentElement.scrollWidth<=innerWidth+1");
     proof.views[label]=view;verify(view);
   }
+  await cdp("Page.navigate",{url:"about:blank"});
+  await cdp("Emulation.setDeviceMetricsOverride",{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await cdp("Page.navigate",{url:target});
+  await until(()=>evaluate("window.squareFleetInspection?.().active"),"narrow opening map");
+  proof.narrow=await evaluate(`(()=>{
+    const fits=r=>r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&r.height>=44;
+    const buttons_in_view=['fleetShift','fleetTwinLift'].every(id=>fits(document.getElementById(id).getBoundingClientRect()));
+    const c=document.getElementById('fleetEditMapOrder');c.scrollIntoView({block:'nearest',behavior:'instant'});
+    const r=c.getBoundingClientRect();
+    return {width:innerWidth,buttons_in_view,map_action_in_view:fits(r)&&c.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),overflow:document.documentElement.scrollWidth>innerWidth+1};
+  })()`);
   assert.deepEqual(exceptions,[]);
 });
 await verifyFile(proof);await writeFile(join(out,"browser.json"),JSON.stringify(proof,null,2)+"\n");console.log("PASS five ETAs, occupied bay, arrival, next job, two concurrent lifts and explicit placement",proof.page_sha256);

@@ -486,6 +486,8 @@ def expanded_assets(archive,prefix=""):
     if prefix+"submission/Fleet-Dispatch.html" in archive.namelist():
         studio_code+=("submission/Fleet-Dispatch.html","operator_ui/static/square_fleet_dispatch.4241f42d.js.gz",
                       "operator_ui/check_fleet_operations.mjs","scripts/judge_fleet_edition.py")
+        if b'<body class="fleetEdition">' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
+            studio_code+=("operator_ui/static/fleet_entry.html","operator_ui/static/fleet_entry.css")
     if prefix+"submission/Twin-Lifts.html" in archive.namelist():
         studio_code+=("submission/Twin-Lifts.html","operator_ui/static/twin_lifts.html","operator_ui/export_twin_lifts.py",
                       "operator_ui/check_twin_lifts.mjs","runtime/twin_forklift.cpp","runtime/twin_forklift.py",

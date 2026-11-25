@@ -240,6 +240,8 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     <p class="fleetNote">QNX approves routes. Travel, pickup and placement use the browser simulation clock. The handling links open separately recorded physical trials.</p>
     <div id="fleetNativeLifts"></div>
     <details><summary>Order history</summary><ol id="fleetHistory"></ol></details>`;
+  const launch=$("fleetLaunch");
+  if(launch){launch.append(panel.querySelector(".fleetPresets"));panel.querySelector(".fleetHeading h2").textContent="Vehicles & orders";}
   const style=document.createElement("style");style.textContent=`
     #fleetPanel{color:#e4e9df;background:#192520;border-top:3px solid #efb069;padding:14px 16px;min-width:0}
     #fleetPanel h2{font-size:25px;color:#f3f0e7}#fleetPanel .eyebrow{color:#a9b5af}#fleetPanel[hidden],#fleetLayer[hidden]{display:none}
@@ -278,8 +280,31 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
       #fleetLayer .fleetStationPin::after{content:"";position:absolute;inset:-7px}#fleetLayer .fleetCarPin{min-height:26px;min-width:34px;transform:translate(-65%,calc(-100% - 10px))}
       #fleetRoster{grid-template-columns:repeat(2,minmax(0,1fr))}#fleetRoster button{grid-template-columns:26px 1fr;gap:3px 6px;padding:5px}#fleetRoster small{grid-column:2}}
     @media(max-width:700px){#fleetRoster [data-fleet-eta]{grid-column:1/-1}#fleetArrivals button,.fleetHeading #fleetShift{min-height:44px}}
+    #fleetLayer .fleetCarPin[aria-pressed=true]{background:#201c15;border:2px solid #ffd18c;color:#fff2db;z-index:1;box-shadow:0 0 0 1px #24231b,0 2px 5px #0009}
+    #fleetLayer .fleetCarPin[aria-pressed=true] b{color:#ffe0a2}
+    #fleetSelectionRing{position:absolute;width:30px;height:15px;box-sizing:border-box;border:2px solid #ffcb77;border-radius:50%;
+      transform:translate(-50%,-50%);box-shadow:0 0 0 1px #29302a, inset 0 0 0 1px #363b31;pointer-events:none}
+    #fleetMapFocus{display:none}
+    body[data-fleet=true] #fleetMapFocus{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+      gap:12px;box-sizing:border-box;background:#1c272b;color:#f1f3ef;border-left:3px solid #efb568;padding:8px 12px;min-width:0}
+    .fleetFocusCode{display:grid;place-items:center;font:750 14px/1 ui-monospace,monospace;min-width:38px;height:32px;
+      border:1px solid #9f865f;color:#ffd598;border-radius:3px}
+    .fleetMapReadout{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;min-width:0;font:500 12px/1.3 system-ui}
+    #fleetMapUnit{font-size:14px;font-weight:700;color:#f2f3ec}
+    #fleetMapRoute{color:#d0d8d8}#fleetMapStatus{color:#ffd399;font-variant-numeric:tabular-nums}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder{display:inline-flex;position:static;align-items:center;justify-content:center;
+      min-height:44px;min-width:80px;box-sizing:border-box;margin:0;padding:6px 11px;border:1px solid #72817f;border-radius:4px;
+      color:#f5f5ee;background:#303d40;font:650 12px/1.2 system-ui;cursor:pointer}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder:is([data-action=next],[data-action=place]){background:#f4bd75;border-color:#efb46b;color:#202527}
+    body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder:disabled{background:#2d3537;border:1px dashed #727c7c;color:#afb9b8;cursor:not-allowed}
+    #fleetMapFocus button:focus-visible{outline:2px solid #ffe9b8;outline-offset:2px}
+    @media(max-width:700px){body[data-fleet=true] #fleetMapFocus{gap:7px;padding:7px 8px}
+      .fleetMapReadout{display:grid;gap:1px;font-size:11px}.fleetFocusCode{min-width:32px;font-size:12px}
+      #fleetMapUnit{font-size:13px}#fleetSelectionRing{width:22px;height:12px}
+      body[data-fleet=true] #fleetMapFocus #fleetEditMapOrder{min-width:70px;max-width:100px;padding:6px 8px}}
   `;document.head.append(style);
   const layer=document.createElement("div");layer.id="fleetLayer";layer.hidden=true;map.append(layer);
+  const ring=document.createElement("span");ring.id="fleetSelectionRing";ring.setAttribute("aria-hidden","true");layer.append(ring);
   const loadRigs=new Map(),placedRigs=new Map();
   function detachCarrierCase(base){
     // The hall archive batches geometry by material. Split just the case
@@ -336,6 +361,53 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function choose(id){selected=id;const a=model.actors.get(id);if(a.station===destination)destination=site.stations.find(s=>s.id!==a.station).id;paint(true);}
   const orders=typeof installSquareFleetOrders==="function"?installSquareFleetOrders({panel,site,units:[...model.actors.values()],shipping,changed:()=>paint(true)}):null;
+  const focus=document.createElement("section");focus.id="fleetMapFocus";focus.setAttribute("aria-label","Selected vehicle");
+  focus.innerHTML='<b class="fleetFocusCode"></b><div class="fleetMapReadout"><strong id="fleetMapUnit"></strong><span id="fleetMapRoute"></span><span id="fleetMapStatus"></span></div>';
+  map.after(focus);
+  const code=focus.firstChild,unitName=$("fleetMapUnit"),stationName=$("fleetMapRoute"),activity=$("fleetMapStatus");
+  const mapAction=$("fleetEditMapOrder");
+  if(mapAction){
+    const edit=mapAction.onclick;focus.append(mapAction);
+    mapAction.onclick=()=>{
+      const a=model.actors.get(selected);
+      if(mapAction.dataset.action==="place"){
+        if(model.place(a.id)){paint(true);render();}
+      }else if(mapAction.dataset.action==="next"){
+        const event=model.arrivals().find(e=>e.order===a.job?.ordinal);
+        if(event)nextOrder(event);
+      }else edit();
+    };
+  }
+  function changeText(node,text){if(node.textContent!==text)node.textContent=text;}
+  function updateMapFocus(a){
+    const h=model.handlingState(a),eta=model.eta(a),place=model.placeOption(a);
+    const going=!!a.job&&["Lifting","Loading","Waiting","Moving","QNX hold"].includes(a.state);
+    const station=stations.get(going?a.job.route.destination:a.station);
+    let state=a.state,action="edit",label="Edit order",disabled=false;
+    if(h){
+      state=a.state+" "+h.mass_kg+" kg · "+Math.ceil(h.remaining_s)+" s remaining";action="review";label="View order";
+    }else if(eta!==null){
+      const wait=Math.ceil(a.plan[0].t0-model.time);
+      state=(wait>0?"Starts in "+wait+" s · ":"")+"ETA "+Math.ceil(eta)+" s";action="review";label="View order";
+    }else if(a.state==="Waiting"){
+      state="Waiting for "+(model.actors.get(a.waitFor)?.name||"aisle clearance");action="review";label="View order";
+    }else if(a.state==="Arrived"||a.state==="Placed"){
+      state=a.state==="Placed"?"Placed · vehicle empty":"Arrived"+(a.load?" · "+a.load.mass_kg+" kg aboard":"");
+      if(place&&!place.occupied){action="place";label=place.label;}
+      else{if(place?.occupied)state+=" · Receiver occupied";action="next";label="Next order";}
+    }else if(a.state==="QNX hold"){state="QNX hold · "+a.job.route.reason.replaceAll("_"," ").toLowerCase();}
+    else if(a.state==="Live hold"){state="Live QNX unavailable";}
+    else if(requesting.has(a.id)){state="Awaiting QNX";label="Request sent";disabled=true;}
+    changeText(code,a.code);changeText(unitName,a.name);changeText(activity,state);
+    changeText(stationName,(going?"To ":"At ")+station.department+" · "+station.name);
+    if(focus.dataset.vehicle!==a.id)focus.dataset.vehicle=a.id;
+    if(focus.dataset.state!==a.state)focus.dataset.state=a.state;
+    if(mapAction){
+      changeText(mapAction,label);if(mapAction.dataset.action!==action)mapAction.dataset.action=action;
+      const title=label+" for "+a.name;if(mapAction.getAttribute("aria-label")!==title)mapAction.setAttribute("aria-label",title);
+      if(mapAction.disabled!==disabled)mapAction.disabled=disabled;
+    }
+  }
   const announced=new Set();
   function nextOrder(event){
     const a=model.actors.get(event.vehicle);
@@ -404,9 +476,11 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     const c=model.record(selected,destination,opened);
     updateEstimates();
     const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal,v.plan?.[0].t0]))+selected+destination+opened+paused;
-    if(!force&&sig===rendered)return;rendered=sig;
+    if(!force&&sig===rendered){updateMapFocus(a);return;}rendered=sig;
     for(const v of model.actors.values()){
       const b=buttons.get(v.id);b.setAttribute("aria-pressed",String(v.id===selected));
+      pins.get(v.id).setAttribute("aria-pressed",String(v.id===selected));
+      if(v.id===selected)pins.get(v.id).setAttribute("aria-describedby","fleetMapStatus");else pins.get(v.id).removeAttribute("aria-describedby");
       b.children[2].textContent=v.state+(v.job&&["Waiting","Moving"].includes(v.state)?" → "+stations.get(v.job.route.destination).department:"");
       const ticket=v.job?.manifest;
       const abbrev=ticket?stations.get(v.job.route.destination).department+(ticket.shelf_level==="raised"?"↑":ticket.shelf_level==="low"?"↓":""):"";
@@ -422,6 +496,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(a.station===destination)destination=$("fleetDestination").value;$("fleetDestination").value=destination;
     const blocked=!!a.plan||!!a.handling||a.state==="Waiting";
     orders?.sync(a,stations.get(destination),blocked||requesting.has(a.id));
+    updateMapFocus(a);
     const proposed=orders?.manifest(a,stations.get(destination));
     if(proposed?.ok&&proposed.source_href){
       const note=$("fleetLoadEvidence"),link=note.querySelector("a");
@@ -486,6 +561,9 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function positionPins(){
     if(!active)return;
+    const floor=project(...model.actors.get(selected).xy,.025);
+    ring.hidden=!floor||floor[0]<0||floor[1]<0||floor[0]>map.clientWidth||floor[1]>map.clientHeight;
+    if(!ring.hidden){ring.style.left=floor[0]+"px";ring.style.top=floor[1]+"px";}
     for(const [id,pin] of pins){
       const a=model.actors.get(id),p=a?a.xy:nodes.get(stations.get(id).node),xy=project(...p,a ? .7 : 0);
       pin.hidden=!xy||xy[0]<3||xy[1]<3||xy[0]>map.clientWidth-4||xy[1]>map.clientHeight-4;

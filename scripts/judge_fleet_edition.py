@@ -85,6 +85,10 @@ def verify(read, *, public=False):
     require(sha(original) == "14581bfba4bf39b1e7a7cb9f79d3917769180b297ac9915a9f10702e736d8541"
             and original != program and original in retained and program in fleet
             and b'const requested=location.hash||"#fleet";' in fleet, "Incorrect compiled fleet program or entry mode")
+    if b'<body class="fleetEdition">' in fleet:
+        for name in ("fleet_entry.html", "fleet_entry.css"):
+            fragment = read("operator_ui/static/" + name).replace(b"\r\n", b"\n")
+            require(fragment.strip() and fragment in fleet, "Fleet entry differs from its editable source: " + name)
     data = records(fleet)
     require(data == records(retained), "Fleet and the recorded factory disagree on geometry, source routes or evidence")
     planner = json.loads(data)["dispatch"]

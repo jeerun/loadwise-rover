@@ -1,0 +1,38 @@
+body.fleetEdition{background:#101b1c;color:#edf0e8}
+.fleetEdition header{background:#142122;border-bottom-color:#344549}
+.fleetEdition .brand b{background:#edae6a;color:#1d2727}
+.fleetEdition main{max-width:1740px;margin-inline:auto;padding:clamp(9px,2vw,24px) clamp(10px,2.8vw,48px) 22px}
+.fleetEdition .mast{margin:0 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fleetEdition .mast h1{margin:0;font-size:clamp(34px,4.3vw,64px);line-height:1.04}
+.fleetDirections{font:14px/1.45 system-ui,sans-serif;color:#bdcac7;margin:5px 0 0}
+.fleetEdition:not([data-fleet=true]) .dispatchOn,.fleetEdition[data-fleet=true] .dispatchOff{display:none}
+#fleetLaunch .fleetPresets{display:flex;margin:0;gap:8px}
+#fleetLaunch button{min-height:44px;padding:9px 15px;border:1px solid #71837e;border-radius:4px;font:650 14px/1.2 system-ui,sans-serif;background:#223232;color:#eaf0e9}
+#fleetLaunch #fleetShift{background:#efb575;border-color:#efb575;color:#192324}
+#fleetLaunch button:disabled{background:#263535;color:#9baaa5;border-color:#516361;cursor:not-allowed}
+.fleetEdition .workspace{background:#19282a;border-color:#3c5052;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,390px);align-items:start}
+.fleetEdition #drawing{background:#162527;min-width:0}
+.fleetEdition #map{background:radial-gradient(ellipse at 52% 44%,#526568 0%,#34484c 57%,#25363a 100%)}
+.fleetEdition aside{min-width:0;background:#19292b;border-color:#435658}
+.fleetEdition #fleetPanel{background:#19292b;color:#eef2ea;border-top:0}
+.fleetEdition .fleetHeading h2{font-size:22px}
+.fleetEdition #fleetRoster button{border-color:#435557;background:#203030;color:#eef3ec}
+.fleetEdition #fleetRoster button[aria-pressed=true]{color:#fff7e8;background:#303c38;border-color:#f1b875}
+.fleetEdition .fleetTools{align-items:center;justify-content:flex-start;gap:8px;padding:6px 9px;background:#233336;border-bottom:1px solid #46575b;position:relative;z-index:5;overflow:visible}
+.fleetTools button,.fleetTools summary{box-sizing:border-box;min-height:38px;touch-action:manipulation}
+.fleetTools .modes{border:1px solid #516466;border-radius:4px;display:flex;padding:1px}
+.fleetEdition .fleetTools .modes [data-mode]{padding-inline:12px;border:0;border-radius:2px}
+.fleetEdition #viewTools{position:relative;margin:0;padding:0;border:0;color:inherit}
+#viewTools summary{display:flex;align-items:center;gap:7px;cursor:pointer;font:600 13px/1.2 system-ui;padding:6px 9px;color:#ecf0e9;list-style:none}
+#viewTools summary::-webkit-details-marker{display:none}
+#viewTools summary::after{content:"";width:6px;height:6px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+#viewTools[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#viewTools .toolMenu{position:absolute;z-index:12;top:calc(100% + 5px);right:0;min-width:158px;background:#1a292c;border:1px solid #607275;border-radius:4px;padding:4px;box-shadow:0 8px 16px #070f1165;display:grid;gap:2px}
+#viewTools:not([open]) .toolMenu{display:none}
+#viewTools .toolMenu button{width:100%;min-height:42px;text-align:left;background:transparent;color:#e7ece8;border:0}
+#viewTools .toolMenu button:hover,#viewTools .toolMenu button:focus-visible{background:#334444}
+.fleetTools #focusName{margin-left:auto;font:12px system-ui;color:#c0cdca}
+.fleetEdition .mapLegend{background:#1c2a2d;color:#c8d4cf;border-top:1px solid #3f5052}
+@media(max-width:800px){.fleetEdition .workspace{grid-template-columns:1fr}.fleetEdition .mast h1{font-size:40px}.fleetEdition .fleetTools button,.fleetEdition .fleetTools summary{min-height:44px}}
+@media(max-width:620px){.fleetEdition main{padding:10px 7px 20px}.fleetEdition .mast{display:grid;gap:10px;margin:0 3px 11px}.fleetEdition .mast h1{font-size:35px}.fleetDirections{font-size:13px;margin-top:3px}#fleetLaunch .fleetPresets{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fleetLaunch button{font-size:13px;padding-inline:7px}.fleetEdition .fleetTools{gap:3px;padding:2px 4px;flex-wrap:nowrap}.fleetEdition .fleetTools .modes [data-mode]{padding-inline:9px}#viewTools{margin-left:auto!important}.fleetEdition .fleetTools #focusName{display:none}#viewTools summary{font-size:12px;padding:4px 6px}.fleetEdition #fleetPanel{padding:11px}.fleetEdition .workspace{border-radius:3px}}
+@media(prefers-reduced-motion:reduce){.fleetEdition *{scroll-behavior:auto!important}}

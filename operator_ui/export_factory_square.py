@@ -144,6 +144,10 @@ def build(site,art,dispatch,rail=None,*,fleet=False):
         check(values["VIS"].count("const requested=location.hash;") == 1, "Fleet entry selector changed")
         template=template.replace("<title>Factory floor · LoadWise Rover</title>",
                                   "<title>Fleet dispatch · LoadWise Rover</title>")
+        start, end = template.index("<main>"), template.index('<div id="map">')
+        template = template[:start] + (static/"fleet_entry.html").read_text("utf8") + template[end:]
+        template = template.replace("<body>", '<body class="fleetEdition">')
+        values["CSS"] += "\n" + (static/"fleet_entry.css").read_text("utf8")
         values["VIS"]=values["VIS"].replace("const requested=location.hash;",
                                             'const requested=location.hash||"#fleet";')
         if TWIN_PAGE.is_file():
