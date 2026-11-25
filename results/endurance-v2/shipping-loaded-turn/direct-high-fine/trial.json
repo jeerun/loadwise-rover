@@ -1,0 +1,90 @@
+{
+  "schema": "loadwise-shipping-loaded-turn-trial/1",
+  "run_id": "loaded-turn-4b0dee5d92a878bf",
+  "height": "high",
+  "mode": "HOST_DIRECT",
+  "world_sha256": "52e11fa0d9471b8e73e40d55e5f37c1bafd9a4234ce3afb8e81f29975d9d5da1",
+  "step_s": 0.0005,
+  "control_s": 0.02,
+  "samples": 1650,
+  "physics_steps": 66000,
+  "engine": "Gazebo Sim 8 / DART",
+  "host": "Windows-11-10.0.26300-SP0",
+  "donor_run": "matrix-pick-6b9d0d6f8e5bd174",
+  "donor_pose_seq": 1743,
+  "plan_sha256": "6ade167a014ea199ad90cc8f68087d1b6a2c8c6d1306c6ab55b4985b0b409390",
+  "mass_readback_kg": {
+    "rover": {
+      "base": 17.32,
+      "mast_assembly": 60.0,
+      "fork": 6.0,
+      "knuckle_fl": 0.05,
+      "knuckle_fr": 0.05,
+      "knuckle_rl": 0.05,
+      "knuckle_rr": 0.05,
+      "wheel_fl": 0.12,
+      "wheel_fr": 0.12,
+      "wheel_rl": 0.12,
+      "wheel_rr": 0.12
+    },
+    "selected_carton": {
+      "parcel": 12.0
+    },
+    "pallet": {
+      "load": 4.0
+    }
+  },
+  "free_body_gravity": {
+    "selected_carton": {
+      "mass_kg": 12.0,
+      "world_force_n": [
+        0.0,
+        0.0,
+        -117.6798
+      ],
+      "initial_world_com_m": [
+        -7.1054273576e-15,
+        0.890381117443,
+        3.16169992292
+      ]
+    },
+    "pallet": {
+      "mass_kg": 4.0,
+      "world_force_n": [
+        0.0,
+        0.0,
+        -39.2266
+      ],
+      "initial_world_com_m": [
+        -7.105916138973724e-15,
+        0.8903811066622845,
+        2.88194998052
+      ]
+    }
+  },
+  "stop_request_s": 5.5,
+  "raw_contact_messages_received": 329726,
+  "raw_contact_packets": 16698,
+  "contact_retention": "First original nonempty packet of each named collision-pair set per 10 ms",
+  "files": {
+    "actuation.json.gz": "d752e49ea37761f19cdaab67ae9e7894328f41adcba2d128cbb93d26cfe607d5",
+    "contact-packets.json.gz": "fc21ef5fdd3d6b77f7b88b6aed9102e6d3879ea3cea03cbf84b8ab8244fbe41f",
+    "controller.json": "f19d1e975862c71b19a8343bf93ec86548e74edb078545acfc9195aa9a91871d",
+    "poses.json.gz": "3e3e23d9bd0f9948838e2d4e978d868d1f0a93fddaeabf3146b5e8c9001e59f3",
+    "trace.csv": "f8b697b4eab3c662ad13f3499260eeb650a6e82198ced6945b116adf7ef943ca",
+    "world.sdf": "52e11fa0d9471b8e73e40d55e5f37c1bafd9a4234ce3afb8e81f29975d9d5da1"
+  },
+  "source_sha256_lf": {
+    "gazebo_bridge/shipping_loaded_turn.py": "8212c689ab87ea65a2dcb525666bdf7bf96218d9472635239aa6bf22179957de",
+    "gazebo_bridge/shipping_loaded_turn_world.py": "68c2213e96156c32ce424113179ec9eadcad55a45c36b65a74835df53a3f17d6",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/pallet_weight.py": "cfdb66d091b40b587aa213ea7d2e8be9ace0e9dc30c908573a3d5d524ee9456f",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/mixed_floor.py": "293bb890b9a8b2bce7d2ba59fe6f7d27f804a61d06d6bf1c85704dd5435680ee",
+    "gazebo_bridge/shipping_matrix_world.py": "a11b0a6a263a03f265108babe4eef6dada261e54309770418a346ef719c1e3db",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "scripts/provenance.py": "3653045d3c6ace6be4a074e0dced82e65919f060d20514f98afd9a5679057261"
+  }
+}

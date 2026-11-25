@@ -1,0 +1,68 @@
+{
+  "schema": "loadwise-loaded-turn-controller/1",
+  "mode": "QNX",
+  "run_id": "loaded-turn-a2db6f00b5d64ac9",
+  "world_sha256": "71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927",
+  "build": {
+    "target": "QNX x86_64",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/shipping-loaded-turn-qnx",
+      "runtime/shipping_loaded_turn.cpp",
+      "-o",
+      "build/shipping-loaded-turn-qnx/loaded_turn"
+    ],
+    "elf_sha256": "5d3939f1bb98a0adfaad9b62f5310991d473d08f92f2b0bb58070059c055bd28",
+    "registrations": [
+      {
+        "height": "low",
+        "stroke_m": 0.455,
+        "step_s": 0.001,
+        "world_sha256": "30b08784252c7735d73d93b7adcfd92e2a189ab31f2b78725e8439ec1bb6903a"
+      },
+      {
+        "height": "low",
+        "stroke_m": 0.455,
+        "step_s": 0.0005,
+        "world_sha256": "2b3951127c4231bd85c85694bd8682543c33c253ea6ef5c8817fb7c8bb0cfe5e"
+      },
+      {
+        "height": "high",
+        "stroke_m": 2.8317,
+        "step_s": 0.001,
+        "world_sha256": "71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927"
+      },
+      {
+        "height": "high",
+        "stroke_m": 2.8317,
+        "step_s": 0.0005,
+        "world_sha256": "52e11fa0d9471b8e73e40d55e5f37c1bafd9a4234ce3afb8e81f29975d9d5da1"
+      }
+    ],
+    "samples": 1650,
+    "header_sha256": "85155a9f04f07a739c1af033b96060dabff041686a76702732b660bf3f70a7c6",
+    "plan_sha256_lf": "6ade167a014ea199ad90cc8f68087d1b6a2c8c6d1306c6ab55b4985b0b409390",
+    "source_sha256_lf": "a1cc6d77c9eb26681b419cc6142f79cf848029a46b994331d342bf23257446a2",
+    "world_source_sha256_lf": "68c2213e96156c32ce424113179ec9eadcad55a45c36b65a74835df53a3f17d6"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "5d3939f1bb98a0adfaad9b62f5310991d473d08f92f2b0bb58070059c055bd28",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "ready": "LWLT1 READY loaded-turn-a2db6f00b5d64ac9 71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927 173694999",
+  "pid": 173694999,
+  "end": "LWLT1 END loaded-turn-a2db6f00b5d64ac9 1650",
+  "status": "complete"
+}

@@ -45,6 +45,10 @@ jobs:
           python -m gazebo_bridge.check_shipping_matrix --geometry
           python -m gazebo_bridge.check_shipping_matrix --check
           python -m gazebo_bridge.check_shipping_matrix --repetitions --check
+          python -m gazebo_bridge.check_shipping_loaded_turn --check
+          python -m runtime.shipping_loaded_turn
+          python -m runtime.check_shipping_loaded_turn
+          python -m runtime.check_shipping_loaded_turn --replay results/endurance-v2/shipping-loaded-turn/native-low results/endurance-v2/shipping-loaded-turn/native-high
           python -m isaac_bridge.check_pallet_shutters --check
           python -m operator_ui.export_pallet_rack --check
           node operator_ui/check_pallet_rack.mjs --check

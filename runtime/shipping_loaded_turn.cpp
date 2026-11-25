@@ -6,6 +6,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <string>
 #ifdef __QNXNTO__
@@ -16,13 +17,24 @@ namespace {
 constexpr double stopped_speed = 0.022;
 constexpr double steady_mast_rate = 0.035;
 constexpr double travel_tolerance = 0.020;
+constexpr unsigned settle_readings = 10;
+
+double transport_tolerance(double limit) {
+    // The host's 17-digit spelling of 2/3 rounds above the compiled constant
+    // on the guest. Normalize only four representable double steps at the bound.
+    return 4. * (std::nextafter(limit, std::numeric_limits<double>::infinity()) - limit);
+}
+double canonical_request(double value, double limit) {
+    return std::abs(std::abs(value) - limit) <= transport_tolerance(limit)
+        ? std::copysign(limit, value) : value;
+}
 struct Observation {
     double time, request_speed, request_curve, speed, mast, mast_rate;
     bool valid() const {
         const std::array<double,6> fields{time, request_speed, request_curve, speed, mast, mast_rate};
         return std::all_of(fields.begin(), fields.end(), [](double x){ return std::isfinite(x); })
-            && request_speed >= 0. && request_speed <= max_speed
-            && std::abs(request_curve) <= max_curve
+            && request_speed >= 0. && request_speed <= max_speed + transport_tolerance(max_speed)
+            && std::abs(request_curve) <= max_curve + transport_tolerance(max_curve)
             && std::abs(speed) <= 2. && mast >= -0.015 && mast <= mast_limit + 0.015
             && std::abs(mast_rate) <= 1.;
     }
@@ -35,13 +47,18 @@ struct Governor {
     double frozen_height;
     bool started = false;
     bool braking = false;
+    unsigned settled_readings = 0;
     explicit Governor(double start_height): frozen_height(start_height) {}
     Decision evaluate(const Observation& s) {
         const bool request = s.request_speed > 0. || s.request_curve != 0.;
+        const bool at_travel = std::abs(s.mast - travel_height) <= travel_tolerance;
+        if (at_travel && std::abs(s.mast_rate) <= steady_mast_rate)
+            settled_readings = std::min(settle_readings, settled_readings + 1);
+        else
+            settled_readings = 0;
         if (!started && !request) return {"STAND_BY", 0., 0., frozen_height};
         started = true;
-        const bool at_travel = std::abs(s.mast - travel_height) <= travel_tolerance;
-        if (!at_travel || std::abs(s.mast_rate) > steady_mast_rate) {
+        if (settled_readings < settle_readings) {
             if (std::abs(s.speed) > stopped_speed) {
                 if (!braking) frozen_height = std::clamp(s.mast, 0., mast_limit);
                 braking = true;
@@ -51,7 +68,8 @@ struct Governor {
             return {"SET_TRAVEL_HEIGHT", 0., 0., travel_height};
         }
         braking = false;
-        return {request ? "ADMIT" : "STOP", s.request_speed, s.request_curve, travel_height};
+        return {request ? "ADMIT" : "STOP", canonical_request(s.request_speed, max_speed),
+                canonical_request(s.request_curve, max_curve), travel_height};
     }
 };
 }
