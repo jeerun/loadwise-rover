@@ -1,0 +1,67 @@
+{
+  "schema": "loadwise-powered-strut-review/1",
+  "model": "industrial-scout-strut-push-v1",
+  "trials": {
+    "active-1ms": {
+      "run_id": "industrial-push-c6750c296d05c894",
+      "step_s": 0.001,
+      "receipt_sha256": "8872a001b37ea92f69be94f5e18a35c8c4a5ef54b002f5bd80757925ba50d2ab",
+      "whole_machine_airborne": false,
+      "terminal_balance": true,
+      "longest_contact_free_and_clear_s": 0.0,
+      "longest_start_s": null,
+      "longest_end_s": null,
+      "max_lower_tire_floor_gap_m": 4.508325926022572e-06,
+      "max_minimum_whole_machine_gap_m": -7.524519285428966e-09,
+      "max_abs_pitch_deg": 0.05770747924783195,
+      "max_measured_strut_power_w": 15.008379508547943,
+      "max_measured_strut_torque_nm": 145.0,
+      "final_tyre_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "final_peak_speed_mps": 2.5053068460343133e-05
+    },
+    "active-0p5ms": {
+      "run_id": "industrial-push-3dc9e00e0d3d45ec",
+      "step_s": 0.0005,
+      "receipt_sha256": "4e92243d4d36d6cc0d8225eec96660255045103593ffb720b2d3dd2ca600399e",
+      "whole_machine_airborne": false,
+      "terminal_balance": true,
+      "longest_contact_free_and_clear_s": 0.0,
+      "longest_start_s": null,
+      "longest_end_s": null,
+      "max_lower_tire_floor_gap_m": 6.872840667469793e-05,
+      "max_minimum_whole_machine_gap_m": -1.877656599647004e-09,
+      "max_abs_pitch_deg": 0.05772403788082281,
+      "max_measured_strut_power_w": 14.982047248312655,
+      "max_measured_strut_torque_nm": 145.0,
+      "final_tyre_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "final_peak_speed_mps": 3.1118251252024966e-05
+    },
+    "off-1ms": {
+      "run_id": "industrial-push-1d55031fed455e47",
+      "step_s": 0.001,
+      "receipt_sha256": "48af172f008aa04ef7f0a34a718b9c76d5e7d1bf11d87b2fef5906cb50b41fe4",
+      "whole_machine_airborne": false,
+      "terminal_balance": true,
+      "longest_contact_free_and_clear_s": 0.0,
+      "longest_start_s": null,
+      "longest_end_s": null,
+      "max_lower_tire_floor_gap_m": -7.524507586453844e-09,
+      "max_minimum_whole_machine_gap_m": -7.524507586453844e-09,
+      "max_abs_pitch_deg": 0.057792891832702316,
+      "max_measured_strut_power_w": 0.0012020578248747717,
+      "max_measured_strut_torque_nm": 0.17007534101723193,
+      "final_tyre_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "final_peak_speed_mps": 1.1128143413687604e-05
+    }
+  },
+  "mode": "HOST REFERENCE"
+}

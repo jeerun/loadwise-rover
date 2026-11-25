@@ -1,0 +1,37 @@
+{
+  "schema": "loadwise-industrial-push/1",
+  "model": "industrial-scout-strut-push-v1",
+  "run_id": "industrial-push-c6750c296d05c894",
+  "enabled": true,
+  "step_s": 0.001,
+  "mode": "HOST REFERENCE",
+  "outcome": {
+    "whole_machine_airborne": false,
+    "terminal_balance": true,
+    "longest_contact_free_and_clear_s": 0.0,
+    "longest_start_s": null,
+    "longest_end_s": null,
+    "max_lower_tire_floor_gap_m": 4.508325926022572e-06,
+    "max_minimum_whole_machine_gap_m": -7.524519285428966e-09,
+    "max_abs_pitch_deg": 0.05770747924783195,
+    "max_measured_strut_power_w": 15.008379508547943,
+    "max_measured_strut_torque_nm": 145.0,
+    "final_tyre_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "final_peak_speed_mps": 2.5053068460343133e-05
+  },
+  "source_sha256_lf": {
+    "gazebo_bridge/industrial_push_off.py": "3cdf5139d593f03c6a60cf14b0c083aea2338836588f99a7299d93c50cae2257",
+    "sim/industrial_retention.py": "27e1714a187844dfb670c3dc167e6e0a2b6475aafdff02102828d449cd027c40"
+  },
+  "plan_sha256": "d7a35adbabaa480c01394b65e473693d2765632eb376060c897a8007ff94cdcb",
+  "recorded_sha256": {
+    "contact-packets.json.gz": "63165b3bd7e5ad595190d2bd237f742981aa6e19aef414bf293188f8aed14a18",
+    "control.ndjson.gz": "550d3a69e51928b8418d5feb419ecf5c150da9f183fd98db5ab7f13d4bf207c3",
+    "frames.ndjson.gz": "977a951860f95646d690ee4920b484bfdfd440f9d6e1ef7c85332caafe937b7e",
+    "geometry.json": "2ffc11093fd0bbb9d40654390e70c1a8bc862f9ea14543f3a4a1fae61c799aa9",
+    "world.sdf": "b6ba6a749bb489585bad5584d587a60d31c93a5c595b8b2103c9db3a053ce0c7"
+  }
+}

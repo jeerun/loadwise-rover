@@ -1,0 +1,17 @@
+{
+  "model": "industrial-scout-strut-push-v1",
+  "parent": "scout-industrial-pickup-v1",
+  "horizon_s": 7.0,
+  "steps_s": [
+    0.001,
+    0.0005
+  ],
+  "case": "empty carrier, two finite recovery struts, no cargo cradle",
+  "effort_ceiling_nm": 145.0,
+  "per_strut_mechanical_power_ceiling_w": 350.0,
+  "open_loop_target": "Two opposing struts slowly move to 1.78 rad, sweep to 2.53 rad at 3 rad/s, then retract at 3 rad/s. The original finite wheel controller is enabled throughout.",
+  "flight": "At least 20 ms of consecutive samples above 2 mm clearance for every vehicle collider with no positive ground contact in any intervening solver step.",
+  "stop": "Both tyres contact floor in at least 95% of final 0.5s, peak absolute pitch <=4 degrees, axle speed <=0.07 m/s and strut tips >=20 mm above the floor.",
+  "lift": "Report wheel height, whole-robot clearance, takeoff, landing and terminal balance independently.",
+  "negative": "Same fixture and motors with both struts held folded."
+}
