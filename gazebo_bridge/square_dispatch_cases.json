@@ -1,0 +1,13 @@
+{
+  "schema": "loadwise-square-admission-plan/1",
+  "matrix": "Every distinct registered station pair, for each vehicle and both shipping-gate states",
+  "input_scope": "Gate state, aisle closures and survey age are scenario inputs to the running QNX controller. This is a route-admission bench.",
+  "extra": [
+    {"case":"carrier-blocked-conveyor","vehicle":"carrier","origin_station":"storage","destination":"conveyor","door_open":true,"input_age_ms":0,"closed_edges":["conveyor_dock"]},
+    {"case":"carrier-isolated-shipping","vehicle":"carrier","origin_station":"dispatch","destination":"shipping","door_open":false,"input_age_ms":0,"closed_edges":["shipping_east"]},
+    {"case":"carrier-expired-survey","vehicle":"carrier","origin_station":"dispatch","destination":"shipping","door_open":true,"input_age_ms":251,"closed_edges":[]},
+    {"case":"carrier-age-limit","vehicle":"carrier","origin_station":"dispatch","destination":"shipping","door_open":true,"input_age_ms":250,"closed_edges":[]},
+    {"case":"forklift-width-limited","vehicle":"forklift","origin_station":"dispatch","destination":"packing","door_open":false,"input_age_ms":0,"closed_edges":["outbound_west"]},
+    {"case":"carrier-clear-at-same-width","vehicle":"carrier","origin_station":"dispatch","destination":"packing","door_open":false,"input_age_ms":0,"closed_edges":["outbound_west"]}
+  ]
+}

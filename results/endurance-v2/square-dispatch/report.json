@@ -1,0 +1,8635 @@
+{
+  "schema": "loadwise-square-dispatch-audit/1",
+  "status": "PASS",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "native_sha256": "3511eeaa6de26b7566afaae4f19cf49e600cf3258a99d287b09b84cb14333afc",
+  "wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "mode": "QNX",
+  "scope": "Gate state, aisle closures and survey age are scenario inputs to the running QNX controller. This is a route-admission bench.",
+  "geometry_scope": "Planar centerline distance and straight-aisle side clearance. Swept turns, overhead clearance and vehicle motion require separate physical trials.",
+  "counts": {
+    "ADMIT": 114,
+    "HOLD": 72
+  },
+  "cases": [
+    {
+      "case": "carrier-storage-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 1,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2254,
+      "host_roundtrip_ns": 920700
+    },
+    {
+      "case": "carrier-storage-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 2,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1521,
+      "host_roundtrip_ns": 1106900
+    },
+    {
+      "case": "carrier-storage-service-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 3,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 294,
+      "host_roundtrip_ns": 765300
+    },
+    {
+      "case": "carrier-storage-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 4,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 168,
+      "host_roundtrip_ns": 693600
+    },
+    {
+      "case": "carrier-storage-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 5,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3190,
+      "host_roundtrip_ns": 915100
+    },
+    {
+      "case": "carrier-storage-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 6,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2711,
+      "host_roundtrip_ns": 927300
+    },
+    {
+      "case": "carrier-storage-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 7,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2628,
+      "host_roundtrip_ns": 718100
+    },
+    {
+      "case": "carrier-storage-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 8,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3397,
+      "host_roundtrip_ns": 890600
+    },
+    {
+      "case": "carrier-storage-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 9,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 24.319999999999997,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3581,
+      "host_roundtrip_ns": 671400
+    },
+    {
+      "case": "carrier-storage-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 10,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.7,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 4737,
+      "host_roundtrip_ns": 864300
+    },
+    {
+      "case": "carrier-conveyor-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 11,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1249,
+      "host_roundtrip_ns": 730300
+    },
+    {
+      "case": "carrier-conveyor-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 12,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1264,
+      "host_roundtrip_ns": 765400
+    },
+    {
+      "case": "carrier-conveyor-service-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 13,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 226,
+      "host_roundtrip_ns": 730600
+    },
+    {
+      "case": "carrier-conveyor-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 14,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 203,
+      "host_roundtrip_ns": 756000
+    },
+    {
+      "case": "carrier-conveyor-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 15,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1721,
+      "host_roundtrip_ns": 773300
+    },
+    {
+      "case": "carrier-conveyor-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 16,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1644,
+      "host_roundtrip_ns": 885100
+    },
+    {
+      "case": "carrier-conveyor-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 17,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3629,
+      "host_roundtrip_ns": 864700
+    },
+    {
+      "case": "carrier-conveyor-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 18,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3649,
+      "host_roundtrip_ns": 801400
+    },
+    {
+      "case": "carrier-conveyor-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 19,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 29.319999999999997,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 4037,
+      "host_roundtrip_ns": 834200
+    },
+    {
+      "case": "carrier-conveyor-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 20,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 41.32,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 4335,
+      "host_roundtrip_ns": 822300
+    },
+    {
+      "case": "carrier-service-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 21,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 13.740000000000002,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1420,
+      "host_roundtrip_ns": 1047400
+    },
+    {
+      "case": "carrier-service-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 22,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 13.740000000000002,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1131,
+      "host_roundtrip_ns": 698500
+    },
+    {
+      "case": "carrier-service-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 23,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 18.740000000000002,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2564,
+      "host_roundtrip_ns": 739400
+    },
+    {
+      "case": "carrier-service-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 24,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 18.740000000000002,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2384,
+      "host_roundtrip_ns": 905400
+    },
+    {
+      "case": "carrier-service-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 25,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2193,
+      "host_roundtrip_ns": 717600
+    },
+    {
+      "case": "carrier-service-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 26,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3198,
+      "host_roundtrip_ns": 718800
+    },
+    {
+      "case": "carrier-service-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 27,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 29.720000000000006,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2651,
+      "host_roundtrip_ns": 1068100
+    },
+    {
+      "case": "carrier-service-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 28,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 29.720000000000006,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3329,
+      "host_roundtrip_ns": 783400
+    },
+    {
+      "case": "carrier-service-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 29,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2894,
+      "host_roundtrip_ns": 717400
+    },
+    {
+      "case": "carrier-service-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 30,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 55.42,
+      "min_clearance_m": 0.25000000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2894,
+      "host_roundtrip_ns": 720000
+    },
+    {
+      "case": "carrier-packing-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 31,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2435,
+      "host_roundtrip_ns": 694400
+    },
+    {
+      "case": "carrier-packing-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 32,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2465,
+      "host_roundtrip_ns": 673000
+    },
+    {
+      "case": "carrier-packing-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 33,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1556,
+      "host_roundtrip_ns": 802800
+    },
+    {
+      "case": "carrier-packing-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 34,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1563,
+      "host_roundtrip_ns": 850100
+    },
+    {
+      "case": "carrier-packing-service-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 35,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 213,
+      "host_roundtrip_ns": 901500
+    },
+    {
+      "case": "carrier-packing-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 36,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 178,
+      "host_roundtrip_ns": 608600
+    },
+    {
+      "case": "carrier-packing-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 37,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 24.52,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3466,
+      "host_roundtrip_ns": 909500
+    },
+    {
+      "case": "carrier-packing-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 38,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 24.52,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3312,
+      "host_roundtrip_ns": 811100
+    },
+    {
+      "case": "carrier-packing-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 39,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 28.219999999999995,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3366,
+      "host_roundtrip_ns": 1025800
+    },
+    {
+      "case": "carrier-packing-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 40,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.7,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2769,
+      "host_roundtrip_ns": 775700
+    },
+    {
+      "case": "carrier-dispatch-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 41,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2114,
+      "host_roundtrip_ns": 877300
+    },
+    {
+      "case": "carrier-dispatch-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 42,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1910,
+      "host_roundtrip_ns": 985100
+    },
+    {
+      "case": "carrier-dispatch-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 43,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3396,
+      "host_roundtrip_ns": 835800
+    },
+    {
+      "case": "carrier-dispatch-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 44,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3256,
+      "host_roundtrip_ns": 744800
+    },
+    {
+      "case": "carrier-dispatch-service-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 45,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 237,
+      "host_roundtrip_ns": 615800
+    },
+    {
+      "case": "carrier-dispatch-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 46,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 161,
+      "host_roundtrip_ns": 586800
+    },
+    {
+      "case": "carrier-dispatch-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 47,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 24.520000000000003,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3258,
+      "host_roundtrip_ns": 652900
+    },
+    {
+      "case": "carrier-dispatch-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 48,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 24.520000000000003,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2605,
+      "host_roundtrip_ns": 1020400
+    },
+    {
+      "case": "carrier-dispatch-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 49,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.7,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 980,
+      "host_roundtrip_ns": 894800
+    },
+    {
+      "case": "carrier-dispatch-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 50,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 47.4,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 4397,
+      "host_roundtrip_ns": 891500
+    },
+    {
+      "case": "carrier-shipping-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 51,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 24.32,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2388,
+      "host_roundtrip_ns": 791900
+    },
+    {
+      "case": "carrier-shipping-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 52,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3238,
+      "host_roundtrip_ns": 1133800
+    },
+    {
+      "case": "carrier-shipping-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 53,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 29.32,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3335,
+      "host_roundtrip_ns": 833600
+    },
+    {
+      "case": "carrier-shipping-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 54,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "hi_b",
+        "infeed"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "hi_b_d",
+        "conveyor_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "distance_m": 41.32,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2791,
+      "host_roundtrip_ns": 906200
+    },
+    {
+      "case": "carrier-shipping-service-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 55,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 169,
+      "host_roundtrip_ns": 707000
+    },
+    {
+      "case": "carrier-shipping-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 56,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 242,
+      "host_roundtrip_ns": 990400
+    },
+    {
+      "case": "carrier-shipping-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 57,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 28.22,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3343,
+      "host_roundtrip_ns": 817300
+    },
+    {
+      "case": "carrier-shipping-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 58,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.6000000000000001,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 1592,
+      "host_roundtrip_ns": 1102100
+    },
+    {
+      "case": "carrier-shipping-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 59,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.7,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 752,
+      "host_roundtrip_ns": 775500
+    },
+    {
+      "case": "carrier-shipping-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 60,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "lo_d_east",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 47.4,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 3464,
+      "host_roundtrip_ns": 1053200
+    },
+    {
+      "case": "forklift-storage-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 61,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 278,
+      "host_roundtrip_ns": 774800
+    },
+    {
+      "case": "forklift-storage-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 62,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 217,
+      "host_roundtrip_ns": 918500
+    },
+    {
+      "case": "forklift-storage-service-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 63,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 137,
+      "host_roundtrip_ns": 772400
+    },
+    {
+      "case": "forklift-storage-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 64,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 186,
+      "host_roundtrip_ns": 913100
+    },
+    {
+      "case": "forklift-storage-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 65,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2663,
+      "host_roundtrip_ns": 923800
+    },
+    {
+      "case": "forklift-storage-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 66,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2644,
+      "host_roundtrip_ns": 979800
+    },
+    {
+      "case": "forklift-storage-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 67,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_c_a",
+        "lo_west_c",
+        "sw_arcade",
+        "outbound_west"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 43.42,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3820,
+      "host_roundtrip_ns": 848200
+    },
+    {
+      "case": "forklift-storage-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 68,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_c_a",
+        "lo_west_c",
+        "sw_arcade",
+        "outbound_west"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 43.42,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3420,
+      "host_roundtrip_ns": 977500
+    },
+    {
+      "case": "forklift-storage-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 69,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2817,
+      "host_roundtrip_ns": 1040100
+    },
+    {
+      "case": "forklift-storage-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 70,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 1958,
+      "host_roundtrip_ns": 1002800
+    },
+    {
+      "case": "forklift-conveyor-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 71,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 1045,
+      "host_roundtrip_ns": 986400
+    },
+    {
+      "case": "forklift-conveyor-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 72,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 9.64,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 1515,
+      "host_roundtrip_ns": 867500
+    },
+    {
+      "case": "forklift-conveyor-service-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 73,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 222,
+      "host_roundtrip_ns": 807000
+    },
+    {
+      "case": "forklift-conveyor-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 74,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 230,
+      "host_roundtrip_ns": 1028600
+    },
+    {
+      "case": "forklift-conveyor-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 75,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2185,
+      "host_roundtrip_ns": 666700
+    },
+    {
+      "case": "forklift-conveyor-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 76,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 12156,
+      "host_roundtrip_ns": 751100
+    },
+    {
+      "case": "forklift-conveyor-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 77,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east",
+        "ef_gate",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 48.019999999999996,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4613,
+      "host_roundtrip_ns": 834500
+    },
+    {
+      "case": "forklift-conveyor-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 78,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_c_a",
+        "lo_west_c",
+        "sw_arcade",
+        "outbound_west"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 48.42,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3760,
+      "host_roundtrip_ns": 697300
+    },
+    {
+      "case": "forklift-conveyor-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 79,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 41.32,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3729,
+      "host_roundtrip_ns": 939800
+    },
+    {
+      "case": "forklift-conveyor-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 80,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 41.32,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3158,
+      "host_roundtrip_ns": 729100
+    },
+    {
+      "case": "forklift-service-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 81,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 1654,
+      "host_roundtrip_ns": 745800
+    },
+    {
+      "case": "forklift-service-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 82,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 1767,
+      "host_roundtrip_ns": 833300
+    },
+    {
+      "case": "forklift-service-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 83,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 162,
+      "host_roundtrip_ns": 635100
+    },
+    {
+      "case": "forklift-service-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 84,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 130,
+      "host_roundtrip_ns": 631900
+    },
+    {
+      "case": "forklift-service-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 85,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 5420,
+      "host_roundtrip_ns": 841200
+    },
+    {
+      "case": "forklift-service-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 86,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2266,
+      "host_roundtrip_ns": 736300
+    },
+    {
+      "case": "forklift-service-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 87,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4000,
+      "host_roundtrip_ns": 1069600
+    },
+    {
+      "case": "forklift-service-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 88,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3278,
+      "host_roundtrip_ns": 827700
+    },
+    {
+      "case": "forklift-service-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 89,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4330,
+      "host_roundtrip_ns": 861700
+    },
+    {
+      "case": "forklift-service-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 90,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 5188,
+      "host_roundtrip_ns": 1082400
+    },
+    {
+      "case": "forklift-packing-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 91,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2411,
+      "host_roundtrip_ns": 1064500
+    },
+    {
+      "case": "forklift-packing-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 92,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2259,
+      "host_roundtrip_ns": 1026000
+    },
+    {
+      "case": "forklift-packing-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 93,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 243,
+      "host_roundtrip_ns": 972900
+    },
+    {
+      "case": "forklift-packing-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 94,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 176,
+      "host_roundtrip_ns": 1220700
+    },
+    {
+      "case": "forklift-packing-service-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 95,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 199,
+      "host_roundtrip_ns": 1224300
+    },
+    {
+      "case": "forklift-packing-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 96,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 147,
+      "host_roundtrip_ns": 741300
+    },
+    {
+      "case": "forklift-packing-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 97,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east",
+        "ef_gate",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 40.12,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4680,
+      "host_roundtrip_ns": 782600
+    },
+    {
+      "case": "forklift-packing-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 98,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "lo_a_ej",
+        "lo_c_a",
+        "lo_west_c",
+        "sw_arcade",
+        "outbound_west"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 56.32000000000001,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3140,
+      "host_roundtrip_ns": 951000
+    },
+    {
+      "case": "forklift-packing-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 99,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4174,
+      "host_roundtrip_ns": 954800
+    },
+    {
+      "case": "forklift-packing-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 100,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3782,
+      "host_roundtrip_ns": 703300
+    },
+    {
+      "case": "forklift-dispatch-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 101,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "west_s",
+        "lo_west",
+        "hi_west",
+        "hi_c",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "outbound_west",
+        "sw_arcade",
+        "court_west",
+        "hi_west_c",
+        "hi_c_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 43.42,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3770,
+      "host_roundtrip_ns": 857000
+    },
+    {
+      "case": "forklift-dispatch-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 102,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "west_s",
+        "lo_west",
+        "hi_west",
+        "hi_c",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "outbound_west",
+        "sw_arcade",
+        "court_west",
+        "hi_west_c",
+        "hi_c_a",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 43.42,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2548,
+      "host_roundtrip_ns": 899600
+    },
+    {
+      "case": "forklift-dispatch-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 103,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 172,
+      "host_roundtrip_ns": 732400
+    },
+    {
+      "case": "forklift-dispatch-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 104,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 147,
+      "host_roundtrip_ns": 714600
+    },
+    {
+      "case": "forklift-dispatch-service-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 105,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 156,
+      "host_roundtrip_ns": 1100300
+    },
+    {
+      "case": "forklift-dispatch-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 106,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 141,
+      "host_roundtrip_ns": 740700
+    },
+    {
+      "case": "forklift-dispatch-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 107,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "ef_gate",
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 40.12,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3063,
+      "host_roundtrip_ns": 678900
+    },
+    {
+      "case": "forklift-dispatch-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 108,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "west_s",
+        "lo_west",
+        "hi_west",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_west",
+        "sw_arcade",
+        "court_west",
+        "hi_west_c",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 56.32,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3422,
+      "host_roundtrip_ns": 979100
+    },
+    {
+      "case": "forklift-dispatch-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 109,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 823,
+      "host_roundtrip_ns": 740900
+    },
+    {
+      "case": "forklift-dispatch-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 110,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "west_s",
+        "lo_west",
+        "lo_c",
+        "lo_a",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "lo_east",
+        "east_s",
+        "ship"
+      ],
+      "edge_ids": [
+        "outbound_west",
+        "sw_arcade",
+        "lo_west_c",
+        "lo_c_a",
+        "lo_a_ej",
+        "lo_ej_b",
+        "lo_b_d",
+        "lo_d_east",
+        "se_arcade",
+        "shipping_east"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 79.2,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4567,
+      "host_roundtrip_ns": 1021600
+    },
+    {
+      "case": "forklift-shipping-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 111,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4339,
+      "host_roundtrip_ns": 745900
+    },
+    {
+      "case": "forklift-shipping-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 112,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "distance_m": 46.32,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 3474,
+      "host_roundtrip_ns": 883000
+    },
+    {
+      "case": "forklift-shipping-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 113,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 252,
+      "host_roundtrip_ns": 843400
+    },
+    {
+      "case": "forklift-shipping-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 114,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 227,
+      "host_roundtrip_ns": 763500
+    },
+    {
+      "case": "forklift-shipping-service-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 115,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 197,
+      "host_roundtrip_ns": 1102000
+    },
+    {
+      "case": "forklift-shipping-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 116,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 222,
+      "host_roundtrip_ns": 683600
+    },
+    {
+      "case": "forklift-shipping-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 117,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2413,
+      "host_roundtrip_ns": 857700
+    },
+    {
+      "case": "forklift-shipping-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 118,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.27,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2121,
+      "host_roundtrip_ns": 652100
+    },
+    {
+      "case": "forklift-shipping-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 119,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.37,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 740,
+      "host_roundtrip_ns": 957900
+    },
+    {
+      "case": "forklift-shipping-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 120,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "lo_d_east",
+        "lo_b_d",
+        "lo_ej_b",
+        "lo_a_ej",
+        "lo_c_a",
+        "lo_west_c",
+        "sw_arcade",
+        "outbound_west"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          27.5,
+          10.85
+        ],
+        [
+          23.7,
+          10.85
+        ],
+        [
+          23.7,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 79.2,
+      "min_clearance_m": 0.17000000000000004,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 4471,
+      "host_roundtrip_ns": 738700
+    },
+    {
+      "case": "scout-storage-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 121,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 218,
+      "host_roundtrip_ns": 914000
+    },
+    {
+      "case": "scout-storage-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 122,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 138,
+      "host_roundtrip_ns": 845600
+    },
+    {
+      "case": "scout-storage-service-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 123,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 13.740000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2127,
+      "host_roundtrip_ns": 692800
+    },
+    {
+      "case": "scout-storage-service-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 124,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 13.740000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1849,
+      "host_roundtrip_ns": 661800
+    },
+    {
+      "case": "scout-storage-packing-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 125,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.5800000000000001,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2547,
+      "host_roundtrip_ns": 796100
+    },
+    {
+      "case": "scout-storage-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 126,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.5800000000000001,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1817,
+      "host_roundtrip_ns": 815900
+    },
+    {
+      "case": "scout-storage-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 127,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2725,
+      "host_roundtrip_ns": 819300
+    },
+    {
+      "case": "scout-storage-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 128,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shelf_dock",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 20.62,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3480,
+      "host_roundtrip_ns": 611800
+    },
+    {
+      "case": "scout-storage-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 129,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 209,
+      "host_roundtrip_ns": 711400
+    },
+    {
+      "case": "scout-storage-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store",
+      "seq": 130,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 166,
+      "host_roundtrip_ns": 862100
+    },
+    {
+      "case": "scout-conveyor-storage-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 131,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 219,
+      "host_roundtrip_ns": 803900
+    },
+    {
+      "case": "scout-conveyor-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 132,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 239,
+      "host_roundtrip_ns": 658500
+    },
+    {
+      "case": "scout-conveyor-service-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 133,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 18.740000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2728,
+      "host_roundtrip_ns": 921700
+    },
+    {
+      "case": "scout-conveyor-service-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 134,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 18.740000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1488,
+      "host_roundtrip_ns": 759500
+    },
+    {
+      "case": "scout-conveyor-packing-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 135,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.5800000000000001,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1792,
+      "host_roundtrip_ns": 1109300
+    },
+    {
+      "case": "scout-conveyor-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 136,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.5800000000000001,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1675,
+      "host_roundtrip_ns": 953900
+    },
+    {
+      "case": "scout-conveyor-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 137,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3562,
+      "host_roundtrip_ns": 715300
+    },
+    {
+      "case": "scout-conveyor-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 138,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "conveyor_dock",
+        "hi_ej_b",
+        "hi_a_ej",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          41.6,
+          16.12
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 25.62,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3766,
+      "host_roundtrip_ns": 678300
+    },
+    {
+      "case": "scout-conveyor-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 139,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 936,
+      "host_roundtrip_ns": 1016000
+    },
+    {
+      "case": "scout-conveyor-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed",
+      "seq": 140,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 172,
+      "host_roundtrip_ns": 723100
+    },
+    {
+      "case": "scout-service-storage-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 141,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 149,
+      "host_roundtrip_ns": 1174900
+    },
+    {
+      "case": "scout-service-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 142,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 145,
+      "host_roundtrip_ns": 987600
+    },
+    {
+      "case": "scout-service-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 143,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 224,
+      "host_roundtrip_ns": 726400
+    },
+    {
+      "case": "scout-service-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 144,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 153,
+      "host_roundtrip_ns": 715600
+    },
+    {
+      "case": "scout-service-packing-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 145,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3699,
+      "host_roundtrip_ns": 856600
+    },
+    {
+      "case": "scout-service-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 146,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3053,
+      "host_roundtrip_ns": 821800
+    },
+    {
+      "case": "scout-service-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 147,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 29.720000000000006,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2578,
+      "host_roundtrip_ns": 778300
+    },
+    {
+      "case": "scout-service-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 148,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "court_a",
+        "lo_a_ej",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 29.720000000000006,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3753,
+      "host_roundtrip_ns": 977900
+    },
+    {
+      "case": "scout-service-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 149,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 146,
+      "host_roundtrip_ns": 843500
+    },
+    {
+      "case": "scout-service-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay",
+      "seq": 150,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 188,
+      "host_roundtrip_ns": 932800
+    },
+    {
+      "case": "scout-packing-storage-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 151,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 132,
+      "host_roundtrip_ns": 697300
+    },
+    {
+      "case": "scout-packing-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 152,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 123,
+      "host_roundtrip_ns": 692300
+    },
+    {
+      "case": "scout-packing-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 153,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 119,
+      "host_roundtrip_ns": 767300
+    },
+    {
+      "case": "scout-packing-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 154,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 152,
+      "host_roundtrip_ns": 808000
+    },
+    {
+      "case": "scout-packing-service-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 155,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3840,
+      "host_roundtrip_ns": 816000
+    },
+    {
+      "case": "scout-packing-service-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 156,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2949,
+      "host_roundtrip_ns": 1061900
+    },
+    {
+      "case": "scout-packing-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 157,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 24.52,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3295,
+      "host_roundtrip_ns": 1218800
+    },
+    {
+      "case": "scout-packing-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 158,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "court_d",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 24.52,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2569,
+      "host_roundtrip_ns": 807800
+    },
+    {
+      "case": "scout-packing-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 159,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 234,
+      "host_roundtrip_ns": 904700
+    },
+    {
+      "case": "scout-packing-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack",
+      "seq": 160,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 229,
+      "host_roundtrip_ns": 1300500
+    },
+    {
+      "case": "scout-dispatch-storage-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 161,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 179,
+      "host_roundtrip_ns": 976000
+    },
+    {
+      "case": "scout-dispatch-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 162,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 261,
+      "host_roundtrip_ns": 924100
+    },
+    {
+      "case": "scout-dispatch-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 163,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 161,
+      "host_roundtrip_ns": 732600
+    },
+    {
+      "case": "scout-dispatch-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 164,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 152,
+      "host_roundtrip_ns": 672700
+    },
+    {
+      "case": "scout-dispatch-service-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 165,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 29.720000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 4073,
+      "host_roundtrip_ns": 702600
+    },
+    {
+      "case": "scout-dispatch-service-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 166,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 29.720000000000002,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3129,
+      "host_roundtrip_ns": 664800
+    },
+    {
+      "case": "scout-dispatch-packing-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 167,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 24.520000000000003,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2828,
+      "host_roundtrip_ns": 724700
+    },
+    {
+      "case": "scout-dispatch-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 168,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 24.520000000000003,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2307,
+      "host_roundtrip_ns": 766500
+    },
+    {
+      "case": "scout-dispatch-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 169,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 166,
+      "host_roundtrip_ns": 872000
+    },
+    {
+      "case": "scout-dispatch-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 170,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 229,
+      "host_roundtrip_ns": 894400
+    },
+    {
+      "case": "scout-shipping-storage-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 171,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 138,
+      "host_roundtrip_ns": 699100
+    },
+    {
+      "case": "scout-shipping-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 172,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 152,
+      "host_roundtrip_ns": 598700
+    },
+    {
+      "case": "scout-shipping-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 173,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 147,
+      "host_roundtrip_ns": 766200
+    },
+    {
+      "case": "scout-shipping-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 174,
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 150,
+      "host_roundtrip_ns": 851500
+    },
+    {
+      "case": "scout-shipping-service-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 175,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "lo_ej",
+        "lo_a",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_court",
+        "lo_a_ej",
+        "court_a",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 4511,
+      "host_roundtrip_ns": 728700
+    },
+    {
+      "case": "scout-shipping-service-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 176,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "hi_c",
+        "scout_bay"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "hi_c_a",
+        "scout_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "distance_m": 55.42,
+      "min_clearance_m": 0.23000000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 4267,
+      "host_roundtrip_ns": 1010300
+    },
+    {
+      "case": "scout-shipping-packing-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 177,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 28.22,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 3363,
+      "host_roundtrip_ns": 839500
+    },
+    {
+      "case": "scout-shipping-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 178,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "hi_east",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "court_east",
+        "hi_d_east",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 33.42,
+      "min_clearance_m": 0.5800000000000001,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 1554,
+      "host_roundtrip_ns": 726300
+    },
+    {
+      "case": "scout-shipping-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 179,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "ef_gate",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.6799999999999999,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 691,
+      "host_roundtrip_ns": 775300
+    },
+    {
+      "case": "scout-shipping-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship",
+      "seq": 180,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "ship",
+        "east_s",
+        "lo_east",
+        "lo_d",
+        "lo_b",
+        "lo_ej",
+        "e_turn",
+        "outbound"
+      ],
+      "edge_ids": [
+        "shipping_east",
+        "se_arcade",
+        "lo_d_east",
+        "lo_b_d",
+        "lo_ej_b",
+        "outbound_court",
+        "outbound_approach"
+      ],
+      "xy_m": [
+        [
+          46.3,
+          1.5
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          39.6,
+          1.5
+        ]
+      ],
+      "distance_m": 47.4,
+      "min_clearance_m": 0.35500000000000004,
+      "required_margin_m": 0.1,
+      "guest_decision_ns": 2953,
+      "host_roundtrip_ns": 814900
+    },
+    {
+      "case": "carrier-blocked-conveyor",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "conveyor_dock"
+      ],
+      "origin": "store",
+      "seq": 181,
+      "decision": "HOLD",
+      "reason": "AISLE_CLOSED",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 8146,
+      "host_roundtrip_ns": 845500
+    },
+    {
+      "case": "carrier-isolated-shipping",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "shipping_east"
+      ],
+      "origin": "outbound",
+      "seq": 182,
+      "decision": "HOLD",
+      "reason": "DOOR_CLOSED",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 7892,
+      "host_roundtrip_ns": 704100
+    },
+    {
+      "case": "carrier-expired-survey",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 251,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 183,
+      "decision": "HOLD",
+      "reason": "STALE_INPUT",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 214,
+      "host_roundtrip_ns": 932200
+    },
+    {
+      "case": "carrier-age-limit",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 250,
+      "closed_edges": [],
+      "origin": "outbound",
+      "seq": 184,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "ef_gate"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.7,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 716,
+      "host_roundtrip_ns": 832400
+    },
+    {
+      "case": "forklift-width-limited",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "origin": "outbound",
+      "seq": 185,
+      "decision": "HOLD",
+      "reason": "INSUFFICIENT_WIDTH",
+      "waypoints": [],
+      "edge_ids": [],
+      "xy_m": [],
+      "distance_m": 0.0,
+      "min_clearance_m": 0.0,
+      "required_margin_m": 0.16,
+      "guest_decision_ns": 2100,
+      "host_roundtrip_ns": 715600
+    },
+    {
+      "case": "carrier-clear-at-same-width",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "origin": "outbound",
+      "seq": 186,
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "lo_ej",
+        "lo_b",
+        "lo_d",
+        "hi_d",
+        "pack"
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "outbound_court",
+        "lo_ej_b",
+        "lo_b_d",
+        "court_d",
+        "packing_dock"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "distance_m": 24.520000000000003,
+      "min_clearance_m": 0.37500000000000006,
+      "required_margin_m": 0.12,
+      "guest_decision_ns": 2779,
+      "host_roundtrip_ns": 840200
+    }
+  ]
+}

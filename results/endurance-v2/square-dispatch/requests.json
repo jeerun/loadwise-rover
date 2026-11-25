@@ -1,0 +1,1874 @@
+{
+  "schema": "loadwise-square-requests/1",
+  "input_scope": "Gate state, aisle closures and survey age are scenario inputs to the running QNX controller. This is a route-admission bench.",
+  "cases": [
+    {
+      "case": "carrier-storage-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-service-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-storage-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-conveyor-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-service-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-conveyor-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "carrier-service-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-service-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "carrier-packing-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-service-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-packing-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "carrier-dispatch-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-service-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-shipping-open",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-dispatch-shipping-closed",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-shipping-storage-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-storage-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-conveyor-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-conveyor-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-service-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-service-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-packing-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-packing-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-dispatch-open",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-shipping-dispatch-closed",
+      "vehicle": "carrier",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-storage-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-service-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-storage-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "forklift-conveyor-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-service-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-conveyor-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "forklift-service-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-service-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "forklift-packing-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-service-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-packing-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "forklift-dispatch-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-service-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-shipping-open",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-dispatch-shipping-closed",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-shipping-storage-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-storage-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-conveyor-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-conveyor-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-service-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-service-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-packing-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-packing-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-dispatch-open",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "forklift-shipping-dispatch-closed",
+      "vehicle": "forklift",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-storage-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-service-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-service-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-packing-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-storage-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "store"
+    },
+    {
+      "case": "scout-conveyor-storage-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-service-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-service-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-packing-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-conveyor-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "conveyor",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "infeed"
+    },
+    {
+      "case": "scout-service-storage-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-packing-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-service-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "scout_bay"
+    },
+    {
+      "case": "scout-packing-storage-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-service-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-service-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-packing-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "packing",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "pack"
+    },
+    {
+      "case": "scout-dispatch-storage-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-service-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-service-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-packing-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-shipping-open",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-dispatch-shipping-closed",
+      "vehicle": "scout",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "scout-shipping-storage-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-storage-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "storage",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-conveyor-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-conveyor-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "conveyor",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-service-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-service-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "service",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-packing-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-packing-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-dispatch-open",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "scout-shipping-dispatch-closed",
+      "vehicle": "scout",
+      "origin_station": "shipping",
+      "destination": "dispatch",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [],
+      "origin": "ship"
+    },
+    {
+      "case": "carrier-blocked-conveyor",
+      "vehicle": "carrier",
+      "origin_station": "storage",
+      "destination": "conveyor",
+      "door_open": true,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "conveyor_dock"
+      ],
+      "origin": "store"
+    },
+    {
+      "case": "carrier-isolated-shipping",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "shipping_east"
+      ],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-expired-survey",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 251,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-age-limit",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "input_age_ms": 250,
+      "closed_edges": [],
+      "origin": "outbound"
+    },
+    {
+      "case": "forklift-width-limited",
+      "vehicle": "forklift",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "origin": "outbound"
+    },
+    {
+      "case": "carrier-clear-at-same-width",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "packing",
+      "door_open": false,
+      "input_age_ms": 0,
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "origin": "outbound"
+    }
+  ]
+}

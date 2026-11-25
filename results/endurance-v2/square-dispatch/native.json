@@ -1,0 +1,70 @@
+{
+  "schema": "loadwise-square-dispatch-native/1",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "mode": "QNX",
+  "build": {
+    "schema": "loadwise-square-dispatch-build/1",
+    "target": "gcc_ntox86_64",
+    "elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+    "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "table_sha256": "46f04727c7f207dbfbaa08219425be0095f9e64f09c7f828736d534c047f6f5a",
+    "source_sha256_lf": "62599466b67f3f04c707467667242af31cd9c5f7be89e857685d993b4d53ad4c",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/square-dispatch-qnx",
+      "runtime/square_dispatch.cpp",
+      "-o",
+      "build/square-dispatch-qnx/admission"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "policy_max_age_ms": 250,
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+  "target_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "ready": "LWSQ1 READY square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 144932887 1",
+  "pid": 144932887,
+  "channel": 1,
+  "end": "LWSQ1 END square-dispatch-4f26b7cb870805aa 186",
+  "exit_code": 0,
+  "rejected_probes": {
+    "duplicate": {
+      "input": "LWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 1 carrier store conveyor 1 0 00000000000000000000000000000000\nLWSQ1 square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 1 carrier store conveyor 1 0 00000000000000000000000000000000",
+      "output": [
+        "LWSQ1 READY square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 144965655 1",
+        "LWSQ1 C square-dispatch-4f26b7cb870805aa 1 ADMIT ADMITTED 9.6400000000000006 0.60000000000000009 5 store hi_a hi_ej hi_b infeed 2008"
+      ],
+      "exit": 3
+    },
+    "stale-survey": {
+      "input": "LWSQ1 square-dispatch-4f26b7cb870805aa 1111111111111111111111111111111111111111111111111111111111111111 1 carrier store conveyor 1 0 00000000000000000000000000000000",
+      "output": [
+        "LWSQ1 READY square-dispatch-4f26b7cb870805aa 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 144998423 1"
+      ],
+      "exit": 3
+    }
+  },
+  "files": {
+    "requests.json": "3294c8f7c590122e5eabaa0ac28f9b644f1051637967bb9887926c4b223fc58b",
+    "wire.json.gz": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+    "site.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "sample_count": 186,
+  "source_sha256_lf": {
+    "runtime/square_dispatch.cpp": "62599466b67f3f04c707467667242af31cd9c5f7be89e857685d993b4d53ad4c",
+    "runtime/square_dispatch.py": "dc4abfa547252f68a45557f7173057998134ed1f438c8548a93ef5801bd68d88",
+    "gazebo_bridge/square_dispatch_cases.json": "43f489a0ba5e724f98306b1df59ddba98895fca00a9f95e25995604597a44a40"
+  }
+}
