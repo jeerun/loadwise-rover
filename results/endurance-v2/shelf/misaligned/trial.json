@@ -1,0 +1,91 @@
+{
+  "schema": "loadwise-factory-shelf/1",
+  "case": "misaligned",
+  "receiver": "shelf",
+  "control": "QNX 8.0",
+  "run_id": "handoff-cell-a-673ecdc316d7fe50",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "profile": "low_centered",
+  "source_dock": {
+    "run_id": "curve-34c539e1ac8e4132",
+    "route_id": "cell-a",
+    "route_sha256": "1b678c0dcfc52e74e8ccdf5bb074aa8c6f879b39f3cea9431f6969ca6974f344",
+    "route_samples": 214,
+    "max_route_length_error_m": 0.0,
+    "directory": "results/endurance-v2/near/low_centered-adaptive",
+    "files": {
+      "mission.json": "9c4942698fa7f8675304b7b879a221a74a27f99e9c774fb8a68e775edf1036f9",
+      "native.json": "ee8816df1c047c5082387fb3cc73128a17260b99f0705eae4b678ec9ed14089d",
+      "trace.csv": "30869d2a995d6e7e383f9d389cc1c7497b20d6e7971a588dc06d38426c51527f",
+      "poses.json.gz": "6fedc8f881641e44f14e64f88c58df2a74fa13af2c74b144b812cec0bb3645e4",
+      "station.json": "d86ff7ddee117b19f238f1827b8bea599f9e65b76c6db05beb83ff70994eede9"
+    },
+    "command_seq": 316,
+    "tick": 214,
+    "time_s": 4.26,
+    "base_pose": [
+      5.462366381897154,
+      1.7850710608732139,
+      -7.792726468849087e-09,
+      -1.1652353840704575e-10,
+      9.95502988607144e-11,
+      0.7381118437428954,
+      0.674678372357128
+    ],
+    "registered_dock_xy_m": [
+      5.45,
+      1.8
+    ]
+  },
+  "step_s": 0.001,
+  "sample_period_s": 0.02,
+  "frames": 151,
+  "instantiated": {
+    "carrier_kg": 31.64,
+    "free_case_kg": 30.0
+  },
+  "stage": "Post-dock experiment reinitialized level and at rest",
+  "shelf_top_m": 0.35000000000000003,
+  "status": "PASS",
+  "transfer_completed": false,
+  "last": {
+    "time_s": 3.0,
+    "solver_time_s": 3.5,
+    "seq": 151,
+    "phase": "WAIT",
+    "reason": "DECK_HEIGHT",
+    "permit": false,
+    "target_mps": 0.0,
+    "belt_mps": 0.0,
+    "belt_permit": false,
+    "belt_force_n": 0.0,
+    "progress_m": 0.0,
+    "case_x_m": 5.46863965509397,
+    "case_y_m": 1.715352726642675,
+    "case_z_m": 0.3399994131102174,
+    "case_speed_mps": 5.571833571789985e-06,
+    "deck_z_m": 0.2599999999196782,
+    "shelf_z_m": 0.35000000000000003,
+    "receiver_contact": false,
+    "retained": false,
+    "solver_support_time_s": -1.0,
+    "dock_error_m": 0.019385577753802053,
+    "chassis_speed_mps": -1.509889695283532e-10,
+    "retreat_m": 0.0,
+    "pusher_q_m": 0.0,
+    "pusher_ref_m": 0.0,
+    "force_n": 0.0
+  },
+  "first_complete_s": null,
+  "shelf_contact_events": 0,
+  "tray_contact_events": 3500,
+  "final_shelf_contact_solver_s": null,
+  "files": {
+    "world.sdf": "078bebfc680670f055cf3c880435d2c1b67a0ecec6857c7b7e3d41a8655675a6",
+    "poses.json.gz": "95046f27849ba6b3d5c2375962ba9a586898966c994092c828047207d8ed0c36",
+    "trace.csv": "3ba17444a6c4ab8e04b274086dda08fffc6437dcae7c028f7162ee96b1d7f518",
+    "contacts.json.gz": "45c56174f56e672c3607aadd8c3df0a079940b9a0e9e35c0af96fb54f3b199e4",
+    "contact-packets.json.gz": "a0b34120a925214958cc46f9a5061fa82e870a76052889acc0213f969a0c5c0f"
+  }
+}

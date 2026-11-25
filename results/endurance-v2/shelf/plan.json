@@ -1,0 +1,20 @@
+{
+  "schema": "loadwise-factory-shelf-plan/1",
+  "stage": "Separate post-dock experiment. Initialize X, Y and heading from the selected receiving department's recorded arrival, level on the floor, zero velocity, with latches released.",
+  "source": {"cell-a": "results/endurance-v2/near/<profile>-adaptive", "cell-b": "results/endurance-v2/native/low_centered-adaptive"},
+  "source_run": "Bind the station-specific session to the decoded native terminal command and final Gazebo body pose. Reconstruct the destination from each recorded route clearance and arc position.",
+  "registered_dock_xy_m": {"cell-a": [5.45, 1.80], "cell-b": [5.45, 4.00]},
+  "station_orientation_rad": 1.5707963267948966,
+  "nominal_deck_heights_m": [0.260, 0.680],
+  "receiving_surface_below_nominal_deck_m": 0.001,
+  "free_case_mass_kg": 30,
+  "released_vehicle_mass_kg": 31.64,
+  "pusher_max_force_n": 180,
+  "motor_control_period_s": 0.02,
+  "physics_step_s": 0.001,
+  "trials": ["low", "raised", "misaligned", "conveyor", "occupied"],
+  "shelf": "Transfer the case by 0.675–0.78 m with positive Gazebo support contacts both on tray and receiving shelf during the transition. Require shelf contact within 0.2 s of final sample, case speed <0.035 m/s and physical rover withdrawal >0.65 m.",
+  "conveyor": "The outgoing section uses a finite equivalent tangential traction at the case bottom, limited to 0.22 mg. Apply propulsion only with QNX belt permission, retracted pusher and independently observed receiving-surface contacts. Require >0.30 m of additional transport, final displacement 1.10–1.22 m, stopped belt command, retained free case and empty vehicle withdrawal.",
+  "refusals": "Raised receiving plane error of 0.09 m or a physically occupied outgoing conveyor must withhold transfer. Require <0.02 m cargo drift and zero positive pusher/belt permits throughout.",
+  "limits": "Mapped fixture, known secured load opened at setup, synchronous station transaction, passive fixed rack, rigid surfaces, uniform Coulomb friction, equivalent belt traction. No live latch opening, conveyor belt deformation, onboard jointed arm or physical prototype."
+}

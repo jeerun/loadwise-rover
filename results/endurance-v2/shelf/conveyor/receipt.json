@@ -1,0 +1,49 @@
+{
+  "schema": "loadwise-station-interlock/1",
+  "run_id": "handoff-cell-b-a86c894ab18f4370",
+  "arrival_run_id": "curve-94ccedcb579aff4b",
+  "kind": "conveyor",
+  "execution": "LIVE QNX",
+  "utc": "2026-11-25T00:12:50+00:00",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "status": "passed",
+  "station": {
+    "station_id": "cell-b",
+    "route_sha256": "72155424be29632bf32a3d359ef2f240fc003d9b04cdffaf388f0782e0730306",
+    "registered_dock_xy_m": [
+      5.45,
+      4.0
+    ],
+    "arrival_run_id": "curve-94ccedcb579aff4b",
+    "arrival_mission_sha256": "7674f150acf71232057b1271689a236d0e843825e73e08bdc41b92a2d5702262",
+    "arrival_native_sha256": "46e3c73cf9a2145ecb2e9a8691afe69ca863ccdde06280b6ebbb8c6669ed544b",
+    "arrival_poses_sha256": "24362b2c4eb3a602aae43d64af4ef7566f180f9270275a089aa8a5f91c5929e3"
+  },
+  "source_sha256_lf": "4e5f1ac72780c63e6f7e81525e4e2303d31c97f8d80fbc5892b93126457c0944",
+  "adapter_sha256_lf": "c0a8f8ddc8800a292a2ab8f859b9d318d7b2eeb3a400bc8cb342fbd9918db85f",
+  "coupling": "Synchronous 20 ms physical control update; host waits for each station interlock decision.",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_binary_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "handoff_deployment_sha256": "5d2a150486204b2dff87fc5e1661ef811316dd6ba90d531fe4a52164a0af0050",
+  "guest_pid": 112607255,
+  "ready": "LWHANDOFF1 READY handoff-cell-b-a86c894ab18f4370 curve-94ccedcb579aff4b conveyor endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "pidin_threads": [
+    "     pid tid name                         thread name          STATE          Blocked                     ",
+    "112607255   1 ory_handoff-91f1c2d8a3fcc043 1                    REPLY          167949                      "
+  ],
+  "exchange_sha256": "b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d",
+  "process_exit": 0,
+  "roundtrip_ms": {
+    "p50": 1.2546999787446111,
+    "p95": 1.6479000041726977,
+    "max": 3.5272999957669526
+  },
+  "samples": 1151,
+  "ended_utc": "2026-11-25T00:13:03+00:00"
+}

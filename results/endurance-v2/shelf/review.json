@@ -1,0 +1,127 @@
+{
+  "schema": "loadwise-factory-shelf-review/1",
+  "plan_sha256": "a818528dffeaa313bddcf0add6b6a65b4e9cbc824c435c8435773ad4b11f96b8",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "records": {
+    "low": {
+      "case": "low",
+      "route_id": "cell-a",
+      "mode": "QNX 8.0",
+      "run_id": "handoff-cell-a-f2eca1c706c59aaa",
+      "source_run": "curve-34c539e1ac8e4132",
+      "source_terminal_command": 316,
+      "status": "PASS",
+      "transferred": true,
+      "frame_count": 801,
+      "shelf_top_m": 0.259,
+      "case_displacement_m": 0.707836146,
+      "belt_only_transport_m": 0.0,
+      "retreat_m": 0.7499986869999999,
+      "ending_reason": "SHELF_RETAINED",
+      "case_final_speed_mps": 0.00980665,
+      "solver_contact_counts": {
+        "tray": 4383,
+        "rack": 13100,
+        "pad": 5546
+      },
+      "raw_packets_sha256": "46b06e46a7c689335dd6e3b8d0b6dedbf8d4a33b182012b3fe6aa1bbb8242d82",
+      "trial_sha256": "ab039f9967fb81a27776c7d9842408b4d8ab39cf040976cf803a726bc652e33f"
+    },
+    "raised": {
+      "case": "raised",
+      "route_id": "cell-a",
+      "mode": "QNX 8.0",
+      "run_id": "handoff-cell-a-934dda19e684131b",
+      "source_run": "curve-9c0e36669acfdc65",
+      "source_terminal_command": 343,
+      "status": "PASS",
+      "transferred": true,
+      "frame_count": 801,
+      "shelf_top_m": 0.679,
+      "case_displacement_m": 0.7085705149999999,
+      "belt_only_transport_m": 0.0,
+      "retreat_m": 0.749999906,
+      "ending_reason": "SHELF_RETAINED",
+      "case_final_speed_mps": 0.00980665,
+      "solver_contact_counts": {
+        "tray": 4366,
+        "rack": 13143,
+        "pad": 5568
+      },
+      "raw_packets_sha256": "947451a24d7109a2af6b9d58494236cfeaca419f3892c0edcb1157ef28c9fbc7",
+      "trial_sha256": "e70ceae759c9a58da120caadd58f829f8353260d46544116bd17b921e689e281"
+    },
+    "misaligned": {
+      "case": "misaligned",
+      "route_id": "cell-a",
+      "mode": "QNX 8.0",
+      "run_id": "handoff-cell-a-673ecdc316d7fe50",
+      "source_run": "curve-34c539e1ac8e4132",
+      "source_terminal_command": 316,
+      "status": "PASS",
+      "transferred": false,
+      "frame_count": 151,
+      "shelf_top_m": 0.35000000000000003,
+      "case_displacement_m": 0.0,
+      "belt_only_transport_m": 0.0,
+      "retreat_m": 0.0,
+      "ending_reason": "DECK_HEIGHT",
+      "case_final_speed_mps": 5.571833571789985e-06,
+      "solver_contact_counts": {
+        "tray": 3500,
+        "rack": 0,
+        "pad": 0
+      },
+      "raw_packets_sha256": "a0b34120a925214958cc46f9a5061fa82e870a76052889acc0213f969a0c5c0f",
+      "trial_sha256": "3155b3e5536841e8b0ef00ea1b686ef2e900c53778a5745e9c440474206497e5"
+    },
+    "conveyor": {
+      "case": "conveyor",
+      "route_id": "cell-b",
+      "mode": "QNX 8.0",
+      "run_id": "handoff-cell-b-a86c894ab18f4370",
+      "source_run": "curve-94ccedcb579aff4b",
+      "source_terminal_command": 368,
+      "status": "PASS",
+      "transferred": true,
+      "frame_count": 1151,
+      "shelf_top_m": 0.259,
+      "case_displacement_m": 1.1251930899999998,
+      "belt_only_transport_m": 0.4183892667130209,
+      "retreat_m": 0.7500021989999999,
+      "ending_reason": "OUTBOUND_RECEIVED",
+      "case_final_speed_mps": 0.0013515518222222164,
+      "solver_contact_counts": {
+        "tray": 4431,
+        "rack": 20003,
+        "pad": 5498
+      },
+      "raw_packets_sha256": "7d5587f8c15516c638c9d4050205e0cbf3a7506c9031d96c73119d915822aa5e",
+      "trial_sha256": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74"
+    },
+    "occupied": {
+      "case": "occupied",
+      "route_id": "cell-b",
+      "mode": "QNX 8.0",
+      "run_id": "handoff-cell-b-bba9771d6421cd7f",
+      "source_run": "curve-94ccedcb579aff4b",
+      "source_terminal_command": 368,
+      "status": "PASS",
+      "transferred": false,
+      "frame_count": 151,
+      "shelf_top_m": 0.259,
+      "case_displacement_m": 0.0,
+      "belt_only_transport_m": 0.0,
+      "retreat_m": 0.0,
+      "ending_reason": "SHELF_OCCUPIED",
+      "case_final_speed_mps": 5.571833571798569e-06,
+      "solver_contact_counts": {
+        "tray": 3500,
+        "rack": 0,
+        "pad": 0
+      },
+      "raw_packets_sha256": "c3166f7560fa2ec40b0c5ca7b60a325a99bc4e5732d03e29f646c10052629e4e",
+      "trial_sha256": "c66b4e02a09ac3c4e650171009a2fbe1a78e691dfb92fd5aea54adc4acc623ee"
+    }
+  }
+}
