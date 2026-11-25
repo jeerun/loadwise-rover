@@ -16,6 +16,7 @@ from operator_ui.scout_pivot_record import load_pivot
 
 GUIDED = ROOT / "results/scout-grip-review"
 PIVOT = ROOT / "results/scout-pivot-grip"
+INDUSTRIAL = ROOT / "results/scout-shoulder-v2"
 OUTPUT = ROOT / "submission/Scout-Grip.html"
 
 
@@ -61,13 +62,31 @@ def validated_media(record, folder):
         require(digest(raw)==editorial["sha256"] and raw.startswith(b"\xff\xd8\xff"),"Changed 4K photograph")
         exposed["editorial"]={k:editorial[k] for k in ("seq","time_s","width","height","sha256")}
         payloads["editorial"]=base64.b64encode(raw).decode("ascii")
+    if record["kind"] == "industrial":
+        require((still["width"], still["height"]) == (3840,2160), "Expected the native UHD factory photograph")
+        exposed["editorial"] = {k:still[k] for k in ("seq","time_s","width","height","sha256")}
+        detail=json.loads((folder/"joints-camera.json").read_bytes())
+        raw=(folder/"joints.jpg").read_bytes()
+        require(detail["run_id"]==record["run_id"] and detail["seq"] in frames and
+                abs(frames[detail["seq"]][0]-detail["time_s"])<1e-8 and digest(raw)==detail["sha256"],
+                "Hinge photograph differs from the physical recording")
+        exposed["hinge_photo"]={k:detail[k] for k in ("seq","time_s","width","height","sha256")}
+        payloads["hinge"]=base64.b64encode(raw).decode("ascii")
     return exposed, payloads
 
 
-def build(guided=False):
-    folder = GUIDED if guided else PIVOT
-    record = load_grip() if guided else load_pivot()
-    record["kind"] = "guided" if guided else "pivot"
+def build(guided=False, industrial=False):
+    folder = INDUSTRIAL if industrial else GUIDED if guided else PIVOT
+    record = load_grip() if guided else load_pivot((folder / "native").relative_to(ROOT))
+    record["kind"] = "industrial" if industrial else "guided" if guided else "pivot"
+    if industrial:
+        require(record["summary"]["model"] == "scout-industrial-shoulder-v2" and record["mass_g"] == 1000,
+                "Floor-standing Scout needs its own 1 kg run")
+        study=json.loads((folder/"payloads.json").read_bytes())
+        for trial in study["trials"]:
+            source=folder/trial["source"]
+            require(digest((source/"receipt.json").read_bytes())==trial["receipt_sha256"],"Payload trial has changed")
+        record["payload_trials"]=study["trials"]
     record["media"], media = validated_media(record, folder)
     mechanism = (folder / "mechanism.json.gz").read_bytes()
     art = json.loads(gzip.decompress(mechanism))
@@ -91,6 +110,7 @@ def build(guided=False):
         "<!-- RECORD -->": pack(gzip.compress(record_json, compresslevel=6, mtime=0)),
         "<!-- MECHANISM -->": pack(mechanism),
         "<!-- EDITORIAL -->": media.get("editorial",""),
+        "<!-- HINGE -->": media.get("hinge",""),
         "<!-- MOVIE -->": media["movie"],
         "<!-- STILL -->": "data:image/jpeg;base64," + media["photo"],
         "<!-- THREE -->": pack(gzip.compress((vendor / "three.min.js").read_bytes(), mtime=0)),
@@ -115,11 +135,14 @@ def comparable(html):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--guided", action="store_true", help="Build the historical linear-hand study")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--industrial", action="store_true", help="Build the floor-standing 1 kg handling study")
+    modes.add_argument("--guided", action="store_true", help="Build the historical linear-hand study")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    args.out = args.out or (OUTPUT.with_name("Scout-Guided-Grip.html") if args.guided else OUTPUT)
-    result = build(args.guided)
+    args.out = args.out or (OUTPUT.with_name("Industrial-Scout.html") if args.industrial else
+                            OUTPUT.with_name("Scout-Guided-Grip.html") if args.guided else OUTPUT)
+    result = build(args.guided, args.industrial)
     if args.check:
         require(comparable(result) == comparable(args.out.read_bytes()), "Offline grip viewer requires regeneration")
     else:

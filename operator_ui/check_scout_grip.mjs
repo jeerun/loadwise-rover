@@ -14,7 +14,7 @@ const bytes=await readFile(html),page=bytes.toString();
 const record=JSON.parse(gunzipSync(Buffer.from(page.match(/id="records">([^<]+)</)[1],"base64")));
 const art=JSON.parse(gunzipSync(Buffer.from(page.match(/id="mesh">([^<]+)</)[1],"base64")));
 assert.equal(art.run_id,record.run_id);
-const pivot=record.kind==="pivot";
+const pivot=record.kind==="pivot"||record.kind==="industrial";
 const src=path.resolve(record.source),files=record.source_sha256;
 const proof=JSON.parse(await readFile(path.join(src,"native.json")));
 assert.equal(proof.run_id||proof.session_id,record.run_id);
@@ -44,6 +44,18 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",windowsVirtualKeyCode:27});
     await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",windowsVirtualKeyCode:27});
     await until(()=>evaluate("!document.querySelector('#photograph').open"),"close photo with Escape");
+  }
+  if(record.kind==="industrial"){
+    const weights=await evaluate("Array.from(document.querySelectorAll('#weights tr'),r=>Array.from(r.cells,c=>c.textContent))");
+    assert.deepEqual(weights.map(r=>r[0]),record.payload_trials.map(t=>t.kg+" kg"));
+    assert.deepEqual(weights.map(r=>r[3].startsWith("Placed back")),record.payload_trials.map(t=>t.passed));
+    const angles=await evaluate("Array.from(document.querySelectorAll('#jointRows tr'),r=>Array.from(r.cells,c=>c.textContent))");
+    assert.equal(angles.length,4);assert.deepEqual(angles[1],["Above-deck pivot",expected[8][1].toFixed(1)+"°",expected[8][5].toFixed(1)+"°"]);
+    await click("hingePhoto");
+    await until(()=>evaluate("document.querySelector('#photograph').open&&document.querySelector('#fullPhoto').naturalWidth===3840"),"registered deck-pin photograph");
+    const href=await evaluate("document.querySelector('#savePhoto').href");
+    assert.equal(hash(Buffer.from(href.split(",")[1],"base64")),record.media.hinge_photo.sha256);
+    await snap("deck-pivots.jpg");await click("closePhoto");
   }
   await click("play");await until(()=>evaluate("!document.querySelector('#film').paused&&document.querySelector('#film').currentTime>0.12"),"local film decoding and playing");await click("play");
   assert.ok(await evaluate("document.querySelector('#film').paused"));

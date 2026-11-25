@@ -5,18 +5,44 @@
   const unpack=id=>new Response(new Blob([bytes(id)]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   const record=JSON.parse(await unpack("records"));
   const {frames,events,summary,media}=record;
-  const pivot=record.kind==="pivot";
+  const industrial=record.kind==="industrial", pivot=industrial||record.kind==="pivot";
+  const lengthScale=industrial?5:1;
+  const massLabel=industrial?(record.mass_g/1000)+" kg":record.mass_g+" g";
   if(pivot){
-    set("title","Two arms, one loose part");
-    set("authority","QNX 8.0 issued the wheel torque at 100 Hz as the load moved relative to the axle. The host drove the two shoulders, elbows, wrists and closing jaws through finite torque and force limits.");
+    set("title",industrial?"Lifting a parts case":"Two arms, one loose part");
+    if(industrial){
+      el("studyScale").textContent="Floor-standing two-wheel machine. The separate service crossing tests the unloaded vehicle.";
+      const showHinge=el("hingePhoto");showHinge.hidden=false;showHinge.onclick=()=>{
+        stop();const camera=media.hinge_photo,uri="data:image/jpeg;base64,"+el("hingeImage").textContent.trim();
+        el("fullPhoto").src=uri;el("savePhoto").href=uri;el("savePhoto").download="LoadWise-deck-hinges.jpg";
+        set("photoFrame","Above-deck pivots · "+camera.width+" × "+camera.height+" · "+camera.time_s.toFixed(2)+" s · frame "+camera.seq);
+        el("photograph").showModal();
+      };
+      el("payloadReview").hidden=false;
+      for(const t of record.payload_trials){
+        const tr=document.createElement("tr");
+        for(const cell of [t.kg+" kg",(100*t.minimum_hold_clearance_m).toFixed(1)+" cm",t.peak_pitch_deg.toFixed(2)+"°",
+          t.passed?"Placed back":"Incomplete · "+t.failed_gates.join(", ").replaceAll("_"," "),
+          t.native?"Host + QNX 8.0":"Host reference"]){const td=document.createElement("td");td.textContent=cell;tr.append(td);}
+        el("weights").append(tr);
+      }
+      el("otherStudy").href="Floor-Course.html";set("otherStudy","Inspect the cable and service ramp ↗");
+      const fixture=record.geometry.links.find(link=>link.name==="source").visuals.find(v=>v.name==="support");
+      const index=record.links.indexOf("source"),fixturePose=frames[0][2][index];
+      const top=fixturePose[2]+fixture.pose[2]+fixture.size[2]/2;
+      const title=document.querySelector(".title>p");
+      title.textContent="A "+massLabel+" loose case starts on a "+Math.round(1000*top)+" mm work surface. Inspect how the opposed jaws lift it while the wheels balance the moving arms.";
+    }
+    const mechanisms=industrial?"lower shoulders, above-deck pivots, elbows, wrists and closing jaws":"shoulders, elbows, wrists and closing jaws";
+    set("authority","QNX 8.0 issued the wheel torque at 100 Hz as the load moved relative to the axle. The host drove the "+mechanisms+" through finite torque and force limits.");
   }else{
     set("title","Transfer with guided hands");
     el("otherStudy").href="Scout-Grip.html";set("otherStudy","Watch the rotary arms pick up the part ↗");
   }
   if(media.editorial){
     const photo=el("detailPhoto");photo.hidden=false;photo.onclick=()=>{
-      stop();const uri="data:image/jpeg;base64,"+el("editorial").textContent.trim();
-      el("fullPhoto").src=uri;el("savePhoto").href=uri;
+      stop();const uri=industrial?film.poster:"data:image/jpeg;base64,"+el("editorial").textContent.trim();
+      el("fullPhoto").src=uri;el("savePhoto").href=uri;el("savePhoto").download="LoadWise-Scout-pickup-4K.jpg";
       set("photoFrame",media.editorial.width+" × "+media.editorial.height+" · "+media.editorial.time_s.toFixed(2)+" s · frame "+media.editorial.seq);
       el("photograph").showModal();
     };
@@ -52,16 +78,17 @@
     if(pivot){
       el("jointSheet").hidden=false;
       const rows=el("jointRows");rows.replaceChildren();
-      ["Shoulder","Elbow","Wrist"].forEach((name,i)=>{
+      const joints=industrial?["Lower shoulder","Above-deck pivot","Elbow","Wrist"]:["Shoulder","Elbow","Wrist"];
+      joints.forEach((name,i)=>{
         const row=document.createElement("tr");
-        for(const value of [name,frames[frame][8][i].toFixed(1)+"°",frames[frame][8][i+3].toFixed(1)+"°"]){
+        for(const value of [name,frames[frame][8][i].toFixed(1)+"°",frames[frame][8][i+joints.length].toFixed(1)+"°"]){
           const cell=document.createElement("td");cell.textContent=value;row.append(cell);
         }
         rows.append(row);
       });
     }
     set("stamp",s.toFixed(2)+" s");set("clear",gap.toFixed(2)+" mm");set("pitch",pitch.toFixed(2)+"°");
-    set("torque",(1000*tl).toFixed(2)+" / "+(1000*tr).toFixed(2)+" mN·m");
+    set("torque",industrial?tl.toFixed(2)+" / "+tr.toFixed(2)+" N·m":(1000*tl).toFixed(2)+" / "+(1000*tr).toFixed(2)+" mN·m");
     set("phase",(bits&8)?"Receiving shelf":(bits&4)?"Pickup support":(bits&3)===3?"Held in both hands":"Transfer");
     const ul=el("contacts");ul.replaceChildren();
     const channels=[[1,"Left hand"],[2,"Right hand"],[4,"Pickup support"]];
@@ -134,7 +161,7 @@
   }
   if(pivot){
     const mm=1000*summary.minimum_hold_clearance_m;
-    set("outcome","Both jaws held the loose "+record.mass_g+" g part throughout the "+summary.hold_window_s.join("–")+" s hold. Its lowest point cleared the support by at least "+mm.toFixed(2)+" mm. The Scout reached "+summary.peak_pitch_deg.toFixed(2)+"° peak pitch and returned the part to the same support.");
+    set("outcome","Both jaws held the loose "+massLabel+" part throughout the "+summary.hold_window_s.join("–")+" s hold. Its lowest point cleared the support by at least "+mm.toFixed(2)+" mm. The Scout reached "+summary.peak_pitch_deg.toFixed(2)+"° peak pitch and returned the part to the same support.");
   }else set("outcome","The "+record.mass_g+" g part cleared its pickup surface by at least "+(summary.minimum_lift_clearance_m*1000).toFixed(2)+" mm in the registered lift window. It travelled "+summary.net_specimen_transfer_m.toFixed(3)+" m and settled on the receiving shelf. The final withdrawal and rest criterion failed.");
   set("proof",[record.run_id,record.source,"Physics engine: Gazebo Sim 8 / DART","Solver step: "+(1000*record.step_s)+" ms","Guest: "+JSON.stringify(record.native.guest),"Native binary SHA-256: "+record.native.binary_sha256,"Native replies: "+record.native.commands,"Poses: "+frames.length+" frames, "+record.links.length+" links","Model: "+(pivot?"Rotary shoulders, elbows, wrists and opposed pads":"Guided hands with load-supporting ledges"),"Event buttons select the first available pose at or after the contact tick.","Source file SHA-256",...Object.entries(record.source_sha256).map(([p,h])=>p+"  "+h)].join("\n"));
   new ResizeObserver(()=>plot(frame)).observe(trace);
@@ -147,25 +174,27 @@
     const T=window.THREE, renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-    const scene=new T.Scene();scene.background=new T.Color(0xabb2ae);scene.fog=new T.Fog(0xabb2ae,1.5,5);
+    const scene=new T.Scene();scene.background=new T.Color(0xabb2ae);scene.fog=new T.Fog(0xabb2ae,1.5*lengthScale,5*lengthScale);
     const light=new T.HemisphereLight(0xf1f5fe,0xa38d6c,1.65);scene.add(light);
     const sun=new T.DirectionalLight(0xffead5,3.3);sun.position.set(.45,-.52,1.2);
-    sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-.3,right:.3,top:.3,bottom:-.3,near:.05,far:3});sun.shadow.normalBias=.0003;scene.add(sun,sun.target);
+    sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-.3*lengthScale,right:.3*lengthScale,top:.3*lengthScale,bottom:-.3*lengthScale,near:.05,far:3*lengthScale});sun.shadow.normalBias=.0003;scene.add(sun,sun.target);
     const generator=new T.PMREMGenerator(renderer),env=generator.fromEquirectangular(factoryShopLight(T));generator.dispose();scene.environment=env.texture;
-    const camera=new T.PerspectiveCamera(35,1,.002,7);camera.up.set(0,0,1);
-    const cube=new T.BoxGeometry(1,1,1), sphere=new T.SphereGeometry(1,40,24),links={},sources={};
+    const camera=new T.PerspectiveCamera(35,1,.002*lengthScale,7*lengthScale);camera.up.set(0,0,1);
+    const cube=new T.BoxGeometry(1,1,1), sphere=new T.SphereGeometry(1,40,24), cylinder=new T.CylinderGeometry(1,1,1,64).rotateX(Math.PI/2),links={},sources={};
     for(const link of record.geometry.links){
       const group=new T.Group();group.name=link.name;links[link.name]=group;scene.add(group);
       const raw=new T.Group();sources[link.name]=raw;group.add(raw);
       for(const entry of link.visuals){
         const material=new T.MeshStandardMaterial({color:new T.Color(...entry.color.slice(0,3)),roughness:.68,metalness:.13});
-        const threeMesh=new T.Mesh(entry.type==="sphere"?sphere:cube,material);
-        if(entry.type==="sphere")threeMesh.scale.setScalar(entry.radius);else threeMesh.scale.fromArray(entry.size);
+        const threeMesh=new T.Mesh(entry.type==="sphere"?sphere:entry.type==="cylinder"?cylinder:cube,material);
+        if(entry.type==="sphere")threeMesh.scale.setScalar(entry.radius);
+        else if(entry.type==="cylinder")threeMesh.scale.set(entry.radius,entry.radius,entry.length);
+        else threeMesh.scale.fromArray(entry.size);
         threeMesh.position.fromArray(entry.pose);threeMesh.quaternion.fromArray(entry.pose,3);threeMesh.castShadow=link.name!=="floor";threeMesh.receiveShadow=true;raw.add(threeMesh);
       }
     }
     const art=factoryGripperMechanism(T,links,record);
-    const aim=new T.Vector3(), itemP=new T.Vector3();let azimuth=-1.07,elevation=.27,range=.44;
+    const aim=new T.Vector3(), itemP=new T.Vector3();let azimuth=-1.07,elevation=.27,range=.44*lengthScale;
     const replaced=new Set(art.replacedLinks);let renderedWidth=0,renderedHeight=0;
     function draw(){
       if(!canvas.clientWidth||!canvas.clientHeight)return;
@@ -176,18 +205,18 @@
       camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();
       const d=range*(camera.aspect<1.45?1.45/camera.aspect:1);
       camera.position.set(aim.x+d*Math.cos(azimuth)*Math.cos(elevation),aim.y+d*Math.sin(azimuth)*Math.cos(elevation),aim.z+d*Math.sin(elevation));
-      camera.lookAt(aim);sun.position.set(aim.x+.45,aim.y-.52,1.2);sun.target.position.copy(aim);renderer.render(scene,camera);
+      camera.lookAt(aim);sun.position.set(aim.x+.45*lengthScale,aim.y-.52*lengthScale,1.2*lengthScale);sun.target.position.copy(aim);renderer.render(scene,camera);
     }
     function sourcesMode(){for(const root of art.roots)root.visible=!el("raw").checked;for(const [name,raw] of Object.entries(sources))raw.visible=el("raw").checked||!replaced.has(name);draw();}
-    el("raw").onchange=sourcesMode;sourcesMode();el("resetView").onclick=()=>{azimuth=-1.07;elevation=.27;range=.44;draw();};
+    el("raw").onchange=sourcesMode;sourcesMode();el("resetView").onclick=()=>{azimuth=-1.07;elevation=.27;range=.44*lengthScale;draw();};
     let drag=null;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
     canvas.onpointermove=e=>{if(drag){azimuth-=(e.clientX-drag[0])*.009;elevation=Math.max(.08,Math.min(1.4,elevation+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];draw();}};
-    canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};canvas.addEventListener("wheel",e=>{e.preventDefault();range=Math.min(.9,Math.max(.24,range*Math.exp(e.deltaY*.001)));draw();},{passive:false});
+    canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};canvas.addEventListener("wheel",e=>{e.preventDefault();range=Math.min(.9*lengthScale,Math.max(.24*lengthScale,range*Math.exp(e.deltaY*.001)));draw();},{passive:false});
     canvas.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();if(e.key==="ArrowLeft"||e.key==="ArrowRight")azimuth+=e.key==="ArrowLeft"?.12:-.12;else elevation=Math.min(1.4,Math.max(.08,elevation+(e.key==="ArrowUp"?.08:-.08)));draw();};
     new ResizeObserver(draw).observe(canvas);
     return {pose(poses){
       record.links.forEach((key,i)=>{links[key].position.fromArray(poses[i]);links[key].quaternion.fromArray(poses[i],3);});
-      aim.copy(links.body.position);itemP.copy(links.specimen.position);aim.lerp(itemP,.45);aim.z=Math.max(.084,aim.z);draw();
+      aim.copy(links.body.position);itemP.copy(links.specimen.position);aim.lerp(itemP,.45);aim.z=Math.max(.084*lengthScale,aim.z);draw();
     }};
   }
 })().catch(error=>{const out=document.getElementById("error");out.hidden=false;out.textContent="The recording could not be opened. "+error.message;});

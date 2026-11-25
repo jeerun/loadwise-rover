@@ -12,8 +12,8 @@ from gazebo_bridge.check_scout_place import bounds
 SOURCE = Path("results/scout-pivot-grip/native")
 
 
-def load_pivot():
-    folder = ROOT / SOURCE
+def load_pivot(source=SOURCE):
+    folder = ROOT / source
     motion = folder / "motion"
     native = json.loads((folder / "native.json").read_bytes())
     receipt = json.loads((motion / "receipt.json").read_bytes())
@@ -36,7 +36,7 @@ def load_pivot():
             and all("specimen" not in (j.findtext(end) or "") for j in sdf.iter("joint") for end in ("parent","child")),
             "Specimen is mechanically attached")
     mass_g = 1000 * float(specimen.findtext("link/inertial/mass"))
-    archive = {SOURCE.as_posix()+"/native.json": hashlib.sha256((folder/"native.json").read_bytes()).hexdigest()}
+    archive = {source.as_posix()+"/native.json": hashlib.sha256((folder/"native.json").read_bytes()).hexdigest()}
     for names, base in ((native["artifact_sha256"], folder), (receipt["recorded_sha256"], motion)):
         for name, wanted in names.items():
             file = base / name
@@ -72,6 +72,13 @@ def load_pivot():
     shape = next(l for l in geometry["links"] if l["name"] == "specimen")["visuals"][0]
     table = next(l for l in geometry["links"] if l["name"] == "source")
     support = next(v for v in table["visuals"] if v["name"] == "support")
+    joint_keys = ["shoulder","elbow","wrist_pitch"]
+    if receipt["model"]=="scout-industrial-shoulder-v2":
+        joint_keys.insert(1,"deck_pivot")
+        for side in ("l","r"):
+            hinge=robot.find(f"joint[@name='deck_pivot_{side}']")
+            require(hinge.get("type")=="revolute" and hinge.findtext("parent")=="riser_"+side
+                    and hinge.findtext("child")=="upper_"+side, "Unregistered above-deck joint")
     for seq,f in enumerate(read_lines(motion/"frames.ndjson.gz"), 1):
         seq_ok = f["links"] == links and f["seq"] == seq and f["session_id"] == receipt["run_id"]
         require(seq_ok and abs(f["time_s"]-seq/25)<1e-8,"Incorrect frame identity or cadence")
@@ -83,10 +90,20 @@ def load_pivot():
         require(math.isclose(bottom-top,sample["clearance_m"],abs_tol=1e-9) and
                 f["telemetry"]["wheel_torque_nm"] == sample["wheel_torque_nm"],"Geometry and measured sample disagree")
         torque=sample["wheel_torque_nm"]
-        rotary=[math.degrees(sample[name+"_"+side]) for side in ("l","r") for name in ("shoulder","elbow","wrist_pitch")]
+        rotary=[math.degrees(sample[name+"_"+side]) for side in ("l","r") for name in joint_keys]
+        if "deck_pivot" in joint_keys:
+            for side in ("l","r"):
+                # Rotation of the child in its parent frame. Both frames share the +Y hinge axis.
+                a=poses[links.index("riser_"+side)][3:]
+                b=poses[links.index("upper_"+side)][3:]
+                relative_y=a[3]*b[1]-a[1]*b[3]+a[0]*b[2]-a[2]*b[0]
+                relative_w=sum(x*y for x,y in zip(a,b))
+                angle=2*math.atan2(relative_y,relative_w)
+                require(abs(math.remainder(angle-sample["deck_pivot_"+side],2*math.pi))<2e-5,
+                        "Measured deck angles disagree with adjacent link poses")
         frames.append([t,seq,poses,(bottom-top)*1000,sample["pitch_deg"],bits.get(round(t/dt),0),torque,torque,rotary])
     require(len(frames)==receipt["pose_count"] and all(receipt["gate"].values()),"Incomplete pickup or physical gates")
-    return dict(kind="pivot",source=SOURCE.as_posix(),run_id=receipt["run_id"],mass_g=mass_g,
+    return dict(kind="pivot",source=source.as_posix(),run_id=receipt["run_id"],mass_g=mass_g,
                 step_s=dt,geometry=geometry,links=links,frames=frames,events=events,
                 summary=receipt,source_sha256=archive,
                 native=dict(guest=native["guest_identity"],binary_sha256=native["downloaded_guest_elf_sha256"],
