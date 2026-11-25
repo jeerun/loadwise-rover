@@ -1,0 +1,105 @@
+{
+  "schema": "loadwise-industrial-floor-plan/1",
+  "model": "scout-industrial-pickup-v1",
+  "units": "metres, simulated seconds, degrees",
+  "payload": "empty",
+  "course_width_m": 1.16,
+  "goal_x_m": 4.5,
+  "profile_xz_m": [
+    [
+      -0.6,
+      0.0
+    ],
+    [
+      0.69,
+      0.0
+    ],
+    [
+      0.78,
+      0.014
+    ],
+    [
+      0.82,
+      0.014
+    ],
+    [
+      0.91,
+      0.0
+    ],
+    [
+      1.12,
+      0.0
+    ],
+    [
+      2.32,
+      0.08
+    ],
+    [
+      2.84,
+      0.08
+    ],
+    [
+      4.04,
+      0.0
+    ],
+    [
+      5.2,
+      0.0
+    ]
+  ],
+  "patches": {
+    "cover_up": [
+      1,
+      2
+    ],
+    "cover_top": [
+      2,
+      3
+    ],
+    "cover_down": [
+      3,
+      4
+    ],
+    "ramp_up": [
+      5,
+      6
+    ],
+    "crown": [
+      6,
+      7
+    ],
+    "ramp_down": [
+      7,
+      8
+    ]
+  },
+  "wheel_radius_m": 0.12,
+  "steps_s": [
+    0.001,
+    0.0005
+  ],
+  "control_period_s": 0.01,
+  "horizon_s": 23.0,
+  "gates": {
+    "max_pitch_deg": 16.0,
+    "max_terminal_error_m": 0.12,
+    "max_settled_speed_mps": 0.07,
+    "settled_duration_s": 0.6,
+    "min_crown_axle_z_m": 0.19,
+    "max_axle_lateral_error_m": 0.1,
+    "required_both_wheel_contacts": [
+      "covered cable",
+      "ramp_up",
+      "crown",
+      "ramp_down",
+      "level"
+    ],
+    "max_robot_contact_except_tires": 0,
+    "repeat_goal_delta_m": 0.035,
+    "repeat_peak_pitch_delta_deg": 3.0,
+    "repeat_crown_height_delta_m": 0.01
+  },
+  "reference": "Minimum-jerk position from x=0 at t=1 to x=4.50 at t=19, then dwell.",
+  "contacts": "Named, positive Gazebo contact points in each physical pose interval (previous frame time, current time].",
+  "thresholds": "Established before the first trial. The raised course consists of fixed inclined planar plates and a level crest."
+}

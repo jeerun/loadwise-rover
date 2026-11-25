@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-industrial-floor-run/1",
+  "model": "scout-industrial-pickup-v1",
+  "run_id": "industrial-floor-c0bc483be0eaedcf",
+  "step_s": 0.001,
+  "mode": "HOST REFERENCE",
+  "simulation": "Gazebo Sim 8, DART",
+  "host": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "gz-sim8": [
+      "8.10.0",
+      "h11686cb_6"
+    ],
+    "gz-sim8-python": [
+      "8.10.0",
+      "py314h99d063a_6"
+    ],
+    "dartsim-cpp": [
+      "6.19.5",
+      "pl5321h4809f67_0"
+    ]
+  },
+  "payload_kg": 0.0,
+  "empty_mass_kg": 70.164,
+  "summary": {
+    "final_x_m": 4.506668544146051,
+    "peak_pitch_deg": 7.592248403191009,
+    "minimum_crown_axle_z_m": 0.1999985029250162,
+    "max_settled_speed_mps": 0.0013900993758654808,
+    "max_axle_lateral_error_m": 4.469424830233493e-12,
+    "maximum_absolute_wheel_torque_nm": 7.336332486407437,
+    "contacted_surfaces": {
+      "left": [
+        "cover_down",
+        "cover_top",
+        "cover_up",
+        "crown",
+        "level",
+        "ramp_down",
+        "ramp_up"
+      ],
+      "right": [
+        "cover_down",
+        "cover_top",
+        "cover_up",
+        "crown",
+        "level",
+        "ramp_down",
+        "ramp_up"
+      ]
+    },
+    "non_tire_contact_pairs": {},
+    "physics_frames": 575,
+    "first_crown_s": 10.32,
+    "first_cover_s": 6.44
+  },
+  "gates": {
+    "reached": true,
+    "settled": true,
+    "balanced": true,
+    "crest_observed": true,
+    "both_tires": true,
+    "stayed_in_lane": true,
+    "no_reported_body_strike": true
+  },
+  "ground_truth": "World poses and gz.msgs.Contacts from opposing cylinders and plate colliders.",
+  "plan_sha256": "27ad792c7be4d8f3464f70ff8d7a147d1ea252b21e0d2e317779dffb693d3670",
+  "source_sha256_lf": {
+    "sim/industrial_floor_course.py": "965bde983f7c5494ce973d4258387d6045ae99710efc6169dc6b76b5bfdf6bb5",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/industrial_floor_course.py": "6b9534b93bf856b6760715f6e8d4e2a111b99555a6173143c610c4057813d797",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "a9aca8025a8b79aa286e6b561ebff6b23a5568089fca2527d73d197dbcd52e12",
+    "contact-times.json.gz": "79ee587b503b3a47ef66f9835a16a41d0c4b10e86c3436b2f848d3d100a815cd",
+    "control.ndjson.gz": "62b98ab70a649c60541bda8572c6c227ba9c5a5f86e4b2f19471da8f9a992816",
+    "frames.ndjson.gz": "f0c2e70b04c278fd49ab64cde36f4bc31e6ddf5be2b7b51170e93a5721535391",
+    "geometry.json": "c9351b99de36cfbba46f5027cd1bb93650f09b2b66399f6f09f2d399ff3ea362",
+    "world.sdf": "d7b9be10572d6b68b34cac68c8026effce0195996ab5bd751e741642567e460a"
+  }
+}
