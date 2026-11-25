@@ -999,6 +999,15 @@ def square_judge_evidence(archive, files, data, photo):
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
         for name,view in inspection["views"].items():
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
+        if "drivePhotography" in data["shipping"]:
+            publication=loaded(folder+"online/publication.json")
+            visit=loaded(folder+"online/practice.json")
+            check(publication["verified_access"]=="anonymous" and publication["url"]==visit["url"]
+                  and publication["public_manifest_sha256"]==inspection["staged_manifest_sha256"]
+                  and visit["application_html_sha256"]==page_sha and visit["gameplay_sha256"]==driving["gameplay"]["sha256"]
+                  and visit["public_authority"]=="RECORDED_QNX" and visit["arrival"]["complete"]=="true"
+                  and visit["gate_camera"]["subjectSurface"]=="true" and not visit["errors"],
+                  "The public driving trial or movie differs from the released offline application")
     service = loaded("results/endurance-v2/square-dispatch-live/receipt.json")
     if "drivePhotography" in data["shipping"]:
         environment=service["drive_environment"]
