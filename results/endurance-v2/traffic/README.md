@@ -28,7 +28,7 @@ python -m gazebo_bridge.check_endurance_traffic
 python -m runtime.check_factory_traffic --negative --check
 ```
 
-For a physical run, prepare the project's locked Gazebo environment and verified QNX deployment, including the native traffic executable. Each run writes to an empty directory. The owner configuration is a private local path.
+For a physical run, prepare the project's locked Gazebo environment and verified QNX deployment, including the native traffic executable. On a teammate's guest, pass the newly attested paths with `--proof`, `--deployment` and `--traffic-build` in each invocation. Each run writes to an empty directory. The owner configuration is a private local path.
 
 ```powershell
 $px = Join-Path $env:USERPROFILE 'AppData/Local/pixi/bin/pixi.exe'

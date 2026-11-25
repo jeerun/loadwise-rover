@@ -178,7 +178,7 @@ def drive(sample,direction,lane,cap):
 
 
 def run(args):
-    from runtime.factory_traffic import TrafficArbiter
+    from runtime.factory_traffic import TRAFFIC_BUILD, TrafficArbiter
     out = args.out.resolve()
     if out.exists() and any(out.iterdir()):
         raise ValueError("Choose an unused run directory to preserve previous trials")
@@ -198,7 +198,8 @@ def run(args):
     arrivals = [None,None]
     corridor = [polygon(x,y,0.,-length/2,length/2,width/2) for _,x,y,length,width in boundaries(blocked)]
     with TrafficArbiter(owner_config=args.owner_config,deployment=args.deployment,proof=args.proof,
-                       output=out,mode=mode,priority=args.priority,host_binary=binary) as arbiter:
+                       output=out,mode=mode,priority=args.priority,host_binary=binary,
+                       traffic_build=args.traffic_build or TRAFFIC_BUILD) as arbiter:
         def update(info,ecm):
             nonlocal force,error,done
             if error is not None or done:
@@ -298,6 +299,7 @@ if __name__=="__main__":
     parser.add_argument("--dt",type=float,choices=(.001,.0005),default=DT)
     parser.add_argument("--owner-config",type=Path)
     parser.add_argument("--deployment",type=Path)
+    parser.add_argument("--traffic-build",type=Path,help="Traffic executable deployment receipt for this verified guest")
     parser.add_argument("--proof",type=Path)
     parser.add_argument("--host-binary",type=Path)
     raise SystemExit(run(parser.parse_args()))
