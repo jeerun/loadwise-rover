@@ -99,13 +99,14 @@ def evaluate(frames,control,contact_times):
     return rows,gates,summary
 
 
-def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
+def run(out,step,session=None,world_factory=course.make_world,extra_sources=(),*,plan_path=None,evaluator=evaluate,scenario="industrial-floor",observer=None):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     from gazebo_bridge.forklift_trial import gz,pose_vector
     from gazebo_bridge.leveling_trial import joint_handle
     from gazebo_bridge.scout_floor_live import bind_world_links
     from sim.scout_floor_scene import scene_from_world
-    if json.loads((course.DEST/"plan.json").read_bytes())!=json.loads(json.dumps(course.document())):
+    if plan_path is None:plan_path=course.DEST/"plan.json"
+    if plan_path==course.DEST/"plan.json" and json.loads(plan_path.read_bytes())!=json.loads(json.dumps(course.document())):
         raise ValueError("Course preregistration differs from source")
     out.mkdir(parents=True,exist_ok=False)
     run_id="industrial-floor-"+secrets.token_hex(8)
@@ -124,7 +125,7 @@ def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
     if session is not None:session.configure("wheels",plant.config)
     path=out/"world.sdf";path.write_bytes(world)
     geometry=scene_from_world(world)
-    geometry["scenarios"]=["industrial-floor"];geometry.pop("trajectory",None)
+    geometry["scenarios"]=[scenario];geometry.pop("trajectory",None)
     write(out/"geometry.json",geometry)
     fixture=gz.TestFixture(str(path.resolve()))
     recorder=ContactRecorder()
@@ -155,6 +156,7 @@ def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
                 # Explicit native sessions own wheel authority. The reference
                 # branch is used only in the independently registered host runs.
                 diagnostics={}
+                if observer is not None:diagnostics.update(observer(poses))
                 if session is not None:
                     from gazebo_bridge.industrial_floor_native import clearance_inputs, wire_values
                     shell,wheel=clearance_inputs(poses,plant)
@@ -185,7 +187,7 @@ def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
     # written by the shared contact reader is redundant and very large for every step.
     (out/"contacts.json").unlink()
     save_rows(out/"frames.ndjson.gz",frames);save_rows(out/"control.ndjson.gz",samples)
-    rows,gates,summary=evaluate(frames,samples,contacts)
+    rows,gates,summary=evaluator(frames,samples,contacts)
     packages={}
     for pattern in ("gz-sim8-*.json","dartsim-cpp-*.json","gz-physics7-*.json"):
         for file in (Path(sys.prefix)/"conda-meta").glob(pattern):
@@ -196,16 +198,17 @@ def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
                  simulation="Gazebo Sim 8, DART",host=platform.platform(),packages=packages,payload_kg=0.,
                  empty_mass_kg=plant.mechanics["unloaded_mass_kg"],summary=summary,gates=gates,
                  ground_truth="World poses and gz.msgs.Contacts from opposing cylinders and plate colliders.",
-                 plan_sha256=sha(course.DEST/"plan.json"),source_sha256_lf={k:source_sha256(course.ROOT/k) for k in (*SOURCES,*extra_sources)},
+                 plan_sha256=sha(plan_path),source_sha256_lf={k:source_sha256(course.ROOT/k) for k in (*SOURCES,*extra_sources)},
                  recorded_sha256={p.name:sha(p) for p in out.iterdir() if p.is_file()})
     write(out/"receipt.json",receipt)
     print(json.dumps(dict(run_id=run_id,**summary,gates=gates)),flush=True)
     return receipt
 
 
-def verify(folder,world_factory=course.make_world):
+def verify(folder,world_factory=course.make_world,*,plan_path=None,evaluator=evaluate):
     r=json.loads((folder/"receipt.json").read_bytes())
-    if any(sha(folder/k)!=h for k,h in r["recorded_sha256"].items()) or sha(course.DEST/"plan.json")!=r["plan_sha256"]:
+    if plan_path is None:plan_path=course.DEST/"plan.json"
+    if any(sha(folder/k)!=h for k,h in r["recorded_sha256"].items()) or sha(plan_path)!=r["plan_sha256"]:
         raise ValueError("Changed course evidence")
     if (folder/"world.sdf").read_bytes()!=world_factory(r["step_s"]):raise ValueError("Changed physical scene")
     frames=load_rows(folder/"frames.ndjson.gz")
@@ -224,7 +227,7 @@ def verify(folder,world_factory=course.make_world):
         for i,key in enumerate(("axle_x_m","axle_y_m","axle_z_m")):
             actual=sum(f["poses"][f["links"].index(s)][i] for s in ("left","right"))/2
             if not math.isclose(f["telemetry"][key],actual,abs_tol=1e-9):raise ValueError("Axle pose mismatch")
-    rows,gates,summary=evaluate(frames,control,events)
+    rows,gates,summary=evaluator(frames,control,events)
     if gates!=r["gates"] or summary!=r["summary"]:raise ValueError("Archived verdict disagrees with physical observations")
     return r,rows
 

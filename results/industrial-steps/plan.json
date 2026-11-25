@@ -1,0 +1,32 @@
+{
+  "schema": "loadwise-industrial-threshold-plan/1",
+  "model": "scout-industrial-pickup-v1",
+  "risers_m": [
+    0.01,
+    0.02
+  ],
+  "tread_m": 0.5,
+  "first_riser_x_m": 1.05,
+  "width_m": 1.16,
+  "goal_x_m": 4.5,
+  "levels": [
+    1,
+    2,
+    3,
+    2,
+    1
+  ],
+  "active_wheel_torque_limit_nm": 24.0,
+  "peak_pitch_limit_deg": 16.0,
+  "max_terminal_error_m": 0.12,
+  "max_settled_speed_mps": 0.07,
+  "max_lateral_m": 0.1,
+  "minimum_crown_axle_height_tolerance_m": 0.008,
+  "max_rise_time_delta_s": 1.0,
+  "repeat_peak_tilt_delta_deg": 3.0,
+  "repeat_end_x_delta_m": 0.035,
+  "repeat": "Repeat the largest passing case at 0.5 ms, or the smaller case if both fail.",
+  "control": "The flat-course 100 Hz wheel controller follows the identical 4.50 m trajectory over 23 s.",
+  "airborne": "At least two consecutive 100 Hz sample intervals (20 ms total) with zero positive contact of any robot link on any external surface and >2 mm signed geometric gap at both tyres. Corner and upright-face distance are included.",
+  "case": "Empty 70.164 kg v1 Scout, neutral arms, no suspension or push-off. No applied body wrench."
+}

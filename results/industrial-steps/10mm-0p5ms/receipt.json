@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-industrial-floor-run/1",
+  "model": "scout-industrial-pickup-v1",
+  "run_id": "industrial-floor-0a15d5b788e829e3",
+  "step_s": 0.0005,
+  "mode": "HOST REFERENCE",
+  "control_samples": 2300,
+  "hand_owner": "Host finite neutral-angle limb servos; empty grippers remain open.",
+  "simulation": "Gazebo Sim 8, DART",
+  "host": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "gz-sim8": [
+      "8.10.0",
+      "h11686cb_6"
+    ],
+    "gz-sim8-python": [
+      "8.10.0",
+      "py314h99d063a_6"
+    ],
+    "dartsim-cpp": [
+      "6.19.5",
+      "pl5321h4809f67_0"
+    ]
+  },
+  "payload_kg": 0.0,
+  "empty_mass_kg": 70.164,
+  "summary": {
+    "riser_m": 0.01,
+    "total_ascent_m": 0.03,
+    "peak_pitch_deg": 9.050599159784694,
+    "final_x_m": 4.506669042338207,
+    "min_crown_axle_z_m": 0.149999994404802,
+    "max_settled_speed_mps": 0.0013906216033421344,
+    "maximum_abs_lateral_m": 1.1798895194203851e-12,
+    "first_surface_contact_s": {
+      "left.level": 0.04,
+      "right.level": 0.04,
+      "left.up_1": 7.32,
+      "right.up_1": 7.32,
+      "left.up_2": 8.52,
+      "right.up_2": 8.52,
+      "left.top_3": 9.6,
+      "right.top_3": 9.6,
+      "left.down_2": 10.8,
+      "right.down_2": 10.8,
+      "left.down_1": 11.84,
+      "right.down_1": 11.84
+    },
+    "peak_both_tires_geometric_gap_m": 0.00022482177182024665,
+    "minimum_signed_tire_gap_m": -6.0274860652451134e-05,
+    "longest_all_links_contact_free_and_wheels_above_2mm_s": 0.0,
+    "airborne_20ms": false,
+    "peak_per_wheel_torque_nm": 9.646940282340253,
+    "non_tire_contact_pairs": {}
+  },
+  "gates": {
+    "reached": true,
+    "settled": true,
+    "balanced": true,
+    "all_landings": true,
+    "crest": true,
+    "lateral": true,
+    "body_clear": true
+  },
+  "ground_truth": "World poses and gz.msgs.Contacts from opposing cylinders and plate colliders.",
+  "plan_sha256": "0aedebddd3bc114ee3d8c6613ea04504f93a30392c9b3e05d05ff5c1e6039030",
+  "source_sha256_lf": {
+    "sim/industrial_floor_course.py": "965bde983f7c5494ce973d4258387d6045ae99710efc6169dc6b76b5bfdf6bb5",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/industrial_floor_course.py": "7fdb75077a5619330f6e193f4e9cc5d66049ce735a88ceba8f89eb7217fbb0ed",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/industrial_steps.py": "ede75ea341bcc946fd6a830bf392eee9cab826e3ed4f06da2b288f41abd789fa"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "b40280c4671a19233d54ae52793b25fc86231869ad7810091f47313b48315040",
+    "contact-times.json.gz": "a036cae75449336a5fa31b2bee8c0e545c7e1b06a5f32a2d39c027b59d61e0a1",
+    "control.ndjson.gz": "793d98cd80510a66bf08cd065027412f45c13271951877c478de67018d0a6616",
+    "frames.ndjson.gz": "4885ace303988f9d80bbf6d3bcbbca0f6cc6d36492ce070b9603e5f2df152127",
+    "geometry.json": "5124cd02c58488f1eaa25bbe815ac5296b8011839c271381ac779cd1ec9fdf23",
+    "world.sdf": "b48710c15bc36a4cc1f6eed8bacfeb880b28a518e263a75e1464bfa0c0a470da"
+  }
+}
