@@ -30,7 +30,7 @@ MARKS = {
 }
 
 
-def card_files(root, scout_photo="scout"):
+def card_files(root, scout_photo="scout", *, section_replay=False):
     cards={}
     for key,(title,department,description,src,lens) in MARKS.items():
         raw=(root/src).read_bytes()
@@ -51,6 +51,13 @@ function show(){const hash=location.hash.slice(1),key=aliases[hash]||Object.hasO
 if(!s){document.getElementById("title").textContent="Workcell directory";document.getElementById("department").textContent="Recorded factory studies";document.getElementById("description").textContent="Choose a station to inspect its recorded experiment.";document.getElementById("receipt").textContent="";document.getElementById("photo").src="../results/endurance-review/factory-square/isaac/square.jpg";return}
 for(const id of ["department","title","description"])document.getElementById(id).textContent=s[id];document.getElementById("receipt").textContent="Recorded run · "+s.run;document.getElementById("photo").src="../results/endurance-review/factory-square/isaac/"+s.lens+".jpg";document.getElementById("photo").alt=s.lens==="square"?"Oblique factory layout":s.lens==="scout"?"Two-wheel Scout in its registered workcell":"Packing court";}
 show();addEventListener("hashchange",show);</script></body></html>'''
+    if section_replay:
+        template = template.replace('<p id="receipt">', '''<p id="receivingReplay" hidden><a href="Mixed-Floor-3D.html#endurance">Inspect recorded shelf handoffs</a>. Choose <b>Receiving A · shelf</b> under Destination, select Level 1 or Level 2, then open the handoff. Scrub the recording to see the receiver take the load.</p>
+<p id="liftReplay" hidden><a href="Mixed-Floor-3D.html#lift">Replay the whole-vehicle lift</a>. Switch between the 950 mm shelf and the 1,200 mm request to inspect the QNX decision and measured deck height.</p>
+<p id="receipt">''')
+        template = template.replace('if(!s){', '''document.getElementById("receivingReplay").hidden=key!=="A";
+document.getElementById("liftReplay").hidden=key!=="E"&&key!=="lift";
+if(!s){''')
     nav="".join(f'<a href="#{k}">{escape(v["title"])}</a>' for k,v in cards.items())+'<a href="Shipping-F.html">Shipping door ↗</a>'
     return {name:template.replace("@@NAV@@",nav).replace("@@DATA@@",data).replace("@@DEFAULT@@",selected).encode()
             for name,selected in ALIASES.items()}

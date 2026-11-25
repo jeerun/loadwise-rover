@@ -124,12 +124,17 @@ def build(site,art,dispatch,rail=None,*,fleet=False):
              "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
              "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_drive_stick.js",
              "square_pilot.js","square_fleet_orders.js","square_fleet_dispatch.js","square_rail_mesh.js","square_rail_desk.js"]
+    if fleet:
+        files.extend(["fleet_rack_geometry.js", "fleet_carton_finish.js", "fleet_rack_stock.js"])
     scripts = [factory_hdr_loader()]
     for filename in files:
         if filename == "square_fleet_dispatch.js" and not fleet:
             source = gzip.decompress((static/HISTORICAL_FLEET_JS).read_bytes())
             check(hashlib.sha256(source).hexdigest() == HISTORICAL_FLEET_SHA, "Historical dispatch script changed")
             scripts.append(source.decode("utf-8"))
+        elif filename == "fleet_rack_geometry.js":
+            from operator_ui.shipping_rack_source import rack_geometry_script
+            scripts.append(rack_geometry_script(static))
         else:
             scripts.append((static/filename).read_text("utf-8"))
     values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8"),(static/"square_rail.css").read_text("utf8")]),
@@ -150,6 +155,18 @@ def build(site,art,dispatch,rail=None,*,fleet=False):
         values["CSS"] += "\n" + (static/"fleet_entry.css").read_text("utf8")
         values["VIS"]=values["VIS"].replace("const requested=location.hash;",
                                             'const requested=location.hash||"#fleet";')
+        fleet_options = "fit:()=>department(null),photo:params.has(\"photo\")"
+        check(values["VIS"].count(fleet_options) == 1, "Fleet camera integration changed")
+        # Look along the accessible face of the rack so the tier above does not cover the selected carton.
+        camera_access = "camera,focusRack:(point,scale)=>{streetView=false;focus=point;zoom=scale;az=-1.39;el=scale>.10?.30:.19;render();},"
+        fitting = "function fitCamera(){"
+        check(values["VIS"].count(fitting) == 1, "Factory orthographic camera changed")
+        # The overview camera sits 88 m from its target. In the rack cutaway retain the last
+        # 2.2 m in front of that target; omitting the foreground conveyor exposes the low shelves.
+        values["VIS"] = values["VIS"].replace(fitting, fitting + '\n    cam.near=dept==="F"&&focus?.length===3&&document.body.dataset.fleetStockLens?85.8:.3;')
+        recorded_lift = read(ROOT / "results/endurance-v2/floor-lift/report.json")["runs"]["nominal"]
+        height_reference = json.dumps(recorded_lift["terminal_tray_top_m"], allow_nan=False)
+        values["VIS"] = values["VIS"].replace(fleet_options, camera_access + "floorLiftReferenceM:" + height_reference + "," + fleet_options)
         if TWIN_PAGE.is_file():
             twin=ROOT/"results/endurance-v2/twin-forklift"
             check(all((twin/case/"native.json").is_file() for case in ("native","native-offset")),

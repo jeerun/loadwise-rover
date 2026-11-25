@@ -6,7 +6,7 @@
 </div>
 <div class="workspace"><section id="drawing" aria-label="Factory map">
 <div class="toolbar fleetTools">
-  <button type="button" id="whole" aria-label="Fit whole site">Fit map</button>
+  <button type="button" id="whole" aria-label="Return to whole factory map">Whole map</button>
   <div class="modes" aria-label="Map projection"><button type="button" data-mode="orbit">3D map</button><button type="button" data-mode="plan">2D plan</button></div>
   <details id="viewTools"><summary>Other views</summary><div class="toolMenu">
     <button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false"><span class="dispatchOn">Route planner</span><span class="dispatchOff">Fleet dispatch</span></button>
@@ -14,6 +14,12 @@
     <button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Drive the aisle</button>
   </div></details>
   <output id="focusName">Departments A–F</output>
+</div>
+<div class="fleetSectionBar dispatchOn">
+  <label for="fleetSection">Zoom to section</label>
+  <select id="fleetSection" aria-controls="map"><option value="">Whole factory</option></select>
+  <a id="fleetSectionStudy" hidden></a>
+  <button type="button" id="fleetStockZoom" hidden>Zoom to rack</button>
 </div>
 <script>
 (() => {

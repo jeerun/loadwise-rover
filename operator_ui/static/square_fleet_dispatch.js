@@ -210,7 +210,7 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
     get stock(){return [...receivers.values()];},get time(){return clock;}};
 }
 
-function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo}){
+function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo,camera,focusRack,floorLiftReferenceM}){
   const $=id=>document.getElementById(id),btn=$("fleetMode"),panel=$("fleetPanel"),map=$("map");
   const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo);
   const stations=new Map(site.stations.map(s=>[s.id,s])),nodes=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
@@ -218,7 +218,42 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   stage.name="Dispatch session · browser trajectories";stage.visible=false;
   let active=false,selected="carrier",destination="shipping",paused=false,rate=1,last=0,raf=0,rendered="",generation=0;
   const requesting=new Set();
+  let rackStock=null;
+  const sectionField=$("fleetSection"),sectionStudy=$("fleetSectionStudy"),sectionButtons=$("departmentSelector");
+  let initialSectionApplied=false;
+  const departments=new Map(site.departments.map(d=>[d.id,d]));
+  function viewedSection(){
+    const button=sectionButtons.querySelector("[data-department][aria-pressed=true]");
+    return button?departments.get(button.dataset.department):null;
+  }
+  if(sectionField){
+    for(const d of site.departments)sectionField.add(new Option(d.id+" · "+d.name,d.id));
+    const studyLinks={
+      A:["Shelf transfer ↗",departments.get("A").href],
+      E:["Vehicle lift ↗","Mixed-Floor-3D.html#lift"]
+    };
+    function syncSection(){
+      const d=viewedSection(),study=studyLinks[d?.id];
+      sectionField.value=d?.id||"";
+      sectionStudy.hidden=!study;
+      if(study){
+        sectionStudy.href=study[1];sectionStudy.textContent=study[0];
+        sectionStudy.setAttribute("aria-label","Open recorded "+study[0].slice(0,-2).toLowerCase()+" study");
+      }else{sectionStudy.removeAttribute("href");sectionStudy.textContent="";}
+      rackStock?.sync();
+    }
+    sectionField.onchange=()=>{
+      // These existing controls call the map's own world-coordinate camera fit
+      // in both projections. Station pins remain dedicated to order selection.
+      const target=Array.from(sectionButtons.children).find(b=>b.dataset.department===sectionField.value);
+      (target||$("whole")).click();syncSection();
+    };
+    new MutationObserver(syncSection).observe(sectionButtons,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+    syncSection();
+  }
   const info=()=>({...model.snapshot(),active,paused,rate,selected,destination,physical_motion_source:"browser kinematics",
+    section:viewedSection()?.id??null,section_anchor_xy_m:viewedSection()?.anchor_xy_m.slice()??null,
+    stock:rackStock?.inspection()??null,
     route_source:runId,mode:$("diagram").hidden?"orbit":"plan",rendered_bodies:Object.fromEntries([...rigs].map(([id,body])=>{
       const r=loadRigs.get(id);
       return [id,{visible:stage.visible&&body.visible,xy:body.position.toArray().slice(0,2),mesh_parts:body.userData.meshCount,
@@ -364,6 +399,18 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   const focus=document.createElement("section");focus.id="fleetMapFocus";focus.setAttribute("aria-label","Selected vehicle");
   focus.innerHTML='<b class="fleetFocusCode"></b><div class="fleetMapReadout"><strong id="fleetMapUnit"></strong><span id="fleetMapRoute"></span><span id="fleetMapStatus"></span></div>';
   map.after(focus);
+  if(sectionField&&typeof installFleetRackStock==="function"){
+    rackStock=installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,render,floorLiftReferenceM,
+      isActive:()=>active,section:()=>viewedSection()?.id,actor:()=>model.actors.get(selected),
+      openShipping:()=>{sectionField.value="F";sectionField.onchange();},
+      admitApproach:()=>model.record(selected,"shipping",$("fleetDoor").value==="open")?.decision==="ADMIT",
+      prepareApproach:id=>{
+        destination="shipping";paint(true);
+        const cargo=$("fleetCargo");cargo.value="travel";cargo.onchange();
+        const field=$("fleetLoadReference");field.value=id;field.oninput();
+        $("fleetAssign").scrollIntoView({block:"center",behavior:"instant"});$("fleetAssign").focus({preventScroll:true});
+      }});
+  }
   const code=focus.firstChild,unitName=$("fleetMapUnit"),stationName=$("fleetMapRoute"),activity=$("fleetMapStatus");
   const mapAction=$("fleetEditMapOrder");
   if(mapAction){
@@ -523,6 +570,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     for(const s of site.stations)pins.get(s.id).setAttribute("aria-pressed",String(s.id===destination));
     $("fleetPause").textContent=paused?"Resume":"Pause";
     const h=model.snapshot().history;$("fleetHistory").replaceChildren(...h.slice(-12).reverse().map(v=>{const item=document.createElement("li");item.textContent=model.actors.get(v.vehicle).code+" · "+stations.get(v.from).department+" → "+stations.get(v.to).department+" · QNX #"+v.seq+" "+v.decision+(v.arrived_at!==undefined?" · arrived":v.cancelled_at!==undefined?" · cancelled":"");return item;}));
+    rackStock?.sync(h);
     orders?.renderOrders(h,[...model.actors.values()]);
     for(const entry of h)if(entry.placed_at!==undefined){
       const row=$("fleetHistory").querySelector('[data-order="'+entry.order+'"]');
@@ -561,6 +609,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function positionPins(){
     if(!active)return;
+    rackStock?.positionTag();
     const floor=project(...model.actors.get(selected).xy,.025);
     ring.hidden=!floor||floor[0]<0||floor[1]<0||floor[0]>map.clientWidth||floor[1]>map.clientHeight;
     if(!ring.hidden){ring.style.left=floor[0]+"px";ring.style.top=floor[1]+"px";}
@@ -572,6 +621,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function drawPlan(ctx,projection,scale){
     if(!active)return;
+    rackStock?.drawPlan(ctx,projection,scale);
     for(const a of model.actors.values()){
       if(a.plan){ctx.beginPath();a.job.route.xy_m.forEach((v,i)=>ctx[i?"lineTo":"moveTo"](...projection(...v)));
         ctx.strokeStyle=a.color;ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);}
@@ -590,10 +640,19 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(reg&&!rigs.size){reg.root.updateWorldMatrix(true,true);for(const a of model.actors.values())makeRig(a);world.add(stage);}
     if(reg)for(const o of [...reg.binds.rover,reg.equipment.forklift_d,reg.equipment.scout_c]){hiddenOriginals.set(o,o.visible);o.visible=false;}
     active=true;stage.visible=true;panel.hidden=false;layer.hidden=false;document.body.dataset.fleet="true";btn.setAttribute("aria-pressed","true");
-    fit();sync();paint(true);last=0;raf=requestAnimationFrame(animate);
+    fit();sync();paint(true);
+    if(sectionField&&!initialSectionApplied){
+      initialSectionApplied=true;const params=new URLSearchParams(location.search),id=params.get("section");
+      if(departments.has(id)){
+        sectionField.value=id;sectionField.onchange();
+        if(id==="F")rackStock?.openItem(params.get("carton"));
+      }
+    }
+    last=0;raf=requestAnimationFrame(animate);
   }
   function close(){
     if(!active)return;active=false;cancelAnimationFrame(raf);stage.visible=false;panel.hidden=true;layer.hidden=true;
+    rackStock?.sync();
     for(const [o,visible] of hiddenOriginals)o.visible=visible;hiddenOriginals.clear();delete document.body.dataset.fleet;btn.setAttribute("aria-pressed","false");render();
   }
   async function order(id,to,door,preset=false){
@@ -601,6 +660,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(!row||a.plan||a.handling||a.state==="Waiting"||requesting.has(id))return;
     const ticket=orders?.manifest(a,stations.get(to),{preset})||null;
     if(ticket?.ok===false||model.cargoIssue(a,ticket))return;
+    if(ticket&&!preset)rackStock?.attach(ticket);
     if(typeof window.squarePresenterRoute==="function"){
       const token=generation;requesting.add(id);a.state="Requesting";a.job=null;paint(true);
       try{
@@ -627,7 +687,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(epoch!==generation)return;await order(id,to,$("fleetDoor").value==="open",true);
   }};
   $("fleetPause").onclick=()=>{paused=!paused;last=0;paint(true);};$("fleetRate").onchange=e=>{rate=Number(e.target.value);};
-  $("fleetReset").onclick=()=>{generation++;requesting.clear();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
+  $("fleetReset").onclick=()=>{generation++;requesting.clear();rackStock?.reset();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
     $("fleetDoor").value="open";for(const t of trails.values())delete t.userData.order;sync();paint(true);render();};
   window.squareFleetInspection=info;
   return {get active(){return active;},open,close,drawPlan,positionPins};

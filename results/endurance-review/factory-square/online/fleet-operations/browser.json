@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-operations-browser/1",
-  "page_sha256": "635dfccd3afbb918e8f920b12806b998b32ab0d81fc772d422a91761fca7c466",
+  "page_sha256": "f49653d84b7d251a173e0153b6366a299e115ae57b42a240f33d69f67c9cfaf2",
   "route_run_id": "square-dispatch-4f26b7cb870805aa",
   "wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
   "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html",
@@ -12,14 +12,14 @@
       "first_screen_actions": true,
       "menu_escape": true,
       "dispatch": {
-        "time_s": 5.373999999999987,
+        "time_s": 5.478899999999991,
         "vehicles": [
           {
             "id": "carrier",
             "kind": "carrier",
             "station": "dispatch",
             "xy": [
-              40.67018999999999,
+              40.635,
               1.5
             ],
             "heading_rad": 0,
@@ -50,8 +50,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 0.7397793759742937,
-            "start_s": 4.443399999999997,
-            "end_s": 10.269486956521733,
+            "start_s": 4.5788999999999955,
+            "end_s": 10.404986956521732,
             "order_id": 1,
             "handling": null,
             "cargo_aboard": {
@@ -61,7 +61,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 4.895486956521746,
+            "eta_remaining_s": 4.926086956521741,
             "wait_until_s": null,
             "waypoints": [
               "outbound",
@@ -75,7 +75,7 @@
             "station": "packing",
             "xy": [
               49.5,
-              15.998635000000002
+              16.032301
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -105,8 +105,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.243499999999988,
-            "end_s": 24.10371505376343,
+            "start_s": 5.384599999999991,
+            "end_s": 24.244815053763432,
             "order_id": 3,
             "handling": null,
             "cargo_aboard": {
@@ -116,7 +116,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 18.729715053763442,
+            "eta_remaining_s": 18.76591505376344,
             "wait_until_s": null,
             "waypoints": [
               "pack",
@@ -163,14 +163,14 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": "forklift",
             "radius_m": 0.7224198064671679,
-            "start_s": 13.743499999999987,
-            "end_s": 39.11492857142856,
+            "start_s": 13.884599999999992,
+            "end_s": 39.25602857142856,
             "order_id": 4,
             "handling": null,
             "cargo_aboard": null,
             "place_option": null,
-            "eta_remaining_s": 33.74092857142857,
-            "wait_until_s": 13.743499999999987,
+            "eta_remaining_s": 33.77712857142857,
+            "wait_until_s": 13.884599999999992,
             "waypoints": [
               "scout_bay",
               "hi_c",
@@ -187,7 +187,7 @@
             "station": "storage",
             "xy": [
               36.6,
-              15.998635000000002
+              16.032301
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -217,8 +217,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.243499999999988,
-            "end_s": 51.93167204301075,
+            "start_s": 5.384599999999991,
+            "end_s": 52.072772043010744,
             "order_id": 2,
             "handling": null,
             "cargo_aboard": {
@@ -228,7 +228,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 46.55767204301076,
+            "eta_remaining_s": 46.593872043010755,
             "wait_until_s": null,
             "waypoints": [
               "store",
@@ -329,8 +329,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.2413999999999998,
-            "loaded_at": 4.4414
+            "requested_at": 1.3786999999999994,
+            "loaded_at": 4.5786999999999995
           },
           {
             "order": 2,
@@ -359,8 +359,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.2413999999999998,
-            "loaded_at": 5.2414
+            "requested_at": 1.3786999999999994,
+            "loaded_at": 5.378699999999999
           },
           {
             "order": 3,
@@ -389,8 +389,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.2413999999999998,
-            "loaded_at": 5.2414
+            "requested_at": 1.3786999999999994,
+            "loaded_at": 5.378699999999999
           },
           {
             "order": 4,
@@ -419,7 +419,7 @@
               "source_href": "Industrial-Scout.html#native-transfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.2413999999999998
+            "requested_at": 1.3786999999999994
           },
           {
             "order": 5,
@@ -448,8 +448,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.2413999999999998,
-            "loaded_at": 4.4414
+            "requested_at": 1.3786999999999994,
+            "loaded_at": 4.5786999999999995
           }
         ],
         "arrivals": [],
@@ -460,13 +460,745 @@
         "selected": "carrier",
         "destination": "shipping",
         "physical_motion_source": "browser kinematics",
+        "section": null,
+        "section_anchor_xy_m": null,
+        "stock": {
+          "selected": null,
+          "source": null,
+          "lens": "section",
+          "item": null,
+          "items": [
+            {
+              "id": "F-N1-L1-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                491.8172585145859,
+                384.473468150397
+              ]
+            },
+            {
+              "id": "F-N1-L1-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                504.4349840459803,
+                388.37631958580357
+              ]
+            },
+            {
+              "id": "F-N1-L1-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                517.0527095773747,
+                393.88824611755956
+              ]
+            },
+            {
+              "id": "F-N1-L1-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                529.6704351087692,
+                397.79109755296616
+              ]
+            },
+            {
+              "id": "F-N1-L1-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                542.2881606401635,
+                403.3030240847221
+              ]
+            },
+            {
+              "id": "F-N1-L2-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                491.8172585145859,
+                365.64728952310884
+              ]
+            },
+            {
+              "id": "F-N1-L2-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                504.4349840459803,
+                369.5501409585154
+              ]
+            },
+            {
+              "id": "F-N1-L2-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                517.0527095773747,
+                375.0620674902714
+              ]
+            },
+            {
+              "id": "F-N1-L2-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                529.6704351087692,
+                378.964918925678
+              ]
+            },
+            {
+              "id": "F-N1-L2-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                542.2881606401635,
+                384.47684545743385
+              ]
+            },
+            {
+              "id": "F-N1-L3-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                491.8172585145859,
+                346.3383883669158
+              ]
+            },
+            {
+              "id": "F-N1-L3-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                504.4349840459803,
+                350.24123980232235
+              ]
+            },
+            {
+              "id": "F-N1-L3-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                517.0527095773747,
+                355.75316633407834
+              ]
+            },
+            {
+              "id": "F-N1-L3-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                529.6704351087692,
+                359.6560177694849
+              ]
+            },
+            {
+              "id": "F-N1-L3-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                542.2881606401635,
+                365.1679443012409
+              ]
+            },
+            {
+              "id": "F-N2-L1-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                576.2469775024351,
+                415.97229320102736
+              ]
+            },
+            {
+              "id": "F-N2-L1-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                588.8647030338295,
+                419.8751446364339
+              ]
+            },
+            {
+              "id": "F-N2-L1-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                601.482428565224,
+                425.38707116818983
+              ]
+            },
+            {
+              "id": "F-N2-L1-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                614.1001540966184,
+                429.28992260359644
+              ]
+            },
+            {
+              "id": "F-N2-L1-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                626.7178796280128,
+                434.80184913535237
+              ]
+            },
+            {
+              "id": "F-N2-L2-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                576.2469775024351,
+                397.1461145737391
+              ]
+            },
+            {
+              "id": "F-N2-L2-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                588.8647030338295,
+                401.0489660091457
+              ]
+            },
+            {
+              "id": "F-N2-L2-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                601.482428565224,
+                406.5608925409016
+              ]
+            },
+            {
+              "id": "F-N2-L2-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                614.1001540966184,
+                410.4637439763082
+              ]
+            },
+            {
+              "id": "F-N2-L2-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                626.7178796280128,
+                415.9756705080642
+              ]
+            },
+            {
+              "id": "F-N2-L3-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                576.2469775024351,
+                377.8372134175461
+              ]
+            },
+            {
+              "id": "F-N2-L3-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                588.8647030338295,
+                381.7400648529526
+              ]
+            },
+            {
+              "id": "F-N2-L3-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                601.482428565224,
+                387.2519913847086
+              ]
+            },
+            {
+              "id": "F-N2-L3-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                614.1001540966184,
+                391.1548428201152
+              ]
+            },
+            {
+              "id": "F-N2-L3-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                626.7178796280128,
+                396.66676935187115
+              ]
+            }
+          ],
+          "eligible": false,
+          "requests": []
+        },
         "route_source": "square-dispatch-4f26b7cb870805aa",
         "mode": "orbit",
         "rendered_bodies": {
           "carrier": {
             "visible": true,
             "xy": [
-              40.67018999999999,
+              40.635,
               1.5
             ],
             "mesh_parts": 116,
@@ -482,7 +1214,7 @@
             "visible": true,
             "xy": [
               49.5,
-              15.998635000000002
+              16.032301
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -508,7 +1240,7 @@
             "visible": true,
             "xy": [
               36.6,
-              15.998635000000002
+              16.032301
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -545,7 +1277,80 @@
         }
       },
       "selected_map_status": true,
-      "paused_time": 5.373999999999987,
+      "section_zoom": {
+        "orbit": {
+          "factory_width_px": 953.3980582524274,
+          "A": {
+            "extent_width_px": 1663.4553107580928,
+            "anchor_xy_m": [
+              36.6,
+              20
+            ],
+            "center_px": [
+              491,
+              276.69938100909934
+            ],
+            "map_px": [
+              982,
+              594
+            ]
+          },
+          "E": {
+            "extent_width_px": 1663.4553107580928,
+            "anchor_xy_m": [
+              33.9,
+              5.7
+            ],
+            "center_px": [
+              490.9999999999995,
+              276.6993810090994
+            ],
+            "map_px": [
+              982,
+              594
+            ]
+          },
+          "restored_width_px": 953.3980582524274
+        },
+        "plan": {
+          "factory_width_px": 556,
+          "A": {
+            "extent_width_px": 1134.6938775510205,
+            "anchor_xy_m": [
+              36.6,
+              20
+            ],
+            "center_px": [
+              491,
+              297
+            ],
+            "map_px": [
+              982,
+              594
+            ]
+          },
+          "E": {
+            "extent_width_px": 1134.6938775510205,
+            "anchor_xy_m": [
+              33.9,
+              5.7
+            ],
+            "center_px": [
+              491,
+              297
+            ],
+            "map_px": [
+              982,
+              594
+            ]
+          },
+          "restored_width_px": 556
+        },
+        "orders_preserved": true,
+        "selection_preserved": true,
+        "section_survived_projection_change": true
+      },
+      "paused_time": 5.478899999999991,
       "travel_after_pause_frozen": true,
       "projection_preserved": true,
       "arrival": {
@@ -555,7 +1360,7 @@
         "to": "shipping",
         "seq": 49,
         "run_id": "square-dispatch-4f26b7cb870805aa",
-        "arrived_at": 10.269486956521733
+        "arrived_at": 10.404986956521732
       },
       "next_from_map": true,
       "follow_up": {
@@ -585,10 +1390,10 @@
           "source_href": "index.html#shelftransfer",
           "completion_event": "station_arrival"
         },
-        "requested_at": 10.376500000000057
+        "requested_at": 10.478400000000043
       },
       "duplicate_arrivals": false,
-      "lift_clock": 0.737700000000001,
+      "lift_clock": 0.6342999999999993,
       "concurrent_lifts": [
         {
           "id": "forklift",
@@ -632,12 +1437,12 @@
           "handling": {
             "phase": "pickup",
             "station": "packing",
-            "start_s": 0.1215,
-            "end_s": 4.1215,
-            "progress": 0.15405000000000024,
-            "remaining_s": 3.383799999999999,
+            "start_s": 0.12090000000000145,
+            "end_s": 4.120900000000002,
+            "progress": 0.12834999999999946,
+            "remaining_s": 3.4866000000000024,
             "side_offset_m": 0,
-            "height_m": 0.027341736702813084,
+            "height_m": 0.019342331335858845,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -698,12 +1503,12 @@
           "handling": {
             "phase": "pickup",
             "station": "storage",
-            "start_s": 0.1215,
-            "end_s": 4.1215,
-            "progress": 0.15405000000000024,
-            "remaining_s": 3.383799999999999,
+            "start_s": 0.12090000000000145,
+            "end_s": 4.120900000000002,
+            "progress": 0.12834999999999946,
+            "remaining_s": 3.4866000000000024,
             "side_offset_m": 0,
-            "height_m": 0.027341736702813084,
+            "height_m": 0.019342331335858845,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -754,11 +1559,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1215,
-          "loaded_at": 4.1215,
-          "arrived_at": 23.17071505376343,
-          "placement_started_at": 24.99369999999993,
-          "placed_at": 28.59369999999993,
+          "requested_at": 0.12090000000000145,
+          "loaded_at": 4.120900000000002,
+          "arrived_at": 23.19451505376343,
+          "placement_started_at": 25.279099999999964,
+          "placed_at": 28.879099999999966,
           "placed_height_m": 0
         },
         {
@@ -788,11 +1593,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.1215,
-          "loaded_at": 4.1215,
-          "arrived_at": 54.040151612903216,
-          "placement_started_at": 55.67049999999997,
-          "placed_at": 59.27049999999997,
+          "requested_at": 0.12090000000000145,
+          "loaded_at": 4.120900000000002,
+          "arrived_at": 53.98715161290322,
+          "placement_started_at": 56.311100000000046,
+          "placed_at": 59.91110000000005,
           "placed_height_m": 0
         }
       ],
@@ -830,6 +1635,677 @@
       ],
       "forks_unloaded": true,
       "place_from_map": true,
+      "stock_pick": {
+        "cartons": [
+          {
+            "id": "F-N1-L1-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L2-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L1-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L2-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          }
+        ],
+        "mesh_id": "F-N1-L3-B3",
+        "plan_id": "F-N1-L1-B4",
+        "keyboard_id": "F-N2-L3-B2",
+        "request": {
+          "id": "P1",
+          "carton_id": "F-N2-L3-B2",
+          "rack_id": "f_rack_n2",
+          "level": 3,
+          "bay": 2,
+          "center_xyz_m": [
+            50.66,
+            7.340000000000001,
+            3.006
+          ],
+          "vehicle": "carrier",
+          "vehicle_name": "Endurance 01",
+          "status": "Queued",
+          "pickup_confirmed": false,
+          "order": null,
+          "route_seq": null
+        },
+        "scope": "Native pickup unavailable. This carton is above the 0.95 m deck demonstrated at Outbound E.",
+        "approach": {
+          "order": 1,
+          "vehicle": "carrier",
+          "from": "dispatch",
+          "to": "shipping",
+          "seq": 49,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa",
+          "manifest": {
+            "ok": true,
+            "cargo_id": "travel",
+            "cargo_label": "Travel only",
+            "mass_kg": null,
+            "reference": "F-N2-L3-B2",
+            "vehicle_id": "carrier",
+            "vehicle_kind": "carrier",
+            "station_id": "shipping",
+            "shelf_level": null,
+            "height_m": null,
+            "target_label": "Shipping gate exit",
+            "target_kind": "approach",
+            "source_run_id": null,
+            "source_sha256": null,
+            "source_href": null,
+            "completion_event": "station_arrival",
+            "stock_pick": {
+              "request_id": "P1",
+              "carton_id": "F-N2-L3-B2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                3.006
+              ],
+              "scope": "approach only"
+            }
+          },
+          "requested_at": 0.5714999999999997
+        },
+        "detail_zoom_ratio": 3.3333333333333335,
+        "duplicate_prevented": true,
+        "no_native_action": true
+      },
       "trusted": true,
       "fits": true
     },
@@ -840,14 +2316,14 @@
       "first_screen_actions": true,
       "menu_escape": true,
       "dispatch": {
-        "time_s": 5.307699999999982,
+        "time_s": 5.595199999999991,
         "vehicles": [
           {
             "id": "carrier",
             "kind": "carrier",
             "station": "dispatch",
             "xy": [
-              40.676629999999996,
+              40.722285,
               1.5
             ],
             "heading_rad": 0,
@@ -878,8 +2354,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 0.7397793759742937,
-            "start_s": 4.371499999999989,
-            "end_s": 10.197586956521725,
+            "start_s": 4.619299999999996,
+            "end_s": 10.445386956521732,
             "order_id": 1,
             "handling": null,
             "cargo_aboard": {
@@ -889,7 +2365,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 4.889886956521743,
+            "eta_remaining_s": 4.850186956521741,
             "wait_until_s": null,
             "waypoints": [
               "outbound",
@@ -903,7 +2379,7 @@
             "station": "packing",
             "xy": [
               49.5,
-              15.995008000000002
+              15.967201000000001
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -933,8 +2409,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.1732999999999825,
-            "end_s": 24.033515053763423,
+            "start_s": 5.4308999999999905,
+            "end_s": 24.291115053763434,
             "order_id": 3,
             "handling": null,
             "cargo_aboard": {
@@ -944,7 +2420,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 18.72581505376344,
+            "eta_remaining_s": 18.695915053763443,
             "wait_until_s": null,
             "waypoints": [
               "pack",
@@ -991,14 +2467,14 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": "forklift",
             "radius_m": 0.7224198064671679,
-            "start_s": 13.673299999999983,
-            "end_s": 39.04472857142855,
+            "start_s": 13.93089999999999,
+            "end_s": 39.30232857142855,
             "order_id": 4,
             "handling": null,
             "cargo_aboard": null,
             "place_option": null,
-            "eta_remaining_s": 33.73702857142857,
-            "wait_until_s": 13.673299999999983,
+            "eta_remaining_s": 33.70712857142856,
+            "wait_until_s": 13.93089999999999,
             "waypoints": [
               "scout_bay",
               "hi_c",
@@ -1015,7 +2491,7 @@
             "station": "storage",
             "xy": [
               36.6,
-              15.995008000000002
+              15.967201000000001
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -1045,8 +2521,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.1732999999999825,
-            "end_s": 51.861472043010735,
+            "start_s": 5.4308999999999905,
+            "end_s": 52.119072043010746,
             "order_id": 2,
             "handling": null,
             "cargo_aboard": {
@@ -1056,7 +2532,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 46.55377204301075,
+            "eta_remaining_s": 46.523872043010755,
             "wait_until_s": null,
             "waypoints": [
               "store",
@@ -1157,8 +2633,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.1693999999999996,
-            "loaded_at": 4.3694
+            "requested_at": 1.4183999999999979,
+            "loaded_at": 4.618399999999998
           },
           {
             "order": 2,
@@ -1187,8 +2663,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.1693999999999996,
-            "loaded_at": 5.1693999999999996
+            "requested_at": 1.4183999999999979,
+            "loaded_at": 5.418399999999998
           },
           {
             "order": 3,
@@ -1217,8 +2693,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.1693999999999996,
-            "loaded_at": 5.1693999999999996
+            "requested_at": 1.4183999999999979,
+            "loaded_at": 5.418399999999998
           },
           {
             "order": 4,
@@ -1247,7 +2723,7 @@
               "source_href": "Industrial-Scout.html#native-transfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.1693999999999996
+            "requested_at": 1.4183999999999979
           },
           {
             "order": 5,
@@ -1276,8 +2752,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.1693999999999996,
-            "loaded_at": 4.3694
+            "requested_at": 1.4183999999999979,
+            "loaded_at": 4.618399999999998
           }
         ],
         "arrivals": [],
@@ -1288,13 +2764,745 @@
         "selected": "carrier",
         "destination": "shipping",
         "physical_motion_source": "browser kinematics",
+        "section": null,
+        "section_anchor_xy_m": null,
+        "stock": {
+          "selected": null,
+          "source": null,
+          "lens": "section",
+          "item": null,
+          "items": [
+            {
+              "id": "F-N1-L1-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                187.3112573161458,
+                248.50356971200102
+              ]
+            },
+            {
+              "id": "F-N1-L1-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                192.11678618451796,
+                251.4600412379944
+              ]
+            },
+            {
+              "id": "F-N1-L1-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                196.92231505289024,
+                254.69906853650167
+              ]
+            },
+            {
+              "id": "F-N1-L1-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                201.72784392126246,
+                257.6555400624951
+              ]
+            },
+            {
+              "id": "F-N1-L1-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 1,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                206.53337278963468,
+                260.8945673610024
+              ]
+            },
+            {
+              "id": "F-N1-L2-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                187.3112573161458,
+                245.19766717358814
+              ]
+            },
+            {
+              "id": "F-N1-L2-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                192.11678618451796,
+                248.15413869958152
+              ]
+            },
+            {
+              "id": "F-N1-L2-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                196.92231505289024,
+                251.39316599808882
+              ]
+            },
+            {
+              "id": "F-N1-L2-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                201.72784392126246,
+                254.34963752408223
+              ]
+            },
+            {
+              "id": "F-N1-L2-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 2,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                206.53337278963468,
+                257.58866482258946
+              ]
+            },
+            {
+              "id": "F-N1-L3-B1",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 1,
+              "center_xyz_m": [
+                44.43,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                187.3112573161458,
+                241.80699790342115
+              ]
+            },
+            {
+              "id": "F-N1-L3-B2",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                45.239999999999995,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                192.11678618451796,
+                244.76346942941444
+              ]
+            },
+            {
+              "id": "F-N1-L3-B3",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 3,
+              "center_xyz_m": [
+                46.05,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                196.92231505289024,
+                248.00249672792174
+              ]
+            },
+            {
+              "id": "F-N1-L3-B4",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 4,
+              "center_xyz_m": [
+                46.86,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                201.72784392126246,
+                250.95896825391515
+              ]
+            },
+            {
+              "id": "F-N1-L3-B5",
+              "rack": "N1",
+              "rack_id": "f_rack_n1",
+              "level": 3,
+              "bay": 5,
+              "center_xyz_m": [
+                47.669999999999995,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                206.53337278963468,
+                254.19799555242244
+              ]
+            },
+            {
+              "id": "F-N2-L1-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                219.46677147241428,
+                269.23172010014525
+              ]
+            },
+            {
+              "id": "F-N2-L1-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                224.2723003407864,
+                272.18819162613863
+              ]
+            },
+            {
+              "id": "F-N2-L1-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                229.0778292091587,
+                275.4272189246459
+              ]
+            },
+            {
+              "id": "F-N2-L1-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                0.6359999999999999
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                233.8833580775309,
+                278.3836904506393
+              ]
+            },
+            {
+              "id": "F-N2-L1-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 1,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                0.586
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 0.34099999999999997,
+              "native_pickup": false,
+              "above_reference": false,
+              "screen_xy": [
+                238.6888869459031,
+                281.6227177491466
+              ]
+            },
+            {
+              "id": "F-N2-L2-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                219.46677147241428,
+                265.9258175617324
+              ]
+            },
+            {
+              "id": "F-N2-L2-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                224.2723003407864,
+                268.8822890877258
+              ]
+            },
+            {
+              "id": "F-N2-L2-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                229.0778292091587,
+                272.12131638623305
+              ]
+            },
+            {
+              "id": "F-N2-L2-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                1.8059999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                233.8833580775309,
+                275.0777879122264
+              ]
+            },
+            {
+              "id": "F-N2-L2-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 2,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                1.7559999999999998
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 1.511,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                238.6888869459031,
+                278.31681521073375
+              ]
+            },
+            {
+              "id": "F-N2-L3-B1",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 1,
+              "center_xyz_m": [
+                49.85,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                219.46677147241428,
+                262.53514829156535
+              ]
+            },
+            {
+              "id": "F-N2-L3-B2",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                224.2723003407864,
+                265.4916198175587
+              ]
+            },
+            {
+              "id": "F-N2-L3-B3",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 3,
+              "center_xyz_m": [
+                51.47,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                229.0778292091587,
+                268.73064711606605
+              ]
+            },
+            {
+              "id": "F-N2-L3-B4",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 4,
+              "center_xyz_m": [
+                52.28,
+                7.340000000000001,
+                3.006
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.59
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                233.8833580775309,
+                271.6871186420594
+              ]
+            },
+            {
+              "id": "F-N2-L3-B5",
+              "rack": "N2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 5,
+              "center_xyz_m": [
+                53.089999999999996,
+                7.340000000000001,
+                2.956
+              ],
+              "size_m": [
+                0.68,
+                0.79,
+                0.49
+              ],
+              "bottom_m": 2.711,
+              "native_pickup": false,
+              "above_reference": true,
+              "screen_xy": [
+                238.6888869459031,
+                274.9261459405667
+              ]
+            }
+          ],
+          "eligible": false,
+          "requests": []
+        },
         "route_source": "square-dispatch-4f26b7cb870805aa",
         "mode": "orbit",
         "rendered_bodies": {
           "carrier": {
             "visible": true,
             "xy": [
-              40.676629999999996,
+              40.722285,
               1.5
             ],
             "mesh_parts": 116,
@@ -1310,7 +3518,7 @@
             "visible": true,
             "xy": [
               49.5,
-              15.995008000000002
+              15.967201000000001
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -1336,7 +3544,7 @@
             "visible": true,
             "xy": [
               36.6,
-              15.995008000000002
+              15.967201000000001
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -1373,7 +3581,80 @@
         }
       },
       "selected_map_status": true,
-      "paused_time": 5.307699999999982,
+      "section_zoom": {
+        "orbit": {
+          "factory_width_px": 363.1067961165048,
+          "A": {
+            "extent_width_px": 741.0342777887853,
+            "anchor_xy_m": [
+              36.6,
+              20
+            ],
+            "center_px": [
+              187,
+              193.45650214628756
+            ],
+            "map_px": [
+              374,
+              405
+            ]
+          },
+          "E": {
+            "extent_width_px": 741.0342777887855,
+            "anchor_xy_m": [
+              33.9,
+              5.7
+            ],
+            "center_px": [
+              186.9999999999998,
+              193.4565021462876
+            ],
+            "map_px": [
+              374,
+              405
+            ]
+          },
+          "restored_width_px": 363.1067961165048
+        },
+        "plan": {
+          "factory_width_px": 344,
+          "A": {
+            "extent_width_px": 702.0408163265306,
+            "anchor_xy_m": [
+              36.6,
+              20
+            ],
+            "center_px": [
+              187,
+              202.5
+            ],
+            "map_px": [
+              374,
+              405
+            ]
+          },
+          "E": {
+            "extent_width_px": 702.0408163265306,
+            "anchor_xy_m": [
+              33.9,
+              5.7
+            ],
+            "center_px": [
+              187,
+              202.5
+            ],
+            "map_px": [
+              374,
+              405
+            ]
+          },
+          "restored_width_px": 344
+        },
+        "orders_preserved": true,
+        "selection_preserved": true,
+        "section_survived_projection_change": true
+      },
+      "paused_time": 5.595199999999991,
       "travel_after_pause_frozen": true,
       "projection_preserved": true,
       "arrival": {
@@ -1383,7 +3664,7 @@
         "to": "shipping",
         "seq": 49,
         "run_id": "square-dispatch-4f26b7cb870805aa",
-        "arrived_at": 10.197586956521725
+        "arrived_at": 10.445386956521732
       },
       "next_from_map": true,
       "follow_up": {
@@ -1413,10 +3694,10 @@
           "source_href": "index.html#shelftransfer",
           "completion_event": "station_arrival"
         },
-        "requested_at": 10.382200000000061
+        "requested_at": 10.578900000000164
       },
       "duplicate_arrivals": false,
-      "lift_clock": 0.7297999999999993,
+      "lift_clock": 0.7950000000000003,
       "concurrent_lifts": [
         {
           "id": "forklift",
@@ -1460,12 +3741,12 @@
           "handling": {
             "phase": "pickup",
             "station": "packing",
-            "start_s": 0.10800000000000001,
-            "end_s": 4.108,
-            "progress": 0.15544999999999987,
-            "remaining_s": 3.3782000000000005,
+            "start_s": 0.12479999999999929,
+            "end_s": 4.1248,
+            "progress": 0.16755000000000025,
+            "remaining_s": 3.329799999999999,
             "side_offset_m": 0,
-            "height_m": 0.027811997038896953,
+            "height_m": 0.03201942658704309,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -1526,12 +3807,12 @@
           "handling": {
             "phase": "pickup",
             "station": "storage",
-            "start_s": 0.10800000000000001,
-            "end_s": 4.108,
-            "progress": 0.15544999999999987,
-            "remaining_s": 3.3782000000000005,
+            "start_s": 0.12479999999999929,
+            "end_s": 4.1248,
+            "progress": 0.16755000000000025,
+            "remaining_s": 3.329799999999999,
             "side_offset_m": 0,
-            "height_m": 0.027811997038896953,
+            "height_m": 0.03201942658704309,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -1582,11 +3863,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.10800000000000001,
-          "loaded_at": 4.108,
-          "arrived_at": 23.157615053763426,
-          "placement_started_at": 25.61299999999992,
-          "placed_at": 29.212999999999923,
+          "requested_at": 0.12479999999999929,
+          "loaded_at": 4.1248,
+          "arrived_at": 23.16621505376344,
+          "placement_started_at": 26.903199999999917,
+          "placed_at": 30.503199999999918,
           "placed_height_m": 0
         },
         {
@@ -1616,11 +3897,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.10800000000000001,
-          "loaded_at": 4.108,
-          "arrived_at": 53.938251612903215,
-          "placement_started_at": 56.39420000000007,
-          "placed_at": 59.99420000000007,
+          "requested_at": 0.12479999999999929,
+          "loaded_at": 4.1248,
+          "arrived_at": 53.94445161290322,
+          "placement_started_at": 56.539599999999986,
+          "placed_at": 60.13959999999999,
           "placed_height_m": 0
         }
       ],
@@ -1658,22 +3939,698 @@
       ],
       "forks_unloaded": true,
       "place_from_map": true,
+      "stock_pick": {
+        "cartons": [
+          {
+            "id": "F-N1-L1-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L1-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 1,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N1-L2-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L2-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 2,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B1",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 1,
+            "center_xyz_m": [
+              44.43,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B2",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 2,
+            "center_xyz_m": [
+              45.239999999999995,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B3",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 3,
+            "center_xyz_m": [
+              46.05,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B4",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 4,
+            "center_xyz_m": [
+              46.86,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N1-L3-B5",
+            "rack": "N1",
+            "rack_id": "f_rack_n1",
+            "level": 3,
+            "bay": 5,
+            "center_xyz_m": [
+              47.669999999999995,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L1-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              0.6359999999999999
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L1-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 1,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              0.586
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 0.34099999999999997,
+            "native_pickup": false,
+            "above_reference": false
+          },
+          {
+            "id": "F-N2-L2-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              1.8059999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L2-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 2,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              1.7559999999999998
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 1.511,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B1",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 1,
+            "center_xyz_m": [
+              49.85,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B2",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 2,
+            "center_xyz_m": [
+              50.66,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B3",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 3,
+            "center_xyz_m": [
+              51.47,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B4",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 4,
+            "center_xyz_m": [
+              52.28,
+              7.340000000000001,
+              3.006
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.59
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          },
+          {
+            "id": "F-N2-L3-B5",
+            "rack": "N2",
+            "rack_id": "f_rack_n2",
+            "level": 3,
+            "bay": 5,
+            "center_xyz_m": [
+              53.089999999999996,
+              7.340000000000001,
+              2.956
+            ],
+            "size_m": [
+              0.68,
+              0.79,
+              0.49
+            ],
+            "bottom_m": 2.711,
+            "native_pickup": false,
+            "above_reference": true
+          }
+        ],
+        "mesh_id": "F-N1-L3-B3",
+        "plan_id": "F-N1-L1-B4",
+        "keyboard_id": "F-N2-L3-B2",
+        "request": {
+          "id": "P1",
+          "carton_id": "F-N2-L3-B2",
+          "rack_id": "f_rack_n2",
+          "level": 3,
+          "bay": 2,
+          "center_xyz_m": [
+            50.66,
+            7.340000000000001,
+            3.006
+          ],
+          "vehicle": "carrier",
+          "vehicle_name": "Endurance 01",
+          "status": "Queued",
+          "pickup_confirmed": false,
+          "order": null,
+          "route_seq": null
+        },
+        "scope": "Native pickup unavailable. This carton is above the 0.95 m deck demonstrated at Outbound E.",
+        "approach": {
+          "order": 1,
+          "vehicle": "carrier",
+          "from": "dispatch",
+          "to": "shipping",
+          "seq": 49,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa",
+          "manifest": {
+            "ok": true,
+            "cargo_id": "travel",
+            "cargo_label": "Travel only",
+            "mass_kg": null,
+            "reference": "F-N2-L3-B2",
+            "vehicle_id": "carrier",
+            "vehicle_kind": "carrier",
+            "station_id": "shipping",
+            "shelf_level": null,
+            "height_m": null,
+            "target_label": "Shipping gate exit",
+            "target_kind": "approach",
+            "source_run_id": null,
+            "source_sha256": null,
+            "source_href": null,
+            "completion_event": "station_arrival",
+            "stock_pick": {
+              "request_id": "P1",
+              "carton_id": "F-N2-L3-B2",
+              "rack_id": "f_rack_n2",
+              "level": 3,
+              "bay": 2,
+              "center_xyz_m": [
+                50.66,
+                7.340000000000001,
+                3.006
+              ],
+              "scope": "approach only"
+            }
+          },
+          "requested_at": 0.8327999999999974
+        },
+        "detail_zoom_ratio": 3.333333333333334,
+        "duplicate_prevented": true,
+        "no_native_action": true
+      },
       "trusted": true,
       "fits": true
     }
   },
   "images": {
-    "dispatch-desktop.jpg": "745f26678abbda7383b17322c6da0af9f7df3d4872ab38bbaff615d2dad0e53f",
-    "lifting-desktop.jpg": "b9f8d62f91b34d50828c7cfbb3e60189d6f4ec46d1feba2c4cb33543e2b7e7a9",
-    "arrived-phone.jpg": "19910dc96a3516c9b97b14863f995043944d2400bd678ceeb89747c45ebbe16b"
+    "dispatch-desktop.jpg": "be9ecd35843ade7c90d54f8b63b494de2e000c24b4e6e00e213f6ad38a34aa6e",
+    "section-a-desktop.jpg": "97204e897311a42e127f366f156fa893093bb079610325f3b161084ef91121df",
+    "lifting-desktop.jpg": "ab1cff43582d934f923ad5c70bddeb0cda493f6ebd701b11c4e9003426e09f15",
+    "carton-f-desktop.jpg": "625438d199ad78390b67b3bebcf08bd70d28c60276b14c0b820e5acd2f2557a3",
+    "section-e-phone.jpg": "0f88ecc9450cd0c01e1c978382f70c4e29793b3c4025a83c0c2ca6871e858a1a",
+    "arrived-phone.jpg": "6512205ef39282638c96b416a1105d44cd9547af63629e3189bc36a45b10513c"
   },
   "browser": "Chrome/157.0.8103.80",
-  "served_page_sha256": "1290df2585d44bfc523aada738235076d168f2ee696d0fa976aa1d43e59deacb",
-  "application_html_sha256": "635dfccd3afbb918e8f920b12806b998b32ab0d81fc772d422a91761fca7c466",
+  "served_page_sha256": "9680c1e68193f5cd7c5b8bdb6e2daa7cca1c7ed1a7c24d17e8125fb398fc2235",
+  "application_html_sha256": "f49653d84b7d251a173e0153b6366a299e115ae57b42a240f33d69f67c9cfaf2",
   "edge_script_bytes": 1114,
   "narrow": {
     "width": 320,
     "buttons_in_view": true,
+    "section_control_in_view": true,
+    "section_reset_in_view": true,
     "map_action_in_view": true,
     "overflow": false
   }

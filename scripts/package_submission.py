@@ -488,6 +488,12 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_fleet_operations.mjs","scripts/judge_fleet_edition.py")
         if b'<body class="fleetEdition">' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
             studio_code+=("operator_ui/static/fleet_entry.html","operator_ui/static/fleet_entry.css")
+        if b'id="fleetSection"' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
+            studio_code+=("operator_ui/shipping_rack_source.py","operator_ui/static/fleet_rack_geometry.js",
+                          "operator_ui/static/fleet_rack_stock.js","operator_ui/static/fleet_carton_finish.js",
+                          "operator_ui/check_shipping_rack_geometry.mjs","operator_ui/check_public_floor_lift.mjs")
+            if prefix+"results/endurance-review/factory-square/rack-inspection/receipt.json" in archive.namelist():
+                studio_code+=("operator_ui/capture_rack_inspection.mjs",)
         if b'href="QNX-Coverage.html"' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
             studio_code+=("submission/QNX-Coverage.html","operator_ui/qnx_coverage.py",
                           "operator_ui/export_qnx_coverage.py","operator_ui/static/qnx_coverage.html",

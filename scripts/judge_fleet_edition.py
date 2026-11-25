@@ -96,14 +96,43 @@ def verify(read, *, public=False):
     require(planner["files"]["wire.json.gz"] == wire, "Fleet route journal identity changed")
     directory = DIRECTORY + ("online/" if public else "") + "fleet-operations/"
     receipt = json.loads(read(directory + "browser.json"))
+    has_sections = b'id="fleetSection"' in fleet
+    section_images = {"section-a-desktop.jpg", "section-e-phone.jpg", "carton-f-desktop.jpg"} if has_sections else set()
     require(receipt["schema"] == "loadwise-fleet-operations-browser/1" and receipt["page_sha256"] == sha(fleet)
             and receipt["route_run_id"] == planner["run_id"] and receipt["wire_sha256"] == wire
-            and set(receipt["views"]) == {"desktop", "phone"} and set(receipt["images"]) == IMAGE_FILES,
+            and set(receipt["views"]) == {"desktop", "phone"} and set(receipt["images"]) == (IMAGE_FILES | section_images),
             "Fleet operation evidence belongs to a different browser application or route journal")
+    if has_sections:
+        for view in receipt["views"].values():
+            zoom = view["section_zoom"]
+            require(zoom["orders_preserved"] and zoom["selection_preserved"],
+                    "Changing section lost an order or the selected vehicle")
+            for mode in ("orbit", "plan"):
+                projection = zoom[mode]
+                require(all(projection[s]["extent_width_px"] > 1.4 * projection["factory_width_px"] for s in ("A", "E")),
+                        "Measured section projection failed to enlarge the map")
+            stock = view["stock_pick"]
+            require(len({c["id"] for c in stock["cartons"]}) == 30 and stock["duplicate_prevented"]
+                    and stock["no_native_action"] and stock["request"]["pickup_confirmed"] is False,
+                    "The selected scene carton, its reservation or its physical status is inconsistent")
     if public:
         require(receipt["source"].startswith("https://") and receipt["application_html_sha256"] == sha(fleet)
                 and re.fullmatch(r"[0-9a-f]{64}", receipt["served_page_sha256"]),
                 "Public fleet application identity differs from the reviewed application")
+        if has_sections:
+            station = json.loads(read(DIRECTORY + "online/floor-lift/browser.json"))
+            observed = json.loads(read("results/endurance-v2/floor-lift/report.json"))["runs"]
+            require(station["application_html_sha256"] == sha(read("submission/Mixed-Floor-3D.html"))
+                    and station["source"].endswith("/submission/Mixed-Floor-3D.html#lift")
+                    and set(station["views"]) == {"desktop", "phone"}, "Public vehicle lift replay changed")
+            for view in station["views"].values():
+                require(sha(read(DIRECTORY + "online/floor-lift/" + view["image"])) == view["image_sha256"],
+                        "Public vehicle lift screenshot changed")
+                for trial,reason in (("nominal","HEIGHT_HOLD"),("too-high","UNREACHABLE")):
+                    end = view["trials"][trial]
+                    require(end["run_id"] == observed[trial]["run_id"] and reason in end["reason"]
+                            and f"{observed[trial]['terminal_tray_top_m']:.3f} m" in end["value"],
+                            "Displayed lift state differs from its recorded trial")
     else:
         require(receipt["source"] == PAGE, "Local fleet evidence points to another page")
     for name, digest in receipt["images"].items():

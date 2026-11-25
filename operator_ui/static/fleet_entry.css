@@ -36,6 +36,47 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
 #viewTools .toolMenu button{width:100%;min-height:42px;text-align:left;background:transparent;color:#e7ece8;border:0}
 #viewTools .toolMenu button:hover,#viewTools .toolMenu button:focus-visible{background:#334444}
 .fleetTools #focusName{margin-left:auto;font:12px system-ui;color:#c0cdca}
+.fleetSectionBar{display:flex;gap:9px;align-items:center;padding:2px 9px;background:#1c2b2d;color:#d9e2dc;border-bottom:1px solid #405458}
+.fleetSectionBar label{font:600 12px/1.25 system-ui,sans-serif}
+.fleetSectionBar select{box-sizing:border-box;min-height:44px;max-width:100%;font:650 13px/1.2 system-ui,sans-serif;
+  color:#fff1d4;background:#233438;border:1px solid #697b79;border-radius:3px;padding:4px 7px;cursor:pointer}
+.fleetSectionBar a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;color:#f1c086;font:600 12px/1.25 system-ui,sans-serif;
+  text-decoration:underline;text-underline-offset:3px}
+.fleetSectionBar a[hidden]{display:none}
+.fleetSectionBar :is(select,a):focus-visible{outline:2px solid #ffcf88;outline-offset:1px}
+.fleetSectionBar #fleetStockZoom{margin-left:auto;min-height:44px;border:0;background:transparent;color:#f5cd92;font:650 12px system-ui;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fleetEdition #fleetRackStock{background:#1b2b2c;border-top:1px solid #526360;padding:11px 13px;color:#eef2e8}
+.fleetEdition #fleetRackStock[hidden],.fleetSectionBar [hidden],#fleetRackStock [hidden]{display:none}
+#fleetRackStock header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 0 9px;
+  background:transparent;border:0;height:auto;position:static}
+#fleetRackStock h3{margin:0;font:650 16px/1.3 system-ui;color:#f0f3ea}
+#fleetRackStock header small{font:500 11px/1.25 system-ui;color:#adbfba}
+#fleetRackStock .stockFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:7px;align-items:end}
+#fleetRackStock label{display:grid;gap:3px;min-width:0;color:#cad6d0;font:600 11px/1.25 system-ui}
+#fleetRackStock :is(button,select){min-height:44px;box-sizing:border-box;border:1px solid #667c76;border-radius:3px;
+  padding:6px 8px;color:#f3f6eb;background:#263b3b;font:600 12px/1.22 system-ui;cursor:pointer}
+#fleetRackStock select{width:100%;min-width:0}
+#fleetRackStock #fleetStockPick:enabled{background:#f0bc7b;color:#172426;border-color:#f3c892}
+#fleetRackStock button:disabled{background:#2c3737;color:#a4afab;border:1px dashed #62726c;cursor:not-allowed}
+#fleetRackStock .stockActions{display:flex;gap:8px;flex-wrap:wrap}
+#fleetRackStock p{margin:7px 0;color:#d2ddd6;font:12px/1.4 system-ui}
+#fleetRackStock p:empty,#fleetStockRequests:empty{display:none}
+#fleetRackStock #fleetStockLocation{font:650 12px/1.45 ui-monospace,monospace;color:#eccc9c}
+body[data-fleet-stock-lens] :is(#fleetLayer,#railPin,.railPinLeader){visibility:hidden}
+#fleetStockTag{pointer-events:none;position:absolute;z-index:4;transform:translateY(calc(-100% - 3px));
+  color:#ffdfa6;background:#202a29f0;border-left:3px solid #f4bc6e;border-radius:2px;padding:3px 6px;
+  font:650 11px/1.25 ui-monospace,monospace;letter-spacing:.02em}
+#fleetStockTag[hidden]{display:none}
+#fleetStockRequests{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #4a6059}
+#fleetStockRequests li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;color:#d4ddd6;font:12px/1.35 system-ui}
+#fleetStockRequests li button{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:#f1cc91}
+@media(max-width:620px){#fleetRackStock .stockFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #fleetRackStock #fleetStockDetail{grid-column:1/-1;justify-self:start;min-height:44px;padding:3px 5px;background:transparent;border:0;text-decoration:underline}}
+@media(max-width:620px){.fleetSectionBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:2px 7px}
+  .fleetSectionBar label{grid-area:1/1;align-self:center;pointer-events:none;z-index:1;padding:0 6px 22px;font-size:10px;color:#bdcbc6}
+  .fleetSectionBar select{grid-area:1/1;width:100%;padding:16px 4px 1px}
+  .fleetSectionBar a{grid-column:2;font-size:11px;text-align:right;max-width:106px}}
 .fleetEdition .mapLegend{background:#1c2a2d;color:#c8d4cf;border-top:1px solid #3f5052}
 @media(max-width:800px){.fleetEdition .workspace{grid-template-columns:1fr}.fleetEdition .mast h1{font-size:40px}.fleetEdition .fleetTools button,.fleetEdition .fleetTools summary{min-height:44px}}
 @media(max-width:620px){.fleetEdition main{padding:10px 7px 20px}.fleetEdition .mast{display:grid;gap:10px;margin:0 3px 11px}.fleetEdition .mast h1{font-size:35px}.fleetDirections{font-size:13px;margin-top:3px}#fleetLaunch .fleetPresets{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fleetLaunch button{font-size:13px;padding-inline:7px}.fleetEdition .fleetTools{gap:3px;padding:2px 4px;flex-wrap:nowrap}.fleetEdition .fleetTools .modes [data-mode]{padding-inline:9px}#viewTools{margin-left:auto!important}.fleetEdition .fleetTools #focusName{display:none}#viewTools summary{font-size:12px;padding:4px 6px}.fleetEdition #fleetPanel{padding:11px}.fleetEdition .workspace{border-radius:3px}}

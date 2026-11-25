@@ -206,6 +206,47 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
 #viewTools .toolMenu button{width:100%;min-height:42px;text-align:left;background:transparent;color:#e7ece8;border:0}
 #viewTools .toolMenu button:hover,#viewTools .toolMenu button:focus-visible{background:#334444}
 .fleetTools #focusName{margin-left:auto;font:12px system-ui;color:#c0cdca}
+.fleetSectionBar{display:flex;gap:9px;align-items:center;padding:2px 9px;background:#1c2b2d;color:#d9e2dc;border-bottom:1px solid #405458}
+.fleetSectionBar label{font:600 12px/1.25 system-ui,sans-serif}
+.fleetSectionBar select{box-sizing:border-box;min-height:44px;max-width:100%;font:650 13px/1.2 system-ui,sans-serif;
+  color:#fff1d4;background:#233438;border:1px solid #697b79;border-radius:3px;padding:4px 7px;cursor:pointer}
+.fleetSectionBar a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;color:#f1c086;font:600 12px/1.25 system-ui,sans-serif;
+  text-decoration:underline;text-underline-offset:3px}
+.fleetSectionBar a[hidden]{display:none}
+.fleetSectionBar :is(select,a):focus-visible{outline:2px solid #ffcf88;outline-offset:1px}
+.fleetSectionBar #fleetStockZoom{margin-left:auto;min-height:44px;border:0;background:transparent;color:#f5cd92;font:650 12px system-ui;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fleetEdition #fleetRackStock{background:#1b2b2c;border-top:1px solid #526360;padding:11px 13px;color:#eef2e8}
+.fleetEdition #fleetRackStock[hidden],.fleetSectionBar [hidden],#fleetRackStock [hidden]{display:none}
+#fleetRackStock header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 0 9px;
+  background:transparent;border:0;height:auto;position:static}
+#fleetRackStock h3{margin:0;font:650 16px/1.3 system-ui;color:#f0f3ea}
+#fleetRackStock header small{font:500 11px/1.25 system-ui;color:#adbfba}
+#fleetRackStock .stockFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:7px;align-items:end}
+#fleetRackStock label{display:grid;gap:3px;min-width:0;color:#cad6d0;font:600 11px/1.25 system-ui}
+#fleetRackStock :is(button,select){min-height:44px;box-sizing:border-box;border:1px solid #667c76;border-radius:3px;
+  padding:6px 8px;color:#f3f6eb;background:#263b3b;font:600 12px/1.22 system-ui;cursor:pointer}
+#fleetRackStock select{width:100%;min-width:0}
+#fleetRackStock #fleetStockPick:enabled{background:#f0bc7b;color:#172426;border-color:#f3c892}
+#fleetRackStock button:disabled{background:#2c3737;color:#a4afab;border:1px dashed #62726c;cursor:not-allowed}
+#fleetRackStock .stockActions{display:flex;gap:8px;flex-wrap:wrap}
+#fleetRackStock p{margin:7px 0;color:#d2ddd6;font:12px/1.4 system-ui}
+#fleetRackStock p:empty,#fleetStockRequests:empty{display:none}
+#fleetRackStock #fleetStockLocation{font:650 12px/1.45 ui-monospace,monospace;color:#eccc9c}
+body[data-fleet-stock-lens] :is(#fleetLayer,#railPin,.railPinLeader){visibility:hidden}
+#fleetStockTag{pointer-events:none;position:absolute;z-index:4;transform:translateY(calc(-100% - 3px));
+  color:#ffdfa6;background:#202a29f0;border-left:3px solid #f4bc6e;border-radius:2px;padding:3px 6px;
+  font:650 11px/1.25 ui-monospace,monospace;letter-spacing:.02em}
+#fleetStockTag[hidden]{display:none}
+#fleetStockRequests{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #4a6059}
+#fleetStockRequests li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;color:#d4ddd6;font:12px/1.35 system-ui}
+#fleetStockRequests li button{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:#f1cc91}
+@media(max-width:620px){#fleetRackStock .stockFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #fleetRackStock #fleetStockDetail{grid-column:1/-1;justify-self:start;min-height:44px;padding:3px 5px;background:transparent;border:0;text-decoration:underline}}
+@media(max-width:620px){.fleetSectionBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:2px 7px}
+  .fleetSectionBar label{grid-area:1/1;align-self:center;pointer-events:none;z-index:1;padding:0 6px 22px;font-size:10px;color:#bdcbc6}
+  .fleetSectionBar select{grid-area:1/1;width:100%;padding:16px 4px 1px}
+  .fleetSectionBar a{grid-column:2;font-size:11px;text-align:right;max-width:106px}}
 .fleetEdition .mapLegend{background:#1c2a2d;color:#c8d4cf;border-top:1px solid #3f5052}
 @media(max-width:800px){.fleetEdition .workspace{grid-template-columns:1fr}.fleetEdition .mast h1{font-size:40px}.fleetEdition .fleetTools button,.fleetEdition .fleetTools summary{min-height:44px}}
 @media(max-width:620px){.fleetEdition main{padding:10px 7px 20px}.fleetEdition .mast{display:grid;gap:10px;margin:0 3px 11px}.fleetEdition .mast h1{font-size:35px}.fleetDirections{font-size:13px;margin-top:3px}#fleetLaunch .fleetPresets{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fleetLaunch button{font-size:13px;padding-inline:7px}.fleetEdition .fleetTools{gap:3px;padding:2px 4px;flex-wrap:nowrap}.fleetEdition .fleetTools .modes [data-mode]{padding-inline:9px}#viewTools{margin-left:auto!important}.fleetEdition .fleetTools #focusName{display:none}#viewTools summary{font-size:12px;padding:4px 6px}.fleetEdition #fleetPanel{padding:11px}.fleetEdition .workspace{border-radius:3px}}
@@ -220,7 +261,7 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
 </div>
 <div class="workspace"><section id="drawing" aria-label="Factory map">
 <div class="toolbar fleetTools">
-  <button type="button" id="whole" aria-label="Fit whole site">Fit map</button>
+  <button type="button" id="whole" aria-label="Return to whole factory map">Whole map</button>
   <div class="modes" aria-label="Map projection"><button type="button" data-mode="orbit">3D map</button><button type="button" data-mode="plan">2D plan</button></div>
   <details id="viewTools"><summary>Other views</summary><div class="toolMenu">
     <button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false"><span class="dispatchOn">Route planner</span><span class="dispatchOff">Fleet dispatch</span></button>
@@ -228,6 +269,12 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
     <button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Drive the aisle</button>
   </div></details>
   <output id="focusName">Departments A–F</output>
+</div>
+<div class="fleetSectionBar dispatchOn">
+  <label for="fleetSection">Zoom to section</label>
+  <select id="fleetSection" aria-controls="map"><option value="">Whole factory</option></select>
+  <a id="fleetSectionStudy" hidden></a>
+  <button type="button" id="fleetStockZoom" hidden>Zoom to rack</button>
 </div>
 <script>
 (() => {
@@ -4326,7 +4373,7 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
     get stock(){return [...receivers.values()];},get time(){return clock;}};
 }
 
-function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo}){
+function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo,camera,focusRack,floorLiftReferenceM}){
   const $=id=>document.getElementById(id),btn=$("fleetMode"),panel=$("fleetPanel"),map=$("map");
   const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo);
   const stations=new Map(site.stations.map(s=>[s.id,s])),nodes=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
@@ -4334,7 +4381,42 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   stage.name="Dispatch session · browser trajectories";stage.visible=false;
   let active=false,selected="carrier",destination="shipping",paused=false,rate=1,last=0,raf=0,rendered="",generation=0;
   const requesting=new Set();
+  let rackStock=null;
+  const sectionField=$("fleetSection"),sectionStudy=$("fleetSectionStudy"),sectionButtons=$("departmentSelector");
+  let initialSectionApplied=false;
+  const departments=new Map(site.departments.map(d=>[d.id,d]));
+  function viewedSection(){
+    const button=sectionButtons.querySelector("[data-department][aria-pressed=true]");
+    return button?departments.get(button.dataset.department):null;
+  }
+  if(sectionField){
+    for(const d of site.departments)sectionField.add(new Option(d.id+" · "+d.name,d.id));
+    const studyLinks={
+      A:["Shelf transfer ↗",departments.get("A").href],
+      E:["Vehicle lift ↗","Mixed-Floor-3D.html#lift"]
+    };
+    function syncSection(){
+      const d=viewedSection(),study=studyLinks[d?.id];
+      sectionField.value=d?.id||"";
+      sectionStudy.hidden=!study;
+      if(study){
+        sectionStudy.href=study[1];sectionStudy.textContent=study[0];
+        sectionStudy.setAttribute("aria-label","Open recorded "+study[0].slice(0,-2).toLowerCase()+" study");
+      }else{sectionStudy.removeAttribute("href");sectionStudy.textContent="";}
+      rackStock?.sync();
+    }
+    sectionField.onchange=()=>{
+      // These existing controls call the map's own world-coordinate camera fit
+      // in both projections. Station pins remain dedicated to order selection.
+      const target=Array.from(sectionButtons.children).find(b=>b.dataset.department===sectionField.value);
+      (target||$("whole")).click();syncSection();
+    };
+    new MutationObserver(syncSection).observe(sectionButtons,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+    syncSection();
+  }
   const info=()=>({...model.snapshot(),active,paused,rate,selected,destination,physical_motion_source:"browser kinematics",
+    section:viewedSection()?.id??null,section_anchor_xy_m:viewedSection()?.anchor_xy_m.slice()??null,
+    stock:rackStock?.inspection()??null,
     route_source:runId,mode:$("diagram").hidden?"orbit":"plan",rendered_bodies:Object.fromEntries([...rigs].map(([id,body])=>{
       const r=loadRigs.get(id);
       return [id,{visible:stage.visible&&body.visible,xy:body.position.toArray().slice(0,2),mesh_parts:body.userData.meshCount,
@@ -4480,6 +4562,18 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   const focus=document.createElement("section");focus.id="fleetMapFocus";focus.setAttribute("aria-label","Selected vehicle");
   focus.innerHTML='<b class="fleetFocusCode"></b><div class="fleetMapReadout"><strong id="fleetMapUnit"></strong><span id="fleetMapRoute"></span><span id="fleetMapStatus"></span></div>';
   map.after(focus);
+  if(sectionField&&typeof installFleetRackStock==="function"){
+    rackStock=installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,render,floorLiftReferenceM,
+      isActive:()=>active,section:()=>viewedSection()?.id,actor:()=>model.actors.get(selected),
+      openShipping:()=>{sectionField.value="F";sectionField.onchange();},
+      admitApproach:()=>model.record(selected,"shipping",$("fleetDoor").value==="open")?.decision==="ADMIT",
+      prepareApproach:id=>{
+        destination="shipping";paint(true);
+        const cargo=$("fleetCargo");cargo.value="travel";cargo.onchange();
+        const field=$("fleetLoadReference");field.value=id;field.oninput();
+        $("fleetAssign").scrollIntoView({block:"center",behavior:"instant"});$("fleetAssign").focus({preventScroll:true});
+      }});
+  }
   const code=focus.firstChild,unitName=$("fleetMapUnit"),stationName=$("fleetMapRoute"),activity=$("fleetMapStatus");
   const mapAction=$("fleetEditMapOrder");
   if(mapAction){
@@ -4639,6 +4733,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     for(const s of site.stations)pins.get(s.id).setAttribute("aria-pressed",String(s.id===destination));
     $("fleetPause").textContent=paused?"Resume":"Pause";
     const h=model.snapshot().history;$("fleetHistory").replaceChildren(...h.slice(-12).reverse().map(v=>{const item=document.createElement("li");item.textContent=model.actors.get(v.vehicle).code+" · "+stations.get(v.from).department+" → "+stations.get(v.to).department+" · QNX #"+v.seq+" "+v.decision+(v.arrived_at!==undefined?" · arrived":v.cancelled_at!==undefined?" · cancelled":"");return item;}));
+    rackStock?.sync(h);
     orders?.renderOrders(h,[...model.actors.values()]);
     for(const entry of h)if(entry.placed_at!==undefined){
       const row=$("fleetHistory").querySelector('[data-order="'+entry.order+'"]');
@@ -4677,6 +4772,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function positionPins(){
     if(!active)return;
+    rackStock?.positionTag();
     const floor=project(...model.actors.get(selected).xy,.025);
     ring.hidden=!floor||floor[0]<0||floor[1]<0||floor[0]>map.clientWidth||floor[1]>map.clientHeight;
     if(!ring.hidden){ring.style.left=floor[0]+"px";ring.style.top=floor[1]+"px";}
@@ -4688,6 +4784,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function drawPlan(ctx,projection,scale){
     if(!active)return;
+    rackStock?.drawPlan(ctx,projection,scale);
     for(const a of model.actors.values()){
       if(a.plan){ctx.beginPath();a.job.route.xy_m.forEach((v,i)=>ctx[i?"lineTo":"moveTo"](...projection(...v)));
         ctx.strokeStyle=a.color;ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);}
@@ -4706,10 +4803,19 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(reg&&!rigs.size){reg.root.updateWorldMatrix(true,true);for(const a of model.actors.values())makeRig(a);world.add(stage);}
     if(reg)for(const o of [...reg.binds.rover,reg.equipment.forklift_d,reg.equipment.scout_c]){hiddenOriginals.set(o,o.visible);o.visible=false;}
     active=true;stage.visible=true;panel.hidden=false;layer.hidden=false;document.body.dataset.fleet="true";btn.setAttribute("aria-pressed","true");
-    fit();sync();paint(true);last=0;raf=requestAnimationFrame(animate);
+    fit();sync();paint(true);
+    if(sectionField&&!initialSectionApplied){
+      initialSectionApplied=true;const params=new URLSearchParams(location.search),id=params.get("section");
+      if(departments.has(id)){
+        sectionField.value=id;sectionField.onchange();
+        if(id==="F")rackStock?.openItem(params.get("carton"));
+      }
+    }
+    last=0;raf=requestAnimationFrame(animate);
   }
   function close(){
     if(!active)return;active=false;cancelAnimationFrame(raf);stage.visible=false;panel.hidden=true;layer.hidden=true;
+    rackStock?.sync();
     for(const [o,visible] of hiddenOriginals)o.visible=visible;hiddenOriginals.clear();delete document.body.dataset.fleet;btn.setAttribute("aria-pressed","false");render();
   }
   async function order(id,to,door,preset=false){
@@ -4717,6 +4823,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(!row||a.plan||a.handling||a.state==="Waiting"||requesting.has(id))return;
     const ticket=orders?.manifest(a,stations.get(to),{preset})||null;
     if(ticket?.ok===false||model.cargoIssue(a,ticket))return;
+    if(ticket&&!preset)rackStock?.attach(ticket);
     if(typeof window.squarePresenterRoute==="function"){
       const token=generation;requesting.add(id);a.state="Requesting";a.job=null;paint(true);
       try{
@@ -4743,7 +4850,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(epoch!==generation)return;await order(id,to,$("fleetDoor").value==="open",true);
   }};
   $("fleetPause").onclick=()=>{paused=!paused;last=0;paint(true);};$("fleetRate").onchange=e=>{rate=Number(e.target.value);};
-  $("fleetReset").onclick=()=>{generation++;requesting.clear();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
+  $("fleetReset").onclick=()=>{generation++;requesting.clear();rackStock?.reset();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
     $("fleetDoor").value="open";for(const t of trails.values())delete t.userData.order;sync();paint(true);render();};
   window.squareFleetInspection=info;
   return {get active(){return active;},open,close,drawPlan,positionPins};
@@ -5427,6 +5534,473 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     releaseCamera:()=>{following=false;atCorner=false;},positionPin,sync:fleetActive=>setVisible(active||!!fleetActive),
     drawPlan:(ctx,project,scale)=>{if(visible)layers.drawPlan(ctx,project,scale);}};
 }
+
+/* Fleet edition only. Coordinates are metres in the Shipping F world frame. */
+function registerShippingRackStock(T,reg,shipping) {
+  const items=[];
+  for (const item of shipping.site.fixtures.filter(f=>f.kind==="rack")) {
+    const [x,y]=item.center_xy_m,[w,d,h]=item.size_m;
+    const match=/^f_rack_(n[1-9][0-9]*)$/.exec(item.id);
+    if (!match) throw Error("Unregistered Shipping F rack: "+item.id);
+    const rack=match[1].toUpperCase(),stock=[],hall=null;
+    // The same authored loop also draws the uprights and beams. Only its
+    // individual cartons belong in the stock register.
+    const plate=()=>{};
+    function carton(a,b,z,W,D,H) {
+      const parts=[];
+      const plate=(_group,material,x,y,z,w,d,h)=>{
+        parts.push({material,center_xyz_m:[x,y,z],size_m:[w,d,h],mesh:null,instanceId:null});
+      };
+      plate(hall,"kraft",a,b,z+H/2,W,D,H);plate(hall,"timber",a,b,z+H+.0005,.047,D,.001);
+      plate(hall,"label",a+W*.17,b-D/2-.0005,z+H*.53,W*.2,.002,H*.19);
+      stock.push({rack,rack_id:item.id,bottom_m:z,center_xyz_m:[a,b,z+H/2],
+                  size_m:[W,D,H],parts,mesh:null,instanceId:null,provenance:"display-stock"});
+    }
+    for(const dx of [-w/2+.06,w/2-.06])for(const dy of [-d/2+.04,d/2-.04]){
+        plate(hall,"frame",x+dx,y+dy,h/2,.095,.08,h);plate(hall,"sill",x+dx,y+dy,.017,.18,.17,.034);
+        for(let k=0;k<14;k++)plate(hall,"oil",x+dx,y+dy-.041,.26+k*.215,.018,.003,.048);
+      }
+      for(const z of [.24,1.41,2.61]){
+        for(const sy of [-1,1])plate(hall,"red",x,y+sy*(d/2-.053),z,w,.085,.125);
+        plate(hall,"timber",x,y,z+.076,w-.14,d-.11,.040);
+        for(let k=0;k<5;k++){const xx=x+(k-2)*.81;carton(xx,y-.14,z+.101,.68,.79,.49+(k%2)*.10);}
+      }
+    const tiers=[...new Set(stock.map(s=>s.bottom_m))].sort((a,b)=>a-b);
+    for (const [l,bottom] of tiers.entries()) {
+      const bays=stock.filter(s=>s.bottom_m===bottom).sort((a,b)=>a.center_xyz_m[0]-b.center_xyz_m[0]);
+      for (const [b,slot] of bays.entries()) {
+        slot.level=l+1;slot.bay=b+1;
+        slot.id="F-"+rack+"-L"+slot.level+"-B"+slot.bay;
+        items.push(slot);
+      }
+    }
+  }
+  const byId=new Map(items.map(s=>[s.id,s])),bindings=new Map();
+  if (items.length!==30||byId.size!==items.length) throw Error("Expected 30 distinct Shipping F stock slots");
+  if (reg) {
+    const hall=reg.south.getObjectByName("Shipping F");
+    if (!hall) throw Error("Missing Shipping F geometry");
+    hall.updateWorldMatrix(true,true);
+    const local=new T.Matrix4(),world=new T.Matrix4(),bounds=new T.Box3(),center=new T.Vector3(),size=new T.Vector3();
+    // The renderer stores instance matrices as float32. The join tolerance
+    // is 20 micrometres, smaller than the thinnest original carton detail.
+    const agrees=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<.00002);
+    const expected=items.flatMap(slot=>slot.parts.map(part=>({slot,part})));
+    hall.traverse(mesh=>{
+      if (!mesh.isInstancedMesh) return;
+      const comparisons=expected.filter(({part})=>mesh.material.name==="Shipping / "+part.material);
+      if (!comparisons.length) return;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      for (let i=0;i<mesh.count;i++) {
+        mesh.getMatrixAt(i,local);
+        world.multiplyMatrices(mesh.matrixWorld,local);
+        bounds.copy(mesh.geometry.boundingBox).applyMatrix4(world);
+        const xyz=bounds.getCenter(center).toArray(),dimensions=bounds.getSize(size).toArray();
+        const found=comparisons.find(({part})=>agrees(part.center_xyz_m,xyz)&&agrees(part.size_m,dimensions));
+        if (!found) continue;
+        const {slot,part}=found;
+        if (part.mesh) throw Error("Ambiguous carton geometry: "+slot.id);
+        part.mesh=mesh;part.instanceId=i;
+        if (part.material==="kraft") {slot.mesh=mesh;slot.instanceId=i;}
+        if (!bindings.has(mesh)) bindings.set(mesh,new Map());
+        bindings.get(mesh).set(i,slot);
+      }
+    });
+    if (items.some(s=>!s.mesh||s.parts.some(p=>!p.mesh))) throw Error("Shipping F stock differs from the displayed scene");
+  }
+  function lookup(mesh,instanceId) {
+    return bindings.get(mesh)?.get(instanceId)||byId.get(mesh?.userData?.rackCartonId)||null;
+  }
+  return {items,meshes:[...bindings.keys()],lookup};
+}
+
+/* Printed stock faces on the surveyed carton bodies. All positions use factory metres. */
+function applyFleetCartonFinish(T, items, world, fixtures) {
+  if (!world || !items.length || !items[0].mesh) return;
+  const group = new T.Group();
+  group.name = "Shipping F / printed stock";
+  world.add(group);
+  const tileWidth = 512, tileHeight = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = 2048;
+  canvas.height = 2048;
+  const ink = canvas.getContext("2d");
+
+  // Reuse the same paper stock under each print. The grain is fixed across frames.
+  const paper = document.createElement("canvas");
+  paper.width = tileWidth;
+  paper.height = tileHeight;
+  const pulp = paper.getContext("2d");
+  const fibers = pulp.createImageData(tileWidth, tileHeight);
+  let seed = 64071;
+  for (let n = 0; n < fibers.data.length; n += 4) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const grain = (seed >>> 27) * 0.46 - 7;
+    fibers.data[n] = 178 + grain;
+    fibers.data[n + 1] = 147 + grain;
+    fibers.data[n + 2] = 108 + grain;
+    fibers.data[n + 3] = 255;
+  }
+  pulp.putImageData(fibers, 0, 0);
+  pulp.fillStyle = "rgba(88,58,39,.09)";
+  for (let x = 2; x < tileWidth; x += 5) pulp.fillRect(x, 0, 1, tileHeight);
+
+  const print = {positions: [], coords: []}, wrapping = {positions: [], coords: []};
+  const sides = {positions: [], coords: []};
+  function face(batch, corners, u0, v0, u1, v1) {
+    const uv = [[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+    for (const vertex of [0,1,2,0,2,3]) {
+      batch.positions.push(...corners[vertex]);
+      batch.coords.push(...uv[vertex]);
+    }
+  }
+  function arrows(c, x, y) {
+    c.save();
+    c.translate(x,y);
+    c.fillStyle = "#453c31";
+    for (const a of [0,15]) {
+      c.beginPath();
+      c.moveTo(a,8); c.lineTo(a+6,0); c.lineTo(a+12,8); c.closePath(); c.fill();
+      c.fillRect(a+4.5,7,3,18);
+    }
+    c.fillRect(-1,28,29,2);
+    c.restore();
+  }
+
+  for (const [i, item] of items.entries()) {
+    const col = i % 4, row = Math.floor(i / 4);
+    ink.save();
+    ink.translate(col * tileWidth, row * tileHeight);
+    ink.drawImage(paper, 0, 0);
+    ink.fillStyle = ["rgba(89,61,36,.13)", "rgba(247,222,183,.12)", "rgba(113,78,45,.04)",
+      "rgba(234,197,148,.11)", "rgba(75,62,44,.08)"][(item.bay+item.level+i)%5];
+    ink.fillRect(0,0,tileWidth,tileHeight);
+    const fold = ink.createLinearGradient(0,0,0,tileHeight);
+    fold.addColorStop(0,"rgba(252,228,192,.33)");
+    fold.addColorStop(.025,"rgba(221,193,153,.04)");
+    fold.addColorStop(.88,"rgba(98,75,51,0)");
+    fold.addColorStop(1,"rgba(68,54,40,.24)");
+    ink.fillStyle = fold;
+    ink.fillRect(0,0,tileWidth,tileHeight);
+    ink.strokeStyle = "rgba(91,67,46,.36)";
+    ink.lineWidth = 1;
+    ink.beginPath();
+    ink.moveTo(2,tileHeight); ink.lineTo(7,tileHeight-13); ink.lineTo(4,tileHeight-27);
+    ink.moveTo(tileWidth-2,0); ink.lineTo(tileWidth-5,18); ink.lineTo(tileWidth-3,28); ink.stroke();
+    // A location ticket identifies the address visible in the map.
+    ink.fillStyle = "#c9ac85";
+    ink.fillRect(238,0,36,35);
+    ink.fillStyle = "#776147";
+    ink.fillRect(255,0,1,35);
+    ink.fillStyle = "#897255";
+    ink.fillRect(0,241,tileWidth,2);
+    ink.save();
+    ink.translate(350,125);
+    ink.rotate((item.bay%3-1)*.008);
+    ink.translate(-350,-125);
+    ink.fillStyle = "rgba(83,70,48,.36)";
+    ink.fillRect(237,63,240,134);
+    ink.fillStyle = "#ede8d8";
+    ink.fillRect(236,61,240,134);
+    ink.fillStyle = "#30352e";
+    ink.font = "bold 16px Arial";
+    ink.fillText("SHIPPING  /  F",248,85);
+    ink.fillRect(248,93,215,2);
+    ink.font = "bold 28px Arial";
+    ink.fillText(item.id,248,127);
+    ink.font = "14px Arial";
+    ink.fillText("TIER  " + item.level + "     BAY  " + item.bay,248,154);
+    ink.fillStyle = "#bd733d";
+    ink.fillRect(248,165,28,6);
+    ink.fillStyle = "#39453f";
+    ink.font = "11px Arial";
+    ink.fillText("LOADWISE   /   MATERIAL HANDLING",282,172);
+    ink.restore();
+    arrows(ink,28,163);
+    ink.restore();
+
+    const [x,y,z] = item.center_xyz_m, [w,d,h] = item.size_m;
+    const x0 = x-w/2, x1=x+w/2, y0=y-d/2, y1=y+d/2, z0=z-h/2, z1=z+h/2;
+    const front = y0-.002;
+    const u0=(col*tileWidth+1)/canvas.width, u1=((col+1)*tileWidth-1)/canvas.width;
+    const v0=1-((row+1)*tileHeight-1)/canvas.height, v1=1-(row*tileHeight+1)/canvas.height;
+    face(print,[[x0,front,z0],[x1,front,z0],[x1,front,z1],[x0,front,z1]],u0,v0,u1,v1);
+    face(wrapping,[[x0,y0,z1+.002],[x1,y0,z1+.002],[x1,y1,z1+.002],[x0,y1,z1+.002]],0,0,1,1);
+    face(sides,[[x1+.001,y0,z0],[x1+.001,y1,z0],[x1+.001,y1,z1],[x1+.001,y0,z1]],0,0,1,1);
+    face(sides,[[x0-.001,y1,z0],[x0-.001,y0,z0],[x0-.001,y0,z1],[x0-.001,y1,z1]],0,0,1,1);
+  }
+
+  // A folded lid and pressure-sensitive tape have a different sheen from the fibreboard.
+  const lid = document.createElement("canvas");
+  lid.width = 512; lid.height = 512;
+  const top = lid.getContext("2d");
+  top.drawImage(paper,0,0,512,512);
+  top.fillStyle = "#b99b73";
+  top.fillRect(229,0,54,512);
+  top.fillStyle = "#806749";
+  top.fillRect(254,0,2,512);
+  top.fillStyle = "#c4a77d";
+  top.fillRect(231,0,2,512);
+  top.strokeStyle = "rgba(97,75,50,.38)";
+  top.lineWidth = 1.6;
+  top.strokeRect(5,5,502,502);
+  top.strokeStyle = "rgba(108,83,57,.32)";
+  for (const edge of [0,512]) {
+    top.beginPath(); top.moveTo(edge,4); top.lineTo(255,78);
+    top.moveTo(edge,508); top.lineTo(255,433); top.stroke();
+  }
+  const sidePaper = document.createElement("canvas");
+  sidePaper.width=512; sidePaper.height=256;
+  const side=sidePaper.getContext("2d");
+  side.drawImage(paper,0,0);
+  side.fillStyle="rgba(78,58,38,.19)";
+  side.fillRect(8,0,2,256);side.fillRect(0,246,512,2);
+  arrows(side,447,145);
+  function mesh(batch, sheet, name, roughness) {
+    const texture = new T.CanvasTexture(sheet);
+    texture.colorSpace = T.SRGBColorSpace;
+    texture.anisotropy = 8;
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute("position",new T.Float32BufferAttribute(batch.positions,3));
+    geometry.setAttribute("uv",new T.Float32BufferAttribute(batch.coords,2));
+    geometry.computeVertexNormals();
+    const material = new T.MeshStandardMaterial({map:texture,roughness,metalness:0,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+    const surface = new T.Mesh(geometry,material);
+    surface.name = name;
+    // Pointer selection resolves the original body instance under this thin printed face.
+    surface.raycast = () => {};
+    surface.receiveShadow = true;
+    group.add(surface);
+  }
+  mesh(print,canvas,"Stock tickets and directional handling marks",.88);
+  mesh(wrapping,lid,"Sealed carton lids",.71);
+  mesh(sides,sidePaper,"Folded carton sidewalls",.91);
+  if (fixtures) {
+    const strips={positions:[],coords:[]},beamAtlas=document.createElement("canvas");
+    beamAtlas.width=2048;beamAtlas.height=512;
+    const painter=beamAtlas.getContext("2d");
+    for (const [row,rackId] of [...new Set(items.map(i=>i.rack_id))].entries()) {
+      const fixture=fixtures.find(f=>f.id===rackId);
+      const [rx,ry]=fixture.center_xy_m,[rw,rd]=fixture.size_m;
+      for (const level of [1,2,3]) {
+        const slots=items.filter(i=>i.rack_id===rackId&&i.level===level);
+        const sheetY=(row*3+level-1)*80;
+        const relief=painter.createLinearGradient(0,sheetY,0,sheetY+78);
+        for(const [stop,tone] of [[0,"#e48d49"],[.09,"#db8040"],[.20,"#b65d2e"],[.76,"#aa5429"],[.88,"#874324"],[1,"#bc662d"]]) relief.addColorStop(stop,tone);
+        painter.fillStyle=relief;painter.fillRect(0,sheetY,2048,80);
+        for(const slot of slots){
+          const offset=(slot.center_xyz_m[0]-rx+rw/2)/rw*2048;
+          painter.fillStyle="#e5dfcc";painter.fillRect(offset-69,sheetY+17,138,46);
+          painter.fillStyle="#32413c";painter.fillRect(offset-67,sheetY+18,15,44);
+          painter.font="bold 28px Arial";
+          painter.fillText(slot.rack+" / "+level+"."+slot.bay,offset-47,sheetY+49);
+        }
+        for(const x of [19,2029]) for(const dy of [19,58]){
+          painter.fillStyle="#844621";painter.beginPath();painter.arc(x,sheetY+dy,7,0,2*Math.PI);painter.fill();
+          painter.fillStyle="#b4aba0";painter.beginPath();painter.arc(x,sheetY+dy-1,4,0,2*Math.PI);painter.fill();
+        }
+        const middle=slots[0].bottom_m-.101, y=ry-rd/2+.008;
+        face(strips,[[rx-rw/2,y,middle-.062],[rx+rw/2,y,middle-.062],
+          [rx+rw/2,y,middle+.062],[rx-rw/2,y,middle+.062]],.001,1-(sheetY+78)/512,.999,1-(sheetY+1)/512);
+      }
+    }
+    mesh(strips,beamAtlas,"Shelf beam flanges and bay address strips",.55);
+  }
+  group.userData.cartons = items.length;
+  return group;
+}
+
+/* Shipping F cartons use the registered optical instances of the two north racks.
+   A pick request identifies stock. A linked route can bring a vehicle to Shipping F. */
+function installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,render,floorLiftReferenceM,isActive,section,actor,openShipping,admitApproach,prepareApproach}){
+  const $=id=>document.getElementById(id),map=$("map");
+  const registry=registerShippingRackStock(T,reg,shipping);
+  const items=registry.items,byId=new Map(items.map(row=>[row.id,row]));
+  if(reg&&typeof applyFleetCartonFinish==="function")applyFleetCartonFinish(T,items,world,shipping.site.fixtures);
+  const heightReference=floorLiftReferenceM;
+  if(!Number.isFinite(heightReference)||heightReference<=0)throw Error("Missing measured E vehicle-lift reference");
+  const panel=document.createElement("section");panel.id="fleetRackStock";panel.setAttribute("aria-label","Shipping F rack inventory");
+  panel.innerHTML=`<header><h3>Shipping F stock</h3><small>Scenario inventory</small></header>
+    <div class="stockFields"><label>Rack<select id="fleetStockRack"></select></label>
+    <label>Shelf level<select id="fleetStockTier"></select></label>
+    <label>Carton<select id="fleetStockItem"></select></label>
+    <button type="button" id="fleetStockDetail" disabled>Inspect carton</button></div>
+    <p id="fleetStockLocation"></p><p id="fleetStockReach"></p><div class="stockActions">
+    <button type="button" id="fleetStockPick">Request pick</button>
+    <button type="button" id="fleetStockApproach" hidden>Plan vehicle approach</button></div>
+    <p id="fleetStockMessage" role="status"></p><ul id="fleetStockRequests" aria-label="Pick requests"></ul>`;
+  $("fleetMapFocus").after(panel);
+  const rack=$("fleetStockRack"),tier=$("fleetStockTier"),box=$("fleetStockItem"),
+    zoom=$("fleetStockZoom"),pick=$("fleetStockPick"),approach=$("fleetStockApproach"),list=$("fleetStockRequests");
+  for(const key of new Set(items.map(i=>i.rack_id)))rack.add(new Option(items.find(i=>i.rack_id===key).rack,key));
+  for(const level of [...new Set(items.map(i=>i.level))].sort((a,b)=>a-b))tier.add(new Option(String(level),String(level)));
+  let selected=null,source=null,serial=0,requests=[],activeView=false,lens="section";
+  const tag=document.createElement("span");tag.id="fleetStockTag";tag.setAttribute("aria-hidden","true");tag.hidden=true;map.append(tag);
+  function setLens(value){
+    lens=value;
+    if(value==="section"){delete document.body.dataset.fleetStockLens;tag.hidden=true;}
+    else document.body.dataset.fleetStockLens=value;
+  }
+  const marker=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1,1,1)),new T.LineBasicMaterial({color:0xffc16d,toneMapped:false}));
+  marker.name="Selected Shipping F carton";marker.visible=false;world.add(marker);
+  const ray=new T.Raycaster();
+  function options(){
+    box.replaceChildren(new Option("Choose carton",""),...items.filter(i=>i.rack_id===rack.value&&i.level===+tier.value)
+      .map(i=>new Option("Bay "+i.bay,i.id)));
+    box.value=selected||"";
+  }
+  function coords(i){
+    return {id:i.id,rack:i.rack,rack_id:i.rack_id,level:i.level,bay:i.bay,center_xyz_m:[...i.center_xyz_m],
+      size_m:[...i.size_m],bottom_m:i.bottom_m,native_pickup:false,above_reference:i.bottom_m>heightReference};
+  }
+  function select(id,method){
+    selected=byId.has(id)?id:null;source=selected?method:null;
+    const i=byId.get(selected);
+    if(i){rack.value=i.rack_id;tier.value=String(i.level);marker.position.fromArray(i.center_xyz_m);
+      marker.scale.fromArray(i.size_m).multiplyScalar(1.025);}
+    options();sync();render();
+  }
+  function frameRack(){
+    const rows=items.filter(i=>i.rack_id===rack.value),n=rows.length;
+    if(n){setLens("rack");focusRack([0,1,2].map(k=>rows.reduce((sum,i)=>sum+i.center_xyz_m[k],0)/n),.14);}
+  }
+  zoom.onclick=frameRack;
+  function inspectCarton(){const i=byId.get(selected);if(i){setLens("carton");focusRack(i.center_xyz_m.slice(),.042);}}
+  $("fleetStockDetail").onclick=inspectCarton;
+  rack.onchange=()=>{select(null,null);frameRack();};
+  tier.onchange=()=>select(null,null);
+  box.onchange=()=>{select(box.value,"list");if(lens==="carton"){if(selected)inspectCarton();else frameRack();}};
+  const liveRequest=()=>requests.find(r=>r.carton_id===selected&&r.status!=="Cancelled");
+  function reason(){
+    if(!selected)return "Choose a carton on the rack or from the list.";
+    if(liveRequest())return "A pick request already holds this carton.";
+    return "";
+  }
+  function approachReason(r){
+    const a=actor();
+    if(!r||r.vehicle!==a.id)return "Select the assigned vehicle to prepare its approach.";
+    if(r.status!=="Queued")return "";
+    if(a.station==="shipping")return "Vehicle is already at Shipping F.";
+    if(a.load)return "Unload this vehicle before an empty approach.";
+    if(a.handling||a.plan||["Waiting","Requesting"].includes(a.state))return "Vehicle is busy.";
+    if(!admitApproach())return "No approved approach to Shipping F for this vehicle and gate state.";
+    return "";
+  }
+  function sync(history){
+    if(history)for(const r of requests){
+      const matches=history.filter(j=>j.manifest?.stock_pick?.request_id===r.id);
+      const j=matches.at(-1);if(!j)continue;
+      r.order=j.order;r.route_seq=j.seq;
+      r.status=j.arrived_at!==undefined?"At Shipping F":j.cancelled_at!==undefined?"Route cancelled":
+        j.decision==="ADMIT"?"Approaching Shipping F":"Route held";
+    }
+    activeView=isActive()&&section()==="F";
+    if(!activeView&&lens!=="section")setLens("section");
+    panel.hidden=zoom.hidden=!activeView;marker.visible=activeView&&!!selected&&$("diagram").hidden;
+    if(!activeView)return;
+    const i=byId.get(selected),a=actor(),r=liveRequest();$("fleetStockDetail").disabled=!i;
+    $("fleetStockLocation").textContent=i?i.id+" · Shelf level "+i.level+" · Bay "+i.bay+" · Carton base "+i.bottom_m.toFixed(2)+" m":"";
+    $("fleetStockReach").textContent=!i?"":i.bottom_m>heightReference?
+      "Native pickup unavailable. This carton is above the "+heightReference.toFixed(2)+" m deck demonstrated at Outbound E.":
+      "Native pickup unavailable. Shipping F has no verified loose-carton handling trial.";
+    pick.disabled=!!reason();pick.textContent=r?"Pick requested":"Request pick";
+    const allowed=r&&!approachReason(r)&&r.status==="Queued";
+    approach.hidden=!allowed;
+    $("fleetStockMessage").textContent=r?r.vehicle_name+" · "+r.status+". "+(allowed?"Plan an empty approach, then send the order.":approachReason(r)||"Carton collection is unconfirmed."):
+      reason()||"Queue this carton for "+a.name+". Collection is a separate handling task.";
+    list.replaceChildren(...requests.filter(q=>q.status!=="Cancelled").map(q=>{
+      const li=document.createElement("li");li.dataset.request=q.id;
+      const name=document.createElement("button");name.type="button";name.textContent=q.carton_id;
+      name.setAttribute("aria-label","Inspect requested carton "+q.carton_id);
+      name.onclick=()=>{select(q.carton_id,"list");frameRack();};
+      const label=document.createElement("span");label.textContent=q.vehicle_name+" · "+q.status;li.append(name,label);
+      if(q.status==="Queued"){
+        const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel request";
+        cancel.onclick=()=>{q.status="Cancelled";sync();};li.append(cancel);
+      }return li;
+    }));
+  }
+  pick.onclick=()=>{
+    if(reason())return;
+    const i=byId.get(selected),a=actor();requests.push({id:"P"+(++serial),carton_id:i.id,rack_id:i.rack_id,
+      level:i.level,bay:i.bay,center_xyz_m:[...i.center_xyz_m],vehicle:a.id,vehicle_name:a.name,status:"Queued",
+      pickup_confirmed:false,order:null,route_seq:null});
+    sync();
+  };
+  approach.onclick=()=>{const r=liveRequest();if(r&&r.status==="Queued"&&!approachReason(r))prepareApproach(r.carton_id);};
+  function attach(ticket){
+    const r=requests.find(q=>q.vehicle===ticket.vehicle_id&&q.carton_id===ticket.reference&&q.status==="Queued");
+    if(r&&ticket.station_id==="shipping"&&ticket.cargo_id==="travel")ticket.stock_pick={
+      request_id:r.id,carton_id:r.carton_id,rack_id:r.rack_id,level:r.level,bay:r.bay,center_xyz_m:[...r.center_xyz_m],scope:"approach only"};
+  }
+  function planHit(x,y){
+    const rows=items.filter(i=>i.level===+tier.value);
+    return rows.find(i=>{
+      const [cx,cy]=i.center_xyz_m,[w,d]=i.size_m,p=project(cx-w/2,cy+d/2),q=project(cx+w/2,cy-d/2);
+      return p&&q&&x>=p[0]&&x<=q[0]&&y>=p[1]&&y<=q[1];
+    });
+  }
+  function meshHit(x,y){
+    if(!camera||!reg)return null;
+    const view=camera();
+    ray.setFromCamera(new T.Vector2(x/map.clientWidth*2-1,1-y/map.clientHeight*2),view);
+    ray.near=view.isOrthographicCamera?view.near:0;
+    ray.far=Infinity;
+    const hit=ray.intersectObjects(registry.meshes,false).find(h=>registry.lookup(h.object,h.instanceId));
+    if(!hit)return null;
+    const item=registry.lookup(hit.object,hit.instanceId);
+    // A tap lands on the first visible solid surface. This excludes cartons
+    // behind shelves, the door frame, other stock or a passing vehicle.
+    const solids=[];world.traverseVisible(o=>{if(o.isMesh&&o!==marker)solids.push(o);});
+    ray.far=Math.max(0,hit.distance-.003);
+    const covered=ray.intersectObjects(solids,false).some(h=>registry.lookup(h.object,h.instanceId)!==item);
+    ray.far=Infinity;return covered?null:item;
+  }
+  let down=null;
+  map.addEventListener("pointerdown",e=>{
+    down=e.isPrimary&&e.button===0&&e.target.matches("canvas")?[e.clientX,e.clientY]:null;
+  });
+  map.addEventListener("pointercancel",()=>{down=null;});
+  map.addEventListener("pointerup",e=>{
+    const p=down;down=null;
+    if(!isActive()||!p||!e.isPrimary||Math.hypot(e.clientX-p[0],e.clientY-p[1])>5)return;
+    const r=map.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    const plan=!$("diagram").hidden;
+    if(plan&&section()!=="F")return;
+    const hit=plan?planHit(x,y):meshHit(x,y);
+    if(!hit)return;
+    if(section()!=="F")openShipping();
+    select(hit.id,plan?"plan":"mesh");
+  });
+  function drawPlan(ctx,projection,scale){
+    marker.visible=false;
+    if(!activeView)return;
+    ctx.save();
+    for(const i of items.filter(v=>v.level===+tier.value)){
+      const [x,y]=projection(...i.center_xyz_m),[w,h]=i.size_m.map(v=>v*scale);
+      ctx.fillStyle=i.id===selected?"#f3bd75":"#aa8865";ctx.strokeStyle=i.id===selected?"#fff1c5":"#42392c";
+      ctx.lineWidth=i.id===selected?2:1;ctx.fillRect(x-w/2,y-h/2,w,h);ctx.strokeRect(x-w/2,y-h/2,w,h);
+    }ctx.restore();
+  }
+  function inspection(){
+    const row=i=>({...coords(i),screen_xy:project(...i.center_xyz_m)});
+    return {selected,source,lens,item:selected?row(byId.get(selected)):null,items:items.map(row),
+      eligible:!!selected&&!reason(),requests:requests.map(q=>({...q,center_xyz_m:[...q.center_xyz_m]}))};
+  }
+  function positionTag(){
+    const i=byId.get(selected);
+    if(!activeView||!i){tag.hidden=true;return;}
+    const [x,y,z]=i.center_xyz_m,[w,d,h]=i.size_m,p=project(x-w*.48,y-d*.50,z+h*.52);
+    if(!p||p[0]<0||p[1]<20||p[0]>map.clientWidth||p[1]>map.clientHeight){tag.hidden=true;return;}
+    if(tag.textContent!==i.id)tag.textContent=i.id;
+    tag.hidden=false;tag.style.left=Math.max(3,Math.min(map.clientWidth-tag.offsetWidth-3,p[0]))+"px";tag.style.top=p[1]+"px";
+  }
+  function openItem(id){if(!byId.has(id))return;select(id,"link");inspectCarton();}
+  for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{sync();render();});
+  options();sync();
+  return {attach,sync,drawPlan,inspection,positionTag,openItem,reset:()=>{requests=[];serial=0;select(null,null);}};
+}
 </script><script>(async function factorySquare(){
   "use strict";
   const $=id=>document.getElementById(id),T=THREE,area=$("map"),canvas=$("world"),plan=$("diagram");
@@ -5598,6 +6172,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
       layoutPins[asset.department].hidden=true;}
   }
   function fitCamera(){
+    cam.near=dept==="F"&&focus?.length===3&&document.body.dataset.fleetStockLens?85.8:.3;
     const w=area.clientWidth,h=area.clientHeight,aspect=w/h,aim=focus||mid;
     const elevation=el??overviewElevation(),dir=xyz(Math.cos(az)*Math.cos(elevation),Math.sin(az)*Math.cos(elevation),Math.sin(elevation)),point=xyz(...aim,.75);
     cam.position.copy(point).addScaledVector(dir,88);cam.lookAt(point);cam.updateMatrixWorld(true);
@@ -5744,7 +6319,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     updateRoutes(matched);setMode(h==="plan"?"plan":"orbit");const selected=inventory.find(e=>e.id===h);
     department(selected?.department||(depts[h.toUpperCase()]?h.toUpperCase():null),selected?.id);if(h==="floor-camera")floorCamera();};
   fleet=installSquareFleet({T,world,reg,site,shipping,cases,runId:data.dispatch.run_id,render,project,
-    fit:()=>department(null),photo:params.has("photo")});
+    camera,focusRack:(point,scale)=>{streetView=false;focus=point;zoom=scale;az=-1.39;el=scale>.10?.30:.19;render();},floorLiftReferenceM:0.9499991563875774,fit:()=>department(null),photo:params.has("photo")});
   const liftLink=document.createElement("a");
   liftLink.href="Twin-Lifts.html";
   liftLink.textContent="Inspect two lifts in Gazebo and QNX ↗";

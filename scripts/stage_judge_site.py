@@ -41,11 +41,12 @@ def load(path):
 
 
 class PublicHTML(HTMLParser):
-    def __init__(self):
+    def __init__(self, mixed_floor=False):
         super().__init__(convert_charrefs=True)
         self.links=[]
         self.layers=[]
         self.capture=False
+        self.mixed_floor=mixed_floor
 
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
@@ -55,6 +56,8 @@ class PublicHTML(HTMLParser):
             self.links.extend(entry.strip().split()[0] for entry in a["srcset"].split(","))
         if tag=="script":
             self.capture=a.get("type") in ("text/plain","application/octet-stream")
+            if self.mixed_floor and a.get("id") in ("catalogue","hdrData"):
+                self.capture=a["id"]
 
     def handle_endtag(self, tag):
         if tag=="script":
@@ -62,12 +65,20 @@ class PublicHTML(HTMLParser):
 
     def handle_data(self, text):
         if self.capture and text.strip():
+            if self.capture=="catalogue":
+                catalogue=json.loads(text)
+                self.links.extend(row["evidence"] for row in catalogue["spec"]["stations"].values() if "evidence" in row)
+                for portrait in catalogue["portraits"].values():
+                    scan_text(base64.b64decode(portrait, validate=True))
+                return
             try:
                 raw=base64.b64decode(text.strip(),validate=True)
             except ValueError:
                 return
             if raw.startswith(b"\x1f\x8b"):
                 self.layers.append(gzip.decompress(raw))
+            elif self.capture=="hdrData":
+                scan_text(raw)
 
 
 def scan_text(raw):
@@ -102,7 +113,7 @@ def check_links(files):
         if not dest.endswith(".html"):
             continue
         scan_text(raw)
-        parser=PublicHTML()
+        parser=PublicHTML(mixed_floor=dest=="submission/Mixed-Floor-3D.html")
         parser.feed(raw.decode("utf-8"))
         for embedded in parser.layers:
             scan_text(embedded)
@@ -175,8 +186,25 @@ def stage(out,check,optics=None,gallery=None):
     # Use the same landing at the domain root without changing its #shipping anchor.
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
-    for name,raw in card_files(ROOT).items():
+    # Modern section links open the measured lift itself. Older editions retain their
+    # small station directory at this URL. Neither application preloads the replay.
+    mixed_page = "submission/Mixed-Floor-3D.html"
+    section_replay = b'id="fleetSection"' in files.get(fleet_page, b"")
+    for name,raw in card_files(ROOT, section_replay=section_replay).items():
         files["submission/"+name]=raw
+    if section_replay:
+        raw = (ROOT/mixed_page).read_bytes()
+        browser = load("results/endurance-review/mixed-floor/orbit/browser.json")
+        audit = load("results/endurance-v2/floor-lift/report.json")
+        need(browser["schema"] == "loadwise-mixed-orbit-browser/1" and browser["html_sha256"] == digest(raw)
+             and audit["schema"] == "loadwise-floor-lift-audit/1" and audit["status"] == "PASS"
+             and set(browser["views"]) == {"desktop", "phone"}, "Unregistered mixed-floor lift replay")
+        for case in ("nominal", "too-high"):
+            run = audit["runs"][case]
+            need(run["native_wheel_and_hoist_authority"] and all(
+                view["cells"]["lift/"+case] == run["run_id"] for view in browser["views"].values()),
+                "Lift replay and audited native trial differ: "+case)
+        files[mixed_page] = raw
     drive_hash=None
     if not preview and b"function createSquareDriveCamera(" in files["submission/Factory-Square.html"]:
         drive_dir=ROOT/DRIVE_TEXTURES
@@ -266,6 +294,11 @@ def stage(out,check,optics=None,gallery=None):
     core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media)
     if fleet_page in files:
         core_bytes-=len(files[fleet_page])
+    if section_replay:
+        # This standalone, on-demand Three.js workstation includes all recorded links,
+        # commands, fixtures and local materials. Keep the landing page budget intact.
+        need(len(files[mixed_page])<=22*1024*1024, "Unexpected mixed-floor replay size")
+        core_bytes-=len(files[mixed_page])
     if ground_camera:
         # The enhanced offline workcell carries its own HDR environment and detailed factory mesh.
         # Keep it separate from the historical core budget and the five on-demand camera objects.

@@ -50,6 +50,7 @@ jobs:
           python -m operator_ui.export_factory_square --fleet --check
           node operator_ui/check_fleet_operations.mjs --check
           node operator_ui/check_fleet_operations.mjs --check-public
+          node operator_ui/check_shipping_rack_geometry.mjs --check
           python -m operator_ui.export_qnx_coverage --check
           node operator_ui/check_qnx_coverage.mjs --check
           node operator_ui/check_qnx_coverage.mjs --check-public

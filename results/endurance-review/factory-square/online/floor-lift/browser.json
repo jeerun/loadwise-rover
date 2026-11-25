@@ -1,0 +1,63 @@
+{
+  "schema": "loadwise-public-floor-lift-browser/1",
+  "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Mixed-Floor-3D.html#lift",
+  "page_sha256": "340c5469e863fbb8a47d036d801170360f5b1ea5b7a8b5cc91aac7237f071f08",
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "trials": {
+        "nominal": {
+          "run_id": "floor-lift-e91ca43935b36458",
+          "tick": 850,
+          "value": "Requested shelf 0.950 / Cargo deck 0.950 m",
+          "reason": "QNX · HEIGHT_HOLD · 4/4 wheel contacts · platform 0.690 m"
+        },
+        "too-high": {
+          "run_id": "floor-lift-ccf16e21b4c6a61b",
+          "tick": 850,
+          "value": "Requested shelf 1.200 / Cargo deck 0.315 m",
+          "reason": "QNX · UNREACHABLE · 4/4 wheel contacts · platform 0.055 m"
+        }
+      },
+      "image": "desktop.jpg",
+      "image_sha256": "3620d2a0579d92a61a27f679ffec21e0eb908b99791e0048ea7c500296de1c55",
+      "pictured": "nominal"
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "trials": {
+        "nominal": {
+          "run_id": "floor-lift-e91ca43935b36458",
+          "tick": 850,
+          "value": "Requested shelf 0.950 / Cargo deck 0.950 m",
+          "reason": "QNX · HEIGHT_HOLD · 4/4 wheel contacts · platform 0.690 m"
+        },
+        "too-high": {
+          "run_id": "floor-lift-ccf16e21b4c6a61b",
+          "tick": 850,
+          "value": "Requested shelf 1.200 / Cargo deck 0.315 m",
+          "reason": "QNX · UNREACHABLE · 4/4 wheel contacts · platform 0.055 m"
+        }
+      },
+      "image": "phone.jpg",
+      "image_sha256": "f9cc31614f3a8af4e790b7616a9f10e1fd2802b8bb9ac347351e3eacd39eb7dd",
+      "pictured": "too-high"
+    }
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "served_page_sha256": "a56078247651fa8073a8849f9ea731eccaebb23054a7089d1a1be3e230eb5916",
+  "application_html_sha256": "340c5469e863fbb8a47d036d801170360f5b1ea5b7a8b5cc91aac7237f071f08",
+  "edge_script_bytes": 1114,
+  "receiving": {
+    "low": {
+      "run_id": "handoff-cell-a-f2eca1c706c59aaa",
+      "readout": "16.00 s · shelf retained · Case retained on shelf"
+    },
+    "raised": {
+      "run_id": "handoff-cell-a-934dda19e684131b",
+      "readout": "16.00 s · shelf retained · Case retained on shelf"
+    }
+  }
+}
