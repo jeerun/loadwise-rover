@@ -196,10 +196,16 @@ def simulate(out, plan, layout, link, rid, vehicles):
 
 def run(args):
     out = args.out.resolve()
-    out.mkdir(exist_ok=False,parents=True)
-    registered = PLAN.read_bytes()
-    (out/"plan.json").write_bytes(registered)
+    registered = args.plan.read_bytes()
     plan = json.loads(registered)
+    dt = plan["step_s"]
+    period = plan["control_period_s"]
+    if not (math.isfinite(dt) and math.isfinite(period) and 0 < dt <= period
+            and math.isclose(round(period/dt)*dt, period, abs_tol=1e-12, rel_tol=0)
+            and math.isclose(round(plan["settle_s"]/dt)*dt, plan["settle_s"], abs_tol=1e-12, rel_tol=0)):
+        raise ValueError("Control and settling intervals must be whole numbers of positive physical steps")
+    out.mkdir(exist_ok=False,parents=True)
+    (out/"plan.json").write_bytes(registered)
     layout = packing_layout()
     (out/"world.sdf").write_text(world_xml(plan,layout),encoding="utf-8",newline="\n")
     vehicles = {name:dict(profile=plan["profile"],role="moving" if name=="transfer" else "parked") for name in plan["spawn_xy_m"]}
@@ -236,6 +242,7 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--plan",type=Path,default=PLAN,help="Pre-registered physical trial plan")
     parser.add_argument("--owner-config",type=Path,required=True)
     parser.add_argument("--proof",type=Path,default=ROOT/"results/native-recheck-20261124/proof02/proof.json")
     parser.add_argument("--deployment",type=Path,default=ROOT/"results/endurance-v2/native-build.json")

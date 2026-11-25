@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-packing-refinement/1",
+  "reference_run": "portal-899cbd159394aa17",
+  "reference_report_sha256": "e3316c252ebad26d102eaec0641505c72f55c22e2ad6e408d6afb751491d3b16",
+  "varied_parameter": "step_s",
+  "reference_step_s": 0.001,
+  "repeat_step_s": 0.0005,
+  "control_period_s": 0.02,
+  "absolute_delta_limits": {
+    "duration_s": 0.4,
+    "final_x_m": 0.04,
+    "min_active_to_parked_m": 0.015,
+    "minimum_jamb_clearance_m": 0.015,
+    "base_height_gain_m": 0.003,
+    "maximum_geometric_tire_gap_m": 0.004,
+    "wheel_measured_cable_crown_rise_m": 0.002,
+    "peak_abs_base_pitch_on_rising_ramp_deg": 0.35
+  }
+}

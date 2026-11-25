@@ -246,7 +246,7 @@ def native_witness(folder,run):
     return native,states,commands
 
 
-def native_sample(row,states,commands,run,remaining):
+def native_sample(row,states,commands,run,remaining,accept_host_stop=False):
     state,source,command=map(int,(row["state_seq"],row["source_seq"],row["command_seq"]))
     if state>0:
         message,observed=states[state]
@@ -265,9 +265,16 @@ def native_sample(row,states,commands,run,remaining):
             and permit[2]==run and permit[16]=="adaptive" and int(permit[7])==100
             and sent<=received<=applied and 0<=age<.100 and 0<=observed-sent<.100
             and 0<float(row["lease_remaining_ms"])<=100
-            and abs(float(row["lease_remaining_ms"])-(100.-1000*age))<2.
-            and close(row["approved_mps"],permit[8]) and row["reason"]==permit[9]
-            and close(row["curvature_1pm"],permit[11]), "Applied speed/steer without a fresh matching guest response")
+            and abs(float(row["lease_remaining_ms"])-(100.-1000*age))<2.,
+            "Command is not associated with a fresh observation and response")
+    if accept_host_stop and row["reason"]=="HOST_REARM":
+        speed=float(row["speed_mps"])
+        brake=GROSS_KG*max(-2.,min(2.,-speed/.06))
+        require(close(row["approved_mps"],0.) and close(row["curvature_1pm"],0.) and close(row["force_n"],brake,2e-5),
+                "Latched host fallback did not apply its finite stopping command")
+        return False
+    require(close(row["approved_mps"],permit[8]) and row["reason"]==permit[9]
+            and close(row["curvature_1pm"],permit[11]), "Applied speed/steer differs from guest response")
     # The plant uses signed forward speed, while the shared wire reports its magnitude.
     speed=float(row.get("forward_mps",row["speed_mps"]));target=float(permit[8])
     delta=(target-speed)/.060;command_a=float(permit[14])
@@ -281,7 +288,7 @@ def native_sample(row,states,commands,run,remaining):
     return True
 
 
-def audit(folder, mutation=None):
+def audit(folder, mutation=None, expect_host_stop=False):
     plan_path=folder/"plan.json"
     plan,trial=read_json(plan_path),read_json(folder/"trial.json")
     require(plan["schema"]=="loadwise-packing-passage-plan/1" and plan["model_id"]==MODEL_ID and plan["profile"]==PROFILE
@@ -293,7 +300,7 @@ def audit(folder, mutation=None):
         require(sha(plan_path)==trial["plan_sha256"], "Plan fingerprint")
     require(trial["schema"]=="loadwise-packing-passage/1" and trial["model_id"]==MODEL_ID and trial["policy"]=="adaptive"
             and trial["control"]=="QNX 8.0" and trial["plant"]=="Gazebo Harmonic Sim8/DART"
-            and trial["reached_pose_goal"] and close(trial["step_s"],plan["step_s"])
+            and trial["reached_pose_goal"] == (not expect_host_stop) and close(trial["step_s"],plan["step_s"])
             and close(trial["control_period_s"],plan["control_period_s"]), "Different trial or unsuccessful goal")
     registered_inputs(folder,False)
     required={"plan.json","poses.json.gz","world.sdf","trace.csv","wire.json.gz","native.json"}
@@ -332,6 +339,7 @@ def audit(folder, mutation=None):
     cable_rise={tag:-math.inf for tag in CORNERS};ramp_pitch=0.
     crossings={tag:{} for tag in CORNERS}; axle_rise={tag:0. for tag in CORNERS}; wheel_start={}
     parked_drift=wheel_gap=parked_torque=drive_torque=0.;jamb_min=obstacle_min=math.inf
+    first_latch=None;masked=0;positive_guest_targets_masked=0
     enter=leave=None;final_count=0;origin=None;last=None;travel=0.
     for i,(row,frame) in enumerate(zip(rows,frames)):
         tick=frame["tick"];t=frame["time_s"]
@@ -396,14 +404,42 @@ def audit(folder, mutation=None):
             if enter is None:enter=t
         if enter is not None and leave is None and min(x for x,y in shapes["transfer"])>door[0]:
             leave=t
-        valid=native_sample(row,states,commands,run,plan["target_x_m"]-current[0])
-        require(valid or witnesses==0,"Lost native command during nominal route")
+        valid=native_sample(row,states,commands,run,plan["target_x_m"]-current[0],expect_host_stop)
+        masked_row=expect_host_stop and row["reason"]=="HOST_REARM"
+        require(valid or witnesses==0 or masked_row,"Lost native command during nominal route")
+        if masked_row:
+            if first_latch is None:
+                previous=rows[i-1]
+                gap=(float(row["apply_elapsed_s"])-float(previous["apply_elapsed_s"]))*1000.
+                lease=float(previous["lease_remaining_ms"])
+                require(witnesses>0 and gap>lease>0., "Missing preceding elapsed host lease")
+                first_latch=dict(tick=tick,sim_s=t,host_interval_ms=round(gap,5),prior_lease_remaining_ms=round(lease,5),
+                                 measured_speed_mps=round(float(row["speed_mps"]),8))
+            masked+=1
+            if float(commands[int(row["command_seq"])][0][8])>0:positive_guest_targets_masked+=1
+        elif first_latch is not None:
+            raise ValueError("Vehicle resumed without deliberate rearm")
         witnesses+=int(valid)
         require(int(row["command_seq"])>=last_command and int(row["source_seq"])>=last_source,"Replayed an older approved command")
         last_command,last_source=int(row["command_seq"]),int(row["source_seq"])
         settled=(abs(current[0]-plan["target_x_m"])<=plan["goal_error_m"] and abs(float(row["speed_mps"]))<=plan["goal_speed_mps"]
                  and sample_gaps["transfer"]<=plan["max_wheel_gap_m"])
         final_count=final_count+1 if settled else 0
+    if expect_host_stop:
+        require(first_latch is not None and masked>0 and positive_guest_targets_masked>0
+                and t==plan["timeout_s"] and abs(last[0]-plan["target_x_m"])>plan["goal_error_m"] and final_count==0
+                and abs(float(rows[-1]["speed_mps"]))<=plan["goal_speed_mps"],
+                "Did not reproduce the recorded early host stop")
+        return dict(schema="loadwise-packing-stopped-audit/1",status="FAIL",audit_status="VERIFIED",
+                    run_id=run,trial_sha256=sha(folder/"trial.json"),plan_sha256=sha(plan_path),
+                    model_sha256=model_sha256(),layout_sha256=sha(layout_path),native_sha256=sha(folder/"native.json"),
+                    physics_samples=len(rows),verified_body_poses=36*len(rows),verified_drive_torques=16*len(rows),
+                    duration_s=t,host_elapsed_s=round(float(rows[-1]["apply_elapsed_s"])-float(rows[0]["apply_elapsed_s"]),8),
+                    native_applied_samples=witnesses,masked_samples=masked,positive_guest_targets_masked=positive_guest_targets_masked,
+                    first_host_latch=first_latch,front_at_portal_s=enter,rear_clear_s=leave,
+                    final_x_m=round(last[0],8),goal_x_m=plan["target_x_m"],final_speed_mps=round(float(rows[-1]["speed_mps"]),8),
+                    maximum_parked_drift_m=round(parked_drift,8),peak_parked_wheel_torque_nm=parked_torque,
+                    wheel_first_surface_sample_s=crossings,goal_settled_samples=final_count)
     require(enter is not None and leave is not None and enter<leave and witnesses>0 and drive_torque>0., "No driven whole-carrier crossing")
     require(min(pair_min.values())>=plan["minimum_pair_clearance_m"] and jamb_min>=plan["minimum_jamb_clearance_m"]
             and obstacle_min>0., "Doorway, fixture or vehicle clearance violation")
@@ -433,25 +469,79 @@ def audit(folder, mutation=None):
                 maximum_parked_drift_m=rounded(parked_drift))
 
 
+def timestep_comparison(folder, result):
+    criteria=read_json(folder/"criteria.json")
+    require(criteria["schema"]=="loadwise-packing-refinement/1" and criteria["varied_parameter"]=="step_s",
+            "Unknown refinement criteria")
+    primary_plan=read_json(DEFAULT/"plan.json")
+    repeat_plan=read_json(folder/"plan.json")
+    require(repeat_plan==dict(primary_plan,step_s=criteria["repeat_step_s"]) and
+            criteria["repeat_step_s"]*2==primary_plan["step_s"]==criteria["reference_step_s"] and
+            repeat_plan["control_period_s"]==criteria["control_period_s"], "Changed more than the registered integration step")
+    require(sha(DEFAULT/"report.json")==criteria["reference_report_sha256"], "Different reference audit")
+    primary=audit(DEFAULT)
+    require(primary==read_json(DEFAULT/"report.json") and primary["run_id"]==criteria["reference_run"]!=result["run_id"]
+            and all(primary[key]==result[key] for key in ("model_sha256","layout_sha256","profile","per_vehicle_mass_kg")),
+            "Unmatched vehicle, route or source between timestep runs")
+    old_guest=read_json(DEFAULT/"native.json")
+    repeat_guest=read_json(folder/"native.json")
+    for key in ("guest_identity","elf_sha256","deployment_sha256","proof_sha256"):
+        require(old_guest[key]==repeat_guest[key], "Different native authority")
+
+    def measures(report):
+        names=("duration_s","minimum_jamb_clearance_m","base_height_gain_m",
+               "maximum_geometric_tire_gap_m","peak_abs_base_pitch_on_rising_ramp_deg")
+        values={name:report[name] for name in names}
+        values["final_x_m"]=report["final_xy_m"][0]
+        values["min_active_to_parked_m"]=min(v for k,v in report["pair_min_clearance_m"].items() if k.startswith("transfer/"))
+        for tire,value in report["wheel_measured_cable_crown_rise_m"].items():
+            values["wheel_measured_cable_crown_rise_m/"+tire]=value
+        return values
+
+    observations={}
+    limits=criteria["absolute_delta_limits"]
+    old=measures(primary)
+    require({n.split("/")[0] for n in old}==set(limits),"Missing registered comparison")
+    for name,value in measures(result).items():
+        delta=round(value-old[name],8)
+        limit=limits[name.split("/")[0]]
+        observations[name]=dict(reference=old[name],repeat=value,delta=delta,absolute_limit=limit,passed=abs(delta)<=limit)
+    return dict(schema="loadwise-packing-refinement-result/1",reference_run=primary["run_id"],repeat_run=result["run_id"],
+                criteria_sha256=sha(folder/"criteria.json"),reference_trial_sha256=primary["trial_sha256"],
+                repeat_trial_sha256=result["trial_sha256"],observations=observations,
+                status="PASS" if all(v["passed"] for v in observations.values()) else "FAIL")
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir",type=Path,default=DEFAULT)
     parser.add_argument("--negative",action="store_true",help="Reject corrupted recorded actuation, poses, lease and approval")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--compare-step",action="store_true",help="Check the registered half-step repeat against the primary trial")
+    mode.add_argument("--expect-host-stop",action="store_true",help="Verify the archived failed mission and its latched host stop")
     save=parser.add_mutually_exclusive_group()
     save.add_argument("--write",action="store_true",help="Write the independently rebuilt compact report")
     save.add_argument("--check",action="store_true",help="Also compare every metric to the archived report")
     options=parser.parse_args()
     if options.write:registered_inputs(options.dir,True)
-    result=audit(options.dir)
+    result=audit(options.dir,expect_host_stop=options.expect_host_stop)
     report=options.dir/"report.json"
     if options.write:
         report.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf8",newline="\n")
     elif options.check:
         require(read_json(report)==result,"Published physical report differs from reconstruction")
+    if options.compare_step:
+        comparison=timestep_comparison(options.dir,result)
+        output=options.dir/"comparison.json"
+        if options.write:
+            output.write_text(json.dumps(comparison,indent=2,allow_nan=False)+"\n",encoding="utf8",newline="\n")
+        elif options.check:
+            require(read_json(output)==comparison,"Published sensitivity comparison differs")
+        require(comparison["status"]=="PASS","Physical refinement exceeded a registered tolerance; see comparison.json")
     if options.negative:
         for label in ("driven-standby","detached-wheel","unapproved-speed","expired-source"):
             try:
-                audit(options.dir,mutation=label)
+                audit(options.dir,mutation=label,expect_host_stop=options.expect_host_stop)
             except ValueError:
                 continue
             raise ValueError("Corrupted record accepted: "+label)

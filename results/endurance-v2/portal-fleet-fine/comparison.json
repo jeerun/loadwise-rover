@@ -1,0 +1,88 @@
+{
+  "schema": "loadwise-packing-refinement-result/1",
+  "reference_run": "portal-899cbd159394aa17",
+  "repeat_run": "portal-efb6104efd1b4bc8",
+  "criteria_sha256": "f237dcd31bcb70a61549d37da954b89867c1e6d120acb8721d8ee97ab9e240ed",
+  "reference_trial_sha256": "6c538f447bfe924db1b8422f8df4f6252806f8ec8dc7097ebef095332935d3f7",
+  "repeat_trial_sha256": "57534555314b4153df4a482ed516f8a5d969acd3c3820420cfeb1c1c512729f2",
+  "observations": {
+    "duration_s": {
+      "reference": 8.74,
+      "repeat": 8.76,
+      "delta": 0.02,
+      "absolute_limit": 0.4,
+      "passed": true
+    },
+    "minimum_jamb_clearance_m": {
+      "reference": 0.62969568,
+      "repeat": 0.62969568,
+      "delta": 0.0,
+      "absolute_limit": 0.015,
+      "passed": true
+    },
+    "base_height_gain_m": {
+      "reference": 0.05999999,
+      "repeat": 0.06,
+      "delta": 1e-08,
+      "absolute_limit": 0.003,
+      "passed": true
+    },
+    "maximum_geometric_tire_gap_m": {
+      "reference": 0.00283953,
+      "repeat": 0.00283943,
+      "delta": -1e-07,
+      "absolute_limit": 0.004,
+      "passed": true
+    },
+    "peak_abs_base_pitch_on_rising_ramp_deg": {
+      "reference": 2.86440831,
+      "repeat": 2.86240794,
+      "delta": -0.00200037,
+      "absolute_limit": 0.35,
+      "passed": true
+    },
+    "final_x_m": {
+      "reference": 17.0947601,
+      "repeat": 17.08963136,
+      "delta": -0.00512874,
+      "absolute_limit": 0.04,
+      "passed": true
+    },
+    "min_active_to_parked_m": {
+      "reference": 1.41939052,
+      "repeat": 1.41939093,
+      "delta": 4.1e-07,
+      "absolute_limit": 0.015,
+      "passed": true
+    },
+    "wheel_measured_cable_crown_rise_m/fl": {
+      "reference": 0.01199803,
+      "repeat": 0.01199965,
+      "delta": 1.62e-06,
+      "absolute_limit": 0.002,
+      "passed": true
+    },
+    "wheel_measured_cable_crown_rise_m/fr": {
+      "reference": 0.01199803,
+      "repeat": 0.01199965,
+      "delta": 1.62e-06,
+      "absolute_limit": 0.002,
+      "passed": true
+    },
+    "wheel_measured_cable_crown_rise_m/rl": {
+      "reference": 0.01199991,
+      "repeat": 0.01199987,
+      "delta": -4e-08,
+      "absolute_limit": 0.002,
+      "passed": true
+    },
+    "wheel_measured_cable_crown_rise_m/rr": {
+      "reference": 0.01199991,
+      "repeat": 0.01199987,
+      "delta": -4e-08,
+      "absolute_limit": 0.002,
+      "passed": true
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "loadwise-packing-stopped-audit/1",
+  "status": "FAIL",
+  "audit_status": "VERIFIED",
+  "run_id": "portal-5bf6dabdef87162f",
+  "trial_sha256": "0a527479e369a22a64706cddac59924139ef648bf1b97c8fa5810ffd5133e0a8",
+  "plan_sha256": "1734cc76441d220cce1553b5056a13384d0d743533b4040f52cb2a5fda09d9be",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "layout_sha256": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+  "native_sha256": "ee21c10f05f48a1fbc431a587fbe362dcde8e971a6f6dc15d5414248899cf2f3",
+  "physics_samples": 1101,
+  "verified_body_poses": 39636,
+  "verified_drive_torques": 17616,
+  "duration_s": 22.0,
+  "host_elapsed_s": 31.5448728,
+  "native_applied_samples": 103,
+  "masked_samples": 996,
+  "positive_guest_targets_masked": 996,
+  "first_host_latch": {
+    "tick": 106,
+    "sim_s": 2.1,
+    "host_interval_ms": 61.086,
+    "prior_lease_remaining_ms": 19.9981,
+    "measured_speed_mps": 0.82265653
+  },
+  "front_at_portal_s": 2.14,
+  "rear_clear_s": null,
+  "final_x_m": 12.18404318,
+  "goal_x_m": 17.25,
+  "final_speed_mps": 2.795e-05,
+  "maximum_parked_drift_m": 0.0,
+  "peak_parked_wheel_torque_nm": 0.0,
+  "wheel_first_surface_sample_s": {
+    "fl": {},
+    "fr": {},
+    "rl": {},
+    "rr": {}
+  },
+  "goal_settled_samples": 0
+}
