@@ -2,6 +2,8 @@
 
 The 70.964 kg two-wheel Scout closes its opposed pads on a loose 1.000 kg case at station A, raises it, reverses while balancing, lowers it onto station B, opens both jaws and withdraws. The two fixed steel supports stand 0.820 m apart at a height of 0.600 m. The case and both stands are independent Gazebo bodies. The [compact replay](review.json) contains 675 original time samples and four contact indicators for each frame.
 
+The fixed 4K station camera shows the [case held between the jaws at 11.60 s](optics/carrying.jpg) and [resting on B after withdrawal at 26.80 s](optics/delivered.jpg). The exposure times, raw contact pairs and pose hashes are recorded in the [camera receipt](optics/camera.json).
+
 | Observed outcome | 1 ms primary | 0.5 ms repeat | 1 ms jaws open |
 | --- | ---: | ---: | ---: |
 | Net case displacement | 0.7204 m | 0.7226 m | 0.0000 m |
