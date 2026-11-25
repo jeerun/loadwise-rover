@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-shipping-pallet-acceptance/1",
+  "registered_utc": "2026-11-25T20:04:20Z",
+  "slot": "F-N1-L1-B4",
+  "inventory": "results/endurance-review/factory-square/shipping-stock-optics/camera.json",
+  "mobile_thresholds_sha256": "5347ca6db4e3a399f44749d5f338ca83ecc8f471bc7f45dffefd227404ca96c9",
+  "cases": {
+    "native": {"condition": "pallet", "endpoint": "placed"},
+    "native-bare": {"condition": "bare", "endpoint": "CLEARANCE_HOLD"},
+    "host-fine": {"condition": "pallet", "endpoint": "placed"}
+  },
+  "original_shelf_top_m": 0.336,
+  "original_front_beam_top_m": 0.3025,
+  "carton_survey_xy_m": [46.86, 7.34],
+  "carton_survey_size_m": [0.68, 0.79, 0.59],
+  "pallet_mass_kg": 4.0,
+  "carton_mass_kg": 12.0,
+  "min_free_pallet_pocket_m": 0.035,
+  "min_carton_and_pallet_horizontal_travel_m": 1.4,
+  "min_two_tine_pallet_and_carton_carry_m": 0.70,
+  "min_actual_approach_m": 0.45,
+  "min_postrelease_withdrawal_m": 0.25,
+  "max_carton_relative_pallet_xy_shift_m": 0.035,
+  "max_carton_relative_pallet_yaw_deg": 8.0,
+  "max_terminal_receiver_center_error_m": 0.045,
+  "max_terminal_rest_drift_m": 0.004,
+  "min_terminal_window_s": 0.30,
+  "min_fork_final_gap_m": 0.010,
+  "scope": "B4 is the same photographed bay and packaging envelope. The immutable orange board, front beam, and neighboring stock stay in place in the simulated receiving rack. Adding a pallet raises the carton from its surveyed bare position. The V15 experiment separately relocates the manifest bench to clear the physical approach; it is a revised installation.",
+  "admitted": "Require the original full board and beam dimensions and heights, a separate unconstrained 4 kg pallet and separate unconstrained 12 kg carton, measured pallet-to-board and carton-to-pallet support, actual roll-in before contacting the load, both named tine-to-pallet contacts while driving the supported carton/pallet, receiver-to-pallet contact on both sides and continued carton-to-pallet contact after both forks physically leave. Use raw poses, contacts, wheel and mast efforts and the native world/slot identity.",
+  "refused": "On the same original board with bare B4, the observed native controller must maintain its clearance hold, apply no drive torque, leave the carton on the source, and show no tine or receiver contact. The negative comparison must not borrow the palleted recording.",
+  "not_measured": "Strength of packaging, bay modifications elsewhere, the original bench location traversed by the vehicle, other stock retrievals, or hardware performance."
+}

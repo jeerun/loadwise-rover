@@ -1,0 +1,102 @@
+{
+  "schema": "loadwise-pallet-pick-controller/1",
+  "run_id": "pallet-pick-4a4d0ad5f7ec08ba",
+  "world_sha256": "184484627a6c72525206b08eeb3276654ac24001fdb871b2a6051fea2fa93c9e",
+  "build": {
+    "target": "QNX x86_64",
+    "elf_sha256": "c639a08c876d74330f5a052f8ab36ed53786980a37baa937050ff2f7aad2f36e",
+    "registrations": [
+      {
+        "case": "pallet",
+        "step_s": 0.001,
+        "world_sha256": "184484627a6c72525206b08eeb3276654ac24001fdb871b2a6051fea2fa93c9e",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.42700000000000005,
+        "carton_above_pallet": 0.11100000000000004,
+        "pallet": true,
+        "channel": 0.09,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "pallet",
+        "step_s": 0.0005,
+        "world_sha256": "6800d3d4443ecfcd58afdd8f694179a0d6739ad119855207437d7b89c4af0814",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.42700000000000005,
+        "carton_above_pallet": 0.11100000000000004,
+        "pallet": true,
+        "channel": 0.09,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "bare",
+        "step_s": 0.001,
+        "world_sha256": "83b50c01d34bec24a925ebb840f878586254b81836acd242e68a29e6246e7013",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.34099999999999997,
+        "carton_above_pallet": 0.0,
+        "pallet": false,
+        "channel": 0.004999999999999949,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "bare",
+        "step_s": 0.0005,
+        "world_sha256": "ef5c0f51a98093396be68c4c6d0cb7954e1e8e7aa2abdae874387f89b55b73be",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.34099999999999997,
+        "carton_above_pallet": 0.0,
+        "pallet": false,
+        "channel": 0.004999999999999949,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      }
+    ],
+    "header_sha256": "ea554a077616d6b489d64d2ca76265b7c302992ece558e82feffa3054b541896",
+    "source_sha256_lf": "12ebfacb5cb6d583de77d4080370aca59f3fb32a949f66c7d0b61b02aafb655a",
+    "plan_sha256": "16dbd71876471c2e257a6fa11ed52b18f26080a9d8f45fa9b3593229a0f8850d",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/shipping-pallet-qnx",
+      "runtime/shipping_pallet.cpp",
+      "-o",
+      "build/shipping-pallet-qnx/pallet"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "mode": "QNX",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "c639a08c876d74330f5a052f8ab36ed53786980a37baa937050ff2f7aad2f36e",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "ready": "LWPP1 READY pallet-pick-4a4d0ad5f7ec08ba 184484627a6c72525206b08eeb3276654ac24001fdb871b2a6051fea2fa93c9e 156987415",
+  "pid": 156987415,
+  "end": "LWPP1 END pallet-pick-4a4d0ad5f7ec08ba 2200",
+  "status": "complete"
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "loadwise-pallet-pick-controller/1",
+  "run_id": "pallet-pick-7dd5fc4d0976f0d5",
+  "world_sha256": "6800d3d4443ecfcd58afdd8f694179a0d6739ad119855207437d7b89c4af0814",
+  "build": {
+    "target": "host",
+    "elf_sha256": "b2ed85053be01448508e7ea925f53b037d24524e7d4101bee5fb7939790a608e",
+    "registrations": [
+      {
+        "case": "pallet",
+        "step_s": 0.001,
+        "world_sha256": "184484627a6c72525206b08eeb3276654ac24001fdb871b2a6051fea2fa93c9e",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.42700000000000005,
+        "carton_above_pallet": 0.11100000000000004,
+        "pallet": true,
+        "channel": 0.09,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "pallet",
+        "step_s": 0.0005,
+        "world_sha256": "6800d3d4443ecfcd58afdd8f694179a0d6739ad119855207437d7b89c4af0814",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.42700000000000005,
+        "carton_above_pallet": 0.11100000000000004,
+        "pallet": true,
+        "channel": 0.09,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "bare",
+        "step_s": 0.001,
+        "world_sha256": "83b50c01d34bec24a925ebb840f878586254b81836acd242e68a29e6246e7013",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.34099999999999997,
+        "carton_above_pallet": 0.0,
+        "pallet": false,
+        "channel": 0.004999999999999949,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      },
+      {
+        "case": "bare",
+        "step_s": 0.0005,
+        "world_sha256": "ef5c0f51a98093396be68c4c6d0cb7954e1e8e7aa2abdae874387f89b55b73be",
+        "slot": "F-N1-L1-B4",
+        "source_x": 46.86,
+        "source_y": 7.340000000000001,
+        "start_y": 4.22,
+        "pocket_top": 0.34099999999999997,
+        "carton_above_pallet": 0.0,
+        "pallet": false,
+        "channel": 0.004999999999999949,
+        "corridor_gap": 0.45500000000000007,
+        "max_fork_top": 0.5800000000000001
+      }
+    ],
+    "header_sha256": "ea554a077616d6b489d64d2ca76265b7c302992ece558e82feffa3054b541896",
+    "source_sha256_lf": "12ebfacb5cb6d583de77d4080370aca59f3fb32a949f66c7d0b61b02aafb655a",
+    "plan_sha256": "16dbd71876471c2e257a6fa11ed52b18f26080a9d8f45fa9b3593229a0f8850d",
+    "flags": [
+      "-static",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/shipping-pallet-host",
+      "runtime/shipping_pallet.cpp",
+      "-o",
+      "build/shipping-pallet-host/pallet.exe"
+    ],
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)"
+  },
+  "mode": "HOST",
+  "wrong_world_exit": 6,
+  "ready": "LWPP1 READY pallet-pick-7dd5fc4d0976f0d5 6800d3d4443ecfcd58afdd8f694179a0d6739ad119855207437d7b89c4af0814 0",
+  "pid": 0,
+  "end": "LWPP1 END pallet-pick-7dd5fc4d0976f0d5 2200",
+  "status": "complete"
+}
