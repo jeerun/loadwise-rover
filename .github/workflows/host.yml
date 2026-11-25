@@ -74,6 +74,12 @@ jobs:
           python -m operator_ui.export_ground_freight --check
           node operator_ui/check_ground_freight.mjs --check
           node operator_ui/check_ground_freight.mjs --check-public
+          node operator_ui/check_ground_freight.mjs --check-comparison
+          python -m isaac_bridge.capture_ground_freight --check
+          python -m isaac_bridge.check_ground_freight_optical_stage --check
+          python -m isaac_bridge.ground_freight_guide --check
+          node operator_ui/check_ground_camera.mjs --check
+          node operator_ui/check_ground_camera.mjs --check-public
           node operator_ui/capture_square_aisle.mjs --check
           node operator_ui/check_square_live_ui.mjs --check
           python -m operator_ui.check_square_live --check --negative

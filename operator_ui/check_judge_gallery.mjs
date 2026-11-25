@@ -5,6 +5,7 @@ import {createServer} from "node:http";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {gunzipSync} from "node:zlib";
 import {withBrowser,until} from "./chromium.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url)),args=process.argv.slice(2);
@@ -25,6 +26,14 @@ for(const k of lenses){assert.equal(variants.photos[k].source_sha256,photo.views
 function jpegSize(b){assert.equal(b.readUInt16BE(0),0xffd8);for(let i=2;i<b.length-8;){
   assert.equal(b[i++],255);const m=b[i++],l=b.readUInt16BE(i);if([192,193,194].includes(m))return [b.readUInt16BE(i+5),b.readUInt16BE(i+3)];
   assert.ok(l>=2);i+=l;}throw Error("JPEG dimensions missing");}
+function groundOptics(page){
+  const record=page.toString("utf8").match(/<script id="record" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/);
+  assert.ok(record,"Missing ground freight records");
+  return JSON.parse(gunzipSync(Buffer.from(record[1],"base64"))).optics;
+}
+function groundMedia(optics){
+  return Object.fromEntries([...Object.values(optics.views),optics.movie].map(row=>[row.file,row.sha256]));
+}
 async function checkSaved(){
   const r=await json(path.join(out,"browser.json"));
   for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
@@ -53,7 +62,14 @@ async function checkSaved(){
   }
   if(standalone.includes('id="groundFreight"')){
     assert.equal(r.ground_href,"submission/Ground-Freight.html");
-    assert.equal(r.ground_page_sha256,sha(await readFile(path.join(root,r.ground_href))));
+    const page=await readFile(path.join(root,r.ground_href));
+    assert.equal(r.ground_page_sha256,sha(page));
+    const optics=groundOptics(page);
+    if(optics){
+      assert.equal(r.ground_camera_sha256,sha(await readFile(path.join(root,rel,"ground-optics/camera.json"))));
+      assert.equal(optics.camera_sha256,r.ground_camera_sha256);
+      assert.deepEqual(r.ground_media,groundMedia(optics));
+    }
     assert.ok(r.ground_before_rail);
   }
   assert.ok(r.first_mobile_photo_bytes>1000 && r.first_mobile_photo_bytes<=variants.photos[lenses[0]].variants["1280"].bytes);
@@ -85,7 +101,24 @@ if(!args.includes("--check")){
       proof.ground_href=await evaluate("groundFreight.getAttribute('href')");
       const served=await fetch(origin+"/"+proof.ground_href);
       assert.equal(served.status,200);
-      proof.ground_page_sha256=sha(Buffer.from(await served.arrayBuffer()));
+      const page=Buffer.from(await served.arrayBuffer()),optics=groundOptics(page);
+      proof.ground_page_sha256=sha(page);
+      if(optics){
+        assert.equal(optics.camera_sha256,manifest.ground_camera_sha256);
+        proof.ground_camera_sha256=optics.camera_sha256;
+        proof.ground_media={};
+        for(const [name,expected] of Object.entries(groundMedia(optics))){
+          const url=new URL(optics.base+name,served.url);
+          assert.equal(url.origin,origin);
+          assert.equal(manifest.files[url.pathname.slice(1)].sha256,expected);
+          const response=await fetch(url);
+          assert.equal(response.status,200);
+          const media=Buffer.from(await response.arrayBuffer());
+          assert.equal(sha(media),expected);
+          if(name.endsWith(".jpg"))assert.deepEqual(jpegSize(media),[3840,2160]);
+          proof.ground_media[name]=expected;
+        }
+      }
       proof.ground_before_rail=await evaluate("Boolean(groundFreight.compareDocumentPosition(document.querySelector('.railStory'))&Node.DOCUMENT_POSITION_FOLLOWING)");
     }
     if(standalone.includes('id="railTitle"')){

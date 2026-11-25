@@ -128,6 +128,14 @@ def verify_recorded_trials(extracted, scratch):
         subprocess.run([sys.executable,"-m","operator_ui.export_ground_freight","--check"],cwd=extracted,check=True)
         for option in ("--check","--check-public"):
             subprocess.run(["node","operator_ui/check_ground_freight.mjs",option],cwd=extracted,check=True)
+    if (extracted/"results/endurance-review/factory-square/ground-optics/camera.json").is_file():
+        for module in ("isaac_bridge.capture_ground_freight","isaac_bridge.check_ground_freight_optical_stage"):
+            subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)
+        if (extracted/"results/endurance-review/factory-square/ground-optics/guide/frames.json").is_file():
+            subprocess.run([sys.executable,"-m","isaac_bridge.ground_freight_guide","--check"],cwd=extracted,check=True)
+        subprocess.run(["node","operator_ui/check_ground_freight.mjs","--check-comparison"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_ground_camera.mjs",option],cwd=extracted,check=True)
     if (extracted / "submission/Freight-Loading.html").is_file():
         subprocess.run([sys.executable,"-m","runtime.check_freight_berth","--check","--negative"],cwd=extracted,check=True)
         subprocess.run([sys.executable,"-m","gazebo_bridge.check_freight_berth","--check","--negative"],cwd=extracted,check=True)

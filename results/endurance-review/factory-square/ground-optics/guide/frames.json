@@ -1,0 +1,136 @@
+{
+  "schema": "loadwise-ground-freight-guide/1",
+  "run_id": "ground-freight-ce2f0dd17c897d11",
+  "case": "occupied",
+  "source_movie_sha256": "08609fc9481d2e1f257f9d08501e018545ebd9eb441c5b0274aab136aaf2edcb",
+  "camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e",
+  "report_sha256": "906ba16336fe0f5ac28b56366ec5aeff1b4084c8244a8a522614f6741b451fbd",
+  "fps": 25,
+  "views": {
+    "brake": {
+      "frame_index": 418,
+      "tick": 836,
+      "seq": 837,
+      "time_s": 16.72,
+      "reason": "CROSSING_OCCUPIED",
+      "x_m": 40.450395393,
+      "y_m": 1.5,
+      "yaw_rad": 0.0,
+      "s_m": 13.77,
+      "v_m_s": 0.9,
+      "command_m_s": 0.0,
+      "occupied": true,
+      "pallet_onboard": true,
+      "pallet_xyz_m": [
+        40.800395393,
+        1.5,
+        0.12
+      ],
+      "release_permit": false,
+      "file": "brake.webp",
+      "bytes": 98236,
+      "sha256": "fd0a46cc05f564a5332bbae8257ccd49628e73f8dbc612b795f8e0b640360af5",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_rgb24_sha256": "075f349525fae6efd3ec6b35c6e9c94fe620c702170d4fabb7df18e2846d5855"
+    },
+    "stop": {
+      "frame_index": 448,
+      "tick": 896,
+      "seq": 897,
+      "time_s": 17.92,
+      "reason": "CROSSING_OCCUPIED",
+      "x_m": 40.990395393,
+      "y_m": 1.5,
+      "yaw_rad": 0.0,
+      "s_m": 14.31,
+      "v_m_s": 0.0,
+      "command_m_s": 0.0,
+      "occupied": true,
+      "pallet_onboard": true,
+      "pallet_xyz_m": [
+        41.340395393,
+        1.5,
+        0.12
+      ],
+      "release_permit": false,
+      "file": "stop.webp",
+      "bytes": 103118,
+      "sha256": "af34dce8d534c75afe751bd9ca2f2659194f2c64325355abf854db196416a5de",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_rgb24_sha256": "a1976bf6db12c52f105ff3b80aec7ef9307b951746c9288e3c804deae58aca5c"
+    },
+    "restart": {
+      "frame_index": 493,
+      "tick": 986,
+      "seq": 987,
+      "time_s": 19.72,
+      "reason": "TRAVEL",
+      "x_m": 40.990395393,
+      "y_m": 1.5,
+      "yaw_rad": 0.0,
+      "s_m": 14.31,
+      "v_m_s": 0.0,
+      "command_m_s": 0.9,
+      "occupied": false,
+      "pallet_onboard": true,
+      "pallet_xyz_m": [
+        41.340395393,
+        1.5,
+        0.12
+      ],
+      "release_permit": false,
+      "file": "restart.webp",
+      "bytes": 105218,
+      "sha256": "a9d8144e695e42804615e0de283584b295f90d0bee963e122318a4156da812a1",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_rgb24_sha256": "8b6232e2e90bfa02099b7520233979fb7986c9ede7f0b8cf7ed48ebf9008434b"
+    },
+    "delivery": {
+      "frame_index": 834,
+      "tick": 1668,
+      "seq": 1669,
+      "time_s": 33.36,
+      "reason": "ARRIVED",
+      "x_m": 50.888390815,
+      "y_m": -1.199977538,
+      "yaw_rad": -0.003869738,
+      "s_m": 25.1276,
+      "v_m_s": 0.0,
+      "command_m_s": 0.0,
+      "occupied": false,
+      "pallet_onboard": false,
+      "pallet_xyz_m": [
+        51.238388194,
+        -1.201331943,
+        0.0
+      ],
+      "release_permit": true,
+      "file": "delivery.webp",
+      "bytes": 68434,
+      "sha256": "7758a12d72e0ef25ffaa3fb3cf366bebefcca5e949796cfeeb165f8fcab134aa",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "source_rgb24_sha256": "612d03ac0d1743880b26278ea83c0931475161ceda7f3fc49512adc17b35c1d3"
+    }
+  },
+  "total_bytes": 375006,
+  "recipe": {
+    "source_sha256_lf": "2fd542193a76bcaf72ab745f2e479451510009592967c0a6c468be4962f1251c",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "decoder": "H.264 selected by zero-based displayed frame number",
+    "intermediate": "full native 1920x1080 RGB24",
+    "encoder": "libwebp photo; yuv420p; compression level 6; single thread",
+    "quality": 82
+  }
+}

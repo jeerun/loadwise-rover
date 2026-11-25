@@ -16,6 +16,7 @@ sys.path.insert(0,str(ROOT))
 from scripts.judge_workcells import card_files
 from scripts.judge_photo_renditions import LENSES, run as renditions
 from scripts.judge_drive_assets import DIRECTORY as DRIVE_TEXTURES, SUBJECT_COLOR, local_wrappers
+from scripts.judge_ground_media import registered as registered_ground_media
 
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
@@ -130,9 +131,16 @@ def stage(out,check,optics=None,gallery=None):
     if b"Freight-Loading.html" in files["submission/Factory-Square.html"]:
         loading="submission/Freight-Loading.html"
         files[loading]=(ROOT/loading).read_bytes()
+    ground_camera=None
+    ground_guide=None
+    ground_media={}
     if b'id="groundFreight"' in files["submission/Factory-Photographs.html"]:
         ground="submission/Ground-Freight.html"
         files[ground]=(ROOT/ground).read_bytes()
+        ground_camera,ground_guide,ground_media=registered_ground_media(files[ground],lambda name:(ROOT/name).read_bytes())
+        for raw in ground_media.values():
+            scan_text(raw)
+        files.update(ground_media)
     square=json.loads((optics/"camera.json").read_bytes())
     # A public edition only shows optional cameras included in the optical receipt.
     offered=[name for name in LENSES if name in square["views"]]
@@ -237,7 +245,16 @@ def stage(out,check,optics=None,gallery=None):
          "https://polyhaven.com/a/machine_shop_01\nConcrete Floor 02 and Plywood by Rob Tuytel, "
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
     check_links(files)
-    need(all(len(v)<=CAP for v in files.values()) and sum(map(len,files.values()))<=40*1024*1024,"Unexpected public payload")
+    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media)
+    if ground_camera:
+        # The enhanced offline workcell carries its own HDR environment and detailed factory mesh.
+        # Keep it separate from the historical core budget and the five on-demand camera objects.
+        desk_bytes=len(files["submission/Ground-Freight.html"])
+        core_bytes-=desk_bytes
+        desk_limit=(5*1024*1024)+(128*1024 if ground_guide else 0)
+        need(desk_bytes<=desk_limit,"Unexpected offline freight-viewer size")
+    need(all(len(v)<=CAP for v in files.values()) and core_bytes<=40*1024*1024 and
+         sum(map(len,ground_media.values()))<=32*1024*1024,"Unexpected public payload")
     manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
                   renditions_sha256=digest((gallery/"renditions.json").read_bytes()),
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
@@ -247,6 +264,10 @@ def stage(out,check,optics=None,gallery=None):
         manifest["fleet_browser_sha256"]=fleet_hash
     if rail_hash:
         manifest["rail_camera_sha256"]=rail_hash
+    if ground_camera:
+        manifest["ground_camera_sha256"]=ground_camera
+    if ground_guide:
+        manifest["ground_guide_sha256"]=ground_guide
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

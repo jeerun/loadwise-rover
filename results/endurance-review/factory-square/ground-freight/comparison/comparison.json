@@ -1,0 +1,437 @@
+{
+  "schema": "loadwise-ground-optical-comparison/1",
+  "source": {
+    "run_id": "ground-freight-ce2f0dd17c897d11",
+    "site_sha256": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "report_sha256": "906ba16336fe0f5ac28b56366ec5aeff1b4084c8244a8a522614f6741b451fbd",
+    "wire_sha256": "7699e9c25107961f6c2b8d1cd211df08971c53a11c36718740382f7da0408a80",
+    "survey_sha256": "ebe8ea1ae4247a35e5efc4715efbd59180b172de2259457f38f74dfca7e1c831"
+  },
+  "case": "clear",
+  "mesh_sha256_lf": "a492f39074cbbbf66d35eee3b5d2639b08ff6c524fdbea40a912689757c1ede6",
+  "views": {
+    "before": {
+      "frame": {
+        "tick": 155,
+        "seq": 156,
+        "time_s": 3.1,
+        "s_m": 1.512,
+        "v_m_s": 0.9,
+        "x_m": 29.048796072,
+        "y_m": -0.826973533,
+        "yaw_rad": 0.504,
+        "command_m_s": 0.9,
+        "request": "MOVE",
+        "reason": "TRAVEL",
+        "payload_kg": 120,
+        "presented_load_kg": 120,
+        "occupied": false,
+        "door_proved_open": true,
+        "route_clear": true,
+        "load_secured": true,
+        "pallet_onboard": true,
+        "pallet_bottom_m": 0.12,
+        "fork_top_m": 0.225,
+        "pallet_xyz_m": [
+          29.355276318,
+          -0.657947324,
+          0.12
+        ],
+        "pallet_yaw_rad": 0.504,
+        "input_age_ms": 0,
+        "at_pickup": false,
+        "at_dropoff": false,
+        "load_accepted": false,
+        "release_permit": false,
+        "guest_decision_ns": 292
+      },
+      "camera": {
+        "eye": [
+          31.432213829575026,
+          -2.436016662588524,
+          1.35
+        ],
+        "aim": [
+          29.09438308828963,
+          -0.8475118860451967,
+          0.47
+        ],
+        "fov": 38,
+        "width": 960,
+        "height": 540
+      },
+      "geometry": [
+        {
+          "parts": 148,
+          "triangles": 7422,
+          "materials": 11,
+          "pbr_families": 0,
+          "textures": {},
+          "names": [
+            "Battery access cover",
+            "Cast counterweight / lower pan",
+            "Equipment ID",
+            "Formed power compartment",
+            "GF / amber",
+            "GF / bright",
+            "GF / glass",
+            "GF / guard",
+            "GF / lower",
+            "GF / rubber",
+            "GF / steel",
+            "GF / white",
+            "Headstock crown",
+            "Lid perimeter seal",
+            "Replaceable wraparound impact rail",
+            "Roller carrier arm",
+            "Short headstock / enclosed lift guides",
+            "Sloped service shoulders"
+          ],
+          "world_xyz": [
+            29.048796072,
+            -0.826973533,
+            0
+          ],
+          "yaw": 0.504
+        },
+        {
+          "parts": 17,
+          "triangles": 1282,
+          "materials": 8,
+          "pbr_families": 0,
+          "textures": {},
+          "names": [
+            "Closed metal parts bin",
+            "Compression seal",
+            "Crimped lower edge",
+            "Freight bay plaque",
+            "GF / paint",
+            "GF / steel",
+            "GF / timber",
+            "GF / timberEnd",
+            "Stackable cover"
+          ],
+          "world_xyz": [
+            29.355276318,
+            -0.657947324,
+            0.12
+          ],
+          "yaw": 0.504
+        }
+      ],
+      "image_sha256": "845703e3e451cc5bba407e8cb1e4e32443de72bc43dfe50b64b6a2c1e8d069cc",
+      "page_sha256": "cf1bb098fe2911633458731d3636ba67cb57d3c7ef14e70d9cea99cc0abfa4e1"
+    },
+    "after": {
+      "frame": {
+        "tick": 155,
+        "seq": 156,
+        "time_s": 3.1,
+        "s_m": 1.512,
+        "v_m_s": 0.9,
+        "x_m": 29.048796072,
+        "y_m": -0.826973533,
+        "yaw_rad": 0.504,
+        "command_m_s": 0.9,
+        "request": "MOVE",
+        "reason": "TRAVEL",
+        "payload_kg": 120,
+        "presented_load_kg": 120,
+        "occupied": false,
+        "door_proved_open": true,
+        "route_clear": true,
+        "load_secured": true,
+        "pallet_onboard": true,
+        "pallet_bottom_m": 0.12,
+        "fork_top_m": 0.225,
+        "pallet_xyz_m": [
+          29.355276318,
+          -0.657947324,
+          0.12
+        ],
+        "pallet_yaw_rad": 0.504,
+        "input_age_ms": 0,
+        "at_pickup": false,
+        "at_dropoff": false,
+        "load_accepted": false,
+        "release_permit": false,
+        "guest_decision_ns": 292
+      },
+      "camera": {
+        "eye": [
+          31.432213829575026,
+          -2.436016662588524,
+          1.35
+        ],
+        "aim": [
+          29.09438308828963,
+          -0.8475118860451967,
+          0.47
+        ],
+        "fov": 38,
+        "width": 960,
+        "height": 540
+      },
+      "geometry": [
+        {
+          "parts": 186,
+          "triangles": 11858,
+          "materials": 16,
+          "pbr_families": 3,
+          "textures": {
+            "GF / steel/normalMap": [
+              512,
+              512
+            ],
+            "GF / steel/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / lower/normalMap": [
+              512,
+              512
+            ],
+            "GF / lower/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / graphite/normalMap": [
+              512,
+              512
+            ],
+            "GF / graphite/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / bright/normalMap": [
+              512,
+              512
+            ],
+            "GF / bright/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / paint/normalMap": [
+              512,
+              512
+            ],
+            "GF / paint/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / ivory/normalMap": [
+              512,
+              512
+            ],
+            "GF / ivory/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / guard/normalMap": [
+              512,
+              512
+            ],
+            "GF / guard/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / burnt/normalMap": [
+              512,
+              512
+            ],
+            "GF / burnt/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / fog/normalMap": [
+              512,
+              512
+            ],
+            "GF / fog/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / rubber/normalMap": [
+              512,
+              512
+            ],
+            "GF / rubber/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / bronze/normalMap": [
+              512,
+              512
+            ],
+            "GF / bronze/roughnessMap": [
+              512,
+              512
+            ]
+          },
+          "names": [
+            "Cast satin equipment hatch",
+            "Chamfered battery cradle",
+            "Cooling plenum",
+            "Floating graphite hatch seal",
+            "GF / amber",
+            "GF / bright",
+            "GF / bronze",
+            "GF / fog",
+            "GF / graphite",
+            "GF / guard",
+            "GF / lens",
+            "GF / lower",
+            "GF / paint",
+            "GF / rubber",
+            "GF / steel",
+            "GF / white",
+            "Matching swept body reveal",
+            "Moulded tyre bead",
+            "Mounted bright line",
+            "Mounted graphite line",
+            "Mounted guard line",
+            "Recessed wraparound scanner belt",
+            "Replaceable corner impact shoe",
+            "Roller carrier arm",
+            "Service asset registration",
+            "Sloping pearl upper armature",
+            "Split lift guide / bearing opening",
+            "Subframe keel",
+            "Wheel-arch service cheek"
+          ],
+          "world_xyz": [
+            29.048796072,
+            -0.826973533,
+            0
+          ],
+          "yaw": 0.504
+        },
+        {
+          "parts": 135,
+          "triangles": 7670,
+          "materials": 16,
+          "pbr_families": 3,
+          "textures": {
+            "GF / lower/normalMap": [
+              512,
+              512
+            ],
+            "GF / lower/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / container/normalMap": [
+              512,
+              512
+            ],
+            "GF / container/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / guard/normalMap": [
+              512,
+              512
+            ],
+            "GF / guard/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / steel/normalMap": [
+              512,
+              512
+            ],
+            "GF / steel/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / fog/normalMap": [
+              512,
+              512
+            ],
+            "GF / fog/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / burnt/normalMap": [
+              512,
+              512
+            ],
+            "GF / burnt/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / graphite/normalMap": [
+              512,
+              512
+            ],
+            "GF / graphite/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / timber/map": [
+              1024,
+              1024
+            ],
+            "GF / bronze/normalMap": [
+              512,
+              512
+            ],
+            "GF / bronze/roughnessMap": [
+              512,
+              512
+            ],
+            "GF / timberEnd/map": [
+              1024,
+              1024
+            ],
+            "GF / board/map": [
+              1024,
+              1024
+            ],
+            "GF / bright/normalMap": [
+              512,
+              512
+            ],
+            "GF / bright/roughnessMap": [
+              512,
+              512
+            ]
+          },
+          "names": [
+            "Back plate",
+            "Brushed lid rim",
+            "GF / board",
+            "GF / bright",
+            "GF / bronze",
+            "GF / burnt",
+            "GF / cinch",
+            "GF / container",
+            "GF / graphite",
+            "GF / guard",
+            "GF / lower",
+            "GF / steel",
+            "GF / timber",
+            "GF / timberEnd",
+            "Impact corner / stacking socket",
+            "Lower corner shoe",
+            "Pallet box / dark lid gasket",
+            "Pallet box / recessed side wall",
+            "Pallet box / rolled base frame",
+            "Pressed lid centre",
+            "Stamped dispatch note / end",
+            "Stamped dispatch note / side"
+          ],
+          "world_xyz": [
+            29.355276318,
+            -0.657947324,
+            0.12
+          ],
+          "yaw": 0.504
+        }
+      ],
+      "image_sha256": "f35d4d9a46f576409d04820badb1e1eaaedd459c6e2d21fd779ce455bc08a200",
+      "page_sha256": "a920f23be60128bec72bcbe0ff5be72a08dd4b8d37d6cb92313be499e7081cd7"
+    }
+  },
+  "chromium": "Chrome/157.0.8103.80"
+}

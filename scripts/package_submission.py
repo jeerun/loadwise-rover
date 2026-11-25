@@ -25,6 +25,7 @@ import check_floor_monitor
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.recorded_source import snapshot_path
+from scripts.judge_ground_media import registered as registered_ground_media
 
 MOVIE = "submission/LoadWise-Rover.mp4"
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
@@ -506,6 +507,14 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/export_ground_freight.py","operator_ui/check_ground_freight.mjs",
                       "operator_ui/static/ground_freight.html","operator_ui/static/ground_freight.js",
                       "operator_ui/static/ground_freight_mesh.js")
+    if prefix+"scripts/judge_ground_media.py" in archive.namelist():
+        studio_code+=("scripts/judge_ground_media.py",)
+    if prefix+"results/endurance-review/factory-square/ground-optics/camera.json" in archive.namelist():
+        studio_code+=("isaac_bridge/export_ground_freight_stage.mjs","isaac_bridge/capture_ground_freight.py",
+                      "isaac_bridge/check_ground_freight_optical_stage.py","isaac_bridge/finish_ground_freight_media.py",
+                      "operator_ui/static/ground_freight_camera.js","operator_ui/check_ground_camera.mjs")
+    if prefix+"results/endurance-review/factory-square/ground-optics/guide/frames.json" in archive.namelist():
+        studio_code+=("isaac_bridge/ground_freight_guide.py",)
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -1050,6 +1059,13 @@ def square_judge_evidence(archive, files, data, photo):
             check(inspection["ground_href"]=="submission/Ground-Freight.html" and inspection["ground_before_rail"]
                   and inspection["ground_page_sha256"]==files[inspection["ground_href"]]["sha256"],
                   "Photographic entrance opened a different ground freight study")
+            optics=folder+"ground-optics/"
+            if optics+"camera.json" in files:
+                camera=loaded(optics+"camera.json")
+                objects=[*camera["views"].values(),camera["movie"]]
+                check(inspection["ground_camera_sha256"]==files[optics+"camera.json"]["sha256"]
+                      and inspection["ground_media"]=={shot["file"]:shot["sha256"] for shot in objects},
+                      "Judge staging served different freight-camera files")
         if "drivePhotography" in data["shipping"]:
             publication=loaded(folder+"online/publication.json")
             visit=loaded(folder+"online/practice.json")
@@ -1285,6 +1301,7 @@ def ground_freight_evidence(archive,files):
     page="submission/Ground-Freight.html"
     root="results/endurance-v2/ground-freight/"
     body=archive.read(page)
+    ground_camera,ground_guide,media=registered_ground_media(body,archive.read)
     member=re.search(rb'<script id="record" type="application/octet-stream">([A-Za-z0-9+/=]+)</script>',body)
     check(member is not None,"Ground freight application has no commissioning data")
     data=json.loads(gzip.decompress(base64.b64decode(member[1],validate=True)))
@@ -1319,6 +1336,35 @@ def ground_freight_evidence(archive,files):
                   "Public ground freight page differs")
         for name,digest in receipt["images"].items():
             check(files[folder+name]["sha256"]==digest,"Ground freight screenshot mismatch: "+name)
+    if ground_camera:
+        studio="results/endurance-review/factory-square/ground-optics/"
+        if ground_guide:
+            check(ground_guide==files[studio+"guide/frames.json"]["sha256"],"Wrong guided photo registry")
+        movie=json.loads(archive.read(studio+"camera.json"))["movie"]
+        seconds=video_duration(media[studio+movie["file"]])
+        check(abs(seconds-len(movie["frames"])/movie["fps"])<.05,"Ground freight movie duration differs")
+        pairs="results/endurance-review/factory-square/ground-freight/comparison/"
+        comparison=json.loads(archive.read(pairs+"comparison.json"))
+        before,after=(comparison["views"][k] for k in ("before","after"))
+        geometry=archive.read("operator_ui/static/ground_freight_mesh.js").replace(b"\r\n",b"\n").strip()
+        check(comparison["source"]==binding and comparison["case"]=="clear" and comparison["mesh_sha256_lf"]==sha(geometry)
+              and before["camera"]==after["camera"] and before["frame"]==after["frame"]==report["cases"]["clear"]["frames"][155]
+              and before["page_sha256"]=="cf1bb098fe2911633458731d3636ba67cb57d3c7ef14e70d9cea99cc0abfa4e1"
+              and after["page_sha256"]==files[page]["sha256"] and before["image_sha256"]==files[pairs+"before.jpg"]["sha256"]
+              and after["image_sha256"]==files[pairs+"after.jpg"]["sha256"],"Ground freight comparison lost its camera or pose")
+        for location in ("ground-camera/","online/ground-camera/"):
+            folder="results/endurance-review/factory-square/"+location
+            record=json.loads(archive.read(folder+"browser.json"))
+            expected_images={"desktop.jpg","phone.jpg","braking.jpg"} if ground_guide else {"desktop.jpg","phone.jpg"}
+            check(record["schema"]=="loadwise-ground-camera-browser/1" and record["page_sha256"]==files[page]["sha256"]
+                  and record["camera_sha256"]==ground_camera and record["run_id"]==report["run_id"]
+                  and set(record["views"])=={"desktop","phone"} and set(record["images"])==expected_images,
+                  "Ground camera browser evidence differs from the native recording")
+            if location.startswith("online/"):
+                check(record["source"].startswith("https://") and record["application_html_sha256"]==files[page]["sha256"],
+                      "Public ground camera does not match the release")
+            for name,checksum in record["images"].items():
+                check(files[folder+name]["sha256"]==checksum,"Ground camera screenshot differs: "+name)
 
 
 def freight_loading_evidence(archive,files):
