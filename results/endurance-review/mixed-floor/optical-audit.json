@@ -1,0 +1,51 @@
+{
+  "schema": "loadwise-mixed-floor-optical-audit/1",
+  "status": "PASS",
+  "run_id": "mixed-d6a58c1a61c2bafb",
+  "time_s": 10.0,
+  "tick": 499,
+  "source_pose_sha256": "9e4d85bc160fd56e7efd23b45a7269a07cb065539f4c9023903059b58804490a",
+  "committed_camera_sha256": "8a361a26160cf6df7ff56fb3575cc2cf22112622e7154ed0e124996b0221ad83",
+  "physical_report_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+  "compared_link_poses": 34,
+  "source_guest": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "same_camera": true,
+  "photo_dimensions": [
+    3840,
+    2160
+  ],
+  "within_forklift_envelope_fraction_changed_over_20_rgb_units": 0.1753092478874005,
+  "median_max_channel_change_outside_envelope": 1.0,
+  "wide_projected_extent_px": {
+    "forklift": [
+      1328,
+      951
+    ],
+    "pallet": [
+      476,
+      450
+    ],
+    "endurance": [
+      994,
+      578
+    ],
+    "scout": [
+      897,
+      1189
+    ]
+  },
+  "max_registration_error": 3.3306690738754696e-16,
+  "finish_texture_sha256": {
+    "assets/factory-optics/rover-finish-v1/brushed-normal.png": "97cf85305ffa6bf74b7e688f9e94842144b2a276b21b8ebab06525b6805d8953",
+    "assets/factory-optics/rover-finish-v1/brushed-roughness.png": "a9e6615d91d43d6869aa89e820eb1b98c26ae5e30f6512e0686d573e41d89010",
+    "assets/factory-optics/rover-finish-v1/powder-normal.png": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d",
+    "assets/factory-optics/rover-finish-v1/powder-roughness.png": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178",
+    "assets/factory-optics/rover-finish-v1/rubber-normal.png": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99",
+    "assets/factory-optics/rover-finish-v1/rubber-roughness.png": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2"
+  }
+}

@@ -1,0 +1,1112 @@
+{
+  "run_id": "mixed-d6a58c1a61c2bafb",
+  "source": "results/endurance-v2/mixed-floor",
+  "tick": 499,
+  "time_s": 10.0,
+  "pose_sha256": "9e4d85bc160fd56e7efd23b45a7269a07cb065539f4c9023903059b58804490a",
+  "source_sha256": {
+    "commands.json.gz": "6ca79bb7043d1b8195d2f65010452e0e55e622b39a17fcedf307c68598756981",
+    "contact-packets.json.gz": "547b21a6210d4f3d9ae55422d7c18968f1ca8184320f1c62b0e0ef33d350c4d1",
+    "mission.json": "17962d9a0a87332a5f390b0a5ab82db573492a123fb2d1a225b12144ba7c5ea2",
+    "native-session/interactions.jsonl.gz": "53623a55f5d68f815d856b0018497eef3a8db2b291b31ffd36d1964cb42ae109",
+    "native-session/native.json": "3f576f3d5a4b58666e4e75a1e0f6c753ee305142ef342bc12ee1ddbab537a4b5",
+    "plan.json": "06c01946ff9a4f4bb03bb1578c2e0cab4577c5680989043f3181e51d4224805c",
+    "poses.json.gz": "a217624b674c5365a2fd680e925d3816b6561e9cf802aaf7cb76627f78526e3c",
+    "report.json": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+    "scout-control.json.gz": "37e4dbbc9308e73cdee8d1c8d8a964d7a7bcaff7d6b835cc30a79346731392be",
+    "trace.csv": "6645404442dcae9bd0d8f1565366c65d5acc22ec9d35260f01873f7ce9cf667f",
+    "trial.json": "4d5ebf825785ff8430e23dd3fabe28b7574f493d97bffda2951f46075d273bd7",
+    "world.sdf": "016c361d231ef8542ca48b175c86387929a136457a3775d965db7e1afdc33360"
+  },
+  "link_paths": {
+    "rover": {
+      "base": "/World/Machines/Forklift/Links/base",
+      "knuckle_fl": "/World/Machines/Forklift/Links/knuckle_fl",
+      "wheel_fl": "/World/Machines/Forklift/Links/wheel_fl",
+      "knuckle_fr": "/World/Machines/Forklift/Links/knuckle_fr",
+      "wheel_fr": "/World/Machines/Forklift/Links/wheel_fr",
+      "knuckle_rl": "/World/Machines/Forklift/Links/knuckle_rl",
+      "wheel_rl": "/World/Machines/Forklift/Links/wheel_rl",
+      "knuckle_rr": "/World/Machines/Forklift/Links/knuckle_rr",
+      "wheel_rr": "/World/Machines/Forklift/Links/wheel_rr",
+      "mast_assembly": "/World/Machines/Forklift/Links/mast_assembly",
+      "fork": "/World/Machines/Forklift/Links/fork"
+    },
+    "pallet": {
+      "load": "/World/Machines/Pallet/Links/load"
+    },
+    "carrier": {
+      "base": "/World/Machines/Endurance/Carrier_a/Rover/base",
+      "knuckle_fl": "/World/Machines/Endurance/Carrier_a/Rover/knuckle_fl",
+      "wheel_fl": "/World/Machines/Endurance/Carrier_a/Rover/wheel_fl",
+      "knuckle_fr": "/World/Machines/Endurance/Carrier_a/Rover/knuckle_fr",
+      "wheel_fr": "/World/Machines/Endurance/Carrier_a/Rover/wheel_fr",
+      "knuckle_rl": "/World/Machines/Endurance/Carrier_a/Rover/knuckle_rl",
+      "wheel_rl": "/World/Machines/Endurance/Carrier_a/Rover/wheel_rl",
+      "knuckle_rr": "/World/Machines/Endurance/Carrier_a/Rover/knuckle_rr",
+      "wheel_rr": "/World/Machines/Endurance/Carrier_a/Rover/wheel_rr"
+    },
+    "balance_scout": {
+      "body": "/World/Machines/Scout/Rig/body",
+      "left": "/World/Machines/Scout/Rig/left",
+      "right": "/World/Machines/Scout/Rig/right",
+      "riser_l": "/World/Machines/Scout/Rig/riser_l",
+      "upper_l": "/World/Machines/Scout/Rig/upper_l",
+      "lower_l": "/World/Machines/Scout/Rig/lower_l",
+      "wrist_l": "/World/Machines/Scout/Rig/wrist_l",
+      "pad_l": "/World/Machines/Scout/Rig/pad_l",
+      "riser_r": "/World/Machines/Scout/Rig/riser_r",
+      "upper_r": "/World/Machines/Scout/Rig/upper_r",
+      "lower_r": "/World/Machines/Scout/Rig/lower_r",
+      "wrist_r": "/World/Machines/Scout/Rig/wrist_r",
+      "pad_r": "/World/Machines/Scout/Rig/pad_r"
+    }
+  },
+  "actors": {
+    "forklift": {
+      "model": "rover",
+      "base_link": "base",
+      "base_xyz_m": [
+        14.955660678713283,
+        -0.62,
+        -2.1277066050431068e-08
+      ],
+      "link_count": 11
+    },
+    "pallet": {
+      "model": "pallet",
+      "base_link": "load",
+      "base_xyz_m": [
+        15.650026046228632,
+        -0.62,
+        0.4279999281963657
+      ],
+      "link_count": 1
+    },
+    "endurance": {
+      "model": "carrier",
+      "base_link": "base",
+      "base_xyz_m": [
+        16.95000000006251,
+        -0.18,
+        -7.777416904058995e-09
+      ],
+      "link_count": 9
+    },
+    "scout": {
+      "model": "balance_scout",
+      "base_link": "body",
+      "base_xyz_m": [
+        15.866225995048243,
+        -1.67,
+        0.11999999188895812
+      ],
+      "link_count": 13
+    }
+  },
+  "max_registration_error": 3.3306690738754696e-16,
+  "factory": {
+    "catalog": {
+      "source_files": {
+        "results/factory-studio/layout.json.gz": "3c424cf5dd7be9ce7f262501380b48a396400e1d7cc72c5c0c4dd3966841b06d",
+        "operator_ui/factory_annex.json": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+        "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+        "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+        "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+        "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+      },
+      "code_sha256_lf": {
+        "isaac_bridge/packing_layout_mesh.cjs": "d1a0613f69daf210197a62534614fa09161c21833825c4550303bda7dbf4655b",
+        "isaac_bridge/capture_packing_studio.py": "e2d422abacc317db20200d1b91a94f384d62b4d5c87127bdf13052d304a94c5a",
+        "operator_ui/static/factory_annex.js": "858fad298c278ebe81c4e3c784f896ffd8b49cc7f3bdd5e840c9a83ff4268286",
+        "operator_ui/static/factory_interior.js": "1ae7abba5f5129a015f0f301322c8fd131e56d0ad44ef91ff5644352a9b291c2",
+        "operator_ui/vendor/three-r160/three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+        "isaac_bridge/capture_factory_hall.py": "b3b311a44ffb655f23233a58b7172f2feb187275bd9f0d720ba12ce29f1ddf89",
+        "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+        "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+        "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+        "operator_ui/export_studio_assets.py": "bdc1f47ef3746a4a145641300ce526a19495088e7aed7453a6e1ea9c221f17fc"
+      },
+      "annex_mesh_sha256": "1d0ca7d78349a66299b589c83bb3358adf399f94a462edd07c7aa8fa848c87a6",
+      "survey_static_instances": 2257,
+      "annex_instances": 823,
+      "shell_instances": 656,
+      "fixture_ids": [
+        "pack-infeed",
+        "weigh-label",
+        "wrap-west",
+        "wrap-east",
+        "flat-carton-store",
+        "packing-materials",
+        "pallet-01",
+        "pallet-02",
+        "pallet-03",
+        "pallet-04"
+      ],
+      "bounds_xy_m": [
+        12.6,
+        24.6,
+        -5.55,
+        9.35
+      ],
+      "entry_xy_m": [
+        12.6,
+        1.5
+      ],
+      "portal_rays": [
+        {
+          "y_m": 0.6,
+          "z_m": 0.12,
+          "crossings": 0
+        },
+        {
+          "y_m": 0.6,
+          "z_m": 1.34,
+          "crossings": 0
+        },
+        {
+          "y_m": 0.6,
+          "z_m": 2.6,
+          "crossings": 0
+        },
+        {
+          "y_m": 1.5,
+          "z_m": 0.12,
+          "crossings": 0
+        },
+        {
+          "y_m": 1.5,
+          "z_m": 1.34,
+          "crossings": 0
+        },
+        {
+          "y_m": 1.5,
+          "z_m": 2.6,
+          "crossings": 0
+        },
+        {
+          "y_m": 2.4,
+          "z_m": 0.12,
+          "crossings": 0
+        },
+        {
+          "y_m": 2.4,
+          "z_m": 1.34,
+          "crossings": 0
+        },
+        {
+          "y_m": 2.4,
+          "z_m": 2.6,
+          "crossings": 0
+        }
+      ],
+      "wall_control_crossings": 2,
+      "floor_profiles": [
+        {
+          "id": "cable-protector",
+          "center_y_m": 1.5,
+          "width_y_m": 2.5,
+          "profile_xz_m": [
+            [
+              13.31,
+              0
+            ],
+            [
+              13.36,
+              0.012
+            ],
+            [
+              13.44,
+              0.012
+            ],
+            [
+              13.49,
+              0
+            ]
+          ],
+          "cable_radius_m": 0.005,
+          "power_lead_xy_m": [
+            [
+              13.4,
+              2.75
+            ],
+            [
+              13.4,
+              3.09
+            ],
+            [
+              13.46,
+              3.24
+            ],
+            [
+              13.59,
+              3.34
+            ],
+            [
+              13.91,
+              3.34
+            ]
+          ],
+          "samples": [
+            {
+              "x_m": 13.3225,
+              "y_m": 1.5,
+              "expected_z_m": 0.003,
+              "mesh_z_m": 0.002999945093597689
+            },
+            {
+              "x_m": 13.335,
+              "y_m": 1.5,
+              "expected_z_m": 0.006,
+              "mesh_z_m": 0.005999990896741081
+            },
+            {
+              "x_m": 13.3475,
+              "y_m": 1.5,
+              "expected_z_m": 0.009000000000000001,
+              "mesh_z_m": 0.009000036699884001
+            },
+            {
+              "x_m": 13.379999999999999,
+              "y_m": 1.5,
+              "expected_z_m": 0.012,
+              "mesh_z_m": 0.012000000104308128
+            },
+            {
+              "x_m": 13.399999999999999,
+              "y_m": 1.5,
+              "expected_z_m": 0.012,
+              "mesh_z_m": 0.012000000104308128
+            },
+            {
+              "x_m": 13.42,
+              "y_m": 1.5,
+              "expected_z_m": 0.012,
+              "mesh_z_m": 0.012000000104308128
+            },
+            {
+              "x_m": 13.4525,
+              "y_m": 1.5,
+              "expected_z_m": 0.009000000000000001,
+              "mesh_z_m": 0.008999910814654677
+            },
+            {
+              "x_m": 13.465,
+              "y_m": 1.5,
+              "expected_z_m": 0.006,
+              "mesh_z_m": 0.005999922232626048
+            },
+            {
+              "x_m": 13.4775,
+              "y_m": 1.5,
+              "expected_z_m": 0.002999999999999999,
+              "mesh_z_m": 0.0029999336505974195
+            }
+          ]
+        },
+        {
+          "id": "receiving-deck",
+          "center_y_m": 1.5,
+          "width_y_m": 1.7,
+          "profile_xz_m": [
+            [
+              14.4,
+              0
+            ],
+            [
+              15.6,
+              0.06
+            ],
+            [
+              18.7,
+              0.06
+            ],
+            [
+              19.9,
+              0
+            ]
+          ],
+          "samples": [
+            {
+              "x_m": 14.7,
+              "y_m": 1.5,
+              "expected_z_m": 0.015,
+              "mesh_z_m": 0.014999998500521777
+            },
+            {
+              "x_m": 15,
+              "y_m": 1.5,
+              "expected_z_m": 0.03,
+              "mesh_z_m": 0.029999999329447746
+            },
+            {
+              "x_m": 15.3,
+              "y_m": 1.5,
+              "expected_z_m": 0.045,
+              "mesh_z_m": 0.045000007596445374
+            },
+            {
+              "x_m": 16.375,
+              "y_m": 1.5,
+              "expected_z_m": 0.06,
+              "mesh_z_m": 0.05999999865889549
+            },
+            {
+              "x_m": 17.15,
+              "y_m": 1.5,
+              "expected_z_m": 0.06,
+              "mesh_z_m": 0.05999999865889549
+            },
+            {
+              "x_m": 17.925,
+              "y_m": 1.5,
+              "expected_z_m": 0.06,
+              "mesh_z_m": 0.05999999865889549
+            },
+            {
+              "x_m": 19,
+              "y_m": 1.5,
+              "expected_z_m": 0.045,
+              "mesh_z_m": 0.04499996176759777
+            },
+            {
+              "x_m": 19.299999999999997,
+              "y_m": 1.5,
+              "expected_z_m": 0.03,
+              "mesh_z_m": 0.02999996119795878
+            },
+            {
+              "x_m": 19.599999999999998,
+              "y_m": 1.5,
+              "expected_z_m": 0.015,
+              "mesh_z_m": 0.014999999323161095
+            }
+          ]
+        }
+      ]
+    },
+    "geometry": {
+      "source_instances": 3736,
+      "geometry_count": 28,
+      "mesh_batches": 81,
+      "optically_formed_boxes": 2423,
+      "triangles": 945344,
+      "packed_cartons": 126,
+      "inspection_wheel_hubs": 0,
+      "inspection_source_components": 0
+    }
+  },
+  "forklift": {
+    "old": [
+      "/World/Machines/Forklift/Links/base/Heritage",
+      "/World/Machines/Forklift/Links/fork/Heritage"
+    ],
+    "new": [
+      "/World/Machines/Forklift/Links/base/CounterbalancedDrive",
+      "/World/Machines/Forklift/Links/mast_assembly/PrecisionMast",
+      "/World/Machines/Forklift/Links/fork/Carriage",
+      "/World/Machines/Forklift/Links/knuckle_fl/CastSteering",
+      "/World/Machines/Forklift/Links/wheel_fl/Keeper",
+      "/World/Machines/Forklift/Links/knuckle_fr/CastSteering",
+      "/World/Machines/Forklift/Links/wheel_fr/Keeper",
+      "/World/Machines/Forklift/Links/knuckle_rl/CastSteering",
+      "/World/Machines/Forklift/Links/wheel_rl/Keeper",
+      "/World/Machines/Forklift/Links/knuckle_rr/CastSteering",
+      "/World/Machines/Forklift/Links/wheel_rr/Keeper"
+    ],
+    "design": {
+      "family": "LoadWise compact counterbalance F02",
+      "vehicle": "floor-standing unmanned electric forklift",
+      "measured_mast_xy_m": [
+        0.307,
+        0.185
+      ],
+      "mast_height_m": 0.78,
+      "carriage_link": "fork",
+      "mast_link": "mast_assembly",
+      "blade_length_m": 0.6,
+      "blade_heel_thickness_m": 0.025,
+      "blade_width_m": 0.065,
+      "optical_scope": "Stationary chain and fixed sheaves illustrate the drive path. Carriage and rollers follow the Gazebo fork link."
+    },
+    "legacy_skin_sha256": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9"
+  },
+  "endurance": {
+    "service": {
+      "model_id": "endurance-v2",
+      "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "identifier": "a",
+      "profile": "low_centered",
+      "optical_source": "isaac_bridge/endurance_vehicle.py",
+      "optical_source_sha256_lf": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+      "finish_manifest_sha256": "c0946e56026596ba9d3253fc1101caa7f8ace2da8c31ef91fd3d784a6f6341fe",
+      "moving_links": [
+        "base",
+        "knuckle_fl",
+        "wheel_fl",
+        "knuckle_fr",
+        "wheel_fr",
+        "knuckle_rl",
+        "wheel_rl",
+        "knuckle_rr",
+        "wheel_rr"
+      ],
+      "tire_radius_m": 0.1,
+      "tire_width_m": 0.066,
+      "guard_inner_radius_m": 0.108,
+      "restraint_anchors_m": [
+        [
+          -0.197,
+          -0.191,
+          0.26
+        ],
+        [
+          -0.197,
+          0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          -0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          0.191,
+          0.26
+        ]
+      ],
+      "cargo_mass_kg": 30.0,
+      "covered_original_parts": [
+        "wheel_fl/Rotating/TubelessCarcass",
+        "wheel_fl/Rotating/DirectionalCrown",
+        "wheel_fl/Rotating/Sidewall",
+        "knuckle_fl/PressedGuard",
+        "wheel_fr/Rotating/TubelessCarcass",
+        "wheel_fr/Rotating/DirectionalCrown",
+        "wheel_fr/Rotating/Sidewall",
+        "knuckle_fr/PressedGuard",
+        "wheel_rl/Rotating/TubelessCarcass",
+        "wheel_rl/Rotating/DirectionalCrown",
+        "wheel_rl/Rotating/Sidewall",
+        "knuckle_rl/PressedGuard",
+        "wheel_rr/Rotating/TubelessCarcass",
+        "wheel_rr/Rotating/DirectionalCrown",
+        "wheel_rr/Rotating/Sidewall",
+        "knuckle_rr/PressedGuard",
+        "base/CargoFixture/TransitCase/AssetPlate0",
+        "base/CargoFixture/TransitCase/MassStamp0",
+        "base/CargoFixture/TransitCase/AssetPlate1",
+        "base/CargoFixture/TransitCase/MassStamp1"
+      ],
+      "added_meshes": 122,
+      "metric_mapped_meshes": 96
+    },
+    "front": {
+      "family": "LoadWise service front / duplex inspection optics",
+      "datum_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "front_skin_bounds_x_m": [
+        0.184,
+        0.565
+      ],
+      "lens_centers_m": [
+        [
+          0.5485,
+          -0.026,
+          0.1518
+        ],
+        [
+          0.5485,
+          0.026,
+          0.1518
+        ]
+      ],
+      "brow_center_and_shoulder_tip_m": [
+        [
+          0.56,
+          0,
+          0.21
+        ],
+        [
+          0.496,
+          0.148,
+          0.189
+        ]
+      ],
+      "guard_min_radius_m": 0.111,
+      "wheel_radius_m": 0.1,
+      "optical_only": true,
+      "hidden_archival_surfaces": [
+        "Carrier/Front/Frame",
+        "Carrier/Front/Header",
+        "Carrier/Front/RemovableLid",
+        "Carrier/FrontScannerWindow",
+        "Carrier/DockMarkPlate",
+        "Carrier/Front/ShockBumper",
+        "Carrier/Front/ImpactRetainer",
+        "Carrier/ScannerBezel0",
+        "Carrier/ScannerLens0",
+        "Carrier/ScannerBezel1",
+        "Carrier/ScannerLens1",
+        "Carrier/ScannerBezel2",
+        "Carrier/ScannerLens2",
+        "Carrier/FrontMarker0",
+        "Carrier/FrontMarker1",
+        "Carrier/DockPrint00",
+        "Carrier/DockPrint01",
+        "Carrier/DockPrint02",
+        "Carrier/DockPrint03",
+        "Carrier/DockPrint04",
+        "Carrier/DockPrint05",
+        "Carrier/DockPrint06",
+        "Carrier/DockPrint10",
+        "Carrier/DockPrint16",
+        "Carrier/DockPrint20",
+        "Carrier/DockPrint22",
+        "Carrier/DockPrint23",
+        "Carrier/DockPrint24",
+        "Carrier/DockPrint26",
+        "Carrier/DockPrint30",
+        "Carrier/DockPrint32",
+        "Carrier/DockPrint34",
+        "Carrier/DockPrint36",
+        "Carrier/DockPrint40",
+        "Carrier/DockPrint42",
+        "Carrier/DockPrint43",
+        "Carrier/DockPrint46",
+        "Carrier/DockPrint50",
+        "Carrier/DockPrint56",
+        "Carrier/DockPrint60",
+        "Carrier/DockPrint61",
+        "Carrier/DockPrint62",
+        "Carrier/DockPrint63",
+        "Carrier/DockPrint64",
+        "Carrier/DockPrint65",
+        "Carrier/DockPrint66",
+        "Carrier/Front/CoverScrew00",
+        "Carrier/Front/Socket00",
+        "Carrier/Front/CoverScrew01",
+        "Carrier/Front/Socket01",
+        "Carrier/Front/CoverScrew10",
+        "Carrier/Front/Socket10",
+        "Carrier/Front/CoverScrew11",
+        "Carrier/Front/Socket11",
+        "FactoryService/ScannerWing0",
+        "FactoryService/WingAccent0",
+        "FactoryService/ScannerWing1",
+        "FactoryService/WingAccent1"
+      ],
+      "optical_body_prims": 48,
+      "moving_links": [
+        "base",
+        "knuckle_fl",
+        "wheel_fl",
+        "knuckle_fr",
+        "wheel_fr",
+        "knuckle_rl",
+        "wheel_rl",
+        "knuckle_rr",
+        "wheel_rr"
+      ],
+      "trim_links": [
+        "base",
+        "knuckle_fl",
+        "knuckle_fr",
+        "knuckle_rl",
+        "knuckle_rr"
+      ]
+    }
+  },
+  "scout": {
+    "source": "results/shoulder-transfer/service-finish/mechanism.json.gz",
+    "sha256": "c91b8b2c1fae1e3a26029818315f275ed7233de2a9f640752b8b67533d3a27d9",
+    "links": [
+      "body",
+      "left",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "right",
+      "riser_l",
+      "riser_r",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ]
+  },
+  "model_source_sha256": {
+    "results/lift-height-review/fork-skin-07.json.gz": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9",
+    "results/shoulder-transfer/service-finish/mechanism.json.gz": "c91b8b2c1fae1e3a26029818315f275ed7233de2a9f640752b8b67533d3a27d9"
+  },
+  "code_sha256_lf": {
+    "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+    "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+    "isaac_bridge/capture_mixed_floor.py": "5bb2416642e2f694addd0ae5f3b2037319bebab686d39051b838141e493d1fc2",
+    "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e",
+    "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+    "isaac_bridge/carrier_bodywork.py": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+    "isaac_bridge/working_hall_vehicles.py": "0ed4dce941e918033ffeb6effabb11b668d7400c4abd1502c2018cb2a13655dd",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833"
+  },
+  "schema": "loadwise-mixed-floor-photography/1",
+  "mode": "RECORDED REPLAY",
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "settings": {
+    "rendermode": "PathTracing",
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 215.0,
+    "post/tonemap/whitepoint": 6200.0,
+    "post/aa/op": 0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "pathtracing/totalSpp": 256,
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 7,
+    "pathtracing/optixDenoiser/enabled": true
+  },
+  "spp": 256,
+  "views": {
+    "floor": {
+      "file": "floor.jpg",
+      "sha256": "471d7b2c36bd4c67351c3c3017814653490dbf1eac8ce857231b0f2808498fad",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          16.2,
+          -3.55,
+          2.25
+        ],
+        "look_at_m": [
+          15.92,
+          -0.9,
+          0.06
+        ],
+        "focal_mm": 28.5,
+        "matrix_world": [
+          [
+            0.9944642507520034,
+            0.10507546800398504,
+            0.0,
+            0.0
+          ],
+          [
+            -0.06671549567877841,
+            0.6314145126741543,
+            0.7725702271125876,
+            -0.0
+          ],
+          [
+            0.08117817817980016,
+            -0.7682934720588246,
+            0.6349293221920097,
+            0.0
+          ],
+          [
+            16.2,
+            -3.5500000000000007,
+            2.2500000000000004,
+            1.0000000000000002
+          ]
+        ],
+        "aperture_mm": [
+          36,
+          20.25
+        ]
+      },
+      "actors": {
+        "forklift": {
+          "model": "rover",
+          "base_link": "base",
+          "base_xyz_m": [
+            14.955660678713283,
+            -0.62,
+            -2.1277066050431068e-08
+          ],
+          "link_count": 11
+        },
+        "pallet": {
+          "model": "pallet",
+          "base_link": "load",
+          "base_xyz_m": [
+            15.650026046228632,
+            -0.62,
+            0.4279999281963657
+          ],
+          "link_count": 1
+        },
+        "endurance": {
+          "model": "carrier",
+          "base_link": "base",
+          "base_xyz_m": [
+            16.95000000006251,
+            -0.18,
+            -7.777416904058995e-09
+          ],
+          "link_count": 9
+        },
+        "scout": {
+          "model": "balance_scout",
+          "base_link": "body",
+          "base_xyz_m": [
+            15.866225995048243,
+            -1.67,
+            0.11999999188895812
+          ],
+          "link_count": 13
+        }
+      },
+      "tick": 499,
+      "time_s": 10.0,
+      "pose_sha256": "9e4d85bc160fd56e7efd23b45a7269a07cb065539f4c9023903059b58804490a",
+      "projected_bounds_uv": {
+        "forklift": [
+          [
+            0.16552557501812765,
+            0.06547447839632653
+          ],
+          [
+            0.5112997041443328,
+            0.5058172356173076
+          ]
+        ],
+        "pallet": [
+          [
+            0.3772065586369679,
+            0.15715353846033575
+          ],
+          [
+            0.5012156711637575,
+            0.365350629188144
+          ]
+        ],
+        "endurance": [
+          [
+            0.6165127991667957,
+            0.19061734009036935
+          ],
+          [
+            0.8754166059040553,
+            0.45810084270581153
+          ]
+        ],
+        "scout": [
+          [
+            0.35555927785393715,
+            0.3828829999203968
+          ],
+          [
+            0.5890279169190383,
+            0.9335124791403713
+          ]
+        ]
+      },
+      "render_wall_s": 14.176510799996322,
+      "registered_finish": "F02",
+      "rgb_mean": [
+        121.01001543209877,
+        115.92155092592593,
+        102.95848765432099
+      ],
+      "std": 46.420658009526306
+    },
+    "fork": {
+      "file": "fork.jpg",
+      "sha256": "afd8e859de8dc3504a308b8b6cefb4dfa9319d4a6d10acd1ab3bad5e17a34708",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          14.02,
+          -3.0,
+          1.03
+        ],
+        "look_at_m": [
+          15.23,
+          -0.62,
+          0.37
+        ],
+        "focal_mm": 43.0,
+        "matrix_world": [
+          [
+            0.8914107765091678,
+            -0.4531962351160058,
+            0.0,
+            0.0
+          ],
+          [
+            0.10875559231247647,
+            0.21391595843280478,
+            0.970779163285109,
+            0.0
+          ],
+          [
+            -0.43995346192987783,
+            -0.8653630077628996,
+            0.239974615598115,
+            0.0
+          ],
+          [
+            14.02,
+            -2.999999999999999,
+            1.03,
+            1.0
+          ]
+        ],
+        "aperture_mm": [
+          36,
+          20.25
+        ]
+      },
+      "actors": {
+        "forklift": {
+          "model": "rover",
+          "base_link": "base",
+          "base_xyz_m": [
+            14.955660678713283,
+            -0.62,
+            -2.1277066050431068e-08
+          ],
+          "link_count": 11
+        },
+        "pallet": {
+          "model": "pallet",
+          "base_link": "load",
+          "base_xyz_m": [
+            15.650026046228632,
+            -0.62,
+            0.4279999281963657
+          ],
+          "link_count": 1
+        },
+        "endurance": {
+          "model": "carrier",
+          "base_link": "base",
+          "base_xyz_m": [
+            16.95000000006251,
+            -0.18,
+            -7.777416904058995e-09
+          ],
+          "link_count": 9
+        },
+        "scout": {
+          "model": "balance_scout",
+          "base_link": "body",
+          "base_xyz_m": [
+            15.866225995048243,
+            -1.67,
+            0.11999999188895812
+          ],
+          "link_count": 13
+        }
+      },
+      "tick": 499,
+      "time_s": 10.0,
+      "pose_sha256": "9e4d85bc160fd56e7efd23b45a7269a07cb065539f4c9023903059b58804490a",
+      "projected_bounds_uv": {
+        "forklift": [
+          [
+            0.16719053591919714,
+            0.07526764194019475
+          ],
+          [
+            0.8004457507709206,
+            0.9715930543109688
+          ]
+        ],
+        "pallet": [
+          [
+            0.526749655539974,
+            0.2096308756795091
+          ],
+          [
+            0.7963456530422588,
+            0.4788936704798885
+          ]
+        ],
+        "endurance": [
+          [
+            0.7248235185606674,
+            0.27913423811299864
+          ],
+          [
+            1.0963781341913517,
+            0.6202373011588022
+          ]
+        ],
+        "scout": [
+          [
+            0.8448804578782543,
+            0.22916814014948084
+          ],
+          [
+            1.4055188902384814,
+            1.24827993978954
+          ]
+        ]
+      },
+      "render_wall_s": 18.594816800003173,
+      "registered_finish": "F02",
+      "rgb_mean": [
+        77.50040895061728,
+        74.57661265432098,
+        63.961581790123454
+      ],
+      "std": 47.36567705324127
+    },
+    "fork-before": {
+      "file": "fork-before.jpg",
+      "sha256": "576971233bb6f9a3fd261b1fc4d988cce30fbd175d3c1fb74b7648fc1439828b",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          14.02,
+          -3.0,
+          1.03
+        ],
+        "look_at_m": [
+          15.23,
+          -0.62,
+          0.37
+        ],
+        "focal_mm": 43.0,
+        "matrix_world": [
+          [
+            0.8914107765091678,
+            -0.4531962351160058,
+            0.0,
+            0.0
+          ],
+          [
+            0.10875559231247647,
+            0.21391595843280478,
+            0.970779163285109,
+            0.0
+          ],
+          [
+            -0.43995346192987783,
+            -0.8653630077628996,
+            0.239974615598115,
+            0.0
+          ],
+          [
+            14.02,
+            -2.999999999999999,
+            1.03,
+            1.0
+          ]
+        ],
+        "aperture_mm": [
+          36,
+          20.25
+        ]
+      },
+      "actors": {
+        "forklift": {
+          "model": "rover",
+          "base_link": "base",
+          "base_xyz_m": [
+            14.955660678713283,
+            -0.62,
+            -2.1277066050431068e-08
+          ],
+          "link_count": 11
+        },
+        "pallet": {
+          "model": "pallet",
+          "base_link": "load",
+          "base_xyz_m": [
+            15.650026046228632,
+            -0.62,
+            0.4279999281963657
+          ],
+          "link_count": 1
+        },
+        "endurance": {
+          "model": "carrier",
+          "base_link": "base",
+          "base_xyz_m": [
+            16.95000000006251,
+            -0.18,
+            -7.777416904058995e-09
+          ],
+          "link_count": 9
+        },
+        "scout": {
+          "model": "balance_scout",
+          "base_link": "body",
+          "base_xyz_m": [
+            15.866225995048243,
+            -1.67,
+            0.11999999188895812
+          ],
+          "link_count": 13
+        }
+      },
+      "tick": 499,
+      "time_s": 10.0,
+      "pose_sha256": "9e4d85bc160fd56e7efd23b45a7269a07cb065539f4c9023903059b58804490a",
+      "projected_bounds_uv": {
+        "forklift": [
+          [
+            0.1681944823631717,
+            0.07489379523043244
+          ],
+          [
+            0.7987287168128407,
+            0.967602345773799
+          ]
+        ],
+        "pallet": [
+          [
+            0.526749655539974,
+            0.2096308756795091
+          ],
+          [
+            0.7963456530422588,
+            0.4788936704798885
+          ]
+        ],
+        "endurance": [
+          [
+            0.7248235185606674,
+            0.27913423811299864
+          ],
+          [
+            1.0963781341913517,
+            0.6202373011588022
+          ]
+        ],
+        "scout": [
+          [
+            0.8448804578782543,
+            0.22916814014948084
+          ],
+          [
+            1.4055188902384814,
+            1.24827993978954
+          ]
+        ]
+      },
+      "render_wall_s": 19.858286300004693,
+      "registered_finish": "archive",
+      "rgb_mean": [
+        75.58791666666667,
+        73.60260802469136,
+        64.62367283950617
+      ],
+      "std": 47.11456742755817
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "host": "Windows-11-10.0.26300-SP0",
+  "source_role": "Gazebo produces every pose. Isaac Sim renders the observed state at a paused timeline."
+}
