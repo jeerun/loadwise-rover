@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin lift test · LoadWise Rover</title><style>
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#101916;color:#eef3ec;--muted:#b1bfb5;--rule:#354940;--a:#ffbb71;--b:#78d5c2}*{box-sizing:border-box}body{margin:0}header,main{max-width:1150px;margin:auto;padding:18px clamp(16px,4vw,52px)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}a{color:#d6e9df;text-underline-offset:4px}header b{color:var(--a)}h1{font:650 clamp(30px,5.5vw,63px)/1.04 system-ui;letter-spacing:-.05em;margin:18px 0 10px}h2{font-size:18px;margin:0}p{max-width:75ch;color:#c4d0c7}button,select{font:inherit;color:inherit;background:#21342b;border:1px solid #607369;border-radius:4px;min-height:42px;padding:7px 13px;cursor:pointer}button[aria-pressed=true]{color:#162219;background:#e0ebda}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffbb71;outline-offset:2px}.bar,.controls,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between;margin:24px 0 10px}.figure{padding:clamp(10px,2vw,22px);border:1px solid var(--rule);background:#18241f}.legend{font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:19px;height:3px;background:var(--a);vertical-align:middle}.legend .bayB i{background:var(--b)}svg{width:100%;display:block;height:auto;margin:16px 0 5px}svg text{font:12px ui-monospace,monospace;fill:#becac1}.controls{border-top:1px solid var(--rule);padding-top:12px}.controls input{flex:1;min-width:110px;accent-color:var(--a)}.clock{min-width:6ch;font:600 17px ui-monospace,monospace}.events{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.events button{min-height:37px;font-size:14px}.readings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.reading{padding:14px;border-top:3px solid var(--a);background:#1d2b25}.reading+article{border-color:var(--b)}.height{display:block;font:600 clamp(28px,4vw,48px)/1.25 ui-monospace,monospace}.reading small,dt{color:var(--muted)}.reading dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px;font-size:14px}.reading dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}details{border-top:1px solid var(--rule);margin:20px 0;padding:12px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e7d5;font:13px/1.6 ui-monospace,monospace}.caption{margin:12px 0;font-size:14px}select{max-width:100%}@media(max-width:580px){main,header{padding:13px}.readings{gap:5px}.reading{padding:8px}.reading dl{display:block}.reading dd{text-align:left;margin:0 0 3px}.bar{align-items:flex-start}.figure{padding:8px}.legend{font-size:12px}.bar h2{width:100%}svg text{font-size:15px}.controls{gap:6px}.events button{font-size:13px}}
+</style><style>
+.bench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}.bench section{min-width:0}.bench:has(figure[hidden]){display:block}.bench figure{margin:22px 0 0}.bench figure button{display:block;width:100%;padding:0;line-height:0;border:1px solid #647366;overflow:hidden}.bench figure img{width:100%;height:auto}.bench figcaption{font-size:13px;margin-top:6px;color:#c6d2c9}#outcome{color:#ffca8a;font-weight:600;margin:12px 0 0}#chart text{font-size:15px}@media(max-width:850px){.bench{grid-template-columns:1fr;gap:0}.bench .bar{margin-top:14px}.bench figure{margin:12px 0 0}}
+</style></head><body><header><strong><b>///</b> LoadWise Rover</strong><a href="Fleet-Dispatch.html#fleet">Fleet dispatch</a></header>
+<main><h1>Two forklifts, one lift cycle</h1><p>Inspect two 33 kg pallets in a shared Gazebo workcell. QNX issues a separate mast-force command for each bay from the same observation.</p>
+<label for="trial">Recorded trial</label> <select id="trial"><option value="native">Both pallets aligned</option><option value="native-offset">Bay B pallet displaced</option></select>
+<p id="outcome"></p><div class="bench"><figure id="shutter"><button id="inspectPhoto" aria-label="Inspect the photographed sample at 5.25 seconds"><img id="workcellPhoto" alt="Two parked forklifts holding separate loaded pallets at different heights" width="1440" height="810" src="data:image/jpeg;base64,@@PHOTO@@"></button><figcaption>Recorded poses at 5.25 s · Isaac Sim camera. Select the frame to inspect its QNX reply.</figcaption></figure><section aria-labelledby="chart-title"><div class="bar"><h2 id="chart-title">Pallet height above the floor</h2><div class="legend"><span><i></i> Bay A</span> <span class="bayB"><i></i> Bay B</span></div></div>
+<div class="figure"><svg id="chart" viewBox="0 0 780 235" role="img" aria-label="Measured bottom height of each pallet over simulation time"></svg>
+<div class="controls"><button id="play">Play</button><label for="time">Time</label><input id="time" type="range" min="0" step="1"><output id="clock" class="clock" for="time">—</output></div></div></section></div>
+<div class="events"><button id="start">Start</button><button id="rise">Raising</button><button id="top">At height</button><button id="end">End</button></div>
+<div id="readings" class="readings"></div><p class="caption" id="observation"></p><details><summary>Inspect the QNX reply and source</summary><pre id="packet"></pre></details></main>
+<script id="record" type="application/octet-stream">@@TRACE@@</script>
+<script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id);
+const input=Uint8Array.from(atob($("record").textContent.trim()),x=>x.charCodeAt(0));
+const db=await new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const chart=$("chart"),NS="http://www.w3.org/2000/svg",bays=["a","b"];
+let data,index=0,playing=false,started=0,base=0,raf=0,markers;
+const cards={};
+for(const bay of bays){
+  const article=document.createElement("article");article.className="reading";
+  article.innerHTML='<h2>Bay '+bay.toUpperCase()+'</h2><small>Pallet bottom</small><output class="height"></output><dl><dt>Mast travel</dt><dd></dd><dt>QNX force</dt><dd></dd><dt>Command reason</dt><dd></dd></dl>';
+  $("readings").append(article);cards[bay]=[article.querySelector(".height"),...article.querySelectorAll("dd")];
+}
+function svg(tag,attrs,txt){
+  const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  if(txt!==undefined)el.textContent=txt;chart.append(el);return el;
+}
+const left=57,right=757,y0=192,top=20,high=db.axis_mm;
+const x=t=>left+(right-left)*t/data.rows.at(-1).time_s,y=h=>y0-(y0-top)*h*1000/high;
+function plot(){
+ chart.replaceChildren();
+ for(let mm=0;mm<=high;mm+=100){const py=y(mm/1000);svg("line",{x1:left,y1:py,x2:right,y2:py,stroke:"#35483e"});svg("text",{x:left-6,y:py+4,"text-anchor":"end"},mm+"");}
+ for(let t=0;t<=data.rows.at(-1).time_s;t+=2)svg("text",{x:x(t),y:218,"text-anchor":"middle"},t+" s");
+ svg("text",{x:12,y:14},"mm");
+ for(const [i,k] of bays.entries())svg("polyline",{fill:"none",stroke:i?"#78d5c2":"#ffbb71","stroke-width":2.5,points:data.rows.map(r=>x(r.time_s).toFixed(2)+","+y(r[k].bottom_m).toFixed(2)).join(" ")});
+ markers=[svg("line",{y1:top,y2:y0,stroke:"#f1f2dc","stroke-dasharray":"3 4"}),...bays.map((k,i)=>svg("circle",{r:4.7,stroke:"#192820","stroke-width":2,fill:i?"#78d5c2":"#ffbb71"}))];
+}
+function display(n){
+ index=Math.min(data.rows.length-1,Math.max(0,n));const f=data.rows[index];
+ $("time").value=index;$("clock").textContent=f.time_s.toFixed(2)+" s";
+ markers[0].setAttribute("x1",x(f.time_s));markers[0].setAttribute("x2",x(f.time_s));
+ for(const [i,k] of bays.entries()){const s=f[k],card=cards[k];card[0].textContent=(s.bottom_m*1000).toFixed(1)+" mm";
+ card[1].textContent=(s.q_m*1000).toFixed(1)+" mm";card[2].textContent=s.force_n.toFixed(1)+" N";card[3].textContent=s.reason;
+ markers[i+1].setAttribute("cx",x(f.time_s));markers[i+1].setAttribute("cy",y(s.bottom_m));}
+ $("packet").textContent="Simulation sample "+f.seq+" · "+f.time_s.toFixed(2)+" s\n"+f.reply+"\nRun "+data.run_id+"\nController ELF "+data.elf_sha256+"\nWire journal "+data.wire_sha256+"\nGazebo poses "+data.pose_sha256;
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$("play").textContent="Play";}
+function frame(now){
+ if(!playing)return;
+ const goal=base+(now-started)/1000;let n=index;
+ while(n+1<data.rows.length&&data.rows[n+1].time_s<=goal)n++;
+ display(n);if(n+1===data.rows.length)stop();else raf=requestAnimationFrame(frame);
+}
+function choose(){
+ stop();data=db.trials[$("trial").value];$("time").max=data.rows.length-1;plot();display(data.events.top);
+ const aligned=$("trial").value==="native";$("shutter").hidden=!aligned;
+ $("outcome").textContent=aligned?"Both pallets rose together for "+data.simultaneous_ascent_s.toFixed(2)+" s.":"Bay B held in "+data.rows.filter(r=>r.b.reason==="OFFSET_HOLD").length.toLocaleString("en-US")+" replies. Bay A continued lifting.";
+ $("observation").textContent="The forks start inserted at two stationary bays. Each height comes from the independently simulated free pallet. The two columns show the guest command and the measured mast travel at the selected instant.";
+}
+$("inspectPhoto").onclick=()=>{stop();display(data.events.top);};$("trial").onchange=choose;$("time").oninput=e=>{stop();display(Number(e.target.value));};
+for(const key of ["start","rise","top","end"])$(key).onclick=()=>{stop();display(data.events[key]);};
+$("play").onclick=()=>{if(playing){stop();return;}if(index+1===data.rows.length)display(0);playing=true;started=performance.now();base=data.rows[index].time_s;$("play").textContent="Pause";raf=requestAnimationFrame(frame);};
+choose();window.twinLiftInspection=()=>({trial:$("trial").value,index,sample:data.rows[index],run_id:data.run_id,playing});
+})().catch(e=>{document.getElementById("observation").textContent="The recorded trial could not be opened.";console.error(e);});
+</script></body></html>

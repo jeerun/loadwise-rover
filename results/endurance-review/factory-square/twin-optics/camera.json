@@ -1,0 +1,182 @@
+{
+  "schema": "loadwise-twin-forklift-studio/1",
+  "run_id": "twin-fork-43a6504a649ada07",
+  "seq": 525,
+  "time_s": 5.25,
+  "source_files": {
+    "world.sdf": "a0143293c1993f8a10f2a77ed576531795ce9677d96fff15de9c9b0faaf0cabd",
+    "poses.json.gz": "b3d3dfc794572b99ed419aeb43e702d4f6cb125b5c5f81064dc7f9118c8413c3",
+    "trace.csv": "d5533d6a2efeaf582208edc803f4a6516f28242fca7a0bb2476dc246f5da3f49",
+    "native.json": "e407c53f2bb8e925160b0f94b64cb5b6f0c081f57da1a1c8c8cc1025eddbeb6c",
+    "wire.json.gz": "c42985952166c08a2d519fede16b4b448c9a5b5ba02f4e26a16d0847ba84173a",
+    "../report.json": "534a03736f3151517ef973584442df67a78d192f850d787b8f2a07223cb8ddd5"
+  },
+  "pose_sha256": "8fbc9351e8170b3a23f63d8136ac1e1ec914bd031190dd24684de011bd39dffd",
+  "actors": {
+    "forklift_a": {
+      "link_count": 11,
+      "base_link": "base",
+      "base_xyz_m": [
+        0.6100233616898787,
+        -1.5,
+        -2.125904548424334e-08
+      ],
+      "bay": "a",
+      "role": "forklift",
+      "image_bounds_uv": [
+        [
+          0.13452062089197858,
+          0.32830161333612395
+        ],
+        [
+          0.2960638344576638,
+          0.75412677454472
+        ]
+      ]
+    },
+    "pallet_a": {
+      "link_count": 1,
+      "base_link": "load",
+      "base_xyz_m": [
+        1.300023789957003,
+        -1.5,
+        0.4279999644171203
+      ],
+      "bay": "a",
+      "role": "independent load",
+      "image_bounds_uv": [
+        [
+          0.1544576597039899,
+          0.4584594126922598
+        ],
+        [
+          0.305324961176902,
+          0.6482388543521258
+        ]
+      ]
+    },
+    "forklift_b": {
+      "link_count": 11,
+      "base_link": "base",
+      "base_xyz_m": [
+        0.6099994958496471,
+        1.5,
+        -1.228716148068135e-07
+      ],
+      "bay": "b",
+      "role": "forklift",
+      "image_bounds_uv": [
+        [
+          0.626737422560251,
+          0.27211159024027864
+        ],
+        [
+          0.8524665945461296,
+          0.5811539793816715
+        ]
+      ]
+    },
+    "pallet_b": {
+      "link_count": 1,
+      "base_link": "load",
+      "base_xyz_m": [
+        1.3000002739014949,
+        1.5,
+        0.27800007512000297
+      ],
+      "bay": "b",
+      "role": "independent load",
+      "image_bounds_uv": [
+        [
+          0.7222227393981843,
+          0.40693129341772427
+        ],
+        [
+          0.849839158495636,
+          0.5353521134620828
+        ]
+      ]
+    }
+  },
+  "maximum_transform_error": 2.168404344971009e-19,
+  "code_sha256_lf": {
+    "isaac_bridge/capture_twin_forklift.py": "6adacca7f56063a10fa6b81bf8389a06f5f9d692dd1415bf9b5b8447f5380468",
+    "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+    "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+    "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/carrier_bodywork.py": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+    "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840"
+  },
+  "asset_sha256": {
+    "results/lift-height-review/fork-skin-07.json.gz": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9",
+    "results/vehicle-atlas/atlas.json": "447a5d540bbf491a7dc57ad32c6e88563f6c2d7419488bbb9908f22cfe450deb",
+    "results/forklift/qnx-low/poses.json.gz": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+    "operator_ui/static/studio-assets.json.gz": "a937ed1d979dc9bb4b2a3358b1100909a2ee037375491ad96728909230e06c4f",
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"
+  },
+  "renderer": "Isaac Sim 6.2 RTX PathTracing",
+  "settings": {
+    "rendermode": "PathTracing",
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 200.0,
+    "post/tonemap/whitepoint": 6300.0,
+    "post/aa/op": 0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "pathtracing/totalSpp": 160,
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 7,
+    "pathtracing/optixDenoiser/enabled": true
+  },
+  "spp": 160,
+  "scope": "The two forklifts and two free pallets follow recorded link poses. Warehouse, floor paint and lights are optical scenery.",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49",
+  "web_view": {
+    "file": "review.jpg",
+    "sha256": "6e4fe4e52c585717fbe9a12a1c6d21b19ad3659889affb189cd7452d7c1c2368",
+    "width": 1440,
+    "height": 810,
+    "source_sha256": "0a1e075281ec184552d7a0f9549bba85d6e99d4166945eed7adc94ca069244ab",
+    "resampling": "Lanczos",
+    "jpeg_quality": 87,
+    "progressive": true,
+    "jpeg_smooth": 10
+  },
+  "view": {
+    "file": "lift.jpg",
+    "sha256": "0a1e075281ec184552d7a0f9549bba85d6e99d4166945eed7adc94ca069244ab",
+    "width": 3840,
+    "height": 2160,
+    "eye_m": [
+      4.84,
+      -2.1,
+      1.57
+    ],
+    "aim_m": [
+      0.88,
+      -0.06,
+      0.395
+    ],
+    "focal_mm": 32.0,
+    "aperture_mm": [
+      36.0,
+      20.25
+    ],
+    "rgb_mean": [
+      128.9318287037037,
+      116.5841975308642,
+      97.20770833333333
+    ],
+    "rgb_std": 47.24978923564076,
+    "pallet_clearances_m": {
+      "a": 0.427999952342867,
+      "b": 0.2780000622083308
+    }
+  }
+}

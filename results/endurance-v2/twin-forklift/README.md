@@ -18,6 +18,8 @@ A single x86_64 executable on a QNX 8.0.0 guest received both mast positions, ra
 
 ## Reproduce
 
+The [4K photograph](../../endurance-review/factory-square/twin-optics/lift.jpg) shows the QNX trial at 5.25 simulated seconds, sample 525. Its [camera receipt](../../endurance-review/factory-square/twin-optics/camera.json) binds all four bodies' link groups, the two independent pallet heights, scene source, camera and image bytes. The floor paint, racking and lights are presentation scenery. Verify it with `python -m isaac_bridge.capture_twin_forklift --check`. Re-render with Isaac Sim 6.2's Python interpreter using `-m isaac_bridge.capture_twin_forklift --out build/twin-fork-repeat-photo`.
+
 Verify the archived trials with standard Python from the repository root.
 
 ```sh

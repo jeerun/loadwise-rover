@@ -1,5 +1,7 @@
 # Isaac Sim · current capture and physical feasibility
 
+The twin-forklift photograph uses the actual 24 link transforms at sample 525 of the aligned Gazebo workcell. Both forklifts and their free pallets share one camera and one simulation time of 5.25 s. Isaac Sim 6.2 rendered the 3840 × 2160 frame on the workstation RTX 5080. The offline chart embeds its 1440 × 810 rendition and opens the same QNX reply when the photograph is selected. Recheck it with `python -m isaac_bridge.capture_twin_forklift --check`. [Camera and optics](../results/endurance-review/factory-square/twin-optics/) · [Inspect the measurement](../submission/Twin-Lifts.html)
+
 The station-transfer experiments use Gazebo Sim 8 / DART on the host and a native QNX OS 8.0.0 controller. Isaac Sim 6.2.0 on a Windows RTX 5080 supplies the optics. Each render repositions the vehicle from the recorded Gazebo link transforms while the Isaac physics timeline is paused. The job sheet and overlay use the original QNX and plant data. [Factory evidence](../results/endurance-v2/README.md) · [Native motion path](ENDURANCE_NATIVE.md)
 
 The impact movie follows the original Gazebo poses through the cart strike, the self-righting struts touching the floor and the return to balance. The wheel and strut controllers in this experiment ran on the host. [Continuous recovery film](../results/industrial-retention/motion/self-right.mp4) · [Impact audit](../results/industrial-retention/OPTICAL.md)
