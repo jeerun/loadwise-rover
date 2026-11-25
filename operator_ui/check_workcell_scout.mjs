@@ -1,4 +1,4 @@
-// Compare the detached case and both arm poses in the exported orbit against Gazebo.
+// Compare all authored pose inputs and selected live WebGL coordinates with Gazebo.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
@@ -16,6 +16,9 @@ const shaft=await readFile(path.join(study,"service-finish/mechanism.json.gz"));
 const page=await readFile(html),sha=s=>createHash("sha256").update(s).digest("hex");
 const embedded=Buffer.from(page.toString().match(/id="relayOrbitMesh">([^<]+)<\/script>/)[1],"base64");
 assert.deepEqual(embedded,shaft);
+const motion=JSON.parse(gunzipSync(Buffer.from(page.toString().match(/id="relayOrbitMotion">([^<]+)<\/script>/)[1],"base64")));
+assert.deepEqual(motion.links,frames[0].links);
+assert.deepEqual(motion.frames,frames.map(f=>[f.seq,f.time_s,f.poses]));
 const proof={html_sha256:sha(page),optical_sha256:sha(shaft),run_id:frames[0].session_id,frames:frames.length,viewports:{}};
 const sourceFrame=f=>({seq:String(f.seq),run:f.session_id,links:String(f.links.length),
   shoulder:f.poses[f.links.indexOf("upper_l")].slice(0,3).join(","),specimen:f.poses[f.links.indexOf("specimen")].slice(0,3).join(",")});
