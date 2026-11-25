@@ -1,5 +1,5 @@
 /* Original architectural shell for eye-level cameras. Coordinates and parts are in metres. */
-function factoryInterior(T,scene) {
+function factoryInterior(T,scene,annex=null) {
   const group=new T.Group();
   group.name="Assembly hall interior";
   group.visible=false;
@@ -32,12 +32,34 @@ function factoryInterior(T,scene) {
   function wall(which,edge,start,end,count) {
     const pitch=(end-start)/count;
     const world=(s,d,z)=>which==="south"?[s,edge+d,z]:[edge+(which==="east"?-d:d),s,z];
-    function face(f,s,d,z,w,t,h) {
+    function panel(f,s,d,z,w,t,h) {
       const [x,y]=world(s,d,z);
       if(which==="south")part(f,x,y,z,w,t,h);else part(f,x,y,z,t,w,h);
     }
+    const opening=which==="east"&&annex?annex.transfer_aisle_bounds_xy_m.slice(2):null;
+    function face(f,s,d,z,w,t,h) {
+      const a=s-w/2,b=s+w/2,bottom=z-h/2,top=z+h/2;
+      if(!opening||bottom>=annex.clear_height_m||b<=opening[0]||a>=opening[1]){
+        panel(f,s,d,z,w,t,h);return;
+      }
+      // Separate solids on both sides and above the clear opening.
+      const lo=Math.max(a,opening[0]),hi=Math.min(b,opening[1]);
+      if(lo>a)panel(f,(a+lo)/2,d,z,lo-a,t,h);
+      if(b>hi)panel(f,(hi+b)/2,d,z,b-hi,t,h);
+      if(top>annex.clear_height_m)panel(f,(lo+hi)/2,d,(top+annex.clear_height_m)/2,hi-lo,t,top-annex.clear_height_m);
+    }
     function bar(f,s,d,z,e,n,h,r){
+      if(opening&&Math.min(z,h)-r/2<annex.clear_height_m&&Math.max(s,e)+r/2>opening[0]&&Math.min(s,e)-r/2<opening[1])return;
       member(f,world(s,d,z),world(e,n,h),r,r,tube);
+    }
+    if(opening){
+      const [low,high]=opening,mid=(low+high)/2,clear=annex.clear_height_m;
+      for(const p of [low-.065,high+.065]){
+        panel("frame",p,0,clear/2,.13,.28,clear);
+        panel("flashing",p,-.16,.52,.12,.028,1.04);
+      }
+      panel("frame",mid,0,clear+.12,high-low+.26,.32,.24);
+      panel("opal",mid,-.17,clear+.12,high-low-.24,.025,.046);
     }
     for(let i=0;i<count;i++) {
       const s=start+(i+.5)*pitch,w=pitch-.030;

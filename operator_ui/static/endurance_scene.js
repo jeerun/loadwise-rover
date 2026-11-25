@@ -30,7 +30,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
   // Route and station views share the dispatch hall. Each station recording
   // supplies its own shelf, conveyor and pusher through its measured link poses.
   if(!stations)factoryHall(T,scene,data.scout,{receivers:canvas.id==="vehicleView",inspection:false});
-  const interior=factoryInterior(T,scene);
+  const interior=factoryInterior(T,scene,stations?data.floor_plan.expansion:null);
   const stripe=material(0xd8b358);
   for(let i=-3;i<13;i++)block(scene,[i*.8,-.95,.002],[.46,.035,.003],stripe);
   for(let i=0;i<3;i++)block(scene,[5.45,4.3+i*.13,.002],[1.42,.057,.003],stripe);
@@ -177,7 +177,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
       else if(view==="detail")frameVehicle(body);
       else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
       camera.updateProjectionMatrix();renderer.setViewport(left,0,right-left,height);renderer.setScissor(left,0,right-left,height);
-      if(dispatch){operations?.(run,index);if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=Boolean(mapCamera.isPerspectiveCamera);renderer.render(scene,mapCamera);}
+      if(dispatch){operations?.(run,index);if(mapJob==="scout"||mapJob==="packing")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=true;renderer.render(scene,mapCamera);}
       else{interior.visible=view!=="overhead";renderer.render(scene,camera);}
     });renderer.setScissorTest(false);
   };

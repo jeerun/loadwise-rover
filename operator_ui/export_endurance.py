@@ -156,7 +156,7 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         station_media[key]=dict(element=element,run_id=trial["run_id"],sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
     catalog["station_cameras"]=station_media
     catalog["factory_studio"], studio_images = factory_cameras(studio_dir,catalog)
-    js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","factory_control_room.js","carrier_portrait.js","endurance.js")]
+    js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_annex.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","factory_control_room.js","carrier_portrait.js","endurance.js")]
     probe=(ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()
     require(hashlib.sha256(probe).hexdigest()=="0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
             "Changed factory reflection source")

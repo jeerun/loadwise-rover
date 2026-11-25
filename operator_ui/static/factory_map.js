@@ -4,12 +4,27 @@ function factoryFloor({T,scene,canvas,stations,redraw}){
   const aisle=new T.PerspectiveCamera(36,1,.035,80);aisle.up.set(0,0,1);
   let camera=survey,eye=false,cell=false;
   let yaw=-1.14,elevation=.86,zoom=1,focused=false,top=false,drag,lastRun,route;
-  const look=new T.Vector3(),dir=new T.Vector3(),v=new T.Vector3(), scout=factoryHall(T,scene,data.scout);
+  const look=new T.Vector3(),dir=new T.Vector3(),v=new T.Vector3();
+  factoryHall(T,scene,data.scout,{inspection:false});
+  const scoutLayer=new T.Group();scene.add(scoutLayer);
+  const scout=factoryScout(T,scoutLayer,data.scout);
   const anchors=factoryStationAnchors(data.handoffs);
+  const annex=data.floor_plan.expansion;
+  const packingMesh=buildPackingAnnex(T,scene,annex);
+  canvas.dataset.packingFixtures=JSON.stringify(packingMesh.userData.fixtureIds);
+  canvas.dataset.packingInstances=packingMesh.userData.instanceCount;
+  const hallBounds=packingFloorBounds(annex);
+  let lastArea;
   const lineMaterial=new T.MeshBasicMaterial({color:0x04645c});
   function reset(focus,plan=false){focused=focus;top=plan;eye=false;cell=false;yaw=focus&&mapJob==="scout"?-.168:-1.14;elevation=plan?1.567:focus&&mapJob==="scout"?.21:.86;zoom=1;redraw();}
   $("mapHome").onclick=()=>reset(false);$("mapFocus").onclick=()=>reset(true);$("mapPlan").onclick=()=>reset(false,true);
-  $("mapAisle").onclick=()=>{cell=false;eye=true;focused=false;top=false;zoom=1;yaw=mapJob==="scout"?Math.PI:.988;elevation=mapJob==="scout"?.20:.276;redraw();};
+  $("mapAisle").onclick=()=>{
+    cell=false;eye=true;focused=false;top=false;zoom=1;
+    if(mapJob==="packing"){yaw=-.24;elevation=.10;}
+    else if(mapJob==="scout"){yaw=Math.PI;elevation=.20;}
+    else{yaw=.988;elevation=.276;}
+    redraw();
+  };
   $("mapCell").onclick=()=>{
     select(data.runs.find(r=>r.run_id===data.handoffs.find(h=>h.key==="conveyor").arrival),true);time=run.event_s;
     cell=true;eye=true;focused=false;top=false;zoom=1;yaw=-1.981;elevation=.470;redraw();
@@ -29,7 +44,12 @@ function factoryFloor({T,scene,canvas,stations,redraw}){
     el.style.visibility=Math.abs(v.x)>.94||Math.abs(v.y)>.94||Math.abs(v.z)>1?"hidden":"visible";
   }
   return (run,index,width,height)=>{
-    const inspection=mapJob==="scout", s=stations[run.station];
+    const inspection=mapJob==="scout",planning=mapJob==="packing",s=stations[run.station];
+    if(lastArea!==mapJob){
+      if(planning){eye=false;focused=true;top=false;cell=false;yaw=-1.12;elevation=.76;zoom=1;}
+      if(lastArea==="packing"&&!planning){eye=false;focused=false;top=false;cell=false;yaw=-1.14;elevation=.86;zoom=1;}
+      lastArea=mapJob;
+    }
     if(lastRun!==run.run_id){
       if(route){scene.remove(route);route.geometry.dispose();}
       const pts=run.samples.map(row=>new T.Vector3(row[fields.x],row[fields.y],.026)).filter((q,j,arr)=>!j||q.distanceToSquared(arr[j-1])>1e-12);
@@ -39,23 +59,29 @@ function factoryFloor({T,scene,canvas,stations,redraw}){
       }
       lastRun=run.run_id;
     }
-    if(route)route.visible=!inspection;
+    if(route)route.visible=!inspection&&!planning;
+    scoutLayer.visible=!planning;
     const sample=scout(scoutTime,inspection);
     const scoutDetail=focused&&inspection&&!top;
     const perspective=eye||scoutDetail;
     camera=perspective?aisle:survey;
-    if(cell)look.set(8.38,6.27,.68);
+    if(planning&&(focused||eye)){
+      if(eye)look.set(...annex.entry_xy_m,annex.clear_height_m*.43);
+      else look.set((annex.bounds_xy_m[0]+annex.bounds_xy_m[1])/2,(annex.bounds_xy_m[2]+annex.bounds_xy_m[3])/2,.74);
+    }
+    else if(cell)look.set(8.38,6.27,.68);
     else if(eye && inspection){const p=data.scout.frames[sample.index][1][0];look.set(-5+p[0],-1.23+p[1],p[2]+.085);}
     else if(eye){const base=run.poses[index][1][0];look.set(base[0]-.20,base[1],run.profile==="low_centered"?.27:.41);}
     else if(focused&&inspection){const p=data.scout.frames[sample.index][1][0];look.set(-5+p[0],-1.23+p[1],p[2]+.035);}
     else if(focused)look.set(s.stop_line_midpoint_xy_m[0]-.70,s.stop_line_midpoint_xy_m[1]-.55,.28);
-    else look.set(3.1,2.5,.65);
+    else look.set((hallBounds[0]+hallBounds[1])/2,(hallBounds[2]+hallBounds[3])/2,.65);
     dir.set(Math.cos(elevation)*Math.cos(yaw),Math.cos(elevation)*Math.sin(yaw),Math.sin(elevation));
-    camera.position.copy(look).addScaledVector(dir,scoutDetail?.43/zoom:eye?(cell?2.249:inspection?.98:2.45)/zoom:28);camera.lookAt(look);
+    camera.position.copy(look).addScaledVector(dir,scoutDetail?.43/zoom:eye?(planning?5.1:cell?2.249:inspection?.98:2.45)/zoom:32);camera.lookAt(look);
     const aspect=width/height;
     camera.updateMatrixWorld();
     let extent=inspection?Math.max(.26,.55/aspect):Math.max(1.7,2.8/aspect);
-    if(!focused&&!eye){extent=0;for(const x of [-6.6,12.6])for(const y of [-5.55,9.35])for(const z of [0,3.4]){
+    if(!eye&&(!focused||planning)){const [xmin,xmax,ymin,ymax]=focused?annex.bounds_xy_m:hallBounds;
+      extent=0;for(const x of [xmin,xmax])for(const y of [ymin,ymax])for(const z of [0,focused?2.15:3.4]){
       v.set(x,y,z).applyMatrix4(camera.matrixWorldInverse);extent=Math.max(extent,Math.abs(v.y),Math.abs(v.x)/aspect);
     }extent*=1.04;}
     const half=extent/zoom;
@@ -69,16 +95,22 @@ function factoryFloor({T,scene,canvas,stations,redraw}){
     scaleBar.style.width=(pxPerMetre*scale)+"px";scaleBar.textContent=scale+" m";
     for(const key of Object.keys(stations))marker(document.querySelector('[data-pin="'+key+'"]'),...anchors[key]);
     marker($("scoutPin"),...anchors.service);
+    marker($("packingPin"),...annex.anchor_xyz_m);
     if(perspective){
       for(const pin of document.querySelectorAll("#mapLabels button")){
-        if((pin.dataset.pin||pin.dataset.area)!==(inspection?"service":run.station))pin.style.visibility="hidden";
+        if((pin.dataset.pin||pin.dataset.area)!==(planning?"packing":inspection?"service":run.station))pin.style.visibility="hidden";
       }
     }
     $("mapHome").setAttribute("aria-pressed",String(!eye&&!focused&&!top));$("mapPlan").setAttribute("aria-pressed",String(top));$("mapFocus").setAttribute("aria-pressed",String(focused));
     $("mapAisle").setAttribute("aria-pressed",String(eye&&!cell));
     $("mapCell").setAttribute("aria-pressed",String(cell));
     canvas.dataset.projection=perspective?"perspective":"orthographic";
-    canvas.dataset.run=inspection?data.scout.mission:lastRun;canvas.dataset.frame=String(inspection?sample.index:index);canvas.dataset.camera=yaw.toFixed(3);
+    canvas.dataset.area=planning?"packing":inspection?"service":run.station;
+    canvas.dataset.mode=planning?"layout-only":"recorded";
+    canvas.dataset.worldBounds=JSON.stringify(hallBounds);canvas.dataset.cameraMode=cell?"machining":top?"plan":eye?"aisle":focused?"workcell":"whole";
+    if(planning){delete canvas.dataset.run;delete canvas.dataset.frame;}
+    else{canvas.dataset.run=inspection?data.scout.mission:lastRun;canvas.dataset.frame=String(inspection?sample.index:index);}
+    canvas.dataset.camera=yaw.toFixed(3);
     return camera;
   };
 }

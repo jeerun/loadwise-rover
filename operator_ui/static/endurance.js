@@ -44,10 +44,16 @@ async function inspect(){
 }
 function stopScout(){cancelAnimationFrame(scoutRaf);scoutStart=null;$("sendScout").textContent="▶ Dispatch Scout";}
 function showJob(mode){
-  const isScout=mode==="scout";mapJob=mode;$("scoutForm").hidden=!isScout;$("cargoForm").hidden=isScout;
-  document.querySelectorAll("[data-area=service]").forEach(b=>b.setAttribute("aria-pressed",String(isScout)));
-  if(isScout){stop();document.querySelectorAll("[data-station],[data-pin]").forEach(b=>b.setAttribute("aria-pressed","false"));}
-  else stopScout();
+  mapJob=mode;
+  const scout=mode==="scout", packing=mode==="packing";
+  $("floor").dataset.job=mode;
+  $("scoutForm").hidden=!scout;$("packingForm").hidden=!packing;$("cargoForm").hidden=mode!=="cargo";
+  $("floorTrace").hidden=packing;$("mapReplay").hidden=packing;
+  $("mapAisle").textContent=packing?"Connecting doorway":"Aisle level";
+  document.querySelectorAll("[data-area=service]").forEach(b=>b.setAttribute("aria-pressed",String(scout)));
+  document.querySelectorAll("[data-area=packing]").forEach(b=>b.setAttribute("aria-pressed",String(packing)));
+  if(mode!=="cargo"){stop();document.querySelectorAll("[data-station],[data-pin]").forEach(b=>b.setAttribute("aria-pressed","false"));}
+  if(!scout)stopScout();
 }
 function dispatchScout(){
   if(scoutStart!==null){stopScout();return;}showJob("scout");
@@ -145,7 +151,7 @@ function update(){
     const sc=data.scout, f=sc.frames[idx({samples:sc.frames},scoutTime)];
     $("scoutNow").textContent="Position "+f[1][0][0].toFixed(3)+" m / "+secs(f[0])+" · host Gazebo recording.";
     $("mapStamp").textContent="Scout / "+secs(f[0]);
-  }else $("mapStamp").textContent=data.stations[activeStation].title+" / "+secs(s.time);
+  }else $("mapStamp").textContent=mapJob==="packing"?"D · Packing annex / layout preview":data.stations[activeStation].title+" / "+secs(s.time);
   plot();
 }
 async function watchCorner(){
@@ -170,6 +176,12 @@ function exportDecision(){
 }
 (async()=>{
   data=JSON.parse(await bytes("recordData"));fields=Object.fromEntries(data.fields.map((x,i)=>[x,i]));
+  const annex=data.floor_plan.expansion, [x0,x1,y0,y1]=annex.bounds_xy_m;
+  const area=annex.floor_area_m2;
+  for(const label of document.querySelectorAll("[data-packing-size]"))
+    label.textContent=(x1-x0).toFixed(1)+" × "+(y1-y0).toFixed(1)+" m";
+  for(const label of document.querySelectorAll("[data-packing-area]"))
+    label.textContent=area.existing.toFixed(1)+" m² to "+area.combined.toFixed(1)+" m²";
   select(primary("raised_offset","adaptive"),true);
   time=data.hero.time_s;
   installCarrierPortrait(data.hero);
@@ -181,6 +193,10 @@ function exportDecision(){
   document.querySelectorAll("[data-area=service]").forEach(b=>b.onclick=()=>{
     showJob("scout");scoutTime=data.scout.frames.find(f=>f[1][0][0]>=1.38)?.[0]||0;
     $("mapFocus").click();update();});
+  document.querySelectorAll("[data-area=packing]").forEach(b=>b.onclick=()=>{
+    $("factoryOrbitMode").click();
+    showJob("packing");$("mapFocus").click();update();
+  });
   const sc=data.scout;$("fitNote").textContent="This "+(sc.gap_m*1000).toFixed(0)+" mm opening admits the "+(sc.scout_width_m*1000).toFixed(0)+" mm Scout. The four-wheel carrier spans "+(sc.carrier_width_m*1000).toFixed(0)+" mm across its tires. This inspection crosses a cable and a low ramp before returning.";
   $("sendScout").onclick=dispatchScout;
   $("handoffLink").onclick=()=>window.factoryHandoffSelect(activeStation==="cell-b"?"conveyor":$("deck").value==="low"?"low":"raised",true);
@@ -228,5 +244,10 @@ function exportDecision(){
     if(s)time=s[0];update();$("main").scrollIntoView();};
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();stopScout();}});new ResizeObserver(update).observe($("vehicleView").parentElement);
   updateControlRoom=factoryControlRoom();
+  function openPacking(){
+    if(location.hash!=="#packing")return;
+    $("packingPin").click();$("floor").scrollIntoView();
+  }
+  window.addEventListener("hashchange",openPacking);openPacking();
   document.body.dataset.ready="true";
 })().catch(e=>{$("trialName").textContent="Evidence unavailable";$("reason").textContent=e.message;document.body.dataset.error=e.message;});

@@ -3,9 +3,11 @@ function factoryControlRoom(){
   const origin=document.createComment("Dispatch orbit viewport");panel.before(origin);
   const plan=$("roomPlan"),chart=$("roomChart"),slider=$("roomClock");
   let is3d=true,previousMode,buttonFocus,chartData,chartId,scoutSeries;
-  const labelsByCell={"cell-a":"A / Parts store","cell-b":"B / Production line",service:"C / Machine service"};
+  const annex=data.floor_plan.expansion,world=packingFloorBounds(annex);
+  const labelsByCell={"cell-a":"A / Parts store","cell-b":"B / Production line",service:"C / Machine service",packing:"D / "+annex.label};
   const palette=["#939eb0","#ffae70","#70dddb"];
   function state(){
+    if(mapJob==="packing")return {planning:true,cell:"packing"};
     const scout=mapJob==="scout",rows=scout?data.scout.frames:run.samples;
     const index=idx({samples:rows},scout?scoutTime:time);
     return {scout,rows,index,row:rows[index],cell:scout?"service":activeStation,end:rows.at(-1)[0]};
@@ -22,34 +24,44 @@ function factoryControlRoom(){
   function drawPlan(s){
     const size=canvasSize(plan);if(!size)return;const {c,w,h}=size;
     // All drawing and hit testing use this same metre-to-pixel transform.
-    const bounds=[-6.9,12.6,-5.6,9.8],viewScale=Math.min((w-28)/(bounds[1]-bounds[0]),(h-30)/(bounds[3]-bounds[2]));
+    const bounds=world,viewScale=Math.min((w-28)/(bounds[1]-bounds[0]),(h-30)/(bounds[3]-bounds[2]));
     const x=v=>w/2+(v-(bounds[0]+bounds[1])/2)*viewScale,y=v=>h/2-(v-(bounds[2]+bounds[3])/2)*viewScale;
     c.fillStyle="#101d2b";c.fillRect(0,0,w,h);c.strokeStyle="#253547";c.lineWidth=1;
-    c.beginPath();for(let i=-6;i<=12;i++){c.moveTo(x(i),y(-5));c.lineTo(x(i),y(9));}
-    for(let j=-5;j<=9;j++){c.moveTo(x(-6),y(j));c.lineTo(x(12),y(j));}c.stroke();
+    c.beginPath();for(let i=Math.ceil(bounds[0]);i<=bounds[1];i++){c.moveTo(x(i),y(bounds[2]));c.lineTo(x(i),y(bounds[3]));}
+    for(let j=Math.ceil(bounds[2]);j<=bounds[3];j++){c.moveTo(x(bounds[0]),y(j));c.lineTo(x(bounds[1]),y(j));}c.stroke();
     for(const [a,b,dx,dy,z] of data.floor_plan.footprints){
       c.fillStyle=z>1.3?"#33465b":z>.5?"#2c4354":"#253d4f";
       c.fillRect(x(a),y(b+dy),dx*viewScale,dy*viewScale);
     }
+    drawPackingPlan(c,annex,x,y,viewScale,s.planning);
     let path,px,py;
     if(s.scout){
       const offset=data.floor_plan.scout_origin_xy_m;
       path=s.rows.map(f=>[offset[0]+f[1][0][0],offset[1]+f[1][0][1]]);
-    }else path=s.rows.map(f=>[f[fields.x],f[fields.y]]);
-    [px,py]=path[s.index];
-    c.strokeStyle="#65d5e8";c.lineWidth=2.4;c.beginPath();path.forEach(([a,b],i)=>i?c.lineTo(x(a),y(b)):c.moveTo(x(a),y(b)));c.stroke();
-    const [ox,oy]=path[0];c.fillStyle="#a6d8ea";c.fillRect(x(ox)-2.5,y(oy)-2.5,5,5);
+    }else if(!s.planning)path=s.rows.map(f=>[f[fields.x],f[fields.y]]);
+    if(path){
+      [px,py]=path[s.index];
+      c.strokeStyle="#65d5e8";c.lineWidth=2.4;c.beginPath();path.forEach(([a,b],i)=>i?c.lineTo(x(a),y(b)):c.moveTo(x(a),y(b)));c.stroke();
+      const [ox,oy]=path[0];c.fillStyle="#a6d8ea";c.fillRect(x(ox)-2.5,y(oy)-2.5,5,5);
+    }
     c.font="600 12px Segoe UI";c.textAlign="center";
     const locator={};
-    for(const [key,[a,b]] of Object.entries(data.floor_plan.anchors)){
+    for(const [key,[a,b]] of Object.entries({...data.floor_plan.anchors,packing:annex.anchor_xyz_m})){
       const ax=x(a),ay=y(b);locator[key]=[ax,ay];
       c.fillStyle=key===s.cell?"#426c84":"#1b2d3e";c.strokeStyle=key===s.cell?"#91e6f1":"#738799";c.lineWidth=1.4;
       c.fillRect(ax-9,ay-9,18,18);c.strokeRect(ax-9,ay-9,18,18);c.fillStyle="#e3edf0";c.fillText(labelsByCell[key][0],ax,ay+4);
     }
     plan.onclick=event=>{const b=plan.getBoundingClientRect(),cx=event.clientX-b.left,cy=event.clientY-b.top;
-      for(const [key,[a,b]]of Object.entries(locator))if(Math.hypot(cx-a,cy-b)<16){choose(key);return;}};
-    c.beginPath();c.arc(x(px),y(py),5.3,0,2*Math.PI);c.fillStyle="#ffa661";c.fill();c.strokeStyle="#222635";c.stroke();
-    plan.dataset.frame=s.index;plan.dataset.x=px;plan.dataset.y=py;
+      for(const [key,[a,b]]of Object.entries(locator))if(Math.hypot(cx-a,cy-b)<16){choose(key);return;}
+      const [x0,x1,y0,y1]=annex.bounds_xy_m;
+      if(cx>=x(x0)&&cx<=x(x1)&&cy>=y(y1)&&cy<=y(y0))choose("packing");
+    };
+    plan.dataset.mode=s.planning?"layout-only":"recorded";plan.dataset.area=s.cell;
+    plan.dataset.worldBounds=JSON.stringify(bounds);
+    if(path){
+      c.beginPath();c.arc(x(px),y(py),5.3,0,2*Math.PI);c.fillStyle="#ffa661";c.fill();c.strokeStyle="#222635";c.stroke();
+      plan.dataset.frame=s.index;plan.dataset.x=px;plan.dataset.y=py;
+    }else{delete plan.dataset.frame;delete plan.dataset.x;delete plan.dataset.y;}
   }
   function drawChart(s){
     const size=canvasSize(chart);if(!size)return;const {c,w,h}=size;
@@ -80,7 +92,29 @@ function factoryControlRoom(){
   }
   function sync(){
     if(!dialog.open)return;
-    const s=state(),r=s.row,stamp=secs(r[0]),station=labelsByCell[s.cell];
+    const s=state();dialog.dataset.job=mapJob;
+    const planning=Boolean(s.planning),note=$("roomPackingNote");
+    note.hidden=!planning;
+    dialog.querySelector(".controlTransport").hidden=planning;dialog.querySelector(".controlChart").hidden=planning;
+    $("roomTarget").closest(".controlGroup").hidden=planning;$("roomRun").closest(".controlGroup").hidden=planning;
+    $("roomPlanPanel").querySelector("p").hidden=planning;
+    const modeLabel=dialog.querySelector(".controlState");
+    if(modeLabel.dataset.mode!==mapJob){
+      modeLabel.dataset.mode=mapJob;modeLabel.replaceChildren(document.createElement("i"),document.createTextNode(planning?" Layout preview":" Recorded replay"));
+    }
+    if(planning){
+      $("roomStation").textContent=labelsByCell.packing;$("roomVehicle").textContent="Packing annex";
+      $("roomPayload").textContent="Equipment layout · world metres";
+      $("roomPolicy").hidden=true;$("roomPolicyLabel").hidden=true;
+      for(const b of dialog.querySelectorAll("[data-room-cell]"))b.setAttribute("aria-pressed",String(b.dataset.roomCell==="packing"));
+      $("roomAuthority").textContent="Planning layout";$("roomReason").textContent="This layout view shows equipment only.";
+      const [lo,hi,bottom,top]=annex.bounds_xy_m;
+      metrics([["Floor area",((hi-lo)*(top-bottom)).toFixed(1)+" m²"],["Aisle entry",annex.entry_xy_m.map(v=>v.toFixed(2)).join(", ")+" m"]]);
+      for(const id of ["roomPacket","roomRun","roomStamp","roomTarget"])$(id).textContent="";
+      delete chart.dataset.sample;
+      if(!is3d)drawPlan(s);return;
+    }
+    const r=s.row,stamp=secs(r[0]),station=labelsByCell[s.cell];
     $("roomStation").textContent=station;$("roomVehicle").textContent=s.scout?"Two-wheel Scout":"Four-wheel carrier";
     $("roomPayload").textContent=s.scout?Math.round(data.scout.scout_width_m*1000)+" mm wide · inspection":labels[run.profile]+" · "+policies[run.policy];
     for(const key of ["roomPolicy","roomPolicyLabel"])$(key).hidden=s.scout;$("roomPolicy").value=run.policy;
@@ -103,7 +137,8 @@ function factoryControlRoom(){
     if(!is3d)drawPlan(s);drawChart(s);
   }
   function choose(cell){
-    if(cell==="service"){stop();stopScout();showJob("scout");scoutTime=data.scout.frames.find(f=>f[1][0][0]>=1.38)[0];}
+    if(cell==="packing"){stop();stopScout();showJob("packing");$("mapFocus").click();}
+    else if(cell==="service"){stop();stopScout();showJob("scout");scoutTime=data.scout.frames.find(f=>f[1][0][0]>=1.38)[0];}
     else select(primary(run.profile,run.policy,cell),true);
     update();
   }
@@ -117,7 +152,7 @@ function factoryControlRoom(){
     $("roomClose").focus();
   }
   $("roomClose").onclick=()=>dialog.close();dialog.onclose=()=>{
-    stop();stopScout();origin.after(panel);if(previousMode==="studio")$("factoryStudioMode").click();if(location.hash==="#control-room")history.replaceState(null,"","#floor");
+    stop();stopScout();origin.after(panel);if(previousMode==="studio"&&mapJob!=="packing")$("factoryStudioMode").click();if(location.hash==="#control-room")history.replaceState(null,"","#floor");
     if(location.hash==="#traffic"){
       const target=$("workingViews").hidden?$("trafficCase"):document.querySelector("#workingViews [data-bay-shot]");
       target?.focus({preventScroll:true});$("traffic").scrollIntoView();
@@ -154,6 +189,7 @@ function factoryControlLighting(T,scene,renderer,key,fill){
         hemi.color.set(0xa5c6e4);hemi.groundColor.set(0x384a65);hemi.intensity=1.1;renderer.toneMappingExposure=.71;}
       else{scene.background.copy(original.bg);key.color.copy(original.key);key.intensity=original.power;fill.color.copy(original.fill);fill.intensity=original.fillPower;hemi.color.copy(original.sky);hemi.groundColor.copy(original.bounce);hemi.intensity=original.ambient;renderer.toneMappingExposure=original.exposure;}}
     if(!active)return;
+    marker.visible=mapJob!=="packing";if(!marker.visible)return;
     if(mapJob==="scout"){const f=data.scout.frames[idx({samples:data.scout.frames},scoutTime)],o=data.floor_plan.scout_origin_xy_m;marker.position.set(o[0]+f[1][0][0],o[1]+f[1][0][1],.029);marker.scale.setScalar(.70);}
     else {const f=trial.samples[i];marker.position.set(f[fields.x],f[fields.y],.028);marker.scale.setScalar(1.65);}
   };
