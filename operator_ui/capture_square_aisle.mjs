@@ -39,6 +39,11 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
       await cdp("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile:name==="phone"});
       await cdp("Page.navigate",{url:pathToFileURL(file).href+"?photo=1#drive"});
       await until(()=>evaluate("document.querySelector('#pilot')?.open&&window.squarePhoto&&document.querySelector('#pilot')?.dataset.x==='39.600'"),"stationary dispatch practice");
+      if(edition==="after" && (await readFile(file,"utf8")).includes("function createSquareDriveCamera(")){
+        // This historical comparison uses a single fixed survey lens on the full 3D scene.
+        await evaluate("document.getElementById('pilotCamera').click()");
+        await until(()=>evaluate("document.getElementById('pilot').dataset.camera==='chase'"),"uncomposited registration view");
+      }
       const shot=await evaluate(`(async()=>{
         const stage=window.squarePhoto,renderer=stage.renderer,old=renderer.render.bind(renderer);
         const spec=${JSON.stringify(lens)},cam=new THREE.PerspectiveCamera(spec.vertical_fov_deg,1,spec.near_m,spec.far_m);

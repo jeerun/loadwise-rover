@@ -338,11 +338,12 @@ def produce(a):
     finally:app.close()
 
 def verify(folder):
+    from isaac_bridge.square_optical_provenance import registered_page,source_matches
     r=read(folder/"camera.json");registration(r)
     require(r["dimensions"]==[3840,2160] and r["settings"]["pathtracing/totalSpp"]==256 and
             r["optical_physics_steps"]==0 and r["mode"]=="REGISTERED LAYOUT" and
-            r["source_page_sha256"]==sha(ROOT/"submission/Factory-Square.html"),"Different square page or capture settings")
-    require({s:sha(ROOT/s,True) for s in SOURCES}==r["source_sha256_lf"] and
+            registered_page(folder/"camera.json",sha(ROOT/"submission/Factory-Square.html")),"Different square page or capture settings")
+    require(set(SOURCES)==set(r["source_sha256_lf"]) and all(source_matches(s,r["source_sha256_lf"][s]) for s in SOURCES) and
             all(sha(ROOT/s)==h for s,h in r["texture_sha256"].items()),"Source or texture digest mismatch")
     original=ROOT/"results/endurance-v2/mixed-floor/poses.json.gz"
     journal=read(original)

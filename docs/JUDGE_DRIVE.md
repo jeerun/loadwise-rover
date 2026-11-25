@@ -4,7 +4,7 @@ Open the public factory and choose **Drive the carrier**. The simulation runs in
 
 The first photograph shows the 30 kg carrier at the registered Shipping F crossing, 10.56 s into its recorded trial. Use the camera strip to inspect the forklift and pallet from two angles, the articulated two-wheel Scout, or the whole court. **Inspect 4K** opens the selected original at one source pixel per display pixel. Drag, swipe or use the arrow keys to pan. **Fit** shows the complete frame, and **Original** opens the JPEG itself.
 
-The 18.76 s Shipping F walkthrough and **Inspect the door and fault trials** lead to the original gate journal and measured clearance. The other vehicle photographs use registered poses from the separate mixed-floor equipment study. [Camera and pose registration](../results/endurance-review/factory-square/isaac/camera.json)
+**Watch the browser drive** is a 6.6 s screen recording of the operator steering through the gate. The separate 18.76 s Shipping F walkthrough and **Inspect the door and fault trials** lead to the original gate journal and measured clearance. The other vehicle photographs use registered poses from the separate mixed-floor equipment study. [Driving preview](../results/endurance-review/factory-square/driving/gate-drive.mp4) · [Camera and pose registration](../results/endurance-review/factory-square/isaac/camera.json)
 
 | Mode | Where it runs | What the operator can do |
 | --- | --- | --- |
@@ -15,12 +15,15 @@ The 18.76 s Shipping F walkthrough and **Inspect the door and fault trials** lea
 
 The original offline pages work from the repository or extracted kit with the existing directory structure. The [presenter instructions](../results/endurance-v2/square-dispatch-live/README.md) describe the separate same-origin loopback service.
 
+In driving practice the vehicle responds to keyboard or touch input. The fixed aisle cameras use registered Isaac Sim renders and depth images so factory surfaces can occlude the moving carrier. The public site fetches texture files on demand. For a local `file://` checkout, matching data-URI scripts carry the same image bytes.
+
 ## Stage the public site
 
 From the repository root, run
 
 ```sh
 python -m scripts.judge_photo_renditions --check
+python -m scripts.judge_drive_assets --check
 python -m scripts.stage_judge_site
 python -m scripts.stage_judge_site --check
 node operator_ui/check_judge_gallery.mjs --check

@@ -471,6 +471,11 @@ def expanded_assets(archive,prefix=""):
     if prefix+"scripts/judge_photo_renditions.py" in archive.namelist():
         studio_code += ("scripts/judge_photo_renditions.py","scripts/check_review_master.py",
                         "operator_ui/check_judge_gallery.mjs")
+    if prefix+"scripts/judge_drive_assets.py" in archive.namelist():
+        studio_code += ("scripts/judge_drive_assets.py","operator_ui/static/square_drive_camera.js",
+                        "isaac_bridge/square_optical_provenance.py","isaac_bridge/export_drive_owners.mjs",
+                        "isaac_bridge/capture_square_drive_plates.py","isaac_bridge/check_square_drive_registration.mjs",
+                        "operator_ui/check_drive_photometry.mjs")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -948,6 +953,17 @@ def square_judge_evidence(archive, files, data, photo):
     check(driving["page_sha256"] == page_sha and driving["arrival"]["complete"] == "true"
           and driving["boundary"]["blocked"] == "true" and float(driving["touch"]["x"]) > 39.9
           and not driving["errors"], "Manual docking, collision stop or touch evidence differs")
+    if "drivePhotography" in data["shipping"]:
+        for k,camera_id in (("dispatch_camera","start"),("gate_camera","gate"),("dock_camera","dock")):
+            state=driving[k]
+            check(state["camera"]==camera_id and int(state["cinemaFrames"])>0
+                  and state["sceneDepth"]==state["shopLighting"]==state["subjectSurface"]=="true",
+                  "Calibrated camera did not render during real keyboard input: "+camera_id)
+        movie=driving["gameplay"]
+        check(movie["file"]=="gate-drive.mp4" and movie["mime"].startswith("video/mp4") and 2<movie["elapsed_s"]<90
+              and movie["sha256"]==files[folder+"driving/gate-drive.mp4"]["sha256"]
+              and driving["gate_canvas_sha256"]==files[folder+"driving/gate-view.jpg"]["sha256"],
+              "Gameplay recording differs from the canvas and keyboard trial")
     for viewport in ("desktop", "phone"):
         check(driving[viewport+"_sha256"] == files[folder+"driving/"+viewport+".jpg"]["sha256"],
               "Practice screenshot differs: "+viewport)
@@ -984,6 +1000,12 @@ def square_judge_evidence(archive, files, data, photo):
         for name,view in inspection["views"].items():
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
     service = loaded("results/endurance-v2/square-dispatch-live/receipt.json")
+    if "drivePhotography" in data["shipping"]:
+        environment=service["drive_environment"]
+        name=folder+"drive-plates/square-drive.hdr"
+        check(environment["file"]==name and environment["http"]==200 and
+              environment["sha256"]==files[name]["sha256"] and environment["bytes"]==files[name]["bytes"],
+              "Loopback presenter did not return the registered HDR probe")
     status = service["status"]
     ui = loaded(folder+"browser/live.json")
     original = loaded("results/endurance-v2/square-dispatch/native.json")
@@ -1001,6 +1023,64 @@ def square_judge_evidence(archive, files, data, photo):
               and reply["guest_elf_sha256"] == status["guest_elf_sha256"] and reply["decision"]==decision
               and packet[:6] == ["LWSQ1","C",reply["run_id"],str(reply["seq"]),decision,reply["reason"]]
               and packet[9:-1] == reply["waypoints"], "Guest reply differs from visible operator decision: "+key)
+
+
+def square_drive_photography(archive, files, data, photo, folder):
+    """Join the captured survey to the current page, native images and five offline texture loaders."""
+    base=folder+"drive-plates/"
+    plates=json.loads(archive.read(base+"plates.json"))
+    join=json.loads(archive.read(base+"integration.json"))
+    check(plates==data["shipping"]["drivePhotography"] and plates["schema"]=="loadwise-square-drive-plates/1"
+          and set(plates["views"])=={"start","gate","dock"},"Driving cameras differ from the exported map")
+    check(join["schema"]=="loadwise-square-optical-registration/1"
+          and join["original_camera_sha256"]==files[folder+"isaac/camera.json"]["sha256"]
+          and join["calibrated_plates_sha256"]==files[base+"plates.json"]["sha256"]
+          and join["source_page_at_capture"]==plates["source_page_at_capture"]==photo["source_page_sha256"]
+          and join["displayed_page_sha256"]==files[SQUARE_PAGE]["sha256"]
+          and join["geometry_sha256"]==plates["removal"]["geometry_sha256"]==plates["geometry_sha256"]
+          and join["matching_metadata"]==["equipment","portal_rays","registration","site_sha256","inventory_sha256","shipping_poses"],
+          "Registered driving stage or original photographic geometry differs")
+    channels={}
+    for name,view in plates["views"].items():
+        paths={"color":base+name+".jpg","depth":base+name+"-depth.png"}
+        check(view["file"]==name+".jpg" and view["depth_file"]==name+"-depth.png"
+              and [view["width"],view["height"]]==[1920,1080] and view["sha256"]==files[paths["color"]]["sha256"]
+              and view["depth_sha256"]==files[paths["depth"]]["sha256"],"Changed color or depth: "+name)
+        channels[name]=paths
+    reference=plates["reference_car"]
+    hdr=base+"square-drive.hdr"
+    check(plates["environment"]["sha256"]==files[hdr]["sha256"] and reference["restored_instances"]==201
+          and reference["mask_pixel_count"]==254249,"Drive lighting or photographed carrier mask differs")
+    channels["environment"]={"hdr":hdr}
+    channels["subject"]={"color":folder+"isaac/carrier.jpg","depth":base+"gate-with-car-depth.png","mask":base+"gate-car-mask.png"}
+    check(reference["native_rgb_sha256"]==files[channels["subject"]["color"]]["sha256"]==photo["views"]["carrier"]["sha256"]
+          and reference["depth_sha256"]==files[channels["subject"]["depth"]]["sha256"]
+          and reference["mask_sha256"]==files[channels["subject"]["mask"]]["sha256"],"Vehicle surface projection source differs")
+    proof=json.loads(archive.read(folder+"driving-photometry/check.json"))
+    inputs=proof["inputs"]
+    check(proof["source"]==plates["original_native_carrier"] and inputs["page_sha256"]==files[SQUARE_PAGE]["sha256"]
+          and inputs["camera_sha256"]==files[base+"plates.json"]["sha256"] and inputs["photograph_sha256"]==reference["native_rgb_sha256"]
+          and inputs["depth_sha256"]==reference["depth_sha256"] and inputs["mask_sha256"]==reference["mask_sha256"]
+          and proof["calibration"]["registered_mae_8bit"]<proof["calibration"]["ordinary_pbr_mae_8bit"]
+          and proof["calibration"]["links"]==9 and proof["steering"]["registered"] and not proof["errors"],
+          "Interactive vehicle surface did not match its photographic source")
+    for name in ("registered.jpg","steered.jpg","phone.jpg"):
+        check(proof["images"][name]==files[folder+"driving-photometry/"+name]["sha256"],"Changed steering or contact photograph")
+    for name,record in (("capture_square_factory.py",photo),("capture_square_drive_plates.py",plates)):
+        original=gzip.decompress(archive.read(base+"sources/"+name+".gz"))
+        check(hashlib.sha256(original).hexdigest()==record["source_sha256_lf"]["isaac_bridge/"+name],
+              "Archived optical capture source differs: "+name)
+    for key,encoded in channels.items():
+        raw=archive.read(base+key+"-assets.js").decode("ascii")
+        head='window.squareDrivePlates ||= {};\nwindow.squareDrivePlates['+json.dumps(key)+']='
+        check(raw.startswith(head) and raw.endswith(";\n"),"Malformed offline image loader")
+        actual=json.loads(raw[len(head):-2])
+        check(set(actual)==set(encoded),"Unexpected offline image channels")
+        for channel,source in encoded.items():
+            mime={"jpg":"image/jpeg","png":"image/png","hdr":"application/octet-stream"}[source.split(".")[-1]]
+            header,member=actual[channel].split(",",1)
+            check(header=="data:"+mime+";base64" and base64.b64decode(member,validate=True)==archive.read(source),
+                  "Offline and HTTP driving textures differ: "+source)
 
 
 def square_factory_evidence(archive, files):
@@ -1032,7 +1112,11 @@ def square_factory_evidence(archive, files):
               and trial["contact_sha256"] == files[folder+"contact-packets.json.gz"]["sha256"], "Changed Scout door gauge")
     browser = json.loads(archive.read(optics+"browser/browser.json"))
     photo = json.loads(archive.read(optics+"isaac/camera.json"))
-    check(browser["html_sha256"] == photo["source_page_sha256"] == files[SQUARE_PAGE]["sha256"]
+    if "drivePhotography" in data["shipping"]:
+        square_drive_photography(archive,files,data,photo,optics)
+    else:
+        check(photo["source_page_sha256"]==files[SQUARE_PAGE]["sha256"],"Photographed page differs")
+    check(browser["html_sha256"] == files[SQUARE_PAGE]["sha256"]
           and browser["run_id"] == report["run_id"] and browser["site_sha256"] == report["site_sha256"]
           and browser["inventory_sha256"] == layout["inventory_sha256"] and browser["wire_sha256"] == report["wire_sha256"],
           "Square map images reference different planning or geometry evidence")

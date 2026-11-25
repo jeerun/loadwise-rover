@@ -65,11 +65,15 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
   const sun=world.children.find(o=>o.isDirectionalLight&&o.castShadow);
   const framing=sun?{position:sun.position.clone(),target:sun.target.position.clone(),camera:sun.shadow.camera.clone(),bias:sun.shadow.normalBias}:null;
   const aim=new T.Vector3(),eye=new T.Vector3();
-  let x,y,yaw,speed,steer,spin,goal,arrived,blocked,lens=0,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
+  const hasCameras=!!shipping.drivePhotography,shot=document.createElement("output");
+  shot.id="pilotShot";shot.setAttribute("aria-label","Current camera");
+  Object.assign(shot.style,{display:"block",color:"#eadbc6",font:"600 11px/1.4 ui-monospace, monospace",marginTop:"3px"});
+  dialog.querySelector(".pilot-head div").append(shot);
+  let photo=null,x,y,yaw,speed,steer,spin,goal,arrived,blocked,lens=hasCameras?3:0,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
   function reset(){
     const dispatch=$("pilotDestination").value==="dispatch";
     x=dispatch?door.exit_x_m:door.start_x_m;y=centerY;yaw=dispatch?Math.PI:0;goal=dispatch?door.start_x_m:door.exit_x_m;
-    speed=steer=spin=0;arrived=blocked=false;clearControls();marker.position.set(goal,centerY,0);sync();
+    speed=steer=spin=0;arrived=blocked=false;clearControls();photo?.reset();marker.position.set(goal,centerY,0);sync();
   }
   function clearControls(){keys.clear();touch.clear();for(const b of dialog.querySelectorAll("[data-drive]"))b.setAttribute("aria-pressed","false");}
   function pressed(key){return [...keys].some(code=>bindings[code]===key)||[...touch.values()].includes(key);}
@@ -120,7 +124,18 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     const dt=Math.min(.12,(now-last)/1000);last=now;
     for(let left=dt;left>1e-6;left-=1/60)step(Math.min(left,1/60));
     const w=view.clientWidth,h=view.clientHeight;if(w&&h){if(canvas.width!==Math.floor(w*gl.getPixelRatio())||canvas.height!==Math.floor(h*gl.getPixelRatio()))gl.setSize(w,h,false);
-      if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync();gl.render(world,camera);}
+      if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync();
+      const travel=Math.sign(speed*Math.cos(yaw))||Math.sign(goal-x)||1;
+      const plate=lens===3&&photo?.render(x,y,yaw,travel);
+      if(!plate)gl.render(world,camera);
+      const id=plate?photo.cameraId:["chase","front","overhead","loading"][lens];
+      const note={start:"Dispatch camera",gate:"Gate camera",dock:"Dock camera",chase:"Chase camera",front:"Front camera",overhead:"Overhead camera",
+        loading:photo?.error?"Chase camera · floor cameras unavailable":"Preparing floor cameras…"}[id];
+      if(shot.textContent!==note)shot.textContent=note||"Floor camera";
+      Object.assign(dialog.dataset,{camera:id,cinemaFrames:String(photo?.rendered||0),
+        sceneDepth:String(!!plate&&photo.depthOcclusion),shopLighting:String(!!plate&&photo.probeReady),
+        subjectSurface:String(!!plate&&photo.subjectReady)});
+    }
     raf=requestAnimationFrame(frame);
   }
   function open(){
@@ -128,6 +143,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     inertRoute=world.children.filter(o=>o.isGroup&&o!==rig&&o!==marker&&o!==reg.root).map(o=>[o,o.visible]);inertRoute.forEach(([o])=>o.visible=false);
     canvasWasHidden=canvas.hidden;canvas.hidden=false;oldRatio=gl.getPixelRatio();gl.setPixelRatio(Math.min(devicePixelRatio,1.5));
     if(sun){Object.assign(sun.shadow.camera,{left:-5.2,right:5.2,top:5.2,bottom:-5.2});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.004;}
+    if(hasCameras&&!photo)photo=createSquareDriveCamera({T,renderer:gl,world,rig,shipping,marker,shoot:shipping.drivePhotography,
+      baseURL:new URL("../results/endurance-review/factory-square/drive-plates/",location.href).href});
     view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
   }
   function close(){
@@ -148,8 +165,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
   }
   $("pilotDestination").onchange=reset;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
-  const nextLens=["Front view","Overhead view","Chase view"];$("pilotCamera").textContent=nextLens[lens];
-  $("pilotCamera").onclick=()=>{lens=(lens+1)%3;$("pilotCamera").textContent=nextLens[lens];};
+  const nextLens=["Front view","Overhead view",hasCameras?"Floor cameras":"Chase view","Chase view"];$("pilotCamera").textContent=nextLens[lens];
+  $("pilotCamera").onclick=()=>{lens=(lens+1)%(hasCameras?4:3);$("pilotCamera").textContent=nextLens[lens];};
   startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close();});
   if(location.hash==="#drive")open();
 }

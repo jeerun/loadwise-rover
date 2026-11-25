@@ -2,7 +2,7 @@
   "schema": "loadwise-square-driving/1",
   "mode": "Browser kinematic driving practice",
   "url": "https://loadwise-factory-drive.biggersole5.chatgpt.site",
-  "page_sha256": "6334c0d6c1dd553e7b9dd4a4bf027b9fc8ff12892ab137493a0d6c5eac5a5865",
+  "page_sha256": "caf16125c8c5112890bd94123f0da440b6f8a25c28184ecf5f390370d220e58c",
   "browser": "Chrome/157.0.8103.80",
   "lenses": {
     "carrier": [
@@ -26,41 +26,103 @@
       2160
     ]
   },
-  "entrance_sha256": "ff71589f0135d9b33d9c435f7184e747e774c8b6db0ac5875a346f1ff568baa3",
+  "entrance_sha256": "035b5c5d516f2871e4b37a5a7eabe038aecac6ae5620184be64e139a6102eb99",
   "reel_s": 18.76,
+  "gameplay_pixels": [
+    1600,
+    900
+  ],
+  "gameplay_seconds": 6.5665,
+  "gameplay_sha256": "3849601bb92732b846c76e537efe3a6af9ea98c03643be34b9af7a7bb81fe25c",
   "driving_navigation": {
-    "elapsed_ms_until_check": 3333,
-    "encoded_bytes": 7721201,
-    "decoded_bytes": 10974089
+    "elapsed_ms_until_check": 4199,
+    "encoded_bytes": 7733608,
+    "decoded_bytes": 11000799
   },
-  "served_page_sha256": "16d17adc21f8e64a1c12803adb60162f2dafc8ef5b6fce45a4fc339c30a8b114",
-  "application_html_sha256": "6334c0d6c1dd553e7b9dd4a4bf027b9fc8ff12892ab137493a0d6c5eac5a5865",
+  "served_page_sha256": "6a7d8d9f0db3ec466509e58e4cd46d98633cf79e6d6878c33272d669344f8ab5",
+  "application_html_sha256": "caf16125c8c5112890bd94123f0da440b6f8a25c28184ecf5f390370d220e58c",
   "edge_script_bytes": 1114,
-  "desktop_sha256": "4e5f21078860eb89c82827d9afdda561b7f632fc026a093d9658347ea7fa5600",
-  "front_sha256": "62e76ba849e35c3d2d87aa8e16209a085de81c43a5e5f10d4f1b72f2e5e4ef7a",
+  "dispatch_camera": {
+    "x": "39.600",
+    "y": "1.500",
+    "speed": "0.000",
+    "heading": "0.0000",
+    "complete": "false",
+    "blocked": "false",
+    "camera": "start",
+    "cinemaFrames": "7",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
+  },
+  "desktop_sha256": "72f8fecc6121becea38accb726b0f71fab9a0f48440fe6c259f26fa2f2fabaa0",
+  "front_sha256": "cc5f9904d4b52b2b7f221392d03f36d976847bf07aad6672b49886db6b744026",
+  "gate_camera": {
+    "x": "42.596",
+    "y": "1.500",
+    "speed": "0.000",
+    "heading": "0.0000",
+    "complete": "false",
+    "blocked": "false",
+    "camera": "gate",
+    "cinemaFrames": "428",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
+  },
+  "gate_sha256": "30e728920833b7facba95db82b6ae6e01337698a338574a20341187d256adf3b",
+  "gate_canvas_sha256": "3d5635200ad4e6de132392afc965f1631fa3cd94b7fd4fccc3393411f6781300",
   "arrival": {
-    "x": "46.468",
+    "x": "46.241",
     "y": "1.500",
     "speed": "0.000",
     "heading": "0.0000",
     "complete": "true",
-    "blocked": "false"
+    "blocked": "false",
+    "camera": "dock",
+    "cinemaFrames": "966",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
+  },
+  "dock_camera": {
+    "x": "46.241",
+    "y": "1.500",
+    "speed": "0.000",
+    "heading": "0.0000",
+    "complete": "true",
+    "blocked": "false",
+    "camera": "dock",
+    "cinemaFrames": "966",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
   },
   "returnTrip": {
-    "x": "45.874",
+    "x": "45.886",
     "y": "1.500",
-    "speed": "1.028",
+    "speed": "1.013",
     "heading": "3.1416",
     "complete": "false",
-    "blocked": "false"
+    "blocked": "false",
+    "camera": "dock",
+    "cinemaFrames": "1086",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
   },
   "boundary": {
     "x": "45.182",
     "y": "0.818",
     "speed": "0.000",
-    "heading": "4.2514",
+    "heading": "4.2516",
     "complete": "false",
-    "blocked": "true"
+    "blocked": "true",
+    "camera": "dock",
+    "cinemaFrames": "1328",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
   },
   "reset": {
     "x": "46.300",
@@ -68,17 +130,27 @@
     "speed": "0.000",
     "heading": "3.1416",
     "complete": "false",
-    "blocked": "false"
+    "blocked": "false",
+    "camera": "dock",
+    "cinemaFrames": "1328",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
   },
   "touch": {
-    "x": "40.016",
+    "x": "40.012",
     "y": "1.500",
-    "speed": "1.015",
+    "speed": "1.011",
     "heading": "0.0000",
     "complete": "false",
-    "blocked": "false"
+    "blocked": "false",
+    "camera": "gate",
+    "cinemaFrames": "1453",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
   },
-  "phone_sha256": "9251c4415f5a1cad3335fcfad4d1f045d7bb0f7b874ce4cd5de9e3e5e9721f57",
+  "phone_sha256": "e6d0855fe22435178bf6cef4dd9c803c0f79800b75de2633bd3dca94945cd00a",
   "public_authority": "RECORDED_QNX",
   "errors": []
 }

@@ -53,6 +53,10 @@ jobs:
           node operator_ui/check_square_live_ui.mjs --check
           python -m operator_ui.check_square_live --check --negative
           python -m isaac_bridge.capture_square_factory --check
+          python -m isaac_bridge.capture_square_drive_plates --check
+          node isaac_bridge/check_square_drive_registration.mjs --check
+          python -m scripts.judge_drive_assets --check
+          node operator_ui/check_drive_photometry.mjs --check
           python -m scripts.judge_photo_renditions --check
           node operator_ui/check_judge_gallery.mjs --check
           python -m scripts.stage_judge_site

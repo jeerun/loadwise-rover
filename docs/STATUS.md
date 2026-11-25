@@ -1,5 +1,7 @@
 # Engineering status
 
+The playable E–F aisle now combines three fixed, full-HD Isaac camera views with a vehicle rendered from the visitor's current steering and wheel poses. At the gate, each visible link can use surface color sampled from the registered 4K carrier photograph. The depth images hide the carrier behind nearer factory surfaces. Other viewing angles use the same 3D model and measured lighting. [Actual driving frame](../results/endurance-review/factory-square/driving/gate-view.jpg) · [Keyboard-driven crossing](../results/endurance-review/factory-square/driving/gate-drive.mp4) · [Camera calibration and original reference](../results/endurance-review/factory-square/drive-plates/plates.json)
+
 The judge can drive the Endurance carrier along the E–F practice aisle, brake at the destination and return. Chrome keyboard input and touch emulation exercised the actual controls, boundary stop, restart and return to the registered floor map. Native evidence is independent of the player's trajectory. On the presenter workstation a fresh host-only QNX session also exercised a direct grant, detour, closed-exit refusal and stale-input refusal, followed by transport loss and HTTP 503. [Browser driving receipt](../results/endurance-review/factory-square/driving/practice.json) · [Native commissioning receipt](../results/endurance-v2/square-dispatch-live/receipt.json)
 
 ## Connected factory and QNX workcells

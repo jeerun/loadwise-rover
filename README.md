@@ -2,6 +2,10 @@
 
 [**Open the online factory and drive a delivery**](https://loadwise-factory-drive.biggersole5.chatgpt.site)
 
+![Browser driving at the Shipping F shutter, with the raised orange case on its scissor lift](results/endurance-review/factory-square/driving/gate-view.jpg)
+
+The default driving view follows the delivery through three fixed factory cameras. At the shutter, brake to see the case latches, lift pivots and front sensors under the same lighting as the reference photograph. Steering, wheel rotation and vehicle position follow the visitor's controls. [Play the drive](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#drive) · [Watch a keyboard-driven crossing](results/endurance-review/factory-square/driving/gate-drive.mp4)
+
 **Drive a delivery yourself.** Open the factory, select **Drive the carrier**, and guide the 30 kg load from Dispatch E through the shutter to the marked Shipping F bay. Use W/S to drive, A/D to steer and Space to brake, or hold the on-screen pedals. Choose Dispatch E for the return trip. The driver uses browser-local kinematics. The adjacent route planner and gate replay let you inspect the commands that actually ran on QNX 8.0 and see the resulting recorded machine motion. [Open the judge experience from the checkout](submission/Factory-Photographs.html) · [Inspect the driving check](results/endurance-review/factory-square/driving/practice.json)
 
 **Which factory moves can a robot take over?** LoadWise lets a line engineer choose a load and a receiving station, check which vehicle and aisle can serve the job, and inspect what happens at a door, conveyor or shelf. The prototype runs dispatch and motion decisions on QNX 8.0 and tests the resulting machinery in simulation.

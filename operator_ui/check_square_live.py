@@ -1,6 +1,7 @@
 """Commission and independently verify the optional loopback QNX routing path."""
 import argparse
 from copy import deepcopy
+import hashlib
 import http.client
 import json
 import math
@@ -17,6 +18,7 @@ from scripts.provenance import source_sha256
 
 FOLDER = ROOT/"results/endurance-v2/square-dispatch-live"
 OUTPUT_FILE = FOLDER/"receipt.json"
+HDR = "results/endurance-review/factory-square/drive-plates/square-drive.hdr"
 SOURCES = ("operator_ui/square_live.py", "runtime/square_dispatch.cpp")
 TRIALS = (
     ("direct", True, [], 0, "ADMITTED"),
@@ -40,6 +42,17 @@ def request(port, verb, path, body=None, token=None, origin=None):
         response = conn.getresponse()
         value = response.read()
         return response.status, json.loads(value) if value else None
+    finally:
+        conn.close()
+
+
+def probe_environment(port):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    try:
+        conn.request("GET","/"+HDR)
+        response=conn.getresponse()
+        raw=response.read()
+        return dict(file=HDR,http=response.status,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
     finally:
         conn.close()
 
@@ -74,6 +87,7 @@ def collect(owner, out):
                 protected[label] = [code, data["reason"]]
             code, data = request(port,"GET","/build/square-dispatch-qnx/build.json")
             protected["private_path"] = [code, data["reason"]]
+            media=probe_environment(port)
             require(control.seq == len(cases), "Rejected HTTP request reached native")
             # Terminate only this bridge's authenticated SSH transport. The VM is left running.
             control.proc.terminate()
@@ -83,7 +97,7 @@ def collect(owner, out):
             body["observed_at_ms"] = time.time_ns()//1_000_000
             denial, refusal = request(port, "POST", "/api/square/route", body, token)
             record = dict(schema="loadwise-square-live-http/1", transport="IPv4 loopback HTTP to verified QNX over SSH",
-                          status=ready, cases=cases, rejected=protected,
+                          status=ready, cases=cases, rejected=protected, drive_environment=media,
                           disconnect=dict(status=disconnected, http=denial, response=refusal, sequence=control.seq),
                           sources_sha256_lf={k:source_sha256(ROOT/k) for k in SOURCES})
             verify(record)
@@ -98,6 +112,8 @@ def collect(owner, out):
 def verify(data):
     require(data["schema"]=="loadwise-square-live-http/1" and
             data["sources_sha256_lf"]=={k:source_sha256(ROOT/k) for k in SOURCES}, "Wrong producer")
+    require(data.get("drive_environment")==dict(file=HDR,http=200,bytes=(ROOT/HDR).stat().st_size,sha256=sha(ROOT/HDR)),
+            "Local driving environment differs from the registered probe")
     frozen = read(OUTPUT/"native.json")
     ready = data["status"]
     rid = ready["run_id"]

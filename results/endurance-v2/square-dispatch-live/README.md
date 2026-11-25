@@ -34,6 +34,8 @@ The [HTTP and native reply receipt](receipt.json) records a separate live sessio
 
 Closing the test's actual SSH transport made the next POST return HTTP 503 with no additional native sequence. The accompanying checks also exercised a foreign origin, missing session token, altered survey identity and a private file request.
 
+The current session also fetched the registered driving camera environment through the local presenter. The SHA-256 and byte count in `drive_environment` identify the exact HDR response. [Current HTTP and native decision record](receipt.json) · [Earlier four-decision run from release 7884e8c](receipt-7884e8c.json)
+
 ```sh
 python -m operator_ui.check_square_live --check --negative
 python -m operator_ui.check_square_live --record build/square-live-repeat/receipt.json --owner-config <private-operator-config.json> --negative

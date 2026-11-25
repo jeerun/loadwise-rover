@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.judge_workcells import card_files
 from scripts.judge_photo_renditions import LENSES, run as renditions
+from scripts.judge_drive_assets import DIRECTORY as DRIVE_TEXTURES, SUBJECT_COLOR, local_wrappers
 
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
@@ -144,6 +145,29 @@ def stage(out,check,optics=None,gallery=None):
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     for name,raw in card_files(ROOT).items():
         files["submission/"+name]=raw
+    drive_hash=None
+    if not preview and b"function createSquareDriveCamera(" in files["submission/Factory-Square.html"]:
+        drive_dir=ROOT/DRIVE_TEXTURES
+        # The data-URI scripts exist only in the offline handoff.
+        # The original carrier portrait already ships with the gallery.
+        for name,raw in local_wrappers(drive_dir,check=True).items():
+            if name==SUBJECT_COLOR:
+                need(digest(raw)==square["views"]["carrier"]["sha256"],"Carrier lens registration differs")
+                continue
+            scan_text(raw)
+            files[DRIVE_TEXTURES+name]=raw
+        drive_hash=digest((drive_dir/"plates.json").read_bytes())
+        driving="results/endurance-review/factory-square/driving/"
+        practice=load(driving+"practice.json")
+        clip=practice["gameplay"]
+        need(practice["page_sha256"]==digest(files["submission/Factory-Square.html"]) and
+             clip["file"]=="gate-drive.mp4" and clip["mime"].startswith("video/mp4") and
+             2<clip["elapsed_s"]<90,"Gameplay recording does not belong to this driving application")
+        for name,bound in ((clip["file"],clip["sha256"]),("gate-view.jpg",practice["gate_canvas_sha256"])):
+            raw=(ROOT/driving/name).read_bytes()
+            need(digest(raw)==bound,"Unregistered gameplay preview: "+name)
+            scan_text(raw)
+            files[driving+name]=raw
     gate=load(GATE+"isaac/camera.json")
     film=load(GATE+"tour/receipt.json")
     need((preview or square["dimensions"]==[3840,2160]) and gate["dimensions"]==[3840,2160] and
@@ -172,6 +196,8 @@ def stage(out,check,optics=None,gallery=None):
     manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
                   renditions_sha256=digest((gallery/"renditions.json").read_bytes()),
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
+    if drive_hash:
+        manifest["drive_camera_sha256"]=drive_hash
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

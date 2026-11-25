@@ -228,7 +228,8 @@ def public_file(url):
     elif pieces[:2] == ["results","endurance-review"] and len(pieces) > 3:
         folder = ROOT/"results/endurance-review"
         file = folder.joinpath(*pieces[2:])
-        if file.suffix.lower() not in PUBLIC_MEDIA:
+        if (file.suffix.lower() not in PUBLIC_MEDIA
+                and path != "/results/endurance-review/factory-square/drive-plates/square-drive.hdr"):
             return None
     else:
         return None

@@ -74,6 +74,11 @@ def inputs():
     optical["pilotVehicle"]={key:carrier[key] for key in ("contact_half_length_m","wheel_radius_m","steer_limit_rad","steer_rate_rad_s")}
     optical["carrierFinishParts"]={p["name"]:p for p in parts("raised_centered")
                                    if p["name"].startswith("arm_") or p["name"] in ("tray","payload")}
+    plate_path=ROOT/"results/endurance-review/factory-square/drive-plates/plates.json"
+    optical["drivePhotography"]=read(plate_path)
+    check(optical["drivePhotography"]["schema"]=="loadwise-square-drive-plates/1"
+          and set(optical["drivePhotography"]["views"])=={"start","gate","dock"},
+          "The three shipping-aisle cameras require their calibrated, empty-stage capture")
     return site,optical
 
 
@@ -110,7 +115,7 @@ def build(site,art,dispatch):
     assets = ROOT/"assets/factory-optics"
     files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
              "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
-             "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_pilot.js"]
+             "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_pilot.js"]
     values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8")]),
               "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
