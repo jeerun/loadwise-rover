@@ -56,6 +56,9 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
   await until(()=>loaded("finishBase"),"phone-width portrait");
   assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
   await capture("phone");
+  await evaluate("document.querySelector('#openRecoveryStruts').click()");
+  await until(()=>evaluate("document.querySelector('#recoveryFilm').open && document.querySelector('#trial').value==='active-1ms' && document.querySelector('#selfRightPlayer').hasAttribute('src')"),"recovery struts from the jump prototype");
+  assert.ok(await evaluate("!document.querySelector('#finishReview').open"));
   assert.deepEqual(exceptions,[]);
   const receipt={schema:"loadwise-scout-finish-review/1",page_sha256:hash(raw),camera_sha256:hash(await readFile(path.join(folder,"production-camera.json"))),
     studio_sha256:hash(studioBytes),hero_seq:studio.hero.seq,run_id:report.run_id,seq:report.seq,time_s:report.time_s,browser:info.product,offline:true,viewports:[[1500,1000],[390,844]]};

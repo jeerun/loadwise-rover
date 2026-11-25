@@ -14,6 +14,7 @@
     <div class="finishLabels" aria-hidden="true" hidden><span>Revised</span><span>Original</span></div>
   </div><figcaption id="finishCaption"></figcaption></figure>
   <label id="finishSlider" hidden><span>Original</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Fraction of image showing revised bodywork"><span>Revised</span></label>
+  <p class="finishRecovery"><a href="#self-right" id="openRecoveryStruts">Watch the recovery struts right a fallen Scout ↗</a></p>
   <p class="finishSource"><b id="finishStamp"><!-- HERO FRAME --></b> <span>Gazebo host replay · Isaac Sim render</span> <span><!-- RUN --></span></p>
 </section>
 </details>
@@ -26,7 +27,7 @@
 .finishHead h2{font-size:clamp(1.2rem,2vw,1.8rem);margin:0}
 .finishHead button{min-height:2.5rem}
 .finishHead button[aria-pressed=true]{background:#edbf7d;color:#14201e}
-.finishReview figure{margin:0}.finishPhotographs{--split:50%;position:relative;aspect-ratio:16/9;background:#202727;overflow:hidden}
+.finishRecovery{margin:.7rem 0}.finishRecovery a{color:#f4ce96;text-underline-offset:.2em}.finishReview figure{margin:0}.finishPhotographs{--split:50%;position:relative;aspect-ratio:16/9;background:#202727;overflow:hidden}
 .finishPhotographs img,.finishPhotographs #finishOverlay{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .finishPhotographs #finishOverlay{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .finishPhotographs .finishFilm{height:100%;width:100%;position:absolute;inset:0;object-fit:contain;background:#141c1b}
@@ -88,6 +89,9 @@
     panel.open=true;
     requestAnimationFrame(()=>panel.scrollIntoView({block:"start"}));
   }
+  panel.querySelector("#openRecoveryStruts").addEventListener("click",()=>{
+    panel.open=false;
+  });
   window.addEventListener("hashchange",followFragment);
   window.addEventListener("load",followFragment,{once:true});
   panel.addEventListener("toggle",()=>{
