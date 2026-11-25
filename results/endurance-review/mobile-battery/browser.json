@@ -1,0 +1,441 @@
+{
+  "schema": "loadwise-mobile-battery-web/1",
+  "html_sha256": "a26168a67490ed84597260c0f36fa4d248b06663f3820ab65ee1d647aecc9852",
+  "audit_sha256": "708d73d581c0307b91e36ae5e4bcd329a77f8f425a87a7a17370d1e083dc3d93",
+  "views": {
+    "desktop.jpg": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "tick": 1346,
+      "time_s": 13.46,
+      "action": "INSERT",
+      "reason": "READY",
+      "old_surface": "dock",
+      "new_surface": "dock",
+      "mode": "station",
+      "camera": [
+        32.20183929532467,
+        -4.770799999103591,
+        1.15
+      ],
+      "camera_quaternion": [
+        0.5230564322226181,
+        0.1915236833754399,
+        0.28555699798493356,
+        0.779863993474941
+      ],
+      "fov_deg": 36,
+      "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc",
+      "width": 1440,
+      "height": 900,
+      "sha256": "2012d1700e3344c71e76e550b57fa778a8ee20abd190c7f3b09e8a595d6028c6"
+    },
+    "phone.jpg": {
+      "run_id": "mobile-exchange-489c15322302c26e",
+      "tick": 1668,
+      "time_s": 16.68,
+      "action": "HOLD",
+      "reason": "PACK_ID",
+      "old_surface": "dock",
+      "new_surface": "carrier",
+      "mode": "pack",
+      "camera": [
+        31.31847506683126,
+        -4.315537676864307,
+        1.2813937677053824
+      ],
+      "camera_quaternion": [
+        0.4538454744923662,
+        0.12327843343733279,
+        0.23133491785832247,
+        0.8516518472424747
+      ],
+      "fov_deg": 36,
+      "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46",
+      "width": 390,
+      "height": 844,
+      "sha256": "8b2c0a43cd248c5963cecbfb28ac4ac76b5bfdb8d417ca4bf24d9d8a20dfdd76"
+    },
+    "workcell-4k.jpg": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "tick": 2118,
+      "time_s": 21.18,
+      "action": "HOLD",
+      "reason": "DOCK_OPEN",
+      "old_surface": "dock",
+      "new_surface": "carrier",
+      "mode": "station",
+      "camera": [
+        32.71549436103448,
+        -4.770799999835169,
+        1.15
+      ],
+      "camera_quaternion": [
+        0.5230564322226181,
+        0.1915236833754399,
+        0.28555699798493356,
+        0.779863993474941
+      ],
+      "fov_deg": 36,
+      "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc",
+      "width": 3840,
+      "height": 2160,
+      "sha256": "a85a8e562f0a538292c4a04a8618853bcea4c9c0254ae8179365630a8a62e359"
+    },
+    "pack-detail-4k.jpg": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "tick": 1496,
+      "time_s": 14.96,
+      "action": "INSERT",
+      "reason": "READY",
+      "old_surface": "dock",
+      "new_surface": "carrier",
+      "mode": "pack",
+      "camera": [
+        31.13674382644369,
+        -4.005599999467136,
+        1.04
+      ],
+      "camera_quaternion": [
+        0.453845474492366,
+        0.12327843343733275,
+        0.23133491785832247,
+        0.8516518472424747
+      ],
+      "fov_deg": 36,
+      "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc",
+      "width": 3840,
+      "height": 2160,
+      "sha256": "93a1bfabc42927fd1ff7fedad8552fd6dda3f28247baf9de4fec9efbb4dccb3a"
+    }
+  },
+  "trials": {
+    "native": [
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 2,
+        "time_s": 0.02,
+        "action": "HOLD",
+        "reason": "DOCK_OPEN",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          31.659999999999794,
+          -4.7707999999999995,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.19152368337544023,
+          0.28555699798493406,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 488,
+        "time_s": 4.88,
+        "action": "ISOLATE",
+        "reason": "READY",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.19607645523647,
+          -4.770800000000474,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.19152368337544023,
+          0.285556997984934,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 594,
+        "time_s": 5.94,
+        "action": "EXTRACT",
+        "reason": "READY",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.20079250833905,
+          -4.770799999984712,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226182,
+          0.19152368337544032,
+          0.2855569979849341,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 888,
+        "time_s": 8.88,
+        "action": "INDEX",
+        "reason": "READY",
+        "old_surface": "dock",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.201701102876335,
+          -4.770799999103591,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 1346,
+        "time_s": 13.46,
+        "action": "INSERT",
+        "reason": "READY",
+        "old_surface": "dock",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.20183929532467,
+          -4.770799999103591,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 1778,
+        "time_s": 17.78,
+        "action": "DEPART",
+        "reason": "READY",
+        "old_surface": "dock",
+        "new_surface": "carrier",
+        "mode": "station",
+        "camera": [
+          32.201843388001535,
+          -4.770799999834016,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      },
+      {
+        "run_id": "mobile-exchange-26e8085714eff550",
+        "tick": 3300,
+        "time_s": 33,
+        "action": "HOLD",
+        "reason": "DOCK_OPEN",
+        "old_surface": "dock",
+        "new_surface": "carrier",
+        "mode": "station",
+        "camera": [
+          32.75200109441594,
+          -4.770799999835394,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc"
+      }
+    ],
+    "native-wrong-id": [
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 2,
+        "time_s": 0.02,
+        "action": "HOLD",
+        "reason": "DOCK_OPEN",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          31.659999999999794,
+          -4.7707999999999995,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.19152368337544023,
+          0.28555699798493406,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 488,
+        "time_s": 4.88,
+        "action": "ISOLATE",
+        "reason": "READY",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.19607645523647,
+          -4.770800000000474,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.19152368337544023,
+          0.285556997984934,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 594,
+        "time_s": 5.94,
+        "action": "EXTRACT",
+        "reason": "READY",
+        "old_surface": "carrier",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.20079250833905,
+          -4.770799999984712,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226182,
+          0.19152368337544032,
+          0.2855569979849341,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 888,
+        "time_s": 8.88,
+        "action": "INDEX",
+        "reason": "READY",
+        "old_surface": "dock",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.20170110287633,
+          -4.770799999103591,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 1346,
+        "time_s": 13.46,
+        "action": "INSERT",
+        "reason": "READY",
+        "old_surface": "dock",
+        "new_surface": "dock",
+        "mode": "station",
+        "camera": [
+          32.20183929532467,
+          -4.770799999103591,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.1915236833754399,
+          0.28555699798493356,
+          0.779863993474941
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 1668,
+        "time_s": 16.68,
+        "action": "HOLD",
+        "reason": "PACK_ID",
+        "old_surface": "dock",
+        "new_surface": "carrier",
+        "mode": "station",
+        "camera": [
+          32.20186035305003,
+          -4.770799999846016,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.523056432222618,
+          0.19152368337543993,
+          0.2855569979849336,
+          0.7798639934749408
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      },
+      {
+        "run_id": "mobile-exchange-489c15322302c26e",
+        "tick": 3300,
+        "time_s": 33,
+        "action": "HOLD",
+        "reason": "PACK_ID",
+        "old_surface": "dock",
+        "new_surface": "carrier",
+        "mode": "station",
+        "camera": [
+          32.20183921356487,
+          -4.770799999834016,
+          1.15
+        ],
+        "camera_quaternion": [
+          0.5230564322226181,
+          0.19152368337544023,
+          0.28555699798493406,
+          0.7798639934749406
+        ],
+        "fov_deg": 36,
+        "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46"
+      }
+    ]
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

@@ -443,6 +443,13 @@ def expanded_assets(archive,prefix=""):
     if prefix+"results/endurance-v2/battery-exchange/report.json" in archive.namelist():
         studio_code += ("sim/battery_exchange.py","runtime/battery_interlock.cpp","runtime/battery_interlock.py",
                         "runtime/check_battery_interlock.py","gazebo_bridge/battery_exchange.py","gazebo_bridge/battery_exchange_check.py")
+    if prefix+"results/endurance-v2/mobile-battery/report.json" in archive.namelist():
+        studio_code += ("sim/mobile_battery.py","runtime/mobile_battery_qnx.py","runtime/check_mobile_battery_qnx.py","runtime/mobile_battery_timing.py",
+                        "gazebo_bridge/mobile_battery.py","gazebo_bridge/check_mobile_battery.py")
+    if prefix+"submission/Mobile-Battery.html" in archive.namelist():
+        studio_code += ("submission/Mobile-Battery.html","operator_ui/export_mobile_battery.py",
+                        "operator_ui/check_mobile_battery.mjs","operator_ui/static/mobile_battery.html",
+                        "operator_ui/static/mobile_battery.js","operator_ui/static/mobile_battery_optics.js")
     if prefix+"results/endurance-review/mixed-floor/tour/receipt.json" in archive.namelist():
         studio_code += ("operator_ui/capture_dispatch_tour.mjs",)
     grip_code = ()
@@ -849,6 +856,48 @@ def mixed_floor_evidence(archive, files):
         verify_recorded_producer(archive,"operator_ui/capture_dispatch_tour.mjs",tour["producer_sha256_lf"])
     check(b'href="Mixed-Floor.html"' in archive.read(FACTORY_PAGE)
           and b"Mixed-Floor-3D.html#factory" in page,"Missing dispatch and three-vehicle navigation")
+
+
+def mobile_battery_evidence(archive, files):
+    page_path = "submission/Mobile-Battery.html"
+    if page_path not in files:
+        return
+    root = "results/endurance-v2/mobile-battery/"
+    optics = "results/endurance-review/mobile-battery/"
+    page = archive.read(page_path)
+    start = b'<script type="text/plain" id="dataset">'
+    check(page.count(start) == 1, "Missing mobile battery recording in the offline page")
+    packed = page.split(start,1)[1].split(b"</script>",1)[0]
+    embedded = json.loads(gzip.decompress(base64.b64decode(packed, validate=True)))
+    proof = json.loads(archive.read(optics+"browser.json"))
+    mechanics = json.loads(archive.read(root+"report.json"))
+    native = json.loads(archive.read(root+"native-audit.json"))
+    check(proof["html_sha256"] == sha(page) and proof["audit_sha256"] == files[root+"native-audit.json"]["sha256"]
+          and set(proof["trials"]) == {"native","native-wrong-id"} and len(embedded["runs"]) == 2,
+          "Different mobile battery recording or browser receipt")
+    views = {}
+    for name, recorded in zip(("native","native-wrong-id"), embedded["runs"], strict=True):
+        folder = root+name+"/"
+        trial = json.loads(archive.read(folder+"trial.json"))
+        poses = json.loads(gzip.decompress(archive.read(folder+"poses.json.gz")))
+        check(poses == recorded["poses"] and trial["run_id"] == poses["run_id"] ==
+              native["runs"][name]["run_id"] == mechanics["cases"][name]["run_id"] and recorded["mode"] == "QNX"
+              and recorded["audit_sha256"] == proof["audit_sha256"], "Wrong trajectory or native authority in battery page")
+        check(set(recorded["native"]) == {"station","drive"} and
+              native["runs"][name]["trial_sha256"] == files[folder+"trial.json"]["sha256"] and
+              native["runs"][name]["mobile_native_sha256"] == files[folder+"mobile-native.json"]["sha256"] and
+              mechanics["cases"][name]["poses_sha256"] == files[folder+"poses.json.gz"]["sha256"],
+              "Mobile battery physics and command audits refer to different trials")
+        for file,digest in recorded["files"].items():
+            check(files[folder+file]["sha256"] == digest, "Wrong registered battery file: "+folder+file)
+        frames = {f["tick"]:f for f in poses["frames"]}
+        views[poses["run_id"]] = (frames, files[folder+"poses.json.gz"]["sha256"])
+    check({"desktop.jpg","phone.jpg","workcell-4k.jpg","pack-detail-4k.jpg"} <= set(proof["views"]),
+          "Missing battery workcell contact or phone view")
+    for file, view in proof["views"].items():
+        frames,digest = views[view["run_id"]]
+        check(view["sha256"] == files[optics+file]["sha256"] and view["poses_sha256"] == digest and
+              frames[view["tick"]]["time_s"] == view["time_s"], "The battery camera uses different source data: "+file)
 
 
 def factory_camera_evidence(archive,files):
@@ -1322,6 +1371,7 @@ def verify(path):
         capture_core_film.verify_assets(outer.read, video_duration)
         factory_duration = factory_evidence(outer, files)
         mixed_floor_evidence(outer, files)
+        mobile_battery_evidence(outer, files)
         check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
               and manifest["entry"]==FACTORY_PAGE, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))

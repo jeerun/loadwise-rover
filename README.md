@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+**Can the rover leave with its replacement battery?** Drive the four-wheel service carrier into the E dock, follow the old and new 6 kg packs, and inspect the station and driving decisions made on QNX 8.0.0. In the recorded simulation the carrier drove another 1.058 m with the accepted pack. With the wrong ID it stayed at the dock. The experiment uses a dedicated side-loading carrier and the same factory coordinates as the dispatch floor. [Open the mobile battery replay](submission/Mobile-Battery.html) · [Native replies and contact evidence](results/endurance-v2/mobile-battery/native-audit.json)
+
 Choose a factory vehicle, its destination and its route. The offline dispatch desk combines a 733 m² survey with separate, inspectable QNX 8.0 and Gazebo experiments. Select the pallet forklift for pallet handling, the four-wheel carrier for a 30 kg case, or the balancing Scout for the narrow service lane. Each recorded workcell includes its own timeline and measurements. [Open the 3D and 2D dispatch floor](submission/Mixed-Floor-3D.html) · [Forklift, carrier and Scout photographs](submission/Mixed-Floor.html) · [Run an exported assignment](results/endurance-v2/dispatch-sheet/README.md)
 
 ![Isaac RTX photograph of the registered packing workcell with the forklift, cargo carrier and Scout](results/endurance-review/mixed-floor/floor.jpg)

@@ -1,6 +1,12 @@
 # Native QNX session and UDP integration
 
+The archived LoadWise Rover portal records the SHA-256 of this manual at revision `c3d7676710dca40f732f481d3d1c5b72b9830591`. That version begins with the original session owner and build commands. The current manual also covers the later factory workcells. [Open the exact manual cited by the archived portal](QNX_RUNTIME.c3d7676.md)
+
 ## Dispatch and stationary workcells
+
+The valid mobile-exchange trial recorded 3,300 **host monotonic** intervals from the start of the station request through the parsed road-governor reply. P50 was 2.62 ms, P95 was 3.67 ms, P99 was 6.26 ms and the maximum was 14.11 ms. The 100 ms host lease expired zero times in this run. The wrong-ID run had 3,300 intervals with P95 of 2.96 ms. The figures include SSH transport and host-side work. Guest CPU time was unmeasured. Verify the distributions with `python -m runtime.mobile_battery_timing --check`. [Raw timing boundaries and distributions](../results/endurance-v2/mobile-battery/timing.json)
+
+On the mobile service carrier, a station process and a route governor execute on the QNX guest. Each of the 3,300 ticks in a run has one answer from each. The station grant enables the host to submit a departure request to the route governor, which computes the final longitudinal limit. The host runs the bounded actuators and a separate command lease. QNX granted release on the registered ID and withheld it on the wrong-ID trial. [Session adapter](../runtime/mobile_battery_qnx.py) · [Native, pose and contact verifier](../runtime/check_mobile_battery_qnx.py) · [Four-wheel mobile station results](../results/endurance-v2/mobile-battery/native-audit.json)
 
 The operator can follow a decision from an actual QNX process to a physical outcome. Each station's build receipt identifies its world, toolchain and downloaded guest executable. The station runners use their own framed host/guest transport. Neutrino message passing takes place inside the guest. [Station selection and replay](../submission/Mixed-Floor-3D.html) · [Independent workcell records](STATUS.md)
 

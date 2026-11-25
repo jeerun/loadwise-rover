@@ -34,11 +34,17 @@ jobs:
           python -m gazebo_bridge.outbound_dispatch_check --check --negative
           python -m gazebo_bridge.outbound_service_check --check --negative
           python -m gazebo_bridge.dispatch_sheet results/endurance-v2/dispatch-sheet/sheet.json --check --negative
+          python -m gazebo_bridge.dispatch_sheet results/endurance-v2/dispatch-sheet/vehicle-lift/sheet.json --check --negative
           python -m gazebo_bridge.outbound_arm_check --check --negative
           python -m runtime.outbound_arm_qnx_check --check --negative
           python -m gazebo_bridge.check_floor_lift
           python -m gazebo_bridge.battery_exchange_check --check --negative
           python -m runtime.check_battery_interlock --check --negative
+          python -m gazebo_bridge.check_mobile_battery --check --negative
+          python -m runtime.check_mobile_battery_qnx --check --negative
+          python -m runtime.mobile_battery_timing --check
+          python -m operator_ui.export_mobile_battery --check
+          node operator_ui/check_mobile_battery.mjs --check
           python operator_ui/export_mixed_floor.py --check
           python operator_ui/export_mixed_orbit.py --check
           node operator_ui/check_mixed_floor.mjs --check

@@ -1,5 +1,7 @@
 # Next executable work
 
+For the mobile service robot, check the native command journal, physical cassette contacts and wrong-ID refusal from a clean checkout with `python -m runtime.check_mobile_battery_qnx --check --negative`. Then compare its mobile side-loading cassette at deck height with the separate low-mounted, fixed exchange fixture. [Mobile study](../results/endurance-v2/mobile-battery/) · [Low-mounted fixture](../results/endurance-v2/battery-exchange/)
+
 Open the dispatch floor and export a main-aisle sheet assigning the forklift to pallet pickup, the carrier to the belt approach and the Scout to machine service. Run `python -m gazebo_bridge.dispatch_sheet path/to/sheet.json` to check compatibility and trace the three jobs. The archived sheet also includes a native execution receipt. Supplied host and guest commands reproduce each job independently. [Operator desk](../submission/Mixed-Floor-3D.html) · [Replay, execution and five-person handoff](../results/endurance-v2/dispatch-sheet/README.md)
 
 For high shelves, choose **Vehicle lift → 950 mm shelf** and compare **1,200 mm request**. A custom requested height inside the travel limit produces an assignment for a future run. Extending this cell to unloading requires a separable case and measured receiver contact at the shelf. The existing Receiving A trial already demonstrates release and retention at 259 mm and 679 mm. [Whole-vehicle lift](../results/endurance-v2/floor-lift/report.json) · [Receiving A](../results/endurance-v2/shelf/)

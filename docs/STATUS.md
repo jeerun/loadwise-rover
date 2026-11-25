@@ -2,7 +2,9 @@
 
 ## Connected factory and QNX workcells
 
-The installed offline map spans 49.2 × 14.9 m. The site view places the machines and fixtures in a common factory frame. Select a workcell to replay its own Gazebo poses and native command history. Selecting a destination in the browser creates an assignment. The local dispatch launcher executes the qualified combinations with a simulator and a reachable guest. [Dispatch floor](../submission/Mixed-Floor-3D.html) · [Signed-by-content run references and measured dispatch outcomes](../results/endurance-v2/dispatch-sheet/README.md)
+The mobile side-loading retrofit executes approach, docking, an automatic exchange and departure in one continuously advancing Gazebo world. A 26.39 kg carrier and a free 6 kg pack give a 32.39 kg initial traveling mass. Both native trials used 3,300 station decisions and 3,300 road-governor decisions each. With the registered replacement, the station granted departure at 17.78 s and the carrier traveled 1.057996 m. During all 415 moving samples after release, the solver registered tray contact. Peak pack-center error relative to the seat was 4.552 mm. With a mismatched ID, 1,633 hold replies kept the carrier at the dock. A 0.5 ms host-reference study measured 1.057994 m of departure travel. ID, isolation and supply feedback are simulated. [Portable mobile replay](../submission/Mobile-Battery.html) · [Raw trial and native audit](../results/endurance-v2/mobile-battery/native-audit.json)
+
+The installed offline map spans 49.2 × 14.9 m. The site view places the machines and fixtures in a common factory frame. Select a workcell to replay its own Gazebo poses and native command history. Selecting a destination in the browser creates an assignment. The local dispatch launcher executes the qualified combinations with a simulator and a reachable guest. [Dispatch floor](../submission/Mixed-Floor-3D.html) · [Run identities and measured dispatch outcomes](../results/endurance-v2/dispatch-sheet/README.md)
 
 | Experiment | Measured outcome | Native authority and evidence |
 |---|---|---|

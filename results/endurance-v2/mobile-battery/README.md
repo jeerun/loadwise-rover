@@ -29,6 +29,7 @@ From a checkout, inspect the archived physical samples and verify the native wir
 ```sh
 python -m gazebo_bridge.check_mobile_battery --check --negative
 python -m runtime.check_mobile_battery_qnx --check --negative
+python -m runtime.mobile_battery_timing --check
 python -m operator_ui.export_mobile_battery --check
 node operator_ui/check_mobile_battery.mjs --check
 ```

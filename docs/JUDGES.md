@@ -1,5 +1,7 @@
 # Judge’s guide · Robotics & Medical
 
+**Start with the mobile battery exchange.** At 17.78 s the station governor authorized departure. Follow the independently simulated incoming cassette onto the vehicle and compare the wrong-ID trial. The same two native decision services answered in both runs. Open the command journal and compare the host's wheel request, QNX approval and measured vehicle speed at the selected sample. [Mobile carrier replay](../submission/Mobile-Battery.html) · [QNX and contact audit](../results/endurance-v2/mobile-battery/native-audit.json)
+
 Open **Battery exchange** on the factory map. Play the matched cassette, select the wrong-ID recording and scrub to 9.78 s. The pack is physically against the stop in both trials. Read the command below the camera to see why only one sequence can latch and energize. Open **Scope and source** for the session, guest executable and world hashes. The independent guest watchdog test pauses input for 650 ms. [Battery exchange](../submission/Mixed-Floor-3D.html#battery) · [Native QNX evidence](../results/endurance-v2/battery-exchange/native-audit.json)
 
 Choose **Vehicle lift** for the loaded carrier or **Transfer arm** for a free workpiece. The station selector includes both successful and refused operations. Each uses its own physical observations. [Platform boarding and shelf alignment](../submission/Mixed-Floor-3D.html#lift) · [Workpiece transfer and jam](../submission/Mixed-Floor-3D.html#arm)

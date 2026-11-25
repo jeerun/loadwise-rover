@@ -95,10 +95,15 @@ def verify_recorded_trials(extracted, scratch):
         ("outbound-arm","runtime.outbound_arm_qnx_check",["--check","--negative"]),
         ("battery-exchange","gazebo_bridge.battery_exchange_check",["--check","--negative"]),
         ("battery-exchange","runtime.check_battery_interlock",["--check","--negative"]),
+        ("mobile-battery","gazebo_bridge.check_mobile_battery",["--check","--negative"]),
+        ("mobile-battery","runtime.check_mobile_battery_qnx",["--check","--negative"]),
+        ("mobile-battery","runtime.mobile_battery_timing",["--check"]),
         ("floor-lift","gazebo_bridge.check_floor_lift",[]),
     ):
         if (extracted / "results/endurance-v2" / directory / "report.json").is_file():
             subprocess.run([sys.executable,"-m",module,*arguments],cwd=extracted,check=True)
+    if (extracted / "submission/Mobile-Battery.html").is_file():
+        subprocess.run([sys.executable, "-m", "operator_ui.export_mobile_battery", "--check"], cwd=extracted, check=True)
     if (extracted / "submission/Industrial-Scout.html").is_file():
         for exporter, flags in (
             ("export_endurance.py", []),

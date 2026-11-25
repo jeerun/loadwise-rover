@@ -67,6 +67,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     const snap=async name=>{await evaluate("window.scrollTo(0,0)");const pic=await cdp("Page.captureScreenshot",{format:"jpeg",quality:88});
       const image=Buffer.from(pic.data,"base64"),file=label+"-"+name+".jpg";await writeFile(path.join(out,file),image);receipt.images[file]=hash(image)};
     async function verify(actor,time,mode){
+      const service=await evaluate("({hidden:document.getElementById('mobileService').hidden,href:document.getElementById('mobileService').getAttribute('href')})");
+      assert.equal(service.hidden,actor!=="endurance");assert.equal(service.href,"Mobile-Battery.html");
       const v=await read(),index=motion.frames.findIndex(f=>Math.abs(f.time_s-time)<1e-7);
       assert.ok(index>=0);const f=motion.frames[index],p=f.poses[models[actor]][0],row=trace[index];
       assert.equal(v.tick,f.tick);assert.equal(v.view,mode);assert.equal(v.actor,actor);assert.equal(v.overflow,0);

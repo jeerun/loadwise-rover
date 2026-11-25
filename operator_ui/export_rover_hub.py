@@ -75,7 +75,14 @@ class Receipts:
         self.used = {}
 
     def raw(self, path):
-        data = (ROOT / path).read_bytes()
+        if path == "docs/QNX_RUNTIME.md":
+            # The released browser receipt records this path as it existed at c3d7676.
+            # The current manual links readers to the original, byte-identical version.
+            data = (ROOT / "docs/QNX_RUNTIME.c3d7676.md").read_bytes()
+            check(sha(data) == "aef132542f06643eabfb510d3a72af67135b21d678a17b93b7aab76679ebcdb7",
+                  "Historical QNX build manual differs from the released portal source")
+        else:
+            data = (ROOT / path).read_bytes()
         self.used[path] = sha(data)
         return data
 

@@ -1,5 +1,7 @@
 # Assets, attribution and access
 
+The packing-apron photos come from a registered Gazebo pose rendered in Isaac at 3840 × 2160. The original receiving-hall materials and their existing attributions apply. The offline factory map uses baked meshes from that scene, editable Three.js outbound equipment, and the archived Gazebo workcell transforms. The facility overview registers stationary layouts from different commissioning runs. The individual station timeline selects one source run. [Original camera, pose and GPU record](../results/endurance-review/mixed-floor/camera.json) · [Station geometry](../operator_ui/static/outbound_equipment.js) · [Walkthrough frame sources](../results/endurance-review/mixed-floor/tour/receipt.json)
+
 The workcell Scout uses an original editable shoulder-and-drive assembly. One baked link-local mechanism supplies the Three.js inspection and the three 3840 × 2160 Isaac viewpoints. All photographs retain their Gazebo run identity, camera and material hashes. [Sources, geometry and camera receipts](../results/shoulder-transfer/service-finish/README.md)
 
 The Scout’s powder coat, rubber and brushed metal use original procedural normal and roughness maps. The material manifest identifies which surfaces use each finish and the hashes of the maps. [Editable material generator](../operator_ui/bake_scout_finishes.py) · [Material definitions](../assets/factory-optics/rover-finish-v1/materials.json)

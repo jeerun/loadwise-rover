@@ -1,5 +1,7 @@
 # Private reviewer walkthrough
 
+For a one-minute review of QNX control, open the drive-in battery exchange. Follow the incoming 6 kg pack to the backstop, then scrub to 17.78 s and watch it leave with the carrier. Select **Wrong pack ID** and inspect the station reply at 16.68 s. The two trials used the same mechanics. Open the command details to see which guest process controlled the exchange and which approved driving. [Drive-in battery exchange](Mobile-Battery.html) · [Native replies, pack support and measured travel](../results/endurance-v2/mobile-battery/native-audit.json)
+
 Start with the factory dispatch floor for selectable routes, shelf elevations and three native workcells in Outbound E. Inspect the actual robot response to an unreachable lift height, wrong replacement battery or jammed gripper. Record the run ID from the inspector before comparing individual samples. [Factory map](Mixed-Floor-3D.html) · [QNX station fixtures](../results/endurance-v2/battery-exchange/native-fixtures.json)
 
 From the downloaded checkout, open `submission/index.html` locally in Chrome or Edge. The desk should identify the data as recorded simulation. Run this review on a second computer and record its OS, browser, checkout revision and outcome. The links below identify what to check. [Factory desk](index.html#floor) · [Film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
