@@ -1,0 +1,37 @@
+{
+  "schema": "loadwise-factory-traffic/1",
+  "status": "passed",
+  "run_id": "traffic-0b5646146d8b1bcc",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "mode": "rolling",
+  "priority": "a",
+  "utc": "2026-11-24T23:57:43+00:00",
+  "execution": "LIVE QNX",
+  "coupling": "Synchronous: physics waits for the native decision at each control sample",
+  "source_sha256_lf": "b9baeda1f892f08e2bb7ca7be44e38135bdfc1fc6847d4602d2580c07997f5c6",
+  "adapter_sha256_lf": "361ac3ef4cfee3f0b7c180088dd2b6cf7b4b882c769b3f5236b0dc5db702289c",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "traffic_deployment_sha256": "656e7800a97d29f7a65d853518c59fa646328c96bbff6b055194b6a05adf8042",
+  "guest_binary_sha256": "631accc03257e15263f492903d4977814a137436d9da858cd7738154ca01c35b",
+  "guest_pid": 111202327,
+  "ready": "LWTRAFFIC1 READY traffic-0b5646146d8b1bcc endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "pidin_threads": [
+    "     pid tid name                         thread name          STATE          Blocked                     ",
+    "111202327   1 ory_traffic-631accc03257e152 1                    REPLY          167949                      "
+  ],
+  "exchange_sha256": "e7c7d9945d4351470e5dc9e15e772aba60fc5053e62e5c1f9e1a1ae69fad92d2",
+  "process_exit": 0,
+  "responses": 585,
+  "ended_utc": "2026-11-24T23:57:51+00:00",
+  "host_roundtrip_ms": {
+    "p50": 1.2713999894913286,
+    "p95": 1.6308999911416322,
+    "max": 2.1899999992456287
+  }
+}

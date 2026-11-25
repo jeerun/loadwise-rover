@@ -1,0 +1,41 @@
+{
+  "schema": "loadwise-passing-trial/1",
+  "run_id": "traffic-14b979d9d20fcfdf",
+  "mode": "rolling",
+  "priority": "a",
+  "blocked_bay": true,
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "profile": "low_centered",
+  "plant": "Gazebo Harmonic Sim8/DART",
+  "control": "QNX 8.0",
+  "step_s": 0.001,
+  "sample_period_s": 0.02,
+  "total_samples": 351,
+  "status": "PASS",
+  "dock_times_s": [
+    null,
+    null
+  ],
+  "makespan_s": null,
+  "min_clearance_m": 6.380653039716886,
+  "min_static_clearance_m": 0.35969567910000755,
+  "predicted_pass_clearance_m": 0.40939135820199585,
+  "encounter_min_mps": {
+    "a": null,
+    "b": null
+  },
+  "encounter_stopped_s": {
+    "a": 0.0,
+    "b": 0.0
+  },
+  "route_lengths_m": {
+    "a": 1.4446795136375443,
+    "b": 1.4446795136375443
+  },
+  "files": {
+    "trace.csv": "42caafab631ccc022c044d54754346ae6c9f099958dd2f0f7ee43bf6acf78a7f",
+    "poses.json.gz": "9bded224baf2fc303bb49e3194f9fdfecc2261e8a14a3f04abdd32e711ee9158",
+    "world.sdf": "1c17054c6d1a4a1556dac76540ff66908c1024095582895ae8df8f72045af438"
+  }
+}
