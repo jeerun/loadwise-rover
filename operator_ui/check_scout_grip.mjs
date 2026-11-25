@@ -73,8 +73,27 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
   await until(()=>evaluate("!document.querySelector('#film').seeking"),"mobile film seek");
   assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(await seen(),inspect);await snap("mobile.jpg");
+  let transfer;
+  if(record.kind==="industrial"){
+    const declared=JSON.parse(await readFile("results/shoulder-transfer/review.json"));
+    assert.deepEqual(await evaluate("JSON.parse(document.getElementById('relayData').textContent)"),declared);
+    await evaluate("document.querySelector('a[href=\"#transfer\"]').click();document.querySelector('#relayEvent').selectedIndex=6;document.querySelector('#relayEvent').dispatchEvent(new Event('change'))");
+    await until(()=>evaluate("location.hash==='#transfer' && document.getElementById('relayContact').textContent==='Receiving stand'"),"case fully supported after withdrawal");
+    const travel=await evaluate("document.querySelector('#relayX').textContent");
+    assert.equal(travel,declared.source.metrics.case_transport_m.toFixed(3)+" m");
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#relayTrials tr'), r=>r.lastElementChild.textContent)"),["Receiver supports case","Receiver supports case","Case stayed at pickup"]);
+    await evaluate("document.getElementById('transfer').scrollIntoView({block:'start',behavior:'instant'})");
+    await snap("transfer-phone.jpg");
+    await cdp("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    await evaluate("document.querySelector('#relayEvent').selectedIndex=3;document.querySelector('#relayEvent').dispatchEvent(new Event('change'));document.getElementById('transfer').scrollIntoView({block:'start',behavior:'instant'})");
+    assert.equal(await evaluate("document.querySelector('#relayContact').textContent"),"Left pad + Right pad");
+    await snap("transfer.jpg");
+    const moment=await evaluate("Number(document.querySelector('#relayFrame').value)");
+    await click("relayPlay");await until(()=>evaluate("Number(document.querySelector('#relayFrame').value)>"+moment),"advance recorded transfer");await click("relayPlay");
+    transfer={run_id:declared.run_id,review_sha256:hash(await readFile("results/shoulder-transfer/review.json")),released_on_receiver:true};
+  }
   assert.deepEqual(exceptions,[]);
   const result={schema:"loadwise-pickup-browser/1",kind:record.kind,run_id:record.run_id,page_sha256:hash(bytes),browser:info.product,offline:true,
-    windows_px:[[1600,1000],[390,844]],poster:inspect,return_frame:witness,film_sha256:record.media.movie.sha256};
+    windows_px:[[1600,1000],[390,844]],poster:inspect,return_frame:witness,film_sha256:record.media.movie.sha256,...(transfer?{transfer}:{})};
   await writeFile(path.join(out,"receipt.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
 });

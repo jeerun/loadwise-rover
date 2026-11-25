@@ -1,0 +1,93 @@
+
+<section id="transfer" aria-labelledby="transferTitle">
+  <div class="relayHead"><div><p>Host reference · Gazebo Sim / DART</p><h2 id="transferTitle">From stand to stand</h2></div>
+    <output id="relayClock" for="relayFrame"></output></div>
+  <p>The two-wheel Scout grips a free 1 kg case, carries it backwards and leaves it on the receiving stand. Follow the case and wheel axle in the recorded side view.</p>
+  <canvas id="relayDrawing" aria-label="Side view of the recorded case, wheel axle, pickup stand and receiving stand"></canvas>
+  <div class="relayControls"><button id="relayPlay" type="button">Play transfer</button>
+    <label class="sr" for="relayFrame">Transfer frame</label><input id="relayFrame" type="range" min="0" step="1" value="0">
+    <label class="sr" for="relayEvent">Jump to a recorded event</label><select id="relayEvent" aria-label="Recorded transfer events"></select></div>
+  <dl class="relayValues"><div><dt>Case displacement</dt><dd id="relayX"></dd></div>
+    <div><dt>Clearance above stands</dt><dd id="relayZ"></dd></div><div><dt>Measured contact</dt><dd id="relayContact"></dd></div></dl>
+  <details><summary>Trial results and control source</summary><p>Host control issued finite wheel torques and arm efforts for these three runs. The QNX lift recording above has its own run ID.</p><div class="massTable"><table><thead><tr><th>Trial</th><th>Case travel</th><th>Placement</th></tr></thead><tbody id="relayTrials"></tbody></table></div><p id="relaySource"></p></details>
+</section>
+<style>
+#transfer{background:#1d272b;color:#f0f3ef;padding:clamp(16px,2vw,30px);border-left:3px solid #fc9658;margin:1.65rem 0;scroll-margin:1rem}
+#transfer>.relayHead{display:flex;justify-content:space-between;align-items:end;gap:12px}
+#transfer h2{color:white;margin:.2rem 0 .5rem}#transfer .relayHead p{font:600 .78rem Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:#9ecac6}
+#transfer>p,#transfer details p{max-width:80ch;color:#d0d9d8;line-height:1.45;margin:.45rem 0}
+#relayClock,.relayValues dd{font:600 1.08rem Consolas,monospace;color:#ffae79}
+#relayDrawing{display:block;width:100%;height:clamp(215px,25vw,345px);background:#152027;border:1px solid #435057;margin:.85rem 0 0}
+.relayControls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.7rem 0}
+.relayControls input{flex:1;min-width:65px;accent-color:#f58b54}.relayControls select,.relayControls button{background:#29353a;color:white;border:1px solid #738083;border-radius:2px;padding:.4rem}
+#relayPlay{background:#ffa569;color:#1b2628;font-weight:650}
+#transfer .relayValues{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding:.7rem 0;border-top:1px solid #576168}
+#transfer .relayValues div{display:block;border:0;padding:0}.relayValues dd{margin:.25em 0 0!important}.relayValues dt{color:#bdcbca;font-size:.86rem}
+#transfer summary{cursor:pointer;font-weight:600}#transfer th,#transfer td{color:#ebf0ed;border-color:#49565c;text-align:left}
+@media(max-width:570px){#transfer .relayValues{grid-template-columns:1fr 1fr}#transfer .relayValues div:last-child{grid-column:1/-1}#relayEvent{flex:1 0 100%}#relayDrawing{height:215px}}
+</style>
+<script id="relayData" type="application/json"><!-- TRANSFER RECORD --></script>
+<script>
+(()=>{
+  "use strict";
+  const section=document.getElementById("transfer");
+  const data=JSON.parse(document.getElementById("relayData").textContent);
+  const frames=data.frames,el=id=>document.getElementById(id);
+  const slider=el("relayFrame"),events=el("relayEvent"),canvas=el("relayDrawing");
+  const m=data.source.metrics, start=frames[0], end=frames.at(-1);
+  const studioEvents=[
+    ["Pickup stand",start.time_s],["Both pads grip",m.grip_first_bilateral_s],
+    ["Clear of pickup",m.source_final_contact_s+.04],
+    ["In transit",(m.source_final_contact_s+m.receiver_first_contact_s)/2],
+    ["First receiver contact",m.receiver_first_contact_s],["Released",m.last_pad_contact_s+.04],["Withdrawn",end.time_s]
+  ];
+  const indices=studioEvents.map(([,t])=>{const i=frames.findIndex(f=>f.time_s>=t);return i<0?frames.length-1:i;});
+  for(const [i,[name]] of studioEvents.entries()) events.add(new Option(name,String(indices[i])));
+  slider.max=String(frames.length-1);
+  let frame=indices[3],playing=false,raf=0,epoch=0,from=0;
+  function draw(f){
+    const width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+    if(!width||!height)return;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    const c=canvas.getContext("2d");c.scale(dpr,dpr);
+    const left=Math.min(data.receiver_x_m-data.receiver_span_x_m/2,...frames.map(row=>row.axle_x_m))-.19;
+    const right=data.source_x_m+data.source_span_x_m/2+.14;
+    const top=Math.max(...frames.map(row=>row.case_xyz_m[2]))+.16;
+    const scale=Math.min((width-28)/(right-left),(height-36)/top);
+    const x=v=>(width-scale*(right-left))/2+(v-left)*scale,y=v=>height-24-v*scale;
+    c.font="13px system-ui";c.lineWidth=1;c.strokeStyle="#45545b";c.beginPath();c.moveTo(10,y(0));c.lineTo(width-10,y(0));c.stroke();
+    function stand(cx,span,name,contact){
+      const sy=y(data.support_z_m),a=x(cx-span/2),b=x(cx+span/2);
+      c.fillStyle=contact?"#88cbc0":"#7c9095";c.fillRect(a,sy,b-a,4);
+      c.fillStyle="#51636a";for(const t of [.12,.88])c.fillRect(a+t*(b-a),sy+4,3,y(0)-sy-4);
+      c.fillStyle="#d7e3df";c.textAlign="center";c.fillText(name,x(cx),sy+19);
+    }
+    stand(data.receiver_x_m,data.receiver_span_x_m,"Receiving",f.receiver_contact);stand(data.source_x_m,data.source_span_x_m,"Pickup",f.source_contact);
+    c.beginPath();for(let i=0;i<=frame;i++){const [cx,,cz]=frames[i].case_xyz_m;i?c.lineTo(x(cx),y(cz)):c.moveTo(x(cx),y(cz));}
+    c.strokeStyle="#ebae6b";c.setLineDash([3,3]);c.stroke();c.setLineDash([]);
+    const [cx,,cz]=f.case_xyz_m, cw=data.case_size_m[0]*scale,ch=data.case_size_m[2]*scale;
+    c.fillStyle="#f59150";c.fillRect(x(cx)-cw/2,y(cz)-ch/2,cw,ch);
+    c.strokeStyle="#382a21";c.strokeRect(x(cx)-cw/2,y(cz)-ch/2,cw,ch);
+    c.fillStyle="#8cd9da";c.beginPath();c.arc(x(f.axle_x_m),y(f.body_z_m),4,0,2*Math.PI);c.fill();
+    c.textAlign="left";c.fillStyle="#b9d4d6";c.fillText("Wheel axle",x(f.axle_x_m)+8,y(f.body_z_m)+4);
+  }
+  function inspect(i){
+    frame=Math.max(0,Math.min(frames.length-1,i));const f=frames[frame];slider.value=String(frame);
+    const contacts=[f.source_contact&&"Pickup stand",f.receiver_contact&&"Receiving stand",f.left_pad&&"Left pad",f.right_pad&&"Right pad"].filter(Boolean);
+    el("relayClock").textContent=f.time_s.toFixed(2)+" s";el("relayX").textContent=Math.abs(f.case_xyz_m[0]-start.case_xyz_m[0]).toFixed(3)+" m";
+    el("relayZ").textContent=(1000*f.case_clearance_m).toFixed(1)+" mm";el("relayContact").textContent=contacts.join(" + ")||"No sampled contact";
+    let j=0;while(j+1<indices.length&&indices[j+1]<=frame)j++;events.selectedIndex=j;
+    slider.setAttribute("aria-valuetext",f.time_s.toFixed(2)+" seconds");draw(f);
+  }
+  function pause(){playing=false;cancelAnimationFrame(raf);el("relayPlay").textContent=frame===frames.length-1?"Replay transfer":"Play transfer";}
+  function animate(now){const t=from+(now-epoch)/1000;let i=frame;while(i+1<frames.length&&frames[i+1].time_s<=t)i++;
+    inspect(i);if(i===frames.length-1){pause();return;}raf=requestAnimationFrame(animate);}
+  el("relayPlay").onclick=()=>{if(playing){pause();return;}if(frame===frames.length-1)inspect(0);playing=true;from=frames[frame].time_s;epoch=performance.now();el("relayPlay").textContent="Pause";raf=requestAnimationFrame(animate);};
+  slider.oninput=()=>{inspect(Number(slider.value));pause();};events.onchange=()=>{inspect(Number(events.value));pause();};
+  new ResizeObserver(()=>draw(frames[frame])).observe(canvas);document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
+  for(const [label,trial] of [["Opposed grip",data.source],["Finer timestep",data.repeat],["Hands open",data.open_control]]){
+    const row=el("relayTrials").insertRow();for(const value of [label+" · "+(1000*trial.timestep_s)+" ms",trial.metrics.case_transport_m.toFixed(3)+" m",trial.gates.independent_receiver_support?"Receiver supports case":"Case stayed at pickup"])row.insertCell().textContent=value;
+  }
+  el("relaySource").textContent=data.mode+" · "+data.run_id;inspect(frame);
+})();
+</script>

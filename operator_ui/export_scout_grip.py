@@ -118,6 +118,18 @@ def build(guided=False, industrial=False):
         "/* APP */": app,
     }
     html = (STATIC / "scout_grip.html").read_text("utf-8")
+    if industrial:
+        review_path = ROOT / "results/shoulder-transfer/review.json"
+        review = json.loads(review_path.read_bytes())
+        for key in ("source", "repeat", "open_control"):
+            trial = review[key]
+            receipt = review_path.parent / trial["folder"] / "receipt.json"
+            require(digest(receipt.read_bytes()) == trial["receipt_sha256"], "Changed transfer receipt")
+            require(json.loads(receipt.read_bytes())["run_id"] == trial["run_id"], "Wrong transfer run")
+        payload = json.dumps(review, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+        transfer = (STATIC / "shoulder_transfer.html").read_text("utf8").replace("<!-- TRANSFER RECORD -->", payload)
+        html = html.replace('<section class="events">', transfer + '\n<section class="events">')
+        html = html.replace('floor ↗</a></header>', 'floor ↗</a><a href="#transfer">Stand-to-stand transfer</a></header>')
     for marker, content in values.items():
         require(html.count(marker) == 1, "Missing or repeated grip template marker " + marker)
         html = html.replace(marker, content)
