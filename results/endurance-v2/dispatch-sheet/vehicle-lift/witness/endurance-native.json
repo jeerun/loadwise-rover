@@ -1,0 +1,43 @@
+{
+  "build": {
+    "schema": "loadwise-floor-lift-build/1",
+    "target": "QNX 8.0 x86_64",
+    "elf_sha256": "b03a559849061f24a381937eab1f7f63803306dd12f9a0086d9f1c31247c244d",
+    "toolchain": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Ibuild/floor-lift-qnx",
+      "runtime/floor_lift.cpp",
+      "-o",
+      "build/floor-lift-qnx/arbiter"
+    ],
+    "header_sha256": "349cecd9ee6d07aeb7d12e96f8f7b9e076e2ddfa36927567d1306d02d9730908",
+    "world_hashes": {
+      ".001": "e80c4e40bf04df770a7549a3758ce0123c3b2996200ed8ca57ccf807684b1199",
+      ".0005": "b1b3bbd3f3936e304e2dc1624e99f842299fba544bc95857291407a6d41274d8"
+    },
+    "plan_sha256": "cd9581be16a97387e519c484ed0df01ae33d08b2e74168f8bbbf5c4ab5a54ca3",
+    "source_sha256_lf": {
+      "runtime/floor_lift.cpp": "724fd8c3dcf40e5fabb6326cd1156109ec4fd45ff7ad5495fb83aee230951b50",
+      "runtime/floor_lift_station.py": "8a356c713edd62eb37be665eac55204025282e4ac853b4df8d690e86b0033565",
+      "sim/floor_lift.py": "45d787db41cfb63e227387d26dd6c26507d55ddfd10821ae739f02ce2e37dee2"
+    }
+  },
+  "world_sha256": "e80c4e40bf04df770a7549a3758ce0123c3b2996200ed8ca57ccf807684b1199",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "target_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "downloaded_guest_elf_sha256": "b03a559849061f24a381937eab1f7f63803306dd12f9a0086d9f1c31247c244d",
+  "invalid_world_exit": 6,
+  "run_id": "floor-lift-dedd3a9d326cc32e",
+  "ingress_pid": 140935192,
+  "arbiter_pid": 140926999,
+  "end_line": "LWFL1 END floor-lift-dedd3a9d326cc32e 850"
+}

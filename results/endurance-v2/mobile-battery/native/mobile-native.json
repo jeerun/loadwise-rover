@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-mobile-battery-control/1",
+  "run_id": "mobile-exchange-26e8085714eff550",
+  "world_sha256": "0a9e5ee5af65a976250639b04418f01edc894f3c034744c1e84a9bb2919dc7a5",
+  "mode": "QNX",
+  "samples": 3300,
+  "status": "complete",
+  "departure_latched": true,
+  "route_parameters": {
+    "mass_kg": 32.39,
+    "com_m": [
+      0.005805186786045073,
+      -0.0002778635381290522,
+      0.16378619944427292
+    ],
+    "support_half_m": [
+      0.385,
+      0.265
+    ],
+    "friction_mu": 0.86,
+    "drive_force_n": 132.0,
+    "brake_force_n": 198.0
+  },
+  "host_lease_ms": 100,
+  "adapter_sha256_lf": "7256240e2aae46541b7eceb9f5f505e23c8ba507f2965b4ef18dbd72ba2618d8",
+  "registered_files": {
+    "mobile-control.jsonl.gz": "021e88b3cb1c2803f182994f1b30dd38995c2c29f80de4ac5b14757a5fd5445e",
+    "station-control/native.json": "bd9f1112ba9b440ae4c7a2032c0864e0974da83875cd33527e42e23030861f5e",
+    "station-control/wire.jsonl.gz": "c1800f2d170f8ed8e5caf8fd1ec334545d075cc01cb84055eb021ac0ef09f88a",
+    "drive-control/native.json": "8689f8d78eb9319bd96a7aa8b0d7c5a3cf2c5f6d60ea17a6bb909ec9221e6614",
+    "drive-control/interactions.jsonl.gz": "cafbcef6ddbe5c8da35e7db773cb8aa7d7bf011d596536697cee6fcc46f898dd"
+  }
+}

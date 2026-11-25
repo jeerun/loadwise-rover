@@ -1,0 +1,302 @@
+{
+  "schema": "loadwise-mobile-battery-audit/1",
+  "runs": {
+    "host-0p5ms": {
+      "run_id": "mobile-exchange-ef1f78ce87c316f0",
+      "mode": "HOST REFERENCE",
+      "wrong_id": false,
+      "outcome": "COMPLETE",
+      "trial_sha256": "1b2b8daae6da609bd6d33ea9e41cb56801b7e761577f1b9209aef8109057744f",
+      "mobile_native_sha256": "3762910c044cbab954b4d54924aaea38d35cf10ec76e574ea4226b0ee21199ff",
+      "physical_samples": 3300,
+      "source_pose_frames": 1650,
+      "native_replies": 0,
+      "loaded_mass_kg": 32.39,
+      "free_pack_mass_kg": 6.0,
+      "approach_native_motion_samples": 0,
+      "departure_native_motion_samples": 0,
+      "first_station_dock": {
+        "seq": 487,
+        "time_s": 4.87,
+        "x_m": 30.73070936112888
+      },
+      "first_release": {
+        "time_s": 17.78,
+        "x_m": 30.742006213319637,
+        "old_x_m": 30.156150330084362,
+        "old_y_m": -3.2474409482874544,
+        "seq": 1778
+      },
+      "departure_travel_m": 1.057994,
+      "exit_x_m": 31.800001,
+      "max_postrelease_new_seat_error_m": 0.004573,
+      "max_postrelease_old_motion_m": 0.0,
+      "new_tray_contact_moving_samples": 415,
+      "postrelease_moving_samples": 415,
+      "id_refusal_samples": 0,
+      "host_expired_samples": 0,
+      "guest_last_observed_pulses": 0,
+      "physical_gates": {
+        "approach_on_wheels": true,
+        "all_station_actions": true,
+        "departure_physically_authorized": true,
+        "drove_clear": true,
+        "settled_at_exit": true,
+        "replacement_carried": true,
+        "old_pack_left": true
+      },
+      "action_changes": [
+        {
+          "seq": 1,
+          "time_s": 0.01,
+          "action": "HOLD",
+          "reason": "DOCK_OPEN"
+        },
+        {
+          "seq": 487,
+          "time_s": 4.87,
+          "action": "ISOLATE",
+          "reason": "READY"
+        },
+        {
+          "seq": 500,
+          "time_s": 5.0,
+          "action": "UNLOCK",
+          "reason": "READY"
+        },
+        {
+          "seq": 593,
+          "time_s": 5.93,
+          "action": "EXTRACT",
+          "reason": "READY"
+        },
+        {
+          "seq": 887,
+          "time_s": 8.87,
+          "action": "INDEX",
+          "reason": "READY"
+        },
+        {
+          "seq": 1346,
+          "time_s": 13.46,
+          "action": "INSERT",
+          "reason": "READY"
+        },
+        {
+          "seq": 1668,
+          "time_s": 16.68,
+          "action": "LATCH",
+          "reason": "READY"
+        },
+        {
+          "seq": 1760,
+          "time_s": 17.6,
+          "action": "ENERGIZE",
+          "reason": "READY"
+        },
+        {
+          "seq": 1778,
+          "time_s": 17.78,
+          "action": "DEPART",
+          "reason": "READY"
+        },
+        {
+          "seq": 1780,
+          "time_s": 17.8,
+          "action": "HOLD",
+          "reason": "VEHICLE_MOVING"
+        }
+      ]
+    },
+    "native": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "mode": "QNX",
+      "wrong_id": false,
+      "outcome": "COMPLETE",
+      "trial_sha256": "2598ff23227a2c70fba48e65b103bc3a4ebdc9cfdb705103aa94246fc14eeb76",
+      "mobile_native_sha256": "94e183fa3b4c833003c084f43c943cdbaedb6d793ce5261cb1099439b83418e1",
+      "physical_samples": 3300,
+      "source_pose_frames": 1650,
+      "native_replies": 6600,
+      "loaded_mass_kg": 32.39,
+      "free_pack_mass_kg": 6.0,
+      "approach_native_motion_samples": 287,
+      "departure_native_motion_samples": 287,
+      "first_station_dock": {
+        "seq": 487,
+        "time_s": 4.87,
+        "x_m": 30.73069405796992
+      },
+      "first_release": {
+        "time_s": 17.78,
+        "x_m": 30.74200651538758,
+        "old_x_m": 30.156168942903445,
+        "old_y_m": -3.247425999606542,
+        "seq": 1778
+      },
+      "departure_travel_m": 1.057996,
+      "exit_x_m": 31.800002,
+      "max_postrelease_new_seat_error_m": 0.004552,
+      "max_postrelease_old_motion_m": 0.0,
+      "new_tray_contact_moving_samples": 415,
+      "postrelease_moving_samples": 415,
+      "id_refusal_samples": 0,
+      "host_expired_samples": 0,
+      "guest_last_observed_pulses": 658,
+      "physical_gates": {
+        "approach_on_wheels": true,
+        "all_station_actions": true,
+        "departure_physically_authorized": true,
+        "drove_clear": true,
+        "settled_at_exit": true,
+        "replacement_carried": true,
+        "old_pack_left": true
+      },
+      "action_changes": [
+        {
+          "seq": 1,
+          "time_s": 0.01,
+          "action": "HOLD",
+          "reason": "DOCK_OPEN"
+        },
+        {
+          "seq": 487,
+          "time_s": 4.87,
+          "action": "ISOLATE",
+          "reason": "READY"
+        },
+        {
+          "seq": 500,
+          "time_s": 5.0,
+          "action": "UNLOCK",
+          "reason": "READY"
+        },
+        {
+          "seq": 593,
+          "time_s": 5.93,
+          "action": "EXTRACT",
+          "reason": "READY"
+        },
+        {
+          "seq": 887,
+          "time_s": 8.87,
+          "action": "INDEX",
+          "reason": "READY"
+        },
+        {
+          "seq": 1346,
+          "time_s": 13.46,
+          "action": "INSERT",
+          "reason": "READY"
+        },
+        {
+          "seq": 1668,
+          "time_s": 16.68,
+          "action": "LATCH",
+          "reason": "READY"
+        },
+        {
+          "seq": 1760,
+          "time_s": 17.6,
+          "action": "ENERGIZE",
+          "reason": "READY"
+        },
+        {
+          "seq": 1778,
+          "time_s": 17.78,
+          "action": "DEPART",
+          "reason": "READY"
+        },
+        {
+          "seq": 1780,
+          "time_s": 17.8,
+          "action": "HOLD",
+          "reason": "VEHICLE_MOVING"
+        }
+      ]
+    },
+    "native-wrong-id": {
+      "run_id": "mobile-exchange-489c15322302c26e",
+      "mode": "QNX",
+      "wrong_id": true,
+      "outcome": "WRONG_ID_BLOCKED",
+      "trial_sha256": "c38627ecf7408aafd707f68ec9532a5eb5f147352bea1122218bb13717fe55cf",
+      "mobile_native_sha256": "d046d04b1fa2a5f104c98bd1037f3001dcc10a54868853066602112b89dfe835",
+      "physical_samples": 3300,
+      "source_pose_frames": 1650,
+      "native_replies": 6600,
+      "loaded_mass_kg": 32.39,
+      "free_pack_mass_kg": 6.0,
+      "approach_native_motion_samples": 287,
+      "departure_native_motion_samples": 0,
+      "first_station_dock": {
+        "seq": 487,
+        "time_s": 4.87,
+        "x_m": 30.73069405796992
+      },
+      "first_release": null,
+      "departure_travel_m": 0.0,
+      "exit_x_m": 30.741998,
+      "max_postrelease_new_seat_error_m": null,
+      "max_postrelease_old_motion_m": null,
+      "new_tray_contact_moving_samples": 0,
+      "postrelease_moving_samples": 0,
+      "id_refusal_samples": 1633,
+      "host_expired_samples": 0,
+      "guest_last_observed_pulses": 599,
+      "physical_gates": {
+        "approach_on_wheels": true,
+        "all_station_actions": false,
+        "departure_physically_authorized": false,
+        "drove_clear": false,
+        "settled_at_exit": false,
+        "replacement_carried": false,
+        "old_pack_left": false
+      },
+      "action_changes": [
+        {
+          "seq": 1,
+          "time_s": 0.01,
+          "action": "HOLD",
+          "reason": "DOCK_OPEN"
+        },
+        {
+          "seq": 487,
+          "time_s": 4.87,
+          "action": "ISOLATE",
+          "reason": "READY"
+        },
+        {
+          "seq": 500,
+          "time_s": 5.0,
+          "action": "UNLOCK",
+          "reason": "READY"
+        },
+        {
+          "seq": 593,
+          "time_s": 5.93,
+          "action": "EXTRACT",
+          "reason": "READY"
+        },
+        {
+          "seq": 887,
+          "time_s": 8.87,
+          "action": "INDEX",
+          "reason": "READY"
+        },
+        {
+          "seq": 1346,
+          "time_s": 13.46,
+          "action": "INSERT",
+          "reason": "READY"
+        },
+        {
+          "seq": 1668,
+          "time_s": 16.68,
+          "action": "HOLD",
+          "reason": "PACK_ID"
+        }
+      ]
+    }
+  }
+}

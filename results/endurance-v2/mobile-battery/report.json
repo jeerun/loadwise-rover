@@ -1,0 +1,110 @@
+{
+  "schema": "loadwise-mobile-battery-mechanics/1",
+  "cases": {
+    "native": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "mode": "native-lockstep",
+      "poses_sha256": "5d0ec5c0fa27f400639b1d804182df626f66ceb96d360095b553c877deac10cc",
+      "step_s": 0.001,
+      "outcome": "DRIVE_OUT",
+      "first_action_s": {
+        "ISOLATE": 4.87,
+        "UNLOCK": 5.0,
+        "EXTRACT": 5.93,
+        "INDEX": 8.87,
+        "INSERT": 13.46,
+        "LATCH": 16.68,
+        "ENERGIZE": 17.6,
+        "DEPART": 17.78
+      },
+      "approach_m": 1.030694,
+      "onward_m": 1.057996,
+      "exit_x_m": 31.800002,
+      "wheel_moving_pose_count": 207,
+      "new_on_vehicle": 207,
+      "old_on_station": 207,
+      "max_seat_xy_m": 0.0045524,
+      "max_seat_z_m": 0.0,
+      "max_old_motion_m": 9.8e-06,
+      "refused_samples": 0,
+      "powered_roller_samples": {
+        "outgoing": 294,
+        "replacement": 322
+      },
+      "peak_roller_effort_n": {
+        "outgoing": 28.75,
+        "replacement": 28.75
+      }
+    },
+    "native-wrong-id": {
+      "run_id": "mobile-exchange-489c15322302c26e",
+      "mode": "native-lockstep",
+      "poses_sha256": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46",
+      "step_s": 0.001,
+      "outcome": "WRONG_ID_BLOCKED",
+      "first_action_s": {
+        "ISOLATE": 4.87,
+        "UNLOCK": 5.0,
+        "EXTRACT": 5.93,
+        "INDEX": 8.87,
+        "INSERT": 13.46
+      },
+      "approach_m": 1.030694,
+      "onward_m": 0.0,
+      "exit_x_m": 30.741998,
+      "wheel_moving_pose_count": 0,
+      "new_on_vehicle": 0,
+      "old_on_station": 0,
+      "max_seat_xy_m": null,
+      "max_seat_z_m": null,
+      "max_old_motion_m": null,
+      "refused_samples": 1633,
+      "powered_roller_samples": {
+        "outgoing": 294,
+        "replacement": 322
+      },
+      "peak_roller_effort_n": {
+        "outgoing": 28.75,
+        "replacement": 28.75
+      }
+    },
+    "host-0p5ms": {
+      "run_id": "mobile-exchange-ef1f78ce87c316f0",
+      "mode": "host-reference",
+      "poses_sha256": "b49faf47a3133d4b6cbaff00c1d03f8b5f2c0de7bc0461511314285ff405814d",
+      "step_s": 0.0005,
+      "outcome": "DRIVE_OUT",
+      "first_action_s": {
+        "ISOLATE": 4.87,
+        "UNLOCK": 5.0,
+        "EXTRACT": 5.93,
+        "INDEX": 8.87,
+        "INSERT": 13.46,
+        "LATCH": 16.68,
+        "ENERGIZE": 17.6,
+        "DEPART": 17.78
+      },
+      "approach_m": 1.030709,
+      "onward_m": 1.057994,
+      "exit_x_m": 31.800001,
+      "wheel_moving_pose_count": 207,
+      "new_on_vehicle": 207,
+      "old_on_station": 207,
+      "max_seat_xy_m": 0.0045727,
+      "max_seat_z_m": 0.0,
+      "max_old_motion_m": 2.5e-06,
+      "refused_samples": 0,
+      "powered_roller_samples": {
+        "outgoing": 294,
+        "replacement": 322
+      },
+      "peak_roller_effort_n": {
+        "outgoing": 28.75,
+        "replacement": 28.75
+      }
+    }
+  },
+  "fine_release_delta_s": 0.0,
+  "fine_exit_delta_m": 1e-06,
+  "commissioning_summary_sha256": "e9811d311cd824eec74923a981b41d2b93acd6a12cf8a2391807ad6da6b18ded"
+}

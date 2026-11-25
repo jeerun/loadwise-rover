@@ -18,6 +18,9 @@ QUALIFIED = {
     ("endurance", "belt-arrival"): ("gazebo_bridge.outbound_dispatch", "Drive the loaded carrier from (23.35,1.50) to the belt approach at (29.20,1.50) m; QNX owns final motion approval."),
     ("endurance", "dock-arrival"): ("gazebo_bridge.outbound_dispatch", "Drive the loaded carrier from (23.35,1.50) to the staging approach at (39.60,1.50) m; QNX owns final motion approval."),
     ("scout", "maintenance"): ("gazebo_bridge.outbound_service", "Final empty-Scout approach from (35.70,0.20) to (35.70,-2.00) m inside the machine opening; QNX supplies both wheel torques."),
+    ("endurance", "lift-station"): (
+        "gazebo_bridge.floor_lift_trial",
+        "Local terminal stage from the surveyed boarding gate (25.35,-2.80) m. QNX approves the wheels and hoist for a 950 mm shelf; cargo remains secured."),
 }
 CARRIER = {"belt-arrival": "outfeed", "dock-arrival": "shipping"}
 
@@ -114,7 +117,9 @@ def inspect(sheet):
                     and .315 <= height <= 1.015 and finite_equal(height*1000, round(height*1000)),
                     "Height outside the lift table range or millimetre resolution")
             require(level == "custom" or finite_equal(height,.950), "Nominal lift-station selection requires 950 mm")
-            desc = "This dispatch sheet has no qualified route or continuous lift transfer to the selected height."
+            if level != "lift":
+                binding = None
+            desc = "Custom lift height requires a separate registered physical run."
             level_fields = dict(shelf_level=level, height_m=height)
         result.append(dict(machine=machine, destination=job, routing=routing, **path, **level_fields,
                            state="qualified" if binding else "planning-only", stage=binding[1] if binding else desc))
@@ -144,6 +149,14 @@ def physical(row, jobdir, *, seal=False):
         native_path = jobdir / "native-session/native.json"
         actual_dir = jobdir
         signed = audit["native_decisions"]
+    elif row["destination"] == "lift-station":
+        from gazebo_bridge.check_floor_lift import check
+        audit = check(jobdir)
+        native_path = jobdir / "native.json"
+        actual_dir = jobdir
+        signed = audit["commands"]
+        require(audit["native_wheel_and_hoist_authority"] and finite_equal(audit["requested_height_m"],row["height_m"])
+                and all(audit["gates"].values()), "Lift ran a different height or authority")
     elif machine == "scout":
         from gazebo_bridge.outbound_service_check import verify
         audit = verify(jobdir)
@@ -186,7 +199,9 @@ def execute(sheet_path, jobs, owner, out):
         jobdir = out / name
         module = QUALIFIED[(name, row["destination"])][0]
         args = [sys.executable, "-m", module, "--out", str(jobdir.resolve()), "--owner-config", str(owner.resolve())]
-        if name == "endurance":
+        if row["destination"] == "lift-station":
+            args.extend(["--case","nominal"])
+        elif row["destination"] in CARRIER:
             args.extend(["--destination", CARRIER[row["destination"]]])
         write_json(out / "receipt.json", summary)
         try:
@@ -194,7 +209,7 @@ def execute(sheet_path, jobs, owner, out):
             # A physically failed carrier run can have usable data including its applied host stop.
             job = physical(row, jobdir, seal=True)
             require(result.returncode == (0 if job["status"] == "PASS" else 1), "Runner status disagrees with physical outcome")
-            actual = jobdir / CARRIER[row["destination"]] if name == "endurance" else jobdir
+            actual = jobdir / CARRIER[row["destination"]] if row["destination"] in CARRIER else jobdir
             native = (actual / "native-session" if name == "forklift" else actual) / "native.json"
             for kind, path in (("trial", actual / "trial.json"), ("native", native)):
                 (witness / f"{name}-{kind}.json").write_bytes(path.read_bytes())
@@ -239,7 +254,13 @@ def verify_receipt(path, sheet, rows, receipt_path, raw=None):
             require(values["trial"]["files"][filename] == j["files_sha256"][key], "Changed raw artifact fingerprint")
         native, trial, audit = values["native"], values["trial"], j["audit"]
         count = j["applied_native_samples"]
-        if entry["machine"] == "endurance":
+        if entry["destination"] == "lift-station":
+            require(trial["case"] == "nominal" and trial["files"]["native.json"] == j["files_sha256"]["native"]
+                    and native["world_sha256"] == j["files_sha256"]["world"] and native["downloaded_guest_elf_sha256"] == native["build"]["elf_sha256"]
+                    and finite_equal(audit["requested_height_m"],entry["height_m"]) and audit["native_wheel_and_hoist_authority"]
+                    and count == trial["samples"] == audit["commands"] and all(audit["gates"].values()) and j["status"] == "PASS",
+                    "Lift height, native authority or physical outcome changed")
+        elif entry["machine"] == "endurance":
             require(trial["destination"] == CARRIER[entry["destination"]] and native["status"] == "passed"
                     and trial["files"]["native.json"] == j["files_sha256"]["native"] and
                     trial["reached_pose_goal"] == (j["status"] == "PASS") and count == audit["native_applied_samples"],
@@ -297,7 +318,9 @@ def negatives(sheet):
     require(inspect(shelf)[0]["state"] == "planning-only", "Custom height promoted")
     if "lift-station" in spec["stations"]:
         row.update(destination="lift-station", shelf_level="lift", height_m=.95, **choices(spec,"endurance","lift-station")["main"])
-        require(inspect(shelf)[0]["state"]=="planning-only", "Lift-station promoted without a registered route")
+        require(inspect(shelf)[0]["state"]=="qualified", "Registered boarding and lift stage unavailable")
+        row.update(shelf_level="custom",height_m=.900)
+        require(inspect(shelf)[0]["state"]=="planning-only", "Custom shelf height acquired native qualification")
         for level,height in (("lift",.8),("custom",1.016),("custom",.314),("custom",.6004)):
             row.update(shelf_level=level,height_m=height)
             try:inspect(shelf)

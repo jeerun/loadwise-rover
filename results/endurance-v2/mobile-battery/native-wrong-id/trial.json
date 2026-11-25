@@ -1,0 +1,27 @@
+{
+  "schema": "loadwise-mobile-battery/1",
+  "run_id": "mobile-exchange-489c15322302c26e",
+  "wrong_id": true,
+  "mode": "native-lockstep",
+  "source_revision": "be33f94ac82d0af9554d524f438d40495cceda8a",
+  "dirty": true,
+  "step_s": 0.001,
+  "rows": 3300,
+  "frames": 1650,
+  "sources_sha256_lf": {
+    "sim/mobile_battery.py": "3cfcf9ec7be722c8ae588df7405351cc3810164c5aa76551f2f4b7b3c6d32972",
+    "sim/battery_exchange.py": "66323c575f816b852c848ec549668cd914acb1fa703ee5e8cc2668bc401a30f4",
+    "gazebo_bridge/mobile_battery.py": "2539ee131dc4e122f3b394eb50c151f9c7ee6727f654d43024b5eee4d1c5523c",
+    "runtime/mobile_battery_qnx.py": "7256240e2aae46541b7eceb9f5f505e23c8ba507f2965b4ef18dbd72ba2618d8",
+    "gazebo_bridge/endurance_plant.py": "8ac60bf77b553abdd14e7532a0f9ee276e010f77fe90327397b81388e9bbae09",
+    "sim/endurance.py": "a973c70f32a8a4042571852eb23960964634c1316e8c1def5727013bf0da5761",
+    "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553"
+  },
+  "files": {
+    "plan.json": "c650be981efb130e0afe559d8fc1fa5c5eed32a31b327b34ec86e41b904261f0",
+    "world.sdf": "0a9e5ee5af65a976250639b04418f01edc894f3c034744c1e84a9bb2919dc7a5",
+    "poses.json.gz": "4bda60041242f20b79db62c5fb8382322c2fe4cc3b325ec4abc4140647f72d46",
+    "trace.csv": "e759ae0148b4c6e56daed0e3e8cb0ce56ccffba579e055c5798fd5baccdf3a09",
+    "contact-packets.json.gz": "8e73387987fd23af265dafc86e41d94207549b4ee306c072d43647a6ffa0c84f"
+  }
+}

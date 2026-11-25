@@ -1,0 +1,83 @@
+{
+  "schema": "loadwise-dispatch-sheet/1",
+  "status": "planned",
+  "frame": "factory metres, +X east, +Y north",
+  "layout_sha256": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+  "dispatch_sha256": "2a2a4955cc9446d2bcd3772f851031f74d83e8259f55f69fb1dea5f97b2e211b",
+  "workcell_run": "mixed-d6a58c1a61c2bafb",
+  "assignments": [
+    {
+      "machine": "endurance",
+      "destination": "lift-station",
+      "routing": "main",
+      "gates": [
+        "deck",
+        "d-east",
+        "e-entry",
+        "lift-gate"
+      ],
+      "xy_m": [
+        [
+          17.25,
+          1.5
+        ],
+        [
+          23.35,
+          1.5
+        ],
+        [
+          25.8,
+          1.5
+        ],
+        [
+          25.35,
+          -2.8
+        ]
+      ],
+      "metres": 12.873482,
+      "shelf_level": "lift",
+      "height_m": 0.95
+    }
+  ],
+  "recorded_arrivals": {
+    "outfeed": [
+      {
+        "run_id": "outbound-dd135f5893f048e6",
+        "reached_gate": true,
+        "elapsed_s": 7.6,
+        "source": "results/endurance-v2/outbound-dispatch/outfeed",
+        "poses_sha256": "19f6f4f67fd6705fbd4a23d92b4638ec073518929eb53d8692377e03937155ec",
+        "native_sha256": "7c9d95b6d4161a62f32d00f73e086dbed3d0eeeeb13bd2d7ebdb080e02aff5f0"
+      }
+    ],
+    "shipping": [
+      {
+        "run_id": "outbound-8f7863173a6b02aa",
+        "reached_gate": false,
+        "elapsed_s": 35,
+        "source": "results/endurance-v2/outbound-dispatch/attempts/shipping-01",
+        "poses_sha256": "5d8bceddefb98fa2f08850de4c56768da2d42ed38df5ea00179456a8a6764c51",
+        "native_sha256": "59245616d55996f78bb124f39c1fc672834ffe29e6920f84a5b6e36da7554299"
+      },
+      {
+        "run_id": "outbound-70ae7764916434b6",
+        "reached_gate": true,
+        "elapsed_s": 19.76,
+        "source": "results/endurance-v2/outbound-dispatch/shipping",
+        "poses_sha256": "6de904c2680e7f693251891547ebd31286df11e03d130eb6df9769e7a8b26856",
+        "native_sha256": "c48f5fadde2b549af8e808b4a9505d7f8fd5883c0828913e26f2d3da5e2b2501"
+      }
+    ],
+    "service": [
+      {
+        "run_id": "scout-service-4f943f9a1d7db455",
+        "reached_gate": true,
+        "elapsed_s": 13,
+        "source": "results/endurance-v2/outbound-service",
+        "poses_sha256": "06b74bb5fe944c1e058a99a4e0c543d8b58a6d03d434fc03cea45e515a24a064",
+        "native_sha256": "355795d79651788c55e942cbdbfb604ccdce5e695f2382c81f5bf0613a372f1a"
+      }
+    ]
+  },
+  "scope": "Aisle-centre distances from designated departure gates. Dynamic traffic, swept turning clearance and docking require separate simulation."
+}

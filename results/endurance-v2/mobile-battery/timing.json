@@ -1,0 +1,81 @@
+{
+  "schema": "loadwise-mobile-battery-timing/1",
+  "audit_sha256": "708d73d581c0307b91e36ae5e4bcd329a77f8f425a87a7a17370d1e083dc3d93",
+  "quantiles": "Nearest rank on all 3,300 paired physical control samples per named run, milliseconds.",
+  "host_clock": "Windows host time.monotonic_ns; synchronous SSH to the QNX 8.0.0 VirtualBox guest.",
+  "combined_interval": "Before the station decision call to after parsing the road governor reply, including interlock routing.",
+  "station_interval": "Before writing LWBAT1 observation to the SSH process to receipt of its response line; includes guest IPC and return transport.",
+  "road_interval": "Before writing LWROUTE1 to the second SSH process to return of its decoded response line; source rounded to 0.00001 ms.",
+  "guest_timing": "Station returns a cumulative 50 ms timer-pulse count. Neither protocol reports per-sample guest start/end timestamps or CPU duration.",
+  "interpretation": "Elapsed host time during synchronous Gazebo acquisition on this workstation. Each physical control tick waited for both replies.",
+  "runs": {
+    "native": {
+      "run_id": "mobile-exchange-26e8085714eff550",
+      "world_sha256": "0a9e5ee5af65a976250639b04418f01edc894f3c034744c1e84a9bb2919dc7a5",
+      "outcome": "COMPLETE",
+      "combined_host_ms": {
+        "n": 3300,
+        "p50": 2.6192,
+        "p95": 3.6654,
+        "p99": 6.2557,
+        "max": 14.1058
+      },
+      "station_roundtrip_host_ms": {
+        "n": 3300,
+        "p50": 1.3554,
+        "p95": 1.9264,
+        "p99": 2.9208,
+        "max": 11.0599
+      },
+      "road_roundtrip_host_ms": {
+        "n": 3300,
+        "p50": 1.1017,
+        "p95": 1.6642,
+        "p99": 2.7784,
+        "max": 7.682
+      },
+      "host_lease_ms": 100,
+      "combined_expiries": 0,
+      "station_expired_permits": 0,
+      "source_sha256": {
+        "mobile-control.jsonl.gz": "021e88b3cb1c2803f182994f1b30dd38995c2c29f80de4ac5b14757a5fd5445e",
+        "station-control/wire.jsonl.gz": "c1800f2d170f8ed8e5caf8fd1ec334545d075cc01cb84055eb021ac0ef09f88a",
+        "drive-control/interactions.jsonl.gz": "cafbcef6ddbe5c8da35e7db773cb8aa7d7bf011d596536697cee6fcc46f898dd"
+      }
+    },
+    "native-wrong-id": {
+      "run_id": "mobile-exchange-489c15322302c26e",
+      "world_sha256": "0a9e5ee5af65a976250639b04418f01edc894f3c034744c1e84a9bb2919dc7a5",
+      "outcome": "WRONG_ID_BLOCKED",
+      "combined_host_ms": {
+        "n": 3300,
+        "p50": 2.376,
+        "p95": 2.9644,
+        "p99": 3.3431,
+        "max": 16.2956
+      },
+      "station_roundtrip_host_ms": {
+        "n": 3300,
+        "p50": 1.2029,
+        "p95": 1.5626,
+        "p99": 1.7738,
+        "max": 5.3028
+      },
+      "road_roundtrip_host_ms": {
+        "n": 3300,
+        "p50": 1.0201,
+        "p95": 1.3861,
+        "p99": 1.568,
+        "max": 2.0425
+      },
+      "host_lease_ms": 100,
+      "combined_expiries": 0,
+      "station_expired_permits": 0,
+      "source_sha256": {
+        "mobile-control.jsonl.gz": "7b4b46c42f00c25c7bcc6c9a1cdfd2736745475de9e2201cc2fa60349bd978e4",
+        "station-control/wire.jsonl.gz": "a45301ef85d5b5d9b48c90df97064c72502de387dce11194cfe8a4e8b452506a",
+        "drive-control/interactions.jsonl.gz": "aa18112ef5ba4cb441ff97c1b02fe256b271169c46625a1180684f9045d39f0a"
+      }
+    }
+  }
+}
