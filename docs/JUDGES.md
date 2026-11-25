@@ -1,5 +1,7 @@
 # Judge’s guide · Robotics & Medical
 
+Open **Fleet dispatch** and choose **Dispatch five jobs**. Compare the countdown for a reserved journey with the named vehicle blocking an occupied bay. Choose **Next order** at the first arrival. To operate the two forklifts separately, reset and choose **Lift two pallets**. Each arrival has its own **Place pallet** action. **Inspect two lifts in Gazebo and QNX** opens the independently measured heights and guest replies. Select **Bay B pallet displaced**, then **At height** to see one bay held while the other lifts. [Online fleet](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html) · [Native experiment](../results/endurance-v2/twin-forklift/)
+
 Open the floor delivery, play **Traffic at the doorway**, then select **Doorway**. The native QNX command, measured host speed and vehicle location share the same sampled time. Switch to **3D floor**, choose **Follow vehicle**, and use **Delivery** to see the pallet in its marked bay. The traffic input is scripted. The vehicle brakes and resumes under the actual QNX interlock. **Fleet map** leads to the five-unit operator workflow. [Try the delivery](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Ground-Freight.html)
 
 [Dispatch on the factory map](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)

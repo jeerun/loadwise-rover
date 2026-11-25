@@ -2,7 +2,7 @@
   "schema": "loadwise-ground-camera-browser/1",
   "run_id": "ground-freight-ce2f0dd17c897d11",
   "camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e",
-  "page_sha256": "a920f23be60128bec72bcbe0ff5be72a08dd4b8d37d6cb92313be499e7081cd7",
+  "page_sha256": "9435f6da90bfa2e97f3b9c3c299a0877827ec2bd32d17901610b5dbcf20e61a2",
   "source": "submission/Ground-Freight.html",
   "views": {
     "desktop": {
@@ -1076,15 +1076,15 @@
       "playback_start": {
         "view": "capture",
         "case_id": "occupied",
-        "frame_index": 444,
+        "frame_index": 440,
         "run_id": "ground-freight-ce2f0dd17c897d11",
         "frame": {
-          "tick": 444,
-          "seq": 445,
-          "time_s": 8.88,
-          "s_m": 6.714,
+          "tick": 440,
+          "seq": 441,
+          "time_s": 8.8,
+          "s_m": 6.642,
           "v_m_s": 0.9,
-          "x_m": 33.394395393,
+          "x_m": 33.322395393,
           "y_m": 1.5,
           "yaw_rad": 0,
           "command_m_s": 0.9,
@@ -1100,7 +1100,7 @@
           "pallet_bottom_m": 0.12,
           "fork_top_m": 0.225,
           "pallet_xyz_m": [
-            33.744395393,
+            33.672395393,
             1.5,
             0.12
           ],
@@ -1110,30 +1110,30 @@
           "at_dropoff": false,
           "load_accepted": false,
           "release_permit": false,
-          "guest_decision_ns": 283
+          "guest_decision_ns": 202
         },
         "mesh": null,
         "optics": {
           "active": true,
           "kind": "movie",
           "view": null,
-          "source_tick": 444,
-          "video_frame": 222,
+          "source_tick": 440,
+          "video_frame": 220,
           "camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e"
         }
       },
       "playback_end": {
         "view": "capture",
         "case_id": "occupied",
-        "frame_index": 454,
+        "frame_index": 450,
         "run_id": "ground-freight-ce2f0dd17c897d11",
         "frame": {
-          "tick": 454,
-          "seq": 455,
-          "time_s": 9.08,
-          "s_m": 6.894,
+          "tick": 450,
+          "seq": 451,
+          "time_s": 9,
+          "s_m": 6.822,
           "v_m_s": 0.9,
-          "x_m": 33.574395393,
+          "x_m": 33.502395393,
           "y_m": 1.5,
           "yaw_rad": 0,
           "command_m_s": 0.9,
@@ -1149,7 +1149,7 @@
           "pallet_bottom_m": 0.12,
           "fork_top_m": 0.225,
           "pallet_xyz_m": [
-            33.924395393,
+            33.852395393,
             1.5,
             0.12
           ],
@@ -1159,15 +1159,15 @@
           "at_dropoff": false,
           "load_accepted": false,
           "release_permit": false,
-          "guest_decision_ns": 310
+          "guest_decision_ns": 196
         },
         "mesh": null,
         "optics": {
           "active": true,
           "kind": "movie",
           "view": null,
-          "source_tick": 454,
-          "video_frame": 227,
+          "source_tick": 450,
+          "video_frame": 225,
           "camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e"
         }
       },
@@ -1233,9 +1233,9 @@
     }
   },
   "images": {
-    "braking.jpg": "c4526a32f9239c9d18841736c3af51cf2d8fd0fb01a1b97f34ad15e768ff53a7",
-    "desktop.jpg": "c1be3bb0109c4949f26d8f867964214eeab82158e14865080d7aa4756f0f1f76",
-    "phone.jpg": "30f346e85b66d076bb49c85595316796b4f3e54022643ea64dbb2fea43bbde38"
+    "braking.jpg": "f226f97eb22e76d8d45ef96c0969fc354f79af809c855ec3d6661e8dc3884b3c",
+    "desktop.jpg": "c8399edffd05d3137b5b956f73848866665edf4459e254842914dc72cacc3a9e",
+    "phone.jpg": "3c8470277b2a7ab3d391de0b8fccb76138461bc0bbbb4e4a45914066d821b22a"
   },
   "browser": "Chrome/157.0.8103.80"
 }

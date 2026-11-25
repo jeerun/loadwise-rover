@@ -1,6 +1,12 @@
 # Drive the factory
 
-Open **Ground freight** to follow a 120 kg order through the Outbound–Shipping doorway. Choose **2D plan** to locate the vehicle and its two parked bays. For a new browser assignment, select **Dispatch a vehicle**, then **Send order** to send the preselected carrier to Shipping F. **Dispatch five jobs** starts the five-vehicle shift. [Ground delivery](../submission/Ground-Freight.html) · [Fleet map](../submission/Factory-Square.html#fleet) · [Geometry and native records](../results/endurance-v2/ground-freight/README.md)
+Open **Fleet dispatch**. **Dispatch five jobs** assigns one order per vehicle. A reserved arrival counts down in simulation seconds, including any scheduled departure delay. An unreserved vehicle shows what it is waiting for. Pausing or changing to the 2D plan preserves the jobs. The clock selector changes playback speed. **Next order** selects the arriving vehicle and suggests a return destination. **Send order** confirms it. [Open the online fleet](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html) · [Open the offline edition](../submission/Fleet-Dispatch.html)
+
+On a fresh floor, choose **Lift two pallets**. Forklift 01 carries a 33 kg pallet to Storage A and Forklift 02 takes another to Shipping F. Select **Place pallet** separately for each arrival. The operator controls a browser simulation of work orders. The linked twin-lift recording uses two free rigid pallets in a single Gazebo world and a QNX 8.0 guest that independently commands each mast. Its times and heights belong to that recording. [Recorded twin lifts](../submission/Twin-Lifts.html) · [Trace and run IDs](../results/endurance-v2/twin-forklift/README.md)
+
+From the repository root, run `python -m operator_ui.export_factory_square --fleet --check`, `python operator_ui/export_twin_lifts.py --check`, `python -m gazebo_bridge.check_twin_forklift --check`, `node operator_ui/check_fleet_operations.mjs --check` and `node operator_ui/check_twin_lifts.mjs --check`. To acquire fresh UI evidence, pass the project Python executable and a Chrome executable in place of `--check`. The HTML files also open directly from disk.
+
+Open **Ground freight** to follow a 120 kg order through the Outbound–Shipping doorway. Choose **2D plan** to locate the vehicle and its two parked bays. For a new browser assignment, select **Dispatch the fleet**, then **Send order** to send the preselected carrier to Shipping F. **Dispatch five jobs** starts the five-vehicle shift. [Ground delivery](../submission/Ground-Freight.html) · [Fleet map](../submission/Fleet-Dispatch.html) · [Geometry and native records](../results/endurance-v2/ground-freight/README.md)
 
 Choose **See why it brakes** to step through braking, the full stop, restart and delivery. **Play run** follows the 33.8-second Isaac Sim recording at 25 frames per second. Open **Camera angles** for four 3840 × 2160 photographs, including the stopped vehicle and the released pallet in the receiving pocket. The images, speed chart and guest command share the same sample clock. [Camera poses and film frames](../results/endurance-review/factory-square/ground-optics/camera.json)
 
@@ -16,7 +22,7 @@ The first photograph shows the 30 kg carrier at the registered Shipping F crossi
 
 | Mode | Where it runs | What the operator can do |
 | --- | --- | --- |
-| Dispatch the fleet | Visitor's browser | Assign loads and destinations. The browser advances travel and queues along recorded QNX routes. Separate workcell trials show the physical lifts and transfers |
+| Dispatch the fleet | Visitor's browser | Assign vehicles, loads and destinations. See arrival estimates, place cargo and issue the next job. Workcell recordings show the separate physical lifts. |
 | Freight rail | Browser playing recorded native QNX commands and host plant samples | Choose a berth, run a clear or obstructed trip, inspect the wheels, or scrub to the first berth release |
 | Send a carrier | Visitor's browser | Send a dock-to-dock trip or override it using the analog stick or keyboard |
 | Route planner | Browser reading the released guest journal | Inspect 186 pre-recorded admissions and holds |

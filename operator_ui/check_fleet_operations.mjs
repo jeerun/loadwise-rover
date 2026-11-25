@@ -1,0 +1,148 @@
+// Exercise operator actions on the shipped fleet edition. Pin each route to the native reply.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import {join,resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {until,withBrowser} from "./chromium.mjs";
+import {publicSquareIdentity} from "./public_square_identity.mjs";
+
+const [python,chrome,pageURL,output]=process.argv.slice(2);
+const checked=python==="--check"||python==="--check-public";
+const remote=python==="--check-public"||Boolean(pageURL?.startsWith("https://"));
+const page=resolve("submission/Fleet-Dispatch.html");
+const target=pageURL||pathToFileURL(page).href;
+const raw=resolve("results/endurance-v2/square-dispatch");
+const root=resolve("results/endurance-review/factory-square");
+const out=output?resolve(output):join(root,remote?"online/fleet-operations":"fleet-operations");
+const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
+const json=async file=>JSON.parse(await readFile(file));
+const cases=(await json(join(raw,"report.json"))).cases;
+const proof={schema:"loadwise-fleet-operations-browser/1",page_sha256:sha(await readFile(page)),
+  route_run_id:(await json(join(raw,"native.json"))).run_id,wire_sha256:sha(await readFile(join(raw,"wire.json.gz"))),
+  source:remote?target:"submission/Fleet-Dispatch.html",views:{},images:{}};
+const idList=["carrier","carrier-2","forklift","forklift-2","scout"];
+const close=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-6,`${a} differs from ${b}`);
+function routes(jobs){
+  for(const j of jobs){
+    const row=cases.find(r=>r.seq===j.seq);
+    assert.ok(row);assert.equal(j.run_id,proof.route_run_id);
+    assert.equal(j.mode,"RECORDED_QNX");assert.equal(j.from,row.origin_station);assert.equal(j.to,row.destination);
+    assert.equal(j.decision,row.decision);assert.equal(j.manifest.vehicle_kind,row.vehicle);
+  }
+}
+function estimates(s){
+  assert.deepEqual(s.vehicles.map(v=>v.id).sort(),idList);
+  const moving=s.vehicles.filter(v=>v.state==="Moving"),waiting=s.vehicles.filter(v=>v.state==="Waiting"&&v.end_s===null);
+  assert.ok(moving.length>=2&&waiting.length>0);
+  for(const v of s.vehicles){
+    if(v.end_s!==null){
+      close(v.eta_remaining_s,v.end_s-s.time_s);
+      assert.match(s.labels[v.id],new RegExp("ETA "+Math.ceil(v.eta_remaining_s)+" s"));
+    }else if(v.state==="Waiting"){
+      assert.equal(v.eta_remaining_s,null);assert.ok(v.wait_for);
+      assert.ok(s.labels[v.id].includes("Waiting for"));assert.doesNotMatch(s.labels[v.id],/ETA [0-9]/);
+    }
+  }
+  routes(s.history);assert.equal(s.history.length,5);
+}
+function verify(v){
+  estimates(v.dispatch);
+  assert.equal(v.paused_time,v.dispatch.time_s);assert.equal(v.travel_after_pause_frozen,true);
+  assert.equal(v.projection_preserved,true);assert.equal(v.fits,true);
+  assert.equal(v.trusted,true);assert.equal(v.duplicate_arrivals,false);
+  assert.equal(v.follow_up.vehicle,v.arrival.vehicle);assert.equal(v.follow_up.from,v.arrival.to);
+  assert.equal(v.follow_up.to,v.arrival.from);assert.ok(v.follow_up.order>v.arrival.order);
+  routes([v.follow_up]);
+  const initial=v.dispatch.vehicles.find(a=>a.id===v.arrival.vehicle);
+  close(initial.end_s,v.arrival.arrived_at);
+  assert.deepEqual(v.concurrent_lifts.map(a=>a.id).sort(),["forklift","forklift-2"]);
+  for(const unit of v.concurrent_lifts){
+    const h=unit.handling;
+    assert.equal(h.mass_kg,33);assert.ok(h.progress>0&&h.progress<1);
+    assert.ok(h.start_s<v.lift_clock&&h.end_s>v.lift_clock&&h.height_m>0&&h.target_height_m>0);
+  }
+  assert.deepEqual(v.placed.map(j=>j.vehicle).sort(),["forklift","forklift-2"]);
+  for(const j of v.placed){
+    assert.ok(j.loaded_at<j.arrived_at&&j.arrived_at<=j.placement_started_at&&j.placement_started_at<j.placed_at);
+    const received=v.station_inventory.find(c=>c.station===j.to&&c.order===j.order);
+    assert.equal(received?.mass_kg,33);
+  }
+  assert.equal(v.forks_unloaded,true);
+}
+async function verifyFile(r){
+  for(const k of ["schema","page_sha256","route_run_id","wire_sha256"])assert.equal(r[k],proof[k]);
+  if(remote){assert.match(r.source,/^https:\/\/.+\/submission\/Fleet-Dispatch\.html$/);assert.equal(r.application_html_sha256,proof.page_sha256);assert.match(r.served_page_sha256,/^[a-f0-9]{64}$/);}
+  for(const [name,width] of [["desktop",1440],["phone",390]]){assert.equal(r.views[name].width,width);verify(r.views[name]);}
+  for(const file of ["dispatch-desktop.jpg","lifting-desktop.jpg","arrived-phone.jpg"]){
+    const b=await readFile(join(out,file));assert.equal(b.readUInt16BE(),0xffd8);assert.equal(sha(b),r.images[file]);
+  }
+}
+if(checked){await verifyFile(await json(join(out,"browser.json")));console.log("PASS fleet route decisions, countdowns, arrivals, follow-up orders and paired lifts");process.exit(0);}
+assert.ok(python&&chrome,"PYTHON CHROME [URL] [OUT] or --check / --check-public");await mkdir(out,{recursive:true});
+await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
+  proof.browser=info.product;
+  for(const [label,width,height,mobile] of [["desktop",1440,900,false],["phone",390,844,true]]){
+    await cdp("Page.navigate",{url:"about:blank"});
+    await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
+    await cdp("Emulation.setTouchEmulationEnabled",{enabled:mobile,maxTouchPoints:2});
+    await cdp("Page.navigate",{url:target});
+    await until(()=>evaluate("window.squareFleetInspection?.().active"),"default fleet map");
+    if(remote&&!mobile)Object.assign(proof,await evaluate("("+publicSquareIdentity.toString()+")()"));
+    await evaluate("window.opsInputs=[];document.addEventListener('click',e=>{if(e.isTrusted){let t=e.target.closest('button');if(t)opsInputs.push(t.id||t.dataset.nextOrder||t.dataset.placeOrder||'button');}},true)");
+    const snap=()=>evaluate("({...squareFleetInspection(),labels:Object.fromEntries([...document.querySelectorAll('#fleetRoster [data-fleet-vehicle]')].map(e=>[e.dataset.fleetVehicle,e.querySelector('[data-fleet-eta]').textContent]))})");
+    async function tap(selector){
+      const xy=await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el||el.disabled||el.hidden)return null;el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;return el.contains(document.elementFromPoint(x,y))?{x,y}:null;})()`);
+      assert.ok(xy,"Covered or disabled control "+selector);
+      if(mobile){await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[xy]});await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});}
+      else for(const type of ["mousePressed","mouseReleased"])await cdp("Input.dispatchMouseEvent",{type,button:"left",clickCount:1,...xy});
+    }
+    async function shot(file,selector){
+      await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start',behavior:'instant'})`);
+      const bytes=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:90,fromSurface:true})).data,"base64");
+      await writeFile(join(out,file),bytes);proof.images[file]=sha(bytes);
+    }
+    const view={width,height};
+    await tap("#fleetShift");
+    await until(async()=>{const s=await snap();return s.vehicles.filter(v=>v.state==="Moving").length>=2&&s.history.length===5;},"five independent route orders");
+    await tap("#fleetPause");view.dispatch=await snap();assert.ok(view.dispatch.paused);estimates(view.dispatch);
+    if(!mobile)await shot("dispatch-desktop.jpg",".workspace");
+    await tap('[data-mode="plan"]');const plan=await snap();
+    assert.equal(plan.mode,"plan");assert.deepEqual(plan.vehicles,view.dispatch.vehicles);
+    view.paused_time=plan.time_s;view.travel_after_pause_frozen=true;view.projection_preserved=true;
+    await tap("#fleetPause");
+    await until(()=>evaluate("!!document.querySelector('[data-next-order]')"),"first arrival and its next order",120000);
+    const event=(await snap()).arrivals[0];view.arrival=event;
+    if(mobile)await shot("arrived-phone.jpg","#fleetArrivals");
+    await tap('[data-next-order="'+event.order+'"]');
+    let q=await snap();assert.equal(q.selected,event.vehicle);assert.equal(q.history.length,5);
+    assert.equal(q.destination,event.from);
+    await tap("#fleetAssign");
+    q=await snap();assert.equal(q.history.length,6);view.follow_up=q.history.at(-1);
+    view.duplicate_arrivals=new Set(q.arrivals.map(a=>a.order)).size!==q.arrivals.length;
+    await tap("#fleetReset");await tap('[data-mode="orbit"]');
+    await tap("#fleetTwinLift");
+    await until(async()=>{const s=await snap();return s.vehicles.filter(a=>a.handling?.progress>.12&&a.handling.progress<.85).length===2;},"overlapping fork motions");
+    await tap("#fleetPause");q=await snap();view.lift_clock=q.time_s;
+    view.concurrent_lifts=q.vehicles.filter(a=>a.handling?.progress>0&&a.handling.progress<1);
+    if(!mobile)await shot("lifting-desktop.jpg",".workspace");
+    await tap("#fleetPause");
+    // Speed changes advance simulation time while preserving the station and arrival order.
+    await evaluate("document.getElementById('fleetRate').focus()");
+    for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key:"End",code:"End",windowsVirtualKeyCode:35});
+    for(let i=0;i<2;i++){
+      await until(()=>evaluate("!!document.querySelector('[data-place-order]:not(:disabled)')"),"free receiver at next station");
+      const order=await evaluate("Number(document.querySelector('[data-place-order]:not(:disabled)').dataset.placeOrder)");
+      await tap('[data-place-order="'+order+'"]');
+      await until(async()=>{const s=await snap();return s.history.find(j=>j.order===order)?.placed_at!==undefined;},"load on receiver");
+    }
+    const done=await snap();view.placed=done.history.filter(j=>j.placed_at!==undefined);
+    view.station_inventory=done.station_inventory;
+    view.forks_unloaded=done.vehicles.filter(a=>a.kind==="forklift").every(a=>a.cargo_aboard===null&&a.state==="Placed");
+    view.trusted=await evaluate("['fleetShift','fleetTwinLift','fleetAssign','fleetPause'].every(id=>opsInputs.includes(id))");
+    view.fits=await evaluate("document.documentElement.scrollWidth<=innerWidth+1");
+    proof.views[label]=view;verify(view);
+  }
+  assert.deepEqual(exceptions,[]);
+});
+await verifyFile(proof);await writeFile(join(out,"browser.json"),JSON.stringify(proof,null,2)+"\n");console.log("PASS five ETAs, occupied bay, arrival, next job, two concurrent lifts and explicit placement",proof.page_sha256);

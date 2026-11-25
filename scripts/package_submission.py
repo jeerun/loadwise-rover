@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.recorded_source import snapshot_path
 from scripts.judge_ground_media import registered as registered_ground_media
+from scripts.judge_fleet_edition import verify as verify_fleet_edition
 
 MOVIE = "submission/LoadWise-Rover.mp4"
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
@@ -482,6 +483,16 @@ def expanded_assets(archive,prefix=""):
     if prefix+"operator_ui/static/square_fleet_dispatch.js" in archive.namelist():
         studio_code+=("operator_ui/static/square_fleet_dispatch.js","operator_ui/check_square_fleet.mjs",
                       "operator_ui/public_square_identity.mjs")
+    if prefix+"submission/Fleet-Dispatch.html" in archive.namelist():
+        studio_code+=("submission/Fleet-Dispatch.html","operator_ui/static/square_fleet_dispatch.4241f42d.js.gz",
+                      "operator_ui/check_fleet_operations.mjs","scripts/judge_fleet_edition.py")
+    if prefix+"submission/Twin-Lifts.html" in archive.namelist():
+        studio_code+=("submission/Twin-Lifts.html","operator_ui/static/twin_lifts.html","operator_ui/export_twin_lifts.py",
+                      "operator_ui/check_twin_lifts.mjs","runtime/twin_forklift.cpp","runtime/twin_forklift.py",
+                      "gazebo_bridge/twin_forklift.py","gazebo_bridge/twin_forklift_world.py",
+                      "gazebo_bridge/check_twin_forklift.py")
+    if prefix+"results/endurance-review/factory-square/twin-optics/camera.json" in archive.namelist():
+        studio_code+=("isaac_bridge/capture_twin_forklift.py",)
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
@@ -1009,6 +1020,9 @@ def square_judge_evidence(archive, files, data, photo):
               "The fleet operator view refers to another survey or permission journal")
         for name in ("desktop.jpg","desktop-plan.jpg","phone.jpg"):
             check(fleet["images"][name]==files[folder+"fleet/"+name]["sha256"],"Changed fleet operator view: "+name)
+        if b'href="Fleet-Dispatch.html"' in landing:
+            verify_fleet_edition(archive.read)
+            verify_fleet_edition(archive.read,public=True)
     if "drivePhotography" in data["shipping"]:
         for k,camera_id in (("dispatch_camera","start"),("gate_camera","gate"),("dock_camera","dock")):
             state=driving[k]
@@ -1055,6 +1069,10 @@ def square_judge_evidence(archive, files, data, photo):
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
         for name,view in inspection["views"].items():
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
+        if b'href="Fleet-Dispatch.html"' in landing:
+            check(inspection["fleet_href"]=="submission/Fleet-Dispatch.html"
+                  and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],
+                  "Judge entrance opened another fleet application")
         if b'id="groundFreight"' in landing:
             check(inspection["ground_href"]=="submission/Ground-Freight.html" and inspection["ground_before_rail"]
                   and inspection["ground_page_sha256"]==files[inspection["ground_href"]]["sha256"],
@@ -2194,6 +2212,23 @@ def verify(path):
                         kit_files=len(entries), bytes=path.stat().st_size, sha256=package_source.stream_sha256(kit))
 
 
+def kit_member(name, date):
+    info = zipfile.ZipInfo(name, date_time=date)
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    info.compress_type = (zipfile.ZIP_STORED if name.endswith((".mp4", ".zip", ".gz", ".gif", ".png"))
+                          else zipfile.ZIP_DEFLATED)
+    return info
+
+
+def embed_source(kit, source_file, date):
+    """Place the verified source in its final ZIP member before expanding reviewer files."""
+    with zipfile.ZipFile(kit, "x") as outer, source_file.open("rb") as source:
+        with outer.open(kit_member(SOURCE, date), "w", force_zip64=True) as member:
+            shutil.copyfileobj(source, member, length=1024 * 1024)
+    source_file.unlink()
+
+
 def package(destination):
     destination = destination.resolve()
     check(destination.suffix.lower()==".zip" and destination.parent.is_dir(), "Choose a new ZIP in an existing directory")
@@ -2205,35 +2240,28 @@ def package(destination):
         facts = package_source.package(source_file)
         check(facts["source_commit"]==revision, "HEAD changed while preparing the source ZIP")
         with zipfile.ZipFile(source_file) as source:
+            date = source.getinfo("loadwise-rover/"+MOVIE).date_time
+        embed_source(kit, source_file, date)
+        # The stored source occupies the first member. Appending replaces only
+        # the outer central directory, leaving the bounded source view readable.
+        with zipfile.ZipFile(kit) as seed, nested_source(seed) as source:
             available = source_members(source,revision)
             expanded = expanded_assets(source,"loadwise-rover/")
             missing = [n for n in expanded if "loadwise-rover/"+n not in available]
             check(not missing, "Missing from committed HEAD: "+", ".join(missing))
-            date = available["loadwise-rover/"+MOVIE].date_time
-            files = {}
-            with zipfile.ZipFile(kit,"x") as outer:
-                def member_info(name):
-                    info = zipfile.ZipInfo(name,date_time=date)
-                    info.create_system = 3
-                    info.external_attr = 0o100644 << 16
-                    info.compress_type = (zipfile.ZIP_STORED if name.endswith((".mp4",".zip",".gz",".gif",".png"))
-                                          else zipfile.ZIP_DEFLATED)
-                    return info
+            files = {SOURCE: dict(bytes=facts["bytes"],sha256=facts["sha256"])}
+            with zipfile.ZipFile(kit,"a") as outer:
                 for name in expanded:
                     data = source.read("loadwise-rover/"+name)
-                    outer.writestr(member_info(name),data)
+                    outer.writestr(kit_member(name,date),data)
                     files[name] = dict(bytes=len(data),sha256=sha(data))
-                with source_file.open("rb") as data, outer.open(member_info(SOURCE),"w",force_zip64=True) as member:
-                    shutil.copyfileobj(data, member)
-                files[SOURCE] = dict(bytes=facts["bytes"],sha256=facts["sha256"])
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
                                 entry=factory_entry(files), recommended_film=dict(path=FACTORY_MOVIE,
                                     seconds=video_duration(source.read("loadwise-rover/"+FACTORY_MOVIE))),
                                 files=files)
-                outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
+                outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
-        source_file.unlink()  # Independent verification opens the copy inside the closed kit.
         report = verify(kit)
         package_source.publish_verified(kit, destination)
         return report

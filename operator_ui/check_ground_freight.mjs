@@ -153,7 +153,7 @@ async function verify(r,photos=null){
   if(r.first_click_fleet){
     const j=r.first_click_fleet,decision=source.cases.occupied.frames.find(f=>f.tick===j.brake_tick);
     assert.equal(j.brake_tick,836);assert.equal(decision.command_m_s,0);assert.ok(decision.v_m_s>.8);
-    assert.ok(["Factory-Square.html#fleet","Factory-Square#fleet"].includes(j.destination));
+    assert.ok(["Fleet-Dispatch.html#fleet","Fleet-Dispatch#fleet"].includes(j.destination));
     assert.equal(j.order.vehicle,"carrier-2");assert.equal(j.order.to,"storage");
     assert.equal(j.order.manifest.shelf_level,"raised");
   }
@@ -229,7 +229,7 @@ await withBrowser(args[0],args[1],async({evaluate,cdp,info,exceptions,logs})=>{
     await until(()=>evaluate("window.groundFreightInspection?.().view==='capture'"),"camera opening state");
     await tap("guide");await until(()=>evaluate("groundFreightInspection().frame.tick===836"),"first native braking command");
     const brakeTick=await evaluate("groundFreightInspection().frame.tick");
-    await tapSelector('header a[href*="Factory-Square"]');
+    await tapSelector('header a[href*="Fleet-Dispatch"]');
     await until(()=>evaluate("!!window.squareFleetInspection?.().active"),"fleet desktop from the camera");
     await tapSelector('[data-fleet-actor="carrier-2"]');await tapSelector('[data-fleet-station="storage"]');
     await evaluate("document.getElementById('fleetShelfTier').focus()");

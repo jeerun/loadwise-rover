@@ -17,6 +17,7 @@ from scripts.judge_workcells import card_files
 from scripts.judge_photo_renditions import LENSES, run as renditions
 from scripts.judge_drive_assets import DIRECTORY as DRIVE_TEXTURES, SUBJECT_COLOR, local_wrappers
 from scripts.judge_ground_media import registered as registered_ground_media
+from scripts.judge_fleet_edition import verify as verify_fleet_edition
 
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
@@ -134,6 +135,18 @@ def stage(out,check,optics=None,gallery=None):
     ground_camera=None
     ground_guide=None
     ground_media={}
+    fleet_page="submission/Fleet-Dispatch.html"
+    if b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
+        files[fleet_page]=(ROOT/fleet_page).read_bytes()
+        verify_fleet_edition(lambda name:(ROOT/name).read_bytes())
+        # Both applications work as direct entries without fetching the other. The new operations
+        # page carries the full factory geometry and original Three.js runtime for offline use.
+        need(len(files[fleet_page])<=12*1024*1024,"Unexpected standalone fleet operations size")
+        if b'liftLink.href="Twin-Lifts.html"' in files[fleet_page]:
+            twin="submission/Twin-Lifts.html"
+            files[twin]=(ROOT/twin).read_bytes()
+            # The workcell includes its inspected 1440px still and both complete command traces.
+            need(len(files[twin])<=768*1024,"Unexpected paired lift workcell page size")
     if b'id="groundFreight"' in files["submission/Factory-Photographs.html"]:
         ground="submission/Ground-Freight.html"
         files[ground]=(ROOT/ground).read_bytes()
@@ -246,6 +259,8 @@ def stage(out,check,optics=None,gallery=None):
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
     check_links(files)
     core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media)
+    if fleet_page in files:
+        core_bytes-=len(files[fleet_page])
     if ground_camera:
         # The enhanced offline workcell carries its own HDR environment and detailed factory mesh.
         # Keep it separate from the historical core budget and the five on-demand camera objects.
@@ -268,6 +283,8 @@ def stage(out,check,optics=None,gallery=None):
         manifest["ground_camera_sha256"]=ground_camera
     if ground_guide:
         manifest["ground_guide_sha256"]=ground_guide
+    if fleet_page in files:
+        manifest["fleet_operations_sha256"]=digest(files[fleet_page])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

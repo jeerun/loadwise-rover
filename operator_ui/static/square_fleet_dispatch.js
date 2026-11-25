@@ -1,5 +1,5 @@
 /* Routes are the actual QNX journal. All timings and occupancy below belong to the browser. */
-function squareFleetSchedule(site,cases,inventory,runId){
+function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
   const stations=new Map(site.stations.map(s=>[s.id,s])),nodes=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
   const specs=[
     {id:"carrier",kind:"carrier",code:"CV1",name:"Endurance 01",origin:"dispatch",asset:"carrier_f",speed:1.15,color:"#f3ab5c"},
@@ -8,13 +8,19 @@ function squareFleetSchedule(site,cases,inventory,runId){
     {id:"forklift-2",kind:"forklift",code:"FL2",name:"Forklift 02",origin:"storage",asset:"forklift_d",speed:.93,color:"#d8a5ef"},
     {id:"carrier-2",kind:"carrier",code:"CV2",name:"Endurance 02",origin:"conveyor",asset:"carrier_f",speed:1.15,color:"#efcf77"}
   ];
-  const actors=new Map();let clock=0,serial=0,history=[];
+  const actors=new Map(),receivers=new Map();let clock=0,serial=0,history=[];
+  // Durations are scenario settings in simulation seconds. The forklift
+  // travel height is bounded by the 0.428 m mixed-floor pallet recording.
+  const cargoWork={
+    forklift:{kind:"loaded-pallet",mass:33,travelHeight:.428,pick:4,place:3.6},
+    carrier:{kind:"parts-case",mass:30,travelHeight:.680,pick:3.2,place:4.4}
+  };
   function reset(){
-    clock=0;serial=0;history=[];actors.clear();
+    clock=0;serial=0;history=[];actors.clear();receivers.clear();
     for(const s of specs){
       const part=inventory.find(x=>x.id===s.asset),box=part.envelope_m;
       actors.set(s.id,{...s,station:s.origin,xy:nodes.get(stations.get(s.origin).node).slice(),angle:0,
-        radius:Math.hypot(box[0],box[1])*.5+.06,state:"Ready",job:null,plan:null,waitFor:null});
+        radius:Math.hypot(box[0],box[1])*.5+.06,state:"Ready",job:null,plan:null,waitFor:null,load:null,handling:null});
     }
   }
   function record(id,destination,opened){
@@ -74,9 +80,66 @@ function squareFleetSchedule(site,cases,inventory,runId){
     }
     a.state="Waiting";
   }
+  function cargoIssue(a,ticket){
+    if(a.handling)return "Finish the current handling operation first.";
+    if(!ticket)return null;
+    if(a.load&&(ticket.cargo_id!==a.load.cargo_id||(ticket.reference||"")!==a.load.reference))
+      return "The current load is aboard. Keep its load and reference, or place it before assigning another.";
+    if(ticket.reference&&[...actors.values()].some(b=>b!==a&&
+      (b.load?.reference===ticket.reference||b.handling?.cargo.reference===ticket.reference)))return "That load is assigned to another vehicle.";
+    const spec=cargoWork[a.kind];
+    if(ticket.cargo_id==="travel"||ticket.cargo_id==="service-part"&&a.kind==="scout")return null;
+    if(!spec||ticket.cargo_id!==spec.kind||ticket.mass_kg!==spec.mass)return "Unsupported handling load for this vehicle.";
+    if(ticket.target_kind==="shelf"||ticket.target_kind==="conveyor"){
+      const shelf=ticket.target_kind==="shelf",surface=catalog?.surfaces[shelf?ticket.shelf_level:"conveyor"];
+      if(a.kind!=="carrier"||ticket.station_id!==(shelf?"storage":"conveyor")||!surface||
+         !Number.isFinite(ticket.height_m)||Math.abs(ticket.height_m-surface.height_m)>.00001)
+        return "Choose a registered receiving surface for the 30 kg parts case.";
+    }
+    return null;
+  }
+  function ensurePickup(a,ticket){
+    const spec=cargoWork[a.kind];
+    if(!spec||ticket?.cargo_id!==spec.kind||a.load)return false;
+    const stock=[...receivers].find(([,c])=>c.station===a.station&&c.cargo_id===ticket.cargo_id&&
+      (!ticket.reference||ticket.reference===c.reference));
+    const cargo={cargo_id:ticket.cargo_id,cargo_label:ticket.cargo_label,mass_kg:spec.mass,reference:ticket.reference||stock?.[1].reference||""};
+    if(stock)receivers.delete(stock[0]);
+    a.state= a.kind==="forklift"?"Lifting":"Loading";
+    a.handling={phase:"pickup",station:a.station,cargo,t0:clock,t1:clock+spec.pick,
+      h0:stock?stock[1].height_m:(a.kind==="forklift"?0:spec.travelHeight),h1:spec.travelHeight};
+    return true;
+  }
+  function placeOption(a){
+    if(a.state!=="Arrived"||!a.load)return null;
+    const m=a.job.manifest;
+    if(a.kind==="carrier"&&m.target_kind!=="shelf"&&m.target_kind!=="conveyor")return null;
+    const key=a.station+"/"+(m.shelf_level||m.target_kind);
+    return {key,occupied:receivers.has(key),height_m:a.kind==="forklift"?0:m.height_m,
+      label:a.kind==="forklift"?"Place pallet":m.target_kind==="conveyor"?"Hand off to belt":"Place on shelf"};
+  }
+  function place(id){
+    const a=actors.get(id),target=a&&placeOption(a);
+    if(!target||target.occupied)return false;
+    const spec=cargoWork[a.kind];a.state=a.kind==="forklift"?"Placing":"Handing off";
+    a.handling={phase:"place",station:a.station,cargo:a.load,t0:clock,t1:clock+spec.place,
+      h0:spec.travelHeight,h1:target.height_m,receiver:target.key};
+    history.find(h=>h.order===a.job.ordinal).placement_started_at=clock;
+    return true;
+  }
+  function handlingState(a){
+    const h=a.handling;if(!h)return null;
+    const p=Math.max(0,Math.min(1,(clock-h.t0)/(h.t1-h.t0))),ease=p*p*(3-2*p);
+    const transfer=a.kind==="carrier";
+    const vertical=transfer?(h.phase==="place"?Math.max(0,2*ease-1):Math.min(1,2*ease)):ease;
+    const side=transfer?.70*(h.phase==="place"?Math.min(1,2*ease):Math.min(1,2*(1-ease))):0;
+    return {phase:h.phase,station:h.station,start_s:h.t0,end_s:h.t1,progress:p,remaining_s:Math.max(0,h.t1-clock),side_offset_m:side,
+      height_m:h.h0+(h.h1-h.h0)*vertical,target_height_m:h.h1,mass_kg:h.cargo.mass_kg,cargo_id:h.cargo.cargo_id,source:"browser handling simulation"};
+  }
   function dispatch(id,destination,opened=true,live=null,ticket=null){
     const a=actors.get(id);
-    if(!a||!stations.has(destination)||a.plan||a.job&&a.state==="Waiting"||a.station===destination)return false;
+    if(!a||!stations.has(destination)||a.plan||a.job&&a.state==="Waiting"||a.station===destination||cargoIssue(a,ticket)||
+       ticket?.station_id&&ticket.station_id!==destination)return false;
     const archived=record(id,destination,opened);if(!live&&!archived)return false;
     const c=live||{...archived,run_id:runId,mode:"RECORDED_QNX"};
     if(live){
@@ -91,16 +154,26 @@ function squareFleetSchedule(site,cases,inventory,runId){
     history.push({order:serial,vehicle:id,from:a.station,to:destination,seq:c.seq,decision:c.decision,mode:live?"LIVE_QNX":"RECORDED_QNX",run_id:c.run_id||null,manifest:ticket,requested_at:clock});
     if(c.decision==="HOLD"){a.state="QNX hold";return true;}
     if(c.decision!=="ADMIT"||c.xy_m.length<2||c.xy_m.length!==c.waypoints.length)throw Error("Invalid recorded route");
-    a.state="Waiting";reserve(a);return true;
+    if(!ensurePickup(a,ticket)){a.state="Waiting";reserve(a);}return true;
   }
   function update(dt){
     if(!Number.isFinite(dt)||dt<0)throw Error("Invalid fleet clock");
     clock+=dt;
     for(const a of actors.values()){
+      const h=a.handling;
+      if(h&&clock>=h.t1){
+        const row=history.find(v=>v.order===a.job.ordinal);a.handling=null;
+        if(h.phase==="pickup"){
+          a.load=h.cargo;row.loaded_at=h.t1;a.state="Waiting";
+        }else{
+          receivers.set(h.receiver,{...h.cargo,station:a.station,height_m:h.h1,order:a.job.ordinal,vehicle:a.id,xy:a.xy.slice(),heading_rad:a.angle});
+          a.load=null;a.state="Placed";row.placed_at=h.t1;row.placed_height_m=h.h1;
+        }
+      }
       const plan=a.plan;if(!plan)continue;
       if(clock<plan[0].t0)continue;
       a.waitFor=null;
-      const s=plan.find(segment=>clock<=segment.t1);
+      const s=plan.find(segment=>clock<segment.t1);
       if(s){a.state="Moving";a.xy=position(s,clock);a.angle=Math.atan2(s.b[1]-s.a[1],s.b[0]-s.a[0]);}
       else{
         a.xy=plan.at(-1).b.slice();a.station=a.job.route.destination;a.plan=null;a.state="Arrived";
@@ -115,37 +188,83 @@ function squareFleetSchedule(site,cases,inventory,runId){
     history.find(h=>h.order===a.job.ordinal).cancelled_at=clock;
     a.job=null;a.waitFor=null;a.state="Ready";return true;
   }
+  function eta(a){
+    if(!a.plan)return null;
+    return Math.max(0,a.plan.at(-1).t1-clock);
+  }
+  function arrivals(){
+    return history.filter(h=>h.arrived_at!==undefined)
+      .sort((a,b)=>a.arrived_at-b.arrived_at||a.order-b.order)
+      .map(({order,vehicle,from,to,seq,run_id,arrived_at})=>({order,vehicle,from,to,seq,run_id,arrived_at}));
+  }
   function snapshot(){
     return {time_s:clock,vehicles:[...actors.values()].map(a=>({id:a.id,kind:a.kind,station:a.station,xy:a.xy.slice(),heading_rad:a.angle,
       state:a.state,target:a.job?.route.destination||null,seq:a.job?.route.seq||null,decision:a.job?.route.decision||null,
       reason:a.job?.route.reason||null,manifest:a.job?.manifest||null,authority:a.job?(a.job.route.mode||"RECORDED_QNX"):null,run_id:a.job?.route.run_id||null,wait_for:a.waitFor,radius_m:a.radius,
-      start_s:a.plan?.[0].t0??null,end_s:a.plan?.at(-1).t1??null,waypoints:a.job?.route.waypoints||[]})),
-      history:history.map(h=>({...h}))};
+      start_s:a.plan?.[0].t0??null,end_s:a.plan?.at(-1).t1??null,order_id:a.job?.ordinal??null,
+      handling:handlingState(a),cargo_aboard:a.load?{...a.load}:null,place_option:placeOption(a),
+      eta_remaining_s:eta(a),wait_until_s:a.state==="Waiting"&&a.plan?a.plan[0].t0:null,waypoints:a.job?.route.waypoints||[]})),
+      history:history.map(h=>({...h})),arrivals:arrivals(),station_inventory:[...receivers.values()].map(c=>({...c}))};
   }
-  reset();return {actors,dispatch,update,record,reset,cancel,snapshot};
+  reset();return {actors,dispatch,place,placeOption,handlingState,cargoIssue,update,record,reset,cancel,snapshot,eta,arrivals,
+    get stock(){return [...receivers.values()];},get time(){return clock;}};
 }
 
 function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo}){
   const $=id=>document.getElementById(id),btn=$("fleetMode"),panel=$("fleetPanel"),map=$("map");
-  const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId);
+  const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo);
   const stations=new Map(site.stations.map(s=>[s.id,s])),nodes=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
   const stage=new T.Group(),rigs=new Map(),buttons=new Map(),pins=new Map(),trails=new Map(),hiddenOriginals=new Map();
   stage.name="Dispatch session · browser trajectories";stage.visible=false;
   let active=false,selected="carrier",destination="shipping",paused=false,rate=1,last=0,raf=0,rendered="",generation=0;
   const requesting=new Set();
   const info=()=>({...model.snapshot(),active,paused,rate,selected,destination,physical_motion_source:"browser kinematics",
-    route_source:runId,mode:$("diagram").hidden?"orbit":"plan",rendered_bodies:Object.fromEntries([...rigs].map(([id,body])=>[id,
-      {visible:stage.visible&&body.visible,xy:body.position.toArray().slice(0,2),mesh_parts:body.userData.meshCount}]))});
+    route_source:runId,mode:$("diagram").hidden?"orbit":"plan",rendered_bodies:Object.fromEntries([...rigs].map(([id,body])=>{
+      const r=loadRigs.get(id);
+      return [id,{visible:stage.visible&&body.visible,xy:body.position.toArray().slice(0,2),mesh_parts:body.userData.meshCount,
+        load_visible:r?.cargo.visible??null,load_link_xyz_m:r?.cargo.position.toArray()??null,fork_link_z_m:r?.fork?.position.z??null}];
+    })),placed_mesh_orders:[...placedRigs.keys()]});
   function side(text){const el=document.createElement("option");el.textContent=text;return el;}
-  panel.innerHTML='<p class="eyebrow">Operations / traffic desk</p><h2>Fleet dispatch</h2><div id="fleetRoster" role="group" aria-label="Select vehicle"></div><div class="fleetOrders"><label>Vehicle<select id="fleetVehicle"></select></label><label>Destination<select id="fleetDestination"></select></label><label>Surveyed shipping gate<select id="fleetDoor"><option value="open">Open</option><option value="closed">Closed</option></select></label><button id="fleetAssign">Dispatch vehicle</button><button id="fleetCancel" hidden>Cancel waiting order</button></div><output id="fleetStatus" aria-live="polite"></output><div class="fleetTransport"><button id="fleetShift">Run three jobs</button><button id="fleetPause">Pause</button><label>Clock <select id="fleetRate"><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select></label><button id="fleetReset">Reset</button></div><p class="fleetNote">Routes use recorded QNX decisions. The browser moves the vehicles and reserves aisle space.</p><details><summary>Order history</summary><ol id="fleetHistory"></ol></details>';
+  panel.innerHTML=`
+    <div class="fleetHeading"><h2>Fleet dispatch</h2></div>
+    <div class="fleetPresets"><button type="button" id="fleetShift">Dispatch five jobs</button><button type="button" id="fleetTwinLift">Lift two pallets</button></div>
+    <section id="fleetArrivals" aria-label="Station arrivals" hidden><h3>Station arrivals</h3><ul></ul></section>
+    <span id="fleetAnnouncement" class="fleetSr" role="status"></span>
+    <div class="fleetOverview"><strong>Vehicles</strong><span>ETA in simulation seconds</span></div>
+    <div id="fleetRoster" role="group" aria-label="Select vehicle"></div>
+    <div class="fleetOrders"><label>Vehicle<select id="fleetVehicle"></select></label><label>Destination<select id="fleetDestination"></select></label>
+      <label>Surveyed shipping gate<select id="fleetDoor"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+      <button id="fleetAssign">Dispatch vehicle</button><button id="fleetCancel" hidden>Cancel waiting order</button></div>
+    <output id="fleetStatus" aria-live="polite"></output>
+    <div class="fleetTransport"><button id="fleetPause">Pause</button><label>Clock <select id="fleetRate"><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select></label><button id="fleetReset">Reset</button></div>
+    <p class="fleetNote">QNX approves routes. Travel, pickup and placement use the browser simulation clock. The handling links open separately recorded physical trials.</p>
+    <div id="fleetNativeLifts"></div>
+    <details><summary>Order history</summary><ol id="fleetHistory"></ol></details>`;
   const style=document.createElement("style");style.textContent=`
     #fleetPanel{color:#e4e9df;background:#192520;border-top:3px solid #efb069;padding:14px 16px;min-width:0}
     #fleetPanel h2{font-size:25px;color:#f3f0e7}#fleetPanel .eyebrow{color:#a9b5af}#fleetPanel[hidden],#fleetLayer[hidden]{display:none}
+    .fleetHeading,.fleetOverview{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .fleetHeading h2{margin:0}.fleetPresets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .fleetPresets button{min-height:44px;font-weight:650;border-radius:4px;padding:5px}.fleetPresets #fleetShift{background:#edb76f;color:#17251c;border:0}
+    .fleetPresets button:disabled{background:#3f5147;color:#c8d1c8}.fleetOverview{margin:14px 0 5px;color:#cbd6cc;font:12px system-ui}
+    .fleetOverview span{font-size:10px;color:#b2c2b4}.fleetSr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+    #fleetArrivals{padding:8px 0 0;border:0}#fleetArrivals[hidden]{display:none}#fleetArrivals h3{margin:0 0 4px;color:#ccdfce;font:650 12px system-ui}
+    #fleetArrivals ul{list-style:none;margin:0;padding:0;max-height:145px;overflow:auto}
+    #fleetArrivals li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 5px;border-top:1px solid #425c4b;color:#e4efe4}
+    #fleetArrivals strong,#fleetArrivals small{display:block;font:650 12px/1.4 system-ui}#fleetArrivals small{color:#bdc8bf;font-size:10px;font-weight:450}
+    #fleetArrivals button{white-space:nowrap;min-height:34px;padding:4px 7px;font-weight:650}#fleetArrivals button:focus-visible{outline:2px solid #ffca84}
     #fleetRoster{display:grid;gap:5px;margin:9px 0 14px}#fleetRoster button{display:grid;grid-template-columns:29px 1fr auto;gap:7px;align-items:center;text-align:left;background:#22302a;color:#e1e7de;border:1px solid #506154;padding:8px}
     #fleetRoster button[aria-pressed=true]{border-color:#ffca84;background:#344438}#fleetRoster b,.fleetCarPin b{color:var(--fleetColor)}
     #fleetRoster small{font:10px ui-monospace,monospace;color:#e9cda1}#fleetPanel label{display:grid;gap:4px;font:11px system-ui;color:#c9d3c7}
+    #fleetRoster [data-fleet-eta]{grid-column:2/-1;color:#c6d5cb;font:11px/1.2 system-ui;text-align:left}
+    #fleetRoster [data-fleet-eta]:empty{display:none}
+    #fleetRoster progress{grid-column:1/-1;display:block;border:0;width:100%;height:5px;accent-color:#eeb875;background:#425448}
+    #fleetRoster progress[hidden]{display:none}#fleetRoster progress::-webkit-progress-bar{background:#425448}#fleetRoster progress::-webkit-progress-value{background:#eeb875}
+    #fleetArrivals li{flex-wrap:wrap}#fleetArrivals li>div{flex:1 1 110px}#fleetArrivals [data-place-order]{color:#17251c;background:#e8b775}
     #fleetPanel select{width:100%;padding:5px;background:#1e2d25;color:#f1f0e7;border:1px solid #627366;border-radius:2px}
     .fleetOrders{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fleetOrders #fleetAssign{align-self:end;color:#171d17;background:#f4ba75;font-weight:650}
+    #fleetPanel .fleetOrders #fleetAssign:disabled,#fleetPanel .fleetOrders #fleetAssign:disabled:hover{
+      background:#2d3732;color:#aeb9b2;border:1px dashed #637068;box-shadow:none;cursor:not-allowed}
     #fleetStatus{display:block;min-height:32px;padding:10px 0;font:12px/1.45 system-ui;color:#ecd2a9}
     .fleetTransport{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.fleetTransport label{display:flex!important;align-items:center}
     .fleetNote,#fleetHistory{font:11px/1.5 system-ui;color:#bcc9bf}#fleetHistory{padding-left:20px}#fleetPanel details{background:transparent;border:0;padding:0}
@@ -158,14 +277,45 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     @media(max-width:700px){body[data-fleet=true] #map{height:48dvh;min-height:250px}#fleetPanel .fleetOrders{grid-template-columns:1fr 1fr}
       #fleetLayer .fleetStationPin::after{content:"";position:absolute;inset:-7px}#fleetLayer .fleetCarPin{min-height:26px;min-width:34px;transform:translate(-65%,calc(-100% - 10px))}
       #fleetRoster{grid-template-columns:repeat(2,minmax(0,1fr))}#fleetRoster button{grid-template-columns:26px 1fr;gap:3px 6px;padding:5px}#fleetRoster small{grid-column:2}}
+    @media(max-width:700px){#fleetRoster [data-fleet-eta]{grid-column:1/-1}#fleetArrivals button,.fleetHeading #fleetShift{min-height:44px}}
   `;document.head.append(style);
   const layer=document.createElement("div");layer.id="fleetLayer";layer.hidden=true;map.append(layer);
+  const loadRigs=new Map(),placedRigs=new Map();
+  function detachCarrierCase(base){
+    // The hall archive batches geometry by material. Split just the case
+    // triangles at their registered bounding box, retaining UVs and normals.
+    const skin=base.children.find(o=>o.material?.name==="GuardianFinish_EnduranceCase");
+    if(!skin)return null;
+    skin.geometry.computeBoundingBox();const bounds=skin.geometry.boundingBox.clone();
+    bounds.min.x-=.015;bounds.max.x+=.015;bounds.min.y-=.015;bounds.max.y+=.015;bounds.min.z-=.0003;bounds.max.z+=.012;
+    const holder=new T.Group(),point=new T.Vector3();holder.name="Dispatch parts case";
+    for(const mesh of [...base.children]){
+      if(!mesh.isMesh||mesh.isInstancedMesh||!mesh.material?.name.startsWith("GuardianFinish_"))continue;
+      const g=mesh.geometry,p=g.attributes.position,indices=g.index?.array;
+      const take=[],keep=[];
+      for(let i=0;i<(indices?.length??p.count);i+=3){
+        const j=indices?[indices[i],indices[i+1],indices[i+2]]:[i,i+1,i+2];
+        const bin=j.every(k=>bounds.containsPoint(point.fromBufferAttribute(p,k)))?take:keep;bin.push(...j);
+      }
+      if(!take.length)continue;
+      const subset=ids=>{const geometry=new T.BufferGeometry();for(const [k,value] of Object.entries(g.attributes))geometry.setAttribute(k,value);
+        geometry.setIndex(ids);geometry.computeBoundingSphere();return geometry;};
+      if(keep.length){const part=mesh.clone();part.geometry=subset(take);mesh.geometry=subset(keep);holder.add(part);}
+      else holder.add(mesh);
+    }
+    base.add(holder);return holder;
+  }
   function makeRig(a){
     const root=new T.Group();root.name="Mobile "+a.name;const origin=reg.equipment[a.asset];
     if(a.kind==="carrier"){
       const base=reg.binds.rover[shipping.runs[0].poses.link_order.rover.indexOf("base")],inv=base.matrixWorld.clone().invert();
       for(const src of reg.binds.rover){const c=src.clone(true);inv.clone().multiply(src.matrixWorld).decompose(c.position,c.quaternion,c.scale);root.add(c);}
     }else{const c=origin.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);root.add(c);}
+    const cargo=a.kind==="forklift"?root.getObjectByName("pallet/load"):a.kind==="carrier"?detachCarrierCase(root.getObjectByName("rover/base")):null;
+    if(cargo){
+      const fork=a.kind==="forklift"?root.getObjectByName("rover/fork"):null;
+      loadRigs.set(a.id,{cargo,fork,rest:cargo.position.clone(),forkRest:fork?.position.z??null});
+    }
     root.userData.fleetVehicle=a.id;root.userData.meshCount=0;root.traverse(o=>{if(o.isMesh)root.userData.meshCount++;});
     stage.add(root);rigs.set(a.id,root);
     const path=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:a.color,transparent:true,opacity:.8,depthTest:false}));
@@ -173,7 +323,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   for(const a of model.actors.values()){
     const b=document.createElement("button");b.type="button";b.dataset.fleetVehicle=a.id;b.style.setProperty("--fleetColor",a.color);
-    b.innerHTML="<b></b><span></span><small></small>";b.firstChild.textContent=a.code;b.children[1].textContent=a.name;
+    b.innerHTML="<b></b><span></span><small></small><span data-fleet-eta></span><progress data-fleet-handling max='1' aria-label='Simulated load handling' hidden></progress>";b.firstChild.textContent=a.code;b.children[1].textContent=a.name;
     b.onclick=()=>choose(a.id);$("fleetRoster").append(b);buttons.set(a.id,b);
     const o=side(a.name);o.value=a.id;$("fleetVehicle").append(o);
     const pin=document.createElement("button");pin.type="button";pin.dataset.fleetActor=a.id;pin.className="fleetCarPin";pin.style.setProperty("--fleetColor",a.color);
@@ -186,32 +336,109 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   function choose(id){selected=id;const a=model.actors.get(id);if(a.station===destination)destination=site.stations.find(s=>s.id!==a.station).id;paint(true);}
   const orders=typeof installSquareFleetOrders==="function"?installSquareFleetOrders({panel,site,units:[...model.actors.values()],shipping,changed:()=>paint(true)}):null;
+  const announced=new Set();
+  function nextOrder(event){
+    const a=model.actors.get(event.vehicle);
+    if(!["Arrived","Placed"].includes(a.state)||a.job?.ordinal!==event.order)return;
+    selected=a.id;
+    const previous=event.from,door=$("fleetDoor").value==="open";
+    destination=model.record(a.id,previous,door)?.decision==="ADMIT"?previous:
+      site.stations.find(s=>s.id!==a.station&&model.record(a.id,s.id,door)?.decision==="ADMIT")?.id||
+      site.stations.find(s=>s.id!==a.station).id;
+    paint(true);
+    const field=$("fleetDestination");
+    field.scrollIntoView({block:"center",behavior:"instant"});field.focus({preventScroll:true});
+  }
+  function renderArrivals(){
+    const events=model.arrivals(),newEvents=events.filter(e=>!announced.has(e.order));
+    if(newEvents.length){
+      $("fleetAnnouncement").textContent=newEvents.map(e=>model.actors.get(e.vehicle).name+" arrived at "+stations.get(e.to).name+".").join(" ");
+      newEvents.forEach(e=>announced.add(e.order));
+    }
+    // Keep one actionable arrival for every available vehicle. Older trips
+    // remain in the order manifest with their original sequence and timestamp.
+    const available=events.filter(e=>{const a=model.actors.get(e.vehicle);return ["Arrived","Placed","Placing","Handing off"].includes(a.state)&&a.job?.ordinal===e.order;}).reverse();
+    const block=$("fleetArrivals"),list=block.querySelector("ul");
+    const ids=available.map(e=>e.order+model.actors.get(e.vehicle).state).join(",");
+    if(list.dataset.events===ids)return;
+    list.dataset.events=ids;block.hidden=!available.length;
+    const rows=available.map(e=>{
+      const a=model.actors.get(e.vehicle),station=stations.get(e.to),row=document.createElement("li"),copy=document.createElement("div");
+      row.dataset.arrivalOrder=e.order;
+      const title=document.createElement("strong");title.textContent=a.code+" · "+station.name;
+      const stamp=document.createElement("small");stamp.textContent=(a.state==="Placed"?"Placement complete · ":"Arrived "+e.arrived_at.toFixed(1)+" s · ")+"order #"+e.order;
+      const action=document.createElement("button");action.type="button";action.dataset.nextOrder=e.order;action.textContent="Next order";
+      action.setAttribute("aria-label","Choose next destination for "+a.name);action.onclick=()=>nextOrder(e);
+      copy.append(title,stamp);row.append(copy);
+      const opt=model.placeOption(a);
+      if(opt){const place=document.createElement("button");place.type="button";place.dataset.placeOrder=e.order;
+        place.textContent=opt.occupied?"Receiver occupied":opt.label;place.disabled=opt.occupied;
+        place.onclick=()=>{if(model.place(a.id)){selected=a.id;paint(true);render();}};row.append(place);}
+      if(!a.handling)row.append(action);return row;
+    });
+    list.replaceChildren(...rows);
+  }
+  function updateEstimates(){
+    for(const a of model.actors.values()){
+      const button=buttons.get(a.id),el=button.querySelector("[data-fleet-eta]"),remaining=model.eta(a);
+      const h=model.handlingState(a),gauge=button.querySelector("progress");gauge.hidden=!h;
+      let text="";
+      if(h){
+        gauge.value=h.progress;
+        text=h.mass_kg+" kg · "+Math.round(h.progress*100)+"% · "+Math.ceil(h.remaining_s)+" s "+(h.phase==="pickup"?"to load":"to place");
+      }else if(remaining!==null){
+        const wait=a.plan[0].t0-model.time;
+        text="ETA "+Math.ceil(remaining)+" s"+(wait>0?" · starts in "+Math.ceil(wait)+" s":"");
+      }else if(a.state==="Waiting"){
+        text="Waiting for "+(a.waitFor?model.actors.get(a.waitFor).name:"aisle clearance");
+      }else if(a.state==="QNX hold"||a.state==="Live hold")text="Awaiting route clearance";
+      else if(a.state==="Requesting")text="Awaiting QNX";
+      else if(a.load)text=a.load.mass_kg+" kg aboard";
+      else if(a.state==="Placed")text="Empty · load at station";
+      if(el.textContent!==text){el.textContent=text;el.dataset.seconds=remaining===null?"":Math.ceil(remaining);}
+    }
+  }
   function paint(force=false){
     const a=model.actors.get(selected),opened=$("fleetDoor").value==="open";
     if(a.station===destination)destination=site.stations.find(s=>s.id!==a.station).id;
     const c=model.record(selected,destination,opened);
-    const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal]))+selected+destination+opened+paused;
+    updateEstimates();
+    const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal,v.plan?.[0].t0]))+selected+destination+opened+paused;
     if(!force&&sig===rendered)return;rendered=sig;
     for(const v of model.actors.values()){
       const b=buttons.get(v.id);b.setAttribute("aria-pressed",String(v.id===selected));
-      b.lastChild.textContent=v.state+(v.waitFor?" · "+model.actors.get(v.waitFor).code:"");
+      b.children[2].textContent=v.state+(v.job&&["Waiting","Moving"].includes(v.state)?" → "+stations.get(v.job.route.destination).department:"");
       const ticket=v.job?.manifest;
       const abbrev=ticket?stations.get(v.job.route.destination).department+(ticket.shelf_level==="raised"?"↑":ticket.shelf_level==="low"?"↓":""):"";
       pins.get(v.id).firstChild.textContent=v.code+(abbrev?" · "+abbrev:"");
       const desc=v.name+" · "+v.state+(ticket?" · "+ticket.cargo_label+" · "+ticket.target_label:"");
-      b.setAttribute("aria-label",desc);pins.get(v.id).setAttribute("aria-label","Select "+desc);pins.get(v.id).title=desc;
+      b.setAttribute("aria-label",desc);const etaNode=b.querySelector("[data-fleet-eta]");etaNode.id="fleetEta-"+v.id;
+      b.setAttribute("aria-describedby",etaNode.id);pins.get(v.id).setAttribute("aria-label","Select "+desc);pins.get(v.id).title=desc;
       const path=trails.get(v.id);
       if(path){const line=v.job?.route.xy_m||[];path.visible=line.length>1&&!!v.plan;
         if(path.userData.order!==v.job?.ordinal&&line.length){path.geometry.dispose();path.geometry=new T.BufferGeometry().setFromPoints(line.map(([x,y])=>new T.Vector3(x,y,.055)));path.userData.order=v.job?.ordinal;}}
     }
     $("fleetVehicle").value=selected;$("fleetDestination").replaceChildren(...site.stations.filter(s=>s.id!==a.station).map(s=>{const o=side(s.department+" · "+s.name);o.value=s.id;return o;}));
     if(a.station===destination)destination=$("fleetDestination").value;$("fleetDestination").value=destination;
-    const blocked=!!a.plan||a.state==="Waiting";
+    const blocked=!!a.plan||!!a.handling||a.state==="Waiting";
     orders?.sync(a,stations.get(destination),blocked||requesting.has(a.id));
     const proposed=orders?.manifest(a,stations.get(destination));
-    $("fleetAssign").disabled=blocked||!c||requesting.has(a.id)||proposed?.ok===false;$("fleetCancel").hidden=!(a.state==="Waiting"&&!a.plan);
+    if(proposed?.ok&&proposed.source_href){
+      const note=$("fleetLoadEvidence"),link=note.querySelector("a");
+      const recording=proposed.target_kind==="conveyor"?"conveyor handoff":proposed.cargo_id==="parts-case"?"shelf transfer":
+        proposed.cargo_id==="loaded-pallet"?"forklift pickup":"Scout handling";
+      if(proposed.target_kind==="approach")note.querySelector("span").textContent="Order target · "+stations.get(destination).name+".";
+      link.textContent="Separate recording · "+recording+" ↗";
+    }
+    const cargoIssue=model.cargoIssue(a,proposed);
+    $("fleetAssign").disabled=blocked||!c||requesting.has(a.id)||proposed?.ok===false||!!cargoIssue;$("fleetCancel").hidden=!(a.state==="Waiting"&&!a.plan);
+    $("fleetAssign").textContent=requesting.has(a.id)?"Requesting route…":a.state==="Moving"?"Vehicle en route":
+      a.handling?"Handling in progress":a.state==="Waiting"?"Order waiting":"Send order";
+    $("fleetTwinLift").disabled=!["forklift","forklift-2"].every(id=>{const v=model.actors.get(id);return v.state==="Ready"&&v.station===v.origin;});
     const intent=a.job?.route;
-    $("fleetStatus").textContent=(a.state==="Live hold"?"Live QNX unavailable. Vehicle held. ":a.state==="Requesting"?"Awaiting live QNX. ":
+    $("fleetStatus").textContent=(a.handling?"Browser "+(a.handling.phase==="pickup"?"pickup":"placement")+" at "+stations.get(a.station).name+". ":
+      a.state==="Placed"?"Load at "+stations.get(a.station).name+". Vehicle empty. ":cargoIssue?cargoIssue+" ":
+      a.state==="Live hold"?"Live QNX unavailable. Vehicle held. ":a.state==="Requesting"?"Awaiting live QNX. ":
       a.state==="QNX hold"?"QNX held this order · "+intent.reason.replaceAll("_"," ").toLowerCase()+". ":
       a.state==="Waiting"?"Waiting for "+(a.waitFor?model.actors.get(a.waitFor).name:"the reserved aisle")+". ":
       a.state==="Moving"?"En route to "+stations.get(intent.destination).name+". ":
@@ -222,10 +449,39 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     $("fleetPause").textContent=paused?"Resume":"Pause";
     const h=model.snapshot().history;$("fleetHistory").replaceChildren(...h.slice(-12).reverse().map(v=>{const item=document.createElement("li");item.textContent=model.actors.get(v.vehicle).code+" · "+stations.get(v.from).department+" → "+stations.get(v.to).department+" · QNX #"+v.seq+" "+v.decision+(v.arrived_at!==undefined?" · arrived":v.cancelled_at!==undefined?" · cancelled":"");return item;}));
     orders?.renderOrders(h,[...model.actors.values()]);
+    for(const entry of h)if(entry.placed_at!==undefined){
+      const row=$("fleetHistory").querySelector('[data-order="'+entry.order+'"]');
+      if(row){row.dataset.state="Placed";row.querySelector("span").textContent="Placed at "+entry.placed_at.toFixed(1)+" s";}
+    }
+    renderArrivals();
   }
   function sync(){
     for(const a of model.actors.values()){
       const g=rigs.get(a.id);if(g){g.position.set(...a.xy,0);g.rotation.z=a.angle;}
+      const rig=loadRigs.get(a.id);if(!rig)continue;
+      const h=model.handlingState(a);
+      rig.cargo.visible=!!a.load||!!h;
+      const travel=a.kind==="forklift"?.428:.680,height=h?.height_m??(a.load?travel:0);
+      rig.cargo.position.copy(rig.rest);
+      if(rig.fork){
+        rig.fork.position.z=rig.forkRest-travel+height;
+        rig.cargo.position.z+=height-travel;
+      }else if(h){
+        // Workcell-side translation clears the locked deck before lowering
+        // to a low receiving surface. These are browser handling coordinates.
+        rig.cargo.position.y+=h.side_offset_m;
+        rig.cargo.position.z+=h.height_m-travel;
+      }
+    }
+    const stock=model.stock;
+    for(const order of [...placedRigs.keys()])if(!stock.some(c=>c.order===order)){stage.remove(placedRigs.get(order));placedRigs.delete(order);}
+    for(const item of stock){
+      if(placedRigs.has(item.order))continue;
+      const source=loadRigs.get(item.vehicle);if(!source)continue;
+      const piece=source.cargo.clone(true),holder=new T.Group();piece.visible=true;piece.position.copy(source.rest);
+      if(source.fork)piece.position.z-=.428;
+      else{piece.position.y+=.70;piece.position.z+=item.height_m-.680;}
+      holder.name="Simulated placement "+item.order;holder.position.set(...item.xy,0);holder.rotation.z=item.heading_rad;holder.add(piece);stage.add(holder);placedRigs.set(item.order,holder);
     }
   }
   function positionPins(){
@@ -264,9 +520,9 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   }
   async function order(id,to,door,preset=false){
     const a=model.actors.get(id),row=model.record(id,to,door);
-    if(!row||a.plan||a.state==="Waiting"||requesting.has(id))return;
+    if(!row||a.plan||a.handling||a.state==="Waiting"||requesting.has(id))return;
     const ticket=orders?.manifest(a,stations.get(to),{preset})||null;
-    if(ticket?.ok===false)return;
+    if(ticket?.ok===false||model.cargoIssue(a,ticket))return;
     if(typeof window.squarePresenterRoute==="function"){
       const token=generation;requesting.add(id);a.state="Requesting";a.job=null;paint(true);
       try{
@@ -285,11 +541,15 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   $("fleetVehicle").onchange=e=>choose(e.target.value);$("fleetDestination").onchange=e=>{destination=e.target.value;paint(true);};$("fleetDoor").onchange=()=>paint(true);
   $("fleetAssign").onclick=assign;$("fleetCancel").onclick=()=>{model.cancel(selected);paint(true);};
   $("fleetShift").textContent="Dispatch five jobs";
+  $("fleetTwinLift").onclick=async()=>{const epoch=generation;selected="forklift";destination="storage";
+    await order("forklift","storage",true,true);
+    if(epoch===generation)await order("forklift-2","shipping",true,true);
+  };
   $("fleetShift").onclick=async()=>{const epoch=generation;for(const [id,to] of [["carrier","shipping"],["forklift-2","dispatch"],["forklift","storage"],["scout","packing"],["carrier-2","shipping"]]){
     if(epoch!==generation)return;await order(id,to,$("fleetDoor").value==="open",true);
   }};
   $("fleetPause").onclick=()=>{paused=!paused;last=0;paint(true);};$("fleetRate").onchange=e=>{rate=Number(e.target.value);};
-  $("fleetReset").onclick=()=>{generation++;requesting.clear();model.reset();selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
+  $("fleetReset").onclick=()=>{generation++;requesting.clear();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
     $("fleetDoor").value="open";for(const t of trails.values())delete t.userData.order;sync();paint(true);render();};
   window.squareFleetInspection=info;
   return {get active(){return active;},open,close,drawPlan,positionPins};

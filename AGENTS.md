@@ -2,6 +2,8 @@
 
 ## Factory dispatch baseline
 
+Use `submission/Fleet-Dispatch.html` as the current five-vehicle operator entry. The historical `Factory-Square.html` keeps its signed dispatcher and geometry for archived camera, rail and driving evidence. After a fleet UI change, rebuild with `python -m operator_ui.export_factory_square --fleet` and exercise the new page on desktop and touch. The independent physical lift trial has its own registered world, native ELF and shared-clock QNX commands. [Acquisition and physical audit](results/endurance-v2/twin-forklift/README.md)
+
 The primary floor is `submission/Factory-Square.html`. Preserve the metre frame and the northern bank registration in `sim/factory_square.json`, and retain the original E/F world and source poses. Rebuild QNX route admissions after changing the survey. Use `python -m sim.square_layout --check --negative`, `python -m gazebo_bridge.square_gauge --check` and `python -m gazebo_bridge.check_square_dispatch --check --negative` before regenerating square map assets.
 
 The E–F opening, actuator travel and Shipping F fixture footprints come from `sim/shipping_f.json`. Each recorded trial has its own site, world and source snapshots. Register geometry or controller changes under a fresh run ID. Run `python -m gazebo_bridge.check_shipping_door --check --negative` and `python -m runtime.check_shipping_door_qnx --check --negative` before associating a result with the new plant. The historical A–E dispatch tour identifies its own survey revision.

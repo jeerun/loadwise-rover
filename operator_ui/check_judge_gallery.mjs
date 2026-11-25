@@ -50,7 +50,9 @@ async function checkSaved(){
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
   if(standalone.includes('id="dispatchFleet"')){
     const fleet=await json(path.join(root,rel,"fleet","browser.json"));
-    assert.equal(r.fleet_href,"submission/Factory-Square.html#fleet");
+    const separate=standalone.includes('id="dispatchFleet" href="Fleet-Dispatch.html"');
+    assert.equal(r.fleet_href,separate?"submission/Fleet-Dispatch.html":"submission/Factory-Square.html#fleet");
+    if(separate)assert.equal(r.fleet_operations_sha256,sha(await readFile(path.join(root,r.fleet_href))));
     assert.deepEqual(r.fleet_snapshots,Object.fromEntries(["desktop.jpg","desktop-plan.jpg"].map(name=>[name,fleet.images[name]])));
     assert.equal(r.phone_fleet_links,2);
   }
@@ -134,6 +136,12 @@ if(!args.includes("--check")){
     }
     if(standalone.includes('id="dispatchFleet"')){
       proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
+      if(proof.fleet_href==="submission/Fleet-Dispatch.html"){
+        const response=await fetch(origin+"/"+proof.fleet_href);
+        assert.equal(response.status,200);
+        proof.fleet_operations_sha256=sha(Buffer.from(await response.arrayBuffer()));
+        assert.equal(proof.fleet_operations_sha256,manifest.fleet_operations_sha256);
+      }
       proof.fleet_snapshots={};
       for(const name of ["desktop.jpg","desktop-plan.jpg"]){
         const selector=JSON.stringify('a[href$="/fleet/'+name+'"]');

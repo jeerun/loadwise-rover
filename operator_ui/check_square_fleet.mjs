@@ -5,6 +5,7 @@ import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {resolve,join} from "node:path";
 import {pathToFileURL,fileURLToPath} from "node:url";
 import vm from "node:vm";
+import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 
@@ -16,7 +17,10 @@ const cases=(await read(join(raw,"report.json"))).cases,site=await read("sim/fac
 const inventory=(await read("sim/square_equipment.json")).equipment;
 const ids=["carrier","forklift","scout","forklift-2","carrier-2"];
 const shift=[["carrier","shipping"],["forklift-2","dispatch"],["forklift","storage"],["scout","packing"],["carrier-2","shipping"]];
-const sandbox={};vm.createContext(sandbox);vm.runInContext(await readFile("operator_ui/static/square_fleet_dispatch.js","utf8"),sandbox);
+const retained=gunzipSync(await readFile("operator_ui/static/square_fleet_dispatch.4241f42d.js.gz"));
+assert.equal(sha(retained),"14581bfba4bf39b1e7a7cb9f79d3917769180b297ac9915a9f10702e736d8541");
+assert.ok((await readFile(page)).includes(retained),"The scheduler must come from the application under test");
+const sandbox={};vm.createContext(sandbox);vm.runInContext(retained.toString("utf8"),sandbox);
 const nativeRun=(await read(join(raw,"native.json"))).run_id;
 const scheduler=sandbox.squareFleetSchedule(site,cases,inventory,nativeRun);
 let clearance=Infinity,maxMoving=0;

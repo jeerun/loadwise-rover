@@ -22,6 +22,10 @@ from sim.square_layout import surveyed_solids
 from sim.endurance import parts
 
 PAGE = ROOT / "submission/Factory-Square.html"
+FLEET_PAGE = ROOT / "submission/Fleet-Dispatch.html"
+TWIN_PAGE = ROOT / "submission/Twin-Lifts.html"
+HISTORICAL_FLEET_JS = "square_fleet_dispatch.4241f42d.js.gz"
+HISTORICAL_FLEET_SHA = "14581bfba4bf39b1e7a7cb9f79d3917769180b297ac9915a9f10702e736d8541"
 PLANNER = ROOT / "results/endurance-v2/square-dispatch"
 
 
@@ -110,7 +114,7 @@ def planner(source,site):
                 raw_wire_b64=base64.b64encode((source/"wire.json.gz").read_bytes()).decode("ascii"))
 
 
-def build(site,art,dispatch,rail=None):
+def build(site,art,dispatch,rail=None,*,fleet=False):
     static = UI/"static"
     data = json.dumps(dict(site=site,shipping=art,dispatch=dispatch,rail=public_rail() if rail is None else rail),separators=(",",":"),allow_nan=False).encode()
     encode = lambda v: base64.b64encode(v).decode("ascii")
@@ -120,14 +124,40 @@ def build(site,art,dispatch,rail=None):
              "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
              "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_drive_stick.js",
              "square_pilot.js","square_fleet_orders.js","square_fleet_dispatch.js","square_rail_mesh.js","square_rail_desk.js"]
+    scripts = [factory_hdr_loader()]
+    for filename in files:
+        if filename == "square_fleet_dispatch.js" and not fleet:
+            source = gzip.decompress((static/HISTORICAL_FLEET_JS).read_bytes())
+            check(hashlib.sha256(source).hexdigest() == HISTORICAL_FLEET_SHA, "Historical dispatch script changed")
+            scripts.append(source.decode("utf-8"))
+        else:
+            scripts.append((static/filename).read_text("utf-8"))
     values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8"),(static/"square_rail.css").read_text("utf8")]),
               "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
-              "SHARED":"\n".join([factory_hdr_loader()]+[(static/f).read_text("utf8") for f in files]),
+              "SHARED":"\n".join(scripts),
               "MIT":(vendor/"LICENSE").read_text("utf8"),"GROUND":encode((assets/"concrete_floor_02_diff_1k.jpg").read_bytes()),
               "GRAIN":encode((assets/"concrete_floor_02_nor_gl_1k.jpg").read_bytes()),"PLYWOOD":encode((assets/"plywood_diff_1k.jpg").read_bytes()),
               "HDR":encode((assets/"machine_shop_01_1k.hdr").read_bytes())}
     template = (static/"factory_square.html").read_text("utf8")
+    if fleet:
+        check(values["VIS"].count("const requested=location.hash;") == 1, "Fleet entry selector changed")
+        template=template.replace("<title>Factory floor · LoadWise Rover</title>",
+                                  "<title>Fleet dispatch · LoadWise Rover</title>")
+        values["VIS"]=values["VIS"].replace("const requested=location.hash;",
+                                            'const requested=location.hash||"#fleet";')
+        if TWIN_PAGE.is_file():
+            twin=ROOT/"results/endurance-v2/twin-forklift"
+            check(all((twin/case/"native.json").is_file() for case in ("native","native-offset")),
+                  "Both native twin-forklift cases are required for the fleet evidence link")
+            entry='fit:()=>department(null),photo:params.has("photo")});'
+            check(values["VIS"].count(entry)==1 and 'id="fleetNativeLifts"' in values["SHARED"],
+                  "Missing evidence link position in the fleet workspace")
+            values["VIS"]=values["VIS"].replace(entry, entry+"""
+  const liftLink=document.createElement("a");
+  liftLink.href="Twin-Lifts.html";
+  liftLink.textContent="Inspect two lifts in Gazebo and QNX ↗";
+  document.getElementById("fleetNativeLifts").append(liftLink);""")
     for key,val in values.items():
         token = "@@"+key+"@@"
         check(template.count(token)==1,"Missing square dispatch template field "+key)
@@ -136,17 +166,18 @@ def build(site,art,dispatch,rail=None):
 
 
 if __name__ == "__main__":
-    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument("--check",action="store_true");cli.add_argument("--out",type=Path,default=PAGE)
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument("--check",action="store_true");cli.add_argument("--out",type=Path)
+    cli.add_argument("--fleet",action="store_true",help="Build the fleet operations edition with dispatch open by default")
     cli.add_argument("--layout-preview",action="store_true",help="Inspect the surveyed optics before native route results exist; requires an explicit build output")
-    opts=cli.parse_args();survey,art=inputs()
+    opts=cli.parse_args();opts.out=opts.out or (FLEET_PAGE if opts.fleet else PAGE);survey,art=inputs()
     if opts.layout_preview:
         check(opts.out.resolve().is_relative_to(ROOT/"build"),"A commissioning layout goes under build/")
         dispatch=dict(cases=[],source="",files={})
     else:
         dispatch=planner(PLANNER,survey)
-    raw=build(survey,art,dispatch)
+    raw=build(survey,art,dispatch,fleet=opts.fleet)
     if opts.check:
-        check(unpack_page(opts.out.read_bytes())==unpack_page(raw),"Rebuild Factory-Square.html")
+        check(unpack_page(opts.out.read_bytes())==unpack_page(raw),"Rebuild "+opts.out.name)
     else:
         opts.out.parent.mkdir(parents=True,exist_ok=True);opts.out.write_bytes(raw)
     print(opts.out.name,opts.out.stat().st_size,"bytes",digest(opts.out))

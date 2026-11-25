@@ -112,6 +112,17 @@ def verify_recorded_trials(extracted, scratch):
     if (extracted / "submission/Factory-Photographs.html").is_file():
         subprocess.run([sys.executable, "-m", "operator_ui.check_square_live", "--check", "--negative"],
                        cwd=extracted, check=True)
+    if (extracted/"submission/Fleet-Dispatch.html").is_file():
+        subprocess.run([sys.executable,"-m","operator_ui.export_factory_square","--fleet","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_fleet_operations.mjs",option],cwd=extracted,check=True)
+    if (extracted/"submission/Twin-Lifts.html").is_file():
+        subprocess.run([sys.executable,"-m","gazebo_bridge.check_twin_forklift","--check"],cwd=extracted,check=True)
+        if (extracted/"results/endurance-review/factory-square/twin-optics/camera.json").is_file():
+            subprocess.run([sys.executable,"-m","isaac_bridge.capture_twin_forklift","--check"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","operator_ui.export_twin_lifts","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_twin_lifts.mjs",option],cwd=extracted,check=True)
     if (extracted / "scripts/judge_photo_renditions.py").is_file():
         subprocess.run([sys.executable,"-m","scripts.judge_photo_renditions","--check"],cwd=extracted,check=True)
     if (extracted / "scripts/judge_drive_assets.py").is_file():

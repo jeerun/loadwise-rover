@@ -47,6 +47,16 @@ jobs:
           python -m gazebo_bridge.square_gauge --check
           python -m gazebo_bridge.check_square_dispatch --check --negative
           python -m operator_ui.export_factory_square --check
+          python -m operator_ui.export_factory_square --fleet --check
+          node operator_ui/check_fleet_operations.mjs --check
+          node operator_ui/check_fleet_operations.mjs --check-public
+          if test -f submission/Twin-Lifts.html; then
+            python -m gazebo_bridge.check_twin_forklift --check
+            if test -f results/endurance-review/factory-square/twin-optics/camera.json; then python -m isaac_bridge.capture_twin_forklift --check; fi
+            python -m operator_ui.export_twin_lifts --check
+            node operator_ui/check_twin_lifts.mjs --check
+            node operator_ui/check_twin_lifts.mjs --check-public
+          fi
           node operator_ui/check_factory_square.mjs --check
           node operator_ui/check_square_pilot.mjs --check
           node operator_ui/check_square_stick.mjs --check
@@ -275,9 +285,11 @@ jobs:
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |
-          df -h . "$RUNNER_TEMP"
+          df -B1 . "$RUNNER_TEMP"
           du -sh .git build
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip
+          du -h build/LoadWise-Rover-Submission-Kit.zip
+          df -B1 .
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip --verify
       - name: Store the team handoff with the verified main run
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
