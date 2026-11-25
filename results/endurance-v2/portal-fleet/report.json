@@ -1,0 +1,78 @@
+{
+  "schema": "loadwise-packing-passage-audit/1",
+  "status": "PASS",
+  "run_id": "portal-899cbd159394aa17",
+  "trial_sha256": "6c538f447bfe924db1b8422f8df4f6252806f8ec8dc7097ebef095332935d3f7",
+  "plan_sha256": "0aa834362e16c9f01fe74580d1b2b422115a9ed8b983afe4e060b6bf399a4fae",
+  "layout_sha256": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "profile": "low_centered",
+  "per_vehicle_mass_kg": {
+    "transfer": 61.64,
+    "standby_1": 61.64,
+    "standby_2": 61.64,
+    "standby_3": 61.64
+  },
+  "payload_per_vehicle_kg": 30.0,
+  "physics_samples": 438,
+  "verified_body_poses": 15768,
+  "verified_drive_torques": 7008,
+  "native_applied_samples": 436,
+  "unique_applied_command_ids": 355,
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "native_sha256": "1f54938154565ea5f8376cce7547f4f3c69f76a6083b7506921e03f852d7cde4",
+  "goal_settled_samples": 10,
+  "crossing_front_s": 2.16,
+  "crossing_rear_clear_s": 3.44,
+  "duration_s": 8.74,
+  "travel_m": 6.64476011,
+  "final_xy_m": [
+    17.0947601,
+    1.50000002
+  ],
+  "final_speed_mps": 0.00582836,
+  "pair_min_clearance_m": {
+    "transfer/standby_1": 1.41939129,
+    "transfer/standby_2": 1.41939052,
+    "transfer/standby_3": 1.41939121,
+    "standby_1/standby_2": 0.62,
+    "standby_1/standby_3": 2.32,
+    "standby_2/standby_3": 0.62
+  },
+  "minimum_jamb_clearance_m": 0.62969568,
+  "minimum_fixture_clearance_m": 0.62969568,
+  "maximum_geometric_tire_gap_m": 0.00283953,
+  "base_height_gain_m": 0.05999999,
+  "wheel_first_surface_sample_s": {
+    "fl": {
+      "cable-protector": 3.2,
+      "receiving-deck": 4.5
+    },
+    "fr": {
+      "cable-protector": 3.2,
+      "receiving-deck": 4.5
+    },
+    "rl": {
+      "cable-protector": 4.12,
+      "receiving-deck": 5.42
+    },
+    "rr": {
+      "cable-protector": 4.12,
+      "receiving-deck": 5.42
+    }
+  },
+  "wheel_max_measured_axle_rise_m": {
+    "fl": 0.05999999,
+    "fr": 0.05999999,
+    "rl": 0.05999999,
+    "rr": 0.05999999
+  },
+  "peak_active_wheel_torque_nm": 4.26922729,
+  "peak_parked_wheel_torque_nm": 0.0,
+  "maximum_parked_drift_m": 0.0
+}

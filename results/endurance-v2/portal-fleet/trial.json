@@ -1,0 +1,48 @@
+{
+  "schema": "loadwise-packing-passage/1",
+  "run_id": "portal-899cbd159394aa17",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "layout_sha256": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+  "control": "QNX 8.0",
+  "policy": "adaptive",
+  "plant": "Gazebo Harmonic Sim8/DART",
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "source_revision": "20850f3fa59791fb4cbfa5e24a64068b93a7a82d",
+  "dirty": true,
+  "sources": {
+    "gazebo_bridge/packing_passage.py": "5c2349780dba7710d56344e44d97aee7bc25c56679220e127e161c86b2f93594",
+    "gazebo_bridge/endurance_traffic.py": "22a27bc9bcfd73f066234fc5ee0d11530e3666fad1677a762d4f39d66df53654",
+    "gazebo_bridge/endurance_plant.py": "8ac60bf77b553abdd14e7532a0f9ee276e010f77fe90327397b81388e9bbae09",
+    "operator_ui/factory_plan.py": "7db6848e470604caf57e5a3b1a6c31099043a547262b284f605d86a58a1785c1"
+  },
+  "files": {
+    "plan.json": "0aa834362e16c9f01fe74580d1b2b422115a9ed8b983afe4e060b6bf399a4fae",
+    "world.sdf": "d40f33577c9ffbdc328caaed9f74219b7d2febb63b82282c3ead7b3ffee1f607",
+    "poses.json.gz": "d5ae7a527921734c98e78222274bf6af7222e943f29179e27feede3c95d2da3b",
+    "wire.json.gz": "00ab78915225a4b0fa5c7db1b416665294ebc2f4a512efd609bf6a0462862964",
+    "trace.csv": "48bf9e5d2ad39f8dd98f0656531eb4bb7dfede6d9f50e4c0a85f1ea2c5c6502a",
+    "native.json": "1f54938154565ea5f8376cce7547f4f3c69f76a6083b7506921e03f852d7cde4"
+  },
+  "vehicles": {
+    "transfer": {
+      "profile": "low_centered",
+      "role": "moving"
+    },
+    "standby_1": {
+      "profile": "low_centered",
+      "role": "parked"
+    },
+    "standby_2": {
+      "profile": "low_centered",
+      "role": "parked"
+    },
+    "standby_3": {
+      "profile": "low_centered",
+      "role": "parked"
+    }
+  },
+  "reached_pose_goal": true,
+  "step_s": 0.001,
+  "control_period_s": 0.02
+}
