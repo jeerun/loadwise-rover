@@ -1,0 +1,825 @@
+{
+  "run_id": "shoulder-transfer-9d692d616eadaf1c",
+  "source": "results/shoulder-transfer/host-1ms",
+  "mode": "HOST REFERENCE",
+  "model_id": "scout-industrial-shoulder-v2",
+  "mass_kg": 1.0,
+  "timestep_s": 0.001,
+  "geometry_scope": "Link-local service shells on the preserved Scout, case and source fixture; host transfer poses",
+  "matching_sdf_sha256": {
+    "balance_scout": "ae1dd004276dfd8379ac798c8ec96cca3ac84ee1aaada366c25bd8c162c3bd3d",
+    "source_table": "4b8d8e307fdcedba82382729bb8250f52c1c236d9c85bbfbe4cfa01e083fb6d0",
+    "specimen": "c203bbcdb0f90db9fda381444f72a41ae6af4275d7c452acf226f74946f34733"
+  },
+  "mesh_sha256": "c91b8b2c1fae1e3a26029818315f275ed7233de2a9f640752b8b67533d3a27d9",
+  "source_files_sha256": {
+    "frames.ndjson.gz": "a630bf4663f56441424eceb6460bf5e311b5371d8907a5f11c8081846587df13",
+    "receipt.json": "645d99299469b86a5c831b13c3fc57c0b740e149dd6904084c6d64ab7d6cfdda",
+    "world.sdf": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610",
+    "contact-times.json.gz": "a8650ac3425853e0ed0043cc12578db0a97ee340dcfebb835fc65144ae948d1f"
+  },
+  "source_x_m": 0.305,
+  "receiver_x_m": -0.515,
+  "support_z_m": 0.6,
+  "mesh": "results/shoulder-transfer/service-finish/mechanism.json.gz",
+  "previous_optics_sha256": "efa1142f1445e8a6acec816c9549aa6994ef479313b4b9560ced4e074d8f1bf7",
+  "previous_mesh_sha256": "d9272e29335f4d6c9bfcbfa8d938c9f0f395c1a51f647e2ff85f36d2f44c4300",
+  "material_assets_sha256": {
+    "assets/factory-optics/rover-finish-v1/materials.json": "c0946e56026596ba9d3253fc1101caa7f8ace2da8c31ef91fd3d784a6f6341fe",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/rover-finish-v1/brushed-roughness.png": "a9e6615d91d43d6869aa89e820eb1b98c26ae5e30f6512e0686d573e41d89010",
+    "assets/factory-optics/rover-finish-v1/brushed-normal.png": "97cf85305ffa6bf74b7e688f9e94842144b2a276b21b8ebab06525b6805d8953",
+    "assets/factory-optics/rover-finish-v1/powder-roughness.png": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178",
+    "assets/factory-optics/rover-finish-v1/powder-normal.png": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d",
+    "assets/factory-optics/rover-finish-v1/rubber-roughness.png": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2",
+    "assets/factory-optics/rover-finish-v1/rubber-normal.png": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99"
+  },
+  "registration": {
+    "frames": 675,
+    "maximum_shoulder_hinge_separation_m": 3.8482452957647955e-07,
+    "optical_groups": 15,
+    "physical_links": 17
+  },
+  "geometry_producers_sha256_lf": {
+    "operator_ui/bake_industrial_scout.py": "7189bdac08d0d4aec0d92c220122274e66e0f2861ff97ccd30fc9334de48fb60",
+    "operator_ui/bake_linear_scout.py": "c26a376feec77844aef2f5604f92679337afdd8e292aa23e99212a09585b7b8a",
+    "operator_ui/bake_shoulder_scout.py": "ceb9fbea30ddb8c62a823ace907f835696f3a07042edc20b78e01c3bd8b31e18",
+    "operator_ui/bake_workcell_scout.py": "d2b3fa0b6700bebf9168cdb33d090f757eef7d65172ce92970277ad5d24a8bfa",
+    "operator_ui/check_shoulder_bearings.py": "a89f8ef6ea00264c948503d11f260e3ab120bc2da8482a6b6affb9e38d92329c"
+  },
+  "schema": "loadwise-scout-service-transfer-optics/1",
+  "shots": {
+    "carrying": {
+      "seq": 290,
+      "time_s": 11.6,
+      "axle_x_m": -0.5656574395137376,
+      "body_z_m": 0.11999999207056575,
+      "case_xyz_m": [
+        -0.22813526584887325,
+        3.455663547912109e-09,
+        0.8726907747189961
+      ],
+      "case_clearance_m": 0.22219918866507915,
+      "pitch_deg": -0.6343706401639813,
+      "lift_fraction": 1,
+      "grip_fraction": 1,
+      "source_contact": false,
+      "receiver_contact": false,
+      "left_pad": true,
+      "right_pad": true,
+      "contacts": [
+        "balance_scout::pad_l::face | specimen::specimen::loose",
+        "balance_scout::pad_r::face | specimen::specimen::loose"
+      ],
+      "pose_sha256": "e67302a516d9119d58ea05b2a416488a372bf51ef2dcef6f2291dd193e99fcea",
+      "file": "carrying.jpg",
+      "sha256": "9beb7b00a8b2a2ef6cc8a2ab85e448901e2e9082d36e2623eadcdd6c06908eb8",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          1.56,
+          -2.28,
+          1.24
+        ],
+        "target_m": [
+          -0.4,
+          0,
+          0.495
+        ],
+        "focal_length_mm": 37.0
+      },
+      "worst_transform_error": 0.0,
+      "registered_links": [
+        "body",
+        "left",
+        "lower_l",
+        "lower_r",
+        "pad_l",
+        "pad_r",
+        "receiver",
+        "right",
+        "riser_l",
+        "riser_r",
+        "source",
+        "specimen",
+        "upper_l",
+        "upper_r",
+        "wrist_l",
+        "wrist_r"
+      ],
+      "projected_bounds_uv": {
+        "lower_r": [
+          [
+            0.3520240668725207,
+            0.27577099022892904
+          ],
+          [
+            0.5077931017405948,
+            0.3907093783559335
+          ]
+        ],
+        "pad_r": [
+          [
+            0.494517723139858,
+            0.2570755163813827
+          ],
+          [
+            0.551003992271416,
+            0.3263671221698363
+          ]
+        ],
+        "riser_l": [
+          [
+            0.445994035122552,
+            0.4280445463216111
+          ],
+          [
+            0.4877443514661831,
+            0.5641343008873213
+          ]
+        ],
+        "lower_l": [
+          [
+            0.45238373186571135,
+            0.25612675019105124
+          ],
+          [
+            0.5857096661000616,
+            0.35803267461603694
+          ]
+        ],
+        "wrist_l": [
+          [
+            0.5727588753852001,
+            0.25666977710005656
+          ],
+          [
+            0.6016138701604328,
+            0.29328614692663035
+          ]
+        ],
+        "body": [
+          [
+            0.34280070086190184,
+            0.4641089370906438
+          ],
+          [
+            0.565133999459335,
+            0.7453930143839698
+          ]
+        ],
+        "left": [
+          [
+            0.49535388888804355,
+            0.5787617812394107
+          ],
+          [
+            0.5612503617757166,
+            0.7061923593661128
+          ]
+        ],
+        "specimen": [
+          [
+            0.5141144711186749,
+            0.2485139869450918
+          ],
+          [
+            0.5784167117064588,
+            0.3250659596530313
+          ]
+        ],
+        "upper_l": [
+          [
+            0.4461881044482604,
+            0.32065648919980216
+          ],
+          [
+            0.4765567675057967,
+            0.46825629232640714
+          ]
+        ],
+        "riser_r": [
+          [
+            0.3562670940135893,
+            0.46315014229248264
+          ],
+          [
+            0.4025073734933586,
+            0.6123857043519207
+          ]
+        ],
+        "pad_l": [
+          [
+            0.5272591158000541,
+            0.24975660751262235
+          ],
+          [
+            0.5827100987795626,
+            0.3162687679920698
+          ]
+        ],
+        "right": [
+          [
+            0.34697636647409563,
+            0.6660713754189562
+          ],
+          [
+            0.4193360576480154,
+            0.8152355858513555
+          ]
+        ],
+        "wrist_r": [
+          [
+            0.47726920826557184,
+            0.27896102750262725
+          ],
+          [
+            0.5148632067793696,
+            0.31983038577999656
+          ]
+        ],
+        "upper_r": [
+          [
+            0.35539523989332544,
+            0.34628409809159333
+          ],
+          [
+            0.3867661415770728,
+            0.5097234889478496
+          ]
+        ]
+      },
+      "render_wall_s": 37.37436600000365,
+      "visible_pixels_1280x720": {
+        "l": 4577,
+        "r": 12599,
+        "case": 2176
+      }
+    },
+    "delivered": {
+      "seq": 670,
+      "time_s": 26.8,
+      "axle_x_m": -1.0484422408960834,
+      "body_z_m": 0.11999999188524797,
+      "case_xyz_m": [
+        -0.4153754942782407,
+        6.5722801686650336e-09,
+        0.6499999917873946
+      ],
+      "case_clearance_m": -8.212608260116383e-09,
+      "pitch_deg": 0.4474756620389254,
+      "lift_fraction": 0,
+      "grip_fraction": 0,
+      "source_contact": false,
+      "receiver_contact": true,
+      "left_pad": false,
+      "right_pad": false,
+      "contacts": [
+        "receiver_table::receiver::support | specimen::specimen::loose"
+      ],
+      "pose_sha256": "8b0eac8c2121c3309fe2b31cb1d349507324967abd76274e07ed05884efce4a1",
+      "file": "delivered.jpg",
+      "sha256": "31ebc6954c53c27d02eff2da9c93a804055b45be876720d7f494dacf383c943b",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          1.56,
+          -2.28,
+          1.24
+        ],
+        "target_m": [
+          -0.4,
+          0,
+          0.495
+        ],
+        "focal_length_mm": 37.0
+      },
+      "worst_transform_error": 0.0,
+      "registered_links": [
+        "body",
+        "left",
+        "lower_l",
+        "lower_r",
+        "pad_l",
+        "pad_r",
+        "receiver",
+        "right",
+        "riser_l",
+        "riser_r",
+        "source",
+        "specimen",
+        "upper_l",
+        "upper_r",
+        "wrist_l",
+        "wrist_r"
+      ],
+      "projected_bounds_uv": {
+        "lower_r": [
+          [
+            0.2515731165219057,
+            0.31568919930647316
+          ],
+          [
+            0.38622216757856,
+            0.42138238859816557
+          ]
+        ],
+        "pad_r": [
+          [
+            0.3579217811305132,
+            0.3665216045877636
+          ],
+          [
+            0.4094156081533913,
+            0.432789933435218
+          ]
+        ],
+        "riser_l": [
+          [
+            0.3530844653361096,
+            0.3955888448786644
+          ],
+          [
+            0.38995746577370216,
+            0.5212734308331448
+          ]
+        ],
+        "lower_l": [
+          [
+            0.35248252853955053,
+            0.29224974889032196
+          ],
+          [
+            0.4652518396110418,
+            0.392696978991827
+          ]
+        ],
+        "wrist_l": [
+          [
+            0.4540007571611454,
+            0.3563951279193788
+          ],
+          [
+            0.4802040701423459,
+            0.3902866986564348
+          ]
+        ],
+        "body": [
+          [
+            0.2461628063251039,
+            0.4294473510232631
+          ],
+          [
+            0.4606170180354555,
+            0.6806959984205287
+          ]
+        ],
+        "left": [
+          [
+            0.3991027698601271,
+            0.536632559787363
+          ],
+          [
+            0.4573178795942391,
+            0.6538095281421338
+          ]
+        ],
+        "specimen": [
+          [
+            0.4656313145681444,
+            0.37056874210317803
+          ],
+          [
+            0.5264514607512084,
+            0.4492597664061155
+          ]
+        ],
+        "upper_l": [
+          [
+            0.345787389138528,
+            0.2975086756246707
+          ],
+          [
+            0.38166054895697704,
+            0.4323642894407402
+          ]
+        ],
+        "riser_r": [
+          [
+            0.2630642899306593,
+            0.42498692270940464
+          ],
+          [
+            0.3039107948198035,
+            0.5616314691333606
+          ]
+        ],
+        "pad_l": [
+          [
+            0.42825618423974054,
+            0.34677331363635966
+          ],
+          [
+            0.47423388835624253,
+            0.40822719392379986
+          ]
+        ],
+        "right": [
+          [
+            0.24970438129236278,
+            0.6096427893481684
+          ],
+          [
+            0.31304196844947263,
+            0.7447864003469564
+          ]
+        ],
+        "wrist_r": [
+          [
+            0.35904341880135465,
+            0.38589822182451283
+          ],
+          [
+            0.39167655189004247,
+            0.4228625516433513
+          ]
+        ],
+        "upper_r": [
+          [
+            0.2549529909613375,
+            0.3188088726198178
+          ],
+          [
+            0.2918226762520121,
+            0.4670447926539083
+          ]
+        ]
+      },
+      "render_wall_s": 36.549482200003695,
+      "visible_pixels_1280x720": {
+        "l": 6201,
+        "r": 12216,
+        "case": 4191
+      }
+    }
+  },
+  "assembly": {
+    "seq": 290,
+    "time_s": 11.6,
+    "axle_x_m": -0.5656574395137376,
+    "body_z_m": 0.11999999207056575,
+    "case_xyz_m": [
+      -0.22813526584887325,
+      3.455663547912109e-09,
+      0.8726907747189961
+    ],
+    "case_clearance_m": 0.22219918866507915,
+    "pitch_deg": -0.6343706401639813,
+    "lift_fraction": 1,
+    "grip_fraction": 1,
+    "source_contact": false,
+    "receiver_contact": false,
+    "left_pad": true,
+    "right_pad": true,
+    "contacts": [
+      "balance_scout::pad_l::face | specimen::specimen::loose",
+      "balance_scout::pad_r::face | specimen::specimen::loose"
+    ],
+    "pose_sha256": "e67302a516d9119d58ea05b2a416488a372bf51ef2dcef6f2291dd193e99fcea",
+    "file": "assembly.jpg",
+    "sha256": "3ea832f4b2f5316cb38d050c595cab55710b095cd9090b3c7ad6398d499d18d0",
+    "width": 3840,
+    "height": 2160,
+    "camera": {
+      "eye_m": [
+        1.94,
+        -0.91,
+        1.11
+      ],
+      "target_m": [
+        -0.51,
+        0.015,
+        0.476
+      ],
+      "focal_length_mm": 45.0
+    },
+    "worst_transform_error": 0.0,
+    "registered_links": [
+      "body",
+      "left",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "receiver",
+      "right",
+      "riser_l",
+      "riser_r",
+      "source",
+      "specimen",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ],
+    "projected_bounds_uv": {
+      "lower_r": [
+        [
+          0.35234404237704753,
+          0.16837696703035032
+        ],
+        [
+          0.4582957750545504,
+          0.3212439933067718
+        ]
+      ],
+      "pad_r": [
+        [
+          0.4489545903870104,
+          0.14655400256826723
+        ],
+        [
+          0.52730902929799,
+          0.2511507806478074
+        ]
+      ],
+      "riser_l": [
+        [
+          0.5176921457247405,
+          0.40370792643671455
+        ],
+        [
+          0.5661383172725192,
+          0.5958032414540388
+        ]
+      ],
+      "lower_l": [
+        [
+          0.5318343853730001,
+          0.1579789779326205
+        ],
+        [
+          0.6365673211846395,
+          0.30259303096931167
+        ]
+      ],
+      "wrist_l": [
+        [
+          0.6170568119429845,
+          0.16071156090278949
+        ],
+        [
+          0.6623920889436519,
+          0.21621313914338697
+        ]
+      ],
+      "body": [
+        [
+          0.3050866432331284,
+          0.45492519674647314
+        ],
+        [
+          0.6626907536589807,
+          0.8171976961298306
+        ]
+      ],
+      "left": [
+        [
+          0.5852243192495623,
+          0.6392447626042489
+        ],
+        [
+          0.6588074642187564,
+          0.8255008791785954
+        ]
+      ],
+      "specimen": [
+        [
+          0.5018540329753609,
+          0.14026125693891506
+        ],
+        [
+          0.5912436688683165,
+          0.2507489307273749
+        ]
+      ],
+      "upper_l": [
+        [
+          0.5181481442279762,
+          0.2490938946279288
+        ],
+        [
+          0.5594870748820695,
+          0.45757421890122485
+        ]
+      ],
+      "riser_r": [
+        [
+          0.35431145474651526,
+          0.42503758665185715
+        ],
+        [
+          0.4028394671463022,
+          0.6267735018693185
+        ]
+      ],
+      "pad_l": [
+        [
+          0.5517443731549687,
+          0.14301510414264557
+        ],
+        [
+          0.6273793870853343,
+          0.2451590750270382
+        ]
+      ],
+      "right": [
+        [
+          0.307005588257326,
+          0.6973389471867255
+        ],
+        [
+          0.36988651425725866,
+          0.9005699960850511
+        ]
+      ],
+      "wrist_r": [
+        [
+          0.4185615235703553,
+          0.1726665648177167
+        ],
+        [
+          0.46348011047699156,
+          0.23166368018620326
+        ]
+      ],
+      "upper_r": [
+        [
+          0.352957570085518,
+          0.26317462791277346
+        ],
+        [
+          0.39519921632481936,
+          0.48298622222387344
+        ]
+      ]
+    },
+    "render_wall_s": 35.75269120000303,
+    "visible_pixels_1280x720": {
+      "l": 10876,
+      "r": 16926,
+      "case": 6480
+    }
+  },
+  "settings": {
+    "rendermode": "PathTracing",
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 8,
+    "pathtracing/optixDenoiser/enabled": true,
+    "post/tonemap/op": 4,
+    "post/tonemap/whitepoint": 6100.0,
+    "post/tonemap/filmIso": 225.0,
+    "post/aa/op": 0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "pathtracing/totalSpp": 384
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "lighting": {
+    "shop_probe_intensity": 270.0,
+    "lamps": [
+      {
+        "name": "Window",
+        "position_m": [
+          1.62,
+          -1.7,
+          2.38
+        ],
+        "width_m": 1.65,
+        "height_m": 1.09,
+        "intensity": 13600.0,
+        "linear_rgb": [
+          1.0,
+          0.945,
+          0.864
+        ],
+        "target_m": [
+          0.01,
+          0,
+          0.28
+        ]
+      },
+      {
+        "name": "SkyBounce",
+        "position_m": [
+          1.45,
+          0.94,
+          0.89
+        ],
+        "width_m": 0.72,
+        "height_m": 1.22,
+        "intensity": 3700.0,
+        "linear_rgb": [
+          0.762,
+          0.877,
+          1.0
+        ],
+        "target_m": [
+          0.05,
+          0,
+          0.24
+        ]
+      },
+      {
+        "name": "LongRim",
+        "position_m": [
+          -1.02,
+          0.66,
+          1.51
+        ],
+        "width_m": 0.244,
+        "height_m": 1.28,
+        "intensity": 13700.0,
+        "linear_rgb": [
+          1.0,
+          0.805,
+          0.62
+        ],
+        "target_m": [
+          -0.06,
+          0,
+          0.31
+        ]
+      },
+      {
+        "name": "BrakeStrip",
+        "position_m": [
+          -0.47,
+          -1.46,
+          0.506
+        ],
+        "width_m": 0.23,
+        "height_m": 1.05,
+        "intensity": 6200.0,
+        "linear_rgb": [
+          0.786,
+          0.897,
+          1.0
+        ],
+        "target_m": [
+          0,
+          -0.28,
+          0.15
+        ]
+      }
+    ],
+    "station": "Fixed spindle inspection bench behind the actual robot",
+    "kitting_bench_translation_m": [
+      1.4,
+      1.0,
+      0.0
+    ],
+    "kitting_bench_parts": 81,
+    "spindle_translation_m": [
+      -0.48,
+      0.85,
+      0.0
+    ]
+  },
+  "material_bindings": {
+    "pivot5": 6,
+    "work_cream": 7,
+    "work_graphite": 7,
+    "work_alloy": 5,
+    "work_iron": 5,
+    "charcoal": 6,
+    "powder": 5,
+    "iron": 9,
+    "work_copper": 1,
+    "silver": 6,
+    "rim": 2
+  },
+  "diagnostic": "Isolated red, green and blue link markers after every production exposure",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/capture_industrial_scout.py": "b7bd8dffd63b0aca831e56198253b32beeb9e7a920db557085e3dd07c1168477",
+    "isaac_bridge/capture_scout_pivot.py": "da4cd4706c11da66fd9a0b6b9bed51fdc99768d6abea97936b376ec713d04a54",
+    "isaac_bridge/scout_factory_station.py": "16246c634c2152f60cf9f8d942240c34f8dbc8661b65d2afcf928fbbc90a0890",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/industrial_shoulder_lighting.py": "226e0204864cfc50de148ef887d9c8cac7e514d6a32fe6406a4482e9f82b9b33",
+    "isaac_bridge/capture_station_transfer.py": "8a9adf9b77e2f43251138cb918d4b4ccea419297d53a6bec11f8cf5e8d85261b",
+    "isaac_bridge/scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e",
+    "isaac_bridge/capture_scout_service_finish.py": "64806968d1b4fab9b8f80336a4399021fb7b8d92131ae1d1db3732335393ee3b",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840"
+  }
+}
