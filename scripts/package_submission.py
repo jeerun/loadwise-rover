@@ -507,6 +507,11 @@ def expanded_assets(archive,prefix=""):
                       "gazebo_bridge/check_twin_forklift.py")
     if prefix+"results/endurance-review/factory-square/twin-optics/camera.json" in archive.namelist():
         studio_code+=("isaac_bridge/capture_twin_forklift.py",)
+    if prefix+"submission/Shipping-Rack-Camera.html" in archive.namelist():
+        studio_code+=("submission/Shipping-Rack-Camera.html","operator_ui/export_rack_camera.py",
+                      "operator_ui/check_rack_camera.mjs","operator_ui/static/rack_camera.html",
+                      "isaac_bridge/capture_shipping_stock.py","isaac_bridge/shipping_stock_picks.py",
+                      "isaac_bridge/export_shipping_stock.mjs")
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
@@ -972,6 +977,59 @@ def factory_entry(files):
     return next(path for path in (JUDGE_PAGE, SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
 
 
+def rack_camera_evidence(archive, files, folder, landing):
+    page = "submission/Shipping-Rack-Camera.html"
+    optics = folder + "shipping-stock-optics/"
+    image = optics + "rack.jpg"
+    camera = json.loads(archive.read(optics + "camera.json"))
+    picks = json.loads(archive.read(optics + "picks.json"))
+    shutter = camera["views"]["rack"]
+    width, height = picks["width"], picks["height"]
+    check(landing["href"] == page and landing["page_sha256"] == files[page]["sha256"]
+          and landing["photo_path"] == image and landing["opened"] == ["desktop", "phone"]
+          and [width, height] == landing["dimensions"] == shutter["dimensions"] == [3840, 2160],
+          "The gallery did not open the registered 4K rack camera")
+    check(files[image]["sha256"] == shutter["sha256"] == picks["image_sha256"] == landing["photo_sha256"]
+          and shutter["picks_file"] == "picks.json" and shutter["picks_sha256"] == files[optics + "picks.json"]["sha256"]
+          and picks["depth_file"] == "rack-depth.u16.gz"
+          and picks["depth_sha256"] == files[optics + picks["depth_file"]]["sha256"],
+          "Rack photograph, shutter or registered depth differs")
+    depth = gzip.decompress(archive.read(optics + picks["depth_file"]))
+    check(len(depth) == 2 * width * height, "Incomplete rack-camera uint16 depth raster")
+    embedded = re.search(rb'<script id="data" type="application/json">([^<]+)</script>', archive.read(page))
+    check(embedded, "No rack-camera registration in the standalone viewer")
+    model = json.loads(embedded[1])
+    frame = model["views"][0]
+    visible = {s["id"]: s["pick_polygon_px"] for s in picks["items"] if s["visible"]}
+    check(model["camera_sha256"] == files[optics + "camera.json"]["sha256"]
+          and model["picks_sha256"] == shutter["picks_sha256"] and frame["sha256"] == shutter["sha256"]
+          and frame["image"] == "../" + image and (frame["w"], frame["h"]) == (width, height)
+          and {s["id"]: s["polygon"] for s in frame["spots"]} == visible and len(frame["spots"]) == len(visible),
+          "Standalone viewer differs from the shutter's verified visible faces")
+    for source in ("browser", "online"):
+        directory = folder + "rack-camera/" + source + "/"
+        receipt = json.loads(archive.read(directory + "browser.json"))
+        check(receipt["page"] == page and receipt["page_sha256"] == landing["page_sha256"]
+              and receipt["camera_sha256"] == model["camera_sha256"] and receipt["pick_sha256"] == model["picks_sha256"]
+              and receipt["image_sha256"] == shutter["sha256"] and receipt["visible_count"] == len(visible)
+              and set(receipt["views"]) == {"390", "1440"} and set(receipt["images"]) == {"desktop.jpg", "phone.jpg", "selected.jpg"},
+              "Rack-camera browser proof differs from the packaged viewer or photograph")
+        if source == "online":
+            check(receipt["source"].startswith("https://") and receipt["source"].endswith("/" + page)
+                  and receipt["application_html_sha256"] == landing["page_sha256"]
+                  and receipt["served_image_sha256"] == shutter["sha256"], "Online rack camera served another application or shutter")
+        else:
+            check(receipt["source"] == page, "Offline rack camera proof came from another page")
+        for name, expected in receipt["images"].items():
+            check(files[directory + name]["sha256"] == expected, "Changed rack camera screenshot: " + directory + name)
+        for view in receipt["views"].values():
+            chosen = view["mouse_or_touch_pick"]
+            check(chosen in visible and view["keyboard_pick"] in visible and view["blank_cleared"]
+                  and abs(view["source_pixels_per_device_pixel"] - 1) < .001
+                  and view["fleet"]["id"] == chosen and view["fleet"]["submitted"] == view["fleet"]["queued"] == 0,
+                  "The rack visitor did not open the selected carton without dispatch")
+
+
 def square_judge_evidence(archive, files, data, photo):
     """Join the public driving practice, static photographs and optional local QNX presenter."""
     folder = "results/endurance-review/factory-square/"
@@ -1104,6 +1162,8 @@ def square_judge_evidence(archive, files, data, photo):
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
         for name,view in inspection["views"].items():
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
+        if b'href="Shipping-Rack-Camera.html"' in landing:
+            rack_camera_evidence(archive, files, folder, inspection["rack_camera"])
         if b'href="Fleet-Dispatch.html"' in landing:
             check(inspection["fleet_href"]=="submission/Fleet-Dispatch.html"
                   and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],

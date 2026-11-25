@@ -158,6 +158,16 @@ def stage(out,check,optics=None,gallery=None):
             overview="submission/QNX-Coverage.html"
             files[overview]=(ROOT/overview).read_bytes()
             need(files[overview]==render_coverage(ROOT),"QNX index differs from its archived source records")
+        if b'href="Shipping-Rack-Camera.html"' in files["submission/Factory-Photographs.html"]:
+            from operator_ui.export_rack_camera import assets as rack_assets, render as rack_page
+            viewer = "submission/Shipping-Rack-Camera.html"
+            files[viewer] = (ROOT / viewer).read_bytes()
+            need(files[viewer] == rack_page(), "Shipping F camera differs from the registered RTX photograph")
+            for name in rack_assets():
+                path = PurePosixPath(name)
+                need(path.parent.as_posix() == "results/endurance-review/factory-square/shipping-stock-optics"
+                     and path.suffix == ".jpg", "Unexpected Shipping F camera resource")
+                files[path.as_posix()] = (ROOT / path).read_bytes()
         if b'liftLink.href="Twin-Lifts.html"' in files[fleet_page]:
             twin="submission/Twin-Lifts.html"
             files[twin]=(ROOT/twin).read_bytes()

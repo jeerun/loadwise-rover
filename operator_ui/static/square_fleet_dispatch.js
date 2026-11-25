@@ -229,8 +229,9 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   if(sectionField){
     for(const d of site.departments)sectionField.add(new Option(d.id+" · "+d.name,d.id));
     const studyLinks={
-      A:["Shelf transfer ↗",departments.get("A").href],
-      E:["Vehicle lift ↗","Mixed-Floor-3D.html#lift"]
+      A:["Shelf transfer ↗",departments.get("A").href,"Open the recorded shelf transfer"],
+      E:["Vehicle lift ↗","Mixed-Floor-3D.html#lift","Open the recorded vehicle lift"],
+      F:["4K rack camera ↗","Shipping-Rack-Camera.html","Select a carton in the recorded 4K rack camera"]
     };
     function syncSection(){
       const d=viewedSection(),study=studyLinks[d?.id];
@@ -238,7 +239,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
       sectionStudy.hidden=!study;
       if(study){
         sectionStudy.href=study[1];sectionStudy.textContent=study[0];
-        sectionStudy.setAttribute("aria-label","Open recorded "+study[0].slice(0,-2).toLowerCase()+" study");
+        sectionStudy.setAttribute("aria-label",study[2]);
       }else{sectionStudy.removeAttribute("href");sectionStudy.textContent="";}
       rackStock?.sync();
     }

@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-operations-browser/1",
-  "page_sha256": "f49653d84b7d251a173e0153b6366a299e115ae57b42a240f33d69f67c9cfaf2",
+  "page_sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
   "route_run_id": "square-dispatch-4f26b7cb870805aa",
   "wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
   "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html",
@@ -12,14 +12,14 @@
       "first_screen_actions": true,
       "menu_escape": true,
       "dispatch": {
-        "time_s": 5.478899999999991,
+        "time_s": 5.372899999999991,
         "vehicles": [
           {
             "id": "carrier",
             "kind": "carrier",
             "station": "dispatch",
             "xy": [
-              40.635,
+              40.66512999999999,
               1.5
             ],
             "heading_rad": 0,
@@ -50,8 +50,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 0.7397793759742937,
-            "start_s": 4.5788999999999955,
-            "end_s": 10.404986956521732,
+            "start_s": 4.4467,
+            "end_s": 10.272786956521736,
             "order_id": 1,
             "handling": null,
             "cargo_aboard": {
@@ -61,7 +61,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 4.926086956521741,
+            "eta_remaining_s": 4.899886956521746,
             "wait_until_s": null,
             "waypoints": [
               "outbound",
@@ -75,7 +75,7 @@
             "station": "packing",
             "xy": [
               49.5,
-              16.032301
+              16.002076000000002
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -105,8 +105,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.384599999999991,
-            "end_s": 24.244815053763432,
+            "start_s": 5.246099999999992,
+            "end_s": 24.106315053763435,
             "order_id": 3,
             "handling": null,
             "cargo_aboard": {
@@ -116,7 +116,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 18.76591505376344,
+            "eta_remaining_s": 18.733415053763444,
             "wait_until_s": null,
             "waypoints": [
               "pack",
@@ -163,14 +163,14 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": "forklift",
             "radius_m": 0.7224198064671679,
-            "start_s": 13.884599999999992,
-            "end_s": 39.25602857142856,
+            "start_s": 13.746099999999991,
+            "end_s": 39.11752857142856,
             "order_id": 4,
             "handling": null,
             "cargo_aboard": null,
             "place_option": null,
-            "eta_remaining_s": 33.77712857142857,
-            "wait_until_s": 13.884599999999992,
+            "eta_remaining_s": 33.744628571428564,
+            "wait_until_s": 13.746099999999991,
             "waypoints": [
               "scout_bay",
               "hi_c",
@@ -187,7 +187,7 @@
             "station": "storage",
             "xy": [
               36.6,
-              16.032301
+              16.002076000000002
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -217,8 +217,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.384599999999991,
-            "end_s": 52.072772043010744,
+            "start_s": 5.246099999999992,
+            "end_s": 51.93427204301075,
             "order_id": 2,
             "handling": null,
             "cargo_aboard": {
@@ -228,7 +228,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 46.593872043010755,
+            "eta_remaining_s": 46.56137204301076,
             "wait_until_s": null,
             "waypoints": [
               "store",
@@ -329,8 +329,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.3786999999999994,
-            "loaded_at": 4.5786999999999995
+            "requested_at": 1.2432000000000003,
+            "loaded_at": 4.443200000000001
           },
           {
             "order": 2,
@@ -359,8 +359,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.3786999999999994,
-            "loaded_at": 5.378699999999999
+            "requested_at": 1.2432000000000003,
+            "loaded_at": 5.2432
           },
           {
             "order": 3,
@@ -389,8 +389,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.3786999999999994,
-            "loaded_at": 5.378699999999999
+            "requested_at": 1.2432000000000003,
+            "loaded_at": 5.2432
           },
           {
             "order": 4,
@@ -419,7 +419,7 @@
               "source_href": "Industrial-Scout.html#native-transfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.3786999999999994
+            "requested_at": 1.2432000000000003
           },
           {
             "order": 5,
@@ -448,8 +448,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.3786999999999994,
-            "loaded_at": 4.5786999999999995
+            "requested_at": 1.2432000000000003,
+            "loaded_at": 4.443200000000001
           }
         ],
         "arrivals": [],
@@ -1198,7 +1198,7 @@
           "carrier": {
             "visible": true,
             "xy": [
-              40.635,
+              40.66512999999999,
               1.5
             ],
             "mesh_parts": 116,
@@ -1214,7 +1214,7 @@
             "visible": true,
             "xy": [
               49.5,
-              16.032301
+              16.002076000000002
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -1240,7 +1240,7 @@
             "visible": true,
             "xy": [
               36.6,
-              16.032301
+              16.002076000000002
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -1350,7 +1350,7 @@
         "selection_preserved": true,
         "section_survived_projection_change": true
       },
-      "paused_time": 5.478899999999991,
+      "paused_time": 5.372899999999991,
       "travel_after_pause_frozen": true,
       "projection_preserved": true,
       "arrival": {
@@ -1360,7 +1360,7 @@
         "to": "shipping",
         "seq": 49,
         "run_id": "square-dispatch-4f26b7cb870805aa",
-        "arrived_at": 10.404986956521732
+        "arrived_at": 10.272786956521736
       },
       "next_from_map": true,
       "follow_up": {
@@ -1390,10 +1390,10 @@
           "source_href": "index.html#shelftransfer",
           "completion_event": "station_arrival"
         },
-        "requested_at": 10.478400000000043
+        "requested_at": 10.369600000000073
       },
       "duplicate_arrivals": false,
-      "lift_clock": 0.6342999999999993,
+      "lift_clock": 0.7385000000000017,
       "concurrent_lifts": [
         {
           "id": "forklift",
@@ -1437,12 +1437,12 @@
           "handling": {
             "phase": "pickup",
             "station": "packing",
-            "start_s": 0.12090000000000145,
-            "end_s": 4.120900000000002,
-            "progress": 0.12834999999999946,
-            "remaining_s": 3.4866000000000024,
+            "start_s": 0.119,
+            "end_s": 4.119,
+            "progress": 0.15487500000000043,
+            "remaining_s": 3.380499999999998,
             "side_offset_m": 0,
-            "height_m": 0.019342331335858845,
+            "height_m": 0.027618433869797017,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -1503,12 +1503,12 @@
           "handling": {
             "phase": "pickup",
             "station": "storage",
-            "start_s": 0.12090000000000145,
-            "end_s": 4.120900000000002,
-            "progress": 0.12834999999999946,
-            "remaining_s": 3.4866000000000024,
+            "start_s": 0.119,
+            "end_s": 4.119,
+            "progress": 0.15487500000000043,
+            "remaining_s": 3.380499999999998,
             "side_offset_m": 0,
-            "height_m": 0.019342331335858845,
+            "height_m": 0.027618433869797017,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -1559,11 +1559,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.12090000000000145,
-          "loaded_at": 4.120900000000002,
-          "arrived_at": 23.19451505376343,
-          "placement_started_at": 25.279099999999964,
-          "placed_at": 28.879099999999966,
+          "requested_at": 0.119,
+          "loaded_at": 4.119,
+          "arrived_at": 23.17601505376344,
+          "placement_started_at": 25.558199999999957,
+          "placed_at": 29.158199999999958,
           "placed_height_m": 0
         },
         {
@@ -1593,11 +1593,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.12090000000000145,
-          "loaded_at": 4.120900000000002,
-          "arrived_at": 53.98715161290322,
-          "placement_started_at": 56.311100000000046,
-          "placed_at": 59.91110000000005,
+          "requested_at": 0.119,
+          "loaded_at": 4.119,
+          "arrived_at": 53.96265161290323,
+          "placement_started_at": 55.38060000000001,
+          "placed_at": 58.98060000000001,
           "placed_height_m": 0
         }
       ],
@@ -2300,7 +2300,7 @@
               "scope": "approach only"
             }
           },
-          "requested_at": 0.5714999999999997
+          "requested_at": 0.47980000000000284
         },
         "detail_zoom_ratio": 3.3333333333333335,
         "duplicate_prevented": true,
@@ -2316,14 +2316,14 @@
       "first_screen_actions": true,
       "menu_escape": true,
       "dispatch": {
-        "time_s": 5.595199999999991,
+        "time_s": 5.310199999999983,
         "vehicles": [
           {
             "id": "carrier",
             "kind": "carrier",
             "station": "dispatch",
             "xy": [
-              40.722285,
+              40.66673999999999,
               1.5
             ],
             "heading_rad": 0,
@@ -2354,8 +2354,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 0.7397793759742937,
-            "start_s": 4.619299999999996,
-            "end_s": 10.445386956521732,
+            "start_s": 4.382599999999993,
+            "end_s": 10.20868695652173,
             "order_id": 1,
             "handling": null,
             "cargo_aboard": {
@@ -2365,7 +2365,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 4.850186956521741,
+            "eta_remaining_s": 4.898486956521746,
             "wait_until_s": null,
             "waypoints": [
               "outbound",
@@ -2379,7 +2379,7 @@
             "station": "packing",
             "xy": [
               49.5,
-              15.967201000000001
+              16.001146000000002
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -2409,8 +2409,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.4308999999999905,
-            "end_s": 24.291115053763434,
+            "start_s": 5.182399999999984,
+            "end_s": 24.042615053763427,
             "order_id": 3,
             "handling": null,
             "cargo_aboard": {
@@ -2420,7 +2420,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 18.695915053763443,
+            "eta_remaining_s": 18.732415053763443,
             "wait_until_s": null,
             "waypoints": [
               "pack",
@@ -2467,14 +2467,14 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": "forklift",
             "radius_m": 0.7224198064671679,
-            "start_s": 13.93089999999999,
-            "end_s": 39.30232857142855,
+            "start_s": 13.682399999999983,
+            "end_s": 39.05382857142855,
             "order_id": 4,
             "handling": null,
             "cargo_aboard": null,
             "place_option": null,
-            "eta_remaining_s": 33.70712857142856,
-            "wait_until_s": 13.93089999999999,
+            "eta_remaining_s": 33.743628571428566,
+            "wait_until_s": 13.682399999999983,
             "waypoints": [
               "scout_bay",
               "hi_c",
@@ -2491,7 +2491,7 @@
             "station": "storage",
             "xy": [
               36.6,
-              15.967201000000001
+              16.001146000000002
             ],
             "heading_rad": -1.5707963267948966,
             "state": "Moving",
@@ -2521,8 +2521,8 @@
             "run_id": "square-dispatch-4f26b7cb870805aa",
             "wait_for": null,
             "radius_m": 1.3060036115517484,
-            "start_s": 5.4308999999999905,
-            "end_s": 52.119072043010746,
+            "start_s": 5.182399999999984,
+            "end_s": 51.87057204301074,
             "order_id": 2,
             "handling": null,
             "cargo_aboard": {
@@ -2532,7 +2532,7 @@
               "reference": ""
             },
             "place_option": null,
-            "eta_remaining_s": 46.523872043010755,
+            "eta_remaining_s": 46.56037204301076,
             "wait_until_s": null,
             "waypoints": [
               "store",
@@ -2633,8 +2633,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.4183999999999979,
-            "loaded_at": 4.618399999999998
+            "requested_at": 1.1783,
+            "loaded_at": 4.3783
           },
           {
             "order": 2,
@@ -2663,8 +2663,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.4183999999999979,
-            "loaded_at": 5.418399999999998
+            "requested_at": 1.1783,
+            "loaded_at": 5.1783
           },
           {
             "order": 3,
@@ -2693,8 +2693,8 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.4183999999999979,
-            "loaded_at": 5.418399999999998
+            "requested_at": 1.1783,
+            "loaded_at": 5.1783
           },
           {
             "order": 4,
@@ -2723,7 +2723,7 @@
               "source_href": "Industrial-Scout.html#native-transfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.4183999999999979
+            "requested_at": 1.1783
           },
           {
             "order": 5,
@@ -2752,8 +2752,8 @@
               "source_href": "index.html#shelftransfer",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.4183999999999979,
-            "loaded_at": 4.618399999999998
+            "requested_at": 1.1783,
+            "loaded_at": 4.3783
           }
         ],
         "arrivals": [],
@@ -3502,7 +3502,7 @@
           "carrier": {
             "visible": true,
             "xy": [
-              40.722285,
+              40.66673999999999,
               1.5
             ],
             "mesh_parts": 116,
@@ -3518,7 +3518,7 @@
             "visible": true,
             "xy": [
               49.5,
-              15.967201000000001
+              16.001146000000002
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -3544,7 +3544,7 @@
             "visible": true,
             "xy": [
               36.6,
-              15.967201000000001
+              16.001146000000002
             ],
             "mesh_parts": 234,
             "load_visible": true,
@@ -3654,7 +3654,7 @@
         "selection_preserved": true,
         "section_survived_projection_change": true
       },
-      "paused_time": 5.595199999999991,
+      "paused_time": 5.310199999999983,
       "travel_after_pause_frozen": true,
       "projection_preserved": true,
       "arrival": {
@@ -3664,7 +3664,7 @@
         "to": "shipping",
         "seq": 49,
         "run_id": "square-dispatch-4f26b7cb870805aa",
-        "arrived_at": 10.445386956521732
+        "arrived_at": 10.20868695652173
       },
       "next_from_map": true,
       "follow_up": {
@@ -3694,10 +3694,10 @@
           "source_href": "index.html#shelftransfer",
           "completion_event": "station_arrival"
         },
-        "requested_at": 10.578900000000164
+        "requested_at": 10.385600000000057
       },
       "duplicate_arrivals": false,
-      "lift_clock": 0.7950000000000003,
+      "lift_clock": 0.7301999999999992,
       "concurrent_lifts": [
         {
           "id": "forklift",
@@ -3741,12 +3741,12 @@
           "handling": {
             "phase": "pickup",
             "station": "packing",
-            "start_s": 0.12479999999999929,
-            "end_s": 4.1248,
-            "progress": 0.16755000000000025,
-            "remaining_s": 3.329799999999999,
+            "start_s": 0.09609999999999856,
+            "end_s": 4.096099999999999,
+            "progress": 0.15852500000000017,
+            "remaining_s": 3.3659,
             "side_offset_m": 0,
-            "height_m": 0.03201942658704309,
+            "height_m": 0.02885704600864418,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -3807,12 +3807,12 @@
           "handling": {
             "phase": "pickup",
             "station": "storage",
-            "start_s": 0.12479999999999929,
-            "end_s": 4.1248,
-            "progress": 0.16755000000000025,
-            "remaining_s": 3.329799999999999,
+            "start_s": 0.09609999999999856,
+            "end_s": 4.096099999999999,
+            "progress": 0.15852500000000017,
+            "remaining_s": 3.3659,
             "side_offset_m": 0,
-            "height_m": 0.03201942658704309,
+            "height_m": 0.02885704600864418,
             "target_height_m": 0.428,
             "mass_kg": 33,
             "cargo_id": "loaded-pallet",
@@ -3863,11 +3863,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.12479999999999929,
-          "loaded_at": 4.1248,
-          "arrived_at": 23.16621505376344,
-          "placement_started_at": 26.903199999999917,
-          "placed_at": 30.503199999999918,
+          "requested_at": 0.09609999999999856,
+          "loaded_at": 4.096099999999999,
+          "arrived_at": 23.284615053763446,
+          "placement_started_at": 25.732799999999955,
+          "placed_at": 29.332799999999956,
           "placed_height_m": 0
         },
         {
@@ -3897,11 +3897,11 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.12479999999999929,
-          "loaded_at": 4.1248,
-          "arrived_at": 53.94445161290322,
-          "placement_started_at": 56.539599999999986,
-          "placed_at": 60.13959999999999,
+          "requested_at": 0.09609999999999856,
+          "loaded_at": 4.096099999999999,
+          "arrived_at": 54.06045161290322,
+          "placement_started_at": 55.694400000000066,
+          "placed_at": 59.29440000000007,
           "placed_height_m": 0
         }
       ],
@@ -4604,7 +4604,7 @@
               "scope": "approach only"
             }
           },
-          "requested_at": 0.8327999999999974
+          "requested_at": 0.656099999999998
         },
         "detail_zoom_ratio": 3.333333333333334,
         "duplicate_prevented": true,
@@ -4615,16 +4615,16 @@
     }
   },
   "images": {
-    "dispatch-desktop.jpg": "be9ecd35843ade7c90d54f8b63b494de2e000c24b4e6e00e213f6ad38a34aa6e",
-    "section-a-desktop.jpg": "97204e897311a42e127f366f156fa893093bb079610325f3b161084ef91121df",
-    "lifting-desktop.jpg": "ab1cff43582d934f923ad5c70bddeb0cda493f6ebd701b11c4e9003426e09f15",
+    "dispatch-desktop.jpg": "608eff73e8bcd784e757347f1e3f789aa7fe7dc629444aa053bdcf566f04577e",
+    "section-a-desktop.jpg": "88b9b9c21bd4314f215f1f2ad723721a73bc58585cfb5cf1de6fa8310c16f193",
+    "lifting-desktop.jpg": "7a6bcdaed9966246815a0a76e40853c1a2535bccf5ac2626ce96d5a6c50d956a",
     "carton-f-desktop.jpg": "625438d199ad78390b67b3bebcf08bd70d28c60276b14c0b820e5acd2f2557a3",
-    "section-e-phone.jpg": "0f88ecc9450cd0c01e1c978382f70c4e29793b3c4025a83c0c2ca6871e858a1a",
-    "arrived-phone.jpg": "6512205ef39282638c96b416a1105d44cd9547af63629e3189bc36a45b10513c"
+    "section-e-phone.jpg": "52c7d98a85935e42c5714ad6251918755a624dd0e40cb63f27a40ed633878812",
+    "arrived-phone.jpg": "7bb96c65fe3dca31723e3ca14029108804ba851cfcf746c344ca84243d63c984"
   },
   "browser": "Chrome/157.0.8103.80",
-  "served_page_sha256": "9680c1e68193f5cd7c5b8bdb6e2daa7cca1c7ed1a7c24d17e8125fb398fc2235",
-  "application_html_sha256": "f49653d84b7d251a173e0153b6366a299e115ae57b42a240f33d69f67c9cfaf2",
+  "served_page_sha256": "64eb8b53a2049c02c7b5fa2e4101d190ff4f12b44e0c62d6ec2fb6d7b1fa1ff1",
+  "application_html_sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
   "edge_script_bytes": 1114,
   "narrow": {
     "width": 320,

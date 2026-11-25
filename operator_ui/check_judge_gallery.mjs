@@ -17,6 +17,8 @@ const sha=b=>createHash("sha256").update(b).digest("hex"),json=async p=>JSON.par
 const photo=await json(path.join(sourceDir,"camera.json")), variants=await json(path.join(variantDir,"renditions.json"));
 const lenses=["carrier","shift","court","scout","square"].filter(k=>photo.views[k]);
 const standalone=await readFile(path.join(root,"submission/Factory-Photographs.html"));
+const rackPage="submission/Shipping-Rack-Camera.html",rackOptics=rel+"shipping-stock-optics/";
+const hasRackCamera=standalone.includes('href="Shipping-Rack-Camera.html"');
 const proof={schema:"loadwise-judge-gallery-browser/1",html_sha256:sha(standalone),
   camera_sha256:sha(await readFile(path.join(sourceDir,"camera.json"))),renditions_sha256:sha(await readFile(path.join(variantDir,"renditions.json"))),
   source_dimensions:photo.dimensions,lenses,views:{},registrations:{}};
@@ -34,6 +36,15 @@ function groundOptics(page){
 function groundMedia(optics){
   return Object.fromEntries([...Object.values(optics.views),optics.movie].map(row=>[row.file,row.sha256]));
 }
+async function checkRackCamera(record){
+  assert.equal(record.href,rackPage);assert.deepEqual(record.opened,["desktop","phone"]);
+  const frame=(await json(path.join(root,rackOptics,"camera.json"))).views.rack;
+  assert.equal(record.photo_path,rackOptics+frame.file);assert.equal(record.photo_sha256,frame.sha256);
+  assert.equal(record.page_sha256,sha(await readFile(path.join(root,rackPage))));
+  const bytes=await readFile(path.join(root,record.photo_path));
+  assert.equal(sha(bytes),record.photo_sha256);assert.deepEqual(jpegSize(bytes),record.dimensions);
+  assert.deepEqual(record.dimensions,[3840,2160]);
+}
 async function checkSaved(){
   const r=await json(path.join(out,"browser.json"));
   for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
@@ -48,6 +59,7 @@ async function checkSaved(){
   for(const [name,dim] of Object.entries({"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]})){
     const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
+  if(hasRackCamera)await checkRackCamera(r.rack_camera);
   if(standalone.includes('href="QNX-Coverage.html"')){
     assert.equal(r.coverage_href,"submission/QNX-Coverage.html");
     assert.equal(r.coverage_sha256,sha(await readFile(path.join(root,r.coverage_href))));
@@ -84,11 +96,15 @@ async function checkSaved(){
 if(!args.includes("--check")){
   const [python,chrome]=args;assert.ok(python&&chrome,"Provide Python and Chrome or --check.");await mkdir(out,{recursive:true});
   const manifest=await json(path.join(stage,"manifest.json")),members=new Set(Object.keys(manifest.files));
+  const rackResponses=new Map();
   assert.equal(manifest.camera_sha256,proof.camera_sha256);assert.equal(manifest.renditions_sha256,proof.renditions_sha256);
   proof.staged_index_sha256=sha(await readFile(path.join(stage,"index.html")));proof.staged_manifest_sha256=sha(await readFile(path.join(stage,"manifest.json")));
   const http=createServer(async(req,res)=>{try{const u=new URL(req.url,"http://127.0.0.1"),k=u.pathname.substring(1)||"index.html";
     if(!members.has(k)){res.writeHead(404).end();return}
     const b=await readFile(path.join(stage,k));const mime=k.endsWith(".html")?"text/html; charset=utf-8":k.endsWith(".jpg")?"image/jpeg":k.endsWith(".mp4")?"video/mp4":"application/octet-stream";
+    if(k===rackPage||k.startsWith(rackOptics)){
+      res.once("finish",()=>rackResponses.set(k,{hash:sha(b),destination:req.headers["sec-fetch-dest"]}));
+    }
     res.writeHead(200,{"Content-Type":mime,"Content-Length":b.length,"Cache-Control":"no-store"});res.end(b);
   }catch{res.writeHead(404).end()}});
   await new Promise(r=>http.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+http.address().port;
@@ -100,7 +116,40 @@ if(!args.includes("--check")){
       await writeFile(path.join(out,name),b);proof.views[name]={sha256:sha(b),dimensions:jpegSize(b)};};
     const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged hero");
       await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
+    async function openRackCamera(device){
+      rackResponses.clear();
+      const link=await evaluate(`(()=>{const a=document.querySelector('header a[href$="Shipping-Rack-Camera.html"]');
+        if(!a)return null;const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+        return a.contains(document.elementFromPoint(x,y))?{href:a.getAttribute('href'),x,y}:null;})()`);
+      assert.equal(link?.href,rackPage,"Rack camera must be reachable in the landing header");
+      const {x,y}=link;
+      if(device==="phone"){
+        await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
+        await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      }else for(const type of ["mousePressed","mouseReleased"]){
+        await cdp("Input.dispatchMouseEvent",{type,x,y,button:"left",clickCount:1});
+      }
+      await until(()=>evaluate("document.getElementById('photo')?.complete && document.getElementById('photo')?.naturalWidth===3840"),"loaded native rack photograph");
+      const frame=(await cdp("Page.getResourceTree")).frameTree.frame;
+      assert.equal(frame.url,origin+"/"+rackPage);
+      const img=await evaluate("({url:photo.currentSrc,dimensions:[photo.naturalWidth,photo.naturalHeight]})");
+      const photoURL=new URL(img.url);assert.equal(photoURL.origin,origin);
+      const photoPath=photoURL.pathname.slice(1);
+      function served(name,destination){
+        const response=rackResponses.get(name);
+        assert.equal(response?.destination,destination,"Missing browser "+destination+" request for "+name);
+        assert.equal(response.hash,manifest.files[name].sha256,"Different bytes served for "+name);
+        return response.hash;
+      }
+      const record={href:link.href,page_sha256:served(rackPage,"document"),
+        photo_path:photoPath,photo_sha256:served(photoPath,"image"),dimensions:img.dimensions};
+      if(proof.rack_camera){
+        const {opened,...first}=proof.rack_camera;assert.deepEqual(record,first);opened.push(device);
+      }else proof.rack_camera={...record,opened:[device]};
+      await nav();
+    }
     await dist(1440,900,1,false);await nav();
+    if(hasRackCamera)await openRackCamera("desktop");
     if(standalone.includes('href="QNX-Coverage.html"')){
       proof.coverage_href=await evaluate("document.querySelector('header a[href$=\"QNX-Coverage.html\"]').getAttribute('href')");
       assert.equal(proof.coverage_href,"submission/QNX-Coverage.html");
@@ -181,6 +230,7 @@ if(!args.includes("--check")){
       await until(()=>evaluate("!viewer.open"),"Escape closes photo");
     }
     await dist(390,844,2,true);await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});await nav();
+    if(hasRackCamera)await openRackCamera("phone");
     const first=await evaluate("plate.currentSrc");assert.ok(first.endsWith(lenses[0]+"-1280.jpg"));
     if(proof.fleet_snapshots)proof.phone_fleet_links=await evaluate("[...document.querySelectorAll('a[href*=\"/fleet/\"]')].filter(a=>a.getClientRects().length>0).length");
     proof.first_mobile_photo_bytes=(await (await fetch(first)).arrayBuffer()).byteLength;

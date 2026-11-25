@@ -6,7 +6,9 @@ Use **Zoom to section** on the fleet map to frame a department. Choose **A** to 
 
 Storage A accepts a parts case at two tested shelf heights, 259 and 679 mm. Outbound E has a separate station that raises a loaded carrier on its tyres. The recorded station reached a 950 mm tray height and refused a 1,200 mm request. The case stayed latched throughout this lift. [Shelf transfer measurements](../results/endurance-v2/shelf/README.md) · [Vehicle lift recording](../submission/Mixed-Floor-3D.html#lift)
 
-Choose **F · Shipping** to inspect the cartons above the sorting conveyor. Racks N1 and N2 each contain five bays on three tiers. Select a carton in the 3D view, or choose a tier and bay in the plan. The printed address matches the pick request. For example, **F-N2-L3-B5** means rack N2, the third tier, and bay five. A request reserves the selected carton in the current browser session. Its bottom elevation comes from the scene geometry. The vehicle approach uses the recorded route admission, and the carton stays on its shelf pending a physically validated handling operation at F. The separate lift at E does not serve these racks.
+For Shipping F, choose **4K rack camera**. Click a printed carton face in the photograph or use **Visible cartons** with the keyboard. **1:1** shows the captured pixels, and **Fit** restores the full view. For example, **F-N1-L3-B3** identifies rack N1, level 3, bay 3. The camera reports its base at 2.711 m. [Open the online rack camera](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Shipping-Rack-Camera.html) · [Offline camera](../submission/Shipping-Rack-Camera.html)
+
+Choose **Open carton in fleet** to inspect the same carton in 3D. Select an idle, empty vehicle outside Shipping F, then **Request pick** to reserve the carton for that vehicle. Choose **Plan vehicle approach**, review the route and press **Send order**. The browser uses a recorded QNX admission for the approach and leaves the carton on the shelf. Physical collection at F still needs a handling trial. The vehicle lift demonstrated at E serves a separate workcell.
 
 On a fresh floor, choose **Lift two pallets**. Forklift 01 carries a 33 kg pallet to Storage A and Forklift 02 takes another to Shipping F. Select **Place pallet** separately for each arrival. The operator controls a browser simulation of work orders. The linked twin-lift recording uses two free rigid pallets in a single Gazebo world and a QNX 8.0 guest that independently commands each mast. Its times and heights belong to that recording. [Recorded twin lifts](../submission/Twin-Lifts.html) · [Trace and run IDs](../results/endurance-v2/twin-forklift/README.md)
 
@@ -42,6 +44,19 @@ The fleet orders use the handled masses from three recorded workcells. A carrier
 Select **RT1** on the fleet map to open the overhead freight shuttle. Choose **North packing berth → Send freight** for the 36.92 m trip. **At the bend** pauses the recorded run halfway around the turn. **Inspect car** follows the deck. **Whole site** and **2D plan** show the berths. In the separate eastbound straight trial choose **East shipping berth → Obstructed transfer**, then compare the guest's speed command with plant speed as the shuttle decelerates, waits and resumes. Each displayed speed and release flag comes from the selected sample. The 360 kg design load applies to this guided shuttle. [Open the rail workcell](../submission/Factory-Square.html#rail) · [Measured turn](../results/endurance-v2/rail-curve/audit.json) · [Straight and fault trials](../results/endurance-v2/rail-transfer/audit.json)
 
 In driving practice the vehicle responds to keyboard or touch input. The fixed aisle cameras use registered Isaac Sim renders and depth images so factory surfaces can occlude the moving carrier. The public site fetches texture files on demand. For a local `file://` checkout, matching data-URI scripts carry the same image bytes.
+
+## Reproduce the Shipping F rack camera
+
+From the repository root, use the project Python to verify the archived 4K shutter and rebuild its offline selector. Keep the `submission` and `results` directories adjacent so the page can open the original JPEG. Open `submission/Shipping-Rack-Camera.html` directly in a browser.
+
+```sh
+python -m isaac_bridge.capture_shipping_stock --check
+python -m operator_ui.export_rack_camera
+python -m operator_ui.export_rack_camera --check
+node operator_ui/check_rack_camera.mjs --check
+```
+
+To exercise the selector again, run `node operator_ui/check_rack_camera.mjs PYTHON CHROME` with the executable paths for project Python and Chrome. The test follows a selected carton into the fleet and checks that opening it issued no pick or travel order. To capture a fresh photograph, export the factory geometry and printed faces, then run the Isaac Sim camera in a new output directory. [Exact export and GPU capture commands](../results/endurance-review/factory-square/shipping-stock-optics/README.md#reproduce) · [Carton selection browser evidence](../results/endurance-review/factory-square/rack-camera/browser/browser.json)
 
 ## Stage the public site
 
