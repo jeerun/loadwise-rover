@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+For Shipping F, the mechanics reviewer owns `sim/shipping_f.json` and the door model. The QNX reviewer owns `runtime/shipping_door.cpp` and the model registration in its build. The simulation reviewer traces the contact packets, finite wheel efforts and the failed approach. The visual reviewer binds the web and RTX views to the recorded links. The integration reviewer checks that the two clocks, source hashes and packaged map point to the same runs. [Engineering trials and reproduction](../results/endurance-v2/shipping-door/README.md)
+
 For the mobile battery demonstration, inspect the exact moment the replacement contacts both the tray and backstop. Next select the wrong-ID trial and compare the physically seated pack with the QNX refusal. Reproduce the mechanics with `python -m gazebo_bridge.check_mobile_battery --check --negative` and the two native controllers with `python -m runtime.check_mobile_battery_qnx --check --negative`. [Drive-in battery exchange](../results/endurance-v2/mobile-battery/README.md)
 
 Open **Factory dispatch → Three factory vehicles** to inspect the shared apron. **Measured plan** lets you select the truck, carrier or Scout and follow its original recorded study. **Plan a destination** opens the full factory map. A proposed destination and a measured vehicle trajectory have separate evidentiary status. [Factory photographs and replay](../submission/Mixed-Floor.html) · [3D destination planner](../submission/Mixed-Floor-3D.html)

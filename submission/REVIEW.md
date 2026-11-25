@@ -1,5 +1,7 @@
 # Private reviewer walkthrough
 
+Open Shipping F and select **Whole factory** to see the connection between Outbound E and Shipping F. Choose **F gate** to follow the loaded carrier from the approach into the shipping bay. At 10.56 s the moving carrier occupies the opening, its case is below the measured door edge and the latch permits passage. Compare with the jammed gate and with an obstruction during closing. [Shipping F in 3D and plan](Shipping-F.html) · [QNX wire and physical measurements](../results/endurance-v2/shipping-door/README.md)
+
 For a one-minute review of QNX control, open the drive-in battery exchange. Follow the incoming 6 kg pack to the backstop, then scrub to 17.78 s and watch it leave with the carrier. Select **Wrong pack ID** and inspect the station reply at 16.68 s. The two trials used the same mechanics. Open the command details to see which guest process controlled the exchange and which approved driving. [Drive-in battery exchange](Mobile-Battery.html) · [Native replies, pack support and measured travel](../results/endurance-v2/mobile-battery/native-audit.json)
 
 Start with the factory dispatch floor for selectable routes, shelf elevations and three native workcells in Outbound E. Inspect the actual robot response to an unreachable lift height, wrong replacement battery or jammed gripper. Record the run ID from the inspector before comparing individual samples. [Factory map](Mixed-Floor-3D.html) · [QNX station fixtures](../results/endurance-v2/battery-exchange/native-fixtures.json)

@@ -1,0 +1,1133 @@
+{
+  "schema": "loadwise-shipping-door-isaac/1",
+  "run_id": "shipping-door-ae91b07ad8b214c5",
+  "tick": 528,
+  "time_s": 10.56,
+  "mode": "RECORDED REPLAY",
+  "optical_physics_steps": 0,
+  "physical": {
+    "physical": {
+      "phase": "CROSS",
+      "drive_target_mps": "0.66",
+      "door_target_m": "1.67",
+      "pin_target_m": "0.16",
+      "leaf_bottom_m": "1.6799994583951583",
+      "vehicle_top_m": "0.8399999967839773",
+      "vehicle_front_m": "43.16778270960631",
+      "vehicle_rear_m": "42.087782709598564",
+      "beam_occupied": "1",
+      "latch_engaged": "1",
+      "door_stroke_m": "1.6699999528471257",
+      "gate_x_m": "42.6",
+      "x_m": "42.60278270962083",
+      "y_m": "1.4999999999995208",
+      "speed_mps": "0.6592235133451861"
+    },
+    "command": "LWDOOR1 C shipping-door-ae91b07ad8b214c5 528 0.66000000000000003 1.6699999999999999 0.16 CROSS 1041",
+    "source_sha256": {
+      "world.sdf": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "site.json": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+      "trial.json": "b2c8e76aeb804fb13b8c59f23c578bf672780c8e2344d147619de12f8f86d7c9",
+      "native.json": "1d14fc39942504de0736dd54cfe2bda8a2ae564f52378e5df1b0cb15bb728837",
+      "wire.json.gz": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e",
+      "poses.json.gz": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "trace.csv": "728bd3c163fc88e3c5882e473fb7fc6ef8ef3d6de39e8071d8c91bed9cbc797b",
+      "actuation.json.gz": "190194d4ec05354e433c2ea0c9097106cc510fef7ee1baef023f88cd996c5afb"
+    },
+    "layout_sha256": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "pose_sha256": "4279dbe76f13d139b97fb42c844f7aa5b1f0294f0ac6072686923a21a087b60a"
+  },
+  "geometry": "785b10f965f388b753c685e8aff04a6e3c6c2a1211520dd34013ebae62fa365f",
+  "light_rig": {
+    "roof_height_m": 4.66,
+    "roof_bounds_xy_m": [
+      12.6,
+      54.58,
+      -5.55,
+      9.35
+    ],
+    "sources": [
+      "PortalWest",
+      "RaisedDoorFill",
+      "CaseKey",
+      "AisleFill",
+      "ReceivingClerestory",
+      "RearService",
+      "LorrySide",
+      "PrecedingAisle"
+    ],
+    "generated_print_sha256": {
+      "WoodB-color.png": "9946c253b0c26a2dc25a10c62b1b47bbffc338f9d44e3ca325e1d6acd876271e",
+      "WoodB-rough.png": "c5ac6ef5063bed74698d92579dfee4d26e81ef8232da6dbcef956df1ffddb8a3",
+      "KraftA-color.png": "5230286358c310849307c8880604272983d2ac2a71083044d57ccf458f46ded2",
+      "KraftA-rough.png": "f05625925a551bb4d7781bb9a49698902292fa48a1f49bd671ede95cd3861915",
+      "F01.png": "d7f2889d6f76d4faf2e987c981013a23699bafe14c93a164b106c087f2a27d28",
+      "F02.png": "6bbc38f492a9a87485dcb360dc9e88ed6a86153d584376f9231e495658a1a523",
+      "F03.png": "35601e52f659cb55f617a1695beddb313ad31e99d4f284cc156feb8cef642c3f"
+    }
+  },
+  "source_page_at_capture": "7662bf6d8626f0da800d62dcc3ddb636332b65db73c8849b4f4495085c45f9fc",
+  "parked_van": {
+    "role": "Parked optical scenery",
+    "bounds_xyz_m": [
+      [
+        47.33499999956787,
+        -5.378500000000001,
+        3.3378600994282692e-09
+      ],
+      [
+        53.1535,
+        -3.4215000000000004,
+        2.637
+      ]
+    ],
+    "meshes": 277
+  },
+  "settings": {
+    "rendermode": "PathTracing",
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 200.0,
+    "post/tonemap/whitepoint": 6200.0,
+    "post/aa/op": 0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "pathtracing/totalSpp": 256,
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 7,
+    "pathtracing/optixDenoiser/enabled": true
+  },
+  "dimensions": [
+    3840,
+    2160
+  ],
+  "views": {
+    "passage": {
+      "file": "passage.jpg",
+      "sha256": "d410ac550ccb07a90be434199b08be483f31db2bf2ba34c510e6ff7ff30b468a",
+      "camera": {
+        "eye_m": [
+          38.0,
+          2.56,
+          1.39
+        ],
+        "aim_m": [
+          42.68,
+          1.54,
+          1.72
+        ],
+        "focal_mm": 20.6
+      },
+      "matrix": [
+        [
+          -0.2129496654583647,
+          -0.9770631709266144,
+          1.734723475976807e-18,
+          0.0
+        ],
+        [
+          -0.06715604382612338,
+          0.014636573654411506,
+          0.9976351219204759,
+          0.0
+        ],
+        [
+          -0.9747525356513798,
+          0.2124460654624802,
+          -0.06873255059080244,
+          0.0
+        ],
+        [
+          38.0,
+          2.5599999999999996,
+          1.3899999999999997,
+          1.0
+        ]
+      ],
+      "bounds_uv": {
+        "rover": [
+          [
+            0.45978297956429176,
+            0.6763589106480383
+          ],
+          [
+            0.5634913708143227,
+            0.9232982017903257
+          ]
+        ],
+        "gate": [
+          [
+            0.33721298294258056,
+            0.07476910545783433
+          ],
+          [
+            0.6545775846615612,
+            0.8935534580750634
+          ]
+        ]
+      },
+      "render_wall_s": 17.8588,
+      "channel_mean": [
+        112.45616512345678,
+        116.93283179012346,
+        110.8404475308642
+      ]
+    },
+    "carrier": {
+      "file": "carrier.jpg",
+      "sha256": "38418737cb2c3b2f44a74ab6de56a47c0c5ac271f5a35549cd75b80bf987e8ab",
+      "camera": {
+        "eye_m": [
+          44.84,
+          0.32,
+          0.8
+        ],
+        "aim_m": [
+          42.55,
+          1.55,
+          0.38
+        ],
+        "focal_mm": 31.5
+      },
+      "matrix": [
+        [
+          0.47318193071901526,
+          0.8809647328020714,
+          0.0,
+          0.0
+        ],
+        [
+          -0.14051888181263425,
+          0.0754752072618077,
+          0.9871970101975159,
+          -0.0
+        ],
+        [
+          0.8696857503116584,
+          -0.4671237872853,
+          0.15950568346327318,
+          0.0
+        ],
+        [
+          44.839999999999996,
+          0.32000000000000034,
+          0.7999999999999992,
+          1.0
+        ]
+      ],
+      "bounds_uv": {
+        "rover": [
+          [
+            0.3392299180975792,
+            0.21518598289616103
+          ],
+          [
+            0.6936028286868581,
+            0.877419754725401
+          ]
+        ],
+        "gate": [
+          [
+            -0.2729310362441587,
+            -3.4965209509327004
+          ],
+          [
+            0.9577511844490463,
+            0.9586549108664724
+          ]
+        ]
+      },
+      "render_wall_s": 21.795,
+      "channel_mean": [
+        66.42479938271605,
+        67.23168209876543,
+        60.098742283950614
+      ]
+    },
+    "dispatch": {
+      "file": "dispatch.jpg",
+      "sha256": "230e6c75a44830d6cdc3d812e86feb160c718ebd20e91196add7ad0793c6e0bc",
+      "camera": {
+        "eye_m": [
+          54.31,
+          3.83,
+          2.05
+        ],
+        "aim_m": [
+          49.0,
+          -1.5,
+          1.28
+        ],
+        "focal_mm": 20.0
+      },
+      "matrix": [
+        [
+          -0.708434677727354,
+          0.7057763862537056,
+          -6.938893903907227e-18,
+          0.0
+        ],
+        [
+          -0.07185678907508854,
+          -0.07212743611491935,
+          0.9948036162094035,
+          0.0
+        ],
+        [
+          0.7021089012803913,
+          0.7047533792513153,
+          0.10181240188058396,
+          -0.0
+        ],
+        [
+          54.31,
+          3.8299999999999974,
+          2.05,
+          1.0
+        ]
+      ],
+      "bounds_uv": {
+        "rover": [
+          [
+            0.839605498883033,
+            0.5130700617150957
+          ],
+          [
+            0.8941178845672392,
+            0.6148428209880827
+          ]
+        ],
+        "gate": [
+          [
+            0.7840362504533516,
+            0.21498022035697884
+          ],
+          [
+            0.9799472526008519,
+            0.6262563521174014
+          ]
+        ]
+      },
+      "render_wall_s": 22.3017,
+      "channel_mean": [
+        100.36584104938271,
+        107.08186728395061,
+        102.15207561728396
+      ]
+    }
+  },
+  "model_inputs_sha256": {
+    "operator_ui/static/endurance-v2.json.gz": "697b39a2bf53b69d8b9d82e2ed3a37465775b429fea731e52c956a49c75d2261",
+    "operator_ui/static/carrier-front.json.gz": "1aae75d8bf5a00e0ce2e755f625809e84bf19290c94d60d6fa833da6b7bc937c",
+    "results/factory-studio/layout.json.gz": "3c424cf5dd7be9ce7f262501380b48a396400e1d7cc72c5c0c4dd3966841b06d",
+    "operator_ui/mixed_dispatch.json": "2a2a4955cc9446d2bcd3772f851031f74d83e8259f55f69fb1dea5f97b2e211b",
+    "operator_ui/factory_annex.json": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "source_sha256_lf": {
+    "isaac_bridge/capture_shipping_door.py": "76ffbb80caadde307ba0f803440c6276c0d280b46f834453a22786658805bfdb",
+    "isaac_bridge/export_shipping_door_stage.mjs": "0241baa564884093e4faf5b387d894fc1f8b2ac18f3e0b6fdebf7b3a19f07dbc",
+    "isaac_bridge/capture_mobile_battery.py": "5cf24d0144240de39dcdb0bfcb9456e08a88d9b31f2a9783df698123246a4a56",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "operator_ui/static/shipping_f_optics.js": "ae4a7b83cd465c913296f762bd7d967600ec06acc5ac9558f198de8726c2eb5f",
+    "operator_ui/static/shipping_f_van.js": "06f79e000df150ed98d6b4ae4846dfb4d372dd98e7652b462571d56857f87a2c",
+    "operator_ui/static/factory_interior.js": "1ae7abba5f5129a015f0f301322c8fd131e56d0ad44ef91ff5644352a9b291c2",
+    "operator_ui/static/factory_annex.js": "858fad298c278ebe81c4e3c784f896ffd8b49cc7f3bdd5e840c9a83ff4268286",
+    "operator_ui/static/outbound_hall.js": "610b2b9a5d5e73fb8fe054746a9187ee925d7b8130c898efc50c7cb8de1f10a3",
+    "isaac_bridge/stockroom_finish.py": "e2cb56e0806c3b0ea082e218ed51f19e26ececfeda812ea788025212d9be561e"
+  },
+  "triangles": 391866,
+  "instances": 7015,
+  "materials": [
+    {
+      "name": "GuardianFinish_EnduranceBronze",
+      "finish": "brushed"
+    },
+    {
+      "name": "GuardianFinish_EnduranceCarbon",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceCase",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceCaseSeal",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceCeramic",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceDarkOrange",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceFlank",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceGraphite",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceMachined",
+      "finish": "brushed"
+    },
+    {
+      "name": "GuardianFinish_EndurancePan",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceRed",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceRubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "GuardianFinish_EnduranceSafetyAmber",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_EnduranceTitanium",
+      "finish": "brushed"
+    },
+    {
+      "name": "GuardianFinish_CellBeadBlast",
+      "finish": "brushed"
+    },
+    {
+      "name": "GuardianFinish_CellCastEnamel",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_CellCornerRubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "GuardianFinish_CellIndicator",
+      "finish": "uniform"
+    },
+    {
+      "name": "GuardianFinish_CellOpticalCoating",
+      "finish": "uniform"
+    },
+    {
+      "name": "GuardianFinish_CellPressedGraphite",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_CellSensorGlass",
+      "finish": "uniform"
+    },
+    {
+      "name": "GuardianFinish_CellShadowGap",
+      "finish": "powder"
+    },
+    {
+      "name": "GuardianFinish_CellWorkingLight",
+      "finish": "uniform"
+    },
+    {
+      "name": "GuardianFinish_EnduranceTread",
+      "finish": "rubber"
+    },
+    {
+      "name": "Shipping / frame",
+      "finish": "powder"
+    },
+    {
+      "name": "F / 01 POWER DOOR",
+      "finish": "texture"
+    },
+    {
+      "name": "Shipping / door",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / sill",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / steel",
+      "finish": "brushed"
+    },
+    {
+      "name": "Shipping / rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "Shipping / glass",
+      "finish": "uniform"
+    },
+    {
+      "name": "Shipping / amber",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / red",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / oil",
+      "finish": "powder"
+    },
+    {
+      "name": "Sealed facility floor",
+      "finish": "texture"
+    },
+    {
+      "name": "Shipping / wall",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / steel2",
+      "finish": "brushed"
+    },
+    {
+      "name": "F / 01 DRIVE ISOLATOR",
+      "finish": "texture"
+    },
+    {
+      "name": "SHIPPING F DISPATCH FLOOR",
+      "finish": "texture"
+    },
+    {
+      "name": "Shipping / timber",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / kraft",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / label",
+      "finish": "powder"
+    },
+    {
+      "name": "Shipping / enamel",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / m0",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / fixture liner",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / tooling cast aluminum",
+      "finish": "brushed"
+    },
+    {
+      "name": "Survey / machined alloy",
+      "finish": "brushed"
+    },
+    {
+      "name": "Survey / steel",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / ivory",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / store",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / line",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / paint",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / yellow",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / glass",
+      "finish": "uniform"
+    },
+    {
+      "name": "Survey / zinc",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / light",
+      "finish": "uniform"
+    },
+    {
+      "name": "Survey / beam",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / wood",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / blue",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / graphite",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / kraft",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / zinc",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / graphite",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / motor",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / steel",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / red",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / paint",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / yellow",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / motor",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / carton",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "Survey / machine body",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine plate",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine rail",
+      "finish": "brushed"
+    },
+    {
+      "name": "Survey / machine label",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine resin",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "Survey / machine body",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine plate",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine rail",
+      "finish": "brushed"
+    },
+    {
+      "name": "Survey / machine label",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / machine resin",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / m39",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / m40",
+      "finish": "powder"
+    },
+    {
+      "name": "Survey / m41",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall gasket",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall lower",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall panel",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall seam",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall frame",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall glazing",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall galvanized",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall galvanized",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall shutter",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall flashing",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall door",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall opal",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall flashing",
+      "finish": "powder"
+    },
+    {
+      "name": "Hall roof",
+      "finish": "powder"
+    },
+    {
+      "name": "rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "amber",
+      "finish": "powder"
+    },
+    {
+      "name": "rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "amber",
+      "finish": "powder"
+    },
+    {
+      "name": "rail",
+      "finish": "brushed"
+    },
+    {
+      "name": "tread",
+      "finish": "rubber"
+    },
+    {
+      "name": "rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "skirt",
+      "finish": "powder"
+    },
+    {
+      "name": "concrete",
+      "finish": "powder"
+    },
+    {
+      "name": "seam",
+      "finish": "powder"
+    },
+    {
+      "name": "amber",
+      "finish": "powder"
+    },
+    {
+      "name": "steel",
+      "finish": "powder"
+    },
+    {
+      "name": "amber",
+      "finish": "powder"
+    },
+    {
+      "name": "paper",
+      "finish": "powder"
+    },
+    {
+      "name": "despatch",
+      "finish": "powder"
+    },
+    {
+      "name": "rail",
+      "finish": "brushed"
+    },
+    {
+      "name": "steel",
+      "finish": "powder"
+    },
+    {
+      "name": "rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "rail",
+      "finish": "brushed"
+    },
+    {
+      "name": "wood",
+      "finish": "powder"
+    },
+    {
+      "name": "wood",
+      "finish": "powder"
+    },
+    {
+      "name": "paper",
+      "finish": "powder"
+    },
+    {
+      "name": "kraft",
+      "finish": "powder"
+    },
+    {
+      "name": "tape",
+      "finish": "powder"
+    },
+    {
+      "name": "beam",
+      "finish": "powder"
+    },
+    {
+      "name": "kraft",
+      "finish": "powder"
+    },
+    {
+      "name": "rubber",
+      "finish": "rubber"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "uniform"
+    },
+    {
+      "name": "",
+      "finish": "texture"
+    },
+    {
+      "name": "",
+      "finish": "texture"
+    },
+    {
+      "name": "",
+      "finish": "texture"
+    },
+    {
+      "name": "Fleet van \u00b7 frame powder coat",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 satin aluminium",
+      "finish": "brushed"
+    },
+    {
+      "name": "Fleet van \u00b7 road tyre",
+      "finish": "rubber"
+    },
+    {
+      "name": "Fleet van \u00b7 rubber gasket",
+      "finish": "rubber"
+    },
+    {
+      "name": "Fleet van \u00b7 wheel steel",
+      "finish": "brushed"
+    },
+    {
+      "name": "Fleet van \u00b7 stainless latch",
+      "finish": "brushed"
+    },
+    {
+      "name": "Fleet van \u00b7 deep petrol enamel",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 pale ribbed aluminium",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 amber reflector",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 depot consignment marking",
+      "finish": "texture"
+    },
+    {
+      "name": "Fleet van \u00b7 rear door",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 red reflector",
+      "finish": "powder"
+    },
+    {
+      "name": "Fleet van \u00b7 rubber gasket",
+      "finish": "rubber"
+    },
+    {
+      "name": "Fleet van \u00b7 laminated glass",
+      "finish": "uniform"
+    },
+    {
+      "name": "Fleet van \u00b7 rubber gasket",
+      "finish": "rubber"
+    },
+    {
+      "name": "Fleet van \u00b7 laminated glass",
+      "finish": "uniform"
+    },
+    {
+      "name": "Fleet van \u00b7 headlamp optic",
+      "finish": "uniform"
+    },
+    {
+      "name": "Fleet van \u00b7 rubber gasket",
+      "finish": "rubber"
+    },
+    {
+      "name": "Fleet van \u00b7 laminated glass",
+      "finish": "uniform"
+    }
+  ],
+  "link_pose": {
+    "rover/base": [
+      42.60278270962083,
+      1.4999999999995208,
+      -3.234972222295231e-09,
+      3.5002680449338827e-15,
+      -7.895251611395636e-11,
+      -8.064486688980793e-15,
+      1.0
+    ],
+    "rover/knuckle_fl": [
+      42.987782709605035,
+      1.764999999999514,
+      0.09999999682582307,
+      3.500267855901376e-15,
+      -7.895251611395636e-11,
+      2.386191152230394e-12,
+      1.0
+    ],
+    "rover/wheel_fl": [
+      42.98778270960504,
+      1.764999999999514,
+      0.09999999682582308,
+      1.5290288010934885e-12,
+      -0.6396546544204473,
+      1.831936514261421e-12,
+      0.7686624246561414
+    ],
+    "rover/knuckle_fr": [
+      42.987782709605035,
+      1.2349999999995138,
+      0.09999999682581936,
+      3.500267855811203e-15,
+      -7.895251611395636e-11,
+      2.387333265511784e-12,
+      1.0
+    ],
+    "rover/wheel_fr": [
+      42.987782709605035,
+      1.2349999999995138,
+      0.09999999682581936,
+      1.5297593591697737e-12,
+      -0.6396546544204922,
+      1.8328144138255524e-12,
+      0.7686624246561039
+    ],
+    "rover/knuckle_rl": [
+      42.21778270960504,
+      1.7649999999995265,
+      0.0999999967042362,
+      3.5002678549180144e-15,
+      -7.895251611395636e-11,
+      2.398646252025594e-12,
+      1.0
+    ],
+    "rover/wheel_rl": [
+      42.217782709605046,
+      1.7649999999995265,
+      0.0999999967042362,
+      1.5369957636472476e-12,
+      -0.6396546544204473,
+      1.8415102814705917e-12,
+      0.7686624246561414
+    ],
+    "rover/knuckle_rr": [
+      42.21778270960504,
+      1.2349999999995263,
+      0.0999999967042325,
+      3.500267856046911e-15,
+      -7.895251611395636e-11,
+      2.3843478248828885e-12,
+      1.0
+    ],
+    "rover/wheel_rr": [
+      42.21778270960504,
+      1.2349999999995263,
+      0.09999999670423249,
+      1.5278497081763015e-12,
+      -0.6396546544204649,
+      1.830519617792831e-12,
+      0.7686624246561267
+    ],
+    "gate/frame": [
+      42.6,
+      1.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "gate/leaf": [
+      42.6,
+      1.5,
+      2.499999458395158,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "gate/lock_pin": [
+      42.6,
+      0.35999935574183306,
+      1.641,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "gate/jam_stop": [
+      42.6,
+      2.8,
+      2.036,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "obstruction/test_bar": [
+      42.08,
+      2.3,
+      0.31,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "max_matrix_error": 0.0,
+  "texture_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/rover-finish-v1/brushed-normal.png": "97cf85305ffa6bf74b7e688f9e94842144b2a276b21b8ebab06525b6805d8953",
+    "assets/factory-optics/rover-finish-v1/brushed-roughness.png": "a9e6615d91d43d6869aa89e820eb1b98c26ae5e30f6512e0686d573e41d89010",
+    "assets/factory-optics/rover-finish-v1/powder-normal.png": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d",
+    "assets/factory-optics/rover-finish-v1/powder-roughness.png": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178",
+    "assets/factory-optics/rover-finish-v1/rubber-normal.png": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99",
+    "assets/factory-optics/rover-finish-v1/rubber-roughness.png": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2"
+  }
+}

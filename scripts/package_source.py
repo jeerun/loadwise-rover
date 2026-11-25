@@ -104,6 +104,12 @@ def verify_recorded_trials(extracted, scratch):
             subprocess.run([sys.executable,"-m",module,*arguments],cwd=extracted,check=True)
     if (extracted / "submission/Mobile-Battery.html").is_file():
         subprocess.run([sys.executable, "-m", "operator_ui.export_mobile_battery", "--check"], cwd=extracted, check=True)
+    if (extracted / "submission/Shipping-F.html").is_file():
+        for module in ("gazebo_bridge.check_shipping_door", "runtime.check_shipping_door_qnx"):
+            subprocess.run([sys.executable, "-m", module, "--check", "--negative"], cwd=extracted, check=True)
+        subprocess.run([sys.executable, "-m", "operator_ui.export_shipping_door", "--check"], cwd=extracted, check=True)
+        if (extracted / "results/endurance-review/shipping-door/isaac/camera.json").is_file():
+            subprocess.run([sys.executable, "-m", "isaac_bridge.capture_shipping_door", "--check"], cwd=extracted, check=True)
     if (extracted / "results/endurance-review/mobile-battery/isaac/camera.json").is_file():
         subprocess.run([sys.executable, "-m", "isaac_bridge.capture_mobile_battery", "--check"], cwd=extracted, check=True)
     if (extracted / "submission/Industrial-Scout.html").is_file():

@@ -1,5 +1,7 @@
 # Demonstrate a factory transfer
 
+The expanded map opens at Shipping F. Select the gate for a close view, stop at 10.56 s and inspect the `CROSS` reply. The door is locked up and the loaded carrier is almost exactly on the boundary between E and F. Switch to the jammed recording to see how far the nose stops from the shutter. In the obstruction recording, scrub to 12.22 s and play through the upward reversal. [Recorded map](../submission/Shipping-F.html) · [Measurements and logs](../results/endurance-v2/shipping-door/README.md)
+
 To demonstrate automatic battery service, select **Mobile battery exchange** in the project README or select the Endurance carrier on the three-machine review page. Compare the station permit and road-governor speed limit while the replacement pack travels with the robot. The outgoing pack remains at the E dock. Open the wrong-ID recording to see the carrier wait through the end of the trial. [Self-contained mobile replay](../submission/Mobile-Battery.html) · [Source recordings](../results/endurance-v2/mobile-battery/)
 
 The **28.68 s factory walkthrough** follows the packing forklift, arm, vehicle lift, battery fixture and route selector across six independent recordings. It contains 717 frames at 25 fps. Camera footage comes from the offline operator interface and includes the recorded simulation clock. [Watch the 1080p walkthrough](../results/endurance-review/mixed-floor/tour/dispatch.mp4) · [Frame and run register](../results/endurance-review/mixed-floor/tour/receipt.json)

@@ -28,6 +28,7 @@ from scripts.recorded_source import snapshot_path
 MOVIE = "submission/LoadWise-Rover.mp4"
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
 FACTORY_PAGE = "submission/index.html"
+SHIPPING_PAGE = "submission/Shipping-F.html"
 FIELD_MOVIE = "submission/LoadWise-Field-Report.mp4"
 FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
@@ -446,6 +447,17 @@ def expanded_assets(archive,prefix=""):
     if prefix+"results/endurance-v2/mobile-battery/report.json" in archive.namelist():
         studio_code += ("sim/mobile_battery.py","runtime/mobile_battery_qnx.py","runtime/check_mobile_battery_qnx.py","runtime/mobile_battery_timing.py",
                         "gazebo_bridge/mobile_battery.py","gazebo_bridge/check_mobile_battery.py")
+    if prefix+"submission/Shipping-F.html" in archive.namelist():
+        studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
+                        "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
+                        "gazebo_bridge/shipping_door.py", "gazebo_bridge/check_shipping_door.py",
+                        "gazebo_bridge/shipping_door_criteria.json", "operator_ui/export_shipping_door.py",
+                        "operator_ui/check_shipping_door.mjs", "operator_ui/capture_shipping_tour.mjs",
+                        "operator_ui/static/shipping_f_optics.js",
+                        "operator_ui/static/shipping_door.html", "operator_ui/static/shipping_door.css",
+                        "operator_ui/static/shipping_door.js", "operator_ui/static/shipping_f_van.js")
+    if prefix+"results/endurance-review/shipping-door/isaac/camera.json" in archive.namelist():
+        studio_code += ("isaac_bridge/capture_shipping_door.py", "isaac_bridge/export_shipping_door_stage.mjs")
     if prefix+"submission/Mobile-Battery.html" in archive.namelist():
         studio_code += ("submission/Mobile-Battery.html","operator_ui/export_mobile_battery.py",
                         "operator_ui/check_mobile_battery.mjs","operator_ui/static/mobile_battery.html",
@@ -861,6 +873,58 @@ def mixed_floor_evidence(archive, files):
         verify_recorded_producer(archive,"operator_ui/capture_dispatch_tour.mjs",tour["producer_sha256_lf"])
     check(b'href="Mixed-Floor.html"' in archive.read(FACTORY_PAGE)
           and b"Mixed-Floor-3D.html#factory" in page,"Missing dispatch and three-vehicle navigation")
+
+
+def shipping_door_evidence(archive, files):
+    page_name = SHIPPING_PAGE
+    if page_name not in files:
+        return
+    page = archive.read(page_name)
+    match = re.search(rb'<script id="records" type="text/plain">([A-Za-z0-9+/=]+)</script>', page)
+    check(match is not None, "Shipping map lacks its native recordings")
+    data = json.loads(gzip.decompress(base64.b64decode(match[1],validate=True)))
+    root = "results/endurance-v2/shipping-door/"
+    motion = json.loads(archive.read(root+"clearance.json"))
+    native = json.loads(archive.read(root+"native-audit.json"))
+    site = json.loads(archive.read("sim/shipping_f.json"))
+    check(data["site"]==site and motion["survey_sha256"]==files["sim/shipping_f.json"]["sha256"]
+          and motion["criteria_sha256"]==files["gazebo_bridge/shipping_door_criteria.json"]["sha256"],
+          "Different shipping survey or passage criteria")
+    cases = {run["kind"]:run for run in data["runs"]}
+    check(set(cases)==set(native["runs"])=={"nominal","jammed","obstruction"} and len(data["runs"])==3,
+          "Incomplete or duplicated door trials")
+    for name,run in cases.items():
+        folder=root+name+"/"
+        geo,reply=motion["runs"][name],native["runs"][name]
+        poses=json.loads(gzip.decompress(archive.read(folder+"poses.json.gz")))
+        check(run["poses"]==poses and poses["run_id"]==geo["run_id"]==reply["run_id"] and run["mode"]=="QNX"
+              and len(run["samples"])==reply["command_count"]==len(poses["frames"])
+              and reply["wire_sha256"]==files[folder+"wire.json.gz"]["sha256"]
+              and run["verified_elf"]==reply["guest_binary_sha256"], "Detached shipping replay: "+name)
+        for member, digest in run["files"].items():
+            check(files[folder+member]["sha256"]==digest, "Changed shipping evidence: "+name+"/"+member)
+    optics = "results/endurance-review/shipping-door/"
+    browser = json.loads(archive.read(optics+"browser/browser.json"))
+    photo = json.loads(archive.read(optics+"isaac/camera.json"))
+    check(browser["html_sha256"] == photo["source_page_at_capture"] == sha(page)
+          and browser["survey_sha256"] == files["sim/shipping_f.json"]["sha256"]
+          and set(browser["trials"]) == set(cases), "Shipping images reference a different factory map")
+    check(photo["run_id"] == native["runs"]["nominal"]["run_id"]
+          and photo["mode"] == "RECORDED REPLAY" and photo["optical_physics_steps"] == 0
+          and photo["physical"]["source_sha256"]["poses.json.gz"] == files[root+"nominal/poses.json.gz"]["sha256"],
+          "Shipping camera is detached from the recorded crossing")
+    for member, view in browser["views"].items():
+        check(view["sha256"] == files[optics+"browser/"+member]["sha256"], "Changed shipping map view: "+member)
+    for view in photo["views"].values():
+        check(view["sha256"] == files[optics+"isaac/"+view["file"]]["sha256"], "Changed shipping photograph: "+view["file"])
+    tour = json.loads(archive.read(optics+"tour/receipt.json"))
+    check(tour["page"] == {"file":page_name, "sha256":sha(page)} and set(tour["sources"]) == set(cases)
+          and all(source["run_id"] == native["runs"][case]["run_id"] for case,source in tour["sources"].items())
+          and tour["decoded_frames"] == len(tour["samples"]) == tour["frames"]
+          and abs(video_duration(archive.read(optics+"tour/dispatch.mp4")) - tour["duration_s"]) < .001,
+          "Shipping film is detached from the recorded desk")
+    for member, digest in tour["files"].items():
+        check(digest == files[optics+"tour/"+member]["sha256"], "Changed shipping tour asset: "+member)
 
 
 def mobile_battery_evidence(archive, files):
@@ -1411,8 +1475,10 @@ def verify(path):
         factory_duration = factory_evidence(outer, files)
         mixed_floor_evidence(outer, files)
         mobile_battery_evidence(outer, files)
+        shipping_door_evidence(outer, files)
+        entry = SHIPPING_PAGE if SHIPPING_PAGE in files else FACTORY_PAGE
         check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
-              and manifest["entry"]==FACTORY_PAGE, "Recommended factory film or dispatch entry differs")
+              and manifest["entry"]==entry, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
         game = "submission/Drive-3D.html"
         clip = "submission/Drive-Practice.mp4"
@@ -1569,7 +1635,7 @@ def package(destination):
                 files[SOURCE] = dict(bytes=facts["bytes"],sha256=facts["sha256"])
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                entry=FACTORY_PAGE, recommended_film=dict(path=FACTORY_MOVIE,
+                                entry=SHIPPING_PAGE if SHIPPING_PAGE in files else FACTORY_PAGE, recommended_film=dict(path=FACTORY_MOVIE,
                                     seconds=video_duration(source.read("loadwise-rover/"+FACTORY_MOVIE))),
                                 files=files)
                 outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())

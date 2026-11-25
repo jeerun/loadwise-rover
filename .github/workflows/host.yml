@@ -38,6 +38,12 @@ jobs:
           python -m gazebo_bridge.outbound_arm_check --check --negative
           python -m runtime.outbound_arm_qnx_check --check --negative
           python -m gazebo_bridge.check_floor_lift
+          python -m gazebo_bridge.check_shipping_door --check --negative
+          python -m runtime.check_shipping_door_qnx --check --negative
+          python -m operator_ui.export_shipping_door --check
+          node operator_ui/check_shipping_door.mjs --check
+          node operator_ui/capture_shipping_tour.mjs --check
+          python -m isaac_bridge.capture_shipping_door --check
           python -m gazebo_bridge.battery_exchange_check --check --negative
           python -m runtime.check_battery_interlock --check --negative
           python -m gazebo_bridge.check_mobile_battery --check --negative
