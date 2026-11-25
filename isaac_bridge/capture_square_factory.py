@@ -57,6 +57,42 @@ def decode(m,np):
             if raw:geo[name]=np.frombuffer(base64.b64decode(raw),dtype=dtype)
         if geo["uv"] is not None:geo["uv"]=geo["uv"].tolist()
 
+def survey_finishes(stage,cache,model,np):
+    """Restore the archived machine finishes and their authored vertex UVs."""
+    from pxr import Gf,UsdGeom,UsdShade,Vt
+    from isaac_bridge.factory_studio_finishes import texture_input
+    from isaac_bridge.scout_material_studio import normal_input
+    from isaac_bridge.finish import LOOKS
+    survey=read(ROOT/"results/endurance-review/mixed-floor/orbit/scene.json.gz")
+    files={}
+    for i,m in enumerate(model["materials"]):
+        albedo=m.get("source_albedo");normal=m.get("source_normal")
+        if not (albedo or normal):continue
+        record=survey["materials"][m["name"]]
+        require(normal==record["normal"] and albedo==record["albedo"],"Archived material binding changed")
+        mat=UsdShade.Material.Get(stage,f"{LOOKS}/M{i:03d}")
+        shader=UsdShade.Shader.Get(stage,mat.GetPath().AppendChild("Surface"))
+        for key in filter(None,(albedo,normal)):
+            raw=base64.b64decode(survey["images"][key]);digest=hashlib.sha256(raw).hexdigest()
+            require(digest.startswith(key),"Changed archived texture")
+            files[key]=digest
+            tex=cache/(key+".jpg");tex.write_bytes(raw)
+            if key==albedo:texture_input(stage,mat,shader,"diffuseColor",tex,True)
+            else:
+                normal_input(mat,stage,shader,tex)
+                node=UsdShade.Shader.Get(stage,mat.GetPath().AppendChild("MappedSurfaceNormal"))
+                sx,sy=m["normal_scale"]
+                node.GetInput("scale").Set(Gf.Vec4f(2*sx,2*sy,2,1));node.GetInput("bias").Set(Gf.Vec4f(-sx,-sy,-1,0))
+        rough=shader.GetInput("roughness");rough.DisconnectSource();rough.Set(m["rough"])
+        uvs=[np.asarray(model["geometry"][geo]["uv"],dtype=np.float32).reshape(-1,2)
+             for _,geo,mi,_ in model["instances"] if mi==i]
+        mesh=UsdGeom.Mesh.Get(stage,f"/World/Hall/Material_{i:03d}")
+        uv=np.concatenate(uvs)
+        require(len(mesh.GetPointsAttr().Get())==len(uv),"Original UV and mesh vertex counts differ")
+        UsdGeom.PrimvarsAPI(mesh).GetPrimvar("st").Set(Vt.Vec2fArray.FromNumpy(uv))
+    require(len(files)==5,"Expected all five archived machine texture images")
+    return files
+
 def lighting(stage,site):
     from pxr import Gf,Sdf,UsdGeom,UsdLux
     from isaac_bridge.finish import block,bar,material
@@ -90,6 +126,20 @@ def lighting(stage,site):
         block(stage,f"{prefix}/{name}Fascia",((x0+x1)/2,y,4.01),(x1-x0,.12,2.1),pan)
     for name,x in (("East",x1),("West",x0)):
         block(stage,f"{prefix}/{name}Fascia",(x,center,3.96),(.12,depth,2.2),pan)
+    # Through the exits the floor-level lenses see an adjacent service hall.
+    # Its far wall stands beyond the surveyed site and is invisible in plan.
+    shadow=material(stage,"ExteriorWindowFrame",(.11,.16,.17),.49,.44)
+    glass=material(stage,"WorkshopTransom",(.24,.37,.41),.26,.39)
+    far=x0-6.4
+    for j in range(12):
+        y=y0-3.8+j*3.7
+        block(stage,f"{prefix}/YardWall{j}",(far,y,1.12),(.22,3.69,2.24),pan)
+        block(stage,f"{prefix}/YardSkirting{j}",(far+.126,y,.20),(.05,3.69,.36),steel)
+        block(stage,f"{prefix}/YardTransom{j}",(far,y,2.76),(.14,3.69,1.04),glass)
+        block(stage,f"{prefix}/YardHead{j}",(far,y,3.45),(.21,3.69,.29),pan)
+        for i in range(4):
+            block(stage,f"{prefix}/YardMullion{j}_{i}",(far+.085,y-1.8+i*.92,2.75),(.042,.047,1.14),shadow)
+        block(stage,f"{prefix}/YardJoint{j}",(far+.115,y-1.84,1.14),(.014,.027,2.17),steel)
     for i in range(10):
         x=x0+1.5+3.70*i
         for idx,h in enumerate((height+.06,height-.28)):
@@ -106,7 +156,12 @@ def lighting(stage,site):
         ("DockKey",(51.7,12.1,3.7),(48.7,15.6,1.20),3.6,2.0,5600.,(.95,.98,1.)),
         ("PalletFaces",(47.8,17.55,3.45),(46.15,20.5,.52),2.8,1.5,4950.,(1.,.93,.82)),
         ("CourtWest",(42.9,12.8,3.56),(41.7,16.0,1.05),3.15,1.75,3900.,(.87,.95,1.)),
-        ("ShelfRow",(49.35,21.90,3.7),(48.2,25.3,.7),3.65,1.52,3450.,(1.,.94,.81))):
+        ("ShelfRow",(49.35,21.90,3.7),(48.2,25.3,.7),3.65,1.52,3450.,(1.,.94,.81)),
+        ("MastRim",(44.58,21.75,2.65),(46.25,20.40,.55),1.6,.55,3300.,(.70,.85,1.)),
+        ("ScoutInspection",(29.05,18.7,2.6),(27.45,18.85,.45),1.55,1.0,4550.,(1.,.95,.84)),
+        ("ScoutRim",(26.1,19.75,1.78),(27.45,18.85,.42),.48,1.27,3450.,(.69,.86,1.)),
+        ("ScoutServiceSoftbox",(27.46,16.96,1.42),(27.49,18.8,.36),1.15,.78,4600.,(1.,.92,.82)),
+        ("ForkFill",(47.2,18.7,1.5),(46.35,20.5,.42),1.25,.64,1850.,(.79,.89,1.))):
         rect=UsdLux.RectLight.Define(stage,str(fill.GetPath())+"/"+name)
         rect.CreateWidthAttr(w);rect.CreateHeightAttr(h);rect.CreateIntensityAttr(level);rect.CreateColorAttr(col)
         rect.GetPrim().CreateAttribute("visibleInPrimaryRay",Sdf.ValueTypeNames.Bool).Set(False)
@@ -117,14 +172,15 @@ def lenses(site,np):
     lo,hi,so,no=site["bounds_xy_m"];center=np.array([(lo+hi)/2,(so+no)/2,1.0])
     points=np.asarray(list(itertools.product((lo,hi),(so,no),(-.55,4.6))))
     # Perspective fitter uses every extreme corner of the registered site prism.
-    vec=np.array([.29,-1.00,.84]);vec/=np.linalg.norm(vec)
+    vec=np.array([.48,-1.00,.89]);vec/=np.linalg.norm(vec)
     forward=-vec;right=np.cross(forward,[0,0,1]);right/=np.linalg.norm(right);up=np.cross(right,forward)
     focal=58.;du=.454;dv=.440
     offsets=points-center
     fit=np.maximum(np.abs(offsets@right)*focal/(36*du),np.abs(offsets@up)*focal/(20.25*dv))-(offsets@forward)
     eye=center+(float(np.max(fit))+.2)*vec
     return {"square":{"eye_m":eye.tolist(),"aim_m":center.tolist(),"focal_mm":focal},
-            "court":{"eye_m":[53.30,10.00,1.63],"aim_m":[46.40,19.70,.93],"focal_mm":30.0}}
+            "court":{"eye_m":[48.25,17.68,1.01],"aim_m":[46.47,20.53,.40],"focal_mm":45.0,"equipment":"forklift_d"},
+            "scout":{"eye_m":[28.34,16.92,.69],"aim_m":[27.52,18.84,.345],"focal_mm":40.0,"equipment":"scout_c"}}
 
 def produce(a):
     import numpy as np
@@ -138,7 +194,9 @@ def produce(a):
         from pxr import Gf,Usd,UsdGeom
         from isaac_bridge.capture_mobile_battery import world
         ctx=omni.usd.get_context();ctx.new_stage();stage=ctx.get_stage()
-        stage_info=world(stage,a.scene.resolve().parent/"square-textures",m,{},{"poses":{}})
+        cache=a.scene.resolve().parent/"square-textures"
+        stage_info=world(stage,cache,m,{},{"poses":{}})
+        originals=survey_finishes(stage,cache,m,np)
         eye_level_fittings=lighting(stage,site)
         clock=omni.timeline.get_timeline_interface();clock.pause();clock.commit();rep.orchestrator.set_capture_on_play(False)
         dim=(1440,810) if a.preview else (3840,2160);spp=40 if a.preview else 256
@@ -168,11 +226,18 @@ def produce(a):
                     "Invalid native image")
             photo=a.out/(name+".jpg");Image.fromarray(px).save(photo,quality=95,subsampling=0)
             views[name]=dict(file=photo.name,sha256=sha(photo),camera=v,matrix=np.asarray(matrix).tolist(),
-                             registered_bounds_uv=bounds,render_wall_s=round(elapsed,4))
+                             dimensions=list(dim),registered_bounds_uv=bounds,render_wall_s=round(elapsed,4))
+            if "equipment" in v:
+                info=m["equipment"][v["equipment"]]
+                corners=np.array([[*p,1.] for p in itertools.product(*zip(*info["bounds"]))])@proj
+                crop=.5+(corners[:,:2]/corners[:,3,None])*[.5,-.5]
+                views[name].update(equipment=v["equipment"],placement_state=info["state"],source=info["source"],
+                    equipment_bounds_uv=[crop.min(0).tolist(),crop.max(0).tolist()])
             print("Wrote",photo,dim,round(elapsed,2),"s",flush=True)
         output=dict(schema="loadwise-square-factory-photography/1",mode="REGISTERED LAYOUT",optical_physics_steps=0,
                     dimensions=dim,settings=settings,views=views,models=stage_info["instances"],triangles=stage_info["triangles"],
                     source_page_sha256=m["source_page_sha256"],scene_sha256=sha(a.scene),texture_sha256=stage_info["texture_sha256"],
+                    machine_texture_sha256=originals,
                     source_sha256_lf={s:sha(ROOT/s,True) for s in SOURCES},
                     gpu=subprocess.check_output(["nvidia-smi","--id=0","--query-gpu=name,driver_version,memory.total",
                                                   "--format=csv,noheader"],text=True).strip())
@@ -190,12 +255,30 @@ def verify(folder):
             r["source_page_sha256"]==sha(ROOT/"submission/Factory-Square.html"),"Different square page or capture settings")
     require({s:sha(ROOT/s,True) for s in SOURCES}==r["source_sha256_lf"] and
             all(sha(ROOT/s)==h for s,h in r["texture_sha256"].items()),"Source or texture digest mismatch")
-    for name in ("square","court"):
+    original=ROOT/"results/endurance-v2/mixed-floor/poses.json.gz"
+    journal=read(original)
+    optical=ROOT/"results/endurance-review/mixed-floor/orbit/scene.json.gz"
+    images=read(optical)["images"];maps=r["machine_texture_sha256"]
+    require(len(maps)==5 and all(hashlib.sha256(base64.b64decode(images[k])).hexdigest()==v
+                                 for k,v in maps.items()),"Changed original machine finishes")
+    require(set(r["views"])=={"square","court","scout"},"Expected three photographs")
+    for name in ("square","court","scout"):
         view=r["views"][name];photo=folder/(name+".jpg")
-        require(sha(photo)==view["sha256"] and jpeg_dimensions(photo)==(3840,2160),"Changed "+name+" shutter")
+        require(sha(photo)==view["sha256"] and jpeg_dimensions(photo)==tuple(view["dimensions"])==(3840,2160),"Changed "+name+" shutter")
+        if name!="square":
+            key={"court":"forklift_d","scout":"scout_c"}[name]
+            require(view["equipment"]==key and view["placement_state"]=="Parked" and
+                    view["source"]==r["equipment"][key]["source"],"Unregistered subject in "+name)
+            source=view["source"]
+            require(source["run_id"]==journal["run_id"] and source["poses_sha256"]==sha(original) and
+                    source["optical_sha256"]==sha(optical) and
+                    any(f["tick"]==source["tick"] and f["time_s"]==source["time_s"] for f in journal["frames"]),
+                    "Machine photograph has no matching physical source")
+            low,high=view["equipment_bounds_uv"]
+            require(min(low)>.02 and max(high)<.98 and max(b-a for a,b in zip(low,high))>.45,"Machine framing in "+name)
     low,high=r["views"]["square"]["registered_bounds_uv"]
     require(min(low)>.035 and max(high)<.965,"Full site outside shutter")
-    print("PASS 2 native 4K square layout views, 8 registered machines and 162 clear portal rays")
+    print("PASS 3 native 4K square factory views, forklift and Scout source poses, 8 registered machines and 162 clear portal rays")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--scene",type=Path,default=ROOT/"build/square-rtx/final-model.json.gz")

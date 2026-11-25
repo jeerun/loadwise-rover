@@ -107,6 +107,176 @@ function squareCourtGeometry(site){
     spines:[nodes.lo_west[0],nodes.lo_east[0]],loopY:[nodes.lo_west[1],nodes.hi_west[1]]};
 }
 
+// Flush epoxy coats, wayfinding and service lighting all share the surveyed
+// metre frame. Painted marks never add a lip to a driving surface.
+function squareShopFinish(T,site,fleet,court,part,stripe,materials) {
+  const panel=new T.PlaneGeometry(1,1), up=new T.Vector3(0,0,1);
+  function paint(width,height,draw) {
+    const cv=document.createElement("canvas");cv.width=width;cv.height=height;
+    const ctx=cv.getContext("2d");draw(ctx,width,height);
+    const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;return tex;
+  }
+  function applied(name,map,x,y,z,w,h,normal,roughness=.78){
+    const m=new T.MeshStandardMaterial({name:"Factory finish / "+name,map,color:0xffffff,roughness,metalness:.04});
+    const plate=new T.Mesh(panel,m);plate.name=name;plate.scale.set(w,h,1);plate.position.set(x,y,z);
+    if(normal){const n=new T.Vector3(...normal);plate.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(up.clone().cross(n),up,n));}
+    plate.receiveShadow=true;court.add(plate);return plate;
+  }
+  function coating(seed,tint){
+    return paint(512,512,(ctx,w,h)=>{
+      const data=ctx.createImageData(w,h);let rnd=seed;
+      const random=()=>((rnd=(Math.imul(rnd,1664525)+1013904223)>>>0)/4294967296);
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const wave=Math.cos((x+17)*.032)*Math.sin(y*.019)+.5*Math.cos((x-y)*.043);
+        const v=(random()-.5)*9+wave*3,k=4*(y*w+x);
+        for(let c=0;c<3;c++)data.data[k+c]=tint[c]+v;
+        data.data[k+3]=255;
+      }
+      ctx.putImageData(data,0,0);
+      for(let i=0;i<80;i++){
+        ctx.beginPath();const x=random()*w,y=random()*h;ctx.moveTo(x,y);
+        ctx.lineTo(x+random()*16+2,y+(random()-.65)*3);ctx.strokeStyle="rgba(37,44,42,.11)";ctx.lineWidth=random()+.3;ctx.stroke();
+      }
+    });
+  }
+  function indexArt(code,name,number,base,ink,caption){
+    return paint(768,256,(c,w,h)=>{
+      c.fillStyle=base;c.fillRect(0,0,w,h);c.fillStyle=ink;c.fillRect(0,0,20,h);
+      c.font="900 181px Arial";c.fillText(code,40,204);c.fillRect(206,31,3,192);
+      c.font="bold 23px Arial";c.fillText(caption+"  /  "+number,235,72);
+      c.font="bold 43px Arial";c.fillText(name,232,137,500);
+      c.fillRect(235,172,454,2);for(let i=0;i<11;i++)c.fillRect(237+i*12,193,3,i%5===0?19:9);
+    });
+  }
+  const area=[
+    ["A","01","PARTS STORAGE","#2b5758","#f0dab3",33.8,15.39, [0,-1,0],34.4,19.5],
+    ["B","02","LINE INFEED","#2b5758","#f0dab3",39.17,15.39,[0,-1,0],41.05,21.2],
+    ["C","03","SERVICE CELL","#3d4d50","#efa458",25.81,15.39,[0,-1,0],27.45,17.37],
+    ["D","04","PALLET HANDOFF","#205861","#f6cd73",47.24,15.38,[0,-1,0],47.03,18.71],
+    ["E","05","OUTBOUND","#33545b","#d9e1ce",39.05,9.59,[0,1,0],32.6,1.89],
+    ["F","06","SHIPPING","#31515c","#f2cc81",51.9,-5.43,[0,1,0],47.8,-.13]
+  ];
+  for(const [code,num,name,base,ink,x,y,n,fx,fy] of area){
+    const art=indexArt(code,name,num,base,ink,"DEPARTMENT");
+    // Registration plaques face the transfer court. The matching floor
+    // panel remains readable through the roof cutaway in the opposite bank.
+    applied(code+" facade",art,x,y,1.79,2.05,.683,n,.49);
+    applied(code+" floor stencil",art,fx,fy,.009,2.42,.807,null,.83);
+    for(const d of [-.79,.79]){
+      part("steel",x+d,y-n[1]*.073,1.80,.056,.155,.48);
+    }
+  }
+  const padCoats=[coating(43,[102,124,119]),coating(91,[96,123,128])];
+  const plans=[
+    ["forklift_d",4.26,2.42,0],["scout_c",2.19,1.79,1],
+    ["carrier_e",2.65,1.93,1],["lift_e",2.88,2.08,0],["sorter_b",2.80,1.42,0]
+  ];
+  for(const [id,span,depth,palette] of plans){
+    const item=fleet.inventory.equipment.find(e=>e.id===id),[x,y]=item.xy_m;
+    applied(id+" sealed workbay",padCoats[palette],x,y,.00054,span,depth,null,.64);
+    const lo=x-span/2,hi=x+span/2,bottom=y-depth/2,top=y+depth/2;
+    for(const edge of [bottom,top])stripe(lo,edge,hi,edge,.033,"line",.0040);
+    for(const edge of [lo,hi])stripe(edge,bottom,edge,top,.033,"line",.0040);
+    for(let i=0;i<5;i++)stripe(lo+.12+i*.14,bottom+.03,lo+.25+i*.14,bottom+.17,.042,"paint",.0057);
+    // Contrasting wear strips mark only the dock's two forward corners.
+    for(const edge of [bottom,top])stripe(hi-.40,edge,hi,edge,.070,"paint",.0063);
+  }
+  // Stencilled seams are shallow flat ink. The original collider is the
+  // unchanged archived slab and all four driving aisles stay unobstructed.
+  for(const bank of site.banks){
+    const [lo,hi,b,t]=bank.bounds_xy_m;
+    for(let x=lo+3.12;x<hi-.2;x+=3.48)stripe(x,b+.15,x,t-.15,.008,"joint",.0025);
+    for(let y=b+2.92;y<t-.2;y+=3.21)stripe(lo+.15,y,hi-.15,y,.008,"joint",.0025);
+  }
+  // Laminated route boards and red overhead fire mains follow solid wall
+  // lines. Branches and clamps sit well above the 2.70 m transit clearance.
+  const ring=new T.CylinderGeometry(.5,.5,1,16),east=new T.Quaternion().setFromAxisAngle(up,-Math.PI/2);
+  for(const [y,sign] of [[15.61,1],[9.27,-1]]){
+    const start=24.84,end=54.22,span=end-start,dy=sign*.20;
+    part("pipe",(start+end)/2,y+dy,3.09,.085,span,.085,ring,east);
+    part("steel",(start+end)/2,y+2*dy,3.31,span,.115,.055);
+    for(let x=start+.34;x<end-.15;x+=1.37){
+      part("galv",x,y+dy,3.09,.097,.035,.097,ring,east);
+      part("steel",x,y+1.35*dy,3.18,.046,.395,.048);
+    }
+    for(let x=start+1.92;x<end-.8;x+=4.45){
+      part("steel",x,y+dy,2.97,.91,.160,.066);
+      part("lamp",x,y+dy,2.931,.85,.133,.015);
+    }
+  }
+  // Wall-mounted cell identification and receiver tooling are visible from
+  // the floor cameras, without placing props in the dock or its approach.
+  applied("Packing transfer face",indexArt("D","PALLET HANDOFF","04","#225b62","#ecd197","PACKING"),
+          43.98,20.45,1.92,2.45,.817,[1,0,0],.54);
+  // Saw cuts and a service line run beside the central eastbound lane.
+  const [lo,hi]=site.bounds_xy_m;
+  for(const pos of [10.02,14.65]){
+    for(let x=lo+1.4;x<hi-1.5;x+=2.9){
+      if(site.portals.some(p=>Math.abs(p.xy_m[0]-x)<p.width_m*.65))continue;
+      stripe(x,pos,x+1.53,pos,.088,"line",.0075);
+      stripe(x,pos+.13,x+.55,pos+.13,.037,"paint",.0075);
+    }
+  }
+  const header=indexArt("D","PALLET HANDOFF","04","#193f49","#edc881","PACKING");
+  applied("Portal rear registration",header,49.5,15.70,2.83,1.14,.380,[0,1,0],.57);
+}
+
+// Small removable identification and cable hardware is attached to the same
+// rigid link as the casting. The measured wheels, links and payload stay put.
+function squareMachineFinish(T,unit,kind,finishes){
+  if(kind!=="scout"&&kind!=="forklift")return;
+  const hex=new T.CylinderGeometry(1,1,1,6),sleeve=new T.CylinderGeometry(1,1,1,24);
+  const flat=new T.BoxGeometry(1,1,1),z=new T.Vector3(0,0,1);
+  function fitted(owner,name,shape,mat,xyz,scale,normal){
+    const piece=new T.Mesh(shape,mat);piece.name=name;piece.position.fromArray(xyz);piece.scale.fromArray(scale);
+    if(normal)piece.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...normal));
+    piece.castShadow=piece.receiveShadow=true;owner.add(piece);return piece;
+  }
+  function label(owner,title,detail,xyz,width,height,normal) {
+    const cv=document.createElement("canvas");cv.width=768;cv.height=256;const g=cv.getContext("2d");
+    g.fillStyle="#273638";g.fillRect(0,0,768,256);g.fillStyle="#e5a34a";g.fillRect(0,0,21,256);
+    g.font="bold 75px Arial";g.fillStyle="#eeeee5";g.fillText(title,43,96,648);
+    g.font="bold 33px Arial";g.fillText(detail,46,162,626);g.fillStyle="#c0c8c0";g.fillRect(46,182,664,3);
+    for(let i=0;i<34;i++)g.fillRect(48+i*8,201,i%3===0?4:2,21);
+    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+    const badge=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshStandardMaterial({name:"Engraved "+title,map:t,roughness:.46,metalness:.31}));
+    const n=new T.Vector3(...normal),u=z.clone().cross(n);badge.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(u,z,n));
+    badge.position.fromArray(xyz);badge.receiveShadow=true;owner.add(badge);
+    for(const dx of [-1,1])for(const dz of [-1,1]){
+      const at=badge.position.clone().addScaledVector(u,dx*(width*.5-.0034)).addScaledVector(z,dz*(height*.5-.0034)).addScaledVector(n,.0005);
+      fitted(owner,"Captive screw",hex,finishes.galv,at.toArray(),[.0015,.0012,.0015],normal);
+    }
+  }
+  if(kind==="scout"){
+    const body=unit.getObjectByName("balance_scout/body");
+    // The rear access face is on the original GripFinish025 enclosure.
+    const plate=fitted(body,"Removable service plaque",flat,finishes.seal,[-.1905,0,.261],[.006,.210,.087]);
+    label(body,"SCOUT","ARM SERVICE",[-.1938,0,.260],plate.scale.y-.012,plate.scale.z-.012,[-1,0,0]);
+    for(const s of [-1,1]){
+      const suffix=s===1?"l":"r",colour=finishes.galv,n=[0,s,0];
+      for(const [link,outer,diam] of [["upper_",.0446,.0237],["lower_",.0367,.022]]){
+        const owner=unit.getObjectByName("balance_scout/"+link+suffix);
+        for(let i=0;i<6;i++){
+          const angle=2*Math.PI*i/6,x=diam*Math.cos(angle),h=diam*Math.sin(angle);
+          fitted(owner,"Pivot flange bolt",hex,colour,[x,s*outer,h],[.00245,.0027,.00245],n);
+        }
+      }
+    }
+  }else{
+    const mast=unit.getObjectByName("rover/mast_assembly");
+    for(const s of [-1,1]){
+      // Short restrained loops follow the fixed inner mast posts.
+      const p=[[.280,s*.164,.413],[.273,s*.164,.671],[.276,s*.165,.807],[.294,s*.165,.820],
+               [.312,s*.166,.803],[.314,s*.166,.600],[.315,s*.166,.452]].map(a=>new T.Vector3(...a));
+      const loom=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),36,.0038,8,false),finishes.seal);
+      loom.name="Mast cable loom";loom.castShadow=true;mast.add(loom);
+      for(const h of [.465,.625]){
+        fitted(mast,"Split loom guide",sleeve,finishes.galv,[.314,s*.166,h],[.0052,.008,.0052],[0,0,1]);
+      }
+    }
+  }
+}
+
 function buildSquareFactory(T,world,site,data){
   const group=name=>{const g=new T.Group();g.name=name;return g;};
   const root=group("Square factory"),north=group("North bank A–D"),south=group("South bank E–F"),court=group("Transfer court");
@@ -130,6 +300,8 @@ function buildSquareFactory(T,world,site,data){
   mat("curb",0xc1beb1,.73,.05);mat("line",0xe6d4ad,.76,.03);mat("paint",0xd19b50,.60,.15);
   mat("steel",0x486367,.42,.50);mat("galv",0xb7c0bb,.35,.71);mat("seal",0x344449,.77,.05);
   mat("green",0x607d72,.68,.12);mat("mist",0xd0d2c6,.68,.15);
+  mat("joint",0x555d5a,.97,.01);mat("pipe",0x98523a,.47,.35);mat("lamp",0xd9dfda,.35,.04);
+  materials.lamp.emissive.setRGB(1.8,1.95,1.90);
   const identity=new T.Quaternion(),upright=new T.Quaternion().setFromEuler(new T.Euler(Math.PI/2,0,0));
   function part(key,x,y,z,l,w,h,shape=box,q=identity){
     const code=key+shape.uuid;
@@ -268,6 +440,7 @@ function buildSquareFactory(T,world,site,data){
       for(let k=-3;k<=3;k++)part("galv",x+k*.084,y,.004,.014,.074,.003);
     }
   }
+  if(data.squareFleet)squareShopFinish(T,site,data.squareFleet,court,part,stripe,materials);
   for(const {shape,mat,poses} of batches.values()){
     const mesh=new T.InstancedMesh(shape,mat,poses.length);
     poses.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.castShadow=mesh.receiveShadow=true;court.add(mesh);
@@ -325,6 +498,7 @@ function buildSquareFactory(T,world,site,data){
       const model=fleet.models[r.kind];
       if(!model&&r.kind!=="lift"&&r.kind!=="roller")throw Error("Unknown square equipment type "+r.kind);
       item=model?makeSquareAsset(T,model):deckFixture(r);
+      if(model)squareMachineFinish(T,item,r.kind,materials);
       const z=r.kind==="arm"?model.origin[2]:0;
       item.position.set(...r.xy_m,z);item.rotation.z=r.yaw_deg*Math.PI/180;
       item.name=r.name+" · "+r.id;root.add(item);

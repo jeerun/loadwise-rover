@@ -1,0 +1,124 @@
+/* Human-driven practice in the shipping aisle. The QNX evidence owns its own poses. */
+function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}) {
+  const startButton=document.getElementById("takeControl");
+  if(!gl || !reg){startButton.disabled=true;startButton.title="3D driving requires WebGL. The factory plan is available.";return;}
+  const dialog=document.createElement("dialog");
+  dialog.id="pilot";dialog.setAttribute("aria-labelledby","pilotTitle");
+  dialog.innerHTML='<div class="pilot-view"></div><header class="pilot-head"><div><small>LoadWise Rover · Browser driving practice</small><h2 id="pilotTitle">Shipping aisle</h2></div><button type="button" id="leavePilot">Factory map ↗</button></header><div class="pilot-order"><label>Deliver to <select id="pilotDestination"><option value="shipping">Shipping F</option><option value="dispatch">Dispatch E</option></select></label><button type="button" id="pilotCamera">Overhead view</button></div><footer class="pilot-console"><div class="pilot-instruments"><div><small>Ground speed</small><b id="pilotSpeed"></b></div><div><small>To bay</small><b id="pilotDistance"></b></div><button type="button" id="resetPilot">Restart</button></div><p id="pilotHint" role="status"></p><div class="pilot-touch" aria-label="Driving controls"><button data-drive="left" aria-label="Steer left">◀</button><button data-drive="right" aria-label="Steer right">▶</button><button data-drive="reverse">Reverse</button><button data-drive="brake">Brake</button><button data-drive="forward">Drive</button></div><small class="pilot-keys">W / S drive or reverse · A / D steer · Space brake</small></footer>';
+  const style=document.createElement("style");
+  style.textContent=`
+    #pilot{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#9eaeb4;color:#f2f3ed;overflow:hidden;font:500 15px/1.35 system-ui,sans-serif}
+    #pilot::backdrop{background:#20292c}#pilot .pilot-view,#pilot #world{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #pilot button,#pilot select{font:inherit;min-height:42px;padding:7px 14px;cursor:pointer;border:1px solid #6a7978;border-radius:3px;background:#202b2b;color:#fff}
+    #pilot button:focus-visible,#pilot select:focus-visible{outline:3px solid #ffbf71;outline-offset:2px}
+    #pilot header,#pilot footer,#pilot .pilot-order{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+    #pilot header{top:max(15px,env(safe-area-inset-top));display:flex;align-items:start;justify-content:space-between;gap:8px;pointer-events:none}
+    #pilot header div{background:#172425ed;padding:9px 16px;border-left:3px solid #ef9953}#pilot h2{margin:2px 0 0;font:bold clamp(24px,3vw,42px)/1.04 system-ui}#pilot header button{pointer-events:auto}
+    #pilot small{font:600 11px/1.25 ui-monospace,monospace;letter-spacing:.035em;color:#d8dfdb}#pilot .pilot-order{top:106px;right:auto;display:flex;align-items:center;gap:8px}
+    #pilot label{display:flex;align-items:center;gap:7px;padding-left:12px;background:#172425eb;border-radius:3px}
+    #pilot .pilot-console{bottom:max(12px,env(safe-area-inset-bottom));right:auto;max-width:calc(100% - 32px);padding:12px 15px;background:#142122f2;border-left:3px solid #eb9859}
+    #pilot .pilot-instruments{display:flex;gap:23px;align-items:center}#pilot .pilot-instruments b{display:block;color:#fff;font:650 18px ui-monospace,monospace;white-space:nowrap}
+    #pilot p{margin:8px 0;color:#fff;font-size:14px}#pilot .pilot-touch{display:flex;gap:5px;margin-bottom:6px}#pilot .pilot-touch button{touch-action:none;user-select:none;padding:7px 12px}
+    #pilot [data-drive=forward]{background:#edac67;color:#172425;border-color:#edac67;font-weight:700}#pilot [data-drive][aria-pressed=true]{background:#e7efed;color:#152122}
+    @media(max-width:600px){#pilot .pilot-order{top:85px}#pilot .pilot-console{left:8px;right:8px;max-width:none}#pilot .pilot-touch button{flex:1;padding:5px}.pilot-keys{display:none}}
+    @media(max-height:470px){#pilot .pilot-order{top:78px}#pilot .pilot-console{left:auto;right:8px}#pilot .pilot-keys{display:none}}
+  `;
+  document.head.append(style);document.body.append(dialog);
+  const $=id=>dialog.querySelector("#"+id),view=dialog.querySelector(".pilot-view"),parent=canvas.parentNode,next=canvas.nextSibling;
+  const links=reg.binds.rover,names=shipping.runs[0].poses.link_order.rover;
+  const camera=new T.PerspectiveCamera(52,1,.045,115);camera.up.set(0,0,1);
+  const rig=new T.Group(),marker=new T.Group(),zAxis=new T.Vector3(0,0,1),yAxis=new T.Vector3(0,1,0);
+  const base=links[names.indexOf("base")];world.updateMatrixWorld(true);
+  const origin=base.getWorldPosition(new T.Vector3()),pose=base.getWorldQuaternion(new T.Quaternion());
+  const front=new T.Vector3(1,0,0).applyQuaternion(pose);
+  const undoHeading=new T.Quaternion().setFromAxisAngle(zAxis,-Math.atan2(front.y,front.x));origin.z=0;
+  const wheels=links.map((obj,i)=>{
+    const part=obj.clone(true);part.position.copy(obj.getWorldPosition(new T.Vector3()).sub(origin).applyQuaternion(undoHeading));
+    part.quaternion.copy(obj.getWorldQuaternion(new T.Quaternion()).premultiply(undoHeading));rig.add(part);
+    return {part,name:names[i],rest:part.quaternion.clone()};
+  });
+  const corners=new T.BufferGeometry().setFromPoints([[-.64,-.43],[.64,-.43],[.64,.43],[-.64,.43]].map(([x,y])=>new T.Vector3(x,y,.023)));
+  marker.add(new T.LineLoop(corners,new T.LineBasicMaterial({color:0xffbb54})));
+  const mark=new T.Mesh(new T.RingGeometry(.19,.23,48),new T.MeshBasicMaterial({color:0xffae42,side:T.DoubleSide}));
+  mark.position.z=.024;marker.add(mark);rig.visible=marker.visible=false;world.add(rig,marker);
+  const door=shipping.site.door,centerY=door.center_xy_m[1],aisle=shipping.site.aisle_bounds_xy_m;
+  const lane=[door.start_x_m-1.6,door.exit_x_m+1.6,aisle[2],aisle[3]];
+  const obstacles=shipping.pilotSolids.filter(([,c,s])=>c[2]-s[2]/2<.8&&c[2]+s[2]/2>.06);
+  const keys=new Set(),touch=new Map(),bindings={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
+  const model=shipping.pilotVehicle,wb=2*model.contact_half_length_m,halfL=model.contact_half_length_m+model.wheel_radius_m,halfW=site.vehicles.carrier.width_m/2;
+  let x,y,yaw,speed,steer,spin,goal,arrived,blocked,overhead=false,raf=0,last=0,clock=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
+  function reset(){
+    const dispatch=$("pilotDestination").value==="dispatch";
+    x=dispatch?door.exit_x_m:door.start_x_m;y=centerY;yaw=dispatch?Math.PI:0;goal=dispatch?door.start_x_m:door.exit_x_m;
+    speed=steer=spin=0;arrived=blocked=false;clearControls();marker.position.set(goal,centerY,0);sync();
+  }
+  function clearControls(){keys.clear();touch.clear();for(const b of dialog.querySelectorAll("[data-drive]"))b.setAttribute("aria-pressed","false");}
+  function pressed(key){return [...keys].some(code=>bindings[code]===key)||[...touch.values()].includes(key);}
+  function approach(v,target,max){return v+Math.max(-max,Math.min(max,target-v));}
+  function fits(px,py,a){
+    const c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),rx=halfL*c+halfW*s,ry=halfL*s+halfW*c;
+    if(px-rx<lane[0]||px+rx>lane[1]||py-ry<lane[2]||py+ry>lane[3])return false;
+    return !obstacles.some(([,p,b])=>Math.abs(px-p[0])<rx+b[0]/2&&Math.abs(py-p[1])<ry+b[1]/2);
+  }
+  function step(dt){
+    const dir=Number(pressed("forward"))-Number(pressed("reverse")),steering=Number(pressed("left"))-Number(pressed("right"));
+    const stopping=pressed("brake")||arrived;
+    steer=approach(steer,steering*Math.min(.56,model.steer_limit_rad),Math.min(2,model.steer_rate_rad_s)*dt);
+    speed=approach(speed,stopping?0:dir*(dir>0?1.65:.85),(stopping?2.8:dir===0?.9:1.25)*dt);
+    const turn=speed*Math.tan(steer)/wb*dt,mid=yaw+turn/2;
+    const nx=x+speed*Math.cos(mid)*dt,ny=y+speed*Math.sin(mid)*dt;
+    if(fits(nx,ny,yaw+turn)){if(Math.abs(speed)>.015)blocked=false;x=nx;y=ny;yaw+=turn;spin+=speed*dt/model.wheel_radius_m;}
+    else{blocked=true;speed=0;}
+    if(!arrived&&Math.hypot(x-goal,y-centerY)<.42&&Math.abs(speed)<.05){arrived=true;speed=0;clearControls();}
+  }
+  const steerQ=new T.Quaternion(),spinQ=new T.Quaternion();
+  function sync(){
+    rig.position.set(x,y,0);rig.rotation.z=yaw;steerQ.setFromAxisAngle(zAxis,steer);spinQ.setFromAxisAngle(yAxis,spin);
+    for(const {part,name,rest} of wheels){
+      part.quaternion.copy(rest);if(name.startsWith("wheel"))part.quaternion.premultiply(spinQ);
+      if(name.endsWith("_fl")||name.endsWith("_fr"))part.quaternion.premultiply(steerQ);
+    }
+    if(overhead){camera.position.set(x-1.8*Math.cos(yaw),y-1.8*Math.sin(yaw),4.8);camera.lookAt(x,y,.05);}
+    else{camera.position.set(x-1.75*Math.cos(yaw)-.40*Math.sin(yaw),y-1.75*Math.sin(yaw)+.40*Math.cos(yaw),.97);
+      camera.lookAt(x+.55*Math.cos(yaw),y+.55*Math.sin(yaw),.26);}
+    const dist=Math.hypot(x-goal,y-centerY);
+    $("pilotSpeed").textContent=Math.abs(speed).toFixed(2)+" m/s";$("pilotDistance").textContent=dist.toFixed(2)+" m";
+    const hint=arrived?"Docked. Select the return journey or restart.":blocked?"Aisle boundary. Reverse and steer back into the lane.":dist<1?"Brake to stop inside the amber bay.":"Drive through the open shutter to the amber bay.";
+    if($("pilotHint").textContent!==hint)$("pilotHint").textContent=hint;
+    Object.assign(dialog.dataset,{x:x.toFixed(3),y:y.toFixed(3),speed:speed.toFixed(3),heading:yaw.toFixed(4),complete:String(arrived),blocked:String(blocked)});
+  }
+  function frame(now){
+    if(!live)return;
+    const dt=Math.min(.12,(now-last)/1000);last=now;
+    for(let left=dt;left>1e-6;left-=1/60)step(Math.min(left,1/60));
+    const w=view.clientWidth,h=view.clientHeight;if(w&&h){if(canvas.width!==Math.floor(w*gl.getPixelRatio())||canvas.height!==Math.floor(h*gl.getPixelRatio()))gl.setSize(w,h,false);
+      if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync();gl.render(world,camera);}
+    raf=requestAnimationFrame(frame);
+  }
+  function open(){
+    if(live)return;home();live=true;previous=links.map(g=>g.visible);links.forEach(g=>g.visible=false);
+    inertRoute=world.children.filter(o=>o.isGroup&&o!==rig&&o!==marker&&o!==reg.root).map(o=>[o,o.visible]);inertRoute.forEach(([o])=>o.visible=false);
+    canvasWasHidden=canvas.hidden;canvas.hidden=false;oldRatio=gl.getPixelRatio();gl.setPixelRatio(Math.min(devicePixelRatio,1.5));
+    view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
+  }
+  function close(){
+    if(!live)return;live=false;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=false;
+    links.forEach((l,i)=>l.visible=previous[i]);inertRoute.forEach(([o,v])=>o.visible=v);
+    parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();startButton.focus({preventScroll:true});
+  }
+  document.addEventListener("keydown",e=>{if(!live||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.code==="Escape"){e.preventDefault();close();return;}if(e.target.tagName==="SELECT")return;
+    if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();keys.add(e.code);if(e.code==="Space"&&e.target.tagName==="BUTTON")e.target.blur();}
+  },true);
+  document.addEventListener("keyup",e=>{if(live&&bindings[e.code]){keys.delete(e.code);e.preventDefault();}},true);
+  const suspend=()=>{if(live){clearControls();speed=0;sync();last=performance.now();}};
+  window.addEventListener("blur",suspend);document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend();});
+  for(const b of dialog.querySelectorAll("[data-drive]")){
+    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.drive);b.setAttribute("aria-pressed","true");};
+    b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
+  }
+  $("pilotDestination").onchange=reset;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
+  $("pilotCamera").onclick=()=>{overhead=!overhead;$("pilotCamera").textContent=overhead?"Chase view":"Overhead view";};
+  startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close();});
+  if(location.hash==="#drive")open();
+}

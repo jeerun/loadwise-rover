@@ -22,12 +22,12 @@
   "views": {
     "square": {
       "file": "square.jpg",
-      "sha256": "c6867852eff9eb4537cb180e8aa5856f3ab20d09ea6cf00801e655794b51967c",
+      "sha256": "4f5372d49630696972175d4e2fd83dc535e4b3e2e9c9d00c00c8d51e3e9db8e5",
       "camera": {
         "eye_m": [
-          65.8566556253063,
-          -73.95226077691828,
-          73.57789905261136
+          82.54081359450761,
+          -74.51002832189086,
+          78.39442520648286
         ],
         "aim_m": [
           40.8,
@@ -38,101 +38,207 @@
       },
       "matrix": [
         [
-          0.9604291387787318,
-          0.2785244502458323,
+          0.9015230574682735,
+          0.4327310675847713,
           0.0,
           0.0
         ],
         [
-          -0.1748849723540432,
-          0.6030516288070455,
-          0.7782955604639502,
+          -0.27080945155829245,
+          0.5641863574131093,
+          0.7799717911922356,
           -0.0
         ],
         [
-          0.2167743431069937,
-          -0.7474977348517022,
-          0.6278980972754298,
+          0.33751802588862245,
+          -0.7031625539346301,
+          0.6258146730018208,
           0.0
         ],
         [
-          65.8566556253063,
-          -73.95226077691827,
-          73.57789905261134,
-          0.9999999999999998
+          82.54081359450763,
+          -74.51002832189087,
+          78.39442520648288,
+          1.0000000000000002
         ]
+      ],
+      "dimensions": [
+        3840,
+        2160
       ],
       "registered_bounds_uv": [
         [
-          0.15377419248105245,
-          0.13169453061656838
+          0.1630534826652626,
+          0.13545243448703365
         ],
         [
-          0.7923933064468888,
-          0.939112947968705
+          0.8022953789141818,
+          0.9391690873435585
         ]
       ],
-      "render_wall_s": 12.4434
+      "render_wall_s": 12.2523
     },
     "court": {
       "file": "court.jpg",
-      "sha256": "74c7af75e1868a3f0d6aac5b307338b49618abd2cc6b584567cc0e9828c19d8a",
+      "sha256": "0c6326497a47727930b095a79fcbd49a648732f739e43051e39155cb19b7e9a0",
       "camera": {
         "eye_m": [
-          53.3,
-          10.0,
-          1.63
+          48.25,
+          17.68,
+          1.01
         ],
         "aim_m": [
-          46.4,
-          19.7,
-          0.93
+          46.47,
+          20.53,
+          0.4
         ],
-        "focal_mm": 30.0
+        "focal_mm": 45.0,
+        "equipment": "forklift_d"
       },
       "matrix": [
         [
-          0.8148671478195846,
-          0.5796477649438281,
+          0.8481654538978218,
+          0.5297314062940782,
+          1.387778780781445e-17,
+          0.0
+        ],
+        [
+          -0.09461944994147936,
+          0.15149743389506526,
+          0.9839185368799501,
+          -0.0
+        ],
+        [
+          0.5212125502202279,
+          -0.8345257124312638,
+          0.17861778406423529,
+          0.0
+        ],
+        [
+          48.24999999999999,
+          17.68,
+          1.0099999999999993,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "registered_bounds_uv": [
+        [
+          -0.2957910726592897,
+          -1.6985044262752664
+        ],
+        [
+          7.751027440191552,
+          1.295589768727015
+        ]
+      ],
+      "render_wall_s": 22.838,
+      "equipment": "forklift_d",
+      "placement_state": "Parked",
+      "source": {
+        "run_id": "mixed-d6a58c1a61c2bafb",
+        "tick": 499,
+        "time_s": 10,
+        "optical_sha256": "2adc37385eff1d4993b100f4e68db1f9559479618b4a63a4c452b44468d94c71",
+        "poses_sha256": "a217624b674c5365a2fd680e925d3816b6561e9cf802aaf7cb76627f78526e3c"
+      },
+      "equipment_bounds_uv": [
+        [
+          0.21214902909455574,
+          0.1604539600328918
+        ],
+        [
+          0.759372154408301,
+          0.885589756498635
+        ]
+      ]
+    },
+    "scout": {
+      "file": "scout.jpg",
+      "sha256": "520fcc46d448e7e52b00a4f22209414850768f42e73c2780750615bbe1d9281f",
+      "camera": {
+        "eye_m": [
+          28.34,
+          16.92,
+          0.69
+        ],
+        "aim_m": [
+          27.52,
+          18.84,
+          0.345
+        ],
+        "focal_mm": 40.0,
+        "equipment": "scout_c"
+      },
+      "matrix": [
+        [
+          0.9196397984570484,
+          0.3927628305910315,
           0.0,
           0.0
         ],
         [
-          -0.03402731476738665,
-          0.04783550047009428,
-          0.9982754663641177,
+          -0.06403477944052677,
+          0.14993509332416005,
+          0.9866199951409247,
           -0.0
         ],
         [
-          0.5786481428762185,
-          -0.813461882014394,
-          0.0587034347845439,
+          0.3875076620092594,
+          -0.907335013485094,
+          0.16303676023560298,
           0.0
         ],
         [
-          53.29999999999999,
-          10.0,
-          1.6299999999999992,
-          0.9999999999999998
+          28.339999999999996,
+          16.919999999999998,
+          0.6900000000000003,
+          1.0
         ]
+      ],
+      "dimensions": [
+        3840,
+        2160
       ],
       "registered_bounds_uv": [
         [
-          -5.349112412860968,
-          -0.500594286503081
+          -224.30873574119659,
+          -0.39427022442421256
         ],
         [
-          1.5251981203450222,
-          1.0438453195447686
+          55.36422408808705,
+          47.69947696010431
         ]
       ],
-      "render_wall_s": 22.9973
+      "render_wall_s": 21.0788,
+      "equipment": "scout_c",
+      "placement_state": "Parked",
+      "source": {
+        "run_id": "mixed-d6a58c1a61c2bafb",
+        "tick": 499,
+        "time_s": 10,
+        "optical_sha256": "2adc37385eff1d4993b100f4e68db1f9559479618b4a63a4c452b44468d94c71",
+        "poses_sha256": "a217624b674c5365a2fd680e925d3816b6561e9cf802aaf7cb76627f78526e3c"
+      },
+      "equipment_bounds_uv": [
+        [
+          0.22044118848703192,
+          0.09726544997081621
+        ],
+        [
+          0.737648951542785,
+          0.956734667682937
+        ]
+      ]
     }
   },
-  "models": 8674,
-  "triangles": 690301,
-  "source_page_sha256": "b6a051a4ad24119421d880561a664595b6018e55f16d70e70dd281a31ffe0f44",
-  "scene_sha256": "6da942894ecc9d283bc4de2c801125f8a5477b0174cf1a54068021f73b1fde4a",
+  "models": 8960,
+  "triangles": 697725,
+  "source_page_sha256": "3305ed2d038c1266893185e4597740501dae01be60d5c52664adf20a57529944",
+  "scene_sha256": "0687bef555bb505e2eb4e877a697e4219a179ae729238da9a3908d0c8b347aba",
   "texture_sha256": {
     "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
     "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
@@ -144,14 +250,21 @@
     "assets/factory-optics/rover-finish-v1/rubber-normal.png": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99",
     "assets/factory-optics/rover-finish-v1/rubber-roughness.png": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2"
   },
+  "machine_texture_sha256": {
+    "93d33688edf109dbb0b0": "93d33688edf109dbb0b0a96911b7079e704465861023e884ab308e7811722c94",
+    "69d377cc34135c920405": "69d377cc34135c92040565c5202c7f50c55b18715b6f84b21157a7869f709387",
+    "c2ffbba2a00791a5f356": "c2ffbba2a00791a5f356366df47a108eb2979f9f90375bb1343341097420bdd3",
+    "6ce520021a6eded16a3a": "6ce520021a6eded16a3a8ee259e61eb33930de21c4b877cacc6611ba368f5102",
+    "e281275ce058687c25b6": "e281275ce058687c25b6437bbeaec53a9317b2727fd567d75d77140b8780c1cd"
+  },
   "source_sha256_lf": {
-    "isaac_bridge/capture_square_factory.py": "26417c98b4b2da473782aaceb593c6ec53914dcec2d2df08f3987a91353b91dd",
-    "isaac_bridge/export_square_factory_stage.mjs": "8bfb6c4bb084bace797f5b821a49a8fdc9c53f64ff78ad5e4d659e440f9a1715",
+    "isaac_bridge/capture_square_factory.py": "b3434d74c739b477d15e4a55ea2cee97296f8acd82faca8b402ff6d45933e1c7",
+    "isaac_bridge/export_square_factory_stage.mjs": "aea3881796dc01a53b1a27c4551536725e9aa8260d1c18345ad4356320069bb8",
     "isaac_bridge/capture_mobile_battery.py": "5cf24d0144240de39dcdb0bfcb9456e08a88d9b31f2a9783df698123246a4a56",
     "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
     "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
-    "operator_ui/static/square_factory_optics.js": "48a5d0deb23702b2497a65797b7d90531a8e0c878b406c836016fc1ba64e1083",
-    "operator_ui/static/square_asset.js": "cff60cbcf1c2f35ceb82429477f453d1e11afa8248af7b5a98dfead56f779bbe",
+    "operator_ui/static/square_factory_optics.js": "5513c4788341df1858fa7424ae290360322828d25a359a2cb87773a4ee6cfe1b",
+    "operator_ui/static/square_asset.js": "15cb0d08da67b2002792353011cab72284d12fc07ce1d168d8f338d3880ab5e1",
     "operator_ui/static/shipping_f_optics.js": "ae4a7b83cd465c913296f762bd7d967600ec06acc5ac9558f198de8726c2eb5f",
     "operator_ui/static/shipping_f_van.js": "06f79e000df150ed98d6b4ae4846dfb4d372dd98e7652b462571d56857f87a2c",
     "operator_ui/static/outbound_arm.js": "659c6b1027e879d99e13bdd5e1a9779a3170650ae413b3aedb7adedfdd328506",

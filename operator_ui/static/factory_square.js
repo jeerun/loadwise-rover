@@ -20,23 +20,26 @@
   }
   northFootprints.sort((a,b)=>a[4]-b[4]);
   const [xmin,xmax,ymin,ymax]=site.bounds_xy_m,mid=[(xmin+xmax)/2,(ymin+ymax)/2];
-  const world=new T.Scene();world.background=new T.Color(0x344b44);
+  const world=new T.Scene();
   const cam=new T.OrthographicCamera(-22,22,22,-22,.3,230);cam.up.set(0,0,1);
+  const street=new T.PerspectiveCamera(40,1,.035,140);street.up.set(0,0,1);
   const params=new URLSearchParams(location.search);
-  let reg=null,gl=null,mode="orbit",active=null,dept=null,asset=null,focus=null,zoom=1,az=-.96,el=.89,projection=null,lastState="";
-  let drag=null,drawn=false,texturesReady=false,equipmentPins={},layoutPins={},routeGroup=new T.Group();
+  let reg=null,gl=null,mode="orbit",active=null,selectedRecord=null,live=false,authority="RECORDED_QNX",dept=null,asset=null,focus=null,zoom=1,az=-.96,el=null,projection=null,lastState="";
+  let streetView=false,drag=null,drawn=false,texturesReady=false,layoutPins={},routeGroup=new T.Group();
+  const selectionHalo=new T.Group();
+  const camera=()=>streetView&&mode==="orbit"?street:cam;
   T.DefaultLoadingManager.onLoad=()=>{texturesReady=true;render();};
   try{
-    gl=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance",preserveDrawingBuffer:true});
-    gl.outputColorSpace=T.SRGBColorSpace;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.96;
+    gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance",preserveDrawingBuffer:true});
+    gl.setClearColor(0x31453d,0);gl.outputColorSpace=T.SRGBColorSpace;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.90;
     gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
   }catch(e){mode="plan";texturesReady=true;document.querySelector("[data-mode=orbit]").disabled=true;}
   if(gl){
-    world.environment=factoryShopLight(T);world.environmentIntensity=.50;world.add(new T.HemisphereLight(0xfff4df,0xb2b9a8,1.03));
-    const light=new T.DirectionalLight(0xffebc4,2.92);light.position.set(mid[0]-23,mid[1]-26,36);light.target.position.set(...mid,0);
+    world.environment=factoryShopLight(T);world.environmentIntensity=.52;world.add(new T.HemisphereLight(0xe3eef1,0xa6ab91,.92));
+    const light=new T.DirectionalLight(0xffe8c2,2.68);light.position.set(mid[0]-23,mid[1]-26,36);light.target.position.set(...mid,0);
     light.shadow.mapSize.set(4096,4096);Object.assign(light.shadow.camera,{left:-33,right:33,top:33,bottom:-33,near:4,far:91});
     light.castShadow=true;light.shadow.normalBias=.013;light.shadow.bias=-.00011;world.add(light,light.target);
-    reg=buildSquareFactory(T,world,site,shipping);routeGroup.visible=!params.has("photo");world.add(routeGroup);
+    reg=buildSquareFactory(T,world,site,shipping);routeGroup.visible=!params.has("photo");world.add(routeGroup,selectionHalo);
     if(params.has("photo"))window.squarePhoto={scene:world,renderer:gl,camera:cam,bindings:reg};
   }
   function xyz(x,y,z=0){return new T.Vector3(x,y,z);}
@@ -65,7 +68,12 @@
     const d=selectOptions("destination",dests,preserve?.destination||$("destination").value);
     const choices=departing.filter(c=>c.destination===d).sort((a,b)=>Number(b.door_open)-Number(a.door_open)||a.closed_edges.length-b.closed_edges.length);
     const which=selectOptions("condition",choices.map(c=>[c.case,condition(c)]),preserve?.case||$("condition").value);
-    active=choices.find(c=>c.case===which);
+    selectedRecord=choices.find(c=>c.case===which);showDecision(selectedRecord);
+  }
+  function showDecision(record,isLive=false){
+    active=record;live=isLive;authority=isLive?"LIVE_QNX":"RECORDED_QNX";
+    const v=active.vehicle,o=active.origin_station,d=active.destination;
+    $("decisionProvenance").textContent=(isLive?"Live QNX":"Recorded QNX")+" · command "+String(active.seq).padStart(3,"0");
     const granted=active.decision==="ADMIT",route=active.waypoints||[];$("verdict").dataset.held=String(!granted);
     $("permitGlyph").textContent=granted?"↗":"Ⅱ";$("outcome").textContent=routeDescriptors[active.decision]||title(active.decision);
     const reasons={INCOMPATIBLE:"This vehicle class is outside the station’s declared admission list.",
@@ -75,8 +83,14 @@
     $("distance").textContent=granted?active.distance_m.toFixed(2)+" m":"—";$("clearance").textContent=granted?active.min_clearance_m.toFixed(2)+" m":"—";
     $("waypoints").textContent=granted?stations[o].name+" → "+stations[d].name+" · "+(route.length-1)+" aisle segments":
       "Requested journey · "+stations[o].name+" → "+stations[d].name;
-    $("proof").textContent=[data.dispatch.run_id+" · QNX 8.0.0",active.case+" · command "+active.seq,active.decision+" / "+active.reason,site.vehicles[v].name+" · "+site.vehicles[v].width_m.toFixed(2)+" m width",
-      "Waypoints   "+(route.join(" → ")||"none"),"Native journal   "+data.dispatch.files["wire.json.gz"],"Source   "+data.dispatch.source].join("\n");
+    const vehicleWidth=site.vehicles[v].width_m,aisle=vehicleWidth+2*active.min_clearance_m;
+    $("gauge").hidden=!granted;
+    if(granted){$("clearTrack").children[1].style.width=(100*vehicleWidth/aisle)+"%";
+      $("gaugeText").textContent=vehicleWidth.toFixed(2)+" / "+aisle.toFixed(2)+" m";}
+    $("proof").textContent=[(isLive?active.run_id:data.dispatch.run_id)+" · QNX 8.0.0",authority+" · command "+active.seq,active.decision+" / "+active.reason,
+      site.vehicles[v].name+" · "+vehicleWidth.toFixed(2)+" m width","Waypoints   "+(route.join(" → ")||"none"),
+      isLive?"Guest decision   "+active.guest_decision_ns+" ns":"Native journal   "+data.dispatch.files["wire.json.gz"],
+      isLive?"Acquisition   local QNX dispatch service":"Source   "+data.dispatch.source].join("\n");
     rebuildRoutes();render();
   }
   if(data.dispatch.raw_wire_b64){
@@ -97,12 +111,21 @@
       const m=new T.Mesh(new T.PlaneGeometry(len,w),new T.MeshBasicMaterial({color,side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false}));
       m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,z);m.rotation.z=Math.atan2(dy,dx);m.renderOrder=7;routeGroup.add(m);
     };
-    const route=active?.xy_m||[];for(let i=1;i<route.length;i++){overlay(route[i-1],route[i],.25,0x273a33,.031);overlay(route[i-1],route[i],.14,0xfdce81,.039);}
+    const route=active?.xy_m||[];
+    for(let i=1;i<route.length;i++){
+      const a=route[i-1],b=route[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      overlay(a,b,.31,0x2c3b31,.031);overlay(a,b,.17,0xffca75,.039);
+      if(len>3){
+        const ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len,px=(a[0]+b[0])*.5,py=(a[1]+b[1])*.5;
+        for(const sign of [-1,1])overlay([px-.32*ux-.19*uy*sign,py-.32*uy+.19*ux*sign],[px+.12*ux,py+.12*uy],.095,0xffca75,.041);
+      }
+    }
     for(const key of closedLinks()){const e=edges[key];if(e){const a=nodes[e.a],b=nodes[e.b];for(let j=0;j<10;j+=2)overlay(a.map((n,i)=>n+(b[i]-n)*j/10),a.map((n,i)=>n+(b[i]-n)*(j+1)/10),.18,0xf09b7d,.044);}}
   }
   const shortName={A:"Storage",B:"Infeed",C:"Service",D:"Packing",E:"Outbound",F:"Shipping"};
-  function setFocus(point,scale){focus=point;zoom=scale;az=-.96;el=asset?.76:.89;render();}
+  function setFocus(point,scale){focus=point;zoom=scale;az=-.96;el=asset?.65:point?.70:null;render();}
   function department(id,which=null,move=true){
+    if(move)streetView=false;
     dept=id;asset=which?inventory.find(e=>e.id===which):null;
     const d=depts[dept],items=inventory.filter(v=>!id||v.department===id);
     selectOptions("equipment",[["",d?"Choose equipment":"Browse equipment"],...items.map(i=>[i.id,i.name])],asset?.id||"");
@@ -114,6 +137,7 @@
     $("focusName").textContent=asset?asset.name:d?d.id+" · "+d.name:"Departments A–F";
     for(const b of document.querySelectorAll("[data-department]")){const on=b.dataset.department===id;b.setAttribute(b.classList.contains("pin")?"aria-current":"aria-pressed",String(on));}
     const scale=asset?Math.max(.060,Math.min(.22,Math.max(...asset.envelope_m)/25)):d?.49:1;
+    outlineEquipment();
     if(move)setFocus(asset?asset.xy_m:d?d.anchor_xy_m:null,scale);else render();
   }
   function pinFor(d){
@@ -127,7 +151,7 @@
   function project(x,y,z=0){
     if(!projection)return null;
     if(mode==="plan")return projection(x,y);
-    const p=xyz(x,y,z).project(cam);return [(p.x+1)*area.clientWidth/2,(1-p.y)*area.clientHeight/2];
+    const p=xyz(x,y,z).project(camera());return [(p.x+1)*area.clientWidth/2,(1-p.y)*area.clientHeight/2];
   }
   function positionPins(){
     const w=area.clientWidth,h=area.clientHeight;
@@ -136,19 +160,46 @@
       if(pos){b.style.left=pos[0]+"px";b.style.top=pos[1]+"px";}}
     let badge=$("equipmentPin");
     if(!badge){badge=document.createElement("span");badge.id="equipmentPin";badge.className="pin";badge.dataset.equipment="true";badge.style.pointerEvents="none";$("pins").append(badge);}
-    badge.hidden=!asset;if(asset){const xy=project(...asset.xy_m,Math.min(asset.envelope_m[2],2.5));badge.textContent=asset.name;badge.style.left=xy[0]+"px";badge.style.top=xy[1]+"px";
+    badge.hidden=!asset||streetView;if(asset){const xy=project(...asset.xy_m,Math.min(asset.envelope_m[2],2.5));badge.textContent=asset.name;badge.style.left=xy[0]+"px";badge.style.top=xy[1]+"px";
       layoutPins[asset.department].hidden=true;}
   }
   function fitCamera(){
     const w=area.clientWidth,h=area.clientHeight,aspect=w/h,aim=focus||mid;
-    const dir=xyz(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)),point=xyz(...aim,.75);
+    const elevation=el??overviewElevation(),dir=xyz(Math.cos(az)*Math.cos(elevation),Math.sin(az)*Math.cos(elevation),Math.sin(elevation)),point=xyz(...aim,.75);
     cam.position.copy(point).addScaledVector(dir,88);cam.lookAt(point);cam.updateMatrixWorld(true);
     const inv=cam.matrixWorldInverse,xyzs=[];
     for(const x of [xmin,xmax])for(const y of [ymin,ymax])for(const z of [0,4.15])xyzs.push(xyz(x,y,z).applyMatrix4(inv));
     const widthWorld=Math.max(...xyzs.map(p=>p.x))-Math.min(...xyzs.map(p=>p.x)),
       heightWorld=Math.max(...xyzs.map(p=>p.y))-Math.min(...xyzs.map(p=>p.y));
-    const half=Math.max(widthWorld/aspect,heightWorld)*.536*zoom;
-    cam.top=half;cam.bottom=-half;cam.left=-half*aspect;cam.right=half*aspect;cam.updateProjectionMatrix();projection=()=>null;
+    const half=Math.max(widthWorld/aspect,heightWorld)*.515*zoom;
+    const cx=focus?0:(Math.max(...xyzs.map(p=>p.x))+Math.min(...xyzs.map(p=>p.x)))/2,
+      cy=focus?0:(Math.max(...xyzs.map(p=>p.y))+Math.min(...xyzs.map(p=>p.y)))/2;
+    cam.top=cy+half;cam.bottom=cy-half;cam.left=cx-half*aspect;cam.right=cx+half*aspect;cam.updateProjectionMatrix();projection=()=>null;
+  }
+  function overviewElevation(){
+    const aspect=area.clientWidth/area.clientHeight;
+    return Math.max(.41,Math.min(1.17,Math.asin(Math.min(.96,1/aspect-.072))));
+  }
+  function outlineEquipment(){
+    for(const child of [...selectionHalo.children]){selectionHalo.remove(child);child.geometry.dispose();child.material.dispose();}
+    selectionHalo.visible=!!asset&&mode==="orbit"&&!params.has("photo")&&!streetView;
+    if(!asset||!gl)return;
+    const [l,w]=asset.envelope_m,pts=[],lx=l*.54,ly=w*.58,k=Math.min(l,w)*.23;
+    for(const sx of [-1,1])for(const sy of [-1,1])pts.push(lx*sx,ly*sy,0,(lx-k)*sx,ly*sy,0,lx*sx,ly*sy,0,lx*sx,(ly-k)*sy,0);
+    const geom=new T.BufferGeometry();geom.setAttribute("position",new T.Float32BufferAttribute(pts,3));
+    const m=new T.LineSegments(geom,new T.LineBasicMaterial({color:0xffca75,depthTest:false,depthWrite:false,toneMapped:false}));
+    m.renderOrder=10;selectionHalo.add(m);selectionHalo.position.set(...asset.xy_m,.02);selectionHalo.rotation.z=asset.yaw_deg*Math.PI/180;
+  }
+  function floorCamera(){
+    if(!gl)return;setMode("orbit");streetView=true;
+    const item=inventory.find(e=>e.id==="carrier_f");department(item.department,item.id,false);az=-.43;el=.14;zoom=1;render();
+  }
+  function fitStreet(){
+    const vehicle=inventory.find(e=>e.id==="carrier_f"),point=xyz(vehicle.xy_m[0]-.24,vehicle.xy_m[1]+.16,.81);
+    const a=area.clientWidth/area.clientHeight,r=Math.max(2.65,3.13/Math.max(.75,a))*zoom;
+    street.aspect=a;street.fov=44;
+    street.position.copy(point).addScaledVector(xyz(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)),r);
+    street.lookAt(point);street.updateProjectionMatrix();street.updateMatrixWorld(true);projection=()=>null;
   }
   function diagram(){
     const w=area.clientWidth,h=area.clientHeight,ratio=Math.min(2,devicePixelRatio);
@@ -179,13 +230,25 @@
     g.fillStyle="#dae8d5";g.font="600 11px ui-monospace,monospace";g.fillText("N ↑",w-38,21);
   }
   function render(){
-    if(!area.clientWidth)return;
-    if(mode==="plan"||!gl){diagram();}else{fitCamera();gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,cam);drawn=true;}
+    if($("pilot")?.open||!area.clientWidth)return;
+    if(mode==="plan"||!gl){diagram();}else{
+      if(streetView)fitStreet();else fitCamera();
+      routeGroup.visible=!params.has("photo")&&!streetView;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo");
+      gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,camera());drawn=true;
+    }
     positionPins();
-    const stamp=asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
+    $("whole").setAttribute("aria-pressed",String(!focus&&!streetView));$("floorCamera").setAttribute("aria-pressed",String(streetView&&mode==="orbit"));
+    const perspective=streetView&&mode==="orbit";$("scaleBar").hidden=perspective;
+    if(perspective)$("scaleLabel").textContent="Perspective · floor camera";
+    else{
+      const a=project(...mid),b=project(mid[0]+1,mid[1]),px=Math.hypot(b[0]-a[0],b[1]-a[1]),length=[10,5,2,1,.5,.25].find(k=>k*px<=78)||.25;
+      $("scaleBar").style.width=(length*px)+"px";$("scaleLabel").textContent=length+" m E–W";
+    }
+    const stamp=perspective?"F / 01 · carrier at 10.56 s":asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
     if(lastState!==stamp){$("mapCaption").textContent=stamp;lastState=stamp;}
   }
-  function setMode(view){mode=view==="orbit"&&gl?"orbit":"plan";canvas.hidden=mode!=="orbit";plan.hidden=mode!=="plan";
+  function setMode(view){if(view==="plan"&&streetView){streetView=false;setFocus(null,1);}
+    mode=view==="orbit"&&gl?"orbit":"plan";canvas.hidden=mode!=="orbit";plan.hidden=mode!=="plan";
     for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));render();}
   function pick(x,y){
     const bounds=area.getBoundingClientRect(),u=x-bounds.left,v=y-bounds.top;
@@ -193,7 +256,7 @@
       .map(o=>({e:o.e,d:Math.hypot(o.p[0]-u,o.p[1]-v)})).sort((a,b)=>a.d-b.d)[0];
     if(best&&best.d<(asset?36:15)){department(best.e.department,best.e.id);return;}
     let pos;
-    if(mode==="orbit"){const ray=new T.Raycaster();ray.setFromCamera({x:u/area.clientWidth*2-1,y:1-v/area.clientHeight*2},cam);
+    if(mode==="orbit"){const ray=new T.Raycaster();ray.setFromCamera({x:u/area.clientWidth*2-1,y:1-v/area.clientHeight*2},camera());
       pos=ray.ray.intersectPlane(new T.Plane(xyz(0,0,1),0),new T.Vector3());pos=pos?[pos.x,pos.y]:null;
     }else{const a=projection(0,0),b=projection(1,1);pos=[(u-a[0])/(b[0]-a[0]),(v-a[1])/(b[1]-a[1])];}
     if(!pos||pos[0]<xmin||pos[0]>xmax||pos[1]<ymin||pos[1]>ymax)return;
@@ -202,24 +265,30 @@
   }
   canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,start:[e.clientX,e.clientY]};canvas.setPointerCapture(e.pointerId);};
   canvas.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-    if(Math.hypot(e.clientX-drag.start[0],e.clientY-drag.start[1])>3){az-=dx*.007;el=Math.max(.25,Math.min(1.40,el+dy*.006));render();}};
+    if(Math.hypot(e.clientX-drag.start[0],e.clientY-drag.start[1])>3){az-=dx*.007;el=Math.max(streetView?.04:.25,Math.min(1.40,(el??overviewElevation())+dy*.006));render();}};
   canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag.start[0],e.clientY-drag.start[1])<4)pick(e.clientX,e.clientY);drag=null;};
   canvas.onpointercancel=()=>{drag=null;};plan.onclick=e=>pick(e.clientX,e.clientY);
   canvas.onkeydown=e=>{if(e.key==="Escape"){department(null);return;}if(!e.key.startsWith("Arrow"))return;e.preventDefault();
-    az+=e.key==="ArrowLeft"?.13:e.key==="ArrowRight"?-.13:0;el=Math.max(.25,Math.min(1.40,el+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));render();};
+    az+=e.key==="ArrowLeft"?.13:e.key==="ArrowRight"?-.13:0;el=Math.max(streetView?.04:.25,Math.min(1.40,(el??overviewElevation())+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));render();};
   canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.09,Math.min(1.7,zoom*Math.exp(e.deltaY*.0014)));render();};
   for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>setMode(el.dataset.mode);
+  $("floorCamera").onclick=floorCamera;if(!gl)$("floorCamera").disabled=true;
   $("whole").onclick=()=>department(null);$("equipment").onchange=()=>{const item=inventory.find(e=>e.id===$("equipment").value);department(item?.department||dept,item?.id||null);};
   for(const key of ["vehicle","origin","destination","condition"])$(key).onchange=()=>{department(null);updateRoutes();};
   const init=()=>{const h=decodeURIComponent(location.hash.slice(1)),matched=cases.find(r=>r.case===h)||cases.find(r=>r.case==="carrier-dispatch-shipping-open")||cases[0];
     updateRoutes(matched);setMode(h==="plan"?"plan":"orbit");const selected=inventory.find(e=>e.id===h);
-    department(selected?.department||(depts[h.toUpperCase()]?h.toUpperCase():null),selected?.id);};
+    department(selected?.department||(depts[h.toUpperCase()]?h.toUpperCase():null),selected?.id);if(h==="floor-camera")floorCamera();};
   init();window.addEventListener("hashchange",init);
   if(params.has("photo")){$("pins").hidden=true;document.body.dataset.photo="true";}
   window.squareInspection=()=>({mode,department:dept,equipment:asset?.id||null,case:active?.case||null,decision:active?.decision||null,
     xy_m:active?.xy_m||[],closed_edges:active?.closed_edges||[],bounds:site.bounds_xy_m,world_corners:[[xmin,ymin],[xmax,ymin],[xmax,ymax],[xmin,ymax]].map(p=>({xy:p,screen:project(...p)})),
     register:reg?.root?.userData.square||null,asset_ids:reg?.equipment?Object.keys(reg.equipment):[],source_snapshot:shipping.runs[0].poses.run_id,
-    draw:drawn,texturesReady,camera:cam.position.toArray(),cameraQuaternion:cam.quaternion.toArray(),orthographic:[cam.left,cam.right,cam.bottom,cam.top],
+    draw:drawn,texturesReady,lens:streetView&&mode==="orbit"?"floor":"survey",authority,seq:active?.seq,reason:active?.reason,halo:selectionHalo.visible?selectionHalo.position.toArray():null,
+    camera:camera().position.toArray(),cameraQuaternion:camera().quaternion.toArray(),orthographic:streetView?null:[cam.left,cam.right,cam.bottom,cam.top],
     centers:Object.fromEntries(site.departments.map(d=>[d.id,project(...d.anchor_xy_m,1.55)]))});
+  installSquareLiveDesk({siteHash:data.dispatch.files["site.json"],selected:()=>selectedRecord,isLive:()=>live,
+    accept:showDecision,restore:()=>{if(selectedRecord)showDecision(selectedRecord);}});
+  if(gl)installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap:render,home:()=>$("whole").click()});
+  else $("takeControl").disabled=true;
   new ResizeObserver(render).observe(area);document.body.dataset.ready="yes";
 })().catch(e=>{document.getElementById("outcome").textContent="Layout unavailable";document.getElementById("reason").textContent=e.message;console.error(e);});

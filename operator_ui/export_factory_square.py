@@ -14,7 +14,9 @@ sys.path.insert(0, str(ROOT))
 
 from operator_ui.export_shipping_door import ARCHIVE, UI, check, digest, payload, read, recording, unpack_page
 from operator_ui.export_endurance import factory_hdr_loader
+from operator_ui.display_font import display_font
 from operator_ui import export_mobile_battery
+from sim.square_layout import surveyed_solids
 
 PAGE = ROOT / "submission/Factory-Square.html"
 PLANNER = ROOT / "results/endurance-v2/square-dispatch"
@@ -32,7 +34,9 @@ def inventory():
     for key,actors in {"forklift":["rover","pallet"],"scout":["balance_scout"],"carrier":["carrier"]}.items():
         parts = [m for m in mesh["meshes"] if m["actor"] in actors]
         mats = {k:mesh["materials"][k] for k in sorted({p["material"] for p in parts})}
-        models[key]=dict(kind="mixed", parts=parts, materials=mats, link_order={k:journal["link_order"][k] for k in actors},
+        maps={m[channel] for m in mats.values() for channel in ("albedo","normal") if m.get(channel)}
+        models[key]=dict(kind="mixed", parts=parts, materials=mats,images={ref:mesh["images"][ref] for ref in sorted(maps)},
+                         link_order={k:journal["link_order"][k] for k in actors},
                          origin=frame["poses"][actors[0]][0][:2]+[0], poses={k:frame["poses"][k] for k in actors},
                          source=dict(run_id=mesh["run"],tick=frame["tick"],time_s=frame["time_s"],optical_sha256=digest(baked),poses_sha256=mesh["poses_sha256"]))
     arm=ROOT/"results/endurance-v2/outbound-arm/native/poses.json.gz"
@@ -64,6 +68,9 @@ def inputs():
     rec.pop("events")
     optical=payload([rec],shipping_site)
     optical["squareFleet"]=inventory()
+    optical["pilotSolids"]=surveyed_solids(site,optical["squareFleet"]["inventory"])
+    carrier=read(ROOT/"sim/endurance-v2.json")
+    optical["pilotVehicle"]={key:carrier[key] for key in ("contact_half_length_m","wheel_radius_m","steer_limit_rad","steer_rate_rad_s")}
     return site,optical
 
 
@@ -99,8 +106,9 @@ def build(site,art,dispatch):
     vendor = UI/"vendor/three-r160"
     assets = ROOT/"assets/factory-optics"
     files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
-             "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_factory_optics.js"]
-    values = {"CSS":(static/"factory_square.css").read_text("utf8"),"DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
+             "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_factory_optics.js","square_live_panel.js","square_pilot.js"]
+    values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8")]),
+              "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
               "SHARED":"\n".join([factory_hdr_loader()]+[(static/f).read_text("utf8") for f in files]),
               "MIT":(vendor/"LICENSE").read_text("utf8"),"GROUND":encode((assets/"concrete_floor_02_diff_1k.jpg").read_bytes()),

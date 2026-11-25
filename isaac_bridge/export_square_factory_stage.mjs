@@ -17,6 +17,12 @@ await mkdir(path.dirname(out),{recursive:true});
 await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
   await cdp("Page.navigate",{url:pathToFileURL(html).href+"?photo=1"});
   await until(()=>evaluate("!!window.squarePhoto?.scene?.getObjectByName('Square factory')"),"actual square scene rendered");
+  await until(()=>evaluate(`(()=>{
+    const root=window.squarePhoto.scene.getObjectByName("Square factory");let ready=true;
+    root.traverseVisible(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material)){
+      for(const tex of [m.map,m.normalMap])if(tex&&!(tex.image instanceof HTMLCanvasElement)&&!tex.image?.naturalWidth)ready=false;
+    }});return ready;
+  })()`),"all factory color maps decoded");
   const model=await evaluate(`(()=>{
     const T=THREE,s=window.squarePhoto.scene,root=s.getObjectByName("Square factory"),p=${JSON.stringify(site.portals)};
     const spec=${JSON.stringify(inventory.equipment)};
@@ -37,8 +43,15 @@ await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
       const im=m.map?.image,name=m.name||"";let map=null;
       if(im instanceof HTMLCanvasElement)map=im.toDataURL("image/png").split(",")[1];
       else if(im&&/floor|slab|concrete/i.test(name))map="concrete";
+      else if(im instanceof HTMLImageElement&&im.naturalWidth){
+        const cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+        cv.getContext("2d").drawImage(im,0,0);map=cv.toDataURL("image/png").split(",")[1];
+      }
       ms.set(m.uuid,materials.length);materials.push({name,color:m.color?.toArray()||[.4,.4,.4],rough:m.roughness??.65,
-        metal:m.metalness??0,emission:m.emissive?.toArray()||[0,0,0],map});
+        metal:m.metalness??0,emission:m.emissive?.toArray()||[0,0,0],map,
+        source_albedo:/^[0-9a-f]{20}$/.test(m.map?.name)?m.map.name:null,
+        source_normal:/^[0-9a-f]{20}$/.test(m.normalMap?.name)?m.normalMap.name:null,
+        normal_scale:m.normalScale?.toArray()||[1,1]});
     }return ms.get(m.uuid);}
     const local=new T.Matrix4();
     for(const m of meshes){
