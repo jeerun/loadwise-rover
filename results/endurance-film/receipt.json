@@ -1,10 +1,10 @@
 {
   "schema": "loadwise-factory-transfer-film/1",
   "mode": "RECORDED REPLAY",
-  "duration_s": 128.0,
+  "duration_s": 160.0,
   "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
-  "movie_sha256": "0bcce0dceefb41614e35bbaaa314c17e4fe0a5c0fd69bf2f0b32308acc8d996c",
-  "captions_sha256": "3c744fcf81b0e2d1b126993424b6ca0e113f5527b6ad4348f1c65a95d567eb53",
+  "movie_sha256": "bc0c5514e7d2e6fbb7d5497c1922122d8eb6c45807fa35098d9e0921dcf42c38",
+  "captions_sha256": "876be92fbb27ace687d62cdafbeb9a26e00e628effaa153cdead3b88d35266c0",
   "narration_voice": "Microsoft Zira Desktop",
   "video": {
     "streams": [
@@ -12,16 +12,16 @@
         "codec_name": "h264",
         "width": 1920,
         "height": 1080,
-        "nb_frames": "3200"
+        "nb_frames": "4000"
       },
       {
         "codec_name": "aac",
-        "nb_frames": "2758"
+        "nb_frames": "3447"
       }
     ],
     "format": {
-      "duration": "128.000000",
-      "size": "7107723"
+      "duration": "160.000000",
+      "size": "9557314"
     }
   },
   "source_files_sha256": {
@@ -80,9 +80,19 @@
     "results/endurance-review/nominal-crossing.mp4": "92d6c3b7b650501bf16e6d22d8dd09bb1c18fbd78410cf64215e7bb4b10e90f2",
     "results/endurance-v2/traffic/comparison.json": "828b60b119a137b60a41d2424fbaf30915dcc32655f3bf4568450acd15d51df4",
     "results/endurance-review/passing-bay/media.json": "83c2e174e4d6830a6cff3b8f57e67cd1a2e43b4f45549a18b076c726ddd26b17",
-    "results/endurance-review/passing-bay/passing-bay.mp4": "ba117d824be9258a3dd2b48381658106ec60d6cdd9a0e40dc433c051e8109ede"
+    "results/endurance-review/passing-bay/passing-bay.mp4": "ba117d824be9258a3dd2b48381658106ec60d6cdd9a0e40dc433c051e8109ede",
+    "results/endurance-v2/shelf/review.json": "85c28fc91ce121bb7f5b9885c373774ac6b238a48e2a1555d15612bf5f0d8c2d",
+    "results/endurance-v2/shelf/native-audit.json": "0e32878af9ce9d46bf22cc0ab2ddc5e82925c273ece0d46b582a313502c68c71",
+    "results/endurance-review/handoff-shelf/media.json": "7016f278a330c98a6b2058f305ce4054ce3e8c8a2cf26291c7b00583c2e0d906",
+    "results/endurance-review/handoff-shelf/handoff.mp4": "381a994deae9aead470a80e3ee3596e435b8549e81fa1c90e9320e59a958061c",
+    "results/endurance-v2/shelf/raised/trial.json": "e70ceae759c9a58da120caadd58f829f8353260d46544116bd17b921e689e281",
+    "results/endurance-v2/shelf/raised/receipt.json": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+    "results/endurance-review/handoff-conveyor/media.json": "f2aff4d5b9d5db9266f21587dd71188f0bb2c5a728b6e22244efa1bc0e97d36a",
+    "results/endurance-review/handoff-conveyor/handoff.mp4": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
+    "results/endurance-v2/shelf/conveyor/trial.json": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+    "results/endurance-v2/shelf/conveyor/receipt.json": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c"
   },
-  "recipe_sha256_lf": "8f8abe91fa1e92cfbe01017f3bf95bcaaba8271744fcf539787c903da36a54fd",
+  "recipe_sha256_lf": "fb6f047c308b83a6df486f49b54b2a20de869b68e48ed1162149a01e5638c15d",
   "chapters": [
     {
       "key": "delivery",
@@ -195,12 +205,34 @@
       "chapter_panel_sha256": "868eebbf86adbb443b70653b1c1b7ca518d4f0b39c1445f7183d46d8885bbc3b"
     },
     {
+      "key": "shelf",
+      "title": "Receiving A stores the case",
+      "seconds": 15,
+      "caption": "At Receiving A, a separate experiment starts from the measured docking pose. A station pusher slides the free thirty kilogram case onto the shelf. Solver contacts confirm support after the empty carrier backs away. A shelf ninety millimeters too high blocks the transfer.",
+      "start_s": 110.0,
+      "end_s": 125.0,
+      "narration_duration_s": 14.461950113378684,
+      "narration_sha256": "de662f14a9c271d1c470f419d6fd3fbd1615233358bd261a3cd640fa290aa658",
+      "chapter_panel_sha256": "8082c7e6f73636c3fc15f2469ac631718e59ffd703c0f09e57538649162b9ebd"
+    },
+    {
+      "key": "outfeed",
+      "title": "Receiving B feeds the conveyor",
+      "seconds": 17,
+      "caption": "At Receiving B, Q N X waits for shelf contact and for the pusher to retract. The powered conveyor then moves the case another forty-two centimeters to the outgoing position. An occupied station prevents feeding. The case is ready for downstream pickup.",
+      "start_s": 125.0,
+      "end_s": 142.0,
+      "narration_duration_s": 15.07138321995465,
+      "narration_sha256": "0c4461d79b5db4694efc03125d8222f7141e4846d6a31b314d7e38cac0b85319",
+      "chapter_panel_sha256": "83d42d2024de2e5467bf3ecd1bdd2e0b95f1f31370b017196f7abde4fc6fc552"
+    },
+    {
       "key": "audit",
       "title": "Inspect a delivery",
       "seconds": 10,
       "caption": "The operator can select the profile, replay the recorded turn, compare policies and inspect the command and measured speed together. Each evidence file names the run that produced it.",
-      "start_s": 110.0,
-      "end_s": 120.0,
+      "start_s": 142.0,
+      "end_s": 152.0,
       "narration_duration_s": 9.127573696145125,
       "narration_sha256": "3cce3dbad57c4e6ef78cd3318a03bb8e0a1be1ab5f7872be01ac7054805bf725",
       "chapter_panel_sha256": "66f6abe50bb30799433cb560cdac49cd6d7093fdadd8a35c00abe0fa11cadc9e"
@@ -210,8 +242,8 @@
       "title": "Reproduce the comparison",
       "seconds": 8,
       "caption": "The repository contains the native packet traces, physical observations, repeat at a smaller timestep, and instructions for reproducing the factory transfer.",
-      "start_s": 120.0,
-      "end_s": 128.0,
+      "start_s": 152.0,
+      "end_s": 160.0,
       "narration_duration_s": 7.522131519274376,
       "narration_sha256": "6145df48a9d0d4dea82474b6a52273820bd316284acb0568c77ed9c1a397c53e",
       "chapter_panel_sha256": "83eaf0e3dcfacc45991488bcdf791cd459dfe4ead4c0f84a8fdb47936e1d1d21"

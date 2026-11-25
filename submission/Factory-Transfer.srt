@@ -37,14 +37,14 @@ Both carry the same case. The replay uses each trial's
 own measured wheel and body poses.
 
 9
-00:00:41,000 --> 00:00:46,388
-Gazebo sends the request to a governor running on Q N X
-eight. In this turn the request is three point one five
+00:00:41,000 --> 00:00:46,640
+Gazebo sends the request to a governor running on QNX 8.
+In this turn the request is three point one five meters
 
 10
-00:00:46,388 --> 00:00:51,727
-meters per second. Q N X approves one point five four.
-The moving vehicle follows through finite wheel torque.
+00:00:46,640 --> 00:00:51,727
+per second. QNX approves one point five four. The moving
+vehicle follows through finite wheel torque.
 
 11
 00:00:53,000 --> 00:00:58,476
@@ -56,14 +56,14 @@ The payload-aware policy makes the turn. Both vehicles
 see observations from their own trajectories.
 
 13
-00:01:01,000 --> 00:01:06,193
+00:01:01,000 --> 00:01:06,251
 The nominal run crosses sixty degrees at two point nine
 two seconds. The angle comes from the physics engine.
 
 14
-00:01:06,193 --> 00:01:09,767
-Its physical measurements and native Q N X commands
-share a run identifier.
+00:01:06,251 --> 00:01:09,767
+Its physical measurements and native QNX commands share
+a run identifier.
 
 15
 00:01:11,000 --> 00:01:16,770
@@ -90,34 +90,62 @@ lease expires, braking begins, and the rover comes to
 rest before delivery.
 
 20
-00:01:37,000 --> 00:01:42,035
-Two loaded carriers approach from opposite directions. Q
-N X assigns the passing bay. Both keep moving, with
+00:01:37,000 --> 00:01:41,982
+Two loaded carriers approach from opposite directions.
+QNX assigns the passing bay. Both keep moving, with
 
 21
-00:01:42,035 --> 00:01:47,117
+00:01:41,982 --> 00:01:47,106
 forty-five centimeters of measured clearance. The second
 delivery finishes one point seven six seconds sooner
 
 22
-00:01:47,117 --> 00:01:48,516
+00:01:47,106 --> 00:01:48,516
 than when it waits in the bay.
 
 23
-00:01:50,000 --> 00:01:55,366
+00:01:50,000 --> 00:01:55,860
+At Receiving A, a separate experiment starts from the
+measured docking pose. A station pusher slides the free
+
+24
+00:01:55,860 --> 00:02:01,559
+thirty kilogram case onto the shelf. Solver contacts
+confirm support after the empty carrier backs away. A
+
+25
+00:02:01,559 --> 00:02:04,462
+shelf ninety millimeters too high blocks the transfer.
+
+26
+00:02:05,000 --> 00:02:11,685
+At Receiving B, QNX waits for shelf contact and for the
+pusher to retract. The powered conveyor then moves the
+
+27
+00:02:11,685 --> 00:02:18,187
+case another forty-two centimeters to the outgoing
+position. An occupied station prevents feeding. The case
+
+28
+00:02:18,187 --> 00:02:20,071
+is ready for downstream pickup.
+
+29
+00:02:22,000 --> 00:02:27,366
 The operator can select the profile, replay the recorded
 turn, compare policies and inspect the command and
 
-24
-00:01:55,366 --> 00:01:59,128
+30
+00:02:27,366 --> 00:02:31,128
 measured speed together. Each evidence file names the
 run that produced it.
 
-25
-00:02:00,000 --> 00:02:05,111
+31
+00:02:32,000 --> 00:02:37,111
 The repository contains the native packet traces,
 physical observations, repeat at a smaller timestep, and
 
-26
-00:02:05,111 --> 00:02:07,522
+32
+00:02:37,111 --> 00:02:39,522
 instructions for reproducing the factory transfer.

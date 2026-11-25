@@ -38,6 +38,10 @@ CHAPTERS = (
      "We stop the real governor while the rover is moving. Physics continues on the host. The independent command lease expires, braking begins, and the rover comes to rest before delivery."),
     ("traffic", "Two deliveries, one aisle", 13,
      "Two loaded carriers approach from opposite directions. Q N X assigns the passing bay. Both keep moving, with forty-five centimeters of measured clearance. The second delivery finishes one point seven six seconds sooner than when it waits in the bay."),
+    ("shelf","Receiving A stores the case",15,
+     "At Receiving A, a separate experiment starts from the measured docking pose. A station pusher slides the free thirty kilogram case onto the shelf. Solver contacts confirm support after the empty carrier backs away. A shelf ninety millimeters too high blocks the transfer."),
+    ("outfeed","Receiving B feeds the conveyor",17,
+     "At Receiving B, Q N X waits for shelf contact and for the pusher to retract. The powered conveyor then moves the case another forty-two centimeters to the outgoing position. An occupied station prevents feeding. The case is ready for downstream pickup."),
     ("audit", "Inspect a delivery", 10,
      "The operator can select the profile, replay the recorded turn, compare policies and inspect the command and measured speed together. Each evidence file names the run that produced it."),
     ("close", "Reproduce the comparison", 8,
@@ -248,6 +252,25 @@ class Pages:
                 self.label(1290,y,lab,29,self.muted)
                 self.label(1290,y+45,val,56,self.accent if i==0 else self.ink,True)
             self.label(72,952,roll["run_id"]+"   /   Recorded Gazebo body and wheel motion",29,self.muted)
+        elif key in ("shelf","outfeed"):
+            shelf=load(ROOT/"results/endurance-v2/shelf/review.json")["records"]
+            r=shelf["raised" if key=="shelf" else "conveyor"]
+            rejected=shelf["misaligned" if key=="shelf" else "occupied"]
+            self.header(title,"Separate post-dock run   /   Recorded Gazebo and native QNX 8.0")
+            metrics=(("Free case", "30 kg"),("Shelf support",f"{r['shelf_top_m']*1000:.0f} mm"),
+                     ("Carrier withdrawal",f"{r['retreat_m']:.2f} m")) if key=="shelf" else (
+                     ("Belt-only travel",f"{r['belt_only_transport_m']:.3f} m"),("Total case travel",f"{r['case_displacement_m']:.3f} m"),
+                     ("Carrier withdrawal",f"{r['retreat_m']:.2f} m"))
+            for i,(label,value) in enumerate(metrics):
+                y=287+i*150
+                self.label(1290,y,label,29,self.muted)
+                self.label(1290,y+39,value,56,self.accent if i==0 else self.ink,True)
+            self.label(1290,763,"Refusal trial",29,self.muted)
+            self.label(1290,820,"Shelf 90 mm too high" if key=="shelf" else "Conveyor occupied",34,self.ink,True)
+            self.label(1290,882,"0 mm case travel",26,self.accent)
+            self.label(72,952,r["run_id"]+"   /   Origin " + r["source_run"],26,self.muted)
+            if r["status"]!="PASS" or not r["transferred"] or rejected["transferred"] or abs(rejected["case_displacement_m"])>.001:
+                raise ValueError("Published department receipt differs from the narration")
         return self.canvas
 
 
@@ -286,6 +309,19 @@ def evidence():
     for fp in (ROOT/"results/endurance-v2/traffic/comparison.json",MEDIA/"passing-bay/media.json",
                MEDIA/"passing-bay/passing-bay.mp4"):
         files[fp.relative_to(ROOT).as_posix()]=sha(fp)
+    records=ROOT/"results/endurance-v2/shelf"
+    for n in ("review.json","native-audit.json"):
+        files[(records/n).relative_to(ROOT).as_posix()]=sha(records/n)
+    for label,key in (("shelf","raised"),("conveyor","conveyor")):
+        directory=MEDIA/("handoff-"+label)
+        receipt=load(directory/"media.json")
+        record=load(records/key/"trial.json")
+        movie=directory/"handoff.mp4"
+        if (receipt["run_id"]!=record["run_id"] or receipt["movie"]["sha256"]!=sha(movie) or
+                receipt["source_sha256"]["poses.json.gz"]!=record["files"]["poses.json.gz"]):
+            raise ValueError("Unloading footage differs from its physical trial: "+label)
+        for f in (directory/"media.json",movie,records/key/"trial.json",records/key/"receipt.json"):
+            files[f.relative_to(ROOT).as_posix()]=sha(f)
     traffic=load(MEDIA/"passing-bay/media.json")
     source=load(ROOT/"results/endurance-v2/traffic/comparison.json")["records"]["rolling-pass"]
     if (traffic["movie"]["sha256"]!=sha(MEDIA/"passing-bay/passing-bay.mp4") or
@@ -349,6 +385,11 @@ def render(work,scenes,args):
             filters=("[1:v]setpts=4*(PTS-STARTPTS),fps=25,scale=1168:656[road];"
                      "[0:v][road]overlay=72:272,format=yuv420p[v]")
             streams+=1
+        elif key in ("shelf","outfeed"):
+            folder="handoff-shelf" if key=="shelf" else "handoff-conveyor"
+            inputs.extend(["-i",str(MEDIA/folder/"handoff.mp4")])
+            filters=("[1:v]fps=25,scale=1168:656[station];[0:v][station]overlay=72:272,format=yuv420p[v]")
+            streams+=1
         segment=work/f"chapter-{i:02d}.mkv"
         subprocess.run([ff,"-y","-v","error","-filter_complex_threads","2",*inputs,"-i",str(audio),
                         "-filter_complex",filters,"-map","[v]","-map",f"{streams}:a","-af","apad",
@@ -357,7 +398,8 @@ def render(work,scenes,args):
         segments.append(segment)
         cuts.append(dict(**scene,start_s=clock,end_s=clock+duration,narration_duration_s=sound_s,
                          narration_sha256=sha(audio),chapter_panel_sha256=sha(background)))
-        lines=textwrap.wrap(scene["caption"],width=56)
+        printed=scene["caption"].replace("Q N X eight","QNX 8").replace("Q N X","QNX")
+        lines=textwrap.wrap(printed,width=56)
         groups=["\n".join(lines[n:n+2]) for n in range(0,len(lines),2)]
         total=sum(len(g.replace("\n"," ")) for g in groups)
         t=clock

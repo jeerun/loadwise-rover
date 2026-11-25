@@ -1,6 +1,6 @@
 # Factory Transfer
 
-The English judging film runs **2 minutes 8 seconds**. It follows a 30 kg parts case to two receiving stations, compares three motion policies, shows an observed rollover and controller termination, then follows two loaded carriers through a QNX-controlled passing bay. Each RTX scene renders recorded Gazebo observations. The native QNX and host events are attributed on screen. [Video](../../submission/Factory-Transfer.mp4) · [English SRT captions](../../submission/Factory-Transfer.srt) · [Chapter and evidence provenance](receipt.json) · [Decoded chapter samples](contact-sheet.jpg)
+The English judging film runs **2 minutes 40 seconds**. It follows a 30 kg parts case to two receiving departments, compares three motion policies, shows an observed rollover and real controller termination, and follows two loaded carriers through a QNX-controlled passing bay. The final handling chapters show separate post-dock runs on a passive shelf and a powered outfeed. Each RTX scene renders recorded Gazebo observations. The native QNX and host events are attributed on screen. [Video](../../submission/Factory-Transfer.mp4) · [English SRT captions](../../submission/Factory-Transfer.srt) · [Chapter and evidence provenance](receipt.json) · [Decoded chapter samples](contact-sheet.jpg)
 
 | Film time | Evidence |
 |---|---|
@@ -11,8 +11,10 @@ The English judging film runs **2 minutes 8 seconds**. It follows a 30 kg parts 
 | 01:11 | Policy results for all three placements |
 | 01:25 | Actual governor termination and finite host braking |
 | 01:37 | Actual 18-link recorded pass and native lane admission |
+| 01:50 | Receiving A pusher transfers the free case to the shelf and the empty rover withdraws |
+| 02:05 | Receiving B authorizes powered outfeed and rejects an occupied station |
 
-The MP4 contains 3,200 H.264 frames at 1920 × 1080 / 25 fps and English AAC narration. All frames decoded; eleven technical and opening/closing views (twelve chapters in total) were sampled across the cut. Each chapter had audible narration. The explicit script, 26 caption intervals and current source hashes can be inspected offline. [Decoded audio and image checks](decoded.json)
+The MP4 contains 4,000 H.264 frames at 1920 × 1080 / 25 fps and English AAC narration. All frames decoded. The contact sheet samples every chapter, and the audio check measures the narrator's level across each chapter. Caption timestamps and the SHA-256 hash of each source are checked offline. [Decoded audio and image checks](decoded.json)
 
 ```sh
 python -m scripts.check_factory_film
