@@ -1,0 +1,5262 @@
+{
+  "schema": "loadwise-station-handoff-film/1",
+  "mode": "RECORDED REPLAY",
+  "run_id": "handoff-cell-b-a86c894ab18f4370",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "profile": "low_centered",
+  "source_folder": "results/endurance-v2/shelf/conveyor",
+  "source_sha256": {
+    "contact-packets.json.gz": "7d5587f8c15516c638c9d4050205e0cbf3a7506c9031d96c73119d915822aa5e",
+    "contacts.json.gz": "4f1a64f7f67ad7bd0ee9b67fc844a4d5a869b1c4e0f04a8f90738191859de3c6",
+    "exchange.ndjson.gz": "b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d",
+    "poses.json.gz": "b8ecf42d38dce50e50df1d6ee0e8aec26ee4290c97c17dc1c4c08b1a3b65ae9e",
+    "receipt.json": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+    "trace.csv": "d43b5bca0251bb747d70c68de425babbcf3a2b90bd43c83e29bde672f48de0a9",
+    "trial.json": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+    "world.sdf": "2b3fc160fed86cc6affb4511eeb7f56e0b550974dcddee8c9b29157407412b1e"
+  },
+  "fixture": {
+    "shelf_size_m": [
+      0.68,
+      1.32,
+      0.05
+    ],
+    "pusher_size_m": [
+      0.27,
+      0.025,
+      0.075
+    ],
+    "case_size_m": [
+      0.38,
+      0.25,
+      0.16
+    ],
+    "powered": true,
+    "receiver": "conveyor",
+    "base_station_xy_m": [
+      5.45,
+      4.0
+    ]
+  },
+  "poses_per_frame": 12,
+  "capture_sources_sha256_lf": {
+    "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553",
+    "sim/endurance.py": "a973c70f32a8a4042571852eb23960964634c1316e8c1def5727013bf0da5761",
+    "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+    "isaac_bridge/endurance_scene.py": "06282775e6e5cf988a8e82d4da379e877c2fb6446254e1633ba97d59a899800f",
+    "isaac_bridge/capture_endurance.py": "2c799d712de48f91724cb1a9c4e7c59ccf598613419fe485acae5e21cdaff943",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "isaac_bridge/lifting_hardware.py": "5cb37ca7b7410a9c722e7f1512821c75a6e05f3677c8b444fa6b86b5298a27ac",
+    "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "operator_ui/export_studio_assets.py": "bdc1f47ef3746a4a145641300ce526a19495088e7aed7453a6e1ea9c221f17fc",
+    "results/replay-cameras/industrial/gallery.json": "29cd921d6c2d873b7022886183e8ddbce26bfcc8d443b3134da7f556384a2c64",
+    "isaac_bridge/handoff_fixture.py": "0655326942dd10c4cf0c9c80a1be612aacfc3a33484027f4dbdfb820465ae47f",
+    "isaac_bridge/handoff_camera.py": "868633dd0de9c3629cb949796194b698d65cdbf9c18b7f5f3bfd0809b1a23022",
+    "isaac_bridge/capture_station_handoff.py": "876c12168f441d9e4dd23a61f182442b2e95f981bf97fbf9d89fe26d9e29f6f8"
+  },
+  "optical_engine": "Isaac Sim 6.2.0, recorded Gazebo poses, physics paused",
+  "physics_authority": "QNX 8.0",
+  "source_dock": "curve-94ccedcb579aff4b",
+  "setup": "Post-dock experiment reinitialized level and at rest",
+  "camera": {
+    "eye_m": [
+      4.152232853567756,
+      0.9621196358972561,
+      1.965111492361647
+    ],
+    "target_m": [
+      4.969511435932203,
+      3.7748316401385353,
+      0.1607302066219587
+    ],
+    "focal_mm": 39.0,
+    "aperture_mm": 36.0,
+    "framing": {
+      "frame_count": 396,
+      "actors": 12,
+      "margin_fraction": 0.07,
+      "method": "Eight corners of each visible actor-local bound at every measured movie pose, plus the stationary drive."
+    }
+  },
+  "photo": {
+    "file": "handoff.jpg",
+    "sha256": "7919c6553e21906a2dffecfdd43435e3246b52da29b66b07c79b5885d26140a9",
+    "render_mode": "128-sample PathTracing",
+    "seq": 547,
+    "time_s": 10.92,
+    "phase": "CONVEY",
+    "receiver_contact": true,
+    "retreat_m": 0.006832462291544328,
+    "pusher_q_m": 6.143618489002981e-221,
+    "case_xyz_m": [
+      4.496321072,
+      3.91337666,
+      0.338999986
+    ]
+  },
+  "movie": {
+    "file": "handoff.mp4",
+    "sha256": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
+    "stream": {
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "15.840000",
+      "nb_read_frames": "396"
+    },
+    "render_mode": "RTX real time, native DLAA",
+    "sequence": [
+      {
+        "seq": 1,
+        "time_s": 0.0,
+        "phase": "WAIT",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 3,
+        "time_s": 0.04,
+        "phase": "WAIT",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 5,
+        "time_s": 0.08,
+        "phase": "WAIT",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 7,
+        "time_s": 0.12,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.0008525742584007737,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 9,
+        "time_s": 0.16,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.005179053637163776,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 11,
+        "time_s": 0.2,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.01045411548524626,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 13,
+        "time_s": 0.24,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.015693706022410672,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 15,
+        "time_s": 0.28,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.02089480715233157,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 17,
+        "time_s": 0.32,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.026093453238046724,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 19,
+        "time_s": 0.36,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.03129328016218773,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 21,
+        "time_s": 0.4,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.03649331321809828,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 23,
+        "time_s": 0.44,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.04169332284090104,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 25,
+        "time_s": 0.48,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.046893322561724134,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 27,
+        "time_s": 0.52,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.052093322179161135,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 29,
+        "time_s": 0.56,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.057293322152050026,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 31,
+        "time_s": 0.6,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.06249332216352188,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 33,
+        "time_s": 0.64,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.06769332216564483,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 35,
+        "time_s": 0.68,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.07289332216542897,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 37,
+        "time_s": 0.72,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.07809332216532945,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 39,
+        "time_s": 0.76,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.08329332216532774,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 41,
+        "time_s": 0.8,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.08849332216533128,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 43,
+        "time_s": 0.84,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.09369332216533165,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 45,
+        "time_s": 0.88,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0,
+        "pusher_q_m": 0.09889332216533159,
+        "case_xyz_m": [
+          5.452004815,
+          3.915605895,
+          0.339999413
+        ]
+      },
+      {
+        "seq": 47,
+        "time_s": 0.92,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 9.308315684464219e-06,
+        "pusher_q_m": 0.0994895478564329,
+        "case_xyz_m": [
+          5.451936758,
+          3.915585582,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 49,
+        "time_s": 0.96,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 3.5979429999777324e-05,
+        "pusher_q_m": 0.10008760579866223,
+        "case_xyz_m": [
+          5.451586312,
+          3.915508934,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 51,
+        "time_s": 1.0,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 6.362631927858686e-05,
+        "pusher_q_m": 0.10237872074476044,
+        "case_xyz_m": [
+          5.450294898,
+          3.915328406,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 53,
+        "time_s": 1.04,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 8.768569614847621e-05,
+        "pusher_q_m": 0.10681766107081422,
+        "case_xyz_m": [
+          5.447807416,
+          3.915016739,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 55,
+        "time_s": 1.08,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0001120607423579223,
+        "pusher_q_m": 0.1131270181670092,
+        "case_xyz_m": [
+          5.444279221,
+          3.914555407,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 57,
+        "time_s": 1.12,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.00021545675245704388,
+        "pusher_q_m": 0.1169790000753084,
+        "case_xyz_m": [
+          5.439698429,
+          3.914006658,
+          0.339999965
+        ]
+      },
+      {
+        "seq": 59,
+        "time_s": 1.16,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0005190006439406147,
+        "pusher_q_m": 0.12278269374136794,
+        "case_xyz_m": [
+          5.434196743,
+          3.913795772,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 61,
+        "time_s": 1.2,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.000789452118229228,
+        "pusher_q_m": 0.12942476360386243,
+        "case_xyz_m": [
+          5.428007417,
+          3.913754334,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 63,
+        "time_s": 1.24,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0008920592083643264,
+        "pusher_q_m": 0.13613335645716196,
+        "case_xyz_m": [
+          5.421367806,
+          3.913641995,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 65,
+        "time_s": 1.28,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0009740360401977455,
+        "pusher_q_m": 0.14294543580677624,
+        "case_xyz_m": [
+          5.41455556,
+          3.913560736,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 67,
+        "time_s": 1.32,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0010241439751310644,
+        "pusher_q_m": 0.14966439618026078,
+        "case_xyz_m": [
+          5.407836046,
+          3.913510642,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 69,
+        "time_s": 1.36,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.001056950373111043,
+        "pusher_q_m": 0.15606959059760708,
+        "case_xyz_m": [
+          5.401430471,
+          3.913477836,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 71,
+        "time_s": 1.4,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0010807735762679016,
+        "pusher_q_m": 0.16201307167118922,
+        "case_xyz_m": [
+          5.395486735,
+          3.913454013,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 73,
+        "time_s": 1.44,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.001098915050558702,
+        "pusher_q_m": 0.16743435410118027,
+        "case_xyz_m": [
+          5.390065282,
+          3.913435449,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 75,
+        "time_s": 1.48,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.001112392154614561,
+        "pusher_q_m": 0.17235960780416815,
+        "case_xyz_m": [
+          5.385139915,
+          3.913422126,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 77,
+        "time_s": 1.52,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.17688770882974314,
+        "case_xyz_m": [
+          5.380611738,
+          3.913416608,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 79,
+        "time_s": 1.56,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.1811667972049397,
+        "case_xyz_m": [
+          5.376332599,
+          3.913416588,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 81,
+        "time_s": 1.6,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.18536667460872341,
+        "case_xyz_m": [
+          5.372133471,
+          3.913417409,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 83,
+        "time_s": 1.64,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.18964769699278683,
+        "case_xyz_m": [
+          5.367852402,
+          3.913417386,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 85,
+        "time_s": 1.68,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.19414150982325593,
+        "case_xyz_m": [
+          5.363358558,
+          3.91341737,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 87,
+        "time_s": 1.72,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.19893145011849223,
+        "case_xyz_m": [
+          5.358568597,
+          3.91341736,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 89,
+        "time_s": 1.76,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2040460918823472,
+        "case_xyz_m": [
+          5.353453941,
+          3.913417353,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 91,
+        "time_s": 1.8,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.20946117336332123,
+        "case_xyz_m": [
+          5.34803885,
+          3.913417348,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 93,
+        "time_s": 1.84,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.21510936687418147,
+        "case_xyz_m": [
+          5.342390651,
+          3.913417345,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 95,
+        "time_s": 1.88,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.22089549948408366,
+        "case_xyz_m": [
+          5.336604513,
+          3.913417343,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 97,
+        "time_s": 1.92,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.22671427589180793,
+        "case_xyz_m": [
+          5.330785734,
+          3.913417342,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 99,
+        "time_s": 1.96,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.232467510275959,
+        "case_xyz_m": [
+          5.325032498,
+          3.913417341,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 101,
+        "time_s": 2.0,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2380782948417575,
+        "case_xyz_m": [
+          5.319421712,
+          3.91341734,
+          0.339999964
+        ]
+      },
+      {
+        "seq": 103,
+        "time_s": 2.04,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2435002938336308,
+        "case_xyz_m": [
+          5.313999711,
+          3.91341734,
+          0.339999963
+        ]
+      },
+      {
+        "seq": 105,
+        "time_s": 2.08,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.24872130528893535,
+        "case_xyz_m": [
+          5.308778699,
+          3.913417339,
+          0.339999962
+        ]
+      },
+      {
+        "seq": 107,
+        "time_s": 2.12,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.25376120290818444,
+        "case_xyz_m": [
+          5.3037388,
+          3.913417339,
+          0.339999961
+        ]
+      },
+      {
+        "seq": 109,
+        "time_s": 2.16,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2586652193769003,
+        "case_xyz_m": [
+          5.298834784,
+          3.913417339,
+          0.33999996
+        ]
+      },
+      {
+        "seq": 111,
+        "time_s": 2.2,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.26349413108373926,
+        "case_xyz_m": [
+          5.294005872,
+          3.913417338,
+          0.33999996
+        ]
+      },
+      {
+        "seq": 113,
+        "time_s": 2.24,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2683131975937717,
+        "case_xyz_m": [
+          5.289186805,
+          3.913417338,
+          0.339999959
+        ]
+      },
+      {
+        "seq": 115,
+        "time_s": 2.28,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.273181686989643,
+        "case_xyz_m": [
+          5.284318316,
+          3.913417338,
+          0.339999959
+        ]
+      },
+      {
+        "seq": 117,
+        "time_s": 2.32,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.27814451847909655,
+        "case_xyz_m": [
+          5.279355485,
+          3.913417337,
+          0.339999958
+        ]
+      },
+      {
+        "seq": 119,
+        "time_s": 2.36,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.28322705465089065,
+        "case_xyz_m": [
+          5.274272949,
+          3.913417337,
+          0.339999958
+        ]
+      },
+      {
+        "seq": 121,
+        "time_s": 2.4,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2884334765499145,
+        "case_xyz_m": [
+          5.269066527,
+          3.913417337,
+          0.339999958
+        ]
+      },
+      {
+        "seq": 123,
+        "time_s": 2.44,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.29374857772392426,
+        "case_xyz_m": [
+          5.263751425,
+          3.913417337,
+          0.339999957
+        ]
+      },
+      {
+        "seq": 125,
+        "time_s": 2.48,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.2991423114709427,
+        "case_xyz_m": [
+          5.258357691,
+          3.913417336,
+          0.339999956
+        ]
+      },
+      {
+        "seq": 127,
+        "time_s": 2.52,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.3045760806974085,
+        "case_xyz_m": [
+          5.252923922,
+          3.913417336,
+          0.339999956
+        ]
+      },
+      {
+        "seq": 129,
+        "time_s": 2.56,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.3100096103929784,
+        "case_xyz_m": [
+          5.247490392,
+          3.913417336,
+          0.339999955
+        ]
+      },
+      {
+        "seq": 131,
+        "time_s": 2.6,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.31540728707339677,
+        "case_xyz_m": [
+          5.242092714,
+          3.913417336,
+          0.339999954
+        ]
+      },
+      {
+        "seq": 133,
+        "time_s": 2.64,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.32074305880563886,
+        "case_xyz_m": [
+          5.236756942,
+          3.913417336,
+          0.339999953
+        ]
+      },
+      {
+        "seq": 135,
+        "time_s": 2.68,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.32600331318212816,
+        "case_xyz_m": [
+          5.231496687,
+          3.913417336,
+          0.339999952
+        ]
+      },
+      {
+        "seq": 137,
+        "time_s": 2.72,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.3311875263516217,
+        "case_xyz_m": [
+          5.226312473,
+          3.913417336,
+          0.33999995
+        ]
+      },
+      {
+        "seq": 139,
+        "time_s": 2.76,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.33630683992238686,
+        "case_xyz_m": [
+          5.221193158,
+          3.913417335,
+          0.339999949
+        ]
+      },
+      {
+        "seq": 141,
+        "time_s": 2.8,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.3413810209422728,
+        "case_xyz_m": [
+          5.216118976,
+          3.913417335,
+          0.339999947
+        ]
+      },
+      {
+        "seq": 143,
+        "time_s": 2.84,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.3464344545805645,
+        "case_xyz_m": [
+          5.211065541,
+          3.913417335,
+          0.339999945
+        ]
+      },
+      {
+        "seq": 145,
+        "time_s": 2.88,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011177905600145976,
+        "pusher_q_m": 0.35149189217400517,
+        "case_xyz_m": [
+          5.206008102,
+          3.913417335,
+          0.339999943
+        ]
+      },
+      {
+        "seq": 147,
+        "time_s": 2.92,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0011331915080767807,
+        "pusher_q_m": 0.3565714140181365,
+        "case_xyz_m": [
+          5.200925748,
+          3.913431288,
+          0.339999911
+        ]
+      },
+      {
+        "seq": 149,
+        "time_s": 2.96,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.0012425071764918805,
+        "pusher_q_m": 0.36150548943885347,
+        "case_xyz_m": [
+          5.195784225,
+          3.913482401,
+          0.339968379
+        ]
+      },
+      {
+        "seq": 151,
+        "time_s": 3.0,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0014153258146056835,
+        "pusher_q_m": 0.3665792353315692,
+        "case_xyz_m": [
+          5.190480076,
+          3.913505495,
+          0.339900503
+        ]
+      },
+      {
+        "seq": 153,
+        "time_s": 3.04,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.001617102126235448,
+        "pusher_q_m": 0.3720482023872605,
+        "case_xyz_m": [
+          5.185025946,
+          3.913505588,
+          0.339874643
+        ]
+      },
+      {
+        "seq": 155,
+        "time_s": 3.08,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.001829078734986389,
+        "pusher_q_m": 0.37761212151736057,
+        "case_xyz_m": [
+          5.179476883,
+          3.913505487,
+          0.339847656
+        ]
+      },
+      {
+        "seq": 157,
+        "time_s": 3.12,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.002046576939357614,
+        "pusher_q_m": 0.3831978712924755,
+        "case_xyz_m": [
+          5.173905233,
+          3.913505144,
+          0.339821101
+        ]
+      },
+      {
+        "seq": 159,
+        "time_s": 3.16,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.002265526298307563,
+        "pusher_q_m": 0.3887386262515749,
+        "case_xyz_m": [
+          5.168377662,
+          3.913504683,
+          0.339795661
+        ]
+      },
+      {
+        "seq": 161,
+        "time_s": 3.2,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0024828005937518327,
+        "pusher_q_m": 0.3941828147394624,
+        "case_xyz_m": [
+          5.162945681,
+          3.913504202,
+          0.339771706
+        ]
+      },
+      {
+        "seq": 163,
+        "time_s": 3.24,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0026964602901773382,
+        "pusher_q_m": 0.39950015350933277,
+        "case_xyz_m": [
+          5.157639589,
+          3.913503725,
+          0.339749365
+        ]
+      },
+      {
+        "seq": 165,
+        "time_s": 3.28,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.002905719836548304,
+        "pusher_q_m": 0.404683728234484,
+        "case_xyz_m": [
+          5.152466375,
+          3.913503261,
+          0.339728597
+        ]
+      },
+      {
+        "seq": 167,
+        "time_s": 3.32,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0031108290772370317,
+        "pusher_q_m": 0.4097482614748369,
+        "case_xyz_m": [
+          5.147411429,
+          3.913502817,
+          0.339709251
+        ]
+      },
+      {
+        "seq": 169,
+        "time_s": 3.36,
+        "phase": "TRANSFER",
+        "receiver_contact": false,
+        "retreat_m": 0.00331283553677153,
+        "pusher_q_m": 0.41472528330405545,
+        "case_xyz_m": [
+          5.142443346,
+          3.913502391,
+          0.339691119
+        ]
+      },
+      {
+        "seq": 171,
+        "time_s": 3.4,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.003513273099241321,
+        "pusher_q_m": 0.4196563048551232,
+        "case_xyz_m": [
+          5.137520741,
+          3.913501982,
+          0.33967398
+        ]
+      },
+      {
+        "seq": 173,
+        "time_s": 3.44,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.003713829029562188,
+        "pusher_q_m": 0.4245852704668888,
+        "case_xyz_m": [
+          5.132599779,
+          3.913501588,
+          0.33965763
+        ]
+      },
+      {
+        "seq": 175,
+        "time_s": 3.48,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.00391603893494441,
+        "pusher_q_m": 0.4295515249827982,
+        "case_xyz_m": [
+          5.127641203,
+          3.913501207,
+          0.339641908
+        ]
+      },
+      {
+        "seq": 177,
+        "time_s": 3.52,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.00412104972007965,
+        "pusher_q_m": 0.43458430968004497,
+        "case_xyz_m": [
+          5.122615831,
+          3.913500836,
+          0.339626701
+        ]
+      },
+      {
+        "seq": 179,
+        "time_s": 3.56,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.004329476134518728,
+        "pusher_q_m": 0.4396994485340571,
+        "case_xyz_m": [
+          5.11750787,
+          3.913500474,
+          0.339611952
+        ]
+      },
+      {
+        "seq": 181,
+        "time_s": 3.6,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.004541359846014448,
+        "pusher_q_m": 0.4448984747090685,
+        "case_xyz_m": [
+          5.112315798,
+          3.913500123,
+          0.339597645
+        ]
+      },
+      {
+        "seq": 183,
+        "time_s": 3.64,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.004756223830192141,
+        "pusher_q_m": 0.45017004528004345,
+        "case_xyz_m": [
+          5.10705095,
+          3.913499782,
+          0.3395838
+        ]
+      },
+      {
+        "seq": 185,
+        "time_s": 3.68,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.004973201609856925,
+        "pusher_q_m": 0.45549316054396655,
+        "case_xyz_m": [
+          5.10173431,
+          3.913499453,
+          0.339570451
+        ]
+      },
+      {
+        "seq": 187,
+        "time_s": 3.72,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.005191212185062799,
+        "pusher_q_m": 0.46084148533000907,
+        "case_xyz_m": [
+          5.096392195,
+          3.913499137,
+          0.339557637
+        ]
+      },
+      {
+        "seq": 189,
+        "time_s": 3.76,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.005409148170938405,
+        "pusher_q_m": 0.4661879836599901,
+        "case_xyz_m": [
+          5.091051629,
+          3.913498835,
+          0.339545388
+        ]
+      },
+      {
+        "seq": 191,
+        "time_s": 3.8,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.005622264912172437,
+        "pusher_q_m": 0.4715128275254289,
+        "case_xyz_m": [
+          5.085734656,
+          3.913500702,
+          0.339528315
+        ]
+      },
+      {
+        "seq": 193,
+        "time_s": 3.84,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.005831350682429903,
+        "pusher_q_m": 0.4767920094630991,
+        "case_xyz_m": [
+          5.080460074,
+          3.913500646,
+          0.339519069
+        ]
+      },
+      {
+        "seq": 195,
+        "time_s": 3.88,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006040310043998076,
+        "pusher_q_m": 0.4820201692252723,
+        "case_xyz_m": [
+          5.075236506,
+          3.91350053,
+          0.33950974
+        ]
+      },
+      {
+        "seq": 197,
+        "time_s": 3.92,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006249663567556407,
+        "pusher_q_m": 0.48719417223041245,
+        "case_xyz_m": [
+          5.070063043,
+          3.913497106,
+          0.339500547
+        ]
+      },
+      {
+        "seq": 199,
+        "time_s": 3.96,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006440217616115351,
+        "pusher_q_m": 0.492582905361971,
+        "case_xyz_m": [
+          5.064925869,
+          3.913468269,
+          0.338976844
+        ]
+      },
+      {
+        "seq": 201,
+        "time_s": 4.0,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006570813187196212,
+        "pusher_q_m": 0.4975901005392317,
+        "case_xyz_m": [
+          5.059915772,
+          3.913412079,
+          0.338984963
+        ]
+      },
+      {
+        "seq": 203,
+        "time_s": 4.04,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006658377439917373,
+        "pusher_q_m": 0.5025512647244382,
+        "case_xyz_m": [
+          5.054952666,
+          3.913376711,
+          0.338990126
+        ]
+      },
+      {
+        "seq": 205,
+        "time_s": 4.08,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006717089219280492,
+        "pusher_q_m": 0.5075095272751057,
+        "case_xyz_m": [
+          5.049993104,
+          3.913376695,
+          0.33899339
+        ]
+      },
+      {
+        "seq": 207,
+        "time_s": 4.12,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006756455432423536,
+        "pusher_q_m": 0.5125022521016891,
+        "case_xyz_m": [
+          5.04499951,
+          3.913376683,
+          0.338995574
+        ]
+      },
+      {
+        "seq": 209,
+        "time_s": 4.16,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006782850454925882,
+        "pusher_q_m": 0.5175569624121638,
+        "case_xyz_m": [
+          5.039944218,
+          3.913376676,
+          0.338997034
+        ]
+      },
+      {
+        "seq": 211,
+        "time_s": 4.2,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006799823326217869,
+        "pusher_q_m": 0.5226886113715283,
+        "case_xyz_m": [
+          5.03481218,
+          3.913376671,
+          0.338998011
+        ]
+      },
+      {
+        "seq": 213,
+        "time_s": 4.24,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006812367029545463,
+        "pusher_q_m": 0.5278987266911652,
+        "case_xyz_m": [
+          5.029601804,
+          3.913376668,
+          0.338998665
+        ]
+      },
+      {
+        "seq": 215,
+        "time_s": 4.28,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006819941077675473,
+        "pusher_q_m": 0.5331767079564546,
+        "case_xyz_m": [
+          5.024323649,
+          3.913376665,
+          0.338999102
+        ]
+      },
+      {
+        "seq": 217,
+        "time_s": 4.32,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006825215903020876,
+        "pusher_q_m": 0.5385028296579419,
+        "case_xyz_m": [
+          5.018997411,
+          3.913376664,
+          0.338999395
+        ]
+      },
+      {
+        "seq": 219,
+        "time_s": 4.36,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006828305185163863,
+        "pusher_q_m": 0.5438522945134824,
+        "case_xyz_m": [
+          5.013647868,
+          3.913376663,
+          0.338999591
+        ]
+      },
+      {
+        "seq": 221,
+        "time_s": 4.4,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006830379362075867,
+        "pusher_q_m": 0.5491995970410581,
+        "case_xyz_m": [
+          5.008300513,
+          3.913376662,
+          0.338999721
+        ]
+      },
+      {
+        "seq": 223,
+        "time_s": 4.44,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832429536258289,
+        "pusher_q_m": 0.5545224952400148,
+        "case_xyz_m": [
+          5.00297758,
+          3.913376662,
+          0.338999809
+        ]
+      },
+      {
+        "seq": 225,
+        "time_s": 4.48,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5598050288616742,
+        "case_xyz_m": [
+          4.997695023,
+          3.913376661,
+          0.338999868
+        ]
+      },
+      {
+        "seq": 227,
+        "time_s": 4.52,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5650392328700404,
+        "case_xyz_m": [
+          4.992460803,
+          3.913376661,
+          0.338999907
+        ]
+      },
+      {
+        "seq": 229,
+        "time_s": 4.56,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5702254342521121,
+        "case_xyz_m": [
+          4.987274592,
+          3.913376661,
+          0.338999933
+        ]
+      },
+      {
+        "seq": 231,
+        "time_s": 4.6,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5753712494502403,
+        "case_xyz_m": [
+          4.982128769,
+          3.913376661,
+          0.338999951
+        ]
+      },
+      {
+        "seq": 233,
+        "time_s": 4.64,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5804895845699845,
+        "case_xyz_m": [
+          4.97701043,
+          3.913376661,
+          0.338999962
+        ]
+      },
+      {
+        "seq": 235,
+        "time_s": 4.68,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5855960580286635,
+        "case_xyz_m": [
+          4.971903953,
+          3.913376661,
+          0.33899997
+        ]
+      },
+      {
+        "seq": 237,
+        "time_s": 4.72,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833443690638319,
+        "pusher_q_m": 0.5907063052920519,
+        "case_xyz_m": [
+          4.966793704,
+          3.913376661,
+          0.338999975
+        ]
+      },
+      {
+        "seq": 239,
+        "time_s": 4.76,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832428093253462,
+        "pusher_q_m": 0.5958335905638895,
+        "case_xyz_m": [
+          4.961666417,
+          3.913376661,
+          0.338999979
+        ]
+      },
+      {
+        "seq": 241,
+        "time_s": 4.8,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6009870546641947,
+        "case_xyz_m": [
+          4.956512952,
+          3.913376661,
+          0.338999981
+        ]
+      },
+      {
+        "seq": 243,
+        "time_s": 4.84,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.606170793436739,
+        "case_xyz_m": [
+          4.951329213,
+          3.913376661,
+          0.338999983
+        ]
+      },
+      {
+        "seq": 245,
+        "time_s": 4.88,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6113838119577397,
+        "case_xyz_m": [
+          4.946116194,
+          3.913376661,
+          0.338999984
+        ]
+      },
+      {
+        "seq": 247,
+        "time_s": 4.92,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6166207609577059,
+        "case_xyz_m": [
+          4.940879245,
+          3.913376661,
+          0.338999985
+        ]
+      },
+      {
+        "seq": 249,
+        "time_s": 4.96,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6218732532366937,
+        "case_xyz_m": [
+          4.935626752,
+          3.91337666,
+          0.338999985
+        ]
+      },
+      {
+        "seq": 251,
+        "time_s": 5.0,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6271314925582614,
+        "case_xyz_m": [
+          4.930368513,
+          3.91337666,
+          0.338999985
+        ]
+      },
+      {
+        "seq": 253,
+        "time_s": 5.04,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831418039517256,
+        "pusher_q_m": 0.6323859305379455,
+        "case_xyz_m": [
+          4.925114075,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 255,
+        "time_s": 5.08,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832435284577443,
+        "pusher_q_m": 0.637628695438637,
+        "case_xyz_m": [
+          4.91987131,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 257,
+        "time_s": 5.12,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.6428546010045098,
+        "case_xyz_m": [
+          4.914645404,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 259,
+        "time_s": 5.16,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.6480616295923763,
+        "case_xyz_m": [
+          4.909438375,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 261,
+        "time_s": 5.2,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.6532508762342075,
+        "case_xyz_m": [
+          4.904249129,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 263,
+        "time_s": 5.24,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.6584260240716817,
+        "case_xyz_m": [
+          4.899073981,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 265,
+        "time_s": 5.28,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.6635924850377584,
+        "case_xyz_m": [
+          4.89390752,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 267,
+        "time_s": 5.32,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833441091474324,
+        "pusher_q_m": 0.668756375370493,
+        "case_xyz_m": [
+          4.88874363,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 269,
+        "time_s": 5.36,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832440406070006,
+        "pusher_q_m": 0.6739235012807279,
+        "case_xyz_m": [
+          4.883576504,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 271,
+        "time_s": 5.4,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832440406070006,
+        "pusher_q_m": 0.6790985084170129,
+        "case_xyz_m": [
+          4.878401497,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 273,
+        "time_s": 5.44,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.6842843061253898,
+        "case_xyz_m": [
+          4.873215699,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 275,
+        "time_s": 5.48,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.6894818228159408,
+        "case_xyz_m": [
+          4.868018182,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 277,
+        "time_s": 5.52,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.6946900917496631,
+        "case_xyz_m": [
+          4.862809913,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 279,
+        "time_s": 5.56,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.6999066162095383,
+        "case_xyz_m": [
+          4.857593389,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 281,
+        "time_s": 5.6,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.7051279262404848,
+        "case_xyz_m": [
+          4.852372079,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 283,
+        "time_s": 5.64,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006831431109348696,
+        "pusher_q_m": 0.7103502199905429,
+        "case_xyz_m": [
+          4.847149785,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 285,
+        "time_s": 5.68,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0068324460273681,
+        "pusher_q_m": 0.7155699820575452,
+        "case_xyz_m": [
+          4.841930023,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 287,
+        "time_s": 5.72,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.0068324460273681,
+        "pusher_q_m": 0.7207844871106204,
+        "case_xyz_m": [
+          4.836715518,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 289,
+        "time_s": 5.76,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7259921250989462,
+        "case_xyz_m": [
+          4.83150788,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 291,
+        "time_s": 5.8,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7311925189027844,
+        "case_xyz_m": [
+          4.826307486,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 293,
+        "time_s": 5.84,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.736386440305872,
+        "case_xyz_m": [
+          4.821113565,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 295,
+        "time_s": 5.88,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7415755602730286,
+        "case_xyz_m": [
+          4.815924445,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 297,
+        "time_s": 5.92,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7467620906727639,
+        "case_xyz_m": [
+          4.810737914,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 299,
+        "time_s": 5.96,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7519483845905442,
+        "case_xyz_m": [
+          4.805551621,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 301,
+        "time_s": 6.0,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7571365609875828,
+        "case_xyz_m": [
+          4.800363444,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 303,
+        "time_s": 6.04,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449251474111,
+        "pusher_q_m": 0.7623282081935017,
+        "case_xyz_m": [
+          4.795171797,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 305,
+        "time_s": 6.08,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7675242024325473,
+        "case_xyz_m": [
+          4.789975803,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 307,
+        "time_s": 6.12,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7727246558698068,
+        "case_xyz_m": [
+          4.784775349,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 309,
+        "time_s": 6.16,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7779289872331648,
+        "case_xyz_m": [
+          4.779571018,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 311,
+        "time_s": 6.2,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7831360901568393,
+        "case_xyz_m": [
+          4.774363915,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 313,
+        "time_s": 6.24,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7883445623323168,
+        "case_xyz_m": [
+          4.769155443,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 315,
+        "time_s": 6.28,
+        "phase": "TRANSFER",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.7935529535112088,
+        "case_xyz_m": [
+          4.763947052,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 317,
+        "time_s": 6.32,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832443666797694,
+        "pusher_q_m": 0.798759992345312,
+        "case_xyz_m": [
+          4.758740013,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 319,
+        "time_s": 6.36,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833447705660856,
+        "pusher_q_m": 0.8037026711723518,
+        "case_xyz_m": [
+          4.753797333,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 321,
+        "time_s": 6.4,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.8075457095822417,
+        "case_xyz_m": [
+          4.749788248,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 323,
+        "time_s": 6.44,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.80866010798702,
+        "case_xyz_m": [
+          4.7470223,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 325,
+        "time_s": 6.48,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.8086448016326468,
+        "case_xyz_m": [
+          4.745511604,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 327,
+        "time_s": 6.52,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.8086021628889105,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 329,
+        "time_s": 6.56,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.8085985575499578,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 331,
+        "time_s": 6.6,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.808599779066314,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 333,
+        "time_s": 6.64,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834460171893042,
+        "pusher_q_m": 0.8086000316436087,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 335,
+        "time_s": 6.68,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833447964670114,
+        "pusher_q_m": 0.8086000112514999,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 337,
+        "time_s": 6.72,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833447964670114,
+        "pusher_q_m": 0.8012261579062043,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 339,
+        "time_s": 6.76,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.7875859093363261,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 341,
+        "time_s": 6.8,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.7733764701758323,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 343,
+        "time_s": 6.84,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.7593427038892983,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 345,
+        "time_s": 6.88,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.7453471333966089,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 347,
+        "time_s": 6.92,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.731348813231887,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 349,
+        "time_s": 6.96,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832442014046425,
+        "pusher_q_m": 0.717348814003995,
+        "case_xyz_m": [
+          4.745201493,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 351,
+        "time_s": 7.0,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068334562069787275,
+        "pusher_q_m": 0.7033487520629103,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.339009793
+        ]
+      },
+      {
+        "seq": 353,
+        "time_s": 7.04,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068334562069787275,
+        "pusher_q_m": 0.6893487459760532,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 355,
+        "time_s": 7.08,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.6753487476674652,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 357,
+        "time_s": 7.12,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.6613487480576156,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 359,
+        "time_s": 7.16,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.6473487480333313,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 361,
+        "time_s": 7.2,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.6333487480165526,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 363,
+        "time_s": 7.24,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.619348748015808,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 365,
+        "time_s": 7.28,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834458491304929,
+        "pusher_q_m": 0.6053487480163547,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 367,
+        "time_s": 7.32,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833440361718068,
+        "pusher_q_m": 0.5913487480164358,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 369,
+        "time_s": 7.36,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833440361718068,
+        "pusher_q_m": 0.5773487480164234,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 371,
+        "time_s": 7.4,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.5633487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 373,
+        "time_s": 7.44,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.5493487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 375,
+        "time_s": 7.48,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.5353487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 377,
+        "time_s": 7.52,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.5213487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 379,
+        "time_s": 7.56,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.5073487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 381,
+        "time_s": 7.6,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832439628169151,
+        "pusher_q_m": 0.4933487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 383,
+        "time_s": 7.64,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833449543989456,
+        "pusher_q_m": 0.4793487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 385,
+        "time_s": 7.68,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.4653487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 387,
+        "time_s": 7.72,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.4513487480164193,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 389,
+        "time_s": 7.76,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.43734874801641926,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 391,
+        "time_s": 7.8,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.42334874801641925,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 393,
+        "time_s": 7.84,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.40934874801641924,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 395,
+        "time_s": 7.88,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.3953487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 397,
+        "time_s": 7.92,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068344586700836985,
+        "pusher_q_m": 0.3813487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 399,
+        "time_s": 7.96,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833452985075095,
+        "pusher_q_m": 0.3673487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 401,
+        "time_s": 8.0,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.3533487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 403,
+        "time_s": 8.04,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.3393487480164192,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 405,
+        "time_s": 8.08,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.32534874801641916,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 407,
+        "time_s": 8.12,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.31134874801641915,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 409,
+        "time_s": 8.16,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.29734874801641914,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 411,
+        "time_s": 8.2,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.2833487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 413,
+        "time_s": 8.24,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832448895774057,
+        "pusher_q_m": 0.2693487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 415,
+        "time_s": 8.28,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833453300539194,
+        "pusher_q_m": 0.2553487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 417,
+        "time_s": 8.32,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006833453300539194,
+        "pusher_q_m": 0.2413487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 419,
+        "time_s": 8.36,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.2273487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 421,
+        "time_s": 8.4,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.2133487480164191,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 423,
+        "time_s": 8.44,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.19934874801641908,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 425,
+        "time_s": 8.48,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.18534874801641907,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 427,
+        "time_s": 8.52,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.17134874801641906,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 429,
+        "time_s": 8.56,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.15734874801641904,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 431,
+        "time_s": 8.6,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006834464191613154,
+        "pusher_q_m": 0.14334874801641903,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 433,
+        "time_s": 8.64,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.0068334496481918805,
+        "pusher_q_m": 0.12934874801641902,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 435,
+        "time_s": 8.68,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.11534874801641902,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 437,
+        "time_s": 8.72,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.101348748016419,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 439,
+        "time_s": 8.76,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.08734874801641898,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 441,
+        "time_s": 8.8,
+        "phase": "SETTLE",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.07334874801641897,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 443,
+        "time_s": 8.84,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.05934874801641896,
+        "case_xyz_m": [
+          4.745200991,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 445,
+        "time_s": 8.88,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.045348748016418944,
+        "case_xyz_m": [
+          4.744075188,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 447,
+        "time_s": 8.92,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832436363760408,
+        "pusher_q_m": 0.03134874801641893,
+        "case_xyz_m": [
+          4.74084387,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 449,
+        "time_s": 8.96,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833456642872271,
+        "pusher_q_m": 0.017348748016418947,
+        "case_xyz_m": [
+          4.73643634,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 451,
+        "time_s": 9.0,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 0.004463652815864878,
+        "case_xyz_m": [
+          4.731673313,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 453,
+        "time_s": 9.04,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 1.951804672264476e-14,
+        "case_xyz_m": [
+          4.726809167,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 455,
+        "time_s": 9.08,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 1.3114292801552172e-13,
+        "case_xyz_m": [
+          4.721916259,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 457,
+        "time_s": 9.12,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 1.2106294294628337e-14,
+        "case_xyz_m": [
+          4.717015169,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 459,
+        "time_s": 9.16,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 2.8181675145863124e-24,
+        "case_xyz_m": [
+          4.712111752,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 461,
+        "time_s": 9.2,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 6.940621907712109e-25,
+        "case_xyz_m": [
+          4.707207673,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 463,
+        "time_s": 9.24,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834461109141987,
+        "pusher_q_m": 1.6747965709844858e-35,
+        "case_xyz_m": [
+          4.702303406,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 465,
+        "time_s": 9.28,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833453481969176,
+        "pusher_q_m": 1.9603176047439814e-35,
+        "case_xyz_m": [
+          4.697399085,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 467,
+        "time_s": 9.32,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 1.2990474726259776e-36,
+        "case_xyz_m": [
+          4.692494749,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 469,
+        "time_s": 9.36,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 3.802528425275411e-46,
+        "case_xyz_m": [
+          4.687590409,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 471,
+        "time_s": 9.4,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 7.622791018610721e-47,
+        "case_xyz_m": [
+          4.682686067,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 473,
+        "time_s": 9.44,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 3.561893266275827e-57,
+        "case_xyz_m": [
+          4.677781726,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 475,
+        "time_s": 9.48,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 2.348179553830644e-57,
+        "case_xyz_m": [
+          4.672877384,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 477,
+        "time_s": 9.52,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 9.817252948346155e-59,
+        "case_xyz_m": [
+          4.667973042,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 479,
+        "time_s": 9.56,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832452464527794,
+        "pusher_q_m": 4.984164039349976e-68,
+        "case_xyz_m": [
+          4.6630687,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 481,
+        "time_s": 9.6,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833462840473814,
+        "pusher_q_m": 8.152319894998453e-69,
+        "case_xyz_m": [
+          4.658164358,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 483,
+        "time_s": 9.64,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833462840473814,
+        "pusher_q_m": 6.043450282157284e-79,
+        "case_xyz_m": [
+          4.653260016,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 485,
+        "time_s": 9.68,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 2.764466739211195e-79,
+        "case_xyz_m": [
+          4.648355674,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 487,
+        "time_s": 9.72,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 4.727409226404614e-81,
+        "case_xyz_m": [
+          4.643451332,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 489,
+        "time_s": 9.76,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 6.378268670288877e-90,
+        "case_xyz_m": [
+          4.63854699,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 491,
+        "time_s": 9.8,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 8.433690021965878e-91,
+        "case_xyz_m": [
+          4.633642648,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 493,
+        "time_s": 9.84,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 9.22785725747151e-101,
+        "case_xyz_m": [
+          4.628738306,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 495,
+        "time_s": 9.88,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": 3.1970946108196546e-101,
+        "case_xyz_m": [
+          4.623833964,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 497,
+        "time_s": 9.92,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834466362111602,
+        "pusher_q_m": -1.42552170959038e-112,
+        "case_xyz_m": [
+          4.618929622,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 499,
+        "time_s": 9.96,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 7.994158611584283e-112,
+        "case_xyz_m": [
+          4.61402528,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 501,
+        "time_s": 10.0,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 8.345228431475204e-113,
+        "case_xyz_m": [
+          4.609120938,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 503,
+        "time_s": 10.04,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 1.3228741606162409e-122,
+        "case_xyz_m": [
+          4.604216596,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 505,
+        "time_s": 10.08,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 3.6279012802394255e-123,
+        "case_xyz_m": [
+          4.599312254,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 507,
+        "time_s": 10.12,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 5.096874882938515e-134,
+        "case_xyz_m": [
+          4.594407912,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 509,
+        "time_s": 10.16,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 9.83224082585671e-134,
+        "case_xyz_m": [
+          4.58950357,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 511,
+        "time_s": 10.2,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833458830733274,
+        "pusher_q_m": 7.735069742004511e-135,
+        "case_xyz_m": [
+          4.584599228,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 513,
+        "time_s": 10.24,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834473857070922,
+        "pusher_q_m": 1.81606048392645e-144,
+        "case_xyz_m": [
+          4.579694886,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 515,
+        "time_s": 10.28,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 4.0311217943612206e-145,
+        "case_xyz_m": [
+          4.574790544,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 517,
+        "time_s": 10.32,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 1.409243316201544e-155,
+        "case_xyz_m": [
+          4.569886202,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 519,
+        "time_s": 10.36,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 1.1880205332311157e-155,
+        "case_xyz_m": [
+          4.56498186,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 521,
+        "time_s": 10.4,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 6.41714497524304e-157,
+        "case_xyz_m": [
+          4.560077518,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 523,
+        "time_s": 10.44,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 2.4132537895179573e-166,
+        "case_xyz_m": [
+          4.555173176,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 525,
+        "time_s": 10.48,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 4.371651749167205e-167,
+        "case_xyz_m": [
+          4.550268834,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 527,
+        "time_s": 10.52,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006835485056390755,
+        "pusher_q_m": 2.6089173065839616e-177,
+        "case_xyz_m": [
+          4.545364492,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 529,
+        "time_s": 10.56,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006834476314525162,
+        "pusher_q_m": 1.4108336886210681e-177,
+        "case_xyz_m": [
+          4.54046015,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 531,
+        "time_s": 10.6,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833462450571037,
+        "pusher_q_m": 4.1674543575037036e-179,
+        "case_xyz_m": [
+          4.535555808,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 533,
+        "time_s": 10.64,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833462450571037,
+        "pusher_q_m": 3.1239607415283326e-188,
+        "case_xyz_m": [
+          4.530651466,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 535,
+        "time_s": 10.68,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 4.603122666298934e-189,
+        "case_xyz_m": [
+          4.525747124,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 537,
+        "time_s": 10.72,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 4.1665154917738225e-199,
+        "case_xyz_m": [
+          4.520842782,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 539,
+        "time_s": 10.76,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 1.6463855520516007e-199,
+        "case_xyz_m": [
+          4.51593844,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 541,
+        "time_s": 10.8,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 7.2096486073465755e-202,
+        "case_xyz_m": [
+          4.511034098,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 543,
+        "time_s": 10.84,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 3.955138836906644e-210,
+        "case_xyz_m": [
+          4.506129756,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 545,
+        "time_s": 10.88,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 4.665809570631602e-211,
+        "case_xyz_m": [
+          4.501225414,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 547,
+        "time_s": 10.92,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462291544328,
+        "pusher_q_m": 6.143618489002981e-221,
+        "case_xyz_m": [
+          4.496321072,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 549,
+        "time_s": 10.96,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 1.886418457597996e-221,
+        "case_xyz_m": [
+          4.49141673,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 551,
+        "time_s": 11.0,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 8.604932744874231e-233,
+        "case_xyz_m": [
+          4.486512388,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 553,
+        "time_s": 11.04,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 4.909708792707961e-232,
+        "case_xyz_m": [
+          4.481608046,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 555,
+        "time_s": 11.08,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 4.484423469327674e-233,
+        "case_xyz_m": [
+          4.476703704,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 557,
+        "time_s": 11.12,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 8.603613041830518e-243,
+        "case_xyz_m": [
+          4.471799362,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 559,
+        "time_s": 11.16,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 2.118909711849254e-243,
+        "case_xyz_m": [
+          4.46689502,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 561,
+        "time_s": 11.2,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 5.113004272112454e-254,
+        "case_xyz_m": [
+          4.461990678,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 563,
+        "time_s": 11.24,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006833470376851558,
+        "pusher_q_m": 5.984674474143092e-254,
+        "case_xyz_m": [
+          4.457086336,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 565,
+        "time_s": 11.28,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.0068324613180146265,
+        "pusher_q_m": 3.9658758516021685e-255,
+        "case_xyz_m": [
+          4.452181994,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 567,
+        "time_s": 11.32,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.0068324613180146265,
+        "pusher_q_m": 1.160877982254576e-264,
+        "case_xyz_m": [
+          4.447277652,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 569,
+        "time_s": 11.36,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 2.3271700477011412e-265,
+        "case_xyz_m": [
+          4.44237331,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 571,
+        "time_s": 11.4,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 1.0874141953241575e-275,
+        "case_xyz_m": [
+          4.437468968,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 573,
+        "time_s": 11.44,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 7.1687824118187835e-276,
+        "case_xyz_m": [
+          4.432564626,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 575,
+        "time_s": 11.48,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 2.997119626293955e-277,
+        "case_xyz_m": [
+          4.427660284,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 577,
+        "time_s": 11.52,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 1.5216206201904032e-286,
+        "case_xyz_m": [
+          4.422755942,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 579,
+        "time_s": 11.56,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 2.4888302143915625e-287,
+        "case_xyz_m": [
+          4.4178516,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 581,
+        "time_s": 11.6,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 1.8450109219675668e-297,
+        "case_xyz_m": [
+          4.412947258,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 583,
+        "time_s": 11.64,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006831457580585898,
+        "pusher_q_m": 8.439667886934355e-298,
+        "case_xyz_m": [
+          4.408042916,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 585,
+        "time_s": 11.68,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 1.4432354446727083e-299,
+        "case_xyz_m": [
+          4.403138574,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 587,
+        "time_s": 11.72,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 1.9472279547754203e-308,
+        "case_xyz_m": [
+          4.398234232,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 589,
+        "time_s": 11.76,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 2.574729573431207e-309,
+        "case_xyz_m": [
+          4.39332989,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 591,
+        "time_s": 11.8,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 2.81726e-319,
+        "case_xyz_m": [
+          4.388425548,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 593,
+        "time_s": 11.84,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 9.761e-320,
+        "case_xyz_m": [
+          4.383521206,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 595,
+        "time_s": 11.88,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.378616864,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 597,
+        "time_s": 11.92,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.373712522,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 599,
+        "time_s": 11.96,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006832462978823894,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.36880818,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 601,
+        "time_s": 12.0,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.0068314477988669076,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.363903838,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 603,
+        "time_s": 12.04,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.358999496,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 605,
+        "time_s": 12.08,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.354095154,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 607,
+        "time_s": 12.12,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.349190812,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 609,
+        "time_s": 12.16,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.34428647,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 611,
+        "time_s": 12.2,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.339382128,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 613,
+        "time_s": 12.24,
+        "phase": "CONVEY",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.334477786,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 615,
+        "time_s": 12.28,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.006830447729469835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.329573444,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 617,
+        "time_s": 12.32,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.008813019836404479,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326940937,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 619,
+        "time_s": 12.36,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.013829391614605058,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 621,
+        "time_s": 12.4,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.02088019427264287,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 623,
+        "time_s": 12.44,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.029295082594964494,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 625,
+        "time_s": 12.48,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.03862459019243536,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 627,
+        "time_s": 12.52,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.048567349903831936,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 629,
+        "time_s": 12.56,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.05892129508319455,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 631,
+        "time_s": 12.6,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.06955094006850837,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 633,
+        "time_s": 12.64,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.08036544173969506,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 635,
+        "time_s": 12.68,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.0913038897957601,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 637,
+        "time_s": 12.72,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.102325443887342,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 639,
+        "time_s": 12.76,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.11340272056523082,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 641,
+        "time_s": 12.8,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.12451735923013896,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 643,
+        "time_s": 12.84,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.13565704910254306,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 645,
+        "time_s": 12.88,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.14681353580633205,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 647,
+        "time_s": 12.92,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.15798128478337325,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 649,
+        "time_s": 12.96,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.16915658511314868,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 651,
+        "time_s": 13.0,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.18033694862392924,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 653,
+        "time_s": 13.04,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.19152070699690338,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 655,
+        "time_s": 13.08,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.20270674162452096,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 657,
+        "time_s": 13.12,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.21389430248056662,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 659,
+        "time_s": 13.16,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.22508288667256648,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 661,
+        "time_s": 13.2,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.2362721570111832,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 663,
+        "time_s": 13.24,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.24746188741101038,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 665,
+        "time_s": 13.28,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.2586519262818161,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 667,
+        "time_s": 13.32,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.26984217198236893,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 669,
+        "time_s": 13.36,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.2810325563622378,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 671,
+        "time_s": 13.4,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.2922230337265681,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 673,
+        "time_s": 13.44,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.3034135734369672,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 675,
+        "time_s": 13.48,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.31460415495039573,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 677,
+        "time_s": 13.52,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.3257947644927488,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 679,
+        "time_s": 13.56,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.33698539282849227,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 681,
+        "time_s": 13.6,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.3481760337652009,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 683,
+        "time_s": 13.64,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.3593666831508542,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 685,
+        "time_s": 13.68,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.37055733820152215,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 687,
+        "time_s": 13.72,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.38174799705058504,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 689,
+        "time_s": 13.76,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.39293865844646936,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 691,
+        "time_s": 13.8,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.40412932154999703,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 693,
+        "time_s": 13.84,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.41531998579849994,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 695,
+        "time_s": 13.88,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.4265106508147043,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 697,
+        "time_s": 13.92,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.43770131634565823,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 699,
+        "time_s": 13.96,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.4488919822217494,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 701,
+        "time_s": 14.0,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.4600826483292555,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 703,
+        "time_s": 14.04,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.47127331459192456,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 705,
+        "time_s": 14.08,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.4824639809586304,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 707,
+        "time_s": 14.12,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.49365464739509335,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 709,
+        "time_s": 14.16,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5048453138783291,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 711,
+        "time_s": 14.2,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5160359803929246,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 713,
+        "time_s": 14.24,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5272266469285474,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 715,
+        "time_s": 14.28,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5384173134782677,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 717,
+        "time_s": 14.32,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5496079800374427,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 719,
+        "time_s": 14.36,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5607986466029593,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 721,
+        "time_s": 14.4,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5719893131727223,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 723,
+        "time_s": 14.44,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.583179979745335,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 725,
+        "time_s": 14.48,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.5943706463198586,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 727,
+        "time_s": 14.52,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6055424234031559,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 729,
+        "time_s": 14.56,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6165135980656533,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 731,
+        "time_s": 14.6,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.627089397751019,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 733,
+        "time_s": 14.64,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6371474217828466,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 735,
+        "time_s": 14.68,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6466172512753325,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 737,
+        "time_s": 14.72,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6554652541988846,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 739,
+        "time_s": 14.76,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6636834480829275,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 741,
+        "time_s": 14.8,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6712813679486538,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 743,
+        "time_s": 14.84,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6782801572576909,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 745,
+        "time_s": 14.88,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6847083007395272,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 747,
+        "time_s": 14.92,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6905985675779331,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 749,
+        "time_s": 14.96,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.6959858447428386,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 751,
+        "time_s": 15.0,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7009056230399446,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 753,
+        "time_s": 15.04,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7053929600062276,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 755,
+        "time_s": 15.08,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.709481789533835,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 757,
+        "time_s": 15.12,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7132044820996075,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 759,
+        "time_s": 15.16,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7165915847218534,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 761,
+        "time_s": 15.2,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7196716885005694,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 763,
+        "time_s": 15.24,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7224713854898592,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 765,
+        "time_s": 15.28,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7250152869434889,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 767,
+        "time_s": 15.32,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.727326082590352,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 769,
+        "time_s": 15.36,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7294246262238988,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 771,
+        "time_s": 15.4,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7313300370400753,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 773,
+        "time_s": 15.44,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7330598092126719,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 775,
+        "time_s": 15.48,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7346299244365522,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 777,
+        "time_s": 15.52,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7360549638083724,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 779,
+        "time_s": 15.56,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7373482166079373,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 781,
+        "time_s": 15.6,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7385217844073355,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 783,
+        "time_s": 15.64,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7395866795560067,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 785,
+        "time_s": 15.68,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7405529175320402,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 787,
+        "time_s": 15.72,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.741429602960654,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 789,
+        "time_s": 15.76,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7422250093155918,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      },
+      {
+        "seq": 791,
+        "time_s": 15.8,
+        "phase": "COMPLETE",
+        "receiver_contact": true,
+        "retreat_m": 0.7429466524637087,
+        "pusher_q_m": 0.0,
+        "case_xyz_m": [
+          4.326811725,
+          3.91337666,
+          0.338999986
+        ]
+      }
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB"
+}
