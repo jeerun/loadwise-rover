@@ -465,6 +465,12 @@ def expanded_assets(archive,prefix=""):
                         "operator_ui/static/square_console.css", "operator_ui/static/square_live_panel.js",
                         "operator_ui/static/square_pilot.js", "operator_ui/check_square_pilot.mjs",
                         "operator_ui/check_square_live_ui.mjs", "operator_ui/square_live.py", "operator_ui/check_square_live.py")
+    if prefix+"operator_ui/static/square_aisle_finish.js" in archive.namelist():
+        studio_code += ("operator_ui/static/square_aisle_finish.js", "operator_ui/static/square_carrier_finish.js",
+                        "operator_ui/capture_square_aisle.mjs")
+    if prefix+"scripts/judge_photo_renditions.py" in archive.namelist():
+        studio_code += ("scripts/judge_photo_renditions.py","scripts/check_review_master.py",
+                        "operator_ui/check_judge_gallery.mjs")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -916,6 +922,18 @@ def square_judge_evidence(archive, files, data, photo):
     model = loaded("sim/endurance-v2.json")
     expected = {k:model[k] for k in ("wheel_radius_m","contact_half_length_m","steer_limit_rad","steer_rate_rad_s")}
     check(data["shipping"]["pilotVehicle"] == expected, "Practice controls have different chassis dimensions or steering limits")
+    if b"function applySquareCarrierFinish(" in page:
+        members = data["shipping"]["carrierFinishParts"]
+        check(set(members) == {"arm_l_forward", "arm_l_aft", "arm_r_forward", "arm_r_aft", "tray"},
+              "The lift finish needs the four source members and their tray")
+        trial = ET.fromstring(archive.read("results/endurance-v2/shipping-door/nominal/world.sdf"))
+        for name, part in members.items():
+            collider = trial.find(f".//model[@name='rover']/link[@name='base']/collision[@name='{name}']")
+            check(collider is not None, "Missing recorded lift component: "+name)
+            actual = [float(v) for v in (collider.findtext("pose")+" "+collider.findtext("geometry/box/size")).split()]
+            displayed = part["center_m"]+part["rpy_rad"]+part["dimensions_m"]
+            check(all(abs(a-b)<1e-9 for a,b in zip(actual,displayed,strict=True)),
+                  "Optical lift geometry differs from the recorded carrier: "+name)
     physical = ET.fromstring(archive.read("results/endurance-v2/square-layout/layout.sdf"))
     collisions = {shape.get("name"):shape for shape in physical.findall(".//model[@name='site']/link/collision")}
     solids = data["shipping"]["pilotSolids"]
@@ -933,6 +951,38 @@ def square_judge_evidence(archive, files, data, photo):
     for viewport in ("desktop", "phone"):
         check(driving[viewport+"_sha256"] == files[folder+"driving/"+viewport+".jpg"]["sha256"],
               "Practice screenshot differs: "+viewport)
+    if "carrierFinishParts" in data["shipping"]:
+        camera=loaded(folder+"aisle/camera.json")
+        check(camera["after"]["page_sha256"]==page_sha and camera["before"]["page_sha256"]!=page_sha,
+              "The optical comparison does not refer to the original and current factory")
+        for viewport in ("desktop","phone"):
+            before=camera["before"]["views"][viewport]
+            after=camera["after"]["views"][viewport]
+            check(before["pixels"]==after["pixels"] and before["vehicle_origin_xyz_m"]==after["vehicle_origin_xyz_m"]==[39.6,1.5,0]
+                  and before["sha256"]!=after["sha256"], "Vehicle or frame differs in matched photographs")
+            for version,shot in (("before",before),("after",after)):
+                check(shot["sha256"]==files[folder+"aisle/"+version+"-"+viewport+".jpg"]["sha256"],
+                      "Matched aisle photograph differs from browser capture")
+        gallery=loaded(folder+"gallery/renditions.json")
+        check(gallery["camera_sha256"]==files[folder+"isaac/camera.json"]["sha256"]
+              and set(gallery["photos"])==set(photo["views"]), "Gallery and registered cameras differ")
+        for key,rendition in gallery["photos"].items():
+            check(rendition["source_sha256"]==photo["views"][key]["sha256"]
+                  and set(rendition["variants"])=={"192","1280"}, "Missing gallery preview: "+key)
+            for width,variant in rendition["variants"].items():
+                name=key+"-"+width+".jpg"
+                check(variant["file"]==name and variant["dimensions"]==[int(width),int(width)*9//16]
+                      and variant["sha256"]==files[folder+"gallery/"+name]["sha256"], "Changed responsive gallery image: "+name)
+        inspection=loaded(folder+"gallery/browser/browser.json")
+        check(inspection["html_sha256"]==files[JUDGE_PAGE]["sha256"] and inspection["camera_sha256"]==gallery["camera_sha256"]
+              and inspection["renditions_sha256"]==files[folder+"gallery/renditions.json"]["sha256"]
+              and set(inspection["registrations"])==set(photo["views"])
+              and set(inspection["views"])=={"desktop.jpg","detail.jpg","phone.jpg"}, "Gallery inspection refers to different assets")
+        for key,view in inspection["registrations"].items():
+            check(view["source_sha256"]==photo["views"][key]["sha256"] and view["original"]==photo["dimensions"]
+                  and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
+        for name,view in inspection["views"].items():
+            check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
     service = loaded("results/endurance-v2/square-dispatch-live/receipt.json")
     status = service["status"]
     ui = loaded(folder+"browser/live.json")

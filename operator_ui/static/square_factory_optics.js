@@ -111,6 +111,12 @@ function squareCourtGeometry(site){
 // metre frame. Painted marks never add a lip to a driving surface.
 function squareShopFinish(T,site,fleet,court,part,stripe,materials) {
   const panel=new T.PlaneGeometry(1,1), up=new T.Vector3(0,0,1);
+  const textureLoader=new T.TextureLoader(),surfaceMap=id=>{
+    const raw=document.getElementById(id).textContent;
+    const tex=textureLoader.load("data:image/jpeg;base64,"+raw);tex.colorSpace=T.NoColorSpace;tex.anisotropy=8;
+    return tex;
+  };
+  const sealedNormal=surfaceMap("grain"),sealedGloss=surfaceMap("concrete");
   function paint(width,height,draw) {
     const cv=document.createElement("canvas");cv.width=width;cv.height=height;
     const ctx=cv.getContext("2d");draw(ctx,width,height);
@@ -118,6 +124,10 @@ function squareShopFinish(T,site,fleet,court,part,stripe,materials) {
   }
   function applied(name,map,x,y,z,w,h,normal,roughness=.78){
     const m=new T.MeshStandardMaterial({name:"Factory finish / "+name,map,color:0xffffff,roughness,metalness:.04});
+    if(name.endsWith("sealed workbay")){
+      m.normalMap=sealedNormal;m.normalScale.set(.29,.29);
+      m.roughnessMap=sealedGloss;m.roughness=1;
+    }
     const plate=new T.Mesh(panel,m);plate.name=name;plate.scale.set(w,h,1);plate.position.set(x,y,z);
     if(normal){const n=new T.Vector3(...normal);plate.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(up.clone().cross(n),up,n));}
     plate.receiveShadow=true;court.add(plate);return plate;
@@ -227,6 +237,17 @@ function squareMachineFinish(T,unit,kind,finishes){
   if(kind!=="scout"&&kind!=="forklift")return;
   const hex=new T.CylinderGeometry(1,1,1,6),sleeve=new T.CylinderGeometry(1,1,1,24);
   const flat=new T.BoxGeometry(1,1,1),z=new T.Vector3(0,0,1);
+  const coats=new Map();
+  unit.traverse(o=>{
+    if(!o.isMesh||Array.isArray(o.material))return;
+    const m=o.material,bare=m.name.split("/").pop();
+    if(!["MixedForkSaffron","MixedForkIron","GripFinish032","GripFinish001","GripFinish028","GripFinish025"].includes(bare))return;
+    if(!coats.has(m)){
+      const v=new T.MeshPhysicalMaterial();T.MeshStandardMaterial.prototype.copy.call(v,m);
+      v.clearcoat=bare==="MixedForkSaffron"?.46:.29;v.clearcoatRoughness=.23;
+      v.userData.paintedCast=true;coats.set(m,v);
+    }o.material=coats.get(m);
+  });
   function fitted(owner,name,shape,mat,xyz,scale,normal){
     const piece=new T.Mesh(shape,mat);piece.name=name;piece.position.fromArray(xyz);piece.scale.fromArray(scale);
     if(normal)piece.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...normal));
@@ -261,9 +282,26 @@ function squareMachineFinish(T,unit,kind,finishes){
           fitted(owner,"Pivot flange bolt",hex,colour,[x,s*outer,h],[.00245,.0027,.00245],n);
         }
       }
+      const arm=unit.getObjectByName("balance_scout/upper_"+suffix);
+      const wire=[[.007,s*.028,.024],[-.009,s*.031,.070],[-.023,s*.031,.122],[-.044,s*.030,.164],[-.058,s*.027,.195]]
+          .map(a=>new T.Vector3(...a));
+      const loom=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(wire),24,.0036,8,false),finishes.seal);
+      loom.name="Arm wiring sleeve";arm.add(loom);
+      for(const i of [1,2,3]){
+        const p=wire[i];fitted(arm,"Sleeve retaining clip",flat,finishes.galv,[p.x,s*.032,p.z],[.013,.010,.007]);
+      }
     }
   }else{
     const mast=unit.getObjectByName("rover/mast_assembly");
+    squarePalletSurfaces(T,unit.getObjectByName("pallet/load"),finishes);
+    // A seam-held access cover sits on the rear counterweight, inside the
+    // envelope of the existing casting. No additional axis is introduced.
+    fitted(mast,"Counterweight access gasket",flat,finishes.seal,[-.205,0,.451],[.151,.151,.005]);
+    fitted(mast,"Counterweight access door",flat,finishes.steel,[-.205,0,.454],[.145,.145,.004]);
+    for(const dx of [-.062,.062])for(const dy of [-.062,.062])
+      fitted(mast,"Quarter turn access fastener",hex,finishes.galv,[-.205+dx,dy,.458],[.0053,.0022,.0053],[0,0,1]);
+    for(let i=0;i<10;i++)
+      fitted(mast,"Pressed cooling slot",flat,finishes.seal,[-.240+i*.008,0,.4575],[.0037,.086,.0014]);
     for(const s of [-1,1]){
       // Short restrained loops follow the fixed inner mast posts.
       const p=[[.280,s*.164,.413],[.273,s*.164,.671],[.276,s*.165,.807],[.294,s*.165,.820],
@@ -273,6 +311,152 @@ function squareMachineFinish(T,unit,kind,finishes){
       for(const h of [.465,.625]){
         fitted(mast,"Split loom guide",sleeve,finishes.galv,[.314,s*.166,h],[.0052,.008,.0052],[0,0,1]);
       }
+      const side=[0,s,0],chainX=.288,chainY=s*.194;
+      for(let i=0;i<31;i++){
+        const height=.432+i*.0134;
+        fitted(mast,"Mast roller link",flat,i%2?finishes.steel:finishes.seal,[chainX,chainY,height],[.014,.0044,.020]);
+        fitted(mast,"Mast roller rivet",sleeve,finishes.galv,[chainX,chainY+s*.0029,height],[.0031,.0021,.0031],side);
+      }
+      const cv=document.createElement("canvas");cv.width=128;cv.height=1024;const c=cv.getContext("2d");
+      c.fillStyle="#c6c6b9";c.fillRect(0,0,128,1024);c.fillStyle="#293332";c.font="bold 36px Arial";
+      for(let k=0;k<=40;k++){
+        const yy=1001-k*24;c.fillRect(3,yy,k%5===0?61:28,k%5===0?5:2);
+        if(k%5===0)c.fillText(String(k*10),64,yy+2,59);
+      }
+      const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=12;
+      const ruler=new T.Mesh(new T.PlaneGeometry(.019,.419),new T.MeshStandardMaterial({name:"Carriage reference scale",map:t,roughness:.47,metalness:.38}));
+      const n=new T.Vector3(...side);ruler.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(z.clone().cross(n),z,n));
+      ruler.position.set(.305,s*.201,.647);ruler.receiveShadow=true;mast.add(ruler);
+    }
+  }
+}
+
+// Source geometry contains the pallet boards and the strapped case in one
+// atlas. Assign the two real surfaces in the pallet's own measured frame.
+function squarePalletSurfaces(T,load,finishes){
+  const original=load.children.find(o=>o.material?.name.endsWith("/Studio_m109"));
+  if(!original)return;
+  const cv=document.createElement("canvas");cv.width=cv.height=768;
+  const c=cv.getContext("2d"),pixels=c.createImageData(768,768);let seed=10383;
+  const next=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  for(let y=0;y<768;y++)for(let x=0;x<768;x++){
+    const v=(next()-.5)*17+3*Math.sin(x*.032)*Math.cos(y*.019)+1.8*Math.sin(y*.37+.2*Math.sin(x*.02));
+    const k=4*(768*y+x);pixels.data[k]=158+v;pixels.data[k+1]=118+v*.9;pixels.data[k+2]=73+v*.75;pixels.data[k+3]=255;
+  }
+  c.putImageData(pixels,0,0);
+  for(let i=0;i<8700;i++){
+    const x=next()*768,y=next()*768;c.strokeStyle=next()>.44?"rgba(75,47,27,.19)":"rgba(240,220,170,.26)";
+    c.lineWidth=.3+next()*.8;c.beginPath();c.moveTo(x,y);c.lineTo(x+next()*4.8-1,y+next()*1.7-.6);c.stroke();
+  }
+  const paperMap=new T.CanvasTexture(cv);paperMap.colorSpace=T.SRGBColorSpace;
+  const plywood=document.getElementById("squarePlywood")?.textContent;
+  const wood=plywood?new T.TextureLoader().load("data:image/jpeg;base64,"+plywood):original.material.map;
+  for(const t of [paperMap,wood]){t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=12;}
+  const lumber=new T.MeshStandardMaterial({name:"Kiln dried pallet boards",map:wood,roughness:.79,metalness:0});
+  const casePaper=new T.MeshStandardMaterial({name:"Uncoated fibreboard",map:paperMap,roughness:.94,metalness:0});
+  lumber.userData.workshopSurface="timber";casePaper.userData.workshopSurface="fibre";
+  const g=original.geometry.toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,oldUV=g.attributes.uv,
+    tex=new Float32Array(p.count*2),ids=[[],[],[]];
+  for(let i=0;i<p.count;i+=3){
+    const cargo=Math.max(p.getZ(i),p.getZ(i+1),p.getZ(i+2))>.103;
+    // Shaded bottom faces keep the exact donor atlas and its original UVs.
+    const underside=!cargo&&n.getZ(i)<-.94&&n.getZ(i+1)<-.94&&n.getZ(i+2)<-.94;
+    for(let j=i;j<i+3;j++){
+      ids[underside?2:+cargo].push(j);
+      if(underside){tex[j*2]=oldUV.getX(j);tex[j*2+1]=oldUV.getY(j);continue;}
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j),nx=Math.abs(n.getX(j)),ny=Math.abs(n.getY(j)),nz=Math.abs(n.getZ(j));
+      const u=nz>nx&&nz>ny?x:nx>ny?y:x,v=nz>nx&&nz>ny?y:z;
+      tex[j*2]=u/(cargo?.235:.71)+.14;tex[j*2+1]=v/(cargo?.235:.71)+.53;
+    }
+  }
+  g.setAttribute("uv",new T.BufferAttribute(tex,2));g.setIndex(ids.flat());
+  g.clearGroups();let offset=0;ids.forEach((indices,id)=>{if(indices.length)g.addGroup(offset,indices.length,id);offset+=indices.length;});
+  original.geometry=g;original.material=[lumber,casePaper,original.material];
+  function piece(name,geometry,material,x,y,z){const m=new T.Mesh(geometry,material);
+    m.position.set(x,y,z);m.name=name;m.castShadow=m.receiveShadow=true;load.add(m);return m;}
+  const tape=new T.MeshStandardMaterial({name:"Packing paper tape",color:0xb78e54,roughness:.47,metalness:.04});
+  piece("Sealed lid centre seam",new T.BoxGeometry(.370,.028,.0005),tape,0,0,.2624);
+  const nc=document.createElement("canvas");nc.width=320;nc.height=192;const d=nc.getContext("2d");
+  d.fillStyle="#bb8f52";d.fillRect(0,0,320,192);d.fillStyle="#35342d";d.font="bold 54px Arial";d.fillText("30 kg",119,98);
+  d.font="bold 19px Arial";d.fillText("PACKING  /  D",119,139);
+  for(const xx of [32,70]){d.fillRect(xx,69,13,65);d.beginPath();d.moveTo(xx-10,77);d.lineTo(xx+7,49);d.lineTo(xx+24,77);d.fill();}
+  d.fillRect(27,142,72,6);
+  const stamp=new T.CanvasTexture(nc);stamp.colorSpace=T.SRGBColorSpace;
+  const tag=piece("Handling mark",new T.PlaneGeometry(.083,.048),new T.MeshStandardMaterial({name:"Cargo stencil",map:stamp,roughness:.88}),.1905,0,.177);
+  tag.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,1),new T.Vector3(1,0,0)));
+  const nail=new T.CylinderGeometry(.0023,.0019,.0008,10);
+  for(const xx of [-.183,0,.183])for(const yy of [-.211,.211]){
+    const m=piece("Countersunk pallet nail",nail,finishes.seal,xx,yy,.1022);m.rotation.x=Math.PI/2;
+  }
+}
+
+// Fixed optical tooling lives alongside the existing north-bank workstations.
+// It occupies a wall strip behind the packing station or lies above the doors.
+function squareNorthWorkshop(T,court) {
+  const metal=(name,color,r,m=0,light=0)=>new T.MeshStandardMaterial({name:"Workshop / "+name,color,roughness:r,metalness:m,emissive:light});
+  const enamel=metal("navy folded steel",0x29474f,.36,.62),alloy=metal("satin zinc",0xadbbc1,.28,.80);
+  const dark=metal("black oxide steel",0x283339,.39,.61),lamp=metal("work light",0xf0e8d7,.27,.07,0xffdfaa);
+  const amber=metal("ochre polymer",0xe6a241,.52,.12),rubber=metal("blue air hose",0x386878,.56,.06);
+  const bench=new T.Group();bench.name="Packing tool board and inspection bench";bench.position.set(43.96,24.89,0);court.add(bench);
+  const box=new T.BoxGeometry(1,1,1),pipe=new T.CylinderGeometry(1,1,1,16);
+  function object(g,name,geometry,m,x,y,z,s){
+    const o=new T.Mesh(geometry,m);o.name=name;o.position.set(x,y,z);if(s)o.scale.fromArray(s);
+    o.castShadow=o.receiveShadow=true;g.add(o);return o;
+  }
+  const block=(g,n,m,x,y,z,l,w,h)=>object(g,n,box,m,x,y,z,[l,w,h]);
+  function round(g,n,m,a,b,r,geometry=pipe){
+    const v=new T.Vector3(...a),end=new T.Vector3(...b),delta=end.clone().sub(v);
+    const o=object(g,n,geometry,m,...v.lerp(end,.5).toArray(),[r,delta.length(),r]);
+    o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());return o;
+  }
+  const width=1.47;
+  block(bench,"Rear folded panel",enamel,.04,0,1.38,.073,width,1.36);
+  block(bench,"Folded work surface",alloy,.18,0,.88,.39,width,.040);
+  for(const y of [-.68,.68]){
+    block(bench,"Bench end return",dark,.18,y,.85,.39,.028,.061);
+    for(const x of [.05,.32]){
+      block(bench,"Floor bracket",alloy,x,y,.010,.082,.080,.018);
+      block(bench,"Square section leg",enamel,x,y,.43,.04,.04,.84);
+    }
+  }
+  for(let i=0;i<5;i++)block(bench,"Tool rail",alloy,.083,-.001,1.08+i*.16,.012,1.37,.015);
+  for(let i=0;i<6;i++){
+    const s=.052+i*.005,y=-.57+i*.129,z=1.55-i*.013;
+    round(bench,"Combination spanner",alloy,[.11,y,z-.13],[.11,y,z+.052],s*.105);
+    const ring=object(bench,"Ring spanner head",new T.TorusGeometry(s*.29,.0055,8,16),alloy,.11,y,z-.135);ring.rotation.y=Math.PI/2;
+    for(const sign of [-1,1])round(bench,"Open jaw",alloy,[.11,y,z+.054],[.11,y+sign*s*.27,z+.074],.0054);
+    round(bench,"Peg",dark,[.084,y,z-.115],[.121,y,z-.115],.005);
+  }
+  for(let i=0;i<6;i++){
+    const r=.113+i*.006;const coil=object(bench,"Hose reel",new T.TorusGeometry(r,.0067,8,40),rubber,.112+i*.009,.41,1.47);
+    coil.rotation.y=Math.PI/2;
+  }
+  const cord=new T.CatmullRomCurve3([[.157,.54,1.49],[.163,.60,1.28],[.151,.62,1.13],[.124,.58,1.07]]
+      .map(p=>new T.Vector3(...p)));
+  object(bench,"Air tail",new T.TubeGeometry(cord,18,.0067,8,false),rubber,0,0,0);
+  round(bench,"Hose coupling",alloy,[.124,.58,1.05],[.124,.58,1.09],.012);
+  block(bench,"Work light shade",enamel,.14,0,2.01,.23,1.49,.065);
+  block(bench,"Task diffuser",lamp,.15,0,1.971,.181,1.38,.013);
+  const reel=object(bench,"Packing tape dispenser",new T.TorusGeometry(.054,.020,10,30),amber,.22,-.37,.972);
+  reel.rotation.y=Math.PI/2;block(bench,"Tape dispenser foot",dark,.24,-.37,.913,.087,.16,.038);
+  for(const y of [-.25,.27]){
+    block(bench,"Parts bin",enamel,.23,y,.71,.24,.31,.10);
+    block(bench,"Bin lip",alloy,.351,y,.749,.012,.31,.033);
+  }
+  // A shallow steel canopy provides visible kickers over both active cells.
+  // Its supports are attached to the side wall and above head clearance.
+  for(const [name,x,y,w] of [["Packing",46.45,21.70,3.70],["Scout",27.52,20.45,2.42]]){
+    const rack=new T.Group();rack.name=name+" inspection lights";rack.position.set(x,y,0);court.add(rack);
+    for(const side of [-1,1]){
+      block(rack,"Overhead box beam",enamel,0,side*.36,3.06,w,.057,.080);
+      for(const x0 of [-w*.35,0,w*.35]){
+        block(rack,"Inspection-light channel",alloy,x0,side*.360,3.006,.61,.099,.040);
+        block(rack,"Linear work light",lamp,x0,side*.360,2.982,.56,.072,.014);
+      }
+    }
+    for(const x0 of [-w*.49,w*.49]){
+      block(rack,"Header cross tie",enamel,x0,0,3.06,.055,.75,.080);
+      round(rack,"Hanger",dark,[x0,0,3.11],[x0,0,4.68],.011);
     }
   }
 }
@@ -440,7 +624,7 @@ function buildSquareFactory(T,world,site,data){
       for(let k=-3;k<=3;k++)part("galv",x+k*.084,y,.004,.014,.074,.003);
     }
   }
-  if(data.squareFleet)squareShopFinish(T,site,data.squareFleet,court,part,stripe,materials);
+  if(data.squareFleet){squareShopFinish(T,site,data.squareFleet,court,part,stripe,materials);squareNorthWorkshop(T,court);}
   for(const {shape,mat,poses} of batches.values()){
     const mesh=new T.InstancedMesh(shape,mat,poses.length);
     poses.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.castShadow=mesh.receiveShadow=true;court.add(mesh);

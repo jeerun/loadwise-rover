@@ -35,11 +35,14 @@
     gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
   }catch(e){mode="plan";texturesReady=true;document.querySelector("[data-mode=orbit]").disabled=true;}
   if(gl){
-    world.environment=factoryShopLight(T);world.environmentIntensity=.52;world.add(new T.HemisphereLight(0xe3eef1,0xa6ab91,.92));
-    const light=new T.DirectionalLight(0xffe8c2,2.68);light.position.set(mid[0]-23,mid[1]-26,36);light.target.position.set(...mid,0);
+    world.environment=factoryShopLight(T);world.environmentIntensity=.52;world.add(new T.HemisphereLight(0xd2e9fa,0x6b6257,.72));
+    const light=new T.DirectionalLight(0xffe8cc,2.82);light.position.set(mid[0]-17,mid[1]-30,33);light.target.position.set(...mid,0);
     light.shadow.mapSize.set(4096,4096);Object.assign(light.shadow.camera,{left:-33,right:33,top:33,bottom:-33,near:4,far:91});
-    light.castShadow=true;light.shadow.normalBias=.013;light.shadow.bias=-.00011;world.add(light,light.target);
+    light.shadow.camera.updateProjectionMatrix();
+    light.castShadow=true;light.shadow.normalBias=.007;light.shadow.bias=-.00010;world.add(light,light.target);
     reg=buildSquareFactory(T,world,site,shipping);routeGroup.visible=!params.has("photo");world.add(routeGroup,selectionHalo);
+    applySquareCarrierFinish(T,reg.binds.rover,shipping.runs[0].poses.link_order.rover,shipping);
+    reg.aisleFinish=finishSquareShippingAisle(T,world,site,shipping,reg);
     if(params.has("photo"))window.squarePhoto={scene:world,renderer:gl,camera:cam,bindings:reg};
   }
   function xyz(x,y,z=0){return new T.Vector3(x,y,z);}
@@ -231,6 +234,7 @@
   }
   function render(){
     if($("pilot")?.open||!area.clientWidth)return;
+    if(reg?.aisleFinish)reg.aisleFinish.ceiling.visible=streetView&&mode==="orbit"&&!params.has("photo");
     if(mode==="plan"||!gl){diagram();}else{
       if(streetView)fitStreet();else fitCamera();
       routeGroup.visible=!params.has("photo")&&!streetView;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo");

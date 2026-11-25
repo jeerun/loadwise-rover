@@ -1,0 +1,98 @@
+// Inspect the public staging copy at portrait and landscape sizes. --check uses only released bytes.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {createServer} from "node:http";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import {withBrowser,until} from "./chromium.mjs";
+
+const root=fileURLToPath(new URL("../",import.meta.url)),args=process.argv.slice(2);
+const arg=(k,d)=>args.includes(k)?args[args.indexOf(k)+1]:d;
+const rel="results/endurance-review/factory-square/",rawDir=path.join(root,rel,"isaac"),gallery=path.join(root,rel,"gallery");
+const out=path.resolve(arg("--out",path.join(gallery,"browser"))),stage=path.resolve(arg("--stage",path.join(root,"build/judge-online/dist")));
+const sourceDir=path.resolve(arg("--optics",rawDir)),variantDir=path.resolve(arg("--renditions",gallery));
+const sha=b=>createHash("sha256").update(b).digest("hex"),json=async p=>JSON.parse(await readFile(p,"utf8"));
+const photo=await json(path.join(sourceDir,"camera.json")), variants=await json(path.join(variantDir,"renditions.json"));
+const lenses=["carrier","shift","court","scout","square"].filter(k=>photo.views[k]);
+const standalone=await readFile(path.join(root,"submission/Factory-Photographs.html"));
+const proof={schema:"loadwise-judge-gallery-browser/1",html_sha256:sha(standalone),
+  camera_sha256:sha(await readFile(path.join(sourceDir,"camera.json"))),renditions_sha256:sha(await readFile(path.join(variantDir,"renditions.json"))),
+  source_dimensions:photo.dimensions,lenses,views:{},registrations:{}};
+assert.equal(variants.camera_sha256,proof.camera_sha256);
+for(const k of lenses){assert.equal(variants.photos[k].source_sha256,photo.views[k].sha256);
+  assert.equal(sha(await readFile(path.join(sourceDir,k+".jpg"))),photo.views[k].sha256);}
+function jpegSize(b){assert.equal(b.readUInt16BE(0),0xffd8);for(let i=2;i<b.length-8;){
+  assert.equal(b[i++],255);const m=b[i++],l=b.readUInt16BE(i);if([192,193,194].includes(m))return [b.readUInt16BE(i+5),b.readUInt16BE(i+3)];
+  assert.ok(l>=2);i+=l;}throw Error("JPEG dimensions missing");}
+async function checkSaved(){
+  const r=await json(path.join(out,"browser.json"));
+  for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
+  assert.match(r.staged_index_sha256,/^[a-f0-9]{64}$/);assert.match(r.staged_manifest_sha256,/^[a-f0-9]{64}$/);
+  if(lenses.length===5){
+    const entry=standalone.toString("utf8").replaceAll("../results/","results/")
+      .replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
+    assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
+  }
+  for(const k of lenses){const a=r.registrations[k];assert.equal(a.source_sha256,photo.views[k].sha256);assert.deepEqual(a.original,photo.dimensions);
+    assert.ok(a.zoom_error_device_px<1);assert.ok(a.fit_error_px<=1);assert.ok(a.no_page_overflow);}
+  for(const [name,dim] of Object.entries({"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]})){
+    const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
+  assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
+  assert.ok(r.first_mobile_photo_bytes>1000 && r.first_mobile_photo_bytes<=variants.photos[lenses[0]].variants["1280"].bytes);
+  assert.ok(r.caption_registered);console.log("PASS judge gallery",lenses.length,"real lenses, 1:1 pixel scale, touch panning, desktop + phone, direct stage source checksums");
+}
+if(!args.includes("--check")){
+  const [python,chrome]=args;assert.ok(python&&chrome,"Provide Python and Chrome or --check.");await mkdir(out,{recursive:true});
+  const manifest=await json(path.join(stage,"manifest.json")),members=new Set(Object.keys(manifest.files));
+  assert.equal(manifest.camera_sha256,proof.camera_sha256);assert.equal(manifest.renditions_sha256,proof.renditions_sha256);
+  proof.staged_index_sha256=sha(await readFile(path.join(stage,"index.html")));proof.staged_manifest_sha256=sha(await readFile(path.join(stage,"manifest.json")));
+  const http=createServer(async(req,res)=>{try{const u=new URL(req.url,"http://127.0.0.1"),k=u.pathname.substring(1)||"index.html";
+    if(!members.has(k)){res.writeHead(404).end();return}
+    const b=await readFile(path.join(stage,k));const mime=k.endsWith(".html")?"text/html; charset=utf-8":k.endsWith(".jpg")?"image/jpeg":k.endsWith(".mp4")?"video/mp4":"application/octet-stream";
+    res.writeHead(200,{"Content-Type":mime,"Content-Length":b.length,"Cache-Control":"no-store"});res.end(b);
+  }catch{res.writeHead(404).end()}});
+  await new Promise(r=>http.listen(0,"127.0.0.1",r));const origin="http://127.0.0.1:"+http.address().port;
+  try{await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
+    proof.browser=info.product;
+    const dist=(width,height,deviceScaleFactor,mobile)=>cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor,mobile});
+    const screenshot=async name=>{await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
+      const b=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:93,fromSurface:true})).data,"base64");
+      await writeFile(path.join(out,name),b);proof.views[name]={sha256:sha(b),dimensions:jpegSize(b)};};
+    const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged hero");
+      await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
+    await dist(1440,900,1,false);await nav();
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-lens]')].map(b=>b.dataset.lens)"),lenses);
+    proof.drive_href=await evaluate("document.querySelector('.primary').getAttribute('href')");
+    proof.caption_registered=await evaluate("caption.textContent.includes('10.56')||photoTitle.textContent==='Loading bay'");
+    assert.ok(await evaluate("getComputedStyle(plate).objectFit==='contain' && Math.abs(plate.clientWidth/plate.clientHeight-16/9)<.01"));
+    await screenshot("desktop.jpg");
+    for(const k of lenses){
+      await evaluate("document.querySelector('[data-lens="+JSON.stringify(k)+"]').click()");
+      await evaluate("plate.decode()");assert.ok(await evaluate("original.href.endsWith('/"+k+".jpg')"));
+      // Verify the exact bytes served from the real public deployment directory.
+      const b=Buffer.from(await (await fetch(origin+"/"+rel+"isaac/"+k+".jpg")).arrayBuffer());assert.equal(sha(b),photo.views[k].sha256);
+      await click("zoom");await until(()=>evaluate("viewer.open && large.complete && pan.dataset.pixel==='true'"),"native pixel view");
+      const pic=await evaluate("({w:large.naturalWidth,h:large.naturalHeight,error:Math.abs(large.getBoundingClientRect().width*devicePixelRatio-large.naturalWidth),nw:document.documentElement.scrollWidth<=innerWidth+1})");
+      if(k===lenses[0])await screenshot("detail.jpg");
+      await click("fit");const fit=await evaluate("Math.max(0,large.clientWidth-pan.clientWidth,large.clientHeight-pan.clientHeight)");
+      proof.registrations[k]={original:[pic.w,pic.h],source_sha256:sha(b),zoom_error_device_px:pic.error,fit_error_px:fit,no_page_overflow:pic.nw};
+      await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+      await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+      await until(()=>evaluate("!viewer.open"),"Escape closes photo");
+    }
+    await dist(390,844,2,true);await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});await nav();
+    const first=await evaluate("plate.currentSrc");assert.ok(first.endsWith(lenses[0]+"-1280.jpg"));
+    proof.first_mobile_photo_bytes=(await (await fetch(first)).arrayBuffer()).byteLength;
+    assert.ok(await evaluate("innerWidth===390 && document.documentElement.scrollWidth<=391 && plate.getBoundingClientRect().width>=385 && document.querySelector('.primary').getBoundingClientRect().bottom<innerHeight"));
+    await screenshot("phone.jpg");await click("openPhoto");await until(()=>evaluate("large.complete && pan.dataset.pixel==='true'"),"mobile native photo");
+    const touch=await evaluate("(()=>{const r=pan.getBoundingClientRect();return {x:r.left+r.width*.68,y:r.top+r.height*.5,l:pan.scrollLeft,scale:Math.abs(large.getBoundingClientRect().width*devicePixelRatio-large.naturalWidth)}})()");
+    assert.ok(touch.scale<1);await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:touch.x,y:touch.y}]});
+    for(const dx of [22,55,88,125])await cdp("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:touch.x-dx,y:touch.y}]});
+    await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await until(()=>evaluate("Math.abs(pan.scrollLeft-"+touch.l+")>15"),"touch moved the actual native-resolution photograph");
+    proof.touch_scroll_css_px=await evaluate("pan.scrollLeft-"+touch.l);await click("close");assert.deepEqual(exceptions,[]);
+  });}finally{http.closeAllConnections();http.close();}
+  await writeFile(path.join(out,"browser.json"),JSON.stringify(proof,null,2)+"\n");
+}
+await checkSaved();

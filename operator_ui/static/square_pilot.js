@@ -12,7 +12,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     #pilot button,#pilot select{font:inherit;min-height:42px;padding:7px 14px;cursor:pointer;border:1px solid #6a7978;border-radius:3px;background:#202b2b;color:#fff}
     #pilot button:focus-visible,#pilot select:focus-visible{outline:3px solid #ffbf71;outline-offset:2px}
     #pilot header,#pilot footer,#pilot .pilot-order{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
-    #pilot header{top:max(15px,env(safe-area-inset-top));display:flex;align-items:start;justify-content:space-between;gap:8px;pointer-events:none}
+    #pilot header{top:max(15px,env(safe-area-inset-top));display:flex;align-items:start;justify-content:space-between;gap:8px;pointer-events:none;height:auto;min-height:0;padding:0;border:0;background:transparent}
     #pilot header div{background:#172425ed;padding:9px 16px;border-left:3px solid #ef9953}#pilot h2{margin:2px 0 0;font:bold clamp(24px,3vw,42px)/1.04 system-ui}#pilot header button{pointer-events:auto}
     #pilot small{font:600 11px/1.25 ui-monospace,monospace;letter-spacing:.035em;color:#d8dfdb}#pilot .pilot-order{top:106px;right:auto;display:flex;align-items:center;gap:8px}
     #pilot label{display:flex;align-items:center;gap:7px;padding-left:12px;background:#172425eb;border-radius:3px}
@@ -20,13 +20,13 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     #pilot .pilot-instruments{display:flex;gap:23px;align-items:center}#pilot .pilot-instruments b{display:block;color:#fff;font:650 18px ui-monospace,monospace;white-space:nowrap}
     #pilot p{margin:8px 0;color:#fff;font-size:14px}#pilot .pilot-touch{display:flex;gap:5px;margin-bottom:6px}#pilot .pilot-touch button{touch-action:none;user-select:none;padding:7px 12px}
     #pilot [data-drive=forward]{background:#edac67;color:#172425;border-color:#edac67;font-weight:700}#pilot [data-drive][aria-pressed=true]{background:#e7efed;color:#152122}
-    @media(max-width:600px){#pilot .pilot-order{top:85px}#pilot .pilot-console{left:8px;right:8px;max-width:none}#pilot .pilot-touch button{flex:1;padding:5px}.pilot-keys{display:none}}
+    @media(max-width:600px){#pilot header{left:8px;right:8px;top:8px}#pilot header div{padding:7px 10px}#pilot header button{font-size:13px;padding:8px}#pilot header small{font-size:9px}#pilot .pilot-order{left:8px;top:76px;font-size:13px}#pilot .pilot-console{left:8px;right:8px;max-width:none}#pilot .pilot-touch button{flex:1;padding:5px}.pilot-keys{display:none}}
     @media(max-height:470px){#pilot .pilot-order{top:78px}#pilot .pilot-console{left:auto;right:8px}#pilot .pilot-keys{display:none}}
   `;
   document.head.append(style);document.body.append(dialog);
   const $=id=>dialog.querySelector("#"+id),view=dialog.querySelector(".pilot-view"),parent=canvas.parentNode,next=canvas.nextSibling;
   const links=reg.binds.rover,names=shipping.runs[0].poses.link_order.rover;
-  const camera=new T.PerspectiveCamera(52,1,.045,115);camera.up.set(0,0,1);
+  const camera=new T.PerspectiveCamera(44,1,.045,115);camera.up.set(0,0,1);
   const rig=new T.Group(),marker=new T.Group(),zAxis=new T.Vector3(0,0,1),yAxis=new T.Vector3(0,1,0);
   const base=links[names.indexOf("base")];world.updateMatrixWorld(true);
   const origin=base.getWorldPosition(new T.Vector3()),pose=base.getWorldQuaternion(new T.Quaternion());
@@ -37,6 +37,22 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     part.quaternion.copy(obj.getWorldQuaternion(new T.Quaternion()).premultiply(undoHeading));rig.add(part);
     return {part,name:names[i],rest:part.quaternion.clone()};
   });
+  // A short-range contact wash keeps the four tyre patches legible in the browser's direct-light renderer.
+  // It lies on the practice surface. Its dimensions come from the registered wheel centres and radius.
+  const occlusionCanvas=document.createElement("canvas");occlusionCanvas.width=occlusionCanvas.height=128;
+  const paint=occlusionCanvas.getContext("2d"),falloff=paint.createRadialGradient(64,64,2,64,64,64);
+  for(const [stop,alpha] of [[0,.79],[.34,.68],[.62,.34],[.84,.095],[1,0]])falloff.addColorStop(stop,"rgba(25,27,24,"+alpha+")");
+  paint.fillStyle=falloff;paint.fillRect(0,0,128,128);
+  const wash=new T.CanvasTexture(occlusionCanvas);wash.colorSpace=T.SRGBColorSpace;
+  const quad=new T.PlaneGeometry(1,1);
+  function contact(px,py,w,h,opacity){
+    const ink=new T.MeshBasicMaterial({map:wash,transparent:true,opacity,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+    const m=new T.Mesh(quad,ink);m.position.set(px,py,.016);m.scale.set(w,h,1);m.renderOrder=1;rig.add(m);
+  }
+  contact(0,0,shipping.pilotVehicle.contact_half_length_m*3.1,site.vehicles.carrier.width_m*1.32,.67);
+  for(const {part,name} of wheels.filter(w=>w.name.startsWith("wheel_"))){
+    const radius=shipping.pilotVehicle.wheel_radius_m;contact(part.position.x,part.position.y,radius*2.9,radius*1.7,.86);
+  }
   const corners=new T.BufferGeometry().setFromPoints([[-.64,-.43],[.64,-.43],[.64,.43],[-.64,.43]].map(([x,y])=>new T.Vector3(x,y,.023)));
   marker.add(new T.LineLoop(corners,new T.LineBasicMaterial({color:0xffbb54})));
   const mark=new T.Mesh(new T.RingGeometry(.19,.23,48),new T.MeshBasicMaterial({color:0xffae42,side:T.DoubleSide}));
@@ -46,7 +62,10 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
   const obstacles=shipping.pilotSolids.filter(([,c,s])=>c[2]-s[2]/2<.8&&c[2]+s[2]/2>.06);
   const keys=new Set(),touch=new Map(),bindings={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
   const model=shipping.pilotVehicle,wb=2*model.contact_half_length_m,halfL=model.contact_half_length_m+model.wheel_radius_m,halfW=site.vehicles.carrier.width_m/2;
-  let x,y,yaw,speed,steer,spin,goal,arrived,blocked,overhead=false,raf=0,last=0,clock=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
+  const sun=world.children.find(o=>o.isDirectionalLight&&o.castShadow);
+  const framing=sun?{position:sun.position.clone(),target:sun.target.position.clone(),camera:sun.shadow.camera.clone(),bias:sun.shadow.normalBias}:null;
+  const aim=new T.Vector3(),eye=new T.Vector3();
+  let x,y,yaw,speed,steer,spin,goal,arrived,blocked,lens=0,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
   function reset(){
     const dispatch=$("pilotDestination").value==="dispatch";
     x=dispatch?door.exit_x_m:door.start_x_m;y=centerY;yaw=dispatch?Math.PI:0;goal=dispatch?door.start_x_m:door.exit_x_m;
@@ -78,9 +97,18 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
       part.quaternion.copy(rest);if(name.startsWith("wheel"))part.quaternion.premultiply(spinQ);
       if(name.endsWith("_fl")||name.endsWith("_fr"))part.quaternion.premultiply(steerQ);
     }
-    if(overhead){camera.position.set(x-1.8*Math.cos(yaw),y-1.8*Math.sin(yaw),4.8);camera.lookAt(x,y,.05);}
-    else{camera.position.set(x-1.75*Math.cos(yaw)-.40*Math.sin(yaw),y-1.75*Math.sin(yaw)+.40*Math.cos(yaw),.97);
-      camera.lookAt(x+.55*Math.cos(yaw),y+.55*Math.sin(yaw),.26);}
+    // At portrait aspect retain both rims and the top of the load between the operator controls.
+    const portrait=Math.max(1,Math.min(1.75,.88/camera.aspect)),c=Math.cos(yaw),s=Math.sin(yaw);
+    const overhead=lens===2;
+    if(reg.aisleFinish)reg.aisleFinish.ceiling.visible=!overhead;
+    if(overhead){eye.set(x-1.75*c,y-1.75*s,4.8*portrait);aim.set(x,y,.05);}
+    else{
+      const forward=lens===1?1.34:-1.57,side=lens===1?-.95:-1.02;
+      eye.set(x+portrait*(forward*c-side*s),y+portrait*(forward*s+side*c),.82+.19*(portrait-1));
+      aim.set(x+(lens===1?0:.17)*c,y+(lens===1?0:.17)*s,.40);
+    }
+    camera.position.copy(eye);camera.lookAt(aim);
+    if(sun){sun.target.position.set(x,y,.35);sun.position.copy(framing.position).sub(framing.target).add(sun.target.position);}
     const dist=Math.hypot(x-goal,y-centerY);
     $("pilotSpeed").textContent=Math.abs(speed).toFixed(2)+" m/s";$("pilotDistance").textContent=dist.toFixed(2)+" m";
     const hint=arrived?"Docked. Select the return journey or restart.":blocked?"Aisle boundary. Reverse and steer back into the lane.":dist<1?"Brake to stop inside the amber bay.":"Drive through the open shutter to the amber bay.";
@@ -99,11 +127,13 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     if(live)return;home();live=true;previous=links.map(g=>g.visible);links.forEach(g=>g.visible=false);
     inertRoute=world.children.filter(o=>o.isGroup&&o!==rig&&o!==marker&&o!==reg.root).map(o=>[o,o.visible]);inertRoute.forEach(([o])=>o.visible=false);
     canvasWasHidden=canvas.hidden;canvas.hidden=false;oldRatio=gl.getPixelRatio();gl.setPixelRatio(Math.min(devicePixelRatio,1.5));
+    if(sun){Object.assign(sun.shadow.camera,{left:-5.2,right:5.2,top:5.2,bottom:-5.2});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.004;}
     view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
   }
   function close(){
     if(!live)return;live=false;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=false;
     links.forEach((l,i)=>l.visible=previous[i]);inertRoute.forEach(([o,v])=>o.visible=v);
+    if(sun){sun.position.copy(framing.position);sun.target.position.copy(framing.target);sun.shadow.camera.copy(framing.camera);sun.shadow.normalBias=framing.bias;}
     parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();startButton.focus({preventScroll:true});
   }
   document.addEventListener("keydown",e=>{if(!live||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -118,7 +148,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
   }
   $("pilotDestination").onchange=reset;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
-  $("pilotCamera").onclick=()=>{overhead=!overhead;$("pilotCamera").textContent=overhead?"Chase view":"Overhead view";};
+  const nextLens=["Front view","Overhead view","Chase view"];$("pilotCamera").textContent=nextLens[lens];
+  $("pilotCamera").onclick=()=>{lens=(lens+1)%3;$("pilotCamera").textContent=nextLens[lens];};
   startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close();});
   if(location.hash==="#drive")open();
 }

@@ -22,7 +22,7 @@
   "views": {
     "square": {
       "file": "square.jpg",
-      "sha256": "4f5372d49630696972175d4e2fd83dc535e4b3e2e9c9d00c00c8d51e3e9db8e5",
+      "sha256": "a5675488b6589cb95b57d1ab518b282780d6ed0afd4a1c2dcf5583e127a1a858",
       "camera": {
         "eye_m": [
           82.54081359450761,
@@ -76,11 +76,11 @@
           0.9391690873435585
         ]
       ],
-      "render_wall_s": 12.2523
+      "render_wall_s": 12.3333
     },
     "court": {
       "file": "court.jpg",
-      "sha256": "0c6326497a47727930b095a79fcbd49a648732f739e43051e39155cb19b7e9a0",
+      "sha256": "881471b2a93de928b2791ee10923b2fa164fc97ef7d3418cf0c670fcab963559",
       "camera": {
         "eye_m": [
           48.25,
@@ -135,7 +135,7 @@
           1.295589768727015
         ]
       ],
-      "render_wall_s": 22.838,
+      "render_wall_s": 22.8752,
       "equipment": "forklift_d",
       "placement_state": "Parked",
       "source": {
@@ -156,9 +156,166 @@
         ]
       ]
     },
+    "shift": {
+      "file": "shift.jpg",
+      "sha256": "f59e1ee909c9c57e470394589c0688625c8b84aa9d8d4a01fc653fe590df95af",
+      "camera": {
+        "eye_m": [
+          44.88,
+          18.58,
+          0.6
+        ],
+        "aim_m": [
+          46.57,
+          20.66,
+          0.515
+        ],
+        "focal_mm": 29.0,
+        "equipment": "forklift_d"
+      },
+      "matrix": [
+        [
+          0.7761140001162663,
+          -0.6305926250944649,
+          1.7347234759768075e-18,
+          0.0
+        ],
+        [
+          0.019989948411066313,
+          0.024603013429004752,
+          0.9994974205533176,
+          0.0
+        ],
+        [
+          -0.6302757022018629,
+          -0.7757239411715253,
+          0.031700257211336326,
+          0.0
+        ],
+        [
+          44.88,
+          18.579999999999995,
+          0.6000000000000001,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "registered_bounds_uv": [
+        [
+          -1.6154249719006621,
+          0.10190910264073011
+        ],
+        [
+          4.7451562957985,
+          1.6398424840018617
+        ]
+      ],
+      "render_wall_s": 21.2368,
+      "equipment": "forklift_d",
+      "placement_state": "Parked",
+      "source": {
+        "run_id": "mixed-d6a58c1a61c2bafb",
+        "tick": 499,
+        "time_s": 10,
+        "optical_sha256": "2adc37385eff1d4993b100f4e68db1f9559479618b4a63a4c452b44468d94c71",
+        "poses_sha256": "a217624b674c5365a2fd680e925d3816b6561e9cf802aaf7cb76627f78526e3c"
+      },
+      "equipment_bounds_uv": [
+        [
+          0.24189692168510268,
+          0.21514606600915204
+        ],
+        [
+          0.7113145651760391,
+          0.9259545743822803
+        ]
+      ]
+    },
+    "carrier": {
+      "file": "carrier.jpg",
+      "sha256": "d15680cbf25fb24ecf4b4c6844198cdb1d2381975b3ce98bc79a70a7b41c47db",
+      "camera": {
+        "eye_m": [
+          44.91,
+          0.29,
+          0.66
+        ],
+        "aim_m": [
+          42.57,
+          1.51,
+          0.405
+        ],
+        "focal_mm": 39.5,
+        "equipment": "carrier_f"
+      },
+      "matrix": [
+        [
+          0.4623069788318398,
+          0.8867199430053307,
+          0.0,
+          0.0
+        ],
+        [
+          -0.08528626837150452,
+          0.044465490347536614,
+          0.9953637890718232,
+          -0.0
+        ],
+        [
+          0.882608922315337,
+          -0.46016362616440726,
+          0.09618174153436382,
+          0.0
+        ],
+        [
+          44.91,
+          0.2899999999999992,
+          0.6600000000000003,
+          0.9999999999999999
+        ]
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "registered_bounds_uv": [
+        [
+          -0.5273043959233166,
+          -5.914577667392962
+        ],
+        [
+          29.84286117034894,
+          1.6778459799986505
+        ]
+      ],
+      "render_wall_s": 20.8297,
+      "equipment": "carrier_f",
+      "placement_state": "Recorded crossing",
+      "source": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 528,
+        "time_s": 10.56,
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "native_sha256": "1d14fc39942504de0736dd54cfe2bda8a2ae564f52378e5df1b0cb15bb728837",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      },
+      "equipment_bounds_uv": [
+        [
+          0.3062269824113085,
+          0.12921696319132092
+        ],
+        [
+          0.7678833171385306,
+          0.9531386425145502
+        ]
+      ]
+    },
     "scout": {
       "file": "scout.jpg",
-      "sha256": "520fcc46d448e7e52b00a4f22209414850768f42e73c2780750615bbe1d9281f",
+      "sha256": "7a0700014e8c8768d64793a66dd0892fccee8237415496a5912793d8c6cbb9e6",
       "camera": {
         "eye_m": [
           28.34,
@@ -213,7 +370,7 @@
           47.69947696010431
         ]
       ],
-      "render_wall_s": 21.0788,
+      "render_wall_s": 20.8199,
       "equipment": "scout_c",
       "placement_state": "Parked",
       "source": {
@@ -235,10 +392,10 @@
       ]
     }
   },
-  "models": 8960,
-  "triangles": 697725,
-  "source_page_sha256": "3305ed2d038c1266893185e4597740501dae01be60d5c52664adf20a57529944",
-  "scene_sha256": "0687bef555bb505e2eb4e877a697e4219a179ae729238da9a3908d0c8b347aba",
+  "models": 9663,
+  "triangles": 746857,
+  "source_page_sha256": "6334c0d6c1dd553e7b9dd4a4bf027b9fc8ff12892ab137493a0d6c5eac5a5865",
+  "scene_sha256": "9aeeffd91e26e44e1cb07c6f04f9284b4627cbc36fa61227362a3672c712d8df",
   "texture_sha256": {
     "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
     "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
@@ -257,15 +414,116 @@
     "6ce520021a6eded16a3a": "6ce520021a6eded16a3a8ee259e61eb33930de21c4b877cacc6611ba368f5102",
     "e281275ce058687c25b6": "e281275ce058687c25b6437bbeaec53a9317b2727fd567d75d77140b8780c1cd"
   },
+  "workshop_textures": {
+    "timber": {
+      "albedo_decoded_png_sha256": "89a2e2573065498814f54302846d8c8fa2a46b3388b3e70117febe5a842e397f",
+      "roughness_sha256": "4c2dc8ba995893033f0d1fc96846aac370a8893a0e056efa9fc584e7b866b0e6",
+      "normal_sha256": "aa051aeb21fc438c1487512296e359cae0e78b9a115b4ca63252b34c3275e0f7"
+    },
+    "fibre": {
+      "albedo_decoded_png_sha256": "a829129e5347ce49d1b572c3659dc031d540ee1ba3dc93ece88409fd7b841858",
+      "roughness_sha256": "cee603db22b9c444b617d74b2db80159dae046764a8a7b9b4b032c45cf9fe6cd",
+      "normal_sha256": "8259cab7b659890093b3dbbaeb507ca73bb9afa524a4d719ecfa591233c9b655"
+    }
+  },
+  "carrier_canvas_normals": {
+    "GuardianFinish_EnduranceCase": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceCaseSeal": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    },
+    "GuardianFinish_EnduranceFlank": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceGraphite": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceMachined": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceRubber": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    },
+    "GuardianFinish_EnduranceTitanium": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellBeadBlast": {
+      "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellCastEnamel": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_CellCornerRubber": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    },
+    "GuardianFinish_CellPressedGraphite": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.27,
+        0.27
+      ]
+    },
+    "GuardianFinish_EnduranceTread": {
+      "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+      "normal_scale": [
+        0.52,
+        0.52
+      ]
+    }
+  },
+  "plywood_source_sha256": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8",
   "source_sha256_lf": {
-    "isaac_bridge/capture_square_factory.py": "b3434d74c739b477d15e4a55ea2cee97296f8acd82faca8b402ff6d45933e1c7",
-    "isaac_bridge/export_square_factory_stage.mjs": "aea3881796dc01a53b1a27c4551536725e9aa8260d1c18345ad4356320069bb8",
+    "isaac_bridge/capture_square_factory.py": "357dfb384f474262c8c6742f4bb380b0d912a5c9e930c77c8771fdbdf4e2926b",
+    "isaac_bridge/export_square_factory_stage.mjs": "4532cb0145e756148d88781004a997de3080cfde04f49b321cac77bec23f5394",
     "isaac_bridge/capture_mobile_battery.py": "5cf24d0144240de39dcdb0bfcb9456e08a88d9b31f2a9783df698123246a4a56",
     "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
     "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
-    "operator_ui/static/square_factory_optics.js": "5513c4788341df1858fa7424ae290360322828d25a359a2cb87773a4ee6cfe1b",
+    "operator_ui/static/square_factory_optics.js": "fd094af704c427246072157cad3c9df44e28468a3420145661e48670e45245e2",
     "operator_ui/static/square_asset.js": "15cb0d08da67b2002792353011cab72284d12fc07ce1d168d8f338d3880ab5e1",
     "operator_ui/static/shipping_f_optics.js": "ae4a7b83cd465c913296f762bd7d967600ec06acc5ac9558f198de8726c2eb5f",
+    "operator_ui/static/square_aisle_finish.js": "a0cf6df46571c52a314e63848dc769516668679d746ad2922d8c4a17da52f0f5",
+    "operator_ui/static/square_carrier_finish.js": "3721c74c525c635abd9cfda2a8f4d9761391cba2db42ac87c695d10408259cda",
     "operator_ui/static/shipping_f_van.js": "06f79e000df150ed98d6b4ae4846dfb4d372dd98e7652b462571d56857f87a2c",
     "operator_ui/static/outbound_arm.js": "659c6b1027e879d99e13bdd5e1a9779a3170650ae413b3aedb7adedfdd328506",
     "operator_ui/static/mobile_battery_optics.js": "a76776d72a0922f542bdc781182c9d0d5707f93b3f69a220bdd251d9eb9a721f",
@@ -432,17 +690,24 @@
       ],
       "bounds": [
         [
-          42.0862827134186,
-          1.2499999999995135,
-          0.044999998506426366
+          42.076782720471144,
+          1.1900700001411588,
+          6.601289997409943e-07
         ],
         [
           43.16725770950889,
-          1.749999999999521,
+          1.8099299998578826,
           0.8399999705576441
         ]
       ],
-      "source": null
+      "source": {
+        "run_id": "shipping-door-ae91b07ad8b214c5",
+        "tick": 528,
+        "time_s": 10.56,
+        "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+        "native_sha256": "1d14fc39942504de0736dd54cfe2bda8a2ae564f52378e5df1b0cb15bb728837",
+        "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+      }
     },
     "van_f": {
       "state": "Parked scenery",
@@ -578,5 +843,88 @@
     }
   },
   "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
-  "inventory_sha256": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67"
+  "inventory_sha256": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67",
+  "shipping_poses": {
+    "base": [
+      42.60278270962083,
+      1.4999999999995208,
+      -3.234972222295231e-09,
+      3.5002680449338827e-15,
+      -7.895251611395636e-11,
+      -8.064486688980793e-15,
+      1
+    ],
+    "knuckle_fl": [
+      42.987782709605035,
+      1.764999999999514,
+      0.09999999682582307,
+      3.500267855901376e-15,
+      -7.895251611395636e-11,
+      2.386191152230394e-12,
+      1
+    ],
+    "wheel_fl": [
+      42.98778270960504,
+      1.764999999999514,
+      0.09999999682582308,
+      1.5290288010934885e-12,
+      -0.6396546544204473,
+      1.8319365142614213e-12,
+      0.7686624246561413
+    ],
+    "knuckle_fr": [
+      42.987782709605035,
+      1.2349999999995138,
+      0.09999999682581936,
+      3.500267855811203e-15,
+      -7.895251611395636e-11,
+      2.387333265511784e-12,
+      1
+    ],
+    "wheel_fr": [
+      42.987782709605035,
+      1.2349999999995138,
+      0.09999999682581936,
+      1.5297593591697737e-12,
+      -0.6396546544204922,
+      1.8328144138255524e-12,
+      0.768662424656104
+    ],
+    "knuckle_rl": [
+      42.21778270960504,
+      1.7649999999995265,
+      0.0999999967042362,
+      3.5002678549180144e-15,
+      -7.895251611395636e-11,
+      2.398646252025594e-12,
+      1
+    ],
+    "wheel_rl": [
+      42.217782709605046,
+      1.7649999999995265,
+      0.0999999967042362,
+      1.5369957636472476e-12,
+      -0.6396546544204473,
+      1.841510281470592e-12,
+      0.7686624246561413
+    ],
+    "knuckle_rr": [
+      42.21778270960504,
+      1.2349999999995263,
+      0.0999999967042325,
+      3.500267856046911e-15,
+      -7.895251611395636e-11,
+      2.3843478248828885e-12,
+      1
+    ],
+    "wheel_rr": [
+      42.21778270960504,
+      1.2349999999995263,
+      0.09999999670423249,
+      1.5278497081763017e-12,
+      -0.6396546544204649,
+      1.830519617792831e-12,
+      0.7686624246561267
+    ]
+  }
 }

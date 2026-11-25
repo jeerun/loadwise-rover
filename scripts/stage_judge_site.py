@@ -8,13 +8,17 @@ import json
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import sys
 from urllib.parse import urlsplit
 
-from scripts.judge_workcells import card_files
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.judge_workcells import card_files
+from scripts.judge_photo_renditions import LENSES, run as renditions
+
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
+GALLERY = "results/endurance-review/factory-square/gallery/"
 GATE = "results/endurance-review/shipping-door/"
 PAGES = ("Factory-Photographs.html","Factory-Square.html","Shipping-F.html")
 CAP = 24*1024*1024
@@ -44,6 +48,8 @@ class PublicHTML(HTMLParser):
         a=dict(attrs)
         for k in ("href","src","poster"):
             if a.get(k): self.links.append(a[k])
+        if a.get("srcset"):
+            self.links.extend(entry.strip().split()[0] for entry in a["srcset"].split(","))
         if tag=="script":
             self.capture=a.get("type") in ("text/plain","application/octet-stream")
 
@@ -106,28 +112,53 @@ def check_links(files):
             need(path in files,"Unpublished link from "+dest+" to "+path)
 
 
-def stage(out,check):
+def stage(out,check,optics=None,gallery=None):
     need(out.resolve().is_relative_to((ROOT/"build").resolve()),"Use a staging folder within build")
+    preview=optics is not None
+    if preview:
+        need(gallery and out.resolve()!=DIST.resolve() and
+             all(p.resolve().is_relative_to((ROOT/"build").resolve()) for p in (optics,gallery)),
+             "Commissioning input and output must use separate build folders")
+    else:
+        optics=ROOT/SQUARE
+        gallery=ROOT/GALLERY
     files={}
     for name in PAGES:
         path="submission/"+name
         files[path]=(ROOT/path).read_bytes()
+    square=json.loads((optics/"camera.json").read_bytes())
+    # A public edition only shows optional cameras included in the optical receipt.
+    offered=[name for name in LENSES if name in square["views"]]
+    page="submission/"+PAGES[0]
+    page_html=files[page].decode()
+    for missing in set(LENSES)-set(offered):
+        page_html=re.sub(r'<button type="button" data-lens="'+missing+r'"[^>]*>.*?</button>\s*','',page_html)
+    if offered[0]!="carrier":
+        # Only the default image's literal resource paths and initial selection change.
+        page_html=page_html.replace("/gallery/carrier-1280.jpg","/gallery/"+offered[0]+"-1280.jpg")
+        page_html=page_html.replace("/isaac/carrier.jpg","/isaac/"+offered[0]+".jpg")
+        page_html=page_html.replace('let active="carrier"','let active="'+offered[0]+'"')
+    files[page]=page_html.encode()
     # Use the same landing at the domain root without changing its #shipping anchor.
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     for name,raw in card_files(ROOT).items():
         files["submission/"+name]=raw
-    square=load(SQUARE+"camera.json")
     gate=load(GATE+"isaac/camera.json")
     film=load(GATE+"tour/receipt.json")
-    need(square["dimensions"]==gate["dimensions"]==[3840,2160] and
+    need((preview or square["dimensions"]==[3840,2160]) and gate["dimensions"]==[3840,2160] and
          film["frames"]==film["decoded_frames"]==469 and film["fps"]==25 and film["duration_s"]==18.76,
          "Wrong registered photography or walkthrough")
-    expected={SQUARE+shot+".jpg":square["views"][shot]["sha256"] for shot in ("square","court","scout")}
+    photo_record=renditions(optics,gallery,check=True,preview=preview)
+    expected={SQUARE+shot+".jpg":square["views"][shot]["sha256"] for shot in offered}
+    for shot in photo_record["photos"].values():
+        for v in shot["variants"].values():
+            expected[GALLERY+v["file"]]=v["sha256"]
     expected[GATE+"isaac/passage.jpg"]=gate["views"]["passage"]["sha256"]
     expected[GATE+"tour/dispatch.mp4"]=film["files"]["dispatch.mp4"]
     for path,checksum in expected.items():
-        raw=(ROOT/path).read_bytes()
+        f=optics/Path(path).name if path.startswith(SQUARE) else gallery/Path(path).name if path.startswith(GALLERY) else ROOT/path
+        raw=f.read_bytes()
         need(digest(raw)==checksum,"Optical registration differs: "+path)
         scan_text(raw)
         files[path]=raw
@@ -138,7 +169,8 @@ def stage(out,check):
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
     check_links(files)
     need(all(len(v)<=CAP for v in files.values()) and sum(map(len,files.values()))<=40*1024*1024,"Unexpected public payload")
-    manifest=dict(schema="loadwise-public-judge-stage/2",
+    manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
+                  renditions_sha256=digest((gallery/"renditions.json").read_bytes()),
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
@@ -159,5 +191,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,default=DIST)
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--preview-optics",type=Path)
+    parser.add_argument("--preview-gallery",type=Path)
     opts=parser.parse_args()
-    stage(opts.out,opts.check)
+    stage(opts.out,opts.check,opts.preview_optics,opts.preview_gallery)

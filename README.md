@@ -1,12 +1,16 @@
 # LoadWise Rover
 
+[**Open the online factory and drive a delivery**](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+
 **Drive a delivery yourself.** Open the factory, select **Drive the carrier**, and guide the 30 kg load from Dispatch E through the shutter to the marked Shipping F bay. Use W/S to drive, A/D to steer and Space to brake, or hold the on-screen pedals. Choose Dispatch E for the return trip. The driver uses browser-local kinematics. The adjacent route planner and gate replay let you inspect the commands that actually ran on QNX 8.0 and see the resulting recorded machine motion. [Open the judge experience from the checkout](submission/Factory-Photographs.html) · [Inspect the driving check](results/endurance-review/factory-square/driving/practice.json)
 
 **Which factory moves can a robot take over?** LoadWise lets a line engineer choose a load and a receiving station, check which vehicle and aisle can serve the job, and inspect what happens at a door, conveyor or shelf. The prototype runs dispatch and motion decisions on QNX 8.0 and tests the resulting machinery in simulation.
 
 **Choose a route on the 36 × 36 m factory floor.** The six departments face a transfer court with an east and a west access aisle. Switch between the 3D view and the 2D plan, select a machine and choose its pickup and destination. Closing the shipping gate changes the Endurance carrier's E-to-F route from 6.70 m to 47.40 m in the recorded QNX planner. Blocking the east access as well holds it at origin. Select equipment to open its original physical trial. [Open the square factory offline](submission/Factory-Square.html) · [Native route decisions](results/endurance-v2/square-dispatch/README.md) · [Survey and door-width tests](results/endurance-v2/square-layout/README.md)
 
-![Raised view of the two production wings, central transfer equipment and marked aisles in the square factory](results/endurance-review/factory-square/isaac/square.jpg)
+[![Loaded Endurance carrier crossing the shipping gate, with stocked racks and the drain under the threshold](results/endurance-review/factory-square/isaac/carrier.jpg)](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+
+The hero camera shows the registered 30 kg case crossing Shipping F at 10.56 simulated seconds. Isaac Sim rendered the nine recorded carrier link poses. The gallery also includes the articulated Scout, the loaded forklift and the complete factory. [4K factory overview](results/endurance-review/factory-square/isaac/square.jpg) · [Five cameras and matched comparison](results/endurance-review/factory-square/isaac/README.md)
 
 The floor locates a pallet forklift, two-wheel Scout, two cargo carriers, pick arm, lift table, roller infeed and dispatch truck. The square layout records how the workcells fit together. Open a workcell replay to inspect its measured motion on its own clock. [2D plan](results/endurance-review/factory-square/browser/plan.jpg) · [Close view of the transfer court](results/endurance-review/factory-square/isaac/court.jpg)
 

@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+[Drive the factory online](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+
 Judges can take the controls of a cargo carrier in the browser. Drive between Dispatch E and Shipping F, then compare the route permits and actual door interlocks from the separately recorded QNX trials. [Interactive judge entry](Factory-Photographs.html)
 
 **Tagline.** Choose a factory delivery and see how QNX routes the carrier, governs the load and clears the machine at the receiving end.

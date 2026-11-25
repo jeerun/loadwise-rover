@@ -1,0 +1,110 @@
+{
+  "schema": "loadwise-square-aisle-optics/1",
+  "scope": "Browser manual driving practice, stopped at the dispatch bay. Fixed comparison lens. Phone is a Chrome viewport emulation.",
+  "lens": {
+    "eye": [
+      37.85,
+      1.9,
+      0.97
+    ],
+    "aim": [
+      40.15,
+      1.5,
+      0.26
+    ],
+    "vertical_fov_deg": 52,
+    "near_m": 0.045,
+    "far_m": 115
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "before": {
+    "page_sha256": "3305ed2d038c1266893185e4597740501dae01be60d5c52664adf20a57529944",
+    "views": {
+      "desktop": {
+        "pixels": [
+          1280,
+          800
+        ],
+        "vehicle_origin_xyz_m": [
+          39.6,
+          1.5,
+          0
+        ],
+        "draw_calls": 463,
+        "triangles": 175142,
+        "shutters": 45,
+        "desktop_host_frame_timing_ms": {
+          "samples": 30,
+          "median": 6.800000000000182,
+          "p90": 7.400000000000091
+        },
+        "sha256": "89b32480f0480e30e36bdf29457623fddbcca17f4579c14c3055a86fa641f0af"
+      },
+      "phone": {
+        "pixels": [
+          390,
+          700
+        ],
+        "vehicle_origin_xyz_m": [
+          39.6,
+          1.5,
+          0
+        ],
+        "draw_calls": 270,
+        "triangles": 149072,
+        "shutters": 45,
+        "desktop_host_frame_timing_ms": {
+          "samples": 30,
+          "median": 6.899999999999636,
+          "p90": 7.400000000000091
+        },
+        "sha256": "6c2f194f80a63db051bc8f2294c3a591e5bae456553b7d2fe023606479d491c5"
+      }
+    }
+  },
+  "after": {
+    "page_sha256": "6334c0d6c1dd553e7b9dd4a4bf027b9fc8ff12892ab137493a0d6c5eac5a5865",
+    "views": {
+      "desktop": {
+        "pixels": [
+          1280,
+          800
+        ],
+        "vehicle_origin_xyz_m": [
+          39.6,
+          1.5,
+          0
+        ],
+        "draw_calls": 566,
+        "triangles": 216388,
+        "shutters": 45,
+        "desktop_host_frame_timing_ms": {
+          "samples": 30,
+          "median": 6.5,
+          "p90": 7
+        },
+        "sha256": "3784d9d636c9c1eb5bc5ec50014d900d5d9dba12a95f2f5ffa26a1639baa26d7"
+      },
+      "phone": {
+        "pixels": [
+          390,
+          700
+        ],
+        "vehicle_origin_xyz_m": [
+          39.6,
+          1.5,
+          0
+        ],
+        "draw_calls": 354,
+        "triangles": 178720,
+        "shutters": 45,
+        "desktop_host_frame_timing_ms": {
+          "samples": 30,
+          "median": 6.5,
+          "p90": 7
+        },
+        "sha256": "41f8962e61b1bb228bf0e47d43b8c798b6f8d88e85ce7e61f7238578b4607242"
+      }
+    }
+  }
+}

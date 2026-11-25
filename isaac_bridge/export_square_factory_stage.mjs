@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {gzipSync} from "node:zlib";
+import {gzipSync,gunzipSync} from "node:zlib";
 import {until,withBrowser} from "../operator_ui/chromium.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
@@ -13,6 +13,10 @@ assert.ok(py&&chrome&&htmlArg&&outArg,"Usage: node isaac_bridge/export_square_fa
 const html=path.resolve(htmlArg),out=path.resolve(outArg),sha=s=>createHash("sha256").update(s).digest("hex");
 const sitePath=path.join(root,"sim/factory_square.json"),inventoryPath=path.join(root,"sim/square_equipment.json");
 const site=JSON.parse(await readFile(sitePath)),inventory=JSON.parse(await readFile(inventoryPath));
+const shipping=path.join(root,"results/endurance-v2/shipping-door/nominal"),motion=await readFile(path.join(shipping,"poses.json.gz"));
+const original=JSON.parse(gunzipSync(motion)),frame=original.frames.find(f=>f.tick===528);
+const native=JSON.parse(await readFile(path.join(shipping,"native.json")));
+assert.equal(native.run_id,original.run_id);assert.equal(native.exit_code,0);
 await mkdir(path.dirname(out),{recursive:true});
 await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
   await cdp("Page.navigate",{url:pathToFileURL(html).href+"?photo=1"});
@@ -51,7 +55,9 @@ await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
         metal:m.metalness??0,emission:m.emissive?.toArray()||[0,0,0],map,
         source_albedo:/^[0-9a-f]{20}$/.test(m.map?.name)?m.map.name:null,
         source_normal:/^[0-9a-f]{20}$/.test(m.normalMap?.name)?m.normalMap.name:null,
-        normal_scale:m.normalScale?.toArray()||[1,1]});
+        normal_scale:m.normalScale?.toArray()||[1,1],workshop_surface:m.userData?.workshopSurface||null,
+        clearcoat:m.clearcoat||0,clearcoat_roughness:m.clearcoatRoughness??.3,
+        canvas_normal:m.normalMap?.image instanceof HTMLCanvasElement?m.normalMap.image.toDataURL("image/png").split(",")[1]:null});
     }return ms.get(m.uuid);}
     const local=new T.Matrix4();
     for(const m of meshes){
@@ -87,7 +93,15 @@ await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
       const b=new T.Box3().setFromObject(o,true),xyz=o.getWorldPosition(new T.Vector3());
       equipment[e.id]={state:o.userData.squareState,anchor:xyz.toArray(),bounds:[b.min.toArray(),b.max.toArray()],source:o.userData.source||null};
     }
-    return {geometry,materials,instances,registration:root.userData.square,equipment,portal_rays:pathTest};
+    const full=new T.Box3(),pose={};
+    for(const key of ${JSON.stringify(original.link_order.rover)}){
+      const link=root.getObjectByName("rover/"+key);
+      if(!link)throw Error("Missing source carrier link "+key);
+      const b=new T.Box3().setFromObject(link,true);full.union(b);
+      pose[key]=[...link.getWorldPosition(new T.Vector3()).toArray(),...link.getWorldQuaternion(new T.Quaternion()).toArray()];
+    }
+    equipment.carrier_f.bounds=[full.min.toArray(),full.max.toArray()];
+    return {geometry,materials,instances,registration:root.userData.square,equipment,portal_rays:pathTest,shipping_poses:pose};
   })()`);
   assert.deepEqual(model.registration.bounds,site.bounds_xy_m);
   assert.equal(Object.keys(model.equipment).length,inventory.equipment.length);
@@ -95,6 +109,13 @@ await withBrowser(py,chrome,async({cdp,evaluate,exceptions})=>{
   if(blocked.length){console.error(JSON.stringify(blocked).slice(0,3500));throw Error("A registered corridor intersects visible geometry");}
   assert.equal(exceptions.length,0,"Chromium raised an uncaught exception");
   model.site_sha256=sha(await readFile(sitePath));model.inventory_sha256=sha(await readFile(inventoryPath));model.source_page_sha256=sha(await readFile(html));
+  for(const [key,p] of Object.entries(model.shipping_poses)){
+    const q=frame.poses.rover[original.link_order.rover.indexOf(key)];
+    assert.ok(p.slice(0,3).every((v,i)=>Math.abs(v-q[i])<1e-8));
+    assert.ok(Math.abs(1-Math.abs(p.slice(3).reduce((v,x,i)=>v+x*q[3+i],0)))<1e-8);
+  }
+  model.equipment.carrier_f.source={run_id:native.run_id,tick:frame.tick,time_s:frame.time_s,poses_sha256:sha(motion),
+    native_sha256:sha(await readFile(path.join(shipping,"native.json"))),wire_sha256:sha(await readFile(path.join(shipping,"wire.json.gz")))};
   await writeFile(out,gzipSync(Buffer.from(JSON.stringify(model)),{level:6}));
   console.log("Square projection:",model.instances.length,"mesh instances,",Object.keys(model.equipment).length,"registered machines,",Object.keys(model.portal_rays).length*18,"clear aperture rays");
 });

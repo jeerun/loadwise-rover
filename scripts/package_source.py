@@ -112,6 +112,8 @@ def verify_recorded_trials(extracted, scratch):
     if (extracted / "submission/Factory-Photographs.html").is_file():
         subprocess.run([sys.executable, "-m", "operator_ui.check_square_live", "--check", "--negative"],
                        cwd=extracted, check=True)
+    if (extracted / "scripts/judge_photo_renditions.py").is_file():
+        subprocess.run([sys.executable,"-m","scripts.judge_photo_renditions","--check"],cwd=extracted,check=True)
     if (extracted / "submission/Shipping-F.html").is_file():
         for module in ("gazebo_bridge.check_shipping_door", "runtime.check_shipping_door_qnx"):
             subprocess.run([sys.executable, "-m", module, "--check", "--negative"], cwd=extracted, check=True)

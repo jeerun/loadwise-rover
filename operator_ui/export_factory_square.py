@@ -17,6 +17,7 @@ from operator_ui.export_endurance import factory_hdr_loader
 from operator_ui.display_font import display_font
 from operator_ui import export_mobile_battery
 from sim.square_layout import surveyed_solids
+from sim.endurance import parts
 
 PAGE = ROOT / "submission/Factory-Square.html"
 PLANNER = ROOT / "results/endurance-v2/square-dispatch"
@@ -71,6 +72,8 @@ def inputs():
     optical["pilotSolids"]=surveyed_solids(site,optical["squareFleet"]["inventory"])
     carrier=read(ROOT/"sim/endurance-v2.json")
     optical["pilotVehicle"]={key:carrier[key] for key in ("contact_half_length_m","wheel_radius_m","steer_limit_rad","steer_rate_rad_s")}
+    optical["carrierFinishParts"]={p["name"]:p for p in parts("raised_centered")
+                                   if p["name"].startswith("arm_") or p["name"] in ("tray","payload")}
     return site,optical
 
 
@@ -106,13 +109,15 @@ def build(site,art,dispatch):
     vendor = UI/"vendor/three-r160"
     assets = ROOT/"assets/factory-optics"
     files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
-             "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_factory_optics.js","square_live_panel.js","square_pilot.js"]
+             "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
+             "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_pilot.js"]
     values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8")]),
               "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
               "SHARED":"\n".join([factory_hdr_loader()]+[(static/f).read_text("utf8") for f in files]),
               "MIT":(vendor/"LICENSE").read_text("utf8"),"GROUND":encode((assets/"concrete_floor_02_diff_1k.jpg").read_bytes()),
-              "GRAIN":encode((assets/"concrete_floor_02_nor_gl_1k.jpg").read_bytes()),"HDR":encode((assets/"machine_shop_01_1k.hdr").read_bytes())}
+              "GRAIN":encode((assets/"concrete_floor_02_nor_gl_1k.jpg").read_bytes()),"PLYWOOD":encode((assets/"plywood_diff_1k.jpg").read_bytes()),
+              "HDR":encode((assets/"machine_shop_01_1k.hdr").read_bytes())}
     template = (static/"factory_square.html").read_text("utf8")
     for key,val in values.items():
         token = "@@"+key+"@@"
