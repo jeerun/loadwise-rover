@@ -1,5 +1,7 @@
 # Carrying a loose case between stations
 
+The dedicated QNX 8.0 transfer governor now approves travel, wheel torque, lift and grip in an independent physical trial. This page preserves the original host commissioning runs and their images. [Native transfer and loss study](QNX.md) · [Photographs from the registered host transfer](service-finish/README.md)
+
 The 70.964 kg two-wheel Scout closes its opposed pads on a loose 1.000 kg case at station A, raises it, reverses while balancing, lowers it onto station B, opens both jaws and withdraws. The two fixed steel supports stand 0.820 m apart at a height of 0.600 m. The case and both stands are independent Gazebo bodies. The [compact replay](review.json) contains 675 original time samples and four contact indicators for each frame.
 
 The fixed 4K station camera shows the [case held between the jaws at 11.60 s](optics/carrying.jpg) and [resting on B after withdrawal at 26.80 s](optics/delivered.jpg). The exposure times, raw contact pairs and pose hashes are recorded in the [camera receipt](optics/camera.json).

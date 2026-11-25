@@ -2,6 +2,10 @@
 
 ## Receiving and release
 
+A native QNX stand-to-stand run completed all thirteen pre-registered gates with a free 1 kg case. The two guest processes approved wheel torque, grip, lift and travel. Gazebo measured 0.720345 m of case displacement and 0.198197 m of subsequent withdrawal. [Native transfer](../results/shoulder-transfer/QNX.md) · [Command inspector](../submission/Industrial-Scout.html#native-transfer)
+
+With an open-clamp actuator fault at transport entry, QNX latched LOW_CLEARANCE at 7.50 s and the case stayed on A. With the guest governor terminated during motion, the independent host brake engaged after 60.052 ms from the last originating sample. The two-wheel plant tipped to 90° and the delivery failed. [QNX interlock](../results/shoulder-transfer/native/clamp-open/interlock.json) · [Process-loss review](../results/shoulder-transfer/native/review.json)
+
 The factory desk opens both post-dock handoffs directly. A native QNX permit authorizes the receiving station to push the 30 kg case. A separate two-wheel Scout carries a loose 1 kg case between independent stands using host wheel and joint control. The primary, finer-step and open-jaw trials preserve all contact evidence. At the end of the primary run, the gripper had cleared the case and the receiver alone supported it. [Factory desk](../submission/index.html) · [Scout transfer and source runs](../results/shoulder-transfer/README.md) · [Impact and self-righting film](../submission/Recovery.html#self-right)
 
 ## Industrial Scout and factory control room

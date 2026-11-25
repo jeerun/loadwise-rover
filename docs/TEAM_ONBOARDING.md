@@ -4,6 +4,10 @@ Open the [factory control room](../submission/index.html#control-room) and the [
 
 For a Scout appearance change, edit the link-local parts in `operator_ui/bake_linear_scout.py` or the three metric surface finishes in `operator_ui/bake_scout_finishes.py`. Use the same archived mechanism and surface maps in the Isaac and offline Three.js views. Run both generators with `--check`, then run `python operator_ui/check_scout_floor_clearance.py --check` to compare the lowest visible vertex and collider through the complete jump. The camera record includes physical pose and image hashes. [Vehicle and drive inspection](../submission/Recovery.html#finishReview) · [Capture commands](../results/industrial-linear-hop/OPTICAL.md)
 
+## Inspect the two-station Scout
+
+Mechanics owns the four-body registration in `sim/shoulder_transfer.py`. Control owns the compiled native registration and message loop in `runtime/build_shoulder_transfer.py` and `runtime/shoulder_transfer.cpp`. Simulation owns the Gazebo observations, fault injectors and applied-force verification. Visual/UI owns the shared link-local finish, its registered camera and the distinction between host photographs and native traces. Integration owns the transfer schema, offline exports and source hashes. Start with the 7.50 s open-clamp interlock and identify the physical observation that stopped travel. [Records and reproduction](../results/shoulder-transfer/QNX.md)
+
 ## Review the balancing pickup
 
 Open the standalone two-wheel pickup desk and switch between the movie and recorded 3D joints. The mechanics owner maintains the rotary SDF and link inertias. Control owns the QNX wheel governor and native session adapter. Simulation owns measured poses, contacts and fixed-step repeats. Visuals owns the link-local shells and camera. Integration owns the two offline exports and the source-hash checks. The run ID in the camera receipt must follow the physical recording through all five areas. [Two-wheel pickup](../submission/Scout-Grip.html) · [Exact commands and evidence](../results/scout-pivot-grip/README.md)

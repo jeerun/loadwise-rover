@@ -1,0 +1,73 @@
+{
+  "schema": "loadwise-shoulder-transfer-session/1",
+  "mode": "qnx",
+  "status": "completed",
+  "run_id": "clamp-fault-aad6308a0064909c",
+  "lease_ms": 60,
+  "started_utc": "2026-11-25T03:39:45+00:00",
+  "adapter_sha256_lf": "ef2422f65f05cf3c82d0bcbd8855fe1b843b46f5dec02e0a7f00392250261228",
+  "build": {
+    "target": "gcc_ntox86_64",
+    "compiler": "q++.EXE",
+    "version": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "-Ibuild/shoulder-transfer-qnx"
+    ],
+    "registration": {
+      "model": "scout-industrial-shoulder-v2",
+      "world_sha256": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610",
+      "plan_sha256": "e8ece435013547d68db3b36f657a885cd5d59304e6655edfcfbfa03a2da643db",
+      "wheel_gains": [
+        -56.08580768624034,
+        -58.626648252073565,
+        -183.29710012734742,
+        -31.919735513739585
+      ],
+      "per_wheel_limit_nm": 24.0,
+      "step_s": 0.001,
+      "lease_ms": 60,
+      "release_height_tolerance_m": 0.012
+    },
+    "source_sha256_lf": {
+      "runtime/build_shoulder_transfer.py": "74f37273180c778c2eb22d7c21b6a76268bcc39d470f708a519459d32890d682",
+      "runtime/shoulder_transfer.cpp": "1bf59e83b55e4995648ef4d5118098671c6d5bac68f3e57c2cd9c59f92865812",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "sim/shoulder_transfer.py": "e88d55abb377e5bee9bc89c1aed202b6ba3e258323572cabe3eb5fa920a63061",
+      "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+      "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+      "gazebo_bridge/scout_shoulder_control.py": "34fe68f8e35ff5c16df8288b623365bc0c0614b521d2d741e1b854ed15f42229",
+      "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+    },
+    "generated_header_sha256": "63e4e17c17387fbe581ced6e4461b95fbcc8385951115b11af29fada7137ba0c",
+    "binary_sha256": "5447143d934cb966c252b43e81c89f324fb43877b916db1068b82ccb287a0846"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "bootstrap_binary_sha256": "df3ce1bc7abe1defe03a9147197dead63e5c90896577335f0121b0e2bef985a9",
+  "downloaded_guest_elf_sha256": "5447143d934cb966c252b43e81c89f324fb43877b916db1068b82ccb287a0846",
+  "identity_challenge": {
+    "response": "LWXFER1 ID scout-industrial-shoulder-v2 dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610 e8ece435013547d68db3b36f657a885cd5d59304e6655edfcfbfa03a2da643db",
+    "wrong_world_exit": 6
+  },
+  "governor_pid": 129740823,
+  "intake_pid": 129749016,
+  "ipc": "neutrino-msg",
+  "finished_utc": "2026-11-25T03:40:07+00:00",
+  "process_exit": 0,
+  "submitted": 2700,
+  "replies": 2700,
+  "exchange_sha256": "45bb641ea4e545bb1f4b0de0a225b804726323229e8e380dfce930f0d90bbca1"
+}

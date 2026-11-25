@@ -1,5 +1,9 @@
 # LoadWise Rover / GuardianLab — source register
 
+### November 25, 2026 UTC · Scout transfer IPC
+
+The transfer intake combines send and reply timeout states immediately before its synchronous message. Its channel uses fixed priority. The host separately enforces each command's 60 ms lifetime against its originating observation in the host monotonic clock. The scene-identity challenge, bounded native intake and independent host action have separate records. [QNX 8.0 TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html) · [QNX 8.0 ChannelCreate flags and unblock behavior](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html) · [Transfer registration and recordings](../results/shoulder-transfer/QNX.md)
+
 ### November 25, 2026 UTC release check
 
 The published deadline remains December 15 at 14:00 Eastern. The rules require a public repository with a detectable open-source license, identifiable QNX 8.0 build or target evidence, and a public YouTube demonstration. Section 4 asks for a video under three minutes. The current 160-second English factory cut fits that duration. [Official rules, section 4](https://qnx.devpost.com/rules) · [Factory film receipt](../results/endurance-film/receipt.json)

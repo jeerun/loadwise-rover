@@ -1,5 +1,7 @@
 # Judge’s guide · Robotics & Medical
 
+On the two-wheel Scout, open **Native transfer** to follow a real guest decision through the wheels and gripper. The 1 kg case first contacts the receiving stand at 17.790 s and both hands subsequently clear the part. The three UHD photographs use a separately identified host run. [QNX transfer evidence](../results/shoulder-transfer/QNX.md) · [Scout desk](../submission/Industrial-Scout.html#native-transfer)
+
 On the opening factory desk, **Inspect robot front** shows the original pixels of the carrier with a raised 30 kg case. At the same instant, QNX command 183 approves 1.544 m/s and Gazebo measures 1.507 m/s. Select **Watch shelf placement** or **Watch conveyor handoff** to see the station take the cargo after docking. For the separate two-wheel arm study, scrub to **Withdrawn** to see the receiving stand support the loose case after the gripper has left. [Cargo desk](../submission/index.html) · [Registered camera](../results/endurance-review/working-hero/README.md) · [Scout transfer](../submission/Industrial-Scout.html#transfer)
 
 Open the downloaded `submission/index.html` in Chrome or Edge. The warehouse desk replays QNX-controlled physical trials and works offline. Start with **Dispatch**, where an engineer has a specific job to qualify. [3D dispatch desk](../submission/index.html#floor) · [Watch the 2:40 English film](../submission/Factory-Transfer.mp4) · [Captions](../submission/Factory-Transfer.srt)

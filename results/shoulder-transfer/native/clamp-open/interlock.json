@@ -1,0 +1,33 @@
+{
+  "run_id": "clamp-fault-aad6308a0064909c",
+  "physics_outcome": "FAIL",
+  "interlock_verified": true,
+  "commands": 2700,
+  "first_interlock_tick": 750,
+  "first_interlock_sim_s": 7.5,
+  "clearance_at_interlock_m": -7.816226665902093e-09,
+  "registered_clearance_m": 0.1,
+  "held_command_count": 1951,
+  "case_displacement_m": 0.0,
+  "terminal_source_contact_fraction": 1.0,
+  "final_case_xyz_m": [
+    0.305,
+    3.0029152891742073e-18,
+    0.6499999921837734
+  ],
+  "gates": {
+    "native_requested_closure": true,
+    "underlift_rejected": true,
+    "continued_native_hold": true,
+    "no_bilateral_grasp": true,
+    "case_stayed_at_A": true,
+    "B_not_reached": true,
+    "completed": false
+  },
+  "actuator_fault": "Host overrides both clamp position targets to open from initial rest; the native controller receives the measured free-case pose.",
+  "checker_source_sha256_lf": "036d7d99dbdfac22844ba729356d2f7cf565a97b52e309a6e360d2c6123e1c5e",
+  "world_sha256": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610",
+  "authority_sha256": "0e644bc7b7947f5f1c8a2ecac57c0d01da30c8b61c7a82ffcca06e4daf88f324",
+  "controller_sha256": "c12cef1c61962a9a0e57a15e1ba4327a9cb4a3943750eb3b7d3b2741fff67319",
+  "motion_sha256": "ac2c5f97e32cdeed2efd8f48d85d05ca17d3b2d8620301ecd30ddd43142a1295"
+}
