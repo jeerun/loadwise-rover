@@ -47,7 +47,7 @@ def model_joint(parent,name,kind,anchor,child,axis,low,high,effort,damping):
 
 
 def make_world(step,keeper="closed"):
-    if keeper not in ("closed","open"):raise ValueError("Choose an open or closed aft keeper")
+    if keeper not in ("closed","open","contact-ablation"):raise ValueError("Choose a registered keeper variant")
     root=ET.fromstring(rig.make_world(step))
     scene=root.find("world");scene.set("name","industrial_retention")
     scene.remove(scene.find("model[@name='source_table']"))
@@ -66,7 +66,10 @@ def make_world(step,keeper="closed"):
         ("keeper_aft_band",.08,(cx-.047,cy,cz+(h+th)/2),(.024,l+2*th,th))]
     if keeper=="open":panels=[p for p in panels if p[0]!="keeper_aft"]
     for name,mass,p,dim in panels:
-        add_shape(body,name,box(dim),p,".31 .38 .40",.62)
+        # The diagnostic isolates aft contact at identical mass/COM/tensor.
+        # It is a simulation ablation, separate from physically removing the wall.
+        if keeper!="contact-ablation" or name!="keeper_aft":
+            add_shape(body,name,box(dim),p,".31 .38 .40",.62)
     # Include actual removable hardware masses in the body's tensor.
     rig.inertia(body,*rig.box_group((*rig.CHASSIS,*panels)))
     for side,sign in (("left",1),("right",-1)):

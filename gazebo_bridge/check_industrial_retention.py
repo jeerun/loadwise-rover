@@ -79,6 +79,17 @@ def build():
     require(all(main["gate"].values()) and main["gate"]==fine["gate"] and
             peak<=d.GATE["repeat_peak_angle_delta_deg"] and stop<=d.GATE["repeat_max_recovery_time_delta_s"],"Reproduction gate failed")
     require(trials["off-1ms"]["gate"]["fallen"] and not trials["off-1ms"]["gate"]["recovered"],"Wheel-only control differs")
+    if "contact-ablation" in trials:
+        neg=trials["contact-ablation"]
+        one=ET.parse(d.DEST/"active-1ms/world.sdf")
+        two=ET.parse(d.DEST/"contact-ablation/world.sdf")
+        for node in (one,two):
+            body=node.find("world/model[@name='balance_scout']/link[@name='body']")
+            for part in list(body):
+                if part.get("name")=="keeper_aft":body.remove(part)
+        require(ET.tostring(one.getroot())==ET.tostring(two.getroot()),"Diagnostic differs in more than aft wall collision/visual")
+        require(neg["gate"]==dict(impact=True,fallen=True,contained=False,recovered=True) and neg["summary"]["case_floor_contact_steps"]>0
+                and neg["summary"]["impact_s"]==main["summary"]["impact_s"],"Aft-contact ablation failed to isolate a loss")
     return dict(schema="loadwise-industrial-impact-review/1",mode="HOST REFERENCE",model=d.MODEL,parent=base.MODEL,
                 run_id=main["run_id"],trials=trials,frames=timeline,repeat_peak_angle_delta_deg=peak,repeat_upright_delta_s=stop,
                 disturbance="A freely sliding 32 kg guided cart hits this parked machine in the longitudinal direction.",

@@ -172,7 +172,7 @@ def run(out,step,keeper,policy):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,required=True)
-    cli.add_argument("--keeper",choices=("closed","open"),default="closed")
+    cli.add_argument("--keeper",choices=("closed","open","contact-ablation"),default="closed")
     cli.add_argument("--policy",choices=("active","off"),default="active")
     cli.add_argument("--step",type=float,choices=(.001,.0005),default=.001)
     options=cli.parse_args();run(options.out,options.step,options.keeper,options.policy)

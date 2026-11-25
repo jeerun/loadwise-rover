@@ -7,10 +7,13 @@ A guided 32 kg carriage struck the industrial v1 robot with its 1 kg case stowed
 | Closed pocket, active struts | 0.942 s | 92.20° | From 6.63 s | No |
 | Closed pocket, wheel-only recovery | 0.942 s | 94.34° | Still at −90.00° at 15 s | No |
 | Aft wall physically removed, active struts | 0.940 s | 44.97° | Full fall gate missed | No |
+| Aft-wall contact disabled, original mass and inertia | 0.942 s | 91.73° | From 6.72 s | Yes |
 
 During the successful run the loose case shifted 15.61 mm within the moving carrier. Its lowest corner kept at least 63.78 mm of ground clearance. The largest contact-model penetration beyond the nominal capture envelope was 0.44 mm, within the 3 mm admission threshold. The solver reported positive ground contact on both tyres throughout the assessed final interval. At 0.5 ms the same closed-pocket experiment reached 92.06° and regained sustained wheel balance at 6.64 s.
 
 The case occupies its own unconstrained six-degree-of-freedom model. The catcher includes a floor, side and end plates and two upper straps. The registered test starts with the case stowed. An actual input force moves a guided cart. The machine trips its wheel balance in response to measured motion, settles on its back, and only then deploys the struts. [Review and trial IDs](review.json) · [Pre-run thresholds](plan.json)
+
+The additional contact-only diagnostic preserves vehicle mass, centre of mass and inertia. It removes the aft plate's collision and display surface. The incoming carriage first touched at the same simulation time and with the same approach speed as the closed-pocket measurement. The machine recovered in both runs. In the diagnostic the case left the envelope by 0.512 m and the solver registered case-to-ground contact at 13,363 timesteps. This isolates the role of aft support in the tested collision.
 
 ```sh
 pixi run --locked --manifest-path "$LW_PIXI_MANIFEST" python -m gazebo_bridge.industrial_retention --out build/retention/closed --policy active --step .001
