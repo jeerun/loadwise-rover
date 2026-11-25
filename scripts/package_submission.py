@@ -15,6 +15,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 import package_source
@@ -30,6 +31,7 @@ FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
 FACTORY_PAGE = "submission/index.html"
 SHIPPING_PAGE = "submission/Shipping-F.html"
 SQUARE_PAGE = "submission/Factory-Square.html"
+JUDGE_PAGE = "submission/Factory-Photographs.html"
 FIELD_MOVIE = "submission/LoadWise-Field-Report.mp4"
 FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
@@ -458,6 +460,11 @@ def expanded_assets(archive,prefix=""):
                         "operator_ui/static/factory_square.js", "operator_ui/static/square_asset.js",
                         "operator_ui/static/square_factory_optics.js", "isaac_bridge/capture_square_factory.py",
                         "isaac_bridge/export_square_factory_stage.mjs")
+    if prefix+JUDGE_PAGE in archive.namelist() or prefix+"operator_ui/static/square_pilot.js" in archive.namelist():
+        studio_code += (JUDGE_PAGE, "docs/JUDGE_DRIVE.md", "scripts/stage_judge_site.py", "scripts/judge_workcells.py",
+                        "operator_ui/static/square_console.css", "operator_ui/static/square_live_panel.js",
+                        "operator_ui/static/square_pilot.js", "operator_ui/check_square_pilot.mjs",
+                        "operator_ui/check_square_live_ui.mjs", "operator_ui/square_live.py", "operator_ui/check_square_live.py")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -887,7 +894,63 @@ def mixed_floor_evidence(archive, files):
 
 
 def factory_entry(files):
-    return next(path for path in (SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
+    return next(path for path in (JUDGE_PAGE, SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
+
+
+def square_judge_evidence(archive, files, data, photo):
+    """Join the public driving practice, static photographs and optional local QNX presenter."""
+    folder = "results/endurance-review/factory-square/"
+    page_sha = files[SQUARE_PAGE]["sha256"]
+    def loaded(path):
+        return json.loads(archive.read(path))
+    landing = archive.read(JUDGE_PAGE)
+    page = archive.read(SQUARE_PAGE)
+    check(b'href="Factory-Square.html#drive"' in landing and b'href="Shipping-F.html"' in landing
+          and b'href="Factory-Photographs.html"' in page and b'id="takeControl"' in page,
+          "The public landing page, manual controls or recorded shipping link is missing")
+    for path in re.findall(rb'(?:href|src|poster)="([^"#?:]+)(?:#[^"]*)?"', landing):
+        member = posixpath.normpath(posixpath.join("submission", path.decode()))
+        check(member in files, "Missing landing asset: " + member)
+    check({"square", "scout", "court"} <= set(photo["views"]), "Missing final registered 4K judge views")
+
+    model = loaded("sim/endurance-v2.json")
+    expected = {k:model[k] for k in ("wheel_radius_m","contact_half_length_m","steer_limit_rad","steer_rate_rad_s")}
+    check(data["shipping"]["pilotVehicle"] == expected, "Practice controls have different chassis dimensions or steering limits")
+    physical = ET.fromstring(archive.read("results/endurance-v2/square-layout/layout.sdf"))
+    collisions = {shape.get("name"):shape for shape in physical.findall(".//model[@name='site']/link/collision")}
+    solids = data["shipping"]["pilotSolids"]
+    check(len(solids) == len(collisions)-1 and {row[0] for row in solids} == set(collisions)-{"slab"},
+          "Practice collision envelopes differ from the surveyed plant")
+    for name, location, size in solids:
+        pose = [float(v) for v in collisions[name].findtext("pose").split()][:3]
+        box = [float(v) for v in collisions[name].findtext("geometry/box/size").split()]
+        check(all(abs(a-b)<1e-7 for a,b in zip([*location,*size], [*pose,*box], strict=True)),
+              "Practice collider moved or resized: "+name)
+    driving = loaded(folder+"driving/practice.json")
+    check(driving["page_sha256"] == page_sha and driving["arrival"]["complete"] == "true"
+          and driving["boundary"]["blocked"] == "true" and float(driving["touch"]["x"]) > 39.9
+          and not driving["errors"], "Manual docking, collision stop or touch evidence differs")
+    for viewport in ("desktop", "phone"):
+        check(driving[viewport+"_sha256"] == files[folder+"driving/"+viewport+".jpg"]["sha256"],
+              "Practice screenshot differs: "+viewport)
+    service = loaded("results/endurance-v2/square-dispatch-live/receipt.json")
+    status = service["status"]
+    ui = loaded(folder+"browser/live.json")
+    original = loaded("results/endurance-v2/square-dispatch/native.json")
+    check(ui["page_sha256"] == page_sha and ui["site_sha256"] == status["site_sha256"] == original["site_sha256"]
+          and status["guest_elf_sha256"] == original["guest_elf_sha256"]
+          and status["guest_identity"] == original["guest_identity"] and service["disconnect"]["http"] == 503
+          and ui["connection_loss"] == {"authority":"RECORDED_QNX","submit_disabled":True,"displayed_live_reply":False},
+          "The operator presenter did not verify the registered QNX binary, survey or disconnected mode")
+    for key, decision in (("admitted","ADMIT"),("held","HOLD")):
+        evidence = ui[key]
+        reply = evidence["reply"]
+        packet = reply["reply"].split()
+        check(evidence["authority"] == reply["mode"] == "LIVE_QNX"
+              and reply["guest_identity"] == status["guest_identity"] and reply["site_sha256"] == status["site_sha256"]
+              and reply["guest_elf_sha256"] == status["guest_elf_sha256"] and reply["decision"]==decision
+              and packet[:6] == ["LWSQ1","C",reply["run_id"],str(reply["seq"]),decision,reply["reason"]]
+              and packet[9:-1] == reply["waypoints"], "Guest reply differs from visible operator decision: "+key)
 
 
 def square_factory_evidence(archive, files):
@@ -927,6 +990,8 @@ def square_factory_evidence(archive, files):
         check(view["sha256"] == files[optics+"browser/"+member]["sha256"], "Changed square map screenshot: "+member)
     for view in photo["views"].values():
         check(view["sha256"] == files[optics+"isaac/"+view["file"]]["sha256"], "Changed square factory photograph")
+    if JUDGE_PAGE in files or "pilotVehicle" in data["shipping"]:
+        square_judge_evidence(archive, files, data, photo)
 
 
 def shipping_door_evidence(archive, files):

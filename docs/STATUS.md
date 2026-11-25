@@ -1,5 +1,7 @@
 # Engineering status
 
+The judge can drive the Endurance carrier along the E–F practice aisle, brake at the destination and return. Chrome keyboard input and touch emulation exercised the actual controls, boundary stop, restart and return to the registered floor map. Native evidence is independent of the player's trajectory. On the presenter workstation a fresh host-only QNX session also exercised a direct grant, detour, closed-exit refusal and stale-input refusal, followed by transport loss and HTTP 503. [Browser driving receipt](../results/endurance-review/factory-square/driving/practice.json) · [Native commissioning receipt](../results/endurance-v2/square-dispatch-live/receipt.json)
+
 ## Connected factory and QNX workcells
 
 The current overview is a 1,296 m² square layout with eight named equipment positions. Its two banks share 32 connected aisle segments. In the site-bound route service the QNX guest handled 186 requests, granting 114 and holding 72. Gazebo exercised the 1.10 m Scout doorway separately with 0.70 m and 1.20 m width gauges. Routes drawn on the new floor are planning decisions. The three independent moving-carrier trials at Shipping F retain their original world poses. [Square overview](../submission/Factory-Square.html) · [Native routes](../results/endurance-v2/square-dispatch/) · [Clearance evidence](../results/endurance-v2/square-layout/)
