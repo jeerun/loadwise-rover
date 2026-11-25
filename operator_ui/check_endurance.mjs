@@ -32,8 +32,32 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"horizontal overflow");
     await until(()=>evaluate("document.getElementById('heroImage').naturalWidth>0"),"photo load");
     await snap(name+"-opening");
+    assert.equal(await evaluate("document.querySelector('#inspectNose').hidden"),false);
+    await click("inspectNose");await until(()=>evaluate("document.querySelector('#noseInspect').open"),"carrier front inspection");
+    const front=await evaluate(`(async()=>{
+      const shot=data.hero,photo=document.querySelector('#heroImage'),crop=document.querySelector('#noseCanvas');
+      const [x,y,w,h]=shot.front_crop_px,reference=document.createElement('canvas');
+      reference.width=photo.naturalWidth;reference.height=photo.naturalHeight;
+      const ctx=reference.getContext('2d');ctx.drawImage(photo,0,0);
+      const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');
+      return {full:[photo.naturalWidth,photo.naturalHeight],size:[crop.width,crop.height],crop_px:shot.front_crop_px,
+        pixels:await digest(crop.getContext('2d').getImageData(0,0,crop.width,crop.height).data),
+        registered:await digest(ctx.getImageData(x,y,w,h).data),stamp:document.querySelector('#noseStamp').textContent};
+    })()`);
+    assert.deepEqual(front.full,[3840,2160]);assert.deepEqual(front.size,data.hero.front_crop_px.slice(2));
+    assert.deepEqual(front.crop_px,data.hero.front_crop_px);assert.equal(front.pixels,front.registered);
+    assert.ok(front.stamp.includes("QNX command "+data.hero.command_seq));
+    await snap(name+"-front");
+    await click("nosePixels");
+    assert.equal(await evaluate("document.querySelector('#noseCanvas').getBoundingClientRect().width"),front.size[0]);
+    await click("noseFull");
+    assert.deepEqual(await evaluate("[document.querySelector('#noseCanvas').width,document.querySelector('#noseCanvas').height]"),front.full);
+    await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+    await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+    await until(()=>evaluate("!document.querySelector('#noseInspect').open"),"close front detail with Escape");
     await click("film");
     await until(()=>evaluate("document.getElementById('cornerFilm').readyState>=2 && filming"),"actual matched video");
+    assert.equal(await evaluate("document.querySelector('#inspectNose').hidden"),true);
     await evaluate("document.getElementById('cornerFilm').pause();stop();document.getElementById('cornerFilm').currentTime=0.8");
     const film=await evaluate("({width:document.getElementById('cornerFilm').videoWidth,left:run.run_id,right:other().run_id,times:data.corner.frames})");
     assert.equal(film.width,1920);assert.equal(film.times,50);assert.notEqual(film.left,film.right);
@@ -49,6 +73,7 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     await until(()=>evaluate("document.getElementById('floorMap').dataset.run===run.run_id"),"map-selected receiving A");
     assert.equal(await evaluate("activeStation"),"cell-a");
     await change("deck","low");assert.equal(await evaluate("run.profile"),"low_centered");
+    assert.equal(await evaluate("document.querySelector('#inspectNose').hidden"),true);
     assert.equal(await evaluate("document.getElementById('mount').disabled"),true);
     await change("deck","high");await change("mount","offset");
     assert.equal(await evaluate("run.profile"),"raised_offset");
@@ -114,7 +139,8 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     assert.equal(await evaluate("document.getElementById('stationCamera').hidden&&document.getElementById('receiverTicket').disabled"),true);
     await click("faultReplay");const fault=await evaluate("JSON.parse(document.getElementById('proof').textContent)");
     assert.equal(fault.authority,"Host");assert.equal(fault.applied_target_mps,0);
-    artifact.viewports[name]={width,height,turn_run:selected.proof.run_id,turn_command:selected.proof.applied_command,fault_run:fault.run_id,decision_trials:exported.trials.length};
+    artifact.viewports[name]={width,height,turn_run:selected.proof.run_id,turn_command:selected.proof.applied_command,fault_run:fault.run_id,decision_trials:exported.trials.length,
+      front_inspection:{photo_sha256:data.hero.sha256,source_run:data.hero.run_id,command:data.hero.command_seq,source_rect_px:front.crop_px,full_size_px:front.full,native_crop_rgba_sha256:front.pixels}};
     await snap(name+"-loss");
   }
   await cdp("Page.navigate",{url:origin+"/endurance"});await until(()=>evaluate("document.body?.dataset.ready==='true'"),"loopback route");await click("intervention");

@@ -7,18 +7,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to trials</a>
-<header><a href="#main" class="brand"><span class="mark" aria-hidden="true">///</span> LoadWise<span>Rover</span></a><nav aria-label="Sections"><a data-open-room href="#control-room">Control room</a><a href="#floor">3D floor</a><a href="#decision">Trials</a><a href="Industrial-Scout.html">Two-wheel lift</a><a href="#traffic" id="trafficLink" hidden>Traffic</a><a href="#qnx">QNX</a></nav></header>
+<header><a href="#main" class="brand"><span class="mark" aria-hidden="true">///</span> LoadWise<span>Rover</span></a><nav aria-label="Sections"><a data-open-room href="#control-room">Control room</a><a href="#floor">3D floor</a><a href="#decision">Trials</a><a href="Industrial-Scout.html">Two-wheel lift</a><a id="recoveryLink" href="Recovery.html#self-right">Fall &amp; self-right</a><a href="#traffic" id="trafficLink" hidden>Passing aisle</a><a href="#qnx">QNX</a></nav></header>
 <main id="main">
-<div class="title"><div><p class="eyebrow">Warehouse transfer / 30 kg parts case</p><h1>Will this load reach the dock?</h1></div><p class="lede">Choose a department on the 3D floor. Compare how the carrier takes the turn, then inspect the transfer onto a shelf or production conveyor.</p></div>
+<div class="operationsDeck">
+<div class="title"><div><p class="eyebrow">Factory operations <span>/</span> 30 kg parts case</p><h1>From carrier <em>to workcell.</em></h1></div><div class="deliveryIntro"><p class="lede">Choose a receiving station. Once the rover docks, QNX authorizes the station to push the case off the deck.</p><div class="deliveryActions"><a id="watchShelf" href="#shelftransfer" data-watch-handoff="raised"><span class="dockKey" aria-hidden="true">A</span> Watch shelf placement</a><a id="watchConveyor" href="#shelftransfer" data-watch-handoff="conveyor"><span class="dockKey" aria-hidden="true">B</span> Watch conveyor handoff</a></div></div></div>
 <section class="screen" aria-label="Recorded vehicle inspection">
 <div class="viewer">
-<div class="visual"><img id="heroImage" alt="LoadWise line-side carrier with a secured parts case at the warehouse turn" src="<!-- HERO -->"><canvas id="vehicleView" hidden aria-label="Recorded three-dimensional carrier poses"></canvas><video id="cornerFilm" hidden muted playsinline preload="none" aria-label="Matched warehouse turn with the same raised parts case"></video><div id="viewNotice" role="status" hidden></div><div class="film-label"><span class="dot"></span><span id="viewLabel">Recorded simulation</span></div><div id="angleBar" hidden><button data-view="turn">Turn</button><button data-view="follow">Follow</button><button data-view="overhead">Overhead</button><button data-view="detail">Vehicle detail</button><button id="sourceShape" aria-pressed="false">Source shapes</button></div></div>
+<div class="visual"><img id="heroImage" alt="LoadWise line-side carrier with a secured parts case at the warehouse turn" src="<!-- HERO -->"><canvas id="vehicleView" hidden aria-label="Recorded three-dimensional carrier poses"></canvas><video id="cornerFilm" hidden muted playsinline preload="none" aria-label="Matched warehouse turn with the same raised parts case"></video><div id="viewNotice" role="status" hidden></div><div class="film-label"><span class="dot"></span><span id="viewLabel">Recorded simulation</span></div><button type="button" id="inspectNose" aria-haspopup="dialog" hidden>Inspect robot front</button><div id="angleBar" hidden><button data-view="turn">Turn</button><button data-view="follow">Follow</button><button data-view="overhead">Overhead</button><button data-view="detail">Vehicle detail</button><button id="sourceShape" aria-pressed="false">Source shapes</button></div></div>
 <div class="transport"><button id="play" class="accent">▶ Play</button><button id="film" type="button">Watch the turn</button><label class="sr" for="scrub">Simulation time</label><input id="scrub" type="range" min="0" step=".02" value="0"><output id="stamp">—</output></div>
 </div>
-<aside class="instrument"><p class="eyebrow">Recorded simulation</p><h2 id="trialName">Loading trial</h2><div class="choose"><label for="profile">Load placement</label><select id="profile"><option value="raised_offset">Raised · offset right</option><option value="raised_centered">Raised · centered</option><option value="low_centered">Low · centered</option></select><label for="policy">QNX policy</label><select id="policy"><option value="adaptive">Payload-aware</option><option value="conservative">Fixed conservative</option><option value="nominal">Nominal</option></select></div>
+<aside class="instrument"><p class="eyebrow">QNX 8.0 <span>/</span> Recorded decision</p><h2 id="trialName">Loading trial</h2><div class="choose"><label for="profile">Load placement</label><select id="profile"><option value="raised_offset">Raised · offset right</option><option value="raised_centered">Raised · centered</option><option value="low_centered">Low · centered</option></select><label for="policy">QNX policy</label><select id="policy"><option value="adaptive">Payload-aware</option><option value="conservative">Fixed conservative</option><option value="nominal">Nominal</option></select></div>
 <div class="choose"><label for="pair">Compare with</label><select id="pair"><option value="policy">Same load · alternate policy</option><option value="load">Same policy · alternate load</option><option value="single">Single carrier</option></select></div>
-<div class="speed"><div><span>Planner request</span><strong id="request">—</strong></div><div class="approval"><span>QNX approved</span><strong id="approval">—</strong></div><div><span>Ground speed</span><strong id="measured">—</strong></div></div><p id="reason"></p><button id="intervention">Inspect turn decision ↗</button>
+<div class="speed"><div><span>Planner request</span><strong id="request">—</strong></div><div class="approval"><span>QNX approved</span><strong id="approval">—</strong></div><div><span>Ground speed</span><strong id="measured">—</strong></div></div><p id="reason"></p><button id="intervention">Inspect turn decision</button>
 </aside></section>
+</div>
 <section class="sheet" id="floor"><div class="sheetHead"><div><p class="eyebrow">Dispatch planning</p><h2>Factory dispatch</h2></div><button id="roomEntry" type="button" data-open-room>Open control room</button><button type="button" id="mapExpand" aria-expanded="false" aria-controls="floor">Full screen</button><div id="factoryViewMode" hidden role="group" aria-label="Floor view"><button id="factoryStudioMode" type="button" aria-controls="factoryCameraPanel">Studio camera</button><button id="factoryOrbitMode" type="button" aria-controls="floorMap">Orbit 3D</button></div></div>
 <div class="dispatch"><div class="floorPanel">
 <div id="factoryCameraPanel" hidden>
@@ -45,10 +47,27 @@
 <section class="sheet fault" id="fault"><p class="eyebrow">Producer-loss trial</p><h2>What if QNX stops?</h2><p id="faultText"></p><button id="faultReplay">Inspect host braking ↗</button></section></section>
 <section id="qnx" class="sheet"><div class="sheetHead"><div><p class="eyebrow">Native control / QNX SDP 8.0</p><h2>Inside the governor</h2></div><span id="qnxGuest"></span></div><div class="runtimeGrid"><div><h3>Periodic decision</h3><p id="nativePeriod"></p></div><div><h3>Command authority</h3><p id="nativeCommands"></p></div><div><h3>Host supervision</h3><p>Every accepted command has a 100 ms lease tied to its source observation. After expiry the host requests a finite braking force at the wheels.</p></div></div><details><summary>Guest threads, timer and packet timing</summary><pre id="qnxInspect"></pre></details></section>
 <details class="sheet evidence"><summary>Trial evidence <span>IDs, clocks and sources</span></summary><pre id="proof"></pre></details>
-<section class="sheet" id="traffic" hidden><div class="sheetHead"><div><p id="trafficMode" class="eyebrow"></p><h2>Passing bay</h2></div><select id="trafficCase" aria-label="Passing policy"></select></div><p id="trafficComparison"></p><div class="bayViews"><div id="bayMedia"><video id="bayVideo" muted playsinline preload="none" poster="<!-- BAYPHOTO -->" aria-label="Both QNX-controlled carriers passing in the recorded rolling trial"></video><span id="bayStamp" class="mapStamp"></span><button id="bayClip">▶ Replay the encounter</button></div><div class="bayTrack"><canvas id="trafficMap" aria-label="Both floor trajectories and vehicle clearance"></canvas><div class="transport"><button id="trafficPlay">▶ Play</button><input id="trafficTime" aria-label="Traffic recording time" type="range" min="0" step="0.02"><output id="trafficStamp"></output></div><p id="trafficStatus"></p><details><summary>Native arbitration receipt</summary><pre id="trafficProof"></pre></details></div></div></section>
+<section class="sheet" id="traffic" hidden>
+  <div class="sheetHead"><div><p id="trafficMode" class="eyebrow"></p><h2>Passing bay</h2></div><select id="trafficCase" aria-label="Passing policy"></select></div>
+  <p id="trafficComparison"></p>
+  <div id="workingViews" role="group" aria-label="Recorded encounter views">
+    <button type="button" data-bay-shot="hall">Factory aisle</button><button type="button" data-bay-shot="carriers">Carrier detail</button><button type="button" id="bayClip">▶ Replay the encounter</button><a id="workingFull" hidden>Save 4K still ↓</a>
+  </div>
+  <div class="bayViews">
+    <div id="bayMedia"><img id="workingPlate" alt="" hidden><video id="bayVideo" muted playsinline preload="none" poster="<!-- BAYPHOTO -->" aria-label="Two loaded carriers passing on measured trajectories"></video><span id="bayStamp" class="mapStamp"></span></div>
+    <div class="bayTrack"><canvas id="trafficMap" aria-label="Recorded paths of carrier A in amber and carrier B in teal"></canvas>
+      <div class="transport"><button id="trafficPlay">▶ Play</button><input id="trafficTime" aria-label="Traffic recording time" type="range" min="0" step="0.02"><output id="trafficStamp"></output></div>
+      <p id="trafficStatus"></p><p id="workingPermit" hidden></p><details><summary>Native arbitration receipt</summary><pre id="trafficProof"></pre></details>
+    </div>
+  </div>
+  <p class="trafficUnload">For a separate post-dock trial, <a id="trafficUnload" href="#shelftransfer" data-watch-handoff="conveyor">see the case unloaded onto the conveyor ↗</a>.</p>
+</section>
 <section class="sheet" id="inspection"><p class="eyebrow">Inspection route · Host reference</p><h2>Inside the machine aisle</h2><div class="inspectionRow"><canvas id="scoutMap" aria-label="Separate Scout route through a machine gap, across a cable and over a low ramp"></canvas><div><p id="scoutNote"></p><a href="Scout-Factory.html">Open Scout floor recording ↗</a></div></div></section>
 <section class="shelf"><h2>Earlier experiments</h2><a href="LoadWise-Rover.html">Original cargo rover ↗</a><a href="Scout-Transfer.html">Scout dispatch ↗</a><a href="Forklift-Replay.html">Forklift ↗</a><a href="Suspension-Lab.html">Suspension ↗</a></section>
 </main>
+<dialog id="noseInspect" aria-labelledby="noseTitle"><div class="noseHead"><div><p>Carrier inspection</p><h2 id="noseTitle">Front sensor assembly</h2></div><button type="button" id="noseClose" autofocus>Close</button></div>
+<div class="noseModes" role="group" aria-label="Photograph view"><button type="button" id="noseCrop" aria-pressed="true">Front detail</button><button type="button" id="noseFull" aria-pressed="false">Whole vehicle</button><label><input id="nosePixels" type="checkbox"> Actual pixels</label></div>
+<div id="noseViewport"><canvas id="noseCanvas" aria-label="Same recorded carrier photograph, cropped to the nose or shown in full"></canvas></div><p id="noseStamp"></p></dialog>
 <!-- CONTROL ROOM --><footer><span>LoadWise Rover</span><span>Gazebo Sim · Native QNX 8.0 · Recorded playback</span></footer>
 <script type="application/octet-stream" id="recordData"><!-- RECORDS --></script>
 <!-- COATINGS -->
@@ -57,7 +76,9 @@
 <script type="application/octet-stream" id="threeSource"><!-- THREE --></script>
 <script type="application/octet-stream" id="filmSource"><!-- FILM --></script>
 <script type="application/octet-stream" id="stationMesh"><!-- STATIONMESH --></script>
+<script type="application/octet-stream" id="carrierFront"><!-- CARRIER FRONT --></script>
 <!-- FACTORY PHOTOS -->
+<!-- WORKING HALL PHOTOS -->
 <script type="application/octet-stream" id="baySource"><!-- BAYVIDEO --></script>
 <script type="application/octet-stream" id="shelfFilm"><!-- shelfFilm --></script>
 <script type="application/octet-stream" id="shelfFilmStill"><!-- shelfFilmStill --></script>

@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from operator_ui.display_font import display_font
 from operator_ui.endurance_records import load_catalog, require
 from sim.endurance import MODEL_ID, model_sha256
 
@@ -82,6 +83,7 @@ def factory_cameras(folder,catalog):
 
 def build(studio_dir=ROOT/"results/factory-studio"):
     from operator_ui.factory_plan import factory_plan
+    from operator_ui.working_hall_records import cameras as working_hall_cameras
     catalog = load_catalog()
     catalog["floor_plan"]=factory_plan(ROOT/"results/factory-studio/layout.json.gz",catalog["scout"])
     meshes = (STATIC / "endurance-v2.json.gz").read_bytes()
@@ -94,7 +96,22 @@ def build(studio_dir=ROOT/"results/factory-studio"):
             and hashlib.sha256((ART/"hero.jpg").read_bytes()).hexdigest() == hero["sha256"], "Hero identity mismatch")
     witness = next(s for s in selected["samples"] if abs(s[0]-hero["time_s"]) < 1e-8)
     require(witness[catalog["fields"].index("command")] == hero["command_seq"], "Hero command differs from recorded sample")
-    catalog["hero"] = hero
+    portrait_dir = ART / "working-hero"
+    portrait = json.loads((portrait_dir / "camera.json").read_bytes())
+    photo = (portrait_dir / portrait["file"]).read_bytes()
+    front_mesh = (STATIC / "carrier-front.json.gz").read_bytes()
+    front = json.loads(gzip.decompress(front_mesh))
+    require(portrait["historical_photo"] == hero and portrait["run_id"] == selected["run_id"]
+            and portrait["seq"] == hero["command_seq"] and portrait["time_s"] == hero["time_s"]
+            and portrait["physical_step"] == hero["physical_step"] and portrait["model_sha256"] == model_sha256()
+            and portrait["sha256"] == hashlib.sha256(photo).hexdigest(), "Front photograph differs from the startup trial")
+    require(front["model_sha256"] == model_sha256() and front["source_lf_sha256"] ==
+            portrait["code_sha256_lf"]["isaac_bridge/carrier_bodywork.py"], "WebGL nose and camera used different bodywork")
+    x, y, width, height = portrait["front_crop_px"]
+    require(0 <= x < x + width <= portrait["width"] and 0 <= y < y + height <= portrait["height"],
+            "Front inspection lies outside the photograph")
+    catalog["hero"] = {**hero, "sha256":portrait["sha256"], "file":portrait["file"],
+                       "width":portrait["width"], "height":portrait["height"], "front_crop_px":portrait["front_crop_px"]}
     corner = json.loads((ART / "matched.json").read_bytes())
     film = (ART / corner["file"]).read_bytes()
     require(hashlib.sha256(film).hexdigest() == corner["sha256"] and
@@ -115,6 +132,7 @@ def build(studio_dir=ROOT/"results/factory-studio"):
     for name,digest in bay_media["source_files_sha256"].items():
         require(hashlib.sha256((ROOT/bay_media["source_folder"]/name).read_bytes()).hexdigest() == digest, "Bay film source changed")
     catalog["bay_camera"] = dict(sequence=bay_media["movie"]["sequence"], run_id=recording["run_id"])
+    catalog["working_hall"],working_images=working_hall_cameras(recording)
     require(json.loads(gzip.decompress((STATIC/"factory-station-mesh.json.gz").read_bytes()))["optical_asset_sha256"] ==
             hashlib.sha256(meshes).hexdigest(), "Released mesh and carrier optics differ")
     station_media={}
@@ -138,7 +156,7 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         station_media[key]=dict(element=element,run_id=trial["run_id"],sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
     catalog["station_cameras"]=station_media
     catalog["factory_studio"], studio_images = factory_cameras(studio_dir,catalog)
-    js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","factory_control_room.js","endurance.js")]
+    js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","factory_control_room.js","carrier_portrait.js","endurance.js")]
     probe=(ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()
     require(hashlib.sha256(probe).hexdigest()=="0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
             "Changed factory reflection source")
@@ -158,19 +176,21 @@ def build(studio_dir=ROOT/"results/factory-studio"):
     # Embed the verified still and both geometry/data archives. No file:// fetch or remote assets.
     text = (STATIC / "endurance.html").read_text("utf-8")
     values = {
-        "/* STYLE */": (STATIC / "endurance.css").read_text("utf-8")+"\n"+(STATIC/"factory_control_room.css").read_text("utf8"),
+        "/* STYLE */": "\n".join([display_font(), *((STATIC / name).read_text("utf8") for name in ("endurance.css", "factory_control_room.css", "dispatch_console.css"))]),
         "<!-- CONTROL ROOM -->":(STATIC/"factory_control_room.html").read_text("utf8"),
         "<!-- COATINGS -->": "\n".join(optical_maps),
         "<!-- HDR -->": encode(probe),
         "<!-- RECORDS -->": encode(gzip.compress(data, compresslevel=6, mtime=0)),
         "<!-- FACTORY PHOTOS -->": studio_images,
+        "<!-- WORKING HALL PHOTOS -->": working_images,
         "<!-- STATIONMESH -->": encode((STATIC/"factory-station-mesh.json.gz").read_bytes()),
         "<!-- MESHES -->": encode(meshes),
         "<!-- THREE -->": encode(gzip.compress((ROOT / "operator_ui/vendor/three-r160/three.min.js").read_bytes(), mtime=0)),
         "<!-- BAYVIDEO -->": encode(bay_film),
         "<!-- BAYPHOTO -->": "data:image/jpeg;base64,"+encode(bay_photo),
         "<!-- FILM -->": encode(film),
-        "<!-- HERO -->": "data:image/jpeg;base64," + encode((ART / "hero.jpg").read_bytes()),
+        "<!-- HERO -->": "data:image/jpeg;base64," + encode(photo),
+        "<!-- CARRIER FRONT -->": encode(front_mesh),
         "/* APP */": "\n".join(js),
     }
     values.update({"<!-- "+tag+" -->":encoded for tag,encoded in optical.items()})

@@ -106,8 +106,31 @@ function trafficDesk(records){
   for(const r of records){const o=new Option(r.title,r.key);picker.add(o);}
   let record,t=0,start=null,raf=0;
   const video=$("bayVideo");let videoClock=0;
+  const cameras=data.working_hall,plate=$("workingPlate"),buttons=[...$("workingViews").querySelectorAll("[data-bay-shot]")];
+  const descriptions={hall:"Two loaded factory carriers approach one another in the passing aisle",
+                      carriers:"Machined wheel assemblies and equipment cases of the two passing carriers"};
+  let camera="";
   $("bayStamp").textContent="Rolling pass / "+secs(rolling.closest_s);
   function halt(){video.pause();cancelAnimationFrame(videoClock);cancelAnimationFrame(raf);start=null;$("trafficPlay").textContent="▶ Play";}
+  function showView(key){
+    camera=key;
+    const photo=cameras.views[key],isRolling=record.key==="rolling-pass";
+    $("workingViews").hidden=!isRolling;$("bayMedia").hidden=!isRolling||!key;
+    plate.hidden=!photo;video.hidden=key!=="film";$("workingFull").hidden=!photo;
+    for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.bayShot===key));
+    $("bayClip").setAttribute("aria-pressed",String(key==="film"));
+    $("workingPermit").hidden=!photo;
+    if(!photo)return;
+    const url="data:image/jpeg;base64,"+$("workingPhoto-"+key).textContent.trim();
+    plate.alt=descriptions[key];plate.src=url;plate.dataset.shot=key;
+    $("workingFull").href=url;$("workingFull").download="LoadWise-"+key+"-"+photo.seq+".jpg";
+    $("bayStamp").textContent="Recorded photograph · "+secs(photo.time_s)+" · sample "+photo.seq;
+    const cmd=photo.native_reply.split(" ");
+    $("workingPermit").textContent="QNX permit "+photo.seq+" · A: "+cmd[4]+" lane · B: "+cmd[5]+" lane · "+Number(cmd[9]).toFixed(2)+" / "+Number(cmd[10]).toFixed(2)+" m/s caps";
+  }
+  function photograph(key){
+    halt();t=cameras.views[key].time_s;showView(key);draw();
+  }
   function draw(){
     if(!record)return;
     const i=idx({samples:record.rows},t),s=record.rows[i];
@@ -115,20 +138,27 @@ function trafficDesk(records){
     canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext("2d");c.scale(dpr,dpr);c.fillStyle="#e5e8e1";c.fillRect(0,0,w,h);
     const [minX,maxX,minY,maxY]=record.bounds;const scale=Math.min((w-52)/(maxX-minX+1.25),(h-18)/(maxY-minY+1.35));
     function pos(x,y){return [w*.5+(x-(maxX+minX)*.5)*scale,h*.5-(y-(maxY+minY)*.5)*scale];}
-    for(const [offset,color] of [[1,"#065d5c"],[6,"#ae451d"]]){
+    for(const [offset,color] of [[1,"#ae451d"],[6,"#065d5c"]]){
       c.strokeStyle=color;c.lineWidth=2;c.beginPath();
       record.rows.forEach((p,j)=>{const pxy=pos(p[offset],p[offset+1]);if(j)c.lineTo(...pxy);else c.moveTo(...pxy);});c.stroke();
       const [px,py]=pos(s[offset],s[offset+1]);c.save();c.translate(px,py);c.rotate(-s[offset+2]);c.fillStyle=color;c.fillRect(-scale*.39,-scale*.24,scale*.78,scale*.48);c.fillStyle="white";c.fillRect(scale*.22,-scale*.17,scale*.06,scale*.34);c.restore();
     }
-    $("trafficProof").textContent=JSON.stringify({run:record.run_id,receipt:record.receipt,sample:i+1,simulation_s:s[0],carrier_a:s[5],carrier_b:s[10],measured_envelope_clearance_m:s[11]},null,2);
+    const proof={run:record.run_id,receipt:record.receipt,sample:i+1,simulation_s:s[0],carrier_a:s[5],carrier_b:s[10],measured_envelope_clearance_m:s[11]};
+    if(cameras.views[camera]){
+      const shot=cameras.views[camera];
+      proof.native_reply=shot.native_reply;proof.physical_pose_sha256=shot.pose_sha256;proof.camera_sha256=shot.sha256;
+    }
+    $("trafficProof").textContent=JSON.stringify(proof,null,2);
     slider.value=t;$("trafficStamp").textContent=secs(s[0]);$("trafficStatus").textContent="Carrier A · "+s[5]+" · "+s[4].toFixed(2)+" m/s     /     Carrier B · "+s[10]+" · "+s[9].toFixed(2)+" m/s     /     Clearance "+s[11].toFixed(2)+" m. "+record.summary;
   }
-  function choose(){halt();record=records.find(r=>r.key===picker.value);t=record.closest_s;slider.max=record.rows.at(-1)[0];$("bayMedia").hidden=record.key!=="rolling-pass";$("trafficMode").textContent=record.mode;draw();}
+  function choose(){halt();record=records.find(r=>r.key===picker.value);t=record.closest_s;slider.max=record.rows.at(-1)[0];$("trafficMode").textContent=record.mode;
+    if(record.key==="rolling-pass")photograph("hall");else{showView("");draw();}}
   function step(now){if(start===null)start=now-1000*t;t=Math.min(+slider.max,(now-start)/1000);draw();if(t>=+slider.max)halt();else raf=requestAnimationFrame(step);}
-  picker.onchange=choose;slider.oninput=()=>{halt();t=+slider.value;draw();};
-  $("trafficPlay").onclick=()=>{if(start!==null){halt();return;}if(t>=+slider.max)t=0;$("trafficPlay").textContent="Ⅱ Pause";raf=requestAnimationFrame(step);};
+  for(const button of buttons)button.onclick=()=>photograph(button.dataset.bayShot);
+  picker.onchange=choose;slider.oninput=()=>{halt();t=+slider.value;showView("");draw();};
+  $("trafficPlay").onclick=()=>{if(start!==null){halt();return;}halt();showView("");if(t>=+slider.max)t=0;$("trafficPlay").textContent="Ⅱ Pause";raf=requestAnimationFrame(step);};
   $("bayClip").onclick=async()=>{
-    if(!video.paused){halt();return;}halt();if(!video.src)video.src="data:video/mp4;base64,"+$("baySource").textContent.trim();
+    if(!video.paused){halt();return;}halt();showView("film");if(!video.src)video.src="data:video/mp4;base64,"+$("baySource").textContent.trim();
     video.currentTime=0;await video.play();
   };
   function filmed(){const sequence=data.bay_camera.sequence;

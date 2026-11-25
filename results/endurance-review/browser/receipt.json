@@ -1,6 +1,6 @@
 {
-  "page_sha256": "613952efd9f3e54301472755d32a6c7e116c53a705c524a9f5799ab9e3ca30be",
-  "bytes": 39551358,
+  "page_sha256": "91bf51a8cceda179cd871a789fa6727d4f1ae0f5bda1da04e01b69827a3f4093",
+  "bytes": 50162292,
   "mode": "RECORDED REPLAY",
   "viewports": {
     "desktop": {
@@ -9,7 +9,23 @@
       "turn_run": "curve-0110201c34775362",
       "turn_command": 164,
       "fault_run": "curve-80c439daae020435",
-      "decision_trials": 5
+      "decision_trials": 5,
+      "front_inspection": {
+        "photo_sha256": "c71c586188666c2535dcfe96ada9d0366222aa57ea6f4e6ac3456ddb6fae804b",
+        "source_run": "curve-0110201c34775362",
+        "command": 183,
+        "source_rect_px": [
+          1827,
+          1191,
+          1280,
+          720
+        ],
+        "full_size_px": [
+          3840,
+          2160
+        ],
+        "native_crop_rgba_sha256": "949bf2ec8150abce1c3d7e5d89ded6524954a0bbdff406d2a2d0c5ce0e80b457"
+      }
     },
     "phone-viewport": {
       "width": 390,
@@ -17,24 +33,42 @@
       "turn_run": "curve-0110201c34775362",
       "turn_command": 164,
       "fault_run": "curve-80c439daae020435",
-      "decision_trials": 5
+      "decision_trials": 5,
+      "front_inspection": {
+        "photo_sha256": "c71c586188666c2535dcfe96ada9d0366222aa57ea6f4e6ac3456ddb6fae804b",
+        "source_run": "curve-0110201c34775362",
+        "command": 183,
+        "source_rect_px": [
+          1827,
+          1191,
+          1280,
+          720
+        ],
+        "full_size_px": [
+          3840,
+          2160
+        ],
+        "native_crop_rgba_sha256": "949bf2ec8150abce1c3d7e5d89ded6524954a0bbdff406d2a2d0c5ce0e80b457"
+      }
     }
   },
   "screenshots": {
-    "desktop-opening": "8686ba2f2618c7a8f598091f6c384783ffe3609a9154778fef8a5800714e87ba",
-    "desktop-map": "441b118238da9fc5f3d116889373a50e49256a9942780344f8c1b64ebe31b521",
-    "desktop-scout": "9d3f3c6a5bbc6ac468da2b933a82414d1abc05c712529c19c328a92db36d42d0",
-    "desktop-decision": "545ae3c70e6d1c56de1b97f5a873a2a760c90d5da579fa63a2a967cf126b57d9",
-    "desktop-comparison": "0d59602b4875704f67941fbb503bbedff36d92a365bc19097ab5f37028a21f67",
-    "desktop-traffic": "672de59c3321ce76e29bb642e1fa8b2876c18fa628679dba1a63872668efdac8",
-    "desktop-loss": "bdf056f8771695d1c13226d5fba3e041e23a29e64bf6c657d4284fe177da4cc4",
-    "phone-viewport-opening": "8c038a8080b58aafdf3f0c287d7db955001d7268d993178e115f0ee53d9be5d0",
-    "phone-viewport-map": "c917543ebaa293027a9e6b7a64b4f29f3d419324920a74d587fad57bd2ac74a7",
-    "phone-viewport-scout": "a05c20523310dd51a04f17dd97a62e65ad47f427379f5c7934539a72a1a0da9c",
-    "phone-viewport-decision": "688c0c10c918e87f3c12788bae0f12ecb9c2becff96e17622984c558cbeeaa1e",
-    "phone-viewport-comparison": "0b95d188125dd51d07d7907e63a9da86ab477641b694b93fbf1e12bd05244abe",
-    "phone-viewport-traffic": "aa17444dee87f38d72ee234b2e42fc44acabf20b44e86b4484745766c6eb126d",
-    "phone-viewport-loss": "8ca24c00aec060cceab062198654e09178df89511645adb9dc91734d4df4830c"
+    "desktop-opening": "c3e5eaa21922a8b3c58270733e9ab885c1115d205415a7c5ec7cb5abbe15f2ff",
+    "desktop-front": "70600972b35dd8867c989fea00927cbe0aa2faea2b0513fec9a649035485ca06",
+    "desktop-map": "05781f4c28cbf6b63929b7ff6ebfbe183ec380f14f1a478c1af96f0a33ab67ee",
+    "desktop-scout": "c3f260bc3a55042ef53e839a266dc8634893d0fb4a99a946fbe7c04978872f17",
+    "desktop-decision": "9b7ad007527671c62f26cba9c5b601d04469f085ef962b75a666ea6eec9c5b19",
+    "desktop-comparison": "67c493261f33801c72fc11588a88fee567217d63cc35787c857214018f95a0dd",
+    "desktop-traffic": "99dc790d795c06683ec7704e8e19d2eb1b1bf0a527816acb86f155557d638ae4",
+    "desktop-loss": "4d1abcc9673eae0cbcd63133c7692bdda87f82814cb2d8e234f58a3651ab238f",
+    "phone-viewport-opening": "cce117741284ffb94cf4762d254cd66b666ccf47738ea89862bfbfd1e02a6b6f",
+    "phone-viewport-front": "82c13628c3ef449d5ce9fa570658e6b541c554eae6ec3243d4e579b726aa2221",
+    "phone-viewport-map": "dd25305f74c36ba2f4f18071f8fa8bface583d63205479811eda2c27e89b583e",
+    "phone-viewport-scout": "16dd06c2335730989518c703a05f102ee4bb47d7f5416e55f9b178bb3ffa8b6d",
+    "phone-viewport-decision": "bf0ce48af07670e9af5b11459a0d86e36c2ba19af4d274e28e12f0934f0670b4",
+    "phone-viewport-comparison": "f8a827335e2594c9732413adb7c186f1f4a9a4aabd1fb9afd45eee8d9c3cf95c",
+    "phone-viewport-traffic": "8378d6c959c83e6467bdf77958da9520bacc8ee52a1123c0222009eb1b9a5c0d",
+    "phone-viewport-loss": "6f9b1e6ac8a10ecad8feec85c557752923ac003578724b6b62c1b8cc97e925af"
   },
   "runs": [
     "curve-94ccedcb579aff4b",

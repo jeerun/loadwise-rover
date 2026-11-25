@@ -8,12 +8,15 @@ function installCarrierPortrait(shot) {
   const actual = document.getElementById("nosePixels");
   const photo = document.getElementById("heroImage");
   const viewport = document.getElementById("noseViewport");
-  let detail = true;
+  let detail = true, source;
   function draw() {
     const [x,y,width,height] = detail ? shot.front_crop_px : [0,0,shot.width,shot.height];
     canvas.width=width;
     canvas.height=height;
-    canvas.getContext("2d").drawImage(photo,x,y,width,height,0,0,width,height);
+    // Decode the whole photograph first. GPU JPEG subset decoders may sample
+    // the chroma plane differently at a crop boundary during drawImage().
+    const pixels=source.getContext("2d").getImageData(x,y,width,height);
+    canvas.getContext("2d").putImageData(pixels,0,0);
     canvas.style.width = actual.checked ? width+"px" : "";
     canvas.style.maxWidth = actual.checked ? "none" : "";
     crop.setAttribute("aria-pressed",String(detail));
@@ -24,8 +27,12 @@ function installCarrierPortrait(shot) {
   }
   document.getElementById("inspectNose").onclick=async()=>{
     await photo.decode();
+    source=document.createElement("canvas");
+    source.width=photo.naturalWidth;source.height=photo.naturalHeight;
+    source.getContext("2d").drawImage(photo,0,0);
     detail=true;actual.checked=false;draw();dialog.showModal();
   };
+  dialog.addEventListener("close",()=>{source=null;canvas.width=canvas.height=1;});
   document.getElementById("noseClose").onclick=()=>dialog.close();
   crop.onclick=()=>{detail=true;draw();};
   full.onclick=()=>{detail=false;draw();};

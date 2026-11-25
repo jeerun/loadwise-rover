@@ -19,3 +19,13 @@ python isaac_bridge/capture_working_hall.py --verify results/endurance-review/wo
 ```
 
 The verifier uses ordinary Python to check the physical pose and native command joins, material maps, source and JPEG hashes, and photograph dimensions. [Warehouse asset provenance](../../../assets/factory-optics/README.md)
+
+## Inspect the encounter offline
+
+Open the [passing aisle in the operator desk](../../../submission/index.html#traffic). Select **Factory aisle** or **Carrier detail** to seek to the photograph's measured positions and QNX permit. **Replay the encounter** follows the two moving vehicles. **Save 4K still** downloads the selected original at 3840 × 2160. The conveyor link opens the separate post-dock experiment at Receiving B.
+
+Check the archived desktop and phone results with `node operator_ui/check_working_hall.mjs --check`. To repeat the browser test, supply a project Python and a local Chrome or Edge executable. The check opens the offline files, decodes the two images and the traffic movie, opens both receiving stations, and seeks to observed strut contact in the self-righting movie. [Browser receipt](browser/receipt.json)
+
+```sh
+node operator_ui/check_working_hall.mjs python "/path/to/chrome"
+```

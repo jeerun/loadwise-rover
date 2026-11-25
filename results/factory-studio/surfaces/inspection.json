@@ -1,13 +1,13 @@
 {
   "schema": "loadwise-webgl-surface-inspection/1",
   "surface_sha256_lf": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
-  "html_sha256": "613952efd9f3e54301472755d32a6c7e116c53a705c524a9f5799ab9e3ca30be",
+  "html_sha256": "91bf51a8cceda179cd871a789fa6727d4f1ae0f5bda1da04e01b69827a3f4093",
   "sources_sha256_lf": {
     "operator_ui/static/factory_surface.js": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
     "operator_ui/static/factory_interior.js": "c53183c155285ebcdb375c3c8afefbbc1eb4a143e5ea3816c70be7d37e385999",
     "operator_ui/static/factory_hall.js": "8823964f5bce23a27148bf189b3c3c8d3bd23ab86075c8d23cdaa692316362c8",
-    "operator_ui/static/endurance_scene.js": "8d104fe8748fe491310fcae2df7800cb3c062103e7920b28d8a716a3d7eb6dc8",
-    "operator_ui/static/factory_map.js": "32a2976bcec95c2395f865b34215d7a8c49615da3c056a743dddec4fafde2f3c"
+    "operator_ui/static/endurance_scene.js": "8743168c121682c2f7ce56917508d3deec89d942776de485ea8c93caf263201d",
+    "operator_ui/static/factory_map.js": "e1ae2bb87e738b1ba5817e24df1a7451e1b2f49835f86d78391fd775093d13f5"
   },
   "optical_assets_sha256": {
     "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
@@ -27,11 +27,11 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "7853ea97773087d1efce27ffb653f085de63263b500cd3987577ea453545ec94",
+        "sha256": "dfb2ad3ea7b7a9c5a46c9ca0c589ef9affb80a22571d23008ba9e25b24a6730e",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.95,
-          "p95": 1.235
+          "p50": 0.9,
+          "p95": 1.3
         }
       },
       "after": {
@@ -39,20 +39,20 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "aebe903d0268b80974a571bd825c11caa0ecc30cb738e1e5fcd36618cb8ee154",
+        "sha256": "5723bc8391374b4b0065028045d5c54185239858bdfd98013ccb90359f8a991e",
         "redraw_ms": {
           "n": 20,
           "p50": 0.9,
-          "p95": 1.345
+          "p95": 1.31
         }
       },
       "rgb_difference": {
         "dimensions": [
-          1323,
-          744
+          1287,
+          724
         ],
-        "mean_absolute_255": 45.116,
-        "fraction_mean_delta_above_three": 0.9927
+        "mean_absolute_255": 45.038,
+        "fraction_mean_delta_above_three": 0.9883
       }
     },
     "floor": {
@@ -61,11 +61,11 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "91b8cdf985df5c8dc17da3d4db3c5b854bd4f0e2ec51754f51c9d874b166a607",
+        "sha256": "fdc0ee8c56dfbfc54d328a3911d9bc687b233c397d81dece5f5997845bc50599",
         "redraw_ms": {
           "n": 20,
-          "p50": 1.7,
-          "p95": 1.92
+          "p50": 1.5,
+          "p95": 2.005
         }
       },
       "after": {
@@ -73,11 +73,11 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "d1b9d643f358e40da15d395f7a28481104e55cac5720b2a5bf3c4766035e59fd",
+        "sha256": "68136e23bd221f800a134c6d7b818108dc77555a34868b44fd44465cb12e26f4",
         "redraw_ms": {
           "n": 20,
-          "p50": 1.55,
-          "p95": 1.91
+          "p50": 1.45,
+          "p95": 1.71
         }
       },
       "rgb_difference": {
@@ -85,8 +85,8 @@
           1343,
           725
         ],
-        "mean_absolute_255": 38.694,
-        "fraction_mean_delta_above_three": 0.9595
+        "mean_absolute_255": 38.553,
+        "fraction_mean_delta_above_three": 0.9568
       }
     },
     "station": {
@@ -95,11 +95,11 @@
         "sample_time_s": 6.8,
         "command_seq": 341,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "172d7abd1b3ce69486f9ee263de964bf25d8cf460d01a35a6ed9d67519910929",
+        "sha256": "9c0b7aeccb87730d39957928bed3c7406ea62a0429817161aaf614cefd0ec3b7",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.6,
-          "p95": 0.81
+          "p50": 0.5,
+          "p95": 0.6
         }
       },
       "after": {
@@ -107,11 +107,11 @@
         "sample_time_s": 6.8,
         "command_seq": 341,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "bcec0ef50fcc69ddaa92b15a58b3f035a82f99deb86acab6b505feff83daabc7",
+        "sha256": "3e69af2ba2ef215fa69d678988e0639ebbcec05a0814bb9dc2f6441baf85466e",
         "redraw_ms": {
           "n": 20,
           "p50": 0.6,
-          "p95": 0.7
+          "p95": 0.805
         }
       },
       "rgb_difference": {
@@ -119,8 +119,8 @@
           1179,
           575
         ],
-        "mean_absolute_255": 48.362,
-        "fraction_mean_delta_above_three": 0.9804
+        "mean_absolute_255": 48.201,
+        "fraction_mean_delta_above_three": 0.9787
       }
     }
   },
@@ -139,8 +139,8 @@
   "browser": "Chrome/157.0.8103.80",
   "comparison": {
     "file": "comparison.jpg",
-    "sha256": "ccc097afe3f0ae243490a5e23c55f9a86fa11ec54fd70b035b3fdd43fd24f33e",
-    "bytes": 246969
+    "sha256": "518116f0b74c181643d60ceaf2be5cba4567635d81a5cd17708ac37094636eff",
+    "bytes": 248211
   },
   "foreground_floor": {
     "patch_fraction_xy": [
@@ -161,7 +161,7 @@
         227
       ],
       "after": [
-        175,
+        174,
         176,
         171
       ]

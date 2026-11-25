@@ -11,7 +11,8 @@ let floorCameras,updateFloorTools,updateControlRoom;
 const primary=(p,k,destination=activeStation)=>data.runs.find(r=>r.key===p+"-"+k&&r.station===destination);
 function assets(){
   if(!sharedAssets)sharedAssets=(async()=>{
-    const [model,engine]=await Promise.all([bytes("meshData").then(JSON.parse),bytes("threeSource")]);
+    const [model,engine,front]=await Promise.all([bytes("meshData").then(JSON.parse),bytes("threeSource"),bytes("carrierFront").then(JSON.parse)]);
+    model.front=front;
     if(model.vehicle_id!==data.model||model.canonical_sha256!==data.model_sha256)throw Error("Mesh identity differs from trial.");
     const tag=document.createElement("script");tag.textContent=engine;document.head.append(tag);
     await prepareFactoryStock(window.THREE);
@@ -138,6 +139,7 @@ function update(){
     station:activeStation,measured_roll_deg:s.roll,measured_wheel_gap_m:s.gap,predicted_margin_m:s.margin,exit:run.exit_line,hashes:run.hashes},null,2);
   if(!opening&&!filming){const panels=panes();$("viewLabel").textContent=panels.map(({run:r})=>(pairMode==="policy"?policies[r.policy]:labels[r.profile])+(time>r.event_s+.001?" · ended":"")).join("   |   ")+" · recorded";if(scene)scene(panels,view,raw);}
   $("sourceShape").setAttribute("aria-pressed",String(raw));
+  $("inspectNose").hidden=!opening||filming||run.run_id!==data.hero.run_id;
   if(floorVisible&&floorScene)floorScene([{run,index:idx(run,time)}],"floor",false);
   if(mapJob==="scout"){
     const sc=data.scout, f=sc.frames[idx({samples:sc.frames},scoutTime)];
@@ -170,6 +172,7 @@ function exportDecision(){
   data=JSON.parse(await bytes("recordData"));fields=Object.fromEntries(data.fields.map((x,i)=>[x,i]));
   select(primary("raised_offset","adaptive"),true);
   time=data.hero.time_s;
+  installCarrierPortrait(data.hero);
   $("viewLabel").textContent="Recorded simulation · "+labels[run.profile];update();
   $("profile").onchange=$("policy").onchange=()=>select(primary($("profile").value,$("policy").value));
   $("budget").oninput=$("order").oninput=outcomes;$("save").onclick=exportDecision;$("printSheet").onclick=()=>window.print();
@@ -181,6 +184,15 @@ function exportDecision(){
   const sc=data.scout;$("fitNote").textContent="This "+(sc.gap_m*1000).toFixed(0)+" mm opening admits the "+(sc.scout_width_m*1000).toFixed(0)+" mm Scout. The four-wheel carrier spans "+(sc.carrier_width_m*1000).toFixed(0)+" mm across its tires. This inspection crosses a cable and a low ramp before returning.";
   $("sendScout").onclick=dispatchScout;
   $("handoffLink").onclick=()=>window.factoryHandoffSelect(activeStation==="cell-b"?"conveyor":$("deck").value==="low"?"low":"raised",true);
+  for(const link of document.querySelectorAll("[data-watch-handoff]"))link.onclick=()=>{
+    const station=data.handoffs.find(h=>h.key===link.dataset.watchHandoff);
+    const arrival=data.runs.find(r=>r.run_id===station.arrival);
+    select(arrival);time=arrival.event_s;update();
+    window.factoryHandoffSelect(station.key,true);
+    const movie=$("stationMovie");movie.pause();if(movie.getAttribute("src"))movie.currentTime=0;
+    $("stationCamera").open=true;
+    $("stationCamera").querySelector("summary").focus({preventScroll:true});
+  };
   $("mapReplay").onclick=()=>{if(mapJob==="scout"){dispatchScout();return;}if(playing){stop();return;}stop();inspect();time=0;last=0;playing=true;$("play").textContent="Ⅱ Pause";clock=requestAnimationFrame(animate);};
   updateFloorTools=factoryFloorTools();updateFloorTools();
   floorCameras=factoryCameraDesk(data.factory_studio);

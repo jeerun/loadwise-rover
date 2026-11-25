@@ -1,0 +1,106 @@
+{
+  "schema": "loadwise-working-hall-browser/1",
+  "page_sha256": "91bf51a8cceda179cd871a789fa6727d4f1ae0f5bda1da04e01b69827a3f4093",
+  "camera_sha256": "ac89243a1ee6e65cd8eb9cf61b9a4ebdc184f448e2933ae206d9de5bf7a26b60",
+  "run_id": "traffic-0b5646146d8b1bcc",
+  "recovery_page_sha256": "4e3c09367cd1d4847e2032428832538c0b3a621b7df0e73caab66215fb449016",
+  "offline": true,
+  "viewports": {
+    "desktop": {
+      "size": [
+        1440,
+        900
+      ],
+      "views": {
+        "hall": {
+          "time_s": 5.44,
+          "seq": 273,
+          "sha256": "28f5d1dda80781ec37489453135a0c5fb6defdf40b70cf28669f866e110af959",
+          "physical_pose_sha256": "3d9ecf8c8737b5138eaf519bfae446745165c28d4816f0d98121a854c2ce0172",
+          "permit": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 273 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0.003471506102351122 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "carriers": {
+          "time_s": 5.7,
+          "seq": 286,
+          "sha256": "4b052036265931d9549349b19574bdc203063a434dd2b81465f963f4a5e0777d",
+          "physical_pose_sha256": "a57e8c94de26fcced90604af8a2e697467b499f7601ae3f7627e45fb7342e747",
+          "permit": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 286 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        }
+      },
+      "movie_sample": 207,
+      "receiving": {
+        "shelf": {
+          "station": "cell-a",
+          "run_id": "handoff-cell-a-934dda19e684131b",
+          "arrival": "curve-9c0e36669acfdc65",
+          "receipt": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+          "movie_sha256": "381a994deae9aead470a80e3ee3596e435b8549e81fa1c90e9320e59a958061c",
+          "terminal_seq": 327,
+          "receiver_contact": true
+        },
+        "conveyor": {
+          "station": "cell-b",
+          "run_id": "handoff-cell-b-a86c894ab18f4370",
+          "arrival": "curve-94ccedcb579aff4b",
+          "receipt": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+          "movie_sha256": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
+          "terminal_seq": 615,
+          "receiver_contact": true
+        }
+      },
+      "primary_fall_run": "industrial-recovery-2a70829a0a713a0b",
+      "control_room_fall_run": "industrial-recovery-2a70829a0a713a0b"
+    },
+    "mobile": {
+      "size": [
+        390,
+        844
+      ],
+      "views": {
+        "hall": {
+          "time_s": 5.44,
+          "seq": 273,
+          "sha256": "28f5d1dda80781ec37489453135a0c5fb6defdf40b70cf28669f866e110af959",
+          "physical_pose_sha256": "3d9ecf8c8737b5138eaf519bfae446745165c28d4816f0d98121a854c2ce0172",
+          "permit": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 273 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0.003471506102351122 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "carriers": {
+          "time_s": 5.7,
+          "seq": 286,
+          "sha256": "4b052036265931d9549349b19574bdc203063a434dd2b81465f963f4a5e0777d",
+          "physical_pose_sha256": "a57e8c94de26fcced90604af8a2e697467b499f7601ae3f7627e45fb7342e747",
+          "permit": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 286 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        }
+      },
+      "movie_sample": 207,
+      "receiving": {
+        "shelf": {
+          "station": "cell-a",
+          "run_id": "handoff-cell-a-934dda19e684131b",
+          "arrival": "curve-9c0e36669acfdc65",
+          "receipt": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+          "movie_sha256": "381a994deae9aead470a80e3ee3596e435b8549e81fa1c90e9320e59a958061c",
+          "terminal_seq": 327,
+          "receiver_contact": true
+        },
+        "conveyor": {
+          "station": "cell-b",
+          "run_id": "handoff-cell-b-a86c894ab18f4370",
+          "arrival": "curve-94ccedcb579aff4b",
+          "receipt": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+          "movie_sha256": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
+          "terminal_seq": 615,
+          "receiver_contact": true
+        }
+      },
+      "primary_fall_run": "industrial-recovery-2a70829a0a713a0b",
+      "control_room_fall_run": "industrial-recovery-2a70829a0a713a0b"
+    }
+  },
+  "screenshots": {
+    "hall.jpg": "7ffa6cff39bbd2ce61aa9d453e751b37daa5651bbeb8062180f6624b0df951e8",
+    "carriers-mobile.jpg": "62b74fa7d2cbe56ac2cf10b0de860fc017e8aa2de088d24185e34d0e76a67b60"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "self_right_film_sha256": "8ac2666b4db7c65e254aca753e042a748f4ac0122167643e71b0dd472c3b4fbd"
+}

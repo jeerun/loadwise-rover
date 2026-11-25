@@ -118,7 +118,11 @@ function factoryControlRoom(){
   }
   $("roomClose").onclick=()=>dialog.close();dialog.onclose=()=>{
     stop();stopScout();origin.after(panel);if(previousMode==="studio")$("factoryStudioMode").click();if(location.hash==="#control-room")history.replaceState(null,"","#floor");
-    buttonFocus?.focus({preventScroll:true});update();};
+    if(location.hash==="#traffic"){
+      const camera=document.querySelector("#workingViews [data-bay-shot]");
+      camera?.focus({preventScroll:true});$("traffic").scrollIntoView();
+    }else buttonFocus?.focus({preventScroll:true});
+    update();};
   document.querySelectorAll("[data-open-room]").forEach(b=>b.onclick=e=>{e.preventDefault();open(b);});
   for(const b of dialog.querySelectorAll("[data-room-cell]"))b.onclick=()=>choose(b.dataset.roomCell);
   $("roomPolicy").onchange=()=>select(primary(run.profile,$("roomPolicy").value));

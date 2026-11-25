@@ -4,7 +4,7 @@ The left and right images use the same measured vehicle poses, camera, pixel den
 
 ![Matched cargo, floor and receiving station browser captures](comparison.jpg)
 
-Chrome rendered these frames on the workstation's RTX 5080 using WebGL2 and ANGLE Direct3D 11. In a foreground concrete patch, the median sRGB triplet changed from **233, 232, 227** to **175, 176, 171**. The archived Isaac hero photograph shows **131, 135, 135** in its foreground concrete patch. The photograph uses a different lens and viewpoint. This patch comparison describes exposure only. The sample IDs, frame hashes, photographic texture identities and redraw time distributions are in [inspection.json](inspection.json).
+Chrome rendered these frames on the workstation's RTX 5080 using WebGL2 and ANGLE Direct3D 11. In a foreground concrete patch, the median sRGB triplet changed from **233, 232, 227** to **174, 176, 171**. The archived Isaac hero photograph shows **131, 135, 135** in its foreground concrete patch. The photograph uses a different lens and viewpoint. This patch comparison describes exposure only. The sample IDs, frame hashes, photographic texture identities and redraw time distributions are in [inspection.json](inspection.json).
 
 The interactive study also checks native full-screen entry, Escape and focus return, a map scrub joined to all nine body poses at the matching physics tick, the recorded turn limit, and the station and Scout cameras. A small GPU probe samples the actual HDR environment after convolution in each active view. [Workspace check](workspace.json)
 
