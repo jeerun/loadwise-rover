@@ -45,6 +45,17 @@ def verify_recorded_trials(extracted, scratch):
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_lift_cycle", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_platform_lift", "--check", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "scripts/check_floor_monitor.py"], cwd=extracted, check=True)
+    if (extracted / "submission/Industrial-Scout.html").is_file():
+        for exporter, flags in (
+            ("export_endurance.py", []),
+            ("export_scout_grip.py", ["--industrial"]),
+            ("export_industrial_floor.py", []),
+            ("export_recovery.py", []),
+        ):
+            subprocess.run([sys.executable, str(Path("operator_ui") / exporter), *flags, "--check"],
+                           cwd=extracted, check=True)
+        subprocess.run([sys.executable, "-m", "gazebo_bridge.industrial_linear_hop", "--review", "--check"],
+                       cwd=extracted, check=True)
     geometry_page = scratch / "atlas-source.html"
     subprocess.run([sys.executable, "operator_ui/export_sim_library.py", "--geometry-page", str(geometry_page)],
                    cwd=extracted, check=True)

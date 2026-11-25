@@ -27,6 +27,9 @@ jobs:
           python -m gazebo_bridge.industrial_steps --review --check
           python -m gazebo_bridge.industrial_push_off --review --check
           python -m gazebo_bridge.industrial_linear_hop --review --check
+          python -m gazebo_bridge.check_hop_ballistics
+          python -m runtime.linear_hop_qnx --verify
+          python -m operator_ui.bake_linear_scout --check
           node operator_ui/check_pivot_optics.mjs
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging

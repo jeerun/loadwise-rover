@@ -423,8 +423,9 @@ def expanded_assets(archive,prefix=""):
             relative=item.removeprefix(prefix)
             if (relative.startswith(disclosure_dirs) and not item.endswith("/") and
                     any(key in PurePosixPath(relative).name for key in
-                        ("industrial_", "shoulder", "industrial_floor", "factory_plan", "control_room",
-                         "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station"))):
+                        ("industrial_", "shoulder", "linear_hop", "factory_plan", "control_room",
+                         "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station",
+                         "scout_finish_review", "jump_finish", "linear_scout", "hop_production", "hop_ballistics"))):
                 industrial.append(relative)
     return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*industrial,*(FRAMES+name for name in sorted(frames)),*field)))
 
@@ -889,6 +890,22 @@ def factory_evidence(archive, files):
         check(sha(embedded_bytes(floor_page,"cablePhoto"))==files[floor+"cable-detail.jpg"]["sha256"]
               and record(floor+"native/review.json")["run_id"].encode() in floor_page,
               "The floor view is missing the native crossing or selected tire photograph")
+    finish_dir="results/industrial-linear-hop/production/"
+    if finish_dir+"production-camera.json" in files:
+        finish=record(finish_dir+"production-camera.json")
+        recovery_page=archive.read("submission/Recovery.html")
+        original=record("results/industrial-linear-hop/apex-camera.json")
+        check(finish["run_id"]==original["run_id"] and finish["pose_sha256"]==original["pose_sha256"]
+              and bound(finish["optical_model"],finish["mechanism_sha256"]),
+              "Revised Scout body is registered to a different vehicle or pose")
+        for element,item in (("photo-production-apex",finish),("photo-production-hero",finish["hero"]),
+                             ("photo-production-detail",finish["detail"]),("film-production-hop",finish["movie"])):
+            check(sha(embedded_bytes(recovery_page,element))==item["sha256"] and bound(finish_dir+item["file"],item["sha256"]),
+                  "Packaged vehicle inspection differs from the renderer: "+element)
+        browser=record(finish_dir+"browser/receipt.json")
+        check(bound("submission/Recovery.html",browser["page_sha256"]) and
+              bound(finish_dir+"production-camera.json",browser["camera_sha256"]),
+              "Finish comparison was checked on a different page or frame")
     receipt=record("results/endurance-film/receipt.json")
     duration=video_duration(archive.read(FACTORY_MOVIE))
     check(bound(FACTORY_MOVIE,receipt["movie_sha256"])

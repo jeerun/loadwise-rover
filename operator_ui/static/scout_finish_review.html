@@ -1,0 +1,92 @@
+<details id="finishReview" class="finishReview">
+<summary>Vehicle finish inspection</summary>
+<section aria-label="Scout design photographs">
+  <div class="finishHead"><h2>Scout body &amp; drive</h2><div role="group" aria-label="Inspection view">
+    <button type="button" data-finish-view="hero" aria-pressed="true">Vehicle</button>
+    <button type="button" data-finish-view="detail" aria-pressed="false">Drive detail</button>
+    <button type="button" data-finish-view="film" aria-pressed="false">Jump film</button>
+    <button type="button" data-finish-view="match" aria-pressed="false">Before / after</button>
+  </div></div>
+  <figure><div class="finishPhotographs"><img id="finishBase" alt="Revised Scout bodywork">
+    <div id="finishOverlay" hidden><img id="finishRevised" alt="Revised appearance at the identical camera and pose"></div>
+    <video class="finishFilm" id="finishFilm" muted controls playsinline preload="none" hidden aria-label="Recorded linear-foot jump at normal speed"></video>
+    <span class="finishSeam" hidden aria-hidden="true"></span>
+  </div><figcaption id="finishCaption"></figcaption></figure>
+  <label id="finishSlider" hidden><span>Revised</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Fraction of image showing revised bodywork"><span>Original</span></label>
+  <p class="finishSource">Recorded pose <b><!-- FRAME --></b> <span><!-- RUN --></span></p>
+</section>
+</details>
+<style>
+.finishReview{margin:1rem auto 2rem;color:#f4f2e7;border-block:1px solid #47504d;background:#141e1d}
+.finishReview>summary{cursor:pointer;padding:1rem;color:#f1c486;font-weight:650}
+.finishReview section{padding:0 clamp(.75rem,2vw,2rem) 1rem}
+.finishHead,.finishHead>div{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.finishHead{justify-content:space-between;gap:.6rem;margin:0 0 .65rem}
+.finishHead h2{font-size:clamp(1.2rem,2vw,1.8rem);margin:0}
+.finishHead button{min-height:2.5rem}
+.finishHead button[aria-pressed=true]{background:#edbf7d;color:#14201e}
+.finishReview figure{margin:0}.finishPhotographs{--split:50%;position:relative;aspect-ratio:16/9;background:#202727;overflow:hidden}
+.finishPhotographs img,.finishPhotographs #finishOverlay{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.finishPhotographs #finishOverlay{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.finishPhotographs .finishFilm{height:100%;width:100%;position:absolute;inset:0;object-fit:contain;background:#141c1b}
+.finishPhotographs .finishSeam{position:absolute;left:var(--split);inset-block:0;width:2px;background:white;box-shadow:0 0 1px 1px #14201e}
+.finishReview [hidden]{display:none!important}.finishReview figcaption,.finishSource{color:#c8cdc7;font-size:.92rem;line-height:1.45}
+.finishReview figcaption{margin:.6rem 0}.finishSource{margin:.65rem 0 0}.finishSource b{color:#fff}.finishSource span{overflow-wrap:anywhere;margin-left:1ch}
+#finishSlider{display:flex;gap:.7rem;align-items:center;font-size:.85rem}
+#finishSlider input{flex:1;accent-color:#edbf7d;min-width:0}.finishHead button:focus-visible,#finishSlider input:focus-visible,.finishReview summary:focus-visible{outline:2px solid #f2c88d;outline-offset:2px}
+@media(max-width:600px){.finishHead button{padding:.4rem .65rem}.finishSource span{display:block;margin-left:0}}
+</style>
+<!-- CAPTURES -->
+<script>
+(()=>{
+  const panel=document.getElementById("finishReview");
+  const base=panel.querySelector("#finishBase"),revised=panel.querySelector("#finishRevised");
+  const overlay=panel.querySelector("#finishOverlay"),seam=panel.querySelector(".finishSeam");
+  const slider=panel.querySelector("#finishSlider"),input=slider.querySelector("input");
+  const buttons=Array.from(panel.querySelectorAll("[data-finish-view]"));
+  const photo=id=>"data:image/jpeg;base64,"+document.getElementById(id).textContent.trim();
+  const views={
+    hero:["photo-production-hero","Three-quarter view of the revised two-wheel industrial Scout."],
+    detail:["photo-production-detail","Wheel, linear foot and drive housing at the recorded pose."],
+    match:["photo-apex","Same pose and lens. Move the divider to compare the bodywork."]
+  };
+  let selected="hero";
+  function show(key){
+    selected=key;
+    const match=key==="match",isFilm=key==="film",film=panel.querySelector("#finishFilm");
+    if(!isFilm)film.pause();
+    film.hidden=!isFilm;base.hidden=isFilm;
+    buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.finishView===key)));
+    if(isFilm){
+      if(!film.hasAttribute("src")){
+        film.poster=photo("photo-production-apex");
+        film.src="data:video/mp4;base64,"+document.getElementById("film-production-hop").textContent.trim();
+      }
+      overlay.hidden=seam.hidden=slider.hidden=true;
+      panel.querySelector("#finishCaption").textContent="Recorded launch and landing at normal speed. <!-- FILM -->.";
+      return;
+    }
+    base.src=photo(views[key][0]);base.alt=match?"Original Scout at the recorded jump frame":views[key][1];
+    if(match&&!revised.hasAttribute("src"))revised.src=photo("photo-production-apex");
+    overlay.hidden=seam.hidden=slider.hidden=!match;
+    panel.querySelector("#finishCaption").textContent=views[key][1];
+  }
+  function split(){
+    panel.querySelector(".finishPhotographs").style.setProperty("--split",input.value+"%");
+    input.setAttribute("aria-valuetext",input.value+" percent revised appearance");
+  }
+  split();input.addEventListener("input",split);
+  buttons.forEach(button=>button.addEventListener("click",()=>show(button.dataset.finishView)));
+  function followFragment(){
+    if(location.hash!=="#finishReview")return;
+    panel.open=true;
+    requestAnimationFrame(()=>panel.scrollIntoView({block:"start"}));
+  }
+  window.addEventListener("hashchange",followFragment);
+  window.addEventListener("load",followFragment,{once:true});
+  panel.addEventListener("toggle",()=>{
+    if(!panel.open)panel.querySelector("#finishFilm").pause();
+    else if(!base.hasAttribute("src"))show(selected);
+  });
+})();
+</script>
