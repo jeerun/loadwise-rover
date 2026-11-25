@@ -99,7 +99,7 @@ def evaluate(frames,control,contact_times):
     return rows,gates,summary
 
 
-def run(out,step,session=None,world_factory=course.make_world,extra_sources=(),*,plan_path=None,evaluator=evaluate,scenario="industrial-floor",observer=None):
+def run(out,step,session=None,world_factory=course.make_world,extra_sources=(),*,plan_path=None,evaluator=evaluate,scenario="industrial-floor",observer=None,native_clearance=None):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     from gazebo_bridge.forklift_trial import gz,pose_vector
     from gazebo_bridge.leveling_trial import joint_handle
@@ -159,11 +159,11 @@ def run(out,step,session=None,world_factory=course.make_world,extra_sources=(),*
                 if observer is not None:diagnostics.update(observer(poses))
                 if session is not None:
                     from gazebo_bridge.industrial_floor_native import clearance_inputs, wire_values
-                    shell,wheel=clearance_inputs(poses,plant)
+                    shell,wheel=(native_clearance or clearance_inputs)(poses,plant)
                     sample=wire_values(t,x,vx,pitch,omega,xref,vref,shell,wheel)
                     decision=session.decide(tick,sample)
                     torque=decision["wheel_torque_nm"]
-                    diagnostics=dict(wire_shell_m=shell,wire_wheel_gap_m=wheel,command_tick=decision["tick"])
+                    diagnostics.update(wire_shell_m=shell,wire_wheel_gap_m=wheel,command_tick=decision["tick"])
                 else:
                     torque=wheel_command(plant.config,x,vx,pitch,omega,xref,vref)
                 forces["left_drive"]=forces["right_drive"]=torque

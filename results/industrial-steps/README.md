@@ -12,9 +12,13 @@ The empty 70.164 kg v1 Scout crossed three 10 mm vertical rises and the matching
 
 Each tread spans 0.50 m along travel and 1.16 m across the lane. The three 10 mm rises total 30 mm. The 0.5 ms repeat reached the same final position and all the same tread sections. Peak tilt was 9.051°. In the separate [80 mm ramp study](../industrial-floor-course/README.md) the same empty vehicle traversed the continuous incline. Top height alone does not determine mobility.
 
-The registered [plan](plan.json) defines contact and flight criteria. The [review](review.json) contains both primary trajectories, both surface profiles with their vertical edges, the measured tyre contacts and the repeat comparison. All terrain trials here used host wheel feedback. A passive bounce observable only between the sample instants or below the declared clearance is outside the resolution of the flight check.
+The registered [plan](plan.json) defines contact and flight criteria. The [host review](review.json) contains both primary trajectories, both surface profiles with their vertical edges, the measured tyre contacts and the repeat comparison. A passive bounce observable only between the sample instants or below the declared clearance is outside the resolution of the flight check.
+
+The 10 mm trial was also run with the QNX 8.0.0 wheel governor in the loop. All 2,300 received commands matched both applied wheel torques and the portable C++ replay. Both wheels contacted each tread and the machine stopped at 4.5067 m. [Native run and contact timeline](native-10mm/review.json)
 
 ```sh
 pixi run --locked --manifest-path "$LW_PIXI_MANIFEST" python -m gazebo_bridge.industrial_steps --out build/steps-10 --riser-mm 10 --step .001
 python -m gazebo_bridge.industrial_steps --review --check
+python -m runtime.build_industrial_scout
+python -m gazebo_bridge.industrial_steps_native --out results/industrial-steps/native-10mm --verify
 ```

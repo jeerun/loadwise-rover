@@ -45,12 +45,12 @@ def world(step):
     return result
 
 
-def clearance_inputs(poses,plant):
+def clearance_inputs(poses,plant,*,profile=course.PROFILE):
     # Shortest XZ distance to the actual piecewise-linear top, including the
     # cover corners. The symmetric straight course keeps both tyres inside the lane.
     def nearest(x,z):
         best=math.inf
-        for (xa,za),(xb,zb) in zip(course.PROFILE,course.PROFILE[1:]):
+        for (xa,za),(xb,zb) in zip(profile,profile[1:]):
             dx,dz=xb-xa,zb-za
             f=max(0.,min(1.,((x-xa)*dx+(z-za)*dz)/(dx*dx+dz*dz)))
             best=min(best,math.hypot(x-xa-f*dx,z-za-f*dz))
@@ -82,12 +82,13 @@ def require(condition,message):
     if not condition:raise ValueError(message)
 
 
-def verify(out,commission,proof=PROOF,host_binary=HOST_ELF):
+def verify(out,commission,proof=PROOF,host_binary=HOST_ELF,*,world_factory=world,plan_path=None,
+           evaluator=trial.evaluate,schema=SCHEMA,profile=course.PROFILE,report_schema="loadwise-industrial-floor-qnx-review/1"):
     native=json.loads((out/"native.json").read_bytes())
-    motion,frames=trial.verify(out/"motion",world)
-    reference,_=trial.verify(commission,world)
+    motion,frames=trial.verify(out/"motion",world_factory,plan_path=plan_path,evaluator=evaluator)
+    reference,_=trial.verify(commission,world_factory,plan_path=plan_path,evaluator=evaluator)
     raw=json.loads((out/"motion/receipt.json").read_bytes())
-    require(native["schema"]==SCHEMA and native["status"]=="completed" and native["run_id"]==motion["run_id"] and
+    require(native["schema"]==schema and native["status"]=="completed" and native["run_id"]==motion["run_id"] and
             motion["mode"]=="LIVE QNX" and all(motion["gates"].values()),"Incomplete QNX floor experiment")
     require(native["guest_identity"]==json.loads(proof.read_bytes())["guest_identity"] and
             native["proof_sha256"]==trial.sha(proof) and native["guest_identity"]["release"]=="8.0.0",
@@ -124,19 +125,19 @@ def verify(out,commission,proof=PROOF,host_binary=HOST_ELF):
     source_frames=trial.load_rows(out/"motion/frames.ndjson.gz")
     for f in source_frames:
         sample=control[4*f["seq"]-1]
-        shell,wheel=clearance_inputs(dict(zip(f["links"],f["poses"],strict=True)),plant)
+        shell,wheel=clearance_inputs(dict(zip(f["links"],f["poses"],strict=True)),plant,profile=profile)
         require(abs(shell-sample["wire_shell_m"])<1e-9 and abs(wheel-sample["wire_wheel_gap_m"])<1e-9,
                 "Payload or surface distance differs from physical source")
     data="\n".join([native["configuration"]["request"],*(r["request"] for r in records)])+"\n"
     replay=host(ids,data.encode("ascii"))
     require(replay.returncode==0 and replay.stdout.decode("ascii").splitlines()[1:-1]==[r["reply"] for r in records],
             "Host C++ replay differs from native decisions")
-    return dict(schema="loadwise-industrial-floor-qnx-review/1",run_id=native["run_id"],mode="RECORDED REPLAY",
+    return dict(schema=report_schema,run_id=native["run_id"],mode="RECORDED REPLAY",
                 decision_owner="QNX 8.0.0 on x86_64 QEMU",model=rig.MODEL,robot_digest=ids[2],
                 scene_sha256=raw["recorded_sha256"]["world.sdf"],native_receipt_sha256=trial.sha(out/"native.json"),
                 pose_sha256=raw["recorded_sha256"]["frames.ndjson.gz"],commands=len(control),matched_both_wheels=len(control),
                 cpp_replay_equal=len(records),frames=frames,trace_step_s=.04,step_s=motion["step_s"],
-                profile_xz_m=course.PROFILE,width_m=course.WIDTH,goal_x_m=course.GOAL,
+                profile_xz_m=profile,width_m=course.WIDTH,goal_x_m=course.GOAL,
                 gates=motion["gates"],summary=motion["summary"],guest_ipc=native["guest_ipc"],
                 host_roundtrip_ms=native["host_roundtrip_ms"],commission=reference["run_id"])
 
