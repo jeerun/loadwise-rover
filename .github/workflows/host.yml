@@ -313,6 +313,29 @@ jobs:
         run: python -m isaac_bridge.check_rack_cassette --negative
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
+      - name: Reserve space for the verified source extraction and offline kit
+        if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
+          # The source ZIP (3.70 GB) coexists with its verified 4.55 GB extraction.
+          # The final 7.42 GB kit is assembled after releasing that extraction.
+          required=$((10 * 1024 * 1024 * 1024))
+          available() { df --output=avail -B1 "$GITHUB_WORKSPACE" | awk 'END {print $1}'; }
+          echo "Kit workspace requires $(numfmt --to=iec-i --suffix=B "$required"); initially $(numfmt --to=iec-i --suffix=B "$(available)") free."
+          for sdk in /usr/local/lib/android/sdk /usr/share/dotnet; do
+            if (( $(available) >= required )); then break; fi
+            if [[ -d "$sdk" && "$(realpath -e -- "$sdk")" == "$sdk" ]]; then
+              sudo du -sh -- "$sdk"
+              sudo rm -rf --one-file-system -- "$sdk"
+            fi
+          done
+          df -B1 "$GITHUB_WORKSPACE"
+          if (( $(available) < required )); then
+            echo "::error::Insufficient runner disk space for source extraction and offline kit verification"
+            exit 1
+          fi
       - name: Assemble and independently verify the submission kit
         run: |
           df -B1 . "$RUNNER_TEMP"
