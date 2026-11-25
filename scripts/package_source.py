@@ -1,7 +1,9 @@
 """Export a committed, history-free source candidate and verify its archived run receipts."""
 import argparse
+import errno
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,6 +21,35 @@ def stream_sha256(stream):
     for block in iter(lambda: stream.read(1024 * 1024), b""):
         digest.update(block)
     return digest.hexdigest()
+
+
+def publish_verified(candidate: Path, destination: Path) -> None:
+    """Publish a checked file without replacing an existing destination."""
+    try:
+        os.link(candidate, destination)
+        return
+    except NotImplementedError:
+        pass
+    except OSError as error:
+        unsupported = {errno.EXDEV, errno.EPERM, errno.EACCES, errno.ENOSYS,
+                       errno.ENOTSUP, errno.EOPNOTSUPP, errno.EMLINK}
+        if error.errno not in unsupported and getattr(error, "winerror", None) not in (1, 50, 1314):
+            raise
+    # A volume can disallow hard links (e.g. exFAT). Reserve a new output
+    # exclusively and remove only that file if its copy or final flush fails.
+    with candidate.open("rb") as source:
+        target = destination.open("xb")
+        identity = os.fstat(target.fileno())
+        try:
+            with target:
+                shutil.copyfileobj(source, target, length=1024 * 1024)
+        except BaseException:
+            try:
+                if os.path.samestat(identity, destination.lstat()):
+                    destination.unlink()
+            except FileNotFoundError:
+                pass
+            raise
 
 
 def verify_recorded_trials(extracted, scratch):
@@ -105,13 +136,15 @@ def verify_recorded_trials(extracted, scratch):
 
 
 def package(destination):
-    destination = destination.resolve()
+    destination = destination.parent.resolve() / destination.name
     if destination.suffix.lower() != ".zip":
         raise ValueError("Choose a new .zip file")
     if not destination.parent.is_dir():
         raise ValueError("Create the output directory first")
+    if os.path.lexists(destination):
+        raise FileExistsError(destination)
     revision = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True).strip()
-    with tempfile.TemporaryDirectory(prefix="loadwise-source-review-") as scratch:
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".source-") as scratch:
         scratch = Path(scratch)
         archive = scratch / "source.zip"
         subprocess.run(["git", "archive", "--format=zip", "--prefix=loadwise-rover/",
@@ -123,19 +156,16 @@ def package(destination):
             if any(not p.startswith("loadwise-rover/") or ".git" in Path(p).parts
                    or ".." in Path(p).parts for p in entries):
                 raise ValueError("Unexpected source archive path")
-            zipped.extractall(scratch)
-        extracted = scratch / "loadwise-rover"
-        verify_recorded_trials(extracted, scratch)
+        # Release the extracted worktree and check products before any
+        # fallback output copy. Both temporary areas are owned by this call.
+        with tempfile.TemporaryDirectory(dir=scratch, prefix="check-") as review:
+            review = Path(review)
+            with zipfile.ZipFile(archive) as zipped:
+                zipped.extractall(review)
+            verify_recorded_trials(review / "loadwise-rover", review)
         with archive.open("rb") as verified:
             checksum = stream_sha256(verified)
-            verified.seek(0)
-            with destination.open("xb") as target:
-                try:
-                    shutil.copyfileobj(verified, target)
-                except BaseException:
-                    target.close()
-                    destination.unlink()
-                    raise
+        publish_verified(archive, destination)
     return {"source_commit": revision, "filename": destination.name, "files": len(entries),
             "bytes": destination.stat().st_size, "sha256": checksum,
             "extracted_native_receipts_verified": True}
