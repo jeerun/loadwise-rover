@@ -1,0 +1,47 @@
+{
+  "schema": "loadwise-dispatch-film-screen/1",
+  "page": "submission/Fleet-Dispatch.html",
+  "page_sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
+  "size": [
+    1920,
+    1080
+  ],
+  "actions": [
+    {
+      "field": "fleetSection",
+      "value": "F",
+      "sim_s": 1.3231999999999993
+    },
+    {
+      "selector": "#fleetStockZoom",
+      "sim_s": 3.1803999999999952
+    },
+    {
+      "field": "fleetStockRack",
+      "value": "f_rack_n2",
+      "sim_s": 5.7102999999999735
+    },
+    {
+      "field": "fleetStockTier",
+      "value": "3",
+      "sim_s": 6.961399999999954
+    },
+    {
+      "field": "fleetStockItem",
+      "value": "F-N2-L3-B5",
+      "sim_s": 8.657299999999953
+    }
+  ],
+  "takes": {
+    "stock": {
+      "file": "stock.mp4",
+      "sha256": "ff9378772c20c516d311d1f247b4238f86292b28f5759b29105336155fe6abe9",
+      "captured": 128,
+      "represented_s": 11.825992133333337,
+      "history": [],
+      "arrivals": [],
+      "clock": 13.4725000000001
+    }
+  },
+  "browser": "Chrome/157.0.8103.80"
+}

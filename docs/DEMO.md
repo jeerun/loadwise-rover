@@ -1,5 +1,24 @@
 # Demonstrate a factory transfer
 
+Open **Fleet dispatch** and press **Dispatch five jobs**. Click a moving vehicle and read its destination. Click one waiting at a conflict to see the blocker. Switch between **3D map** and **2D plan** with the shift running. At the first arrival, use **Next order** and **Send order**. For the shipping workcell, zoom to department F and choose a carton by rack, tier and bay. The workcell has its own recorded clock. Close it to return to the dispatch shift. [Single-screen operator desk](../submission/Pallet-Fleet.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
+
+The candidate film shows actual operator input followed by separately identified physical experiments. The extended edition provides a longer look at the freight route, rail bend, conveyors and two-wheel recovery. Both carry English narration, selectable captions and chapter markers. [Candidate film](../submission/LoadWise-Rack-Dispatch.mp4) · [Extended tour](../submission/LoadWise-Factory-Tour.mp4) · [24.8-second trailer](../submission/LoadWise-First-Look.mp4)
+
+For the third-tier lift, read the height, signed speed and wheel contact against the same clock. The highlighted interval is the loaded retreat from the shelf. The vertical line marks the displayed photograph's exposure. Rebuild the plot with the workstation's Isaac Python using `-m operator_ui.plot_pallet_stability`. [High-bay stability trace](../results/endurance-review/pallet-rack/slots/F-N2-L3-B5/stability.png)
+
+To recapture the screen on Windows, run `node operator_ui/capture_dispatch_film.mjs PYTHON CHROME FFMPEG` from the repository root with the three local executable paths. Run it again with `build/dispatch-film-screen stock`, then `build/dispatch-film-screen workcell` appended. Each take records real Chromium input. After rendering the per-address shutters and the upper-tier film, build the two edits using the Isaac Python installation for Pillow and NumPy. The recipe below leaves the original load-comparison film in its own file.
+
+```powershell
+$kit = Join-Path $env:USERPROFILE "isaac62/python.bat"
+$ffmpeg = (Get-Command ffmpeg).Source
+.venv/Scripts/python.exe -m scripts.capture_dispatch_edit --prepare --ffmpeg $ffmpeg
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File operator_ui/narrate.ps1 -Capture build/dispatch-edit
+foreach ($edition in "jury","tour") {
+    & $kit -m scripts.capture_dispatch_edit --edition $edition --ffmpeg $ffmpeg
+    .venv/Scripts/python.exe -m scripts.capture_dispatch_edit --check --edition $edition --ffmpeg $ffmpeg
+}
+```
+
 Open the ground delivery and press **See why it brakes**. At 16.72 s QNX requests zero while the vehicle still travels at 0.90 m/s. The same button advances to the stopped vehicle at 17.92 s, renewed motion permission at 19.72 s and the delivered pallet. **2D plan** locates that moment on the factory floor. **Inspect the QNX decision** reveals the original guest reply. For an interactive order use **Dispatch the fleet** and select a destination on the fleet map. [Ground delivery](../submission/Ground-Freight.html) · [Fleet map](../submission/Fleet-Dispatch.html)
 
 Start in **Transfer Court**. Show the 36 × 36 m plan, select the carrier at Outbound and request Shipping. Compare the direct route with the same job when the door is closed. Then inspect the separate Shipping F replay at the physical gate. Use the archived event time for each workcell. [Square site](../submission/Factory-Square.html) · [Guest requests and route decisions](../results/endurance-v2/square-dispatch/report.json)
