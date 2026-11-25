@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory floor · LoadWise Rover</title><style>@@CSS@@</style></head>
+<body><header><a class="brand" href="Mixed-Floor.html"><b>///</b><strong>LoadWise</strong> Rover</a><span class="sectionName">Operations</span><a class="shippingLink" href="Shipping-F.html">Shipping door replay ↗</a></header>
+<main><div class="mast"><div><p class="eyebrow">Dispatch / site planning</p><h1>Factory floor</h1></div>
+<div class="registry"><strong>36 × 36 <small>m</small></strong><span>Two production banks · Six departments</span></div></div>
+<div class="workspace"><section id="drawing" aria-label="Factory map"><div class="toolbar"><div>
+<button type="button" id="whole" aria-label="Fit whole site">Whole site</button><output id="focusName">Departments A–F</output></div>
+<div class="modes"><button type="button" data-mode="orbit">3D orbit</button><button type="button" data-mode="plan">2D plan</button></div></div>
+<div id="map"><canvas id="world" aria-label="Three-dimensional site. Drag to orbit, use arrow keys to rotate or select a department." tabindex="0"></canvas><canvas id="diagram" aria-label="Registered department plan and route" hidden></canvas><div id="pins"></div>
+<output id="mapCaption">Loading layout…</output></div>
+<div class="mapLegend"><span><i class="legendRoute"></i>Approved path</span><span><i class="legendBlocked"></i>Closed link</span><span id="mapUnit">Metres · Z up</span></div>
+<div id="departmentSelector" aria-label="Choose department"></div></section>
+<aside><section class="routeDesk"><p class="eyebrow">Recorded QNX decisions</p><h2>Route approval</h2>
+<div class="fields"><label>Vehicle<select id="vehicle"></select></label><div class="endpoints"><label>From<select id="origin"></select></label><label>To<select id="destination"></select></label></div><label>Network condition<select id="condition"></select></label></div>
+<div class="verdict" id="verdict"><span id="permitGlyph" aria-hidden="true"></span><div><h3 id="outcome">Loading…</h3><p id="reason"></p></div></div>
+<dl class="numbers"><div><dt>Planned length</dt><dd id="distance"></dd></div><div><dt>Clearance per side</dt><dd id="clearance"></dd></div></dl>
+<p class="routePath" id="waypoints"></p></section>
+<section class="cellDesk"><p class="eyebrow" id="cellCode"></p><h2 id="cellTitle">Factory departments</h2><p id="cellText"></p><label class="inventoryLabel">Equipment<select id="equipment"></select></label><a id="workcellLink" href="Shipping-F.html">Open recorded workcell ↗</a></section></aside></div>
+<details><summary>Survey and planning evidence</summary><p>The surveyed floor comprises two banks joined by a transfer court. A–D use a registered translation. The Shipping F workcell retains its measured local geometry. Paths show recorded QNX planning decisions. The workcell links open the original physical studies.</p><p><a id="wireDownload" download="square-dispatch-wire.json.gz">Download native request and reply journal</a></p><pre id="proof"></pre></details>
+</main><script id="records" type="text/plain">@@DATA@@</script><script id="factoryHDR" type="text/plain">@@HDR@@</script><script id="concrete" type="text/plain">@@GROUND@@</script><script id="grain" type="text/plain">@@GRAIN@@</script><script id="license" type="text/plain">@@MIT@@</script>
+<script>@@THREE@@</script><script>@@SHARED@@</script><script>@@VIS@@</script></body></html>

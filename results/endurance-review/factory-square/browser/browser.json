@@ -1,0 +1,737 @@
+{
+  "schema": "loadwise-square-factory-browser/1",
+  "html_sha256": "b6a051a4ad24119421d880561a664595b6018e55f16d70e70dd281a31ffe0f44",
+  "run_id": "square-dispatch-4f26b7cb870805aa",
+  "wire_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc",
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "inventory_sha256": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67",
+  "routes": {
+    "carrier-dispatch-shipping-open": {
+      "case": "carrier-dispatch-shipping-open",
+      "decision": "ADMIT",
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "closed_edges": [],
+      "vehicle": "carrier",
+      "origin": "dispatch",
+      "destination": "shipping",
+      "length_text": "6.70 m",
+      "clearance_text": "0.70 m"
+    },
+    "carrier-dispatch-shipping-closed": {
+      "case": "carrier-dispatch-shipping-closed",
+      "decision": "ADMIT",
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          57.3,
+          10.85
+        ],
+        [
+          57.3,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "closed_edges": [],
+      "vehicle": "carrier",
+      "origin": "dispatch",
+      "destination": "shipping",
+      "length_text": "47.40 m",
+      "clearance_text": "0.38 m"
+    },
+    "carrier-isolated-shipping": {
+      "case": "carrier-isolated-shipping",
+      "decision": "HOLD",
+      "xy_m": [],
+      "closed_edges": [
+        "shipping_east"
+      ],
+      "vehicle": "carrier",
+      "origin": "dispatch",
+      "destination": "shipping",
+      "length_text": "—",
+      "clearance_text": "—"
+    },
+    "carrier-blocked-conveyor": {
+      "case": "carrier-blocked-conveyor",
+      "decision": "HOLD",
+      "xy_m": [],
+      "closed_edges": [
+        "conveyor_dock"
+      ],
+      "vehicle": "carrier",
+      "origin": "storage",
+      "destination": "conveyor",
+      "length_text": "—",
+      "clearance_text": "—"
+    },
+    "carrier-expired-survey": {
+      "case": "carrier-expired-survey",
+      "decision": "HOLD",
+      "xy_m": [],
+      "closed_edges": [],
+      "vehicle": "carrier",
+      "origin": "dispatch",
+      "destination": "shipping",
+      "length_text": "—",
+      "clearance_text": "—"
+    },
+    "forklift-width-limited": {
+      "case": "forklift-width-limited",
+      "decision": "HOLD",
+      "xy_m": [],
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "vehicle": "forklift",
+      "origin": "dispatch",
+      "destination": "packing",
+      "length_text": "—",
+      "clearance_text": "—"
+    },
+    "carrier-clear-at-same-width": {
+      "case": "carrier-clear-at-same-width",
+      "decision": "ADMIT",
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          41.6,
+          10.85
+        ],
+        [
+          49.5,
+          10.85
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "closed_edges": [
+        "outbound_west"
+      ],
+      "vehicle": "carrier",
+      "origin": "dispatch",
+      "destination": "packing",
+      "length_text": "24.52 m",
+      "clearance_text": "0.38 m"
+    },
+    "scout-dispatch-service-open": {
+      "case": "scout-dispatch-service-open",
+      "decision": "ADMIT",
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          41.1,
+          10.85
+        ],
+        [
+          36.6,
+          10.85
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          27.5,
+          16.12
+        ]
+      ],
+      "closed_edges": [],
+      "vehicle": "scout",
+      "origin": "dispatch",
+      "destination": "service",
+      "length_text": "29.72 m",
+      "clearance_text": "0.23 m"
+    },
+    "carrier-storage-conveyor-open": {
+      "case": "carrier-storage-conveyor-open",
+      "decision": "ADMIT",
+      "xy_m": [
+        [
+          36.6,
+          16.12
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "closed_edges": [],
+      "vehicle": "carrier",
+      "origin": "storage",
+      "destination": "conveyor",
+      "length_text": "9.64 m",
+      "clearance_text": "0.60 m"
+    }
+  },
+  "views": {
+    "desktop.jpg": {
+      "sha256": "7274c727d8ab6e1a3f8ca36639d9b2869486fa639603562826208e0379b8b972",
+      "mode": "orbit",
+      "department": null,
+      "equipment": null,
+      "corners": [
+        {
+          "xy": [
+            22.8,
+            -5.55
+          ],
+          "screen": [
+            167.36781096542362,
+            349.0926994613673
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            -5.55
+          ],
+          "screen": [
+            560.4402617475512,
+            562.9365713035703
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            30.45
+          ],
+          "screen": [
+            835.632189034576,
+            257.49107506965083
+          ]
+        },
+        {
+          "xy": [
+            22.8,
+            30.45
+          ],
+          "screen": [
+            442.5597382524483,
+            43.64720322744786
+          ]
+        }
+      ],
+      "canvas": [
+        1003,
+        594
+      ],
+      "route": {
+        "case": "carrier-dispatch-shipping-open",
+        "decision": "ADMIT",
+        "xy_m": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "closed_edges": [],
+        "vehicle": "carrier",
+        "origin": "dispatch",
+        "destination": "shipping",
+        "length_text": "6.70 m",
+        "clearance_text": "0.70 m"
+      },
+      "camera": [
+        72.56627315086573,
+        -32.923594213764645,
+        69.1323137823605
+      ]
+    },
+    "equipment.jpg": {
+      "sha256": "6ec137ac3754887032d4ad8e28dd4d58e75df14536b85f9d801ca6dc1ba5e6ad",
+      "mode": "orbit",
+      "department": "D",
+      "equipment": "forklift_d",
+      "corners": [
+        {
+          "xy": [
+            22.8,
+            -5.55
+          ],
+          "screen": [
+            -5342.3611250154345,
+            1327.9310156723986
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            -5.55
+          ],
+          "screen": [
+            -281.9779225064903,
+            3768.641083591989
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            30.45
+          ],
+          "screen": [
+            3260.820875878904,
+            282.4345749063678
+          ]
+        },
+        {
+          "xy": [
+            22.8,
+            30.45
+          ],
+          "screen": [
+            -1799.5623266300395,
+            -2158.275493013223
+          ]
+        }
+      ],
+      "canvas": [
+        1003,
+        594
+      ],
+      "route": {
+        "case": "carrier-dispatch-shipping-open",
+        "decision": "ADMIT",
+        "xy_m": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "closed_edges": [],
+        "vehicle": "carrier",
+        "origin": "dispatch",
+        "destination": "shipping",
+        "length_text": "6.70 m",
+        "clearance_text": "0.70 m"
+      },
+      "camera": [
+        82.73229861307463,
+        -31.772600259189556,
+        61.375087169728516
+      ]
+    },
+    "plan.jpg": {
+      "sha256": "e690dffd3c529bfa213398ca88193d9d3139760df9fd9ac415f5791f3a88e04b",
+      "mode": "plan",
+      "department": null,
+      "equipment": null,
+      "corners": [
+        {
+          "xy": [
+            22.8,
+            -5.55
+          ],
+          "screen": [
+            223.50000000000006,
+            575
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            -5.55
+          ],
+          "screen": [
+            779.5,
+            575
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            30.45
+          ],
+          "screen": [
+            779.5,
+            19
+          ]
+        },
+        {
+          "xy": [
+            22.8,
+            30.45
+          ],
+          "screen": [
+            223.50000000000006,
+            19
+          ]
+        }
+      ],
+      "canvas": [
+        1003,
+        594
+      ],
+      "route": {
+        "case": "carrier-dispatch-shipping-closed",
+        "decision": "ADMIT",
+        "xy_m": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            41.1,
+            10.85
+          ],
+          [
+            41.6,
+            10.85
+          ],
+          [
+            49.5,
+            10.85
+          ],
+          [
+            57.3,
+            10.85
+          ],
+          [
+            57.3,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "closed_edges": [],
+        "vehicle": "carrier",
+        "origin": "dispatch",
+        "destination": "shipping",
+        "length_text": "47.40 m",
+        "clearance_text": "0.38 m"
+      },
+      "camera": [
+        72.56627315086573,
+        -32.923594213764645,
+        69.1323137823605
+      ]
+    },
+    "hold.jpg": {
+      "sha256": "71a3f980d0c41feb0321c53a56e19f0b3dd9b00533325f1f6401d2740eae4082",
+      "mode": "orbit",
+      "department": null,
+      "equipment": null,
+      "corners": [
+        {
+          "xy": [
+            22.8,
+            -5.55
+          ],
+          "screen": [
+            167.36781096542362,
+            349.0926994613673
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            -5.55
+          ],
+          "screen": [
+            560.4402617475512,
+            562.9365713035703
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            30.45
+          ],
+          "screen": [
+            835.632189034576,
+            257.49107506965083
+          ]
+        },
+        {
+          "xy": [
+            22.8,
+            30.45
+          ],
+          "screen": [
+            442.5597382524483,
+            43.64720322744786
+          ]
+        }
+      ],
+      "canvas": [
+        1003,
+        594
+      ],
+      "route": {
+        "case": "forklift-width-limited",
+        "decision": "HOLD",
+        "xy_m": [],
+        "closed_edges": [
+          "outbound_west"
+        ],
+        "vehicle": "forklift",
+        "origin": "dispatch",
+        "destination": "packing",
+        "length_text": "—",
+        "clearance_text": "—"
+      },
+      "camera": [
+        72.56627315086573,
+        -32.923594213764645,
+        69.1323137823605
+      ]
+    },
+    "phone.jpg": {
+      "sha256": "41ace6021c8125ad6e29f3885b2897026d2af53c2826864644fa47f29f60d14c",
+      "mode": "orbit",
+      "department": null,
+      "equipment": null,
+      "corners": [
+        {
+          "xy": [
+            22.8,
+            -5.55
+          ],
+          "screen": [
+            11.98880597014915,
+            212.95983826823957
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            -5.55
+          ],
+          "screen": [
+            207.87224751788614,
+            319.5266390882794
+          ]
+        },
+        {
+          "xy": [
+            58.8,
+            30.45
+          ],
+          "screen": [
+            345.0111940298506,
+            167.31115085321096
+          ]
+        },
+        {
+          "xy": [
+            22.8,
+            30.45
+          ],
+          "screen": [
+            149.12775248211366,
+            60.744350033171045
+          ]
+        }
+      ],
+      "canvas": [
+        357,
+        374
+      ],
+      "route": {
+        "case": "carrier-dispatch-shipping-open",
+        "decision": "ADMIT",
+        "xy_m": [
+          [
+            39.6,
+            1.5
+          ],
+          [
+            41.1,
+            1.5
+          ],
+          [
+            46.3,
+            1.5
+          ]
+        ],
+        "closed_edges": [],
+        "vehicle": "carrier",
+        "origin": "dispatch",
+        "destination": "shipping",
+        "length_text": "6.70 m",
+        "clearance_text": "0.70 m"
+      },
+      "camera": [
+        72.56627315086573,
+        -32.923594213764645,
+        69.1323137823605
+      ]
+    }
+  },
+  "equipment": {
+    "forklift_d": {
+      "department": "D",
+      "name": "Pallet forklift",
+      "state": "Parked",
+      "href": "Packing-Fleet.html"
+    },
+    "scout_c": {
+      "department": "C",
+      "name": "Two-wheel service Scout",
+      "state": "Parked",
+      "href": "Industrial-Scout.html#native-transfer"
+    },
+    "carrier_e": {
+      "department": "E",
+      "name": "Side-loading service carrier",
+      "state": "At service bay",
+      "href": "Mobile-Battery.html"
+    },
+    "arm_e": {
+      "department": "E",
+      "name": "Pick-and-place arm",
+      "state": "Workcell",
+      "href": "Mixed-Floor-3D.html#arm"
+    },
+    "lift_e": {
+      "department": "E",
+      "name": "Vehicle lift table",
+      "state": "Workcell",
+      "href": "Mixed-Floor-3D.html#lift"
+    },
+    "sorter_b": {
+      "department": "B",
+      "name": "Roller infeed",
+      "state": "Workcell",
+      "href": "index.html#conveyor"
+    },
+    "carrier_f": {
+      "department": "F",
+      "name": "Loaded Endurance carrier",
+      "state": "Recorded crossing",
+      "href": "Shipping-F.html"
+    },
+    "van_f": {
+      "department": "F",
+      "name": "Dispatch box truck",
+      "state": "Parked scenery",
+      "href": "Shipping-F.html"
+    }
+  },
+  "departments": {
+    "A": {
+      "name": "Parts storage",
+      "href": "index.html#shelftransfer"
+    },
+    "B": {
+      "name": "Production infeed",
+      "href": "index.html#conveyor"
+    },
+    "C": {
+      "name": "Scout service",
+      "href": "Scout-Factory.html"
+    },
+    "D": {
+      "name": "Packing",
+      "href": "index.html#packing"
+    },
+    "E": {
+      "name": "Outbound",
+      "href": "Mixed-Floor-3D.html"
+    },
+    "F": {
+      "name": "Shipping",
+      "href": "Shipping-F.html"
+    }
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "download_sha256": "3231d8a24ec4d365f04b7ed45673026bbadcfe11ec484b495a56b4e1b98b97bc"
+}

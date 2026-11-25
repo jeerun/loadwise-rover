@@ -1,0 +1,130 @@
+"""Build the self-contained square factory layout from recorded native routing decisions."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from operator_ui.export_shipping_door import ARCHIVE, UI, check, digest, payload, read, recording, unpack_page
+from operator_ui.export_endurance import factory_hdr_loader
+from operator_ui import export_mobile_battery
+
+PAGE = ROOT / "submission/Factory-Square.html"
+PLANNER = ROOT / "results/endurance-v2/square-dispatch"
+
+
+def inventory():
+    register = read(ROOT/"sim/square_equipment.json")
+    models = {}
+    mixed = ROOT/"results/endurance-v2/mixed-floor"
+    baked = ROOT/"results/endurance-review/mixed-floor/orbit/scene.json.gz"
+    mesh = read(baked)
+    journal = read(mixed/"poses.json.gz")
+    check(mesh["run"]==journal["run_id"] and mesh["poses_sha256"]==digest(mixed/"poses.json.gz"),"A different fleet owns the optical mesh")
+    frame = next(f for f in journal["frames"] if f["tick"]==mesh["tick"])
+    for key,actors in {"forklift":["rover","pallet"],"scout":["balance_scout"],"carrier":["carrier"]}.items():
+        parts = [m for m in mesh["meshes"] if m["actor"] in actors]
+        mats = {k:mesh["materials"][k] for k in sorted({p["material"] for p in parts})}
+        models[key]=dict(kind="mixed", parts=parts, materials=mats, link_order={k:journal["link_order"][k] for k in actors},
+                         origin=frame["poses"][actors[0]][0][:2]+[0], poses={k:frame["poses"][k] for k in actors},
+                         source=dict(run_id=mesh["run"],tick=frame["tick"],time_s=frame["time_s"],optical_sha256=digest(baked),poses_sha256=mesh["poses_sha256"]))
+    arm=ROOT/"results/endurance-v2/outbound-arm/native/poses.json.gz"
+    j=read(arm);f=next(v for v in j["frames"] if v["tick"]==712)
+    models["arm"]=dict(kind="arm",link_order=j["link_order"],poses=f["poses"],origin=f["poses"]["arm"][0][:3],
+                       source=dict(run_id=j["run_id"],tick=f["tick"],time_s=f["time_s"],poses_sha256=digest(arm)))
+    battery=ROOT/"results/endurance-v2/mobile-battery/native"
+    b=export_mobile_battery.run(battery);frame=next(f for f in b["poses"]["frames"] if abs(f["time_s"]-4.90)<1e-8)
+    models["battery_carrier"]=dict(kind="battery",model=dict(poses=dict(link_order=b["poses"]["link_order"]),plan=b["plan"],shape=b["shape"]),
+                                   finish=export_mobile_battery.finish_geometry(),poses=frame["poses"],origin=frame["poses"]["carrier"][0][:2]+[0],
+                                   source=dict(run_id=b["poses"]["run_id"],tick=frame["tick"],time_s=frame["time_s"],poses_sha256=digest(battery/"poses.json.gz")))
+    return dict(inventory=register,models=models)
+
+
+def inputs():
+    site = read(ROOT / "sim/factory_square.json")
+    bounds = site["bounds_xy_m"]
+    check(abs(bounds[1] - bounds[0] - 36) < 1e-8 and abs(bounds[3] - bounds[2] - 36) < 1e-8, "Square survey changed")
+    check(set(d["id"] for d in site["departments"]) == set("ABCDEF"), "Six departments required")
+    for dept in site["departments"]:
+        check((ROOT / "submission" / dept["href"].split("#")[0]).is_file(), "Missing workcell recording")
+    shipping_site = read(ROOT / "sim/shipping_f.json")
+    rec = recording(ARCHIVE / "nominal", shipping_site)
+    frames = rec["poses"]["frames"]
+    pick = next(i for i, f in enumerate(frames) if f["tick"] == 528)
+    check(rec["samples"][pick][1] == "CROSS" and rec["mode"] == "QNX", "Gate snapshot is missing its recorded decision")
+    rec["poses"]["frames"] = [frames[0], frames[pick]]
+    rec["samples"] = [rec["samples"][0], rec["samples"][pick]]
+    rec.pop("events")
+    optical=payload([rec],shipping_site)
+    optical["squareFleet"]=inventory()
+    return site,optical
+
+
+def planner(source,site):
+    report = read(source / "report.json")
+    check(read(source / "site.json") == site, "Native planner used a different layout")
+    files = {n:digest(source/n) for n in ("site.json", "report.json", "native.json", "requests.json", "wire.json.gz")}
+    cases = report["cases"]
+    check(isinstance(cases,list) and len(cases)>2 and len(set(c["case"] for c in cases))==len(cases),"Missing native route choices")
+    native=read(source/"native.json")
+    check(native["guest_identity"]["system"]=="QNX" and native["guest_identity"]["release"]=="8.0.0" and
+          native["site_sha256"]==files["site.json"] and native["sample_count"]==len(cases),"Native survey registration failed")
+    replies={r["case"]:r["command"].split() for r in read(source/"wire.json.gz")}
+    graph = {p["id"]:p["xy_m"] for p in site["nodes"]}
+    for case in cases:
+        check(case["vehicle"] in site["vehicles"] and all(k in case for k in ("origin","destination","reason","closed_edges","door_open")),"Route case registration mismatch")
+        coords = [graph[node] for node in case["waypoints"]]
+        check(coords == case["xy_m"], "Displayed route differs from the surveyed graph")
+        distance = sum(math.dist(a,b) for a,b in zip(coords,coords[1:]))
+        check(abs(distance-case["distance_m"])<.01,"Registered QNX route length differs from plotted path")
+        reply=replies[case["case"]]
+        check(reply[:3]==["LWSQ1","C",native["run_id"]] and reply[4:6]==[case["decision"],case["reason"]] and
+              int(reply[8])==len(coords) and reply[9:-1]==case["waypoints"] and abs(float(reply[6])-distance)<.01,
+              "Planner display disagrees with native reply")
+    return dict(cases=cases, files=files, source=source.relative_to(ROOT).as_posix(),run_id=native["run_id"],
+                raw_wire_b64=base64.b64encode((source/"wire.json.gz").read_bytes()).decode("ascii"))
+
+
+def build(site,art,dispatch):
+    static = UI/"static"
+    data = json.dumps(dict(site=site,shipping=art,dispatch=dispatch),separators=(",",":"),allow_nan=False).encode()
+    encode = lambda v: base64.b64encode(v).decode("ascii")
+    vendor = UI/"vendor/three-r160"
+    assets = ROOT/"assets/factory-optics"
+    files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
+             "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_factory_optics.js"]
+    values = {"CSS":(static/"factory_square.css").read_text("utf8"),"DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
+              "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
+              "SHARED":"\n".join([factory_hdr_loader()]+[(static/f).read_text("utf8") for f in files]),
+              "MIT":(vendor/"LICENSE").read_text("utf8"),"GROUND":encode((assets/"concrete_floor_02_diff_1k.jpg").read_bytes()),
+              "GRAIN":encode((assets/"concrete_floor_02_nor_gl_1k.jpg").read_bytes()),"HDR":encode((assets/"machine_shop_01_1k.hdr").read_bytes())}
+    template = (static/"factory_square.html").read_text("utf8")
+    for key,val in values.items():
+        token = "@@"+key+"@@"
+        check(template.count(token)==1,"Missing square dispatch template field "+key)
+        template = template.replace(token,val)
+    return template.encode()
+
+
+if __name__ == "__main__":
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument("--check",action="store_true");cli.add_argument("--out",type=Path,default=PAGE)
+    cli.add_argument("--layout-preview",action="store_true",help="Inspect the surveyed optics before native route results exist; requires an explicit build output")
+    opts=cli.parse_args();survey,art=inputs()
+    if opts.layout_preview:
+        check(opts.out.resolve().is_relative_to(ROOT/"build"),"A commissioning layout goes under build/")
+        dispatch=dict(cases=[],source="",files={})
+    else:
+        dispatch=planner(PLANNER,survey)
+    raw=build(survey,art,dispatch)
+    if opts.check:
+        check(unpack_page(opts.out.read_bytes())==unpack_page(raw),"Rebuild Factory-Square.html")
+    else:
+        opts.out.parent.mkdir(parents=True,exist_ok=True);opts.out.write_bytes(raw)
+    print(opts.out.name,opts.out.stat().st_size,"bytes",digest(opts.out))
