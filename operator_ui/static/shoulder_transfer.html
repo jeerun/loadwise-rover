@@ -9,6 +9,12 @@
     <label class="sr" for="relayEvent">Jump to a recorded event</label><select id="relayEvent" aria-label="Recorded transfer events"></select></div>
   <dl class="relayValues"><div><dt>Case displacement</dt><dd id="relayX"></dd></div>
     <div><dt>Clearance above stands</dt><dd id="relayZ"></dd></div><div><dt>Measured contact</dt><dd id="relayContact"></dd></div></dl>
+  <details id="relayCameras"><summary>Compare the carry and release photographs</summary>
+    <div class="relayPhotos">
+      <figure><img id="relayPhotoCarry" alt="Scout carrying the free case between stands"><figcaption><button type="button" data-shot="carrying">Inspect carrying frame</button> <span id="relayCarryTime"></span></figcaption></figure>
+      <figure><img id="relayPhotoPlaced" alt="Loose case on the receiving stand with the Scout withdrawn"><figcaption><button type="button" data-shot="delivered">Inspect delivered frame</button> <span id="relayPlacedTime"></span></figcaption></figure>
+    </div>
+  </details>
   <details><summary>Trial results and control source</summary><p>Host control issued finite wheel torques and arm efforts for these three runs. The QNX lift recording above has its own run ID.</p><div class="massTable"><table><thead><tr><th>Trial</th><th>Case travel</th><th>Placement</th></tr></thead><tbody id="relayTrials"></tbody></table></div><p id="relaySource"></p></details>
 </section>
 <style>
@@ -23,9 +29,13 @@
 #relayPlay{background:#ffa569;color:#1b2628;font-weight:650}
 #transfer .relayValues{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding:.7rem 0;border-top:1px solid #576168}
 #transfer .relayValues div{display:block;border:0;padding:0}.relayValues dd{margin:.25em 0 0!important}.relayValues dt{color:#bdcbca;font-size:.86rem}
+.relayPhotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.8rem;margin:.7rem 0 1rem}
+.relayPhotos figure{margin:0}.relayPhotos img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#222d32}.relayPhotos figcaption{padding:.5rem 0;color:#c2d5d3;font-size:.83rem}.relayPhotos button{background:#26363c;color:#edf2ed;border:1px solid #728487;padding:.4rem}
+#transfer details+details{margin-top:.7rem}
 #transfer summary{cursor:pointer;font-weight:600}#transfer th,#transfer td{color:#ebf0ed;border-color:#49565c;text-align:left}
 @media(max-width:570px){#transfer .relayValues{grid-template-columns:1fr 1fr}#transfer .relayValues div:last-child{grid-column:1/-1}#relayEvent{flex:1 0 100%}#relayDrawing{height:215px}}
 </style>
+<script type="application/octet-stream" id="relayCarryingJpeg"><!-- CARRY PHOTO --></script><script type="application/octet-stream" id="relayPlacedJpeg"><!-- PLACED PHOTO --></script>
 <script id="relayData" type="application/json"><!-- TRANSFER RECORD --></script>
 <script>
 (()=>{
@@ -88,6 +98,16 @@
   for(const [label,trial] of [["Opposed grip",data.source],["Finer timestep",data.repeat],["Hands open",data.open_control]]){
     const row=el("relayTrials").insertRow();for(const value of [label+" · "+(1000*trial.timestep_s)+" ms",trial.metrics.case_transport_m.toFixed(3)+" m",trial.gates.independent_receiver_support?"Receiver supports case":"Case stayed at pickup"])row.insertCell().textContent=value;
   }
+  function loadPhotos(){
+    if(!el("relayCameras").open)return;
+    for(const [key,img,bytes,stamp] of [["carrying","relayPhotoCarry","relayCarryingJpeg","relayCarryTime"],["delivered","relayPhotoPlaced","relayPlacedJpeg","relayPlacedTime"]]){
+      const photo=el(img);if(photo.hasAttribute("src"))continue;
+      photo.src="data:image/jpeg;base64,"+el(bytes).textContent.trim();
+      el(stamp).textContent=data.photographs[key].time_s.toFixed(2)+" s";
+    }
+  }
+  el("relayCameras").addEventListener("toggle",loadPhotos);
+  section.querySelectorAll("[data-shot]").forEach(b=>b.onclick=()=>{inspect(data.photographs[b.dataset.shot].seq-1);pause();});
   el("relaySource").textContent=data.mode+" · "+data.run_id;inspect(frame);
 })();
 </script>

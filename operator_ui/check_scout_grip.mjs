@@ -76,7 +76,14 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
   let transfer;
   if(record.kind==="industrial"){
     const declared=JSON.parse(await readFile("results/shoulder-transfer/review.json"));
-    assert.deepEqual(await evaluate("JSON.parse(document.getElementById('relayData').textContent)"),declared);
+    const supplied=await evaluate("JSON.parse(document.getElementById('relayData').textContent)");
+    const {photographs,...series}=supplied;assert.deepEqual(series,declared);
+    const optics=JSON.parse(await readFile("results/shoulder-transfer/optics/camera.json"));
+    for(const [name,tag] of [["carrying","relayCarryingJpeg"],["delivered","relayPlacedJpeg"]]){
+      const shot=optics.shots[name];assert.equal(photographs[name].seq,shot.seq);
+      const embedded=page.match(new RegExp('id="'+tag+'">([^<]+)<'))[1];
+      assert.equal(hash(Buffer.from(embedded,"base64")),shot.sha256);
+    }
     await evaluate("document.querySelector('a[href=\"#transfer\"]').click();document.querySelector('#relayEvent').selectedIndex=6;document.querySelector('#relayEvent').dispatchEvent(new Event('change'))");
     await until(()=>evaluate("location.hash==='#transfer' && document.getElementById('relayContact').textContent==='Receiving stand'"),"case fully supported after withdrawal");
     const travel=await evaluate("document.querySelector('#relayX').textContent");
@@ -90,6 +97,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     await snap("transfer.jpg");
     const moment=await evaluate("Number(document.querySelector('#relayFrame').value)");
     await click("relayPlay");await until(()=>evaluate("Number(document.querySelector('#relayFrame').value)>"+moment),"advance recorded transfer");await click("relayPlay");
+    await evaluate("document.getElementById('relayCameras').open=true");
+    await until(()=>evaluate("document.getElementById('relayPhotoPlaced').naturalWidth===3840"),"actual receiver photograph decoded");
+    await evaluate("document.querySelector('[data-shot=delivered]').click();document.getElementById('relayCameras').scrollIntoView({block:'start',behavior:'instant'})");
+    assert.equal(await evaluate("document.querySelector('#relayClock').textContent"),optics.shots.delivered.time_s.toFixed(2)+" s");
+    assert.equal(await evaluate("document.querySelector('#relayContact').textContent"),"Receiving stand");
+    await snap("transfer-photos.jpg");
     transfer={run_id:declared.run_id,review_sha256:hash(await readFile("results/shoulder-transfer/review.json")),released_on_receiver:true};
   }
   assert.deepEqual(exceptions,[]);

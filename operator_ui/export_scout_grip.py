@@ -126,8 +126,23 @@ def build(guided=False, industrial=False):
             receipt = review_path.parent / trial["folder"] / "receipt.json"
             require(digest(receipt.read_bytes()) == trial["receipt_sha256"], "Changed transfer receipt")
             require(json.loads(receipt.read_bytes())["run_id"] == trial["run_id"], "Wrong transfer run")
+        plates = review_path.parent / "optics"
+        optics = json.loads((plates / "camera.json").read_bytes())
+        require(optics["run_id"] == review["run_id"], "Unrelated station photographic source")
+        review["photographs"] = {}
+        photos = {}
+        for name, tag in (("carrying", "CARRY"), ("delivered", "PLACED")):
+            shot = optics["shots"][name]
+            sample = review["frames"][shot["seq"]-1]
+            require(all(shot[k] == v for k, v in sample.items()), "Transfer pose differs from the published station photograph")
+            image = (plates / shot["file"]).read_bytes()
+            require(digest(image) == shot["sha256"], "Transfer photograph changed")
+            review["photographs"][name] = {k:shot[k] for k in ("seq", "time_s", "sha256")}
+            photos["<!-- "+tag+" PHOTO -->"] = pack(image)
         payload = json.dumps(review, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
         transfer = (STATIC / "shoulder_transfer.html").read_text("utf8").replace("<!-- TRANSFER RECORD -->", payload)
+        for key, image in photos.items():
+            transfer = transfer.replace(key, image)
         html = html.replace('<section class="events">', transfer + '\n<section class="events">')
         html = html.replace('floor ↗</a></header>', 'floor ↗</a><a href="#transfer">Stand-to-stand transfer</a></header>')
     for marker, content in values.items():
