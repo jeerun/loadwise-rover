@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-twin-forklift/1",
+  "run_id": "twin-fork-43a6504a649ada07",
+  "step_s": 0.001,
+  "mode": "QNX",
+  "case": "aligned",
+  "engine": "Gazebo Sim 8 / DART",
+  "samples": 1100,
+  "physics_steps": 11000,
+  "contact_packets": 32408,
+  "files": {
+    "actuation.json.gz": "9113ca720b5c699861e477c2177cdcaac3075cf3fe139bca9cb2a333b7bf3cc7",
+    "contact-packets.json.gz": "a7c97e0bbefba5f91b3da636fb1431d757d5b39db11f8681d42d914862a22429",
+    "native.json": "e407c53f2bb8e925160b0f94b64cb5b6f0c081f57da1a1c8c8cc1025eddbeb6c",
+    "poses.json.gz": "b3d3dfc794572b99ed419aeb43e702d4f6cb125b5c5f81064dc7f9118c8413c3",
+    "trace.csv": "d5533d6a2efeaf582208edc803f4a6516f28242fca7a0bb2476dc246f5da3f49",
+    "wire.json.gz": "c42985952166c08a2d519fede16b4b448c9a5b5ba02f4e26a16d0847ba84173a",
+    "world.sdf": "a0143293c1993f8a10f2a77ed576531795ce9677d96fff15de9c9b0faaf0cabd"
+  },
+  "plan_sha256": "a71cc38d07b4fa5b77572578ea9651fe3b2bf9c1c85c60ac22eee2feb52d8475",
+  "source_sha256_lf": {
+    "gazebo_bridge/twin_forklift.py": "00fa295d409319450bd942a38433c80277141b29dc9f4b3225ff8ae973b9456c",
+    "gazebo_bridge/twin_forklift_world.py": "659c7fb4b98a2f9633ee70af5bd208bcfe6b37030908b0a568202a4dfc5d7d2c",
+    "runtime/twin_forklift.py": "8566ed696b586ff3102f15b5d08a58d267332e94d9f23bbb46652aa9f2fca14e",
+    "runtime/twin_forklift.cpp": "0720b83a921826bc211ca5b8e2a25de8bd6f5d1dc7adaa61d9437979d8dcc8f2",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/check_forklift.py": "f2a773435d2f73336b7e29b6e34a567d4da2aee9cc9e230d01e091994b8e79fc"
+  }
+}

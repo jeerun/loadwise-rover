@@ -1,0 +1,42 @@
+{
+  "build": {
+    "target": "QNX x86_64",
+    "elf_sha256": "e389cd8ee96f8d2d5e7a5e7644ade5fb2da37ea7a7fbc345a2c8d9b0936350c3",
+    "source_sha256_lf": "0720b83a921826bc211ca5b8e2a25de8bd6f5d1dc7adaa61d9437979d8dcc8f2",
+    "plan_sha256": "a71cc38d07b4fa5b77572578ea9651fe3b2bf9c1c85c60ac22eee2feb52d8475",
+    "world_hashes": [
+      "a0143293c1993f8a10f2a77ed576531795ce9677d96fff15de9c9b0faaf0cabd",
+      "f1181390483a2606c7f0ccda5c5814df0a79f283c368df2c81f8ca80b7e8ef22",
+      "2f17a5415fee8e2ebe6f667a49ba99fd0f23b709705b987ad85bdc83d59cb8d6",
+      "5f00b654542f7cd013f5942785ee396d18efd8a8fc0b407bafc076df192196dc"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-Ibuild/twin-forklift-qnx",
+      "runtime/twin_forklift.cpp",
+      "-o",
+      "build/twin-forklift-qnx/mast"
+    ],
+    "header_sha256": "7d2c6d91a272539e06e95897578aa2a5a7f3a8063e97fc50ff141da01892d1d9"
+  },
+  "run_id": "twin-fork-43a6504a649ada07",
+  "world_sha256": "a0143293c1993f8a10f2a77ed576531795ce9677d96fff15de9c9b0faaf0cabd",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "e389cd8ee96f8d2d5e7a5e7644ade5fb2da37ea7a7fbc345a2c8d9b0936350c3",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "ready": "LWTWIN1 READY twin-fork-43a6504a649ada07 a0143293c1993f8a10f2a77ed576531795ce9677d96fff15de9c9b0faaf0cabd 151928855",
+  "pid": 151928855,
+  "end": "LWTWIN1 END twin-fork-43a6504a649ada07 1100",
+  "status": "complete"
+}

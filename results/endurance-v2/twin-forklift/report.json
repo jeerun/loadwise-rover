@@ -1,0 +1,125 @@
+{
+  "schema": "loadwise-twin-forklift-audit/1",
+  "cases": {
+    "host-2ms": {
+      "run_id": "twin-fork-0150d97879e2a86e",
+      "step_s": 0.002,
+      "case": "aligned",
+      "mode": "HOST",
+      "source_samples": 1100,
+      "forces_replayed": 11000,
+      "longest_simultaneous_loaded_ascent_s": 2.2,
+      "lanes": {
+        "a": {
+          "peak_bottom_m": 0.4313428259828051,
+          "peak_effort_n": 502.029999567751,
+          "max_drift_m": 0.00034839551131338187,
+          "steady_tine_contact_samples": {
+            "left": 551,
+            "right": 551
+          },
+          "hold_mast_mean_m": 0.4499998919789464,
+          "hold_bottom_mean_m": 0.42799959229712187,
+          "floor_bottom_mean_m": 7.224205000081246e-07
+        },
+        "b": {
+          "peak_bottom_m": 0.2802284229597895,
+          "peak_effort_n": 465.67997273832003,
+          "max_drift_m": 0.00034839551131338187,
+          "steady_tine_contact_samples": {
+            "left": 551,
+            "right": 551
+          },
+          "hold_mast_mean_m": 0.30000061825406077,
+          "hold_bottom_mean_m": 0.27799954208113914,
+          "floor_bottom_mean_m": -3.212389860750649e-07
+        }
+      }
+    },
+    "native": {
+      "run_id": "twin-fork-43a6504a649ada07",
+      "step_s": 0.001,
+      "case": "aligned",
+      "mode": "QNX",
+      "source_samples": 1100,
+      "forces_replayed": 22000,
+      "longest_simultaneous_loaded_ascent_s": 2.2,
+      "lanes": {
+        "a": {
+          "peak_bottom_m": 0.43139038058321116,
+          "peak_effort_n": 502.39022621400085,
+          "max_drift_m": 0.00034706346650270614,
+          "steady_tine_contact_samples": {
+            "left": 1101,
+            "right": 1101
+          },
+          "hold_mast_mean_m": 0.4499998879771299,
+          "hold_bottom_mean_m": 0.4279998075778584,
+          "floor_bottom_mean_m": -5.163337706143236e-09
+        },
+        "b": {
+          "peak_bottom_m": 0.2802602216352168,
+          "peak_effort_n": 465.92535564118685,
+          "max_drift_m": 0.00034706346650270614,
+          "steady_tine_contact_samples": {
+            "left": 1101,
+            "right": 1101
+          },
+          "hold_mast_mean_m": 0.29999992387132957,
+          "hold_bottom_mean_m": 0.2779997361281293,
+          "floor_bottom_mean_m": -9.435564805811038e-09
+        }
+      }
+    },
+    "native-offset": {
+      "run_id": "twin-fork-f5ead11fa96ba6a0",
+      "step_s": 0.001,
+      "case": "offset-b",
+      "mode": "QNX",
+      "source_samples": 1100,
+      "forces_replayed": 22000,
+      "longest_simultaneous_loaded_ascent_s": 0.0,
+      "lanes": {
+        "a": {
+          "peak_bottom_m": 0.43139038058321116,
+          "peak_effort_n": 502.39022621400085,
+          "max_drift_m": 0.00034706346650270614,
+          "steady_tine_contact_samples": {
+            "left": 1101,
+            "right": 1101
+          },
+          "hold_mast_mean_m": 0.4499998879771299,
+          "hold_bottom_mean_m": 0.4279998075778584,
+          "floor_bottom_mean_m": -5.163337706143236e-09
+        },
+        "b": {
+          "peak_bottom_m": 0.00046063425,
+          "peak_effort_n": 58.839900000000384,
+          "max_drift_m": 0.0003703734905767808,
+          "steady_tine_contact_samples": {
+            "left": 0,
+            "right": 0
+          },
+          "hold_mast_mean_m": 1.3017039033784713e-05,
+          "hold_bottom_mean_m": -5.161141153399899e-09,
+          "floor_bottom_mean_m": -5.161141157135739e-09
+        }
+      }
+    }
+  },
+  "primary_vs_2ms_max_mean_clearance_difference_m": 2.1528073651522206e-07,
+  "rejected_mutations": [
+    [
+      "frozen pallet",
+      "Physical state join"
+    ],
+    [
+      "swapped force",
+      "Actuator force replay"
+    ],
+    [
+      "crossed reply",
+      "QNX output join"
+    ]
+  ]
+}
