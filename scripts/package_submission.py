@@ -19,7 +19,12 @@ import capture_core_film
 import check_floor_monitor
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.recorded_source import snapshot_path
+
 MOVIE = "submission/LoadWise-Rover.mp4"
+FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
+FACTORY_PAGE = "submission/index.html"
 FIELD_MOVIE = "submission/LoadWise-Field-Report.mp4"
 FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
@@ -33,7 +38,8 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
-FIELD_DIRS = ("results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
+FIELD_DIRS = ("results/endurance-v2/","results/endurance-review/","results/endurance-film/","cad/endurance/",
+              "results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
               "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
               "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
               "results/leveling-native-1ms/", "results/leveling-climb/", "results/leveling-climb-native/",
@@ -51,6 +57,10 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
                       "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
                       "results/crossing/sources/")
 EXPANDED = (
+    FACTORY_PAGE, FACTORY_MOVIE, "submission/Factory-Transfer.srt",
+    "sim/factory_destinations.json", "sim/endurance-v2.json", "docs/ENDURANCE_NATIVE.md",
+    "runtime/factory_traffic.cpp", "runtime/check_factory_traffic.py", "runtime/factory_handoff.cpp",
+    "runtime/check_factory_handoff.py", "gazebo_bridge/check_factory_shelf.py", "scripts/capture_endurance_film.py",
     capture_core_film.FILM, capture_core_film.CAPTIONS,
     *(entry[-1] for entry in capture_core_film.EDITS),
     "submission/LoadWise-Rover.html", "submission/Scout-QNX.html", "submission/Scout-Floor.html",
@@ -207,6 +217,19 @@ def studio_cases(page):
     return cases
 
 
+def verify_recorded_producer(archive,path,expected):
+    check(re.fullmatch(r"[0-9a-f]{64}",expected),"Invalid recorded producer digest")
+    snapshot=snapshot_path(path,expected)
+    member=snapshot.relative_to(ROOT).as_posix() if snapshot else None
+    if member and member in archive.namelist():
+        # Recorded snapshots contain canonical LF bytes. Both the path allowlist
+        # and all SHA-256 bits must match. Read only from this reviewer archive.
+        material=gzip.decompress(archive.read(member))
+    else:
+        material=archive.read(path).decode("utf-8-sig").replace("\r\n","\n").replace("\r","\n").encode()
+    check(sha(material)==expected,"Vehicle rig differs from authored geometry: "+path)
+
+
 def studio_evidence(archive, files):
     studio = archive.read(STUDIO)
     cases = studio_cases(studio)
@@ -256,8 +279,7 @@ def studio_evidence(archive, files):
                   and "TireGuard" in vehicle["parts"][profile]["knuckle_" + corner],
                   "Studio wheel or knuckle detaches from its recorded link: " + profile)
     for path, expected in vehicle["sources"].items():
-        normalized = archive.read(path).decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n").encode()
-        check(sha(normalized) == expected, "Vehicle rig differs from authored geometry: " + path)
+        verify_recorded_producer(archive,path,expected)
     textures = assets["textures"]
     original = json.loads(archive.read("results/replay-cameras/industrial/gallery.json"))["texture_sha256"]
     from_export = {}
@@ -609,6 +631,69 @@ def blind_corner_evidence(outer, files):
                       "Blind corner film refers to a different trajectory")
 
 
+def factory_evidence(archive, files):
+    """Connect the recommended review cut, factory gates and receiving records to packaged bytes."""
+    def record(key):
+        return json.loads(archive.read(key))
+    def bound(key,digest):
+        return files[key]["sha256"]==digest
+    receipt=record("results/endurance-film/receipt.json")
+    duration=video_duration(archive.read(FACTORY_MOVIE))
+    check(bound(FACTORY_MOVIE,receipt["movie_sha256"])
+          and bound("submission/Factory-Transfer.srt",receipt["captions_sha256"])
+          and all(bound(k,v) for k,v in receipt["source_files_sha256"].items())
+          and abs(duration-receipt["duration_s"])<.05 and len(receipt["video"]["streams"])>=2,
+          "Factory film, captions or original evidence differs")
+    base="results/endurance-v2/"
+    physics=base+"physics/gazebo/"
+    gates=record(physics+"report.json")
+    model=receipt["model_sha256"]
+    combinations=set()
+    for gate in gates["trials"]:
+        combinations.add((gate["profile"],gate["direction"],gate["dt_s"]))
+        check(gate["passed"] and bound(physics+gate["csv"],gate["trace_sha256"])
+              and bound(physics+gate["sdf"],gate["sdf_sha256"]), "Factory physics gate provenance differs")
+    check(gates["passed"] and gates["model_sha256"]==model and combinations==
+          {(profile,sign,dt) for profile in PROFILES[1:] for sign in (-1,1) for dt in (.001,.0005)},
+          "Factory physics calibration did not cover all payloads, turns and timesteps")
+    for family,expected,summary_name,build_name in (
+        ("traffic",{"rolling-pass","hold-release","blocked-bay","rolling-fine","swapped-pass"},"comparison","traffic"),
+        ("shelf",{"low","raised","conveyor","misaligned","occupied"},"review","handoff"),
+    ):
+        directory=base+family+"/"
+        audit=record(directory+"native-audit.json")
+        comparison=record(directory+summary_name+".json")
+        deployment=record(base+build_name+"-build.json")
+        observed=dict(comparison["records"])
+        if family=="traffic":
+            observed["rolling-fine"]=comparison["timestep_repeat"]["record"]
+        check(set(audit["trials"])==set(observed)==expected and
+              comparison["model_sha256"]==deployment["model_sha256"]==model and
+              deployment["status"]=="passed" and deployment["guest_identity"]["system"]=="QNX" and
+              deployment["local_elf_sha256"]==deployment["guest_roundtrip_sha256"] and
+              bound(directory+"plan.json",comparison["plan_sha256"]), "Factory evidence set or native deployment differs")
+        for case,review in audit["trials"].items():
+            prefix=directory+case+"/"
+            trial,native=record(prefix+"trial.json"),record(prefix+"receipt.json")
+            check(review["run_id"]==trial["run_id"]==native["run_id"]==observed[case]["run_id"]
+                  and trial["model_sha256"]==native["model_sha256"]==model
+                  and native["execution"]=="LIVE QNX" and native["status"]=="passed" and
+                  native["guest_binary_sha256"]==deployment["guest_roundtrip_sha256"]
+                  and bound(base+build_name+"-build.json",native[build_name+"_deployment_sha256"])
+                  and bound(prefix+"receipt.json",review["native_sha256"])
+                  and bound(prefix+"trial.json",review["physical_sha256" if family=="shelf" else "physical_trial_sha256"])
+                  and bound(prefix+"exchange.ndjson.gz",native["exchange_sha256"])
+                  and all(bound(prefix+k,v) for k,v in trial["files"].items()),
+                  "Factory plant, native permits or run identity differs: "+case)
+            if family=="shelf":
+                source=trial["source_dock"]
+                check(source["run_id"]==native["arrival_run_id"]==review["source_arrival"] and
+                      source["route_id"]==native["station"]["station_id"]==review["station_id"] and
+                      all(bound(source["directory"]+"/"+k,v) for k,v in source["files"].items()),
+                      "Transferred goods came from a different station or drive")
+    return duration
+
+
 def verify(path):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
@@ -665,9 +750,10 @@ def verify(path):
               and abs(sum(scene["seconds"] for scene in field["scenes"]) - field_duration) < .1
               and any(stream["codec_type"] == "audio" for stream in field["probe"]["streams"]),
               "Field report film or duration does not match its recording")
-        core_duration = capture_core_film.verify_assets(outer.read, video_duration)
-        check(manifest["recommended_film"] == dict(path=capture_core_film.FILM, seconds=core_duration),
-              "Recommended four-wheel cut differs from its verified recording")
+        capture_core_film.verify_assets(outer.read, video_duration)
+        factory_duration = factory_evidence(outer, files)
+        check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
+              and manifest["entry"]==FACTORY_PAGE, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
         game = "submission/Drive-3D.html"
         clip = "submission/Drive-Practice.mp4"
@@ -824,7 +910,8 @@ def package(destination):
                 files[SOURCE] = dict(bytes=facts["bytes"],sha256=facts["sha256"])
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                recommended_film=dict(path=capture_core_film.FILM, seconds=video_duration(source.read("loadwise-rover/"+capture_core_film.FILM))),
+                                entry=FACTORY_PAGE, recommended_film=dict(path=FACTORY_MOVIE,
+                                    seconds=video_duration(source.read("loadwise-rover/"+FACTORY_MOVIE))),
                                 files=files)
                 outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
