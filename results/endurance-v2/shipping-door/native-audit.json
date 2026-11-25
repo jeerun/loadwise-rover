@@ -1,0 +1,129 @@
+{
+  "schema": "loadwise-shipping-door-native-audit/1",
+  "runs": {
+    "nominal": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "native_sha256": "1d14fc39942504de0736dd54cfe2bda8a2ae564f52378e5df1b0cb15bb728837",
+      "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e",
+      "guest_binary_sha256": "652acf24dcbf8abeea823d9cf6d869d9cf2f73839a1f4228c3dc4af1e267a093",
+      "command_count": 1600,
+      "first_phase_s": {
+        "APPROACH": 0.02,
+        "OPEN": 4.36,
+        "LOCK": 8.26,
+        "CROSS": 8.38,
+        "UNLOCK": 11.68,
+        "CLOSE": 11.8,
+        "SECURED": 15.860000000000001
+      },
+      "phase_counts": {
+        "APPROACH": 217,
+        "OPEN": 195,
+        "LOCK": 6,
+        "CROSS": 165,
+        "UNLOCK": 6,
+        "CLOSE": 203,
+        "SECURED": 808
+      },
+      "guest_decision_elapsed_ns": {
+        "count": 1600,
+        "p50": 716,
+        "p95": 1096,
+        "p99": 1221,
+        "max": 1922
+      },
+      "host_round_trip_ns": {
+        "count": 1600,
+        "p50": 1407100,
+        "p95": 1721800,
+        "p99": 1918800,
+        "max": 2789300
+      }
+    },
+    "jammed": {
+      "run_id": "shipping-door-853285e7bec34968",
+      "native_sha256": "3db528da690aab8e8989ad805e5d661f75413d770fdd44a6db037949fb3c170c",
+      "wire_sha256": "157ee4b588a982d43e8387a11b899d5afe7dbf9d85767bb62f4fafbd19451db8",
+      "guest_binary_sha256": "652acf24dcbf8abeea823d9cf6d869d9cf2f73839a1f4228c3dc4af1e267a093",
+      "command_count": 1600,
+      "first_phase_s": {
+        "APPROACH": 0.02,
+        "OPEN": 4.36,
+        "JAM_HOLD": 5.98
+      },
+      "phase_counts": {
+        "APPROACH": 217,
+        "OPEN": 81,
+        "JAM_HOLD": 1302
+      },
+      "guest_decision_elapsed_ns": {
+        "count": 1600,
+        "p50": 795,
+        "p95": 1079,
+        "p99": 1205,
+        "max": 1337
+      },
+      "host_round_trip_ns": {
+        "count": 1600,
+        "p50": 1409100,
+        "p95": 1756300,
+        "p99": 2051200,
+        "max": 5531800
+      }
+    },
+    "obstruction": {
+      "run_id": "shipping-door-1cec381a644bc4f6",
+      "native_sha256": "6ae56324cde0ca09847c34dd3b4ef0c0580f139b08ef3dfb7475cab0ae4a7400",
+      "wire_sha256": "545e3b45f539a399818a323ea9f4ca1a76c6021ebb684bc6c62f8af2afb2d4bc",
+      "guest_binary_sha256": "652acf24dcbf8abeea823d9cf6d869d9cf2f73839a1f4228c3dc4af1e267a093",
+      "command_count": 1600,
+      "first_phase_s": {
+        "APPROACH": 0.02,
+        "OPEN": 4.36,
+        "LOCK": 8.26,
+        "CROSS": 8.38,
+        "UNLOCK": 11.68,
+        "CLOSE": 11.8,
+        "REOPEN": 12.22,
+        "CURTAIN_HOLD": 13.0,
+        "SECURED": 18.740000000000002
+      },
+      "phase_counts": {
+        "APPROACH": 217,
+        "OPEN": 195,
+        "LOCK": 6,
+        "CROSS": 165,
+        "UNLOCK": 7,
+        "CLOSE": 224,
+        "REOPEN": 39,
+        "CURTAIN_HOLD": 83,
+        "SECURED": 664
+      },
+      "guest_decision_elapsed_ns": {
+        "count": 1600,
+        "p50": 680,
+        "p95": 1153,
+        "p99": 1317,
+        "max": 174135
+      },
+      "host_round_trip_ns": {
+        "count": 1600,
+        "p50": 1360200,
+        "p95": 1758300,
+        "p99": 2062500,
+        "max": 5212400
+      }
+    }
+  },
+  "commissioning": {
+    "run_id": "shipping-door-b285b46dd8fdd88e",
+    "status": "HOST_EXPIRED_AFTER_RECLOSURE",
+    "first_tick": 1594,
+    "sim_s": 31.88,
+    "observed_wait_ms": 100.5598,
+    "remaining_ticks": 7,
+    "previous_phase": "SECURED",
+    "trial_sha256": "75cf201fa32ddb91f88a8f115dd43c296b5dc24a9f36d5409a67f4b470b16997"
+  },
+  "clocks": "Guest CLOCK_MONOTONIC brackets the decision function only. Windows monotonic time brackets the host exchange, including transport. Quantiles use nearest rank separately on each clock."
+}

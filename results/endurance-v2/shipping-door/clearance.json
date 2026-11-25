@@ -1,0 +1,125 @@
+{
+  "schema": "loadwise-shipping-door-motion/1",
+  "criteria_sha256": "01687ae3c9913c1c44adb4ee2db6047b573c60cb003677fe574f4cd116ccbac8",
+  "survey_sha256": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+  "layout": {
+    "total_area_m2": 911.88,
+    "added_area_m2": 178.8,
+    "site_dimensions_m": [
+      61.2,
+      14.9
+    ]
+  },
+  "runs": {
+    "nominal": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "pose_samples": 1600,
+      "start_x_m": 39.6,
+      "actuation": {
+        "solver_force_samples": 32000,
+        "peak_abs_drive_force_n": 128.69886,
+        "peak_abs_hoist_force_n": 950.0,
+        "distinct_jam_contact_times": 0,
+        "first_jam_contact_s": null
+      },
+      "final_x_m": 46.3,
+      "terminal_peak_abs_longitudinal_mps": 5e-05,
+      "peak_door_bottom_m": 1.679999,
+      "final_door_bottom_m": 0.01,
+      "first_nose_entry_s": 9.64,
+      "first_tail_clear_s": 11.4,
+      "obstruction_recovery": null,
+      "minimum_overhead_clearance_m": 0.839994,
+      "minimum_side_clearance_m": 0.902,
+      "minimum_standoff_m": null,
+      "gross_mass_kg": 61.64,
+      "world_sha256": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "pose_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "trial_sha256": "b2c8e76aeb804fb13b8c59f23c578bf672780c8e2344d147619de12f8f86d7c9"
+    },
+    "jammed": {
+      "run_id": "shipping-door-853285e7bec34968",
+      "pose_samples": 1600,
+      "start_x_m": 39.6,
+      "actuation": {
+        "solver_force_samples": 32000,
+        "peak_abs_drive_force_n": 107.25,
+        "peak_abs_hoist_force_n": 950.0,
+        "distinct_jam_contact_times": 26818,
+        "first_jam_contact_s": 5.184
+      },
+      "final_x_m": 41.37671,
+      "terminal_peak_abs_longitudinal_mps": 5e-05,
+      "peak_door_bottom_m": 0.376269,
+      "final_door_bottom_m": 0.376,
+      "first_nose_entry_s": null,
+      "first_tail_clear_s": null,
+      "obstruction_recovery": null,
+      "minimum_overhead_clearance_m": null,
+      "minimum_side_clearance_m": null,
+      "minimum_standoff_m": 0.620786,
+      "gross_mass_kg": 61.64,
+      "world_sha256": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "pose_sha256": "f77a23a13c5570571e892db0f92c0b6dde998b371801b8220e8b4ccf5c68f042",
+      "trial_sha256": "c4bf726db593520207e1c01ba81a1e76fb30bc4f5f655ee9e556e430baa88e24"
+    },
+    "host-fine": {
+      "run_id": "shipping-door-c14f1f8673c1f416",
+      "pose_samples": 1600,
+      "start_x_m": 39.6,
+      "actuation": {
+        "solver_force_samples": 64000,
+        "peak_abs_drive_force_n": 128.69959,
+        "peak_abs_hoist_force_n": 950.0,
+        "distinct_jam_contact_times": 0,
+        "first_jam_contact_s": null
+      },
+      "final_x_m": 46.3,
+      "terminal_peak_abs_longitudinal_mps": 5e-05,
+      "peak_door_bottom_m": 1.68,
+      "final_door_bottom_m": 0.01,
+      "first_nose_entry_s": 9.88,
+      "first_tail_clear_s": 11.64,
+      "obstruction_recovery": null,
+      "minimum_overhead_clearance_m": 0.839995,
+      "minimum_side_clearance_m": 0.902,
+      "minimum_standoff_m": null,
+      "gross_mass_kg": 61.64,
+      "world_sha256": "a693f314d97fea3305a5880e4bb974608a8926c89b690217b1ec82ab4a63d820",
+      "pose_sha256": "f1fabfb23f680c0464544f69ecc6080984dd449d609b66d47dd592eb30000f6f",
+      "trial_sha256": "4876c5321d20817eaae50951713e319764769340c06ef74d88e06ed52b7b5f0e"
+    },
+    "obstruction": {
+      "run_id": "shipping-door-1cec381a644bc4f6",
+      "pose_samples": 1600,
+      "start_x_m": 39.6,
+      "actuation": {
+        "solver_force_samples": 32000,
+        "peak_abs_drive_force_n": 128.69886,
+        "peak_abs_hoist_force_n": 950.0,
+        "distinct_jam_contact_times": 0,
+        "first_jam_contact_s": null
+      },
+      "final_x_m": 46.3,
+      "terminal_peak_abs_longitudinal_mps": 5e-05,
+      "peak_door_bottom_m": 1.679999,
+      "final_door_bottom_m": 0.01,
+      "first_nose_entry_s": 9.64,
+      "first_tail_clear_s": 11.4,
+      "obstruction_recovery": {
+        "first_curtain_s": 12.22,
+        "lowest_edge_s": 12.26,
+        "bottom_at_reversal_m": 1.501286,
+        "measured_reopening_while_occupied_m": 0.178711,
+        "minimum_clearance_above_test_bar_m": 0.881286
+      },
+      "minimum_overhead_clearance_m": 0.839994,
+      "minimum_side_clearance_m": 0.902,
+      "minimum_standoff_m": null,
+      "gross_mass_kg": 61.64,
+      "world_sha256": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "pose_sha256": "d48b2c2c8e94b92658b3a647341e1e172fd9553dc171d535d47e65e3f1b68721",
+      "trial_sha256": "cc2b4e3ae771ffef1dda086077b85997d5d73440bd380254dfe4ea9dbbe02d70"
+    }
+  }
+}

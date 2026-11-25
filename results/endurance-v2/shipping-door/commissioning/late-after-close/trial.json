@@ -1,0 +1,31 @@
+{
+  "schema": "loadwise-shipping-door/1",
+  "run_id": "shipping-door-b285b46dd8fdd88e",
+  "case": "nominal",
+  "step_s": 0.001,
+  "mode": "QNX",
+  "samples": 1600,
+  "contact_packets": 0,
+  "physics_steps": 32000,
+  "profile": "raised_centered",
+  "control_period_s": 0.02,
+  "sources_sha256_lf": {
+    "sim/shipping_door.py": "f7140523c65a2cafce0e56faf82548674471a28711e7f467ad9d0b38cca05e38",
+    "runtime/shipping_door.cpp": "691fee2e351f233f9d2d77d4a19dce754f3fc0853ea10700e2c920a0a59aad23",
+    "runtime/shipping_door.py": "1a225436f461335e9fe44c7b357fe4bcebc2129f2344ae4d6f22933a3b27b793",
+    "gazebo_bridge/shipping_door.py": "276e1858db3fd26be0ee21c7e0a131444888f498baaf6c247f8782393071517d",
+    "gazebo_bridge/endurance_plant.py": "8ac60bf77b553abdd14e7532a0f9ee276e010f77fe90327397b81388e9bbae09",
+    "sim/endurance_world.py": "775681e489b011736deb248848baf54ab358754faec37228c862bc7699d6ae11",
+    "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553"
+  },
+  "files": {
+    "world.sdf": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+    "site.json": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "trace.csv": "5fde7c9ea356a98e4ed2cfd9a0be2405aa45670f038713d7eb36198f7ecb997d",
+    "poses.json.gz": "7ce672a3c90e60868840ba9c56574afd1f4dfbf3a7a083ec41743b32800afab4",
+    "wire.json.gz": "47889177572ca2f985cc098abd4c814e6cd96cf20f77a1289278b0f17af2c45e",
+    "actuation.json.gz": "5c079e764f81014f815eec08dbd9eb0962dce7e90267b1e19db64586cd8c5716",
+    "contact-packets.json.gz": "64406e753d82e11c6bd63d1d04bb6aa083eefa0a46949bbfce994d556b989f0f",
+    "native.json": "08985394a3cd189432617ea3a0ae64c5bc0a8fddee3cb1d5b03d98ce05301e60"
+  }
+}

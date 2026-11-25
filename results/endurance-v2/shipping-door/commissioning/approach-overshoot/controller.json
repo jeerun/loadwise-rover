@@ -1,0 +1,64 @@
+{
+  "schema": "loadwise-shipping-door-controller/1",
+  "run_id": "shipping-door-958665b930180288",
+  "world_sha256": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+  "build": {
+    "schema": "loadwise-shipping-door-build/1",
+    "target": "host",
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "flags": [
+      "-static",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "-Ibuild/shipping-door-host",
+      "runtime/shipping_door.cpp",
+      "-o",
+      "build/shipping-door-host/arbiter.exe"
+    ],
+    "elf_sha256": "fe668aa3c9c15968ba30b8cd279896842e45b35347142c98a43f8596f29048fb",
+    "world_sha256": [
+      "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "a693f314d97fea3305a5880e4bb974608a8926c89b690217b1ec82ab4a63d820"
+    ],
+    "site_sha256": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "header_sha256": "e08f370cedebcd3a73cb29c0cf5464e3729ac1c447943982702a1171d85120ab",
+    "source_sha256_lf": "9f0c139e9b12db261edfc0aca13965444559b839e1017f16c601d7238aa94732"
+  },
+  "mode": "HOST",
+  "rejected_probes": {
+    "world": {
+      "exit": 6,
+      "accepted": 0,
+      "input": "",
+      "output": []
+    },
+    "duplicate": {
+      "exit": 3,
+      "accepted": 1,
+      "input": "LWDOOR1 shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\nLWDOOR1 shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 0 0",
+        "LWDOOR1 C shipping-door-958665b930180288 1 0.55000000000000004 0 0 APPROACH 100"
+      ]
+    },
+    "stale": {
+      "exit": 3,
+      "accepted": 0,
+      "input": "LWDOOR1 shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .04 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 0 0"
+      ]
+    }
+  },
+  "ingress_pid": 0,
+  "arbiter_pid": 0,
+  "ready": "LWDOOR1 READY shipping-door-958665b930180288 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 0 0",
+  "host_lease_ms": 100.0,
+  "exit_code": 0,
+  "end_line": "LWDOOR1 END shipping-door-958665b930180288 1600",
+  "host_fallback": null,
+  "samples": 1600,
+  "decision_clock": "host steady_clock"
+}

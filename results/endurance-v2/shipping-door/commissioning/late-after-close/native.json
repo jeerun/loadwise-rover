@@ -1,0 +1,89 @@
+{
+  "schema": "loadwise-shipping-door-controller/1",
+  "run_id": "shipping-door-b285b46dd8fdd88e",
+  "world_sha256": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+  "build": {
+    "schema": "loadwise-shipping-door-build/1",
+    "target": "gcc_ntox86_64",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "-Ibuild/shipping-door-qnx",
+      "runtime/shipping_door.cpp",
+      "-o",
+      "build/shipping-door-qnx/arbiter"
+    ],
+    "elf_sha256": "4d189b818f57b9aee1c280a29a2efe38b82c9ae6067ce3875183ff06e5ceb2cd",
+    "world_sha256": [
+      "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+      "a693f314d97fea3305a5880e4bb974608a8926c89b690217b1ec82ab4a63d820"
+    ],
+    "site_sha256": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "header_sha256": "e08f370cedebcd3a73cb29c0cf5464e3729ac1c447943982702a1171d85120ab",
+    "source_sha256_lf": "691fee2e351f233f9d2d77d4a19dce754f3fc0853ea10700e2c920a0a59aad23"
+  },
+  "mode": "QNX",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "verified_elf_sha256": "4d189b818f57b9aee1c280a29a2efe38b82c9ae6067ce3875183ff06e5ceb2cd",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "rejected_probes": {
+    "world": {
+      "exit": 6,
+      "accepted": 0,
+      "input": "",
+      "output": []
+    },
+    "duplicate": {
+      "exit": 4,
+      "accepted": 1,
+      "input": "LWDOOR1 shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\nLWDOOR1 shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 141533208 141525015",
+        "LWDOOR1 C shipping-door-b285b46dd8fdd88e 1 0.55000000000000004 0 0 APPROACH 479"
+      ]
+    },
+    "stale": {
+      "exit": 4,
+      "accepted": 0,
+      "input": "LWDOOR1 shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .04 39.6 0 40.16 39.08 .84 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 141570072 141561879"
+      ]
+    },
+    "reversed-body": {
+      "exit": 4,
+      "accepted": 0,
+      "input": "LWDOOR1 shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 39.08 40.16 .84 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 141606936 141598743"
+      ]
+    },
+    "nonfinite": {
+      "exit": 4,
+      "accepted": 0,
+      "input": "LWDOOR1 shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 1 .02 39.6 0 40.16 39.08 nan 1.82 1.18 0 0 0 0\n",
+      "output": [
+        "LWDOOR1 READY shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 141643800 141635607"
+      ]
+    }
+  },
+  "ingress_pid": 141680664,
+  "arbiter_pid": 141672471,
+  "ready": "LWDOOR1 READY shipping-door-b285b46dd8fdd88e 21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6 141680664 141672471",
+  "host_lease_ms": 100.0,
+  "exit_code": 4,
+  "end_line": null,
+  "host_fallback": "HOST_EXPIRED",
+  "samples": 1600,
+  "decision_clock": "QNX CLOCK_MONOTONIC around arbiter decision"
+}

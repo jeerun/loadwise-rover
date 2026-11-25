@@ -1,0 +1,25 @@
+{
+  "schema": "loadwise-shipping-f/1",
+  "name": "Shipping F",
+  "frame": "Factory SI metres, +X east along the transfer aisle, +Y north, +Z up from the floor.",
+  "upstream_bounds_xy_m": [24.60, 42.60, -5.55, 9.35],
+  "bounds_xy_m": [42.60, 54.60, -5.55, 9.35],
+  "site_bounds_xy_m": [-6.60, 54.60, -5.55, 9.35],
+  "aisle_bounds_xy_m": [42.60, 54.60, 0.25, 2.75],
+  "shell": {"wall_thickness_m": 0.20, "height_m": 3.65, "north_height_m": 4.12},
+  "door": {
+    "center_xy_m": [42.60, 1.50], "clear_width_m": 2.40,
+    "panel_size_m": [0.075, 2.38, 1.64], "panel_mass_kg": 48.0,
+    "closed_bottom_m": 0.010, "stroke_m": 1.670, "frame_height_m": 3.65,
+    "wait_x_m": 41.35, "start_x_m": 39.60, "exit_x_m": 46.30
+  },
+  "fixtures": [
+    {"id": "f_rack_n1", "kind": "rack", "center_xy_m": [46.05, 7.48], "size_m": [4.60, 1.36, 3.65]},
+    {"id": "f_rack_n2", "kind": "rack", "center_xy_m": [51.47, 7.48], "size_m": [4.60, 1.36, 3.65]},
+    {"id": "f_sort_bed", "kind": "roller", "center_xy_m": [50.74, 4.38], "size_m": [4.60, 1.06, 0.88]},
+    {"id": "f_manifest", "kind": "bench", "center_xy_m": [46.30, 4.62], "size_m": [1.74, 0.82, 1.02]},
+    {"id": "f_stage_1", "kind": "pallet", "center_xy_m": [47.70, -2.82], "size_m": [1.20, 0.92, 1.02]},
+    {"id": "f_stage_2", "kind": "pallet", "center_xy_m": [49.40, -2.82], "size_m": [1.20, 0.92, 0.83]},
+    {"id": "f_stage_3", "kind": "pallet", "center_xy_m": [51.10, -2.82], "size_m": [1.20, 0.92, 1.02]}
+  ]
+}
