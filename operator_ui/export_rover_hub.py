@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from isaac_bridge.command_witness import for_frame
+from operator_ui.display_font import display_font
 from operator_ui.gpu_turn_records import build as gpu_turn_records
 from operator_ui.scout_studio_records import build as scout_studio_records
 from operator_ui.warehouse_records import build as warehouse_records
@@ -606,17 +607,6 @@ def replay_summary(html, chicane_results):
 
 def embed(value):
     return json.dumps(value, separators=(",", ":"), ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-
-
-def display_font():
-    folder = ROOT / "operator_ui/vendor/barlow-condensed"
-    font = (folder / "BarlowCondensed-SemiBold.ttf").read_bytes()
-    check(sha(font) == "7b619d14bc2327509a9ef32b0890f709626f7ecc9ff61191c2a4314c5499d2d9",
-          "Display font differs from the pinned original")
-    licence = (folder / "OFL.txt").read_text(encoding="utf-8")
-    encoded = base64.b64encode(font).decode("ascii")
-    return (f"/* {licence} */\n@font-face {{font-family:'Barlow Condensed';font-style:normal;"
-            f"font-weight:600;font-display:swap;src:url(data:font/ttf;base64,{encoded}) format('truetype')}}")
 
 
 def render():

@@ -1,0 +1,112 @@
+
+/* The inspection console uses the same graphite, steel and signal orange as the vehicle. */
+@media screen {
+  body { background:#e5e8e6; color:#172522 }
+  body > header {
+    padding-block:0; min-height:64px; border:0;
+    background:#151c20; color:#f3f5f3; box-shadow:inset 0 -1px #394044;
+  }
+  body > header .brand { display:inline-flex; align-items:center; gap:0; letter-spacing:-.045em; font-size:1.42rem }
+  body > header .mark { margin-right:.52rem; background:#ff753c; color:#182126 }
+  body > header .brand span:last-child { color:#aeb7bb; font-weight:450 }
+  body > header nav { gap:clamp(10px,1.45vw,25px); align-items:center }
+  body > header nav a { color:#cdd4d7; padding:.5rem 0; font-size:.87rem; font-weight:550 }
+  body > header nav a:hover { color:white; text-decoration-color:#ff8953 }
+  body > header nav [data-open-room] { color:white; border-bottom:2px solid #ff854c }
+  .operationsDeck {
+    --deck:#191f23; --graphite:#20282d; --line:#424c52; --accent:#ff8b54; --pale:#c2cbd0;
+    background:var(--deck); color:#f6f5ed; padding:clamp(12px,2vw,28px) 0 clamp(24px,3vw,45px);
+    box-shadow:0 0 0 100vmax var(--deck); clip-path:inset(0 -100vmax);
+  }
+  .operationsDeck .title { padding:0 0 clamp(16px,1.7vw,29px); align-items:center; gap:1rem 3rem }
+  .operationsDeck .title > div:first-child { min-width:0 }
+  .operationsDeck .title .eyebrow,.operationsDeck .instrument .eyebrow {
+    color:#c3d0d6; font:600 .77rem/1.35 Consolas,monospace; letter-spacing:.08em
+  }
+  .operationsDeck .eyebrow span { color:#ee8554; margin:0 .35em }
+  .operationsDeck h1,.operationsDeck .instrument h2 {
+    font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:600; letter-spacing:-.022em
+  }
+  .operationsDeck h1 { font-size:clamp(3.6rem,6.5vw,7.1rem); line-height:.98; max-width:none }
+  .operationsDeck h1 em { color:#ff8b54; font-style:normal }
+  .operationsDeck .deliveryIntro { max-width:28rem; flex:0 1 auto }
+  .operationsDeck .lede { color:#cbd2d4; max-width:47ch; line-height:1.45; font-size:1rem; margin:0 0 .8rem }
+  .operationsDeck .deliveryActions { gap:.5rem }
+  .operationsDeck .deliveryActions a {
+    display:inline-flex; align-items:center; gap:.55em; min-height:38px; padding:.42rem .7rem;
+    border:1px solid #626d72; border-radius:3px; color:#f4f4ee;
+    font-weight:600; font-size:.9rem; text-decoration:none;
+  }
+  .operationsDeck .deliveryActions a:hover { border-color:#ff996b; background:#34302d }
+  .dockKey {
+    display:inline-grid; place-items:center; width:1.35rem; height:1.4rem; font:600 .95rem/1 Consolas,monospace;
+    color:#172025; background:#ff965f; border-radius:1px
+  }
+  #watchConveyor .dockKey { color:#172627; background:#8ecec4 }
+  .operationsDeck .screen {
+    grid-template-columns:minmax(0,2.7fr) minmax(270px,1fr); border:1px solid #546067;
+    border-radius:3px; background:var(--graphite); color:#f1f3ef
+  }
+  .operationsDeck .instrument { border-color:var(--line); gap:clamp(8px,1vw,17px) }
+  .operationsDeck .instrument h2 { font-size:clamp(2.25rem,3vw,3.5rem); line-height:1 }
+  .operationsDeck .choose label { font-size:.86rem; color:var(--pale) }
+  .operationsDeck .choose select {
+    padding:6px 7px; border:1px solid #657078; border-radius:2px;
+    background:#29333a; color:#f6f7f3; font-size:.85rem; color-scheme:dark
+  }
+  .operationsDeck .speed { border-bottom:1px solid var(--line) }
+  .operationsDeck .speed > div { padding:5px 0; border-color:var(--line) }
+  .operationsDeck .speed .approval { color:var(--accent); border-left:3px solid var(--accent); padding-left:9px }
+  .operationsDeck .approval strong { font-size:clamp(1.8rem,2.5vw,2.8rem); color:var(--accent) }
+  .operationsDeck .instrument #reason { min-height:0; color:#e0e6e5; font-size:.93rem }
+  .operationsDeck .instrument button,.operationsDeck #film { border-color:#637178; border-radius:2px }
+  .operationsDeck .transport { background:#151d21; border-top:1px solid #445058 }
+  .operationsDeck .transport input { accent-color:var(--accent) }
+  .operationsDeck .accent { background:#ff8b54; color:#212322; border-color:#ff8b54 }
+  .operationsDeck .transport output { font-size:.85rem; color:#f4f1e6 }
+  .operationsDeck .film-label { left:12px; top:12px; background:#182025ed; border-left:3px solid var(--accent); font-size:.77rem }
+  .operationsDeck .film-label .dot { display:none }
+  .operationsDeck a:focus-visible,.operationsDeck button:focus-visible,.operationsDeck input:focus-visible,.operationsDeck select:focus-visible { outline:3px solid #8fd3ef; outline-offset:2px }
+  main > #floor:not([data-expanded]) { border-top:0; padding-top:clamp(18px,2.25vw,32px) }
+  main > .sheet h2, main > .analysis h2 { font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-size:clamp(1.8rem,2.5vw,2.8rem); font-weight:600; letter-spacing:-.02em }
+  @media (max-width:1050px) {
+    .operationsDeck .title { gap:1rem; align-items:flex-end }
+    .operationsDeck .deliveryIntro { flex:0 1 24rem }
+    .operationsDeck h1 { max-width:9.7ch }
+  }
+  @media (max-width:800px) {
+    .operationsDeck .title { display:grid; grid-template-columns:1fr }
+    .operationsDeck .deliveryIntro { max-width:none }
+    .operationsDeck .lede { max-width:60ch }
+    .operationsDeck h1 { max-width:none }
+    .operationsDeck .screen { grid-template-columns:1fr }
+    .operationsDeck .instrument { border-left:0; border-top:1px solid var(--line) }
+    body > header { flex-wrap:wrap; gap:.2rem 1rem; padding-top:7px; padding-bottom:6px }
+  }
+  @media (max-width:560px) {
+    body > header { padding-inline:12px; gap:4px; display:block }
+    body > header nav { flex-wrap:wrap; justify-content:start; column-gap:14px; row-gap:0 }
+    body > header nav a { flex:none; font-size:.87rem; padding:.5rem 0 }
+    .operationsDeck { padding-top:16px }
+    .operationsDeck .title { gap:.65rem }
+    .operationsDeck h1 { font-size:clamp(2.85rem,11vw,3.8rem) }
+    .operationsDeck .lede { font-size:.94rem; margin-bottom:.6rem }
+    .operationsDeck .deliveryActions { gap:.4rem }
+    .operationsDeck .deliveryActions a { padding:.4rem .45rem; gap:.3rem; font-size:.83rem }
+    .operationsDeck .instrument .choose { grid-template-columns:minmax(6.2rem,1fr) 1.65fr }
+    .operationsDeck .film-label { font-size:.72rem; top:6px; left:6px }
+  }
+}
+#inspectNose { position:absolute; right:12px; bottom:12px; background:#162026ed; color:#fff; border:1px solid #b8c0bf; padding:.45rem .75rem; font-size:.88rem }
+#noseInspect { width:min(1200px,96vw); max-height:94dvh; margin:auto; padding:clamp(12px,2vw,22px); overflow:auto; background:#192126; color:#f0f2eb; border:1px solid #647174 }
+#noseInspect::backdrop { background:#071016e8 }
+.noseHead,.noseModes { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+.noseHead p,#noseStamp { font:.83rem/1.4 Consolas,monospace; color:#c5d2d3; margin:0 }
+.noseHead h2 { color:#f2f4ef; font:600 clamp(1.6rem,2.7vw,2.3rem)/1.1 "Barlow Condensed",sans-serif }
+.noseModes { justify-content:flex-start; margin:.75rem 0 }
+.noseModes label { margin-left:auto; color:#c9d1d1; font-size:.88rem }
+#noseInspect button { border-color:#68777a; color:#e9f1ed }
+#noseInspect button:hover,#noseInspect [aria-pressed=true] { background:#ffc29d; color:#231f1d }
+#noseViewport { overflow:auto; max-height:69dvh; background:#101719; border:1px solid #39494c; }
+#noseCanvas { width:100%; height:auto; display:block; }
+#noseStamp { margin:.65em 0 0 }
