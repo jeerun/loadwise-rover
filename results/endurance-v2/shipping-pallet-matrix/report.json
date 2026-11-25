@@ -1,0 +1,5468 @@
+{
+  "schema": "loadwise-pallet-matrix-audit/1",
+  "model_id": "shipping-f-all-stock-pallet-reach-v1",
+  "plan_sha256": "42900b990504cb426b2ee1dd0d98fedecc64fca7afe32f12cfecd8d7cb8917ff",
+  "acceptance_sha256": "456f1633f7a2883bd4b2bb9de5ff51a14d959af4ad6f15faeac35b7c196fe553",
+  "survey_sha256": "0897ca881521d6921122da1b62f2ce0e2ffa8032412448120db7a0017021c716",
+  "negative_controls": [
+    "missing_neighbor_runner",
+    "wrong_shipping_bay",
+    "fixed_load",
+    "shortened_top_board"
+  ],
+  "implicit_gravity_calibration": {
+    "schema": "loadwise-pallet-gravity-probe/1",
+    "world_sha256": "4b7f8867542baedcad2d91025d296996c28352e94af303123aa567b2683eacb2",
+    "gravity_mps2": 9.80665,
+    "elapsed_s": 0.1,
+    "step_s": 0.001,
+    "expected_vz_mps": -0.980665,
+    "measured_vz_mps": {
+      "pallet": -0.980665000000002,
+      "selected_carton": -0.980665000000002,
+      "implicit_reference": -0.980665000000002
+    }
+  },
+  "native_trials": 30,
+  "completed_addresses": 30,
+  "cases": {
+    "F-N1-L1-B1": {
+      "measured_horizontal_travel_m": 1.882229426247533,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999905,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        44.43,
+        5.457770573752467,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639605,
+      "receiver_center_error_m": 0.0077705736741107145,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379744,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639605,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4673150231010199,
+      "loaded_wheel_revolutions": {
+        "fl": 3.744802347539286,
+        "fr": 3.744802347539285,
+        "rl": 3.7448021683362747,
+        "rr": 3.7448021683362747
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000131442113,
+        "fr": 1.0000001314421127,
+        "rl": 1.0000000835883096,
+        "rr": 1.0000000835883096
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738093,
+      "pallet_horizontal_travel_m": 1.882229426325889,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999905,
+      "max_carton_slide_on_pallet_m": 5.431342844229141e-09,
+      "max_carton_relative_yaw_deg": 4.475345101073553e-16,
+      "pallet_final_link_xyz_m": [
+        44.43,
+        5.457770573674111,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.4616684547480546,
+      "maximum_loaded_travel_mast_m": 0.45500000068574803,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1368429773425044,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.028999995912282084,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-2d767c6bb1fa374e",
+      "mode": "QNX",
+      "case": "F-N1-L1-B1",
+      "slot": "F-N1-L1-B1",
+      "world_sha256": "4960e5de113e6bee0cc9890a57535be96c462587287749dca585f50a2deeaa22",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.028999995912282084,
+      "min_sampled_tine_to_beam_m": 0.062499995912282114,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.91254788649357,
+        "fr": 2.91254788649357,
+        "rl": 2.91254788649357,
+        "rr": 2.91254788649357
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "4aec8aea9ec1934ee860a83401df17cad5ab9981956e0afcbf797ed2e5c8128c",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 5.128623718893795,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L1-B2": {
+      "measured_horizontal_travel_m": 1.88222942818539,
+      "peak_bottom_above_nominal_donor_m": 0.09466670613281597,
+      "peak_tilt_deg": 0.00017046633710824418,
+      "max_carton_step_m": 0.005737503062167728,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        45.24,
+        7.34,
+        0.7409406034999996
+      ],
+      "final_center_m": [
+        45.24,
+        5.45777057181461,
+        0.7409991453087709
+      ],
+      "terminal_bottom_m": 0.3359992016422668,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823427106665225,
+      "receiver_center_error_m": 0.007770571724622144,
+      "terminal_surface_error_m": 7.983577332004721e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888124182824,
+      "pre_contact_chassis_approach_m": 2.229946964339093,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823428359698822,
+      "concurrent_carton_motion_m": 1.8823427106665225,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502536950487,
+      "loaded_wheel_revolutions": {
+        "fl": 3.7448025789632804,
+        "fr": 3.7448025789632817,
+        "rl": 3.7448023983626397,
+        "rr": 3.7448023983626397
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314449938,
+        "fr": 1.0000001314449942,
+        "rl": 1.000000083217975,
+        "rr": 1.000000083217975
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942700483,
+      "pallet_horizontal_travel_m": 1.8822294282753775,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670613281597,
+      "max_carton_slide_on_pallet_m": 5.902266342776315e-09,
+      "max_carton_relative_yaw_deg": 1.4760589413118163e-16,
+      "pallet_final_link_xyz_m": [
+        45.24,
+        5.457770571724622,
+        0.33599920173146197
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.46166845439586335,
+      "maximum_loaded_travel_mast_m": 0.4550000007108864,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684295992840134,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228203,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999524675,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-cb60b4730d536947",
+      "mode": "QNX",
+      "case": "F-N1-L1-B2",
+      "slot": "F-N1-L1-B2",
+      "world_sha256": "b91c76e4299b22ee593638420f30d9450b7537e9e139b883d766d88664f9005c",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.448,
+      "difference_from_bare_survey_m": 0.10700000000000004,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665971486227,
+      "min_sampled_tine_to_board_m": 0.02899999591228203,
+      "min_sampled_tine_to_beam_m": 0.06249999591228206,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125476451128383,
+        "fr": 2.9125476451128383,
+        "rl": 2.9125476451128383,
+        "rr": 2.9125476451128383
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "9d2005db4c72132b3e7f6c73c93fe7345fc7e4dfa7acb4e9df5b0bbc4348e787",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.584488112101507,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L1-B3": {
+      "measured_horizontal_travel_m": 1.8822294262475356,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999905,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.05,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        46.05,
+        5.457770573752464,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639632,
+      "receiver_center_error_m": 0.00777057367410805,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379846,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639632,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502310102435,
+      "loaded_wheel_revolutions": {
+        "fl": 3.744802347539294,
+        "fr": 3.744802347539294,
+        "rl": 3.744802168336279,
+        "rr": 3.7448021683362787
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000131442115,
+        "fr": 1.000000131442115,
+        "rl": 1.000000083588311,
+        "rr": 1.0000000835883107
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738218,
+      "pallet_horizontal_travel_m": 1.8822294263258916,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999905,
+      "max_carton_slide_on_pallet_m": 5.431341070994154e-09,
+      "max_carton_relative_yaw_deg": 1.0491382324996368e-15,
+      "pallet_final_link_xyz_m": [
+        46.05,
+        5.457770573674108,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.4616684547480546,
+      "maximum_loaded_travel_mast_m": 0.455000000685748,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684297734250617,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.028999995912282084,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-fc9fecc564734c33",
+      "mode": "QNX",
+      "case": "F-N1-L1-B3",
+      "slot": "F-N1-L1-B3",
+      "world_sha256": "a8f29002c2ee6dd6cf0b5aef8d78c75f5a64922b05ea74ec88d7457d4a8e325e",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.028999995912282084,
+      "min_sampled_tine_to_beam_m": 0.062499995912282114,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125478863940897,
+        "fr": 2.9125478863940897,
+        "rl": 2.9125478863940897,
+        "rr": 2.9125478863940897
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "06b32b68003183825a9f3b6ca6550452492f20762abd300651f96652cc924ddd",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.128496245608082,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L1-B4": {
+      "measured_horizontal_travel_m": 1.8822294281853855,
+      "peak_bottom_above_nominal_donor_m": 0.09466670613281591,
+      "peak_tilt_deg": 0.00017046633710824418,
+      "max_carton_step_m": 0.005737503062167728,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.86,
+        7.34,
+        0.7409406034999996
+      ],
+      "final_center_m": [
+        46.86,
+        5.457770571814614,
+        0.7409991453087709
+      ],
+      "terminal_bottom_m": 0.3359992016422668,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823427106665074,
+      "receiver_center_error_m": 0.007770571724637243,
+      "terminal_surface_error_m": 7.983577332004721e-07,
+      "terminal_min_separation_from_fork_m": 0.34768881241829086,
+      "pre_contact_chassis_approach_m": 2.229946964339093,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.882342835969883,
+      "concurrent_carton_motion_m": 1.8823427106665074,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4673150253695013,
+      "loaded_wheel_revolutions": {
+        "fl": 3.744802578963267,
+        "fr": 3.7448025789632684,
+        "rl": 3.7448023983626264,
+        "rr": 3.7448023983626273
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314449898,
+        "fr": 1.00000013144499,
+        "rl": 1.000000083217971,
+        "rr": 1.0000000832179712
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942700506,
+      "pallet_horizontal_travel_m": 1.8822294282753624,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670613281591,
+      "max_carton_slide_on_pallet_m": 5.9022618998652205e-09,
+      "max_carton_relative_yaw_deg": 6.900655457838779e-16,
+      "pallet_final_link_xyz_m": [
+        46.86,
+        5.457770571724637,
+        0.33599920173146197
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.46166845439586335,
+      "maximum_loaded_travel_mast_m": 0.4550000007108864,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684295992840223,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228214,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-b13816d978a26d53",
+      "mode": "QNX",
+      "case": "F-N1-L1-B4",
+      "slot": "F-N1-L1-B4",
+      "world_sha256": "20fba467c27a9a6183e94175d7dbb24d20a7865c3a0da1260eee9bf1e3e7c00c",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.448,
+      "difference_from_bare_survey_m": 0.10700000000000004,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665971486204,
+      "min_sampled_tine_to_board_m": 0.02899999591228214,
+      "min_sampled_tine_to_beam_m": 0.06249999591228217,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.912547645096848,
+        "fr": 2.912547645096848,
+        "rl": 2.912547645096848,
+        "rr": 2.912547645096848
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "0883197c20c44a2c4ab10357ac102e96d1a1b4a2f65091a30cf1e4c0fa44cc2b",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.7925758067571977,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L1-B5": {
+      "measured_horizontal_travel_m": 1.8822294262475312,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999911,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        47.67,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        47.67,
+        5.457770573752469,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639614,
+      "receiver_center_error_m": 0.007770573674109826,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379774,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639614,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502310102435,
+      "loaded_wheel_revolutions": {
+        "fl": 3.7448023475392915,
+        "fr": 3.744802347539291,
+        "rl": 3.744802168336275,
+        "rr": 3.744802168336275
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314421145,
+        "fr": 1.0000001314421143,
+        "rl": 1.0000000835883098,
+        "rr": 1.0000000835883098
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738098,
+      "pallet_horizontal_travel_m": 1.8822294263258899,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999911,
+      "max_carton_slide_on_pallet_m": 5.431344626633684e-09,
+      "max_carton_relative_yaw_deg": 3.2327029519395336e-16,
+      "pallet_final_link_xyz_m": [
+        47.67,
+        5.45777057367411,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.4616684547480546,
+      "maximum_loaded_travel_mast_m": 0.45500000068574803,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1368429773425044,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228214,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000176243,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-70d0f8c84d2b3dcc",
+      "mode": "QNX",
+      "case": "F-N1-L1-B5",
+      "slot": "F-N1-L1-B5",
+      "world_sha256": "0d24bd0cc6224ad08e89582b3426064f4bbbd04403ea67e7f3274fecb001483e",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.02899999591228214,
+      "min_sampled_tine_to_beam_m": 0.06249999591228217,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125478864759793,
+        "fr": 2.9125478864759793,
+        "rl": 2.9125478864759793,
+        "rr": 2.9125478864759793
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "ad75c91d74f8a521648cc30f05ac2b49d5aa3748029f88a374686e358ef9eac5",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.6103990430421966,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L2-B1": {
+      "measured_horizontal_travel_m": 1.8820784709122593,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        44.43,
+        5.4579215290877405,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450583,
+      "receiver_center_error_m": 0.007921529009272454,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.34779182643712786,
+      "pre_contact_chassis_approach_m": 2.2298098236035253,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560745,
+      "concurrent_carton_motion_m": 1.0773016418450583,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46717767403592436,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238754125885,
+        "fr": 2.1432238754125885,
+        "rl": 2.1432237793739715,
+        "rr": 2.1432237793739715
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649148462,
+        "fr": 1.0000001649148462,
+        "rl": 1.0000001201044866,
+        "rr": 1.0000001201044866
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682901,
+      "pallet_horizontal_travel_m": 1.8820784709907272,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.457165271460591e-09,
+      "max_carton_relative_yaw_deg": 7.847249917811213e-16,
+      "pallet_final_link_xyz_m": [
+        44.43,
+        5.457921529009273,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684551231493,
+      "maximum_loaded_travel_mast_m": 0.4558111331428416,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046548455834,
+      "lowering_base_travel_m": 0.007965662012138885,
+      "minimum_tine_to_any_shelf_m": 0.028999996179539078,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-644b908ee613e15d",
+      "mode": "QNX",
+      "case": "F-N1-L2-B1",
+      "slot": "F-N1-L2-B1",
+      "world_sha256": "e294b37a43e4e80bde3a4bfadc84e1866ed9ed2e9554df54b167bd668f6a95d7",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.028999996179539078,
+      "min_sampled_tine_to_beam_m": 0.06249999617953916,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789783927566824,
+        "fr": 2.789783927566824,
+        "rl": 2.789783927566824,
+        "rr": 2.789783927566824
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "e868d7f3aac84ff8f7bf66d4de137594b778feca660e90c7ba34585108b4f3ca",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 5.128623718893795,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L2-B2": {
+      "measured_horizontal_travel_m": 1.8820767642434397,
+      "peak_bottom_above_nominal_donor_m": 0.09466670932946486,
+      "peak_tilt_deg": 2.091309789151873e-06,
+      "max_carton_step_m": 0.005737633011641314,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        45.24,
+        7.34,
+        1.9109406034999996
+      ],
+      "final_center_m": [
+        45.24,
+        5.45792323575656,
+        0.7409991453087439
+      ],
+      "terminal_bottom_m": 0.3359992016420919,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.077301641753702,
+      "receiver_center_error_m": 0.007923235666463135,
+      "terminal_surface_error_m": 7.983579081161096e-07,
+      "terminal_min_separation_from_fork_m": 0.3477915798393149,
+      "pre_contact_chassis_approach_m": 2.229809823612145,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016433594282,
+      "concurrent_carton_motion_m": 1.077301641753702,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46717767402461163,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238752219215,
+        "fr": 2.1432238752219215,
+        "rl": 2.143223779180298,
+        "rr": 2.143223779180298
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649155952,
+        "fr": 1.0000001649155952,
+        "rl": 1.0000001201038324,
+        "rr": 1.0000001201038324
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.702410908390942,
+      "pallet_horizontal_travel_m": 1.8820767643335365,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670932946486,
+      "max_carton_slide_on_pallet_m": 5.971896212749732e-09,
+      "max_carton_relative_yaw_deg": 5.781516008893116e-16,
+      "pallet_final_link_xyz_m": [
+        45.24,
+        5.457923235666463,
+        0.33599920173143505
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684552200384,
+      "maximum_loaded_travel_mast_m": 0.45581113313495425,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046314277113,
+      "lowering_base_travel_m": 0.007965662002392904,
+      "minimum_tine_to_any_shelf_m": 0.028999996179538856,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999524675,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-97dbf64e06d1f426",
+      "mode": "QNX",
+      "case": "F-N1-L2-B2",
+      "slot": "F-N1-L2-B2",
+      "world_sha256": "8e01288518e2189c07fabf3d389abba8fd464e4bd58cc60d345b50ba3ba298ec",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.618,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666291061443,
+      "min_sampled_tine_to_board_m": 0.028999996179538856,
+      "min_sampled_tine_to_beam_m": 0.06249999617953894,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7894578045764846,
+        "fr": 2.7894578045764846,
+        "rl": 2.7894578045764846,
+        "rr": 2.7894578045764846
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "1b64a30104ca0d9209daf89818dd58019a4f7e4dcc3cc6ce07625c082707ae53",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.584488112101507,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L2-B3": {
+      "measured_horizontal_travel_m": 1.882078470912254,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.05,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        46.05,
+        5.457921529087746,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450565,
+      "receiver_center_error_m": 0.00792152900927423,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.34779182643713025,
+      "pre_contact_chassis_approach_m": 2.2298098236035244,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560736,
+      "concurrent_carton_motion_m": 1.0773016418450565,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46717767403592436,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238754125836,
+        "fr": 2.143223875412585,
+        "rl": 2.1432237793739644,
+        "rr": 2.1432237793739644
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000164914845,
+        "fr": 1.0000001649148458,
+        "rl": 1.0000001201044841,
+        "rr": 1.0000001201044841
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682897,
+      "pallet_horizontal_travel_m": 1.8820784709907254,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.457169711869118e-09,
+      "max_carton_relative_yaw_deg": 9.12318596726189e-16,
+      "pallet_final_link_xyz_m": [
+        46.05,
+        5.457921529009274,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684551231493,
+      "maximum_loaded_travel_mast_m": 0.45581113314284155,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1367104654845548,
+      "lowering_base_travel_m": 0.007965662012138885,
+      "minimum_tine_to_any_shelf_m": 0.028999996179538856,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-60951e4133a37063",
+      "mode": "QNX",
+      "case": "F-N1-L2-B3",
+      "slot": "F-N1-L2-B3",
+      "world_sha256": "62fb90dfd4f69888f3eb4e9af60e4b9676189510f6324759cf925a6bee1ecd6d",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.028999996179538856,
+      "min_sampled_tine_to_beam_m": 0.06249999617953894,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7897839275707415,
+        "fr": 2.7897839275707415,
+        "rl": 2.7897839275707415,
+        "rr": 2.7897839275707415
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "180ab27491aae4a3a10fb05ee27241eb9d28820aee393698174cd05eb7e8dd8f",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.128496245608082,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L2-B4": {
+      "measured_horizontal_travel_m": 1.8820767642434406,
+      "peak_bottom_above_nominal_donor_m": 0.09466670932946486,
+      "peak_tilt_deg": 2.091309789151873e-06,
+      "max_carton_step_m": 0.005737633011641314,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.86,
+        7.34,
+        1.9109406034999996
+      ],
+      "final_center_m": [
+        46.86,
+        5.457923235756559,
+        0.7409991453087439
+      ],
+      "terminal_bottom_m": 0.3359992016420919,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.077301641753702,
+      "receiver_center_error_m": 0.007923235666463135,
+      "terminal_surface_error_m": 7.983579081161096e-07,
+      "terminal_min_separation_from_fork_m": 0.34779157983931785,
+      "pre_contact_chassis_approach_m": 2.229809823612145,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016433594274,
+      "concurrent_carton_motion_m": 1.077301641753702,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671776740246205,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238752219246,
+        "fr": 2.1432238752219246,
+        "rl": 2.1432237791802966,
+        "rr": 2.1432237791802975
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649155974,
+        "fr": 1.0000001649155974,
+        "rl": 1.0000001201038327,
+        "rr": 1.000000120103833
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.702410908390946,
+      "pallet_horizontal_travel_m": 1.8820767643335365,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670932946486,
+      "max_carton_slide_on_pallet_m": 5.971897101985759e-09,
+      "max_carton_relative_yaw_deg": 4.4260286632997256e-16,
+      "pallet_final_link_xyz_m": [
+        46.86,
+        5.457923235666463,
+        0.33599920173143505
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684552200387,
+      "maximum_loaded_travel_mast_m": 0.45581113313495436,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046314277113,
+      "lowering_base_travel_m": 0.00796566200239024,
+      "minimum_tine_to_any_shelf_m": 0.028999996179538856,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-0ee51873c4d2ff06",
+      "mode": "QNX",
+      "case": "F-N1-L2-B4",
+      "slot": "F-N1-L2-B4",
+      "world_sha256": "fadeb512f0579c6119d118e5f57b744ae833c9da659dfc3ed5d45b73cc0c3d5d",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.618,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666291061443,
+      "min_sampled_tine_to_board_m": 0.028999996179538856,
+      "min_sampled_tine_to_beam_m": 0.06249999617953894,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789457804566481,
+        "fr": 2.789457804566481,
+        "rl": 2.789457804566481,
+        "rr": 2.789457804566481
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "d2ce9ca6c7c8e1f2478678c3e61a546ee8701ff4137197172c6d3c955357354b",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.7925758067571977,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L2-B5": {
+      "measured_horizontal_travel_m": 1.8820784709122513,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        47.67,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        47.67,
+        5.4579215290877485,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450556,
+      "receiver_center_error_m": 0.007921529009281336,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.3477918264371363,
+      "pre_contact_chassis_approach_m": 2.2298098236035235,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560736,
+      "concurrent_carton_motion_m": 1.0773016418450556,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671776740359288,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238754125903,
+        "fr": 2.1432238754125885,
+        "rl": 2.1432237793739635,
+        "rr": 2.1432237793739635
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000164914848,
+        "fr": 1.0000001649148471,
+        "rl": 1.0000001201044837,
+        "rr": 1.0000001201044837
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682901,
+      "pallet_horizontal_travel_m": 1.8820784709907183,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.45716437878163e-09,
+      "max_carton_relative_yaw_deg": 4.250404766642624e-16,
+      "pallet_final_link_xyz_m": [
+        47.67,
+        5.4579215290092815,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.631668455123149,
+      "maximum_loaded_travel_mast_m": 0.4558111331428415,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046548455568,
+      "lowering_base_travel_m": 0.007965662012140662,
+      "minimum_tine_to_any_shelf_m": 0.0289999961795393,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000176243,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-a6c26b7b4d092a10",
+      "mode": "QNX",
+      "case": "F-N1-L2-B5",
+      "slot": "F-N1-L2-B5",
+      "world_sha256": "0da6b4b6f2f1865d1bf2b3e20c10b2ed867aa6ae8dc478c273819038b595229a",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.0289999961795393,
+      "min_sampled_tine_to_beam_m": 0.062499996179539385,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789783927569571,
+        "fr": 2.789783927569571,
+        "rl": 2.789783927569571,
+        "rr": 2.789783927569571
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "e8cdf068675f189c44077789cf346b88e589b2ef1c1fa13d13f53391e703b6dc",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.6103990430421966,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L3-B1": {
+      "measured_horizontal_travel_m": 1.8820408602369305,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120610112,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        44.43,
+        5.457959139763069,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0772066594803427,
+      "receiver_center_error_m": 0.007959139684481364,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.3478157071417961,
+      "pre_contact_chassis_approach_m": 2.229752466192843,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.0772066594803427,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854779,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1430349000535593,
+        "fr": 2.143034900053558,
+        "rl": 2.1430348168670443,
+        "rr": 2.1430348168670443
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001575700825,
+        "fr": 1.000000157570082,
+        "rl": 1.0000001187529226,
+        "rr": 1.0000001187529226
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139721263,
+      "pallet_horizontal_travel_m": 1.8820408603155183,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.448307090923534e-09,
+      "max_carton_relative_yaw_deg": 9.072065234224368e-16,
+      "pallet_final_link_xyz_m": [
+        44.43,
+        5.4579591396844815,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226813,
+      "maximum_loaded_travel_mast_m": 0.4558111332910827,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13654436788060043,
+      "lowering_base_travel_m": 0.00807506330823049,
+      "minimum_tine_to_any_shelf_m": 0.028999996663001237,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-e4433833590734cd",
+      "mode": "QNX",
+      "case": "F-N1-L3-B1",
+      "slot": "F-N1-L3-B1",
+      "world_sha256": "f8cc77c8e0cfb16fe48a5367c6736a8c83d43cf79327e8d2467442338991a80f",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.028999996663001237,
+      "min_sampled_tine_to_beam_m": 0.06249999666300132,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789508769831925,
+        "fr": 2.789508769831925,
+        "rl": 2.789508769831925,
+        "rr": 2.789508769831925
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "5d4b2f245a2477767e820319211371d57fe988541b2f6ae22ff1e29494f55609",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 5.128623718893795,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L3-B2": {
+      "measured_horizontal_travel_m": 1.8823140597892518,
+      "peak_bottom_above_nominal_donor_m": 0.09466671070164878,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737463506185907,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2864,
+        "receiver": 3281,
+        "receiver_left": 3281,
+        "receiver_right": 3281,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        45.24,
+        7.34,
+        3.110940603499999
+      ],
+      "final_center_m": [
+        45.24000000000026,
+        5.457685940210748,
+        0.7409991453087876
+      ],
+      "terminal_bottom_m": 0.3359992016423617,
+      "first_last_contact_s": {
+        "left": [
+          28.622,
+          53.222
+        ],
+        "right": [
+          28.622,
+          53.222
+        ],
+        "donor": [
+          0.015,
+          28.64
+        ],
+        "receiver": [
+          53.207,
+          86.0
+        ],
+        "receiver_left": [
+          53.207,
+          86.0
+        ],
+        "receiver_right": [
+          53.207,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0774155804218664,
+      "receiver_center_error_m": 0.007685940120859769,
+      "terminal_surface_error_m": 7.983576383319146e-07,
+      "terminal_min_separation_from_fork_m": 0.34763140139810755,
+      "pre_contact_chassis_approach_m": 2.230021866720703,
+      "loaded_interval_s": [
+        28.76,
+        36.800000000000004
+      ],
+      "loaded_chassis_motion_m": 1.077415582938797,
+      "concurrent_carton_motion_m": 1.0774155804218664,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4673949786930738,
+      "loaded_wheel_revolutions": {
+        "fl": 2.143450530718733,
+        "fr": 2.143450530718733,
+        "rl": 2.143450447543775,
+        "rr": 2.143450447543775
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001555235176,
+        "fr": 1.0000001555235176,
+        "rl": 1.0000001167192767,
+        "rr": 1.0000001167192767
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023934731180557,
+      "pallet_horizontal_travel_m": 1.88231405987914,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466671070164878,
+      "max_carton_slide_on_pallet_m": 5.948490728806662e-09,
+      "max_carton_relative_yaw_deg": 1.900759183828744e-15,
+      "pallet_final_link_xyz_m": [
+        45.24,
+        5.45768594012086,
+        0.3359992017314782
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455324561,
+      "maximum_loaded_travel_mast_m": 0.4558111332928755,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1368091664381419,
+      "lowering_base_travel_m": 0.008084783342186874,
+      "minimum_tine_to_any_shelf_m": 0.028999996663009675,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-d3990b2bfc4b00ae",
+      "mode": "QNX",
+      "case": "F-N1-L3-B2",
+      "slot": "F-N1-L3-B2",
+      "world_sha256": "5034566500f03ec8f24c7b55b280945222a6bd2d39d559064c90692595d620fe",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666428447834,
+      "min_sampled_tine_to_board_m": 0.028999996663009675,
+      "min_sampled_tine_to_beam_m": 0.06249999666300976,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789337864001615,
+        "fr": 2.789337864001615,
+        "rl": 2.789337864001615,
+        "rr": 2.789337864001615
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "0bfbd8fdf450a475400f99b52914ad05a1d9b6d32455c72c5eed306d0c676df5",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.584488112101507,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L3-B3": {
+      "measured_horizontal_travel_m": 1.8820408602371543,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120608047,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.05,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        46.04999999999999,
+        5.4579591397628455,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0772066594803444,
+      "receiver_center_error_m": 0.007959139684329486,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.3478157071416885,
+      "pre_contact_chassis_approach_m": 2.229752466192843,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.0772066594803444,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854708,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1430349000535682,
+        "fr": 2.1430349000535682,
+        "rl": 2.1430348168670568,
+        "rr": 2.1430348168670568
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001575700868,
+        "fr": 1.0000001575700868,
+        "rl": 1.0000001187529286,
+        "rr": 1.0000001187529286
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139719051,
+      "pallet_horizontal_travel_m": 1.8820408603156702,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.448243134703404e-09,
+      "max_carton_relative_yaw_deg": 1.6617481186416303e-14,
+      "pallet_final_link_xyz_m": [
+        46.05,
+        5.45795913968433,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226814,
+      "maximum_loaded_travel_mast_m": 0.4558111332910826,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13654436788060664,
+      "lowering_base_travel_m": 0.008075063305411412,
+      "minimum_tine_to_any_shelf_m": 0.028999996663000793,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-f8fbcd203c6ee5dc",
+      "mode": "QNX",
+      "case": "F-N1-L3-B3",
+      "slot": "F-N1-L3-B3",
+      "world_sha256": "f0bb6710333814003662efd3fa3f735475b845128eb4892558d04981b25c9527",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.028999996663000793,
+      "min_sampled_tine_to_beam_m": 0.06249999666300088,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7895087689227838,
+        "fr": 2.7895087689227838,
+        "rl": 2.7895087689227838,
+        "rr": 2.7895087689227838
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "5c6d11254b0e478b6e4ad9e2e8d3c0ad41b0790d751f90028441339fee29eb74",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 4.128496245608082,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L3-B4": {
+      "measured_horizontal_travel_m": 1.882314059789259,
+      "peak_bottom_above_nominal_donor_m": 0.09466671070164878,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737463506185963,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2864,
+        "receiver": 3281,
+        "receiver_left": 3281,
+        "receiver_right": 3281,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        46.86,
+        7.34,
+        3.110940603499999
+      ],
+      "final_center_m": [
+        46.860000000000255,
+        5.457685940210741,
+        0.7409991453087876
+      ],
+      "terminal_bottom_m": 0.3359992016423617,
+      "first_last_contact_s": {
+        "left": [
+          28.622,
+          53.222
+        ],
+        "right": [
+          28.622,
+          53.222
+        ],
+        "donor": [
+          0.015,
+          28.64
+        ],
+        "receiver": [
+          53.207,
+          86.0
+        ],
+        "receiver_left": [
+          53.207,
+          86.0
+        ],
+        "receiver_right": [
+          53.207,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0774155804218664,
+      "receiver_center_error_m": 0.00768594012086421,
+      "terminal_surface_error_m": 7.983576383319146e-07,
+      "terminal_min_separation_from_fork_m": 0.3476314013981087,
+      "pre_contact_chassis_approach_m": 2.230021866720703,
+      "loaded_interval_s": [
+        28.76,
+        36.800000000000004
+      ],
+      "loaded_chassis_motion_m": 1.077415582938797,
+      "concurrent_carton_motion_m": 1.0774155804218664,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46739497869307645,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1434505307187335,
+        "fr": 2.143450530718732,
+        "rl": 2.1434504475437777,
+        "rr": 2.1434504475437777
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001555235178,
+        "fr": 1.0000001555235172,
+        "rl": 1.0000001167192778,
+        "rr": 1.0000001167192778
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023934731180645,
+      "pallet_horizontal_travel_m": 1.8823140598791355,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466671070164878,
+      "max_carton_slide_on_pallet_m": 5.948478293849329e-09,
+      "max_carton_relative_yaw_deg": 2.0362129454054566e-15,
+      "pallet_final_link_xyz_m": [
+        46.86,
+        5.457685940120864,
+        0.3359992017314782
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.8316684553245617,
+      "maximum_loaded_travel_mast_m": 0.4558111332928754,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13680916643813745,
+      "lowering_base_travel_m": 0.008084783342014568,
+      "minimum_tine_to_any_shelf_m": 0.028999996663010563,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526807,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-56a6a73ee5bb58bf",
+      "mode": "QNX",
+      "case": "F-N1-L3-B4",
+      "slot": "F-N1-L3-B4",
+      "world_sha256": "a10fc6ee8888ee11b06f360917e73fb00696413058489ef1d156393f1acfe9dd",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666428447834,
+      "min_sampled_tine_to_board_m": 0.028999996663010563,
+      "min_sampled_tine_to_beam_m": 0.06249999666301065,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7893378640904194,
+        "fr": 2.7893378640904194,
+        "rl": 2.7893378640904194,
+        "rr": 2.7893378640904194
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "7c754f1a307578a380701d7705b8d0e7c355d443a0051df975cd71232ed14cb0",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.7925758067571977,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N1-L3-B5": {
+      "measured_horizontal_travel_m": 1.8820408602369447,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120610112,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        47.67,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        47.67,
+        5.457959139763055,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.07720665948034,
+      "receiver_center_error_m": 0.007959139684540872,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.347815707141837,
+      "pre_contact_chassis_approach_m": 2.229752466192844,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.07720665948034,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854735,
+      "loaded_wheel_revolutions": {
+        "fl": 2.14303490005356,
+        "fr": 2.1430349000535585,
+        "rl": 2.1430348168670466,
+        "rr": 2.1430348168670466
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001575700828,
+        "fr": 1.0000001575700823,
+        "rl": 1.000000118752924,
+        "rr": 1.000000118752924
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139721236,
+      "pallet_horizontal_travel_m": 1.8820408603154588,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.44822182126178e-09,
+      "max_carton_relative_yaw_deg": 7.329745130411745e-16,
+      "pallet_final_link_xyz_m": [
+        47.67,
+        5.457959139684541,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226814,
+      "maximum_loaded_travel_mast_m": 0.4558111332910827,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1365443678806022,
+      "lowering_base_travel_m": 0.008075063308224273,
+      "minimum_tine_to_any_shelf_m": 0.028999996663001237,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000176243,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-62e2a67ec0d2a463",
+      "mode": "QNX",
+      "case": "F-N1-L3-B5",
+      "slot": "F-N1-L3-B5",
+      "world_sha256": "b98be13e7f72dc753102fc450a399e39d934a1e37a037c3efc9422c75f91b00b",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.028999996663001237,
+      "min_sampled_tine_to_beam_m": 0.06249999666300132,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789508769821424,
+        "fr": 2.789508769821424,
+        "rl": 2.789508769821424,
+        "rr": 2.789508769821424
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "96db03500b153d5259b3c14aba2dd05e855174366f9fe9867e3b41a23d59b936",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.6103990430421966,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L1-B1": {
+      "measured_horizontal_travel_m": 1.8822294262475259,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999911,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        49.85,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        49.85,
+        5.457770573752474,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639614,
+      "receiver_center_error_m": 0.007770573674109826,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379876,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639614,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502310101547,
+      "loaded_wheel_revolutions": {
+        "fl": 3.74480234753928,
+        "fr": 3.744802347539281,
+        "rl": 3.744802168336273,
+        "rr": 3.744802168336273
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314421112,
+        "fr": 1.0000001314421116,
+        "rl": 1.0000000835883092,
+        "rr": 1.0000000835883092
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738164,
+      "pallet_horizontal_travel_m": 1.8822294263258899,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999911,
+      "max_carton_slide_on_pallet_m": 5.431348174755578e-09,
+      "max_carton_relative_yaw_deg": 3.363737002845259e-16,
+      "pallet_final_link_xyz_m": [
+        49.85,
+        5.45777057367411,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.4616684547480546,
+      "maximum_loaded_travel_mast_m": 0.45500000068574803,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684297734250084,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.028999995912282084,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999524675,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-7f87afdc98982be1",
+      "mode": "QNX",
+      "case": "F-N2-L1-B1",
+      "slot": "F-N2-L1-B1",
+      "world_sha256": "e3e1f2a6637577f89586f32a63f5fd68f77db26393cdf7aa01e922210479f0b0",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.028999995912282084,
+      "min_sampled_tine_to_beam_m": 0.062499995912282114,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.91254788644891,
+        "fr": 2.91254788644891,
+        "rl": 2.91254788644891,
+        "rr": 2.91254788644891
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "db7668ecd607d0c4dc4ded71567c7264a16de48d1c2749bf624ea80a66fc130e",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L1-B2": {
+      "measured_horizontal_travel_m": 1.8822294281853909,
+      "peak_bottom_above_nominal_donor_m": 0.09466670613281597,
+      "peak_tilt_deg": 0.00017046633710824418,
+      "max_carton_step_m": 0.005737503062167728,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        50.66,
+        7.34,
+        0.7409406034999996
+      ],
+      "final_center_m": [
+        50.66,
+        5.457770571814609,
+        0.7409991453087709
+      ],
+      "terminal_bottom_m": 0.3359992016422668,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.882342710666518,
+      "receiver_center_error_m": 0.007770571724626585,
+      "terminal_surface_error_m": 7.983577332004721e-07,
+      "terminal_min_separation_from_fork_m": 0.34768881241828004,
+      "pre_contact_chassis_approach_m": 2.229946964339093,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823428359698822,
+      "concurrent_carton_motion_m": 1.882342710666518,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502536950487,
+      "loaded_wheel_revolutions": {
+        "fl": 3.7448025789632786,
+        "fr": 3.7448025789632786,
+        "rl": 3.744802398362639,
+        "rr": 3.744802398362638
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314449931,
+        "fr": 1.0000001314449931,
+        "rl": 1.0000000832179747,
+        "rr": 1.0000000832179745
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942700457,
+      "pallet_horizontal_travel_m": 1.882229428275373,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670613281597,
+      "max_carton_slide_on_pallet_m": 5.902265452657126e-09,
+      "max_carton_relative_yaw_deg": 1.543802583612867e-16,
+      "pallet_final_link_xyz_m": [
+        50.66,
+        5.457770571724627,
+        0.33599920173146197
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.46166845439586346,
+      "maximum_loaded_travel_mast_m": 0.4550000007108864,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684295992839957,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228203,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-33b6f5c418e7ea9e",
+      "mode": "QNX",
+      "case": "F-N2-L1-B2",
+      "slot": "F-N2-L1-B2",
+      "world_sha256": "6eb4b0c42853eb3fe9114406e3d62a83fbbb370c73213d0958820a5cfdeefeba",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.448,
+      "difference_from_bare_survey_m": 0.10700000000000004,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665971486227,
+      "min_sampled_tine_to_board_m": 0.02899999591228203,
+      "min_sampled_tine_to_beam_m": 0.06249999591228206,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125476451393157,
+        "fr": 2.9125476451393157,
+        "rl": 2.9125476451393157,
+        "rr": 2.9125476451393157
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "f82a7b1f6cb49ef5abc4cf7680824dc09b9232671bbf08f70147def092f2b17e",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L1-B3": {
+      "measured_horizontal_travel_m": 1.8822294262475339,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999905,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        51.47,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        51.47,
+        5.457770573752466,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639614,
+      "receiver_center_error_m": 0.007770573674109826,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379816,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639614,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46731502310101725,
+      "loaded_wheel_revolutions": {
+        "fl": 3.74480234753929,
+        "fr": 3.7448023475392893,
+        "rl": 3.7448021683362787,
+        "rr": 3.744802168336277
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000131442114,
+        "fr": 1.0000001314421139,
+        "rl": 1.0000000835883107,
+        "rr": 1.0000000835883103
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738111,
+      "pallet_horizontal_travel_m": 1.8822294263258899,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999905,
+      "max_carton_slide_on_pallet_m": 5.4313410739337285e-09,
+      "max_carton_relative_yaw_deg": 8.328118673264238e-16,
+      "pallet_final_link_xyz_m": [
+        51.47,
+        5.45777057367411,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.46166845474805457,
+      "maximum_loaded_travel_mast_m": 0.455000000685748,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684297734250617,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228214,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-d2951c49958f53c1",
+      "mode": "QNX",
+      "case": "F-N2-L1-B3",
+      "slot": "F-N2-L1-B3",
+      "world_sha256": "aaf2aa29c49fd1e479b5f6ac4f6fdfcce4c637335bbcc4300ba9308da73a9836",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.02899999591228214,
+      "min_sampled_tine_to_beam_m": 0.06249999591228217,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125478864877272,
+        "fr": 2.9125478864877272,
+        "rl": 2.9125478864877272,
+        "rr": 2.9125478864877272
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "6d2f770f7f94b4768e7f4fd2ff2361ec1ef83d6290e63c90b507ab16e44632fa",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L1-B4": {
+      "measured_horizontal_travel_m": 1.8822294281853837,
+      "peak_bottom_above_nominal_donor_m": 0.09466670613281597,
+      "peak_tilt_deg": 0.00017046633710824418,
+      "max_carton_step_m": 0.005737503062167728,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        52.28,
+        7.34,
+        0.7409406034999996
+      ],
+      "final_center_m": [
+        52.28,
+        5.457770571814616,
+        0.7409991453087709
+      ],
+      "terminal_bottom_m": 0.3359992016422668,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.882342710666518,
+      "receiver_center_error_m": 0.007770571724626585,
+      "terminal_surface_error_m": 7.983577332004721e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888124182884,
+      "pre_contact_chassis_approach_m": 2.229946964339093,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.882342835969884,
+      "concurrent_carton_motion_m": 1.882342710666518,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4673150253695102,
+      "loaded_wheel_revolutions": {
+        "fl": 3.744802578963273,
+        "fr": 3.7448025789632733,
+        "rl": 3.744802398362633,
+        "rr": 3.7448023983626317
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000131444991,
+        "fr": 1.000000131444991,
+        "rl": 1.0000000832179723,
+        "rr": 1.0000000832179718
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942700528,
+      "pallet_horizontal_travel_m": 1.882229428275373,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670613281597,
+      "max_carton_slide_on_pallet_m": 5.902267222652807e-09,
+      "max_carton_relative_yaw_deg": 1.2295671694401636e-16,
+      "pallet_final_link_xyz_m": [
+        52.28,
+        5.457770571724627,
+        0.33599920173146197
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.46166845439586335,
+      "maximum_loaded_travel_mast_m": 0.4550000007108865,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684295992840045,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.02899999591228214,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-6aada443cfa91549",
+      "mode": "QNX",
+      "case": "F-N2-L1-B4",
+      "slot": "F-N2-L1-B4",
+      "world_sha256": "727f3a1235c1b1233c0042158dd4c669a5074d5944a6f1a7f0a62f91b1f72c82",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.448,
+      "difference_from_bare_survey_m": 0.10700000000000004,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665971486227,
+      "min_sampled_tine_to_board_m": 0.02899999591228214,
+      "min_sampled_tine_to_beam_m": 0.06249999591228217,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.9125476450932295,
+        "fr": 2.9125476450932295,
+        "rl": 2.9125476450932295,
+        "rr": 2.9125476450932295
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "176639ddda1e7912951ac7a698fc1930a6f104a0e2a5d54cc3f398611bfdb5b6",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L1-B5": {
+      "measured_horizontal_travel_m": 1.882229426247533,
+      "peak_bottom_above_nominal_donor_m": 0.09466670674999905,
+      "peak_tilt_deg": 0.00020206316999552218,
+      "max_carton_step_m": 0.005737503022093407,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1274,
+        "right": 1274,
+        "donor": 1308,
+        "receiver": 6023,
+        "receiver_left": 6023,
+        "receiver_right": 6023,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8599,
+        "wheel_fr": 8599,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        53.09,
+        7.34,
+        0.6909406034999995
+      ],
+      "final_center_m": [
+        53.09,
+        5.457770573752467,
+        0.6909991440723777
+      ],
+      "terminal_bottom_m": 0.33599920164305047,
+      "first_last_contact_s": {
+        "left": [
+          13.062,
+          25.802
+        ],
+        "right": [
+          13.062,
+          25.802
+        ],
+        "donor": [
+          0.015,
+          13.08
+        ],
+        "receiver": [
+          25.787,
+          86.0
+        ],
+        "receiver_left": [
+          25.787,
+          86.0
+        ],
+        "receiver_right": [
+          25.787,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8823426943639614,
+      "receiver_center_error_m": 0.007770573674109826,
+      "terminal_surface_error_m": 7.983569495495502e-07,
+      "terminal_min_separation_from_fork_m": 0.3476888137379828,
+      "pre_contact_chassis_approach_m": 2.229946837240644,
+      "loaded_interval_s": [
+        13.200000000000001,
+        25.66
+      ],
+      "loaded_chassis_motion_m": 1.8823427196489328,
+      "concurrent_carton_motion_m": 1.8823426943639614,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4673150231010146,
+      "loaded_wheel_revolutions": {
+        "fl": 3.744802347539285,
+        "fr": 3.744802347539285,
+        "rl": 3.744802168336278,
+        "rr": 3.7448021683362778
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001314421127,
+        "fr": 1.0000001314421127,
+        "rl": 1.0000000835883105,
+        "rr": 1.0000000835883105
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023977942738178,
+      "pallet_horizontal_travel_m": 1.8822294263258899,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670674999905,
+      "max_carton_slide_on_pallet_m": 5.431341959090696e-09,
+      "max_carton_relative_yaw_deg": 1.0976306263718989e-15,
+      "pallet_final_link_xyz_m": [
+        53.09,
+        5.45777057367411,
+        0.3359992017314109
+      ],
+      "tier": 1,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 0.336,
+      "maximum_measured_mast_m": 0.4616684547480546,
+      "maximum_loaded_travel_mast_m": 0.455000000685748,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13684297734250617,
+      "lowering_base_travel_m": 0.0,
+      "minimum_tine_to_any_shelf_m": 0.028999995912282084,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000176954,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-c57e1f48adc99c0c",
+      "mode": "QNX",
+      "case": "F-N2-L1-B5",
+      "slot": "F-N2-L1-B5",
+      "world_sha256": "1affcb9c73f2dbfb37714ba58b06fe827caa760cae90ea7d14710c59071334fd",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 0.336,
+      "source_bottom_m": 0.44799999999999995,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366665932201768,
+      "min_sampled_tine_to_board_m": 0.028999995912282084,
+      "min_sampled_tine_to_beam_m": 0.062499995912282114,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.912547886456835,
+        "fr": 2.912547886456835,
+        "rl": 2.912547886456835,
+        "rr": 2.912547886456835
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "8351c175388cd67c5b52cb81f99b757733a653135efd7195a03b5d2eaf115c5c",
+      "board_level": 1,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L2-B1": {
+      "measured_horizontal_travel_m": 1.8820784709122513,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        49.85,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        49.85,
+        5.4579215290877485,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450565,
+      "receiver_center_error_m": 0.007921529009278672,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.3477918264371327,
+      "pre_contact_chassis_approach_m": 2.2298098236035244,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560736,
+      "concurrent_carton_motion_m": 1.0773016418450565,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671776740359226,
+      "loaded_wheel_revolutions": {
+        "fl": 2.143223875412587,
+        "fr": 2.1432238754125863,
+        "rl": 2.1432237793739692,
+        "rr": 2.1432237793739675
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649148464,
+        "fr": 1.000000164914846,
+        "rl": 1.0000001201044861,
+        "rr": 1.0000001201044857
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682905,
+      "pallet_horizontal_travel_m": 1.882078470990721,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.457166163609332e-09,
+      "max_carton_relative_yaw_deg": 6.548698953339494e-16,
+      "pallet_final_link_xyz_m": [
+        49.85,
+        5.457921529009279,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684551231493,
+      "maximum_loaded_travel_mast_m": 0.4558111331428416,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046548455656,
+      "lowering_base_travel_m": 0.007965662012140662,
+      "minimum_tine_to_any_shelf_m": 0.028999996179539078,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-e80cabaa9c570a35",
+      "mode": "QNX",
+      "case": "F-N2-L2-B1",
+      "slot": "F-N2-L2-B1",
+      "world_sha256": "1d75071bb2b43a4c708b0d37864afc01e50a49dc2c3057b966191f6b99c33382",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.028999996179539078,
+      "min_sampled_tine_to_beam_m": 0.06249999617953916,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789783927574589,
+        "fr": 2.789783927574589,
+        "rl": 2.789783927574589,
+        "rr": 2.789783927574589
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "d8441b2f747d6fa400a4f0d4a3a8428e2454ae20e963d8f7b4f38bb88d509b89",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L2-B2": {
+      "measured_horizontal_travel_m": 1.8820767642434415,
+      "peak_bottom_above_nominal_donor_m": 0.09466670932946486,
+      "peak_tilt_deg": 2.091309789151873e-06,
+      "max_carton_step_m": 0.0057376330116412026,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        50.66,
+        7.34,
+        1.9109406034999996
+      ],
+      "final_center_m": [
+        50.66,
+        5.457923235756558,
+        0.7409991453087439
+      ],
+      "terminal_bottom_m": 0.3359992016420919,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.077301641753703,
+      "receiver_center_error_m": 0.007923235666462247,
+      "terminal_surface_error_m": 7.983579081161096e-07,
+      "terminal_min_separation_from_fork_m": 0.3477915798392848,
+      "pre_contact_chassis_approach_m": 2.229809823612146,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016433594291,
+      "concurrent_carton_motion_m": 1.077301641753703,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46717767402461785,
+      "loaded_wheel_revolutions": {
+        "fl": 2.143223875221923,
+        "fr": 2.1432238752219264,
+        "rl": 2.1432237791803015,
+        "rr": 2.143223779180301
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000164915595,
+        "fr": 1.0000001649155965,
+        "rl": 1.0000001201038333,
+        "rr": 1.000000120103833
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024109083908949,
+      "pallet_horizontal_travel_m": 1.8820767643335374,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670932946486,
+      "max_carton_slide_on_pallet_m": 5.9718953258250835e-09,
+      "max_carton_relative_yaw_deg": 4.674303295535811e-16,
+      "pallet_final_link_xyz_m": [
+        50.66,
+        5.457923235666462,
+        0.33599920173143505
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684552200387,
+      "maximum_loaded_travel_mast_m": 0.45581113313495436,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1367104631427729,
+      "lowering_base_travel_m": 0.007965662002389351,
+      "minimum_tine_to_any_shelf_m": 0.028999996179538856,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-8e5e4fddccfb69cd",
+      "mode": "QNX",
+      "case": "F-N2-L2-B2",
+      "slot": "F-N2-L2-B2",
+      "world_sha256": "e4493e7a9aa94a8284ee3cf2da506f48aac695c69c6a9e73a3e9f6e14ce67c57",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.618,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666291061443,
+      "min_sampled_tine_to_board_m": 0.028999996179538856,
+      "min_sampled_tine_to_beam_m": 0.06249999617953894,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789457804684496,
+        "fr": 2.789457804684496,
+        "rl": 2.789457804684496,
+        "rr": 2.789457804684496
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "0a49f935a63f77e1b1333949be82dc500062ff19482251d2862135db4c713435",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L2-B3": {
+      "measured_horizontal_travel_m": 1.8820784709122522,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        51.47,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        51.47,
+        5.457921529087748,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450574,
+      "receiver_center_error_m": 0.007921529009281336,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.34779182643713447,
+      "pre_contact_chassis_approach_m": 2.2298098236035235,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560745,
+      "concurrent_carton_motion_m": 1.0773016418450574,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671776740359306,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238754125983,
+        "fr": 2.143223875412598,
+        "rl": 2.1432237793739684,
+        "rr": 2.1432237793739684
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000164914851,
+        "fr": 1.0000001649148507,
+        "rl": 1.0000001201044852,
+        "rr": 1.0000001201044852
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682879,
+      "pallet_horizontal_travel_m": 1.8820784709907183,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.457162607699265e-09,
+      "max_carton_relative_yaw_deg": 7.15429645700664e-16,
+      "pallet_final_link_xyz_m": [
+        51.47,
+        5.4579215290092815,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684551231495,
+      "maximum_loaded_travel_mast_m": 0.4558111331428415,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046548455745,
+      "lowering_base_travel_m": 0.007965662012139774,
+      "minimum_tine_to_any_shelf_m": 0.028999996179539078,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-70884177f84a7d1c",
+      "mode": "QNX",
+      "case": "F-N2-L2-B3",
+      "slot": "F-N2-L2-B3",
+      "world_sha256": "4cfdac7ee365999081980bb8e8fe25bca8492b8ef39bc2e2562590363a365ba5",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.028999996179539078,
+      "min_sampled_tine_to_beam_m": 0.06249999617953916,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789783927561826,
+        "fr": 2.789783927561826,
+        "rl": 2.789783927561826,
+        "rr": 2.789783927561826
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "caa8df138682cc4eab7025970113d90c4df1597b0c155cc507e1250e55fd5273",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L2-B4": {
+      "measured_horizontal_travel_m": 1.8820767642434468,
+      "peak_bottom_above_nominal_donor_m": 0.09466670932946486,
+      "peak_tilt_deg": 2.091309789151873e-06,
+      "max_carton_step_m": 0.0057376330116412026,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        52.28,
+        7.34,
+        1.9109406034999996
+      ],
+      "final_center_m": [
+        52.28,
+        5.457923235756553,
+        0.7409991453087439
+      ],
+      "terminal_bottom_m": 0.3359992016420919,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.077301641753702,
+      "receiver_center_error_m": 0.007923235666462247,
+      "terminal_surface_error_m": 7.983579081161096e-07,
+      "terminal_min_separation_from_fork_m": 0.34779157983931247,
+      "pre_contact_chassis_approach_m": 2.229809823612146,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016433594282,
+      "concurrent_carton_motion_m": 1.077301641753702,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46717767402462673,
+      "loaded_wheel_revolutions": {
+        "fl": 2.143223875221925,
+        "fr": 2.143223875221924,
+        "rl": 2.143223779180306,
+        "rr": 2.143223779180307
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649155965,
+        "fr": 1.000000164915596,
+        "rl": 1.0000001201038362,
+        "rr": 1.0000001201038367
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024109083909433,
+      "pallet_horizontal_travel_m": 1.8820767643335374,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670932946486,
+      "max_carton_slide_on_pallet_m": 5.97189177306448e-09,
+      "max_carton_relative_yaw_deg": 4.462591703474878e-16,
+      "pallet_final_link_xyz_m": [
+        52.28,
+        5.457923235666462,
+        0.33599920173143505
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684552200384,
+      "maximum_loaded_travel_mast_m": 0.45581113313495436,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13671046314277824,
+      "lowering_base_travel_m": 0.00796566200239024,
+      "minimum_tine_to_any_shelf_m": 0.0289999961795393,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.3199999999952752,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-7c0f9fa6d991eeef",
+      "mode": "QNX",
+      "case": "F-N2-L2-B4",
+      "slot": "F-N2-L2-B4",
+      "world_sha256": "455b9a246a9d6ee825225cf1ef124ab36e06ac77efd4fe0275930385420a8232",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.618,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666291061443,
+      "min_sampled_tine_to_board_m": 0.0289999961795393,
+      "min_sampled_tine_to_beam_m": 0.062499996179539385,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7894578045856013,
+        "fr": 2.7894578045856013,
+        "rl": 2.7894578045856013,
+        "rr": 2.7894578045856013
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "5b89f2b5e71926a8337a2ae49f6f850d7b03bc6c859f91180584e6295167e3d0",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L2-B5": {
+      "measured_horizontal_travel_m": 1.8820784709122496,
+      "peak_bottom_above_nominal_donor_m": 0.09466670923767073,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737618454304023,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 1858,
+        "right": 1858,
+        "donor": 2262,
+        "receiver": 4485,
+        "receiver_left": 4485,
+        "receiver_right": 4485,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        53.09,
+        7.34,
+        1.8609406034999996
+      ],
+      "final_center_m": [
+        53.09,
+        5.45792152908775,
+        0.6909991440723506
+      ],
+      "terminal_bottom_m": 0.33599920164288277,
+      "first_last_contact_s": {
+        "left": [
+          22.602,
+          41.182
+        ],
+        "right": [
+          22.602,
+          41.182
+        ],
+        "donor": [
+          0.015,
+          22.62
+        ],
+        "receiver": [
+          41.167,
+          86.0
+        ],
+        "receiver_left": [
+          41.167,
+          86.0
+        ],
+        "receiver_right": [
+          41.167,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0773016418450556,
+      "receiver_center_error_m": 0.007921529009276895,
+      "terminal_surface_error_m": 7.98357117248738e-07,
+      "terminal_min_separation_from_fork_m": 0.34779182643713685,
+      "pre_contact_chassis_approach_m": 2.2298098236035244,
+      "loaded_interval_s": [
+        22.740000000000002,
+        30.78
+      ],
+      "loaded_chassis_motion_m": 1.0773016434560736,
+      "concurrent_carton_motion_m": 1.0773016418450556,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671776740359235,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1432238754125827,
+        "fr": 2.1432238754125845,
+        "rl": 2.143223779373963,
+        "rr": 2.143223779373963
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001649148447,
+        "fr": 1.0000001649148453,
+        "rl": 1.0000001201044832,
+        "rr": 1.0000001201044832
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7024113938682945,
+      "pallet_horizontal_travel_m": 1.8820784709907228,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466670923767073,
+      "max_carton_slide_on_pallet_m": 5.457169714082895e-09,
+      "max_carton_relative_yaw_deg": 1.0050621675500678e-15,
+      "pallet_final_link_xyz_m": [
+        53.09,
+        5.457921529009277,
+        0.33599920173138353
+      ],
+      "tier": 2,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 1.506,
+      "maximum_measured_mast_m": 1.6316684551231493,
+      "maximum_loaded_travel_mast_m": 0.4558111331428416,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1367104654845539,
+      "lowering_base_travel_m": 0.007965662012138885,
+      "minimum_tine_to_any_shelf_m": 0.028999996179538856,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000177664,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-0ff13a8a99b0c214",
+      "mode": "QNX",
+      "case": "F-N2-L2-B5",
+      "slot": "F-N2-L2-B5",
+      "world_sha256": "6826dd81852e03c582ed0aed42e4813bcdec553a0e401996937880a3cba18063",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 1.506,
+      "source_bottom_m": 1.6179999999999999,
+      "difference_from_bare_survey_m": 0.10699999999999998,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666180891814,
+      "min_sampled_tine_to_board_m": 0.028999996179538856,
+      "min_sampled_tine_to_beam_m": 0.06249999617953894,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789783927594354,
+        "fr": 2.789783927594354,
+        "rl": 2.789783927594354,
+        "rr": 2.789783927594354
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "1d78ddaf6cdd421a287ad33d669e8fe4d6c4d09911c878cf62b510b574fc78dd",
+      "board_level": 2,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L3-B1": {
+      "measured_horizontal_travel_m": 1.8820408602369358,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120610112,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        49.85,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        49.85,
+        5.457959139763064,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0772066594803462,
+      "receiver_center_error_m": 0.00795913968453199,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.3478157071418376,
+      "pre_contact_chassis_approach_m": 2.229752466192843,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.0772066594803462,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854779,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1430349000535727,
+        "fr": 2.1430349000535713,
+        "rl": 2.1430348168670568,
+        "rr": 2.1430348168670568
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000157570089,
+        "fr": 1.000000157570088,
+        "rl": 1.0000001187529286,
+        "rr": 1.0000001187529286
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139721232,
+      "pallet_horizontal_travel_m": 1.8820408603154677,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.448238697186697e-09,
+      "max_carton_relative_yaw_deg": 5.579500323118644e-16,
+      "pallet_final_link_xyz_m": [
+        49.85,
+        5.457959139684532,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226814,
+      "maximum_loaded_travel_mast_m": 0.4558111332910827,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13654436788060753,
+      "lowering_base_travel_m": 0.008075063308225161,
+      "minimum_tine_to_any_shelf_m": 0.028999996663000793,
+      "minimum_freight_to_neighbor_m": 0.1249999999999929,
+      "minimum_tine_to_neighbor_m": 0.31999999999525386,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.1249999999999929,
+      "run_id": "matrix-pick-bf87146015f7964e",
+      "mode": "QNX",
+      "case": "F-N2-L3-B1",
+      "slot": "F-N2-L3-B1",
+      "world_sha256": "d5a248f7503a80d0966cc6aa80ce4f15a9b4602b23f46aabc0f1d7babac12641",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.028999996663000793,
+      "min_sampled_tine_to_beam_m": 0.06249999666300088,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789508769815765,
+        "fr": 2.789508769815765,
+        "rl": 2.789508769815765,
+        "rr": 2.789508769815765
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "1e96d7d07cfd6c03a43f48830f0b3255fc611c48bd073aaee453fb38b9850144",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L3-B2": {
+      "measured_horizontal_travel_m": 1.8823140597892296,
+      "peak_bottom_above_nominal_donor_m": 0.09466671070164878,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737463506185628,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2864,
+        "receiver": 3281,
+        "receiver_left": 3281,
+        "receiver_right": 3281,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        50.66,
+        7.34,
+        3.110940603499999
+      ],
+      "final_center_m": [
+        50.66,
+        5.45768594021077,
+        0.7409991453087876
+      ],
+      "terminal_bottom_m": 0.3359992016423617,
+      "first_last_contact_s": {
+        "left": [
+          28.622,
+          53.222
+        ],
+        "right": [
+          28.622,
+          53.222
+        ],
+        "donor": [
+          0.015,
+          28.64
+        ],
+        "receiver": [
+          53.207,
+          86.0
+        ],
+        "receiver_left": [
+          53.207,
+          86.0
+        ],
+        "receiver_right": [
+          53.207,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.07741558042187,
+      "receiver_center_error_m": 0.007685940120877532,
+      "terminal_surface_error_m": 7.983576383319146e-07,
+      "terminal_min_separation_from_fork_m": 0.34763140139811954,
+      "pre_contact_chassis_approach_m": 2.230021866720703,
+      "loaded_interval_s": [
+        28.76,
+        36.800000000000004
+      ],
+      "loaded_chassis_motion_m": 1.077415582938798,
+      "concurrent_carton_motion_m": 1.07741558042187,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.467394978693072,
+      "loaded_wheel_revolutions": {
+        "fl": 2.143450530718733,
+        "fr": 2.143450530718732,
+        "rl": 2.1434504475437737,
+        "rr": 2.1434504475437732
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001555235167,
+        "fr": 1.0000001555235163,
+        "rl": 1.0000001167192754,
+        "rr": 1.000000116719275
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023934731180224,
+      "pallet_horizontal_travel_m": 1.8823140598791221,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466671070164878,
+      "max_carton_slide_on_pallet_m": 5.9485111462212625e-09,
+      "max_carton_relative_yaw_deg": 8.376171997271505e-16,
+      "pallet_final_link_xyz_m": [
+        50.66,
+        5.457685940120878,
+        0.3359992017314782
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.8316684553245617,
+      "maximum_loaded_travel_mast_m": 0.4558111332928754,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.1368091664381348,
+      "lowering_base_travel_m": 0.008084783343077717,
+      "minimum_tine_to_any_shelf_m": 0.028999996663010563,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-2416cc59562c1a8c",
+      "mode": "QNX",
+      "case": "F-N2-L3-B2",
+      "slot": "F-N2-L3-B2",
+      "world_sha256": "e333432f1cf003194b7e359d4a1c2a24119e1cfc2baf8a9d4e2daaf1d1e4f0bb",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666428447834,
+      "min_sampled_tine_to_board_m": 0.028999996663010563,
+      "min_sampled_tine_to_beam_m": 0.06249999666301065,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789337863548985,
+        "fr": 2.789337863548985,
+        "rl": 2.789337863548985,
+        "rr": 2.789337863548985
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "639123f0349b994ad63b994420ddd40d09a26da3c5b30d420dcf256170e48ec0",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L3-B3": {
+      "measured_horizontal_travel_m": 1.8820408602369492,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120610112,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        51.47,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        51.47,
+        5.457959139763051,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0772066594803444,
+      "receiver_center_error_m": 0.007959139684465377,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.34781570714178234,
+      "pre_contact_chassis_approach_m": 2.229752466192843,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.0772066594803444,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854797,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1430349000535664,
+        "fr": 2.1430349000535664,
+        "rl": 2.14303481686705,
+        "rr": 2.14303481686705
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001575700859,
+        "fr": 1.0000001575700859,
+        "rl": 1.0000001187529255,
+        "rr": 1.0000001187529255
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139721241,
+      "pallet_horizontal_travel_m": 1.8820408603155343,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.448297319188178e-09,
+      "max_carton_relative_yaw_deg": 3.478504239110548e-16,
+      "pallet_final_link_xyz_m": [
+        51.47,
+        5.4579591396844656,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226814,
+      "maximum_loaded_travel_mast_m": 0.4558111332910826,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13654436788060398,
+      "lowering_base_travel_m": 0.00807506330822605,
+      "minimum_tine_to_any_shelf_m": 0.02899999666300168,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.31999999999526096,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-aa4c8b345d1bc39d",
+      "mode": "QNX",
+      "case": "F-N2-L3-B3",
+      "slot": "F-N2-L3-B3",
+      "world_sha256": "14518d053dfe7cc8c4ba2d71b5d1fbf11d46d60d1ccc805c14704cd353f9d48f",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.02899999666300168,
+      "min_sampled_tine_to_beam_m": 0.06249999666300177,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.7895087698368473,
+        "fr": 2.7895087698368473,
+        "rl": 2.7895087698368473,
+        "rr": 2.7895087698368473
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "25537484595ac6247d44b8226aa3b1a7109cd3f64edf4fa27b59654c842ce993",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L3-B4": {
+      "measured_horizontal_travel_m": 1.8823140597892474,
+      "peak_bottom_above_nominal_donor_m": 0.09466671070164878,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737463506185851,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2864,
+        "receiver": 3281,
+        "receiver_left": 3281,
+        "receiver_right": 3281,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        52.28,
+        7.34,
+        3.110940603499999
+      ],
+      "final_center_m": [
+        52.27999999999974,
+        5.4576859402107525,
+        0.7409991453087876
+      ],
+      "terminal_bottom_m": 0.3359992016423617,
+      "first_last_contact_s": {
+        "left": [
+          28.622,
+          53.222
+        ],
+        "right": [
+          28.622,
+          53.222
+        ],
+        "donor": [
+          0.015,
+          28.64
+        ],
+        "receiver": [
+          53.207,
+          86.0
+        ],
+        "receiver_left": [
+          53.207,
+          86.0
+        ],
+        "receiver_right": [
+          53.207,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0774155804218726,
+      "receiver_center_error_m": 0.00768594012086421,
+      "terminal_surface_error_m": 7.983576383319146e-07,
+      "terminal_min_separation_from_fork_m": 0.34763140139810694,
+      "pre_contact_chassis_approach_m": 2.230021866720705,
+      "loaded_interval_s": [
+        28.76,
+        36.800000000000004
+      ],
+      "loaded_chassis_motion_m": 1.0774155829387988,
+      "concurrent_carton_motion_m": 1.0774155804218726,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.46739497869308,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1434505307187357,
+        "fr": 2.143450530718738,
+        "rl": 2.1434504475437763,
+        "rr": 2.1434504475437755
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001555235172,
+        "fr": 1.000000155523518,
+        "rl": 1.0000001167192756,
+        "rr": 1.0000001167192751
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023934731180437,
+      "pallet_horizontal_travel_m": 1.8823140598791355,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.09466671070164878,
+      "max_carton_slide_on_pallet_m": 5.948502273453682e-09,
+      "max_carton_relative_yaw_deg": 1.0557501364278915e-14,
+      "pallet_final_link_xyz_m": [
+        52.28,
+        5.457685940120864,
+        0.3359992017314782
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.8316684553245617,
+      "maximum_loaded_travel_mast_m": 0.4558111332928755,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13680916643813745,
+      "lowering_base_travel_m": 0.008084783342527047,
+      "minimum_tine_to_any_shelf_m": 0.028999996663009675,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.3199999999952752,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-110b506549abc422",
+      "mode": "QNX",
+      "case": "F-N2-L3-B4",
+      "slot": "F-N2-L3-B4",
+      "world_sha256": "eabf429af65721825fb87bc9203df52bdc5f84d436a0fd6c29c39559d3c6e174",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666428447834,
+      "min_sampled_tine_to_board_m": 0.028999996663009675,
+      "min_sampled_tine_to_beam_m": 0.06249999666300976,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789337863643607,
+        "fr": 2.789337863643607,
+        "rl": 2.789337863643607,
+        "rr": 2.789337863643607
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "5f63eb57c0ea360d20e06862e2314dc2dcf6d9edfe3ab5b16c4f04f9312064b7",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    },
+    "F-N2-L3-B5": {
+      "measured_horizontal_travel_m": 1.8820408602369385,
+      "peak_bottom_above_nominal_donor_m": 0.0946667105761172,
+      "peak_tilt_deg": 1.9090959104164224e-06,
+      "max_carton_step_m": 0.005737439120610112,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "left": 2460,
+        "right": 2460,
+        "donor": 2862,
+        "receiver": 3283,
+        "receiver_left": 3283,
+        "receiver_right": 3283,
+        "carton_on_pallet": 8602,
+        "wheel_fl": 8598,
+        "wheel_fr": 8598,
+        "wheel_rl": 8598,
+        "wheel_rr": 8598
+      },
+      "initial_center_m": [
+        53.09,
+        7.34,
+        3.0609406034999993
+      ],
+      "final_center_m": [
+        53.09,
+        5.457959139763061,
+        0.6909991440723358
+      ],
+      "terminal_bottom_m": 0.3359992016428466,
+      "first_last_contact_s": {
+        "left": [
+          28.602,
+          53.202
+        ],
+        "right": [
+          28.602,
+          53.202
+        ],
+        "donor": [
+          0.015,
+          28.62
+        ],
+        "receiver": [
+          53.187,
+          86.0
+        ],
+        "receiver_left": [
+          53.187,
+          86.0
+        ],
+        "receiver_right": [
+          53.187,
+          86.0
+        ],
+        "carton_on_pallet": [
+          0.021,
+          86.0
+        ],
+        "wheel_fl": [
+          0.033,
+          86.0
+        ],
+        "wheel_fr": [
+          0.033,
+          86.0
+        ],
+        "wheel_rl": [
+          0.033,
+          86.0
+        ],
+        "wheel_rr": [
+          0.033,
+          86.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.0772066594803436,
+      "receiver_center_error_m": 0.007959139684529326,
+      "terminal_surface_error_m": 7.983571534420086e-07,
+      "terminal_min_separation_from_fork_m": 0.347815707141825,
+      "pre_contact_chassis_approach_m": 2.229752466192844,
+      "loaded_interval_s": [
+        28.740000000000002,
+        36.78
+      ],
+      "loaded_chassis_motion_m": 1.077206662007625,
+      "concurrent_carton_motion_m": 1.0772066594803436,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.4671188954854726,
+      "loaded_wheel_revolutions": {
+        "fl": 2.1430349000535664,
+        "fr": 2.143034900053566,
+        "rl": 2.1430348168670528,
+        "rr": 2.1430348168670528
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000001575700859,
+        "fr": 1.0000001575700856,
+        "rl": 1.0000001187529268,
+        "rr": 1.0000001187529268
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7023917139721241,
+      "pallet_horizontal_travel_m": 1.8820408603154704,
+      "pallet_mass_kg": 4.0,
+      "peak_pallet_lift_m": 0.0946667105761172,
+      "max_carton_slide_on_pallet_m": 5.448241364546192e-09,
+      "max_carton_relative_yaw_deg": 1.4596105657894135e-15,
+      "pallet_final_link_xyz_m": [
+        53.09,
+        5.4579591396845295,
+        0.3359992017313691
+      ],
+      "tier": 3,
+      "receiving_shelf_top_m": 0.336,
+      "source_board_top_m": 2.706,
+      "maximum_measured_mast_m": 2.831668455226814,
+      "maximum_loaded_travel_mast_m": 0.4558111332910827,
+      "minimum_loaded_wheel_contact_count": 4,
+      "minimum_rack_clearance_while_lowering_m": 0.13654436788060575,
+      "lowering_base_travel_m": 0.008075063308222497,
+      "minimum_tine_to_any_shelf_m": 0.028999996663001237,
+      "minimum_freight_to_neighbor_m": 0.125,
+      "minimum_tine_to_neighbor_m": 0.32000000000177664,
+      "passive_inventory_pairs": 29,
+      "static_inventory_separation_m": 0.125,
+      "run_id": "matrix-pick-6b9d0d6f8e5bd174",
+      "mode": "QNX",
+      "case": "F-N2-L3-B5",
+      "slot": "F-N2-L3-B5",
+      "world_sha256": "b46f32614964e2a3f1ca0c004045af6aacd0bd2443e4bf4d7eb09fd186a77387",
+      "control_elf_sha256": "718933f1b6911d0a23e05b7750453d61ec705463faa5f9231addbbffbec53f79",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "RETRACT",
+        "TRAVEL_HEIGHT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "samples": 4300,
+      "step_s": 0.001,
+      "physics_steps": 86000,
+      "carton_mass_kg": 12.0,
+      "board_neighbor_count": 29,
+      "original_board_top_m": 2.706,
+      "source_bottom_m": 2.818,
+      "difference_from_bare_survey_m": 0.1070000000000002,
+      "channel_clearance_m": 0.09000000000000001,
+      "peak_carton_lift_m": 0.09366666314697802,
+      "min_sampled_tine_to_board_m": 0.028999996663001237,
+      "min_sampled_tine_to_beam_m": 0.06249999666300132,
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 2.789508769823752,
+        "fr": 2.789508769823752,
+        "rl": 2.789508769823752,
+        "rr": 2.789508769823752
+      },
+      "signed_registration_sha256": "4e66a07c3e9e04df4eb82bbb1eb585612b31a23b8c5cc9e14b4bb567e93607d2",
+      "trial_sha256": "2162ee6b0c9966fc5cbd6ef8da057c8198ca2d84e9cf80c9db2629b74cbc1cec",
+      "board_level": 3,
+      "free_body_names": [
+        "selected_carton",
+        "pallet"
+      ],
+      "bay_stock_count": 30,
+      "received_corridor_gap_m": 3.5850000000000004,
+      "truck_mass_kg": 84.0,
+      "maximum_mast_travel_m": 2.9,
+      "source_survey": "results/endurance-review/factory-square/shipping-stock-optics/camera.json"
+    }
+  },
+  "finer": {
+    "F-N2-L3-B5": {
+      "run_id": "matrix-pick-6f98f9897d4069b5",
+      "step_s": 0.0005,
+      "trial_sha256": "020ebcb553b6981d707d95117c75e5f74a7ff16c8a10e9f2342d81275b484eb5",
+      "final_carton_center_difference_m": 1.2753786502329742e-05
+    }
+  }
+}

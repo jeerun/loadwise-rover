@@ -1,0 +1,210 @@
+{
+  "schema": "loadwise-shipping-matrix-trial/1",
+  "model_id": "shipping-f-all-stock-pallet-reach-v1",
+  "run_id": "matrix-pick-3c2f40d806478231",
+  "case": "F-N1-L3-B1",
+  "slot": "F-N1-L3-B1",
+  "registration": {
+    "slot": "F-N1-L3-B1",
+    "tier": 3,
+    "rack_id": "f_rack_n1",
+    "board_top_m": 2.706,
+    "rack_front_y_m": 6.8,
+    "survey_center_m": [
+      44.43,
+      7.340000000000001,
+      2.956
+    ],
+    "carton_size_m": [
+      0.68,
+      0.79,
+      0.49
+    ],
+    "carton_center_m": [
+      44.43,
+      7.340000000000001,
+      3.0629999999999997
+    ],
+    "pallet_bottom_m": 2.707,
+    "initial_carton_bottom_m": 2.8179999999999996,
+    "source_bottom_m": 2.8179999999999996,
+    "channel_free_m": 0.09,
+    "pallet_present": true,
+    "approach_mast_m": 2.7,
+    "carry_mast_m": 2.825,
+    "travel_mast_m": 0.455,
+    "release_mast_m": 0.325,
+    "start_xy_m": [
+      44.43,
+      4.22
+    ],
+    "receiver_xy_m": [
+      44.43,
+      5.45
+    ],
+    "obstacles": [
+      {
+        "id": "f_sort_bed",
+        "kind": "roller",
+        "center_xy_m": [
+          50.74,
+          -0.65
+        ],
+        "size_m": [
+          4.6,
+          1.06,
+          0.88
+        ],
+        "original_center_xy_m": [
+          50.74,
+          4.38
+        ]
+      },
+      {
+        "id": "f_manifest",
+        "kind": "bench",
+        "center_xy_m": [
+          44.2,
+          -3.7
+        ],
+        "size_m": [
+          1.74,
+          0.82,
+          1.02
+        ],
+        "original_center_xy_m": [
+          46.3,
+          4.62
+        ]
+      },
+      {
+        "id": "f_stage_1",
+        "kind": "pallet",
+        "center_xy_m": [
+          47.7,
+          -2.82
+        ],
+        "size_m": [
+          1.2,
+          0.92,
+          1.02
+        ],
+        "original_center_xy_m": [
+          47.7,
+          -2.82
+        ]
+      },
+      {
+        "id": "f_stage_2",
+        "kind": "pallet",
+        "center_xy_m": [
+          49.4,
+          -2.82
+        ],
+        "size_m": [
+          1.2,
+          0.92,
+          0.83
+        ],
+        "original_center_xy_m": [
+          49.4,
+          -2.82
+        ]
+      },
+      {
+        "id": "f_stage_3",
+        "kind": "pallet",
+        "center_xy_m": [
+          51.1,
+          -2.82
+        ],
+        "size_m": [
+          1.2,
+          0.92,
+          1.02
+        ],
+        "original_center_xy_m": [
+          51.1,
+          -2.82
+        ]
+      }
+    ],
+    "obstacle_clearances_m": {
+      "f_sort_bed": 5.128623718893795,
+      "f_manifest": 6.755000000000001,
+      "f_stage_1": 6.272788953089369,
+      "f_stage_2": 7.081763992819868,
+      "f_stage_3": 8.169142014312152
+    },
+    "corridor_gap_m": 5.128623718893795
+  },
+  "mode": "QNX",
+  "engine": "Gazebo Sim 8 / DART",
+  "world_sha256": "f8cc77c8e0cfb16fe48a5367c6736a8c83d43cf79327e8d2467442338991a80f",
+  "plan_sha256": "42900b990504cb426b2ee1dd0d98fedecc64fca7afe32f12cfecd8d7cb8917ff",
+  "acceptance_sha256": "456f1633f7a2883bd4b2bb9de5ff51a14d959af4ad6f15faeac35b7c196fe553",
+  "samples": 4300,
+  "physics_steps": 86000,
+  "control_s": 0.02,
+  "step_s": 0.001,
+  "contact_packets": 42591,
+  "received_contact_packets": 552745,
+  "contact_retention": "First original packet per distinct nonempty collider-pair set per 10 ms of simulation",
+  "mass_readback_kg": {
+    "rover": {
+      "base": 17.32,
+      "mast_assembly": 60.0,
+      "fork": 6.0,
+      "knuckle_fl": 0.05,
+      "knuckle_fr": 0.05,
+      "knuckle_rl": 0.05,
+      "knuckle_rr": 0.05,
+      "wheel_fl": 0.12,
+      "wheel_fr": 0.12,
+      "wheel_rl": 0.12,
+      "wheel_rr": 0.12
+    },
+    "selected_carton": {
+      "parcel": 12.0
+    },
+    "pallet": {
+      "load": 4.0
+    }
+  },
+  "files": {
+    "actuation.json.gz": "f7207cbb80e147fedcd20cc8549f8b329358a7271df8b8ced1fad1bf5e913722",
+    "contact-packets.json.gz": "9b386a129fc3b52809f1ab680c100972ef5243c73ac42a2874b97b1878d03dbb",
+    "gravity.json": "bfc9f140d214a6b53b44e08c236c9212b88bb10a5ed6bc0473f9efa118046e7b",
+    "native.json": "202736c53f01eaf8091edf225f5422ac97e0b86b26df2cde6a0be6ad18213d68",
+    "poses.json.gz": "dba41e69ea3623974e3c02c80aa031518579a7c184941512a9e7ae890591371c",
+    "trace.csv": "f6996c455398fd186cd1d843c57b379e7dfdd920af501b720deed209b9145153",
+    "wire.json.gz": "97bdaa28a303fbe475da2ee9c80c5eeec3210724dd47cf84e4a130179a5a3190",
+    "world.sdf": "f8cc77c8e0cfb16fe48a5367c6736a8c83d43cf79327e8d2467442338991a80f"
+  },
+  "source_sha256_lf": {
+    "gazebo_bridge/shipping_matrix_pick.py": "56fd7441891cfbd7165a2b3a3c953460b6a5f3a51da307469c8fed2353df0a8f",
+    "gazebo_bridge/shipping_matrix_world.py": "a11b0a6a263a03f265108babe4eef6dada261e54309770418a346ef719c1e3db",
+    "gazebo_bridge/pallet_weight.py": "cfdb66d091b40b587aa213ea7d2e8be9ace0e9dc30c908573a3d5d524ee9456f",
+    "runtime/shipping_matrix.py": "b26bf61184bb9288fcbe4fe61086fa19a4a8f1e87d24b1414fe9761000ff4473",
+    "runtime/shipping_matrix.cpp": "c354aa129978fee5459adedbb41aeb4371b760fafe14188fed888fa58a153f82",
+    "operator_ui/static/shipping_f_optics.js": "ae4a7b83cd465c913296f762bd7d967600ec06acc5ac9558f198de8726c2eb5f",
+    "sim/shipping_f.json": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "gazebo_bridge/shipping_mobile_world.py": "cd839e9a63fd66f9970cf2d6ece8c1a3f4acbb6749731d344875b8b1f4ad4741",
+    "gazebo_bridge/shipping_pick_world.py": "917ad46ffc87599f6386695f5e515e8924a75cb3b7cd0f3bf31dc4e596c0fe1d",
+    "gazebo_bridge/shipping_pick.py": "ae2df42a02a87c6886aa19decf70bd179d7f32510fc6d27c7cf6cf2a23a5899a",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/mixed_floor.py": "293bb890b9a8b2bce7d2ba59fe6f7d27f804a61d06d6bf1c85704dd5435680ee",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "sim/parameters.py": "ec163b84366d388dcc767e9459be367a7b349009f3df5778cb0f3e01907c4a9e",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/balancing_scout.py": "75895e9daab0d3a2d37807433b1430d9a7e03f97c5a2d0986526a92a5cd77629",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "runtime/scout_qnx.py": "26dc7426057371670c2a297858415d94cb090a18892b08671ec8335e0b9c4c7d",
+    "runtime/takeover_qnx.py": "05243948a19e933c5e8e62a45fe381169c2e30a6468caa062ca0c28178af5ce1"
+  },
+  "host": "Windows-11-10.0.26300-SP0"
+}

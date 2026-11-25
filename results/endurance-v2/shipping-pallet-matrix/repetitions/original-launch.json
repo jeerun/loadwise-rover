@@ -1,0 +1,9 @@
+{
+  "schema": "loadwise-matrix-original-launch/1",
+  "jobs": 3,
+  "batch_exit_code": 1,
+  "last_stdout_or_stderr": "Failed acquisitions: F-N1-L1-B4, F-N1-L3-B1, F-N2-L2-B3",
+  "affected_slots": ["F-N1-L1-B4","F-N1-L3-B1","F-N2-L2-B3"],
+  "child_exit_codes": null,
+  "observation": "The initial batch launcher printed the affected slot names and returned 1. That revision did not retain numeric child exit codes. All three hosts wrote their complete trial manifests and each native SSH process returned zero after its 4300th reply. The independent physical gate checked the complete data from all three. Additional serial executions use Python's fault handler and record each launcher return code."
+}

@@ -1,0 +1,1747 @@
+{
+  "schema": "loadwise-shipping-matrix-mechanics/1",
+  "frame": "truck X forward, Y left, Z up",
+  "assumption": "Static analysis at raised pickup with the level, centered pallet deck contacting the tines. Friction, settling, tipping and drive outcomes are measured separately in Gazebo.",
+  "cases": [
+    {
+      "slot": "F-N1-L1-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L1-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5591849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          33.23321024417278,
+          0.0,
+          -8.59437159750094
+        ],
+        [
+          0.0,
+          48.8732337216728,
+          0.0
+        ],
+        [
+          -8.59437159750094,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.897423684022835,
+        8.028007076818296,
+        3.8582275990956605
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L1-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L1-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5591849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          33.23321024417278,
+          0.0,
+          -8.59437159750094
+        ],
+        [
+          0.0,
+          48.8732337216728,
+          0.0
+        ],
+        [
+          -8.59437159750094,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.897423684022835,
+        8.028007076818296,
+        3.8582275990956605
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L1-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L2-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L2-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8165849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          63.45438044417688,
+          0.0,
+          -25.70172549750095
+        ],
+        [
+          0.0,
+          79.09440392167689,
+          0.0
+        ],
+        [
+          -25.70172549750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.6688965175091526,
+        5.497457260726609,
+        2.6420556341350996
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L2-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L2-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8165849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          63.45438044417688,
+          0.0,
+          -25.70172549750095
+        ],
+        [
+          0.0,
+          79.09440392167689,
+          0.0
+        ],
+        [
+          -25.70172549750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.6688965175091526,
+        5.497457260726609,
+        2.6420556341350996
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L2-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L3-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L3-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0805849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          143.2534924441811,
+          0.0,
+          -43.24772949750096
+        ],
+        [
+          0.0,
+          158.89351592168114,
+          0.0
+        ],
+        [
+          -43.24772949750096,
+          0.0,
+          19.664450144167027
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.016852781363946,
+        4.154361884766429,
+        1.9965694508068859
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L3-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L3-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0805849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          143.2534924441811,
+          0.0,
+          -43.24772949750096
+        ],
+        [
+          0.0,
+          158.89351592168114,
+          0.0
+        ],
+        [
+          -43.24772949750096,
+          0.0,
+          19.664450144167027
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.016852781363946,
+        4.154361884766429,
+        1.9965694508068859
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N1-L3-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L1-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L1-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5591849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          33.23321024417278,
+          0.0,
+          -8.59437159750094
+        ],
+        [
+          0.0,
+          48.8732337216728,
+          0.0
+        ],
+        [
+          -8.59437159750094,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.897423684022835,
+        8.028007076818296,
+        3.8582275990956605
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L1-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L1-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5591849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          33.23321024417278,
+          0.0,
+          -8.59437159750094
+        ],
+        [
+          0.0,
+          48.8732337216728,
+          0.0
+        ],
+        [
+          -8.59437159750094,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.897423684022835,
+        8.028007076818296,
+        3.8582275990956605
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L1-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.5531849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          32.82663224417268,
+          0.0,
+          -8.134030597500939
+        ],
+        [
+          0.0,
+          48.4666557216727,
+          0.0
+        ],
+        [
+          -8.134030597500939,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 0.455,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        3.939696236792958,
+        8.115081098096743,
+        3.9000750201113736
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L2-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L2-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8165849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          63.45438044417688,
+          0.0,
+          -25.70172549750095
+        ],
+        [
+          0.0,
+          79.09440392167689,
+          0.0
+        ],
+        [
+          -25.70172549750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.6688965175091526,
+        5.497457260726609,
+        2.6420556341350996
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L2-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L2-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8165849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          63.45438044417688,
+          0.0,
+          -25.70172549750095
+        ],
+        [
+          0.0,
+          79.09440392167689,
+          0.0
+        ],
+        [
+          -25.70172549750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.6688965175091526,
+        5.497457260726609,
+        2.6420556341350996
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L2-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        0.8105849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          61.95268244417678,
+          0.0,
+          -25.24138449750095
+        ],
+        [
+          0.0,
+          77.5927059216768,
+          0.0
+        ],
+        [
+          -25.24138449750095,
+          0.0,
+          19.664450144167017
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 1.625,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.688651853599824,
+        5.538149777321862,
+        2.661612292357016
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L3-B1",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L3-B2",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0805849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          143.2534924441811,
+          0.0,
+          -43.24772949750096
+        ],
+        [
+          0.0,
+          158.89351592168114,
+          0.0
+        ],
+        [
+          -43.24772949750096,
+          0.0,
+          19.664450144167027
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.016852781363946,
+        4.154361884766429,
+        1.9965694508068859
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L3-B3",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L3-B4",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0805849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          143.2534924441811,
+          0.0,
+          -43.24772949750096
+        ],
+        [
+          0.0,
+          158.89351592168114,
+          0.0
+        ],
+        [
+          -43.24772949750096,
+          0.0,
+          19.664450144167027
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.016852781363946,
+        4.154361884766429,
+        1.9965694508068859
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    },
+    {
+      "slot": "F-N2-L3-B5",
+      "loaded_mass_kg": 100.0,
+      "loaded_com_m": [
+        0.1177650000000001,
+        0.0,
+        1.0745849999999204
+      ],
+      "loaded_inertia_kg_m2": [
+        [
+          140.628594444181,
+          0.0,
+          -42.78738849750096
+        ],
+        [
+          0.0,
+          156.26861792168103,
+          0.0
+        ],
+        [
+          -42.78738849750096,
+          0.0,
+          19.664450144167024
+        ]
+      ],
+      "support_centers_m": [
+        [
+          0.34,
+          0.22,
+          0.08
+        ],
+        [
+          0.34,
+          -0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          0.22,
+          0.08
+        ],
+        [
+          -0.34,
+          -0.22,
+          0.08
+        ]
+      ],
+      "max_carry_mast_m": 2.825,
+      "forward_rear_lateral_tip_acceleration_mps2": [
+        2.028113981444149,
+        4.177557975637416,
+        2.00771739787933
+      ],
+      "drive_acceleration_bound_mps2": 1.2,
+      "braking_acceleration_bound_mps2": 2.0,
+      "per_wheel_drive_torque_limit_nm": 2.4,
+      "per_wheel_brake_torque_limit_nm": 4.0
+    }
+  ]
+}

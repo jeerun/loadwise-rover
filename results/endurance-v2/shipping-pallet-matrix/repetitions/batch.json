@@ -1,0 +1,42 @@
+{
+  "schema": "loadwise-shipping-matrix-launcher/1",
+  "jobs": 1,
+  "processes": [
+    {
+      "slot": "F-N1-L1-B4",
+      "existing": false,
+      "exit_code": 0,
+      "elapsed_wall_s": 91.64567540001008,
+      "diagnostic": [
+        "DynamicFactory(): Unable to parse descriptor set"
+      ],
+      "stdout": [
+        "matrix-pick-a3e6f20b0e161ad6 F-N1-L1-B4 PARKED truck and carton y 3.865000394019051 5.457770571814611 raw contact records 38298"
+      ]
+    },
+    {
+      "slot": "F-N1-L3-B1",
+      "existing": false,
+      "exit_code": 0,
+      "elapsed_wall_s": 93.5664038999821,
+      "diagnostic": [
+        "DynamicFactory(): Unable to parse descriptor set"
+      ],
+      "stdout": [
+        "matrix-pick-3c2f40d806478231 F-N1-L3-B1 PARKED truck and carton y 3.864999448211295 5.457959139763069 raw contact records 42591"
+      ]
+    },
+    {
+      "slot": "F-N2-L2-B3",
+      "existing": false,
+      "exit_code": 0,
+      "elapsed_wall_s": 92.92151139999623,
+      "diagnostic": [
+        "DynamicFactory(): Unable to parse descriptor set"
+      ],
+      "stdout": [
+        "matrix-pick-84207cb96d19f8ef F-N2-L2-B3 PARKED truck and carton y 3.864999436905288 5.457921529087748 raw contact records 40789"
+      ]
+    }
+  ]
+}
