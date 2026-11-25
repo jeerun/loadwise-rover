@@ -1,5 +1,7 @@
 # Native QNX session and UDP integration
 
+The square route desk uses a dedicated SDP 8 binary. A worker thread answers route requests over Neutrino message passing. Its compiled graph is bound to the factory survey. For an open gate, closed aisle, incompatible station or stale input, the guest returns an ordered route or a hold reason. The host records the reply and elapsed host time separately from the guest decision interval. A different native program controls the moving carrier, latch and hoist at Shipping F. [186 recorded route decisions and source](../results/endurance-v2/square-dispatch/README.md) · [Physical door controller](../runtime/shipping_door.cpp)
+
 The archived LoadWise Rover portal records the SHA-256 of this manual at revision `c3d7676710dca40f732f481d3d1c5b72b9830591`. That version begins with the original session owner and build commands. The current manual also covers the later factory workcells. [Open the exact manual cited by the archived portal](QNX_RUNTIME.c3d7676.md)
 
 ## Dispatch and stationary workcells

@@ -43,6 +43,12 @@ jobs:
           python -m operator_ui.export_shipping_door --check
           node operator_ui/check_shipping_door.mjs --check
           node operator_ui/capture_shipping_tour.mjs --check
+          python -m sim.square_layout --check --negative
+          python -m gazebo_bridge.square_gauge --check
+          python -m gazebo_bridge.check_square_dispatch --check --negative
+          python -m operator_ui.export_factory_square --check
+          node operator_ui/check_factory_square.mjs --check
+          python -m isaac_bridge.capture_square_factory --check
           python -m isaac_bridge.capture_shipping_door --check
           python -m gazebo_bridge.battery_exchange_check --check --negative
           python -m runtime.check_battery_interlock --check --negative

@@ -1,5 +1,7 @@
 # Submission handoff
 
+Start with [the square factory floor](Factory-Square.html). Use the same pickup and shipping destination under two gate states to inspect the changed route. The equipment directory opens the physical workcells. The new Shipping F film runs for 18.76 seconds and supplements the 160-second English submission film. [Gate walkthrough](../results/endurance-review/shipping-door/tour/dispatch.mp4) · [Route decisions](../results/endurance-v2/square-dispatch/README.md)
+
 Extract the private kit and open [the factory control room](index.html#control-room). Choose a receiving station, switch to the 2D plan, and click the motion chart to inspect the native command and measured motion. The four-wheel delivery film and English captions follow the primary factory mission. [160-second factory film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
 
 For the floor-standing Scout, open the [articulated pickup](Industrial-Scout.html), [cable and ramp](Floor-Course.html), or [impact and steps](Recovery.html), or [vertical hop and landing](Recovery.html#hop). The titles identify which physical fixture and command producer each study uses.

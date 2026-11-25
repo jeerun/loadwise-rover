@@ -1,5 +1,7 @@
 # Next executable work
 
+Open the square factory, choose the carrier from Outbound to Shipping, and compare the open and closed gate. Review both width-gauge trials at the Scout entrance. The next distinct physical experiment is a driven, instrumented corner on the court detour. The square planner currently qualifies route connectivity and straight-aisle width. [Open the map](../submission/Factory-Square.html) · [Read the 186 native replies](../results/endurance-v2/square-dispatch/README.md)
+
 Open Shipping F and compare normal service against a jam, then inspect the obstruction test during closing. To acquire fresh results, build the registered door controller, connect to the team's QNX guest and run the plant with a new output directory. [Expanded factory map](../submission/Shipping-F.html) · [Door workcell commands](../results/endurance-v2/shipping-door/README.md)
 
 For the mobile service robot, check the native command journal, physical cassette contacts and wrong-ID refusal from a clean checkout with `python -m runtime.check_mobile_battery_qnx --check --negative`. Then compare its mobile side-loading cassette at deck height with the separate low-mounted, fixed exchange fixture. [Mobile study](../results/endurance-v2/mobile-battery/) · [Low-mounted fixture](../results/endurance-v2/battery-exchange/)

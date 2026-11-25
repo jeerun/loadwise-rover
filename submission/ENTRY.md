@@ -1,10 +1,12 @@
 # LoadWise Rover
 
-**Tagline.** Deliver the same 30 kg parts case through a tight factory turn, with QNX deciding how fast its carrier can move.
+**Tagline.** Choose a factory delivery and see how QNX routes the carrier, governs the load and clears the machine at the receiving end.
 
 **Category.** Robotics & Medical. [2:40 demonstration film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt) · [Offline factory dispatch desk](index.html#floor)
 
 ### What an engineer can do
+
+An operator needs a 30 kg case moved from Outbound E to Shipping F. In a 36 × 36 m virtual factory, select a vehicle and those two stations. An open gate gives the carrier a 6.70 m route. With the gate closed QNX selects a 47.40 m detour. Blocking the east access as well holds the job at origin. Open the separate physical gate replay to see the rover stop, the shutter rise and the mechanical lock engage before the loaded vehicle enters. Each request can be traced to the native decision and its own experiment. [Factory route desk](Factory-Square.html) · [Native planner outcomes](../results/endurance-v2/square-dispatch/report.json) · [Physical gate film](../results/endurance-review/shipping-door/tour/dispatch.mp4)
 
 The floor plan connects the production hall to a packing annex. In a recorded trial one loaded carrier crosses the entrance, a 12 mm cable cover and a 5% ramp while three other loaded vehicles wait in staging. Select a moment on the plan to inspect the request, the native QNX approval, the wheel efforts and the resulting motion. At 02:22 the film follows this crossing from a fixed camera inside packing. [Packing fleet replay](Packing-Fleet.html) · [World, measurements and command trace](../results/endurance-v2/portal-fleet/README.md)
 

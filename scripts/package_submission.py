@@ -29,6 +29,7 @@ MOVIE = "submission/LoadWise-Rover.mp4"
 FACTORY_MOVIE = "submission/Factory-Transfer.mp4"
 FACTORY_PAGE = "submission/index.html"
 SHIPPING_PAGE = "submission/Shipping-F.html"
+SQUARE_PAGE = "submission/Factory-Square.html"
 FIELD_MOVIE = "submission/LoadWise-Field-Report.mp4"
 FILM_RECEIPT = "submission/LoadWise-Rover.json"
 THUMBNAIL = "submission/thumbnail.png"
@@ -447,6 +448,16 @@ def expanded_assets(archive,prefix=""):
     if prefix+"results/endurance-v2/mobile-battery/report.json" in archive.namelist():
         studio_code += ("sim/mobile_battery.py","runtime/mobile_battery_qnx.py","runtime/check_mobile_battery_qnx.py","runtime/mobile_battery_timing.py",
                         "gazebo_bridge/mobile_battery.py","gazebo_bridge/check_mobile_battery.py")
+    if prefix+SQUARE_PAGE in archive.namelist():
+        studio_code += (SQUARE_PAGE, "sim/factory_square.json", "sim/square_equipment.json", "sim/square_layout.py",
+                        "gazebo_bridge/square_gauge.py", "gazebo_bridge/square_gauge_criteria.json",
+                        "runtime/square_dispatch.cpp", "runtime/square_dispatch.py",
+                        "gazebo_bridge/check_square_dispatch.py", "gazebo_bridge/square_dispatch_cases.json",
+                        "operator_ui/export_factory_square.py", "operator_ui/check_factory_square.mjs",
+                        "operator_ui/static/factory_square.html", "operator_ui/static/factory_square.css",
+                        "operator_ui/static/factory_square.js", "operator_ui/static/square_asset.js",
+                        "operator_ui/static/square_factory_optics.js", "isaac_bridge/capture_square_factory.py",
+                        "isaac_bridge/export_square_factory_stage.mjs")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -873,6 +884,49 @@ def mixed_floor_evidence(archive, files):
         verify_recorded_producer(archive,"operator_ui/capture_dispatch_tour.mjs",tour["producer_sha256_lf"])
     check(b'href="Mixed-Floor.html"' in archive.read(FACTORY_PAGE)
           and b"Mixed-Floor-3D.html#factory" in page,"Missing dispatch and three-vehicle navigation")
+
+
+def factory_entry(files):
+    return next(path for path in (SQUARE_PAGE, SHIPPING_PAGE, FACTORY_PAGE) if path in files)
+
+
+def square_factory_evidence(archive, files):
+    if SQUARE_PAGE not in files:
+        return
+    match = re.search(rb'<script id="records" type="text/plain">([A-Za-z0-9+/=]+)</script>', archive.read(SQUARE_PAGE))
+    check(match is not None, "Square factory map data missing")
+    data = json.loads(gzip.decompress(base64.b64decode(match[1],validate=True)))
+    physical = "results/endurance-v2/square-layout/"
+    native = "results/endurance-v2/square-dispatch/"
+    optics = "results/endurance-review/factory-square/"
+    report = json.loads(archive.read(native+"report.json"))
+    layout = json.loads(archive.read(physical+"survey.json"))
+    dispatch = data["dispatch"]
+    check(data["site"] == json.loads(archive.read("sim/factory_square.json"))
+          and data["shipping"]["squareFleet"]["inventory"] == json.loads(archive.read("sim/square_equipment.json"))
+          and layout["site_sha256"] == report["site_sha256"] == files["sim/factory_square.json"]["sha256"]
+          and layout["world_sha256"] == files[physical+"layout.sdf"]["sha256"], "Square map geometry registration differs")
+    check(dispatch["cases"] == report["cases"] and dispatch["run_id"] == report["run_id"]
+          and base64.b64decode(dispatch["raw_wire_b64"],validate=True) == archive.read(native+"wire.json.gz")
+          and len(dispatch["cases"]) == sum(report["counts"].values()), "Square map native decisions differ")
+    for name, expected in dispatch["files"].items():
+        check(files[native+name]["sha256"] == expected, "Changed square map source: "+name)
+    for gauge in ("narrow","wide"):
+        folder = physical+gauge+"/"
+        trial = json.loads(archive.read(folder+"trial.json"))
+        check(trial["site_sha256"] == layout["site_sha256"] and trial["case"] == gauge
+              and trial["trace_sha256"] == files[folder+"trace.csv"]["sha256"]
+              and trial["contact_sha256"] == files[folder+"contact-packets.json.gz"]["sha256"], "Changed Scout door gauge")
+    browser = json.loads(archive.read(optics+"browser/browser.json"))
+    photo = json.loads(archive.read(optics+"isaac/camera.json"))
+    check(browser["html_sha256"] == photo["source_page_sha256"] == files[SQUARE_PAGE]["sha256"]
+          and browser["run_id"] == report["run_id"] and browser["site_sha256"] == report["site_sha256"]
+          and browser["inventory_sha256"] == layout["inventory_sha256"] and browser["wire_sha256"] == report["wire_sha256"],
+          "Square map images reference different planning or geometry evidence")
+    for member, view in browser["views"].items():
+        check(view["sha256"] == files[optics+"browser/"+member]["sha256"], "Changed square map screenshot: "+member)
+    for view in photo["views"].values():
+        check(view["sha256"] == files[optics+"isaac/"+view["file"]]["sha256"], "Changed square factory photograph")
 
 
 def shipping_door_evidence(archive, files):
@@ -1476,7 +1530,8 @@ def verify(path):
         mixed_floor_evidence(outer, files)
         mobile_battery_evidence(outer, files)
         shipping_door_evidence(outer, files)
-        entry = SHIPPING_PAGE if SHIPPING_PAGE in files else FACTORY_PAGE
+        square_factory_evidence(outer, files)
+        entry = factory_entry(files)
         check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
               and manifest["entry"]==entry, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))
@@ -1635,7 +1690,7 @@ def package(destination):
                 files[SOURCE] = dict(bytes=facts["bytes"],sha256=facts["sha256"])
                 manifest = dict(schema="loadwise-submission-kit/1",private_source_revision=revision,
                                 source_file_count=facts["files"],film_seconds=video_duration(source.read("loadwise-rover/"+MOVIE)),
-                                entry=SHIPPING_PAGE if SHIPPING_PAGE in files else FACTORY_PAGE, recommended_film=dict(path=FACTORY_MOVIE,
+                                entry=factory_entry(files), recommended_film=dict(path=FACTORY_MOVIE,
                                     seconds=video_duration(source.read("loadwise-rover/"+FACTORY_MOVIE))),
                                 files=files)
                 outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())

@@ -1,5 +1,7 @@
 # Judge’s guide · Robotics & Medical
 
+The operator's job is to move material from one station to another. On the square factory plan, compare an open shipping gate with a closed one, then follow the gate replay to the actual command that lets the rover pass. The plan shows eight items of equipment and their roles. Each workcell links its physical measurements to a named trial. [Factory route desk](../submission/Factory-Square.html) · [Native route study](../results/endurance-v2/square-dispatch/README.md)
+
 Open Shipping F and look along the aisle as the loaded carrier approaches the closed transfer portal. The lock has to engage before QNX issues `CROSS`. Compare that passage with a mechanically jammed leaf, then watch the door respond when a separate test bar enters the light curtain during closing. Use the 2D plan to see when the vehicle tail clears the opening. [Expanded factory and recorded trials](../submission/Shipping-F.html) · [Measured states and native decisions](../results/endurance-v2/shipping-door/README.md)
 
 **Start with the mobile battery exchange.** At 17.78 s the station governor authorized departure. Follow the independently simulated incoming cassette onto the vehicle and compare the wrong-ID trial. The same two native decision services answered in both runs. Open the command journal and compare the host's wheel request, QNX approval and measured vehicle speed at the selected sample. [Mobile carrier replay](../submission/Mobile-Battery.html) · [QNX and contact audit](../results/endurance-v2/mobile-battery/native-audit.json)

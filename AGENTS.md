@@ -2,6 +2,8 @@
 
 ## Factory dispatch baseline
 
+The primary floor is `submission/Factory-Square.html`. Preserve the metre frame and the northern bank registration in `sim/factory_square.json`, and retain the original E/F world and source poses. Rebuild QNX route admissions after changing the survey. Use `python -m sim.square_layout --check --negative`, `python -m gazebo_bridge.square_gauge --check` and `python -m gazebo_bridge.check_square_dispatch --check --negative` before regenerating square map assets.
+
 The E–F opening, actuator travel and Shipping F fixture footprints come from `sim/shipping_f.json`. Each recorded trial has its own site, world and source snapshots. Register geometry or controller changes under a fresh run ID. Run `python -m gazebo_bridge.check_shipping_door --check --negative` and `python -m runtime.check_shipping_door_qnx --check --negative` before associating a result with the new plant. The historical A–E dispatch tour identifies its own survey revision.
 
 The mixed-floor desk uses a single Gazebo recording of the forklift, loaded carrier, empty balancing Scout and free pallet. QNX approves forklift drive and steering. Mast actuation, parked-carrier hold and Scout balance are host functions. The native trial and both optical pages share a run ID. Reproduce the physical audit with `python -m gazebo_bridge.mixed_floor_check --check --negative`. Verify the offline pages with `python operator_ui/export_mixed_floor.py --check`, `python operator_ui/export_mixed_orbit.py --check`, `node operator_ui/check_mixed_floor.mjs --check` and `node operator_ui/check_mixed_orbit.mjs --check`. [Mixed-floor inputs](results/endurance-v2/mixed-floor/) · [Camera receipt](results/endurance-review/mixed-floor/camera.json)
