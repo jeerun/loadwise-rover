@@ -1,0 +1,1874 @@
+{
+  "schema": "loadwise-scout-grip-review/1",
+  "run_id": "scout-floor-6ceaef9c535d4bdb",
+  "source": "results/scout-balanced/native/place/2g-2ms/motion",
+  "mode": "RECORDED REPLAY",
+  "physics": "Gazebo Sim 8 / DART",
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "simulation_timeline": "paused",
+  "decision_producer": "QNX scout governor issues wheel torque and lever reference at 100 Hz; host measures, schedules travel and servos hands and hinges",
+  "source_files_sha256": {
+    "native.json": "602b00b7f70107df0f85040c7491ab4974df7d9fbc5e581561112d4765c7d1ce",
+    "summary.json": "be9fb06e5a5fe62eb3f730b11cd08dc9cd73d996977fc78db289a143503a06b0",
+    "motion/frames.ndjson.gz": "1d2e66469f8b0b5a6fd819418b5ad1f0f2ffd13f84424b626b87ea6a6ffbd221",
+    "motion/geometry.json": "5fc20f3f713952d1c74d41734ebfd0ceb3a75c72d946ceab3aa5a8b82a3ca354",
+    "motion/world.sdf": "b1f7bf1871a78fece10f3f229ca0bd4efafb6ca773bdb5ba99d1111cca09d958",
+    "motion/contact-times.json.gz": "727848ad510bfe986f925d773f8b789b7b6e01cef72e9613e581e71a7f51feda",
+    "motion/receipt.json": "5823cac508f9ac954389c23216eebf6526d5410c13327085df0ff89cc9c0bfdb",
+    "exchange.jsonl.gz": "f644f13972c2ba03f0fc65000f3423787add3f82cad9f83031fc28ab367ff3a8"
+  },
+  "code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "eb8fde8d63dc5073cb1a0329f1214b07bf7782f907e1e691637abef1ebc301af",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833"
+  },
+  "optical_assets_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63"
+  },
+  "mechanism_sha256": "79398f53eb136f1b478520284e635947f244c3e5bb09bc400089bc60af05cbc7",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "scene": {
+    "eye_m": [
+      0.47,
+      -0.166,
+      0.263
+    ],
+    "target_m": [
+      0.026,
+      0,
+      0.081
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "focal_length_mm": 40.0,
+    "links": [
+      "balance_high",
+      "balance_low",
+      "body",
+      "carriage_l",
+      "carriage_r",
+      "forearm_l",
+      "forearm_r",
+      "left",
+      "left_lever",
+      "left_mount",
+      "pad_l",
+      "pad_r",
+      "receiver",
+      "right",
+      "right_lever",
+      "right_mount",
+      "source",
+      "specimen",
+      "trim"
+    ],
+    "link_material_batches": 99,
+    "instances": 355,
+    "optical_backdrop": {
+      "kind": "Optical maintenance cell",
+      "front_face_x_m": -0.534,
+      "nearest_physical_pickup_link": "/World/Rig/source",
+      "collision": false
+    },
+    "specimen_visibility": {
+      "raw_frame": 151,
+      "sensor_size": [
+        2560,
+        1440
+      ],
+      "projected_box_xy": [
+        [
+          1328,
+          319
+        ],
+        [
+          1595,
+          515
+        ]
+      ],
+      "magenta_pixels": 20498,
+      "fraction_of_projected_box": 0.39169150806389974
+    }
+  },
+  "observations": {
+    "minimum_lift_clearance_m": 0.025541956918936792,
+    "last_source_contact_s": 3.61,
+    "first_receiver_contact_s": 33.628,
+    "registered_lift": true,
+    "physical_deposit": true,
+    "hands_withdrawn_and_at_rest": false,
+    "fully_qualified": false
+  },
+  "frames": [
+    {
+      "index": 0,
+      "seq": 51,
+      "simulation_s": 2.0,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.299353976384297e-19,
+        0.12999996037786546
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "89e3f4beeee02f6a67c1170e3832bb17ea964560e204b5d2476ebd9ce397673d"
+    },
+    {
+      "index": 1,
+      "seq": 52,
+      "simulation_s": 2.04,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "bd7a67d4484fb8c3e55ab64b9520a2450aa801052e2ed81ccf4dfda4783abaea"
+    },
+    {
+      "index": 2,
+      "seq": 53,
+      "simulation_s": 2.08,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "4b85aeac311fc0286effb1a0dd64f1d8521035febbf88ddc3544b31271bbb628"
+    },
+    {
+      "index": 3,
+      "seq": 54,
+      "simulation_s": 2.12,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "6998af00dddb249c55929f90b315ea6a7fd390adc250f855522dd322d0d3cb0a"
+    },
+    {
+      "index": 4,
+      "seq": 55,
+      "simulation_s": 2.16,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "ef5a3a8daed0b3daba89be9a83cfa8d861eee0140c8301bf5d0e0642ced19008"
+    },
+    {
+      "index": 5,
+      "seq": 56,
+      "simulation_s": 2.2,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "480a6878eb594724b3c2a8ffa61f7f1fffe6e87e44c23b50fa68227f86c01e59"
+    },
+    {
+      "index": 6,
+      "seq": 57,
+      "simulation_s": 2.24,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "48608a258155c00778d9de6728588682903e172117f03fbbea59808165727394"
+    },
+    {
+      "index": 7,
+      "seq": 58,
+      "simulation_s": 2.28,
+      "phase": "raise",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "08162c8ca2e8f3b222484d1c4deac24721cf3b1d0108df4224405a084fc5d699"
+    },
+    {
+      "index": 8,
+      "seq": 59,
+      "simulation_s": 2.32,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "df3f6f5a6b30e30994cc3e3bbb1c4dc3c972e2d97509dc887136a9e440ec3411"
+    },
+    {
+      "index": 9,
+      "seq": 60,
+      "simulation_s": 2.36,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "068c8c4824e9eb97d5398b8018421eaf72661855f780045720a42a25225453bf"
+    },
+    {
+      "index": 10,
+      "seq": 61,
+      "simulation_s": 2.4,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "aa782e0ea16e2dcc070f07e5abbc6843f406634d70600c75d953383e5fad3adc"
+    },
+    {
+      "index": 11,
+      "seq": 62,
+      "simulation_s": 2.44,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "9670874debbcf8bcb48afb35cb354a621ac7d22742a395658defb1d927ee5e8c"
+    },
+    {
+      "index": 12,
+      "seq": 63,
+      "simulation_s": 2.48,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "25c8f983eee432729b9ddc369e1a0153383d8b8cbdef82097e2a7d5a85b72b1e"
+    },
+    {
+      "index": 13,
+      "seq": 64,
+      "simulation_s": 2.52,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.8040635690482596e-19,
+        0.12999996903834324
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "72d862e47e9ae77dcdb47bf75be200cf81408d99827404c4ae43467cc65ea239"
+    },
+    {
+      "index": 14,
+      "seq": 65,
+      "simulation_s": 2.56,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "abdfcc58584d1fd68302ad1a76a96c5f6190ef15c298509f8660175651871d69"
+    },
+    {
+      "index": 15,
+      "seq": 66,
+      "simulation_s": 2.6,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "5cca660d24199dd65da74d0897427feedc6780cc9f84f31c3845c4099901f107"
+    },
+    {
+      "index": 16,
+      "seq": 67,
+      "simulation_s": 2.64,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "3f9f2aca1fffc500a37ddf3281d980bb531df7cc783ae691181a632c65aad915"
+    },
+    {
+      "index": 17,
+      "seq": 68,
+      "simulation_s": 2.68,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "7983d5f16fd9a03a6689beb1f50c2ef0641aadc75155d87103c51504fb8249b7"
+    },
+    {
+      "index": 18,
+      "seq": 69,
+      "simulation_s": 2.72,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "931663413d6c5180aecf61ab264c9951062d1b39b274b1114d97e41708b8e3a5"
+    },
+    {
+      "index": 19,
+      "seq": 70,
+      "simulation_s": 2.76,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "136185ca108413f83f076b665761fbab203679a0da1dda6eb2baf4eec2ffdbc5"
+    },
+    {
+      "index": 20,
+      "seq": 71,
+      "simulation_s": 2.8,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "0c12877c4f666f2d041e5e786f38c82562abf562576bb8e05558f55e09137681"
+    },
+    {
+      "index": 21,
+      "seq": 72,
+      "simulation_s": 2.84,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "6a92dc7b46b5c649e581714542455d9f9d45a59ae31022ccd1f790e2a29ba1f2"
+    },
+    {
+      "index": 22,
+      "seq": 73,
+      "simulation_s": 2.88,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "8f476eef923e507f88f03f2e31877f2c6ce9744a10ba0fc1a332e563ec4c20b3"
+    },
+    {
+      "index": 23,
+      "seq": 74,
+      "simulation_s": 2.92,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "795331092c643063d75b93a7cf97e3a65d71b3cbebdf6fa23332737ed1780472"
+    },
+    {
+      "index": 24,
+      "seq": 75,
+      "simulation_s": 2.96,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "36cb1fec24cceeb761319b2df00f8c2207163a8d4572ec5f4b61823246ba322c"
+    },
+    {
+      "index": 25,
+      "seq": 76,
+      "simulation_s": 3.0,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        8.656253927294927e-20,
+        0.12999996974041944
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "baaee39c56bc4f25648e6b9a4ee6b087ac2a8b44352b5a16520b2a50187ceb47"
+    },
+    {
+      "index": 26,
+      "seq": 77,
+      "simulation_s": 3.04,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": false,
+      "poses_sha256": "4bc981a1bbed76552c24b4332e571828e97a78221a74c110d39a7ac136704863"
+    },
+    {
+      "index": 27,
+      "seq": 78,
+      "simulation_s": 3.08,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "aa5596473b1feefedd017bc53ce4148e8f5455a6dfce1d00163c26a8543b9608"
+    },
+    {
+      "index": 28,
+      "seq": 79,
+      "simulation_s": 3.12,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "d8e840880466b735270dd87fff6a49f03b8f13b7226949e580b1c3d00ae748c7"
+    },
+    {
+      "index": 29,
+      "seq": 80,
+      "simulation_s": 3.16,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "f3a5ac79b4662c8edc09b1922fac1d9ac3d515b65d0d6aaaa005443f2d1306cf"
+    },
+    {
+      "index": 30,
+      "seq": 81,
+      "simulation_s": 3.2,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "fd6d12c8369adfdfed2027f04991d7c161eb4ab8bca087451ee6801705c4d9e5"
+    },
+    {
+      "index": 31,
+      "seq": 82,
+      "simulation_s": 3.24,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "31812123f120e26236319a5e3a8a473282516818d8cd8b80c773b2e16fc9eb81"
+    },
+    {
+      "index": 32,
+      "seq": 83,
+      "simulation_s": 3.28,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "2b03bf82c445d574c5e7d932d71fa6064a61fc2c4bb5012d87114b129f51f83c"
+    },
+    {
+      "index": 33,
+      "seq": 84,
+      "simulation_s": 3.32,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "1fe9e584a7d2fac0aabea55959ea1f1bb7e41e8a186fa19843776bab98fa49d5"
+    },
+    {
+      "index": 34,
+      "seq": 85,
+      "simulation_s": 3.36,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "730111b1cdb5d5f3dc1ae653c622ec60b48b049814c4a8b8608e4592ee8d5ae8"
+    },
+    {
+      "index": 35,
+      "seq": 86,
+      "simulation_s": 3.4,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "e37b1196a2e936dd067257f1ae198584a5b94d5484d5af0e4fe576bd74701215"
+    },
+    {
+      "index": 36,
+      "seq": 87,
+      "simulation_s": 3.44,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "cbf39fc276372e46f5379c6c7137047d80ea85f1bd79975414d9e3b577373a18"
+    },
+    {
+      "index": 37,
+      "seq": 88,
+      "simulation_s": 3.48,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "d6a971d8f85469aac169787ef426b1030fbcd779dd21cbbd42ba30dc97f15305"
+    },
+    {
+      "index": 38,
+      "seq": 89,
+      "simulation_s": 3.52,
+      "phase": "reach",
+      "specimen_xyz_m": [
+        0.079,
+        2.0062826549982732e-21,
+        0.1299999697973345
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "274e396dbc92159efb87a4a03a2965515b8d1f25334607d650004aa89bd07bce"
+    },
+    {
+      "index": 39,
+      "seq": 90,
+      "simulation_s": 3.56,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.079,
+        -1.025276907073189e-19,
+        0.12999996980194847
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "poses_sha256": "0cdd15c1068c73fcf014f7a79c3121b6970670bedca58c30c6f417f91c068c50"
+    },
+    {
+      "index": 40,
+      "seq": 91,
+      "simulation_s": 3.6,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.07904154730199207,
+        -2.0130558837808154e-08,
+        0.12999732372850875
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "poses_sha256": "7be36d91bbf53ff72677c927ca153e2cc27bb691689b35eb65dd492870591790"
+    },
+    {
+      "index": 41,
+      "seq": 92,
+      "simulation_s": 3.64,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08026489948323899,
+        -1.0442733181939681e-07,
+        0.13005736948968846
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "4021e85599a29e45d08337f513be9ceed0420d3b722348082aa7790382048f16"
+    },
+    {
+      "index": 42,
+      "seq": 93,
+      "simulation_s": 3.68,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.0803788852594092,
+        1.4076546109430035e-08,
+        0.13010116339067915
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "bef929b764cfe790a5f0655886149edf3e3e8c349d888e6076cac6d638878ba5"
+    },
+    {
+      "index": 43,
+      "seq": 94,
+      "simulation_s": 3.72,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08081549929058467,
+        1.9321688509064069e-07,
+        0.1301326892941838
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "35f1f7ecee8d0c64583c46ff841b5fb5f6bb527d6aa227cb421bfa5af8bb79c7"
+    },
+    {
+      "index": 44,
+      "seq": 95,
+      "simulation_s": 3.76,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08094605114599387,
+        -2.72645904603287e-06,
+        0.13016549265985566
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "13841647e6bd11fd523d11fed1a9dc704e9fe5f26b7a2686c8f45f2bf3ce9ecc"
+    },
+    {
+      "index": 45,
+      "seq": 96,
+      "simulation_s": 3.8,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08105842553495925,
+        5.3554723440642714e-06,
+        0.1302059853131942
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "aa3b2ec25942de202ad182d3912ccbdb0abac53ccb65b1b7afae26d2b487decd"
+    },
+    {
+      "index": 46,
+      "seq": 97,
+      "simulation_s": 3.84,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08106365733619925,
+        -7.356728646957311e-07,
+        0.13025218189712698
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "36b9a033edf2ae96ea7177b88cf597234741912206426565982b9a7fd3ef7054"
+    },
+    {
+      "index": 47,
+      "seq": 98,
+      "simulation_s": 3.88,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08107784092171604,
+        -3.05265254050547e-06,
+        0.13030669591587327
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "bea1df296a193c841c68200c713248b5e1ee3007896d092d5724d8845ef50835"
+    },
+    {
+      "index": 48,
+      "seq": 99,
+      "simulation_s": 3.92,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08110272475447518,
+        5.540673482142108e-06,
+        0.13036936404204932
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "b4f4af18aae00d3f483d4ab2a955f2ba3498fe178c83be3bab58d28381b12740"
+    },
+    {
+      "index": 49,
+      "seq": 100,
+      "simulation_s": 3.96,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08104387033283336,
+        -3.698014419939185e-07,
+        0.13043755760371695
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "46120ae683db77caae84a1d3cefdebc76262bc7e3cd40ea51643138ab3f05418"
+    },
+    {
+      "index": 50,
+      "seq": 101,
+      "simulation_s": 4.0,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08081694201376571,
+        -2.332240318592993e-06,
+        0.13050565718650173
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "05916e7e0254dffb54a8d51789980e3c605b6e3b569b59cf2156f27fcfed93fc"
+    },
+    {
+      "index": 51,
+      "seq": 102,
+      "simulation_s": 4.04,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08058201853529548,
+        6.601601114349713e-06,
+        0.1305582796335837
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "8a3bbb06af5b4d3db3caf2da5caf89f3b256ab70223559765264b96760cbf945"
+    },
+    {
+      "index": 52,
+      "seq": 103,
+      "simulation_s": 4.08,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.0803779202213504,
+        7.545142913188084e-07,
+        0.1305987696176719
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "5265f2287d335484c7b013ad6d2bc30e0b26f00d8448564a4d028f3f06fd26e1"
+    },
+    {
+      "index": 53,
+      "seq": 104,
+      "simulation_s": 4.12,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08029204241312697,
+        -1.2795059443019293e-06,
+        0.13063875728331215
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "c1887662b41fbd17fed8c2cd9b6ef7167ecf9c16c4565cf7348beefc9825c2dc"
+    },
+    {
+      "index": 54,
+      "seq": 105,
+      "simulation_s": 4.16,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08028173070309613,
+        7.179427518555847e-06,
+        0.13068271913936472
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "615fb8b82abcce997f0398867c659e2c77854693451360228c8531d40cbc1ea1"
+    },
+    {
+      "index": 55,
+      "seq": 106,
+      "simulation_s": 4.2,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08025692923269608,
+        1.1816891718406572e-06,
+        0.13073386726130912
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ef6bd3f497844a7cbb7f7c26d2072dd8bc681df880d264070c38c18e07ba818b"
+    },
+    {
+      "index": 56,
+      "seq": 107,
+      "simulation_s": 4.24,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08022939469645607,
+        -1.2876881848469977e-06,
+        0.13078627876745816
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "c83426c36e93ff98881d8ebfc9af3da4924c8e9af5f546d30ae498381d8d169b"
+    },
+    {
+      "index": 57,
+      "seq": 108,
+      "simulation_s": 4.28,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08021078639317636,
+        7.180152060234158e-06,
+        0.13083458953464633
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "1cf94de0312845d33538ecf6bda52511e215934fe6dcde14fedcbb8e8a5f620a"
+    },
+    {
+      "index": 58,
+      "seq": 109,
+      "simulation_s": 4.32,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08020110028476145,
+        1.162290770264932e-06,
+        0.1308788362566006
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "aea2ba314b4846b00b8a4710e462aca127ef90adda8d0b4348e703fba90bec96"
+    },
+    {
+      "index": 59,
+      "seq": 110,
+      "simulation_s": 4.36,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.0801968348123604,
+        -1.3057654450872863e-06,
+        0.13092063365454265
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "38d58658d8112254b411e601ffcc0df93ee733df98e0c97d05da722a61b856d8"
+    },
+    {
+      "index": 60,
+      "seq": 111,
+      "simulation_s": 4.4,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08019619407949549,
+        7.172617064505191e-06,
+        0.130960801965077
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "499c7cf78f1a256ef882dc4a6035a6d45b06625a33aa4e7a7718cb09b147ff7f"
+    },
+    {
+      "index": 61,
+      "seq": 112,
+      "simulation_s": 4.44,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08016357075755254,
+        1.0403658892902736e-06,
+        0.13100210067061716
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "5db6818965922257fa15d2bd638a65c1c0598d9856ee759367cc7d845c4c69b3"
+    },
+    {
+      "index": 62,
+      "seq": 113,
+      "simulation_s": 4.48,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08013043025486476,
+        -1.391262184582082e-06,
+        0.13104448421646864
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "de6cfeade4f647578e20abdda8dfe68cc38209486f5bee89d28ba8d59eb08ac2"
+    },
+    {
+      "index": 63,
+      "seq": 114,
+      "simulation_s": 4.52,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08011966563763473,
+        7.135885674441975e-06,
+        0.13108462240335295
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "479b0db28abb882cb9e3875bdabb4ad932f131da63bb6532936d9107b9adecbc"
+    },
+    {
+      "index": 64,
+      "seq": 115,
+      "simulation_s": 4.56,
+      "phase": "grasp",
+      "specimen_xyz_m": [
+        0.08011966031794897,
+        9.327664233770703e-07,
+        0.13112461572064685
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "8f91074ec482a4a2cf3e641a1e6955c563bd855868c766bdfe495781f4b3d55e"
+    },
+    {
+      "index": 65,
+      "seq": 116,
+      "simulation_s": 4.6,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08011965560002003,
+        -1.5856504071534063e-06,
+        0.13116460889919548
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "f7d360335b2ec9144d1e66c67dc8a5a19da0262183bb23d84019f73f2040d899"
+    },
+    {
+      "index": 66,
+      "seq": 117,
+      "simulation_s": 4.64,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08011965060451415,
+        7.090680938311791e-06,
+        0.13120460194652367
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "49a756f32c370fded627d4b4efa8048126266c81d7294833000e8155efcf21b2"
+    },
+    {
+      "index": 67,
+      "seq": 118,
+      "simulation_s": 4.68,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08011964537297084,
+        9.122550784445958e-07,
+        0.13124459499620983
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "e3137b81fa15a3ca74fb6c8f141a79a767045a9bc204db9611c5a8fd2505ca6b"
+    },
+    {
+      "index": 68,
+      "seq": 119,
+      "simulation_s": 4.72,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08011964023588372,
+        -1.5810843265670698e-06,
+        0.13128458842419458
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "37fe759692311b0d8bd4df5c9372448034aef5f3da19c589aff49c23ee39b2cc"
+    },
+    {
+      "index": 69,
+      "seq": 120,
+      "simulation_s": 4.76,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08011979313338757,
+        7.250854383198976e-06,
+        0.13132473054476992
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "88553d80b2065d45a8dd4ab111f873b2bb01da86a5d501f8234d52a27be8b7bd"
+    },
+    {
+      "index": 70,
+      "seq": 121,
+      "simulation_s": 4.8,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08004044632848117,
+        9.59313315754182e-07,
+        0.1313740402237769
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "26c107681b7d88ce26d7239dcf0a11c0d9ef81ad5b31e03380e3cf12ede8e970"
+    },
+    {
+      "index": 71,
+      "seq": 122,
+      "simulation_s": 4.84,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.07961441856572074,
+        -1.590667311646237e-06,
+        0.1314429268520794
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "c4b1b7eb339ee4eab369f243c8328d4949ff5b2135d41c5f76ed7e30238c017d"
+    },
+    {
+      "index": 72,
+      "seq": 123,
+      "simulation_s": 4.88,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08010335864202231,
+        6.9238387539445815e-06,
+        0.1317494550723549
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "61db7ff0b9ebd9ce36e62dee937161b98d09eec84ba8a48395a09832e1cd2c93"
+    },
+    {
+      "index": 73,
+      "seq": 124,
+      "simulation_s": 4.92,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08051116325322835,
+        5.32874608216415e-07,
+        0.132863679943352
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "439350b8b00cf6451cfe4b8d33b01420e16fb87c2fe6d6c03c77e1f370ad1645"
+    },
+    {
+      "index": 74,
+      "seq": 125,
+      "simulation_s": 4.96,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08105387185321837,
+        -1.995589488930247e-06,
+        0.13420356263063327
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "8a9c6ccf6e99f69d867a63bbd7a14075246ad196f56442f854bd5d4700e5a022"
+    },
+    {
+      "index": 75,
+      "seq": 126,
+      "simulation_s": 5.0,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08157445645860538,
+        6.464869716298816e-06,
+        0.13592956548423082
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "d2fb43936da3e11edf4d4e9bd20f248bdb4adaea395c5fb1c7212c5e76814fbc"
+    },
+    {
+      "index": 76,
+      "seq": 127,
+      "simulation_s": 5.04,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08218560288841374,
+        1.0266569818553554e-07,
+        0.13792107203297535
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ce18cab9ed9217496cf26b18450cfb50b26dff7f7fe5c0481f9deffaa6e7484c"
+    },
+    {
+      "index": 77,
+      "seq": 128,
+      "simulation_s": 5.08,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08286084891058322,
+        -2.4239464271274164e-06,
+        0.1400730080203023
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "000de7605a6fe136f6994b11d37375aa18e52a858316445d0a4220b32442b651"
+    },
+    {
+      "index": 78,
+      "seq": 129,
+      "simulation_s": 5.12,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08362824462252764,
+        6.006262393384654e-06,
+        0.14229835116884265
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "0e9f1522fe4119264ff9f5530324685cd9479dc73791e2fa334a9a0dec3def3b"
+    },
+    {
+      "index": 79,
+      "seq": 130,
+      "simulation_s": 5.16,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08447645041632214,
+        -3.30363643001009e-07,
+        0.14450342248086112
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "24278c7ec907ba93dc4f9736cf1762856afc926d867aff34c4e443ab9c8aa432"
+    },
+    {
+      "index": 80,
+      "seq": 131,
+      "simulation_s": 5.2,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08539535491219633,
+        -2.8583601127958406e-06,
+        0.1466214080915325
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "0b5fb667122fe0d626df3c4c9c21cb5fee4c9d9b7f474b98afdeffb3cbcf2f24"
+    },
+    {
+      "index": 81,
+      "seq": 132,
+      "simulation_s": 5.24,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08636882829019059,
+        5.54949313000594e-06,
+        0.14859131246100704
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "a38d30280378717b6a4df7cdf8c1599bffa78b3dadb17e4e6a0bc561fdb96ce9"
+    },
+    {
+      "index": 82,
+      "seq": 133,
+      "simulation_s": 5.28,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08737662758291306,
+        -7.699290048076817e-07,
+        0.1503682192214822
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "0a561556882b9430c664b886c947e38d04a85b9c1d5d6ad4e3676a9bcc6c3908"
+    },
+    {
+      "index": 83,
+      "seq": 134,
+      "simulation_s": 5.32,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.0884008096531561,
+        -3.3024158444557188e-06,
+        0.1519166528374207
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "86c67e945071e2b19ca9c8b27a88c4b4d3b59e87e32861b365d6cf2529353f76"
+    },
+    {
+      "index": 84,
+      "seq": 135,
+      "simulation_s": 5.36,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.08942297889863013,
+        5.084192762357367e-06,
+        0.1532129104773964
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "a0924b272e1676c360f601768e75070cfed74bc9c7d810995bd853dc095169ce"
+    },
+    {
+      "index": 85,
+      "seq": 136,
+      "simulation_s": 5.4,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09042843840628702,
+        -1.2258729427703077e-06,
+        0.1542443185238392
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "be212df4d74024d5ca44b38ab4b018c80f67fd178cac1a1ddd3d0dabc1d54a5f"
+    },
+    {
+      "index": 86,
+      "seq": 137,
+      "simulation_s": 5.44,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09140462383713242,
+        -3.7625885920295546e-06,
+        0.1550104404050335
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "619f5599dcea2e78a9a6b8c11893a76108cab2e9cabff6599f1134f9bd76114b"
+    },
+    {
+      "index": 87,
+      "seq": 138,
+      "simulation_s": 5.48,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09234244953848773,
+        4.604625415175705e-06,
+        0.15552425574467366
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "106b6c2d18e49380d150332576fb8f361cbbcd1b99fd72227a01ee3925dbb6d6"
+    },
+    {
+      "index": 88,
+      "seq": 139,
+      "simulation_s": 5.52,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09323557098070691,
+        -1.6998821377151037e-06,
+        0.15581368207817903
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "4b26a5cd735bc3d771acac41f9f6dd96459482ba03963667699117f07926e1d8"
+    },
+    {
+      "index": 89,
+      "seq": 140,
+      "simulation_s": 5.56,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.0940804010935713,
+        -4.238763104379282e-06,
+        0.15592336630371825
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "aa845a4fe77fb38e1fc6eb0e9e80ab0383e2039c08c78623a5d08be3e7772d1e"
+    },
+    {
+      "index": 90,
+      "seq": 141,
+      "simulation_s": 5.6,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09487558043372343,
+        4.112621229598058e-06,
+        0.15591653896058608
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "dfa3d7c2c102c74b80bdc8901ab3170f664b1118aa63283f07f3176eebe11f17"
+    },
+    {
+      "index": 91,
+      "seq": 142,
+      "simulation_s": 5.64,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09562158193161302,
+        -2.187457835257218e-06,
+        0.1558742167187764
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "7bf2abadd2ce31dac17a3346242bfe3b5a541269ebfe9d5d0c4739c39a319cbb"
+    },
+    {
+      "index": 92,
+      "seq": 143,
+      "simulation_s": 5.68,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09631811346944093,
+        -4.726559633394222e-06,
+        0.15584313770480643
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "b0406416f6f75df81ae1395905a538ab8dedcbb13594b90087c86594773e0f75"
+    },
+    {
+      "index": 93,
+      "seq": 144,
+      "simulation_s": 5.72,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09696338152916557,
+        3.6131581327238178e-06,
+        0.1558162513825751
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "a9bd4bb607d21774757a03061029643bd830d8bac4e82b8759cf4238f0a0c8bf"
+    },
+    {
+      "index": 94,
+      "seq": 145,
+      "simulation_s": 5.76,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09756340443984066,
+        -2.6823074013001777e-06,
+        0.15579655345714372
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ee06367deb9689508f4b46c423c644b8207142edc8c1597fdfea080d802a7c5f"
+    },
+    {
+      "index": 95,
+      "seq": 146,
+      "simulation_s": 5.8,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.0981218982877077,
+        -5.2203729147631485e-06,
+        0.15578191406157665
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "c568133ae8868902200a8bf73a2e8ed67c0deec337baec3ad000c6cf74d6bd75"
+    },
+    {
+      "index": 96,
+      "seq": 147,
+      "simulation_s": 5.84,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09864373209245306,
+        3.111299696203734e-06,
+        0.15577088805462838
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "b67398bf16e7645e0d42eebaa5d662c07aa8764f6b1bbdbbd1698c203c1d4927"
+    },
+    {
+      "index": 97,
+      "seq": 148,
+      "simulation_s": 5.88,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09913228555384121,
+        -3.1796846393244036e-06,
+        0.15576202993204916
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "579b171125c4127d54cd75f41f53d7835144a6fde88d025f6b575473f6ad2a58"
+    },
+    {
+      "index": 98,
+      "seq": 149,
+      "simulation_s": 5.92,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.09959050319056187,
+        -5.716563843749392e-06,
+        0.15575419821317293
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "69e8c36515ca5dc43096794d11bd2416a8630bc305c2715e7d8c82413ae451ed"
+    },
+    {
+      "index": 99,
+      "seq": 150,
+      "simulation_s": 5.96,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10002051844933751,
+        2.609337105480855e-06,
+        0.15574667301984502
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "3a393443aaee8585eb920db9e8ddffe94dbf732c920a8d90770b6f1f0998cc0d"
+    },
+    {
+      "index": 100,
+      "seq": 151,
+      "simulation_s": 6.0,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10042404175516795,
+        -3.677585755351204e-06,
+        0.15573903254585764
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ba2fd151744b2c8ed95f662bc7bf4b8253f04f6d14dd46dc751154a39f646b53"
+    },
+    {
+      "index": 101,
+      "seq": 152,
+      "simulation_s": 6.04,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10080245037286277,
+        1.7348247199985566e-06,
+        0.15573111362000805
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "f8eff05e9c86d88b84f02b356329f62b98805ec880dd1c442f52f775b06c3bff"
+    },
+    {
+      "index": 102,
+      "seq": 153,
+      "simulation_s": 6.08,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10115694770554103,
+        1.2153149890266496e-05,
+        0.15572291211032196
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "13615f035e82caf8a97f9cd5a2160c4794f393f41f2b4e0f52e45ad9d17fdaa6"
+    },
+    {
+      "index": 103,
+      "seq": 154,
+      "simulation_s": 6.12,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10148865351694937,
+        2.2572739131769912e-05,
+        0.155714518815706
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "13f7d63a57905f745872ddd757c953752d5ca8f20d79f8584de4e3530d12f714"
+    },
+    {
+      "index": 104,
+      "seq": 155,
+      "simulation_s": 6.16,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10179866013600684,
+        3.299361316005544e-05,
+        0.15570606498318826
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "98881c2697ab1a2e956cb36de29d72950389b179b8862731964f3917ce8d41f6"
+    },
+    {
+      "index": 105,
+      "seq": 156,
+      "simulation_s": 6.2,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.1020880627014455,
+        4.3415800710150606e-05,
+        0.1556976871026213
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ab2b6c4e7b39e8bf609405d709802499e57da7a25d643eedf69075d3300046b2"
+    },
+    {
+      "index": 106,
+      "seq": 157,
+      "simulation_s": 6.24,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.1023579643658909,
+        5.3839321092979486e-05,
+        0.15568950607836496
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "63fbc27288c3a35dc09944f94f6734d90d2c4728e0717330a2b96941ac9f725d"
+    },
+    {
+      "index": 107,
+      "seq": 158,
+      "simulation_s": 6.28,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10260947283270301,
+        6.426418326108067e-05,
+        0.1556816172842986
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "f30270769c42a54a609203c0432c43b4da58614798e449039b153bea35f69a9c"
+    },
+    {
+      "index": 108,
+      "seq": 159,
+      "simulation_s": 6.32,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10284368842777354,
+        7.469038660250551e-05,
+        0.15567408812572603
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "058884d66987a846a74c2eb50ad7de407bad9995b3fe25dbe90b8ff9539f26e0"
+    },
+    {
+      "index": 109,
+      "seq": 160,
+      "simulation_s": 6.36,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10306169169383401,
+        8.5117922053848e-05,
+        0.15566696008472886
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "8e6834b2e56e76b32eabbd2b0089eb39623f2c6e070ca4473461c0c82746fde6"
+    },
+    {
+      "index": 110,
+      "seq": 161,
+      "simulation_s": 6.4,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10326453123065653,
+        9.554677342052138e-05,
+        0.15566025297989733
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "ab268c81f46ef8ea1be9c8dff222137e3c7d1bbd3c2142fa83464980cf2c3235"
+    },
+    {
+      "index": 111,
+      "seq": 162,
+      "simulation_s": 6.44,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10345321413572531,
+        0.00010597691868310896,
+        0.15565396999030776
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "76bd92c70ed126aca33b3bf7c663dcac2235eba096266237b77d8846331bdbd3"
+    },
+    {
+      "index": 112,
+      "seq": 163,
+      "simulation_s": 6.48,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10362869911250445,
+        0.0001164083312229427,
+        0.1556481024439927
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "e4805a1b58f7fd30028e0f79be42450007669e96cf8c43d98fb2e36d2d8703cd"
+    },
+    {
+      "index": 113,
+      "seq": 164,
+      "simulation_s": 6.52,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.1037918923296532,
+        0.0001268409808987181,
+        0.15564263393453112
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "3ed79a055218c3d8ef29215b2ed0951a89d0640c1e34c4d26dba53d70a6ccec4"
+    },
+    {
+      "index": 114,
+      "seq": 165,
+      "simulation_s": 6.56,
+      "phase": "lift",
+      "specimen_xyz_m": [
+        0.10394364560360529,
+        0.00013727483495567426,
+        0.15563754355566692
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "poses_sha256": "f111d633bdc1709bdad237682b686ce98dbfad1c8f80b3627cc53a0f831fdcc5"
+    }
+  ],
+  "photo": {
+    "file": "grip.jpg",
+    "sha256": "723bdad52e8e28695feaa69d4e3ce449f9b75d590221090f6dbe6cc2a181e3c6",
+    "seq": 151,
+    "time_s": 6.0,
+    "width": 2560,
+    "height": 1440,
+    "samples_setting": 192
+  },
+  "movie": {
+    "file": "grip.mp4",
+    "sha256": "f63f5366e97dafb3bad58a444073f533ec16bfcd8249a1470ec00f10b6047135",
+    "first_seq": 51,
+    "last_seq": 165,
+    "first_time_s": 2.0,
+    "last_time_s": 6.56,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "frames": 115,
+    "samples_setting": 48,
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "25/1",
+          "nb_frames": "115"
+        }
+      ],
+      "format": {
+        "duration": "4.600000"
+      }
+    },
+    "render_wall_s": {
+      "min": 1.1574095000105444,
+      "median": 1.2984063999901991,
+      "p95": 1.3035228499909863,
+      "max": 1.4042657999962103
+    }
+  }
+}
