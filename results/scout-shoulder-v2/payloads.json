@@ -1,0 +1,145 @@
+{
+  "schema": "loadwise-shoulder-payload-study/1",
+  "model": "scout-industrial-shoulder-v2",
+  "plan_sha256": "6bad673ea269cc19d28299c98489ccdde455e87dae60bf82c73c82cd3bd03066",
+  "maximum_tested_full_cycle_kg": 2.0,
+  "trials": [
+    {
+      "run_id": "shoulder-grip-071cf894a3faab01",
+      "minimum_hold_clearance_m": 0.22344717596532016,
+      "peak_pitch_deg": 2.4391720743757284,
+      "pivot_hold_excursion_rad": {
+        "l": 0.2407241353906753,
+        "r": 0.24072399583212106
+      },
+      "minimum_hub_edge_above_lid_m": {
+        "l": 0.006561568854122481,
+        "r": 0.006561598129741299
+      },
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 1.0,
+      "kg": 1.0,
+      "passed": true,
+      "failed_gates": [],
+      "source": "host-1ms",
+      "receipt_sha256": "3933d7b665358bfcb88a6c3a06b945ca357bad3ca8b375b637370ff006f87a52",
+      "registered_plant_sha256": "50666399f515f0e991170a7e683fbe7ff187f192ddb03c9dedf89cb826773d49",
+      "fine": {
+        "run_id": "shoulder-grip-39fb3d09d2558c99",
+        "absolute_differences": {
+          "clearance_m": 2.519633188602377e-05,
+          "peak_pitch_deg": 0.026378542088748347
+        },
+        "receipt_sha256": "93d0b15cd5f5473714868ede1a0d5835b4f8d7670dcb3484e85d2d15279d4193"
+      },
+      "native": {
+        "run_id": "shoulder-grip-01c5b710374be0e0",
+        "commands": 1800,
+        "applied_pairs": 1800,
+        "portable_replies_matched": 1800,
+        "guest": "8.0.0",
+        "deployed_binary_sha256": "6a76d24101e19c60d24bf88e4866eaf262f0f8431a8eb71fbcdabf61ee97b61d",
+        "receipt_sha256": "716523c3c35cf24451813541b0664ef131cfbeacae58cc3972bbd324414fc4cd"
+      }
+    },
+    {
+      "run_id": "shoulder-grip-55035657826d89c3",
+      "minimum_hold_clearance_m": 0.21915300756045597,
+      "peak_pitch_deg": 5.610308371333777,
+      "pivot_hold_excursion_rad": {
+        "l": 0.23817019167446074,
+        "r": 0.2381701916746478
+      },
+      "minimum_hub_edge_above_lid_m": {
+        "l": 0.006366011651483008,
+        "r": 0.006366011651487837
+      },
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 1.0,
+      "kg": 2.0,
+      "passed": true,
+      "failed_gates": [],
+      "source": "ballast/2kg/host-1ms",
+      "receipt_sha256": "b2e07779ff7dbeb0f042da805ef3b8dafee790ca4ad27cf42ea615b13cfbc8d1",
+      "registered_plant_sha256": "811cf6bb099f1f8852f9453126424776c583931a89dd4bf3d48bb502383c5a70",
+      "fine": {
+        "run_id": "shoulder-grip-99ec0e094a580ac2",
+        "absolute_differences": {
+          "clearance_m": 0.0007131603256962382,
+          "peak_pitch_deg": 0.12354585859040323
+        },
+        "receipt_sha256": "f0ffa8a6f80c9822d521aada311eaa6e677efeaad6b4d9ac230045e548fb3bb9"
+      },
+      "native": {
+        "run_id": "shoulder-grip-77c4fb731b4bb9a3",
+        "commands": 1800,
+        "applied_pairs": 1800,
+        "portable_replies_matched": 1800,
+        "guest": "8.0.0",
+        "deployed_binary_sha256": "964dd468a938e0ac09e2b180e66c6a0b7446185b956b0f57357f3d300424acd1",
+        "receipt_sha256": "5342ad0d87082399496d1f02e591470a2285d63f02fda437408e1d3c12b30c41"
+      }
+    },
+    {
+      "run_id": "shoulder-grip-0493442d7d86b6de",
+      "minimum_hold_clearance_m": 0.1930535924478406,
+      "peak_pitch_deg": 8.453172464334402,
+      "pivot_hold_excursion_rad": {
+        "l": 0.2286039522107778,
+        "r": 0.22860395221102836
+      },
+      "minimum_hub_edge_above_lid_m": {
+        "l": 0.005845978733410941,
+        "r": 0.005845978733398007
+      },
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 0.0,
+      "kg": 3.0,
+      "passed": false,
+      "failed_gates": [
+        "returned",
+        "floor_clear"
+      ],
+      "source": "ballast/3kg/host-1ms",
+      "receipt_sha256": "5b7b30bd7c5ec0d6cb7ebf074a6707394ecc1c2cb4ff435a0851b9e94d7abc73",
+      "registered_plant_sha256": "17f29852bb2347b206c424b5b98e970ecebef3ca6af2afce24073bad456adb28"
+    },
+    {
+      "run_id": "shoulder-grip-bb53f22802c948f1",
+      "minimum_hold_clearance_m": 0.12312951890054269,
+      "peak_pitch_deg": 17.12148747010266,
+      "pivot_hold_excursion_rad": {
+        "l": 0.19810568130068745,
+        "r": 0.19810568130090453
+      },
+      "minimum_hub_edge_above_lid_m": {
+        "l": 0.002889451213734486,
+        "r": 0.0028894512137213856
+      },
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 0.0,
+      "kg": 5.0,
+      "passed": false,
+      "failed_gates": [
+        "balanced",
+        "returned",
+        "floor_clear"
+      ],
+      "source": "ballast/5kg/host-1ms",
+      "receipt_sha256": "ba07af6ec003dfd5113269470839d35ff78a1a1d3ecfe2742da401841fb2495f",
+      "registered_plant_sha256": "ee3bb7d039b38248a8a9a87b49345c9317cec2f327c9327cd978ca331f16b01e"
+    }
+  ]
+}

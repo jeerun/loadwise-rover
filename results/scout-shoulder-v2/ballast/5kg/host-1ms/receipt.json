@@ -1,0 +1,81 @@
+{
+  "schema": "loadwise-scout-shoulder-grip/1",
+  "pivot_hold_excursion_rad": {
+    "l": 0.19810568130068745,
+    "r": 0.19810568130090453
+  },
+  "minimum_hub_edge_above_lid_m": {
+    "l": 0.002889451213734486,
+    "r": 0.0028894512137213856
+  },
+  "model": "scout-industrial-shoulder-v2",
+  "run_id": "shoulder-grip-bb53f22802c948f1",
+  "step_s": 0.001,
+  "decision_owner": "Host reference wheel torque",
+  "hand_owner": "Host drives finite lower shoulder, deck pivot, elbow, wrist and opposed-finger servo efforts",
+  "mass_g": 5000.0,
+  "mechanics": {
+    "unloaded_mass_kg": 70.964,
+    "effective_translating_mass_kg": 75.464,
+    "upright_first_mass_moment_kg_m": 12.043750000012517,
+    "neutral_pitch_inertia_kg_m2": 3.8930180603377065,
+    "tire_radius_m": 0.12,
+    "gravity_mps2": 9.81,
+    "closed_loop_poles_per_s": [
+      -2.4,
+      -2.8,
+      -6.5,
+      -8.5
+    ],
+    "wheel_gains": [
+      -56.08580768624034,
+      -58.626648252073565,
+      -183.29710012734742,
+      -31.919735513739585
+    ],
+    "per_wheel_effort_limit_nm": 24.0,
+    "specimen_mass_kg": 5.0
+  },
+  "pose_count": 450,
+  "control_samples": 1800,
+  "minimum_hold_clearance_m": 0.12312951890054269,
+  "peak_pitch_deg": 17.12148747010266,
+  "max_wheel_floor_gap_m": 0.00020041948387965192,
+  "hold_contact_fraction": {
+    "l": 1.0,
+    "r": 1.0
+  },
+  "hold_window_s": [
+    8,
+    11
+  ],
+  "returned_contact_fraction": 0.0,
+  "gate": {
+    "bilateral": true,
+    "unsupported": true,
+    "lifted": true,
+    "balanced": false,
+    "returned": false,
+    "floor_clear": false,
+    "wheel_contact_geometry": true,
+    "deck_hinges_articulated": true,
+    "above_deck": true
+  },
+  "plan_sha256": "6bad673ea269cc19d28299c98489ccdde455e87dae60bf82c73c82cd3bd03066",
+  "source_sha256_lf": {
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+    "gazebo_bridge/scout_shoulder_pickup.py": "32a1c0258004d7b390e39bc35e101dd79102987702a25663d0675da3a89d3627",
+    "gazebo_bridge/scout_shoulder_control.py": "34fe68f8e35ff5c16df8288b623365bc0c0614b521d2d741e1b854ed15f42229",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "b46b40fa32f1288eab4dfe9fa408eb50064b1063226bb3504d761cd81a612b8a",
+    "contact-times.json.gz": "3db2631fb96bcfcfac6bb8933f5b310688f8ca1386d7cbbaeacf35a94eed61bc",
+    "contacts.json": "d4137f5a955f721b13fb612f413cf83020be34713a243a53d4b33f41272af279",
+    "control.ndjson.gz": "4914550e74eafdbcf6dd2e51cebe41a845ffe736a47cdb6c5b711ce40836d738",
+    "frames.ndjson.gz": "6c11bf3850ccf723612b5c11ed94fc0dca80ee77c9515eee1e70a81fdd9b6598",
+    "geometry.json": "a63cf2463282f567162c07bdc04d5718d95fa9e5901d46d5453c766aeee3498e",
+    "world.sdf": "8b22a2c51e4ea783af769c723db8e783b8c5fe2a6940bb7da93806340e12846a"
+  }
+}

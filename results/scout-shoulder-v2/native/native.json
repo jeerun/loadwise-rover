@@ -1,0 +1,196 @@
+{
+  "schema": "loadwise-shoulder-grip-qnx/1",
+  "status": "completed",
+  "started_utc": "2026-11-25T02:03:12+00:00",
+  "model": "scout-industrial-shoulder-v2",
+  "phase": "static industrial pickup",
+  "decision_owner": "QNX 8 final balancing torque for both drive wheels",
+  "hand_owner": "Host drives finite lower shoulder, deck pivot, elbow, wrist and opposed-finger servo efforts",
+  "interface": "LWSCFG1 wheels; LWSCOUT1 lockstep 100 Hz simulation samples over SSH",
+  "model_binding": "Both the host and native process check the articulated robot, specimen inertia and fixture identity before motion.",
+  "build": {
+    "target": "gcc_ntox86_64",
+    "compiler": "q++.EXE",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Ibuild/shoulder-v2-1kg-qnx/include",
+      "-Iinclude",
+      "-ffp-contract=off"
+    ],
+    "source_lf_sha256": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78"
+    },
+    "specialization": {
+      "method": "immutable shared Scout service with a model-specific wheel authority ceiling",
+      "ceiling_nm": 24.0,
+      "derived_header_sha256": "e8b59de14f9c262dd1b193c8711e318874b73c893fb600f84fa57411660db679",
+      "model_id": "scout-industrial-shoulder-v2",
+      "payload_kg": 1.0,
+      "plant_sha256": "50666399f515f0e991170a7e683fbe7ff187f192ddb03c9dedf89cb826773d49",
+      "source_lf_sha256": {
+        "runtime/build_scout_shoulder.py": "3d2383b6e68ea1a20ec6e28830f6107b464f5bb325d816200214624c9e0efa4c",
+        "runtime/industrial_scout_entry.cpp": "225f7ddc417b841c9045be63a7070c740c0ffc7207fc2e17c32e8d6c963d3fc3",
+        "runtime/build_industrial_scout.py": "668c67eabf8cb689a5a8d98b6d83a8d53ebbb510cfc8babaea0894067dc49835",
+        "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+        "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+        "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1"
+      }
+    },
+    "binary_sha256": "6a76d24101e19c60d24bf88e4866eaf262f0f8431a8eb71fbcdabf61ee97b61d"
+  },
+  "downloaded_guest_elf_sha256": "6a76d24101e19c60d24bf88e4866eaf262f0f8431a8eb71fbcdabf61ee97b61d",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "1f269e36d587bd01d6d6e3f71924bea47b85638a9f33a1943ca732d83d0e9b30",
+  "guest_checks": {
+    "matched_replies": 440,
+    "phases": {
+      "lever": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "wheels": [
+        "handling",
+        "fall",
+        "wheel_only",
+        "recovered"
+      ]
+    },
+    "rejected_streams": 21,
+    "transport": "neutrino-msg",
+    "stalled_governor": {
+      "tick": 3,
+      "error": "ETIMEDOUT",
+      "elapsed_ms": 103,
+      "wheel_torque_nm": 0.0
+    }
+  },
+  "wheel_authority_fixture": {
+    "24.0": {
+      "accepted": true,
+      "exit": 0
+    },
+    "24.001": {
+      "accepted": false,
+      "exit": 2
+    }
+  },
+  "identity_args": [
+    "--plant",
+    "scout-industrial-shoulder-v2",
+    "50666399f515f0e991170a7e683fbe7ff187f192ddb03c9dedf89cb826773d49"
+  ],
+  "identity_fixtures": {
+    "identity": "LWPLANT1 scout-industrial-shoulder-v2 50666399f515f0e991170a7e683fbe7ff187f192ddb03c9dedf89cb826773d49",
+    "missing": {
+      "exit": 6,
+      "output_bytes": 0
+    },
+    "wrong_model": {
+      "exit": 6,
+      "output_bytes": 0
+    },
+    "wrong_digest": {
+      "exit": 6,
+      "output_bytes": 0
+    },
+    "other_payload": {
+      "exit": 6,
+      "output_bytes": 0
+    }
+  },
+  "host_gate": {
+    "run_id": "shoulder-grip-071cf894a3faab01",
+    "world_sha256": "b84d614710a15532985c67fd1912d5ac9a150ee268c9e6a93b426105ee77954f",
+    "receipt_sha256": "3933d7b665358bfcb88a6c3a06b945ca357bad3ca8b375b637370ff006f87a52",
+    "gate": {
+      "bilateral": true,
+      "unsupported": true,
+      "lifted": true,
+      "balanced": true,
+      "returned": true,
+      "floor_clear": true,
+      "wheel_contact_geometry": true,
+      "deck_hinges_articulated": true,
+      "above_deck": true
+    }
+  },
+  "finished_utc": "2026-11-25T02:03:36+00:00",
+  "run_id": "shoulder-grip-01c5b710374be0e0",
+  "step_s": 0.001,
+  "process": 122007575,
+  "configuration": {
+    "policy": "wheels",
+    "request": "LWSCFG1 wheels c04c0afbbf0b12e7 c04d5036028a6032 c066e981d8205307 c03feb73c9607b35 4038000000000000 3f847ae147ae147b 408f400000000000 4052c00000000000 3fc5c28f5c28f5c3 3f43a92a30553261 3fc999999999999a 4008000000000000 3fa47ae147ae147b 3faeb851eb851eb8 3f747ae147ae147b 3f60624dd2f1a9fc 3f50624dd2f1a9fc 3fe0000000000000 400599999999999a 3ff7333333333333 4030000000000000 3ffccccccccccccd",
+    "values": {
+      "gain_x": -56.08580768624034,
+      "gain_v": -58.626648252073565,
+      "gain_pitch": -183.29710012734742,
+      "gain_rate": -31.919735513739585,
+      "torque_limit_nm": 24.0,
+      "control_s": 0.01,
+      "disturbance_start_s": 1000.0,
+      "fallen_deg": 75.0,
+      "rest_rate_radps": 0.17,
+      "rest_gap_m": 0.0006,
+      "rest_dwell_s": 0.2,
+      "upright_deg": 3.0,
+      "stop_mps": 0.04,
+      "folded_rad": 0.06,
+      "body_clearance_m": 0.005,
+      "pad_clearance_m": 0.002,
+      "tire_gap_abs_m": 0.001,
+      "hold_s": 0.5,
+      "angle_limit_rad": 2.7,
+      "swing_rate_radps": 1.45,
+      "catch_deg": 16.0,
+      "retract_rate_radps": 1.8
+    }
+  },
+  "acknowledgement": {
+    "reply": "LWSACK1 21 51 neutrino-msg intake=122015768 governor=122007575 reply_timeout_ms=100",
+    "rest_ticks": 21,
+    "hold_ticks": 51,
+    "transport": "neutrino-msg",
+    "intake_process": 122015768,
+    "governor_process": 122007575,
+    "reply_timeout_ms": 100
+  },
+  "guest_ipc": {
+    "samples": 1800,
+    "min_ns": 8035,
+    "mean_ns": 62038,
+    "max_ns": 4982571
+  },
+  "host_roundtrip_ms": {
+    "p50": 1.9349,
+    "p95": 6.1002,
+    "max": 31.5933
+  },
+  "artifact_sha256": {
+    "exchange.jsonl.gz": "c6320aa8a5dd4a862113b703fb44bc61adccaf668437002bc220d5b11f9bd8f2",
+    "motion/receipt.json": "121b7a481468ef4a2d452257e1db58c94cb7b30c05677ab85d542b4d879593f4",
+    "motion/contact-packets.json.gz": "a3a41c17fd7743fce012ca98c81040741551bc121c96572d62a8038c07c847d4",
+    "motion/contact-times.json.gz": "c89893eb3a03a79732996b4774059b4b292af89a3d571fc53511534887b3f8ca",
+    "motion/contacts.json": "eb50baf7a32c085546eccfebc140966bebca94abd5abc7eaf51521adb8a86534",
+    "motion/control.ndjson.gz": "924b5ee2bfa902115aff6522d80da70b7325407a249d45be03ba0501808322e5",
+    "motion/frames.ndjson.gz": "2ef542a9f42a7469685dfe3caddea49224ad22230d25006f144bb938a2b3b3a1",
+    "motion/geometry.json": "7be0039d466c8e2d83db78c7ed55b480b5d6822e0e0a352618640083c4e7762e",
+    "motion/world.sdf": "b84d614710a15532985c67fd1912d5ac9a150ee268c9e6a93b426105ee77954f"
+  }
+}
