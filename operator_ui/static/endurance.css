@@ -54,3 +54,5 @@ header,footer{display:flex;align-items:center;justify-content:space-between;padd
 #floor[data-display=studio] #floorTrace{display:none}
 .floorTraceLine{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.79rem}.floorTraceLine+.floorTraceLine{margin-top:.35rem}.floorTraceLine>div{display:flex;gap:4px}.floorTraceLine button{padding:3px 6px;font-size:.73rem;background:#344a43;color:#f5f1e0;border:1px solid #67796e}.floorTraceLine input{min-width:0;flex:1;accent-color:#eab45d}.floorTraceLine output{min-width:4.1em;text-align:right}
 @media(max-width:760px){#floor .sheetHead{flex-wrap:wrap}#floor[data-expanded]{padding:.5rem}#floor[data-expanded] .floorWindow canvas{height:47dvh}#mapExpand{font-size:.77rem}.floorTraceLine{font-size:.72rem}.floorTraceLine>div{flex-shrink:0}}
+
+.courseLink{align-self:center;padding:8px 10px;color:#143f38;font-size:.86rem;font-weight:650;text-underline-offset:3px}

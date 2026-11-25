@@ -7,7 +7,7 @@ async function bytes(id){const s=atob($(id).textContent.trim());const b=Uint8Arr
 let data, fields, run, time=0, playing=false, pairMode="policy", view="follow", raw=false, scene, opening=true, filming=false, clock=0, last=0;
 let mapJob="cargo",scoutTime=0,scoutRaf=0,scoutStart=null;
 let activeStation="cell-b", floorScene, sharedAssets, floorVisible=false;
-let floorCameras,updateFloorTools;
+let floorCameras,updateFloorTools,updateControlRoom;
 const primary=(p,k,destination=activeStation)=>data.runs.find(r=>r.key===p+"-"+k&&r.station===destination);
 function assets(){
   if(!sharedAssets)sharedAssets=(async()=>{
@@ -128,7 +128,7 @@ function speed(id,v){$(id).replaceChildren(document.createTextNode(v===null?"—
 function update(){
   if(!run)return;const s=point(run,idx(run,time));$("scrub").value=time;$("stamp").textContent=secs(time);
   floorCameras?.syncSelection();
-  updateFloorTools?.();
+  updateFloorTools?.();updateControlRoom?.();
   speed("request",s.requested);speed("approval",s.approved);speed("measured",s.measured);
   $("reason").textContent=(reasons[s.reason]||s.reason)+(time>run.event_s+.001?" Trial ended at "+secs(run.event_s)+".":"");
   $("proof").textContent=JSON.stringify({model:data.model,model_sha256:data.model_sha256,run_id:run.run_id,
@@ -215,5 +215,6 @@ function exportDecision(){
   $("faultReplay").onclick=()=>{pairMode="single";$("pair").value=pairMode;select(loss);const kill=loss.termination[0];const s=loss.samples.find(s=>s[0]>=kill.active_sim_ms/1000&&s[fields.authority]==="Host");
     if(s)time=s[0];update();$("main").scrollIntoView();};
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();stopScout();}});new ResizeObserver(update).observe($("vehicleView").parentElement);
+  updateControlRoom=factoryControlRoom();
   document.body.dataset.ready="true";
 })().catch(e=>{$("trialName").textContent="Evidence unavailable";$("reason").textContent=e.message;document.body.dataset.error=e.message;});

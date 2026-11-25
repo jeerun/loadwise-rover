@@ -109,6 +109,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
     if(!raw)surface.decorate(group);
     group.visible=false; scene.add(group);return models[key]={group,links};
   }
+  const operations=stations && typeof factoryControlLighting==="function" ? factoryControlLighting(T,scene,renderer,sun,side) : null;
   const dispatch = stations ? factoryFloor({T,scene,canvas,stations,block,material,redraw}) : null;
   const surface=finishFactorySurface(T,scene,renderer,stations?"floor":"cargo");
   return (panes,view,raw) => {
@@ -140,7 +141,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
         camera.lookAt(x,y,.43);
       }else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
       camera.updateProjectionMatrix();renderer.setViewport(left,0,right-left,height);renderer.setScissor(left,0,right-left,height);
-      if(dispatch){if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=Boolean(mapCamera.isPerspectiveCamera);renderer.render(scene,mapCamera);}
+      if(dispatch){operations?.(run,index);if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=Boolean(mapCamera.isPerspectiveCamera);renderer.render(scene,mapCamera);}
       else{interior.visible=view!=="overhead";renderer.render(scene,camera);}
     });renderer.setScissorTest(false);
   };
