@@ -99,7 +99,7 @@ def evaluate(frames,control,contact_times):
     return rows,gates,summary
 
 
-def run(out,step):
+def run(out,step,session=None,world_factory=course.make_world,extra_sources=()):
     from gazebo_bridge.crossing_contacts import ContactRecorder
     from gazebo_bridge.forklift_trial import gz,pose_vector
     from gazebo_bridge.leveling_trial import joint_handle
@@ -110,7 +110,7 @@ def run(out,step):
     out.mkdir(parents=True,exist_ok=False)
     run_id="industrial-floor-"+secrets.token_hex(8)
     os.environ["GZ_PARTITION"]=run_id
-    world=course.make_world(step)
+    world=world_factory(step)
     template=rig.make_world(step)
     robot_path="world/model[@name='balance_scout']"
     def links_joints(sdf):
@@ -121,6 +121,7 @@ def run(out,step):
     if links_joints(world)!=links_joints(template):
         raise ValueError("Course altered the physical Scout")
     plant=derive_plant(template)
+    if session is not None:session.configure("wheels",plant.config)
     path=out/"world.sdf";path.write_bytes(world)
     geometry=scene_from_world(world)
     geometry["scenarios"]=["industrial-floor"];geometry.pop("trajectory",None)
@@ -151,11 +152,22 @@ def run(out,step):
                 vx=sum(links[k].world_linear_velocity(ecm).x() for k in ("left","right"))/2
                 omega=body.world_angular_velocity(ecm).y()
                 xref,vref=course.reference(t)
-                torque=wheel_command(plant.config,x,vx,pitch,omega,xref,vref)
+                # Explicit native sessions own wheel authority. The reference
+                # branch is used only in the independently registered host runs.
+                diagnostics={}
+                if session is not None:
+                    from gazebo_bridge.industrial_floor_native import clearance_inputs, wire_values
+                    shell,wheel=clearance_inputs(poses,plant)
+                    sample=wire_values(t,x,vx,pitch,omega,xref,vref,shell,wheel)
+                    decision=session.decide(tick,sample)
+                    torque=decision["wheel_torque_nm"]
+                    diagnostics=dict(wire_shell_m=shell,wire_wheel_gap_m=wheel,command_tick=decision["tick"])
+                else:
+                    torque=wheel_command(plant.config,x,vx,pitch,omega,xref,vref)
                 forces["left_drive"]=forces["right_drive"]=torque
                 telemetry=dict(axle_x_m=x,axle_y_m=y,axle_z_m=z,axle_vx_mps=vx,pitch_deg=math.degrees(pitch),
                                pitch_rad=pitch,pitch_rate_radps=omega,target_x_m=xref,target_vx_mps=vref,
-                               per_wheel_nm=torque,efforts=dict(forces))
+                               per_wheel_nm=torque,efforts=dict(forces),**diagnostics)
                 samples.append(dict(tick=tick,time_s=t,**telemetry))
                 if tick%4==0:
                     frames.append(dict(time_s=t,seq=len(frames)+1,session_id=run_id,links=list(poses),
@@ -178,21 +190,24 @@ def run(out,step):
     for pattern in ("gz-sim8-*.json","dartsim-cpp-*.json","gz-physics7-*.json"):
         for file in (Path(sys.prefix)/"conda-meta").glob(pattern):
             d=json.loads(file.read_bytes());packages[d["name"]]=[d["version"],d["build"]]
-    receipt=dict(schema="loadwise-industrial-floor-run/1",model=rig.MODEL,run_id=run_id,step_s=step,mode="HOST REFERENCE",
+    receipt=dict(schema="loadwise-industrial-floor-run/1",model=rig.MODEL,run_id=run_id,step_s=step,
+                 mode="LIVE QNX" if session is not None else "HOST REFERENCE",control_samples=len(samples),
+                 hand_owner="Host finite neutral-angle limb servos; empty grippers remain open.",
                  simulation="Gazebo Sim 8, DART",host=platform.platform(),packages=packages,payload_kg=0.,
                  empty_mass_kg=plant.mechanics["unloaded_mass_kg"],summary=summary,gates=gates,
                  ground_truth="World poses and gz.msgs.Contacts from opposing cylinders and plate colliders.",
-                 plan_sha256=sha(course.DEST/"plan.json"),source_sha256_lf={k:source_sha256(course.ROOT/k) for k in SOURCES},
+                 plan_sha256=sha(course.DEST/"plan.json"),source_sha256_lf={k:source_sha256(course.ROOT/k) for k in (*SOURCES,*extra_sources)},
                  recorded_sha256={p.name:sha(p) for p in out.iterdir() if p.is_file()})
     write(out/"receipt.json",receipt)
     print(json.dumps(dict(run_id=run_id,**summary,gates=gates)),flush=True)
+    return receipt
 
 
-def verify(folder):
+def verify(folder,world_factory=course.make_world):
     r=json.loads((folder/"receipt.json").read_bytes())
     if any(sha(folder/k)!=h for k,h in r["recorded_sha256"].items()) or sha(course.DEST/"plan.json")!=r["plan_sha256"]:
         raise ValueError("Changed course evidence")
-    if (folder/"world.sdf").read_bytes()!=course.make_world(r["step_s"]):raise ValueError("Changed physical scene")
+    if (folder/"world.sdf").read_bytes()!=world_factory(r["step_s"]):raise ValueError("Changed physical scene")
     frames=load_rows(folder/"frames.ndjson.gz")
     control=load_rows(folder/"control.ndjson.gz")
     events=json.loads(gzip.decompress((folder/"contact-times.json.gz").read_bytes()))
