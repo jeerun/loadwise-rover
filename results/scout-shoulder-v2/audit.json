@@ -1,0 +1,386 @@
+{
+  "schema": "loadwise-scout-deck-hinge-audit/1",
+  "model": "scout-industrial-shoulder-v2",
+  "trials": {
+    "host-1ms": {
+      "run_id": "shoulder-grip-071cf894a3faab01",
+      "step_s": 0.001,
+      "kg": 1.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.22344717596532016,
+      "minimum_25hz_clearance_m": 0.22344717596532016,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006561597860035209,
+        "r": 0.006561627135274108
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.24072847945843476,
+        "r": 0.24072833990782366
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.9952330858052925e-06,
+      "maximum_off_axis_error": 1.761273786599533e-11,
+      "maximum_shoulder_pivot_registration_error_m": 3.848245296032999e-07,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 2.4391720743757284,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "3933d7b665358bfcb88a6c3a06b945ca357bad3ca8b375b637370ff006f87a52"
+    },
+    "host-fine": {
+      "run_id": "shoulder-grip-39fb3d09d2558c99",
+      "step_s": 0.0005,
+      "kg": 1.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.22342197963343413,
+      "minimum_25hz_clearance_m": 0.22342242168889948,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006561476864890527,
+        "r": 0.00656147686490979
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.2408341656157404,
+        "r": 0.24083416561581147
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.991835664127972e-06,
+      "maximum_off_axis_error": 2.963656232509496e-16,
+      "maximum_shoulder_pivot_registration_error_m": 3.0908880281432823e-07,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 2.4655506164644767,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "93d0b15cd5f5473714868ede1a0d5835b4f8d7670dcb3484e85d2d15279d4193"
+    },
+    "native/motion": {
+      "run_id": "shoulder-grip-01c5b710374be0e0",
+      "step_s": 0.001,
+      "kg": 1.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.22344717596532016,
+      "minimum_25hz_clearance_m": 0.22344717596532016,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006561597860035209,
+        "r": 0.006561627135274108
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.24072847945843476,
+        "r": 0.24072833990782366
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.9952330858052925e-06,
+      "maximum_off_axis_error": 1.761273786599533e-11,
+      "maximum_shoulder_pivot_registration_error_m": 3.848245296032999e-07,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 2.4391720743757284,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": {
+        "run_id": "shoulder-grip-01c5b710374be0e0",
+        "commands": 1800,
+        "joined_to_both_wheels": 1800,
+        "host_cpp_equal": 1800,
+        "mass_kg": 70.964,
+        "payload_kg": 1.0,
+        "gate": {
+          "bilateral": true,
+          "unsupported": true,
+          "lifted": true,
+          "balanced": true,
+          "returned": true,
+          "floor_clear": true,
+          "wheel_contact_geometry": true,
+          "deck_hinges_articulated": true,
+          "above_deck": true
+        }
+      },
+      "receipt_sha256": "121b7a481468ef4a2d452257e1db58c94cb7b30c05677ab85d542b4d879593f4"
+    },
+    "ballast/2kg/host-1ms": {
+      "run_id": "shoulder-grip-55035657826d89c3",
+      "step_s": 0.001,
+      "kg": 2.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.21915300756045597,
+      "minimum_25hz_clearance_m": 0.21916099847667203,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006366146917983286,
+        "r": 0.006366146917988282
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.23817093324728253,
+        "r": 0.23817093324746905
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.1826595303925016e-06,
+      "maximum_off_axis_error": 1.518464993938079e-15,
+      "maximum_shoulder_pivot_registration_error_m": 3.781300521810607e-07,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 5.610308371333777,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "b2e07779ff7dbeb0f042da805ef3b8dafee790ca4ad27cf42ea615b13cfbc8d1"
+    },
+    "ballast/2kg/host-fine": {
+      "run_id": "shoulder-grip-99ec0e094a580ac2",
+      "step_s": 0.0005,
+      "kg": 2.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.2198661678861522,
+      "minimum_25hz_clearance_m": 0.21987883449896273,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006393474682654412,
+        "r": 0.006393474682674285
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.23849863732255758,
+        "r": 0.23849863732262688
+      },
+      "maximum_pose_encoder_angle_error_rad": 2.937891635153842e-07,
+      "maximum_off_axis_error": 1.5281732722410271e-18,
+      "maximum_shoulder_pivot_registration_error_m": 9.892204143945693e-08,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 5.486762512743374,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "f0ffa8a6f80c9822d521aada311eaa6e677efeaad6b4d9ac230045e548fb3bb9"
+    },
+    "ballast/2kg/native/motion": {
+      "run_id": "shoulder-grip-77c4fb731b4bb9a3",
+      "step_s": 0.001,
+      "kg": 2.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.21915300756045697,
+      "minimum_25hz_clearance_m": 0.21916099847667314,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.006366146917983286,
+        "r": 0.006366146917988338
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.2381709332472824,
+        "r": 0.23817093324746894
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.1826595303909566e-06,
+      "maximum_off_axis_error": 1.5185197936131245e-15,
+      "maximum_shoulder_pivot_registration_error_m": 3.781300521810607e-07,
+      "returned_contact_fraction": 1.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 5.61030837133377,
+      "first_case_to_floor_s": null,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": {
+        "run_id": "shoulder-grip-77c4fb731b4bb9a3",
+        "commands": 1800,
+        "joined_to_both_wheels": 1800,
+        "host_cpp_equal": 1800,
+        "mass_kg": 70.964,
+        "payload_kg": 2.0,
+        "gate": {
+          "bilateral": true,
+          "unsupported": true,
+          "lifted": true,
+          "balanced": true,
+          "returned": true,
+          "floor_clear": true,
+          "wheel_contact_geometry": true,
+          "deck_hinges_articulated": true,
+          "above_deck": true
+        }
+      },
+      "receipt_sha256": "7a4760f210f4feadd120e0981f92c352685c471cbc58101d19e44227e65a29ee"
+    },
+    "ballast/3kg/host-1ms": {
+      "run_id": "shoulder-grip-0493442d7d86b6de",
+      "step_s": 0.001,
+      "kg": 3.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": false,
+        "floor_clear": false,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.1930535924478406,
+      "minimum_25hz_clearance_m": 0.19320087143490683,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.005845978733410941,
+        "r": 0.005845978733398007
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.22863981951709372,
+        "r": 0.22863981951734397
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.182660047017493e-06,
+      "maximum_off_axis_error": 1.7939703307698156e-15,
+      "maximum_shoulder_pivot_registration_error_m": 3.7812966273680723e-07,
+      "returned_contact_fraction": 0.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 8.453172464334402,
+      "first_case_to_floor_s": 16.573,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "5b7b30bd7c5ec0d6cb7ebf074a6707394ecc1c2cb4ff435a0851b9e94d7abc73"
+    },
+    "ballast/5kg/host-1ms": {
+      "run_id": "shoulder-grip-bb53f22802c948f1",
+      "step_s": 0.001,
+      "kg": 5.0,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": false,
+        "returned": false,
+        "floor_clear": false,
+        "wheel_contact_geometry": true,
+        "deck_hinges_articulated": true,
+        "above_deck": true
+      },
+      "minimum_clearance_m": 0.12312951890054269,
+      "minimum_25hz_clearance_m": 0.12312951890054269,
+      "minimum_measured_barrel_clearance_m": {
+        "l": 0.0029144037403162314,
+        "r": 0.0029144037403030752
+      },
+      "measured_hinge_travel_rad": {
+        "l": 0.19826369232509083,
+        "r": 0.19826369232531002
+      },
+      "maximum_pose_encoder_angle_error_rad": 1.1826604616227193e-06,
+      "maximum_off_axis_error": 2.094789782971986e-15,
+      "maximum_shoulder_pivot_registration_error_m": 3.7812935046547206e-07,
+      "returned_contact_fraction": 0.0,
+      "observed_bilateral_contact_fractions": [
+        1.0,
+        1.0
+      ],
+      "peak_pitch_deg": 17.12148747010266,
+      "first_case_to_floor_s": 16.322,
+      "samples": 450,
+      "control_count": 1800,
+      "empty_mass_kg": 70.964,
+      "native": null,
+      "receipt_sha256": "ba07af6ec003dfd5113269470839d35ff78a1a1d3ecfe2742da401841fb2495f"
+    }
+  },
+  "maximum_tested_full_cycle_pass_kg": 2.0,
+  "complete_registered_sweep": true,
+  "timestep_repeats": {
+    "1.0": {
+      "clearance_delta_m": 2.519633188602377e-05,
+      "pitch_delta_deg": 0.026378542088748347,
+      "same_gates": true
+    },
+    "2.0": {
+      "clearance_delta_m": 0.0007131603256962382,
+      "pitch_delta_deg": 0.12354585859040323,
+      "same_gates": true
+    }
+  },
+  "repeat_pass": true,
+  "plan_sha256": "6bad673ea269cc19d28299c98489ccdde455e87dae60bf82c73c82cd3bd03066"
+}
