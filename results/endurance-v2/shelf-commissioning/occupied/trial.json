@@ -1,0 +1,87 @@
+{
+  "schema": "loadwise-factory-shelf/1",
+  "case": "occupied",
+  "receiver": "conveyor",
+  "control": "QNX 8.0",
+  "run_id": "handoff-fb4dff16d1de4e2c",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "profile": "low_centered",
+  "source_dock": {
+    "run_id": "curve-34c539e1ac8e4132",
+    "directory": "results/endurance-v2/near/low_centered-adaptive",
+    "files": {
+      "mission.json": "9c4942698fa7f8675304b7b879a221a74a27f99e9c774fb8a68e775edf1036f9",
+      "native.json": "ee8816df1c047c5082387fb3cc73128a17260b99f0705eae4b678ec9ed14089d",
+      "trace.csv": "30869d2a995d6e7e383f9d389cc1c7497b20d6e7971a588dc06d38426c51527f",
+      "poses.json.gz": "6fedc8f881641e44f14e64f88c58df2a74fa13af2c74b144b812cec0bb3645e4",
+      "station.json": "d86ff7ddee117b19f238f1827b8bea599f9e65b76c6db05beb83ff70994eede9"
+    },
+    "command_seq": 316,
+    "tick": 214,
+    "time_s": 4.26,
+    "base_pose": [
+      5.462366381897154,
+      1.7850710608732139,
+      -7.792726468849087e-09,
+      -1.1652353840704575e-10,
+      9.95502988607144e-11,
+      0.7381118437428954,
+      0.674678372357128
+    ],
+    "registered_dock_xy_m": [
+      5.45,
+      1.8
+    ]
+  },
+  "step_s": 0.001,
+  "sample_period_s": 0.02,
+  "frames": 151,
+  "instantiated": {
+    "carrier_kg": 31.64,
+    "free_case_kg": 30.0
+  },
+  "stage": "Post-dock experiment reinitialized level and at rest",
+  "shelf_top_m": 0.259,
+  "status": "PASS",
+  "transfer_completed": false,
+  "last": {
+    "time_s": 3.0,
+    "solver_time_s": 3.5,
+    "seq": 151,
+    "phase": "WAIT",
+    "reason": "SHELF_OCCUPIED",
+    "permit": false,
+    "target_mps": 0.0,
+    "belt_mps": 0.0,
+    "belt_permit": false,
+    "belt_force_n": 0.0,
+    "progress_m": 0.0,
+    "case_x_m": 5.46863965509397,
+    "case_y_m": 1.715352726642675,
+    "case_z_m": 0.3399994131102174,
+    "case_speed_mps": 5.57183357178131e-06,
+    "deck_z_m": 0.2599999999196782,
+    "shelf_z_m": 0.259,
+    "receiver_contact": false,
+    "retained": false,
+    "solver_support_time_s": -1.0,
+    "dock_error_m": 0.019385577753802053,
+    "chassis_speed_mps": -1.509889695283532e-10,
+    "retreat_m": 0.0,
+    "pusher_q_m": 0.0,
+    "pusher_ref_m": 0.0,
+    "force_n": 0.0
+  },
+  "first_complete_s": null,
+  "shelf_contact_events": 0,
+  "tray_contact_events": 3500,
+  "final_shelf_contact_solver_s": null,
+  "files": {
+    "world.sdf": "145db5eef633de23ed73ed1a23ea778a7bd2e45a489d46685d042bbd4115df29",
+    "poses.json.gz": "92e3720bf6799a3e68720d0bf79f9e0d4be9a926e330a6cd2b8529bc29c739a8",
+    "trace.csv": "0687de094563a4d2d67a38f8e279f9500eaa4799a732221391ca0b3a68c9f76b",
+    "contacts.json.gz": "a303b5bcc2c0964bca7b38cef8c4861dbcd52c98d1ae657e9ad43a080e5d22e5",
+    "contact-packets.json.gz": "3ba40a8f30021ae1c637f5d824bef6e7d819b1e285209cac62d730b26e892b12"
+  }
+}

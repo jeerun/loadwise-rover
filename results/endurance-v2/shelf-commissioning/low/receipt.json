@@ -1,0 +1,37 @@
+{
+  "schema": "loadwise-station-interlock/1",
+  "run_id": "handoff-e4109234317bbce7",
+  "arrival_run_id": "curve-34c539e1ac8e4132",
+  "kind": "shelf",
+  "execution": "LIVE QNX",
+  "utc": "2026-11-25T00:10:45+00:00",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "status": "passed",
+  "source_sha256_lf": "4e5f1ac72780c63e6f7e81525e4e2303d31c97f8d80fbc5892b93126457c0944",
+  "adapter_sha256_lf": "81ac97ee188279a8d03824a10481be19c75ac702a5d24ada37ba04217f48ef28",
+  "coupling": "Synchronous 20 ms physical control update; host waits for each station interlock decision.",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_binary_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "handoff_deployment_sha256": "5d2a150486204b2dff87fc5e1661ef811316dd6ba90d531fe4a52164a0af0050",
+  "guest_pid": 112074775,
+  "ready": "LWHANDOFF1 READY handoff-e4109234317bbce7 curve-34c539e1ac8e4132 shelf endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "pidin_threads": [
+    "     pid tid name                         thread name          STATE          Blocked                     ",
+    "112074775   1 ory_handoff-91f1c2d8a3fcc043 1                    REPLY          167949                      "
+  ],
+  "exchange_sha256": "daddf5f6c2a124589ce9b17be98a771161301a02972765822c90475b9833c160",
+  "process_exit": 0,
+  "roundtrip_ms": {
+    "p50": 1.2453999952413142,
+    "p95": 1.5927000204101205,
+    "max": 2.0912000036332756
+  },
+  "samples": 801,
+  "ended_utc": "2026-11-25T00:10:54+00:00"
+}

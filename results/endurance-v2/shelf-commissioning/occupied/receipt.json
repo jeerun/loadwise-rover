@@ -1,0 +1,37 @@
+{
+  "schema": "loadwise-station-interlock/1",
+  "run_id": "handoff-fb4dff16d1de4e2c",
+  "arrival_run_id": "curve-34c539e1ac8e4132",
+  "kind": "conveyor",
+  "execution": "LIVE QNX",
+  "utc": "2026-11-25T00:11:26+00:00",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "status": "passed",
+  "source_sha256_lf": "4e5f1ac72780c63e6f7e81525e4e2303d31c97f8d80fbc5892b93126457c0944",
+  "adapter_sha256_lf": "81ac97ee188279a8d03824a10481be19c75ac702a5d24ada37ba04217f48ef28",
+  "coupling": "Synchronous 20 ms physical control update; host waits for each station interlock decision.",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_binary_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "handoff_deployment_sha256": "5d2a150486204b2dff87fc5e1661ef811316dd6ba90d531fe4a52164a0af0050",
+  "guest_pid": 112500759,
+  "ready": "LWHANDOFF1 READY handoff-fb4dff16d1de4e2c curve-34c539e1ac8e4132 conveyor endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "pidin_threads": [
+    "     pid tid name                         thread name          STATE          Blocked                     ",
+    "112500759   1 ory_handoff-91f1c2d8a3fcc043 1                    REPLY          167949                      "
+  ],
+  "exchange_sha256": "2ba5baf3821bfeb10e0fc8ca55a651729b6ec78f655c0b09a5d64154fa5ff439",
+  "process_exit": 0,
+  "roundtrip_ms": {
+    "p50": 1.1062999838031828,
+    "p95": 1.4535000082105398,
+    "max": 2.0188000053167343
+  },
+  "samples": 151,
+  "ended_utc": "2026-11-25T00:11:29+00:00"
+}
