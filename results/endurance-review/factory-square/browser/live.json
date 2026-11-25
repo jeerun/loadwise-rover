@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-square-live-browser/1",
   "browser": "Chrome/157.0.8103.80",
-  "page_sha256": "caf16125c8c5112890bd94123f0da440b6f8a25c28184ecf5f390370d220e58c",
+  "page_sha256": "249b8dec6f1b87279306b4a1cb32fca3ad147296cffa4c505e08be3fea999553",
   "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
   "admitted": {
     "authority": "LIVE_QNX",
@@ -33,7 +33,7 @@
       ],
       "distance_m": 6.699999999999996,
       "min_clearance_m": 0.7,
-      "guest_decision_ns": 2107,
+      "guest_decision_ns": 1858,
       "mode": "LIVE_QNX",
       "guest_identity": {
         "system": "QNX",
@@ -41,19 +41,20 @@
         "machine": "x86pc",
         "processor": "x86_64"
       },
-      "run_id": "square-live-b9c708a610e968e6",
-      "seq": 1,
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 14,
       "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
       "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
       "input_age_ms": 2,
-      "host_roundtrip_ns": 1496400,
-      "request": "LWSQ1 square-live-b9c708a610e968e6 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 1 carrier outbound shipping 1 2 00000000000000000000000000000000",
-      "reply": "LWSQ1 C square-live-b9c708a610e968e6 1 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 2107",
+      "host_roundtrip_ns": 1762000,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 14 carrier outbound shipping 1 2 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 14 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 1858",
       "vehicle": "carrier",
       "origin_station": "dispatch",
       "destination": "shipping",
       "door_open": true,
-      "closed_edges": []
+      "closed_edges": [],
+      "case": "carrier-dispatch-shipping-open"
     }
   },
   "held": {
@@ -66,7 +67,7 @@
       "edge_ids": [],
       "distance_m": 0,
       "min_clearance_m": 0,
-      "guest_decision_ns": 9735,
+      "guest_decision_ns": 10211,
       "mode": "LIVE_QNX",
       "guest_identity": {
         "system": "QNX",
@@ -74,26 +75,427 @@
         "machine": "x86pc",
         "processor": "x86_64"
       },
-      "run_id": "square-live-b9c708a610e968e6",
-      "seq": 2,
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 15,
       "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
       "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
-      "input_age_ms": 2,
-      "host_roundtrip_ns": 1557100,
-      "request": "LWSQ1 square-live-b9c708a610e968e6 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 2 carrier store conveyor 1 2 10000000000000000000000000000000",
-      "reply": "LWSQ1 C square-live-b9c708a610e968e6 2 HOLD AISLE_CLOSED 0 0 0 9735",
+      "input_age_ms": 4,
+      "host_roundtrip_ns": 2447000,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 15 carrier store conveyor 1 4 10000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 15 HOLD AISLE_CLOSED 0 0 0 10211",
       "vehicle": "carrier",
       "origin_station": "storage",
       "destination": "conveyor",
       "door_open": true,
       "closed_edges": [
         "conveyor_dock"
-      ]
+      ],
+      "case": "carrier-blocked-conveyor"
     }
   },
+  "fleet": [
+    {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship"
+      ],
+      "xy_m": [
+        [
+          39.6,
+          1.5
+        ],
+        [
+          41.1,
+          1.5
+        ],
+        [
+          46.3,
+          1.5
+        ]
+      ],
+      "edge_ids": [
+        "outbound_approach",
+        "ef_gate"
+      ],
+      "distance_m": 6.699999999999996,
+      "min_clearance_m": 0.7,
+      "guest_decision_ns": 1955,
+      "mode": "LIVE_QNX",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 16,
+      "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+      "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+      "input_age_ms": 2,
+      "host_roundtrip_ns": 1671900,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 16 carrier outbound shipping 1 2 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 16 ADMIT ADMITTED 6.6999999999999957 0.69999999999999996 3 outbound e_turn ship 1955",
+      "vehicle": "carrier",
+      "origin_station": "dispatch",
+      "destination": "shipping",
+      "door_open": true,
+      "closed_edges": [],
+      "case": "carrier-dispatch-shipping-open"
+    },
+    {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          36.6,
+          16.12
+        ]
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "hi_ej_b",
+        "hi_a_ej",
+        "shelf_dock"
+      ],
+      "distance_m": 17.54,
+      "min_clearance_m": 0.27,
+      "guest_decision_ns": 3645,
+      "mode": "LIVE_QNX",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 17,
+      "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+      "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+      "input_age_ms": 9,
+      "host_roundtrip_ns": 3996200,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 17 forklift pack storage 1 9 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 17 ADMIT ADMITTED 17.539999999999999 0.27000000000000002 6 pack hi_d hi_b hi_ej hi_a store 3645",
+      "vehicle": "forklift",
+      "origin_station": "packing",
+      "destination": "storage",
+      "door_open": true,
+      "closed_edges": [],
+      "case": "forklift-packing-storage-open"
+    },
+    {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "xy_m": [
+        [
+          27.5,
+          16.12
+        ],
+        [
+          27.5,
+          13.8
+        ],
+        [
+          36.6,
+          13.8
+        ],
+        [
+          41.1,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          49.5,
+          16.12
+        ]
+      ],
+      "edge_ids": [
+        "scout_dock",
+        "hi_c_a",
+        "hi_a_ej",
+        "hi_ej_b",
+        "hi_b_d",
+        "packing_dock"
+      ],
+      "distance_m": 26.64,
+      "min_clearance_m": 0.23000000000000004,
+      "guest_decision_ns": 4262,
+      "mode": "LIVE_QNX",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 18,
+      "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+      "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+      "input_age_ms": 17,
+      "host_roundtrip_ns": 2013700,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 18 scout scout_bay packing 1 17 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 18 ADMIT ADMITTED 26.640000000000001 0.23000000000000004 7 scout_bay hi_c hi_a hi_ej hi_b hi_d pack 4262",
+      "vehicle": "scout",
+      "origin_station": "service",
+      "destination": "packing",
+      "door_open": true,
+      "closed_edges": [],
+      "case": "scout-service-packing-open"
+    },
+    {
+      "decision": "ADMIT",
+      "reason": "ADMITTED",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "infeed"
+      ],
+      "xy_m": [
+        [
+          49.5,
+          16.12
+        ],
+        [
+          49.5,
+          13.8
+        ],
+        [
+          41.6,
+          13.8
+        ],
+        [
+          41.6,
+          16.12
+        ]
+      ],
+      "edge_ids": [
+        "packing_dock",
+        "hi_b_d",
+        "conveyor_dock"
+      ],
+      "distance_m": 12.54,
+      "min_clearance_m": 0.6000000000000001,
+      "guest_decision_ns": 2550,
+      "mode": "LIVE_QNX",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 19,
+      "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+      "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+      "input_age_ms": 23,
+      "host_roundtrip_ns": 3725000,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 19 carrier pack conveyor 1 23 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 19 ADMIT ADMITTED 12.539999999999999 0.60000000000000009 4 pack hi_d hi_b infeed 2550",
+      "vehicle": "carrier",
+      "origin_station": "packing",
+      "destination": "conveyor",
+      "door_open": true,
+      "closed_edges": [],
+      "case": "carrier-packing-conveyor-open"
+    },
+    {
+      "decision": "HOLD",
+      "reason": "INCOMPATIBLE",
+      "waypoints": [],
+      "xy_m": [],
+      "edge_ids": [],
+      "distance_m": 0,
+      "min_clearance_m": 0,
+      "guest_decision_ns": 530,
+      "mode": "LIVE_QNX",
+      "guest_identity": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "run_id": "square-live-433be44ad1c68ffe",
+      "seq": 20,
+      "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+      "guest_elf_sha256": "b55b7b157fa6011401c792a882d095d4c5191b10b62b4b16d4cf3c46a2b5cc62",
+      "input_age_ms": 30,
+      "host_roundtrip_ns": 1950200,
+      "request": "LWSQ1 square-live-433be44ad1c68ffe 3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803 20 scout store shipping 1 30 00000000000000000000000000000000",
+      "reply": "LWSQ1 C square-live-433be44ad1c68ffe 20 HOLD INCOMPATIBLE 0 0 0 530",
+      "vehicle": "scout",
+      "origin_station": "storage",
+      "destination": "shipping",
+      "door_open": true,
+      "closed_edges": [],
+      "case": "scout-storage-shipping-open"
+    }
+  ],
+  "automatic_arrival": {
+    "stickPresent": "true",
+    "stickButtons": "false",
+    "x": "46.255",
+    "y": "1.500",
+    "speed": "0.000",
+    "steering": "0.0000",
+    "heading": "0.0000",
+    "complete": "true",
+    "blocked": "false",
+    "mission": "docked",
+    "route": "carrier-dispatch-shipping-open",
+    "routeSeq": "21",
+    "routeAuthority": "LIVE_QNX",
+    "routeRun": "square-live-433be44ad1c68ffe",
+    "camera": "dock",
+    "cinemaFrames": "1160",
+    "sceneDepth": "true",
+    "shopLighting": "true",
+    "subjectSurface": "true"
+  },
+  "shift": [
+    {
+      "id": "carrier",
+      "kind": "carrier",
+      "state": "Moving",
+      "seq": 22,
+      "decision": "ADMIT",
+      "authority": "LIVE_QNX",
+      "run_id": "square-live-433be44ad1c68ffe",
+      "waypoints": [
+        "outbound",
+        "e_turn",
+        "ship"
+      ],
+      "target": "shipping"
+    },
+    {
+      "id": "forklift",
+      "kind": "forklift",
+      "state": "Moving",
+      "seq": 24,
+      "decision": "ADMIT",
+      "authority": "LIVE_QNX",
+      "run_id": "square-live-433be44ad1c68ffe",
+      "waypoints": [
+        "pack",
+        "hi_d",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "store"
+      ],
+      "target": "storage"
+    },
+    {
+      "id": "scout",
+      "kind": "scout",
+      "state": "Waiting",
+      "seq": 25,
+      "decision": "ADMIT",
+      "authority": "LIVE_QNX",
+      "run_id": "square-live-433be44ad1c68ffe",
+      "waypoints": [
+        "scout_bay",
+        "hi_c",
+        "hi_a",
+        "hi_ej",
+        "hi_b",
+        "hi_d",
+        "pack"
+      ],
+      "target": "packing"
+    },
+    {
+      "id": "forklift-2",
+      "kind": "forklift",
+      "state": "Moving",
+      "seq": 23,
+      "decision": "ADMIT",
+      "authority": "LIVE_QNX",
+      "run_id": "square-live-433be44ad1c68ffe",
+      "waypoints": [
+        "store",
+        "hi_a",
+        "lo_a",
+        "lo_c",
+        "lo_west",
+        "west_s",
+        "outbound"
+      ],
+      "target": "dispatch"
+    },
+    {
+      "id": "carrier-2",
+      "kind": "carrier",
+      "state": "Waiting",
+      "seq": 26,
+      "decision": "ADMIT",
+      "authority": "LIVE_QNX",
+      "run_id": "square-live-433be44ad1c68ffe",
+      "waypoints": [
+        "infeed",
+        "hi_b",
+        "hi_ej",
+        "hi_a",
+        "lo_a",
+        "lo_ej",
+        "e_turn",
+        "ship"
+      ],
+      "target": "shipping"
+    }
+  ],
   "connection_loss": {
     "authority": "RECORDED_QNX",
     "submit_disabled": true,
-    "displayed_live_reply": false
+    "displayed_live_reply": false,
+    "fleet_request": "QNX_DISCONNECTED"
   }
 }

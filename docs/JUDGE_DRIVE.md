@@ -1,19 +1,22 @@
 # Drive the factory
 
-Open the public factory and choose **Drive the carrier**. The simulation runs in the browser on the visitor's device. It needs no account, VM or local service. Use the drive panel's keyboard or touch controls to steer through the factory. **Plan a route** opens the same 36 × 36 m floor with the recorded QNX dispatch choices. [Open the public factory](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Open the local photographic entrance](../submission/Factory-Photographs.html)
+Open the public factory and choose **Dispatch the fleet** to assign vehicles to destinations on the shared map. **Send a carrier** opens an aisle-level trip between Dispatch E and Shipping F. Pick a destination and send the vehicle, then watch it travel and dock. Drag the joystick or use WASD to take manual control. **Plan a route** shows the recorded QNX choices for the same 36 × 36 m site. The operator simulation runs in the visitor's browser. [Open the public factory](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Open the local photographic entrance](../submission/Factory-Photographs.html)
 
 The first photograph shows the 30 kg carrier at the registered Shipping F crossing, 10.56 s into its recorded trial. Use the camera strip to inspect the forklift and pallet from two angles, the articulated two-wheel Scout, or the whole court. **Inspect 4K** opens the selected original at one source pixel per display pixel. Drag, swipe or use the arrow keys to pan. **Fit** shows the complete frame, and **Original** opens the JPEG itself.
 
-**Watch the browser drive** is a 6.6 s screen recording of the operator steering through the gate. The separate 18.76 s Shipping F walkthrough and **Inspect the door and fault trials** lead to the original gate journal and measured clearance. The other vehicle photographs use registered poses from the separate mixed-floor equipment study. [Driving preview](../results/endurance-review/factory-square/driving/gate-drive.mp4) · [Camera and pose registration](../results/endurance-review/factory-square/isaac/camera.json)
+**Watch the browser drive** opens a short recording of the interactive shipping aisle. The separate 18.76 s Shipping F walkthrough and **Inspect the door and fault trials** lead to the original gate journal and measured clearance. The other vehicle photographs use registered poses from the separate mixed-floor equipment study. [Driving preview](../results/endurance-review/factory-square/driving/gate-drive.mp4) · [Camera and pose registration](../results/endurance-review/factory-square/isaac/camera.json)
 
 | Mode | Where it runs | What the operator can do |
 | --- | --- | --- |
-| Drive the carrier | Visitor's browser | Give steering and motion inputs to the local simulation |
+| Dispatch the fleet | Visitor's browser | Assign loads and destinations. The browser advances travel and queues along recorded QNX routes. Separate workcell trials show the physical lifts and transfers |
+| Send a carrier | Visitor's browser | Send a dock-to-dock trip or override it using the analog stick or keyboard |
 | Route planner | Browser reading the released guest journal | Inspect 186 pre-recorded admissions and holds |
 | Live presenter dispatch | Owner's workstation and local QNX guest | Submit a new route request and receive a newly computed decision |
 | Shipping F | Browser replay of Gazebo and QNX records | Inspect a crossing, actuator jam and obstruction with original timelines |
 
 The original offline pages work from the repository or extracted kit with the existing directory structure. The [presenter instructions](../results/endurance-v2/square-dispatch-live/README.md) describe the separate same-origin loopback service.
+
+The fleet orders use the handled masses from three recorded workcells. A carrier can carry the 30 kg case, the forklift can handle the 33 kg loaded pallet, and the Scout can carry a 1 kg service part. The low and raised shelf choices correspond to measured support heights of 0.259 m and 0.679 m. The public site opens a workcell summary. The private kit contains the underlying trials.
 
 In driving practice the vehicle responds to keyboard or touch input. The fixed aisle cameras use registered Isaac Sim renders and depth images so factory surfaces can occlude the moving carrier. The public site fetches texture files on demand. For a local `file://` checkout, matching data-URI scripts carry the same image bytes.
 

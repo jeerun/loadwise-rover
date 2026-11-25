@@ -49,6 +49,11 @@ jobs:
           python -m operator_ui.export_factory_square --check
           node operator_ui/check_factory_square.mjs --check
           node operator_ui/check_square_pilot.mjs --check
+          node operator_ui/check_square_stick.mjs --check
+          node operator_ui/check_square_fleet.mjs --check
+          node operator_ui/check_square_fleet.mjs --check-public
+          python -m operator_ui.square_fleet_cargo
+          node operator_ui/check_fleet_orders.mjs --check
           node operator_ui/capture_square_aisle.mjs --check
           node operator_ui/check_square_live_ui.mjs --check
           python -m operator_ui.check_square_live --check --negative

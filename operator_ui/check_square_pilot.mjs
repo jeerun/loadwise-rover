@@ -48,6 +48,13 @@ if(python==="--check"){
       assert.deepEqual(visit.gameplay_pixels,[1600,900]);
       assert.ok(Math.abs(visit.gameplay_seconds-receipt.gameplay.elapsed_s)<.5);
     }
+    if((await readFile(file,"utf8")).includes("function createSquareDriveStick("))for(const run of [receipt,visit]){
+      assert.ok(+run.touch_stick.y>.3);
+      for(const [k,id,end] of [["autoOutbound","carrier-dispatch-shipping-open",46.3],["autoReturn","carrier-shipping-dispatch-open",39.6]]){
+        assert.equal(run[k].mission,"docked");assert.equal(run[k].route,id);assert.ok(+run[k].routeSeq>0&&Math.abs(+run[k].x-end)<.09);
+      }
+      assert.equal(run.autoPaused.mission,"paused");assert.equal(run.takenOver.mission,"manual");
+    }
   }
   console.log("PASS browser practice receipt, real input and source binding.");process.exit(0);
 }
@@ -59,7 +66,10 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
   saved.browser=info.product;
   const key=(code,down)=>cdp("Input.dispatchKeyEvent",{type:down?"keyDown":"keyUp",code,key:code==="Space"?" ":code.slice(-1).toLowerCase(),windowsVirtualKeyCode:code==="Space"?32:code.charCodeAt(3)});
   const state=()=>evaluate("({...document.querySelector('#pilot').dataset})");
-  const waitState=(fn,msg)=>until(async()=>{const p=await state();return fn(p)?p:false;},msg,90000);
+  const waitState=async(fn,msg)=>{
+    try{return await until(async()=>{const p=await state();return fn(p)?p:false;},msg,40000);}
+    catch(error){throw Error(msg+" | last driver state "+JSON.stringify(await state()),{cause:error});}
+  };
   const capture=async n=>{const {data}=await cdp("Page.captureScreenshot",{format:"jpeg",quality:90});const b=Buffer.from(data,"base64");
     saved[n+"_sha256"]=hash(b);await writeFile(join(dir,n+".jpg"),b);};
   const size=(width,height,mobile)=>cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});
@@ -171,16 +181,35 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     saved.gameplay={file:fileName,mime,elapsed_s,sha256:hash(recording),source:"Live WebGL canvas during keyboard driving from Dispatch E to Shipping F"};
   }
   await evaluate("document.querySelector('#pilotDestination').value='dispatch'; document.querySelector('#pilotDestination').dispatchEvent(new Event('change'))");
-  await key("KeyW",true);saved.returnTrip=await waitState(p=>+p.x<45.9,"depart back to Dispatch");await key("KeyW",false);
+  const autonomous=await evaluate("!!document.querySelector('#pilotDispatch')");
+  const backKey=autonomous?"KeyS":"KeyW";
+  if(autonomous)assert.ok(Math.abs(+(await state()).x-+saved.arrival.x)<.01,"Selecting a new bay must keep the parked vehicle in place");
+  await key(backKey,true);saved.returnTrip=await waitState(p=>+p.x<45.9,"depart back to Dispatch");await key(backKey,false);
   await click("resetPilot");await key("KeyA",true);await key("KeyW",true);saved.boundary=await waitState(p=>p.blocked==="true","stop at the aisle boundary");await key("KeyA",false);await key("KeyW",false);
-  await click("resetPilot");saved.reset=await state();assert.equal(+saved.reset.speed,0);assert.equal(+saved.reset.x,46.3);
+  await click("resetPilot");saved.reset=await state();assert.equal(+saved.reset.speed,0);assert.equal(+saved.reset.x,autonomous?39.6:46.3);
+  if(autonomous){
+    await click("pilotDispatch");await waitState(p=>p.mission==="auto"&&+p.speed>.5,"autonomous departure without driver input");
+    await click("pilotDispatch");saved.autoPaused=await waitState(p=>p.mission==="paused"&&+p.speed===0,"autonomous pause");
+    await click("pilotDispatch");await waitState(p=>p.mission==="auto"&&+p.speed>.4,"resume");
+    await key("Space",true);saved.takenOver=await waitState(p=>p.mission==="manual"&&+p.speed===0,"operator braking takeover");await key("Space",false);
+    await click("pilotDispatch");saved.autoOutbound=await waitState(p=>p.mission==="docked","autonomous Shipping F arrival");
+    await evaluate("document.querySelector('#pilotDestination').value='dispatch';document.querySelector('#pilotDestination').dispatchEvent(new Event('change'))");
+    assert.equal((await state()).x,saved.autoOutbound.x);
+    await click("pilotDispatch");saved.autoReturn=await waitState(p=>p.mission==="docked","autonomous Dispatch E return");
+  }
   await click("leavePilot");assert.ok(await evaluate("!document.querySelector('#pilot').open && document.querySelector('#map #world')!==null"));
   await size(390,844,true);await cdp("Emulation.setTouchEmulationEnabled",{enabled:true});
   await click("takeControl");await evaluate("document.querySelector('#pilotDestination').value='shipping'; document.querySelector('#pilotDestination').dispatchEvent(new Event('change'))");
-  const touchPoint=await evaluate("(()=>{const r=document.querySelector('[data-drive=forward]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+  const pad=await evaluate("(()=>{const stick=document.querySelector('#pilotStick'),r=(stick||document.querySelector('[data-drive=forward]')).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,radius:stick?r.height/2:0}})()");
+  const touchPoint={x:pad.x,y:pad.y,id:1};
   if(cinema)await waitState(p=>p.camera==="start"&&p.sceneDepth==="true","phone floor camera");
-  await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[touchPoint]});saved.touch=await waitState(p=>+p.x>39.93,"phone touch acceleration");
-  await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await waitState(p=>+p.speed===0,"release pedal");
+  await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[touchPoint]});
+  if(pad.radius)await cdp("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{...touchPoint,y:pad.y-pad.radius*.72}]});
+  saved.touch=await waitState(p=>+p.x>39.93,"phone touch acceleration");
+  if(pad.radius){
+    saved.touch_stick=await evaluate("({...document.querySelector('#pilotStick').dataset})");assert.ok(+saved.touch_stick.y>.3);
+  }
+  await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await waitState(p=>+p.speed===0,"release control");
   assert.ok(await evaluate("document.querySelector('#pilot').scrollWidth<=innerWidth+1"));await capture("phone");
   await click("leavePilot");
   if(publicURL){

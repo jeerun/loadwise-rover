@@ -1,5 +1,5 @@
 /* Human-driven practice in the shipping aisle. The QNX evidence owns its own poses. */
-function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}) {
+function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,renderMap,home}) {
   const startButton=document.getElementById("takeControl");
   if(!gl || !reg){startButton.disabled=true;startButton.title="3D driving requires WebGL. The factory plan is available.";return;}
   const dialog=document.createElement("dialog");
@@ -25,6 +25,18 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
   `;
   document.head.append(style);document.body.append(dialog);
   const $=id=>dialog.querySelector("#"+id),view=dialog.querySelector(".pilot-view"),parent=canvas.parentNode,next=canvas.nextSibling;
+  dialog.querySelector(".pilot-head small").textContent="LoadWise Rover · Browser simulation";
+  const send=document.createElement("button");
+  send.type="button";send.id="pilotDispatch";send.textContent="Send carrier";
+  $("pilotCamera").before(send);
+  const status=document.createElement("output");status.id="pilotMission";status.setAttribute("aria-live","polite");
+  dialog.querySelector(".pilot-head div").append(status);
+  style.textContent+=`
+    #pilotDispatch{background:#edac67!important;color:#172425!important;border-color:#edac67!important;font-weight:700!important}
+    #pilotMission{display:block;color:#ffe5bf;font:600 12px/1.3 system-ui}
+    @media(max-width:600px){#pilot .pilot-order{top:91px;gap:4px;font-size:12px}#pilot .pilot-order button,#pilot .pilot-order select{padding:6px}}
+    @media(max-height:470px){#pilot .pilot-order{top:8px;left:42%;right:auto}}
+  `;
   const links=reg.binds.rover,names=shipping.runs[0].poses.link_order.rover;
   const camera=new T.PerspectiveCamera(44,1,.045,115);camera.up.set(0,0,1);
   const rig=new T.Group(),marker=new T.Group(),zAxis=new T.Vector3(0,0,1),yAxis=new T.Vector3(0,1,0);
@@ -61,6 +73,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
   const lane=[door.start_x_m-1.6,door.exit_x_m+1.6,aisle[2],aisle[3]];
   const obstacles=shipping.pilotSolids.filter(([,c,s])=>c[2]-s[2]/2<.8&&c[2]+s[2]/2>.06);
   const keys=new Set(),touch=new Map(),bindings={KeyW:"forward",ArrowUp:"forward",KeyS:"reverse",ArrowDown:"reverse",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",Space:"brake"};
+  let driveAxis=0,turnAxis=0;
+  const stick=createSquareDriveStick({dialog,onChange:({x,y})=>{driveAxis=y;turnAxis=-x;if(x||y)manualInput();}});
   const model=shipping.pilotVehicle,wb=2*model.contact_half_length_m,halfL=model.contact_half_length_m+model.wheel_radius_m,halfW=site.vehicles.carrier.width_m/2;
   const sun=world.children.find(o=>o.isDirectionalLight&&o.castShadow);
   const framing=sun?{position:sun.position.clone(),target:sun.target.position.clone(),camera:sun.shadow.camera.clone(),bias:sun.shadow.normalBias}:null;
@@ -70,12 +84,44 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
   Object.assign(shot.style,{display:"block",color:"#eadbc6",font:"600 11px/1.4 ui-monospace, monospace",marginTop:"3px"});
   dialog.querySelector(".pilot-head div").append(shot);
   let photo=null,x,y,yaw,speed,steer,spin,goal,arrived,blocked,lens=hasCameras?3:0,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
-  function reset(){
-    const dispatch=$("pilotDestination").value==="dispatch";
-    x=dispatch?door.exit_x_m:door.start_x_m;y=centerY;yaw=dispatch?Math.PI:0;goal=dispatch?door.start_x_m:door.exit_x_m;
-    speed=steer=spin=0;arrived=blocked=false;clearControls();photo?.reset();marker.position.set(goal,centerY,0);sync();
+  let mode="ready",route=null,routeIndex=0,requestNumber=0;
+  function manualInput(){if(!arrived){if(mode==="requesting")requestNumber++;mode="manual";}}
+  function destinationChanged(){
+    requestNumber++;clearControls();route=null;routeIndex=0;blocked=false;
+    goal=$("pilotDestination").value==="dispatch"?door.start_x_m:door.exit_x_m;
+    arrived=Math.hypot(x-goal,y-centerY)<.08&&Math.abs(speed)<.05;
+    mode=arrived?"docked":"ready";marker.position.set(goal,centerY,0);sync();
   }
-  function clearControls(){keys.clear();touch.clear();for(const b of dialog.querySelectorAll("[data-drive]"))b.setAttribute("aria-pressed","false");}
+  async function dispatchMission(){
+    if(mode==="auto"||mode==="requesting"){requestNumber++;mode="paused";clearControls();sync();return;}
+    const dest=$("pilotDestination").value,origin=dest==="shipping"?"dispatch":"shipping";
+    const row=dispatch.cases.find(c=>c.case==="carrier-"+origin+"-"+dest+"-open");
+    const ticket=++requestNumber;
+    route=row;
+    if(row&&window.squarePresenterRoute){
+      clearControls();mode="requesting";sync();
+      try{
+        const reply=await window.squarePresenterRoute(row);if(ticket!==requestNumber)return;route=reply;
+      }catch{if(ticket!==requestNumber)return;mode="held";route=null;sync();return;}
+    }
+    const points=route?.xy_m;
+    if(route?.decision!=="ADMIT"||!Array.isArray(points)||points.length<2||
+      points.some(p=>Math.abs(p[1]-centerY)>.01)||Math.abs(points.at(-1)[0]-goal)>.01){
+      clearControls();mode="held";route=null;sync();return;
+    }
+    clearControls();blocked=false;routeIndex=1;
+    const dir=Math.sign(goal-points[0][0]);
+    while(routeIndex<points.length-1&&dir*(points[routeIndex][0]-x)<.18)routeIndex++;
+    mode="auto";sync();
+  }
+  function reset(){
+    x=door.start_x_m;y=centerY;yaw=0;speed=steer=spin=0;arrived=blocked=false;
+    $("pilotDestination").value="shipping";photo?.reset();destinationChanged();
+  }
+  function clearControls(){
+    keys.clear();touch.clear();stick.reset();
+    for(const b of dialog.querySelectorAll("[data-drive]"))b.setAttribute("aria-pressed","false");
+  }
   function pressed(key){return [...keys].some(code=>bindings[code]===key)||[...touch.values()].includes(key);}
   function approach(v,target,max){return v+Math.max(-max,Math.min(max,target-v));}
   function fits(px,py,a){
@@ -84,15 +130,31 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     return !obstacles.some(([,p,b])=>Math.abs(px-p[0])<rx+b[0]/2&&Math.abs(py-p[1])<ry+b[1]/2);
   }
   function step(dt){
-    const dir=Number(pressed("forward"))-Number(pressed("reverse")),steering=Number(pressed("left"))-Number(pressed("right"));
-    const stopping=pressed("brake")||arrived;
-    steer=approach(steer,steering*Math.min(.56,model.steer_limit_rad),Math.min(2,model.steer_rate_rad_s)*dt);
-    speed=approach(speed,stopping?0:dir*(dir>0?1.65:.85),(stopping?2.8:dir===0?.9:1.25)*dt);
+    const forward=pressed("forward"),reverse=pressed("reverse"),left=pressed("left"),right=pressed("right");
+    const dir=forward||reverse?Number(forward)-Number(reverse):driveAxis;
+    const steering=left||right?Number(left)-Number(right):turnAxis;
+    const steerMax=Math.min(.56,model.steer_limit_rad);
+    let steeringRequest=steering*steerMax,speedRequest=dir*(dir>0?1.65:.85);
+    if(mode==="auto"){
+      const pts=route.xy_m,sign=Math.sign(goal-pts[0][0]);
+      while(routeIndex<pts.length-1&&sign*(pts[routeIndex][0]-x)<.30)routeIndex++;
+      const target=pts[routeIndex],dx=target[0]-x,dy=target[1]-y;
+      const desiredYaw=Math.atan2(dy,dx),forward=Math.cos(desiredYaw-yaw)>=0?1:-1;
+      const look=desiredYaw-yaw-(forward<0?Math.PI:0);
+      steeringRequest=Math.max(-steerMax,Math.min(steerMax,forward*Math.atan2(2*wb*Math.sin(look),Math.max(.48,Math.min(1.4,Math.hypot(dx,dy))))));
+      const remaining=Math.hypot(x-goal,y-centerY);
+      speedRequest=forward*Math.min(forward>0?1.20:.80,Math.sqrt(2*.78*Math.max(0,remaining-.035)),1.1*remaining);
+    }
+    const stopping=pressed("brake")||arrived||["paused","ready","held","requesting"].includes(mode);
+    steer=approach(steer,steeringRequest,Math.min(2,model.steer_rate_rad_s)*dt);
+    speed=approach(speed,stopping?0:speedRequest,(stopping?2.8:speedRequest===0?.9:1.25)*dt);
     const turn=speed*Math.tan(steer)/wb*dt,mid=yaw+turn/2;
     const nx=x+speed*Math.cos(mid)*dt,ny=y+speed*Math.sin(mid)*dt;
     if(fits(nx,ny,yaw+turn)){if(Math.abs(speed)>.015)blocked=false;x=nx;y=ny;yaw+=turn;spin+=speed*dt/model.wheel_radius_m;}
-    else{blocked=true;speed=0;}
-    if(!arrived&&Math.hypot(x-goal,y-centerY)<.42&&Math.abs(speed)<.05){arrived=true;speed=0;clearControls();}
+    else{blocked=true;speed=0;if(mode==="auto")mode="paused";}
+    if((mode==="auto"||mode==="manual")&&!arrived&&Math.hypot(x-goal,y-centerY)<(mode==="auto"?.09:.42)&&Math.abs(speed)<.05){
+      arrived=true;mode="docked";speed=0;clearControls();
+    }
   }
   const steerQ=new T.Quaternion(),spinQ=new T.Quaternion();
   function sync(){
@@ -115,9 +177,18 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     if(sun){sun.target.position.set(x,y,.35);sun.position.copy(framing.position).sub(framing.target).add(sun.target.position);}
     const dist=Math.hypot(x-goal,y-centerY);
     $("pilotSpeed").textContent=Math.abs(speed).toFixed(2)+" m/s";$("pilotDistance").textContent=dist.toFixed(2)+" m";
-    const hint=arrived?"Docked. Select the return journey or restart.":blocked?"Aisle boundary. Reverse and steer back into the lane.":dist<1?"Brake to stop inside the amber bay.":"Drive through the open shutter to the amber bay.";
+    const hint=arrived?"Docked. Select the other bay for a return delivery.":blocked?"Aisle boundary. Use the joystick to move back into the lane.":
+      mode==="requesting"?"Waiting for the QNX presenter.":mode==="auto"?(route.mode==="LIVE_QNX"?"Route granted by the local QNX guest.":"Following the recorded QNX route.")+" Steer to take over.":mode==="held"?"No admitted aisle route for this destination.":
+      mode==="paused"?"Carrier paused. Send it again or take control.":mode==="ready"?"Choose a bay and send the carrier.":"Use the joystick or keys to drive. Brake at the marked bay.";
     if($("pilotHint").textContent!==hint)$("pilotHint").textContent=hint;
-    Object.assign(dialog.dataset,{x:x.toFixed(3),y:y.toFixed(3),speed:speed.toFixed(3),heading:yaw.toFixed(4),complete:String(arrived),blocked:String(blocked)});
+    const labels={ready:"Ready for dispatch",requesting:"Requesting route",auto:"Autonomous delivery",manual:"Manual control",paused:"Paused",docked:"Docked",held:"Route held"};
+    if(status.textContent!==labels[mode])status.textContent=labels[mode];
+    const action=mode==="auto"?"Pause delivery":mode==="requesting"?"Cancel request":"Send carrier";
+    if(send.textContent!==action)send.textContent=action;
+    send.disabled=arrived;
+    Object.assign(dialog.dataset,{x:x.toFixed(3),y:y.toFixed(3),speed:speed.toFixed(3),steering:steer.toFixed(4),
+      heading:yaw.toFixed(4),complete:String(arrived),blocked:String(blocked),mission:mode,route:route?.case||"",routeSeq:String(route?.seq||0),
+      routeAuthority:route?(route.mode||"RECORDED_QNX"):"",routeRun:route?(route.run_id||dispatch.run_id):""});
   }
   function frame(now){
     if(!live)return;
@@ -148,23 +219,23 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap,home}
     view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
   }
   function close(){
-    if(!live)return;live=false;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=false;
+    if(!live)return;live=false;requestNumber++;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=false;
     links.forEach((l,i)=>l.visible=previous[i]);inertRoute.forEach(([o,v])=>o.visible=v);
     if(sun){sun.position.copy(framing.position);sun.target.position.copy(framing.target);sun.shadow.camera.copy(framing.camera);sun.shadow.normalBias=framing.bias;}
     parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();startButton.focus({preventScroll:true});
   }
   document.addEventListener("keydown",e=>{if(!live||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.code==="Escape"){e.preventDefault();close();return;}if(e.target.tagName==="SELECT")return;
-    if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();keys.add(e.code);if(e.code==="Space"&&e.target.tagName==="BUTTON")e.target.blur();}
+    if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();manualInput();keys.add(e.code);if(e.code==="Space"&&e.target.tagName==="BUTTON")e.target.blur();}
   },true);
   document.addEventListener("keyup",e=>{if(live&&bindings[e.code]){keys.delete(e.code);e.preventDefault();}},true);
-  const suspend=()=>{if(live){clearControls();speed=0;sync();last=performance.now();}};
+  const suspend=()=>{if(live){clearControls();if(mode==="auto"||mode==="requesting"){requestNumber++;mode="paused";}speed=0;sync();last=performance.now();}};
   window.addEventListener("blur",suspend);document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend();});
   for(const b of dialog.querySelectorAll("[data-drive]")){
-    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.drive);b.setAttribute("aria-pressed","true");};
+    b.onpointerdown=e=>{e.preventDefault();manualInput();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.drive);b.setAttribute("aria-pressed","true");};
     b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
   }
-  $("pilotDestination").onchange=reset;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
+  send.onclick=dispatchMission;$("pilotDestination").onchange=destinationChanged;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
   const nextLens=["Front view","Overhead view",hasCameras?"Floor cameras":"Chase view","Chase view"];$("pilotCamera").textContent=nextLens[lens];
   $("pilotCamera").onclick=()=>{lens=(lens+1)%(hasCameras?4:3);$("pilotCamera").textContent=nextLens[lens];};
   startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close();});

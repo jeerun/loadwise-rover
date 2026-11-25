@@ -1,12 +1,16 @@
 # LoadWise Rover
 
-[**Open the online factory and drive a delivery**](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+[**Open the dispatch map**](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)
 
-![Browser driving at the Shipping F shutter, with the raised orange case on its scissor lift](results/endurance-review/factory-square/driving/gate-view.jpg)
+Select a vehicle on the factory map, choose its load and receiving point, then send the order. The two cargo carriers, two forklifts and service Scout can take separate assignments. A storage request includes its shelf level. Watch the individual vehicle labels to see which units move and which are waiting for an occupied aisle or bay. **Dispatch five jobs** starts a sample shift. [Local map](submission/Factory-Square.html#fleet) · [Operator guide](docs/JUDGE_DRIVE.md)
+
+[![Five vehicles on the factory dispatch map. CV2 has a 30 kg case bound for the upper shelf at Receiving A and is waiting for FL1.](results/endurance-review/factory-square/fleet/desktop.jpg)](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)
+
+For a first order, select **CV2 · Endurance 02**, choose **Parts case · 30 kg**, tap **A · Parts storage** and select **Upper shelf · 679 mm**. Press **Send order**. The manifest shows the assigned vehicle and receiving height. **Recorded handling** opens the separate shelf transfer experiment. [See the same orders on the 2D plan](results/endurance-review/factory-square/fleet/desktop-plan.jpg)
 
 The default driving view follows the delivery through three fixed factory cameras. At the shutter, brake to see the case latches, lift pivots and front sensors under the same lighting as the reference photograph. Steering, wheel rotation and vehicle position follow the visitor's controls. [Play the drive](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#drive) · [Watch a keyboard-driven crossing](results/endurance-review/factory-square/driving/gate-drive.mp4)
 
-**Drive a delivery yourself.** Open the factory, select **Drive the carrier**, and guide the 30 kg load from Dispatch E through the shutter to the marked Shipping F bay. Use W/S to drive, A/D to steer and Space to brake, or hold the on-screen pedals. Choose Dispatch E for the return trip. The driver uses browser-local kinematics. The adjacent route planner and gate replay let you inspect the commands that actually ran on QNX 8.0 and see the resulting recorded machine motion. [Open the judge experience from the checkout](submission/Factory-Photographs.html) · [Inspect the driving check](results/endurance-review/factory-square/driving/practice.json)
+**Follow one 30 kg carrier.** In the shipping aisle select Shipping F, then **Send carrier**. It drives through the shutter and brakes at the receiving bay. Select Dispatch E to send it back. Drag the joystick or use WASD to take over. The brake pedal and Space stop the vehicle. Public dispatch uses recorded QNX route decisions and browser-local motion. The presenter workstation can request a fresh route from its QNX guest. [Open the judge experience from the checkout](submission/Factory-Photographs.html) · [Inspect the dispatch and takeover check](results/endurance-review/factory-square/driving/practice.json)
 
 **Which factory moves can a robot take over?** LoadWise lets a line engineer choose a load and a receiving station, check which vehicle and aisle can serve the job, and inspect what happens at a door, conveyor or shelf. The prototype runs dispatch and motion decisions on QNX 8.0 and tests the resulting machinery in simulation.
 

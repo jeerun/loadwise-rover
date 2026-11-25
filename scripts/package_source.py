@@ -118,6 +118,10 @@ def verify_recorded_trials(extracted, scratch):
         for module in ("scripts.judge_drive_assets","isaac_bridge.capture_square_drive_plates"):
             subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)
         subprocess.run(["node","isaac_bridge/check_square_drive_registration.mjs","--check"],cwd=extracted,check=True)
+    if (extracted / "operator_ui/square_fleet_cargo.py").is_file():
+        for script in ("check_square_stick.mjs","check_square_fleet.mjs","check_fleet_orders.mjs"):
+            subprocess.run(["node","operator_ui/"+script,"--check"],cwd=extracted,check=True)
+        subprocess.run(["node","operator_ui/check_square_fleet.mjs","--check-public"],cwd=extracted,check=True)
     if (extracted / "submission/Shipping-F.html").is_file():
         for module in ("gazebo_bridge.check_shipping_door", "runtime.check_shipping_door_qnx"):
             subprocess.run([sys.executable, "-m", module, "--check", "--negative"], cwd=extracted, check=True)

@@ -27,6 +27,7 @@
   let reg=null,gl=null,mode="orbit",active=null,selectedRecord=null,live=false,authority="RECORDED_QNX",dept=null,asset=null,focus=null,zoom=1,az=-.96,el=null,projection=null,lastState="";
   let streetView=false,drag=null,drawn=false,texturesReady=false,layoutPins={},routeGroup=new T.Group();
   const selectionHalo=new T.Group();
+  let fleet=null;
   const camera=()=>streetView&&mode==="orbit"?street:cam;
   T.DefaultLoadingManager.onLoad=()=>{texturesReady=true;render();};
   try{
@@ -225,22 +226,25 @@
     for(const [x,y] of shipping.outbound.racks)fixture(x,y,...shipping.outbound.rack_size_m.slice(0,2),"rack");
     for(const f of [...shipping.site.fixtures,...site.fixtures])fixture(...f.center_xy_m,...f.size_m.slice(0,2),f.kind);
     for(const e of inventory){
+      if(fleet?.active&&["carrier_f","forklift_d","scout_c"].includes(e.id))continue;
       const [x,y]=projection(...e.xy_m);g.save();g.translate(x,y);g.rotate(-e.yaw_deg*Math.PI/180);g.fillStyle=e.id===asset?.id?"#ffcf7c":"#c4d4c2";
       g.strokeStyle="#334a3b";g.lineWidth=1;const l=e.envelope_m[0]*s,d=e.envelope_m[1]*s;g.fillRect(-l/2,-d/2,l,d);g.strokeRect(-l/2,-d/2,l,d);g.restore();}
-    for(const key of closedLinks()){const e=edges[key];if(e)line(nodes[e.a],nodes[e.b],"#f5a88c",2,[5,4]);}
-    const xy=active?.xy_m||[];for(let i=1;i<xy.length;i++){line(xy[i-1],xy[i],"#354437",5);line(xy[i-1],xy[i],"#f6c97b",2.8);}
+    for(const key of (fleet?.active?[]:closedLinks())){const e=edges[key];if(e)line(nodes[e.a],nodes[e.b],"#f5a88c",2,[5,4]);}
+    const xy=fleet?.active?[]:active?.xy_m||[];for(let i=1;i<xy.length;i++){line(xy[i-1],xy[i],"#354437",5);line(xy[i-1],xy[i],"#f6c97b",2.8);}
     for(const p of [xy[0],xy.at(-1)].filter(Boolean)){g.fillStyle="#f6c97b";g.beginPath();g.arc(...projection(...p),3.5,0,2*Math.PI);g.fill();}
     g.fillStyle="#dae8d5";g.font="600 11px ui-monospace,monospace";g.fillText("N ↑",w-38,21);
+    fleet?.drawPlan(g,projection,s);
   }
   function render(){
     if($("pilot")?.open||!area.clientWidth)return;
     if(reg?.aisleFinish)reg.aisleFinish.ceiling.visible=streetView&&mode==="orbit"&&!params.has("photo");
     if(mode==="plan"||!gl){diagram();}else{
       if(streetView)fitStreet();else fitCamera();
-      routeGroup.visible=!params.has("photo")&&!streetView;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo");
+      routeGroup.visible=!params.has("photo")&&!streetView&&!fleet?.active;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo")&&!fleet?.active;
       gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,camera());drawn=true;
     }
     positionPins();
+    fleet?.positionPins();
     $("whole").setAttribute("aria-pressed",String(!focus&&!streetView));$("floorCamera").setAttribute("aria-pressed",String(streetView&&mode==="orbit"));
     const perspective=streetView&&mode==="orbit";$("scaleBar").hidden=perspective;
     if(perspective)$("scaleLabel").textContent="Perspective · floor camera";
@@ -248,13 +252,14 @@
       const a=project(...mid),b=project(mid[0]+1,mid[1]),px=Math.hypot(b[0]-a[0],b[1]-a[1]),length=[10,5,2,1,.5,.25].find(k=>k*px<=78)||.25;
       $("scaleBar").style.width=(length*px)+"px";$("scaleLabel").textContent=length+" m E–W";
     }
-    const stamp=perspective?"F / 01 · carrier at 10.56 s":asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
+    const stamp=fleet?.active?"Fleet dispatch · browser motion":perspective?"F / 01 · carrier at 10.56 s":asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
     if(lastState!==stamp){$("mapCaption").textContent=stamp;lastState=stamp;}
   }
   function setMode(view){if(view==="plan"&&streetView){streetView=false;setFocus(null,1);}
     mode=view==="orbit"&&gl?"orbit":"plan";canvas.hidden=mode!=="orbit";plan.hidden=mode!=="plan";
     for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));render();}
   function pick(x,y){
+    if(fleet?.active)return;
     const bounds=area.getBoundingClientRect(),u=x-bounds.left,v=y-bounds.top;
     const best=inventory.map(e=>({e,p:project(...e.xy_m,mode==="orbit"?e.envelope_m[2]*.60:0)})).filter(o=>o.p)
       .map(o=>({e:o.e,d:Math.hypot(o.p[0]-u,o.p[1]-v)})).sort((a,b)=>a.d-b.d)[0];
@@ -282,7 +287,10 @@
   const init=()=>{const h=decodeURIComponent(location.hash.slice(1)),matched=cases.find(r=>r.case===h)||cases.find(r=>r.case==="carrier-dispatch-shipping-open")||cases[0];
     updateRoutes(matched);setMode(h==="plan"?"plan":"orbit");const selected=inventory.find(e=>e.id===h);
     department(selected?.department||(depts[h.toUpperCase()]?h.toUpperCase():null),selected?.id);if(h==="floor-camera")floorCamera();};
-  init();window.addEventListener("hashchange",init);
+  fleet=installSquareFleet({T,world,reg,site,shipping,cases,runId:data.dispatch.run_id,render,project,
+    fit:()=>department(null),photo:params.has("photo")});
+  const navigate=()=>{const requested=location.hash==="#fleet";if(!requested)fleet.close();init();if(requested)fleet.open();};
+  navigate();window.addEventListener("hashchange",navigate);
   if(params.has("photo")){$("pins").hidden=true;document.body.dataset.photo="true";}
   window.squareInspection=()=>({mode,department:dept,equipment:asset?.id||null,case:active?.case||null,decision:active?.decision||null,
     xy_m:active?.xy_m||[],closed_edges:active?.closed_edges||[],bounds:site.bounds_xy_m,world_corners:[[xmin,ymin],[xmax,ymin],[xmax,ymax],[xmin,ymax]].map(p=>({xy:p,screen:project(...p)})),
@@ -292,7 +300,7 @@
     centers:Object.fromEntries(site.departments.map(d=>[d.id,project(...d.anchor_xy_m,1.55)]))});
   installSquareLiveDesk({siteHash:data.dispatch.files["site.json"],selected:()=>selectedRecord,isLive:()=>live,
     accept:showDecision,restore:()=>{if(selectedRecord)showDecision(selectedRecord);}});
-  if(gl)installSquarePilot({T,world,gl,canvas,site,shipping,reg,renderMap:render,home:()=>$("whole").click()});
+  if(gl)installSquarePilot({T,world,gl,canvas,site,shipping,dispatch:data.dispatch,reg,renderMap:render,home:()=>$("whole").click()});
   else $("takeControl").disabled=true;
   new ResizeObserver(render).observe(area);document.body.dataset.ready="yes";
 })().catch(e=>{document.getElementById("outcome").textContent="Layout unavailable";document.getElementById("reason").textContent=e.message;console.error(e);});

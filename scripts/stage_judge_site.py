@@ -168,6 +168,20 @@ def stage(out,check,optics=None,gallery=None):
             need(digest(raw)==bound,"Unregistered gameplay preview: "+name)
             scan_text(raw)
             files[driving+name]=raw
+    fleet_hash=None
+    if b'id="dispatchFleet"' in files["submission/Factory-Photographs.html"]:
+        fleet="results/endurance-review/factory-square/fleet/"
+        receipt=load(fleet+"browser.json")
+        need(receipt["schema"]=="loadwise-square-fleet-browser/1" and
+             receipt["page_sha256"]==digest(files["submission/Factory-Square.html"]) and
+             receipt["wire_sha256"]==digest((ROOT/"results/endurance-v2/square-dispatch/wire.json.gz").read_bytes()),
+             "Fleet floor snapshots do not belong to this map and route journal")
+        for name in ("desktop.jpg","desktop-plan.jpg"):
+            raw=(ROOT/fleet/name).read_bytes()
+            need(digest(raw)==receipt["images"][name],"Fleet floor snapshot differs: "+name)
+            scan_text(raw)
+            files[fleet+name]=raw
+        fleet_hash=digest((ROOT/fleet/"browser.json").read_bytes())
     gate=load(GATE+"isaac/camera.json")
     film=load(GATE+"tour/receipt.json")
     need((preview or square["dimensions"]==[3840,2160]) and gate["dimensions"]==[3840,2160] and
@@ -198,6 +212,8 @@ def stage(out,check,optics=None,gallery=None):
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
     if drive_hash:
         manifest["drive_camera_sha256"]=drive_hash
+    if fleet_hash:
+        manifest["fleet_browser_sha256"]=fleet_hash
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

@@ -476,6 +476,14 @@ def expanded_assets(archive,prefix=""):
                         "isaac_bridge/square_optical_provenance.py","isaac_bridge/export_drive_owners.mjs",
                         "isaac_bridge/capture_square_drive_plates.py","isaac_bridge/check_square_drive_registration.mjs",
                         "operator_ui/check_drive_photometry.mjs")
+    if prefix+"operator_ui/static/square_drive_stick.js" in archive.namelist():
+        studio_code+=("operator_ui/static/square_drive_stick.js","operator_ui/check_square_stick.mjs")
+    if prefix+"operator_ui/static/square_fleet_dispatch.js" in archive.namelist():
+        studio_code+=("operator_ui/static/square_fleet_dispatch.js","operator_ui/check_square_fleet.mjs",
+                      "operator_ui/public_square_identity.mjs")
+    if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
+        studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
+                      "operator_ui/check_fleet_orders.mjs")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -953,6 +961,23 @@ def square_judge_evidence(archive, files, data, photo):
     check(driving["page_sha256"] == page_sha and driving["arrival"]["complete"] == "true"
           and driving["boundary"]["blocked"] == "true" and float(driving["touch"]["x"]) > 39.9
           and not driving["errors"], "Manual docking, collision stop or touch evidence differs")
+    if b"function createSquareDriveStick(" in page:
+        stick=loaded(folder+"joystick/check.json")
+        check(stick["page_sha256"]==page_sha and not stick["errors"] and stick["trusted"]["pointercancel"]>=1
+              and stick["partial"]["speed"]+.45<stick["full"]["speed"] and stick["reverse"]["speed"]<0
+              and stick["left"]["heading"]>0>stick["right"]["heading"] and stick["two_fingers"]["down"]>=2
+              and stick["two_fingers"]["brake"] and stick["two_fingers"]["speed"]==0 and stick["resumed"]["speed"]>0,
+              "Analog joystick, turning or simultaneous brake evidence differs")
+        for name in ("desktop.jpg","phone.jpg"):
+            check(stick["images"][name]==files[folder+"joystick/"+name]["sha256"],"Changed analog operator view: "+name)
+    if b'id="dispatchFleet"' in landing:
+        fleet=loaded(folder+"fleet/browser.json")
+        check(fleet["schema"]=="loadwise-square-fleet-browser/1" and fleet["page_sha256"]==page_sha
+              and fleet["route_run_id"]==data["dispatch"]["run_id"] and set(fleet["views"])=={"desktop","phone"}
+              and fleet["wire_sha256"]==data["dispatch"]["files"]["wire.json.gz"],
+              "The fleet operator view refers to another survey or permission journal")
+        for name in ("desktop.jpg","desktop-plan.jpg","phone.jpg"):
+            check(fleet["images"][name]==files[folder+"fleet/"+name]["sha256"],"Changed fleet operator view: "+name)
     if "drivePhotography" in data["shipping"]:
         for k,camera_id in (("dispatch_camera","start"),("gate_camera","gate"),("dock_camera","dock")):
             state=driving[k]
@@ -1008,6 +1033,27 @@ def square_judge_evidence(archive, files, data, photo):
                   and visit["public_authority"]=="RECORDED_QNX" and visit["arrival"]["complete"]=="true"
                   and visit["gate_camera"]["subjectSurface"]=="true" and not visit["errors"],
                   "The public driving trial or movie differs from the released offline application")
+            if "fleetCargo" in data["shipping"]:
+                public_dir=folder+"online/fleet/"
+                public=loaded(public_dir+"browser.json")
+                local=loaded(folder+"fleet/browser.json")
+                check(public["source"]==publication["url"].rstrip("/")+"/submission/Factory-Square.html#fleet"
+                      and public["schema"]==local["schema"] and public["page_sha256"]==page_sha
+                      and public["application_html_sha256"]==page_sha and public["public_authority"]=="RECORDED_QNX"
+                      and re.fullmatch(r"[0-9a-f]{64}",public["served_page_sha256"])
+                      and 0<=public["edge_script_bytes"]<2600
+                      and (public["served_page_sha256"]==page_sha)==(public["edge_script_bytes"]==0)
+                      and public["wire_sha256"]==local["wire_sha256"] and public["route_run_id"]==local["route_run_id"]
+                      and public["scheduler"]==local["scheduler"],
+                      "The anonymous fleet test does not refer to the published five-unit scheduler")
+                for viewport in ("desktop","phone"):
+                    view=public["views"][viewport]; order=view["map_order"]
+                    check(view["inputs_trusted"] and view["viewport_fits"] and view["projection_preserved"]
+                          and view["reset_all"] and order["mode"]=="RECORDED_QNX" and order["run_id"]==local["route_run_id"]
+                          and order["manifest"]["shelf_level"]=="raised" and len(view["session"]["vehicles"])==5,
+                          "Public pointer or destination selection failed on "+viewport)
+                for name in ("desktop.jpg","desktop-plan.jpg","phone.jpg"):
+                    check(public["images"][name]==files[public_dir+name]["sha256"],"Changed anonymous fleet view: "+name)
     service = loaded("results/endurance-v2/square-dispatch-live/receipt.json")
     if "drivePhotography" in data["shipping"]:
         environment=service["drive_environment"]
@@ -1018,10 +1064,15 @@ def square_judge_evidence(archive, files, data, photo):
     status = service["status"]
     ui = loaded(folder+"browser/live.json")
     original = loaded("results/endurance-v2/square-dispatch/native.json")
+    lost={"authority":"RECORDED_QNX","submit_disabled":True,"displayed_live_reply":False}
+    if "fleetCargo" in data["shipping"]:
+        square_fleet_orders(loaded, files, data, folder, page_sha)
+        square_fleet_permissions(ui, original, data["dispatch"]["cases"])
+        lost["fleet_request"]="QNX_DISCONNECTED"
     check(ui["page_sha256"] == page_sha and ui["site_sha256"] == status["site_sha256"] == original["site_sha256"]
           and status["guest_elf_sha256"] == original["guest_elf_sha256"]
           and status["guest_identity"] == original["guest_identity"] and service["disconnect"]["http"] == 503
-          and ui["connection_loss"] == {"authority":"RECORDED_QNX","submit_disabled":True,"displayed_live_reply":False},
+          and ui["connection_loss"] == lost,
           "The operator presenter did not verify the registered QNX binary, survey or disconnected mode")
     for key, decision in (("admitted","ADMIT"),("held","HOLD")):
         evidence = ui[key]
@@ -1032,6 +1083,70 @@ def square_judge_evidence(archive, files, data, photo):
               and reply["guest_elf_sha256"] == status["guest_elf_sha256"] and reply["decision"]==decision
               and packet[:6] == ["LWSQ1","C",reply["run_id"],str(reply["seq"]),decision,reply["reason"]]
               and packet[9:-1] == reply["waypoints"], "Guest reply differs from visible operator decision: "+key)
+
+
+def square_fleet_orders(loaded, files, data, folder, page_sha):
+    """Match the exported work orders and receiving surfaces to their physical cargo trials."""
+    cargo=data["shipping"]["fleetCargo"]
+    check(cargo["schema"]=="loadwise-fleet-cargo/1" and set(cargo["surfaces"])=={"low","raised","conveyor"},
+          "Fleet does not contain the three registered receiving surfaces")
+    for surface in cargo["surfaces"].values():
+        registered=loaded(surface["record"])
+        check(surface["sha256"]==files[surface["record"]]["sha256"] and surface["run_id"]==registered["run_id"]
+              and surface["height_m"]==registered["shelf_top_m"] and registered["transfer_completed"],
+              "Assigned receiving surface differs from measured transfer")
+    check({row["id"]:row["mass_kg"] for row in cargo["loads"]}==
+          {"parts-case":30,"loaded-pallet":33,"service-part":1,"travel":None},"Incorrect registered handling mass")
+    for load in cargo["loads"]:
+        registration=load["source"]
+        if registration:
+            check(registration["sha256"]==files[registration["record"]]["sha256"]
+                  and registration["run_id"]==loaded(registration["record"])["run_id"],
+                  "Load does not refer to its registered trial: "+load["id"])
+    orders=loaded(folder+"fleet-orders/browser.json")
+    check(orders["page_sha256"]==page_sha and not orders["errors"] and
+          orders["download"]["orders"]==orders["history"] and orders["download"]["completion_event"]=="station_arrival"
+          and orders["refused"]=={"heavy":False,"duplicate":False,"fork_shelf":False},
+          "Cargo assignment or exported fleet work order differs")
+    routes={row["seq"]:row for row in data["dispatch"]["cases"]}
+    for order in orders["history"]:
+        manifest=order["manifest"]; route=routes[order["seq"]]
+        source=cargo["surfaces"]["raised"] if manifest["shelf_level"]=="raised" else next(
+            load["source"] for load in cargo["loads"] if load["id"]==manifest["cargo_id"])
+        check(manifest["source_sha256"]==source["sha256"] and manifest["source_run_id"]==source["run_id"]
+              and route["decision"]==order["decision"]=="ADMIT" and route["destination"]==manifest["station_id"],
+              "Fleet work order differs from its physical load or QNX route")
+    for name in ("desktop","phone-map","phone","orders"):
+        check(orders["images"][name]==files[folder+"fleet-orders/"+name+".jpg"]["sha256"],
+              "Changed fleet work order view: "+name)
+
+
+def square_fleet_permissions(ui, original, cases):
+    """Join the two groups of live guest decisions to the corresponding operator records."""
+    names=["carrier-dispatch-shipping-open","forklift-packing-storage-open","scout-service-packing-open",
+           "carrier-packing-conveyor-open","scout-storage-shipping-open"]
+    planned={c["case"]:c for c in cases}
+    replies=ui["fleet"]
+    check([r["case"] for r in replies]==names and len({r["seq"] for r in replies})==5 and
+          sum(r["decision"]=="ADMIT" for r in replies)==4,"Fresh five-unit queue or native admission count differs")
+    session=ui["admitted"]["reply"]["run_id"]
+    for r in replies:
+        c=planned[r["case"]];command=r["reply"].split();observation=r["request"].split()
+        check(r["run_id"]==session and r["guest_elf_sha256"]==original["guest_elf_sha256"]
+              and observation[:4]==["LWSQ1",session,original["site_sha256"],str(r["seq"])]
+              and command[:6]==["LWSQ1","C",session,str(r["seq"]),c["decision"],c["reason"]]
+              and command[9:-1]==r["waypoints"]==c["waypoints"]
+              and r["xy_m"]==c["xy_m"] and r["edge_ids"]==c["edge_ids"],
+              "Fleet admission or actual native wire differs: "+r["case"])
+    dock=ui["automatic_arrival"]
+    check(dock["mission"]=="docked" and dock["routeAuthority"]=="LIVE_QNX" and dock["routeRun"]==session
+          and int(dock["routeSeq"])>max(r["seq"] for r in replies) and abs(float(dock["x"])-46.3)<.09,
+          "Live admitted carrier did not reach the shipping bay")
+    shift=ui["shift"]
+    check(len(shift)==len({vehicle["seq"] for vehicle in shift})==len({vehicle["id"] for vehicle in shift})==5
+          and all(vehicle["authority"]=="LIVE_QNX" and vehicle["run_id"]==session and
+                  vehicle["decision"]=="ADMIT" and len(vehicle["waypoints"])>=2 for vehicle in shift),
+          "Five connected fleet units did not receive five distinct live route admissions")
 
 
 def square_drive_photography(archive, files, data, photo, folder):

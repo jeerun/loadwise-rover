@@ -13,7 +13,7 @@ Chrome downsamples the 3840 × 2160 reference photograph to 1920 × 1080 using h
 | Live PBR with measured lighting | 44.02 |
 | Live PBR with registered photographic color | 5.53 |
 
-These values describe this single pose and viewpoint. For a separate steering check, Chrome then restores the driver state, accelerates, steers and brakes under keyboard input. The saved steered frame has a heading of −0.2302 rad. Chrome also renders the dispatch view in a 390 × 844 emulated viewport. [Registered frame](registered.jpg) · [Steered frame](steered.jpg) · [Portrait viewport](phone.jpg)
+These values describe this single pose and viewpoint. For a separate steering check, Chrome restores the driver state, accelerates, steers and brakes under keyboard input. The receipt records the resulting heading in `steering.heading_rad`. Chrome also renders the dispatch view in a 390 × 844 emulated viewport. [Registered frame](registered.jpg) · [Steered frame](steered.jpg) · [Portrait viewport](phone.jpg)
 
 ## Reproduce
 

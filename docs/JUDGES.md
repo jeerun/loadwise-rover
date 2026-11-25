@@ -1,10 +1,12 @@
 # Judge’s guide · Robotics & Medical
 
-[Open the factory in your browser](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+[Dispatch on the factory map](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)
+
+Select **CV1**, choose the **30 kg parts case**, then tap **A** for storage and select the upper shelf at **679 mm**. Send the order and give another unit a destination while CV1 waits or travels. The manifest keeps the cargo, receiving height, route decision and station arrival together. Open **Recorded handling** to inspect the separate physical transfer. To inspect shared-aisle traffic, reset and choose **Dispatch five jobs**. [Operator guide](JUDGE_DRIVE.md) · [Five-vehicle run](../results/endurance-review/factory-square/fleet/browser.json)
 
 Choose **Front view** during a drive to see the carrier's scanner, steering guards, wheel hubs and four lift covers. The covers follow the existing scissor members and bearings. **Overhead view** shows the bay and route markings. The 4K photographs have separate camera and source registrations. [Front driving camera](../results/endurance-review/factory-square/driving/front.jpg) · [Photographic evidence](../results/endurance-review/factory-square/isaac/README.md)
 
-Start on the factory floor and choose **Drive the carrier**. Drive through the open shutter, brake on the amber shipping mark, then select Dispatch E for the return trip. Keyboard and touch controls operate a browser practice model. After driving, open **Plan a route** to change the vehicle, destination and gate condition. **Through the gate** shows the separate recorded QNX and Gazebo experiment, including a jam and a moving obstruction. [Judge entry](../submission/Factory-Photographs.html) · [Actual driving screenshots and test receipt](../results/endurance-review/factory-square/driving/)
+In **Shipping aisle**, select Shipping F and choose **Send carrier**. It follows the admitted route and brakes in the bay. Choose Dispatch E to send the same vehicle back or use the joystick to take over. **Through the gate** opens the separate recorded QNX and Gazebo workcell, including a jam and a moving obstruction. [Open the shipping aisle](../submission/Factory-Square.html#drive) · [Autonomous and joystick trials](../results/endurance-review/factory-square/driving/)
 
 The operator's job is to move material from one station to another. On the square factory plan, compare an open shipping gate with a closed one, then follow the gate replay to the actual command that lets the rover pass. The plan shows eight items of equipment and their roles. Each workcell links its physical measurements to a named trial. [Factory route desk](../submission/Factory-Square.html) · [Native route study](../results/endurance-v2/square-dispatch/README.md)
 

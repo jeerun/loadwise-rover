@@ -39,6 +39,12 @@ async function checkSaved(){
   for(const [name,dim] of Object.entries({"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]})){
     const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
+  if(standalone.includes('id="dispatchFleet"')){
+    const fleet=await json(path.join(root,rel,"fleet","browser.json"));
+    assert.equal(r.fleet_href,"submission/Factory-Square.html#fleet");
+    assert.deepEqual(r.fleet_snapshots,Object.fromEntries(["desktop.jpg","desktop-plan.jpg"].map(name=>[name,fleet.images[name]])));
+    assert.equal(r.phone_fleet_links,2);
+  }
   assert.ok(r.first_mobile_photo_bytes>1000 && r.first_mobile_photo_bytes<=variants.photos[lenses[0]].variants["1280"].bytes);
   assert.ok(r.caption_registered);console.log("PASS judge gallery",lenses.length,"real lenses, 1:1 pixel scale, touch panning, desktop + phone, direct stage source checksums");
 }
@@ -63,7 +69,19 @@ if(!args.includes("--check")){
       await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
     await dist(1440,900,1,false);await nav();
     assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-lens]')].map(b=>b.dataset.lens)"),lenses);
-    proof.drive_href=await evaluate("document.querySelector('.primary').getAttribute('href')");
+    proof.drive_href=await evaluate("document.querySelector('#sendCarrier,.actions a[href$=\"#drive\"]').getAttribute('href')");
+    if(standalone.includes('id="dispatchFleet"')){
+      proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
+      proof.fleet_snapshots={};
+      for(const name of ["desktop.jpg","desktop-plan.jpg"]){
+        const selector=JSON.stringify('a[href$="/fleet/'+name+'"]');
+        const href=await evaluate("document.querySelector("+selector+").getAttribute('href')");
+        assert.equal(href,rel+"fleet/"+name);
+        const response=await fetch(origin+"/"+href);assert.equal(response.status,200);
+        const bytes=Buffer.from(await response.arrayBuffer());assert.ok(jpegSize(bytes)[0]>700);
+        proof.fleet_snapshots[name]=sha(bytes);
+      }
+    }
     proof.caption_registered=await evaluate("caption.textContent.includes('10.56')||photoTitle.textContent==='Loading bay'");
     assert.ok(await evaluate("getComputedStyle(plate).objectFit==='contain' && Math.abs(plate.clientWidth/plate.clientHeight-16/9)<.01"));
     await screenshot("desktop.jpg");
@@ -83,6 +101,7 @@ if(!args.includes("--check")){
     }
     await dist(390,844,2,true);await cdp("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:5});await nav();
     const first=await evaluate("plate.currentSrc");assert.ok(first.endsWith(lenses[0]+"-1280.jpg"));
+    if(proof.fleet_snapshots)proof.phone_fleet_links=await evaluate("[...document.querySelectorAll('a[href*=\"/fleet/\"]')].filter(a=>a.getClientRects().length>0).length");
     proof.first_mobile_photo_bytes=(await (await fetch(first)).arrayBuffer()).byteLength;
     assert.ok(await evaluate("innerWidth===390 && document.documentElement.scrollWidth<=391 && plate.getBoundingClientRect().width>=385 && document.querySelector('.primary').getBoundingClientRect().bottom<innerHeight"));
     await screenshot("phone.jpg");await click("openPhoto");await until(()=>evaluate("large.complete && pan.dataset.pixel==='true'"),"mobile native photo");

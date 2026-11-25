@@ -1,5 +1,7 @@
 # Next executable work
 
+For a factory review, open Fleet dispatch and run the five-order shift. Follow two vehicles requesting Shipping F, then dispatch the first arrival elsewhere to release the bay for the waiting order. Inspect a shelf order and its separate physical workcell evidence. The presenter can repeat the scenario with fresh QNX route grants on loopback. [Open the fleet map](../submission/Factory-Square.html#fleet) · [Presenter check](../results/endurance-review/factory-square/browser/live.json)
+
 Open the public judge entrance in a fresh browser profile, drive the marked E–F aisle and confirm that returning to the plan restores the recorded QNX route. The local presenter bridge can separately commission fresh native permits over a host-only network. [Online factory](https://loadwise-factory-drive.biggersole5.chatgpt.site) · [Reproduction commands](JUDGE_DRIVE.md)
 
 Open the square factory, choose the carrier from Outbound to Shipping, and compare the open and closed gate. Review both width-gauge trials at the Scout entrance. The next distinct physical experiment is a driven, instrumented corner on the court detour. The square planner currently qualifies route connectivity and straight-aisle width. [Open the map](../submission/Factory-Square.html) · [Read the 186 native replies](../results/endurance-v2/square-dispatch/README.md)

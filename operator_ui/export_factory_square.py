@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from operator_ui.export_shipping_door import ARCHIVE, UI, check, digest, payload, read, recording, unpack_page
 from operator_ui.export_endurance import factory_hdr_loader
 from operator_ui.display_font import display_font
+from operator_ui.square_fleet_cargo import build_fleet_cargo
 from operator_ui import export_mobile_battery
 from sim.square_layout import surveyed_solids
 from sim.endurance import parts
@@ -69,6 +70,7 @@ def inputs():
     rec.pop("events")
     optical=payload([rec],shipping_site)
     optical["squareFleet"]=inventory()
+    optical["fleetCargo"]=build_fleet_cargo()
     optical["pilotSolids"]=surveyed_solids(site,optical["squareFleet"]["inventory"])
     carrier=read(ROOT/"sim/endurance-v2.json")
     optical["pilotVehicle"]={key:carrier[key] for key in ("contact_half_length_m","wheel_radius_m","steer_limit_rad","steer_rate_rad_s")}
@@ -115,7 +117,8 @@ def build(site,art,dispatch):
     assets = ROOT/"assets/factory-optics"
     files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
              "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
-             "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_pilot.js"]
+             "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_drive_stick.js",
+             "square_pilot.js","square_fleet_orders.js","square_fleet_dispatch.js"]
     values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8")]),
               "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),

@@ -9,20 +9,20 @@
     "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
   },
   "inputs": {
-    "page_sha256": "caf16125c8c5112890bd94123f0da440b6f8a25c28184ecf5f390370d220e58c",
+    "page_sha256": "249b8dec6f1b87279306b4a1cb32fca3ad147296cffa4c505e08be3fea999553",
     "camera_sha256": "ec1f8f032c5136bc06a5adb86a1f1dc6c91d7864fdb9832668f0ed90d514dbd2",
     "photograph_sha256": "d15680cbf25fb24ecf4b4c6844198cdb1d2381975b3ce98bc79a70a7b41c47db",
     "depth_sha256": "bfa7ac0ff020941f883cd2aac6ab912b63426a81b18eea827f79fd3914991c90",
     "mask_sha256": "f02e56c30a91def221e0831ce9653cffda0cf878c73802ba1ea7707d3b2fcbbf"
   },
   "images": {
-    "registered.jpg": "f3bab463cf63dd94365c3ebeeb080b112aeadbd06c39cdde94f12822c7b04c0b",
-    "steered.jpg": "f5a56116e4c475b491e943d33fc55a570de1d0bf857ad0388dbb1fa86171fbfa",
-    "phone.jpg": "95904b44dfa80aec4d28554075f4853039f4770cf1c54650d21ff718c6ca8fba"
+    "registered.jpg": "c5b1782062645fe0d9ef4e4c508528f655950c8d47b7f049722d5250239942f9",
+    "steered.jpg": "b4215eb550b15a6c3364b0cc095982c5b501ca0daf248d315363d1f025d6f50d",
+    "phone.jpg": "13fe687b0040a9f7a2999f4fb5be0f68552e93fcaa4ce3c6503db57a6274ec8c"
   },
   "browser": "Chrome/157.0.8103.80",
   "start": {
-    "frames": 18,
+    "frames": 16,
     "probe": true,
     "depth": true,
     "camera": "start"
@@ -42,18 +42,18 @@
     "mask_pixels": 238690,
     "mask_erosion_px": 2,
     "error_unit": "mean absolute RGB error in 8-bit display values",
-    "ordinary_pbr_mae_8bit": 44.024785286354685,
+    "ordinary_pbr_mae_8bit": 44.02479366542377,
     "registered_mae_8bit": 5.528403647688076
   },
   "steering": {
     "camera": "gate",
     "registered": true,
-    "x_m": 42.862,
-    "y_m": 1.459,
-    "heading_rad": -0.2302
+    "x_m": 42.87,
+    "y_m": 1.458,
+    "heading_rad": -0.2329
   },
   "phone": {
-    "frames": 587,
+    "frames": 582,
     "probe": true,
     "depth": true,
     "camera": "start",
