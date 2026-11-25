@@ -175,6 +175,10 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
 .fleetEdition .mast{margin:0 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fleetEdition .mast h1{margin:0;font-size:clamp(34px,4.3vw,64px);line-height:1.04}
 .fleetDirections{font:14px/1.45 system-ui,sans-serif;color:#bdcac7;margin:5px 0 0}
+.fleetIntro{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1rem}
+#qnxCoverageLink{color:#ffcc94;text-underline-offset:.22em;font:600 14px/1.5 system-ui,sans-serif}
+#qnxCoverageLink:focus-visible{outline:2px solid #ffcc94;outline-offset:3px}
+@media(max-width:620px){.fleetIntro{align-items:center;gap:0 8px}#qnxCoverageLink{display:inline-flex;align-items:center;min-height:44px}}
 .fleetEdition:not([data-fleet=true]) .dispatchOn,.fleetEdition[data-fleet=true] .dispatchOff{display:none}
 #fleetLaunch .fleetPresets{display:flex;margin:0;gap:8px}
 #fleetLaunch button{min-height:44px;padding:9px 15px;border:1px solid #71837e;border-radius:4px;font:650 14px/1.2 system-ui,sans-serif;background:#223232;color:#eaf0e9}
@@ -210,7 +214,8 @@ body.fleetEdition{background:#101b1c;color:#edf0e8}
 <body class="fleetEdition"><header><a class="brand" href="Mixed-Floor.html"><b>///</b><strong>LoadWise</strong> Rover</a><span class="sectionName">Operations</span><nav aria-label="Factory evidence"><a href="Factory-Photographs.html">4K photographs</a><a class="shippingLink" href="Shipping-F.html">Door replay ↗</a></nav></header>
 <main><div class="mast fleetMast">
   <div><h1><span class="dispatchOn">Fleet dispatch</span><span class="dispatchOff">Factory floor</span></h1>
-  <p class="fleetDirections dispatchOn">Select a robot and a destination, or start a shift.</p></div>
+  <div class="fleetIntro dispatchOn"><p class="fleetDirections">Select a robot and a destination, or start a shift.</p>
+  <a id="qnxCoverageLink" href="QNX-Coverage.html">What QNX controls</a></div></div>
   <div id="fleetLaunch" class="dispatchOn"></div>
 </div>
 <div class="workspace"><section id="drawing" aria-label="Factory map">

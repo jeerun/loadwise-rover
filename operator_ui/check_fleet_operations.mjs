@@ -70,6 +70,7 @@ function verify(v){
   }
   assert.equal(v.forks_unloaded,true);
   assert.equal(v.first_screen_actions,true);
+  assert.equal(v.coverage_link_in_view,true);
   assert.equal(v.menu_escape,true);
   assert.equal(v.selected_map_status,true);
   assert.equal(v.next_from_map,true);
@@ -116,6 +117,10 @@ await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
       await writeFile(join(out,file),bytes);proof.images[file]=sha(bytes);
     }
     const view={width,height};
+    view.coverage_link_in_view=await evaluate(`(()=>{
+      const a=document.getElementById('qnxCoverageLink'),r=a?.getBoundingClientRect();
+      return a?.getAttribute('href')==='QNX-Coverage.html'&&r.width>0&&r.top>=0&&r.bottom<=innerHeight;
+    })()`);
     view.first_screen_actions=await evaluate(`['fleetShift','fleetTwinLift'].every(id=>{
       const e=document.getElementById(id),r=e.getBoundingClientRect();
       return !!e.closest('#fleetLaunch')&&r.top>=0&&r.bottom<=innerHeight&&r.height>=44;

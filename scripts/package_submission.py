@@ -488,6 +488,12 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_fleet_operations.mjs","scripts/judge_fleet_edition.py")
         if b'<body class="fleetEdition">' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
             studio_code+=("operator_ui/static/fleet_entry.html","operator_ui/static/fleet_entry.css")
+        if b'href="QNX-Coverage.html"' in archive.read(prefix+"submission/Fleet-Dispatch.html"):
+            studio_code+=("submission/QNX-Coverage.html","operator_ui/qnx_coverage.py",
+                          "operator_ui/export_qnx_coverage.py","operator_ui/static/qnx_coverage.html",
+                          "operator_ui/check_qnx_coverage.mjs")
+            coverage=json.loads(archive.read(prefix+"results/endurance-review/factory-square/qnx-coverage/browser.json"))
+            studio_code+=tuple(coverage["sources"])
     if prefix+"submission/Twin-Lifts.html" in archive.namelist():
         studio_code+=("submission/Twin-Lifts.html","operator_ui/static/twin_lifts.html","operator_ui/export_twin_lifts.py",
                       "operator_ui/check_twin_lifts.mjs","runtime/twin_forklift.cpp","runtime/twin_forklift.py",
@@ -1025,6 +1031,27 @@ def square_judge_evidence(archive, files, data, photo):
         if b'href="Fleet-Dispatch.html"' in landing:
             verify_fleet_edition(archive.read)
             verify_fleet_edition(archive.read,public=True)
+            if b'href="QNX-Coverage.html"' in archive.read("submission/Fleet-Dispatch.html"):
+                coverage="submission/QNX-Coverage.html"
+                local=loaded(folder+"qnx-coverage/browser.json")
+                public=loaded(folder+"online/qnx-coverage/browser.json")
+                for prefix,receipt in (("",local),("online/",public)):
+                    check(receipt["schema"]=="loadwise-qnx-coverage-browser/1"
+                          and receipt["page_sha256"]==files[coverage]["sha256"]
+                          and receipt["fleet_sha256"]==files["submission/Fleet-Dispatch.html"]["sha256"]
+                          and set(receipt["views"])=={"desktop","phone"} and all(
+                              v["evidence_open"] and v["arrived_from_fleet"] and v["replay_loaded"]
+                              and v["fits"] and v["opened_groups"]==receipt["groups"] for v in receipt["views"].values()),
+                          "Coverage inspection differs from the map, index or recorded replay")
+                    for screen in ("desktop.jpg","phone.jpg"):
+                        check(receipt["images"][screen]==files[folder+prefix+"qnx-coverage/"+screen]["sha256"],
+                              "Coverage screen differs: "+screen)
+                check(public["sources"]==local["sources"] and public["items"]==local["items"]
+                      and public["application_html_sha256"]==files[coverage]["sha256"],
+                      "Published QNX responsibilities differ from the local application")
+                for path,hash_lf in local["sources"].items():
+                    check(sha(archive.read(path).replace(b"\r\n",b"\n"))==hash_lf,
+                          "Changed QNX responsibility evidence: "+path)
     if "drivePhotography" in data["shipping"]:
         for k,camera_id in (("dispatch_camera","start"),("gate_camera","gate"),("dock_camera","dock")):
             state=driving[k]

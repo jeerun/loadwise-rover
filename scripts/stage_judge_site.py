@@ -142,6 +142,11 @@ def stage(out,check,optics=None,gallery=None):
         # Both applications work as direct entries without fetching the other. The new operations
         # page carries the full factory geometry and original Three.js runtime for offline use.
         need(len(files[fleet_page])<=12*1024*1024,"Unexpected standalone fleet operations size")
+        if b'href="QNX-Coverage.html"' in files[fleet_page]:
+            from operator_ui.export_qnx_coverage import render as render_coverage
+            overview="submission/QNX-Coverage.html"
+            files[overview]=(ROOT/overview).read_bytes()
+            need(files[overview]==render_coverage(ROOT),"QNX index differs from its archived source records")
         if b'liftLink.href="Twin-Lifts.html"' in files[fleet_page]:
             twin="submission/Twin-Lifts.html"
             files[twin]=(ROOT/twin).read_bytes()

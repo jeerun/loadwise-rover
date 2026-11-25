@@ -50,6 +50,9 @@ jobs:
           python -m operator_ui.export_factory_square --fleet --check
           node operator_ui/check_fleet_operations.mjs --check
           node operator_ui/check_fleet_operations.mjs --check-public
+          python -m operator_ui.export_qnx_coverage --check
+          node operator_ui/check_qnx_coverage.mjs --check
+          node operator_ui/check_qnx_coverage.mjs --check-public
           if test -f submission/Twin-Lifts.html; then
             python -m gazebo_bridge.check_twin_forklift --check
             if test -f results/endurance-review/factory-square/twin-optics/camera.json; then python -m isaac_bridge.capture_twin_forklift --check; fi

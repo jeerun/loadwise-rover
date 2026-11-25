@@ -48,6 +48,10 @@ async function checkSaved(){
   for(const [name,dim] of Object.entries({"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]})){
     const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
+  if(standalone.includes('href="QNX-Coverage.html"')){
+    assert.equal(r.coverage_href,"submission/QNX-Coverage.html");
+    assert.equal(r.coverage_sha256,sha(await readFile(path.join(root,r.coverage_href))));
+  }
   if(standalone.includes('id="dispatchFleet"')){
     const fleet=await json(path.join(root,rel,"fleet","browser.json"));
     const separate=standalone.includes('id="dispatchFleet" href="Fleet-Dispatch.html"');
@@ -97,6 +101,13 @@ if(!args.includes("--check")){
     const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged hero");
       await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
     await dist(1440,900,1,false);await nav();
+    if(standalone.includes('href="QNX-Coverage.html"')){
+      proof.coverage_href=await evaluate("document.querySelector('header a[href$=\"QNX-Coverage.html\"]').getAttribute('href')");
+      assert.equal(proof.coverage_href,"submission/QNX-Coverage.html");
+      const response=await fetch(origin+"/"+proof.coverage_href);
+      assert.equal(response.status,200);proof.coverage_sha256=sha(Buffer.from(await response.arrayBuffer()));
+      assert.equal(proof.coverage_sha256,manifest.files[proof.coverage_href].sha256);
+    }
     assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-lens]')].map(b=>b.dataset.lens)"),lenses);
     proof.drive_href=await evaluate("document.querySelector('#sendCarrier,.actions a[href$=\"#drive\"]').getAttribute('href')");
     if(standalone.includes('id="groundFreight"')){
