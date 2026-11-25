@@ -1,0 +1,254 @@
+{
+  "schema": "loadwise-fleet-browser/1",
+  "page_sha256": "707d6f54cbe012e67ff82bab90e4aed12f2a55d10e054495c91c4706f0dd3d9a",
+  "offline": true,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "cases": {
+        "rolling-pass": {
+          "run_id": "traffic-0b5646146d8b1bcc",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "ROLLING_PASS",
+              "map": 1898186988,
+              "chart": 4206161363
+            },
+            "closest": {
+              "seq": 273,
+              "time_s": 5.44,
+              "reason": "ROLLING_PASS",
+              "map": 253134993,
+              "chart": 1133905738
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 3056676694,
+              "chart": 1431643417
+            }
+          }
+        },
+        "hold-release": {
+          "run_id": "traffic-a201c75641206a91",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "YIELD_AT_BAY",
+              "map": 3942021057,
+              "chart": 3238377706
+            },
+            "closest": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 352237604,
+              "chart": 1325829382
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 352237604,
+              "chart": 1325829382
+            },
+            "zero-cap": {
+              "seq": 255,
+              "time_s": 5.08,
+              "reason": "YIELD_AT_BAY",
+              "map": 3304498981,
+              "chart": 1246021638
+            }
+          }
+        },
+        "swapped-pass": {
+          "run_id": "traffic-f45a398fa9932b12",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "ROLLING_PASS",
+              "map": 1164581980,
+              "chart": 3716758281
+            },
+            "closest": {
+              "seq": 273,
+              "time_s": 5.44,
+              "reason": "ROLLING_PASS",
+              "map": 2541402964,
+              "chart": 2422981866
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 3883419051,
+              "chart": 1217725319
+            }
+          }
+        },
+        "blocked-bay": {
+          "run_id": "traffic-14b979d9d20fcfdf",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "BAY_BLOCKED",
+              "map": 2516467679,
+              "chart": 3690626379
+            },
+            "closest": {
+              "seq": 217,
+              "time_s": 4.32,
+              "reason": "BAY_BLOCKED",
+              "map": 3694225416,
+              "chart": 1881290323
+            },
+            "zero-cap": {
+              "seq": 87,
+              "time_s": 1.72,
+              "reason": "BAY_BLOCKED",
+              "map": 423210248,
+              "chart": 3472948130
+            }
+          }
+        }
+      },
+      "keyboard_seq": 88,
+      "chart_click_seq": 238
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "cases": {
+        "rolling-pass": {
+          "run_id": "traffic-0b5646146d8b1bcc",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "ROLLING_PASS",
+              "map": 2269641163,
+              "chart": 2575652326
+            },
+            "closest": {
+              "seq": 273,
+              "time_s": 5.44,
+              "reason": "ROLLING_PASS",
+              "map": 1347639008,
+              "chart": 1099564227
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 2008403641,
+              "chart": 539261326
+            }
+          }
+        },
+        "hold-release": {
+          "run_id": "traffic-a201c75641206a91",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "YIELD_AT_BAY",
+              "map": 2689408673,
+              "chart": 3443354725
+            },
+            "closest": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 3240324716,
+              "chart": 456335565
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 3240324716,
+              "chart": 456335565
+            },
+            "zero-cap": {
+              "seq": 255,
+              "time_s": 5.08,
+              "reason": "YIELD_AT_BAY",
+              "map": 4082540516,
+              "chart": 4111374747
+            }
+          }
+        },
+        "swapped-pass": {
+          "run_id": "traffic-f45a398fa9932b12",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "ROLLING_PASS",
+              "map": 3214650658,
+              "chart": 134646349
+            },
+            "closest": {
+              "seq": 273,
+              "time_s": 5.44,
+              "reason": "ROLLING_PASS",
+              "map": 402638146,
+              "chart": 3746673851
+            },
+            "clear": {
+              "seq": 324,
+              "time_s": 6.46,
+              "reason": "PRIORITY_CLEAR",
+              "map": 807639366,
+              "chart": 1442806479
+            }
+          }
+        },
+        "blocked-bay": {
+          "run_id": "traffic-14b979d9d20fcfdf",
+          "samples": {
+            "reservation": {
+              "seq": 1,
+              "time_s": 0,
+              "reason": "BAY_BLOCKED",
+              "map": 606463282,
+              "chart": 3079521043
+            },
+            "closest": {
+              "seq": 217,
+              "time_s": 4.32,
+              "reason": "BAY_BLOCKED",
+              "map": 3082377985,
+              "chart": 3891132209
+            },
+            "zero-cap": {
+              "seq": 87,
+              "time_s": 1.72,
+              "reason": "BAY_BLOCKED",
+              "map": 1615341649,
+              "chart": 3547655842
+            }
+          }
+        }
+      },
+      "keyboard_seq": 88,
+      "chart_click_seq": 233
+    }
+  },
+  "screenshots": {
+    "fleet-hall-desktop.jpg": "f0cdaaf07bc18630718765d61022fb87363107e5f72c6a506823ba77f3acc831",
+    "fleet-overview-desktop.jpg": "0ffb1e8e457a94cf8510700189e043fc514d794b0d0a1e7b9040eb60593f4cea",
+    "fleet-blocked-desktop.jpg": "7832b9b07126a5a9cc0df4fb7758b7f546ccf75a15c190048ab5e759f0cb07ab",
+    "fleet-hall-mobile.jpg": "0376fce83d9d451324dda94f61e694786514dd3724929a33409ab3e8c88df652",
+    "fleet-overview-mobile.jpg": "c55455fd6c5b65b7df3e5a6efbf3a4f189c5856e6b1643ec50e309ffa33c3ae8",
+    "fleet-blocked-mobile.jpg": "753fd90258c91337c0f27f9d98a81db54aee2ef1018fd1288b7ce394ba90bba1"
+  },
+  "browser": "Chrome/157.0.8103.80"
+}

@@ -12,6 +12,15 @@ Reproduce the two qualified industrial loads with the [native build and Gazebo c
 
 Open the pickup from the main factory floor. Inspect the recorded support contact at 7.258 s and the later release at 8.068 s. To extend to delivery at another station, register a new route, placement tolerance and held-load contact gates for the rotary-arm model, then record a new run. The guided-hand transfer already provides a separate baseline. [Reproduction and ownership of actuation](../results/scout-pivot-grip/README.md)
 
+## First factory expansion
+
+Extend Receiving B by one packing cell. B already exports a confirmed receiving event tied to a native command and case pose. The next useful plant test is a second delivery arriving while the first case still occupies downstream capacity. [Conveyor command](../submission/index.html#conveyor) · [Measured clear and occupied trials](../results/endurance-v2/shelf/README.md)
+
+1. Start with two work orders, a single-case buffer and one packing destination. Give each case an identity that survives a retry. Register the transfer geometry, occupancy observations and acceptance criteria before running the expanded plant.
+2. Let the operator or planner request a destination. Have the native station interlock grant or withhold transfer from fresh occupancy and pickup acknowledgements. Simulate both cases in one continuing world so a queued order has to wait for physical space.
+3. Record arrival, time waiting for space, transfer, physical delivery and acknowledgement for each case. Exercise a full buffer, its release and a duplicated acknowledgement. Verify the actual receiving contact at the intended destination, one completion per case, no transfer into an occupied receiver and finite stopping on loss of command authority.
+4. Measure queue time and completed jobs over repeated batches with a declared arrival schedule before estimating shift throughput or deciding whether a parallel conveyor is justified.
+
 ## Factory transfer release
 
 1. Open `submission/index.html` from a fresh checkout on another teammate's machine. Select Receiving A on the 3D floor and follow the raised-offset trial, the passing bay and the producer-loss trace. Record browser/OS and the exported run ID. A narrow desktop viewport has been tested; a physical-phone run is still due.

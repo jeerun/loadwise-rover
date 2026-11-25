@@ -17,6 +17,8 @@ Gazebo Harmonic Sim 8 / DART ran on Windows. Each car has four finite-effort ste
 
 The comparison uses synchronous 50 Hz traffic requests. A separate [controller-loss trial](../native/raised_offset-adaptive-loss/native.json) exercises asynchronous host expiry. Traffic occupancy here comes from known static fixtures. The test covers two symmetric approaches to one mapped passing bay and does not demonstrate sensor-based obstacle recognition or optimal fleet routing.
 
+Open the offline fleet overview and select **Occupied bay**. The arbiter initially directs both carriers to stop at the entry line and limits their approach speed. Select **First zero speed cap**. At 1.72 s, native command 87 limited both carriers to 0 m/s. Gazebo still measured 0.452 m/s before braking brought them to rest. The two speed plots, map markers and carrier readouts follow the same command when seeking or changing trials. [Fleet overview](../../../submission/index.html#traffic) · [Browser capture](../../endurance-review/fleet/fleet-hall-desktop.jpg)
+
 The clearance recorder projects a conservative body and swept-tire rectangle from each measured base pose. A second implementation derives the poses from the nine-link archive and evaluates the origin-to-convex-Minkowski-difference distance against both the other carrier and every wall. All 2,779 samples in the five runs passed. This is a planar envelope measurement at the recorded cadence. The physical shapes are present in each run's SDF.
 
 ## Reproduce

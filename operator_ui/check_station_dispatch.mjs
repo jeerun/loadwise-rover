@@ -48,12 +48,43 @@ await withBrowser(python,browser,async ({cdp,evaluate,click,info,exceptions}) =>
     await writeFile(path.join(out,name+".jpg"),image);
     proof.screenshots[name]=sha(image);
   }
+  async function checkBeltSample(key) {
+    const {receipt,packets,poses}=journals.get(key);
+    const first=packets.find(packet=>{
+      const c=packet.reply.split(" ");
+      return key==="conveyor" ? c[6]==="CONVEY" && c[9]==="OUTFEED_DRIVE" && c[10]==="1" && Number(c[11])>0
+        : ["SHELF_OCCUPIED","OUTFEED_OCCUPIED"].includes(c[9]) && c[7]==="0" && c[10]==="0" && Number(c[8])===0 && Number(c[11])===0;
+    });
+    assert.ok(first,"No matching native belt decision in "+key);
+    const qnx=first.reply.split(" "),frame=poses.frames[first.seq-1];
+    await until(()=>evaluate("document.getElementById('handoffMap').dataset.run==="+JSON.stringify(receipt.run_id)+
+      " && document.getElementById('handoffMap').dataset.seq==="+JSON.stringify(String(first.seq))),"recorded belt pose");
+    const reading=await evaluate(`({
+      info:JSON.parse(document.querySelector("#handoffProof").textContent),
+      time:document.querySelector("#handoffTime").valueAsNumber,
+      condition:document.querySelector("#handoffCondition").value,
+      paused:document.querySelector("#stationMovie").paused&&document.querySelector("#shelftransfer").dataset.playing==="false",
+      terminal:document.querySelector("#receiverTicket").disabled===false,
+      shown:!document.querySelector("#beltDecision").hidden
+    })`);
+    assert.ok(reading.shown && reading.paused && !reading.terminal,"Decision must be inspectable while the recording is paused");
+    assert.equal(reading.condition,key==="conveyor"?"clear":"fault");
+    assert.equal(reading.info.run_id,receipt.run_id);
+    assert.equal(reading.info.source_seq,first.seq);
+    assert.equal(reading.info.native_decision,qnx[9]);
+    assert.equal(reading.info.belt_command_mps,Number(qnx[11]));
+    assert.equal(reading.info.pusher_command_mps,Number(qnx[8]));
+    assert.equal(reading.time,frame.time_s);
+    assert.equal(reading.info.simulation_time_s,frame.time_s);
+    return {run:receipt.run_id,seq:first.seq,simulation_s:frame.time_s,native_reply:first.reply};
+  }
   for (const [size,width,height] of [["desktop",1440,900],["phone",390,844]]) {
     await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});
     await cdp("Page.navigate",{url:pathToFileURL(path.resolve(html)).href+"#shelftransfer"});
     await until(()=>evaluate("document.body?.dataset.ready==='true'"),"factory page decoded");
     await evaluate('document.getElementById("shelftransfer").scrollIntoView()');
     const seen = {};
+    const beltSelections = {};
     for (const [key,type] of [["low","shelf"],["raised","shelf"],["misaligned","shelf"],["conveyor","conveyor"],["occupied","conveyor"]]) {
       await choose(type);
       await select("handoffCondition",["misaligned","occupied"].includes(key)?"fault":"clear");
@@ -61,6 +92,7 @@ await withBrowser(python,browser,async ({cdp,evaluate,click,info,exceptions}) =>
       const rec = data.handoffs.find(r=>r.key===key);
       const {receipt,packets,poses} = journals.get(key);
       assert.equal(await evaluate('document.getElementById("handoffCase").value'),key);
+      assert.equal(await evaluate('document.getElementById("beltDecision").hidden'),type!=="conveyor");
       assert.equal(await evaluate('document.getElementById("handoffLevel").disabled'),!["low","raised"].includes(key));
       assert.equal(await evaluate(`document.querySelector('[data-handoff-dest="${type}"]').getAttribute("aria-pressed")`),"true");
       const sample = rec.samples.find(s=>s[1]===(key==="conveyor"?"CONVEY":rec.complete?"TRANSFER":"WAIT"));
@@ -102,6 +134,10 @@ await withBrowser(python,browser,async ({cdp,evaluate,click,info,exceptions}) =>
       assert.equal(last.source_seq,packets.length);
       seen[key]={station:rec.station,run:receipt.run_id,source_arrival:receipt.arrival_run_id,probed_seq:seq,
         final_seq:last.source_seq,terminal_feedback:result};
+      if(type==="conveyor"){
+        await click("beltDecision");
+        beltSelections[key]=await checkBeltSample(key);
+      }
     }
     await select("handoffCase","raised");
     await click("handoffPlay");
@@ -118,7 +154,18 @@ await withBrowser(python,browser,async ({cdp,evaluate,click,info,exceptions}) =>
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true,"horizontal overflow");
     assert.equal(await evaluate('!document.getElementById("handoffMap").dataset.error'),true);
     assert.equal(await evaluate('window.factoryHandoffSelect("invalid-archive-key")'),false);
-    proof.viewports[size]={width,height,trials:seen};
+    // Cross-document-style open, then return using the working link from the control room.
+    const base=pathToFileURL(path.resolve(html)).href;
+    await cdp("Page.navigate",{url:"about:blank"});
+    await cdp("Page.navigate",{url:base+"#conveyor"});
+    await until(()=>evaluate("document.body?.dataset.ready==='true' && document.activeElement?.id==='beltDecision'"),"direct conveyor link");
+    assert.deepEqual(await checkBeltSample("conveyor"),beltSelections.conveyor);
+    await evaluate('location.hash="control-room"');
+    await until(()=>evaluate('Boolean(document.querySelector(\'dialog[open] a[href="#conveyor"]\'))'),"control-room conveyor link");
+    await evaluate('document.querySelector(\'dialog[open] a[href="#conveyor"]\').click()');
+    await until(()=>evaluate('location.hash==="#conveyor" && !document.querySelector("dialog[open]") && document.activeElement?.id==="beltDecision"'),"conveyor destination focus");
+    assert.deepEqual(await checkBeltSample("conveyor"),beltSelections.conveyor);
+    proof.viewports[size]={width,height,trials:seen,belt_decisions:beltSelections};
   }
   assert.deepEqual(exceptions,[]);
 });

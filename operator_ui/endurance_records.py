@@ -156,28 +156,38 @@ def traffic_catalog():
             require(digest(folder/name) == sha, "Traffic physical record changed")
         require(digest(folder/"exchange.ndjson.gz") == proof["exchange_sha256"], "Traffic exchange changed")
         rows = []
+        permits = []
         with (folder/"trace.csv").open(encoding="utf8", newline="") as stream, gzip.open(folder/"exchange.ndjson.gz","rt") as wire:
-            for row, exchange in zip(csv.DictReader(stream),wire,strict=True):
+            for seq, (row, exchange) in enumerate(zip(csv.DictReader(stream),wire,strict=True), 1):
                 pair=json.loads(exchange)
                 reply=pair["reply"].split()
-                require(reply[:3] == ["LWTRAFFIC1","C",trial["run_id"]] and reply[-1] == model_sha256()
-                        and int(reply[3]) == int(row["seq"]) == pair["seq"] and reply[11] == row["reason"]
-                        and float(reply[9]) == float(row["a_cap_mps"]) and float(reply[10]) == float(row["b_cap_mps"]),
+                require(len(reply) == 15 and reply[:4] == ["LWTRAFFIC1","C",trial["run_id"],str(seq)]
+                        and reply[-1] == trial["model_sha256"] and seq == int(row["seq"]) == pair["seq"]
+                        and reply[11] == row["reason"],
                         "Physical traffic sample differs from QNX reply")
                 fields=[float(row["time_s"])]
-                for vehicle in ("a","b"):
+                permit = {"seq": seq, "reason": reply[11]}
+                for index, vehicle in enumerate(("a","b")):
+                    lane, hold = reply[4 + index], reply[6 + index]
+                    cap = float(reply[9 + index])
+                    require(lane in ("main", "bay") and hold in ("0", "1")
+                            and row[vehicle+"_state"] == lane + ("-yield" if hold == "1" else "-through")
+                            and math.isfinite(cap) and cap >= 0 and cap == float(row[vehicle+"_cap_mps"]),
+                            "Carrier reservation or speed cap differs from QNX reply")
+                    permit[vehicle+"_cap_mps"] = cap
                     fields.extend(float(row[vehicle+"_"+k]) for k in ("x_m","y_m","yaw_rad","speed_mps"))
                     fields.append(row[vehicle+"_state"])
                 fields.append(float(row["clearance_m"]))
                 require(all(math.isfinite(v) for v in fields if isinstance(v,float)), "Invalid traffic observation")
                 rows.append(fields)
+                permits.append(permit)
         require(len(rows) == trial["total_samples"] == proof["responses"], "Incomplete traffic series")
         xs=[r[k] for r in rows for k in (1,6)]
         ys=[r[k] for r in rows for k in (2,7)]
         outcome=(f"Both docked by {trial['makespan_s']:.2f} s." if trial["makespan_s"] is not None
                  else "The bay stayed blocked. Neither delivery completed.")
         records.append(dict(key=key,title=title,run_id=trial["run_id"],mode="Recorded QNX 8.0 arbitration / Gazebo",
-                            rows=rows,bounds=[min(xs),max(xs),min(ys),max(ys)],summary=outcome,
+                            rows=rows,permits=permits,bounds=[min(xs),max(xs),min(ys),max(ys)],summary=outcome,
                             closest_s=min(rows,key=lambda r:r[-1])[0],min_clearance_m=trial["min_clearance_m"],
                             makespan_s=trial["makespan_s"],receipt=folder.relative_to(ROOT).as_posix()+"/receipt.json"))
     return records

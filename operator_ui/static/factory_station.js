@@ -6,6 +6,7 @@ function stationDesk(records) {
   const canvas = byId("handoffMap"), source = byId("handoffCase");
   const level = byId("handoffLevel"), condition = byId("handoffCondition");
   const timeline = byId("handoffTime"), play = byId("handoffPlay"), camera = byId("handoffCamera");
+  const beltDecision = byId("beltDecision");
   const titles = {
     low: "A · shelf at 260 mm", raised: "A · shelf at 680 mm",
     misaligned: "A · shelf height mismatch", conveyor: "B · outgoing conveyor", occupied: "B · occupied line"
@@ -22,6 +23,7 @@ function stationDesk(records) {
   let current, index = 0, position = 0, running = false, lastPaint = 0;
   let animation = 0, visible = false, scene, loading, sceneError = "";
   let savedLevel = "low";
+  let beltDecisionIndex = -1;
 
   function selectRecord(key, scroll = false) {
     const next = catalog.get(key);
@@ -31,6 +33,11 @@ function stationDesk(records) {
     index = 0;
     position = 0;
     const belt = current.station === "cell-b", blocked = !current.complete;
+    beltDecisionIndex = belt ? current.samples.findIndex(([,phase,reason,pusher,beltSpeed]) => blocked
+      ? (reason === "SHELF_OCCUPIED" || reason === "OUTFEED_OCCUPIED") && pusher === 0 && beltSpeed === 0
+      : phase === "CONVEY" && reason === "OUTFEED_DRIVE" && beltSpeed > 0) : -1;
+    beltDecision.hidden = beltDecisionIndex < 0;
+    beltDecision.textContent = blocked ? "Inspect occupied-line refusal" : "Inspect first belt command";
     source.value = key;
     buttons.forEach(button => button.setAttribute("aria-pressed", String((button.dataset.handoffDest === "conveyor") === belt)));
     if (level) {
@@ -117,6 +124,7 @@ function stationDesk(records) {
     byId("handoffProof").textContent = JSON.stringify({
       mode:"RECORDED REPLAY", station:current.station, run_id:current.run_id, arrival_run_id:current.arrival,
       native_decision:reason, source_seq:seq, simulation_time_s:t, measured_case_travel_m:progress,
+      pusher_command_mps:pusher, belt_command_mps:belt,
       recorded_receiver_contacts:current.contacts, qnx_elf_sha256:current.binary, receipt_sha256:current.receipt_sha256,
       source:current.source
     },null,2);
@@ -150,6 +158,29 @@ function stationDesk(records) {
     }
   }
 
+  function showBeltDecision() {
+    if (beltDecisionIndex < 0) return;
+    // A playing film can also drive this timeline. Leave just one clock active.
+    byId("stationMovie").pause();
+    byId("stationCamera").open = false;
+    stopPlayback();
+    seek(current.samples[beltDecisionIndex][0]);
+  }
+
+  function openConveyorLink() {
+    if (location.hash !== "#conveyor") return;
+    selectRecord("conveyor");
+    showBeltDecision();
+    const focusReading = () => {
+      if (location.hash !== "#conveyor") return;
+      panel.scrollIntoView({block:"start"});
+      beltDecision.focus({preventScroll:true});
+    };
+    const dialog = document.querySelector("dialog[open]");
+    if (dialog) dialog.addEventListener("close",focusReading,{once:true});
+    else requestAnimationFrame(focusReading);
+  }
+
   source.replaceChildren(...records.map(record => new Option(titles[record.key],record.key)));
   source.onchange = () => selectRecord(source.value);
   buttons.forEach(button => button.onclick = () => selectRecord(keyFor(button.dataset.handoffDest,condition?.value,savedLevel)));
@@ -157,6 +188,7 @@ function stationDesk(records) {
   if (condition) condition.onchange = () => selectRecord(keyFor(current.station === "cell-b" ? "conveyor" : "shelf",condition.value,savedLevel));
   timeline.oninput = () => {stopPlayback();seek(Number(timeline.value));};
   camera.onchange = project;
+  beltDecision.onclick = showBeltDecision;
   play.onclick = () => {
     if (running) {stopPlayback();redraw();return;}
     if (index === current.samples.length-1) seek(0);
@@ -174,4 +206,11 @@ function stationDesk(records) {
   document.addEventListener("visibilitychange",() => {if (document.hidden && running) {stopPlayback();redraw();}});
   window.factoryHandoffSelect = selectRecord;
   selectRecord("low");
+  window.addEventListener("hashchange",openConveyorLink);
+  // A second click on the current fragment does not dispatch hashchange.
+  document.addEventListener("click",event=>{
+    if (location.hash === "#conveyor" && event.target.closest?.('a[href="#conveyor"]')
+        && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) openConveyorLink();
+  });
+  openConveyorLink();
 }

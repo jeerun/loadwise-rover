@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-station-dispatch-browser/1",
-  "html_sha256": "91bf51a8cceda179cd871a789fa6727d4f1ae0f5bda1da04e01b69827a3f4093",
+  "html_sha256": "707d6f54cbe012e67ff82bab90e4aed12f2a55d10e054495c91c4706f0dd3d9a",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -45,6 +45,20 @@
           "probed_seq": 1,
           "final_seq": 151,
           "terminal_feedback": "Station inhibited. Case remains on the carrier."
+        }
+      },
+      "belt_decisions": {
+        "conveyor": {
+          "run": "handoff-cell-b-a86c894ab18f4370",
+          "seq": 443,
+          "simulation_s": 8.84,
+          "native_reply": "LWHANDOFF1 C handoff-cell-b-a86c894ab18f4370 443 443 curve-94ccedcb579aff4b CONVEY 0 0 OUTFEED_DRIVE 1 0.11 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "occupied": {
+          "run": "handoff-cell-b-bba9771d6421cd7f",
+          "seq": 1,
+          "simulation_s": 0,
+          "native_reply": "LWHANDOFF1 C handoff-cell-b-bba9771d6421cd7f 1 1 curve-94ccedcb579aff4b WAIT 0 0 SHELF_OCCUPIED 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
         }
       }
     },
@@ -92,16 +106,30 @@
           "final_seq": 151,
           "terminal_feedback": "Station inhibited. Case remains on the carrier."
         }
+      },
+      "belt_decisions": {
+        "conveyor": {
+          "run": "handoff-cell-b-a86c894ab18f4370",
+          "seq": 443,
+          "simulation_s": 8.84,
+          "native_reply": "LWHANDOFF1 C handoff-cell-b-a86c894ab18f4370 443 443 curve-94ccedcb579aff4b CONVEY 0 0 OUTFEED_DRIVE 1 0.11 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "occupied": {
+          "run": "handoff-cell-b-bba9771d6421cd7f",
+          "seq": 1,
+          "simulation_s": 0,
+          "native_reply": "LWHANDOFF1 C handoff-cell-b-bba9771d6421cd7f 1 1 curve-94ccedcb579aff4b WAIT 0 0 SHELF_OCCUPIED 0 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        }
       }
     }
   },
   "screenshots": {
-    "desktop-raised": "4b25398846d67a25f26e555d4a778370c6bdbc12ea2353e5cdb6f82643026b10",
-    "desktop-conveyor-case": "d7858779d3abe6cc4bd34fbf425a4feece75c4a66d2333ee8eea46d17a085167",
-    "desktop-occupied": "1cbe57974cb105ad62fb1267fcf64d1009a640371cb7420889320f0ae725297c",
-    "phone-raised": "0206b604761dfb3171a411d926f7491adfd2d80c1499eaecb4e0becb0db352f0",
-    "phone-conveyor-case": "b437a3dd6c3bc0b2eed787e8c09c0d98a47982919de3d8c6175674056dfb49d1",
-    "phone-occupied": "5ecd9db91a293c2018f751de1ffadaad763c5e60ab6024c03de62878b7790a70"
+    "desktop-raised": "25ee0ed25d96b8b5da03216134b31ded4a9bc2bf95a28a08dca5f2f2fbaf9284",
+    "desktop-conveyor-case": "80d438402138f01ee20467e4d38ee38cf07f3155bdee0b2cd4773eaeb27cd1a3",
+    "desktop-occupied": "9e6a3634730ebfa34490bff8cfd5d3325e29fcc013ff939632b31f965f0ed321",
+    "phone-raised": "b99e66121474dd20b6bb1f2701242553dcb69e950cc250b31640c47d10a71400",
+    "phone-conveyor-case": "4dc25eb373164b20989e56a258e73a7420b4bf8382d9483e71d7787bfd0ff3ec",
+    "phone-occupied": "03794f61bfcb5b02d8b2daeb9e16d5a7539aa5161b55123327c9740df77c3f10"
   },
   "browser": "Chrome/157.0.8103.80"
 }

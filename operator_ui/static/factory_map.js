@@ -96,6 +96,80 @@ function scoutDiagram(scout){
   };new ResizeObserver(draw).observe(canvas);draw();
 }
 
+// Both longitudinal-speed traces share one signed scale and the same simulation clock.
+function speedTimeline(canvas,seekIndex){
+  const left=43,right=13,top=10,bottom=20,between=14;
+  let layer,layout;
+  function prepare(record,w,h,dpr){
+    layer=document.createElement("canvas");layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr);
+    const c=layer.getContext("2d");c.scale(dpr,dpr);
+    const last=record.rows.at(-1)[0],laneHeight=(h-top-bottom-between)/2;
+    let min=0,max=.25;
+    record.rows.forEach((s,i)=>{
+      min=Math.min(min,s[4],s[9]);max=Math.max(max,s[4],s[9],record.permits[i].a_cap_mps,record.permits[i].b_cap_mps);
+    });
+    min=Math.floor(min*4)/4;max=Math.ceil(max*4)/4;
+    const x=time=>left+(w-left-right)*time/last;
+    const y=(v,lane)=>top+lane*(laneHeight+between)+laneHeight*(max-v)/(max-min);
+    c.fillStyle="#1c2826";c.fillRect(0,0,w,h);c.font="11px Consolas, monospace";
+    for(const lane of [0,1]){
+      const color=lane?"#66d6c6":"#ffac70";
+      c.fillStyle=color;c.font="bold 12px system-ui";c.fillText(lane?"B":"A",2,y((min+max)/2,lane)+4);
+      c.fillStyle="#b3c4bd";c.textAlign="right";c.font="10px Consolas, monospace";
+      for(const v of [max,0]){
+        const py=y(v,lane);c.fillText(String(v),left-5,py+3);
+        c.beginPath();c.moveTo(left,py);c.lineTo(w-right,py);c.strokeStyle="#56655f";c.lineWidth=.8;c.stroke();
+      }
+      c.textAlign="left";
+      function trace(value,stroke,dash,width){
+        c.beginPath();record.rows.forEach((s,i)=>{
+          const px=x(s[0]),py=y(value(s,i),lane);
+          if(i)c.lineTo(px,py);else c.moveTo(px,py);
+        });
+        c.strokeStyle=stroke;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+      }
+      trace((s)=>s[lane?9:4],color,[],2);
+      trace((_,i)=>record.permits[i][lane?"b_cap_mps":"a_cap_mps"],"#d2ddd7",[4,4],1.25);
+    }
+    c.fillStyle="#bfcdc6";c.textAlign="left";c.fillText("0 s",left,h-4);
+    c.textAlign="right";c.fillText(secs(last),w-right,h-4);
+    layout={record,w,h,dpr,last,x,y};
+  }
+  function draw(record,index){
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+    if(!w||!h)return;
+    if(!layout||layout.record!==record||w!==layout.w||h!==layout.h||dpr!==layout.dpr){
+      prepare(record,w,h,dpr);canvas.width=layer.width;canvas.height=layer.height;
+    }
+    const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+    c.drawImage(layer,0,0,w,h);
+    const row=record.rows[index],px=layout.x(row[0]);
+    c.strokeStyle="#fff1c7";c.lineWidth=1;c.beginPath();c.moveTo(px,top);c.lineTo(px,h-bottom+2);c.stroke();
+    for(const lane of [0,1]){
+      c.beginPath();c.arc(px,layout.y(row[lane?9:4],lane),3,0,Math.PI*2);
+      c.fillStyle=lane?"#66d6c6":"#ffac70";c.fill();c.strokeStyle="#17221e";c.stroke();
+    }
+    canvas.setAttribute("aria-valuemax",layout.last);
+    canvas.setAttribute("aria-valuenow",row[0]);
+    canvas.setAttribute("aria-valuetext",secs(row[0])+", measured A "+row[4].toFixed(2)+", B "+row[9].toFixed(2)+" metres per second");
+  }
+  function pick(event){
+    if(!layout)return;
+    const fraction=Math.max(0,Math.min(1,(event.clientX-canvas.getBoundingClientRect().left-left)/(layout.w-left-right)));
+    const rows=layout.record.rows,target=fraction*layout.last,i=idx({samples:rows},target);
+    seekIndex(i<rows.length-1&&target-rows[i][0]>rows[i+1][0]-target?i+1:i);
+  }
+  canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);pick(e);};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pick(e);};
+  canvas.onkeydown=e=>{
+    if(!layout)return;
+    const rows=layout.record.rows,index=idx({samples:rows},Number(canvas.getAttribute("aria-valuenow")));
+    const keys={ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1,PageUp:index+10,PageDown:index-10,Home:0,End:rows.length-1};
+    if(e.key in keys){e.preventDefault();seekIndex(Math.max(0,Math.min(rows.length-1,keys[e.key])));}
+  };
+  return draw;
+}
+
 function trafficDesk(records){
   if(!records.length)return;
   $("traffic").hidden=false;$("trafficLink").hidden=false;
@@ -105,6 +179,39 @@ function trafficDesk(records){
   const canvas=$("trafficMap"),picker=$("trafficCase"),slider=$("trafficTime");
   for(const r of records){const o=new Option(r.title,r.key);picker.add(o);}
   let record,t=0,start=null,raf=0;
+  const jump=$("fleetEvent"),events=new Map(),chart=$("fleetTimeline"),plot=speedTimeline(chart,seekIndex);
+  const explanations={ROLLING_PASS:"Rolling pass",YIELD_AT_BAY:"Yield at the passing bay",PRIORITY_CLEAR:"Priority carrier clear",BAY_BLOCKED:"Passing bay blocked"};
+  const carriers=["fleetA","fleetB"].map(id=>{
+    const box=$(id);
+    return {box,fields:Object.fromEntries([...box.querySelectorAll("[data-field]")].map(el=>[el.dataset.field,el]))};
+  });
+  function seekIndex(index){halt();t=record.rows[index][0];showView("");draw();}
+  function listEvents(){
+    const permits=record.permits;
+    const choices=[["reservation","First permit",0],
+      ["zero-cap","First zero speed cap",permits.findIndex(p=>Math.min(p.a_cap_mps,p.b_cap_mps)===0)],
+      ["clear","Priority carrier clear",permits.findIndex(p=>p.reason==="PRIORITY_CLEAR")],
+      ["closest","Closest approach",idx({samples:record.rows},record.closest_s)]];
+    events.clear();jump.replaceChildren(new Option("Select an event",""));
+    for(const [key,label,index] of choices.filter(c=>c[2]>=0).sort((a,b)=>a[2]-b[2])){
+      events.set(key,index);jump.add(new Option(label+" · "+secs(record.rows[index][0]),key));
+    }
+  }
+  function readFleet(index,row,permit){
+    const binding={run:record.run_id,seq:permit.seq,timeS:row[0]};
+    for(const element of [$("fleetReadout"),canvas,chart])Object.assign(element.dataset,binding);
+    const reason=$("fleetReason");reason.dataset.reason=permit.reason;reason.textContent=explanations[permit.reason]||permit.reason;
+    $("fleetSample").textContent="QNX permit "+permit.seq+" · "+secs(row[0]);
+    for(const [laneIndex,{box,fields}] of carriers.entries()){
+      const [lane,action]=row[laneIndex?10:5].split("-");
+      const hold=action==="yield",cap=laneIndex?permit.b_cap_mps:permit.a_cap_mps,speed=row[laneIndex?9:4];
+      Object.assign(box.dataset,{lane,hold,capMps:cap,speedMps:speed});
+      fields.lane.textContent=lane==="bay"?"Passing bay":"Main lane";fields.permit.textContent=hold?"Hold at line":"Proceed";
+      fields.cap.textContent=cap.toFixed(2)+" m/s";fields.speed.textContent=speed.toFixed(2)+" m/s";
+    }
+    if(events.get(jump.value)!==index)jump.value=[...events].find(([,i])=>i===index)?.[0]||"";
+    plot(record,index);
+  }
   const video=$("bayVideo");let videoClock=0;
   const cameras=data.working_hall,plate=$("workingPlate"),buttons=[...$("workingViews").querySelectorAll("[data-bay-shot]")];
   const descriptions={hall:"Two loaded factory carriers approach one another in the passing aisle",
@@ -142,19 +249,23 @@ function trafficDesk(records){
       c.strokeStyle=color;c.lineWidth=2;c.beginPath();
       record.rows.forEach((p,j)=>{const pxy=pos(p[offset],p[offset+1]);if(j)c.lineTo(...pxy);else c.moveTo(...pxy);});c.stroke();
       const [px,py]=pos(s[offset],s[offset+1]);c.save();c.translate(px,py);c.rotate(-s[offset+2]);c.fillStyle=color;c.fillRect(-scale*.39,-scale*.24,scale*.78,scale*.48);c.fillStyle="white";c.fillRect(scale*.22,-scale*.17,scale*.06,scale*.34);c.restore();
+      c.font="bold 12px system-ui";c.textAlign="center";c.fillStyle=color;
+      c.fillText(offset===1?"A":"B",px,offset===1?py-scale*.25-4:py+scale*.25+13);
     }
-    const proof={run:record.run_id,receipt:record.receipt,sample:i+1,simulation_s:s[0],carrier_a:s[5],carrier_b:s[10],measured_envelope_clearance_m:s[11]};
+    const permit=record.permits[i];readFleet(i,s,permit);
+    const proof={run:record.run_id,receipt:record.receipt,sample:permit.seq,simulation_s:s[0],carrier_a:s[5],carrier_b:s[10],measured_envelope_clearance_m:s[11],permit};
     if(cameras.views[camera]){
       const shot=cameras.views[camera];
       proof.native_reply=shot.native_reply;proof.physical_pose_sha256=shot.pose_sha256;proof.camera_sha256=shot.sha256;
     }
     $("trafficProof").textContent=JSON.stringify(proof,null,2);
-    slider.value=t;$("trafficStamp").textContent=secs(s[0]);$("trafficStatus").textContent="Carrier A · "+s[5]+" · "+s[4].toFixed(2)+" m/s     /     Carrier B · "+s[10]+" · "+s[9].toFixed(2)+" m/s     /     Clearance "+s[11].toFixed(2)+" m. "+record.summary;
+    slider.value=s[0];slider.setAttribute("aria-valuetext",secs(s[0]));$("trafficStamp").textContent=secs(s[0]);$("trafficStatus").textContent="Measured clearance "+s[11].toFixed(2)+" m. "+record.summary;
   }
-  function choose(){halt();record=records.find(r=>r.key===picker.value);t=record.closest_s;slider.max=record.rows.at(-1)[0];$("trafficMode").textContent=record.mode;
+  function choose(){halt();record=records.find(r=>r.key===picker.value);listEvents();t=record.closest_s;slider.max=record.rows.at(-1)[0];$("trafficMode").textContent=record.mode;
     if(record.key==="rolling-pass")photograph("hall");else{showView("");draw();}}
   function step(now){if(start===null)start=now-1000*t;t=Math.min(+slider.max,(now-start)/1000);draw();if(t>=+slider.max)halt();else raf=requestAnimationFrame(step);}
   for(const button of buttons)button.onclick=()=>photograph(button.dataset.bayShot);
+  jump.onchange=()=>{if(events.has(jump.value))seekIndex(events.get(jump.value));};
   picker.onchange=choose;slider.oninput=()=>{halt();t=+slider.value;showView("");draw();};
   $("trafficPlay").onclick=()=>{if(start!==null){halt();return;}halt();showView("");if(t>=+slider.max)t=0;$("trafficPlay").textContent="Ⅱ Pause";raf=requestAnimationFrame(step);};
   $("bayClip").onclick=async()=>{
@@ -166,5 +277,6 @@ function trafficDesk(records){
     t=frame.time_s;$("bayStamp").textContent="Rolling pass / "+secs(t);draw();if(!video.paused)videoClock=requestAnimationFrame(filmed);}
   video.onplay=()=>{videoClock=requestAnimationFrame(filmed);$("bayClip").textContent="Ⅱ Pause camera";};
   video.onpause=()=>{$("bayClip").textContent="▶ Replay the encounter";};
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)halt();});new ResizeObserver(draw).observe(canvas);choose();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)halt();});
+  const resize=new ResizeObserver(draw);resize.observe(canvas);resize.observe(chart);choose();
 }
