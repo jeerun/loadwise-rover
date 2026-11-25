@@ -1,5 +1,9 @@
 # Demonstrate a factory transfer
 
+The **28.68 s factory walkthrough** follows the packing forklift, arm, vehicle lift, battery fixture and route selector across six independent recordings. It contains 717 frames at 25 fps. Camera footage comes from the offline operator interface and includes the recorded simulation clock. [Watch the 1080p walkthrough](../results/endurance-review/mixed-floor/tour/dispatch.mp4) · [Frame and run register](../results/endurance-review/mixed-floor/tour/receipt.json)
+
+For a short operator walkthrough, open the local dispatch floor. Choose a machine and destination, compare the main aisle with the south aisle where available and export the assignment. Then open **Outbound workcells → Battery exchange**. Play the matched cassette and switch to **Wrong pack ID**. At 10.86 simulated seconds inspect the QNX action, mechanical travel and two separate run IDs. **Vehicle lift** shows a comparable native refusal for an unreachable shelf and **Transfer arm** shows a jammed jaw. [Offline map](../submission/Mixed-Floor-3D.html) · [Native exchange fixtures](../results/endurance-v2/battery-exchange/native-fixtures.json)
+
 Open `submission/index.html` locally. The scene, the simulated clock, the trial ID and the native command belong to the same recorded job. The desk can run on a second machine without a licensed simulator or a connected guest. [Recorded desk](../submission/index.html#floor) · [Competition film](../submission/Factory-Transfer.mp4) · [English captions](../submission/Factory-Transfer.srt)
 
 The English cut runs **2:40** at 25 fps, with 4,000 frames and 32 caption cues. To present only the station handling, start at **1:50** for the storage shelf and **2:05** for the production outfeed. [All film chapters and sources](../results/endurance-film/README.md)

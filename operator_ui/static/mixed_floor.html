@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory vehicles · LoadWise Rover</title>
+<style>
+/* display-font */
+:root{color-scheme:light;--paper:#f1f0e9;--ink:#182825;--muted:#51605a;--rust:#a24b22;--line:#bdc6ba;--display:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,#plan [role=button]:focus-visible{outline:3px solid #dd8a45;outline-offset:3px}
+button{background:#fffdf4;border:1px solid #a3afa4;color:inherit;padding:.58rem .85rem;border-radius:2px;cursor:pointer;font:600 .84rem/1.25 system-ui,sans-serif}button:hover{border-color:#57695d}
+header{color:#f2f1e7;background:#162422}header>div,main{max-width:1640px;padding:0 clamp(16px,3.6vw,62px);margin:auto}
+header>div{min-height:54px;display:flex;align-items:center;gap:16px;justify-content:space-between}.brand{font:600 1.46rem var(--display);text-decoration:none;white-space:nowrap}.brand b{color:#e69458;margin-right:6px}.jump{font-size:.83rem;font-weight:650;text-decoration:none;display:flex;align-items:center;min-height:42px}.jump:hover{text-decoration:underline}
+.folio{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:clamp(17px,2.5vw,36px) 0 17px}.kicker,dt,.stamp{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase}
+.kicker{color:var(--muted);margin:0 0 4px}h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.018em;margin:0}h1{font-size:clamp(44px,5.1vw,81px);line-height:.98}h2{font-size:clamp(29px,2.6vw,42px);line-height:1.1}h3{font-size:24px;line-height:1.1}
+.lede{max-width:44ch;margin:0 0 3px;font-size:clamp(.9rem,1.1vw,1.02rem);color:#405249}figure{margin:0;background:#172622;color:#edf0e6}
+.stage{position:relative;aspect-ratio:16/9;background:#182722}.stage>img,.stage>svg{width:100%;height:100%;display:block;object-fit:contain}
+.stage .inspect{position:absolute;top:12px;right:12px;background:#17221ee8;color:#fff;border-color:#8a9b8f;padding:.45rem .72rem}
+.strip{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:7px 14px;flex-wrap:wrap}
+.strip nav,.transport,.choices,.actions,.dialogHead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strip button,.strip a,.dialogHead button{background:transparent;color:#e8eee4;border:1px solid #788779;padding:.46rem .72rem;border-radius:2px;text-decoration:none;font:600 .82rem/1.3 system-ui,sans-serif}
+.strip button[aria-pressed=true]{background:#ebece1;color:#17231d;border-color:#ebece1}.stamp{color:#ccd6c9;letter-spacing:.015em}
+.transport{border-bottom:1px solid var(--line);padding:10px 0;gap:12px}.transport input{flex:1;min-width:65px;accent-color:var(--rust)}.transport output{font:600 14px ui-monospace,Consolas,monospace;min-width:67px}.transport small{color:var(--muted)}
+.info{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(20px,4vw,55px);margin:25px 0 28px}.choices{margin-top:10px}.choices button[aria-pressed=true]{background:#283b32;color:white;border-color:#283b32}.facts{margin:.45rem 0 .7rem;display:flex;gap:12px clamp(20px,2vw,35px);flex-wrap:wrap}.facts dt{color:var(--muted);text-transform:none;letter-spacing:0}.facts dd{margin:1px 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+.actions{gap:8px 19px}.actions a{font-weight:600;font-size:.86rem;color:#304e41}.role{margin:.45rem 0;color:var(--muted)}details{border-top:1px solid var(--line);padding:14px 0 34px;color:var(--muted);font-size:.86rem}summary{color:var(--ink);font-weight:650;cursor:pointer}.source{overflow-wrap:anywhere}
+dialog{width:min(98vw,1900px);max-height:96vh;background:#14241f;color:#eff2e8;border:1px solid #88998e;padding:11px}dialog::backdrop{background:#0d1714e8}.dialogHead{justify-content:space-between;margin-bottom:7px}.dialogHead>div{display:flex;align-items:center;gap:8px}.dialogHead a{font-size:.84rem}.scrollImage{overflow:auto;max-height:80vh}.scrollImage img{width:100%;height:auto;display:block}.scrollImage.pixels img{width:3840px;max-width:none}
+@media(max-width:680px){header>div{gap:8px}.brand{font-size:1.2rem}.jump{font-size:.73rem}.folio{display:block;margin-top:18px}.lede{margin:.55rem 0 0}.info{grid-template-columns:minmax(0,1fr);gap:18px}.strip{padding:8px}.strip nav{gap:5px}.strip button,.strip a{font-size:.74rem;padding:6px 7px}.stage:has(svg:not([hidden])){aspect-ratio:1.24}.stage .inspect{top:7px;right:7px;padding:.38rem .48rem;font-size:.72rem}.transport small{width:100%}.dialogHead h3{font-size:21px}.facts{gap:9px 18px}}
+</style></head><body>
+<header><div><a href="index.html#floor" class="brand"><b>///</b> LoadWise Rover</a><a id="dispatchLink" class="jump" href="Mixed-Floor-3D.html#factory">Plan a destination · 3D factory ↗</a></div></header>
+<main><div class="folio"><div><p class="kicker">Recorded experiment · Packing apron</p><h1>Three factory vehicles</h1></div><p class="lede">A forklift picks up a loaded pallet alongside a four-wheel cargo carrier and a balancing two-wheel Scout.</p></div>
+<figure><div class="stage"><img id="photo" alt="The forklift, cargo carrier and two-wheel Scout on the same factory floor"><svg id="plan" hidden role="group" aria-label="Top-down vehicle outlines from the recorded positions"></svg><button class="inspect" id="loupeOpen" type="button">Inspect 4K ↗</button></div>
+<figcaption class="strip"><nav aria-label="Scene views"><button type="button" data-view="floor">Factory photograph</button><button type="button" data-view="fork">Forklift detail</button><button type="button" data-view="plan">Measured plan</button><a id="orbitLink" href="Mixed-Floor-3D.html#factory">Orbit 3D ↗</a><button type="button" data-view="fork-before" hidden>Previous mast · same camera</button></nav><span id="stamp" class="stamp"></span></figcaption></figure>
+<div class="transport"><button id="play" type="button" aria-pressed="false">▶ Replay plan</button><input id="clock" type="range" min="0" step="1" value="0" aria-label="Recorded simulation time"><output for="clock" id="time"></output><small>Scrub to inspect measured positions.</small></div>
+<div class="info"><section><p class="kicker">Vehicle register</p><h2>On the floor</h2><div class="choices" role="group" aria-label="Select a recorded vehicle"><button type="button" data-actor="forklift">Forklift</button><button type="button" data-actor="endurance">Cargo carrier</button><button type="button" data-actor="scout">Two-wheel Scout</button></div></section>
+<section aria-labelledby="title"><h2 id="title">Forklift</h2><p class="role" id="role"></p><dl class="facts"><div><dt>East X</dt><dd id="x"></dd></div><div><dt>North Y</dt><dd id="y"></dd></div><div><dt id="metricName"></dt><dd id="metric"></dd></div><div><dt id="controlName"></dt><dd id="controlMetric"></dd></div></dl>
+<div class="actions"><a id="study" href="Forklift-Replay.html">Original forklift study ↗</a><a href="Mixed-Floor-3D.html#forklift" id="send">Plan this vehicle’s destination ↗</a></div></section></div>
+<details><summary>Experiment and camera sources</summary><p class="source" id="source"></p><p>The replay uses metres in the Gazebo world frame. Each photograph shows its labelled simulation time. The related vehicle studies open separate recorded experiments.</p><a id="report">Read the physical audit ↗</a> · <a id="camera">Camera calibration ↗</a></details></main>
+<dialog id="loupe" aria-labelledby="loupeTitle"><div class="dialogHead"><h3 id="loupeTitle">Camera inspection</h3><div><button type="button" id="pixels" aria-pressed="false">100% pixels</button><a id="download" download>Save JPEG ↓</a><button type="button" id="closeLoupe">Close ×</button></div></div><div class="scrollImage" id="scrollImage"><img id="full" alt="Full-resolution recorded photograph"></div></dialog>
+<script type="application/json" id="packet">__STATION_DATA__</script><script type="application/octet-stream" id="journal">__STATION_POSES__</script><script type="application/octet-stream" id="floorImage">__FLOOR_IMAGE__</script><script type="application/octet-stream" id="forkImage">__FORK_IMAGE__</script><script type="application/octet-stream" id="fork-beforeImage">__PRIOR_IMAGE__</script>
+<script>
+(async()=>{
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("packet").textContent);
+const sourceData=id=>"data:image/jpeg;base64,"+$(id+"Image").textContent.trim();
+const imageSources={floor:sourceData("floor"),fork:sourceData("fork"),"fork-before":sourceData("fork-before")};
+const labels={forklift:"Forklift",endurance:"Cargo carrier",scout:"Two-wheel Scout",pallet:"Loaded pallet"};
+const studies={forklift:["Forklift-Replay.html","Original forklift study"],endurance:["Packing-Fleet.html","Four-carrier packing passage"],scout:["Industrial-Scout.html","Articulated Scout pickup"]};
+const notes={forklift:data.fork_authority,endurance:"Host holds the four-wheel carrier at its parking position.",scout:"Host wheel torques balance the upright Scout while its arms hold position."};
+let view="floor",actor="forklift",index=data.views.floor.index,playing=false,request,startWall,startSim,paint;
+$("photo").src=imageSources.floor;
+const raw=Uint8Array.from(atob($("journal").textContent.trim()),c=>c.charCodeAt(0));
+const motion=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+const frames=motion.frames,framePos=(i,id)=>frames[i].poses[data.ids[id]];
+const compact=matchMedia("(max-width:680px)"), ns="http://www.w3.org/2000/svg";
+const svg=(tag,attrs,parent,text)=>{const el=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));if(text!==undefined)el.textContent=text;parent.append(el);return el};
+function hull(vertices){
+  vertices.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  function half(points){const line=[];for(const p of points){while(line.length>1&&cross(line.at(-2),line.at(-1),p)<=0)line.pop();line.push(p)}return line}
+  const lower=half(vertices),upper=half([...vertices].reverse());lower.pop();upper.pop();return lower.concat(upper);
+}
+function plan(){
+  const root=$("plan");root.replaceChildren();
+  const width=compact.matches?425:1100,height=compact.matches?343:520,l=data.layout;
+  root.setAttribute("viewBox","0 0 "+width+" "+height);
+  const pos=Object.keys(data.ids).flatMap(id=>frames.map(f=>f.poses[data.ids[id]][0]));
+  const bounds=pos.reduce((b,p)=>[Math.min(b[0],p[0]),Math.max(b[1],p[0]),Math.min(b[2],p[1]),Math.max(b[3],p[1])],[l.entry_xy_m[0],-Infinity,Infinity,l.entry_xy_m[1]]);
+  const [minX,maxX,minY,maxY]=[bounds[0]-.6,bounds[1]+1.05,bounds[2]-.8,bounds[3]+.95];
+  const scale=Math.min((width-28)/(maxX-minX),(height-44)/(maxY-minY));
+  const X=x=>width/2+(x-(minX+maxX)/2)*scale,Y=y=>height/2-(y-(minY+maxY)/2)*scale;
+  root.dataset.scale=scale;root.dataset.originX=X(0);root.dataset.originY=Y(0);
+  const line=(x1,y1,x2,y2,stroke,w=1)=>svg("line",{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke,"stroke-width":w},root);
+  const label=(x,y,str,anchor="start",size=12)=>svg("text",{x,y,fill:"#d8e1d2","text-anchor":anchor,"font-size":size,"font-family":"system-ui"},root,str);
+  for(let x=Math.ceil(minX);x<=maxX;x++)line(x,minY,x,maxY,"#35463c");
+  for(let y=Math.ceil(minY);y<=maxY;y++)line(minX,y,maxX,y,"#35463c");
+  for(const f of l.floor_features){
+    const [x0]=f.profile_xz_m[0],x1=Math.min(maxX,f.profile_xz_m.at(-1)[0]),y0=f.center_y_m-f.width_y_m/2,y1=f.center_y_m+f.width_y_m/2;
+    if(x1>x0){
+      const deck=f.id==="receiving-deck";
+      svg("rect",{x:X(x0),y:Y(y1),width:X(x1)-X(x0),height:Y(y0)-Y(y1),fill:deck?"#435049":"#8e744e",stroke:"#8f9c8d"},root);
+      if(deck)label(X(x0)+8,Y(y1)+17,"Receiving deck","start",compact.matches?11:14);
+    }
+  }
+  for(const [lo,hi] of [[minY,l.transfer_aisle_bounds_xy_m[2]],[l.transfer_aisle_bounds_xy_m[3],maxY]])if(hi>lo)line(l.entry_xy_m[0],lo,l.entry_xy_m[0],hi,"#bac3b6",4);
+  label(X(l.entry_xy_m[0])-4,Y(l.entry_xy_m[1]),"Doorway","end",compact.matches?11:13);label(X(maxX),24,"Packing apron / D","end",compact.matches?12:16);
+  line(minX+.15,minY+.07,minX+1.15,minY+.07,"#ccd5c6",2);label(X(minX+.65),Y(minY+.07)+16,"1 m","middle");
+  const colors={forklift:"#d1a561",endurance:"#90b2a0",scout:"#85b6c3",pallet:"#c47d56"},layers={};
+  for(const id of ["endurance","scout","forklift","pallet"]){
+    const machine=id!=="pallet",g=svg("g",{"data-plan-actor":id},root);
+    if(machine){g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",labels[id]);g.style.cursor="pointer";
+      g.onclick=()=>select(id);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}}}
+    svg("title",{},g,labels[id]);
+    const parts=data.shapes[id].map(s=>svg("polygon",{"data-collision":s.name,"data-link":s.link,fill:colors[id],stroke:"#1b2e27","stroke-width":.7},g));
+    const title=label(0,0,compact.matches?({forklift:"Forklift",endurance:"Carrier",scout:"Scout",pallet:""})[id]:labels[id],"middle",compact.matches?12:15);
+    title.style.pointerEvents="none";title.style.paintOrder="stroke";title.style.stroke="#1a2a22";title.style.strokeWidth="4px";
+    layers[id]={g,parts,title};
+  }
+  return ()=>{
+    for(const [id,{g,parts,title}] of Object.entries(layers)){
+      const poses=framePos(index,id);
+      data.shapes[id].forEach((s,k)=>{
+        const [x,y,,qx,qy,qz,qw]=poses[s.link],a=1-2*(qy*qy+qz*qz),b=2*(qx*qy-qw*qz),c=2*(qx*qz+qw*qy);
+        const e=2*(qx*qy+qw*qz),f=1-2*(qx*qx+qz*qz),h=2*(qy*qz-qw*qx);
+        const vertices=s.points.map(([u,v,w])=>[X(x+a*u+b*v+c*w),Y(y+e*u+f*v+h*w)]);
+        parts[k].setAttribute("points",hull(vertices).map(p=>p.map(n=>n.toFixed(2)).join(",")).join(" "));
+      });
+      const [x,y]=poses[0],labelOffset=id==="scout" ? .5*scale+13 : id==="pallet" ? .43*scale+12 : -.50*scale-7;
+      title.setAttribute("x",X(x));title.setAttribute("y",Y(y)+labelOffset);
+      g.style.opacity=actor===id||id==="pallet"?"1":".8";if(id!=="pallet")g.setAttribute("aria-pressed",String(id===actor));
+    }
+  };
+}
+function stop(){playing=false;cancelAnimationFrame(request);$("play").textContent="▶ Replay plan";$("play").setAttribute("aria-pressed","false")}
+function draw(i){
+  index=i;const frame=frames[i],body=framePos(i,actor)[0],initial=framePos(0,actor)[0],stamp=frame.time_s.toFixed(2)+" s · Tick "+frame.tick;
+  $("time").textContent=frame.time_s.toFixed(2)+" s";$("clock").value=i;$("clock").setAttribute("aria-valuetext",frame.time_s.toFixed(2)+" simulated seconds");
+  $("stamp").textContent=(view==="plan"?"Measured plan":"Recorded RTX photograph")+" · "+stamp;
+  $("title").textContent=labels[actor];$("role").textContent=notes[actor];$("x").textContent=body[0].toFixed(3)+" m";$("y").textContent=body[1].toFixed(3)+" m";
+  if(actor==="forklift"){$("metricName").textContent="Pallet rise";$("metric").textContent=((framePos(i,"pallet")[0][2]-framePos(0,"pallet")[0][2])*1000).toFixed(1)+" mm"}
+  if(actor==="endurance"){$("metricName").textContent="Travel from start";$("metric").textContent=(Math.hypot(body[0]-initial[0],body[1]-initial[1])*1000).toFixed(1)+" mm"}
+  if(actor==="scout"){const [,,,x,y,z,w]=body;$("metricName").textContent="Body pitch";$("metric").textContent=(Math.asin(Math.max(-1,Math.min(1,2*(w*y-z*x))))*180/Math.PI).toFixed(2)+"°"}
+  const [,approved,,parkedTorque,scoutTorque,,sourceTick]=data.controls[i],isFork=actor==="forklift";
+  $("controlName").textContent=isFork?"QNX-approved speed":"Host torque / wheel";
+  $("controlMetric").textContent=isFork?(sourceTick<0?"Settling":approved.toFixed(3)+" m/s"):
+    (actor==="scout"?scoutTorque:parkedTorque).toFixed(3)+" N·m";
+  for(const b of document.querySelectorAll("button[data-actor]"))b.setAttribute("aria-pressed",String(b.dataset.actor===actor));
+  $("study").href=studies[actor][0];$("study").textContent=studies[actor][1]+" ↗";$("send").href="Mixed-Floor-3D.html#"+actor;
+  $("orbitLink").href="Mixed-Floor-3D.html#"+actor;
+  if(view==="plan"){if(!paint)paint=plan();paint()}
+  document.body.dataset.tick=frame.tick;document.body.dataset.actor=actor;document.body.dataset.view=view;
+}
+function show(next,i){
+  stop();view=next;const measured=next==="plan";
+  $("plan").toggleAttribute("hidden",!measured);$("photo").hidden=measured;$("loupeOpen").hidden=measured;
+  const forkView=next==="fork"||next==="fork-before";
+  if(!measured){$("photo").src=imageSources[next];$("photo").alt=forkView?(next==="fork"?"Revised":"Previous")+" mast, carriage and fork tines on the recorded forklift":"Forklift, cargo carrier and Scout on the packing apron";
+    $("loupeOpen").textContent="Inspect "+(data.views[next].width===3840?"4K":data.views[next].width+" px")+" ↗";if(forkView)actor="forklift"}
+  document.querySelector('button[data-view="fork-before"]').hidden=!forkView;
+  document.querySelectorAll("button[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===next)));
+  draw(measured?i:data.views[next].index);
+}
+function select(id){actor=id;show("plan",index)}
+for(const b of document.querySelectorAll("button[data-view]"))b.onclick=()=>show(b.dataset.view,index);
+for(const b of document.querySelectorAll("button[data-actor]"))b.onclick=()=>select(b.dataset.actor);
+$("clock").max=frames.length-1;$("clock").oninput=e=>show("plan",+e.target.value);
+function advance(now){
+  if(!playing)return;const t=startSim+(now-startWall)/1000;let next=index;
+  while(next+1<frames.length&&frames[next+1].time_s<=t)next++;
+  if(next!==index)draw(next);if(index===frames.length-1)stop();else request=requestAnimationFrame(advance);
+}
+$("play").onclick=()=>{if(playing){stop();return}show("plan",index===frames.length-1?0:index);playing=true;startSim=frames[index].time_s;startWall=performance.now();$("play").textContent="Ⅱ Pause";$("play").setAttribute("aria-pressed","true");request=requestAnimationFrame(advance)};
+$("loupeOpen").onclick=()=>{const shot=data.views[view];$("full").src=imageSources[view];$("download").href=imageSources[view];$("download").download=shot.file;$("loupeTitle").textContent=(view==="fork"?"Forklift detail":view==="fork-before"?"Previous mast":"Packing apron")+" · "+shot.time_s.toFixed(2)+" s";$("loupe").showModal();$("closeLoupe").focus()};
+$("pixels").onclick=()=>$("pixels").setAttribute("aria-pressed",String($("scrollImage").classList.toggle("pixels")));
+$("closeLoupe").onclick=()=>$("loupe").close();$("loupe").onclose=()=>{$("scrollImage").classList.remove("pixels");$("pixels").setAttribute("aria-pressed","false");$("loupeOpen").focus()};
+$("source").textContent=data.run+" · "+data.source+" · "+frames.length+" simultaneous samples";$("report").href="../"+data.source+"/report.json";$("camera").href="../results/endurance-review/mixed-floor/camera.json";
+compact.addEventListener("change",()=>{paint=null;draw(index)});document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+const initialHash=location.hash.slice(1);if(["fork","plan"].includes(initialHash))show(initialHash,index);else if(Object.keys(studies).includes(initialHash))select(initialHash);else show("floor",index);
+document.body.dataset.ready="true";
+})().catch(err=>{document.getElementById("stamp").textContent="Recorded data could not be read.";console.error(err)});
+</script></body></html>

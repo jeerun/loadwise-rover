@@ -1,5 +1,9 @@
 # Next executable work
 
+Open the dispatch floor and export a main-aisle sheet assigning the forklift to pallet pickup, the carrier to the belt approach and the Scout to machine service. Run `python -m gazebo_bridge.dispatch_sheet path/to/sheet.json` to check compatibility and trace the three jobs. The archived sheet also includes a native execution receipt. Supplied host and guest commands reproduce each job independently. [Operator desk](../submission/Mixed-Floor-3D.html) · [Replay, execution and five-person handoff](../results/endurance-v2/dispatch-sheet/README.md)
+
+For high shelves, choose **Vehicle lift → 950 mm shelf** and compare **1,200 mm request**. A custom requested height inside the travel limit produces an assignment for a future run. Extending this cell to unloading requires a separable case and measured receiver contact at the shelf. The existing Receiving A trial already demonstrates release and retention at 259 mm and 679 mm. [Whole-vehicle lift](../results/endurance-v2/floor-lift/report.json) · [Receiving A](../results/endurance-v2/shelf/)
+
 ## Replay the factory workcells
 
 Open the [control room](../submission/index.html#control-room), select Receiving A, then click the speed chart. Switch to the 2D plan to inspect the vehicle at that same sample. Select **Inspect controller loss** to read the first expired command and the host actuator state. Use **Watch shelf placement** or **Watch conveyor handoff** on the opening desk to inspect the receiving station. Open the two-wheel lift page and select **Stand-to-stand transfer** to see the handoff, both pad contacts and the open-jaw control. [Scout transfer](../submission/Industrial-Scout.html#transfer)

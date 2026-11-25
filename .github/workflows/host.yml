@@ -29,6 +29,21 @@ jobs:
           python operator_ui/export_endurance.py --check
           node operator_ui/check_factory_expansion.mjs --check
           python operator_ui/export_packing_fleet.py --check --require-media
+          python -m gazebo_bridge.mixed_floor_check --check --negative
+          python -m isaac_bridge.capture_mixed_floor --check
+          python -m gazebo_bridge.outbound_dispatch_check --check --negative
+          python -m gazebo_bridge.outbound_service_check --check --negative
+          python -m gazebo_bridge.dispatch_sheet results/endurance-v2/dispatch-sheet/sheet.json --check --negative
+          python -m gazebo_bridge.outbound_arm_check --check --negative
+          python -m runtime.outbound_arm_qnx_check --check --negative
+          python -m gazebo_bridge.check_floor_lift
+          python -m gazebo_bridge.battery_exchange_check --check --negative
+          python -m runtime.check_battery_interlock --check --negative
+          python operator_ui/export_mixed_floor.py --check
+          python operator_ui/export_mixed_orbit.py --check
+          node operator_ui/check_mixed_floor.mjs --check
+          node operator_ui/check_mixed_orbit.mjs --check
+          node operator_ui/capture_dispatch_tour.mjs --check
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check
           python operator_ui/export_scout_grip.py --guided --check

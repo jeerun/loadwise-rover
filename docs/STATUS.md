@@ -1,5 +1,20 @@
 # Engineering status
 
+## Connected factory and QNX workcells
+
+The installed offline map spans 49.2 × 14.9 m. The site view places the machines and fixtures in a common factory frame. Select a workcell to replay its own Gazebo poses and native command history. Selecting a destination in the browser creates an assignment. The local dispatch launcher executes the qualified combinations with a simulator and a reachable guest. [Dispatch floor](../submission/Mixed-Floor-3D.html) · [Signed-by-content run references and measured dispatch outcomes](../results/endurance-v2/dispatch-sheet/README.md)
+
+| Experiment | Measured outcome | Native authority and evidence |
+|---|---|---|
+| Packing apron | A forklift raised the free 33 kg pallet while a loaded carrier and a balancing Scout occupied the same world | QNX approved forklift drive and steering. The host owned the mast and the Scout balance loop. [Packing apron](../results/endurance-v2/mixed-floor/report.json) |
+| Two outbound gates | The same carrier stopped 10.395 m apart in two successful trials. An earlier shipping attempt stopped short under host expiry | Native speed, braking and steering. [All attempts](../results/endurance-v2/outbound-dispatch/report.json) |
+| Scout service opening | The empty 70.964 kg Scout traveled 2.166 m into the 0.94 m opening on two wheels | 1,300 guest wheel decisions during the local approach. [Service approach](../results/endurance-v2/outbound-service/report.json) |
+| Tooling bench | A free 180 g billet traveled between nests and back. With a jammed jaw, all 1,830 travel requests were denied | Native grip, clearance and receiver-contact gates. [Arm experiments](../results/endurance-v2/outbound-arm/report.json) |
+| Elevated shelf | Four tires boarded a finite-force platform. A 61.64 kg loaded carrier reached the 950 mm shelf plane. The 1,200 mm request was refused | QNX gated boarding, settling, hoist and support loss. Cargo stayed secured on the vehicle. [Lift audit](../results/endurance-v2/floor-lift/report.json) |
+| Battery dock | Matched and mismatched 6 kg packs both seated physically. The matched run obtained release permission at 10.86 s. The other run remained isolated | QNX approved exchange phases, checked pack ID and latched a data timeout. [Station audit](../results/endurance-v2/battery-exchange/native-audit.json) |
+
+Gazebo Harmonic/DART produced the physical trajectories on the Windows host. The QNX 8.0.0 x86_64 guest ran separately built native decision processes. The high-resolution packing photographs use registered poses rendered with Isaac on the RTX 5080. The browser scene replays each source recording locally. Timing evidence here describes a virtual guest and its host.
+
 ## East packing annex
 
 Department D adds 178.80 m² to the interactive hall. A 2.0 m wide, 2.7 m high opening connects its transfer aisle to the original building. Open **Packing annex → Connecting doorway** for an eye-level view. A separate QNX/Gazebo trial drove one 30 kg load through the opening, across the protected cable and onto the 60 mm deck while three loaded carriers waited in D. All four carriers shared one world and clock. Pickup from the B conveyor and unloading at D remain untested. [Four-carrier replay](../submission/Packing-Fleet.html) · [Open department D](../submission/index.html#packing) · [Measured Receiving B event](../submission/index.html#conveyor) · [Interactive map evidence](../results/endurance-review/packing-map/browser.json)

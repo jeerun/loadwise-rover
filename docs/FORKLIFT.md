@@ -1,5 +1,7 @@
 # Free-pallet pickup and carry
 
+The three-vehicle packing-apron recording also shows this forklift working beside the four-wheel carrier and the balancing Scout. Select **Forklift detail** to inspect the mast and tines at the recorded hold, then **Previous mast** to compare the same camera and physical pose. The plan replays the independently simulated pallet. QNX approved forklift travel and steering while the host commanded the finite mast servo. [Mixed-floor cameras and replay](../submission/Mixed-Floor.html#fork) · [Physical trial and contact audit](../results/endurance-v2/mixed-floor/report.json)
+
 Open [the recorded pickup](../submission/Forklift-Replay.html) in Chrome or Edge. Select **High**, jump to **Lift** and press **Play**. Turn the camera to **Side** to watch the tines lift the deck. Use **Route** at the turn. Playback reads seven measured world poses every 20 ms. A separate [21-second film](../submission/Forklift-Pickup.mp4) shows the loading sequence.
 
 ## What supported the box

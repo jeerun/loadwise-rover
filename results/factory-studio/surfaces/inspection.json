@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-webgl-surface-inspection/1",
   "surface_sha256_lf": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
-  "html_sha256": "fe178057e11760a8e223684ef74da8c9a4368c71a625ff0b5927ba11b9e8775b",
+  "html_sha256": "475708469d2c2cdbd92cf4b74a98bd3352f69967c90447d2355e96d452ec0e1f",
   "sources_sha256_lf": {
     "operator_ui/static/factory_surface.js": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
     "operator_ui/static/factory_interior.js": "1ae7abba5f5129a015f0f301322c8fd131e56d0ad44ef91ff5644352a9b291c2",
@@ -30,8 +30,8 @@
         "sha256": "dfb2ad3ea7b7a9c5a46c9ca0c589ef9affb80a22571d23008ba9e25b24a6730e",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.8,
-          "p95": 1.03
+          "p50": 0.95,
+          "p95": 1.12
         }
       },
       "after": {
@@ -43,7 +43,7 @@
         "redraw_ms": {
           "n": 20,
           "p50": 0.9,
-          "p95": 1.21
+          "p95": 1.205
         }
       },
       "rgb_difference": {
@@ -61,11 +61,11 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "0497cfcca41339a040bf7e834f493ad9aebb23361c09ea15b1e1ff1f141574ac",
+        "sha256": "36f61655101a20cdd6b09150639b7203b1bbfd5d1c8cae99b0b74d5cc1c63a96",
         "redraw_ms": {
           "n": 20,
-          "p50": 1.6,
-          "p95": 1.73
+          "p50": 1.5,
+          "p95": 1.725
         }
       },
       "after": {
@@ -73,11 +73,11 @@
         "sample_time_s": 2.8,
         "command_seq": 202,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "f24799ef4ba2e4a2108e18ced686bc245601d1fc400603e1089eea131ebd6f29",
+        "sha256": "4207186dc1801a292ac3987a4af62138afa20fedc7692f436490147c007d18a4",
         "redraw_ms": {
           "n": 20,
-          "p50": 2.1,
-          "p95": 2.4
+          "p50": 1.5,
+          "p95": 2.02
         }
       },
       "rgb_difference": {
@@ -85,8 +85,8 @@
           1343,
           725
         ],
-        "mean_absolute_255": 38.56,
-        "fraction_mean_delta_above_three": 0.9568
+        "mean_absolute_255": 38.564,
+        "fraction_mean_delta_above_three": 0.9572
       }
     },
     "station": {
@@ -95,11 +95,11 @@
         "sample_time_s": 6.8,
         "command_seq": 341,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "1e9f96760b5a751b45d8b5016f46047612856b497584e5b1c1db48fb06415b28",
+        "sha256": "5d5b3395236a6ca969331535efef255b0c708496d894c07faaa57523d43da291",
         "redraw_ms": {
           "n": 20,
           "p50": 0.5,
-          "p95": 0.71
+          "p95": 0.705
         }
       },
       "after": {
@@ -107,11 +107,11 @@
         "sample_time_s": 6.8,
         "command_seq": 341,
         "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "sha256": "53349cd829c216272e0a524b836d0e145cc2aaaec27b8f974c6721480d93adc7",
+        "sha256": "ea81c9713daf239c9f7852fd29a6eaef3aa709a27ee0860a8bf9c81bdabeea99",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.6,
-          "p95": 0.705
+          "p50": 0.8,
+          "p95": 0.905
         }
       },
       "rgb_difference": {
@@ -119,8 +119,8 @@
           1179,
           575
         ],
-        "mean_absolute_255": 48.315,
-        "fraction_mean_delta_above_three": 0.9804
+        "mean_absolute_255": 48.2,
+        "fraction_mean_delta_above_three": 0.9788
       }
     }
   },
@@ -139,8 +139,8 @@
   "browser": "Chrome/157.0.8103.80",
   "comparison": {
     "file": "comparison.jpg",
-    "sha256": "73e5132ca7aff0305955d9dd5dca09bf8bb03200398615f0d90965c6b9764531",
-    "bytes": 246610
+    "sha256": "313ad35c23322ee7f5775580108307a5e8b7e7fa12ca7eba70f1528780372958",
+    "bytes": 251218
   },
   "foreground_floor": {
     "patch_fraction_xy": [

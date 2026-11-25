@@ -1,5 +1,17 @@
 # Native QNX session and UDP integration
 
+## Dispatch and stationary workcells
+
+The operator can follow a decision from an actual QNX process to a physical outcome. Each station's build receipt identifies its world, toolchain and downloaded guest executable. The station runners use their own framed host/guest transport. Neutrino message passing takes place inside the guest. [Station selection and replay](../submission/Mixed-Floor-3D.html) · [Independent workcell records](STATUS.md)
+
+| Decision owner | Inspect the implementation | Inspect the physical consequence |
+|---|---|---|
+| Battery governor | A monotonic timer delivers a 50 ms pulse on a private channel. Intake uses bounded synchronous IPC. The governor checks isolation, withdrawal, index, seat, ID, latch and power feedback before authorizing each operation. [Native process](../runtime/battery_interlock.cpp) | Correct ID obtained departure permission at 10.86 s. An incorrect ID caused 824 consecutive hold replies. A separate real input pause latched `GUEST_TIMEOUT`. [Cross-checked native replies](../results/endurance-v2/battery-exchange/native-audit.json) |
+| Lift arbiter | Separate intake and arbiter processes exchange the four-tire support mask, position, speed and requested shelf height. [Lift process](../runtime/floor_lift.cpp) | The loaded vehicle rose 635 mm. The out-of-range case boarded, settled and remained at rest. [Native runs and half-step comparison](../results/endurance-v2/floor-lift/report.json) |
+| Arm travel and release governor | Native request/reply checks contact freshness, bilateral grasp, lift clearance and receiving support. [Arm governor](../runtime/outbound_arm_qnx.cpp) | The free workpiece traveled between nests twice. The jammed trial received zero travel grants. [Arm audit](../results/endurance-v2/outbound-arm/native-audit.json) |
+
+The separate status-device experiment covers resource-manager reads and isolation of a slow observer. The moving-controller-loss trial covers the host's command expiry when the QNX producer stops. [Read the QNX status device](QNX_STATUS_LAB.md) · [Native motion and failure evidence](ENDURANCE_NATIVE.md)
+
 **Owner:** QNX role. This role owns the single target session and the target evidence directory. The Windows build exercises the common decision state machine and nonblocking UDP path. The Windows-hosted QNX compiler built all nine x86-64 guest programs, including the native IPC fixtures. Trial04 executed the programs on a QNX 8.0.0 x86-64 VirtualBox guest and completed finite docking and fault runs. [QNX compiler receipt](../results/qnx_crossbuild/native-check-fix/build.json) · [Guest proof](../results/qnx_native/trial04/proof.json) · [Native proof runner](TARGET_PROOF.md)
 
 ## Reproduce the host evidence

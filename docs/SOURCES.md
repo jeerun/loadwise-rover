@@ -1,5 +1,9 @@
 # LoadWise Rover / GuardianLab — source register
 
+### Outbound exchange controller · 2026-11-25
+
+The QNX 8.0.0 x86_64 station executable uses a private channel and synchronous request/reply between intake and governor. A monotonic timer sends a pulse every 50 ms to the governor's receive loop. During a measured 650 ms input pause, the guest counted 13 pulses and latched the timeout. The source pins the Send/Reply IPC deadline to 100 ms. The host measures its authorization lease on a separate clock. [QNX SDP 8 timer_create](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html) · [MsgReceive, messages and pulses](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreceive.html) · [TimerTimeout and blocking states](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html) · [Actual guest fixture](../results/endurance-v2/battery-exchange/native-fixtures.json)
+
 ### November 25, 2026 UTC · Scout transfer IPC
 
 The transfer intake combines send and reply timeout states immediately before its synchronous message. Its channel uses fixed priority. The host separately enforces each command's 60 ms lifetime against its originating observation in the host monotonic clock. The scene-identity challenge, bounded native intake and independent host action have separate records. [QNX 8.0 TimerTimeout](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html) · [QNX 8.0 ChannelCreate flags and unblock behavior](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html) · [Transfer registration and recordings](../results/shoulder-transfer/QNX.md)

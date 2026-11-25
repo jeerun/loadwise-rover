@@ -1,5 +1,7 @@
 # Private reviewer walkthrough
 
+Start with the factory dispatch floor for selectable routes, shelf elevations and three native workcells in Outbound E. Inspect the actual robot response to an unreachable lift height, wrong replacement battery or jammed gripper. Record the run ID from the inspector before comparing individual samples. [Factory map](Mixed-Floor-3D.html) · [QNX station fixtures](../results/endurance-v2/battery-exchange/native-fixtures.json)
+
 From the downloaded checkout, open `submission/index.html` locally in Chrome or Edge. The desk should identify the data as recorded simulation. Run this review on a second computer and record its OS, browser, checkout revision and outcome. The links below identify what to check. [Factory desk](index.html#floor) · [Film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
 
 1. **Dispatch.** Select Receiving A and B on the 3D floor. Choose the raised deck, right-offset case and a realistic delivery-time budget. Compare the station-specific trials. The primary payload-aware run took 4.70 s to A and 5.72 s to B. [Station table and exact qualification rule](../results/endurance-v2/README.md)

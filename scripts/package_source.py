@@ -81,6 +81,24 @@ def verify_recorded_trials(extracted, scratch):
                        cwd=extracted, check=True)
         subprocess.run([sys.executable, "operator_ui/export_packing_fleet.py", "--check", "--require-media"],
                        cwd=extracted, check=True)
+    if (extracted / "submission/Mixed-Floor.html").is_file():
+        for module in ("gazebo_bridge.mixed_floor_check", "operator_ui.export_mixed_floor", "operator_ui.export_mixed_orbit"):
+            subprocess.run([sys.executable, "-m", module, "--check"], cwd=extracted, check=True)
+    if (extracted / "results/endurance-v2/outbound-dispatch/report.json").is_file():
+        subprocess.run([sys.executable, "-m", "gazebo_bridge.outbound_dispatch_check", "--check", "--negative"],
+                       cwd=extracted, check=True)
+    if (extracted / "results/endurance-v2/outbound-service/report.json").is_file():
+        subprocess.run([sys.executable, "-m", "gazebo_bridge.outbound_service_check", "--check", "--negative"],
+                       cwd=extracted, check=True)
+    for directory,module,arguments in (
+        ("outbound-arm","gazebo_bridge.outbound_arm_check",["--check","--negative"]),
+        ("outbound-arm","runtime.outbound_arm_qnx_check",["--check","--negative"]),
+        ("battery-exchange","gazebo_bridge.battery_exchange_check",["--check","--negative"]),
+        ("battery-exchange","runtime.check_battery_interlock",["--check","--negative"]),
+        ("floor-lift","gazebo_bridge.check_floor_lift",[]),
+    ):
+        if (extracted / "results/endurance-v2" / directory / "report.json").is_file():
+            subprocess.run([sys.executable,"-m",module,*arguments],cwd=extracted,check=True)
     if (extracted / "submission/Industrial-Scout.html").is_file():
         for exporter, flags in (
             ("export_endurance.py", []),

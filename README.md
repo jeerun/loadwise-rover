@@ -1,5 +1,13 @@
 # LoadWise Rover
 
+Choose a factory vehicle, its destination and its route. The offline dispatch desk combines a 733 m² survey with separate, inspectable QNX 8.0 and Gazebo experiments. Select the pallet forklift for pallet handling, the four-wheel carrier for a 30 kg case, or the balancing Scout for the narrow service lane. Each recorded workcell includes its own timeline and measurements. [Open the 3D and 2D dispatch floor](submission/Mixed-Floor-3D.html) · [Forklift, carrier and Scout photographs](submission/Mixed-Floor.html) · [Run an exported assignment](results/endurance-v2/dispatch-sheet/README.md)
+
+![Isaac RTX photograph of the registered packing workcell with the forklift, cargo carrier and Scout](results/endurance-review/mixed-floor/floor.jpg)
+
+[Watch the 29-second factory walkthrough](results/endurance-review/mixed-floor/tour/dispatch.mp4) · [Inspect the six source recordings](results/endurance-review/mixed-floor/tour/receipt.json)
+
+**Watch a decision change the machine.** At the battery service dock, a simulated 6 kg replacement pack reaches the same physical backstop in two trials. The QNX process authorizes the correct pack for release at 10.86 s. A mismatched ID holds the other trial at the identification check. The fixed station models guides, cassettes, latch and contact. Its electrical acknowledgements are simulation inputs. [Battery station replay](submission/Mixed-Floor-3D.html#battery) · [Physical trial](results/endurance-v2/battery-exchange/report.json) · [Guest messages and watchdog](results/endurance-v2/battery-exchange/native-audit.json)
+
 [Open the recorded factory control room](submission/index.html#control-room) to switch between the 3D hall and a 2D floor survey, select a receiving station, scrub the speed trace and inspect a native QNX command. Download the linked HTML files into one folder to use the offline workstation. [QNX-controlled Scout transfer](submission/Industrial-Scout.html#native-transfer) · [Cable and service ramp](submission/Floor-Course.html) · [Watch the Scout fall and self-right](submission/Recovery.html#self-right) · [Recorded vertical hop](submission/Recovery.html#hop) · [Inspect the Scout body and drive](submission/Recovery.html#finishReview)
 
 **Which load position and motion policy will get a 30 kg parts case to its receiving station on time?** LoadWise lets a factory engineer choose a station on a 3D floor plan, set the deck height and compare recorded deliveries on a level factory floor. A native QNX 8.0 governor decides the carrier's allowable motion. GuardianLab connects that decision to the wheel actuation and the physical outcome.

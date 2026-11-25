@@ -413,6 +413,38 @@ def expanded_assets(archive,prefix=""):
                         "isaac_bridge/capture_packing_studio.py","isaac_bridge/capture_portal_fleet.py",
                         "isaac_bridge/packing_layout_mesh.cjs","isaac_bridge/film_portal_fleet.py",
                         "isaac_bridge/packing_render_monitor.py")
+    if prefix+"submission/Mixed-Floor.html" in archive.namelist():
+        studio_code += (
+            "submission/Mixed-Floor.html", "submission/Mixed-Floor-3D.html",
+            "operator_ui/export_mixed_floor.py", "operator_ui/export_mixed_orbit.py",
+            "operator_ui/bake_mixed_orbit.py", "operator_ui/mixed_dispatch.json",
+            "operator_ui/static/mixed_floor.html", "operator_ui/static/mixed_orbit.html",
+            "operator_ui/static/mixed_orbit.js", "operator_ui/static/mixed_orbit.css", "operator_ui/static/outbound_hall.js",
+            "operator_ui/check_mixed_floor.mjs", "operator_ui/check_mixed_orbit.mjs",
+            "gazebo_bridge/mixed_floor.py", "gazebo_bridge/mixed_floor_world.py", "gazebo_bridge/mixed_floor_check.py",
+            "isaac_bridge/mixed_floor_studio.py", "isaac_bridge/capture_mixed_floor.py", "isaac_bridge/forklift_casting.py",
+            "isaac_bridge/check_mixed_photos.py",
+        )
+    if prefix+"results/endurance-v2/outbound-dispatch/report.json" in archive.namelist():
+        studio_code += ("gazebo_bridge/outbound_dispatch.py", "gazebo_bridge/outbound_dispatch_world.py",
+                        "gazebo_bridge/outbound_dispatch_check.py")
+    if prefix+"results/endurance-v2/outbound-service/report.json" in archive.namelist():
+        studio_code += ("gazebo_bridge/outbound_service.py", "gazebo_bridge/outbound_service_check.py",
+                        "runtime/outbound_service_qnx.py")
+    if prefix+"results/endurance-v2/outbound-arm/report.json" in archive.namelist():
+        studio_code += ("sim/outbound_arm.py","gazebo_bridge/outbound_arm.py","gazebo_bridge/outbound_arm_check.py",
+                        "runtime/outbound_arm_qnx.cpp","runtime/outbound_arm_qnx.py","runtime/outbound_arm_qnx_check.py",
+                        "operator_ui/static/outbound_arm.js","operator_ui/workcell_records.py","operator_ui/static/outbound_equipment.js")
+    if prefix+"results/endurance-v2/dispatch-sheet/sheet.json" in archive.namelist():
+        studio_code += ("gazebo_bridge/dispatch_sheet.py","operator_ui/dispatch_routes.py")
+    if prefix+"results/endurance-v2/floor-lift/report.json" in archive.namelist():
+        studio_code += ("sim/floor_lift.py","runtime/floor_lift.cpp","runtime/floor_lift_station.py",
+                        "gazebo_bridge/floor_lift_trial.py","gazebo_bridge/check_floor_lift.py")
+    if prefix+"results/endurance-v2/battery-exchange/report.json" in archive.namelist():
+        studio_code += ("sim/battery_exchange.py","runtime/battery_interlock.cpp","runtime/battery_interlock.py",
+                        "runtime/check_battery_interlock.py","gazebo_bridge/battery_exchange.py","gazebo_bridge/battery_exchange_check.py")
+    if prefix+"results/endurance-review/mixed-floor/tour/receipt.json" in archive.namelist():
+        studio_code += ("operator_ui/capture_dispatch_tour.mjs",)
     grip_code = ()
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
@@ -693,11 +725,130 @@ def blind_corner_evidence(outer, files):
                       "Blind corner film refers to a different trajectory")
 
 
-def embedded_bytes(page,identifier):
-    tag=f'<script type="application/octet-stream" id="{identifier}">'.encode()
-    check(page.count(tag)==1,"Missing offline payload: "+identifier)
+def embedded_bytes(page,identifier,*,id_first=False):
+    attributes = (f'id="{identifier}" type="application/octet-stream"' if id_first
+                  else f'type="application/octet-stream" id="{identifier}"')
+    tag=f'<script {attributes}>'.encode()
+    check(page.count(tag)==1,"Missing or repeated offline payload: "+identifier)
     start=page.index(tag)+len(tag)
     return base64.b64decode(page[start:page.index(b"</script>",start)],validate=True)
+
+
+def mixed_floor_evidence(archive, files):
+    page_path = "submission/Mixed-Floor.html"
+    if page_path not in files:
+        return
+    trial_dir = "results/endurance-v2/mixed-floor/"
+    optics = "results/endurance-review/mixed-floor/"
+    trial = json.loads(archive.read(trial_dir+"trial.json"))
+    audit = json.loads(archive.read(trial_dir+"report.json"))
+    cameras = json.loads(archive.read(optics+"camera.json"))
+    page = archive.read(page_path)
+    replay = json.loads(archive.read(optics+"browser/browser.json"))
+    check(trial["run_id"] == audit["run_id"] == cameras["run_id"] == replay["run_id"] and audit["status"] == "PASS",
+          "The fleet photographs and trial have different identities")
+    check(replay["page_sha256"] == files[page_path]["sha256"]
+          and replay["main_sha256"] == files[FACTORY_PAGE]["sha256"]
+          and replay["camera_sha256"] == files[optics+"camera.json"]["sha256"] and replay["offline"]
+          and set(replay["devices"]) == {"desktop","phone"}, "Missing browser evidence for the shipped photographs")
+    check(sha(embedded_bytes(page,"journal")) == files[trial_dir+"poses.json.gz"]["sha256"],
+          "Different physical trajectory in offline factory replay")
+    for name, digest in trial["files"].items():
+        check(files[trial_dir+name]["sha256"] == digest, "Changed mixed-floor physical source: "+name)
+    for key, view in cameras["views"].items():
+        check(sha(embedded_bytes(page,key+"Image")) == view["sha256"] == files[optics+view["file"]]["sha256"],
+              "The offline factory photograph differs from the retained optical capture: "+key)
+    for image, digest in replay["images"].items():
+        check(files[optics+"browser/"+image]["sha256"] == digest, "Changed factory desk browser capture: "+image)
+    quality = json.loads(archive.read(optics+"optical-audit.json"))
+    check(quality["status"] == "PASS" and quality["run_id"] == trial["run_id"]
+          and quality["committed_camera_sha256"] == replay["camera_sha256"]
+          and quality["physical_report_sha256"] == files[trial_dir+"report.json"]["sha256"]
+          and quality["same_camera"] and quality["photo_dimensions"] == [3840,2160],
+          "Missing matched before/after comparison for the revised mast")
+    orbit = archive.read("submission/Mixed-Floor-3D.html")
+    orbit_dir = optics+"orbit/"
+    orbit_review = json.loads(archive.read(orbit_dir+"browser.json"))
+    check(orbit_review["run_id"] == trial["run_id"] and orbit_review["html_sha256"] == sha(orbit)
+          and orbit_review["dispatch_sha256"] == sha(archive.read("operator_ui/mixed_dispatch.json").replace(b"\r\n",b"\n"))
+          and sha(embedded_bytes(orbit,"meshData",id_first=True)) == orbit_review["mesh_sha256"] == files[orbit_dir+"scene.json.gz"]["sha256"]
+          and sha(embedded_bytes(orbit,"poseData",id_first=True)) == files[trial_dir+"poses.json.gz"]["sha256"]
+          and set(orbit_review["views"]) == {"desktop","phone"},
+          "The factory planner, recorded poses or browser proof differ")
+    for image, digest in orbit_review["images"].items():
+        check(files[orbit_dir+image]["sha256"] == digest, "Changed factory planner browser capture: "+image)
+    dispatch_dir = "results/endurance-v2/outbound-dispatch/"
+    dispatch = json.loads(archive.read(dispatch_dir+"report.json"))
+    arrivals = json.loads(gzip.decompress(embedded_bytes(orbit,"arrivalsData",id_first=True)))
+    service_dir = "results/endurance-v2/outbound-service/"
+    if service_dir+"report.json" in files:
+        service = json.loads(archive.read(service_dir+"report.json"))
+        native = json.loads(archive.read(service_dir+"native.json"))
+        options = arrivals.pop("service",[])
+        check(len(options) == 1, "The independently measured Scout approach is absent or repeated")
+        case = options[0]
+        check(case["source"] == service_dir.rstrip("/") and case["arrived"] and service["status"] == "PASS"
+              and case["poses"]["run_id"] == native["run_id"] == service["run_id"]
+              and case["native_sha256"] == files[service_dir+"native.json"]["sha256"]
+              and case["sha256"] == files[service_dir+"poses.json.gz"]["sha256"]
+              and json.loads(gzip.decompress(archive.read(service_dir+"poses.json.gz"))) == case["poses"]
+              and native["status"] == "completed" and native["guest_identity"]["release"] == "8.0.0"
+              and native["trial_sha256"] == files[service_dir+"trial.json"]["sha256"],
+              "The recorded Scout service approach or native authority differs")
+    check(dispatch["status"] == "PASS" and set(arrivals) == set(dispatch["runs"]) == {"outfeed","shipping"},
+          "The factory planner has a different outbound destination set")
+    expected = {dispatch_dir+name: value for name,value in dispatch["runs"].items()}
+    expected.update((dispatch_dir+a["source_dir"],a) for a in dispatch["attempts"].values())
+    seen = set()
+    for name, cases in arrivals.items():
+        for case in cases:
+            record = case["source"]
+            check(record in expected and record not in seen, "Unregistered or repeated destination experiment: "+record)
+            seen.add(record)
+            source = record+"/"
+            journal = archive.read(source+"poses.json.gz")
+            trial_record = json.loads(archive.read(source+"trial.json"))
+            check(expected[record]["trial_sha256"] == files[source+"trial.json"]["sha256"]
+                  and case["poses"]["run_id"] == expected[record]["run_id"] == trial_record["run_id"]
+                  and sha(journal) == case["sha256"]
+                  and files[source+"native.json"]["sha256"] == case["native_sha256"]
+                  and json.loads(gzip.decompress(journal)) == case["poses"]
+                  and case["arrived"] == trial_record["reached_pose_goal"], "Changed physical dispatch trial: "+name)
+        winner = dispatch["runs"][name]
+        check(any(case["source"] == dispatch_dir+name and case["arrived"]
+                  and case["poses"]["run_id"] == winner["run_id"] for case in cases),
+              "The passing outbound trajectory is absent from the factory planner: "+name)
+    check(seen == set(expected), "The factory planner omits an audited destination attempt")
+    if "results/endurance-v2/outbound-arm/report.json" in files:
+        cells=json.loads(gzip.decompress(embedded_bytes(orbit,"cellsData",id_first=True)))
+        required={"arm":("outbound-arm",("native","native-clamp-open")),"lift":("floor-lift",("nominal","too-high")),
+                  "battery":("battery-exchange",("native","native-wrong-id"))}
+        for kind,(folder,names) in required.items():
+            root="results/endurance-v2/"+folder+"/"
+            check({c["source"] for c in cells[kind]}=={root+name for name in names},"Incomplete workcell case set: "+kind)
+            check(json.loads(archive.read(root+"report.json"))["status"]=="PASS","Workcell physical audit differs: "+kind)
+            for case in cells[kind]:
+                path=case["source"]+"/"
+                trial_record=json.loads(archive.read(path+"trial.json"))
+                guest=json.loads(archive.read(path+"native.json"))
+                check(case["poses"]["run_id"]==trial_record["run_id"]==guest["run_id"] and case["guest"]==guest["guest_identity"]["release"]
+                      and case["world"]==files[path+"world.sdf"]["sha256"] and case["sha256"]==files[path+"poses.json.gz"]["sha256"]
+                      and case["poses"]==json.loads(gzip.decompress(archive.read(path+"poses.json.gz")))
+                      and case["elf"]==guest["build"]["elf_sha256"],"Actuation, target, or captured motion differs: "+case["source"])
+    tour_dir = optics+"tour/"
+    if tour_dir+"receipt.json" in files:
+        tour = json.loads(archive.read(tour_dir+"receipt.json"))
+        check(tour["source_page"] == {"file":"submission/Mixed-Floor-3D.html","sha256":sha(orbit)}
+              and set(tour["files"]) == {"contact-sheet.jpg","dispatch.mp4"}
+              and set(tour["sources"]) == {"lift","outfeed","scout","arm","elevator","battery"}, "A different dispatch walkthrough was packaged")
+        for name, digest in tour["files"].items():
+            check(files[tour_dir+name]["sha256"] == digest, "Changed dispatch walkthrough file: "+name)
+        for source in tour["sources"].values():
+            for filename, digest in (("file","sha256"),("native_file","native_sha256"),("validation_file","validation_sha256")):
+                check(files[source[filename]]["sha256"] == source[digest], "Changed walkthrough source: "+source[filename])
+        verify_recorded_producer(archive,"operator_ui/capture_dispatch_tour.mjs",tour["producer_sha256_lf"])
+    check(b'href="Mixed-Floor.html"' in archive.read(FACTORY_PAGE)
+          and b"Mixed-Floor-3D.html#factory" in page,"Missing dispatch and three-vehicle navigation")
 
 
 def factory_camera_evidence(archive,files):
@@ -1170,6 +1321,7 @@ def verify(path):
               "Field report film or duration does not match its recording")
         capture_core_film.verify_assets(outer.read, video_duration)
         factory_duration = factory_evidence(outer, files)
+        mixed_floor_evidence(outer, files)
         check(manifest["recommended_film"] == dict(path=FACTORY_MOVIE,seconds=factory_duration)
               and manifest["entry"]==FACTORY_PAGE, "Recommended factory film or dispatch entry differs")
         driving = json.loads(outer.read("submission/Drive-Practice.json"))

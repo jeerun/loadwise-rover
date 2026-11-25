@@ -1,0 +1,64 @@
+{
+  "schema": "loadwise-mixed-orbit-browser/1",
+  "html_sha256": "340c5469e863fbb8a47d036d801170360f5b1ea5b7a8b5cc91aac7237f071f08",
+  "mesh_sha256": "2adc37385eff1d4993b100f4e68db1f9559479618b4a63a4c452b44468d94c71",
+  "run_id": "mixed-d6a58c1a61c2bafb",
+  "dispatch_sha256": "2a2a4955cc9446d2bcd3772f851031f74d83e8259f55f69fb1dea5f97b2e211b",
+  "views": {
+    "desktop": {
+      "width": 1536,
+      "height": 900,
+      "attempts": {
+        "belt-arrival": "outbound-dd135f5893f048e6",
+        "dock-arrival": "outbound-70ae7764916434b6",
+        "maintenance": "scout-service-4f943f9a1d7db455"
+      },
+      "cells": {
+        "arm/native": "bench-arm-df60802af7791ddd",
+        "arm/native-clamp-open": "bench-arm-d8982cb743a66a61",
+        "lift/nominal": "floor-lift-e91ca43935b36458",
+        "lift/too-high": "floor-lift-ccf16e21b4c6a61b",
+        "battery/native": "exchange-a6fd79f39825c411",
+        "battery/native-wrong-id": "exchange-90c53d5519956dee"
+      },
+      "assignments": 3,
+      "max_pose_error": 0,
+      "receipt_tick": 499
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "attempts": {
+        "belt-arrival": "outbound-dd135f5893f048e6",
+        "dock-arrival": "outbound-70ae7764916434b6",
+        "maintenance": "scout-service-4f943f9a1d7db455"
+      },
+      "cells": {
+        "arm/native": "bench-arm-df60802af7791ddd",
+        "arm/native-clamp-open": "bench-arm-d8982cb743a66a61",
+        "lift/nominal": "floor-lift-e91ca43935b36458",
+        "lift/too-high": "floor-lift-ccf16e21b4c6a61b",
+        "battery/native": "exchange-a6fd79f39825c411",
+        "battery/native-wrong-id": "exchange-90c53d5519956dee"
+      },
+      "assignments": 3,
+      "max_pose_error": 0,
+      "receipt_tick": 499
+    }
+  },
+  "images": {
+    "desktop-site.jpg": "d9399d00496b127ab3ac79c154794ed7bd5160117622be1c143fec5a8eecfd40",
+    "desktop-plan.jpg": "0866f12c303a4d73effadb93c94c345b92cc356196800eae8cb38bed54d1bd91",
+    "desktop-workcell.jpg": "00127ba2e6354191bbac2af88bba5949ef466fb3c6417f82473cf31db4aa3090",
+    "desktop-forklift.jpg": "e417c67b41695a1e9f338109b3ce9ed25f5624c9b16fb7c85046c051cb3d5614",
+    "desktop-shipping.jpg": "0ac10ea0b0e04d266c83bf8b4874fc637fd784b895a01e9a500b3e1c8d5a6dad",
+    "desktop-service.jpg": "b68d516c6c9c41636f585066ec7ef7f53966ad67e7bb4732dd544e84fd3806bc",
+    "desktop-arm.jpg": "8eabcb2b68ce482c6fa2f9713726289cb45c80417db6e1b40def8035983c8f48",
+    "desktop-lift.jpg": "66022503522b6e67cf907659d6089149961ebf131a70ec7620f9b55807511728",
+    "desktop-battery.jpg": "320cf7f85bf358e44b9c234f8264b376da00c81fae270577c6ac22ed24e870e2",
+    "phone-site.jpg": "ed0bfa97abd6d9158343ea833d267ee52142268a11e0d31af54844b1ef599dba",
+    "phone-plan.jpg": "b8647dffe11a15c7a1fd0a3f8fa71fcb8bca178d4f20bba71ee143e98708bb29",
+    "phone-workcell.jpg": "3fb864aa6f8cd80db0a6cc49820e72faff820ca6d7ae8bafce25d55ec5285347"
+  },
+  "browser": "Chrome/157.0.8103.80"
+}
