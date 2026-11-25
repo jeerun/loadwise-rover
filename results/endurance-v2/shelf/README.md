@@ -22,6 +22,19 @@ The native QNX 8 process checks the dock, relative deck height and occupancy bef
 
 Station transactions use synchronous 20 ms samples against 1 ms physical integration. This experiment tests transfer and admission. The [separate motion-governor termination test](../native/raised_offset-adaptive-loss/native.json) measures asynchronous fallback while the vehicle continues moving.
 
+### Receiving B repeat
+
+Two more sessions ran the same station ELF on QNX 8.0 x86-64 against independent Gazebo worlds. In the free-line repeat, command 443 at 8.84 s enabled 0.11 m/s outfeed. After the pusher cleared, the belt carried the free case 0.418389 m. Command 615 confirmed arrival at 12.28 s. With a queued crate, all 151 commands withheld both drives and the case travelled 0.000 m. Each experiment started from the same archived docked arrival with one incoming case. These trials measure individual transfers. Sustained multi-job throughput remains unmeasured. [Clear-line receipt](repeat-b/conveyor/receipt.json) · [Occupied-line receipt](repeat-b/occupied/receipt.json)
+
+The operator page opens the original recording at its first belt permit. Select the occupied-line condition to inspect the first refusal. Both repeats retain their own raw packets and run IDs. Run the following from the repository root to join the repeated decisions to actuation and independently verify solver contacts.
+
+```powershell
+foreach ($case in 'conveyor','occupied') {
+    python -m runtime.check_factory_handoff --folder results/endurance-v2/shelf/repeat-b --case $case --negative
+    python -m gazebo_bridge.check_factory_shelf --dir results/endurance-v2/shelf/repeat-b --case $case
+}
+```
+
 ## Reproduce
 
 From the repository root, the original journals and both phases can be checked without QNX, Gazebo or a GPU.

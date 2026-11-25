@@ -18,6 +18,10 @@ jobs:
           python -m runtime.factory_handoff --build-host
           python -m runtime.check_handoff_wire --check
           python -m runtime.check_factory_handoff --negative --check --replay-host
+          for case in conveyor occupied; do
+            python -m runtime.check_factory_handoff --folder results/endurance-v2/shelf/repeat-b --case "$case" --negative --replay-host
+            python -m gazebo_bridge.check_factory_shelf --dir results/endurance-v2/shelf/repeat-b --case "$case"
+          done
           python operator_ui/export_endurance.py --check
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check

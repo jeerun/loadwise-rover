@@ -137,8 +137,17 @@ def review(folder):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir",type=Path,default=ROOT/"results/endurance-v2/shelf")
-    parser.add_argument("--write",action="store_true")
-    args=parser.parse_args();data=review(args.dir);path=args.dir/"review.json"
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--write",action="store_true")
+    mode.add_argument("--case",choices=("low","raised","conveyor","misaligned","occupied"),
+                      help="Inspect one recorded trial under --dir")
+    args=parser.parse_args()
+    if args.case:
+        result=inspect(args.dir/args.case)
+        check(result["case"]==args.case,"Trial directory contains a different case")
+        print(json.dumps(result))
+        raise SystemExit(0)
+    data=review(args.dir);path=args.dir/"review.json"
     if args.write:path.write_text(json.dumps(data,allow_nan=False,indent=2)+"\n",encoding="utf8",newline="\n")
     else:check(read(path)==data,"Published physical handoff audit differs")
     print(json.dumps(data))
