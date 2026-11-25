@@ -99,7 +99,10 @@ def render():
     bundle = json.dumps({"rail": rail, "trials": trials}, separators=(",", ":"), allow_nan=False)
     data = base64.b64encode(gzip.compress(bundle.encode(), compresslevel=9, mtime=0)).decode()
     vendor = ROOT / "operator_ui/vendor/three-r160"
-    replacements = {"DATA": data, "THREE": "/*\n" + (vendor / "LICENSE").read_text() + "\n*/\n"
+    # The released workcell page embedded this notice using Windows-1252.
+    # Preserve those historical comment bytes on every host.
+    released_notice = (vendor / "LICENSE").read_text(encoding="cp1252")
+    replacements = {"DATA": data, "THREE": "/*\n" + released_notice + "\n*/\n"
                     + (vendor / "three.min.js").read_text(encoding="utf-8"),
                     "MESH": "\n".join((STATIC / name).read_text(encoding="utf-8") for name in
                                       ("square_rail_mesh.js", "rail_loading_mesh.js")),
