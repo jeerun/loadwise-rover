@@ -10,6 +10,10 @@ The offline factory uses a workshop light probe for metal reflections, a two-met
 | [Plywood](https://polyhaven.com/a/plywood) | Rob Tuytel | [plywood_diff_1k.jpg](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_diff_1k.jpg) · `800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8` |
 
 The Three.js r160 RGBE decoder is stored unmodified in `operator_ui/vendor/three-r160/RGBELoader.js`. It uses the [Three.js MIT license](https://github.com/mrdoob/three.js/blob/r160/LICENSE). The offline exporter adapts its module import to the embedded copy of Three.js at build time.
+## Passing-bay stockroom
+
+The optical set uses original rack address cards, shipping labels and line plates. The floor albedo is a neutral coated finish derived from the CC0 concrete scan above. Its roughness texture follows the luminance of the same surface. The document labels and geometry use the project license. The concrete scan retains its CC0 provenance. Run the generator with Pillow in the project graphics environment. [Printable material source](../../operator_ui/bake_workcell_print.py) · [Released textures](workcell-print/) · [Editable warehouse](../../isaac_bridge/working_hall.py)
+
 ## Scout finish maps
 
 The [linear-foot Scout material manifest](rover-finish-v1/materials.json) contains six original 512 × 512 linear-data PNGs under the project's MIT license. Powder coat, molded rubber and brushed metal each have an absolute roughness map and an OpenGL tangent-space normal map. The corresponding tile widths are 96, 80 and 96 mm. The brushed direction runs along V. The receipt records the encoded SHA-256 and uncompressed texel digest of each image.
