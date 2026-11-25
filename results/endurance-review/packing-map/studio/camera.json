@@ -1,0 +1,646 @@
+{
+  "schema": "loadwise-packing-studio/1",
+  "mode": "STATIC FACTORY LAYOUT",
+  "timeline": "paused",
+  "actors": 0,
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "command": "python.bat isaac_bridge/capture_packing_studio.py",
+  "sources": {
+    "source_files": {
+      "results/factory-studio/layout.json.gz": "3c424cf5dd7be9ce7f262501380b48a396400e1d7cc72c5c0c4dd3966841b06d",
+      "operator_ui/factory_annex.json": "7d4615e7abce9f68c94ce2d5469ed5b2e1518a2e0dc3f3901001f51d7d6526e5",
+      "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+      "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+      "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+    },
+    "code_sha256_lf": {
+      "isaac_bridge/packing_layout_mesh.cjs": "d1a0613f69daf210197a62534614fa09161c21833825c4550303bda7dbf4655b",
+      "isaac_bridge/capture_packing_studio.py": "e2d422abacc317db20200d1b91a94f384d62b4d5c87127bdf13052d304a94c5a",
+      "operator_ui/static/factory_annex.js": "858fad298c278ebe81c4e3c784f896ffd8b49cc7f3bdd5e840c9a83ff4268286",
+      "operator_ui/static/factory_interior.js": "1ae7abba5f5129a015f0f301322c8fd131e56d0ad44ef91ff5644352a9b291c2",
+      "operator_ui/vendor/three-r160/three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+      "isaac_bridge/capture_factory_hall.py": "b3b311a44ffb655f23233a58b7172f2feb187275bd9f0d720ba12ce29f1ddf89",
+      "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+      "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+      "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+      "operator_ui/export_studio_assets.py": "bdc1f47ef3746a4a145641300ce526a19495088e7aed7453a6e1ea9c221f17fc"
+    },
+    "annex_mesh_sha256": "1d0ca7d78349a66299b589c83bb3358adf399f94a462edd07c7aa8fa848c87a6",
+    "survey_static_instances": 2257,
+    "annex_instances": 823,
+    "shell_instances": 656,
+    "fixture_ids": [
+      "pack-infeed",
+      "weigh-label",
+      "wrap-west",
+      "wrap-east",
+      "flat-carton-store",
+      "packing-materials",
+      "pallet-01",
+      "pallet-02",
+      "pallet-03",
+      "pallet-04"
+    ],
+    "bounds_xy_m": [
+      12.6,
+      24.6,
+      -5.55,
+      9.35
+    ],
+    "entry_xy_m": [
+      12.6,
+      1.5
+    ],
+    "portal_rays": [
+      {
+        "y_m": 0.6,
+        "z_m": 0.12,
+        "crossings": 0
+      },
+      {
+        "y_m": 0.6,
+        "z_m": 1.34,
+        "crossings": 0
+      },
+      {
+        "y_m": 0.6,
+        "z_m": 2.6,
+        "crossings": 0
+      },
+      {
+        "y_m": 1.5,
+        "z_m": 0.12,
+        "crossings": 0
+      },
+      {
+        "y_m": 1.5,
+        "z_m": 1.34,
+        "crossings": 0
+      },
+      {
+        "y_m": 1.5,
+        "z_m": 2.6,
+        "crossings": 0
+      },
+      {
+        "y_m": 2.4,
+        "z_m": 0.12,
+        "crossings": 0
+      },
+      {
+        "y_m": 2.4,
+        "z_m": 1.34,
+        "crossings": 0
+      },
+      {
+        "y_m": 2.4,
+        "z_m": 2.6,
+        "crossings": 0
+      }
+    ],
+    "wall_control_crossings": 2,
+    "floor_profiles": [
+      {
+        "id": "cable-protector",
+        "center_y_m": 1.5,
+        "width_y_m": 2.5,
+        "profile_xz_m": [
+          [
+            13.31,
+            0
+          ],
+          [
+            13.36,
+            0.012
+          ],
+          [
+            13.44,
+            0.012
+          ],
+          [
+            13.49,
+            0
+          ]
+        ],
+        "cable_radius_m": 0.005,
+        "power_lead_xy_m": [
+          [
+            13.4,
+            2.75
+          ],
+          [
+            13.4,
+            3.09
+          ],
+          [
+            13.46,
+            3.24
+          ],
+          [
+            13.59,
+            3.34
+          ],
+          [
+            13.91,
+            3.34
+          ]
+        ],
+        "samples": [
+          {
+            "x_m": 13.3225,
+            "y_m": 1.5,
+            "expected_z_m": 0.003,
+            "mesh_z_m": 0.002999945093597689
+          },
+          {
+            "x_m": 13.335,
+            "y_m": 1.5,
+            "expected_z_m": 0.006,
+            "mesh_z_m": 0.005999990896741081
+          },
+          {
+            "x_m": 13.3475,
+            "y_m": 1.5,
+            "expected_z_m": 0.009000000000000001,
+            "mesh_z_m": 0.009000036699884001
+          },
+          {
+            "x_m": 13.379999999999999,
+            "y_m": 1.5,
+            "expected_z_m": 0.012,
+            "mesh_z_m": 0.012000000104308128
+          },
+          {
+            "x_m": 13.399999999999999,
+            "y_m": 1.5,
+            "expected_z_m": 0.012,
+            "mesh_z_m": 0.012000000104308128
+          },
+          {
+            "x_m": 13.42,
+            "y_m": 1.5,
+            "expected_z_m": 0.012,
+            "mesh_z_m": 0.012000000104308128
+          },
+          {
+            "x_m": 13.4525,
+            "y_m": 1.5,
+            "expected_z_m": 0.009000000000000001,
+            "mesh_z_m": 0.008999910814654677
+          },
+          {
+            "x_m": 13.465,
+            "y_m": 1.5,
+            "expected_z_m": 0.006,
+            "mesh_z_m": 0.005999922232626048
+          },
+          {
+            "x_m": 13.4775,
+            "y_m": 1.5,
+            "expected_z_m": 0.002999999999999999,
+            "mesh_z_m": 0.0029999336505974195
+          }
+        ]
+      },
+      {
+        "id": "receiving-deck",
+        "center_y_m": 1.5,
+        "width_y_m": 1.7,
+        "profile_xz_m": [
+          [
+            14.4,
+            0
+          ],
+          [
+            15.6,
+            0.06
+          ],
+          [
+            18.7,
+            0.06
+          ],
+          [
+            19.9,
+            0
+          ]
+        ],
+        "samples": [
+          {
+            "x_m": 14.7,
+            "y_m": 1.5,
+            "expected_z_m": 0.015,
+            "mesh_z_m": 0.014999998500521777
+          },
+          {
+            "x_m": 15,
+            "y_m": 1.5,
+            "expected_z_m": 0.03,
+            "mesh_z_m": 0.029999999329447746
+          },
+          {
+            "x_m": 15.3,
+            "y_m": 1.5,
+            "expected_z_m": 0.045,
+            "mesh_z_m": 0.045000007596445374
+          },
+          {
+            "x_m": 16.375,
+            "y_m": 1.5,
+            "expected_z_m": 0.06,
+            "mesh_z_m": 0.05999999865889549
+          },
+          {
+            "x_m": 17.15,
+            "y_m": 1.5,
+            "expected_z_m": 0.06,
+            "mesh_z_m": 0.05999999865889549
+          },
+          {
+            "x_m": 17.925,
+            "y_m": 1.5,
+            "expected_z_m": 0.06,
+            "mesh_z_m": 0.05999999865889549
+          },
+          {
+            "x_m": 19,
+            "y_m": 1.5,
+            "expected_z_m": 0.045,
+            "mesh_z_m": 0.04499996176759777
+          },
+          {
+            "x_m": 19.299999999999997,
+            "y_m": 1.5,
+            "expected_z_m": 0.03,
+            "mesh_z_m": 0.02999996119795878
+          },
+          {
+            "x_m": 19.599999999999998,
+            "y_m": 1.5,
+            "expected_z_m": 0.015,
+            "mesh_z_m": 0.014999999323161095
+          }
+        ]
+      }
+    ]
+  },
+  "geometry": {
+    "source_instances": 3736,
+    "geometry_count": 28,
+    "mesh_batches": 81,
+    "optically_formed_boxes": 2423,
+    "triangles": 945344,
+    "packed_cartons": 126,
+    "inspection_wheel_hubs": 0,
+    "inspection_source_components": 0
+  },
+  "lighting": {
+    "machine_lights": 8,
+    "annex_panels": [
+      {
+        "eye_m": [
+          17.4,
+          0.1,
+          5.8
+        ],
+        "aim_m": [
+          17.0,
+          3.9,
+          0.5
+        ],
+        "size_m": [
+          5.7,
+          2.2
+        ],
+        "intensity": 1050,
+        "rgb": [
+          0.92,
+          0.97,
+          1.0
+        ]
+      },
+      {
+        "eye_m": [
+          21.8,
+          8.0,
+          5.6
+        ],
+        "aim_m": [
+          18.2,
+          3.3,
+          0.5
+        ],
+        "size_m": [
+          4.7,
+          1.45
+        ],
+        "intensity": 1250,
+        "rgb": [
+          1.0,
+          0.91,
+          0.78
+        ]
+      }
+    ],
+    "studio_sweep_m": {
+      "north_y": 37.0,
+      "east_x": 48.0,
+      "height": 25.0,
+      "views": "eye-level"
+    }
+  },
+  "settings": {
+    "rendermode": "PathTracing",
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 200.0,
+    "post/tonemap/whitepoint": 6400.0,
+    "post/aa/op": 0,
+    "post/motionblur/enabled": false,
+    "post/dof/enabled": false,
+    "pathtracing/totalSpp": 256,
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 7,
+    "pathtracing/optixDenoiser/enabled": true
+  },
+  "views": {
+    "whole": {
+      "file": "whole.jpg",
+      "sha256": "15bb123b8cff00159c8fc519dbc614c3a4d83de25afc1ee1514960bf7bbe27ec",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          15.925474734132173,
+          -37.488637550376744,
+          28.401898936528696
+        ],
+        "look_at_m": [
+          9.0,
+          1.9,
+          0.7
+        ],
+        "focal_mm": 42.0,
+        "matrix_world": [
+          [
+            0.9848923215704541,
+            0.1731678807156842,
+            -1.3877787807814457e-17,
+            0.0
+          ],
+          [
+            -0.09860389438771483,
+            0.5608096493301282,
+            0.8220521937382048,
+            -0.0
+          ],
+          [
+            0.14235303622732395,
+            -0.8096328935429051,
+            0.5694121449092959,
+            0.0
+          ],
+          [
+            15.92547473413217,
+            -37.488637550376744,
+            28.401898936528696,
+            1.0
+          ]
+        ],
+        "aperture_mm": [
+          36.0,
+          20.25
+        ]
+      },
+      "anchor_uv": {
+        "service": [
+          0.18786227140107187,
+          0.5359165160709473
+        ],
+        "cell-a": [
+          0.3994395973527714,
+          0.4869795469566373
+        ],
+        "cell-b": [
+          0.40743723908795554,
+          0.4506563743859315
+        ],
+        "packing": [
+          0.7276159431459819,
+          0.49278670041678424
+        ]
+      },
+      "portal_corners_uv": [
+        [
+          0.581297325240279,
+          0.5750626200525274
+        ],
+        [
+          0.586854360863749,
+          0.5251284448548262
+        ],
+        [
+          0.5896664586716676,
+          0.42899473166508406
+        ],
+        [
+          0.5840224306761655,
+          0.47720872322362
+        ]
+      ],
+      "render_wall_s": 11.783071099984227,
+      "mean_rgb": [
+        97.18103395061729,
+        99.6755787037037,
+        96.04190586419753
+      ],
+      "std_rgb": 46.319843301775
+    },
+    "packing": {
+      "file": "packing.jpg",
+      "sha256": "777f94bbb56d938b877a99ab3f4669974062ce2ae781ab1476cd86ea9e924169",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          23.15,
+          -0.3500000000000001,
+          2.28
+        ],
+        "look_at_m": [
+          17.27,
+          3.95,
+          0.59
+        ],
+        "focal_mm": 35.0,
+        "matrix_world": [
+          [
+            0.590291903680156,
+            0.8071898589858876,
+            -1.3877787807814454e-17,
+            0.0
+          ],
+          [
+            -0.18242185965905192,
+            0.13340374090712984,
+            0.9741281779265583,
+            -0.0
+          ],
+          [
+            0.7863063865747183,
+            -0.57501997657675,
+            0.2259962233522575,
+            0.0
+          ],
+          [
+            23.15,
+            -0.3499999999999978,
+            2.28,
+            1.0
+          ]
+        ],
+        "aperture_mm": [
+          36.0,
+          20.25
+        ]
+      },
+      "anchor_uv": {
+        "service": [
+          -0.26509385354698933,
+          0.2653471717622684
+        ],
+        "cell-a": [
+          -0.05722701556489973,
+          0.27609518093000707
+        ],
+        "cell-b": [
+          0.08257097415705733,
+          0.30314310998627986
+        ],
+        "packing": [
+          0.4874300722844209,
+          0.4161961059623237
+        ]
+      },
+      "portal_corners_uv": [
+        [
+          -0.07933195816563743,
+          0.5340246455961054
+        ],
+        [
+          0.13462727906836208,
+          0.48614932754366713
+        ],
+        [
+          0.11196875973666154,
+          0.023278282245908888
+        ],
+        [
+          -0.12001407990782265,
+          0.01325452008056277
+        ]
+      ],
+      "render_wall_s": 19.01279059998342,
+      "mean_rgb": [
+        88.67885802469135,
+        89.02282407407408,
+        78.44546296296296
+      ],
+      "std_rgb": 68.2957381019287
+    },
+    "doorway": {
+      "file": "doorway.jpg",
+      "sha256": "540bdccfa885d3c917ae56291af1f3b190caeb877513579f2907553aba6000c1",
+      "width": 3840,
+      "height": 2160,
+      "camera": {
+        "eye_m": [
+          9.0,
+          -2.12,
+          1.47
+        ],
+        "look_at_m": [
+          15.85,
+          5.140000000000001,
+          1.1
+        ],
+        "focal_mm": 29.0,
+        "matrix_world": [
+          [
+            0.7273464736079954,
+            -0.6862704330874336,
+            0.0,
+            0.0
+          ],
+          [
+            0.02542163950582891,
+            0.02694322668792962,
+            0.9993136658629653,
+            0.0
+          ],
+          [
+            -0.6857994222619682,
+            -0.7268472708937065,
+            0.03704318047254426,
+            0.0
+          ],
+          [
+            9.0,
+            -2.1200000000000006,
+            1.47,
+            1.0
+          ]
+        ],
+        "aperture_mm": [
+          36.0,
+          20.25
+        ]
+      },
+      "anchor_uv": {
+        "service": [
+          1.4912616834153347,
+          0.23821403922512757
+        ],
+        "cell-a": [
+          46.480572504425496,
+          -10.809926079011312
+        ],
+        "cell-b": [
+          -3.857625342318287,
+          1.7137640694800633
+        ],
+        "packing": [
+          0.7517432982288992,
+          0.484915371433816
+        ]
+      },
+      "portal_corners_uv": [
+        [
+          0.6492642207834542,
+          0.9227016638571379
+        ],
+        [
+          0.42437725559208866,
+          0.805101458401564
+        ],
+        [
+          0.423068991974918,
+          0.14202135334587518
+        ],
+        [
+          0.6527138717249612,
+          0.039605399116479145
+        ]
+      ],
+      "render_wall_s": 19.126267199986614,
+      "mean_rgb": [
+        144.3909799382716,
+        148.60393518518518,
+        141.57488425925925
+      ],
+      "std_rgb": 71.16649092962892
+    }
+  }
+}

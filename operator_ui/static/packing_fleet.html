@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packing passage · LoadWise Rover</title>
+<style>
+/* DISPLAY FONT */
+:root{color-scheme:light;--paper:#eeeee8;--ink:#182320;--muted:#4d5c56;--rule:#c8cfc6;--accent:#ae542c;--display:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#162020;color:#f3f3e9}header>div,main{max-width:1550px;margin:auto;padding:0 clamp(16px,3.4vw,60px)}
+header>div{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:1rem}
+header a{color:#e2e9de;text-decoration:none;font-size:.86rem}header a:hover{text-decoration:underline}
+.identity{font:600 23px var(--display);letter-spacing:-.02em}.identity i{font-style:normal;color:#f09458;margin-right:7px}
+main{padding-bottom:55px}.intro{margin:clamp(20px,3vw,40px) 0 19px;display:flex;align-items:end;justify-content:space-between;gap:1.4em}
+.eyebrow,.stamp,.unit{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{color:#596b61;margin:0 0 5px}.intro h1{font:600 clamp(42px,5.1vw,82px)/.98 var(--display);margin:0;letter-spacing:-.02em}
+.intro .lede{margin:0 0 3px;max-width:42ch;color:#43544a;font-size:clamp(.91rem,1.15vw,1.02rem)}
+figure{position:relative;margin:0;background:#15201e;color:#e7eee7}.frame{position:relative;width:100%;aspect-ratio:16/8.1;background:#192320;display:grid;place-items:center;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:contain;background:#17201e}.frame svg{display:block;width:100%;height:100%}
+.frame:has(img:not([hidden])),.frame:has(video:not([hidden])){aspect-ratio:16/9}
+.frame video{width:100%;height:100%;display:block;background:#17201e}
+.views{background:#182321;color:#e4eae0;display:flex;justify-content:space-between;align-items:center;gap:8px 15px;padding:9px 14px;border-top:1px solid #43524b;flex-wrap:wrap}
+.views>div,.events,.dialogControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button,summary{cursor:pointer}button,a{touch-action:manipulation}
+button{color:inherit;background:#f6f6ef;border:1px solid #a9b5aa;border-radius:3px;font:600 13px/1.25 "Segoe UI",system-ui,sans-serif;min-height:35px;padding:6px 11px}
+button:hover{border-color:#66776b}.views button,.dialogControls button{background:#25332d;border-color:#66746a;color:#e8eee2}
+.views button[aria-pressed=true]{background:#e5e8d9;color:#18231b;border-color:#e5e8d9}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cc7138;outline-offset:3px}
+figure:has(#plan[hidden]) #filmMode{position:absolute;top:12px;right:12px;background:#15221eed;color:#fff;border:1px solid #96a297;padding:9px 15px}
+figure:has(#plan[hidden]) #filmMode:not([aria-pressed=true])::before{content:"▶";margin-right:7px;font-size:11px}
+.stamp{letter-spacing:.015em;color:#d2d9cd}.transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid var(--rule)}
+#clock{min-width:80px;flex:1;accent-color:#a6552c}.transport output{font:600 14px ui-monospace,Consolas,monospace;white-space:nowrap}.events{margin-left:auto}
+.evidence{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(350px,1.55fr);gap:clamp(22px,5vw,85px);margin:24px 0}
+h2{font:600 clamp(25px,2.4vw,40px)/1.1 var(--display);margin:0 0 9px}
+dl{margin:0}.signal{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 15px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font:600 15px/1.5 ui-monospace,Consolas,monospace}
+.highlight,.highlight+dd{color:#8a401d}.highlight+dd{font-size:1.2rem}.attribution{font-size:.88rem;color:var(--muted);margin:.8em 0 0}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:6px 7px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:.8rem;color:var(--muted)}
+td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right;font-variant-numeric:tabular-nums}.name{font-weight:650}.duty{font-size:.88rem}
+.inspect{border-top:1px solid var(--rule);padding-top:12px}.inspect summary{font-weight:650}.inspect p{overflow-wrap:anywhere}
+pre{font:12px/1.55 ui-monospace,Consolas,monospace;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e0e5dc}
+a{color:#375448}.dialogControls a{color:#deecdc}
+dialog{color:#f0f4ec;background:#17221f;border:1px solid #5b6c61;width:96vw;max-width:1850px;max-height:96vh;padding:12px}dialog::backdrop{background:#101a16e8}
+.dialogControls{justify-content:space-between;padding-bottom:9px}.dialogControls h2{font-size:24px;margin:0}.dialogControls>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.loupe{max-height:78vh;overflow:auto;background:#111c17}.loupe img{width:100%;height:auto;display:block}.loupe.native img{width:3840px;max-width:none}
+.floorSection{margin:18px 0 24px;padding:17px 0 0;border-top:1px solid var(--rule)}.floorSection svg{display:block;width:100%;height:106px}
+.floorSection p{color:var(--muted);font-size:.86rem;margin:3px 0}.floorSection strong{color:var(--ink)}
+.floorSection .legend{display:inline-block;width:26px;border-top:3px solid #32645d;vertical-align:middle;margin:0 4px 0 8px}
+.floorSection .legend.floor{border-top:2px dashed #9a5b32}
+@media(max-width:740px){.intro{display:block;margin:20px 0 12px}.intro .lede{margin-top:9px;max-width:60ch}.evidence{grid-template-columns:minmax(0,1fr);gap:20px}.events{width:100%;margin:0}.views{padding:8px 9px}.stamp{font-size:10px}.frame:has(#plan:not([hidden])){aspect-ratio:1.24}.signal{max-width:32em}.views button,button{font-size:12px;padding:6px 8px}.duty{font-size:.78rem}td,th{padding:5px 4px}.dialogControls{gap:9px}.dialogControls h2{font-size:22px}}
+</style>
+</head>
+<body><header><div><span class="identity"><i>///</i> LoadWise Rover</span><a href="index.html#packing">← Factory floor</a></div></header>
+<main><section class="intro"><div><p class="eyebrow">Recorded trial · East packing annex</p><h1>Through the packing doorway</h1></div>
+<p class="lede">One loaded carrier drives into packing while three others stand by. All four positions come from the same Gazebo world.</p></section>
+<figure><div class="frame"><img id="plate" alt="Four industrial carriers at the doorway between production and packing" hidden><video id="film" muted playsinline preload="none" hidden aria-label="Recorded carrier crossing in real time"></video><svg id="plan" role="img" aria-label="Measured carrier positions at the packing doorway"></svg></div>
+<figcaption class="views"><div role="group" aria-label="Inspection view"><button id="photoMode" type="button" hidden>Photograph</button><button id="filmMode" type="button" hidden>Play camera</button><button id="planMode" type="button">Floor plan</button><button id="inspect" type="button" hidden>Open 4K image ↗</button></div><span class="stamp" id="frameStamp"></span></figcaption></figure>
+<div class="transport"><button type="button" id="play" aria-pressed="false">▶ Play</button><input id="clock" type="range" min="0" step="1" value="0" aria-label="Recorded sample"><output id="time" for="clock"></output>
+<div class="events" aria-label="Jump to event"><button type="button" id="entry">Enter doorway</button><button type="button" id="cable">Cable protector</button><button type="button" id="ramp">Ramp entry</button><button type="button" id="end">Final sample</button></div></div>
+<div class="evidence"><section><p class="eyebrow">Transfer carrier</p><h2>Motion approval</h2><dl class="signal"><dt>Requested speed</dt><dd id="requested"></dd><dt class="highlight">QNX-approved speed</dt><dd id="approved"></dd><dt>Measured speed</dt><dd id="measured"></dd><dt>Native decision</dt><dd id="reason"></dd></dl></section>
+<section><p class="eyebrow">Gazebo world frame · metres</p><h2>Carrier positions</h2><table><thead><tr><th scope="col">Vehicle</th><th scope="col">Motion authority</th><th scope="col">East X</th><th scope="col">North Y</th></tr></thead><tbody id="vehicles"></tbody></table><p class="attribution" id="scope"></p></section></div>
+<section class="floorSection"><h2>Over the cable and up to the deck</h2><p>Travel along the X axis in metres. <span class="legend"></span>Measured body rise <span class="legend floor"></span>Design floor at the body centre</p><svg id="profile" role="img" aria-label="Floor cross-section and measured body height relative to its first pose"></svg><p id="rise"></p></section>
+<details class="inspect"><summary>Source files, wheel torques and native command</summary><p id="source"></p><p><a id="auditLink">Physical audit</a> · <a id="nativeLink">Guest receipt</a> · <a id="wireLink">Network capture</a></p><pre id="packet"></pre><table><caption>Applied wheel torques · N·m</caption><thead><tr><th>Carrier</th><th>Front left</th><th>Front right</th><th>Rear left</th><th>Rear right</th></tr></thead><tbody id="efforts"></tbody></table><button type="button" id="export">Export selected sample</button></details>
+</main>
+<dialog id="lightbox" aria-labelledby="lightTitle"><div class="dialogControls"><h2 id="lightTitle">Packing doorway · 4K photograph</h2><div><button id="pixels" type="button" aria-pressed="false">100% pixels</button><a id="download" download="LoadWise-packing-fleet.jpg">Save full image ↓</a><button id="close" type="button">Close ×</button></div></div><div class="loupe" id="loupe"><img id="fullImage" alt="Full-resolution recorded packing passage"></div></dialog>
+<script type="application/json" id="trialData">__PACKING_DATA__</script>
+<script type="application/octet-stream" id="plateData">__PACKING_PHOTO__</script>
+<script type="application/octet-stream" id="filmData">__PACKING_MOVIE__</script>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id),d=JSON.parse($("trialData").textContent),rows=d.samples;
+const names=["Transfer","Standby 1","Standby 2","Standby 3"],duties=["QNX governor","Host parking brake","Host parking brake","Host parking brake"];
+const ns="http://www.w3.org/2000/svg";
+let chosen=-1,mode="plan",playing=false,animation,startWall,startTime,small=null,map;
+function svg(tag,attrs,parent,text){
+  const el=document.createElementNS(ns,tag);
+  for(const [name,v] of Object.entries(attrs))el.setAttribute(name,String(v));
+  if(text!==undefined)el.textContent=text;
+  parent.append(el);return el;
+}
+function buildPlan(){
+  const compact=window.matchMedia("(max-width:740px)").matches;
+  small=compact;
+  const canvas=$("plan"),width=compact?400:1080,height=compact?323:485;
+  canvas.setAttribute("viewBox","0 0 "+width+" "+height);canvas.replaceChildren();
+  const bounds=rows.reduce((b,s)=>{for(const p of s[7]){
+    b[0]=Math.min(b[0],p[0]);b[1]=Math.max(b[1],p[0]);b[2]=Math.min(b[2],p[1]);b[3]=Math.max(b[3],p[1])}return b},
+    [Infinity,d.target_x_m,Infinity,d.aisle[3]]);
+  const padX=compact?1:1.35,loX=bounds[0]-padX,hiX=bounds[1]+padX,loY=bounds[2]-1.3,hiY=bounds[3]+1.3;
+  const scale=Math.min((width-54)/(hiX-loX),(height-67)/(hiY-loY)),X=v=>width/2+(v-(loX+hiX)/2)*scale,Y=v=>height/2-(v-(loY+hiY)/2)*scale;
+  const text=(x,y,value,color,anchor="start",size=14)=>svg("text",{x,y,fill:color,"font-family":"system-ui,sans-serif","font-size":size,"text-anchor":anchor},canvas,value);
+  const line=(x1,y1,x2,y2,color,w=1)=>svg("line",{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:color,"stroke-width":w},canvas);
+  for(let x=Math.floor(loX);x<=hiX;x++)line(x,loY,x,hiY,"#34413a");
+  for(let y=Math.floor(loY);y<=hiY;y++)line(loX,y,hiX,y,"#34413a");
+  for(const feature of d.floor_features){
+    const edges=feature.profile_xz_m,x1=edges[0][0],x2=Math.min(hiX,edges.at(-1)[0]),cy=feature.center_y_m,breadth=feature.width_y_m;
+    const cable=feature.id==="cable-protector";
+    const footprint=svg("rect",{x:X(x1),y:Y(cy+breadth/2),width:X(x2)-X(x1),height:breadth*scale,
+      fill:cable?"#947447":"#46534d",stroke:cable?"#e7b36f":"#83948b","stroke-width":1,"data-feature":feature.id},canvas);
+    svg("title",{},footprint,cable?"12 mm cable protector":"60 mm receiving deck");
+    if(feature.power_lead_xy_m)svg("polyline",{points:feature.power_lead_xy_m.map(([x,y])=>[X(x),Y(y)].join(",")).join(" "),fill:"none",stroke:"#d7b687","stroke-width":2},canvas);
+    text(X(x1)+3,Y(cy+breadth/2)-5,cable?"Cable":"Ramp / deck","#d9cdb8","start",compact?11:15);
+  }
+  for(const a of [[hiY,d.aisle[3]],[loY,d.aisle[2]]])line(d.entry_xy_m[0],a[0],d.entry_xy_m[0],a[1],"#b4bdaf",5);
+  text(X(loX)+2,24,"Production","#bac6ba","start",compact?13:16);
+  text(X(hiX)-2,24,"Packing / D","#ebf0e3","end",compact?13:16);
+  text(X(d.entry_xy_m[0])-6,Y(d.aisle[3]) - 8,"Doorway","#ced7cb","end",compact?12:14);
+  line(loX+.15,loY+.10,loX+1.15,loY+.10,"#c6d1c2",2);text(X(loX+.65),Y(loY+.10)+18,"1 m","#ced7cb","middle",12);
+  const points=rows.map(s=>[X(s[7][0][0]),Y(s[7][0][1])].map(n=>n.toFixed(2)).join(","));
+  svg("polyline",{points:points.join(" "),fill:"none",stroke:"#727f72","stroke-width":2,"stroke-dasharray":"5 5"},canvas);
+  const traveled=svg("polyline",{fill:"none",stroke:"#eea66a","stroke-width":3},canvas);
+  const markers=names.map((name,i)=>{
+    const group=svg("g",{},canvas),pointer=svg("g",{},group);
+    for(const [part,x,y,length,breadth] of d.plan_shapes){
+      const fill=part==="cargo"?(i?"#92c0b6":"#edaa70"):part.startsWith("wheel")?"#101b18":"#73817b";
+      svg("rect",{x:(x-length/2)*scale,y:(-y-breadth/2)*scale,width:length*scale,height:breadth*scale,
+        rx:1,fill,stroke:part==="cargo"?"#eee9d7":"#aab6aa","stroke-width":.75},pointer);
+    }
+    svg("text",{x:0,y:i ? .3*scale+18 : -.3*scale-8,fill:"#ecf1e6","font-family":"system-ui,sans-serif","font-size":compact?11:16,"text-anchor":"middle"},group,name);
+    svg("title",{},group,name);return {group,pointer};
+  });
+  map=i=>{traveled.setAttribute("points",points.slice(0,i+1).join(" "));rows[i][7].forEach(([x,y,yaw],k)=>{
+    markers[k].group.setAttribute("transform","translate("+X(x)+" "+Y(y)+")");
+    markers[k].pointer.setAttribute("transform","rotate("+(-yaw*180/Math.PI)+")")})};
+}
+function buildProfile(){
+  const canvas=$("profile"),width=Math.max(310,Math.round(canvas.getBoundingClientRect().width)),height=106;
+  canvas.setAttribute("viewBox","0 0 "+width+" "+height);canvas.replaceChildren();
+  const first=rows[0][7][0],last=rows.at(-1)[7][0],x0=first[0],x1=last[0];
+  const X=x=>48+(x-x0)/(x1-x0)*(width-67),Y=z=>76-z*900;
+  const line=(points,ink,dash)=>svg("polyline",{points:points.map(([x,z])=>[X(x),Y(z)].join(",")).join(" "),fill:"none",stroke:ink,"stroke-width":2,"stroke-dasharray":dash||""},canvas);
+  const label=(x,y,value)=>svg("text",{x,y,fill:"#4d5c56","font-size":11,"font-family":"system-ui","text-anchor":"middle"},canvas,value);
+  for(const z of [0,.06]){svg("line",{x1:X(x0),x2:X(x1),y1:Y(z),y2:Y(z),stroke:"#bbc6ba"},canvas);label(24,Y(z)+4,(z*1000).toFixed(0)+" mm")}
+  for(let x=Math.ceil(x0);x<=x1;x++)label(X(x),98,x+" m");
+  let floor=[[x0,0]];
+  for(const feature of d.floor_features)for(let j=0;j<feature.profile_xz_m.length;j++){
+    const [x,z]=feature.profile_xz_m[j];
+    if(x<=x1)floor.push([x,z]);
+    else if(j>0){
+      const [previousX,previousZ]=feature.profile_xz_m[j-1];
+      if(previousX<x1)floor.push([x1,previousZ+(z-previousZ)*(x1-previousX)/(x-previousX)]);
+    }
+  }
+  line(rows.map(s=>[s[7][0][0],s[7][0][3]-first[3]]),"#32645d");
+  line(floor,"#9a5b32","5 4");
+  const cursor=svg("circle",{r:4.8,fill:"#32645d",stroke:"#fff","stroke-width":2},canvas);
+  return pose=>{cursor.setAttribute("cx",X(pose[0]));cursor.setAttribute("cy",Y(pose[3]-first[3]))};
+}
+let positionCursor;
+const effortCells=names.map(name=>{const tr=$("efforts").insertRow();tr.insertCell().textContent=name;
+  return d.wheel_order.map(()=>tr.insertCell())});
+const cells=names.map((n,i)=>{
+  const tr=$("vehicles").insertRow();const name=tr.insertCell();name.className="name";name.textContent=n;
+  const duty=tr.insertCell();duty.className="duty";duty.textContent=duties[i];return [tr.insertCell(),tr.insertCell()];
+});
+function draw(index){
+  chosen=Math.max(0,Math.min(rows.length-1,index));
+  const [time,tick,cmd,origin,approved,speed,reason,poses]=rows[chosen],wire=d.commands[cmd];
+  $("clock").value=chosen;$("time").textContent=time.toFixed(2)+" s";
+  $("clock").setAttribute("aria-valuetext",time.toFixed(2)+" simulated seconds");
+  $("requested").textContent=rows[chosen][9].toFixed(3)+" m/s";
+  $("approved").textContent=wire?approved.toFixed(3)+" m/s":"—";
+  $("measured").textContent=speed.toFixed(3)+" m/s";$("reason").textContent=wire?reason:"Awaiting approval";
+  $("packet").textContent=wire||"No accepted native command at this sample.";
+  for(let k=0;k<cells.length;k++){cells[k][0].textContent=poses[k][0].toFixed(3);cells[k][1].textContent=poses[k][1].toFixed(3)}
+  for(let k=0;k<effortCells.length;k++)effortCells[k].forEach((cell,w)=>cell.textContent=rows[chosen][8][k][w].toFixed(3));
+  if(small!==window.matchMedia("(max-width:740px)").matches||!map){buildPlan();positionCursor=buildProfile()}
+  positionCursor(poses[0]);$("rise").textContent="Measured body rise at this sample: "+((poses[0][3]-rows[0][7][0][3])*1000).toFixed(1)+" mm.";
+  map(chosen);
+  const caption={photo:"Recorded RTX photograph",plan:"Recorded poses",film:"Recorded RTX camera"};
+  $("frameStamp").textContent=caption[mode]+" · "+time.toFixed(2)+" s · Tick "+tick;
+  document.body.dataset.tick=tick;document.body.dataset.sample=chosen;document.body.dataset.mode=mode;
+}
+function view(newMode){
+  mode=newMode==="photo"&&d.photo?"photo":newMode==="film"&&d.movie?"film":"plan";
+  if(mode!=="film")$("film").pause();
+  $("plate").hidden=mode!=="photo";$("plan").hidden=mode!=="plan";$("film").hidden=mode!=="film";
+  $("filmMode").setAttribute("aria-pressed",String(mode==="film"));
+  $("photoMode").setAttribute("aria-pressed",String(mode==="photo"));$("planMode").setAttribute("aria-pressed",String(mode==="plan"));
+}
+function stop(){playing=false;cancelAnimationFrame(animation);$("play").textContent="▶ Play";$("play").setAttribute("aria-pressed","false")}
+function seek(index){stop();view("plan");draw(index)}
+function filmSample(t){
+  if(mode==="film"&&d.movie){const n=Math.min(d.movie.samples.length-1,Math.floor(t*d.movie.fps+.00001));
+    draw(d.movie.samples[n])}
+}
+function scrub(index){
+  if(mode!=="film"){seek(index);return}
+  const v=$("film");v.pause();
+  const frame=Math.min(d.movie.samples.length-1,Math.round(rows[index][0]*d.movie.fps));
+  v.currentTime=frame/d.movie.fps;
+}
+if(d.movie){
+  const v=$("film");
+  $("filmMode").hidden=false;
+  const toggleFilm=()=>{
+    stop();
+    if(mode==="film"&&!v.paused){v.pause();return}
+    if(!v.hasAttribute("src")){
+      const bytes=Uint8Array.from(atob($("filmData").textContent.trim()),c=>c.charCodeAt(0));
+      v.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+    }
+    if(mode!=="film"||v.ended)v.currentTime=0;
+    view("film");
+    v.play().catch(()=>{if(mode==="film"){$("frameStamp").textContent="Video playback unavailable in this browser."}});
+  };
+  $("filmMode").onclick=toggleFilm;
+  v.onplay=()=>{$("filmMode").textContent="Pause camera";$("play").textContent="Ⅱ Pause";$("play").setAttribute("aria-pressed","true")};
+  v.onpause=()=>{$("filmMode").textContent="Play camera";if(mode==="film")stop()};
+  v.onseeked=()=>filmSample(v.currentTime);
+  if(v.requestVideoFrameCallback){const update=(_,metadata)=>{filmSample(metadata.mediaTime);v.requestVideoFrameCallback(update)};v.requestVideoFrameCallback(update)}
+  else v.ontimeupdate=()=>filmSample(v.currentTime);
+}
+function playFrame(now){
+  if(!playing)return;const t=startTime+(now-startWall)/1000;
+  let i=chosen;while(i+1<rows.length&&rows[i+1][0]<=t)i++;
+  if(i!==chosen)draw(i);
+  if(i===rows.length-1)stop();else animation=requestAnimationFrame(playFrame);
+}
+$("play").onclick=()=>{if(mode==="film"){$("filmMode").click();return}if(playing){stop();return}view("plan");draw(chosen===rows.length-1?0:chosen);playing=true;startWall=performance.now();startTime=rows[chosen][0];$("play").textContent="Ⅱ Pause";$("play").setAttribute("aria-pressed","true");animation=requestAnimationFrame(playFrame)};
+$("clock").max=rows.length-1;$("clock").oninput=e=>scrub(+e.target.value);
+$("entry").onclick=()=>seek(d.cross_index);$("end").onclick=()=>seek(rows.length-1);
+$("cable").onclick=()=>seek(d.cable_index);$("ramp").onclick=()=>seek(d.ramp_index);
+$("planMode").onclick=()=>seek(chosen);
+if(d.photo){
+  const src="data:image/jpeg;base64,"+$("plateData").textContent.trim();
+  $("plate").src=src;$("download").href=src;$("photoMode").hidden=false;$("inspect").hidden=false;
+  if(d.movie)$("film").poster=src;
+  $("photoMode").onclick=()=>{stop();view("photo");draw(d.photo.index)};
+  $("inspect").onclick=()=>{$("photoMode").click();$("fullImage").src=src;$("lightbox").showModal();$("close").focus()};
+  $("pixels").onclick=()=>{$("pixels").setAttribute("aria-pressed",String($("loupe").classList.toggle("native")))};
+  $("close").onclick=()=>$("lightbox").close();
+  $("lightbox").onclose=()=>{$("loupe").classList.remove("native");$("pixels").setAttribute("aria-pressed","false");$("inspect").focus()};
+}
+$("export").onclick=()=>{
+  const [time_s,tick,command_seq,source_seq,approved_mps,speed_mps,reason,positions]=rows[chosen];
+  const payload={run_id:d.run_id,model_id:d.model_id,source:d.source,source_sha256:d.hashes,mode:"RECORDED REPLAY",tick,time_s,
+    command_seq,source_seq,requested_mps:rows[chosen][9],approved_mps:d.commands[command_seq]?approved_mps:null,measured_speed_mps:speed_mps,reason,qnx_command:d.commands[command_seq]||null,
+    vehicles:Object.fromEntries(d.vehicle_names.map((n,i)=>{const [x_m,y_m,yaw_rad,z_m]=positions[i];
+      return [n,{x_m,y_m,z_m,yaw_rad,wheel_torque_nm:Object.fromEntries(d.wheel_order.map((w,j)=>[w,rows[chosen][8][i][j]]))}]}))};
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"}));
+  a.href=url;a.download=d.run_id+"-"+tick+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){$("film").pause();stop()}});
+window.matchMedia("(max-width:740px)").addEventListener("change",()=>draw(chosen));
+$("scope").textContent="Each carrier holds "+d.payload_kg+" kg. Peak applied wheel torque across the three parked carriers was "+
+  d.parked_peak_nm.toFixed(3)+" N·m over "+d.duration_s.toFixed(2)+" s.";
+$("source").textContent=d.run_id+" · "+d.guest.system+" "+d.guest.release+" / "+d.guest.processor+" · "+d.source;
+for(const [id,file] of [["auditLink","report.json"],["nativeLink","native.json"],["wireLink","wire.json.gz"]]){
+  $(id).href="../"+d.source+"/"+file;$(id).title="SHA-256 "+d.hashes[file];
+}
+view(d.photo?"photo":"plan");draw(d.photo?d.photo.index:d.cross_index);document.body.dataset.ready="true";
+})();
+</script></body></html>

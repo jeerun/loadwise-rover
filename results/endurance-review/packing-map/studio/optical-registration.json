@@ -1,0 +1,29 @@
+{
+  "Passage": {
+    "status": "FAIL",
+    "completed_frames": 80,
+    "failed_frame_index": 160,
+    "sample": {
+      "tick": 161,
+      "seq": 122,
+      "source_seq": 159,
+      "time_s": 3.2,
+      "reason": "CLEAR",
+      "approved_mps": 0.85,
+      "measured_mps": 0.8793975367352608,
+      "pose_sha256": "aa31c0a511e40de423093da840da816ad72e6be8e4850c915f1fb78a4753bad8",
+      "native_reply": "LW3 C portal-899cbd159394aa17 122 159 160 4798 100 0.85000000000000009 CLEAR 0 3.2620964512601376e-13 2.1414665801427644 3.2121998702141465 -2.590520390792032e-14 CLEAR adaptive endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+    },
+    "error": "Recorded link readback error 3.184023979470145e-07"
+  },
+  "MatrixPassage": {
+    "status": "PASS",
+    "frames": 219,
+    "verified_link_transforms": 7884,
+    "max_error": 2.152558353785139e-09
+  },
+  "run_id": "portal-899cbd159394aa17",
+  "source_poses_sha256": "d5ae7a527921734c98e78222274bf6af7222e943f29179e27feede3c95d2da3b",
+  "limit": 1e-07,
+  "scope": "Independent CPU USD readback from actual 25 Hz capture poses, normalised m and dimensionless rotation matrix components."
+}
