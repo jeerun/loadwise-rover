@@ -16,6 +16,7 @@ from operator_ui.export_shipping_door import ARCHIVE, UI, check, digest, payload
 from operator_ui.export_endurance import factory_hdr_loader
 from operator_ui.display_font import display_font
 from operator_ui.square_fleet_cargo import build_fleet_cargo
+from operator_ui.square_rail_records import public_rail
 from operator_ui import export_mobile_battery
 from sim.square_layout import surveyed_solids
 from sim.endurance import parts
@@ -109,17 +110,17 @@ def planner(source,site):
                 raw_wire_b64=base64.b64encode((source/"wire.json.gz").read_bytes()).decode("ascii"))
 
 
-def build(site,art,dispatch):
+def build(site,art,dispatch,rail=None):
     static = UI/"static"
-    data = json.dumps(dict(site=site,shipping=art,dispatch=dispatch),separators=(",",":"),allow_nan=False).encode()
+    data = json.dumps(dict(site=site,shipping=art,dispatch=dispatch,rail=public_rail() if rail is None else rail),separators=(",",":"),allow_nan=False).encode()
     encode = lambda v: base64.b64encode(v).decode("ascii")
     vendor = UI/"vendor/three-r160"
     assets = ROOT/"assets/factory-optics"
     files = ["factory_shop_light.js","factory_interior.js","factory_annex.js","outbound_hall.js","shipping_f_optics.js",
              "shipping_f_van.js","outbound_arm.js","mobile_battery_optics.js","square_asset.js","square_carrier_finish.js",
              "square_factory_optics.js","square_aisle_finish.js","square_live_panel.js","square_drive_camera.js","square_drive_stick.js",
-             "square_pilot.js","square_fleet_orders.js","square_fleet_dispatch.js"]
-    values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8")]),
+             "square_pilot.js","square_fleet_orders.js","square_fleet_dispatch.js","square_rail_mesh.js","square_rail_desk.js"]
+    values = {"CSS":"\n".join([display_font(),(static/"factory_square.css").read_text("utf8"),(static/"square_console.css").read_text("utf8"),(static/"square_rail.css").read_text("utf8")]),
               "DATA":encode(gzip.compress(data,compresslevel=9,mtime=0)),
               "VIS":(static/"factory_square.js").read_text("utf8"),"THREE":(vendor/"three.min.js").read_text("utf8"),
               "SHARED":"\n".join([factory_hdr_loader()]+[(static/f).read_text("utf8") for f in files]),

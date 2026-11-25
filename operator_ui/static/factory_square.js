@@ -23,12 +23,13 @@
   const world=new T.Scene();
   const cam=new T.OrthographicCamera(-22,22,22,-22,.3,230);cam.up.set(0,0,1);
   const street=new T.PerspectiveCamera(40,1,.035,140);street.up.set(0,0,1);
+  const railLens=new T.PerspectiveCamera(52,1,.035,140);railLens.up.set(0,0,1);
   const params=new URLSearchParams(location.search);
   let reg=null,gl=null,mode="orbit",active=null,selectedRecord=null,live=false,authority="RECORDED_QNX",dept=null,asset=null,focus=null,zoom=1,az=-.96,el=null,projection=null,lastState="";
   let streetView=false,drag=null,drawn=false,texturesReady=false,layoutPins={},routeGroup=new T.Group();
   const selectionHalo=new T.Group();
-  let fleet=null;
-  const camera=()=>streetView&&mode==="orbit"?street:cam;
+  let fleet=null,rail=null;
+  const camera=()=>mode==="orbit"&&rail?.following?railLens:streetView&&mode==="orbit"?street:cam;
   T.DefaultLoadingManager.onLoad=()=>{texturesReady=true;render();};
   try{
     gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance",preserveDrawingBuffer:true});
@@ -205,6 +206,26 @@
     street.position.copy(point).addScaledVector(xyz(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)),r);
     street.lookAt(point);street.updateProjectionMatrix();street.updateMatrixWorld(true);projection=()=>null;
   }
+  function fitRail(){
+    const [x,y,heading]=rail.carPose;
+    const aspect=area.clientWidth/area.clientHeight;
+    const northApproach=rail.northBerth;
+    const inboard=northApproach?Math.max(0,Math.min(1,(y-northApproach[1]+6)/3)):0;
+    const eye=az+heading+2*Math.atan2(1.85,3.20)*inboard,r=Math.hypot(3.20,1.85)*(zoom/.18),aim=.25;
+    railLens.aspect=aspect;
+    railLens.fov=2*Math.atan(Math.tan(26*Math.PI/180)*Math.max(1,(16/9)/aspect))*180/Math.PI;
+    if(rail.corner){
+      const curve=rail.corner,[cx,cy]=curve.center_xy_m,radius=curve.radius_m;
+      const tx=cx+.74*radius,ty=cy-.63*radius;
+      const distance=Math.hypot(5.9,.8)*zoom/.18,bearing=Math.atan2(.8,5.9)+az-Math.atan2(-1.85,3.20);
+      railLens.position.set(tx+distance*Math.cos(bearing),ty+distance*Math.sin(bearing),5.1+(el-.10)*distance);
+      railLens.lookAt(tx,ty,rail.focusHeight);
+    }else{
+      railLens.position.set(x+r*Math.cos(eye),y+r*Math.sin(eye),rail.focusHeight+.36+(el-.10)*r);
+      railLens.lookAt(x+aim*Math.cos(heading),y+aim*Math.sin(heading),rail.focusHeight);
+    }
+    railLens.updateProjectionMatrix();railLens.updateMatrixWorld(true);projection=()=>null;
+  }
   function diagram(){
     const w=area.clientWidth,h=area.clientHeight,ratio=Math.min(2,devicePixelRatio);
     if(plan.width!==Math.round(w*ratio)||plan.height!==Math.round(h*ratio)){plan.width=Math.round(w*ratio);plan.height=Math.round(h*ratio);}
@@ -234,32 +255,35 @@
     for(const p of [xy[0],xy.at(-1)].filter(Boolean)){g.fillStyle="#f6c97b";g.beginPath();g.arc(...projection(...p),3.5,0,2*Math.PI);g.fill();}
     g.fillStyle="#dae8d5";g.font="600 11px ui-monospace,monospace";g.fillText("N ↑",w-38,21);
     fleet?.drawPlan(g,projection,s);
+    rail?.drawPlan(g,projection,s);
   }
   function render(){
     if($("pilot")?.open||!area.clientWidth)return;
+    rail?.sync(fleet?.active);
     if(reg?.aisleFinish)reg.aisleFinish.ceiling.visible=streetView&&mode==="orbit"&&!params.has("photo");
     if(mode==="plan"||!gl){diagram();}else{
-      if(streetView)fitStreet();else fitCamera();
-      routeGroup.visible=!params.has("photo")&&!streetView&&!fleet?.active;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo")&&!fleet?.active;
+      if(rail?.following)fitRail();else if(streetView)fitStreet();else fitCamera();
+      routeGroup.visible=!params.has("photo")&&!streetView&&!fleet?.active&&!rail?.active;selectionHalo.visible=!!asset&&!streetView&&!params.has("photo")&&!fleet?.active&&!rail?.active;
       gl.setSize(area.clientWidth,area.clientHeight,false);gl.render(world,camera());drawn=true;
     }
     positionPins();
     fleet?.positionPins();
+    rail?.positionPin();
     $("whole").setAttribute("aria-pressed",String(!focus&&!streetView));$("floorCamera").setAttribute("aria-pressed",String(streetView&&mode==="orbit"));
-    const perspective=streetView&&mode==="orbit";$("scaleBar").hidden=perspective;
-    if(perspective)$("scaleLabel").textContent="Perspective · floor camera";
+    const perspective=(streetView||rail?.following)&&mode==="orbit";$("scaleBar").hidden=perspective;
+    if(perspective)$("scaleLabel").textContent=rail?.following?"Perspective · freight camera":"Perspective · floor camera";
     else{
       const a=project(...mid),b=project(mid[0]+1,mid[1]),px=Math.hypot(b[0]-a[0],b[1]-a[1]),length=[10,5,2,1,.5,.25].find(k=>k*px<=78)||.25;
       $("scaleBar").style.width=(length*px)+"px";$("scaleLabel").textContent=length+" m E–W";
     }
-    const stamp=fleet?.active?"Fleet dispatch · browser motion":perspective?"F / 01 · carrier at 10.56 s":asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
+    const stamp=rail?.active?"Court freight rail · recorded QNX control":fleet?.active?"Fleet dispatch · browser motion":perspective?"F / 01 · carrier at 10.56 s":asset?asset.state+" · "+asset.name:dept?dept+" · "+depts[dept].name:"Transfer court · 36 m square";
     if(lastState!==stamp){$("mapCaption").textContent=stamp;lastState=stamp;}
   }
   function setMode(view){if(view==="plan"&&streetView){streetView=false;setFocus(null,1);}
     mode=view==="orbit"&&gl?"orbit":"plan";canvas.hidden=mode!=="orbit";plan.hidden=mode!=="plan";
     for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));render();}
   function pick(x,y){
-    if(fleet?.active)return;
+    if(fleet?.active||rail?.active)return;
     const bounds=area.getBoundingClientRect(),u=x-bounds.left,v=y-bounds.top;
     const best=inventory.map(e=>({e,p:project(...e.xy_m,mode==="orbit"?e.envelope_m[2]*.60:0)})).filter(o=>o.p)
       .map(o=>({e:o.e,d:Math.hypot(o.p[0]-u,o.p[1]-v)})).sort((a,b)=>a.d-b.d)[0];
@@ -280,16 +304,30 @@
   canvas.onkeydown=e=>{if(e.key==="Escape"){department(null);return;}if(!e.key.startsWith("Arrow"))return;e.preventDefault();
     az+=e.key==="ArrowLeft"?.13:e.key==="ArrowRight"?-.13:0;el=Math.max(streetView?.04:.25,Math.min(1.40,(el??overviewElevation())+(e.key==="ArrowUp"?.09:e.key==="ArrowDown"?-.09:0)));render();};
   canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.09,Math.min(1.7,zoom*Math.exp(e.deltaY*.0014)));render();};
-  for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>setMode(el.dataset.mode);
+  for(const el of document.querySelectorAll("[data-mode]"))el.onclick=()=>{
+    if(rail?.active&&el.dataset.mode==="plan"){rail.releaseCamera();department(null);}
+    setMode(el.dataset.mode);
+  };
   $("floorCamera").onclick=floorCamera;if(!gl)$("floorCamera").disabled=true;
-  $("whole").onclick=()=>department(null);$("equipment").onchange=()=>{const item=inventory.find(e=>e.id===$("equipment").value);department(item?.department||dept,item?.id||null);};
+  $("whole").onclick=()=>{rail?.releaseCamera();department(null);};$("equipment").onchange=()=>{const item=inventory.find(e=>e.id===$("equipment").value);department(item?.department||dept,item?.id||null);};
   for(const key of ["vehicle","origin","destination","condition"])$(key).onchange=()=>{department(null);updateRoutes();};
   const init=()=>{const h=decodeURIComponent(location.hash.slice(1)),matched=cases.find(r=>r.case===h)||cases.find(r=>r.case==="carrier-dispatch-shipping-open")||cases[0];
     updateRoutes(matched);setMode(h==="plan"?"plan":"orbit");const selected=inventory.find(e=>e.id===h);
     department(selected?.department||(depts[h.toUpperCase()]?h.toUpperCase():null),selected?.id);if(h==="floor-camera")floorCamera();};
   fleet=installSquareFleet({T,world,reg,site,shipping,cases,runId:data.dispatch.run_id,render,project,
     fit:()=>department(null),photo:params.has("photo")});
-  const navigate=()=>{const requested=location.hash==="#fleet";if(!requested)fleet.close();init();if(requested)fleet.open();};
+  if(!params.has("photo"))rail=installCourtRail({T,world,has3D:!!gl,record:data.rail,render,project,
+    focusCar:(x,y,reset)=>{streetView=false;focus=[x,y];if(reset){zoom=.18;az=Math.atan2(-1.85,3.20);el=.10;}},
+    setMode,whole:()=>department(null)});
+  const navigate=()=>{
+    const requested=location.hash;
+    if(requested!=="#fleet")fleet.close();
+    const railRequested=requested==="#rail"||requested==="#rail-bend";
+    if(!railRequested)rail?.close();
+    init();
+    if(requested==="#fleet")fleet.open();
+    if(railRequested){rail?.open();if(requested==="#rail-bend")rail?.showBend();}
+  };
   navigate();window.addEventListener("hashchange",navigate);
   if(params.has("photo")){$("pins").hidden=true;document.body.dataset.photo="true";}
   window.squareInspection=()=>({mode,department:dept,equipment:asset?.id||null,case:active?.case||null,decision:active?.decision||null,

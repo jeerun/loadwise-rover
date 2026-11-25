@@ -1,0 +1,2799 @@
+{
+  "schema": "loadwise-ground-freight-browser/1",
+  "page_sha256": "cf1bb098fe2911633458731d3636ba67cb57d3c7ef14e70d9cea99cc0abfa4e1",
+  "native": {
+    "run_id": "ground-freight-ce2f0dd17c897d11",
+    "site_sha256": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "report_sha256": "906ba16336fe0f5ac28b56366ec5aeff1b4084c8244a8a522614f6741b451fbd",
+    "wire_sha256": "7699e9c25107961f6c2b8d1cd211df08971c53a11c36718740382f7da0408a80",
+    "survey_sha256": "ebe8ea1ae4247a35e5efc4715efbd59180b172de2259457f38f74dfca7e1c831"
+  },
+  "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Ground-Freight.html",
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "samples": {
+        "pickup": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "LOAD_ACCEPTED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": true,
+            "release_permit": false,
+            "guest_decision_ns": 182
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": true,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · load accepted"
+          }
+        },
+        "curve": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 155,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 155,
+            "seq": 156,
+            "time_s": 3.1,
+            "s_m": 1.512,
+            "v_m_s": 0.9,
+            "x_m": 29.048796072,
+            "y_m": -0.826973533,
+            "yaw_rad": 0.504,
+            "command_m_s": 0.9,
+            "request": "MOVE",
+            "reason": "TRAVEL",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              29.355276318,
+              -0.657947324,
+              0.12
+            ],
+            "pallet_yaw_rad": 0.504,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 292
+          },
+          "mesh": {
+            "x_m": 29.048796072,
+            "y_m": -0.826973533,
+            "yaw_rad": 0.504,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                28.47544925792114,
+                -1.702757998942177
+              ],
+              [
+                30.09541626968872,
+                -0.809333754372539
+              ],
+              [
+                29.622142886078855,
+                0.0488109329421772
+              ],
+              [
+                28.002175874311277,
+                -0.844613311627461
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                29.294772394775542,
+                -1.3765148401558924
+              ],
+              [
+                29.995298670134495,
+                -0.9901692208825355
+              ],
+              [
+                29.41578024122446,
+                0.06062019215589248
+              ],
+              [
+                28.715253965865507,
+                -0.32572542711746455
+              ]
+            ],
+            "pallet_xyz_m": [
+              29.355276318,
+              -0.657947324,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                28.709929737179813,
+                -1.4797963321771834,
+                0.085
+              ],
+              [
+                28.315857205520988,
+                -0.7652595313110526,
+                0.085
+              ],
+              [
+                29.66039646128506,
+                -0.752330892194885,
+                0.0325
+              ],
+              [
+                29.438247730202878,
+                -0.34952828386348767,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.90 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · travel"
+          }
+        },
+        "delivery": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 1497,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 1497,
+            "seq": 1498,
+            "time_s": 29.94,
+            "s_m": 25.1276,
+            "v_m_s": 0,
+            "x_m": 50.888390815,
+            "y_m": -1.199977538,
+            "yaw_rad": -0.003869738,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "ARRIVED",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              51.238388194,
+              -1.201331943,
+              0
+            ],
+            "pallet_yaw_rad": -0.003869738,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": true,
+            "load_accepted": false,
+            "release_permit": true,
+            "guest_decision_ns": 161
+          },
+          "mesh": {
+            "x_m": 50.888390815,
+            "y_m": -1.199977538,
+            "yaw_rad": -0.003869738,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                49.96150157398223,
+                -1.6863943704446636
+              ],
+              [
+                51.811487722242745,
+                -1.6935533678771206
+              ],
+              [
+                51.81528005601777,
+                -0.7135607055553363
+              ],
+              [
+                49.96529390775726,
+                -0.7064017081228793
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                50.836069351965584,
+                -1.7997795592072021
+              ],
+              [
+                51.63606336202418,
+                -1.802875341880697
+              ],
+              [
+                51.64070703603442,
+                -0.6028843267927979
+              ],
+              [
+                50.84071302597582,
+                -0.5997885441193029
+              ]
+            ],
+            "pallet_xyz_m": [
+              51.238388194,
+              -1.201331943,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                50.27481654814169,
+                -1.605606209384662,
+                0.085
+              ],
+              [
+                50.27797424646865,
+                -0.7896123191248907,
+                0.085
+              ],
+              [
+                51.45909649766824,
+                -1.4321877526120594,
+                0.0325
+              ],
+              [
+                51.4608765727055,
+                -0.9721911968283647,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · arrived"
+          }
+        },
+        "braking": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 836,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 836,
+            "seq": 837,
+            "time_s": 16.72,
+            "s_m": 13.77,
+            "v_m_s": 0.9,
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "CROSSING_OCCUPIED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": true,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 132
+          },
+          "mesh": {
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                39.525395393000004,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.99
+              ],
+              [
+                39.525395393000004,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.400395393000004,
+                0.9
+              ],
+              [
+                41.200395393,
+                0.9
+              ],
+              [
+                41.200395393,
+                2.1
+              ],
+              [
+                40.400395393000004,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                39.838395393,
+                1.092,
+                0.085
+              ],
+              [
+                39.838395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.021995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.021995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · crossing occupied"
+          }
+        },
+        "stopped": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 896,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 896,
+            "seq": 897,
+            "time_s": 17.92,
+            "s_m": 14.31,
+            "v_m_s": 0,
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "CROSSING_OCCUPIED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": true,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 140
+          },
+          "mesh": {
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.065395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.99
+              ],
+              [
+                40.065395393,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.940395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                2.1
+              ],
+              [
+                40.940395393,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                40.378395393,
+                1.092,
+                0.085
+              ],
+              [
+                40.378395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.561995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.561995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · crossing occupied"
+          }
+        },
+        "resumed": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 986,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 986,
+            "seq": 987,
+            "time_s": 19.72,
+            "s_m": 14.31,
+            "v_m_s": 0,
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0.9,
+            "request": "MOVE",
+            "reason": "TRAVEL",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 500
+          },
+          "mesh": {
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.065395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.99
+              ],
+              [
+                40.065395393,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.940395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                2.1
+              ],
+              [
+                40.940395393,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                40.378395393,
+                1.092,
+                0.085
+              ],
+              [
+                40.378395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.561995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.561995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.90 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · travel"
+          }
+        },
+        "denied": {
+          "view": "studio",
+          "case_id": "off_berth_load",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 14.519604607,
+            "v_m_s": 0,
+            "x_m": 41.2,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "OFF_BERTH",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 127
+          },
+          "mesh": {
+            "x_m": 41.2,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.275000000000006,
+                1.01
+              ],
+              [
+                42.125,
+                1.01
+              ],
+              [
+                42.125,
+                1.99
+              ],
+              [
+                40.275000000000006,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                40.588,
+                1.092,
+                0.085
+              ],
+              [
+                40.588,
+                1.908,
+                0.085
+              ],
+              [
+                41.7716,
+                1.27,
+                0.0325
+              ],
+              [
+                41.7716,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · off berth"
+          }
+        },
+        "door": {
+          "view": "studio",
+          "case_id": "closed_door",
+          "frame_index": 836,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 836,
+            "seq": 837,
+            "time_s": 16.72,
+            "s_m": 13.77,
+            "v_m_s": 0.9,
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "DOOR_CLOSED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": false,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 214
+          },
+          "mesh": {
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                39.525395393000004,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.99
+              ],
+              [
+                39.525395393000004,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.400395393000004,
+                0.9
+              ],
+              [
+                41.200395393,
+                0.9
+              ],
+              [
+                41.200395393,
+                2.1
+              ],
+              [
+                40.400395393000004,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                39.838395393,
+                1.092,
+                0.085
+              ],
+              [
+                39.838395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.021995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.021995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · door closed"
+          }
+        },
+        "reserve": {
+          "view": "studio",
+          "case_id": "unreserved",
+          "frame_index": 21,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 21,
+            "seq": 22,
+            "time_s": 0.42,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "ROUTE_BLOCKED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": false,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 144
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · route blocked"
+          }
+        },
+        "stale": {
+          "view": "studio",
+          "case_id": "stale",
+          "frame_index": 0,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 0,
+            "seq": 1,
+            "time_s": 0,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "WAIT",
+            "reason": "STALE_INPUT",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 101,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 227
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · stale input"
+          }
+        },
+        "unsecured": {
+          "view": "studio",
+          "case_id": "unsecured",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "LOAD_UNLOCKED",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": false,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 209
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · load unlocked"
+          }
+        }
+      },
+      "bay_road_gaps_m": [
+        1.17,
+        0.77
+      ],
+      "advanced": true,
+      "actual_mesh": {
+        "xmin": -0.9245000061988833,
+        "xmax": 0.75,
+        "ymin": -0.4894999861717224,
+        "ymax": 0.4894999861717224,
+        "body_min_z": -8.940696655246327e-10,
+        "body_max_z": 0.9269999988079071,
+        "source_texture_px": 1024,
+        "body_triangles": 7422
+      },
+      "false_delivery_disabled": true,
+      "fits": true,
+      "trusted": true
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "samples": {
+        "pickup": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "LOAD_ACCEPTED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": true,
+            "release_permit": false,
+            "guest_decision_ns": 182
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": true,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · load accepted"
+          }
+        },
+        "curve": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 155,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 155,
+            "seq": 156,
+            "time_s": 3.1,
+            "s_m": 1.512,
+            "v_m_s": 0.9,
+            "x_m": 29.048796072,
+            "y_m": -0.826973533,
+            "yaw_rad": 0.504,
+            "command_m_s": 0.9,
+            "request": "MOVE",
+            "reason": "TRAVEL",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              29.355276318,
+              -0.657947324,
+              0.12
+            ],
+            "pallet_yaw_rad": 0.504,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 292
+          },
+          "mesh": {
+            "x_m": 29.048796072,
+            "y_m": -0.826973533,
+            "yaw_rad": 0.504,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                28.47544925792114,
+                -1.702757998942177
+              ],
+              [
+                30.09541626968872,
+                -0.809333754372539
+              ],
+              [
+                29.622142886078855,
+                0.0488109329421772
+              ],
+              [
+                28.002175874311277,
+                -0.844613311627461
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                29.294772394775542,
+                -1.3765148401558924
+              ],
+              [
+                29.995298670134495,
+                -0.9901692208825355
+              ],
+              [
+                29.41578024122446,
+                0.06062019215589248
+              ],
+              [
+                28.715253965865507,
+                -0.32572542711746455
+              ]
+            ],
+            "pallet_xyz_m": [
+              29.355276318,
+              -0.657947324,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                28.709929737179813,
+                -1.4797963321771834,
+                0.085
+              ],
+              [
+                28.315857205520988,
+                -0.7652595313110526,
+                0.085
+              ],
+              [
+                29.66039646128506,
+                -0.752330892194885,
+                0.0325
+              ],
+              [
+                29.438247730202878,
+                -0.34952828386348767,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.90 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · travel"
+          }
+        },
+        "delivery": {
+          "view": "studio",
+          "case_id": "clear",
+          "frame_index": 1497,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 1497,
+            "seq": 1498,
+            "time_s": 29.94,
+            "s_m": 25.1276,
+            "v_m_s": 0,
+            "x_m": 50.888390815,
+            "y_m": -1.199977538,
+            "yaw_rad": -0.003869738,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "ARRIVED",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              51.238388194,
+              -1.201331943,
+              0
+            ],
+            "pallet_yaw_rad": -0.003869738,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": true,
+            "load_accepted": false,
+            "release_permit": true,
+            "guest_decision_ns": 161
+          },
+          "mesh": {
+            "x_m": 50.888390815,
+            "y_m": -1.199977538,
+            "yaw_rad": -0.003869738,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                49.96150157398223,
+                -1.6863943704446636
+              ],
+              [
+                51.811487722242745,
+                -1.6935533678771206
+              ],
+              [
+                51.81528005601777,
+                -0.7135607055553363
+              ],
+              [
+                49.96529390775726,
+                -0.7064017081228793
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                50.836069351965584,
+                -1.7997795592072021
+              ],
+              [
+                51.63606336202418,
+                -1.802875341880697
+              ],
+              [
+                51.64070703603442,
+                -0.6028843267927979
+              ],
+              [
+                50.84071302597582,
+                -0.5997885441193029
+              ]
+            ],
+            "pallet_xyz_m": [
+              51.238388194,
+              -1.201331943,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                50.27481654814169,
+                -1.605606209384662,
+                0.085
+              ],
+              [
+                50.27797424646865,
+                -0.7896123191248907,
+                0.085
+              ],
+              [
+                51.45909649766824,
+                -1.4321877526120594,
+                0.0325
+              ],
+              [
+                51.4608765727055,
+                -0.9721911968283647,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · arrived"
+          }
+        },
+        "braking": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 836,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 836,
+            "seq": 837,
+            "time_s": 16.72,
+            "s_m": 13.77,
+            "v_m_s": 0.9,
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "CROSSING_OCCUPIED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": true,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 132
+          },
+          "mesh": {
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                39.525395393000004,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.99
+              ],
+              [
+                39.525395393000004,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.400395393000004,
+                0.9
+              ],
+              [
+                41.200395393,
+                0.9
+              ],
+              [
+                41.200395393,
+                2.1
+              ],
+              [
+                40.400395393000004,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                39.838395393,
+                1.092,
+                0.085
+              ],
+              [
+                39.838395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.021995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.021995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · crossing occupied"
+          }
+        },
+        "stopped": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 896,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 896,
+            "seq": 897,
+            "time_s": 17.92,
+            "s_m": 14.31,
+            "v_m_s": 0,
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "CROSSING_OCCUPIED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": true,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 140
+          },
+          "mesh": {
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.065395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.99
+              ],
+              [
+                40.065395393,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.940395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                2.1
+              ],
+              [
+                40.940395393,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                40.378395393,
+                1.092,
+                0.085
+              ],
+              [
+                40.378395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.561995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.561995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · crossing occupied"
+          }
+        },
+        "resumed": {
+          "view": "studio",
+          "case_id": "occupied",
+          "frame_index": 986,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 986,
+            "seq": 987,
+            "time_s": 19.72,
+            "s_m": 14.31,
+            "v_m_s": 0,
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0.9,
+            "request": "MOVE",
+            "reason": "TRAVEL",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 500
+          },
+          "mesh": {
+            "x_m": 40.990395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.065395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.01
+              ],
+              [
+                41.915395393,
+                1.99
+              ],
+              [
+                40.065395393,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.940395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                0.9
+              ],
+              [
+                41.740395393,
+                2.1
+              ],
+              [
+                40.940395393,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              41.340395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                40.378395393,
+                1.092,
+                0.085
+              ],
+              [
+                40.378395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.561995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.561995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.90 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · travel"
+          }
+        },
+        "denied": {
+          "view": "studio",
+          "case_id": "off_berth_load",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 14.519604607,
+            "v_m_s": 0,
+            "x_m": 41.2,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "OFF_BERTH",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 127
+          },
+          "mesh": {
+            "x_m": 41.2,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                40.275000000000006,
+                1.01
+              ],
+              [
+                42.125,
+                1.01
+              ],
+              [
+                42.125,
+                1.99
+              ],
+              [
+                40.275000000000006,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                40.588,
+                1.092,
+                0.085
+              ],
+              [
+                40.588,
+                1.908,
+                0.085
+              ],
+              [
+                41.7716,
+                1.27,
+                0.0325
+              ],
+              [
+                41.7716,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · off berth"
+          }
+        },
+        "door": {
+          "view": "studio",
+          "case_id": "closed_door",
+          "frame_index": 836,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 836,
+            "seq": 837,
+            "time_s": 16.72,
+            "s_m": 13.77,
+            "v_m_s": 0.9,
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "DOOR_CLOSED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": false,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": false,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 214
+          },
+          "mesh": {
+            "x_m": 40.450395393,
+            "y_m": 1.5,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                39.525395393000004,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.01
+              ],
+              [
+                41.375395393,
+                1.99
+              ],
+              [
+                39.525395393000004,
+                1.99
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                40.400395393000004,
+                0.9
+              ],
+              [
+                41.200395393,
+                0.9
+              ],
+              [
+                41.200395393,
+                2.1
+              ],
+              [
+                40.400395393000004,
+                2.1
+              ]
+            ],
+            "pallet_xyz_m": [
+              40.800395393,
+              1.5,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                39.838395393,
+                1.092,
+                0.085
+              ],
+              [
+                39.838395393,
+                1.908,
+                0.085
+              ],
+              [
+                41.021995393,
+                1.27,
+                0.0325
+              ],
+              [
+                41.021995393,
+                1.73,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.90 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · door closed"
+          }
+        },
+        "reserve": {
+          "view": "studio",
+          "case_id": "unreserved",
+          "frame_index": 21,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 21,
+            "seq": 22,
+            "time_s": 0.42,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "MOVE",
+            "reason": "ROUTE_BLOCKED",
+            "payload_kg": 120,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": false,
+            "load_secured": true,
+            "pallet_onboard": true,
+            "pallet_bottom_m": 0.12,
+            "fork_top_m": 0.225,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 144
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0.12
+            ],
+            "fork_top_m": 0.225,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "120 kg",
+            "decision": "QNX · route blocked"
+          }
+        },
+        "stale": {
+          "view": "studio",
+          "case_id": "stale",
+          "frame_index": 0,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 0,
+            "seq": 1,
+            "time_s": 0,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "WAIT",
+            "reason": "STALE_INPUT",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": true,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 101,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 227
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · stale input"
+          }
+        },
+        "unsecured": {
+          "view": "studio",
+          "case_id": "unsecured",
+          "frame_index": 20,
+          "run_id": "ground-freight-ce2f0dd17c897d11",
+          "frame": {
+            "tick": 20,
+            "seq": 21,
+            "time_s": 0.4,
+            "s_m": 0,
+            "v_m_s": 0,
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "command_m_s": 0,
+            "request": "LOAD",
+            "reason": "LOAD_UNLOCKED",
+            "payload_kg": 0,
+            "presented_load_kg": 120,
+            "occupied": false,
+            "door_proved_open": true,
+            "route_clear": true,
+            "load_secured": false,
+            "pallet_onboard": false,
+            "pallet_bottom_m": 0,
+            "fork_top_m": 0.075,
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "pallet_yaw_rad": 0,
+            "input_age_ms": 0,
+            "at_pickup": true,
+            "at_dropoff": false,
+            "load_accepted": false,
+            "release_permit": false,
+            "guest_decision_ns": 209
+          },
+          "mesh": {
+            "x_m": 27.6,
+            "y_m": -1.2,
+            "yaw_rad": 0,
+            "load_accepted": false,
+            "footprint_xy_m": [
+              [
+                26.675,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -1.69
+              ],
+              [
+                28.525000000000002,
+                -0.71
+              ],
+              [
+                26.675,
+                -0.71
+              ]
+            ],
+            "loaded_footprint_xy_m": [
+              [
+                27.55,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -1.7999999999999998
+              ],
+              [
+                28.349999999999998,
+                -0.6
+              ],
+              [
+                27.55,
+                -0.6
+              ]
+            ],
+            "pallet_xyz_m": [
+              27.95,
+              -1.2,
+              0
+            ],
+            "fork_top_m": 0.075,
+            "wheel_centres_m": [
+              [
+                26.988000000000003,
+                -1.6079999999999999,
+                0.085
+              ],
+              [
+                26.988000000000003,
+                -0.792,
+                0.085
+              ],
+              [
+                28.1716,
+                -1.43,
+                0.0325
+              ],
+              [
+                28.1716,
+                -0.97,
+                0.0325
+              ]
+            ],
+            "wheels_contact_z_m": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fixed_pocket_installations": 0,
+            "rendered_pallets": 1
+          },
+          "panel": {
+            "approved": "0.00 m/s",
+            "speed": "0.00 m/s",
+            "mass": "0 kg",
+            "decision": "QNX · load unlocked"
+          }
+        }
+      },
+      "bay_road_gaps_m": [
+        1.17,
+        0.77
+      ],
+      "advanced": true,
+      "actual_mesh": {
+        "xmin": -0.9245000061988833,
+        "xmax": 0.75,
+        "ymin": -0.4894999861717224,
+        "ymax": 0.4894999861717224,
+        "body_min_z": -8.940696655246327e-10,
+        "body_max_z": 0.9269999988079071,
+        "source_texture_px": 1024,
+        "body_triangles": 7422
+      },
+      "false_delivery_disabled": true,
+      "fits": true,
+      "trusted": true
+    }
+  },
+  "images": {
+    "vehicle.jpg": "dce2bcaa8c1820a6204671846593d4716815b844159e15f386607857a4abc0bd",
+    "plan.jpg": "d1e90f1a152e93faf8718892c2aea031fbb506ff7146d182fa20ac854b17d480",
+    "phone.jpg": "ec6bacb9131780e33c0a19f1e30efa8d53516a8c0b7455ac4dd97169beb572b3"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "served_page_sha256": "c54c934233f487f48358c5ac901563d84d2f0e4abc3e9596445c759623662676",
+  "application_html_sha256": "cf1bb098fe2911633458731d3636ba67cb57d3c7ef14e70d9cea99cc0abfa4e1",
+  "edge_script_bytes": 1114
+}

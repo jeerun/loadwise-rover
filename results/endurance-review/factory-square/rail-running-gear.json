@@ -1,0 +1,68 @@
+{
+  "schema": "loadwise-freight-running-gear/1",
+  "survey_sha256_lf": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+  "mesh_sha256_lf": "aa228735b979101145910f8d2443500b22959374d08221443e69bd27a154aa3a",
+  "wheel_centres_west_m": [
+    [
+      28.77,
+      11.675,
+      3.74
+    ],
+    [
+      29.13,
+      11.675,
+      3.74
+    ],
+    [
+      28.77,
+      13.005,
+      3.74
+    ],
+    [
+      29.13,
+      13.005,
+      3.74
+    ],
+    [
+      31.77,
+      11.675,
+      3.74
+    ],
+    [
+      32.13,
+      11.675,
+      3.74
+    ],
+    [
+      31.77,
+      13.005,
+      3.74
+    ],
+    [
+      32.13,
+      13.005,
+      3.74
+    ]
+  ],
+  "wheel_count": 8,
+  "pallets": 3,
+  "overlap_tolerance_mm": 0.1,
+  "zero_penetration": {
+    "car": {
+      "parts": 409,
+      "triangles": 22404,
+      "bad": []
+    },
+    "track": {
+      "parts": 205,
+      "triangles": 3420,
+      "bad": []
+    },
+    "fittings": {
+      "parts": 409,
+      "triangles": 22404,
+      "bad": []
+    }
+  },
+  "scope": "The full 19.65 m translation of every moving part is checked against conservative fixed-fitting volumes, as well as both continuous flange/web sections and the eight tread sweeps. The freight wheels are axisymmetric, and nominal tangent contact is permitted within the stated mesh tolerance. Engraved label textures are outside this mechanical test."
+}

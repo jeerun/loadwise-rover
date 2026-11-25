@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>West receiving · LoadWise Rover</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#162622;color:#eeefe4;font:15px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}header,main{max-width:1520px;margin:auto;padding:16px clamp(14px,4vw,64px)}
+header{border-bottom:1px solid #587268;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header strong{font-size:20px;letter-spacing:-.06em}header i{color:#f0b66a}header a{font-size:13px}
+h1{font-size:clamp(38px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:6px 0 15px}
+.kicker,label,.mono{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.05em}
+.kicker{color:#cbddc9;text-transform:uppercase;margin:12px 0 0}
+.summary{max-width:75ch;margin:0 0 18px;font-size:16px;color:#d7dfd3}
+.workspace{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(240px,1fr);border:1px solid #617468;background:#1e322b;align-items:stretch}
+.drawing{min-width:0;display:flex;flex-direction:column}.viewbar,.transport{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#253a33}
+.viewbar .mono{margin-left:auto;color:#c1cec3}.figure{position:relative;flex:1;min-height:360px}
+.figure canvas{position:absolute;width:100%;height:100%;inset:0;display:block}.figure canvas[hidden]{display:none}
+button,select{font:inherit}button{cursor:pointer;border:1px solid #617c6f;color:#e8eddf;background:#283f35;padding:7px 12px;border-radius:3px;font-size:13px}
+button[aria-pressed=true],#play{background:#edb77a;color:#1c281f}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd67a;outline-offset:3px}
+.transport{border-top:1px solid #53675b}.transport input{min-width:90px;flex:1;accent-color:#efb977}.transport output{font-variant-numeric:tabular-nums}
+aside{border-left:1px solid #617468;padding:18px 20px;border-top:3px solid #daa166}aside h2{font-size:27px;letter-spacing:-.045em;margin:0 0 10px}
+.steps{padding-left:23px;margin:0 0 15px}.steps li{padding:4px 0}.steps li::marker{color:#f3bc7b}small{color:#c3d1c6}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;border-block:1px solid #4c675b;padding:10px 0;margin:12px 0}
+dt{font-size:11px;color:#c0cec4}dd{font:650 20px/1.2 ui-monospace,monospace;margin:4px 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}details p{max-width:84ch}#identity{white-space:pre-wrap;overflow-wrap:anywhere;color:#bccdc1;font:11px/1.5 ui-monospace,monospace}
+.states{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}#phase,#support{font-size:13px;margin:8px 0}.note{font-size:13px;max-width:82ch;margin:14px 0;color:#c4d2c9}
+@media(max-width:740px){main{padding-top:7px}.workspace{grid-template-columns:1fr}.figure{min-height:340px}aside{border-left:0}button{min-height:40px}dd{font-size:18px}.viewbar .mono{font-size:9px}.summary{font-size:14px}}
+</style></head><body><header><strong><i>///</i> LoadWise Rover</strong><a href="Factory-Square.html#rail-bend">Back to freight rail ↗</a></header>
+<main><p class="kicker">Material handling / West receiving</p><h1>From floor to freight rail</h1>
+<p class="summary">A powered pallet truck can set a pallet down at floor level. A stationary lift raises the pallet to the rail deck, and a pusher feeds it into the parked shuttle.</p>
+<div class="workspace"><section class="drawing" aria-label="Loading station"><div class="viewbar">
+<button id="section" aria-pressed="true">Side elevation</button><button id="studio" aria-pressed="false">3D station</button><span class="mono" id="mode"></span></div>
+<div class="figure"><canvas id="diagram" aria-label="Side elevation of the floor-level pallet lift and receiving berth"></canvas><canvas id="scene" hidden aria-label="Three-dimensional pallet transfer from the loading station to the parked shuttle"></canvas></div>
+<div class="transport"><button id="play">Play transfer</button><input id="scrub" type="range" min="0" step=".02" value="0" aria-label="Recorded transfer time"><output id="clock"></output></div></section>
+<aside><h2>Who lifts what?</h2><ol class="steps"><li><b>Powered pallet truck.</b> The proposed feeder brings one pallet to a flush loading platform and withdraws its forks.</li>
+<li><b>Station lift.</b> Only the platform and cargo travel up to the berth.</li><li><b>Station pusher.</b> At deck height, the pallet slides onto the parked shuttle.</li></ol>
+<dl class="facts"><div><dt>One loaded pallet</dt><dd id="mass"></dd></div><div><dt>Rail deck datum</dt><dd id="height"></dd></div></dl>
+<label for="trial">Recorded trial</label>
+<select id="trial"><option value="native">Aligned berth</option><option value="native-offset">Receiver displaced 180 mm</option></select>
+<div class="states" aria-label="Inspect a transfer event"><button id="ground">At floor</button><button id="aligned">Deck level</button><button id="received">On shuttle</button></div>
+<p id="phase" role="status"></p><p id="support"></p></aside></div>
+<p class="note">The rail shuttle has three pallet positions. This station study covers the first position. The floor-level feeder is a proposed powered pallet truck sized for the 120 kg gross pallet. The existing forklift's separate physical test used a 33 kg loaded pallet.</p>
+<p class="note">The west lift deck projects 40 mm into the adjacent road in plan. A separate floor layout parks the loaded vehicle in painted bays to leave the through lane free. <a href="Ground-Freight.html">Compare the ground delivery ↗</a></p>
+<details><summary>Experiment scope and source</summary><p id="scope"></p><p id="identity"></p></details></main>
+<script id="record" type="application/octet-stream">@@DATA@@</script><script>@@THREE@@</script><script>@@MESH@@</script><script>@@DESK@@</script></body></html>

@@ -55,7 +55,8 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
     const point=await evaluate(`(async()=>{const n=document.querySelector(${query});n.scrollIntoView({block:"nearest",inline:"nearest"});
       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       const b=n.getBoundingClientRect(),x=(b.left+b.right)/2,y=(b.top+b.bottom)/2;
-      if(!n.contains(document.elementFromPoint(x,y)))throw Error("Covered map control "+${query});return {x,y}})()`);
+      const cover=document.elementFromPoint(x,y);
+      if(!n.contains(cover))throw Error("Covered map control "+${query}+" by "+cover?.tagName+"#"+cover?.id+"."+cover?.className+" at "+[x,y]);return {x,y}})()`);
     if(touch){
       await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
     }else{

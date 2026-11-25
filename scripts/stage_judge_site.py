@@ -127,6 +127,12 @@ def stage(out,check,optics=None,gallery=None):
     for name in PAGES:
         path="submission/"+name
         files[path]=(ROOT/path).read_bytes()
+    if b"Freight-Loading.html" in files["submission/Factory-Square.html"]:
+        loading="submission/Freight-Loading.html"
+        files[loading]=(ROOT/loading).read_bytes()
+    if b'id="groundFreight"' in files["submission/Factory-Photographs.html"]:
+        ground="submission/Ground-Freight.html"
+        files[ground]=(ROOT/ground).read_bytes()
     square=json.loads((optics/"camera.json").read_bytes())
     # A public edition only shows optional cameras included in the optical receipt.
     offered=[name for name in LENSES if name in square["views"]]
@@ -182,6 +188,31 @@ def stage(out,check,optics=None,gallery=None):
             scan_text(raw)
             files[fleet+name]=raw
         fleet_hash=digest((ROOT/fleet/"browser.json").read_bytes())
+    rail_hash=None
+    if b'id="railTitle"' in files["submission/Factory-Photographs.html"]:
+        rail="results/endurance-review/factory-square/rail-film/"
+        registration=(ROOT/rail/"camera.json").read_bytes()
+        camera=json.loads(registration)
+        recorded=(ROOT/"results/endurance-v2/rail-curve/report.json").read_bytes()
+        trial=json.loads(recorded)
+        frames=[row for row in trial["cases"]["corner_north"]["frames"]
+                if row["tick"]%2==0 and 14.8<=row["time_s"]<=36.8]
+        need(camera["schema"]=="loadwise-rail-browser-film/1" and camera["trial"]=="corner_north"
+             and camera["page_sha256"]==digest(files["submission/Factory-Square.html"])
+             and camera["report_sha256"]==digest(recorded) and camera["site_sha256"]==trial["site_sha256"]
+             and camera["run_id"]==trial["run_id"] and camera["fps"]==25 and camera["decoder"]=="h264"
+             and camera["dimensions"]==[1280,720] and camera["seconds"]==len(frames)/25
+             and camera["frame_count"]==len(camera["samples"])==len(frames)==551,
+             "Rail film is detached from the native corner study")
+        need(all(all(s[k]==row[k] for k in ("tick","seq","time_s","s_m","x_m","y_m","yaw_rad","reason"))
+                 for s,row in zip(camera["samples"],frames,strict=True)), "Rail film source samples differ")
+        for name,key in (("freight.mp4","movie"),("shuttle.jpg","poster")):
+            raw=(ROOT/rail/name).read_bytes()
+            bound=camera[key]
+            need(bound["file"]==name and bound["sha256"]==digest(raw) and bound["bytes"]==len(raw),
+                 "Rail media bytes differ: "+name)
+            files[rail+name]=raw
+        rail_hash=digest(registration)
     gate=load(GATE+"isaac/camera.json")
     film=load(GATE+"tour/receipt.json")
     need((preview or square["dimensions"]==[3840,2160]) and gate["dimensions"]==[3840,2160] and
@@ -214,6 +245,8 @@ def stage(out,check,optics=None,gallery=None):
         manifest["drive_camera_sha256"]=drive_hash
     if fleet_hash:
         manifest["fleet_browser_sha256"]=fleet_hash
+    if rail_hash:
+        manifest["rail_camera_sha256"]=rail_hash
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

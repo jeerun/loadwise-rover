@@ -1,6 +1,10 @@
 # Judge’s guide · Robotics & Medical
 
+Open the floor delivery, play **Traffic at the doorway**, then select **Doorway**. The native QNX command, measured host speed and vehicle location share the same sampled time. Switch to **3D floor**, choose **Follow vehicle**, and use **Delivery** to see the pallet in its marked bay. The traffic input is scripted. The vehicle brakes and resumes under the actual QNX interlock. **Fleet map** leads to the five-unit operator workflow. [Try the delivery](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Ground-Freight.html)
+
 [Dispatch on the factory map](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)
+
+For the heavy freight job, inspect the three-pallet shuttle already halfway around the 90° turn. Press **Resume** to see it leave the bend for North packing. Compare the QNX command with host plant speed, switch to **2D plan** to locate the berths, or choose **Return from north packing** under West receiving. The QNX application ran on the project guest. The public page plays its captured samples. [See the bend](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#rail-bend) · [QNX curve audit](../results/endurance-v2/rail-curve/audit.json)
 
 Select **CV1**, choose the **30 kg parts case**, then tap **A** for storage and select the upper shelf at **679 mm**. Send the order and give another unit a destination while CV1 waits or travels. The manifest keeps the cargo, receiving height, route decision and station arrival together. Open **Recorded handling** to inspect the separate physical transfer. To inspect shared-aisle traffic, reset and choose **Dispatch five jobs**. [Operator guide](JUDGE_DRIVE.md) · [Five-vehicle run](../results/endurance-review/factory-square/fleet/browser.json)
 

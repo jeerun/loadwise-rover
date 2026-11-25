@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+For E–F ground freight, mechanics owns the pallet orientation, pockets and swept footprint in `sim/ground_freight.*`. Control/QNX owns the native admission, speed command and release in `runtime/ground_freight.cpp`. Simulation/evidence owns the finite route model and native-wire audit in `runtime/ground_freight.py` and `runtime/check_ground_freight.py`. Visual/UI owns the two projections under `operator_ui/static/ground_freight*`. Integration regenerates and checks `submission/Ground-Freight.html`, validates its browser receipts and publishes the same signed stage. A changed physical layout requires a new run identity. [Reproduction and evidence](../results/endurance-v2/ground-freight/README.md)
+
 For Fleet dispatch, mechanics owns vehicle envelopes and receiving heights. The evidence owner checks the source worlds and contact receipts used by `operator_ui/square_fleet_cargo.py`. Control owns the native route request and guest reply. The browser team owns job selection, traffic reservations and the automatic or joystick-driven E–F practice trip. Integration checks the multi-unit shift with a fresh guest session on the presenter and with the recorded route journal on the public site. [Operator workflow](JUDGE_DRIVE.md) · [Route and presenter evidence](../results/endurance-review/factory-square/browser/live.json)
 
 For driving-camera changes, visual/UI owns the RTX camera and depth captures in `isaac_bridge/capture_square_drive_plates.py` and the dynamic mesh rendering in `operator_ui/static/square_drive_camera.js`. Simulation/evidence verifies the mapping between the recorded vehicle links and each removed mesh. Integration checks the real-input crossing and the public, anonymous release. Run the camera registration and commissioning checks before issuing a new build. [Driving workflow](JUDGE_DRIVE.md)
@@ -153,3 +155,19 @@ For another Codex session open the cloned checkout and use [the teammate prompt]
 ## Review the two updated fixtures
 
 Open `submission/Simulation-Library.html` from the clone. Choose **Scout handling → Pick and place · 4 g** and press **RTX still** for the station at 6.00 s. **Return to 3D** restores orbit and playback. Choose **Suspension → Active platforms** and inspect the deck-to-axle guides at 4.02 s. Select **Show source shapes** to see the original plant geometry. A teammate without Isaac or QNX can do this offline. For cross traffic, open `submission/Shuttle-Crossing.html` and select the physical-contact event in the late trial. [Source and geometry checks](../results/vehicle-atlas/README.md) · [Private review runbook](../submission/REVIEW.md)
+
+## Freight rail handoff
+
+Model/mechanics owns the two berths, load register and gantry clearances in `sim/square_rail.json`. Control/QNX owns `runtime/rail_transfer.cpp`. Simulation/evidence owns the finite plant and actual guest acquisition in `runtime/rail_transfer.py`. Visual/UI owns the editable trolley geometry and replay controls in `operator_ui/static/square_rail_mesh.js` and `square_rail_desk.js`. Integration owns `operator_ui/square_rail_records.py`, which checks the native run, track and command journal before exporting the map. Update the survey first when moving a support, then repeat the geometry audit and native commissioning against the new track hash. [Shared factory](../submission/Factory-Square.html#rail) · [Measured cases](../results/endurance-v2/rail-transfer/audit.json)
+
+The north packing extension reuses the straight platform. Its separate registry is `sim/square_rail_curve.json`. Its controller is `runtime/rail_curve.cpp`. From the repository root, run the following portable checks to verify the recorded guest replies, both swivelling bogies and the fixture clearances.
+
+```text
+python -m sim.square_rail_curve --check
+node operator_ui/check_square_rail_curve.mjs --check
+python -m runtime.check_rail_transfer --check --negative
+python -m runtime.check_rail_curve --check --negative
+python -m operator_ui.export_factory_square --check
+```
+
+For new curve measurements, activate the registered QNX SDP environment and start the project guest. Build the controller with `python -m runtime.rail_curve --build --qnx`. Run `python -m runtime.rail_curve --out build/new-rail-curve --owner-config <private-config-path>` with a new output directory. The trace binds the compiled executable and both the curve and parent vehicle registrations. [Original native receipt](../results/endurance-v2/rail-curve/native.json)

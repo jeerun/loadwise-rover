@@ -122,6 +122,26 @@ def verify_recorded_trials(extracted, scratch):
         for script in ("check_square_stick.mjs","check_square_fleet.mjs","check_fleet_orders.mjs"):
             subprocess.run(["node","operator_ui/"+script,"--check"],cwd=extracted,check=True)
         subprocess.run(["node","operator_ui/check_square_fleet.mjs","--check-public"],cwd=extracted,check=True)
+    if (extracted / "submission/Ground-Freight.html").is_file():
+        for module in ("sim.ground_freight","runtime.check_ground_freight"):
+            subprocess.run([sys.executable,"-m",module,"--check","--negative"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","operator_ui.export_ground_freight","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_ground_freight.mjs",option],cwd=extracted,check=True)
+    if (extracted / "submission/Freight-Loading.html").is_file():
+        subprocess.run([sys.executable,"-m","runtime.check_freight_berth","--check","--negative"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","gazebo_bridge.check_freight_berth","--check","--negative"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","operator_ui.export_freight_loading","--check"],cwd=extracted,check=True)
+        for option in ("--check","--check-public"):
+            subprocess.run(["node","operator_ui/check_freight_loading.mjs",option],cwd=extracted,check=True)
+    if (extracted / "results/endurance-v2/rail-curve/report.json").is_file():
+        for module in ("sim.square_rail","runtime.check_rail_transfer","runtime.check_rail_curve"):
+            subprocess.run([sys.executable,"-m",module,"--check","--negative"],cwd=extracted,check=True)
+        subprocess.run([sys.executable,"-m","sim.square_rail_curve","--check"],cwd=extracted,check=True)
+        for script in ("check_square_rail_clearance","check_square_rail_curve","check_square_rail_running_gear",
+                       "capture_court_rail","check_court_rail"):
+            subprocess.run(["node","operator_ui/"+script+".mjs","--check"],cwd=extracted,check=True)
+        subprocess.run(["node","operator_ui/check_court_rail.mjs","--check-public"],cwd=extracted,check=True)
     if (extracted / "submission/Shipping-F.html").is_file():
         for module in ("gazebo_bridge.check_shipping_door", "runtime.check_shipping_door_qnx"):
             subprocess.run([sys.executable, "-m", module, "--check", "--negative"], cwd=extracted, check=True)

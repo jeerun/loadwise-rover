@@ -45,6 +45,17 @@ async function checkSaved(){
     assert.deepEqual(r.fleet_snapshots,Object.fromEntries(["desktop.jpg","desktop-plan.jpg"].map(name=>[name,fleet.images[name]])));
     assert.equal(r.phone_fleet_links,2);
   }
+  if(standalone.includes('id="railTitle"')){
+    const film=await json(path.join(root,rel,"rail-film","camera.json"));
+    assert.equal(r.rail_href,"submission/Factory-Square.html#rail-bend");
+    assert.deepEqual(r.rail_film,{movie_sha256:film.movie.sha256,poster_sha256:film.poster.sha256,
+      dimensions:film.dimensions,seconds:film.seconds,source_frame_count:film.frame_count});
+  }
+  if(standalone.includes('id="groundFreight"')){
+    assert.equal(r.ground_href,"submission/Ground-Freight.html");
+    assert.equal(r.ground_page_sha256,sha(await readFile(path.join(root,r.ground_href))));
+    assert.ok(r.ground_before_rail);
+  }
   assert.ok(r.first_mobile_photo_bytes>1000 && r.first_mobile_photo_bytes<=variants.photos[lenses[0]].variants["1280"].bytes);
   assert.ok(r.caption_registered);console.log("PASS judge gallery",lenses.length,"real lenses, 1:1 pixel scale, touch panning, desktop + phone, direct stage source checksums");
 }
@@ -70,6 +81,24 @@ if(!args.includes("--check")){
     await dist(1440,900,1,false);await nav();
     assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-lens]')].map(b=>b.dataset.lens)"),lenses);
     proof.drive_href=await evaluate("document.querySelector('#sendCarrier,.actions a[href$=\"#drive\"]').getAttribute('href')");
+    if(standalone.includes('id="groundFreight"')){
+      proof.ground_href=await evaluate("groundFreight.getAttribute('href')");
+      const served=await fetch(origin+"/"+proof.ground_href);
+      assert.equal(served.status,200);
+      proof.ground_page_sha256=sha(Buffer.from(await served.arrayBuffer()));
+      proof.ground_before_rail=await evaluate("Boolean(groundFreight.compareDocumentPosition(document.querySelector('.railStory'))&Node.DOCUMENT_POSITION_FOLLOWING)");
+    }
+    if(standalone.includes('id="railTitle"')){
+      const film=await json(path.join(root,rel,"rail-film","camera.json"));
+      assert.equal(manifest.rail_camera_sha256,sha(await readFile(path.join(root,rel,"rail-film/camera.json"))));
+      proof.rail_href=await evaluate("document.querySelector('a[href$=\"#rail-bend\"]').getAttribute('href')");
+      const selection=await evaluate("(()=>{const v=document.querySelector('.railStory video');return {movie:v.querySelector('source').getAttribute('src'),poster:v.getAttribute('poster')}})()");
+      const movie=Buffer.from(await (await fetch(origin+"/"+selection.movie)).arrayBuffer());
+      const poster=Buffer.from(await (await fetch(origin+"/"+selection.poster)).arrayBuffer());
+      const meta=await evaluate("new Promise((resolve,reject)=>{const v=document.querySelector('.railStory video');v.onloadedmetadata=()=>resolve({dimensions:[v.videoWidth,v.videoHeight],seconds:v.duration});v.onerror=()=>reject(Error('Cannot decode staged freight H.264'));v.load()})");
+      assert.equal(sha(movie),film.movie.sha256);assert.deepEqual(jpegSize(poster),film.dimensions);
+      proof.rail_film={movie_sha256:sha(movie),poster_sha256:sha(poster),...meta,source_frame_count:film.frame_count};
+    }
     if(standalone.includes('id="dispatchFleet"')){
       proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
       proof.fleet_snapshots={};

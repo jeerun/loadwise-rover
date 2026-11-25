@@ -1,0 +1,41 @@
+#railPanel[hidden],#railPin[hidden]{display:none}
+body[data-rail] aside .routeDesk,body[data-rail] aside .cellDesk,body[data-rail] #pins,
+body[data-rail] #departmentSelector,body[data-rail] .mapLegend .legendRoute,body[data-rail] .mapLegend .legendBlocked{display:none}
+body[data-rail] .mapLegend>span:not(#mapUnit){display:none}
+#railPanel{border-top:3px solid #d99d51;min-width:0}
+#railPanel h2{margin-bottom:5px}
+.railSpec,#railOrigin,.railKey,.railClock,.railProof{color:#c2d2c6;font-size:12px}
+.railSpec{margin-bottom:3px}
+.railLoading{font-size:12px;margin:0 0 13px}
+.railJob{display:grid;gap:8px}
+.railJob label{display:grid;gap:3px;font-size:12px}
+.railJob select{min-width:0;width:100%;color:#eff2e4;background:#263d33;border:1px solid #6b8174;padding:7px;border-radius:2px}
+#railOrigin{padding:8px 0}
+.railActions{display:flex;gap:6px;margin:3px 0 15px}
+.railActions button{min-height:35px}
+#railPlay{flex:1;background:#f4bd7b;color:#182422;font-weight:700}
+#railPlay:disabled{opacity:.6}
+.railTelemetry{border-top:1px solid #63786a;padding-top:9px}
+#railReason{color:#f6ce91;font-size:15px}
+.railTelemetry dl{display:flex;gap:14px;margin:7px 0}
+.railTelemetry dt{font-size:11px;color:#bfd1c5}
+.railTelemetry dd{margin:0;font:600 21px "Barlow Condensed",sans-serif}
+#railLoad{color:#bfd1c5;font-size:11px;margin:0 0 9px}
+#railChart{width:100%;display:block;height:62px;background:#182b27;border:1px solid #40574e}
+.railKey{display:flex;gap:12px;font-size:10px;line-height:2.1}
+.railKey span::before{content:"";display:inline-block;width:11px;height:2px;margin:0 4px 3px 0;background:#ffc47f}
+.railKey span+span::before{background:#8bcdc4}
+.railClock{display:grid;grid-template-columns:1fr auto;margin-top:7px}
+.railClock output{font-variant-numeric:tabular-nums}
+.railClock input{grid-column:1/-1;width:100%;accent-color:#f3bb72;margin:4px 0 10px}
+.railProof{margin:0;padding:7px 0;border-top:1px solid #4b685b}
+.railProof p,.railProof code{display:block;line-height:1.5;margin-top:7px}
+.railProof code{font-size:10px;overflow-wrap:anywhere;white-space:pre-line}
+#railPin{position:absolute;z-index:4;transform:translate(-50%,-105%);background:#293330ed;border:1px solid #ffbd66;color:#fff1d6;
+  font:650 10px/1.2 ui-monospace,monospace;white-space:nowrap;padding:4px 6px}
+.railBerth{position:absolute;z-index:4;transform:translate(-50%,-110%);white-space:nowrap;padding:4px 7px;font-size:11px}
+.railBerth[hidden],#railBend[hidden]{display:none}
+.railPinLeader{position:absolute;z-index:2;height:0;border-top:1px dashed #f9c176;transform-origin:left center;pointer-events:none}
+.railPinLeader[hidden]{display:none}
+@media(max-width:660px){body[data-fleet=true] #railPin{min-width:44px;min-height:30px}}
+@media(max-width:660px){.toolbar{flex-wrap:wrap}.railActions button,.railJob select{min-height:42px}#railPin{font-size:10px}}

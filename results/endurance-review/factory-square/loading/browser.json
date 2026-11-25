@@ -1,0 +1,865 @@
+{
+  "schema": "loadwise-freight-loading-browser/1",
+  "page_sha256": "833a318a9f252359d99caea0cc07e9e49d5315d7c9a465350cff5b1e3ce03e06",
+  "studies": {
+    "native": {
+      "run_id": "berth-9008f339f4c16384",
+      "poses_sha256": "7ee66ed48cf3f5398c045e8450e5c7e11bf9c45912263726701919a9b70546c9",
+      "wire_sha256": "512875602505ef2f7160271b7440909d55d37a1c4af377a8b28046ce1a121c66",
+      "trace_sha256": "2c182b3e05af0a2ef51be6a57f59de165be2a44ad1b09b9d3328bb1783f89658",
+      "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+      "native_sha256": "9a6d44f3ae2156b9ab5798d388ef57a0db9b54b8f263d1a76d10ca1cd951537c",
+      "elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04"
+    },
+    "native-offset": {
+      "run_id": "berth-b37dc914f385b611",
+      "poses_sha256": "8dd59d9705ec0ca0cf2ab3650eaf1fd43cf11a09b70057b3a4b21e7ba79fb2f1",
+      "wire_sha256": "00492a161dc6f936cef8f713a7ca931ecca5f76768a0dc3172e64395bb811a9b",
+      "trace_sha256": "5e66d312edd8861edfdfb41cec04eabdfb9746955b81142f1a477a3de69939af",
+      "world_sha256": "4a8fa0e995b73a550ee99ca6335baffe9ccebed52bc95918bba771a57a5666f5",
+      "native_sha256": "38cf1a8840bb1adc15a482481387a44ed6e5a76d92bc0be3f8fb721a89c53fdd",
+      "elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04"
+    }
+  },
+  "images": {
+    "ground.jpg": "a6d44839e8f98a8d2040eaf17db93aec29b1bc433a5a3795bd10ccf16b7ecdce",
+    "transfer.jpg": "43cb1965d8a780265d965d6efdb384f242c19cf68e5527f2d1af81912fb6786b",
+    "phone.jpg": "e7ae9399c4839b81085d0cd1cb9119ddf7b4e891c3c0b6d0c77dda5fe90f5264"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "states": {
+        "ground": {
+          "view": "studio",
+          "frame_index": 0,
+          "time_s": 0.02,
+          "action": "RAISE",
+          "reason": "LIFT_TRAVEL",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            0.00006639051604610947
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 2,
+            "time_s": 0.02,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04992615899555719,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955000000000002,
+                  12.34,
+                  0.21007384100444282,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  0.00006639051604610947,
+                  6.107534912785486e-21,
+                  1.6741862256695804e-20,
+                  1.3832264806536314e-23,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 0.00007384100444281227,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 0.00006639051604610947
+          }
+        },
+        "aligned": {
+          "view": "studio",
+          "frame_index": 488,
+          "time_s": 9.78,
+          "action": "FEED",
+          "reason": "PALLET_FEED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            2.8812544164773004
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 978,
+            "time_s": 9.78,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  2.831254419405766,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955206187175005,
+                  12.34,
+                  3.0912544194057663,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  2.8812544164773004,
+                  -2.7002652340862206e-18,
+                  1.7639152705541686e-18,
+                  1.3261646964410744e-19,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 2.881254419405766,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8812544164773004
+          }
+        },
+        "received": {
+          "view": "studio",
+          "frame_index": 902,
+          "time_s": 18.06,
+          "action": "RETRACT",
+          "reason": "RECEIVER_SUPPORTED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.087036775557237,
+            12.340000002794417,
+            2.8799999967685697
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": {
+            "visible": true,
+            "tick": 1806,
+            "time_s": 18.06,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  2.83322278574737,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  28.457036782101707,
+                  12.34,
+                  3.0932235590654686,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  29.087036775557237,
+                  12.340000002794417,
+                  2.8799999967685697,
+                  2.933526109376669e-13,
+                  1.3106145840999436e-10,
+                  4.329453337613074e-11,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 2.88322278574737,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8799999967685697
+          }
+        },
+        "section": {
+          "view": "section",
+          "frame_index": 902,
+          "time_s": 18.06,
+          "action": "RETRACT",
+          "reason": "RECEIVER_SUPPORTED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.087036775557237,
+            12.340000002794417,
+            2.8799999967685697
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": null
+        },
+        "terminal": {
+          "view": "studio",
+          "frame_index": 1799,
+          "time_s": 36,
+          "action": "COMPLETE",
+          "reason": "LOAD_SEATED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.09597540124715,
+            12.340000002794364,
+            2.8800294105068294
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": {
+            "visible": true,
+            "tick": 3600,
+            "time_s": 36,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04999939401096554,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.95648358697567,
+                  12.34,
+                  0.21000060598903447,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  29.09597540124715,
+                  12.340000002794364,
+                  2.8800294105068294,
+                  8.584236400531327e-18,
+                  1.1798928326924592e-18,
+                  4.3062917248931974e-11,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 6.059890344661811e-7,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8800294105068294
+          }
+        },
+        "offset": {
+          "view": "studio",
+          "frame_index": 1799,
+          "time_s": 36,
+          "action": "HOLD",
+          "reason": "UNDOCKED",
+          "run_id": "berth-b37dc914f385b611",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            0.00003179874561872824
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 3600,
+            "time_s": 36,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04996870816748478,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955000000000002,
+                  12.34,
+                  0.21003129183251523,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.52,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  0.00003179874561872824,
+                  -2.2099305406401962e-20,
+                  3.425422522341809e-19,
+                  7.73158073679311e-21,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": false,
+            "physical_deck_top_m": 0.00003129183251522616,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 0.00003179874561872824
+          }
+        }
+      },
+      "played": true,
+      "unavailable_events": true,
+      "inputs_trusted": true,
+      "fits": true
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "states": {
+        "ground": {
+          "view": "studio",
+          "frame_index": 0,
+          "time_s": 0.02,
+          "action": "RAISE",
+          "reason": "LIFT_TRAVEL",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            0.00006639051604610947
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 2,
+            "time_s": 0.02,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04992615899555719,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955000000000002,
+                  12.34,
+                  0.21007384100444282,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  0.00006639051604610947,
+                  6.107534912785486e-21,
+                  1.6741862256695804e-20,
+                  1.3832264806536314e-23,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 0.00007384100444281227,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 0.00006639051604610947
+          }
+        },
+        "aligned": {
+          "view": "studio",
+          "frame_index": 488,
+          "time_s": 9.78,
+          "action": "FEED",
+          "reason": "PALLET_FEED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            2.8812544164773004
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 978,
+            "time_s": 9.78,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  2.831254419405766,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955206187175005,
+                  12.34,
+                  3.0912544194057663,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  2.8812544164773004,
+                  -2.7002652340862206e-18,
+                  1.7639152705541686e-18,
+                  1.3261646964410744e-19,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 2.881254419405766,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8812544164773004
+          }
+        },
+        "received": {
+          "view": "studio",
+          "frame_index": 902,
+          "time_s": 18.06,
+          "action": "RETRACT",
+          "reason": "RECEIVER_SUPPORTED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.087036775557237,
+            12.340000002794417,
+            2.8799999967685697
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": {
+            "visible": true,
+            "tick": 1806,
+            "time_s": 18.06,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  2.83322278574737,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  28.457036782101707,
+                  12.34,
+                  3.0932235590654686,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  29.087036775557237,
+                  12.340000002794417,
+                  2.8799999967685697,
+                  2.933526109376669e-13,
+                  1.3106145840999436e-10,
+                  4.329453337613074e-11,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 2.88322278574737,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8799999967685697
+          }
+        },
+        "section": {
+          "view": "section",
+          "frame_index": 902,
+          "time_s": 18.06,
+          "action": "RETRACT",
+          "reason": "RECEIVER_SUPPORTED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.087036775557237,
+            12.340000002794417,
+            2.8799999967685697
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": null
+        },
+        "terminal": {
+          "view": "studio",
+          "frame_index": 1799,
+          "time_s": 36,
+          "action": "COMPLETE",
+          "reason": "LOAD_SEATED",
+          "run_id": "berth-9008f339f4c16384",
+          "pallet_xyz": [
+            29.09597540124715,
+            12.340000002794364,
+            2.8800294105068294
+          ],
+          "lift_contacts": 0,
+          "train_contacts": 7,
+          "mesh": {
+            "visible": true,
+            "tick": 3600,
+            "time_s": 36,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04999939401096554,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.95648358697567,
+                  12.34,
+                  0.21000060598903447,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.34,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  29.09597540124715,
+                  12.340000002794364,
+                  2.8800294105068294,
+                  8.584236400531327e-18,
+                  1.1798928326924592e-18,
+                  4.3062917248931974e-11,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": true,
+            "physical_deck_top_m": 6.059890344661811e-7,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 2.8800294105068294
+          }
+        },
+        "offset": {
+          "view": "studio",
+          "frame_index": 1799,
+          "time_s": 36,
+          "action": "HOLD",
+          "reason": "UNDOCKED",
+          "run_id": "berth-b37dc914f385b611",
+          "pallet_xyz": [
+            27.6,
+            12.34,
+            0.00003179874561872824
+          ],
+          "lift_contacts": 7,
+          "train_contacts": 0,
+          "mesh": {
+            "visible": true,
+            "tick": 3600,
+            "time_s": 36,
+            "poses": {
+              "lift": [
+                [
+                  27.6,
+                  12.34,
+                  -0.31,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  27.6,
+                  12.34,
+                  -0.04996870816748478,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  26.955000000000002,
+                  12.34,
+                  0.21003129183251523,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "train": [
+                [
+                  30.45,
+                  12.52,
+                  2.815,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "freight": [
+                [
+                  27.6,
+                  12.34,
+                  0.00003179874561872824,
+                  -2.2099305406401962e-20,
+                  3.425422522341809e-19,
+                  7.73158073679311e-21,
+                  1
+                ]
+              ]
+            },
+            "source_pallets": 1,
+            "nominal_parked_hardware": false,
+            "physical_deck_top_m": 0.00003129183251522616,
+            "physical_receiver_top_m": 2.88,
+            "free_pallet_origin_z_m": 0.00003179874561872824
+          }
+        }
+      },
+      "played": true,
+      "unavailable_events": true,
+      "inputs_trusted": true,
+      "fits": true
+    }
+  },
+  "source": "submission/Freight-Loading.html",
+  "browser": "Chrome/157.0.8103.80"
+}

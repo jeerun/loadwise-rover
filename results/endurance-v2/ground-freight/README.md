@@ -2,6 +2,8 @@
 
 The low-lift AGV carries a 120 kg gross pallet between two painted side pockets. Its 25.139 m route uses four 3 m radius curves to enter and leave the existing factory road. Nothing is installed in the road. The vehicle presents its load request while stopped in the outbound pocket, reserves the shared route, and travels through the Shipping F gate. [Open the ground freight desk](../../../submission/Ground-Freight.html) · [Inspect the route survey](survey.json)
 
+The outbound pocket paint ends 1.17 m from its road. The shipping pocket ends 0.77 m from its road. The registered loaded vehicle has 0.60 m on each side through the open door. Along the route, its conservative minimum clearance to a fixed solid is 0.165 m. The original overhead station's lift deck projected 40 mm into the earlier court road. [Measured pocket and route clearances](survey.json) · [Original lift workcell](../freight-berth/README.md)
+
 QNX 8.0.0 issued **4,609 decisions** in seven independently initialized cases. The host followed those speed commands with finite acceleration and braking at 50 Hz. The load appeared on the forks only after acceptance. It returned to the floor at the first release in the shipping pocket. These are discrete handling states in a kinematic model. The door-open and occupancy switches were controlled inputs. The earlier powered-door experiment has its own physical clock. [Native process records](native.json) · [Complete request and reply journal](wire.jsonl.gz) · [Original trajectories](report.json)
 
 | Commissioning input | Observed outcome |

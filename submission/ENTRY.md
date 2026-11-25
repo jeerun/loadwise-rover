@@ -2,7 +2,7 @@
 
 [Drive the factory online](https://loadwise-factory-drive.biggersole5.chatgpt.site)
 
-Judges can take the controls of a cargo carrier in the browser. Drive between Dispatch E and Shipping F, then compare the route permits and actual door interlocks from the separately recorded QNX trials. [Interactive judge entry](Factory-Photographs.html)
+Judges can assign loads to five simulated factory vehicles, choose receiving stations and inspect what each robot does at the handoff. For heavy freight, follow a 120 kg pallet between two side bays on the factory floor. Select the occupied doorway and inspect the QNX decision, the braking response and the resumed delivery. Each workcell identifies its own recording and physical scope. [Interactive judge entry](Factory-Photographs.html) · [Follow the pallet](Ground-Freight.html)
 
 **Tagline.** Choose a factory delivery and see how QNX routes the carrier, governs the load and clears the machine at the receiving end.
 

@@ -1,0 +1,59 @@
+{
+  "schema": "loadwise-square-rail-survey/1",
+  "id": "court-freight",
+  "sources_sha256_lf": {
+    "sim/square_rail.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "sim/square_equipment.json": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67"
+  },
+  "travel_m": 19.65,
+  "car_swept_xyz_m": [
+    [
+      28.25,
+      52.3
+    ],
+    [
+      11.515,
+      13.165
+    ],
+    [
+      2.75,
+      3.88
+    ]
+  ],
+  "berth_to_rail_end_body_margin_m": 0.2,
+  "pallet_count": 3,
+  "minimum_pallet_spacing_m": 0.14,
+  "design_freight_kg": 360,
+  "bogies": 2,
+  "tandem_load_wheels": 8,
+  "wheel_axis_height_m": 3.74,
+  "minimum_wheel_tread_edge_margin_m": 0.015,
+  "bridge_underface_to_car_top_m": 0.1,
+  "highest_mobile_reference": "forklift_d",
+  "highest_mobile_envelope_m": 2.05,
+  "minimum_vertical_clearance_above_ground_vehicle_m": 0.7,
+  "gantry_count": 5,
+  "ground_lane_count": 32,
+  "minimum_shoe_to_ground_aisle_m": 0.04,
+  "minimum_shoe_to_portal_m": 1.12588,
+  "court_fixtures": [
+    {
+      "id": "west_sort",
+      "overlapped_in_plan": true,
+      "vertical_gap_m": 2.01
+    },
+    {
+      "id": "east_transfer",
+      "overlapped_in_plan": true,
+      "vertical_gap_m": 2.01
+    },
+    {
+      "id": "returns_bench",
+      "overlapped_in_plan": false,
+      "vertical_gap_m": 1.87
+    }
+  ],
+  "service_stop_distance_at_max_speed_m": 0.868056,
+  "scope": "Proposed elevated section-to-section freight shuttle with three captive pallet loads. Masses are design allowances. Motion uses a finite straight-line kinematic model. Existing wheeled machines, ground routes and court equipment retain their registered positions. The survey assesses geometric clearances; structural strength, actual overhead hoisting and automated pallet transfer would require separate tests."
+}

@@ -6,12 +6,12 @@
 <div class="registry"><strong>36 × 36 <small>m</small></strong><span>Two production banks · Six departments</span></div></div>
 <div class="workspace"><section id="drawing" aria-label="Factory map"><div class="toolbar"><div>
 <button type="button" id="whole" aria-label="Fit whole site">Whole site</button><button type="button" id="floorCamera">Floor camera</button><button type="button" id="takeControl">Shipping aisle</button><output id="focusName">Departments A–F</output></div>
-<div class="modes"><button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false">Fleet dispatch</button><button type="button" data-mode="orbit">3D orbit</button><button type="button" data-mode="plan">2D plan</button></div></div>
+<div class="modes"><button type="button" id="fleetMode" aria-controls="fleetPanel" aria-pressed="false">Fleet dispatch</button><button type="button" id="railMode" aria-controls="railPanel" aria-pressed="false">Freight rail</button><button type="button" data-mode="orbit">3D orbit</button><button type="button" data-mode="plan">2D plan</button></div></div>
 <div id="map"><canvas id="world" aria-label="Three-dimensional site. Drag to orbit, use arrow keys to rotate or select a department." tabindex="0"></canvas><canvas id="diagram" aria-label="Registered department plan and route" hidden></canvas><div id="pins"></div>
 <output id="mapCaption">Loading layout…</output></div>
 <div class="mapLegend"><span><i class="legendRoute"></i>Approved path</span><span><i class="legendBlocked"></i>Closed link</span><span id="mapUnit"><i id="scaleBar"></i><output id="scaleLabel">metres</output></span></div>
 <div id="departmentSelector" aria-label="Choose department"></div></section>
-<aside><section id="fleetPanel" hidden aria-label="Fleet dispatch"></section><section class="routeDesk"><p class="eyebrow" id="decisionProvenance">Recorded QNX decisions</p><h2>Route approval</h2>
+<aside><section id="railPanel" hidden aria-label="Court freight rail"></section><section id="fleetPanel" hidden aria-label="Fleet dispatch"></section><section class="routeDesk"><p class="eyebrow" id="decisionProvenance">Recorded QNX decisions</p><h2>Route approval</h2>
 <div class="fields"><label>Vehicle<select id="vehicle"></select></label><div class="endpoints"><label>From<select id="origin"></select></label><label>To<select id="destination"></select></label></div><label>Network condition<select id="condition"></select></label></div>
 <div id="liveDesk" hidden><p id="liveStatus" role="status"></p><button type="button" id="liveSubmit" disabled>Submit to QNX</button></div>
 <div class="verdict" id="verdict"><span id="permitGlyph" aria-hidden="true"></span><div><h3 id="outcome">Loading…</h3><p id="reason"></p></div></div>

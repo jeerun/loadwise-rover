@@ -484,6 +484,28 @@ def expanded_assets(archive,prefix=""):
     if prefix+"operator_ui/square_fleet_cargo.py" in archive.namelist():
         studio_code+=("operator_ui/square_fleet_cargo.py","operator_ui/static/square_fleet_orders.js",
                       "operator_ui/check_fleet_orders.mjs")
+    if prefix+"results/endurance-v2/rail-curve/report.json" in archive.namelist():
+        studio_code+=("sim/square_rail.py","sim/square_rail.json","sim/square_rail_curve.py","sim/square_rail_curve.json",
+                      "runtime/rail_transfer.cpp","runtime/rail_transfer.py","runtime/check_rail_transfer.py",
+                      "runtime/rail_curve.cpp","runtime/rail_curve.py","runtime/check_rail_curve.py",
+                      "operator_ui/square_rail_records.py","operator_ui/static/square_rail.css",
+                      "operator_ui/static/square_rail_mesh.js","operator_ui/static/square_rail_desk.js",
+                      "operator_ui/check_court_rail.mjs","operator_ui/capture_court_rail.mjs",
+                      "operator_ui/check_square_rail_clearance.mjs","operator_ui/check_square_rail_curve.mjs",
+                      "operator_ui/check_square_rail_running_gear.mjs")
+    if prefix+"submission/Freight-Loading.html" in archive.namelist():
+        studio_code+=("submission/Freight-Loading.html","operator_ui/export_freight_loading.py",
+                      "operator_ui/check_freight_loading.mjs","operator_ui/static/freight_loading.html",
+                      "operator_ui/static/freight_loading.js","operator_ui/static/rail_loading_mesh.js",
+                      "runtime/freight_berth.cpp","runtime/freight_berth.py","runtime/check_freight_berth.py",
+                      "gazebo_bridge/freight_berth.py","gazebo_bridge/freight_berth_world.py",
+                      "gazebo_bridge/check_freight_berth.py")
+    if prefix+"submission/Ground-Freight.html" in archive.namelist():
+        studio_code+=("submission/Ground-Freight.html","sim/ground_freight.py","sim/ground_freight.json",
+                      "runtime/ground_freight.py","runtime/ground_freight.cpp","runtime/check_ground_freight.py",
+                      "operator_ui/export_ground_freight.py","operator_ui/check_ground_freight.mjs",
+                      "operator_ui/static/ground_freight.html","operator_ui/static/ground_freight.js",
+                      "operator_ui/static/ground_freight_mesh.js")
     if prefix+"submission/Shipping-F.html" in archive.namelist():
         studio_code += ("submission/Shipping-F.html", "sim/shipping_f.json", "sim/shipping_door.py",
                         "runtime/shipping_door.cpp", "runtime/shipping_door.py", "runtime/check_shipping_door_qnx.py",
@@ -1024,6 +1046,10 @@ def square_judge_evidence(archive, files, data, photo):
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
         for name,view in inspection["views"].items():
             check(view["sha256"]==files[folder+"gallery/browser/"+name]["sha256"], "Gallery screenshot differs: "+name)
+        if b'id="groundFreight"' in landing:
+            check(inspection["ground_href"]=="submission/Ground-Freight.html" and inspection["ground_before_rail"]
+                  and inspection["ground_page_sha256"]==files[inspection["ground_href"]]["sha256"],
+                  "Photographic entrance opened a different ground freight study")
         if "drivePhotography" in data["shipping"]:
             publication=loaded(folder+"online/publication.json")
             visit=loaded(folder+"online/practice.json")
@@ -1207,6 +1233,143 @@ def square_drive_photography(archive, files, data, photo, folder):
                   "Offline and HTTP driving textures differ: "+source)
 
 
+def square_rail_evidence(archive, files, rail, optics):
+    page_hash=files[SQUARE_PAGE]["sha256"]
+    inputs={}
+    for name,model,display in (("rail-transfer","square_rail",rail),("rail-curve","square_rail_curve",rail["curve"])):
+        d="results/endurance-v2/"+name+"/"
+        report=json.loads(archive.read(d+"report.json"))
+        native=json.loads(archive.read(d+"native.json"))
+        audit=json.loads(archive.read(d+"audit.json"))
+        inputs[name]=dict(run_id=report["run_id"],report_sha256=files[d+"report.json"]["sha256"],
+                          site_sha256=files[d+"site.json"]["sha256"],wire_sha256=files[d+"wire.jsonl.gz"]["sha256"])
+        source=inputs[name]
+        check(display["source_sha256"]==source["report_sha256"]==native["files"]["report.json"]
+              and display["spec"]==json.loads(archive.read(d+"site.json"))
+              and source["site_sha256"]==files["sim/"+model+".json"]["sha256"]==display["site_sha256"]==report["site_sha256"]==native["site_sha256"]
+              and source["run_id"]==native["run_id"]==display["run_id"]==audit["run_id"]
+              and native["mode"]=="QNX" and native["status"]=="complete" and native["guest_identity"]["release"]=="8.0.0"
+              and native["files"]["wire.jsonl.gz"]==source["wire_sha256"] and native["samples"]==audit["native_decisions"]
+              and set(display["cases"])==set(report["cases"]), "Freight rail native registration mismatch: "+name)
+        for case,rows in display["cases"].items():
+            recorded=report["cases"][case]
+            check(all(rows[k]==recorded[k] for k in ("origin","destination","arrived")) and
+                  rows["frames"]==[[f[k] for k in display["fields"]] for f in recorded["frames"]],
+                  "Freight rail recorded frames differ: "+case)
+        for path,digest in native["source_sha256_lf"].items():
+            verify_recorded_producer(archive,path,digest)
+    for location in ("rail/","online/rail/"):
+        reg=json.loads(archive.read(optics+location+"browser.json"))
+        check(reg["page_sha256"]==page_hash and reg["schema"]=="loadwise-court-rail-browser/1"
+              and all(all(reg["studies"][name][k]==v for k,v in source.items()) for name,source in inputs.items())
+              and {"desktop.jpg","overview.jpg","plan.jpg","phone.jpg"}<=reg["images"].keys()
+              and {"desktop","phone"}<=reg["views"].keys(), "Rail workcell camera inputs changed: "+location)
+        for filename,digest in reg["images"].items():
+            check(files[optics+location+filename]["sha256"]==digest,"Rail workcell screenshot differs: "+filename)
+    folder=optics+"rail-film/"
+    camera=json.loads(archive.read(folder+"camera.json"))
+    source=inputs["rail-curve"]
+    frames=report["cases"]["corner_north"]["frames"]
+    original=[f for f in frames if f["tick"]%2==0 and 14.8<=f["time_s"]<=36.8]
+    check(camera["page_sha256"]==page_hash and camera["run_id"]==source["run_id"] and camera["report_sha256"]==source["report_sha256"]
+          and camera["site_sha256"]==source["site_sha256"] and camera["fps"]==25 and camera["decoder"]=="h264"
+          and camera["frame_count"]==len(original)==len(camera["samples"])==551 and camera["seconds"]==len(original)/25
+          and all(all(a[k]==b[k] for k in ("tick","seq","time_s","x_m","y_m","yaw_rad","s_m","reason"))
+                  for a,b in zip(original,camera["samples"],strict=True)), "Rail film detached from native court maneuver")
+    for key,name in (("movie","freight.mp4"),("poster","shuttle.jpg")):
+        check(camera[key]["file"]==name and camera[key]["bytes"]==files[folder+name]["bytes"]
+              and camera[key]["sha256"]==files[folder+name]["sha256"],"Rail film or poster differs: "+name)
+
+
+def ground_freight_evidence(archive,files):
+    page="submission/Ground-Freight.html"
+    root="results/endurance-v2/ground-freight/"
+    body=archive.read(page)
+    member=re.search(rb'<script id="record" type="application/octet-stream">([A-Za-z0-9+/=]+)</script>',body)
+    check(member is not None,"Ground freight application has no commissioning data")
+    data=json.loads(gzip.decompress(base64.b64decode(member[1],validate=True)))
+    report=json.loads(archive.read(root+"report.json"))
+    native=json.loads(archive.read(root+"native.json"))
+    audit=json.loads(archive.read(root+"audit.json"))
+    hashes={k:files[root+n]["sha256"] for k,n in (("site","site.json"),("report","report.json"),("wire","wire.jsonl.gz"))}
+    check(data["hashes"]==hashes and hashes["site"]==files["sim/ground_freight.json"]["sha256"]==report["site_sha256"]
+          and data["site"]==json.loads(archive.read(root+"site.json")) and data["run_id"]==native["run_id"]==audit["run_id"]==report["run_id"]
+          and data["period"]==report["sample_period_s"] and native["status"]=="complete" and native["mode"]=="QNX"
+          and native["samples"]==audit["native_decisions"] and set(data["cases"])==set(report["cases"])==set(audit["cases"]),
+          "Ground freight native run, site or timings differ")
+    for name,case in report["cases"].items():
+        shown=data["cases"][name]
+        check(shown["frames"]==case["frames"] and shown["arrived"]==case["arrived"],"Incorrect ground freight trip: "+name)
+    floor=json.loads(archive.read("sim/factory_square.json"))
+    nodes={n["id"]:n["xy_m"] for n in floor["nodes"]}
+    expected=[{"width_m":e["width_m"],"ends":[nodes[e["a"]],nodes[e["b"]]]} for e in floor["edges"]
+              if e["id"] in ("outbound_west","outbound_approach","ef_gate","shipping_east")]
+    check(data["roads"]==expected and data["shippingF"]==json.loads(archive.read("sim/shipping_f.json")),
+          "Street widths or Shipping F register changed")
+    binding=dict(run_id=report["run_id"],site_sha256=hashes["site"],report_sha256=hashes["report"],
+                 wire_sha256=hashes["wire"],survey_sha256=files[root+"survey.json"]["sha256"])
+    for directory in ("ground-freight/","online/ground-freight/"):
+        folder="results/endurance-review/factory-square/"+directory
+        receipt=json.loads(archive.read(folder+"browser.json"))
+        check(receipt["schema"]=="loadwise-ground-freight-browser/1" and receipt["native"]==binding and
+              receipt["page_sha256"]==files[page]["sha256"] and set(receipt["views"])=={"desktop","phone"}
+              and {"plan.jpg","vehicle.jpg","phone.jpg"}<=receipt["images"].keys(),"Wrong ground freight WebGL capture")
+        if directory.startswith("online/"):
+            check(receipt["source"].startswith("https://") and receipt["application_html_sha256"]==files[page]["sha256"],
+                  "Public ground freight page differs")
+        for name,digest in receipt["images"].items():
+            check(files[folder+name]["sha256"]==digest,"Ground freight screenshot mismatch: "+name)
+
+
+def freight_loading_evidence(archive,files):
+    page="submission/Freight-Loading.html"
+    raw=archive.read(page)
+    m=re.search(rb'<script id="record" type="application/octet-stream">([A-Za-z0-9+/=]+)</script>',raw)
+    check(m is not None,"Missing freight loading source payload")
+    data=json.loads(gzip.decompress(base64.b64decode(m[1],validate=True)))
+    root="results/endurance-v2/freight-berth/"
+    audit=json.loads(archive.read(root+"native-audit.json"))
+    check(set(data["trials"])==set(audit["cases"])=={"native","native-offset"} and audit["status"]=="PASS"
+          and data["rail"]==json.loads(archive.read("sim/square_rail.json")),"Incorrect freight loading fixture")
+    studies={}
+    for key,shown in data["trials"].items():
+        folder=root+key+"/"
+        source=json.loads(archive.read(folder+"trial.json"))
+        guest=json.loads(archive.read(folder+"native.json"))
+        poses=json.loads(gzip.decompress(archive.read(folder+"poses.json.gz")))
+        archived=audit["cases"][key]
+        check(shown["run_id"]==source["run_id"]==poses["run_id"]==guest["run_id"]==archived["run_id"] and
+              shown["mass_kg"]==source["gross_pallet_mass_kg"]==120 and shown["target"]==source["landing_xyz_m"] and
+              shown["samples"]==guest["samples"]==archived["samples"] and
+              shown["elf_sha256"]==archived["guest_elf_sha256"]==guest["guest_elf_sha256"] and guest["status"]=="complete",
+              "Wrong railcar loading or QNX identity: "+key)
+        for member,checksum in shown["hashes"].items():
+            check(files[folder+member]["sha256"]==source["files"][member]==checksum,"Loading source differs: "+member)
+        studies[key]=dict(run_id=shown["run_id"],elf_sha256=shown["elf_sha256"],
+                          poses_sha256=shown["hashes"]["poses.json.gz"],wire_sha256=shown["hashes"]["wire.jsonl.gz"],
+                          trace_sha256=shown["hashes"]["trace.csv"],native_sha256=shown["hashes"]["native.json"],
+                          world_sha256=shown["hashes"]["world.sdf"])
+        original=poses["frames"]
+        check(len(original)==len(shown["frames"]) and
+              all(all(frame[k]==v for k,v in raw_frame.items()) for frame,raw_frame in zip(shown["frames"],original,strict=True)),
+              "Embedded receiving station poses differ: "+key)
+        final=shown["frames"][-1]
+        check((final["action"]=="COMPLETE" and final["support"]==[0,7]) if key=="native" else
+              all(f["action"]=="HOLD" and f["reason"]=="UNDOCKED" for f in shown["frames"]),
+              "Unregistered pallet support or receiver refusal: "+key)
+    for relative in ("loading/","online/loading/"):
+        directory="results/endurance-review/factory-square/"+relative
+        receipt=json.loads(archive.read(directory+"browser.json"))
+        check(receipt["schema"]=="loadwise-freight-loading-browser/1" and receipt["page_sha256"]==files[page]["sha256"]
+              and receipt["studies"]==studies and set(receipt["views"])=={"desktop","phone"}
+              and set(receipt["images"])=={"ground.jpg","transfer.jpg","phone.jpg"}, "Freight loader browser inputs differ")
+        if relative.startswith("online/"):
+            check(receipt["application_html_sha256"]==files[page]["sha256"] and receipt["source"].startswith("https://"),
+                  "Freight loader evidence is detached from the public application")
+        for name,digest in receipt["images"].items():
+            check(files[directory+name]["sha256"]==digest,"Freight loading camera differs: "+relative+name)
+
+
 def square_factory_evidence(archive, files):
     if SQUARE_PAGE not in files:
         return
@@ -1219,6 +1382,12 @@ def square_factory_evidence(archive, files):
     report = json.loads(archive.read(native+"report.json"))
     layout = json.loads(archive.read(physical+"survey.json"))
     dispatch = data["dispatch"]
+    if "rail" in data:
+        square_rail_evidence(archive,files,data["rail"],optics)
+        if b"Freight-Loading.html" in archive.read(SQUARE_PAGE):
+            freight_loading_evidence(archive,files)
+        if "submission/Ground-Freight.html" in files:
+            ground_freight_evidence(archive,files)
     check(data["site"] == json.loads(archive.read("sim/factory_square.json"))
           and data["shipping"]["squareFleet"]["inventory"] == json.loads(archive.read("sim/square_equipment.json"))
           and layout["site_sha256"] == report["site_sha256"] == files["sim/factory_square.json"]["sha256"]

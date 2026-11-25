@@ -1,5 +1,9 @@
 # Drive the factory
 
+**Ground freight** follows a single 120 kg order through the shared Outbound–Shipping doorway. Choose the occupancy trial, select **Doorway**, and compare the QNX command with measured model speed. The 2D plan shows parked bay clearance. The 3D view can follow the vehicle or frame both bays. **Fleet map** returns to the five-vehicle assignments. Each selector opens an independently recorded trial. [Ground delivery](../submission/Ground-Freight.html) · [Geometry and native records](../results/endurance-v2/ground-freight/README.md)
+
+From **Freight rail**, select **How do pallets reach the deck?** In West receiving, play the transfer or choose **Deck level** and **On shuttle** to inspect the source and receiver support at the sampled instants. **3D station** shows the five independently recorded Gazebo links. **Receiver displaced 180 mm** plays the separate QNX refusal. Run `python operator_ui/export_freight_loading.py --check` to verify the offline page against the native records. [Open the loading station](../submission/Freight-Loading.html) · [Reproduce the native and physical trials](../results/endurance-v2/freight-berth/README.md)
+
 Open the public factory and choose **Dispatch the fleet** to assign vehicles to destinations on the shared map. **Send a carrier** opens an aisle-level trip between Dispatch E and Shipping F. Pick a destination and send the vehicle, then watch it travel and dock. Drag the joystick or use WASD to take manual control. **Plan a route** shows the recorded QNX choices for the same 36 × 36 m site. The operator simulation runs in the visitor's browser. [Open the public factory](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Open the local photographic entrance](../submission/Factory-Photographs.html)
 
 The first photograph shows the 30 kg carrier at the registered Shipping F crossing, 10.56 s into its recorded trial. Use the camera strip to inspect the forklift and pallet from two angles, the articulated two-wheel Scout, or the whole court. **Inspect 4K** opens the selected original at one source pixel per display pixel. Drag, swipe or use the arrow keys to pan. **Fit** shows the complete frame, and **Original** opens the JPEG itself.
@@ -9,6 +13,7 @@ The first photograph shows the 30 kg carrier at the registered Shipping F crossi
 | Mode | Where it runs | What the operator can do |
 | --- | --- | --- |
 | Dispatch the fleet | Visitor's browser | Assign loads and destinations. The browser advances travel and queues along recorded QNX routes. Separate workcell trials show the physical lifts and transfers |
+| Freight rail | Browser playing recorded native QNX commands and host plant samples | Choose a berth, run a clear or obstructed trip, inspect the wheels, or scrub to the first berth release |
 | Send a carrier | Visitor's browser | Send a dock-to-dock trip or override it using the analog stick or keyboard |
 | Route planner | Browser reading the released guest journal | Inspect 186 pre-recorded admissions and holds |
 | Live presenter dispatch | Owner's workstation and local QNX guest | Submit a new route request and receive a newly computed decision |
@@ -17,6 +22,8 @@ The first photograph shows the 30 kg carrier at the registered Shipping F crossi
 The original offline pages work from the repository or extracted kit with the existing directory structure. The [presenter instructions](../results/endurance-v2/square-dispatch-live/README.md) describe the separate same-origin loopback service.
 
 The fleet orders use the handled masses from three recorded workcells. A carrier can carry the 30 kg case, the forklift can handle the 33 kg loaded pallet, and the Scout can carry a 1 kg service part. The low and raised shelf choices correspond to measured support heights of 0.259 m and 0.679 m. The public site opens a workcell summary. The private kit contains the underlying trials.
+
+Select **RT1** on the fleet map to open the overhead freight shuttle. Choose **North packing berth → Send freight** for the 36.92 m trip. **At the bend** pauses the recorded run halfway around the turn. **Inspect car** follows the deck. **Whole site** and **2D plan** show the berths. In the separate eastbound straight trial choose **East shipping berth → Obstructed transfer**, then compare the guest's speed command with plant speed as the shuttle decelerates, waits and resumes. Each displayed speed and release flag comes from the selected sample. The 360 kg design load applies to this guided shuttle. [Open the rail workcell](../submission/Factory-Square.html#rail) · [Measured turn](../results/endurance-v2/rail-curve/audit.json) · [Straight and fault trials](../results/endurance-v2/rail-transfer/audit.json)
 
 In driving practice the vehicle responds to keyboard or touch input. The fixed aisle cameras use registered Isaac Sim renders and depth images so factory surfaces can occlude the moving carrier. The public site fetches texture files on demand. For a local `file://` checkout, matching data-URI scripts carry the same image bytes.
 

@@ -54,6 +54,26 @@ jobs:
           node operator_ui/check_square_fleet.mjs --check-public
           python -m operator_ui.square_fleet_cargo
           node operator_ui/check_fleet_orders.mjs --check
+          python -m sim.square_rail --check --negative
+          python -m sim.square_rail_curve --check
+          python -m runtime.check_rail_transfer --check --negative
+          python -m runtime.check_rail_curve --check --negative
+          node operator_ui/check_square_rail_clearance.mjs --check
+          node operator_ui/check_square_rail_curve.mjs --check
+          node operator_ui/check_square_rail_running_gear.mjs --check
+          node operator_ui/capture_court_rail.mjs --check
+          node operator_ui/check_court_rail.mjs --check
+          node operator_ui/check_court_rail.mjs --check-public
+          python -m runtime.check_freight_berth --check --negative
+          python -m gazebo_bridge.check_freight_berth --check --negative
+          python -m operator_ui.export_freight_loading --check
+          node operator_ui/check_freight_loading.mjs --check
+          node operator_ui/check_freight_loading.mjs --check-public
+          python -m sim.ground_freight --check --negative
+          python -m runtime.check_ground_freight --check --negative
+          python -m operator_ui.export_ground_freight --check
+          node operator_ui/check_ground_freight.mjs --check
+          node operator_ui/check_ground_freight.mjs --check-public
           node operator_ui/capture_square_aisle.mjs --check
           node operator_ui/check_square_live_ui.mjs --check
           python -m operator_ui.check_square_live --check --negative
