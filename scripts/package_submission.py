@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import shutil
 import stat
@@ -425,7 +426,8 @@ def expanded_assets(archive,prefix=""):
                     any(key in PurePosixPath(relative).name for key in
                         ("industrial_", "shoulder", "linear_hop", "factory_plan", "control_room",
                          "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station",
-                         "scout_finish_review", "jump_finish", "linear_scout", "hop_production", "hop_ballistics"))):
+                         "scout_finish", "jump_finish", "linear_scout", "hop_production", "hop_studio",
+                         "hop_ballistics", "scout_floor_clearance", "grounded_scout", "scout_material_studio"))):
                 industrial.append(relative)
     return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*industrial,*(FRAMES+name for name in sorted(frames)),*field)))
 
@@ -876,8 +878,10 @@ def factory_evidence(archive, files):
         check(media["run_id"]==native["run_id"] and media["source"]==link_data["source"]+"/motion"
               and all(bound(p,d) for p,d in link_data["source_sha256"].items()),
               "Industrial physical sources or recording identity changed")
-        check(all(bound(media["source"]+"/"+p,d) for p,d in media["source_files_sha256"].items()),
-              "Industrial film differs from the source motion")
+        for relative,digest in media["source_files_sha256"].items():
+            member=posixpath.normpath(posixpath.join(media["source"],relative))
+            check(member.startswith(shoulder+"native/") and link_data["source_sha256"].get(member)==digest
+                  and bound(member,digest), "Industrial film differs from the source motion: "+relative)
         for key,name in (("movie","grip.mp4"),("hingeImage","joints.jpg"),("mesh","mechanism.json.gz")):
             check(sha(embedded_bytes(page,key))==files[shoulder+name]["sha256"],"Industrial media mismatch: "+name)
         check(link_data["payload_trials"]==record(shoulder+"payloads.json")["trials"],"Different load trials")
@@ -898,13 +902,18 @@ def factory_evidence(archive, files):
         check(finish["run_id"]==original["run_id"] and finish["pose_sha256"]==original["pose_sha256"]
               and bound(finish["optical_model"],finish["mechanism_sha256"]),
               "Revised Scout body is registered to a different vehicle or pose")
-        for element,item in (("photo-production-apex",finish),("photo-production-hero",finish["hero"]),
-                             ("photo-production-detail",finish["detail"]),("film-production-hop",finish["movie"])):
-            check(sha(embedded_bytes(recovery_page,element))==item["sha256"] and bound(finish_dir+item["file"],item["sha256"]),
+        studio_dir=finish_dir+"studio/"
+        studio=record(studio_dir+"studio-camera.json")
+        check(studio["run_id"]==finish["run_id"] and studio["mechanism_sha256"]==finish["mechanism_sha256"],
+              "Studio portraits use a different machine")
+        for element,item,location in (("photo-production-apex",finish,finish_dir),("photo-production-hero",studio["hero"],studio_dir),
+                                      ("photo-production-detail",studio["detail"],studio_dir),("film-production-hop",finish["movie"],finish_dir)):
+            check(sha(embedded_bytes(recovery_page,element))==item["sha256"] and bound(location+item["file"],item["sha256"]),
                   "Packaged vehicle inspection differs from the renderer: "+element)
         browser=record(finish_dir+"browser/receipt.json")
         check(bound("submission/Recovery.html",browser["page_sha256"]) and
-              bound(finish_dir+"production-camera.json",browser["camera_sha256"]),
+              bound(finish_dir+"production-camera.json",browser["camera_sha256"]) and
+              bound(studio_dir+"studio-camera.json",browser["studio_sha256"]),
               "Finish comparison was checked on a different page or frame")
     receipt=record("results/endurance-film/receipt.json")
     duration=video_duration(archive.read(FACTORY_MOVIE))

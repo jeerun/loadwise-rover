@@ -11,9 +11,10 @@
     <div id="finishOverlay" hidden><img id="finishRevised" alt="Revised appearance at the identical camera and pose"></div>
     <video class="finishFilm" id="finishFilm" muted controls playsinline preload="none" hidden aria-label="Recorded linear-foot jump at normal speed"></video>
     <span class="finishSeam" hidden aria-hidden="true"></span>
+    <div class="finishLabels" aria-hidden="true" hidden><span>Revised</span><span>Original</span></div>
   </div><figcaption id="finishCaption"></figcaption></figure>
-  <label id="finishSlider" hidden><span>Revised</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Fraction of image showing revised bodywork"><span>Original</span></label>
-  <p class="finishSource">Recorded pose <b><!-- FRAME --></b> <span><!-- RUN --></span></p>
+  <label id="finishSlider" hidden><span>Original</span><input type="range" min="0" max="100" step="1" value="50" aria-label="Fraction of image showing revised bodywork"><span>Revised</span></label>
+  <p class="finishSource"><b id="finishStamp"><!-- HERO FRAME --></b> <span>Gazebo host replay · Isaac Sim render</span> <span><!-- RUN --></span></p>
 </section>
 </details>
 <style>
@@ -30,6 +31,7 @@
 .finishPhotographs #finishOverlay{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .finishPhotographs .finishFilm{height:100%;width:100%;position:absolute;inset:0;object-fit:contain;background:#141c1b}
 .finishPhotographs .finishSeam{position:absolute;left:var(--split);inset-block:0;width:2px;background:white;box-shadow:0 0 1px 1px #14201e}
+.finishLabels{position:absolute;inset:auto .6rem .6rem;display:flex;justify-content:space-between;pointer-events:none}.finishLabels span{background:#101918dd;color:white;padding:.2em .55em;font-size:.82rem}
 .finishReview [hidden]{display:none!important}.finishReview figcaption,.finishSource{color:#c8cdc7;font-size:.92rem;line-height:1.45}
 .finishReview figcaption{margin:.6rem 0}.finishSource{margin:.65rem 0 0}.finishSource b{color:#fff}.finishSource span{overflow-wrap:anywhere;margin-left:1ch}
 #finishSlider{display:flex;gap:.7rem;align-items:center;font-size:.85rem}
@@ -43,6 +45,7 @@
   const base=panel.querySelector("#finishBase"),revised=panel.querySelector("#finishRevised");
   const overlay=panel.querySelector("#finishOverlay"),seam=panel.querySelector(".finishSeam");
   const slider=panel.querySelector("#finishSlider"),input=slider.querySelector("input");
+  const labels=panel.querySelector(".finishLabels");
   const buttons=Array.from(panel.querySelectorAll("[data-finish-view]"));
   const photo=id=>"data:image/jpeg;base64,"+document.getElementById(id).textContent.trim();
   const views={
@@ -50,9 +53,10 @@
     detail:["photo-production-detail","Wheel, linear foot and drive housing at the recorded pose."],
     match:["photo-apex","Same pose and lens. Move the divider to compare the bodywork."]
   };
+  const stamps={hero:"<!-- HERO FRAME -->",detail:"<!-- DETAIL FRAME -->",match:"<!-- APEX FRAME -->",film:"<!-- FILM -->"};
   let selected="hero";
   function show(key){
-    selected=key;
+    selected=key;panel.querySelector("#finishStamp").textContent=stamps[key];
     const match=key==="match",isFilm=key==="film",film=panel.querySelector("#finishFilm");
     if(!isFilm)film.pause();
     film.hidden=!isFilm;base.hidden=isFilm;
@@ -62,18 +66,20 @@
         film.poster=photo("photo-production-apex");
         film.src="data:video/mp4;base64,"+document.getElementById("film-production-hop").textContent.trim();
       }
-      overlay.hidden=seam.hidden=slider.hidden=true;
-      panel.querySelector("#finishCaption").textContent="Recorded launch and landing at normal speed. <!-- FILM -->.";
+      overlay.hidden=seam.hidden=slider.hidden=labels.hidden=true;
+      panel.querySelector("#finishCaption").textContent="Recorded launch and landing at normal speed.";
       return;
     }
     base.src=photo(views[key][0]);base.alt=match?"Original Scout at the recorded jump frame":views[key][1];
     if(match&&!revised.hasAttribute("src"))revised.src=photo("photo-production-apex");
-    overlay.hidden=seam.hidden=slider.hidden=!match;
+    overlay.hidden=seam.hidden=slider.hidden=labels.hidden=!match;
     panel.querySelector("#finishCaption").textContent=views[key][1];
   }
   function split(){
     panel.querySelector(".finishPhotographs").style.setProperty("--split",input.value+"%");
     input.setAttribute("aria-valuetext",input.value+" percent revised appearance");
+    labels.firstElementChild.style.visibility=Number(input.value)<7?"hidden":"visible";
+    labels.lastElementChild.style.visibility=Number(input.value)>93?"hidden":"visible";
   }
   split();input.addEventListener("input",split);
   buttons.forEach(button=>button.addEventListener("click",()=>show(button.dataset.finishView)));

@@ -2,6 +2,8 @@
 
 The station-transfer experiments use Gazebo Sim 8 / DART on the host and a native QNX OS 8.0.0 controller. Isaac Sim 6.2.0 on a Windows RTX 5080 supplies the optics. Each render repositions the vehicle from the recorded Gazebo link transforms while the Isaac physics timeline is paused. The job sheet and overlay use the original QNX and plant data. [Factory evidence](../results/endurance-v2/README.md) · [Native motion path](ENDURANCE_NATIVE.md)
 
+The linear-foot Scout uses a separate optical rig attached to the 13 measured Gazebo links. Inspect its body at rest, the wheel detail, and the matched camera at the apex. The QNX run has its own six-second command and wheel-effort record. [Vehicle inspection](../submission/Recovery.html#finishReview) · [GPU capture and editable sources](../results/industrial-linear-hop/OPTICAL.md) · [Native session](../results/industrial-linear-hop/native/review.json)
+
 | Current deliverable | Measured scope |
 |---|---|
 | Post-dock cargo handling | A camera fitted across the physical history follows the independent case, pusher and receiving surface at each station. Each movie records the stationary vehicle's transfer and its subsequent empty departure. The two origins are 2.20 m apart. [Shelf and conveyor films](../results/endurance-review/STATION_HANDOFF.md) |
