@@ -14,8 +14,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_recorded_vehicle_sources.py
           python -m runtime.check_factory_traffic --negative --check
+          python -m runtime.factory_handoff --build-host
           python -m runtime.check_handoff_wire --check
-          python -m runtime.check_factory_handoff --negative --check
+          python -m runtime.check_factory_handoff --negative --check --replay-host
           python operator_ui/export_endurance.py --check
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
