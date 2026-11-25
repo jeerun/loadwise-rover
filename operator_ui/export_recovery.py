@@ -10,12 +10,14 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from operator_ui.export_endurance import STATIC,factory_hdr_loader
+from gazebo_bridge.crossing_contacts import decode
 from runtime.scout_pivot_qnx import read,rows,require
 from runtime.target_proof import sha
 
 RET=ROOT/"results/industrial-retention"
 STEPS=ROOT/"results/industrial-steps"
 PUSH=ROOT/"results/industrial-push-off"
+HOP=ROOT/"results/industrial-linear-hop"
 ART=ROOT/"results/scout-industrial-grip"
 OUTPUT=ROOT/"submission/Recovery.html"
 
@@ -48,11 +50,46 @@ def record(folder,summary,kind,producer="HOST REFERENCE"):
         if kind=="push":
             return [r["time_s"],r["seq"],t["pitch_deg"],t["min_tire_gap_m"],t["min_strut_gap_m"],t["peak_strut_nm"],
                     t["peak_shaft_w"],t["command_angle_rad"],r["poses"]]
+        if kind=="hop":
+            return [r["time_s"],r["seq"],t["pitch_deg"],t["minimum_collider_z_m"],t["phase"],t["slider_m"],
+                    t["slider_force_n"],t["mechanical_power_w"],r["poses"]]
         return [r["time_s"],r["seq"],t["pitch_deg"],r["poses"]]
     return dict(kind=kind,run_id=receipt["run_id"],step_s=receipt["step_s"],model=receipt["model"],links=links,producer=producer,
                 geometry=geometry["links"],frames=[sample(r) for r in frames],summary=receipt.get("summary",receipt.get("outcome")),
-                gates=receipt["gates"] if kind!="push" else {k:receipt["outcome"][k] for k in ("whole_machine_airborne","terminal_balance")},
+                gates=receipt["gates"] if kind not in ("push","hop") else {k:receipt["outcome"][k] for k in ("whole_machine_airborne","terminal_balance")},
                 source=folder.relative_to(ROOT).as_posix(),receipt_sha256=sha(folder/"receipt.json"))
+
+def flight_trace(folder,trial):
+    """Join every 500 Hz geometric clearance sample with intervening solver contacts."""
+    receipt=read(folder/"receipt.json")
+    for name in ("contact-packets.json.gz","control.ndjson.gz"):
+        require(receipt["recorded_sha256"][name]==sha(folder/name),"Changed flight contact or command bytes")
+    dt=trial["step_s"]
+    at_tick={}
+    for packet in read_gzip(folder/"contact-packets.json.gz"):
+        for hit in decode(base64.b64decode(packet,validate=True)):
+            if not hit["points"]:continue
+            names=[hit[k]["name"] for k in ("collision1","collision2")]
+            if not any("ground::" in k for k in names) or not any("balance_scout::" in k for k in names):continue
+            tag=next(k for k in names if "balance_scout::" in k)
+            tags={"::left::tire":1,"::right::tire":2,"::left_foot::shoe":4,"::right_foot::shoe":8}
+            bit=next((value for k,value in tags.items() if tag.endswith(k)),16)
+            tick=round(hit["sim_s"]/dt);at_tick[tick]=at_tick.get(tick,0)|bit
+    signal=[]
+    for obs in rows(folder/"control.ndjson.gz"):
+        t=obs["t"]
+        n=round(t/dt)
+        flags=0
+        for tick in range(n-round(.002/dt)+1,n+1):flags|=at_tick.get(tick,0)
+        signal.append([t,obs["minimum_collider_z_m"],flags])
+    require(len(signal)==receipt["control_samples"] and all(abs(r[0]-.002*(i+1))<1e-8 for i,r in enumerate(signal)),
+            "Incomplete full-machine clearance timeline")
+    for a,b in trial["summary"]["full_vehicle_airborne_intervals_s"]:
+        require(all(r[1]>.002 and r[2]==0 for r in signal if a+1e-8<r[0]<=b),"Registered flight includes ground contact")
+    return signal
+
+def read_gzip(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
 
 def build():
     review=read(RET/"review.json")
@@ -92,6 +129,12 @@ def build():
     push=read(PUSH/"review.json")
     for key,trial in push["trials"].items():
         trials["push-"+key]=record(PUSH/key,trial,"push")
+    hop=read(HOP/"review.json")
+    for key,report in hop["trials"].items():
+        folder=HOP/key
+        trial=record(folder,report,"hop")
+        trial["signal"]=flight_trace(folder,trial)
+        trials["hop-"+key]=trial
     optical=read(ART/"native/motion/geometry.json")
     mechanism=json.loads(gzip.decompress((ART/"mechanism.json.gz").read_bytes()))
     require(mechanism["source_geometry_sha256"]==sha(ART/"native/motion/geometry.json") and
@@ -109,24 +152,40 @@ def build():
     mechanism["instances"]=[x for x in mechanism["instances"] if x["link"] in ids]
     data=dict(schema="loadwise-recovery-desk/1",mode="RECORDED REPLAY",trials=trials,plan=plan,
               steps_plan=read(STEPS/"plan.json"),optical_surfaces={k:[v["name"] for v in baseline[k]] for k in sorted(ids)},
-              sources={p.relative_to(ROOT).as_posix():sha(p) for p in (RET/"review.json",STEPS/"review.json",PUSH/"review.json",ART/"mechanism.json.gz")})
+              sources={p.relative_to(ROOT).as_posix():sha(p) for p in (RET/"review.json",STEPS/"review.json",PUSH/"review.json",HOP/"review.json",ART/"mechanism.json.gz")})
     vendor=ROOT/"operator_ui/vendor/three-r160"
-    data["camera"]=None
-    image=b""
-    if (RET/"recovery-camera.json").is_file():
-        photo=read(RET/"recovery-camera.json")
-        image=(RET/photo["file"]).read_bytes()
-        hero=trials["active-1ms"]
+    data["cameras"]={}
+    photos=[]
+    for tag,base,filename,case in (("recovery",RET,"recovery-camera.json","active-1ms"),("apex",HOP,"apex-camera.json","hop-active-1ms")):
+        if not (base/filename).is_file():continue
+        photo=read(base/filename)
+        image=(base/photo["file"]).read_bytes()
+        hero=trials[case]
         frame=hero["frames"][photo["seq"]-1]
-        require(photo["run_id"]==hero["run_id"] and photo["time_s"]==frame[0] and
+        require(photo["run_id"]==hero["run_id"] and abs(photo["time_s"]-frame[0])<1e-9 and
                 photo["mode"]=="HOST REFERENCE" and photo["sha256"]==digest(image) and
                 (photo["width"],photo["height"])==(3840,2160) and photo["pose_sha256"]==digest(compact(frame[-1])),
-                "Recovery photograph does not match the actual physical sample")
-        data["camera"]={k:photo[k] for k in ("file","run_id","seq","time_s","width","height","sha256","renderer")}
+                "UHD photograph does not match the actual physical sample")
+        data["cameras"][case]={k:photo[k] for k in ("file","run_id","seq","time_s","width","height","sha256","renderer")}
+        data["cameras"][case]["id"]="photo-"+tag
+        photos.append(f'<script type="application/octet-stream" id="photo-{tag}">{packed(image)}</script>')
+        if "sequence" in photo:
+            seq=photo["sequence"]
+            strip=(base/seq["file"]).read_bytes()
+            require(digest(strip)==seq["sha256"] and seq["width"]==3840 and seq["height"]==720
+                    and len(seq["frames"])==3,"Different action strip")
+            for row in seq["frames"]:
+                sample=hero["frames"][row["seq"]-1]
+                require(abs(sample[0]-row["time_s"])<1e-9 and digest(compact(sample[-1]))==row["pose_sha256"],
+                        "Action strip contains a different physical pose")
+            data["cameras"][case]["sequence"]=dict(id="strip-"+tag,sha256=seq["sha256"],
+                         frames=[{k:v[k] for k in ("seq","time_s")} for v in seq["frames"]])
+            photos.append(f'<script type="application/octet-stream" id="strip-{tag}">{packed(strip)}</script>')
+    data["camera"]=data["cameras"].get("active-1ms")
     assets={"records":compact(data),"mesh":compact(mechanism),"threeSource":(vendor/"three.min.js").read_bytes()}
     html=(STATIC/"recovery.html").read_text("utf8")
     values={f"<!-- {k} -->":packed(gzip.compress(v,compresslevel=6,mtime=0)) for k,v in assets.items()}
-    values.update({"/* STYLE */":(STATIC/"recovery.css").read_text("utf8"),"<!-- PHOTO -->":packed(image),"<!-- HDR -->":packed((ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()),
+    values.update({"/* STYLE */":(STATIC/"recovery.css").read_text("utf8"),"<!-- PHOTOS -->":"".join(photos),"<!-- HDR -->":packed((ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()),
                    "/* APP */":"\n".join([factory_hdr_loader()]+[(STATIC/k).read_text("utf8") for k in
                                     ("factory_shop_light.js","factory_gripper_mechanism.js","recovery_stage.js","recovery.js")]),
                    "<!-- THREE LICENSE -->":"<!-- "+(vendor/"LICENSE").read_text("utf8")+" -->"})

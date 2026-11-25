@@ -26,6 +26,8 @@ The verifier re-decodes collision packets and tests the eight world-space case c
 
 Open [Recovery bench](../../submission/Recovery.html) to inspect the impact, scrubbing each measured link pose and case clearance or orbiting the machine. The station camera is an Isaac Sim photograph of a single Gazebo pose. Playing a trial or moving its time slider switches to its physical pose history. Source shapes reveal the original rigid geometry and hide the optical crash-carriage guide. The [threshold view](../../submission/Recovery.html#steps) includes the actual QNX-controlled 10 mm crossing and its separate host comparison. The [push-off view](../../submission/Recovery.html#push) exposes strut torque, shaft power and the measured limit on whole-vehicle flight.
 
+The separate [linear-foot experiment](../../submission/Recovery.html#hop) uses two vertical sliders. The original 1 ms host trial measured 244 ms of qualified flight and 122.98 mm maximum clearance under the lowest collider. The display joins the 25 Hz link poses to the 500 Hz clearance curve and every intervening solver ground contact. It includes the 0.5 ms repeat and the same-mass disabled-launch control. [Physical evidence](../industrial-linear-hop/review.json)
+
 ```sh
 python -m operator_ui.export_recovery --check
 node operator_ui/check_recovery.mjs <python-executable> <chromium-executable> submission/Recovery.html build/recovery-browser
