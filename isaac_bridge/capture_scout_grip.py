@@ -217,36 +217,42 @@ def render(args,trial=None):
             photo=args.output/"grip.jpg"
             beauty=expose(rgb,2560,1440,192)
             Image.fromarray(beauty).save(photo,quality=96,subsampling=0)
-            # The isolated target material preserves the hands, table and all
-            # visibility. Only truly visible specimen fragments emit magenta.
-            from isaac_bridge.finish import bind,material
-            fluorescent=material(stage,"SpecimenVisibility",(.003,.003,.003),.85,0.,(3.,.001,3.))
-            for prim,_ in specimen_surfaces:bind(prim,fluorescent)
-            probe_img=expose(rgb,2560,1440,48).astype(np.int16)
-            for prim,original in specimen_surfaces:bind(prim,original)
-            mask=(probe_img[:,:,0]>110)&(probe_img[:,:,2]>110)&(probe_img[:,:,0]-probe_img[:,:,1]>42)&(
-                probe_img[:,:,2]-probe_img[:,:,1]>42)&(probe_img[:,:,2]-beauty[:,:,2]>36)
-            # Restrict indirect spill to the physically projected case footprint.
-            center=frames[hero]["poses"][links.index("specimen")]
-            from pxr import Usd,UsdGeom
-            cam=UsdGeom.Camera.Get(stage,"/World/PickupCamera").GetCamera(Usd.TimeCode.Default()).frustum
-            corners=np.array([[x,y,z,1] for x in (-.0135,.0135) for y in (-.015,.015) for z in (-.010,.010)])
-            clip=corners@rigid(center)@np.asarray(cam.ComputeViewMatrix())@np.asarray(cam.ComputeProjectionMatrix())
-            ndc=clip[:,:3]/clip[:,3,None];uv=(ndc[:,:2]*[.5,-.5]+.5)*[2560,1440]
-            lo=np.maximum(uv.min(axis=0).astype(int),0);hi=np.minimum(np.ceil(uv.max(axis=0)).astype(int),(2560,1440))
-            visible=mask[lo[1]:hi[1],lo[0]:hi[0]]
-            scene["specimen_visibility"]=dict(raw_frame=frames[hero]["seq"],sensor_size=[2560,1440],
-                projected_box_xy=[lo.tolist(),hi.tolist()],magenta_pixels=int(visible.sum()),
-                fraction_of_projected_box=float(visible.mean()))
-            print("Actual camera specimen coverage",scene["specimen_visibility"],flush=True)
-            if visible.mean()<.22:
-                raise ValueError("Jaws or fixture hide too much of the specimen in the lifted photograph")
+            def observe_visibility(rgb):
+                # The isolated target material preserves the hands, table and all
+                # visibility. Only truly visible specimen fragments emit magenta.
+                from isaac_bridge.finish import bind,material
+                fluorescent=material(stage,"SpecimenVisibility",(.003,.003,.003),.85,0.,(3.,.001,3.))
+                for prim,_ in specimen_surfaces:bind(prim,fluorescent)
+                probe_img=expose(rgb,2560,1440,48).astype(np.int16)
+                for prim,original in specimen_surfaces:bind(prim,original)
+                mask=(probe_img[:,:,0]>110)&(probe_img[:,:,2]>110)&(probe_img[:,:,0]-probe_img[:,:,1]>42)&(
+                    probe_img[:,:,2]-probe_img[:,:,1]>42)&(probe_img[:,:,2]-beauty[:,:,2]>36)
+                # Restrict indirect spill to the physically projected case footprint.
+                center=frames[hero]["poses"][links.index("specimen")]
+                from pxr import Usd,UsdGeom
+                cam=UsdGeom.Camera.Get(stage,"/World/PickupCamera").GetCamera(Usd.TimeCode.Default()).frustum
+                corners=np.array([[x,y,z,1] for x in (-.0135,.0135) for y in (-.015,.015) for z in (-.010,.010)])
+                clip=corners@rigid(center)@np.asarray(cam.ComputeViewMatrix())@np.asarray(cam.ComputeProjectionMatrix())
+                ndc=clip[:,:3]/clip[:,3,None];uv=(ndc[:,:2]*[.5,-.5]+.5)*[2560,1440]
+                lo=np.maximum(uv.min(axis=0).astype(int),0);hi=np.minimum(np.ceil(uv.max(axis=0)).astype(int),(2560,1440))
+                visible=mask[lo[1]:hi[1],lo[0]:hi[0]]
+                scene["specimen_visibility"]=dict(raw_frame=frames[hero]["seq"],sensor_size=[2560,1440],
+                    projected_box_xy=[lo.tolist(),hi.tolist()],magenta_pixels=int(visible.sum()),
+                    fraction_of_projected_box=float(visible.mean()))
+                print("Actual camera specimen coverage",scene["specimen_visibility"],flush=True)
+                if visible.mean()<.22:
+                    raise ValueError("Jaws or fixture hide too much of the specimen in the lifted photograph")
+                return mask,lo,hi
+            if args.preview:
+                observe_visibility(rgb)
             rgb.detach([product]);product.destroy()
             if args.preview:
                 return
             product=rep.create.render_product("/World/PickupCamera",(1920,1080))
             rgb=rep.AnnotatorRegistry.get_annotator("rgb");rgb.attach([product])
             movie=args.output/"grip.mp4";times=[]
+            movie_hero=None
+            max_magenta=0.
             cmd=[str(encoder),"-v","error","-f","rawvideo","-pix_fmt","rgb24","-s","1920x1080","-r",
                  str(FPS),"-i","-","-an","-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p",
                  "-movflags","+faststart",str(movie)]
@@ -254,7 +260,16 @@ def render(args,trial=None):
                 try:
                     for idx,frame in enumerate(frames):
                         set_pose(frame);start=time.perf_counter();px=expose(rgb,1920,1080,48)
-                        times.append(time.perf_counter()-start);process.stdin.write(px.tobytes())
+                        times.append(time.perf_counter()-start)
+                        rgb_sample=px[::6,::6].astype(np.int16)
+                        r,g,b=rgb_sample[:,:,0],rgb_sample[:,:,1],rgb_sample[:,:,2]
+                        magenta_fraction=float(((r>125)&(b>125)&(r-g>45)&(b-g>45)).mean())
+                        max_magenta=max(magenta_fraction,max_magenta)
+                        if magenta_fraction>.0005:
+                            raise ValueError(f"Diagnostic magenta visible in frame {idx}")
+                        if idx==hero:
+                            movie_hero=px[::3,::3].astype(np.int16)
+                        process.stdin.write(px.tobytes())
                         if idx in (0,45,len(frames)-1):
                             Image.fromarray(px).save(args.output/("sample-%03d.jpg"%idx),quality=94,subsampling=0)
                         if idx%25==0:print("Recorded optical frame",idx,"of",len(frames),flush=True)
@@ -262,6 +277,26 @@ def render(args,trial=None):
                     process.stdin.close()
                 if process.wait()!=0:raise RuntimeError("FFmpeg encoder failed")
             rgb.detach([product]);product.destroy()
+            # Mark the specimen only after the complete production sequence has
+            # been encoded. No production frame can inherit this RTX material.
+            set_pose(frames[hero])
+            product=rep.create.render_product("/World/PickupCamera",(2560,1440))
+            rgb=rep.AnnotatorRegistry.get_annotator("rgb");rgb.attach([product])
+            for _ in range(6):app.update()
+            mask,low,high=observe_visibility(rgb)
+            rgb.detach([product]);product.destroy()
+            inside=np.zeros(mask.shape,dtype=bool)
+            inside[low[1]:high[1],low[0]:high[0]]=True
+            sampled=(inside&mask)[::4,::4]
+            photo_rgb=beauty[::4,::4].astype(np.int16)[sampled]
+            film_rgb=movie_hero[sampled]
+            channel_error=np.median(np.abs(photo_rgb-film_rgb),axis=0)
+            if not len(film_rgb) or max(channel_error)>16:
+                raise ValueError(f"Movie and photograph disagree on the specimen color: {channel_error}")
+            scene["production_color"]=dict(probe_after_all_frames=True,
+                maximum_magenta_image_fraction=max_magenta,hero_pixels_compared=len(film_rgb),
+                poster_median_srgb=np.median(photo_rgb,axis=0).tolist(),film_median_srgb=np.median(film_rgb,axis=0).tolist(),
+                median_absolute_error_rgb=channel_error.tolist())
             media=encode_info(encoder,movie)
             gpu=shutil.which("nvidia-smi")
             gpu=subprocess.check_output([gpu,"--id=0","--query-gpu=name,driver_version,memory.total",

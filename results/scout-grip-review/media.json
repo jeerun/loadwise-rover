@@ -18,7 +18,7 @@
     "exchange.jsonl.gz": "f644f13972c2ba03f0fc65000f3423787add3f82cad9f83031fc28ab367ff3a8"
   },
   "code_sha256_lf": {
-    "isaac_bridge/capture_scout_grip.py": "eb8fde8d63dc5073cb1a0329f1214b07bf7782f907e1e691637abef1ebc301af",
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
     "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
     "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
     "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
@@ -89,8 +89,28 @@
           515
         ]
       ],
-      "magenta_pixels": 20498,
-      "fraction_of_projected_box": 0.39169150806389974
+      "magenta_pixels": 20501,
+      "fraction_of_projected_box": 0.39174883436520674
+    },
+    "production_color": {
+      "probe_after_all_frames": true,
+      "maximum_magenta_image_fraction": 0.0,
+      "hero_pixels_compared": 1270,
+      "poster_median_srgb": [
+        195.0,
+        116.0,
+        52.0
+      ],
+      "film_median_srgb": [
+        194.0,
+        116.0,
+        52.0
+      ],
+      "median_absolute_error_rgb": [
+        1.0,
+        1.0,
+        1.0
+      ]
     }
   },
   "observations": {
@@ -1831,7 +1851,7 @@
   ],
   "photo": {
     "file": "grip.jpg",
-    "sha256": "723bdad52e8e28695feaa69d4e3ce449f9b75d590221090f6dbe6cc2a181e3c6",
+    "sha256": "6966f1335eab90fb9ec8cc7b286f8af5288425c4b4e3250845222ff6836ea520",
     "seq": 151,
     "time_s": 6.0,
     "width": 2560,
@@ -1840,7 +1860,7 @@
   },
   "movie": {
     "file": "grip.mp4",
-    "sha256": "f63f5366e97dafb3bad58a444073f533ec16bfcd8249a1470ec00f10b6047135",
+    "sha256": "fd070c38578932b87c1f734912d088724573a8afb761445e3a838513e87ecae1",
     "first_seq": 51,
     "last_seq": 165,
     "first_time_s": 2.0,
@@ -1865,10 +1885,10 @@
       }
     },
     "render_wall_s": {
-      "min": 1.1574095000105444,
-      "median": 1.2984063999901991,
-      "p95": 1.3035228499909863,
-      "max": 1.4042657999962103
+      "min": 1.1308616999885999,
+      "median": 1.2680363999970723,
+      "p95": 1.2733351600094465,
+      "max": 1.377013600023929
     }
   }
 }

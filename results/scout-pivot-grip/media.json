@@ -1,0 +1,5580 @@
+{
+  "schema": "loadwise-scout-pivot-review/1",
+  "run_id": "pivot-28677752ed96fceb",
+  "source": "results/scout-pivot-grip/native/motion",
+  "mode": "RECORDED REPLAY",
+  "physics": "Gazebo Sim 8 / DART",
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "simulation_timeline": "paused",
+  "decision_producer": "QNX wheel torque; Host joint torque and closure force servos",
+  "source_files_sha256": {
+    "contact-packets.json.gz": "91508150a035643b5c936981ba7b5c057610848bd6d6c97746054fda0adffd30",
+    "contact-times.json.gz": "0bad1a2513170252762a17401e7dd89a8eea7cbb49893ccaa244769b48e3f044",
+    "contacts.json": "d94d67a9d3ca1bedb8ea2c5a9a5562eef2afe20f5231c0efb41de910ff2d1f72",
+    "control.ndjson.gz": "104f6af224b97a33afd6aa4413c37aef08cd714579577d5bbf323422484aca01",
+    "frames.ndjson.gz": "e8132cb4a28e9065b06d5f21d8a3ee862c4da400c3defb743f7fad78e93b984b",
+    "geometry.json": "d7410b0a1fc6660e3fd4500d621656a6e7bfb15f2eb9bd40e4fb4b75063671ae",
+    "world.sdf": "fa96914c198ae5401dcaeb0417500043cc1050947830f37616016e0ac2da6092",
+    "receipt.json": "c8dd1a3c023605b426c8662f96eeba9adc745e45b2bcb9f457a2e3915bca0a38",
+    "../native.json": "8b0eb2fe9b44d75ab26945d499fff3b57594ff66d489dd344c431daa65e68be4"
+  },
+  "code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/capture_scout_pivot.py": "da4cd4706c11da66fd9a0b6b9bed51fdc99768d6abea97936b376ec713d04a54"
+  },
+  "optical_assets_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63"
+  },
+  "mechanism_sha256": "ed152308c9da0c9a9df4dc173dd8b47c0db7bdf6f4924e7627838ddae587569c",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "scene": {
+    "eye_m": [
+      0.418,
+      -0.235,
+      0.242
+    ],
+    "target_m": [
+      0.018,
+      0,
+      0.084
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "focal_length_mm": 39.0,
+    "links": [
+      "body",
+      "left",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "right",
+      "source",
+      "specimen",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ],
+    "link_material_batches": 85,
+    "instances": 345,
+    "optical_backdrop": {
+      "kind": "Optical maintenance cell",
+      "front_face_x_m": -0.534,
+      "nearest_physical_pickup_link": "/World/Rig/source",
+      "collision": false
+    },
+    "specimen_visibility": {
+      "raw_frame": 112,
+      "sensor_size": [
+        2560,
+        1440
+      ],
+      "projected_box_xy": [
+        [
+          1393,
+          176
+        ],
+        [
+          1674,
+          357
+        ]
+      ],
+      "magenta_pixels": 22235,
+      "fraction_of_projected_box": 0.4371718998839976
+    },
+    "production_color": {
+      "probe_after_all_frames": true,
+      "maximum_magenta_image_fraction": 0.0,
+      "hero_pixels_compared": 1387,
+      "poster_median_srgb": [
+        207.0,
+        131.0,
+        57.0
+      ],
+      "film_median_srgb": [
+        207.0,
+        131.0,
+        58.0
+      ],
+      "median_absolute_error_rgb": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "observations": {
+    "decision_owner": "QNX wheel torque",
+    "hand_owner": "Host joint torque and closure force servos",
+    "step_s": 0.001,
+    "mass_g": 2,
+    "minimum_hold_clearance_m": 0.04481849128962037,
+    "peak_pitch_deg": 1.1365635135236702,
+    "hold_contact_fraction": {
+      "l": 1.0,
+      "r": 1.0
+    },
+    "gate": {
+      "bilateral": true,
+      "unsupported": true,
+      "lifted": true,
+      "balanced": true,
+      "returned": true
+    },
+    "hold_window_s": [
+      4.0,
+      5.5
+    ],
+    "max_wheel_floor_gap_m": 5.6885615973698705e-05
+  },
+  "frames": [
+    {
+      "index": 0,
+      "seq": 1,
+      "simulation_s": 0.04,
+      "specimen_xyz_m": [
+        0.061,
+        -2.727565216656978e-22,
+        0.12996615649102822
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0003046523655764944,
+        "elbow_l": 0.001826298606530976,
+        "wrist_pitch_l": -0.000331831400716203,
+        "shoulder_r": 0.00030465236557649495,
+        "elbow_r": 0.0018262986065309768,
+        "wrist_pitch_r": -0.00033183140071620294
+      },
+      "clearance_m": -3.384350897177313e-05,
+      "body_pitch_deg": 0.001908154687988829,
+      "poses_sha256": "45df7ade19a975ccebcdccfc1eac42a74b9b14dc139bda1095759ec821068279"
+    },
+    {
+      "index": 1,
+      "seq": 2,
+      "simulation_s": 0.08,
+      "specimen_xyz_m": [
+        0.061,
+        5.8731908182820415e-21,
+        0.12997758338861087
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0005761981757662391,
+        "elbow_l": 0.001196585493213168,
+        "wrist_pitch_l": -0.0004021952798615894,
+        "shoulder_r": 0.0005761981757662396,
+        "elbow_r": 0.0011965854932131689,
+        "wrist_pitch_r": -0.00040219527986158946
+      },
+      "clearance_m": -2.2416611389117214e-05,
+      "body_pitch_deg": 0.02592087289958011,
+      "poses_sha256": "4cb5d99aab41c3518e8fc3b777b1cab747989c9220e279033425da31b33115b1"
+    },
+    {
+      "index": 2,
+      "seq": 3,
+      "simulation_s": 0.12,
+      "specimen_xyz_m": [
+        0.061,
+        2.774878904884194e-20,
+        0.1299842287476124
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.7397893382904268e-05,
+        "elbow_l": 0.0002527071023478382,
+        "wrist_pitch_l": -0.00047526450568439126,
+        "shoulder_r": 2.739789338290474e-05,
+        "elbow_r": 0.00025270710234783975,
+        "wrist_pitch_r": -0.00047526450568439137
+      },
+      "clearance_m": -1.5771252387594692e-05,
+      "body_pitch_deg": 0.039106998499574566,
+      "poses_sha256": "eb12a8db299b6a4eedfc1e215f0f262c90045355d0738ea03c6ad7833d95fdff"
+    },
+    {
+      "index": 3,
+      "seq": 4,
+      "simulation_s": 0.16,
+      "specimen_xyz_m": [
+        0.061,
+        3.8532060788391095e-20,
+        0.12998965671711996
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00017607759162400168,
+        "elbow_l": 0.00011948885642048411,
+        "wrist_pitch_l": -0.00048166883495843695,
+        "shoulder_r": -0.0001760775916239989,
+        "elbow_r": 0.00011948885642048629,
+        "wrist_pitch_r": -0.0004816688349584369
+      },
+      "clearance_m": -1.0343282880034832e-05,
+      "body_pitch_deg": 0.02707679712451512,
+      "poses_sha256": "58925945c85c4e711559db325d9013d962bdee4459555d8a2f1508f5e64ee3f4"
+    },
+    {
+      "index": 4,
+      "seq": 5,
+      "simulation_s": 0.2,
+      "specimen_xyz_m": [
+        0.061,
+        3.107347862285071e-20,
+        0.1299927944065795
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -7.642987174463866e-05,
+        "elbow_l": 0.0003321659254934881,
+        "wrist_pitch_l": -0.00046399772646256134,
+        "shoulder_r": -7.642987174463733e-05,
+        "elbow_r": 0.00033216592549349075,
+        "wrist_pitch_r": -0.00046399772646256134
+      },
+      "clearance_m": -7.20559342050342e-06,
+      "body_pitch_deg": 0.00907484502557724,
+      "poses_sha256": "3340628cb4c53d3ed33049b52f72ffd7da595b17c8ee16db91d1c23e0661fefe"
+    },
+    {
+      "index": 5,
+      "seq": 6,
+      "simulation_s": 0.24,
+      "specimen_xyz_m": [
+        0.061,
+        3.939712613245851e-20,
+        0.12999482609917173
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.1820031021615776e-05,
+        "elbow_l": 0.00043394595634650826,
+        "wrist_pitch_l": -0.00045691420203828703,
+        "shoulder_r": 1.1820031021616432e-05,
+        "elbow_r": 0.00043394595634650923,
+        "wrist_pitch_r": -0.00045691420203828703
+      },
+      "clearance_m": -5.173900828256417e-06,
+      "body_pitch_deg": -0.005100808823759541,
+      "poses_sha256": "fe04e3a627bc78754983d96741722cc27df24d8544f45acf079d66eeac2e14e5"
+    },
+    {
+      "index": 6,
+      "seq": 7,
+      "simulation_s": 0.28,
+      "specimen_xyz_m": [
+        0.061,
+        6.638997332240171e-20,
+        0.1299968666429919
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.238215059072541e-05,
+        "elbow_l": 0.00040344893657223214,
+        "wrist_pitch_l": -0.0004599209615416725,
+        "shoulder_r": 1.2382150590725868e-05,
+        "elbow_r": 0.000403448936572232,
+        "wrist_pitch_r": -0.0004599209615416727
+      },
+      "clearance_m": -3.1333570080921413e-06,
+      "body_pitch_deg": -0.016542384626949524,
+      "poses_sha256": "0460eeaaab2c4e3f79d85dfdaa9fd1d5e08a77b238eb67d851869b3a18335b8a"
+    },
+    {
+      "index": 7,
+      "seq": 8,
+      "simulation_s": 0.32,
+      "specimen_xyz_m": [
+        0.061,
+        7.144633640840003e-20,
+        0.12999788014184033
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -9.560357266021525e-06,
+        "elbow_l": 0.0003629926283720234,
+        "wrist_pitch_l": -0.0004630277132631267,
+        "shoulder_r": -9.560357266020468e-06,
+        "elbow_r": 0.0003629926283720241,
+        "wrist_pitch_r": -0.0004630277132631267
+      },
+      "clearance_m": -2.1198581596632016e-06,
+      "body_pitch_deg": -0.02734211186407431,
+      "poses_sha256": "e38b45336595ccf4316fccf39079ba282394739050b1ccd9ca63080d31a7f5e9"
+    },
+    {
+      "index": 8,
+      "seq": 9,
+      "simulation_s": 0.36,
+      "specimen_xyz_m": [
+        0.061,
+        7.144633640840003e-20,
+        0.12999788014184033
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -1.251192457989164e-05,
+        "elbow_l": 0.0003577719884330404,
+        "wrist_pitch_l": -0.00046319952870125657,
+        "shoulder_r": -1.2511924579891126e-05,
+        "elbow_r": 0.0003577719884330427,
+        "wrist_pitch_r": -0.0004631995287012568
+      },
+      "clearance_m": -2.1198581596632016e-06,
+      "body_pitch_deg": -0.037216710274600155,
+      "poses_sha256": "d80373691f84345d1efa60b0f9d551d345cbf4c7c4cb813f87075a147265868e"
+    },
+    {
+      "index": 9,
+      "seq": 10,
+      "simulation_s": 0.4,
+      "specimen_xyz_m": [
+        0.061,
+        8.624114139999922e-20,
+        0.12999888206792176
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -2.387081661439716e-06,
+        "elbow_l": 0.00036737116931018086,
+        "wrist_pitch_l": -0.00046232863599493827,
+        "shoulder_r": -2.38708166143918e-06,
+        "elbow_r": 0.0003673711693101818,
+        "wrist_pitch_r": -0.0004623286359949382
+      },
+      "clearance_m": -1.117932078228967e-06,
+      "body_pitch_deg": -0.045213654371247546,
+      "poses_sha256": "66d38d89493217be6cad705e9817ec84b907726af79e63170c608641d8da7c2c"
+    },
+    {
+      "index": 10,
+      "seq": 11,
+      "simulation_s": 0.44,
+      "specimen_xyz_m": [
+        0.061,
+        8.624114139999922e-20,
+        0.12999888206792176
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 6.558238705456621e-06,
+        "elbow_l": 0.0003722522222637623,
+        "wrist_pitch_l": -0.0004619093674227067,
+        "shoulder_r": 6.55823870545669e-06,
+        "elbow_r": 0.00037225222226376214,
+        "wrist_pitch_r": -0.00046190936742270667
+      },
+      "clearance_m": -1.117932078228967e-06,
+      "body_pitch_deg": -0.05110990298688368,
+      "poses_sha256": "bba1e1d0df36636691c8bc738c8844b2eeda70fdaee191c186e5927aad250f2c"
+    },
+    {
+      "index": 11,
+      "seq": 12,
+      "simulation_s": 0.48,
+      "specimen_xyz_m": [
+        0.061,
+        8.624114139999922e-20,
+        0.12999888206792176
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.0989683769932811e-05,
+        "elbow_l": 0.00037171217532642494,
+        "wrist_pitch_l": -0.0004619117104739142,
+        "shoulder_r": 1.0989683769933497e-05,
+        "elbow_r": 0.0003717121753264274,
+        "wrist_pitch_r": -0.00046191171047391436
+      },
+      "clearance_m": -1.117932078228967e-06,
+      "body_pitch_deg": -0.05527064733810639,
+      "poses_sha256": "dc770ed7dab43d32e0bada58c85183355fc6c01da73ea4531e01ea38a8a25db6"
+    },
+    {
+      "index": 12,
+      "seq": 13,
+      "simulation_s": 0.52,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.3611729129081375e-05,
+        "elbow_l": 0.00037085641736021884,
+        "wrist_pitch_l": -0.00046192381403276404,
+        "shoulder_r": 1.3611729129083838e-05,
+        "elbow_r": 0.000370856417360221,
+        "wrist_pitch_r": -0.0004619238140327636
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.05812146875925968,
+      "poses_sha256": "25c046789eb308c91be5189417bc12c13bb224f9e7eafcf0b254234388fa3d1b"
+    },
+    {
+      "index": 13,
+      "seq": 14,
+      "simulation_s": 0.56,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.6141215977605636e-05,
+        "elbow_l": 0.000371395087249598,
+        "wrist_pitch_l": -0.0004618337002635424,
+        "shoulder_r": 1.6141215977606886e-05,
+        "elbow_r": 0.0003713950872495989,
+        "wrist_pitch_r": -0.0004618337002635419
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.05995895719416899,
+      "poses_sha256": "6b114c5a8f9268aca932bc3c35a4a715d7f85810fce62e56103294076aa13198"
+    },
+    {
+      "index": 14,
+      "seq": 15,
+      "simulation_s": 0.6,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.839479788724178e-05,
+        "elbow_l": 0.00037237924335274106,
+        "wrist_pitch_l": -0.0004617258475051083,
+        "shoulder_r": 1.8394797887241924e-05,
+        "elbow_r": 0.00037237924335274176,
+        "wrist_pitch_r": -0.00046172584750510837
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.0610031431822687,
+      "poses_sha256": "81e72207a94e58791f83504fe09555cb5db56fda58497d26208c5083e5bc3a5a"
+    },
+    {
+      "index": 15,
+      "seq": 16,
+      "simulation_s": 0.64,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.9927736397729603e-05,
+        "elbow_l": 0.0003730105872762151,
+        "wrist_pitch_l": -0.0004616585240049473,
+        "shoulder_r": 1.9927736397729325e-05,
+        "elbow_r": 0.00037301058727621524,
+        "wrist_pitch_r": -0.00046165852400494733
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.06144941675343014,
+      "poses_sha256": "562507d5095ef94c0762fd86c9f14c65e3a66540afa1482af794f6041dc85e48"
+    },
+    {
+      "index": 16,
+      "seq": 17,
+      "simulation_s": 0.68,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.0772017043375903e-05,
+        "elbow_l": 0.00037330993737811886,
+        "wrist_pitch_l": -0.0004616241891946071,
+        "shoulder_r": 2.077201704337583e-05,
+        "elbow_r": 0.0003733099373781211,
+        "wrist_pitch_r": -0.0004616241891946072
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.061466330048037615,
+      "poses_sha256": "2825f97d88fb67309973698740efe7842f1378effe204611127d40688a30fc9b"
+    },
+    {
+      "index": 17,
+      "seq": 18,
+      "simulation_s": 0.72,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.1182864147115598e-05,
+        "elbow_l": 0.00037352454281920037,
+        "wrist_pitch_l": -0.0004616011028716193,
+        "shoulder_r": 2.1182864147116465e-05,
+        "elbow_r": 0.0003735245428192016,
+        "wrist_pitch_r": -0.00046160110287161895
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.06118269154147961,
+      "poses_sha256": "a6168055c8f81c2125a60326cdeb02b13dda57211754459b2f88cbe45719e54c"
+    },
+    {
+      "index": 18,
+      "seq": 19,
+      "simulation_s": 0.76,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.1337198321519234e-05,
+        "elbow_l": 0.0003737442328967807,
+        "wrist_pitch_l": -0.00046158163824224765,
+        "shoulder_r": 2.1337198321519708e-05,
+        "elbow_r": 0.0003737442328967807,
+        "wrist_pitch_r": -0.0004615816382422476
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.06069012586254103,
+      "poses_sha256": "c8cf06fbb20664276db868a0f125c975b517d00047f42df4c50d3937d15f1071"
+    },
+    {
+      "index": 19,
+      "seq": 20,
+      "simulation_s": 0.8,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.1304755875764705e-05,
+        "elbow_l": 0.0003739432834463401,
+        "wrist_pitch_l": -0.00046156706082756864,
+        "shoulder_r": 2.1304755875764373e-05,
+        "elbow_r": 0.0003739432834463395,
+        "wrist_pitch_r": -0.00046156706082756886
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.06005424843492568,
+      "poses_sha256": "8ffd76f45a2c1492827fb47abca0910d4e3977941ad8faa9f6a4bf8cf7a3054e"
+    },
+    {
+      "index": 20,
+      "seq": 21,
+      "simulation_s": 0.84,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.1126181263531522e-05,
+        "elbow_l": 0.0003740994209788746,
+        "wrist_pitch_l": -0.00046155809728743943,
+        "shoulder_r": 2.1126181263531888e-05,
+        "elbow_r": 0.00037409942097887597,
+        "wrist_pitch_r": -0.0004615580972874395
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.059323662636367756,
+      "poses_sha256": "ec31738590a596c34865be0f74d4f4b407aee36624498ac22ec377ec513e32e4"
+    },
+    {
+      "index": 21,
+      "seq": 22,
+      "simulation_s": 0.88,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.0846705491904655e-05,
+        "elbow_l": 0.0003742238613456511,
+        "wrist_pitch_l": -0.0004615529132375673,
+        "shoulder_r": 2.084670549190581e-05,
+        "elbow_r": 0.00037422386134565314,
+        "wrist_pitch_r": -0.00046155291323756695
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.05853463485212456,
+      "poses_sha256": "5ab680f8349c766a03e70cb8afd06066ff49ea5807de403963d1683fbfc8de49"
+    },
+    {
+      "index": 22,
+      "seq": 23,
+      "simulation_s": 0.92,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.049577856263307e-05,
+        "elbow_l": 0.0003743345176249729,
+        "wrist_pitch_l": -0.0004615498051645793,
+        "shoulder_r": 2.0495778562633454e-05,
+        "elbow_r": 0.00037433451762497217,
+        "wrist_pitch_r": -0.0004615498051645792
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.05771393617652638,
+      "poses_sha256": "bef22bb09ac706914699fac48a66966286342001c273ce2e6cb6c5ef377fa7b0"
+    },
+    {
+      "index": 23,
+      "seq": 24,
+      "simulation_s": 0.96,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.0103112362355416e-05,
+        "elbow_l": 0.0003744329217293506,
+        "wrist_pitch_l": -0.0004615482741140464,
+        "shoulder_r": 2.0103112362353922e-05,
+        "elbow_r": 0.0003744329217293477,
+        "wrist_pitch_r": -0.00046154827411404656
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.056881639918570946,
+      "poses_sha256": "8e9c1cde01d17b3685e44976687f3cf1b7f3adeacdf631494ae5a2da4847b091"
+    },
+    {
+      "index": 24,
+      "seq": 25,
+      "simulation_s": 1.0,
+      "specimen_xyz_m": [
+        0.061,
+        9.976333972411885e-20,
+        0.12999968233166753
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.968627090693884e-05,
+        "elbow_l": 0.0003745210337587843,
+        "wrist_pitch_l": -0.00046154790782030155,
+        "shoulder_r": 1.968627090693889e-05,
+        "elbow_r": 0.0003745210337587847,
+        "wrist_pitch_r": -0.0004615479078203013
+      },
+      "clearance_m": -3.1766833245849835e-07,
+      "body_pitch_deg": -0.05605239250816248,
+      "poses_sha256": "d6ba31c6ef2b6ee35058d0f9189db0f80f91b3c48338fbc4414fe7759c33c115"
+    },
+    {
+      "index": 25,
+      "seq": 26,
+      "simulation_s": 1.04,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.9257847177975726e-05,
+        "elbow_l": 0.0003746002216618123,
+        "wrist_pitch_l": -0.0004615483983072198,
+        "shoulder_r": 1.9257847177977447e-05,
+        "elbow_r": 0.0003746002216618155,
+        "wrist_pitch_r": -0.0004615483983072198
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.0552368563656726,
+      "poses_sha256": "ff39d038cdfc9d1d394a793e0647d37371b52bccb94631b97d74e925a5ab7379"
+    },
+    {
+      "index": 26,
+      "seq": 27,
+      "simulation_s": 1.08,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.8827155038805383e-05,
+        "elbow_l": 0.0003746720155239839,
+        "wrist_pitch_l": -0.0004615494900260998,
+        "shoulder_r": 1.8827155038806694e-05,
+        "elbow_r": 0.00037467201552398617,
+        "wrist_pitch_r": -0.00046154949002609957
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.05444306799183976,
+      "poses_sha256": "95aa61344212b81a97f4dbd5c441e70ee1ad134b6057fa97166e16c170bf532a"
+    },
+    {
+      "index": 27,
+      "seq": 28,
+      "simulation_s": 1.12,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 1.840079245382216e-05,
+        "elbow_l": 0.0003747372804915529,
+        "wrist_pitch_l": -0.0004615510213426367,
+        "shoulder_r": 1.840079245382153e-05,
+        "elbow_r": 0.000374737280491552,
+        "wrist_pitch_r": -0.0004615510213426365
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.05367683306628054,
+      "poses_sha256": "6f47ba23fbd7e9e956a0d9f358572071874b58f3c1faa2ac0511266042ac6d30"
+    },
+    {
+      "index": 28,
+      "seq": 29,
+      "simulation_s": 1.16,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -6.661371400856402e-05,
+        "elbow_l": 0.0004452865222226441,
+        "wrist_pitch_l": -0.0004439188943943768,
+        "shoulder_r": -6.661371400858357e-05,
+        "elbow_r": 0.0004452865222226468,
+        "wrist_pitch_r": -0.000443918894394361
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.0533549281124639,
+      "poses_sha256": "803ccaf1fe5dedca0bf193d512163d6e8efbdc780c18648dd17c83d9c6ed862c"
+    },
+    {
+      "index": 29,
+      "seq": 30,
+      "simulation_s": 1.2,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00019413076339111206,
+        "elbow_l": 0.0006017738584828716,
+        "wrist_pitch_l": -0.00038085148528412287,
+        "shoulder_r": -0.00019413076339112387,
+        "elbow_r": 0.0006017738584828525,
+        "wrist_pitch_r": -0.00038085148528409424
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.058628432557365794,
+      "poses_sha256": "5aaa6910b6fc7973c778ee25cf6d28c8b9b18b5e641d649f22c7b2ef3aab5ddd"
+    },
+    {
+      "index": 30,
+      "seq": 31,
+      "simulation_s": 1.24,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00019890969502620167,
+        "elbow_l": 0.0006419075989312268,
+        "wrist_pitch_l": -0.0003536353674161291,
+        "shoulder_r": -0.00019890969502639526,
+        "elbow_r": 0.0006419075989312571,
+        "wrist_pitch_r": -0.00035363536741596857
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.062159531777718706,
+      "poses_sha256": "27f2c00bc010f15497d55ae152b21d8fea4f2830863c8247ecdc7af52b4d7309"
+    },
+    {
+      "index": 31,
+      "seq": 32,
+      "simulation_s": 1.28,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00017005194785742363,
+        "elbow_l": 0.0005814067720486668,
+        "wrist_pitch_l": -0.00038610911692888025,
+        "shoulder_r": -0.0001700519478575755,
+        "elbow_r": 0.0005814067720489341,
+        "wrist_pitch_r": -0.0003861091169290024
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.058539944556090025,
+      "poses_sha256": "28356a653bba3b2ed80878d50716e63bb9e0588a76d7226b61426cbba96295fa"
+    },
+    {
+      "index": 32,
+      "seq": 33,
+      "simulation_s": 1.32,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.0001192112220847106,
+        "elbow_l": 0.0004448186339309386,
+        "wrist_pitch_l": -0.0004650202288393609,
+        "shoulder_r": -0.00011921122208498761,
+        "elbow_r": 0.00044481863393130565,
+        "wrist_pitch_r": -0.00046502022883945586
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.04910599237036429,
+      "poses_sha256": "cb782ff0c2ce8c57c94a39789af447f706c6c7fce125ef95c57396b5a74a3d74"
+    },
+    {
+      "index": 33,
+      "seq": 34,
+      "simulation_s": 1.36,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -6.814735167244225e-05,
+        "elbow_l": 0.000274723407616228,
+        "wrist_pitch_l": -0.0005680130925674575,
+        "shoulder_r": -6.814735167271712e-05,
+        "elbow_r": 0.0002747234076165381,
+        "wrist_pitch_r": -0.0005680130925674974
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.036385019356992634,
+      "poses_sha256": "416ec02149049e4578cd2bcc8994022db3303192356ec409b743600300acafd3"
+    },
+    {
+      "index": 34,
+      "seq": 35,
+      "simulation_s": 1.4,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -2.94080518389215e-05,
+        "elbow_l": 0.0001161558656556719,
+        "wrist_pitch_l": -0.000667403964927298,
+        "shoulder_r": -2.9408051839182175e-05,
+        "elbow_r": 0.00011615586565562912,
+        "wrist_pitch_r": -0.0006674039649269974
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.02382453092070844,
+      "poses_sha256": "b79be9c95d2def0d7d3436b6b9172b751b8926c63e6c2dc79043a4a2ed0ffe49"
+    },
+    {
+      "index": 35,
+      "seq": 36,
+      "simulation_s": 1.44,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -9.469455306154917e-06,
+        "elbow_l": 6.811739132284238e-06,
+        "wrist_pitch_l": -0.0007385400810994851,
+        "shoulder_r": -9.46945530640721e-06,
+        "elbow_r": 6.811739132281658e-06,
+        "wrist_pitch_r": -0.0007385400810992351
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.014625861885162595,
+      "poses_sha256": "3f2b5f57fad3217c45b217315ff3bcd43e9be2e68e9a2feee923a1e524736f2f"
+    },
+    {
+      "index": 36,
+      "seq": 37,
+      "simulation_s": 1.48,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -1.0426718943661057e-05,
+        "elbow_l": -3.093757605512775e-05,
+        "wrist_pitch_l": -0.0007661684378223736,
+        "shoulder_r": -1.0426718943747055e-05,
+        "elbow_r": -3.093757605546667e-05,
+        "wrist_pitch_r": -0.0007661684378219507
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.010870580883929917,
+      "poses_sha256": "f87c7f02e0ba7c6ed57535b68d3b1cd05d1817cdda749cdfeb95acaa7909098a"
+    },
+    {
+      "index": 37,
+      "seq": 38,
+      "simulation_s": 1.52,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -2.4794049580159853e-05,
+        "elbow_l": 5.504657878574139e-06,
+        "wrist_pitch_l": -0.0007455083169095566,
+        "shoulder_r": -2.4794049580444927e-05,
+        "elbow_r": 5.5046578782675894e-06,
+        "wrist_pitch_r": -0.0007455083169089676
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.013272936985149336,
+      "poses_sha256": "128197610ad01526804ec8aa720d4b487f3791b5aae4f3a0055b259f413f09d6"
+    },
+    {
+      "index": 38,
+      "seq": 39,
+      "simulation_s": 1.56,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -5.998030827820817e-05,
+        "elbow_l": 0.00010281549037730351,
+        "wrist_pitch_l": -0.0006890713927715304,
+        "shoulder_r": -5.9980308278496804e-05,
+        "elbow_r": 0.0001028154903772086,
+        "wrist_pitch_r": -0.0006890713927711432
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.020065690885987034,
+      "poses_sha256": "ded15002303aa2d781d8d69cc1fd958e3834ce043716d2140023c184425df765"
+    },
+    {
+      "index": 39,
+      "seq": 40,
+      "simulation_s": 1.6,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -5.572039040548227e-05,
+        "elbow_l": 0.0002105926056318026,
+        "wrist_pitch_l": -0.000609458522048395,
+        "shoulder_r": -5.572039040525856e-05,
+        "elbow_r": 0.00021059260563133014,
+        "wrist_pitch_r": -0.0006094585220481414
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.031045136032794393,
+      "poses_sha256": "12cc72e4c61679e5a18e949b2ad8fa090477b15ac763910954f11caeafca7d9b"
+    },
+    {
+      "index": 40,
+      "seq": 41,
+      "simulation_s": 1.64,
+      "specimen_xyz_m": [
+        0.061,
+        2.504934819857052e-19,
+        0.12999999007578378
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.00017743703381437558,
+        "elbow_l": 0.00018881566963894244,
+        "wrist_pitch_l": -0.0005331650030603801,
+        "shoulder_r": 0.00017743703381436685,
+        "elbow_r": 0.00018881566963909098,
+        "wrist_pitch_r": -0.0005331650030605168
+      },
+      "clearance_m": -9.924216212708892e-09,
+      "body_pitch_deg": -0.047522854959169074,
+      "poses_sha256": "b6f700bdd56337f6953dbd28cd200817d7fa4e7e4640878f4f373c30d4cfb2cc"
+    },
+    {
+      "index": 41,
+      "seq": 42,
+      "simulation_s": 1.68,
+      "specimen_xyz_m": [
+        0.061005909825861085,
+        1.2486430940817874e-17,
+        0.13000626040338023
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0008554593420730523,
+        "elbow_l": -0.00025792139970646756,
+        "wrist_pitch_l": -3.078318380618541e-05,
+        "shoulder_r": 0.0008554593420729034,
+        "elbow_r": -0.00025792139970638023,
+        "wrist_pitch_r": -3.0783183806152976e-05
+      },
+      "clearance_m": -9.080539056793846e-09,
+      "body_pitch_deg": -0.0629458196790988,
+      "poses_sha256": "f63995b149e955b2421e2004c3207df48e3befba7e4a81f94eb7a3a8f263d64c"
+    },
+    {
+      "index": 42,
+      "seq": 43,
+      "simulation_s": 1.72,
+      "specimen_xyz_m": [
+        0.06107604756027932,
+        -7.076271853561158e-18,
+        0.13005818014155074
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0024149316747088838,
+        "elbow_l": -0.0020834946013427143,
+        "wrist_pitch_l": 0.0038935479298236662,
+        "shoulder_r": 0.0024149316747123996,
+        "elbow_r": -0.002083494601352951,
+        "wrist_pitch_r": 0.0038935479298425535
+      },
+      "clearance_m": -7.4022747792446e-09,
+      "body_pitch_deg": -0.05180404631996681,
+      "poses_sha256": "4689927bdc5c6d1b856721b91af4eaab1195cb23dd52a0f2e4493d9e2d7b915d"
+    },
+    {
+      "index": 43,
+      "seq": 44,
+      "simulation_s": 1.76,
+      "specimen_xyz_m": [
+        0.06121499877263638,
+        -2.4837040043545645e-16,
+        0.13013146098464462
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004448969282410964,
+        "elbow_l": -0.004937362995625076,
+        "wrist_pitch_l": 0.009194571003412496,
+        "shoulder_r": 0.004448969282413861,
+        "elbow_r": -0.004937362995633097,
+        "wrist_pitch_r": 0.009194571003429778
+      },
+      "clearance_m": -4.0368408615876206e-09,
+      "body_pitch_deg": 0.004084596269129858,
+      "poses_sha256": "627875040f440bd790b7250a8a4a54d4767a158b7e59353f83ff9100fbd9eca1"
+    },
+    {
+      "index": 44,
+      "seq": 45,
+      "simulation_s": 1.8,
+      "specimen_xyz_m": [
+        0.06142353510723522,
+        -3.284183752895337e-16,
+        0.13021889816198307
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.006835822801664971,
+        "elbow_l": -0.008522183863393804,
+        "wrist_pitch_l": 0.01544400459830866,
+        "shoulder_r": 0.006835822801667456,
+        "elbow_r": -0.008522183863400349,
+        "wrist_pitch_r": 0.015444004598324878
+      },
+      "clearance_m": -2.922930114612754e-07,
+      "body_pitch_deg": 0.09064562970176708,
+      "poses_sha256": "d8d4ad984cd60e679e5f9f1db7d9948c9bebe7dc2da65c06b020c9ce2c5fba23"
+    },
+    {
+      "index": 45,
+      "seq": 46,
+      "simulation_s": 1.84,
+      "specimen_xyz_m": [
+        0.06171505909803815,
+        -3.2153990344807514e-16,
+        0.1303216174683337
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.009582014948239473,
+        "elbow_l": -0.01266712154323269,
+        "wrist_pitch_l": 0.022844233162432233,
+        "shoulder_r": 0.009582014948241683,
+        "elbow_r": -0.012667121543238256,
+        "wrist_pitch_r": 0.022844233162447738
+      },
+      "clearance_m": -1.8969318200945384e-07,
+      "body_pitch_deg": 0.1890113897332663,
+      "poses_sha256": "99cff299cd469713f4b8258006b2fcdc6f1b8040d3a77292ff112e60724a124f"
+    },
+    {
+      "index": 46,
+      "seq": 47,
+      "simulation_s": 1.88,
+      "specimen_xyz_m": [
+        0.062193811142591184,
+        1.5219749046661624e-15,
+        0.13053685398210876
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.013406475031825715,
+        "elbow_l": -0.018868162179511684,
+        "wrist_pitch_l": 0.028641466751318248,
+        "shoulder_r": 0.013406475031830309,
+        "elbow_r": -0.018868162179500554,
+        "wrist_pitch_r": 0.02864146675131435
+      },
+      "clearance_m": 0.0001459190498646068,
+      "body_pitch_deg": 0.29243140618422153,
+      "poses_sha256": "de08e64abdb5e39b9c72269db741c7eea736e22ce064b2d22be57ab91d240ff9"
+    },
+    {
+      "index": 47,
+      "seq": 48,
+      "simulation_s": 1.92,
+      "specimen_xyz_m": [
+        0.06276617231845621,
+        9.152658459959727e-16,
+        0.13113676387184384
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0158963379700118,
+        "elbow_l": -0.02758935622740132,
+        "wrist_pitch_l": 0.036066309773099985,
+        "shoulder_r": 0.01589633797001551,
+        "elbow_r": -0.027589356227393703,
+        "wrist_pitch_r": 0.03606630977310046
+      },
+      "clearance_m": 0.0007082920499125872,
+      "body_pitch_deg": 0.38714694346336337,
+      "poses_sha256": "808ced6be8c8e9a2ff778e2cadecece2dbc8231367c5d41dbaf948b0d60f1307"
+    },
+    {
+      "index": 48,
+      "seq": 49,
+      "simulation_s": 1.96,
+      "specimen_xyz_m": [
+        0.06336119380060244,
+        4.3897119022729843e-16,
+        0.132121559557132
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.017144884410274893,
+        "elbow_l": -0.038027659303262296,
+        "wrist_pitch_l": 0.04423608715994556,
+        "shoulder_r": 0.017144884410277998,
+        "elbow_r": -0.03802765930325708,
+        "wrist_pitch_r": 0.04423608715994898
+      },
+      "clearance_m": 0.0017059774546221845,
+      "body_pitch_deg": 0.3895420394447703,
+      "poses_sha256": "963edeb7c2786590a664a16396d692c9740aac8edf1f0a3aa3c676f45bd4a8c7"
+    },
+    {
+      "index": 49,
+      "seq": 50,
+      "simulation_s": 2.0,
+      "specimen_xyz_m": [
+        0.06400874897738179,
+        -2.1465300599666067e-17,
+        0.13334210356462983
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.018190225491152866,
+        "elbow_l": -0.04944211441287506,
+        "wrist_pitch_l": 0.05304026805842222,
+        "shoulder_r": 0.018190225491155586,
+        "elbow_r": -0.04944211441287144,
+        "wrist_pitch_r": 0.05304026805842761
+      },
+      "clearance_m": 0.0029710952562605475,
+      "body_pitch_deg": 0.2857249698699609,
+      "poses_sha256": "b5671873ed96335781a767652ede59fe129d31cf88058c6f30562ef4ef59f013"
+    },
+    {
+      "index": 50,
+      "seq": 51,
+      "simulation_s": 2.04,
+      "specimen_xyz_m": [
+        0.06474004774053525,
+        -4.839494973599773e-16,
+        0.13466986500592953
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.019480187414213805,
+        "elbow_l": -0.06132995772945857,
+        "wrist_pitch_l": 0.06244999404245234,
+        "shoulder_r": 0.019480187414217587,
+        "elbow_r": -0.06132995772944355,
+        "wrist_pitch_r": 0.062449994042444966
+      },
+      "clearance_m": 0.0043550226377508106,
+      "body_pitch_deg": 0.11072910220074086,
+      "poses_sha256": "3e6d8d7ed76a342ab1363d4ed51277544bbae43896e072273ab86f2cfb5ea668"
+    },
+    {
+      "index": 51,
+      "seq": 52,
+      "simulation_s": 2.08,
+      "specimen_xyz_m": [
+        0.0655715811342972,
+        -9.55626989193457e-16,
+        0.13604920398587544
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.021077080769637324,
+        "elbow_l": -0.07367440657960056,
+        "wrist_pitch_l": 0.07241658699408983,
+        "shoulder_r": 0.021077080769640485,
+        "elbow_r": -0.073674406579589,
+        "wrist_pitch_r": 0.0724165869940866
+      },
+      "clearance_m": 0.0057914990897263985,
+      "body_pitch_deg": -0.09098148658400015,
+      "poses_sha256": "375e62ccb88fc14b714cce066d1e0cea3d3fbd0ae503531461b24bfa4db8443e"
+    },
+    {
+      "index": 52,
+      "seq": 53,
+      "simulation_s": 2.12,
+      "specimen_xyz_m": [
+        0.06649881629692761,
+        -1.4333328191886548e-15,
+        0.1374630317493078
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.022881563837941623,
+        "elbow_l": -0.08657550850197997,
+        "wrist_pitch_l": 0.08288629484593894,
+        "shoulder_r": 0.02288156383794438,
+        "elbow_r": -0.08657550850197072,
+        "wrist_pitch_r": 0.08288629484593853
+      },
+      "clearance_m": 0.007259098150148358,
+      "body_pitch_deg": -0.2862545731585581,
+      "poses_sha256": "f49ae56bb06862875b25bd21b91fa3a108e1c4de042132865e0a2fa9130b00ca"
+    },
+    {
+      "index": 53,
+      "seq": 54,
+      "simulation_s": 2.16,
+      "specimen_xyz_m": [
+        0.06750421235244226,
+        -1.918944694700931e-15,
+        0.1389006658660521
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.024808206932946834,
+        "elbow_l": -0.10004237959977681,
+        "wrist_pitch_l": 0.09380997460847995,
+        "shoulder_r": 0.02480820693294931,
+        "elbow_r": -0.10004237959976911,
+        "wrist_pitch_r": 0.09380997460848142
+      },
+      "clearance_m": 0.00874492707097918,
+      "body_pitch_deg": -0.45754026776969775,
+      "poses_sha256": "16afd1a521d0d8ee36abb68b6ed072948b2fcabb5e4e9c4c555c3b1021f867e9"
+    },
+    {
+      "index": 54,
+      "seq": 55,
+      "simulation_s": 2.2,
+      "specimen_xyz_m": [
+        0.06856625829095188,
+        -2.4142443237084493e-15,
+        0.14035131961966682
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.026824092942983088,
+        "elbow_l": -0.1140097015667614,
+        "wrist_pitch_l": 0.10514196996522032,
+        "shoulder_r": 0.026824092942985354,
+        "elbow_r": -0.11400970156675468,
+        "wrist_pitch_r": 0.10514196996522304
+      },
+      "clearance_m": 0.01023686268879348,
+      "body_pitch_deg": -0.5985756165910034,
+      "poses_sha256": "adc4d9f0d4b88b36becd2de87bd0ada0f9b02e89400100c35c044230713f9ff5"
+    },
+    {
+      "index": 55,
+      "seq": 56,
+      "simulation_s": 2.24,
+      "specimen_xyz_m": [
+        0.06966366833001193,
+        -2.9162707784359415e-15,
+        0.14180833137473314
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.028917152596277102,
+        "elbow_l": -0.1284059624810376,
+        "wrist_pitch_l": 0.11683681744905107,
+        "shoulder_r": 0.028917152596279198,
+        "elbow_r": -0.12840596248103153,
+        "wrist_pitch_r": 0.11683681744905465
+      },
+      "clearance_m": 0.011727991480522448,
+      "body_pitch_deg": -0.7092992000873093,
+      "poses_sha256": "c9093a42a30c60b59488f9f522b1b44d3d0f435211bd6f2739664e46e051f012"
+    },
+    {
+      "index": 56,
+      "seq": 57,
+      "simulation_s": 2.28,
+      "specimen_xyz_m": [
+        0.07077658463940087,
+        -3.4298434477119163e-15,
+        0.1432706552826735
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.03107163585346326,
+        "elbow_l": -0.1431791067008467,
+        "wrist_pitch_l": 0.12884815595800447,
+        "shoulder_r": 0.031071635853465205,
+        "elbow_r": -0.14317910670084105,
+        "wrist_pitch_r": 0.12884815595800858
+      },
+      "clearance_m": 0.013218088119195143,
+      "body_pitch_deg": -0.7928054386226568,
+      "poses_sha256": "b7614b3c74903a46b3b7d0f99a67679cc164c2630cb5008af9c9ed3131e00541"
+    },
+    {
+      "index": 57,
+      "seq": 58,
+      "simulation_s": 2.32,
+      "specimen_xyz_m": [
+        0.07188729113462697,
+        -3.950907254857884e-15,
+        0.14474018661368465
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.033267502889942735,
+        "elbow_l": -0.15828637450398633,
+        "wrist_pitch_l": 0.1411292950275939,
+        "shoulder_r": 0.03326750288994458,
+        "elbow_r": -0.15828637450398098,
+        "wrist_pitch_r": 0.14112929502759852
+      },
+      "clearance_m": 0.014710439420160648,
+      "body_pitch_deg": -0.8537634743581187,
+      "poses_sha256": "42180a325f0ff1b6e971135ca5f84f3b5c2657920dc776545a6b6744dd97049c"
+    },
+    {
+      "index": 58,
+      "seq": 59,
+      "simulation_s": 2.36,
+      "specimen_xyz_m": [
+        0.07298098640621954,
+        -4.479031767218235e-15,
+        0.1462185988203388
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.03548793369546645,
+        "elbow_l": -0.17368093758584346,
+        "wrist_pitch_l": 0.15363383676125644,
+        "shoulder_r": 0.03548793369546746,
+        "elbow_r": -0.17368093758582154,
+        "wrist_pitch_r": 0.1536338367612449
+      },
+      "clearance_m": 0.01620813555847736,
+      "body_pitch_deg": -0.8973313693714347,
+      "poses_sha256": "c99fab92a9b7fd286dc8a4d64bbd912b1049a29064efd9a114c56ca334ac22e1"
+    },
+    {
+      "index": 59,
+      "seq": 60,
+      "simulation_s": 2.4,
+      "specimen_xyz_m": [
+        0.07404618305898529,
+        -5.014432888956385e-15,
+        0.14770587163848764
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.037722433276883904,
+        "elbow_l": -0.1893088460038337,
+        "wrist_pitch_l": 0.16631576846913568,
+        "shoulder_r": 0.03772243327688476,
+        "elbow_r": -0.18930884600381587,
+        "wrist_pitch_r": 0.16631576846912832
+      },
+      "clearance_m": 0.017699437491670633,
+      "body_pitch_deg": -0.9282976327878985,
+      "poses_sha256": "f3f7cc8855360a8ed4366e5173140de9cbd0c615ad6800faaafc096b5d6d2a16"
+    },
+    {
+      "index": 60,
+      "seq": 61,
+      "simulation_s": 2.44,
+      "specimen_xyz_m": [
+        0.0750745288517366,
+        -5.554505502234235e-15,
+        0.14920026615141704
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.03996488788894959,
+        "elbow_l": -0.20511232849436567,
+        "wrist_pitch_l": 0.17912926787528813,
+        "shoulder_r": 0.039964887888950355,
+        "elbow_r": -0.20511232849435057,
+        "wrist_pitch_r": 0.1791292678752835
+      },
+      "clearance_m": 0.01917850603808549,
+      "body_pitch_deg": -0.9505616321054396,
+      "poses_sha256": "c2e25a5b28a61489cdecbc8f7e9efc6b89330853a5c952d3845ea8f959c9e36d"
+    },
+    {
+      "index": 61,
+      "seq": 62,
+      "simulation_s": 2.48,
+      "specimen_xyz_m": [
+        0.07606026328663733,
+        -6.1010871622413814e-15,
+        0.15069877256491243
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.04221059322422504,
+        "elbow_l": -0.22103300215990937,
+        "wrist_pitch_l": 0.19202853650159768,
+        "shoulder_r": 0.04221059322422568,
+        "elbow_r": -0.22103300215989619,
+        "wrist_pitch_r": 0.19202853650159488
+      },
+      "clearance_m": 0.020662691885739687,
+      "body_pitch_deg": -0.9669909780631026,
+      "poses_sha256": "342d0e3ecebc0be82cb3b757647a982eca600187bf520e473a1eb1e6d7fca335"
+    },
+    {
+      "index": 62,
+      "seq": 63,
+      "simulation_s": 2.52,
+      "specimen_xyz_m": [
+        0.07699961060946667,
+        -6.650890708044519e-15,
+        0.15219748562030552
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.044454628690229606,
+        "elbow_l": -0.23701291463727628,
+        "wrist_pitch_l": 0.20496774746014643,
+        "shoulder_r": 0.04445462869023013,
+        "elbow_r": -0.23701291463726426,
+        "wrist_pitch_r": 0.20496774746014484
+      },
+      "clearance_m": 0.022147726485516522,
+      "body_pitch_deg": -0.9795345202053576,
+      "poses_sha256": "e39982241719cf4422abc888d2fe07a7e3101a7157f82487658233a264092aad"
+    },
+    {
+      "index": 63,
+      "seq": 64,
+      "simulation_s": 2.56,
+      "specimen_xyz_m": [
+        0.077890270938506,
+        -7.203399593633849e-15,
+        0.15369184682208464
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.04669151284237236,
+        "elbow_l": -0.25299437200891084,
+        "wrist_pitch_l": 0.21790105268503313,
+        "shoulder_r": 0.04669151284237279,
+        "elbow_r": -0.2529943720088995,
+        "wrist_pitch_r": 0.21790105268503232
+      },
+      "clearance_m": 0.023628844385718523,
+      "body_pitch_deg": -0.9894322728360717,
+      "poses_sha256": "33af64dfd288c8268bfdf7511aec174ef79c17e2caa27964b4859294eda886b0"
+    },
+    {
+      "index": 64,
+      "seq": 65,
+      "simulation_s": 2.6,
+      "specimen_xyz_m": [
+        0.07873103540029439,
+        -7.755876502848041e-15,
+        0.15517683927286186
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.04891530316949831,
+        "elbow_l": -0.26891970277531246,
+        "wrist_pitch_l": 0.2307825932501148,
+        "shoulder_r": 0.0489153031694986,
+        "elbow_r": -0.26891970277530164,
+        "wrist_pitch_r": 0.2307825932501146
+      },
+      "clearance_m": 0.025100933630321287,
+      "body_pitch_deg": -0.9974217630187733,
+      "poses_sha256": "efc774b7f1ed40ca7980fecb4dde471e3ca0446d2d7523388e71f8fd16ee6141"
+    },
+    {
+      "index": 65,
+      "seq": 66,
+      "simulation_s": 2.64,
+      "specimen_xyz_m": [
+        0.07952150121280806,
+        -8.303745997382073e-15,
+        0.15664717172992015
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.051119665984421095,
+        "elbow_l": -0.28473128039726653,
+        "wrist_pitch_l": 0.24356649864748528,
+        "shoulder_r": 0.051119665984421206,
+        "elbow_r": -0.2847312803972562,
+        "wrist_pitch_r": 0.24356649864748545
+      },
+      "clearance_m": 0.026558680698842402,
+      "body_pitch_deg": -1.0039056955428858,
+      "poses_sha256": "cd14885c0d6c566c5d500182e6b7e4acc3134d607eb83558dede7692fdf6196d"
+    },
+    {
+      "index": 66,
+      "seq": 67,
+      "simulation_s": 2.68,
+      "specimen_xyz_m": [
+        0.08026186481926442,
+        -8.859474664210677e-15,
+        0.158097435218081
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0532978782419374,
+        "elbow_l": -0.3003716439557429,
+        "wrist_pitch_l": 0.25620688286903803,
+        "shoulder_r": 0.05329787824193487,
+        "elbow_r": -0.3003716439557177,
+        "wrist_pitch_r": 0.2562068828690256
+      },
+      "clearance_m": 0.027996695515769,
+      "body_pitch_deg": -1.0090786704047592,
+      "poses_sha256": "8b816699fbf0c6002a1a220f929ab794556f5ae4b61c3a486b280de3b7e9141c"
+    },
+    {
+      "index": 67,
+      "seq": 68,
+      "simulation_s": 2.72,
+      "specimen_xyz_m": [
+        0.08095277985766011,
+        -9.412980006184768e-15,
+        0.1595222130241994
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.05544284868255727,
+        "elbow_l": -0.31578355701343613,
+        "wrist_pitch_l": 0.26865784398815973,
+        "shoulder_r": 0.055442848682555015,
+        "elbow_r": -0.31578355701341415,
+        "wrist_pitch_r": 0.2686578439881504
+      },
+      "clearance_m": 0.029409599448009666,
+      "body_pitch_deg": -1.0130183399569765,
+      "poses_sha256": "1398e66d65799de51171422c91e8a4772c835f10b97fbf5974f15cd170768e68"
+    },
+    {
+      "index": 68,
+      "seq": 69,
+      "simulation_s": 2.76,
+      "specimen_xyz_m": [
+        0.0815952673739209,
+        -9.963327450820893e-15,
+        0.1609161447396338
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.05754718833889325,
+        "elbow_l": -0.33090998620913603,
+        "wrist_pitch_l": 0.28087346725117457,
+        "shoulder_r": 0.05754718833889116,
+        "elbow_r": -0.3309099862091163,
+        "wrist_pitch_r": 0.28087346725116713
+      },
+      "clearance_m": 0.03079207630190972,
+      "body_pitch_deg": -1.0157463524792925,
+      "poses_sha256": "6fd40b13de9eac3801c43b12c901431dcb45c3992f3dfb34989c6cf49a3183ba"
+    },
+    {
+      "index": 69,
+      "seq": 70,
+      "simulation_s": 2.8,
+      "specimen_xyz_m": [
+        0.08219066330109,
+        -1.0515093878842846e-14,
+        0.16227395782126808
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.059603301971410866,
+        "elbow_l": -0.3456940494769876,
+        "wrist_pitch_l": 0.2928078290117044,
+        "shoulder_r": 0.05960330197140883,
+        "elbow_r": -0.3456940494769692,
+        "wrist_pitch_r": 0.2928078290116983
+      },
+      "clearance_m": 0.032138897304470476,
+      "body_pitch_deg": -1.017264872364419,
+      "poses_sha256": "4f9cffbba206fb09559d98c5951472f4ec165817a7bb718b6719dc066a035676"
+    },
+    {
+      "index": 70,
+      "seq": 71,
+      "simulation_s": 2.84,
+      "specimen_xyz_m": [
+        0.08274058852114054,
+        -1.105851849851545e-14,
+        0.16359048060746317
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06160346671391872,
+        "elbow_l": -0.3600789728483675,
+        "wrist_pitch_l": 0.3044149997566993,
+        "shoulder_r": 0.06160346671391278,
+        "elbow_r": -0.3600789728483314,
+        "wrist_pitch_r": 0.3044149997566791
+      },
+      "clearance_m": 0.03344493139803792,
+      "body_pitch_deg": -1.0175754288462289,
+      "poses_sha256": "bb25933fdcb9fabd1094e96034f5ae802ca49c98bdabd767bc05b1cbb6c3a933"
+    },
+    {
+      "index": 71,
+      "seq": 72,
+      "simulation_s": 2.88,
+      "specimen_xyz_m": [
+        0.08324693012868696,
+        -1.160110340940279e-14,
+        0.16486064582188537
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06353988495686252,
+        "elbow_l": -0.3740080651764239,
+        "wrist_pitch_l": 0.3156490459599832,
+        "shoulder_r": 0.06353988495685732,
+        "elbow_r": -0.37400806517639257,
+        "wrist_pitch_r": 0.3156490459599673
+      },
+      "clearance_m": 0.03470514800853067,
+      "body_pitch_deg": -1.0166867377849897,
+      "poses_sha256": "58b2d3b8e7f4813803ae29f644a00a8378f677d59ea52481717760bb6e41d9c1"
+    },
+    {
+      "index": 72,
+      "seq": 73,
+      "simulation_s": 2.92,
+      "specimen_xyz_m": [
+        0.08371182658797238,
+        -1.2143072273300255e-14,
+        0.16607948920956028
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06540471486676382,
+        "elbow_l": -0.38742470513099864,
+        "wrist_pitch_l": 0.3264640311488271,
+        "shoulder_r": 0.06540471486675911,
+        "elbow_r": -0.3874247051309706,
+        "wrist_pitch_r": 0.3264640311488141
+      },
+      "clearance_m": 0.03591461581783428,
+      "body_pitch_deg": -1.0146167681149763,
+      "poses_sha256": "c45069228c43598b269de6d5ad40795191d4de92afed87c1470b03a270e67cc3"
+    },
+    {
+      "index": 73,
+      "seq": 74,
+      "simulation_s": 2.96,
+      "specimen_xyz_m": [
+        0.08413765269129655,
+        -1.2680082142120612e-14,
+        0.1672421455396551
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06719008645519609,
+        "elbow_l": -0.40027233399586254,
+        "wrist_pitch_l": 0.3368140165490909,
+        "shoulder_r": 0.06719008645519166,
+        "elbow_r": -0.4002723339958366,
+        "wrist_pitch_r": 0.3368140165490798
+      },
+      "clearance_m": 0.037068499166381136,
+      "body_pitch_deg": -1.0113924892764286,
+      "poses_sha256": "e2f443ec3f95360651364e09418ee53adbe2c46a73e578fea5566b69f3a4c0ea"
+    },
+    {
+      "index": 74,
+      "seq": 75,
+      "simulation_s": 3.0,
+      "specimen_xyz_m": [
+        0.08452700227474282,
+        -1.3211826495884272e-14,
+        0.1683438430367875
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06888810934954243,
+        "elbow_l": -0.4124944510508112,
+        "wrist_pitch_l": 0.3466530614989556,
+        "shoulder_r": 0.06888810934953812,
+        "elbow_r": -0.4124944510507867,
+        "wrist_pitch_r": 0.3466530614989458
+      },
+      "clearance_m": 0.03816205283945351,
+      "body_pitch_deg": -1.0070491644998194,
+      "poses_sha256": "a3791939b80e34deff0478cc80e72369da7b03538dd9df5e149cd41a5c491ada"
+    },
+    {
+      "index": 75,
+      "seq": 76,
+      "simulation_s": 3.04,
+      "specimen_xyz_m": [
+        0.0848826678451114,
+        -1.3734638710668725e-14,
+        0.16937989659468858
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07049087602221933,
+        "elbow_l": -0.42403461018518807,
+        "wrist_pitch_l": 0.3559352237268683,
+        "shoulder_r": 0.07049087602221504,
+        "elbow_r": -0.4240346101851645,
+        "wrist_pitch_r": 0.35593522372685965
+      },
+      "clearance_m": 0.03919061547269975,
+      "body_pitch_deg": -1.0016299965965514,
+      "poses_sha256": "87c9dfc9f9439426e2afcf5bd0753e478699046aa7b699ce0c318e37722d4af2"
+    },
+    {
+      "index": 76,
+      "seq": 77,
+      "simulation_s": 3.08,
+      "specimen_xyz_m": [
+        0.08520761695221925,
+        -1.4257148792049455e-14,
+        0.17034569964158294
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07199046295262154,
+        "elbow_l": -0.4348364166529678,
+        "wrist_pitch_l": 0.3646145595698939,
+        "shoulder_r": 0.07199046295261724,
+        "elbow_r": -0.43483641665294465,
+        "wrist_pitch_r": 0.36461455956988587
+      },
+      "clearance_m": 0.04014960145049848,
+      "body_pitch_deg": -0.9951863186944117,
+      "poses_sha256": "2b7ae993f2dbab7a38b72d4656a15f9c636dc9fcc0f515dc7e43ceeb7c003e61"
+    },
+    {
+      "index": 77,
+      "seq": 78,
+      "simulation_s": 3.12,
+      "specimen_xyz_m": [
+        0.08550496548196147,
+        -1.477403921893346e-14,
+        0.17123671427958048
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07337893157200069,
+        "elbow_l": -0.4448435228162566,
+        "wrist_pitch_l": 0.3726451242023904,
+        "shoulder_r": 0.07337893157199636,
+        "elbow_r": -0.44484352281623374,
+        "wrist_pitch_r": 0.37264512420238277
+      },
+      "clearance_m": 0.041034490989546674,
+      "body_pitch_deg": -0.9877782067660678,
+      "poses_sha256": "6de37ed31601309360d078bbd46ca3e67817d8131e152bf16c5ef6b9fd2910c3"
+    },
+    {
+      "index": 78,
+      "seq": 79,
+      "simulation_s": 3.16,
+      "specimen_xyz_m": [
+        0.08577794814293009,
+        -1.5284430187788225e-14,
+        0.17204845930486765
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0746483302753644,
+        "elbow_l": -0.453999621969269,
+        "wrist_pitch_l": 0.3799809719263695,
+        "shoulder_r": 0.07464833027535467,
+        "elbow_r": -0.4539996219692268,
+        "wrist_pitch_r": 0.37998097192634744
+      },
+      "clearance_m": 0.041840818102836685,
+      "body_pitch_deg": -0.9794752633044578,
+      "poses_sha256": "38889dbfc6d8540e7a9f9b8268c80a15581714c46d09f6ce4016c1795294c270"
+    },
+    {
+      "index": 79,
+      "seq": 80,
+      "simulation_s": 3.2,
+      "specimen_xyz_m": [
+        0.086029886355348,
+        -1.5799353127799003e-14,
+        0.17277649585366553
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07579069815962992,
+        "elbow_l": -0.4622484398068224,
+        "wrist_pitch_l": 0.38657615654992916,
+        "shoulder_r": 0.07579069815962122,
+        "elbow_r": -0.462248439806785,
+        "wrist_pitch_r": 0.38657615654991057
+      },
+      "clearance_m": 0.04256415626436269,
+      "body_pitch_deg": -0.9703573119184001,
+      "poses_sha256": "702626e90fb0faf179c3193bd54a497c79c5177e0954b7b138d3d99b456ddfc2"
+    },
+    {
+      "index": 80,
+      "seq": 81,
+      "simulation_s": 3.24,
+      "specimen_xyz_m": [
+        0.08626415360654074,
+        -1.63080785910579e-14,
+        0.17341641061632804
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07679807060130898,
+        "elbow_l": -0.4695337235455547,
+        "wrist_pitch_l": 0.3923847318600102,
+        "shoulder_r": 0.07679807060130095,
+        "elbow_r": -0.4695337235455204,
+        "wrist_pitch_r": 0.392384731859994
+      },
+      "clearance_m": 0.04320010176522984,
+      "body_pitch_deg": -0.9605148004594405,
+      "poses_sha256": "23c625f0fd45fee5b9caebcace090d35dc996b5fad45c6919a07978318683c75"
+    },
+    {
+      "index": 81,
+      "seq": 82,
+      "simulation_s": 3.28,
+      "specimen_xyz_m": [
+        0.08648413817632533,
+        -1.6818172605349893e-14,
+        0.17396379675319198
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07766248642608972,
+        "elbow_l": -0.4757992289964829,
+        "wrist_pitch_l": 0.39736075218368944,
+        "shoulder_r": 0.07766248642608216,
+        "elbow_r": -0.47579922899645083,
+        "wrist_pitch_r": 0.39736075218367467
+      },
+      "clearance_m": 0.04374425491452219,
+      "body_pitch_deg": -0.950048795228056,
+      "poses_sha256": "65655d6dddbe00be751a18f6f89d342373040c212853fc08d3af18f40e6e9099"
+    },
+    {
+      "index": 82,
+      "seq": 83,
+      "simulation_s": 3.32,
+      "specimen_xyz_m": [
+        0.08669320299657875,
+        -1.7320565935845074e-14,
+        0.1744142328016629
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07837599624658213,
+        "elbow_l": -0.48098870603478394,
+        "wrist_pitch_l": 0.401458273027577,
+        "shoulder_r": 0.07837599624657485,
+        "elbow_r": -0.48098870603475297,
+        "wrist_pitch_r": 0.4014582730275634
+      },
+      "clearance_m": 0.04419219937064353,
+      "body_pitch_deg": -0.9390705315771377,
+      "poses_sha256": "8ee1c1d2db60a67466c8d80e85545bb82c9660a8d8fac46287dda5c6dcd3451b"
+    },
+    {
+      "index": 83,
+      "seq": 84,
+      "simulation_s": 3.36,
+      "specimen_xyz_m": [
+        0.08689464230668051,
+        -1.7826266124025313e-14,
+        0.17476325997933512
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07893067149456195,
+        "elbow_l": -0.4850458829704825,
+        "wrist_pitch_l": 0.40463135178356713,
+        "shoulder_r": 0.07893067149455478,
+        "elbow_r": -0.4850458829704523,
+        "wrist_pitch_r": 0.40463135178355436
+      },
+      "clearance_m": 0.04453947998802632,
+      "body_pitch_deg": -0.927700550233416,
+      "poses_sha256": "9ce99a73a6e9ed63ac90d4adf8e7a87b58b5bd0df48ec885950235c4d82b3821"
+    },
+    {
+      "index": 84,
+      "seq": 85,
+      "simulation_s": 3.4,
+      "specimen_xyz_m": [
+        0.08709163470046725,
+        -1.8327845327851768e-14,
+        0.17500635836883532
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07931861368983,
+        "elbow_l": -0.48791445033911446,
+        "wrist_pitch_l": 0.40683404848979815,
+        "shoulder_r": 0.07931861368981771,
+        "elbow_r": -0.4879144503390669,
+        "wrist_pitch_r": 0.40683404848977267
+      },
+      "clearance_m": 0.0447815796359772,
+      "body_pitch_deg": -0.9160674882933686,
+      "poses_sha256": "f1cd54fc6a738e832655f243f323adccd3069cf063d1e8345120837237fd2a71"
+    },
+    {
+      "index": 85,
+      "seq": 86,
+      "simulation_s": 3.44,
+      "specimen_xyz_m": [
+        0.08728719212346814,
+        -1.8834971753913394e-14,
+        0.17513892252683322
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07953196352707077,
+        "elbow_l": -0.4895380446311301,
+        "wrist_pitch_l": 0.4080204266367996,
+        "shoulder_r": 0.07953196352705978,
+        "elbow_r": -0.489538044631087,
+        "wrist_pitch_r": 0.4080204266367774
+      },
+      "clearance_m": 0.04491389549995889,
+      "body_pitch_deg": -0.9043066107597579,
+      "poses_sha256": "dc785aae469c9e68d91acc891befb19c6d88f9ea258171beec0fe27793ed9684"
+    },
+    {
+      "index": 86,
+      "seq": 87,
+      "simulation_s": 3.48,
+      "specimen_xyz_m": [
+        0.08748510758494596,
+        -1.9341956189306597e-14,
+        0.17515989309050722
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07959212603360036,
+        "elbow_l": -0.48991891583120073,
+        "wrist_pitch_l": 0.40828139706108557,
+        "shoulder_r": 0.07959212603359032,
+        "elbow_r": -0.48991891583116104,
+        "wrist_pitch_r": 0.4082813970610656
+      },
+      "clearance_m": 0.04493677561552731,
+      "body_pitch_deg": -0.8926753137525828,
+      "poses_sha256": "cd525ec49f90c08f49f9d2501a1c86cfa432667b7f7f58d877c8b8785b3acfc1"
+    },
+    {
+      "index": 87,
+      "seq": 88,
+      "simulation_s": 3.52,
+      "specimen_xyz_m": [
+        0.08769307199876085,
+        -1.985594728795423e-14,
+        0.17511431982723408
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0797297473640134,
+        "elbow_l": -0.4897075493798071,
+        "wrist_pitch_l": 0.408311393906263,
+        "shoulder_r": 0.07972974736400398,
+        "elbow_r": -0.48970754937976957,
+        "wrist_pitch_r": 0.40831139390624466
+      },
+      "clearance_m": 0.04489915765618305,
+      "body_pitch_deg": -0.8802066257430432,
+      "poses_sha256": "54dcf6b43e7bc31e5b56fd0d764fbec2857ba49936f5105e9b8d1b273d7d0eac"
+    },
+    {
+      "index": 88,
+      "seq": 89,
+      "simulation_s": 3.56,
+      "specimen_xyz_m": [
+        0.08789732563589163,
+        -2.036783255895954e-14,
+        0.1750636800568279
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07990083509817328,
+        "elbow_l": -0.4895201936748615,
+        "wrist_pitch_l": 0.40832050124727326,
+        "shoulder_r": 0.07990083509816427,
+        "elbow_r": -0.4895201936748255,
+        "wrist_pitch_r": 0.4083205012472558
+      },
+      "clearance_m": 0.04485734623586174,
+      "body_pitch_deg": -0.8633498938418548,
+      "poses_sha256": "b7057e7dbc426a9fc0f592f3a39ea2171ffd0b3ec1a8ee0a8caa4cfe55fea641"
+    },
+    {
+      "index": 89,
+      "seq": 90,
+      "simulation_s": 3.6,
+      "specimen_xyz_m": [
+        0.08807938022633317,
+        -2.087961928619753e-14,
+        0.1750335081981135
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07997277275514088,
+        "elbow_l": -0.48946648535643916,
+        "wrist_pitch_l": 0.40832236072368117,
+        "shoulder_r": 0.07997277275513207,
+        "elbow_r": -0.48946648535640425,
+        "wrist_pitch_r": 0.4083223607236644
+      },
+      "clearance_m": 0.044833059255685453,
+      "body_pitch_deg": -0.8453913060980061,
+      "poses_sha256": "c93bc393613f6e76d0a48fb93dfdd3ad0003ac7bbecb2585c6816983e3cf2ef1"
+    },
+    {
+      "index": 90,
+      "seq": 91,
+      "simulation_s": 3.64,
+      "specimen_xyz_m": [
+        0.08823508812506912,
+        -2.1370056533485265e-14,
+        0.1750239006049793
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0799558009157584,
+        "elbow_l": -0.48949355925709603,
+        "wrist_pitch_l": 0.4083209679791315,
+        "shoulder_r": 0.0799558009157498,
+        "elbow_r": -0.48949355925706173,
+        "wrist_pitch_r": 0.40832096797911527
+      },
+      "clearance_m": 0.04482590489557475,
+      "body_pitch_deg": -0.8322576521091158,
+      "poses_sha256": "1d49c0b692914c7788d2fad5741fec5504e79623be7fc934ba88f4d0850b4ade"
+    },
+    {
+      "index": 91,
+      "seq": 92,
+      "simulation_s": 3.68,
+      "specimen_xyz_m": [
+        0.08836998719471599,
+        -2.1861867217498266e-14,
+        0.17502623525069097
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07990718360041589,
+        "elbow_l": -0.48953743799753996,
+        "wrist_pitch_l": 0.4083190836733448,
+        "shoulder_r": 0.0799071836004074,
+        "elbow_r": -0.48953743799750604,
+        "wrist_pitch_r": 0.4083190836733289
+      },
+      "clearance_m": 0.04482834514732642,
+      "body_pitch_deg": -0.8263953631073703,
+      "poses_sha256": "e81ce7a8d39c402a423f69a15a7d1d16c5803fb80b669025ac67084254558a22"
+    },
+    {
+      "index": 92,
+      "seq": 93,
+      "simulation_s": 3.72,
+      "specimen_xyz_m": [
+        0.08849162379977785,
+        -2.2353160010345163e-14,
+        0.1750330495636984
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07986474990620687,
+        "elbow_l": -0.4895688751638734,
+        "wrist_pitch_l": 0.4083177930112622,
+        "shoulder_r": 0.07986474990619849,
+        "elbow_r": -0.4895688751638399,
+        "wrist_pitch_r": 0.40831779301124665
+      },
+      "clearance_m": 0.044834131343941735,
+      "body_pitch_deg": -0.8264996781948927,
+      "poses_sha256": "0740ef130a0d47a6f34facdb75670879f94bcaccc0fcce6d06fda7b6b533c951"
+    },
+    {
+      "index": 93,
+      "seq": 94,
+      "simulation_s": 3.76,
+      "specimen_xyz_m": [
+        0.08860560831070936,
+        -2.28518672043487e-14,
+        0.17504026511876916
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798390482626355,
+        "elbow_l": -0.4895853282285051,
+        "wrist_pitch_l": 0.40831711531665277,
+        "shoulder_r": 0.07983904826262722,
+        "elbow_r": -0.48958532822847173,
+        "wrist_pitch_r": 0.40831711531663734
+      },
+      "clearance_m": 0.044840014014682766,
+      "body_pitch_deg": -0.8297646370880667,
+      "poses_sha256": "f9770e1ebbc422365816135649310147093deff9e21744e665f8377b4561e174"
+    },
+    {
+      "index": 94,
+      "seq": 95,
+      "simulation_s": 3.8,
+      "specimen_xyz_m": [
+        0.08871498661836798,
+        -2.33523520736597e-14,
+        0.1750460943568003
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982708048171072,
+        "elbow_l": -0.4895924603865602,
+        "wrist_pitch_l": 0.4083168044207315,
+        "shoulder_r": 0.0798270804817025,
+        "elbow_r": -0.4895924603865268,
+        "wrist_pitch_r": 0.4083168044207161
+      },
+      "clearance_m": 0.04484466685468405,
+      "body_pitch_deg": -0.8337002971822063,
+      "poses_sha256": "10884577dd1bc9fad964b59ed76162dbb6c26f93ca73976bade8c18269006dbd"
+    },
+    {
+      "index": 95,
+      "seq": 96,
+      "simulation_s": 3.84,
+      "specimen_xyz_m": [
+        0.0888209404688785,
+        -2.3843609305737486e-14,
+        0.17504983393050008
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982356215134634,
+        "elbow_l": -0.48959467134251017,
+        "wrist_pitch_l": 0.4083166963062375,
+        "shoulder_r": 0.07982356215133195,
+        "elbow_r": -0.48959467134245543,
+        "wrist_pitch_r": 0.4083166963062066
+      },
+      "clearance_m": 0.04484760882554606,
+      "body_pitch_deg": -0.8367879958137654,
+      "poses_sha256": "ee9d0b55d720941ea9c44895813b5471e98a49081948dc431681438f40af1cf1"
+    },
+    {
+      "index": 96,
+      "seq": 97,
+      "simulation_s": 3.88,
+      "specimen_xyz_m": [
+        0.08892356864626529,
+        -2.43482979312549e-14,
+        0.17505134218973697
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982473974432551,
+        "elbow_l": -0.4895939716505024,
+        "wrist_pitch_l": 0.408316720840302,
+        "shoulder_r": 0.07982473974431269,
+        "elbow_r": -0.489593971650453,
+        "wrist_pitch_r": 0.40831672084027476
+      },
+      "clearance_m": 0.04484876728774345,
+      "body_pitch_deg": -0.8383969987520564,
+      "poses_sha256": "a6ffde6d562b707ef025c306c6db5b041ec25f12bc013f61b558d93f5961535f"
+    },
+    {
+      "index": 97,
+      "seq": 98,
+      "simulation_s": 3.92,
+      "specimen_xyz_m": [
+        0.08902242111301932,
+        -2.48442972316834e-14,
+        0.17505088162500718
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982823756706531,
+        "elbow_l": -0.4895914521679466,
+        "wrist_pitch_l": 0.40831683362116433,
+        "shoulder_r": 0.0798282375670535,
+        "elbow_r": -0.48959145216790073,
+        "wrist_pitch_r": 0.40831683362113946
+      },
+      "clearance_m": 0.044848368304254926,
+      "body_pitch_deg": -0.8384823958199965,
+      "poses_sha256": "10cb3c8045e174fb70f0c288ddf9358c24e500aa34d8123df4171048cbcb0d36"
+    },
+    {
+      "index": 98,
+      "seq": 99,
+      "simulation_s": 3.96,
+      "specimen_xyz_m": [
+        0.0891168469824533,
+        -2.5338715541463113e-14,
+        0.17504898592771145
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798323349270828,
+        "elbow_l": -0.4895881643902306,
+        "wrist_pitch_l": 0.40831698568964947,
+        "shoulder_r": 0.07983233492707174,
+        "elbow_r": -0.48958816439018715,
+        "wrist_pitch_r": 0.4083169856896264
+      },
+      "clearance_m": 0.044846844621323656,
+      "body_pitch_deg": -0.8373158712426133,
+      "poses_sha256": "9af4560783e731c7cafe0f22595504da38dc40e0b7c093064d1a1a47bbaef341"
+    },
+    {
+      "index": 99,
+      "seq": 100,
+      "simulation_s": 4.0,
+      "specimen_xyz_m": [
+        0.0892062362039075,
+        -2.5831622497705977e-14,
+        0.17504627818712257
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983576354798047,
+        "elbow_l": -0.4895850957691686,
+        "wrist_pitch_l": 0.40831713078753007,
+        "shoulder_r": 0.0798357635479699,
+        "elbow_r": -0.4895850957691268,
+        "wrist_pitch_r": 0.40831713078750814
+      },
+      "clearance_m": 0.04484469541617628,
+      "body_pitch_deg": -0.8352974890562259,
+      "poses_sha256": "62a310ecaed63597d78396877cc52ab96bcf7b5781da894c5ab055301ae4d5e0"
+    },
+    {
+      "index": 100,
+      "seq": 101,
+      "simulation_s": 4.04,
+      "specimen_xyz_m": [
+        0.08929017260477091,
+        -2.6309550712840326e-14,
+        0.1750433060542224
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983779679845567,
+        "elbow_l": -0.4895828933164376,
+        "wrist_pitch_l": 0.4083172390619912,
+        "shoulder_r": 0.07983779679844015,
+        "elbow_r": -0.48958289331637855,
+        "wrist_pitch_r": 0.4083172390619566
+      },
+      "clearance_m": 0.04484235550306548,
+      "body_pitch_deg": -0.8328312282344794,
+      "poses_sha256": "988fed7b289af599c7f12c751aeaa4ca6fca84f0c1032586d3cb3dc87c40d73f"
+    },
+    {
+      "index": 101,
+      "seq": 102,
+      "simulation_s": 4.08,
+      "specimen_xyz_m": [
+        0.0893684959122872,
+        -2.6785487187507463e-14,
+        0.17504045092972131
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983826618232995,
+        "elbow_l": -0.4895817629349115,
+        "wrist_pitch_l": 0.4083173008816059,
+        "shoulder_r": 0.07983826618231582,
+        "elbow_r": -0.4895817629348571,
+        "wrist_pitch_r": 0.4083173008815748
+      },
+      "clearance_m": 0.044840123855650366,
+      "body_pitch_deg": -0.8302488999452216,
+      "poses_sha256": "5a0b262e300dea637956a3948b135cca384423248cf5f7f25bbde948ca433d2a"
+    },
+    {
+      "index": 102,
+      "seq": 103,
+      "simulation_s": 4.12,
+      "specimen_xyz_m": [
+        0.08944128644537759,
+        -2.7262079243680046e-14,
+        0.1750379147132486
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983741508624607,
+        "elbow_l": -0.4895815738235603,
+        "wrist_pitch_l": 0.4083173215711826,
+        "shoulder_r": 0.07983741508623286,
+        "elbow_r": -0.4895815738235091,
+        "wrist_pitch_r": 0.4083173215711539
+      },
+      "clearance_m": 0.04483815495776722,
+      "body_pitch_deg": -0.8277757486709316,
+      "poses_sha256": "9e963113c0b025fbcd09a6f73cfa78823041b1421433868eb7f00898d893145b"
+    },
+    {
+      "index": 103,
+      "seq": 104,
+      "simulation_s": 4.16,
+      "specimen_xyz_m": [
+        0.08950880310265935,
+        -2.7741608866739776e-14,
+        0.17503575525021575
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983568198935136,
+        "elbow_l": -0.4895820350300049,
+        "wrist_pitch_l": 0.4083173134767508,
+        "shoulder_r": 0.07983568198933874,
+        "elbow_r": -0.489582035029956,
+        "wrist_pitch_r": 0.40831731347672373
+      },
+      "clearance_m": 0.04483648897448275,
+      "body_pitch_deg": -0.825530131918776,
+      "poses_sha256": "e3be0cf25be3bb9d4dfad23758bd2340cdbe41cfaadf9f41fba6fa4feb179254"
+    },
+    {
+      "index": 104,
+      "seq": 105,
+      "simulation_s": 4.2,
+      "specimen_xyz_m": [
+        0.08957140724436967,
+        -2.8218363630106015e-14,
+        0.17503393870119896
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983351724643115,
+        "elbow_l": -0.4895828388506513,
+        "wrist_pitch_l": 0.40831728975866516,
+        "shoulder_r": 0.07983351724641896,
+        "elbow_r": -0.48958283885060383,
+        "wrist_pitch_r": 0.40831728975863946
+      },
+      "clearance_m": 0.04483509462197491,
+      "body_pitch_deg": -0.8235452425724963,
+      "poses_sha256": "0d5e01e17a610ebd345c9edec4cbd7a8e3579e5324b669e1657727253fcc1c4d"
+    },
+    {
+      "index": 105,
+      "seq": 106,
+      "simulation_s": 4.24,
+      "specimen_xyz_m": [
+        0.08962949554721748,
+        -2.8682960942595205e-14,
+        0.1750323881047341
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07983127719508279,
+        "elbow_l": -0.48958373907168995,
+        "wrist_pitch_l": 0.40831726104095234,
+        "shoulder_r": 0.07983127719506587,
+        "elbow_r": -0.48958373907162595,
+        "wrist_pitch_r": 0.4083172610409144
+      },
+      "clearance_m": 0.0448339081249762,
+      "body_pitch_deg": -0.8217996009679625,
+      "poses_sha256": "a5c57bd3f5457c76a38c30fb05206bb8203230f3ee4ad65060c2808274729b82"
+    },
+    {
+      "index": 106,
+      "seq": 107,
+      "simulation_s": 4.28,
+      "specimen_xyz_m": [
+        0.08968345265011012,
+        -2.9152232878424856e-14,
+        0.1750310190574203
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982918885111548,
+        "elbow_l": -0.4895845761205629,
+        "wrist_pitch_l": 0.4083172343000407,
+        "shoulder_r": 0.07982918885109981,
+        "elbow_r": -0.4895845761205033,
+        "wrist_pitch_r": 0.4083172343000058
+      },
+      "clearance_m": 0.04483286134300432,
+      "body_pitch_deg": -0.8202459485046467,
+      "poses_sha256": "b29b966fdd15137fb4d423d6313b890e133c6f0d2fc1e035e8c6522b46fd4309"
+    },
+    {
+      "index": 107,
+      "seq": 108,
+      "simulation_s": 4.32,
+      "specimen_xyz_m": [
+        0.0897336249678702,
+        -2.962117500719982e-14,
+        0.17502976093434966
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982735955856202,
+        "elbow_l": -0.4895852713163438,
+        "wrist_pitch_l": 0.40831721305581664,
+        "shoulder_r": 0.0798273595585472,
+        "elbow_r": -0.4895852713162876,
+        "wrist_pitch_r": 0.4083172130557841
+      },
+      "clearance_m": 0.04483189816111019,
+      "body_pitch_deg": -0.8188328666587621,
+      "poses_sha256": "3d90be2736e745ca67a0118df7f13b44c7dfb74adfde4f3089fd2ce82cb7c9ae"
+    },
+    {
+      "index": 108,
+      "seq": 109,
+      "simulation_s": 4.36,
+      "specimen_xyz_m": [
+        0.08978031179644698,
+        -3.0096039064676534e-14,
+        0.17502856578796852
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982580756152204,
+        "elbow_l": -0.4895858072901783,
+        "wrist_pitch_l": 0.40831719816875356,
+        "shoulder_r": 0.07982580756150782,
+        "elbow_r": -0.48958580729012424,
+        "wrist_pitch_r": 0.4083171981687223
+      },
+      "clearance_m": 0.044830981077697785,
+      "body_pitch_deg": -0.8175176117190041,
+      "poses_sha256": "4243741a7ea8ce03fbdadf8c3dc0debb2c5ebe042bbc750a9591b22b4aca7626"
+    },
+    {
+      "index": 109,
+      "seq": 110,
+      "simulation_s": 4.4,
+      "specimen_xyz_m": [
+        0.08982376819624971,
+        -3.0566744836565465e-14,
+        0.17502740841382888
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982450162235422,
+        "elbow_l": -0.48958620705398176,
+        "wrist_pitch_l": 0.4083171885951966,
+        "shoulder_r": 0.0798245016223339,
+        "elbow_r": -0.4895862070539067,
+        "wrist_pitch_r": 0.40831718859515
+      },
+      "clearance_m": 0.044830090865665084,
+      "body_pitch_deg": -0.8162713615040945,
+      "poses_sha256": "69ee2da0de9239865a87208379dc0e4c05d6a38ea75966fd65f5407d046098ab"
+    },
+    {
+      "index": 110,
+      "seq": 111,
+      "simulation_s": 4.44,
+      "specimen_xyz_m": [
+        0.08986421376205542,
+        -3.1023882172363544e-14,
+        0.17502628039111062
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982338769287906,
+        "elbow_l": -0.48958650031273965,
+        "wrist_pitch_l": 0.4083171832346286,
+        "shoulder_r": 0.07982338769286065,
+        "elbow_r": -0.4895865003126712,
+        "wrist_pitch_r": 0.4083171832345868
+      },
+      "clearance_m": 0.04482922152423044,
+      "body_pitch_deg": -0.8150788671329582,
+      "poses_sha256": "925c6403ed35dcb4d665b8c4d617f45f2fab9f8dd51f42e8e4d21ee23a885fb2"
+    },
+    {
+      "index": 111,
+      "seq": 112,
+      "simulation_s": 4.48,
+      "specimen_xyz_m": [
+        0.08990184045798248,
+        -3.148658994635674e-14,
+        0.17502518710966505
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798223907187736,
+        "elbow_l": -0.4895867300849846,
+        "wrist_pitch_l": 0.4083171803760991,
+        "shoulder_r": 0.07982239071875648,
+        "elbow_r": -0.48958673008492065,
+        "wrist_pitch_r": 0.4083171803760605
+      },
+      "clearance_m": 0.04482837800979689,
+      "body_pitch_deg": -0.8139351238847164,
+      "poses_sha256": "009e27ca2932ee27b8703791dd0b22e98339edc8c7f0f35cb808cfad104947ce"
+    },
+    {
+      "index": 112,
+      "seq": 113,
+      "simulation_s": 4.52,
+      "specimen_xyz_m": [
+        0.08993682398651835,
+        -3.1951428282325556e-14,
+        0.1750241387383989
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982146448513165,
+        "elbow_l": -0.4895869389021719,
+        "wrist_pitch_l": 0.4083171779901129,
+        "shoulder_r": 0.07982146448511533,
+        "elbow_r": -0.4895869389021107,
+        "wrist_pitch_r": 0.4083171779900764
+      },
+      "clearance_m": 0.0448275688264832,
+      "body_pitch_deg": -0.8128420728616773,
+      "poses_sha256": "5a0bfc1c9eb73239a24443a31e11ac064e4556ba91bb2ec0e37a2ff298fc5539"
+    },
+    {
+      "index": 113,
+      "seq": 114,
+      "simulation_s": 4.56,
+      "specimen_xyz_m": [
+        0.08996932994771845,
+        -3.2427762271575994e-14,
+        0.1750231443071918
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07982058009730994,
+        "elbow_l": -0.4895871444875014,
+        "wrist_pitch_l": 0.4083171753750793,
+        "shoulder_r": 0.07982058009729419,
+        "elbow_r": -0.4895871444874421,
+        "wrist_pitch_r": 0.40831717537504414
+      },
+      "clearance_m": 0.04482680129821881,
+      "body_pitch_deg": -0.811804321349943,
+      "poses_sha256": "080e2f5aac24cead01cbbc9862614178562eefc98d3cb0b65dd874c6f404c1b6"
+    },
+    {
+      "index": 114,
+      "seq": 115,
+      "simulation_s": 4.6,
+      "specimen_xyz_m": [
+        0.08999951736424831,
+        -3.290576983869726e-14,
+        0.17502221010830762
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981972528769324,
+        "elbow_l": -0.48958735390608066,
+        "wrist_pitch_l": 0.40831717222282043,
+        "shoulder_r": 0.07981972528767244,
+        "elbow_r": -0.48958735390600355,
+        "wrist_pitch_r": 0.4083171722227723
+      },
+      "clearance_m": 0.04482608044184583,
+      "body_pitch_deg": -0.8108262148124482,
+      "poses_sha256": "97b972d0054a83f1266d150581653ede0a1ad15b5c4a02909ef5e1c0ed8c68c6"
+    },
+    {
+      "index": 115,
+      "seq": 116,
+      "simulation_s": 4.64,
+      "specimen_xyz_m": [
+        0.09002753973032127,
+        -3.340323590865974e-14,
+        0.17502133907994644
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981889800130508,
+        "elbow_l": -0.48958756824383903,
+        "wrist_pitch_l": 0.4083171684792241,
+        "shoulder_r": 0.07981889800128585,
+        "elbow_r": -0.48958756824376726,
+        "wrist_pitch_r": 0.40831716847918
+      },
+      "clearance_m": 0.044825408562314845,
+      "body_pitch_deg": -0.809910285317481,
+      "poses_sha256": "3c722e5c905980303d0bd8f1df7cad50a4620e93de20a28d32fbb5f9e79736f3"
+    },
+    {
+      "index": 116,
+      "seq": 117,
+      "simulation_s": 4.68,
+      "specimen_xyz_m": [
+        0.09005354478331348,
+        -3.38909197736603e-14,
+        0.17502053096015596
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981810172177695,
+        "elbow_l": -0.4895877847269742,
+        "wrist_pitch_l": 0.4083171642703438,
+        "shoulder_r": 0.07981810172175875,
+        "elbow_r": -0.4895877847269061,
+        "wrist_pitch_r": 0.4083171642703024
+      },
+      "clearance_m": 0.044824785415443574,
+      "body_pitch_deg": -0.8090568202778077,
+      "poses_sha256": "5377c4492e7c850af8dcb9d2c3bfa8e9b78117ccf6ac1a72b50dacc1aa66560e"
+    },
+    {
+      "index": 117,
+      "seq": 118,
+      "simulation_s": 4.72,
+      "specimen_xyz_m": [
+        0.09007767369760994,
+        -3.4368308798235e-14,
+        0.17501978299943596
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981734216980722,
+        "elbow_l": -0.48958799858573443,
+        "wrist_pitch_l": 0.4083171598186143,
+        "shoulder_r": 0.07981734216978972,
+        "elbow_r": -0.4895879985856687,
+        "wrist_pitch_r": 0.40831715981857464
+      },
+      "clearance_m": 0.04482420879503751,
+      "body_pitch_deg": -0.8082641003047932,
+      "poses_sha256": "fe9994ac661aaf903f5a07a76c1e0741164c3ec70bfb3d31c50a5fc1936e619d"
+    },
+    {
+      "index": 118,
+      "seq": 119,
+      "simulation_s": 4.76,
+      "specimen_xyz_m": [
+        0.09010006019556256,
+        -3.484466784645012e-14,
+        0.17501909092678206
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981662527469295,
+        "elbow_l": -0.48958820512174417,
+        "wrist_pitch_l": 0.4083171553422525,
+        "shoulder_r": 0.07981662527467587,
+        "elbow_r": -0.48958820512168016,
+        "wrist_pitch_r": 0.4083171553422136
+      },
+      "clearance_m": 0.04482367531161127,
+      "body_pitch_deg": -0.8075289626421757,
+      "poses_sha256": "1940eb8b944c7bba327e6829b55ac75452615ba7efcd17dac5e58d32221b33b5"
+    },
+    {
+      "index": 119,
+      "seq": 120,
+      "simulation_s": 4.8,
+      "specimen_xyz_m": [
+        0.09012083353152299,
+        -3.5314741585728517e-14,
+        0.17501844981740491
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798159124763908,
+        "elbow_l": -0.48958841808986114,
+        "wrist_pitch_l": 0.4083171505459351,
+        "shoulder_r": 0.07981591247636723,
+        "elbow_r": -0.48958841808977516,
+        "wrist_pitch_r": 0.40831715054587986
+      },
+      "clearance_m": 0.04482318146615347,
+      "body_pitch_deg": -0.8068589130010181,
+      "poses_sha256": "95a60d7c04d066b887d851a7d858753c94c031bd3b7371aa99e672f4ae19713a"
+    },
+    {
+      "index": 120,
+      "seq": 121,
+      "simulation_s": 4.84,
+      "specimen_xyz_m": [
+        0.09013965275991703,
+        -3.575566154328671e-14,
+        0.17501786332044234
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981529104986619,
+        "elbow_l": -0.4895886293198942,
+        "wrist_pitch_l": 0.4083171448032156,
+        "shoulder_r": 0.07981529104984453,
+        "elbow_r": -0.4895886293198154,
+        "wrist_pitch_r": 0.40831714480316544
+      },
+      "clearance_m": 0.0448227294570718,
+      "body_pitch_deg": -0.8062322705332732,
+      "poses_sha256": "604e1c3f7bd310fd8372b26d7608ee504bf159748d544b0fb8e084832983d4cc"
+    },
+    {
+      "index": 121,
+      "seq": 122,
+      "simulation_s": 4.88,
+      "specimen_xyz_m": [
+        0.09015715144365612,
+        -3.62102550078343e-14,
+        0.1750173088666868
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981474435336854,
+        "elbow_l": -0.48958875360644716,
+        "wrist_pitch_l": 0.40831714307034944,
+        "shoulder_r": 0.0798147443533481,
+        "elbow_r": -0.4895887536063727,
+        "wrist_pitch_r": 0.4083171430703024
+      },
+      "clearance_m": 0.04482230126041595,
+      "body_pitch_deg": -0.8056071114579475,
+      "poses_sha256": "a51b4ae21066e71d60dff219e2cfa90334c308a1cd07c71a56bb0dd418533eef"
+    },
+    {
+      "index": 122,
+      "seq": 123,
+      "simulation_s": 4.92,
+      "specimen_xyz_m": [
+        0.0901746201190948,
+        -3.6700197677884016e-14,
+        0.17501675523663318
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981425236396328,
+        "elbow_l": -0.48958886407489577,
+        "wrist_pitch_l": 0.4083171423795355,
+        "shoulder_r": 0.07981425236394372,
+        "elbow_r": -0.4895888640748242,
+        "wrist_pitch_r": 0.4083171423794908
+      },
+      "clearance_m": 0.04482187348152858,
+      "body_pitch_deg": -0.8050710811322301,
+      "poses_sha256": "11bb8ecd414747d0a97e453a00fad518eb56a074533c358e0faf0fb80ba99042"
+    },
+    {
+      "index": 123,
+      "seq": 124,
+      "simulation_s": 4.96,
+      "specimen_xyz_m": [
+        0.09018965066614874,
+        -3.7155257853792165e-14,
+        0.17501628513179926
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981377773060214,
+        "elbow_l": -0.4895889921424336,
+        "wrist_pitch_l": 0.40831713942657805,
+        "shoulder_r": 0.07981377773058317,
+        "elbow_r": -0.4895889921423643,
+        "wrist_pitch_r": 0.4083171394265347
+      },
+      "clearance_m": 0.04482151045676186,
+      "body_pitch_deg": -0.8045753779508736,
+      "poses_sha256": "8a32c730d15a5a56d8724c40ad48c292a0a1ddde3eae153457d92b04b64320ad"
+    },
+    {
+      "index": 124,
+      "seq": 125,
+      "simulation_s": 5.0,
+      "specimen_xyz_m": [
+        0.09020361736145466,
+        -3.760852804512368e-14,
+        0.17501585475428344
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798133081561283,
+        "elbow_l": -0.48958913693713957,
+        "wrist_pitch_l": 0.4083171360965122,
+        "shoulder_r": 0.07981330815610967,
+        "elbow_r": -0.48958913693707184,
+        "wrist_pitch_r": 0.40831713609646964
+      },
+      "clearance_m": 0.04482117842827227,
+      "body_pitch_deg": -0.8041051525148774,
+      "poses_sha256": "cbfc62a4df71fc7e0ed504b767e654cdc363a9e86c4d774e5871ac826255a46e"
+    },
+    {
+      "index": 125,
+      "seq": 126,
+      "simulation_s": 5.04,
+      "specimen_xyz_m": [
+        0.09021755590565415,
+        -3.8095273900692846e-14,
+        0.1750154284601046
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0798128677154008,
+        "elbow_l": -0.4895892716879983,
+        "wrist_pitch_l": 0.40831713289025,
+        "shoulder_r": 0.07981286771538247,
+        "elbow_r": -0.48958927168793176,
+        "wrist_pitch_r": 0.4083171328902078
+      },
+      "clearance_m": 0.04482084950113424,
+      "body_pitch_deg": -0.803671738041785,
+      "poses_sha256": "e29d462969403f63029dd818be0c5acfca116ed39cb4f85cc332dd96312d8599"
+    },
+    {
+      "index": 126,
+      "seq": 127,
+      "simulation_s": 5.08,
+      "specimen_xyz_m": [
+        0.09022984711684627,
+        -3.856148912945232e-14,
+        0.17501505353263155
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981245646583121,
+        "elbow_l": -0.4895893964362738,
+        "wrist_pitch_l": 0.40831712993606484,
+        "shoulder_r": 0.079812456465813,
+        "elbow_r": -0.4895893964362079,
+        "wrist_pitch_r": 0.40831712993602315
+      },
+      "clearance_m": 0.04482056013692465,
+      "body_pitch_deg": -0.803270734775522,
+      "poses_sha256": "d9010cf8285756337d9b1be264d6b5cbe4c58ff72bcc8c4f9ff4fc15c3d746a3"
+    },
+    {
+      "index": 127,
+      "seq": 128,
+      "simulation_s": 5.12,
+      "specimen_xyz_m": [
+        0.09024125085202278,
+        -3.90260362034389e-14,
+        0.1750147045203082
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981207872048372,
+        "elbow_l": -0.4895895102131269,
+        "wrist_pitch_l": 0.40831712728022695,
+        "shoulder_r": 0.07981207872046564,
+        "elbow_r": -0.4895895102130614,
+        "wrist_pitch_r": 0.40831712728018527
+      },
+      "clearance_m": 0.044820290639470434,
+      "body_pitch_deg": -0.8028984192197002,
+      "poses_sha256": "55c88166ecaba377db350b7931ca7f53e74db3e9696e3329b2eebb6bb9c501ae"
+    },
+    {
+      "index": 128,
+      "seq": 129,
+      "simulation_s": 5.16,
+      "specimen_xyz_m": [
+        0.09025183673494507,
+        -3.949740779424416e-14,
+        0.1750143784997513
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.079811663086826,
+        "elbow_l": -0.48958963577349485,
+        "wrist_pitch_l": 0.4083171235860239,
+        "shoulder_r": 0.07981166308680798,
+        "elbow_r": -0.4895896357734297,
+        "wrist_pitch_r": 0.4083171235859824
+      },
+      "clearance_m": 0.04482003930913889,
+      "body_pitch_deg": -0.8025623537125784,
+      "poses_sha256": "a7831d44505443569d59ec12f09d6f8cacd40440c213ba88e59dabcbeb9dfc04"
+    },
+    {
+      "index": 129,
+      "seq": 130,
+      "simulation_s": 5.2,
+      "specimen_xyz_m": [
+        0.09026096380122424,
+        -3.993098774196396e-14,
+        0.17501408729142937
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981133386948018,
+        "elbow_l": -0.4895897824336395,
+        "wrist_pitch_l": 0.408317119271164,
+        "shoulder_r": 0.07981133386946224,
+        "elbow_r": -0.4895897824335745,
+        "wrist_pitch_r": 0.4083171192711225
+      },
+      "clearance_m": 0.04481981467398302,
+      "body_pitch_deg": -0.8022225361563868,
+      "poses_sha256": "c5cbac9a22f0f9b8b53053679e5a6d18d238b9a1741a24f27b74ae8e84212997"
+    },
+    {
+      "index": 130,
+      "seq": 131,
+      "simulation_s": 5.24,
+      "specimen_xyz_m": [
+        0.09027015408065113,
+        -4.0398767016942547e-14,
+        0.17501377637966417
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981111112424803,
+        "elbow_l": -0.48958979806796066,
+        "wrist_pitch_l": 0.4083171210846103,
+        "shoulder_r": 0.07981111112423014,
+        "elbow_r": -0.48958979806789577,
+        "wrist_pitch_r": 0.408317121084569
+      },
+      "clearance_m": 0.04481957322717664,
+      "body_pitch_deg": -0.8019080661826239,
+      "poses_sha256": "4e537b86f229da299920a547f39649ec9971198090ca7118a30fba0664777252"
+    },
+    {
+      "index": 131,
+      "seq": 132,
+      "simulation_s": 5.28,
+      "specimen_xyz_m": [
+        0.09027867899726401,
+        -4.0866503744374475e-14,
+        0.17501348604152536
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981094349453184,
+        "elbow_l": -0.4895897840789706,
+        "wrist_pitch_l": 0.40831712320614677,
+        "shoulder_r": 0.07981094349451398,
+        "elbow_r": -0.4895897840789057,
+        "wrist_pitch_r": 0.4083171232061055
+      },
+      "clearance_m": 0.04481934713398697,
+      "body_pitch_deg": -0.8016146916515179,
+      "poses_sha256": "b067d44e86c5d294d878fb343abb45662930fa7eb402690ec643046735a6f406"
+    },
+    {
+      "index": 132,
+      "seq": 133,
+      "simulation_s": 5.32,
+      "specimen_xyz_m": [
+        0.09028638402017368,
+        -4.132693278075721e-14,
+        0.1750132370143036
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981071957753036,
+        "elbow_l": -0.4895898109689673,
+        "wrist_pitch_l": 0.408317123650458,
+        "shoulder_r": 0.07981071957751253,
+        "elbow_r": -0.48958981096890236,
+        "wrist_pitch_r": 0.4083171236504168
+      },
+      "clearance_m": 0.04481915367861228,
+      "body_pitch_deg": -0.8013430633750275,
+      "poses_sha256": "f0e6a9be613949f1342527d760ec15f8bb87e0cee8c72bacb948aee449c20490"
+    },
+    {
+      "index": 133,
+      "seq": 134,
+      "simulation_s": 5.36,
+      "specimen_xyz_m": [
+        0.09029406085980068,
+        -4.182277901490621e-14,
+        0.17501300824180796
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981045665004895,
+        "elbow_l": -0.4895899201823898,
+        "wrist_pitch_l": 0.40831712036446766,
+        "shoulder_r": 0.07981045665003739,
+        "elbow_r": -0.48958992018234676,
+        "wrist_pitch_r": 0.4083171203644424
+      },
+      "clearance_m": 0.0448189769876875,
+      "body_pitch_deg": -0.8011197778809653,
+      "poses_sha256": "631d3edf5aa80b8582209d5d5154ec68da8342a85ba7c4c3418fccce0a6e7d17"
+    },
+    {
+      "index": 134,
+      "seq": 135,
+      "simulation_s": 5.4,
+      "specimen_xyz_m": [
+        0.09030033259226093,
+        -4.224823827884103e-14,
+        0.17501282919892358
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07981016873883685,
+        "elbow_l": -0.4895900353790187,
+        "wrist_pitch_l": 0.4083171161920538,
+        "shoulder_r": 0.07981016873882371,
+        "elbow_r": -0.4895900353789703,
+        "wrist_pitch_r": 0.4083171161920248
+      },
+      "clearance_m": 0.04481883898420455,
+      "body_pitch_deg": -0.8008946228784478,
+      "poses_sha256": "76d14c427694949efe863f87ce1a83c79cedc714dca00e577cc369a49f448d70"
+    },
+    {
+      "index": 135,
+      "seq": 136,
+      "simulation_s": 5.44,
+      "specimen_xyz_m": [
+        0.0903069446633443,
+        -4.274109849377697e-14,
+        0.17501263900301164
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980994715114621,
+        "elbow_l": -0.4895901327747225,
+        "wrist_pitch_l": 0.408317113241748,
+        "shoulder_r": 0.07980994715113199,
+        "elbow_r": -0.4895901327746706,
+        "wrist_pitch_r": 0.4083171132417163
+      },
+      "clearance_m": 0.04481869207814118,
+      "body_pitch_deg": -0.8007171659312531,
+      "poses_sha256": "765abcc7f70b0a99e358e3f62088b597845c6c4bcbda0d16450b449da6ee3ab4"
+    },
+    {
+      "index": 136,
+      "seq": 137,
+      "simulation_s": 5.48,
+      "specimen_xyz_m": [
+        0.0903122152723506,
+        -4.315686623322986e-14,
+        0.17501248232960395
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980972386762461,
+        "elbow_l": -0.48959020170453266,
+        "wrist_pitch_l": 0.40831711169687934,
+        "shoulder_r": 0.07980972386760973,
+        "elbow_r": -0.4895902017044784,
+        "wrist_pitch_r": 0.40831711169684615
+      },
+      "clearance_m": 0.044818570823925485,
+      "body_pitch_deg": -0.80052993698705,
+      "poses_sha256": "cb7e4ae64a0d4307ba4bdead01546f5d783b2383c49e9bd3de68108172fa09a6"
+    },
+    {
+      "index": 137,
+      "seq": 138,
+      "simulation_s": 5.52,
+      "specimen_xyz_m": [
+        0.09031767685131406,
+        -4.361797504775958e-14,
+        0.17501231212839413
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980956813714422,
+        "elbow_l": -0.4895902537422815,
+        "wrist_pitch_l": 0.40831711060733206,
+        "shoulder_r": 0.07980956813712889,
+        "elbow_r": -0.48959025374222576,
+        "wrist_pitch_r": 0.408317110607298
+      },
+      "clearance_m": 0.04481843871466387,
+      "body_pitch_deg": -0.8003397761241152,
+      "poses_sha256": "b51a49abcc89fc4afcacd7591fc02bba97f0e1392f7660552d152d3cdd714a6d"
+    },
+    {
+      "index": 138,
+      "seq": 139,
+      "simulation_s": 5.56,
+      "specimen_xyz_m": [
+        0.09032298813177776,
+        -4.4099986774328325e-14,
+        0.17501213742179353
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980943548186074,
+        "elbow_l": -0.4895902454664456,
+        "wrist_pitch_l": 0.4083171118701534,
+        "shoulder_r": 0.07980943548184515,
+        "elbow_r": -0.48959024546638885,
+        "wrist_pitch_r": 0.40831711187011843
+      },
+      "clearance_m": 0.04481830227862932,
+      "body_pitch_deg": -0.8001921925422002,
+      "poses_sha256": "bd64d578382f4297b266f644e98dc0d0b593d604f113ae3e413d51bb405ca1c9"
+    },
+    {
+      "index": 139,
+      "seq": 140,
+      "simulation_s": 5.6,
+      "specimen_xyz_m": [
+        0.09032823757723911,
+        -4.461829714989367e-14,
+        0.17501196586522247
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980926069234574,
+        "elbow_l": -0.4895903130231002,
+        "wrist_pitch_l": 0.4083171097250721,
+        "shoulder_r": 0.07980926069232985,
+        "elbow_r": -0.4895903130230427,
+        "wrist_pitch_r": 0.4083171097250365
+      },
+      "clearance_m": 0.04481816917637005,
+      "body_pitch_deg": -0.8000299631437661,
+      "poses_sha256": "db70a14bbba191a9a0d9494d5088b007c9b7cb48098411d533374c24caefc5b6"
+    },
+    {
+      "index": 140,
+      "seq": 141,
+      "simulation_s": 5.64,
+      "specimen_xyz_m": [
+        0.09033255069752728,
+        -4.50762930140859e-14,
+        0.17501181780417294
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980914029673362,
+        "elbow_l": -0.4895903598112343,
+        "wrist_pitch_l": 0.40831710875653876,
+        "shoulder_r": 0.07980914029671177,
+        "elbow_r": -0.48959035981115634,
+        "wrist_pitch_r": 0.40831710875648813
+      },
+      "clearance_m": 0.0448180538983268,
+      "body_pitch_deg": -0.7998689058455146,
+      "poses_sha256": "fe95530d78bf73916449f16cc0ce27153939631a1c1e03cc10ca2e65e080c237"
+    },
+    {
+      "index": 141,
+      "seq": 142,
+      "simulation_s": 5.68,
+      "specimen_xyz_m": [
+        0.09033567525598428,
+        -4.543342475734927e-14,
+        0.17501170632420268
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980908460688775,
+        "elbow_l": -0.4895903384078452,
+        "wrist_pitch_l": 0.4083171109234213,
+        "shoulder_r": 0.07980908460686718,
+        "elbow_r": -0.4895903384077719,
+        "wrist_pitch_r": 0.40831711092337397
+      },
+      "clearance_m": 0.044817966447882274,
+      "body_pitch_deg": -0.799751453683718,
+      "poses_sha256": "7859ac7d094083d766083358025887db05679036eb0e9ffd06a0521368870087"
+    },
+    {
+      "index": 142,
+      "seq": 143,
+      "simulation_s": 5.72,
+      "specimen_xyz_m": [
+        0.09033993985867372,
+        -4.599609346440417e-14,
+        0.17501052813005702
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07980019118372518,
+        "elbow_l": -0.48957378283291125,
+        "wrist_pitch_l": 0.4082641113392864,
+        "shoulder_r": 0.07980019118370546,
+        "elbow_r": -0.48957378283284086,
+        "wrist_pitch_r": 0.4082641113392413
+      },
+      "clearance_m": 0.04481623009616287,
+      "body_pitch_deg": -0.799554177223962,
+      "poses_sha256": "99ddfb4b0fbfe0dbd6ca2012b460435d78a3fa655790de55de7f6b174a468cbf"
+    },
+    {
+      "index": 143,
+      "seq": 144,
+      "simulation_s": 5.76,
+      "specimen_xyz_m": [
+        0.09033643447122405,
+        -4.645029276646125e-14,
+        0.17496879885038444
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07955679157987182,
+        "elbow_l": -0.48895532750443144,
+        "wrist_pitch_l": 0.4074154880726407,
+        "shoulder_r": 0.07955679157985272,
+        "elbow_r": -0.4889553275043633,
+        "wrist_pitch_r": 0.40741548807259703
+      },
+      "clearance_m": 0.04476812649326753,
+      "body_pitch_deg": -0.799650633793337,
+      "poses_sha256": "ea1cb7be71dbef981e457b052e6dbb17e30a687bb1a5f2d1ddf348c965cb1867"
+    },
+    {
+      "index": 144,
+      "seq": 145,
+      "simulation_s": 5.8,
+      "specimen_xyz_m": [
+        0.09033719340081285,
+        -4.690514251536177e-14,
+        0.17481015705048947
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0790273833373452,
+        "elbow_l": -0.48688053258145486,
+        "wrist_pitch_l": 0.4053904435075853,
+        "shoulder_r": 0.0790273833373208,
+        "elbow_r": -0.48688053258136776,
+        "wrist_pitch_r": 0.4053904435075276
+      },
+      "clearance_m": 0.044601870374014474,
+      "body_pitch_deg": -0.804968103112043,
+      "poses_sha256": "ca5e0e756cc3e942744068e6b9e16d3057701a061ee5dd16243b67729e6c0bae"
+    },
+    {
+      "index": 145,
+      "seq": 146,
+      "simulation_s": 5.84,
+      "specimen_xyz_m": [
+        0.09036766380321228,
+        -4.7389036179244385e-14,
+        0.17450098444852666
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07840510472993598,
+        "elbow_l": -0.48320361368939535,
+        "wrist_pitch_l": 0.4022156390631171,
+        "shoulder_r": 0.07840510472991351,
+        "elbow_r": -0.48320361368931464,
+        "wrist_pitch_r": 0.4022156390630636
+      },
+      "clearance_m": 0.044289299802873994,
+      "body_pitch_deg": -0.8126740540671863,
+      "poses_sha256": "f03d5b3646e94a26b29cada03c750f027f4cc86e7998ff0f102cc37a8bb4008f"
+    },
+    {
+      "index": 146,
+      "seq": 147,
+      "simulation_s": 5.88,
+      "specimen_xyz_m": [
+        0.09043569683635196,
+        -4.78933565898383e-14,
+        0.1740432465372887
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07771632579799174,
+        "elbow_l": -0.4780411052695503,
+        "wrist_pitch_l": 0.39794421257857626,
+        "shoulder_r": 0.0777163257979708,
+        "elbow_r": -0.47804110526947413,
+        "wrist_pitch_r": 0.39794421257852575
+      },
+      "clearance_m": 0.04383345195081087,
+      "body_pitch_deg": -0.8161466154342891,
+      "poses_sha256": "e726692d540cf88d0d590f77baeb7a289cfb1a4c518363358e7f0ce05e0e2f21"
+    },
+    {
+      "index": 147,
+      "seq": 148,
+      "simulation_s": 5.92,
+      "specimen_xyz_m": [
+        0.09053451467470079,
+        -4.842332348090536e-14,
+        0.17345379351634568
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07690020973117417,
+        "elbow_l": -0.4715515413226473,
+        "wrist_pitch_l": 0.39263109301555266,
+        "shoulder_r": 0.07690020973115441,
+        "elbow_r": -0.4715515413225742,
+        "wrist_pitch_r": 0.392631093015504
+      },
+      "clearance_m": 0.04324978244920802,
+      "body_pitch_deg": -0.811957923629598,
+      "poses_sha256": "a5a4e078c698bc2ea24f838bf0bcae771a87b6ccc3c1b5913fb85345f7885cab"
+    },
+    {
+      "index": 148,
+      "seq": 149,
+      "simulation_s": 5.96,
+      "specimen_xyz_m": [
+        0.09065291740609192,
+        -4.897276005626771e-14,
+        0.17274948881171276
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07591011124179523,
+        "elbow_l": -0.4638536024136988,
+        "wrist_pitch_l": 0.38633325444776234,
+        "shoulder_r": 0.07591011124177638,
+        "elbow_r": -0.4638536024136279,
+        "wrist_pitch_r": 0.38633325444771477
+      },
+      "clearance_m": 0.04255334792213408,
+      "body_pitch_deg": -0.8016691091336245,
+      "poses_sha256": "3a82da5d6abfe22f85c3ce061112d3e70120f0ba55417f80224c660a5409c30e"
+    },
+    {
+      "index": 149,
+      "seq": 150,
+      "simulation_s": 6.0,
+      "specimen_xyz_m": [
+        0.09078184227790048,
+        -4.9529452147326807e-14,
+        0.1719426734616353
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07473617747875626,
+        "elbow_l": -0.4550292496785358,
+        "wrist_pitch_l": 0.37910920013179117,
+        "shoulder_r": 0.07473617747873824,
+        "elbow_r": -0.4550292496784667,
+        "wrist_pitch_r": 0.37910920013174443
+      },
+      "clearance_m": 0.04175518523987387,
+      "body_pitch_deg": -0.7889769138576109,
+      "poses_sha256": "ab051d860cc153a5a1c63eff6984f096e9521f567d7e637296dc6b3e5213eb88"
+    },
+    {
+      "index": 150,
+      "seq": 151,
+      "simulation_s": 6.04,
+      "specimen_xyz_m": [
+        0.09091570739297576,
+        -5.00910669467615e-14,
+        0.1710418111938824
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07339129779832024,
+        "elbow_l": -0.4451432399437058,
+        "wrist_pitch_l": 0.37101806375056445,
+        "shoulder_r": 0.07339129779830303,
+        "elbow_r": -0.44514323994363764,
+        "wrist_pitch_r": 0.3710180637505182
+      },
+      "clearance_m": 0.040863052997245075,
+      "body_pitch_deg": -0.7773252757139181,
+      "poses_sha256": "8b65d774d69e18e4a9263b6925e6ee0c4e2426bff672612c4e58c1f92ff29c1d"
+    },
+    {
+      "index": 151,
+      "seq": 152,
+      "simulation_s": 6.08,
+      "specimen_xyz_m": [
+        0.09105153357591252,
+        -5.066270971766783e-14,
+        0.17005342167022372
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07189404695078104,
+        "elbow_l": -0.4342597960040289,
+        "wrist_pitch_l": 0.3621189529868535,
+        "shoulder_r": 0.07189404695076453,
+        "elbow_r": -0.4342597960039619,
+        "wrist_pitch_r": 0.3621189529868076
+      },
+      "clearance_m": 0.039883168179241896,
+      "body_pitch_deg": -0.7687826920021416,
+      "poses_sha256": "96a5e5b6a77e6a7d031d6e5d4cd4c968455f4a7a6dd95fd12a73fe2f24648e9d"
+    },
+    {
+      "index": 152,
+      "seq": 153,
+      "simulation_s": 6.12,
+      "specimen_xyz_m": [
+        0.09118770065245456,
+        -5.123238584944134e-14,
+        0.16898318887425448
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.07026117094049715,
+        "elbow_l": -0.42244690774475735,
+        "wrist_pitch_l": 0.35247082128321366,
+        "shoulder_r": 0.0702611709404813,
+        "elbow_r": -0.42244690774469157,
+        "wrist_pitch_r": 0.35247082128316826
+      },
+      "clearance_m": 0.03882114781467538,
+      "body_pitch_deg": -0.7641472508726319,
+      "poses_sha256": "4b2e49a4858961df0c5cffc51a6ab759114754416110ced0bb5aaf5030958792"
+    },
+    {
+      "index": 153,
+      "seq": 154,
+      "simulation_s": 6.16,
+      "specimen_xyz_m": [
+        0.09132301276830102,
+        -5.1804250081289784e-14,
+        0.16783636291771717
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06850735901226815,
+        "elbow_l": -0.4097745651682535,
+        "wrist_pitch_l": 0.3421325661999928,
+        "shoulder_r": 0.0685073590122582,
+        "elbow_r": -0.4097745651682102,
+        "wrist_pitch_r": 0.34213256619996435
+      },
+      "clearance_m": 0.03768231124433888,
+      "body_pitch_deg": -0.7630497281367729,
+      "poses_sha256": "16b12f9198299361ca2e6477b7de2ea3eddebc2e96c6283c05a85415b16df4d1"
+    },
+    {
+      "index": 154,
+      "seq": 155,
+      "simulation_s": 6.2,
+      "specimen_xyz_m": [
+        0.09145611363942165,
+        -5.237639216263972e-14,
+        0.16661809090477747
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06664338070669086,
+        "elbow_l": -0.39631330691120525,
+        "wrist_pitch_l": 0.3311630386556948,
+        "shoulder_r": 0.06664338070668017,
+        "elbow_r": -0.3963133069111573,
+        "wrist_pitch_r": 0.3311630386556623
+      },
+      "clearance_m": 0.036471938022320405,
+      "body_pitch_deg": -0.7652745829846861,
+      "poses_sha256": "56b3bc975a689dc4e7d1597f306b72db498057082f9c148788de8f80cdd841c1"
+    },
+    {
+      "index": 155,
+      "seq": 156,
+      "simulation_s": 6.24,
+      "specimen_xyz_m": [
+        0.0915857756067597,
+        -5.294983208632432e-14,
+        0.1653334571832472
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06468073348933674,
+        "elbow_l": -0.38213727754625665,
+        "wrist_pitch_l": 0.3196209860079565,
+        "shoulder_r": 0.06468073348932586,
+        "elbow_r": -0.38213727754620597,
+        "wrist_pitch_r": 0.31962098600792127
+      },
+      "clearance_m": 0.03519530299883766,
+      "body_pitch_deg": -0.7695200461765002,
+      "poses_sha256": "d0300ca558be959c8597a92d80c1c7e64f8562e615618bf245e05adf2914c694"
+    },
+    {
+      "index": 156,
+      "seq": 157,
+      "simulation_s": 6.28,
+      "specimen_xyz_m": [
+        0.09171005177681575,
+        -5.3515746367710854e-14,
+        0.16398738067292018
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.06263208962440762,
+        "elbow_l": -0.36731476729111373,
+        "wrist_pitch_l": 0.30756540116716913,
+        "shoulder_r": 0.06263208962439692,
+        "elbow_r": -0.3673147672910613,
+        "wrist_pitch_r": 0.3075654011671321
+      },
+      "clearance_m": 0.033857516861103526,
+      "body_pitch_deg": -0.7752242282952553,
+      "poses_sha256": "d83a3ecea5f15d84983df4363ef6ea55e12e14ec4a325d68c845bf3dcb4d7d0c"
+    },
+    {
+      "index": 157,
+      "seq": 158,
+      "simulation_s": 6.32,
+      "specimen_xyz_m": [
+        0.0918264571910231,
+        -5.4087011885086356e-14,
+        0.1625855174605397
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.060507182035829735,
+        "elbow_l": -0.35191776620325455,
+        "wrist_pitch_l": 0.295055089486964,
+        "shoulder_r": 0.060507182035819444,
+        "elbow_r": -0.35191776620320114,
+        "wrist_pitch_r": 0.2950550894869257
+      },
+      "clearance_m": 0.03246433410022323,
+      "body_pitch_deg": -0.7817706062417352,
+      "poses_sha256": "bcbe8988e8c2120608d74ba4addb80cb1333c209138e651f10d97c13d2d81cdc"
+    },
+    {
+      "index": 158,
+      "seq": 159,
+      "simulation_s": 6.36,
+      "specimen_xyz_m": [
+        0.09193212934326013,
+        -5.463909874951118e-14,
+        0.16113408164174178
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.058314641387000675,
+        "elbow_l": -0.33602034086548727,
+        "wrist_pitch_l": 0.2821487668913097,
+        "shoulder_r": 0.05831464138699088,
+        "elbow_r": -0.3360203408654334,
+        "wrist_pitch_r": 0.28214876689127066
+      },
+      "clearance_m": 0.031021992052440467,
+      "body_pitch_deg": -0.788677304286633,
+      "poses_sha256": "dc253e6bd7dbade267b8094db968ea633ffee2703d86b1c02654188ea94ec008"
+    },
+    {
+      "index": 159,
+      "seq": 160,
+      "simulation_s": 6.4,
+      "specimen_xyz_m": [
+        0.0920240426513192,
+        -5.5170253606190013e-14,
+        0.1596395338126893
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.056063025371435725,
+        "elbow_l": -0.31969616074187684,
+        "wrist_pitch_l": 0.2689051746628317,
+        "shoulder_r": 0.05606302537142655,
+        "elbow_r": -0.31969616074182317,
+        "wrist_pitch_r": 0.2689051746627922
+      },
+      "clearance_m": 0.029536941925353444,
+      "body_pitch_deg": -0.7956220542479647,
+      "poses_sha256": "44b2fa8ed5c7cabc36addeb99c583780309797ae6369db59e1caefeeb42d0fd5"
+    },
+    {
+      "index": 160,
+      "seq": 161,
+      "simulation_s": 6.44,
+      "specimen_xyz_m": [
+        0.09209921211914306,
+        -5.571354250675721e-14,
+        0.15810845215721536
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.053761428360418334,
+        "elbow_l": -0.30301829910319883,
+        "wrist_pitch_l": 0.25538307819143324,
+        "shoulder_r": 0.053761428360409876,
+        "elbow_r": -0.30301829910314554,
+        "wrist_pitch_r": 0.2553830781913933
+      },
+      "clearance_m": 0.02801574232647827,
+      "body_pitch_deg": -0.8023923592193316,
+      "poses_sha256": "b0879f37ee4257ce8aa361ae3496a5161b81cb61e9f65f66d9ca304b8061bf6d"
+    },
+    {
+      "index": 161,
+      "seq": 162,
+      "simulation_s": 6.48,
+      "specimen_xyz_m": [
+        0.0921548148982578,
+        -5.6238031987744594e-14,
+        0.15654750728653216
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.05141935465879984,
+        "elbow_l": -0.286059579805958,
+        "wrist_pitch_l": 0.24164125075131776,
+        "shoulder_r": 0.05141935465879218,
+        "elbow_r": -0.2860595798059051,
+        "wrist_pitch_r": 0.24164125075127746
+      },
+      "clearance_m": 0.026465041893393354,
+      "body_pitch_deg": -0.8088240839259547,
+      "poses_sha256": "c3c02798f45ea889dd3508920efc29fddca0d50ee1886b0906d6fccfa30d13e4"
+    },
+    {
+      "index": 162,
+      "seq": 163,
+      "simulation_s": 6.52,
+      "specimen_xyz_m": [
+        0.0921882582629175,
+        -5.6727971138061785e-14,
+        0.15496346136886957
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.04904647169816758,
+        "elbow_l": -0.26889283330597796,
+        "wrist_pitch_l": 0.22773846281850132,
+        "shoulder_r": 0.049046471698160725,
+        "elbow_r": -0.2688928333059257,
+        "wrist_pitch_r": 0.2277384628184608
+      },
+      "clearance_m": 0.024891580356671966,
+      "body_pitch_deg": -0.8147637476316828,
+      "poses_sha256": "b8c32a0ca4e4c6c37394bc82ade3afdaaeac3fe6a7a6153afb4442b92857a4f5"
+    },
+    {
+      "index": 163,
+      "seq": 164,
+      "simulation_s": 6.56,
+      "specimen_xyz_m": [
+        0.09219722491567096,
+        -5.722152898810945e-14,
+        0.15336315856383012
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.046652493641518696,
+        "elbow_l": -0.25159095153364974,
+        "wrist_pitch_l": 0.2137334797994057,
+        "shoulder_r": 0.046652493641512666,
+        "elbow_r": -0.2515909515335984,
+        "wrist_pitch_r": 0.21373347979936508
+      },
+      "clearance_m": 0.023302179987220062,
+      "body_pitch_deg": -0.820054243125593,
+      "poses_sha256": "5da6d40a1b08541443933e7b3b31ed2015f889b7fddf1ab43cbc8d67676b3b7a"
+    },
+    {
+      "index": 164,
+      "seq": 165,
+      "simulation_s": 6.6,
+      "specimen_xyz_m": [
+        0.0921797026186711,
+        -5.767313233664821e-14,
+        0.15175350944728275
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.04424730131951279,
+        "elbow_l": -0.23422682424247435,
+        "wrist_pitch_l": 0.19968506838447295,
+        "shoulder_r": 0.04424730131950758,
+        "elbow_r": -0.2342268242424237,
+        "wrist_pitch_r": 0.19968506838443217
+      },
+      "clearance_m": 0.021703729748747874,
+      "body_pitch_deg": -0.8244440989427212,
+      "poses_sha256": "97620afe6906ea717bb6a5b5f909a2b924b39d5c7390744c66d4ec88e04247d8"
+    },
+    {
+      "index": 165,
+      "seq": 166,
+      "simulation_s": 6.64,
+      "specimen_xyz_m": [
+        0.09213398386012878,
+        -5.809814021914868e-14,
+        0.15014150059527978
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0418404925021203,
+        "elbow_l": -0.21687318912308912,
+        "wrist_pitch_l": 0.18565198377137587,
+        "shoulder_r": 0.04184049250211595,
+        "elbow_r": -0.21687318912303913,
+        "wrist_pitch_r": 0.1856519837713349
+      },
+      "clearance_m": 0.0201031908021789,
+      "body_pitch_deg": -0.8280243676510273,
+      "poses_sha256": "d458191547bb8327fd61f9fcb7e30bf79cc11a4f134f801ba95b5df80d3ad9f4"
+    },
+    {
+      "index": 166,
+      "seq": 167,
+      "simulation_s": 6.68,
+      "specimen_xyz_m": [
+        0.09205881676116877,
+        -5.849354796182805e-14,
+        0.14853415729016506
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.03944163569584151,
+        "elbow_l": -0.1996035002229172,
+        "wrist_pitch_l": 0.1716929592757136,
+        "shoulder_r": 0.03944163569583923,
+        "elbow_r": -0.1996035002228841,
+        "wrist_pitch_r": 0.1716929592756877
+      },
+      "clearance_m": 0.01850757085273136,
+      "body_pitch_deg": -0.8304066796146701,
+      "poses_sha256": "f0135659ac292f6d79d495d16c29c98ba8c8278d5add9c11605d68d33bf2411e"
+    },
+    {
+      "index": 167,
+      "seq": 168,
+      "simulation_s": 6.72,
+      "specimen_xyz_m": [
+        0.09195330656923231,
+        -5.88671574143459e-14,
+        0.1469384521269005
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.037061326304114434,
+        "elbow_l": -0.18249018699190495,
+        "wrist_pitch_l": 0.15786677015005818,
+        "shoulder_r": 0.0370613263041125,
+        "elbow_r": -0.18249018699186836,
+        "wrist_pitch_r": 0.15786677015002848
+      },
+      "clearance_m": 0.01692382867818576,
+      "body_pitch_deg": -0.8315721845077086,
+      "poses_sha256": "16ad4334cdd1d18075cbb05df15841dded01687a253bb51698070e0ff50c1467"
+    },
+    {
+      "index": 168,
+      "seq": 169,
+      "simulation_s": 6.76,
+      "specimen_xyz_m": [
+        0.09181701973274359,
+        -5.920979604584912e-14,
+        0.1453614368486729
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.034708349617033174,
+        "elbow_l": -0.1656062487376282,
+        "wrist_pitch_l": 0.14423214695048964,
+        "shoulder_r": 0.0347083496170318,
+        "elbow_r": -0.1656062487375896,
+        "wrist_pitch_r": 0.14423214695045752
+      },
+      "clearance_m": 0.01535900282222799,
+      "body_pitch_deg": -0.8312195956415026,
+      "poses_sha256": "cb65de53055c560a739cc7569fe7c6403d6db3c52ea8368b604d323ed44bc4e6"
+    },
+    {
+      "index": 169,
+      "seq": 170,
+      "simulation_s": 6.8,
+      "specimen_xyz_m": [
+        0.09164992299219525,
+        -5.952324746344437e-14,
+        0.14381010356382393
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.03239455400273263,
+        "elbow_l": -0.1490241008237797,
+        "wrist_pitch_l": 0.13084785937974913,
+        "shoulder_r": 0.032394554002731925,
+        "elbow_r": -0.1490241008237401,
+        "wrist_pitch_r": 0.1308478593797152
+      },
+      "clearance_m": 0.0138001483137965,
+      "body_pitch_deg": -0.8292773129359684,
+      "poses_sha256": "ac62ca0b944b464a7d53b0606d37bb1a8b80278a016a2fc09602ac2e8c025a18"
+    },
+    {
+      "index": 170,
+      "seq": 171,
+      "simulation_s": 6.84,
+      "specimen_xyz_m": [
+        0.09145232991159861,
+        -5.98077259440179e-14,
+        0.1422916099824692
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.030128832922458555,
+        "elbow_l": -0.1328160904451801,
+        "wrist_pitch_l": 0.11777264597234348,
+        "shoulder_r": 0.030128832922458517,
+        "elbow_r": -0.1328160904451399,
+        "wrist_pitch_r": 0.11777264597230833
+      },
+      "clearance_m": 0.012269122657020126,
+      "body_pitch_deg": -0.8257204151807792,
+      "poses_sha256": "6e50bef0db3415d01222f90b7221c4229f67e34398dbba90c2199fb6309109d2"
+    },
+    {
+      "index": 171,
+      "seq": 172,
+      "simulation_s": 6.88,
+      "specimen_xyz_m": [
+        0.0912251149818458,
+        -6.006534437535339e-14,
+        0.1408131438537888
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.02792114811547777,
+        "elbow_l": -0.11705588208068272,
+        "wrist_pitch_l": 0.10506518978198974,
+        "shoulder_r": 0.02792114811547844,
+        "elbow_r": -0.11705588208064227,
+        "wrist_pitch_r": 0.10506518978195374
+      },
+      "clearance_m": 0.010778034411397519,
+      "body_pitch_deg": -0.8204827697172322,
+      "poses_sha256": "570625d837d676b52f4845e95821bf48e89ac8ad35ef34860593369416e09f86"
+    },
+    {
+      "index": 172,
+      "seq": 173,
+      "simulation_s": 6.92,
+      "specimen_xyz_m": [
+        0.09096963465635519,
+        -6.028752881432957e-14,
+        0.13938175314716178
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.02578170513956237,
+        "elbow_l": -0.10181602536248475,
+        "wrist_pitch_l": 0.09278422155571171,
+        "shoulder_r": 0.025781705139563738,
+        "elbow_r": -0.10181602536244441,
+        "wrist_pitch_r": 0.09278422155567512
+      },
+      "clearance_m": 0.009333972429126647,
+      "body_pitch_deg": -0.8135304652407852,
+      "poses_sha256": "7e4e0ac68c49877db339a485746a26aa94b3e1ee049edd94357c43be9ba59280"
+    },
+    {
+      "index": 173,
+      "seq": 174,
+      "simulation_s": 6.96,
+      "specimen_xyz_m": [
+        0.09068773935344951,
+        -6.048102903443275e-14,
+        0.13800440053404767
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.023720991566280925,
+        "elbow_l": -0.08716870040878112,
+        "wrist_pitch_l": 0.08098847794404775,
+        "shoulder_r": 0.023720991566283003,
+        "elbow_r": -0.08716870040874108,
+        "wrist_pitch_r": 0.08098847794401068
+      },
+      "clearance_m": 0.007943936613184988,
+      "body_pitch_deg": -0.8048521183737303,
+      "poses_sha256": "8e8f3c94c72ddf58a4e81c38fb76aa33c5b5f2c3712ebc40dacdfd5d4e75ee70"
+    },
+    {
+      "index": 174,
+      "seq": 175,
+      "simulation_s": 7.0,
+      "specimen_xyz_m": [
+        0.09038175837329473,
+        -6.065054653578404e-14,
+        0.13668801815986756
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.021749549869392166,
+        "elbow_l": -0.07318615624490714,
+        "wrist_pitch_l": 0.06973668296226544,
+        "shoulder_r": 0.02174954986939491,
+        "elbow_r": -0.07318615624486745,
+        "wrist_pitch_r": 0.06973668296222803
+      },
+      "clearance_m": 0.006614901262459727,
+      "body_pitch_deg": -0.7944562369193147,
+      "poses_sha256": "a6f726014e63f00418a916b8e73a56211b26df4a3d3df55509878dd102af5a80"
+    },
+    {
+      "index": 175,
+      "seq": 176,
+      "simulation_s": 7.04,
+      "specimen_xyz_m": [
+        0.09005448047841964,
+        -6.079512671839373e-14,
+        0.13543951612291003
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.01987789161999367,
+        "elbow_l": -0.059940713220332856,
+        "wrist_pitch_l": 0.05908754903524517,
+        "shoulder_r": 0.019877891619997045,
+        "elbow_r": -0.059940713220293554,
+        "wrist_pitch_r": 0.05908754903520738
+      },
+      "clearance_m": 0.005353826127223238,
+      "body_pitch_deg": -0.7823772891193149,
+      "poses_sha256": "1b8170f1aa39f9670ef7ff923afa4fb0c34b4606076012c448e5c0ba5cf64704"
+    },
+    {
+      "index": 176,
+      "seq": 177,
+      "simulation_s": 7.08,
+      "specimen_xyz_m": [
+        0.08970913778939318,
+        -6.090979618747293e-14,
+        0.13426576675556068
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.01811656305531869,
+        "elbow_l": -0.04750464293186956,
+        "wrist_pitch_l": 0.04909978345625701,
+        "shoulder_r": 0.018116563055322686,
+        "elbow_r": -0.04750464293183062,
+        "wrist_pitch_r": 0.04909978345621899
+      },
+      "clearance_m": 0.004167639309821614,
+      "body_pitch_deg": -0.768680929763312,
+      "poses_sha256": "e5334dcb2ca5beeea98187377410948f9c165bb9bdcf9c7e179e1ad20ccb2341"
+    },
+    {
+      "index": 177,
+      "seq": 178,
+      "simulation_s": 7.12,
+      "specimen_xyz_m": [
+        0.08934938577436664,
+        -6.102555280187917e-14,
+        0.13317359244126034
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.01647620451079506,
+        "elbow_l": -0.03595009959584278,
+        "wrist_pitch_l": 0.03983209246414296,
+        "shoulder_r": 0.016476204510799633,
+        "elbow_r": -0.03595009959580419,
+        "wrist_pitch_r": 0.03983209246410471
+      },
+      "clearance_m": 0.003063223391837705,
+      "body_pitch_deg": -0.7534644375274785,
+      "poses_sha256": "f8e33244c5559592db8da17da0e10a6a56468b538dd721dd6c82f0891d00671e"
+    },
+    {
+      "index": 178,
+      "seq": 179,
+      "simulation_s": 7.16,
+      "specimen_xyz_m": [
+        0.08897927438955794,
+        -6.111537443176693e-14,
+        0.13216976634664837
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.01496755457129562,
+        "elbow_l": -0.02534913037450988,
+        "wrist_pitch_l": 0.03134318178120489,
+        "shoulder_r": 0.014967554571300718,
+        "elbow_r": -0.025349130374471635,
+        "wrist_pitch_r": 0.03134318178116652
+      },
+      "clearance_m": 0.002047415706258132,
+      "body_pitch_deg": -0.736854473672892,
+      "poses_sha256": "41754a6baf63a1fd78acbea0ab2d6c6838efd124ed89169bc88094be5277da6c"
+    },
+    {
+      "index": 179,
+      "seq": 180,
+      "simulation_s": 7.2,
+      "specimen_xyz_m": [
+        0.08860320954282278,
+        -6.119256974863592e-14,
+        0.13126102153729272
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.0136014236446595,
+        "elbow_l": -0.01577371540740998,
+        "wrist_pitch_l": 0.023691756060101106,
+        "shoulder_r": 0.013601423644665088,
+        "elbow_r": -0.015773715407372043,
+        "wrist_pitch_r": 0.023691756060062567
+      },
+      "clearance_m": 0.0011270178042811219,
+      "body_pitch_deg": -0.7190047721894505,
+      "poses_sha256": "6bda3a6269fdc592845cc1be3765e85d2437c517c9c908eb86b8b8810b7c3417"
+    },
+    {
+      "index": 180,
+      "seq": 181,
+      "simulation_s": 7.24,
+      "specimen_xyz_m": [
+        0.08822590578662422,
+        -6.126648246408797e-14,
+        0.13045406256831255
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": false,
+      "angles_rad": {
+        "shoulder_l": 0.01238866764310052,
+        "elbow_l": -0.007295798806720145,
+        "wrist_pitch_l": 0.016936519091801508,
+        "shoulder_r": 0.01238866764310653,
+        "elbow_r": -0.007295798806682502,
+        "wrist_pitch_r": 0.016936519091762813
+      },
+      "clearance_m": 0.0003088074365898835,
+      "body_pitch_deg": -0.7000945580766291,
+      "poses_sha256": "beba80baf8acf8eb85ef3d9bf4653f440f213d8a08a119e5fde71fabdce65ed7"
+    },
+    {
+      "index": 181,
+      "seq": 182,
+      "simulation_s": 7.28,
+      "specimen_xyz_m": [
+        0.08786796032743781,
+        -6.121541586639696e-14,
+        0.13007128509850385
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.011042278084778541,
+        "elbow_l": -0.002814690244665338,
+        "wrist_pitch_l": 0.008328598690179705,
+        "shoulder_r": 0.011042278084785072,
+        "elbow_r": -0.0028146902446280976,
+        "wrist_pitch_r": 0.008328598690140899
+      },
+      "clearance_m": -5.016902196480766e-06,
+      "body_pitch_deg": -0.6809511039625404,
+      "poses_sha256": "302e549031f2c93f596b0b4ea56f657dd626e7211c591511f8770e1742c1e1e4"
+    },
+    {
+      "index": 182,
+      "seq": 183,
+      "simulation_s": 7.32,
+      "specimen_xyz_m": [
+        0.08749334798065306,
+        -6.106826636407769e-14,
+        0.12999674589873889
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.008977145097991555,
+        "elbow_l": -0.0006607178112027675,
+        "wrist_pitch_l": 0.00230595887820305,
+        "shoulder_r": 0.008977145097998457,
+        "elbow_r": -0.0006607178111658169,
+        "wrist_pitch_r": 0.0023059588781641762
+      },
+      "clearance_m": -3.354484190740137e-06,
+      "body_pitch_deg": -0.6650556535953113,
+      "poses_sha256": "62f7577ff6503b17565dc296c225238f79bf6a49e11252b8a3f7189bd210dc9b"
+    },
+    {
+      "index": 183,
+      "seq": 184,
+      "simulation_s": 7.36,
+      "specimen_xyz_m": [
+        0.08729338488733053,
+        -6.105562945937154e-14,
+        0.1299978215131181
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.008808124369996954,
+        "elbow_l": -0.0006987571267554944,
+        "wrist_pitch_l": 0.0022246957381383214,
+        "shoulder_r": 0.008808124370003575,
+        "elbow_r": -0.0006987571267186744,
+        "wrist_pitch_r": 0.0022246957380998656
+      },
+      "clearance_m": -2.244529827499786e-06,
+      "body_pitch_deg": -0.6486793284909192,
+      "poses_sha256": "d0521a68b043ddf5bdf4a3ec3cbd699d1cc14f362449431717136480597b60cb"
+    },
+    {
+      "index": 184,
+      "seq": 185,
+      "simulation_s": 7.4,
+      "specimen_xyz_m": [
+        0.08711238073770812,
+        -6.105277084067885e-14,
+        0.12999854055298962
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.007690169395030952,
+        "elbow_l": -9.515026175943774e-05,
+        "wrist_pitch_l": 0.002228680313234372,
+        "shoulder_r": 0.0076901693950375185,
+        "elbow_r": -9.515026172265084e-05,
+        "wrist_pitch_r": 0.0022286803131960032
+      },
+      "clearance_m": -1.5017763870944778e-06,
+      "body_pitch_deg": -0.619539049005586,
+      "poses_sha256": "74027781deb3e9fcbbae6388a39b9904a0af0734001f48842c042bf426b476bd"
+    },
+    {
+      "index": 185,
+      "seq": 186,
+      "simulation_s": 7.44,
+      "specimen_xyz_m": [
+        0.08694230818335648,
+        -6.104178730091254e-14,
+        0.1299997103740375
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.006588209246918696,
+        "elbow_l": 0.001015217286141125,
+        "wrist_pitch_l": 0.0025740408108038313,
+        "shoulder_r": 0.006588209246925131,
+        "elbow_r": 0.0010152172861778096,
+        "wrist_pitch_r": 0.002574040810765683
+      },
+      "clearance_m": -9.525960416034707e-07,
+      "body_pitch_deg": -0.64280481075074,
+      "poses_sha256": "263a0f1e8d5ecdb8f652e94a734707d490aaf8f07ccc5c0af37636f1ad68f9ff"
+    },
+    {
+      "index": 186,
+      "seq": 187,
+      "simulation_s": 7.48,
+      "specimen_xyz_m": [
+        0.08675083893634365,
+        -6.108090795546193e-14,
+        0.1299999944728837
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005552610612683375,
+        "elbow_l": 0.0026475136566838807,
+        "wrist_pitch_l": 0.003378932976745938,
+        "shoulder_r": 0.005552610612685906,
+        "elbow_r": 0.0026475136567207487,
+        "wrist_pitch_r": 0.003378932976702301
+      },
+      "clearance_m": -6.416364716488321e-07,
+      "body_pitch_deg": -0.7230002636446363,
+      "poses_sha256": "e6a19e7f090647942d541cefb115ce3499a64887641adf8a963fede09193a79b"
+    },
+    {
+      "index": 187,
+      "seq": 188,
+      "simulation_s": 7.52,
+      "specimen_xyz_m": [
+        0.08654454287378402,
+        -6.131168955584293e-14,
+        0.13000498246028203
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004851741065473973,
+        "elbow_l": 0.004219167651619785,
+        "wrist_pitch_l": 0.00401422282809105,
+        "shoulder_r": 0.004851741065477414,
+        "elbow_r": 0.004219167651656708,
+        "wrist_pitch_r": 0.004014222828046461
+      },
+      "clearance_m": -4.333355338170808e-07,
+      "body_pitch_deg": -0.8295860795351656,
+      "poses_sha256": "f18e91de5c76bdcdb4ecd3fb37bafb9fc9fdafea888c948d1350424ff4674180"
+    },
+    {
+      "index": 188,
+      "seq": 189,
+      "simulation_s": 7.56,
+      "specimen_xyz_m": [
+        0.08635855199054414,
+        -6.197598010775089e-14,
+        0.130020421609266
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004757514394071822,
+        "elbow_l": 0.004974438873903939,
+        "wrist_pitch_l": 0.003698170396187978,
+        "shoulder_r": 0.004757514394075892,
+        "elbow_r": 0.004974438873940964,
+        "wrist_pitch_r": 0.003698170396142663
+      },
+      "clearance_m": -2.9364305861867557e-07,
+      "body_pitch_deg": -0.9143369832861241,
+      "poses_sha256": "635e825bc6a5f205fcddd39433bcf15d4027f254a3ce22eb78227cea23b62f52"
+    },
+    {
+      "index": 189,
+      "seq": 190,
+      "simulation_s": 7.6,
+      "specimen_xyz_m": [
+        0.08618942358262612,
+        -6.320770531898293e-14,
+        0.1300238901876176
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004887689788757355,
+        "elbow_l": 0.005090243973708692,
+        "wrist_pitch_l": 0.0036536161013634256,
+        "shoulder_r": 0.00488768978876185,
+        "elbow_r": 0.005090243973745759,
+        "wrist_pitch_r": 0.003653616101317629
+      },
+      "clearance_m": -2.0024593909429012e-07,
+      "body_pitch_deg": -0.9402249274503105,
+      "poses_sha256": "4794aa024125485b24ea205973ddf508e8e1623a2ce12755f4648feabbbe5062"
+    },
+    {
+      "index": 190,
+      "seq": 191,
+      "simulation_s": 7.64,
+      "specimen_xyz_m": [
+        0.08600241801127,
+        -6.489784290225502e-14,
+        0.13001815938880648
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004887274655815524,
+        "elbow_l": 0.004888982868243801,
+        "wrist_pitch_l": 0.003824111925796287,
+        "shoulder_r": 0.004887274655816216,
+        "elbow_r": 0.004888982868280562,
+        "wrist_pitch_r": 0.0038241119257443742
+      },
+      "clearance_m": -1.3783943941803045e-07,
+      "body_pitch_deg": -0.9138274959602594,
+      "poses_sha256": "c3aa52775a680a1b54ae6d5b120f39cad735b0410c419c7e10a1588579dfd3d9"
+    },
+    {
+      "index": 191,
+      "seq": 192,
+      "simulation_s": 7.68,
+      "specimen_xyz_m": [
+        0.08577870086099705,
+        -6.6417348565096e-14,
+        0.13000766068327516
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004765091375550971,
+        "elbow_l": 0.004534894255575817,
+        "wrist_pitch_l": 0.0040929564263537735,
+        "shoulder_r": 0.00476509137555273,
+        "elbow_r": 0.004534894255612749,
+        "wrist_pitch_r": 0.004092956426300627
+      },
+      "clearance_m": -9.621239649426627e-08,
+      "body_pitch_deg": -0.8571812593883433,
+      "poses_sha256": "a2915ada132d1a1b068e365da4c96e9c6f3eb8ebf07e09860a4f74ccf69bd17f"
+    },
+    {
+      "index": 192,
+      "seq": 193,
+      "simulation_s": 7.72,
+      "specimen_xyz_m": [
+        0.0855193941260195,
+        -6.663884724371058e-14,
+        0.12999974869686845
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004677591976926491,
+        "elbow_l": 0.00400305479514651,
+        "wrist_pitch_l": 0.004097116149911714,
+        "shoulder_r": 0.004677591976928992,
+        "elbow_r": 0.004003054795183504,
+        "wrist_pitch_r": 0.0040971161498577794
+      },
+      "clearance_m": -4.3409668079585906e-07,
+      "body_pitch_deg": -0.7882353114794061,
+      "poses_sha256": "99e2a225b98da0f71f2085d914d4beb3304b959cd5b37f62fc2ddd8790e0cd68"
+    },
+    {
+      "index": 193,
+      "seq": 194,
+      "simulation_s": 7.76,
+      "specimen_xyz_m": [
+        0.0852866842320445,
+        -6.662561416854761e-14,
+        0.13000037574517248
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005121143606554533,
+        "elbow_l": 0.002815088553217449,
+        "wrist_pitch_l": 0.003349293901168163,
+        "shoulder_r": 0.0051211436065574795,
+        "elbow_r": 0.0028150885532547626,
+        "wrist_pitch_r": 0.003349293901113459
+      },
+      "clearance_m": -5.020757565254996e-08,
+      "body_pitch_deg": -0.7053245783306833,
+      "poses_sha256": "80468168d9aaae6507881708f46a9096a4b49d88e3f3e0f8f8f0ae8eb3419fac"
+    },
+    {
+      "index": 194,
+      "seq": 195,
+      "simulation_s": 7.8,
+      "specimen_xyz_m": [
+        0.08509410990975184,
+        -6.662904830607102e-14,
+        0.1299998294700053
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005728640990493452,
+        "elbow_l": 0.0013628241546096858,
+        "wrist_pitch_l": 0.0025423079409635234,
+        "shoulder_r": 0.0057286409904968435,
+        "elbow_r": 0.001362824154646681,
+        "wrist_pitch_r": 0.002542307940908703
+      },
+      "clearance_m": -3.028145610095567e-07,
+      "body_pitch_deg": -0.6083204686256587,
+      "poses_sha256": "d8f2bbb4c7d92abf650b71dbba3debc12562aa3583677075e5a37d15c1b637ce"
+    },
+    {
+      "index": 195,
+      "seq": 196,
+      "simulation_s": 7.84,
+      "specimen_xyz_m": [
+        0.0849343713144248,
+        -6.662760283914253e-14,
+        0.12999988341255336
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0061148012191463855,
+        "elbow_l": 0.00015288722422216697,
+        "wrist_pitch_l": 0.0017994341683038805,
+        "shoulder_r": 0.006114801219141406,
+        "elbow_r": 0.00015288722426559377,
+        "wrist_pitch_r": 0.0017994341682450528
+      },
+      "clearance_m": -2.027998210335502e-07,
+      "body_pitch_deg": -0.5187562442555363,
+      "poses_sha256": "48a0ebe888bda32be93f3206928792fa6de191b475f820781c757fe2f53eeb53"
+    },
+    {
+      "index": 196,
+      "seq": 197,
+      "simulation_s": 7.88,
+      "specimen_xyz_m": [
+        0.0847612994595003,
+        -6.664339375270838e-14,
+        0.12999991946737122
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005973265406977652,
+        "elbow_l": -0.0001443720759888595,
+        "wrist_pitch_l": 0.001521702696767959,
+        "shoulder_r": 0.005973265406974471,
+        "elbow_r": -0.00014437207594644402,
+        "wrist_pitch_r": 0.0015217026967083464
+      },
+      "clearance_m": -1.3603363252512324e-07,
+      "body_pitch_deg": -0.4778349297333977,
+      "poses_sha256": "3f2d49d795200a40ca562e9f3912590b349e3e0d5446e58513d8da0430e7c339"
+    },
+    {
+      "index": 197,
+      "seq": 198,
+      "simulation_s": 7.92,
+      "specimen_xyz_m": [
+        0.0846163138466741,
+        -6.666314859936768e-14,
+        0.12999994361234368
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005949002162118231,
+        "elbow_l": 3.1610936347886356e-05,
+        "wrist_pitch_l": 0.001640379637145711,
+        "shoulder_r": 0.00594900216211615,
+        "elbow_r": 3.16109363899823e-05,
+        "wrist_pitch_r": 0.0016403796370853185
+      },
+      "clearance_m": -9.131222880598422e-08,
+      "body_pitch_deg": -0.4934172285051169,
+      "poses_sha256": "30a06482725809b2a1260cf418921eee47112b3a6edf5f9e7443b8cced74a133"
+    },
+    {
+      "index": 198,
+      "seq": 199,
+      "simulation_s": 7.96,
+      "specimen_xyz_m": [
+        0.08452493036352825,
+        -6.666680828846542e-14,
+        0.12999995981370588
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0060953137521641545,
+        "elbow_l": 0.00041895540672745243,
+        "wrist_pitch_l": 0.0019844829402846827,
+        "shoulder_r": 0.00609531375216289,
+        "elbow_r": 0.00041895540676897423,
+        "wrist_pitch_r": 0.0019844829402240467
+      },
+      "clearance_m": -6.12351277878842e-08,
+      "body_pitch_deg": -0.5437707794970612,
+      "poses_sha256": "65a44ff2f191e366ed925b47769fd9e9f9b3cdf5beed81709b2d413f5315a3c9"
+    },
+    {
+      "index": 199,
+      "seq": 200,
+      "simulation_s": 8.0,
+      "specimen_xyz_m": [
+        0.08447641928534948,
+        -6.666161517456706e-14,
+        0.12999990185137217
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.006097878334222082,
+        "elbow_l": 0.001088835411133445,
+        "wrist_pitch_l": 0.002485410318456015,
+        "shoulder_r": 0.006097878334221379,
+        "elbow_r": 0.0010888354111744606,
+        "wrist_pitch_r": 0.0024854103183953144
+      },
+      "clearance_m": -1.787813811854333e-07,
+      "body_pitch_deg": -0.61075045358344,
+      "poses_sha256": "a0d8b39642cd3986f6c963e3124782143223fd8978c679cab63857351d0b1f0a"
+    },
+    {
+      "index": 200,
+      "seq": 201,
+      "simulation_s": 8.04,
+      "specimen_xyz_m": [
+        0.08441893097027234,
+        -6.663814507720823e-14,
+        0.13000029773106703
+      ],
+      "pad_l_contact": true,
+      "pad_r_contact": true,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.005660115431700592,
+        "elbow_l": 0.0023094783212110506,
+        "wrist_pitch_l": 0.003196146254012427,
+        "shoulder_r": 0.005660115431700285,
+        "elbow_r": 0.002309478321251569,
+        "wrist_pitch_r": 0.003196146253951846
+      },
+      "clearance_m": -1.6218437662307572e-08,
+      "body_pitch_deg": -0.6980070910535626,
+      "poses_sha256": "85306d25e1e776fa680e9d55db1f9ba6ffc16b0f59df17fa5f24c2e417fb2ac5"
+    },
+    {
+      "index": 201,
+      "seq": 202,
+      "simulation_s": 8.08,
+      "specimen_xyz_m": [
+        0.08437605110516044,
+        -6.660628098197009e-14,
+        0.1299989342940134
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.004364619820883765,
+        "elbow_l": 0.003373245831591722,
+        "wrist_pitch_l": 0.0011276307284786204,
+        "shoulder_r": 0.00436461982085225,
+        "elbow_r": 0.0033732458316388667,
+        "wrist_pitch_r": 0.0011276307284849038
+      },
+      "clearance_m": -2.1167241915920343e-06,
+      "body_pitch_deg": -0.8036425880247827,
+      "poses_sha256": "5ff1693c561cc6385a05a0d2a9bcdf9414268a976cdd62984fa4ba82ad71636b"
+    },
+    {
+      "index": 202,
+      "seq": 203,
+      "simulation_s": 8.12,
+      "specimen_xyz_m": [
+        0.08437579864251614,
+        -6.660509063918638e-14,
+        0.12999927732036223
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0010898546951568489,
+        "elbow_l": 0.0008539731710311302,
+        "wrist_pitch_l": -0.00035398743556961065,
+        "shoulder_r": 0.0010898546951437754,
+        "elbow_r": 0.0008539731710185284,
+        "wrist_pitch_r": -0.00035398743557063067
+      },
+      "clearance_m": -1.432889782798652e-06,
+      "body_pitch_deg": -0.9577345190344574,
+      "poses_sha256": "99248d9fee94fb416c5c2813ca981618d8f0ce171d4103934f07cfdbc0c9daba"
+    },
+    {
+      "index": 203,
+      "seq": 204,
+      "simulation_s": 8.16,
+      "specimen_xyz_m": [
+        0.0843756209718181,
+        -6.660421722373174e-14,
+        0.12999951872144996
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.0006234577855359396,
+        "elbow_l": -0.001061933259408192,
+        "wrist_pitch_l": -0.0005813967432619085,
+        "shoulder_r": -0.0006234577855410083,
+        "elbow_r": -0.0010619332594173614,
+        "wrist_pitch_r": -0.0005813967432625077
+      },
+      "clearance_m": -9.516410420518095e-07,
+      "body_pitch_deg": -1.0973639150321473,
+      "poses_sha256": "82c58d3c9994de2821137bf2a3a7377ad4cff7e5ee6d1219ce1eb3f8fcbbe8a4"
+    },
+    {
+      "index": 204,
+      "seq": 205,
+      "simulation_s": 8.2,
+      "specimen_xyz_m": [
+        0.0843755151957387,
+        -6.660376927377242e-14,
+        0.12999966243784483
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.0005917217509321236,
+        "elbow_l": -0.0007175533679952715,
+        "wrist_pitch_l": -0.0005467380277919579,
+        "shoulder_r": -0.0005917217509302366,
+        "elbow_r": -0.000717553367991983,
+        "wrist_pitch_r": -0.0005467380277916153
+      },
+      "clearance_m": -6.65130076155096e-07,
+      "body_pitch_deg": -1.133093299632196,
+      "poses_sha256": "f8d7bfd80f3c152e64b7440cd7ffc8928f1710ed4ba7a81dd77d9d9d497b69fa"
+    },
+    {
+      "index": 205,
+      "seq": 206,
+      "simulation_s": 8.24,
+      "specimen_xyz_m": [
+        0.08437543164312432,
+        -6.660335288094747e-14,
+        0.12999977595875106
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 3.777381926049352e-05,
+        "elbow_l": 8.599717516665344e-05,
+        "wrist_pitch_l": -0.0004793526916671508,
+        "shoulder_r": 3.777381926395345e-05,
+        "elbow_r": 8.599717517081486e-05,
+        "wrist_pitch_r": -0.000479352691666819
+      },
+      "clearance_m": -4.3881482603147504e-07,
+      "body_pitch_deg": -1.0401922960635739,
+      "poses_sha256": "894ff2b961bc09787bdb53ef11a578710006063c0589ba30188bcfb58a90f501"
+    },
+    {
+      "index": 206,
+      "seq": 207,
+      "simulation_s": 8.28,
+      "specimen_xyz_m": [
+        0.08437539023140361,
+        -6.660308284117834e-14,
+        0.1299998322235898
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.00039778517748402883,
+        "elbow_l": 0.0003908302224936319,
+        "wrist_pitch_l": -0.0004549756476457914,
+        "shoulder_r": 0.00039778517748458654,
+        "elbow_r": 0.0003908302224939946,
+        "wrist_pitch_r": -0.00045497564764579283
+      },
+      "clearance_m": -3.2664474076959937e-07,
+      "body_pitch_deg": -0.8573101559081874,
+      "poses_sha256": "d4b389ab8feec52d6d2918e94f9eccbb51bdfe82a2485385447670fff435290b"
+    },
+    {
+      "index": 207,
+      "seq": 208,
+      "simulation_s": 8.32,
+      "specimen_xyz_m": [
+        0.08437534970911167,
+        -6.660298105900796e-14,
+        0.12999988727982284
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0004423303215941631,
+        "elbow_l": 0.00038191342211042566,
+        "wrist_pitch_l": -0.00045520752974348536,
+        "shoulder_r": 0.0004423303215929832,
+        "elbow_r": 0.00038191342210891347,
+        "wrist_pitch_r": -0.00045520752974361785
+      },
+      "clearance_m": -2.1688381161844017e-07,
+      "body_pitch_deg": -0.641416371541096,
+      "poses_sha256": "00669b958cf7ec92dba5693787a190b7fb826ca7c64e87ca962d9ec19539c3d3"
+    },
+    {
+      "index": 208,
+      "seq": 209,
+      "simulation_s": 8.36,
+      "specimen_xyz_m": [
+        0.08437532962478701,
+        -6.660295178535504e-14,
+        0.12999991456763788
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.00039010877690664726,
+        "elbow_l": 0.0003778364807334843,
+        "wrist_pitch_l": -0.00045508261735951745,
+        "shoulder_r": 0.00039010877690597484,
+        "elbow_r": 0.00037783648073273774,
+        "wrist_pitch_r": -0.00045508261735956954
+      },
+      "clearance_m": -1.6248229467441533e-07,
+      "body_pitch_deg": -0.43245510384089225,
+      "poses_sha256": "5e56baaec73b90139d09a07c0b84aa2fe7c4e012ce072e92b789a57ccafa8ca5"
+    },
+    {
+      "index": 209,
+      "seq": 210,
+      "simulation_s": 8.4,
+      "specimen_xyz_m": [
+        0.08437530959761566,
+        -6.660291683857452e-14,
+        0.12999994177776125
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.00033665745814693486,
+        "elbow_l": 0.0004297516402470721,
+        "wrist_pitch_l": -0.00045154062174228434,
+        "shoulder_r": 0.00033665745814715566,
+        "elbow_r": 0.00042975164024738557,
+        "wrist_pitch_r": -0.00045154062174225095
+      },
+      "clearance_m": -1.0823558578565429e-07,
+      "body_pitch_deg": -0.2493199995930353,
+      "poses_sha256": "5b8bb1ddd68d089955d85b7fcb83f0daebb0cd792b0825ac9552dd3c92cdbd6b"
+    },
+    {
+      "index": 210,
+      "seq": 211,
+      "simulation_s": 8.44,
+      "specimen_xyz_m": [
+        0.08437530959761566,
+        -6.660291683857452e-14,
+        0.12999994177776125
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0002727737032840786,
+        "elbow_l": 0.0004713827497045931,
+        "wrist_pitch_l": -0.0004496877373981545,
+        "shoulder_r": 0.0002727737032844454,
+        "elbow_r": 0.0004713827497050135,
+        "wrist_pitch_r": -0.0004496877373981209
+      },
+      "clearance_m": -1.0823558578565429e-07,
+      "body_pitch_deg": -0.09876762217029549,
+      "poses_sha256": "61a90df9800cf7c13e1c40b6bd7f09cb6168178a9f6ae8c0e39f8457a9d790ca"
+    },
+    {
+      "index": 211,
+      "seq": 212,
+      "simulation_s": 8.48,
+      "specimen_xyz_m": [
+        0.0843752894666473,
+        -6.660289888928379e-14,
+        0.12999996912887013
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.00018957955569422801,
+        "elbow_l": 0.0004760509302479871,
+        "wrist_pitch_l": -0.00045095947229963713,
+        "shoulder_r": 0.00018957955569428697,
+        "elbow_r": 0.000476050930248027,
+        "wrist_pitch_r": -0.00045095947229963724
+      },
+      "clearance_m": -5.3707725516938254e-08,
+      "body_pitch_deg": 0.01826892048453519,
+      "poses_sha256": "0e0dde0605b5bd723a012388bc2ec77a3ad1d4d54d055c1ebdefa3d95c071cfb"
+    },
+    {
+      "index": 212,
+      "seq": 213,
+      "simulation_s": 8.52,
+      "specimen_xyz_m": [
+        0.0843752894666473,
+        -6.660289888928379e-14,
+        0.12999996912887013
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 0.0001022864637178407,
+        "elbow_l": 0.0004615880726974407,
+        "wrist_pitch_l": -0.00045352612804303174,
+        "shoulder_r": 0.00010228646371772159,
+        "elbow_r": 0.00046158807269728653,
+        "wrist_pitch_r": -0.00045352612804304534
+      },
+      "clearance_m": -5.3707725516938254e-08,
+      "body_pitch_deg": 0.10439605334073308,
+      "poses_sha256": "de7b59dc81c0d268f85c8ff76a124b403c66b484bae076f100cc23a108d7ee42"
+    },
+    {
+      "index": 213,
+      "seq": 214,
+      "simulation_s": 8.56,
+      "specimen_xyz_m": [
+        0.0843752894666473,
+        -6.660289888928379e-14,
+        0.12999996912887013
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": 2.7520432781656463e-05,
+        "elbow_l": 0.0004466825940594373,
+        "wrist_pitch_l": -0.0004558315528000355,
+        "shoulder_r": 2.752043278158691e-05,
+        "elbow_r": 0.0004466825940593591,
+        "wrist_pitch_r": -0.0004558315528000407
+      },
+      "clearance_m": -5.3707725516938254e-08,
+      "body_pitch_deg": 0.16441670001675154,
+      "poses_sha256": "07e75689abf1440acb8ecf378c54132458dee0e66f653a3ac1a87d212945387c"
+    },
+    {
+      "index": 214,
+      "seq": 215,
+      "simulation_s": 8.6,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -2.9437109993369826e-05,
+        "elbow_l": 0.0004357321423481306,
+        "wrist_pitch_l": -0.00045756731363300756,
+        "shoulder_r": -2.9437109993350453e-05,
+        "elbow_r": 0.0004357321423481645,
+        "wrist_pitch_r": -0.00045756731363300377
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.20383565718859603,
+      "poses_sha256": "1b7506e3b32da78ccde0e4b7b56e147679b02e37c67376eca53c6450530540ee"
+    },
+    {
+      "index": 215,
+      "seq": 216,
+      "simulation_s": 8.64,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -7.072838910145425e-05,
+        "elbow_l": 0.00042677879799320645,
+        "wrist_pitch_l": -0.00045892073740331954,
+        "shoulder_r": -7.072838910141797e-05,
+        "elbow_r": 0.00042677879799324846,
+        "wrist_pitch_r": -0.000458920737403316
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.22771380287563367,
+      "poses_sha256": "0ec29b7f9eba2fd1a78db5c1c240790eae3f3dae93b3d636365742b619aee3c1"
+    },
+    {
+      "index": 216,
+      "seq": 217,
+      "simulation_s": 8.68,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -9.96404769122666e-05,
+        "elbow_l": 0.00041878251782850856,
+        "wrist_pitch_l": -0.00045999912618110744,
+        "shoulder_r": -9.964047691225992e-05,
+        "elbow_r": 0.00041878251782851333,
+        "wrist_pitch_r": -0.0004599991261811074
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.24019217598861675,
+      "poses_sha256": "230fa9ed6738ffd94fc0971f67776374f501334b2f2204cf5fcc854cba085ce7"
+    },
+    {
+      "index": 217,
+      "seq": 218,
+      "simulation_s": 8.72,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.0001186346466152672,
+        "elbow_l": 0.00041212721129940195,
+        "wrist_pitch_l": -0.0004608075314693466,
+        "shoulder_r": -0.00011863464661528,
+        "elbow_r": 0.00041212721129938785,
+        "wrist_pitch_r": -0.0004608075314693481
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.24447490207995104,
+      "poses_sha256": "6d05ab69835e2545838ad30c98634c02d98b3a783e219e89e4e874bf5fc34c05"
+    },
+    {
+      "index": 218,
+      "seq": 219,
+      "simulation_s": 8.76,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00012978942415597944,
+        "elbow_l": 0.00040705975299519396,
+        "wrist_pitch_l": -0.0004613678057680119,
+        "shoulder_r": -0.000129789424155988,
+        "elbow_r": 0.0004070597529951829,
+        "wrist_pitch_r": -0.0004613678057680126
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.24296912256382996,
+      "poses_sha256": "a7d056d2600500f8d171a87657dd827743a24048a4204d30474d18dc47d1bdd8"
+    },
+    {
+      "index": 219,
+      "seq": 220,
+      "simulation_s": 8.8,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.0001351111148261107,
+        "elbow_l": 0.0004032629253464496,
+        "wrist_pitch_l": -0.0004617409086708687,
+        "shoulder_r": -0.00013511111482611093,
+        "elbow_r": 0.00040326292534644925,
+        "wrist_pitch_r": -0.0004617409086708684
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.23744084758579606,
+      "poses_sha256": "4ac7933426ac000491c11105368f70b0debead48cf4ffdcf7d65c5f14348d941"
+    },
+    {
+      "index": 220,
+      "seq": 221,
+      "simulation_s": 8.84,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00013634332247011927,
+        "elbow_l": 0.00040027558976724916,
+        "wrist_pitch_l": -0.00046198948726702344,
+        "shoulder_r": -0.0001363433224701153,
+        "elbow_r": 0.0004002755897672546,
+        "wrist_pitch_r": -0.000461989487267023
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.2291609872500633,
+      "poses_sha256": "da768ad8213630d0ce3dacc50f759d25e1ba87d09986a4152dc0cef9417573ce"
+    },
+    {
+      "index": 221,
+      "seq": 222,
+      "simulation_s": 8.88,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00013478917441674907,
+        "elbow_l": 0.0003977980239442873,
+        "wrist_pitch_l": -0.0004621556607020539,
+        "shoulder_r": -0.00013478917441674611,
+        "elbow_r": 0.0003977980239442897,
+        "wrist_pitch_r": -0.0004621556607020539
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.21903717963673405,
+      "poses_sha256": "8dc3b55878d67a02f16095ff6edb4ccd995103cee223fbfea4f5434b8e1147c7"
+    },
+    {
+      "index": 222,
+      "seq": 223,
+      "simulation_s": 8.92,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.000131347805744756,
+        "elbow_l": 0.00039568420950186913,
+        "wrist_pitch_l": -0.00046226430914184487,
+        "shoulder_r": -0.00013134780574475594,
+        "elbow_r": 0.0003956842095018688,
+        "wrist_pitch_r": -0.00046226430914184455
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.20772169342364502,
+      "poses_sha256": "c2c3e4f14660aed1f3a25d437d41a48fb43e0351d65495982837f11490f27e27"
+    },
+    {
+      "index": 223,
+      "seq": 224,
+      "simulation_s": 8.96,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00012664159922640044,
+        "elbow_l": 0.0003938479386617013,
+        "wrist_pitch_l": -0.0004623319525550083,
+        "shoulder_r": -0.00012664159922640134,
+        "elbow_r": 0.0003938479386616998,
+        "wrist_pitch_r": -0.0004623319525550085
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.19569006496144192,
+      "poses_sha256": "314fe66b4d828b8e6117f6b59fcdcc2ea78b574bda43d8276f85e2b09ad7b262"
+    },
+    {
+      "index": 224,
+      "seq": 225,
+      "simulation_s": 9.0,
+      "specimen_xyz_m": [
+        0.08437527815096195,
+        -6.660287848399082e-14,
+        0.12999998450300415
+      ],
+      "pad_l_contact": false,
+      "pad_r_contact": false,
+      "source_contact": true,
+      "angles_rad": {
+        "shoulder_l": -0.00012111378926699115,
+        "elbow_l": 0.00039222247332973257,
+        "wrist_pitch_l": -0.0004623707381479044,
+        "shoulder_r": -0.00012111378926699039,
+        "elbow_r": 0.00039222247332973355,
+        "wrist_pitch_r": -0.0004623707381479044
+      },
+      "clearance_m": -2.3057429937578533e-08,
+      "body_pitch_deg": 0.183294121332773,
+      "poses_sha256": "816441b193da7f2960723f31957ce6c7d3108e95d0ce634e4823445286785a68"
+    }
+  ],
+  "photo": {
+    "file": "grip.jpg",
+    "sha256": "f7cce8bd04bc51c798806c2e1286f0accafc430d73c8d46e5e7cea354669dccd",
+    "seq": 112,
+    "time_s": 4.48,
+    "width": 2560,
+    "height": 1440,
+    "samples_setting": 192
+  },
+  "movie": {
+    "file": "grip.mp4",
+    "sha256": "817dca84540f3e6eb3321848203e177867db6af5a48a8c19dd6bff350e2296e1",
+    "first_seq": 1,
+    "last_seq": 225,
+    "first_time_s": 0.04,
+    "last_time_s": 9.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "frames": 225,
+    "samples_setting": 48,
+    "probe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "25/1",
+          "nb_frames": "225"
+        }
+      ],
+      "format": {
+        "duration": "9.000000"
+      }
+    },
+    "render_wall_s": {
+      "min": 1.163814600004116,
+      "median": 1.3083858999889344,
+      "p95": 1.3134222199907526,
+      "max": 1.4163845000148285
+    }
+  }
+}
