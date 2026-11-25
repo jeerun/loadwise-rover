@@ -1,0 +1,1066 @@
+{
+  "schema": "loadwise-factory-studio/1",
+  "mode": "ILLUSTRATIVE LAYOUT / RECORDED ROBOT POSES",
+  "source": {
+    "layout_sha256": "6b36e10e26cf63ed2b166ddd88b5fc3a64918711f02fffb749211e832a7566c8",
+    "schema": "loadwise-optical-floor/1",
+    "source": {
+      "units": "metre",
+      "up": "+Z",
+      "matrix_order": "column-major",
+      "material_color_space": "sRGB",
+      "views": {
+        "hall": {
+          "mode": "Recorded Gazebo poses, native QNX approval",
+          "run_id": "curve-0110201c34775362",
+          "frame": 127,
+          "simulation_s": 2.54,
+          "source": "results/endurance-v2/native/raised_offset-adaptive",
+          "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "storage": {
+          "mode": "Recorded Gazebo poses, native QNX approval",
+          "run_id": "curve-9c0e36669acfdc65",
+          "frame": 226,
+          "simulation_s": 4.5200000000000005,
+          "source": "results/endurance-v2/near/raised_centered-adaptive",
+          "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "outfeed": {
+          "mode": "Recorded Gazebo poses, native QNX approval",
+          "run_id": "curve-94ccedcb579aff4b",
+          "frame": 254,
+          "simulation_s": 5.08,
+          "source": "results/endurance-v2/native/low_centered-adaptive",
+          "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "inspection": {
+          "mode": "Recorded host Scout poses in registered layout",
+          "run_id": "results/scout-floor-course/obstacles-1ms",
+          "frame": 679,
+          "simulation_s": 6.8,
+          "source": "results/scout-floor-course/audit.json",
+          "model_sha256": null,
+          "link_matrices": {
+            "body": [
+              0.9999902091564928,
+              0,
+              0.004425109158456,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -0.004425109158456,
+              0,
+              0.9999902091564928,
+              0,
+              -3.61657768,
+              -1.23,
+              0.02399998,
+              1
+            ],
+            "left": [
+              0.2757310509375799,
+              0,
+              -0.9612348252446481,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0.9612348252446481,
+              0,
+              0.2757310509375799,
+              0,
+              -3.61657768,
+              -1.15,
+              0.02399998,
+              1
+            ],
+            "right": [
+              0.2757310509375799,
+              0,
+              -0.9612348252446481,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0.9612348252446481,
+              0,
+              0.2757310509375799,
+              0,
+              -3.61657768,
+              -1.31,
+              0.02399998,
+              1
+            ]
+          }
+        },
+        "aisle": {
+          "mode": "Recorded Gazebo poses, native QNX approval",
+          "run_id": "curve-94ccedcb579aff4b",
+          "frame": 254,
+          "simulation_s": 5.08,
+          "source": "results/endurance-v2/native/low_centered-adaptive",
+          "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        },
+        "line": {
+          "mode": "Recorded Gazebo poses, native QNX approval",
+          "run_id": "curve-94ccedcb579aff4b",
+          "frame": 254,
+          "simulation_s": 5.08,
+          "source": "results/endurance-v2/native/low_centered-adaptive",
+          "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+        }
+      }
+    },
+    "packed_layout_sha256": "3c424cf5dd7be9ce7f262501380b48a396400e1d7cc72c5c0c4dd3966841b06d"
+  },
+  "definition": {
+    "source_instances": 3266,
+    "geometry_count": 112,
+    "mesh_batches": 133,
+    "optically_formed_boxes": 2082,
+    "triangles": 1075030,
+    "packed_cartons": 87,
+    "inspection_wheel_hubs": 0,
+    "inspection_source_components": 189,
+    "cnc_task_lights": 8
+  },
+  "views": {
+    "hall": {
+      "file": "hall.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "c060a084fdf05639a547a7099c931640d4626501b649dd2ba3dfa588615d6b16",
+      "camera": {
+        "type": "orthographic",
+        "left": -17.713998207190098,
+        "right": 17.713998207190098,
+        "top": 9.964123991544431,
+        "bottom": -9.964123991544431,
+        "near": 0.05,
+        "far": 90,
+        "matrixWorld": [
+          0.9086334961158832,
+          0.41759450395835834,
+          5.551115123125783e-17,
+          0,
+          -0.3164708891307842,
+          0.6886011374289566,
+          0.6524374681640517,
+          0,
+          0.2724543008818144,
+          -0.5928265376948976,
+          0.757842562895277,
+          0,
+          10.728720424690803,
+          -14.099143055457134,
+          21.869591761067753,
+          1
+        ],
+        "projectionMatrix": [
+          0.05645252914128109,
+          0,
+          0,
+          0,
+          0,
+          0.10036005180672193,
+          0,
+          0,
+          0,
+          0,
+          -0.022234574763757644,
+          0,
+          0,
+          0,
+          -1.0011117287381879,
+          1
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            0.5327290546453343,
+            0.551542400485901
+          ],
+          "visible": true,
+          "measured_px": [
+            1363.1913043478262,
+            793.8260869565217
+          ],
+          "error_px": 0.14167114723584773,
+          "pixel_count": 230,
+          "sensor_patch": {
+            "origin": [
+              1343,
+              773
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAcMP8AEf+BBPv/AyDiA4gLFGT8/w8o+P8/mGhgYKgHSdv/f8DAIA9Sww5SA1bI8P8PkLAHEfwgLsMHCpwDAM7iHb0="
+          }
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            0.5532748079532633,
+            0.48593915962189255
+          ],
+          "visible": true,
+          "measured_px": [
+            1415.891774891775,
+            699.2380952380952
+          ],
+          "error_px": 0.0165127716996026,
+          "pixel_count": 231,
+          "sensor_patch": {
+            "origin": [
+              1395,
+              679
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMD4AEsz/QMT/BgYG9v8PQKwfIOIPUPb/f6DMf5BM/f8DDAz2IGn5/x8YGPhBBFghI0ghQz2IkAcRzD8ocxEDAwBD+R2v"
+          }
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            0.28624867306980883,
+            0.5345614587716303
+          ],
+          "visible": true,
+          "measured_px": [
+            732.2770562770563,
+            769.2467532467532
+          ],
+          "error_px": 0.02924081737980878,
+          "pixel_count": 231,
+          "sensor_patch": {
+            "origin": [
+              712,
+              749
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMD4AEuz/QMT/BhBxAER8YGBg/v8HKPsfJPP/P5gASteDpO3/A/Xwg9Sw//8BUvMDJA0i7EEE+w/KXMTAAABayR4e"
+          }
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded Gazebo poses, native QNX approval",
+        "run_id": "curve-0110201c34775362",
+        "frame": 127,
+        "simulation_s": 2.54,
+        "source": "results/endurance-v2/native/raised_offset-adaptive",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+      },
+      "beauty_wall_s": 6.303,
+      "source_files_sha256": {
+        "poses.json.gz": "bdd25f673a29940cc86f918c758edafbded3c43d790b3585c8d3a1c6d936fae8",
+        "world.sdf": "352019721a1d8a3348e1863931db591518b5cf9294b94dadf949a426ad96e714",
+        "mission.json": "22593a3b18b50c5e3ddae6a337a020f48d34e0bfe81c914fc04800d2d34f7867",
+        "native.json": "b43595fdc938ec79239eb59d374feb86d89b2db50f4c2b6bfaf1689bf8e64f3d"
+      }
+    },
+    "storage": {
+      "file": "storage.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "c8a1d5adec8d4fb235df0e5dbbc216b189f0f02a0f32c67ac4c7301dcb09830b",
+      "camera": {
+        "type": "orthographic",
+        "left": -3.022222222222222,
+        "right": 3.022222222222222,
+        "top": 1.7,
+        "bottom": -1.7,
+        "near": 0.05,
+        "far": 90,
+        "matrixWorld": [
+          0.9086334961158832,
+          0.41759450395835834,
+          5.551115123125783e-17,
+          0,
+          -0.3164708891307842,
+          0.6886011374289566,
+          0.6524374681640517,
+          0,
+          0.2724543008818144,
+          -0.5928265376948976,
+          0.757842562895277,
+          0,
+          12.378720424690803,
+          -15.199143055457133,
+          21.499591761067755,
+          1
+        ],
+        "projectionMatrix": [
+          0.33088235294117646,
+          0,
+          0,
+          0,
+          0,
+          0.5882352941176471,
+          0,
+          0,
+          0,
+          0,
+          -0.022234574763757644,
+          0,
+          0,
+          0,
+          -1.0011117287381879,
+          1
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            0.5197923096958723,
+            0.3547381344318741
+          ],
+          "visible": true,
+          "measured_px": [
+            1330.1260869565217,
+            510.295652173913
+          ],
+          "error_px": 0.05026139704461368,
+          "pixel_count": 230,
+          "sensor_patch": {
+            "origin": [
+              1310,
+              490
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMD4AEux/QMR/MHEARHxgYGD+DxRk/P8PRIBk/v9vYGCoB0nb/wfqkQepAStk/P8DJA0i7EEE+w/KXMTAAAAZNh2l"
+          }
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            0.6402160940840427,
+            -0.029778822165851926
+          ],
+          "visible": false
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            -0.924890680599256,
+            0.2552085998823551
+          ],
+          "visible": false
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded Gazebo poses, native QNX approval",
+        "run_id": "curve-9c0e36669acfdc65",
+        "frame": 226,
+        "simulation_s": 4.5200000000000005,
+        "source": "results/endurance-v2/near/raised_centered-adaptive",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+      },
+      "beauty_wall_s": 6.872,
+      "source_files_sha256": {
+        "poses.json.gz": "7e039eb8bcd9bff957480df51edb457293ba908d3464ba562896805f1c25a7da",
+        "world.sdf": "596c523be5c52543a5dd18c547a62a8ce26666ace68a59473c6ff09c24682d90",
+        "mission.json": "a799878dc22bf9a01f61f693618aff1fca81b63b205683ac063f785d910f1083",
+        "native.json": "bc64f124a39c7472e61f1a2676f413ea30db6d58018949a037766ce85652209e"
+      }
+    },
+    "outfeed": {
+      "file": "outfeed.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "602501f20ec879d1153a3cfb2c37d1612925e9df42a184ab407508720e8eaf6f",
+      "camera": {
+        "type": "orthographic",
+        "left": -3.022222222222222,
+        "right": 3.022222222222222,
+        "top": 1.7,
+        "bottom": -1.7,
+        "near": 0.05,
+        "far": 90,
+        "matrixWorld": [
+          0.9086334961158832,
+          0.41759450395835834,
+          5.551115123125783e-17,
+          0,
+          -0.3164708891307842,
+          0.6886011374289566,
+          0.6524374681640517,
+          0,
+          0.2724543008818144,
+          -0.5928265376948976,
+          0.757842562895277,
+          0,
+          12.378720424690803,
+          -12.999143055457132,
+          21.499591761067755,
+          1
+        ],
+        "projectionMatrix": [
+          0.33088235294117646,
+          0,
+          0,
+          0,
+          0,
+          0.5882352941176471,
+          0,
+          0,
+          0,
+          0,
+          -0.022234574763757644,
+          0,
+          0,
+          0,
+          -1.0011117287381879,
+          1
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            0.36780019244632334,
+            0.8003035762976685
+          ],
+          "visible": true,
+          "measured_px": [
+            941.0726495726495,
+            1151.9529914529915
+          ],
+          "error_px": 0.016377902672361735,
+          "pixel_count": 234,
+          "sensor_patch": {
+            "origin": [
+              921,
+              1131
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAcMP8AEf+BBPv/AyDiAYgLFGT8/w9EgGT+/29gYKgHSduDpOX/f2Bg4AepAStk+P8HSNiDCHkQl/EHBc4BANBoHc8="
+          }
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            0.4882239768344937,
+            0.4157866196999426
+          ],
+          "visible": true,
+          "measured_px": [
+            1249.2943722943724,
+            598.1861471861472
+          ],
+          "error_px": 0.07518091951465544,
+          "pixel_count": 231,
+          "sensor_patch": {
+            "origin": [
+              1229,
+              578
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMD8AEuz/QMT/BhBxAER8AEr8/8PAwPgfJPP/P5gASteDpO3/A/Xwg9Sw//8BUgMkGOpBhD2IYP9BmYsYGAA18R2g"
+          }
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            -1.076882797848805,
+            0.7007740417481496
+          ],
+          "visible": false
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded Gazebo poses, native QNX approval",
+        "run_id": "curve-94ccedcb579aff4b",
+        "frame": 254,
+        "simulation_s": 5.08,
+        "source": "results/endurance-v2/native/low_centered-adaptive",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+      },
+      "beauty_wall_s": 7.148,
+      "source_files_sha256": {
+        "poses.json.gz": "24362b2c4eb3a602aae43d64af4ef7566f180f9270275a089aa8a5f91c5929e3",
+        "world.sdf": "e1656c9d5911cc693b962a0fe9a049f7c24611f74cb5f0ff1247b0d1680b2a74",
+        "mission.json": "7674f150acf71232057b1271689a236d0e843825e73e08bdc41b92a2d5702262",
+        "native.json": "46e3c73cf9a2145ecb2e9a8691afe69ca863ccdde06280b6ebbb8c6669ed544b"
+      }
+    },
+    "inspection": {
+      "file": "inspection.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "6ceeadc1a118b242029e30bcc23bc3e2bc34f115a215431b85b0c1badbd22473",
+      "camera": {
+        "type": "perspective",
+        "fov": 33,
+        "aspect": 1.7777777777777777,
+        "near": 0.035,
+        "far": 80,
+        "matrixWorld": [
+          0.16721084248270435,
+          0.9859211602132414,
+          -2.220446049250313e-16,
+          0,
+          -0.2055250263142025,
+          0.034856755477126855,
+          0.9780309147241482,
+          0,
+          0.9642613741692501,
+          -0.1635373732251546,
+          0.20845989984609958,
+          0,
+          -3.201945289107222,
+          -1.3003210704868164,
+          0.14863773693382282,
+          1
+        ],
+        "projectionMatrix": [
+          1.8989681752075762,
+          0,
+          0,
+          0,
+          0,
+          3.375943422591246,
+          0,
+          0,
+          0,
+          0,
+          -1.0008753829800536,
+          -1,
+          0,
+          0,
+          -0.07003063840430189,
+          0
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            -0.06392445868188268,
+            0.2662422660256457
+          ],
+          "visible": false
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            -0.4256882889793432,
+            0.16902165053222434
+          ],
+          "visible": false
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            0.5542828907514862,
+            -0.90681496875164
+          ],
+          "visible": false
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded host Scout poses in registered layout",
+        "run_id": "results/scout-floor-course/obstacles-1ms",
+        "frame": 679,
+        "simulation_s": 6.8,
+        "source": "results/scout-floor-course/audit.json",
+        "model_sha256": null,
+        "link_matrices": {
+          "body": [
+            0.9999902091564928,
+            0,
+            0.004425109158456,
+            0,
+            0,
+            1,
+            0,
+            0,
+            -0.004425109158456,
+            0,
+            0.9999902091564928,
+            0,
+            -3.61657768,
+            -1.23,
+            0.02399998,
+            1
+          ],
+          "left": [
+            0.2757310509375799,
+            0,
+            -0.9612348252446481,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0.9612348252446481,
+            0,
+            0.2757310509375799,
+            0,
+            -3.61657768,
+            -1.15,
+            0.02399998,
+            1
+          ],
+          "right": [
+            0.2757310509375799,
+            0,
+            -0.9612348252446481,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0.9612348252446481,
+            0,
+            0.2757310509375799,
+            0,
+            -3.61657768,
+            -1.31,
+            0.02399998,
+            1
+          ]
+        }
+      },
+      "beauty_wall_s": 8.41,
+      "source_files_sha256": {
+        "poses.json.gz": "3f5e11e754e4ecef041f5e02dd33ee936e5bfe991360ec6aa2fef69881b52b45",
+        "world.sdf": "e9a8cf8ed9bec5b3c81899c849d7359dde13f4168b510177d8158eaf9b79eea9",
+        "mission.json": "76721c3b17389fe82a5382f743574ae759d988e9c7b4f41704c5ab7aa366edc2"
+      }
+    },
+    "aisle": {
+      "file": "aisle.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "d236f8e7fc07d92244447b88da0f5c928f361a0c4595343411a799c74b3377b1",
+      "camera": {
+        "type": "perspective",
+        "fov": 36,
+        "aspect": 1.7777777777777777,
+        "near": 0.035,
+        "far": 80,
+        "matrixWorld": [
+          -0.8349269275595441,
+          0.5503608140447322,
+          -5.551115123125783e-17,
+          0,
+          -0.1499783995770731,
+          -0.227525290979393,
+          0.9621531695239811,
+          0,
+          0.5295314016149375,
+          0.8033275896723344,
+          0.2725092262198795,
+          0,
+          6.552213933956597,
+          5.953700194697219,
+          0.9376476042387055,
+          1
+        ],
+        "projectionMatrix": [
+          1.7311969896610804,
+          0,
+          0,
+          0,
+          0,
+          3.077683537175254,
+          0,
+          0,
+          0,
+          0,
+          -1.0008753829800536,
+          -1,
+          0,
+          0,
+          -0.07003063840430189,
+          0
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            0.3430139503212513,
+            0.1575695964357326
+          ],
+          "visible": true,
+          "measured_px": [
+            877.7530864197531,
+            226.39506172839506
+          ],
+          "error_px": 0.13747036528685694,
+          "pixel_count": 243,
+          "sensor_patch": {
+            "origin": [
+              857,
+              206
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJylzqERwCAQRNFlEEhKoBRKI6WllJQQeSLD5n4NIJ64vwLp6NU3aRt8wQN5rP6kYoopy7c0yYPcHQyDTQ61YEADxcGffpCpHtA="
+          }
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            0.6748091380473884,
+            0.4401531639961243
+          ],
+          "visible": true,
+          "measured_px": [
+            1727.0585774058577,
+            633.3430962343097
+          ],
+          "error_px": 0.0522913519257949,
+          "pixel_count": 239,
+          "sensor_patch": {
+            "origin": [
+              1707,
+              613
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMD8AEux/QMT/BhDxAER8AEr8/wMi/jEwMP7/D5T+D5Ku/3+AgcEepEYepIYfovAHSBpE2IMIfhDBkECBmwCLlh67"
+          }
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            0.8421575914541044,
+            0.15178782319694267
+          ],
+          "visible": true,
+          "measured_px": [
+            2155.4475806451615,
+            218.0241935483871
+          ],
+          "error_px": 0.05577018901325396,
+          "pixel_count": 248,
+          "sensor_patch": {
+            "origin": [
+              2135,
+              198
+            ],
+            "shape": [
+              41,
+              41
+            ],
+            "packed_msb_zlib_b64": "eJxjYKAIMP8AEuz/wcQBEPEBRAAFmf//AxFAGcb//xsYGP6DpOv/P2BgsAcR8kgKQUaACXsQwf+BMhcxMAAAD8UfqQ=="
+          }
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded Gazebo poses, native QNX approval",
+        "run_id": "curve-94ccedcb579aff4b",
+        "frame": 254,
+        "simulation_s": 5.08,
+        "source": "results/endurance-v2/native/low_centered-adaptive",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+      },
+      "beauty_wall_s": 8.203,
+      "source_files_sha256": {
+        "poses.json.gz": "24362b2c4eb3a602aae43d64af4ef7566f180f9270275a089aa8a5f91c5929e3",
+        "world.sdf": "e1656c9d5911cc693b962a0fe9a049f7c24611f74cb5f0ff1247b0d1680b2a74",
+        "mission.json": "7674f150acf71232057b1271689a236d0e843825e73e08bdc41b92a2d5702262",
+        "native.json": "46e3c73cf9a2145ecb2e9a8691afe69ca863ccdde06280b6ebbb8c6669ed544b"
+      }
+    },
+    "line": {
+      "file": "line.jpg",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "06c91d6b375339ee70ddc6f18c0e0b638418e56d8f2074cf5eaa786633f60d4f",
+      "camera": {
+        "type": "perspective",
+        "fov": 47,
+        "aspect": 1.7777777777777777,
+        "near": 0.035,
+        "far": 80,
+        "matrixWorld": [
+          0.9170396177553937,
+          -0.3987961126528712,
+          -2.7755575615628914e-17,
+          0,
+          0.18060929008297125,
+          0.4153146660306808,
+          0.8915682881953291,
+          0,
+          -0.35555396749687196,
+          -0.8176034422094751,
+          0.45288628537906817,
+          0,
+          7.580359127099536,
+          4.43120985847089,
+          1.6985412558175246,
+          1
+        ],
+        "projectionMatrix": [
+          1.2936614328203944,
+          0,
+          0,
+          0,
+          0,
+          2.2998425472362567,
+          0,
+          0,
+          0,
+          0,
+          -1.0008753829800536,
+          -1,
+          0,
+          0,
+          -0.07003063840430189,
+          0
+        ],
+        "width": 1600,
+        "height": 900
+      },
+      "anchors": {
+        "cell-a": {
+          "world_m": [
+            4.73,
+            1.73,
+            0.679
+          ],
+          "uv": [
+            0.8600989452051366,
+            -0.5605206848852737
+          ],
+          "visible": false
+        },
+        "cell-b": {
+          "world_m": [
+            4.52,
+            3.93,
+            0.259
+          ],
+          "uv": [
+            2.4930162666254114,
+            -2.2788709611022937
+          ],
+          "visible": false
+        },
+        "service": {
+          "world_m": [
+            -3.52,
+            -1.23,
+            0.32
+          ],
+          "uv": [
+            1.1444488833186006,
+            -0.30773901686456995
+          ],
+          "visible": false
+        }
+      },
+      "pose_source": {
+        "mode": "Recorded Gazebo poses, native QNX approval",
+        "run_id": "curve-94ccedcb579aff4b",
+        "frame": 254,
+        "simulation_s": 5.08,
+        "source": "results/endurance-v2/native/low_centered-adaptive",
+        "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
+      },
+      "beauty_wall_s": 8.632,
+      "source_files_sha256": {
+        "poses.json.gz": "24362b2c4eb3a602aae43d64af4ef7566f180f9270275a089aa8a5f91c5929e3",
+        "world.sdf": "e1656c9d5911cc693b962a0fe9a049f7c24611f74cb5f0ff1247b0d1680b2a74",
+        "mission.json": "7674f150acf71232057b1271689a236d0e843825e73e08bdc41b92a2d5702262",
+        "native.json": "46e3c73cf9a2145ecb2e9a8691afe69ca863ccdde06280b6ebbb8c6669ed544b"
+      }
+    }
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "code_sha256_lf": {
+    "isaac_bridge/capture_factory_hall.py": "b3b311a44ffb655f23233a58b7172f2feb187275bd9f0d720ba12ce29f1ddf89",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "operator_ui/export_studio_assets.py": "bdc1f47ef3746a4a145641300ce526a19495088e7aed7453a6e1ea9c221f17fc"
+  },
+  "samples_setting": 192,
+  "native_resolution": [
+    2560,
+    1440
+  ],
+  "timeline": "paused",
+  "capture": {
+    "beauty_subframes": 24,
+    "spp_per_step": 8,
+    "max_bounces": 6,
+    "temporal_aa": false,
+    "depth_of_field": false,
+    "motion_blur": false
+  },
+  "environment_sha256": {
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+  },
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "comparison": {
+    "file": "comparison.jpg",
+    "sha256": "35e5ae419a12ee699a1bb433f08ec33f3dca385093ec5762a29a5d998bab1be9",
+    "browser_source_sha256": "79cf36afe72aba21be2ba7a09713cd13ea2b3ed71dd26a6e4a35c9e3705963c1",
+    "browser_file": "browser-hall.jpg",
+    "browser_sha256": "ab4fed722a08bebf13eb9052205749351ff92a2acb4f70eee8c7ca2554f718a4",
+    "original_size": [
+      1600,
+      900
+    ]
+  },
+  "camera_comparison": {
+    "file": "camera-comparison.jpg",
+    "sha256": "9377b61175635056b2c20ff236a51facc54f6de3d3f3657d8c448a44a9a0d9c2",
+    "pairs": {
+      "hall": {
+        "browser_sha256": "79cf36afe72aba21be2ba7a09713cd13ea2b3ed71dd26a6e4a35c9e3705963c1",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "c060a084fdf05639a547a7099c931640d4626501b649dd2ba3dfa588615d6b16"
+      },
+      "storage": {
+        "browser_sha256": "0699c901732626c2bd294ec782d2859511c5097224c488bd6ae5c7cde29c5fcf",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "c8a1d5adec8d4fb235df0e5dbbc216b189f0f02a0f32c67ac4c7301dcb09830b"
+      },
+      "outfeed": {
+        "browser_sha256": "fa9184e6bc1e8a98d493155d93fc305bb5599cc1f7fb11d885f775bfc0a754d0",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "602501f20ec879d1153a3cfb2c37d1612925e9df42a184ab407508720e8eaf6f"
+      },
+      "inspection": {
+        "browser_sha256": "e65823eac18fe42fff7feadac8ec79e49743c885b8d577d918c2989b6afaf6a4",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "6ceeadc1a118b242029e30bcc23bc3e2bc34f115a215431b85b0c1badbd22473"
+      },
+      "aisle": {
+        "browser_sha256": "ba1e41ad2e425a64c66a1056f2bc152a7415e5cfdf350ea2ab318902216c8723",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "d236f8e7fc07d92244447b88da0f5c928f361a0c4595343411a799c74b3377b1"
+      },
+      "line": {
+        "browser_sha256": "0c8d8a569a5ec03f10c46bd76f36efeba62e2da2ff61a0bb659aa0908fa0a84a",
+        "browser_dimensions": [
+          1600,
+          900
+        ],
+        "photo_sha256": "06c91d6b375339ee70ddc6f18c0e0b638418e56d8f2074cf5eaa786633f60d4f"
+      }
+    }
+  }
+}
