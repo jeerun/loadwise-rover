@@ -1,0 +1,102 @@
+{
+  "schema": "loadwise-industrial-linear-hop-review/1",
+  "model": "industrial-scout-linear-foot-v1",
+  "mode": "HOST REFERENCE",
+  "trials": {
+    "active-1ms": {
+      "run_id": "linear-hop-9526490bf9850b00",
+      "step_s": 0.001,
+      "enabled": true,
+      "kg": 79.844,
+      "receipt_sha256": "161ca87a68293e476f7756fd620d40784120af07bfa282863cad972878fb8bf9",
+      "whole_machine_airborne": true,
+      "terminal_balance": true,
+      "full_vehicle_airborne_intervals_s": [
+        [
+          1.734,
+          1.978
+        ]
+      ],
+      "longest_full_vehicle_airborne_s": 0.244,
+      "max_minimum_whole_machine_gap_m": 0.12297847749015574,
+      "apex_time_s": 1.822,
+      "maximum_lower_tyre_floor_gap_m": 0.12297847749015574,
+      "maximum_foot_force_n": 750.0,
+      "peak_abs_motor_power_w": 850.0,
+      "peak_abs_pitch_deg": 1.9546225234776948,
+      "end_wheel_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "end_max_abs_speed_mps": 0.004614218494801151,
+      "first_shoe_ground_contact_s": {
+        "left": 1.114,
+        "right": 1.114
+      },
+      "first_drive_s": 1.55
+    },
+    "active-0p5ms": {
+      "run_id": "linear-hop-ccdcabe8b8c96414",
+      "step_s": 0.0005,
+      "enabled": true,
+      "kg": 79.844,
+      "receipt_sha256": "4a159508335d920d567e30d12dc07b03fb247aac117597fa8f68efcff6a5a032",
+      "whole_machine_airborne": true,
+      "terminal_balance": true,
+      "full_vehicle_airborne_intervals_s": [
+        [
+          1.736,
+          1.98
+        ]
+      ],
+      "longest_full_vehicle_airborne_s": 0.244,
+      "max_minimum_whole_machine_gap_m": 0.12337497817418493,
+      "apex_time_s": 1.822,
+      "maximum_lower_tyre_floor_gap_m": 0.12337497817418493,
+      "maximum_foot_force_n": 750.0,
+      "peak_abs_motor_power_w": 850.0,
+      "peak_abs_pitch_deg": 1.9890707570123027,
+      "end_wheel_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "end_max_abs_speed_mps": 0.0047870650350685835,
+      "first_shoe_ground_contact_s": {
+        "left": 1.113,
+        "right": 1.113
+      },
+      "first_drive_s": 1.55
+    },
+    "off-1ms": {
+      "run_id": "linear-hop-89a3a330602a74b0",
+      "step_s": 0.001,
+      "enabled": false,
+      "kg": 79.844,
+      "receipt_sha256": "bfd42a05e94a5c128b4a471ce38aeb0801958a9d90be89d5b648af3bd2edeb45",
+      "whole_machine_airborne": false,
+      "terminal_balance": true,
+      "full_vehicle_airborne_intervals_s": [],
+      "longest_full_vehicle_airborne_s": 0.0,
+      "max_minimum_whole_machine_gap_m": -7.219368755584377e-09,
+      "apex_time_s": 5.964,
+      "maximum_lower_tyre_floor_gap_m": -7.219368755584377e-09,
+      "maximum_foot_force_n": 15.653309546841108,
+      "peak_abs_motor_power_w": 1.7016522522174995,
+      "peak_abs_pitch_deg": 0.05563041286293631,
+      "end_wheel_contact_fraction": {
+        "left": 1.0,
+        "right": 1.0
+      },
+      "end_max_abs_speed_mps": 2.6141754876218757e-05,
+      "first_shoe_ground_contact_s": {
+        "left": null,
+        "right": null
+      },
+      "first_drive_s": null
+    }
+  },
+  "apex_repeat_delta_m": 0.0003965006840291885,
+  "flight_repeat_delta_s": 0.0,
+  "reproduced": true,
+  "same_mass_disabled_stays_grounded": true
+}

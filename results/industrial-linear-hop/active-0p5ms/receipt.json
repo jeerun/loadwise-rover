@@ -1,0 +1,52 @@
+{
+  "schema": "loadwise-industrial-linear-hop/1",
+  "model": "industrial-scout-linear-foot-v1",
+  "mode": "HOST REFERENCE",
+  "run_id": "linear-hop-ccdcabe8b8c96414",
+  "step_s": 0.0005,
+  "enabled": true,
+  "mass_kg": 79.844,
+  "outcome": {
+    "whole_machine_airborne": true,
+    "terminal_balance": true,
+    "full_vehicle_airborne_intervals_s": [
+      [
+        1.736,
+        1.98
+      ]
+    ],
+    "longest_full_vehicle_airborne_s": 0.244,
+    "max_minimum_whole_machine_gap_m": 0.12337497817418493,
+    "apex_time_s": 1.822,
+    "maximum_lower_tyre_floor_gap_m": 0.12337497817418493,
+    "maximum_foot_force_n": 750.0,
+    "peak_abs_motor_power_w": 850.0,
+    "peak_abs_pitch_deg": 1.9890707570123027,
+    "end_wheel_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "end_max_abs_speed_mps": 0.0047870650350685835,
+    "first_shoe_ground_contact_s": {
+      "left": 1.113,
+      "right": 1.113
+    },
+    "first_drive_s": 1.55
+  },
+  "poses": 150,
+  "control_samples": 3000,
+  "plan_sha256": "e761a215e37a66f368e1600c275a21b5786a23e7d01b109691f5d996954bfb38",
+  "source_sha256_lf": {
+    "gazebo_bridge/industrial_linear_hop.py": "566678a7efdbe01b0af7515e1cddcc8352a2258dddf5b59c9f2fc1109a489675",
+    "gazebo_bridge/industrial_push_off.py": "3cdf5139d593f03c6a60cf14b0c083aea2338836588f99a7299d93c50cae2257",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "d76409efe4bc9bc9de2b5e59ffba6c33549846ed48d4fbda4201ee6acdf1df12",
+    "control.ndjson.gz": "eecab01a7d838495d5799942236d1005b946dbc98f4514c85dc338d4bf393902",
+    "frames.ndjson.gz": "4ea2db0366b3712239eebd1dc80e127e7f6329a82adcf882f56d8c0b17aa6065",
+    "geometry.json": "f0d848d605981f421191626c1aa6244cfa2ebb38b6d85105ed0e505f18d298b3",
+    "world.sdf": "92f5182140890b2af8412604966063c7fb2666743d8246c0acf33de2cac5d380"
+  }
+}

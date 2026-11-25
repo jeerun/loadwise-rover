@@ -1,0 +1,47 @@
+{
+  "schema": "loadwise-industrial-linear-hop/1",
+  "model": "industrial-scout-linear-foot-v1",
+  "mode": "HOST REFERENCE",
+  "run_id": "linear-hop-89a3a330602a74b0",
+  "step_s": 0.001,
+  "enabled": false,
+  "mass_kg": 79.844,
+  "outcome": {
+    "whole_machine_airborne": false,
+    "terminal_balance": true,
+    "full_vehicle_airborne_intervals_s": [],
+    "longest_full_vehicle_airborne_s": 0.0,
+    "max_minimum_whole_machine_gap_m": -7.219368755584377e-09,
+    "apex_time_s": 5.964,
+    "maximum_lower_tyre_floor_gap_m": -7.219368755584377e-09,
+    "maximum_foot_force_n": 15.653309546841108,
+    "peak_abs_motor_power_w": 1.7016522522174995,
+    "peak_abs_pitch_deg": 0.05563041286293631,
+    "end_wheel_contact_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "end_max_abs_speed_mps": 2.6141754876218757e-05,
+    "first_shoe_ground_contact_s": {
+      "left": null,
+      "right": null
+    },
+    "first_drive_s": null
+  },
+  "poses": 150,
+  "control_samples": 3000,
+  "plan_sha256": "e761a215e37a66f368e1600c275a21b5786a23e7d01b109691f5d996954bfb38",
+  "source_sha256_lf": {
+    "gazebo_bridge/industrial_linear_hop.py": "566678a7efdbe01b0af7515e1cddcc8352a2258dddf5b59c9f2fc1109a489675",
+    "gazebo_bridge/industrial_push_off.py": "3cdf5139d593f03c6a60cf14b0c083aea2338836588f99a7299d93c50cae2257",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "089b33ffd55b16a2b0dc6338d15e2b8eef3d0fc9a8663bd2651771c9556982ac",
+    "control.ndjson.gz": "9bf9d31ea042e575893b6727ae5edc7c06caab0e7bb02d3579c927f19ed2b349",
+    "frames.ndjson.gz": "7394cba8392ebfdf547b75f8b6798e5a914f59253421164099db8f6fc9c75187",
+    "geometry.json": "ea726bebf808abd7efc7b61189376c6cee88e9bbcd910e964e484b057047fe0a",
+    "world.sdf": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed"
+  }
+}

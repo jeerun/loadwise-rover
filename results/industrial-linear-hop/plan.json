@@ -1,0 +1,30 @@
+{
+  "model": "industrial-scout-linear-foot-v1",
+  "base": "scout-industrial-pickup-v1",
+  "free_payload_kg": 0.0,
+  "setup": "Two guided linear feet outside the cylindrical drive wheels, free chassis on a flat collision floor.",
+  "orientation": "World +Z upward, slider extension downward. Opposed lateral mounting. Zero longitudinal joint offset.",
+  "effort_per_foot_n": 1100.0,
+  "commanded_push_per_foot_n": 750.0,
+  "max_abs_mechanical_power_per_foot_w": 850.0,
+  "force_slew_n_per_s": 12500.0,
+  "travel_m": 0.185,
+  "spring": "none",
+  "initial_state": "resting upright, sliders retracted",
+  "launch": "At 1.55 s request one push only if both measured feet touch the floor. Retract once each slider has extended through 137 mm or after 0.24 s.",
+  "gates": {
+    "min_consecutive_flight_s": 0.02,
+    "min_full_vehicle_clearance_m": 0.002,
+    "terminal_window_s": 0.5,
+    "max_terminal_pitch_deg": 4.0,
+    "max_terminal_axle_speed_mps": 0.07,
+    "min_end_wheel_contact_fraction": 0.95,
+    "max_final_extension_m": 0.008,
+    "min_terminal_foot_clearance_m": 0.02,
+    "repeat_apex_delta_m": 0.01,
+    "repeat_flight_duration_delta_s": 0.016
+  },
+  "sensor": "Positive ground contacts sampled at every solver step, all moving collider clearances checked independently at 500 Hz.",
+  "control": "100Hz longitudinal wheel feedback, coast while both wheels clear the floor; torque-limited neutral arm servos. Host reference controller.",
+  "comparison": "Same assembled SDF with launch disabled. Active runs at 1.0 and 0.5 ms with identical motor limits and schedule."
+}
