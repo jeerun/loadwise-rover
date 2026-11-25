@@ -1,5 +1,7 @@
 # Join the LoadWise Rover team
 
+Open the [factory control room](../submission/index.html#control-room) and the [industrial pickup](../submission/Industrial-Scout.html). Mechanics owns the versioned Scout geometry and passive coupling assumptions in `sim/`. Control owns `runtime/scout_shoulder_qnx.py` and the registered QNX binary. Simulation owns the matched mass, crossing and recovery archives. Visual/UI owns the registered bearing meshes, cameras and offline operator pages. Integration owns the model hashes through export, archive and CI. The floor and recovery modules specify their own fixture and mass. [Model and tested commands](../results/scout-shoulder-v2/PHYSICS.md) · [Terrain reproduction](../results/industrial-floor-course/README.md)
+
 ## Review the balancing pickup
 
 Open the standalone two-wheel pickup desk and switch between the movie and recorded 3D joints. The mechanics owner maintains the rotary SDF and link inertias. Control owns the QNX wheel governor and native session adapter. Simulation owns measured poses, contacts and fixed-step repeats. Visuals owns the link-local shells and camera. Integration owns the two offline exports and the source-hash checks. The run ID in the camera receipt must follow the physical recording through all five areas. [Two-wheel pickup](../submission/Scout-Grip.html) · [Exact commands and evidence](../results/scout-pivot-grip/README.md)

@@ -1,5 +1,9 @@
 # LoadWise Rover / GuardianLab — source register
 
+### November 25, 2026 UTC release check
+
+The published deadline remains December 15 at 14:00 Eastern. The rules require a public repository with a detectable open-source license, identifiable QNX 8.0 build or target evidence, and a public YouTube demonstration. Section 4 asks for a video under three minutes. The current 160-second English factory cut fits that duration. [Official rules, section 4](https://qnx.devpost.com/rules) · [Factory film receipt](../results/endurance-film/receipt.json)
+
 ### November 24, 2026 recheck
 
 Section 6 gives equal weight to technical implementation, product design, potential impact and innovation. For Robotics & Medical our demonstrations link a changed rack to a native motion decision and a measured mission outcome. The separate QNX-specific technology prize considers how the platform's capabilities serve the application. A tutorial bonus requires a URL for an entrant-authored tutorial teaching a QNX 8.0 task. [Official judging criteria and bonus terms](https://qnx.devpost.com/rules) · [Category and evidence requirements](https://qnx.devpost.com/)

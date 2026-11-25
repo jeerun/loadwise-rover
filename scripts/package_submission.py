@@ -39,7 +39,9 @@ PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
 FIELD_DIRS = ("results/endurance-v2/","results/endurance-review/","results/endurance-film/","results/factory-studio/","cad/endurance/",
-              "results/scout-grip-review/", "results/scout-pivot-grip/",
+              "results/scout-grip-review/", "results/scout-pivot-grip/", "results/scout-industrial-grip/",
+              "results/scout-shoulder-v2/", "results/industrial-floor-course/", "results/industrial-retention/",
+              "results/industrial-steps/", "results/industrial-push-off/", "results/industrial-linear-hop/",
               "results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
               "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
               "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
@@ -413,7 +415,18 @@ def expanded_assets(archive,prefix=""):
                       "isaac_bridge/capture_scout_pivot_editorial.py","isaac_bridge/scout_precision_cell.py",
                       "operator_ui/check_pivot_optics.mjs","operator_ui/export_pivot_mechanism.mjs",
                       "operator_ui/static/pivot_scout_tooling.js")
-    return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*(FRAMES+name for name in sorted(frames)),*field)))
+    industrial=[]
+    if prefix+"submission/Industrial-Scout.html" in archive.namelist():
+        industrial=["submission/"+name+".html" for name in ("Industrial-Scout","Floor-Course","Recovery")]
+        disclosure_dirs=("sim/","runtime/","gazebo_bridge/","isaac_bridge/","operator_ui/")
+        for item in archive.namelist():
+            relative=item.removeprefix(prefix)
+            if (relative.startswith(disclosure_dirs) and not item.endswith("/") and
+                    any(key in PurePosixPath(relative).name for key in
+                        ("industrial_", "shoulder", "industrial_floor", "factory_plan", "control_room",
+                         "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station"))):
+                industrial.append(relative)
+    return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*industrial,*(FRAMES+name for name in sorted(frames)),*field)))
 
 
 def lift_films(archive, files, viewports):
@@ -849,6 +862,33 @@ def factory_evidence(archive, files):
         check(b'id="layoutPhoto-hall"' not in archive.read(FACTORY_PAGE),"The factory photos are missing their source receipt")
     if "results/scout-grip-review/physics.json" in files:
         scout_grip_evidence(archive,files)
+    if "submission/Industrial-Scout.html" in files:
+        shoulder="results/scout-shoulder-v2/"
+        floor="results/industrial-floor-course/"
+        page=archive.read("submission/Industrial-Scout.html")
+        link_data=json.loads(gzip.decompress(embedded_bytes(page,"records")))
+        native=record(shoulder+"native/native.json")
+        check(link_data["run_id"]==native["run_id"] and link_data["summary"]["model"]==native["model"]
+              and link_data["kind"]=="industrial" and native["guest_identity"]["system"]=="QNX",
+              "Industrial viewer and QNX source differ")
+        media=record(shoulder+"media.json")
+        check(media["run_id"]==native["run_id"] and media["source"]==link_data["source"]+"/motion"
+              and all(bound(p,d) for p,d in link_data["source_sha256"].items()),
+              "Industrial physical sources or recording identity changed")
+        check(all(bound(media["source"]+"/"+p,d) for p,d in media["source_files_sha256"].items()),
+              "Industrial film differs from the source motion")
+        for key,name in (("movie","grip.mp4"),("hingeImage","joints.jpg"),("mesh","mechanism.json.gz")):
+            check(sha(embedded_bytes(page,key))==files[shoulder+name]["sha256"],"Industrial media mismatch: "+name)
+        check(link_data["payload_trials"]==record(shoulder+"payloads.json")["trials"],"Different load trials")
+        check(bound("submission/index.html",record("results/endurance-review/control-room/receipt.json")["page_sha256"])
+              and bound("submission/Floor-Course.html",record(floor+"browser/receipt.json")["page_sha256"])
+              and bound("submission/Industrial-Scout.html",record(shoulder+"browser/receipt.json")["page_sha256"])
+              and bound("submission/Recovery.html",record("results/industrial-retention/browser/receipt.json")["page_sha256"]),
+              "The current operator pages lack matching offline checks")
+        floor_page=archive.read("submission/Floor-Course.html")
+        check(sha(embedded_bytes(floor_page,"cablePhoto"))==files[floor+"cable-detail.jpg"]["sha256"]
+              and record(floor+"native/review.json")["run_id"].encode() in floor_page,
+              "The floor view is missing the native crossing or selected tire photograph")
     receipt=record("results/endurance-film/receipt.json")
     duration=video_duration(archive.read(FACTORY_MOVIE))
     check(bound(FACTORY_MOVIE,receipt["movie_sha256"])

@@ -1,5 +1,17 @@
 # Engineering status
 
+## Industrial Scout and factory control room
+
+The floor-standing arm model weighs 70.964 kg unloaded. Its two additional rotary pivots sit above the lid and move under finite torque. With the same case geometry, actuator limits and handling schedule, 1 and 2 kg cleared the pickup and returned to the support. The 3 and 5 kg runs failed the full cycle. QNX 8.0 wheel control and a finer host repeat were independently verified for both passing masses. [Physical model and load comparison](../results/scout-shoulder-v2/PHYSICS.md) · [Recorded pickup](../submission/Industrial-Scout.html)
+
+The separate unloaded 70.164 kg predecessor crossed a 14 mm cable protector and an 80 mm raised deck. Both tires contacted the protector and each side of the ramp. A separate QNX execution contributed 2,300 commands. The two documentary photographs show registered frames of the 1 ms host execution. [Floor crossing, source data and native trace](../submission/Floor-Course.html)
+
+With the transport pocket and recovery struts fitted, a 32 kg carriage struck the rover. The free 1 kg case stayed in the closed pocket through a 92.2° fall. The machine regained its upright hold at 6.63 s. Removing the rear retaining contact while preserving its inertia let the case escape and hit the floor. These are dedicated host simulations. [Impact and recovery](../results/industrial-retention/README.md) · [Source motion and raw contacts](../results/industrial-retention/contact-ablation/receipt.json)
+
+The unloaded two-wheel vehicle climbed and descended three 10 mm square steps. A separate native QNX trial on the same staircase matched all 2,300 wheel-command replies to applied effort on both wheels. It stalled at the first 20 mm riser with both wheel motors at their limits. In a separate flat-floor push-off experiment, the bounded recovery struts produced no qualifying whole-machine flight. [Step study](../results/industrial-steps/review.json) · [Push-off study](../results/industrial-push-off/review.json)
+
+The experimental linear-foot Scout weighs 79.844 kg empty. On level ground its lowest collider reached 122.98 mm above the floor at the 1 ms step and 123.37 mm at 0.5 ms. Both trials cleared 2 mm with no solver contact for 244 ms and settled on both wheels. With launch disabled the mass-matched machine stayed on the floor. [Actuator assumptions and flight gates](../results/industrial-linear-hop/plan.json) · [Measured flight and landing](../results/industrial-linear-hop/review.json)
+
 ## Two-wheel rotary pickup
 
 A new pair of rotary shoulders, elbows and levelling wrists physically picked up a loose 2 g part and returned it to its original support. In the native wheel-control run `pivot-28677752ed96fceb` the two faces held contact for all sampled hold ticks. Minimum clearance was 44.82 mm. An independent 0.5 ms host run gave 44.83 mm. The recorded movie and interactive link inspector share the physical model and 225 pose samples. The earlier guided-hand and machine-inspection studies retain their own geometry and provenance. [Two-wheel desk](../submission/Scout-Grip.html) · [Physics and native receipts](../results/scout-pivot-grip/README.md) · [Registered industrial photography](../results/factory-studio/README.md)

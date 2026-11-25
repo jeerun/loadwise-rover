@@ -1,5 +1,7 @@
 # LoadWise Rover
 
+[Open the recorded factory control room](submission/index.html#control-room) to switch between the 3D hall and a 2D floor survey, select a receiving station, scrub the speed trace and inspect a native QNX command. Download the linked HTML files into one folder to use the offline workstation. [Floor-standing Scout and load trials](submission/Industrial-Scout.html) · [Cable and service ramp](submission/Floor-Course.html) · [Impact, recovery and stair trials](submission/Recovery.html) · [Recorded vertical hop](submission/Recovery.html#hop)
+
 **Which load position and motion policy will get a 30 kg parts case to its receiving station on time?** LoadWise lets a factory engineer choose a station on a 3D floor plan, set the deck height and compare recorded deliveries on a level factory floor. A native QNX 8.0 governor decides the carrier's allowable motion. GuardianLab connects that decision to the wheel actuation and the physical outcome.
 
 [![Two loaded factory carriers passing one another in a recessed warehouse bay](results/endurance-review/passing-bay/passing-bay.jpg)](submission/index.html#traffic)

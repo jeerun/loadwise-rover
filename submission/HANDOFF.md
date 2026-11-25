@@ -1,6 +1,12 @@
 # Submission handoff
 
-Extract the private kit and open **LoadWise-Rover.html**. At the first turn, find the speed the rover requests, the speed QNX approves and the speed the physical model measures. **Guest terminal** opens the recorded QNX 8.0.0 session. **Controller loss** shows the separate run in which the native producer was stopped while physics continued. The 166-second English film and five-minute reviewer sheet use the same native evidence. Public video upload, repository visibility and submission await the owner's instruction. [Open the console](LoadWise-Rover.html) · [Film](Core-Trials.mp4) · [Captions](Core-Trials.srt) · [Reviewer sheet](REVIEW.md)
+Extract the private kit and open [the factory control room](index.html#control-room). Choose a receiving station, switch to the 2D plan, and click the motion chart to inspect the native command and measured motion. The four-wheel delivery film and English captions follow the primary factory mission. [160-second factory film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
+
+For the floor-standing Scout, open the [articulated pickup](Industrial-Scout.html), [cable and ramp](Floor-Course.html), or [impact and steps](Recovery.html), or [vertical hop and landing](Recovery.html#hop). The titles identify which physical fixture and command producer each study uses.
+
+## Earlier recorded demonstrations
+
+Open **LoadWise-Rover.html**. At the first turn, find the speed the rover requests, the speed QNX approves and the speed the physical model measures. **Guest terminal** opens the recorded QNX 8.0.0 session. **Controller loss** shows the separate run in which the native producer was stopped while physics continued. The 166-second English film and five-minute reviewer sheet use the same native evidence. Public video upload, repository visibility and submission await the owner's instruction. [Open the console](LoadWise-Rover.html) · [Film](Core-Trials.mp4) · [Captions](Core-Trials.srt) · [Reviewer sheet](REVIEW.md)
 
 Start a team rehearsal with the [84-second field test](Blind-Corner-Field-Test.mp4). It follows pickup, the QNX guest, a blind-aisle collision and a matched recovery. For an interactive review open [Blind Corner Challenge](Blind-Corner.html) locally and choose a control policy before revealing the measured outcome. Both the field test and the longer engineering film are private video candidates. The team representative selects one for publication. [Matched experiment](../results/blind-corner/README.md)
 

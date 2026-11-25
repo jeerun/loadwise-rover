@@ -1,5 +1,7 @@
 # Assets, attribution and access
 
+The industrial Scout photographs and film use the original registered bearing meshes and recorded Gazebo link poses. The service-floor cameras identify the exact cable and ramp contacts. [Articulated Scout capture](../results/scout-shoulder-v2/OPTICAL.md) · [Service-floor camera and sources](../results/industrial-floor-course/camera.json)
+
 The factory material library uses a photographed workshop light probe and CC0 concrete and plywood images. The rotary-jaw Scout uses original procedural link-local geometry. Isaac and Three.js consume the same mesh archive. [Texture licenses and hashes](../assets/factory-optics/README.md) · [Rotary optics and capture](../results/scout-pivot-grip/OPTICAL.md)
 
 

@@ -21,6 +21,12 @@ jobs:
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check
           python operator_ui/export_scout_grip.py --guided --check
+          python operator_ui/export_scout_grip.py --industrial --check
+          python operator_ui/export_industrial_floor.py --check
+          python operator_ui/export_recovery.py --check
+          python -m gazebo_bridge.industrial_steps --review --check
+          python -m gazebo_bridge.industrial_push_off --review --check
+          python -m gazebo_bridge.industrial_linear_hop --review --check
           node operator_ui/check_pivot_optics.mjs
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging

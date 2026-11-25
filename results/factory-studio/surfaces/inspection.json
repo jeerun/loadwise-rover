@@ -1,7 +1,7 @@
 {
   "schema": "loadwise-webgl-surface-inspection/1",
   "surface_sha256_lf": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
-  "html_sha256": "1cace9b83f45f452fe811a77297dd6fef0936cb9c757a6f20dae7d8df2035c50",
+  "html_sha256": "613952efd9f3e54301472755d32a6c7e116c53a705c524a9f5799ab9e3ca30be",
   "sources_sha256_lf": {
     "operator_ui/static/factory_surface.js": "15fcf59ed07fb8e33dbfe2c7c39237ec76bc9d45bb1daf36b4dc9f2bfcc3e66a",
     "operator_ui/static/factory_interior.js": "c53183c155285ebcdb375c3c8afefbbc1eb4a143e5ea3816c70be7d37e385999",
@@ -30,8 +30,8 @@
         "sha256": "7853ea97773087d1efce27ffb653f085de63263b500cd3987577ea453545ec94",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.9,
-          "p95": 1.225
+          "p50": 0.95,
+          "p95": 1.235
         }
       },
       "after": {
@@ -42,8 +42,8 @@
         "sha256": "aebe903d0268b80974a571bd825c11caa0ecc30cb738e1e5fcd36618cb8ee154",
         "redraw_ms": {
           "n": 20,
-          "p50": 1,
-          "p95": 1.515
+          "p50": 0.9,
+          "p95": 1.345
         }
       },
       "rgb_difference": {
@@ -64,8 +64,8 @@
         "sha256": "91b8cdf985df5c8dc17da3d4db3c5b854bd4f0e2ec51754f51c9d874b166a607",
         "redraw_ms": {
           "n": 20,
-          "p50": 1.65,
-          "p95": 2.5
+          "p50": 1.7,
+          "p95": 1.92
         }
       },
       "after": {
@@ -76,8 +76,8 @@
         "sha256": "d1b9d643f358e40da15d395f7a28481104e55cac5720b2a5bf3c4766035e59fd",
         "redraw_ms": {
           "n": 20,
-          "p50": 1.4,
-          "p95": 1.81
+          "p50": 1.55,
+          "p95": 1.91
         }
       },
       "rgb_difference": {
@@ -98,8 +98,8 @@
         "sha256": "172d7abd1b3ce69486f9ee263de964bf25d8cf460d01a35a6ed9d67519910929",
         "redraw_ms": {
           "n": 20,
-          "p50": 0.8,
-          "p95": 0.9
+          "p50": 0.6,
+          "p95": 0.81
         }
       },
       "after": {

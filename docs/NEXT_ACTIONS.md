@@ -1,5 +1,11 @@
 # Next executable work
 
+## Replay the factory workcells
+
+Open the [control room](../submission/index.html#control-room), select Receiving A, then click the speed chart. Switch to the 2D plan to inspect the vehicle at that same sample. Select **Inspect controller loss** to read the first expired command and the host actuator state. The industrial pickup, unloaded terrain and impact-recovery experiments open as separate, self-contained recordings.
+
+Reproduce the two qualified industrial loads with the [native build and Gazebo commands](../results/scout-shoulder-v2/PHYSICS.md). The 20 mm step failure, loaded return failures and push-off limits are independent engineering boundaries. Extend any one by registering the modified robot and acceptance criteria before changing the hardware model or rerunning the case.
+
 ## Review the two-wheel pickup
 
 Open the pickup from the main factory floor. Inspect the recorded support contact at 7.258 s and the later release at 8.068 s. To extend to delivery at another station, register a new route, placement tolerance and held-load contact gates for the rotary-arm model, then record a new run. The guided-hand transfer already provides a separate baseline. [Reproduction and ownership of actuation](../results/scout-pivot-grip/README.md)
