@@ -200,7 +200,9 @@ if(checking){
         await cdp("Page.navigate",{url:target});
         await until(()=>evaluate("!!document.querySelector('#item-shipping-forklift a.replay')"),"wheeled forklift responsibility");
         await activate("#item-shipping-forklift a.replay");
-        await until(()=>evaluate("location.pathname.endsWith('/Shipping-Forklift.html') && !!document.querySelector('script[type=\"application/json\"]')"),"registered forklift trials");
+        await until(()=>evaluate(`(()=>{const source=document.querySelector('#data[type="application/json"]');
+          return location.pathname.replace(/\\.html$/, '').endsWith('/Shipping-Forklift') &&
+            source && JSON.parse(source.textContent).schema==='loadwise-mobile-shipping-player/2';})()`),"registered forklift trials");
         const {frameTree:{frame}}=await cdp("Page.getResourceTree");
         const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
         const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
