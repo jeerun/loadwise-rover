@@ -1,7 +1,9 @@
 """Build or verify a private, history-free submission kit from the current committed HEAD."""
 import argparse
 import base64
+from contextlib import contextmanager
 import gzip
+import io
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -41,7 +43,7 @@ MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nomi
 BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
 FIELD_DIRS = ("results/endurance-v2/","results/endurance-review/","results/endurance-film/","results/factory-studio/","cad/endurance/",
               "results/scout-grip-review/", "results/scout-pivot-grip/", "results/scout-industrial-grip/",
-              "results/scout-shoulder-v2/", "results/industrial-floor-course/", "results/industrial-retention/",
+              "results/scout-shoulder-v2/", "results/shoulder-transfer/", "results/industrial-floor-course/", "results/industrial-retention/",
               "results/industrial-steps/", "results/industrial-push-off/", "results/industrial-linear-hop/",
               "results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
               "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
@@ -397,7 +399,7 @@ def expanded_assets(archive,prefix=""):
                      "operator_ui/static/factory_floor_tools.js","operator_ui/static/factory_hall.js",
                      "operator_ui/static/factory_tooling.js","operator_ui/static/factory_map.js",
                      "operator_ui/static/endurance_scene.js","operator_ui/static/endurance.html","operator_ui/static/endurance.js",
-                     "operator_ui/static/endurance.css","operator_ui/export_endurance.py","operator_ui/factory_workcells.py",
+                     "operator_ui/static/dispatch_console.css","operator_ui/display_font.py","operator_ui/static/endurance.css","operator_ui/export_endurance.py","operator_ui/factory_workcells.py",
                      THREE+"RGBELoader.js",
                      *(name[len(prefix):] for name in archive.namelist()
                        if name.startswith(prefix+"assets/factory-optics/") and not name.endswith("/")))
@@ -405,7 +407,7 @@ def expanded_assets(archive,prefix=""):
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
                      "operator_ui/export_gripper_mechanism.mjs","operator_ui/check_gripper_mechanism.mjs","operator_ui/check_scout_grip.mjs",
-                     "operator_ui/static/scout_grip.html","operator_ui/static/scout_grip.css",
+                     "operator_ui/static/shoulder_transfer.html","operator_ui/static/scout_grip.html","operator_ui/static/scout_grip.css",
                      "operator_ui/static/scout_grip.js","operator_ui/static/factory_shop_light.js",
                      "operator_ui/static/factory_gripper_mechanism.js","gazebo_bridge/check_scout_grip_review.py",
                      "isaac_bridge/capture_scout_grip.py","isaac_bridge/grip_photo_cell.py","isaac_bridge/check_scout_film_color.py")
@@ -427,7 +429,8 @@ def expanded_assets(archive,prefix=""):
                         ("industrial_", "shoulder", "linear_hop", "factory_plan", "control_room",
                          "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station",
                          "scout_finish", "jump_finish", "linear_scout", "hop_production", "hop_studio",
-                         "hop_ballistics", "scout_floor_clearance", "grounded_scout", "scout_material_studio"))):
+                         "hop_ballistics", "scout_floor_clearance", "grounded_scout", "scout_material_studio",
+                         "working_hall", "working_carriers", "workcell_print", "self_right", "shoulder_transfer", "working_hero", "carrier_bodywork", "carrier_nose", "carrier_front", "carrier-front", "carrier_portrait", "capture_station_transfer"))):
                 industrial.append(relative)
     return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*industrial,*(FRAMES+name for name in sorted(frames)),*field)))
 
@@ -870,6 +873,22 @@ def factory_evidence(archive, files):
         floor="results/industrial-floor-course/"
         page=archive.read("submission/Industrial-Scout.html")
         link_data=json.loads(gzip.decompress(embedded_bytes(page,"records")))
+        if "results/shoulder-transfer/review.json" in files:
+            study = record("results/shoulder-transfer/review.json")
+            embedded = re.search(rb'<script id="relayData" type="application/json">(.*?)</script>',page,re.S)
+            payload = json.loads(embedded[1]) if embedded else {}
+            photographs = payload.pop("photographs", {})
+            check(payload == study, "Different station-transfer samples in the Scout desk")
+            optics = record("results/shoulder-transfer/optics/camera.json")
+            for name, tag in (("carrying", "relayCarryingJpeg"), ("delivered", "relayPlacedJpeg")):
+                check(photographs[name]["sha256"] == optics["shots"][name]["sha256"] == sha(embedded_bytes(page,tag)),
+                      "Changed Scout transfer photograph")
+            for label in ("source", "repeat", "open_control"):
+                result = study[label]
+                check(bound("results/shoulder-transfer/"+result["folder"]+"/receipt.json", result["receipt_sha256"]),
+                      "Changed source for Scout transfer: "+label)
+            check(bound("submission/Industrial-Scout.html", record(shoulder+"browser/receipt.json")["page_sha256"]),
+                  "Scout browser receipt differs from delivered page")
         native=record(shoulder+"native/native.json")
         check(link_data["run_id"]==native["run_id"] and link_data["summary"]["model"]==native["model"]
               and link_data["kind"]=="industrial" and native["guest_identity"]["system"]=="QNX",
@@ -894,6 +913,38 @@ def factory_evidence(archive, files):
         check(sha(embedded_bytes(floor_page,"cablePhoto"))==files[floor+"cable-detail.jpg"]["sha256"]
               and record(floor+"native/review.json")["run_id"].encode() in floor_page,
               "The floor view is missing the native crossing or selected tire photograph")
+    hall_dir="results/endurance-review/working-hall/"
+    if hall_dir+"camera.json" in files:
+        photo=record(hall_dir+"camera.json")
+        page=archive.read(FACTORY_PAGE)
+        check(photo["run_id"]==record("results/endurance-v2/traffic/rolling-pass/receipt.json")["run_id"],
+              "The passing vehicles and QNX traffic receipt belong to different runs")
+        for view in ("hall","carriers"):
+            shot=photo[view]
+            check(shot["applied_link_count"]==18 and bound(hall_dir+view+".jpg",shot["sha256"])
+                  and sha(embedded_bytes(page,"workingPhoto-"+view))==shot["sha256"],
+                  "Packaged passing view differs from its two measured carriers")
+        check(bound(FACTORY_PAGE,record(hall_dir+"browser/receipt.json")["page_sha256"]),
+              "Working-hall browser test belongs to a different factory desk")
+    nose_dir = "results/endurance-review/working-hero/"
+    if nose_dir+"camera.json" in files:
+        nose = record(nose_dir+"camera.json")
+        page = archive.read(FACTORY_PAGE)
+        image = re.search(rb'<img id="heroImage"[^>]+src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)"',page)
+        require_same = nose["historical_photo"] == record("results/endurance-review/media.json")["hero"]
+        check(require_same and image and sha(base64.b64decode(image[1],validate=True)) == nose["sha256"]
+              and bound(nose_dir+nose["file"],nose["sha256"])
+              and bound("operator_ui/static/carrier-front.json.gz",sha(embedded_bytes(page,"carrierFront"))),
+              "Portable opening image or three-dimensional nose is detached from its source")
+    right_dir="results/industrial-retention/motion/"
+    if right_dir+"camera.json" in files:
+        motion=record(right_dir+"camera.json")
+        impact=record("results/industrial-retention/active-1ms/receipt.json")
+        check(motion["run_id"]==impact["run_id"] and motion["events_s"]["continuous_qualified_upright_from_s"]
+              ==impact["summary"]["continuous_qualified_upright_from_s"]
+              and bound(right_dir+motion["file"],motion["sha256"])
+              and sha(embedded_bytes(archive.read("submission/Recovery.html"),"selfRightFile"))==motion["sha256"],
+              "The righting film differs from the impact and recovery trial")
     finish_dir="results/industrial-linear-hop/production/"
     if finish_dir+"production-camera.json" in files:
         finish=record(finish_dir+"production-camera.json")
@@ -972,6 +1023,59 @@ def factory_evidence(archive, files):
     return duration
 
 
+class StoredMember(io.RawIOBase):
+    """Seek within an uncompressed member without copying its bytes to a second file."""
+    def __init__(self, stream, start, size):
+        self.stream = stream
+        self.start = start
+        self.size = size
+        self.seek(0)
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.stream.tell() - self.start
+
+    def seek(self, offset, whence=io.SEEK_SET):
+        pos = {io.SEEK_SET:0, io.SEEK_CUR:self.tell(), io.SEEK_END:self.size}[whence] + offset
+        if pos < 0:
+            raise OSError("Seek before source archive")
+        return self.stream.seek(self.start + pos) - self.start
+
+    def read(self, size=-1):
+        remaining = max(0, self.size - self.tell())
+        return self.stream.read(remaining if size < 0 else min(remaining, size))
+
+
+@contextmanager
+def nested_source(outer):
+    info = outer.getinfo(SOURCE)
+    if info.compress_type == zipfile.ZIP_STORED:
+        # The central directory provides the member length. The variable-length
+        # name and extra fields of the local header precede the actual payload.
+        with open(outer.filename, "rb") as stream:
+            stream.seek(info.header_offset)
+            signature, _, _, method, _, _, _, _, _, name_len, extra_len = struct.unpack("<4s5H3I2H", stream.read(30))
+            check(signature == b"PK\x03\x04" and method == zipfile.ZIP_STORED and
+                  info.file_size == info.compress_size and stream.read(name_len) == SOURCE.encode("ascii"),
+                  "Invalid stored source ZIP header")
+            start = stream.tell() + extra_len
+            with StoredMember(stream, start, info.file_size) as member, zipfile.ZipFile(member) as source:
+                yield source
+    else:
+        # Continue to support historical kits with a compressed nested archive.
+        with tempfile.TemporaryFile() as embedded:
+            with outer.open(SOURCE) as member:
+                shutil.copyfileobj(member, embedded)
+            embedded.seek(0)
+            with zipfile.ZipFile(embedded) as source:
+                yield source
+
+
 def verify(path):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
@@ -986,20 +1090,14 @@ def verify(path):
             with outer.open(name) as member:
                 check(facts == {"bytes":entries[name].file_size, "sha256":package_source.stream_sha256(member)},
                       "Digest mismatch: "+name)
-        # Stage the nested Git archive in a seekable temporary file. Keeping the
-        # complete source and reviewer archives in RAM can exhaust a small runner.
-        with tempfile.TemporaryFile() as embedded:
-            with outer.open(SOURCE) as member:
-                shutil.copyfileobj(member, embedded)
-            embedded.seek(0)
-            with zipfile.ZipFile(embedded) as source:
-                contents = source_members(source,revision)
-                check(set(expanded) == set(expanded_assets(source, "loadwise-rover/")), "Incomplete field evidence")
-                check(len(contents) == manifest["source_file_count"], "Source inventory count differs")
-                for name in expanded:
-                    with source.open("loadwise-rover/"+name) as member:
-                        check(package_source.stream_sha256(member) == manifest["files"][name]["sha256"],
-                              "Expanded file differs from committed source: "+name)
+        with nested_source(outer) as source:
+            contents = source_members(source,revision)
+            check(set(expanded) == set(expanded_assets(source, "loadwise-rover/")), "Incomplete field evidence")
+            check(len(contents) == manifest["source_file_count"], "Source inventory count differs")
+            for name in expanded:
+                with source.open("loadwise-rover/"+name) as member:
+                    check(package_source.stream_sha256(member) == manifest["files"][name]["sha256"],
+                          "Expanded file differs from committed source: "+name)
         movie = outer.read(MOVIE)
         seconds = video_duration(movie)
         receipt = json.loads(outer.read(FILM_RECEIPT))
@@ -1159,7 +1257,7 @@ def package(destination):
     check(destination.suffix.lower()==".zip" and destination.parent.is_dir(), "Choose a new ZIP in an existing directory")
     check(not destination.exists(), "Destination already exists")
     revision = subprocess.check_output(["git","rev-parse","--verify","HEAD"], cwd=ROOT, text=True).strip()
-    with tempfile.TemporaryDirectory(prefix="loadwise-submission-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="loadwise-submission-", dir=destination.parent) as scratch:
         scratch = Path(scratch)
         source_file, kit = scratch/SOURCE, scratch/"candidate.zip"
         facts = package_source.package(source_file)
@@ -1193,15 +1291,9 @@ def package(destination):
                                 files=files)
                 outer.writestr(member_info(MANIFEST),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
+        source_file.unlink()  # Independent verification opens the copy inside the closed kit.
         report = verify(kit)
-        with destination.open("xb") as output:
-            try:
-                with kit.open("rb") as checked:
-                    shutil.copyfileobj(checked,output)
-            except BaseException:
-                output.close()
-                destination.unlink()
-                raise
+        package_source.publish_verified(kit, destination)
         return report
 
 

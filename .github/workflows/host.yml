@@ -12,6 +12,7 @@ jobs:
           python-version: "3.12"
       - name: Verify the portable factory desk and native recording identities
         run: |
+          python -m unittest -v scripts.test_package_source scripts.test_nested_source
           python -m unittest discover -s tests -p test_recorded_vehicle_sources.py
           python -m runtime.check_factory_traffic --negative --check
           python -m runtime.factory_handoff --build-host
@@ -21,6 +22,8 @@ jobs:
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check
           python operator_ui/export_scout_grip.py --guided --check
+          python -m gazebo_bridge.check_shoulder_transfer --raw
+          python isaac_bridge/capture_station_transfer.py --verify results/shoulder-transfer/optics
           python operator_ui/export_scout_grip.py --industrial --check
           python operator_ui/export_industrial_floor.py --check
           python operator_ui/export_recovery.py --check
@@ -33,6 +36,9 @@ jobs:
           python -m operator_ui.bake_scout_finishes --check
           python operator_ui/check_scout_floor_clearance.py --check
           python isaac_bridge/capture_grounded_scout.py --verify results/industrial-linear-hop/production/studio
+          python isaac_bridge/capture_working_hall.py --verify results/endurance-review/working-hall
+          python isaac_bridge/capture_carrier_nose.py --verify results/endurance-review/working-hero
+          node operator_ui/check_working_hall.mjs --check
           node operator_ui/check_pivot_optics.mjs
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
@@ -174,6 +180,8 @@ jobs:
       - run: python scripts/check_demo.py
       - name: Assemble and independently verify the submission kit
         run: |
+          df -h . "$RUNNER_TEMP"
+          du -sh .git build
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip --verify
       - name: Store the team handoff with the verified main run
