@@ -1,0 +1,58 @@
+{
+  "schema": "loadwise-shoulder-transfer-plan/1",
+  "mass_kg": 1.0,
+  "station_top_m": 0.6,
+  "source_center_x_m": 0.305,
+  "receiver_center_x_m": -0.515,
+  "station_spacing_m": 0.82,
+  "wheel_travel_s": [
+    7.5,
+    13.5
+  ],
+  "withdrawal_s": [
+    22.0,
+    25.5
+  ],
+  "withdrawal_m": 0.19,
+  "lift_schedule_s": [
+    3.1,
+    6.9,
+    15.0,
+    18.8
+  ],
+  "grip_schedule_s": [
+    0.9,
+    2.9,
+    19.6,
+    21.1
+  ],
+  "transport_window_s": [
+    8.0,
+    14.25
+  ],
+  "terminal_window_s": [
+    26.0,
+    27.0
+  ],
+  "duration_s": 27.0,
+  "max_pitch_deg": 12.0,
+  "max_wheel_radius_error_m": 0.005,
+  "minimum_transport_clearance_m": 0.1,
+  "minimum_contact_fraction": 0.95,
+  "min_axle_travel_during_transport_m": 0.65,
+  "minimum_case_travel_m": 0.65,
+  "minimum_withdrawal_m": 0.13,
+  "receiver_axial_tolerance_m": 0.18,
+  "max_terminal_case_motion_m": 0.01,
+  "receiver_selection": "receiver_table::receiver::support",
+  "repeat_tolerance_m": 0.008,
+  "timesteps_s": [
+    0.001,
+    0.0005
+  ],
+  "modes": [
+    "opposed-grip",
+    "open-gripper"
+  ],
+  "world_axis": "Travel along -X, body +X remains forward"
+}

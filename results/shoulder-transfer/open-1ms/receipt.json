@@ -1,0 +1,89 @@
+{
+  "schema": "loadwise-shoulder-transfer/1",
+  "run_id": "shoulder-transfer-83870663cf84b100",
+  "model": "scout-industrial-shoulder-v2",
+  "mode": "HOST REFERENCE",
+  "status": "FAIL",
+  "policy": "open-gripper",
+  "timestep_s": 0.001,
+  "physics": "Gazebo Sim 8 / DART",
+  "plant": {
+    "unloaded_mass_kg": 70.964,
+    "effective_translating_mass_kg": 75.464,
+    "upright_first_mass_moment_kg_m": 12.043750000012517,
+    "neutral_pitch_inertia_kg_m2": 3.8930180603377065,
+    "tire_radius_m": 0.12,
+    "gravity_mps2": 9.81,
+    "closed_loop_poles_per_s": [
+      -2.4,
+      -2.8,
+      -6.5,
+      -8.5
+    ],
+    "wheel_gains": [
+      -56.08580768624034,
+      -58.626648252073565,
+      -183.29710012734742,
+      -31.919735513739585
+    ],
+    "per_wheel_effort_limit_nm": 24.0,
+    "specimen_mass_kg": 1.0
+  },
+  "frames": 675,
+  "control_samples": 2700,
+  "plan_sha256": "afc8d71d49a372aece7da72482534c4670fdc1bb37f339bdba74b1009494aa75",
+  "source_sha256_lf": {
+    "sim/shoulder_transfer.py": "e88d55abb377e5bee9bc89c1aed202b6ba3e258323572cabe3eb5fa920a63061",
+    "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/shoulder_transfer.py": "8fa8896cefc304eca04f30e39fc91235f8eaf48d4c52b0ca5b02d250847590d3",
+    "gazebo_bridge/scout_shoulder_control.py": "34fe68f8e35ff5c16df8288b623365bc0c0614b521d2d741e1b854ed15f42229",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "gazebo_bridge/scout_shoulder_pickup.py": "32a1c0258004d7b390e39bc35e101dd79102987702a25663d0675da3a89d3627",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920"
+  },
+  "files_sha256": {
+    "contact-packets.json.gz": "84d0da65356bcc650dff28d63e731d36d7016a6b4d27dc1355318a8a0dec70a8",
+    "contact-times.json.gz": "0f21f534273e149d3d3cd91eeadd84a399c1a2975c080de6e93460dada6395d8",
+    "contacts.json": "8045b857c493fe6962f321c044a64a11a181aaf1624014ea7eee6edce58a07ce",
+    "control.ndjson.gz": "934c7f01ca81af905b4d065deba2a318c8d97d72483d276c2c89652c5bf65758",
+    "frames.ndjson.gz": "4c5112f1e26c73f19528e18bc7d2d28f3df90da9d9a413a89cf4c3219d066ca2",
+    "geometry.json": "5c75248cffe696e34d6e3bb4fc62572640b80b6b329def1d848c25443db87d30",
+    "world.sdf": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610"
+  },
+  "gates": {
+    "source_supported": true,
+    "bilateral_in_transit": false,
+    "clear_of_both_stations": false,
+    "completely_lifted": false,
+    "axle_carried": true,
+    "payload_transferred": false,
+    "independent_receiver_support": false,
+    "receiver_position": false,
+    "released_and_withdrawn": true,
+    "terminal_case_settled": true,
+    "never_hit_floor": true,
+    "balanced": true,
+    "wheels_supported": true
+  },
+  "metrics": {
+    "axle_transport_m": 0.8435723906894028,
+    "case_transport_m": 0.0,
+    "axle_withdrawal_m": 0.1931329162475829,
+    "terminal_case_motion_m": 4.3119681853703905e-20,
+    "min_carry_clearance_m": -7.816226665902093e-09,
+    "bilateral_fraction": 0.0,
+    "receiver_only_fraction": 0.0,
+    "final_case_xyz_m": [
+      0.305,
+      3.0029152891742073e-18,
+      0.6499999921837734
+    ],
+    "peak_pitch_deg": 2.178084900587584,
+    "max_wheel_radius_error_m": 0.00020041948387965192,
+    "source_final_contact_s": 27.001,
+    "receiver_first_contact_s": null,
+    "last_pad_contact_s": null,
+    "grip_first_bilateral_s": null
+  }
+}
