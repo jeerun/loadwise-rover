@@ -1,0 +1,15 @@
+{
+  "schema": "loadwise-shipping-mobile-bays/1",
+  "registered_before_acquisition_utc": "2026-11-25T19:54:29Z",
+  "physical_acceptance_sha256": "5347ca6db4e3a399f44749d5f338ca83ecc8f471bc7f45dffefd227404ca96c9",
+  "cases": {
+    "native": {"case": "adapter", "slot": "F-N1-L1-B1", "endpoint": "placed"},
+    "native-east": {"case": "east", "slot": "F-N1-L1-B5", "endpoint": "placed"},
+    "native-flat": {"case": "flat", "slot": "F-N1-L1-B1", "endpoint": "CLEARANCE_HOLD"},
+    "native-upper": {"case": "upper", "slot": "F-N2-L2-B4", "endpoint": "HEIGHT_HOLD"},
+    "native-blocked": {"case": "blocked", "slot": "F-N1-L1-B2", "endpoint": "AISLE_HOLD"},
+    "host-fine": {"case": "adapter", "slot": "F-N1-L1-B1", "endpoint": "placed"}
+  },
+  "gates": "Use identical contact, rolling, withdrawal, placement and convergence criteria at the two receiving lanes. Every case gets its own registered world and measured carton box at the exact photographed address. Recompute upper reach from mounted tine height and mast stroke, blocked aisle from the actual fixture and truck footprint, and flat insertion clearance from the physical shelf envelope.",
+  "scope": "The other photographed cartons are inventory entries. No lift, fallback or vehicle delivery is inferred for an untested slot."
+}

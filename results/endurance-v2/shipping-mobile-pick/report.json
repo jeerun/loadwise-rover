@@ -1,0 +1,719 @@
+{
+  "schema": "loadwise-shipping-mobile-audit/1",
+  "plan_sha256": "a146e4b14d6de27e3ce3e8525dabf572cbb0bc24589b55eba3e7ca87e9decc03",
+  "acceptance_sha256": "5347ca6db4e3a399f44749d5f338ca83ecc8f471bc7f45dffefd227404ca96c9",
+  "slots_acceptance_sha256": "6acdbe2dcfa10ba9de2891713fdc676975f16fac733a9a7c39a507e1d57aeee9",
+  "cases": {
+    "native": {
+      "case": "adapter",
+      "slot": "F-N1-L1-B1",
+      "run_id": "mobile-pick-6e4babaa4054b3a9",
+      "mode": "QNX",
+      "step_s": 0.001,
+      "samples": 2100,
+      "physics_steps": 42000,
+      "contact_packets": 46055,
+      "world_sha256": "ee084f192a5626ea514d1b73cf533692b4fd341cbb336e183833a5a3ca13b2ae",
+      "control_elf_sha256": "132916cdb97900a80ec2f3c59784b68e5f5577ed6ee309c44711312b02ccabf6",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "channel_clearance_m": 0.251,
+      "static_corridor_gap_m": 0.6599999999999999,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 0.34099999999999997,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.49
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11977002417943462,
+        "mast_assembly": 0.11976836483677383,
+        "fork": 0.03465780151216256
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 1.587205114797231,
+        "fr": 1.587205114797231,
+        "rl": 1.587205114797231,
+        "rr": 1.587205114797231
+      },
+      "measured_horizontal_travel_m": 1.885779851824232,
+      "peak_bottom_above_nominal_donor_m": 0.0819896665246535,
+      "peak_tilt_deg": 0.0004673215667225693,
+      "max_carton_step_m": 0.004399999999993298,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "donor": 14063,
+        "left": 10963,
+        "right": 10963,
+        "receiver": 16834,
+        "receiver_left": 16834,
+        "receiver_right": 16834,
+        "wheel_fl": 4198,
+        "wheel_fr": 4198,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.584971471422896
+      ],
+      "final_center_m": [
+        44.43,
+        5.454220148175768,
+        0.5849999939256858
+      ],
+      "terminal_bottom_m": 0.3399999939256858,
+      "first_last_contact_s": {
+        "donor": [
+          0.015,
+          14.133
+        ],
+        "left": [
+          14.133,
+          25.104
+        ],
+        "right": [
+          14.133,
+          25.104
+        ],
+        "receiver": [
+          25.081,
+          42.001
+        ],
+        "receiver_left": [
+          25.081,
+          42.001
+        ],
+        "receiver_right": [
+          25.081,
+          42.001
+        ],
+        "wheel_fl": [
+          0.032,
+          42.0
+        ],
+        "wheel_fr": [
+          0.032,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8861984380084431,
+      "receiver_center_error_m": 0.004220148175767768,
+      "terminal_surface_error_m": 6.074314218285082e-09,
+      "terminal_min_separation_from_fork_m": 0.32603546194858507,
+      "pre_contact_chassis_approach_m": 2.2667497152877294,
+      "loaded_interval_s": [
+        14.38,
+        24.82
+      ],
+      "loaded_chassis_motion_m": 1.8861984392336915,
+      "concurrent_carton_motion_m": 1.8861984380084431,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.5041913509370239,
+      "loaded_wheel_revolutions": {
+        "fl": 3.7524738070389727,
+        "fr": 3.7524738070389727,
+        "rl": 3.7524729666464745,
+        "rr": 3.7524729666464736
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.0000003308047432,
+        "fr": 1.0000003308047432,
+        "rl": 1.0000001068477433,
+        "rr": 1.0000001068477429
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7008734773151883
+    },
+    "native-east": {
+      "case": "east",
+      "slot": "F-N1-L1-B5",
+      "run_id": "mobile-pick-692c592ab5560864",
+      "mode": "QNX",
+      "step_s": 0.001,
+      "samples": 2100,
+      "physics_steps": 42000,
+      "contact_packets": 46055,
+      "world_sha256": "b1acb711d11312c2381ad76b939f88c6e0d7e22480cd97baf3fa14ff28e93e4e",
+      "control_elf_sha256": "132916cdb97900a80ec2f3c59784b68e5f5577ed6ee309c44711312b02ccabf6",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "channel_clearance_m": 0.251,
+      "static_corridor_gap_m": 0.15999999999999998,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 0.34099999999999997,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.49
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11977002417943462,
+        "mast_assembly": 0.11976836483677383,
+        "fork": 0.03465780151216256
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 1.5872051147966406,
+        "fr": 1.5872051147966406,
+        "rl": 1.5872051147966406,
+        "rr": 1.5872051147966406
+      },
+      "measured_horizontal_travel_m": 1.8857798518242337,
+      "peak_bottom_above_nominal_donor_m": 0.0819896665246535,
+      "peak_tilt_deg": 0.0004673215667225693,
+      "max_carton_step_m": 0.004399999999993298,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "donor": 14063,
+        "left": 10963,
+        "right": 10963,
+        "receiver": 16834,
+        "receiver_left": 16834,
+        "receiver_right": 16834,
+        "wheel_fl": 4198,
+        "wheel_fr": 4198,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        47.67,
+        7.34,
+        0.584971471422896
+      ],
+      "final_center_m": [
+        47.67,
+        5.454220148175766,
+        0.5849999939256858
+      ],
+      "terminal_bottom_m": 0.3399999939256858,
+      "first_last_contact_s": {
+        "donor": [
+          0.015,
+          14.133
+        ],
+        "left": [
+          14.133,
+          25.104
+        ],
+        "right": [
+          14.133,
+          25.104
+        ],
+        "receiver": [
+          25.081,
+          42.001
+        ],
+        "receiver_left": [
+          25.081,
+          42.001
+        ],
+        "receiver_right": [
+          25.081,
+          42.001
+        ],
+        "wheel_fl": [
+          0.032,
+          42.0
+        ],
+        "wheel_fr": [
+          0.032,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8861984380084449,
+      "receiver_center_error_m": 0.004220148175765992,
+      "terminal_surface_error_m": 6.074314218285082e-09,
+      "terminal_min_separation_from_fork_m": 0.3260354619485883,
+      "pre_contact_chassis_approach_m": 2.2667497152877285,
+      "loaded_interval_s": [
+        14.38,
+        24.82
+      ],
+      "loaded_chassis_motion_m": 1.8861984392336915,
+      "concurrent_carton_motion_m": 1.8861984380084449,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.5041913509370284,
+      "loaded_wheel_revolutions": {
+        "fl": 3.7524738070389794,
+        "fr": 3.7524738070389794,
+        "rl": 3.7524729666464802,
+        "rr": 3.7524729666464807
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000330804745,
+        "fr": 1.000000330804745,
+        "rl": 1.0000001068477447,
+        "rr": 1.0000001068477449
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7008734773151888
+    },
+    "native-flat": {
+      "case": "flat",
+      "slot": "F-N1-L1-B1",
+      "run_id": "mobile-pick-21297990a5b4c74d",
+      "mode": "QNX",
+      "step_s": 0.001,
+      "samples": 2100,
+      "physics_steps": 42000,
+      "contact_packets": 46001,
+      "world_sha256": "62ada4219085ba7202ef4df892e3d94e0cfa161e5a51350bcbeb920122e03f22",
+      "control_elf_sha256": "132916cdb97900a80ec2f3c59784b68e5f5577ed6ee309c44711312b02ccabf6",
+      "phases": [
+        "CLEARANCE_HOLD"
+      ],
+      "channel_clearance_m": 0.004999999999999949,
+      "static_corridor_gap_m": 0.6599999999999999,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 0.34099999999999997,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.49
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11977002417943462,
+        "mast_assembly": 0.11976836483677383,
+        "fork": 0.03465780151216256
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "measured_horizontal_travel_m": 0.0,
+      "peak_bottom_above_nominal_donor_m": -0.002059396500000421,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 0.003110519754621177,
+      "terminal_center_drift_m": 9.806650000054873e-06,
+      "contact_times": {
+        "donor": 41803,
+        "left": 0,
+        "right": 0,
+        "receiver": 0,
+        "receiver_left": 0,
+        "receiver_right": 0,
+        "wheel_fl": 3625,
+        "wheel_fr": 3625,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.5839406034999995
+      ],
+      "final_center_m": [
+        44.43,
+        7.34,
+        0.5809999873947338
+      ],
+      "terminal_bottom_m": 0.3359999873947338,
+      "first_last_contact_s": {
+        "donor": [
+          0.033,
+          42.001
+        ],
+        "wheel_fl": [
+          0.032,
+          42.0
+        ],
+        "wheel_fr": [
+          0.032,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": false
+    },
+    "native-upper": {
+      "case": "upper",
+      "slot": "F-N2-L2-B4",
+      "run_id": "mobile-pick-73ffc7ec44fc3cf9",
+      "mode": "QNX",
+      "step_s": 0.001,
+      "samples": 2100,
+      "physics_steps": 42000,
+      "contact_packets": 46019,
+      "world_sha256": "98f6bc79838b5b9939d3a38035b51b21f2002760b00b57be1f16e2e98b0b34f6",
+      "control_elf_sha256": "132916cdb97900a80ec2f3c59784b68e5f5577ed6ee309c44711312b02ccabf6",
+      "phases": [
+        "HEIGHT_HOLD"
+      ],
+      "channel_clearance_m": 0.2509999999999999,
+      "static_corridor_gap_m": -1.099999999999998,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 1.511,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.59
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11977002417943462,
+        "mast_assembly": 0.11976836483677383,
+        "fork": 0.03465780151216256
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "measured_horizontal_travel_m": 0.0,
+      "peak_bottom_above_nominal_donor_m": -0.0009901962517011587,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 9.806650000054873e-06,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "donor": 41821,
+        "left": 0,
+        "right": 0,
+        "receiver": 0,
+        "receiver_left": 0,
+        "receiver_right": 0,
+        "wheel_fl": 3613,
+        "wheel_fr": 3613,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        52.28,
+        7.34,
+        1.8049714714702418
+      ],
+      "final_center_m": [
+        52.28,
+        7.34,
+        1.8049999970982986
+      ],
+      "terminal_bottom_m": 1.5099999970982987,
+      "first_last_contact_s": {
+        "donor": [
+          0.015,
+          42.001
+        ],
+        "wheel_fl": [
+          0.032,
+          42.0
+        ],
+        "wheel_fr": [
+          0.032,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": false
+    },
+    "native-blocked": {
+      "case": "blocked",
+      "slot": "F-N1-L1-B2",
+      "run_id": "mobile-pick-a28d383c2772e1ab",
+      "mode": "QNX",
+      "step_s": 0.001,
+      "samples": 2100,
+      "physics_steps": 42000,
+      "contact_packets": 46019,
+      "world_sha256": "ae52bd8ddbe2fd4271b93d5d1a79341bc30b77971e55a4881601d5563cc755e2",
+      "control_elf_sha256": "132916cdb97900a80ec2f3c59784b68e5f5577ed6ee309c44711312b02ccabf6",
+      "phases": [
+        "AISLE_HOLD"
+      ],
+      "channel_clearance_m": 0.251,
+      "static_corridor_gap_m": -0.1499999999999952,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 0.34099999999999997,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.59
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11977002417943462,
+        "mast_assembly": 0.11976836483677383,
+        "fork": 0.03465780151216256
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "measured_horizontal_travel_m": 0.0,
+      "peak_bottom_above_nominal_donor_m": -0.0009901962517012142,
+      "peak_tilt_deg": 0.0,
+      "max_carton_step_m": 9.806650000054873e-06,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "donor": 41821,
+        "left": 0,
+        "right": 0,
+        "receiver": 0,
+        "receiver_left": 0,
+        "receiver_right": 0,
+        "wheel_fl": 3605,
+        "wheel_fr": 3605,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        45.24,
+        7.34,
+        0.634971471470242
+      ],
+      "final_center_m": [
+        45.24,
+        7.34,
+        0.6349999970982987
+      ],
+      "terminal_bottom_m": 0.3399999970982987,
+      "first_last_contact_s": {
+        "donor": [
+          0.015,
+          42.001
+        ],
+        "wheel_fl": [
+          0.032,
+          42.0
+        ],
+        "wheel_fr": [
+          0.032,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": false
+    },
+    "host-fine": {
+      "case": "adapter",
+      "slot": "F-N1-L1-B1",
+      "run_id": "mobile-pick-26e030aad11697f8",
+      "mode": "HOST",
+      "step_s": 0.0005,
+      "samples": 2100,
+      "physics_steps": 84000,
+      "contact_packets": 88029,
+      "world_sha256": "6eaf68a242045a6480b0fe99c9c49820a43f757a3a1139bac2890cf7c02d19b7",
+      "control_elf_sha256": "348f09bf4c596bb0f5619536e8a888d7044ef3051872ecfb0395c0972d9fddd8",
+      "phases": [
+        "CHECK",
+        "PRELIFT",
+        "APPROACH",
+        "LIFT",
+        "CARRY",
+        "LOWER",
+        "WITHDRAW",
+        "STOW",
+        "PARKED"
+      ],
+      "channel_clearance_m": 0.251,
+      "static_corridor_gap_m": 0.6599999999999999,
+      "kinematic_maximum_fork_top_m": 0.5800000000000001,
+      "source_bottom_m": 0.34099999999999997,
+      "source_dimensions_m": [
+        0.68,
+        0.79,
+        0.49
+      ],
+      "carton_mass_kg": 12.0,
+      "min_sampled_floor_clearance_m": {
+        "base": 0.11986081266618302,
+        "mast_assembly": 0.11985938470241429,
+        "fork": 0.0347642381820566
+      },
+      "wheel_absolute_torque_impulse_nm_s": {
+        "fl": 1.5871674189401521,
+        "fr": 1.5871674189401521,
+        "rl": 1.5871674189401521,
+        "rr": 1.5871674189401521
+      },
+      "measured_horizontal_travel_m": 1.885789953376471,
+      "peak_bottom_above_nominal_donor_m": 0.08201565611301231,
+      "peak_tilt_deg": 0.00018533378813961025,
+      "max_carton_step_m": 0.004400000000011062,
+      "terminal_center_drift_m": 0.0,
+      "contact_times": {
+        "donor": 28179,
+        "left": 21923,
+        "right": 21923,
+        "receiver": 33732,
+        "receiver_left": 33732,
+        "receiver_right": 33732,
+        "wheel_fl": 4198,
+        "wheel_fr": 4198,
+        "wheel_rl": 4197,
+        "wheel_rr": 4197
+      },
+      "initial_center_m": [
+        44.43,
+        7.34,
+        0.584938026509615
+      ],
+      "final_center_m": [
+        44.43,
+        5.454210046623529,
+        0.5849999984815174
+      ],
+      "terminal_bottom_m": 0.3399999984815174,
+      "first_last_contact_s": {
+        "donor": [
+          0.015,
+          14.132
+        ],
+        "left": [
+          14.132,
+          25.1025
+        ],
+        "right": [
+          14.132,
+          25.1025
+        ],
+        "receiver": [
+          25.0805,
+          42.0005
+        ],
+        "receiver_left": [
+          25.0805,
+          42.0005
+        ],
+        "receiver_right": [
+          25.0805,
+          42.0005
+        ],
+        "wheel_fl": [
+          0.0315,
+          42.0
+        ],
+        "wheel_fr": [
+          0.0315,
+          42.0
+        ],
+        "wheel_rl": [
+          0.04,
+          42.0
+        ],
+        "wheel_rr": [
+          0.04,
+          42.0
+        ]
+      },
+      "transferred": true,
+      "two_tine_carried_span_m": 1.8862122896223337,
+      "receiver_center_error_m": 0.0042100466235286405,
+      "terminal_surface_error_m": 1.518482617424155e-09,
+      "terminal_min_separation_from_fork_m": 0.326029036191815,
+      "pre_contact_chassis_approach_m": 2.266759072846445,
+      "loaded_interval_s": [
+        14.38,
+        24.82
+      ],
+      "loaded_chassis_motion_m": 1.8862122915895725,
+      "concurrent_carton_motion_m": 1.8862122896223337,
+      "minimum_loaded_longitudinal_tine_overlap_m": 0.5041967629964059,
+      "loaded_wheel_revolutions": {
+        "fl": 3.75250045159652,
+        "fr": 3.75250045159652,
+        "rl": 3.7525002415404307,
+        "rr": 3.7525002415404307
+      },
+      "loaded_roll_to_translation_ratio": {
+        "fl": 1.000000087276978,
+        "fr": 1.000000087276978,
+        "rl": 1.0000000312993413,
+        "rr": 1.0000000312993413
+      },
+      "rolling_wheels": [
+        "fl",
+        "fr",
+        "rl",
+        "rr"
+      ],
+      "postrelease_chassis_withdrawal_m": 0.7008678325015643
+    }
+  },
+  "rejected_mutations": {
+    "wrong wheel torque": "Finite drive/steering/mast applied on each solver step",
+    "another address": "Row contains a command for another slot, time or run",
+    "one receiving edge missing": "Missing final receiver edge support",
+    "nonrotating tires": "Wheel rotation did not account for chassis travel"
+  },
+  "finer_b1": {
+    "native_step_s": 0.001,
+    "host_step_s": 0.0005,
+    "terminal_center_difference_m": 1.0101553266474984e-05,
+    "absolute_peak_lift_difference_m": 2.5989588358810156e-05
+  }
+}
