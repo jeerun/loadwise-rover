@@ -101,6 +101,7 @@ jobs:
           node operator_ui/capture_square_aisle.mjs --check
           node operator_ui/check_square_live_ui.mjs --check
           python -m operator_ui.check_square_live --check --negative
+          python -m operator_ui.check_square_live --check results/endurance-v2/square-dispatch-live/receipt-a0b26f4.json --negative
           python -m isaac_bridge.capture_square_factory --check
           python -m isaac_bridge.capture_square_drive_plates --check
           node isaac_bridge/check_square_drive_registration.mjs --check

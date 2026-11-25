@@ -176,7 +176,8 @@ def negatives(record):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     mode=p.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--check",action="store_true")
+    mode.add_argument("--check",nargs="?",type=Path,const=OUTPUT_FILE,metavar="FILE",
+                      help="Verify a saved receipt (defaults to the original presenter session)")
     mode.add_argument("--record",type=Path)
     p.add_argument("--owner-config",type=Path)
     p.add_argument("--negative",action="store_true")
@@ -184,7 +185,7 @@ if __name__=="__main__":
     if a.record:
         if not a.owner_config:p.error("Recording requires the private operator configuration")
         collect(a.owner_config,a.record)
-    record=read(a.record or OUTPUT_FILE)
+    record=read(a.record or a.check)
     verify(record)
     print(record["status"]["run_id"], "4 guest replies; aperture, closure, expiry and real transport loss verified;",
           negatives(record) if a.negative else 0,"mutations rejected")
