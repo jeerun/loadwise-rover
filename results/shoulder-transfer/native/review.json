@@ -1,0 +1,401 @@
+{
+  "schema": "loadwise-scout-native-transfer-review/1",
+  "nominal": {
+    "run_id": "transfer-973d5f3c91f7114b",
+    "mode": "RECORDED QNX 8.0",
+    "physical": {
+      "status": "PASS",
+      "gates": {
+        "source_supported": true,
+        "bilateral_in_transit": true,
+        "clear_of_both_stations": true,
+        "completely_lifted": true,
+        "axle_carried": true,
+        "payload_transferred": true,
+        "independent_receiver_support": true,
+        "receiver_position": true,
+        "released_and_withdrawn": true,
+        "terminal_case_settled": true,
+        "never_hit_floor": true,
+        "balanced": true,
+        "wheels_supported": true
+      },
+      "metrics": {
+        "axle_transport_m": 0.8418550357958088,
+        "case_transport_m": 0.7203452330020399,
+        "axle_withdrawal_m": 0.1981970154385707,
+        "terminal_case_motion_m": 3.2630132063640284e-19,
+        "min_carry_clearance_m": 0.21765823507636062,
+        "bilateral_fraction": 1.0,
+        "receiver_only_fraction": 0.9900990099009901,
+        "final_case_xyz_m": [
+          -0.41534523300203985,
+          2.319142447192961e-14,
+          0.6499999917873946
+        ],
+        "peak_pitch_deg": 2.746801253238217,
+        "max_wheel_radius_error_m": 0.00020042315697771373,
+        "source_final_contact_s": 4.33,
+        "receiver_first_contact_s": 17.79,
+        "last_pad_contact_s": 20.071,
+        "grip_first_bilateral_s": 2.295
+      },
+      "raw_solver_packets": 62509,
+      "case_contacts": {
+        "balance_scout::pad_l::face": {
+          "solver_instants": 17777,
+          "first_s": 2.295,
+          "last_s": 20.071,
+          "terminal_instants": 0
+        },
+        "balance_scout::pad_r::face": {
+          "solver_instants": 17777,
+          "first_s": 2.295,
+          "last_s": 20.071,
+          "terminal_instants": 0
+        },
+        "receiver_table::receiver::support": {
+          "solver_instants": 9184,
+          "first_s": 17.79,
+          "last_s": 27.001,
+          "terminal_instants": 997
+        },
+        "source_table::source::support": {
+          "solver_instants": 4310,
+          "first_s": 0.011,
+          "last_s": 4.33,
+          "terminal_instants": 0
+        }
+      }
+    },
+    "authority": {
+      "accepted": 2700,
+      "phases": {
+        "ALIGN": {
+          "first_tick": 1,
+          "first_time_s": 0.01,
+          "reason": "SCHEDULE"
+        },
+        "CLAMP": {
+          "first_tick": 90,
+          "first_time_s": 0.9,
+          "reason": "SCHEDULE"
+        },
+        "RAISE": {
+          "first_tick": 310,
+          "first_time_s": 3.1,
+          "reason": "SCHEDULE"
+        },
+        "TRANSPORT": {
+          "first_tick": 750,
+          "first_time_s": 7.5,
+          "reason": "SCHEDULE"
+        },
+        "LOWER": {
+          "first_tick": 1500,
+          "first_time_s": 15.0,
+          "reason": "SCHEDULE"
+        },
+        "RELEASE": {
+          "first_tick": 1960,
+          "first_time_s": 19.6,
+          "reason": "SCHEDULE"
+        },
+        "WITHDRAW": {
+          "first_tick": 2200,
+          "first_time_s": 22.0,
+          "reason": "SCHEDULE"
+        },
+        "COMPLETE": {
+          "first_tick": 2550,
+          "first_time_s": 25.5,
+          "reason": "SCHEDULE"
+        }
+      },
+      "actuator_writes": 27000,
+      "arm_efforts_checked": 270000,
+      "wheel_efforts_checked": 54000,
+      "authority_steps": {
+        "awaiting-first-command": 9,
+        "governor": 26991
+      },
+      "source_age_at_accept_ms": {
+        "n": 2700,
+        "minimum": 0.8339,
+        "p50": 1.3135999999999999,
+        "p95": 1.7314999999999998,
+        "p99": 2.1071999999999997,
+        "maximum": 9.6228
+      },
+      "source_age_at_application_ms": {
+        "n": 26991,
+        "minimum": 0.8363999999999999,
+        "p50": 3.6780999999999997,
+        "p95": 6.2817,
+        "p99": 7.008699999999999,
+        "maximum": 29.8099
+      },
+      "last_approval_tick": 2700,
+      "fallback_first_sim_s": null
+    },
+    "fault_verified": false,
+    "termination": null,
+    "timing": {
+      "host_roundtrip_ms": {
+        "n": 2700,
+        "minimum": 0.7879,
+        "p50": 1.2444,
+        "p95": 1.6459,
+        "p99": 2.0159,
+        "maximum": 9.4135
+      },
+      "simulation_to_wall": 1.5350405858702214,
+      "target_rate": null,
+      "max_scheduler_lateness_ms": null
+    },
+    "native": {
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "binary_sha256": "5447143d934cb966c252b43e81c89f324fb43877b916db1068b82ccb287a0846",
+      "ipc": "neutrino-msg",
+      "governor_pid": 127832087,
+      "intake_pid": 127840280
+    },
+    "environment": {
+      "git_revision": "0c2c0baa1623190c0399a379b0a6105ac3ec2747",
+      "dirty": true,
+      "host_os": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:40:34) [MSC v.1944 64 bit (AMD64)]",
+      "physics_packages": {
+        "gz-sim8": [
+          "8.10.0",
+          "h11686cb_6"
+        ],
+        "gz-sim8-python": [
+          "8.10.0",
+          "py314h99d063a_6"
+        ],
+        "dartsim-cpp": [
+          "6.19.5",
+          "pl5321h4809f67_0"
+        ]
+      },
+      "physics": "Gazebo Sim 8 / DART",
+      "timestep_s": 0.001
+    },
+    "files_sha256": {
+      "authority.ndjson.gz": "0202f63f4c750d35b0b7c5aff6ee69493eb8ec70ea227f7fc84357e1712c16f1",
+      "controller/exchange.jsonl.gz": "2b3d3cb2c7590d1665c6c9998cf545a28afcac0bdbdb76c4cbef5cfa74c33b5d",
+      "controller/native.json": "3d17ab28dab9b9a47fa15644b5edb30a88a71f2733d3d2ca2e2379e95517baf5",
+      "motion/actuation.ndjson.gz": "e50225ed0578f406f5f0ceb26a98e61db21af027b242e8f889a9cb7648a98e51",
+      "motion/contact-packets.json.gz": "524aff074a246e0569aa0792c632a884b7e9c11ab78b1b2b4ac5e4aca1c3b139",
+      "motion/contact-times.json.gz": "70ea7440904ee5fe7ae4822bcd81cfe3e0e630a98412417d438f6a001e97949f",
+      "motion/control.ndjson.gz": "4c2f2a80ab30698d01c0fe284bd11dae4d21564ec8d789798ca53c89da0bfd6a",
+      "motion/frames.ndjson.gz": "ebd1ed2f2383cd87ad0d6996b6a92dfec8fdfb0c973e9f84106d2a1745d39dd2",
+      "motion/geometry.json": "5c75248cffe696e34d6e3bb4fc62572640b80b6b329def1d848c25443db87d30",
+      "motion/receipt.json": "a4e6c2abb476c6fa249860911f380410170a150f65284e314768918e1104ec95",
+      "motion/world.sdf": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610"
+    }
+  },
+  "loss": {
+    "run_id": "transfer-cc70dd9e160a0360",
+    "mode": "RECORDED QNX 8.0",
+    "physical": {
+      "status": "FAIL",
+      "gates": {
+        "source_supported": true,
+        "bilateral_in_transit": true,
+        "clear_of_both_stations": true,
+        "completely_lifted": false,
+        "axle_carried": false,
+        "payload_transferred": true,
+        "independent_receiver_support": false,
+        "receiver_position": false,
+        "released_and_withdrawn": false,
+        "terminal_case_settled": true,
+        "never_hit_floor": true,
+        "balanced": false,
+        "wheels_supported": false
+      },
+      "metrics": {
+        "axle_transport_m": 0.4937588311523978,
+        "case_transport_m": 1.4292766320846366,
+        "axle_withdrawal_m": 0.0,
+        "terminal_case_motion_m": 0.0,
+        "min_carry_clearance_m": -0.024261147558450435,
+        "bilateral_fraction": 1.0,
+        "receiver_only_fraction": 0.0,
+        "final_case_xyz_m": [
+          -1.1242766320846367,
+          -3.647118768182332e-12,
+          0.652481829824324
+        ],
+        "peak_pitch_deg": 89.99986330286701,
+        "max_wheel_radius_error_m": 0.07580223911556933,
+        "source_final_contact_s": 4.331,
+        "receiver_first_contact_s": null,
+        "last_pad_contact_s": 27.001,
+        "grip_first_bilateral_s": 2.296
+      },
+      "raw_solver_packets": 92707,
+      "case_contacts": {
+        "balance_scout::pad_l::face": {
+          "solver_instants": 24706,
+          "first_s": 2.296,
+          "last_s": 27.001,
+          "terminal_instants": 1001
+        },
+        "balance_scout::pad_r::face": {
+          "solver_instants": 24706,
+          "first_s": 2.296,
+          "last_s": 27.001,
+          "terminal_instants": 1001
+        },
+        "receiver_table::receiver::spine": {
+          "solver_instants": 141,
+          "first_s": 10.929,
+          "last_s": 11.077,
+          "terminal_instants": 0
+        },
+        "source_table::source::support": {
+          "solver_instants": 4311,
+          "first_s": 0.011,
+          "last_s": 4.331,
+          "terminal_instants": 0
+        }
+      }
+    },
+    "authority": {
+      "accepted": 1009,
+      "phases": {
+        "ALIGN": {
+          "first_tick": 1,
+          "first_time_s": 0.011,
+          "reason": "SCHEDULE"
+        },
+        "CLAMP": {
+          "first_tick": 90,
+          "first_time_s": 0.901,
+          "reason": "SCHEDULE"
+        },
+        "RAISE": {
+          "first_tick": 310,
+          "first_time_s": 3.101,
+          "reason": "SCHEDULE"
+        },
+        "TRANSPORT": {
+          "first_tick": 750,
+          "first_time_s": 7.501,
+          "reason": "SCHEDULE"
+        }
+      },
+      "actuator_writes": 27000,
+      "arm_efforts_checked": 270000,
+      "wheel_efforts_checked": 54000,
+      "authority_steps": {
+        "awaiting-first-command": 10,
+        "governor": 10094,
+        "host-expiry-brake": 16896
+      },
+      "source_age_at_accept_ms": {
+        "n": 1009,
+        "minimum": 2.4548,
+        "p50": 3.8283,
+        "p95": 4.2094,
+        "p99": 4.3343,
+        "maximum": 11.2365
+      },
+      "source_age_at_application_ms": {
+        "n": 10094,
+        "minimum": 2.4598999999999998,
+        "p50": 23.319699999999997,
+        "p95": 40.0396,
+        "p99": 40.323899999999995,
+        "maximum": 56.095099999999995
+      },
+      "last_approval_tick": 1009,
+      "fallback_first_sim_s": 10.105
+    },
+    "fault_verified": true,
+    "termination": {
+      "signal": "SIGTERM",
+      "governor_pid": 128217111,
+      "intake_pid": 128225304,
+      "remained_live": [
+        false,
+        false
+      ],
+      "kill_request_sim_s": 10.0,
+      "axle_speed_mps": -0.21284199254826752,
+      "expiry_sim_s": 10.105,
+      "source_to_latch_ms": 60.0518,
+      "continued_sim_s": 16.895
+    },
+    "timing": {
+      "host_roundtrip_ms": {
+        "n": 1009,
+        "minimum": 1.1201,
+        "p50": 1.6148,
+        "p95": 2.1027,
+        "p99": 2.706,
+        "maximum": 9.4009
+      },
+      "simulation_to_wall": 0.25000020192680256,
+      "target_rate": 0.25,
+      "max_scheduler_lateness_ms": 25.314
+    },
+    "native": {
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "binary_sha256": "5447143d934cb966c252b43e81c89f324fb43877b916db1068b82ccb287a0846",
+      "ipc": "neutrino-msg",
+      "governor_pid": 128217111,
+      "intake_pid": 128225304
+    },
+    "environment": {
+      "git_revision": "f1b691f1108c6c1bb0f32832dbe2c43b7a3f6583",
+      "dirty": true,
+      "host_os": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:40:34) [MSC v.1944 64 bit (AMD64)]",
+      "physics_packages": {
+        "gz-sim8": [
+          "8.10.0",
+          "h11686cb_6"
+        ],
+        "gz-sim8-python": [
+          "8.10.0",
+          "py314h99d063a_6"
+        ],
+        "dartsim-cpp": [
+          "6.19.5",
+          "pl5321h4809f67_0"
+        ]
+      },
+      "physics": "Gazebo Sim 8 / DART",
+      "timestep_s": 0.001
+    },
+    "files_sha256": {
+      "authority.ndjson.gz": "fb39ef1201cc017d5866e330e6e69f40879ab7dce0a4c616b9df30d4bae430f3",
+      "controller/exchange.jsonl.gz": "49257f619a9c7247dd5efecd72f5cc37d502da7b1edaf0c2fa3f385aa96f9949",
+      "controller/native.json": "6373b85fbf57f0f64dfcedb1610a2ac25b8b13abea75a692f23dbaf2f9a53953",
+      "motion/actuation.ndjson.gz": "e6b30d1da21f6c9a4ec69c25c328cfd18b5f2ea638f3eced0fa92497c5e7a20a",
+      "motion/contact-packets.json.gz": "e3bb45a500922543de345900ee5e79c545f0e11afd2adaf1834312c2504abb13",
+      "motion/contact-times.json.gz": "dda7c7841bb3378145f8f947fd1f64621dc66da4b3da6b334b8c231df4699b27",
+      "motion/control.ndjson.gz": "f3e1ae90925693a9caf8ada5b544d59144aaa80cbd088535bee374997302b33f",
+      "motion/frames.ndjson.gz": "017c6ca7112ccc1b8f0826690ec74adc8218dacfd4782aa7ee6a781e3fcb0e45",
+      "motion/geometry.json": "5c75248cffe696e34d6e3bb4fc62572640b80b6b329def1d848c25443db87d30",
+      "motion/receipt.json": "0c1d89e361a052b5f4163e160c1e55532140fff5d5590e22417eac307d9d1115",
+      "motion/world.sdf": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610"
+    }
+  },
+  "scope": "QNX approves wheel torque, lift, grip and travel. The host applies ten finite joint servos and owns actuator expiry.",
+  "clock": "RTT and lease ages use the host monotonic clock. Simulation timestamps use Gazebo time. No guest-local WCET measurement."
+}
