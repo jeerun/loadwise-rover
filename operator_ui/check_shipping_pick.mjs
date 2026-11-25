@@ -19,6 +19,7 @@ const output=externalDir||path.join(root,optics,remote?"online":"browser");
 const html=await read(page),source=url||pathToFileURL(path.join(root,page)).href;
 const camera=await json(optics+"camera.json"), audit=await json(raw+"report.json"),plan=await json(raw+"plan.json");
 const data=JSON.parse(html.toString().match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const rackSpots=JSON.parse((await read(rack)).toString().match(/<script id="data" type="application\/json">([^<]+)<\/script>/)[1]).views[0].spots;
 const cases=["native","native-flat"],slot="F-N1-L1-B1",other="F-N1-L3-B3";
 const wire={},trace={},poses={},trial={},media={};
 for(const key of cases){
@@ -142,6 +143,11 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
         const x=b.x+b.width/2,y=b.y+b.height/2;return e.contains(document.elementFromPoint(x,y))?{x,y}:null;})()`);
       assert.ok(p,selector+" is not visible or clickable");await tapXY(p);
     }
+    async function photoPick(id){
+      const point=rackSpots.find(s=>s.id===id).point;
+      const p=await evaluate(`(()=>{targets.scrollIntoView({block:"center",behavior:"instant"});const at=new DOMPoint(...${JSON.stringify(point)}).matrixTransform(targets.getScreenCTM());return document.elementFromPoint(at.x,at.y)?.dataset.id===${JSON.stringify(id)}?{x:at.x,y:at.y}:null})()`);
+      assert.ok(p,"Surveyed carton pixel is not visible: "+id);await tapXY(p);
+    }
     async function keypress(id,key,code){
       await evaluate(`document.getElementById(${JSON.stringify(id)}).focus()`);
       for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key,code:key,windowsVirtualKeyCode:code});
@@ -169,9 +175,9 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     const rackURL=new URL("Shipping-Rack-Camera.html",source).href;
     await cdp("Page.navigate",{url:rackURL});await until(()=>evaluate("document.getElementById('photo')?.naturalWidth===3840"),"rack still");
     v.rack_pristine=await evaluate("stock.value===''&&detail.hidden&&"+visible("testedWorkcell"));
-    await tap('path[data-id="'+other+'"]');await until(()=>evaluate("stock.value==="+JSON.stringify(other)),"other carton selected");
+    await photoPick(other);await until(()=>evaluate("stock.value==="+JSON.stringify(other)),"other carton selected");
     v.other_has_no_physical_pick=!(await evaluate(visible("openPick")));
-    await tap('path[data-id="'+slot+'"]');await until(()=>evaluate("stock.value==="+JSON.stringify(slot)),"registered test carton");
+    await photoPick(slot);await until(()=>evaluate("stock.value==="+JSON.stringify(slot)),"registered test carton");
     v.slot_link=await evaluate(visible("openPick")+"&&document.getElementById('openPick').getAttribute('href')==='Shipping-Pick.html'");
     await tap("#openPick");await until(()=>evaluate("document.getElementById('desk')?.dataset.case==='native'"),"selected rack trial");
     v.entry_url=await evaluate("location.pathname.split('/').slice(-2).join('/')");v.entry_url="/"+v.entry_url;

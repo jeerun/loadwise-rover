@@ -16,7 +16,7 @@ h1,h2,p,figure,dl{margin:0}h1{font:500 clamp(32px,4vw,64px)/1.06 Georgia,serif;l
 #viewport{position:relative;overflow:hidden;scroll-behavior:auto;overscroll-behavior:contain;aspect-ratio:16/9;background:#0e1718;touch-action:pan-x pan-y}
 #viewport.zoomed{overflow:auto}
 #stage{position:relative;margin:auto;width:100%;max-width:none;line-height:0}#photo{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-#targets{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}#targets .hit{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
+#targets{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}#targets .hit,#targets .beamLabel{fill:transparent;stroke:none;pointer-events:fill;cursor:pointer}
 #targets .selectedOuter,#targets .selectedInner{fill:none;pointer-events:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #targets .selectedOuter{stroke:#182421;stroke-width:4px}#targets .selectedInner{stroke:#ffca73;stroke-width:2px}
 .cameraBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-top:1px solid var(--line);background:#1b292a}
@@ -29,7 +29,8 @@ aside .sub{font-size:13px;color:#c2cdc7;margin-top:9px}.choose{margin:18px 0;dis
 select{min-width:0;border:1px solid #687975;border-radius:3px;background:#213031;padding:6px 7px}.choose select{width:100%;min-height:44px}
 dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}dl>div{padding:9px 0;border-bottom:1px solid var(--line)}
 dt{color:var(--mute);font-size:12px}dd{margin:3px 0;font:650 16px/1.2 ui-monospace,monospace;color:#f6e7ca}
-#openFleet{display:block;text-decoration:none;text-align:center;background:var(--gold);color:#162323;font-weight:750;min-height:46px;padding:11px 10px;margin-top:16px;border-radius:3px}
+#openTruck,.truckEntry{display:block;text-decoration:none;text-align:center;background:var(--gold);color:#162323;font-weight:750;min-height:46px;padding:11px 10px;margin-top:16px;border-radius:3px}
+#openFleet{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
 #scope{margin-top:12px;color:var(--mute);font-size:12px}#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .transferLink{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-weight:650;text-underline-offset:4px}
 [hidden]{display:none!important}button:disabled{color:#9ca9a7;background:#253030;border-color:#465452;cursor:default}
@@ -46,12 +47,13 @@ dt{color:var(--mute);font-size:12px}dd{margin:3px 0;font:650 16px/1.2 ui-monospa
 <svg id="targets" viewBox="0 0 3840 2160" aria-hidden="true"></svg></div></div>
 <figcaption class="cameraBar"><span id="caption" class="caption"></span><label id="lensLabel" hidden>Camera <select id="lens"></select></label>
 <div class="cameraTools" role="group" aria-label="Photograph view"><button id="fit" type="button" aria-pressed="true">Fit</button><button id="pixels" type="button" aria-pressed="false">1:1</button><button id="full" type="button">Full screen</button></div></figcaption>
-</figure><aside aria-label="Carton inspection"><h2 id="heading">Inspect a carton</h2><p id="hint" class="sub">Tap a carton in the photograph, or choose one below.</p>
+</figure><aside aria-label="Carton inspection"><h2 id="heading">Inspect a carton</h2><p id="hint" class="sub">Tap a carton or its address on the orange shelf. You can also choose from the list.</p>
 <label class="choose">Visible cartons<select id="stock"></select></label>
 <div id="detail" hidden><dl><div><dt>Rack</dt><dd id="rack"></dd></div><div><dt>Shelf level</dt><dd id="tier"></dd></div>
 <div><dt>Bay</dt><dd id="bay"></dd></div><div><dt>Base height</dt><dd id="base"></dd></div></dl>
-<a id="openFleet">Open carton in fleet ↗</a><a id="openPick" class="transferLink" href="Shipping-Pick.html" hidden>Watch this carton transfer ↗</a><p id="scope">The fleet opens at this carton. A pick request requires a separate action.</p></div>
-<a id="testedWorkcell" class="transferLink" href="Shipping-Pick.html">Watch F-N1-L1-B1 transfer&nbsp;↗</a>
+<a id="openTruck"></a><a id="openFleet">Open in fleet ↗</a><a id="openPick" class="transferLink" href="Shipping-Pick.html" hidden>Fixed fork station · B1 ↗</a><p id="scope">Selecting a carton opens its record. Dispatch a new request from the fleet map.</p></div>
+<a id="truckEntry" class="truckEntry" href="Shipping-Forklift.html">Choose a lift truck pickup ↗</a>
+<a id="testedWorkcell" class="transferLink" href="Shipping-Pick.html">Fixed fork station · B1 ↗</a>
 <output id="status" role="status"></output></aside></div></main>
 <script id="data" type="application/json">@@DATA@@</script>
 <script>
@@ -79,12 +81,14 @@ function zoom(to){
 function choose(id,method){
   const row=view.spots.find(s=>s.id===id);selected=row||null;list.value=row?.id||"";
   each("detail").hidden=!row;each("hint").hidden=!!row;each("heading").textContent=row?.id||"Inspect a carton";
-  each("openPick").hidden=row?.id!=="F-N1-L1-B1";each("testedWorkcell").hidden=!!row;
+  each("openPick").hidden=row?.id!=="F-N1-L1-B1";each("testedWorkcell").hidden=!!row;each("truckEntry").hidden=!!row;
   for(const line of [outer,inner])line.setAttribute("d",row?.outline||"");
   if(row){
     each("rack").textContent=row.rack;each("tier").textContent=row.level;each("bay").textContent=row.bay;
     each("base").textContent=row.bottom_m.toFixed(3)+" m";
     each("openFleet").href="Fleet-Dispatch.html?section=F&carton="+encodeURIComponent(row.id);
+    each("openTruck").href="Shipping-Forklift.html?carton="+encodeURIComponent(row.id);
+    each("openTruck").textContent="Inspect lift truck pickup ↗";
     each("status").textContent=row.id+" selected, shelf "+row.level+", bay "+row.bay+".";
     if(zoomed&&method==="list")centerOn(row.point);
   }else{each("openFleet").removeAttribute("href");each("status").textContent="";}
@@ -100,6 +104,7 @@ function show(k){
     if(lastGroup!==groupName){group=document.createElement("optgroup");group.label=groupName;list.append(group);lastGroup=groupName;}
     group.append(new Option(row.id+" · Bay "+row.bay,row.id));
     const hit=svgNode("path",{"class":"hit","data-id":row.id,d:row.hit,"fill-rule":"evenodd"});svg.append(hit);
+    if(row.beam_hit){const label=svgNode("path",{"class":"beamLabel","data-id":row.id,d:row.beam_hit});svg.prepend(label);}
   }
   outer=svgNode("path",{"class":"selectedOuter"});inner=svgNode("path",{"class":"selectedInner"});svg.append(outer,inner);
   choose(previous||"",null);layout();viewport.scrollTo(0,0);
@@ -107,7 +112,7 @@ function show(k){
 svg.addEventListener("pointerdown",e=>{svg.dataset.down=e.clientX+","+e.clientY;});
 svg.addEventListener("pointercancel",()=>{delete svg.dataset.down;});
 svg.addEventListener("click",e=>{
-  const hit=e.target.closest?.(".hit"),start=svg.dataset.down;delete svg.dataset.down;
+  const hit=e.target.closest?.(".hit,.beamLabel"),start=svg.dataset.down;delete svg.dataset.down;
   if(!start)return;const [x,y]=start.split(",").map(Number);
   if(Math.hypot(e.clientX-x,e.clientY-y)>7)return;
   if(!hit){choose("","photo");return;}

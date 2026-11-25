@@ -8,6 +8,7 @@ from pathlib import Path
 
 from isaac_bridge.check_endurance_media import jpeg_dimensions
 from isaac_bridge.shipping_stock_picks import verify_picks
+from operator_ui.shelf_label_picks import shelf_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 REL = "results/endurance-review/factory-square/shipping-stock-optics"
@@ -58,6 +59,8 @@ def payload():
     require(set(slots)==expected and len(camera["slots"])==30 and len(picks["items"])==30
             and {s["id"] for s in picks["items"]}==expected, "Missing or duplicate surveyed slot")
     verify_picks(OPTICS,recorded,camera["slots"])
+    labels=shelf_labels(recorded,camera["slots"],load(ROOT/"sim/shipping_f.json")["fixtures"],OPTICS/depth_file)
+    require("F-N1-L1-B4" in labels, "The fourth orange shelf label has no visible pick pixels")
     spots=[]
     for row in sorted(picks["items"], key=lambda s:s["id"]):
         key = row["id"]
@@ -77,7 +80,8 @@ def payload():
         point=[sum(v[k] for v in poly)/len(poly) for k in (0,1)]
         path="M"+" L".join(" ".join(str(v) for v in xy) for xy in poly)+" Z"
         spots.append(dict(id=key,rack=rack,level=int(level),bay=int(bay),bottom_m=slot["bottom_m"],
-                          point=point,hit=path,outline=path,polygon=poly,verified_pixels=row["verified_pixels"]))
+                          point=point,hit=path,outline=path,polygon=poly,beam_hit=labels.get(key,""),
+                          verified_pixels=row["verified_pixels"]))
     require(spots,"No cartons have independently verified visible faces")
     return dict(schema="loadwise-registered-rack-camera/1",camera_sha256=digest(camera_file),picks_sha256=digest(picks_file),
                 views=[dict(id="rack",label="North racks",alt="Registered photograph of cartons on the two north Shipping F racks",

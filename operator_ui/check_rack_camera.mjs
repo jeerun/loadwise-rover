@@ -34,6 +34,8 @@ function clearPoint(){
   }throw Error("No clear control pixel");
 }
 const blank=clearPoint(),point=view.spots.find(r=>r.id===requested.id).point;
+const beamSlot="F-N1-L1-B4",beamPixel=[1697.5,1740.5];
+assert.ok(view.spots.find(s=>s.id===beamSlot).beam_hit.length>0);
 assert.ok(inPolygon(...point,requested.pick_polygon_px));
 async function verify(){
   const r=JSON.parse(await readFile(path.join(output,"browser.json")));
@@ -43,6 +45,7 @@ async function verify(){
     const v=r.views[w];assert.equal(v.mobile,mobile);assert.equal(v.blank_cleared,true);assert.deepEqual(v.blank_pixel,blank);
     assert.equal(v.mouse_or_touch_pick,requested.id);assert.deepEqual(v.pick_pixel,point);assert.equal(v.keyboard_pick,ids[0]);
     assert.equal(v.cleared_after_selection,true);
+    assert.deepEqual(v.beam,{slot:beamSlot,pixel:beamPixel,truck:"Shipping-Forklift.html?carton="+beamSlot});
     assert.ok(Math.abs(v.source_pixels_per_device_pixel-1)<.001);assert.equal(v.overflow,0);assert.equal(v.pristine,true);
     assert.equal(v.fleet.id,requested.id);assert.equal(v.fleet.lens,"carton");assert.equal(v.fleet.submitted,0);assert.equal(v.fleet.queued,0);
     assert.equal(v.fleet.source,"link");assert.ok(v.trusted_event_count>=3);
@@ -81,6 +84,8 @@ await withBrowser(args[0],args[1],async({cdp,evaluate,exceptions,info})=>{
     }
     if(!mobile)await shot("desktop.jpg");
     await photoPoint(blank);state.blank_pixel=blank;state.blank_cleared=await evaluate("stock.value===''&&detail.hidden");
+    await photoPoint(beamPixel);await until(()=>evaluate("stock.value==="+JSON.stringify(beamSlot)),"original orange shelf label");
+    state.beam={slot:await evaluate("stock.value"),pixel:beamPixel,truck:await evaluate("openTruck.getAttribute('href')")};
     await photoPoint(point);await until(()=>evaluate("stock.value==="+JSON.stringify(requested.id)),"depth-verified face tap");
     state.mouse_or_touch_pick=await evaluate("stock.value");state.pick_pixel=point;assert.equal(await evaluate("openFleet.getAttribute('href')"),"Fleet-Dispatch.html?section=F&carton="+requested.id);
     const shown=await evaluate("({id:heading.textContent,base:base.textContent,rack:rack.textContent,level:tier.textContent,bay:bay.textContent})");
