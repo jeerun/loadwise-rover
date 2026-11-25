@@ -10,6 +10,8 @@ From the downloaded checkout, open `submission/index.html` locally in Chrome or 
 
 6. **Verify the receiving operation.** Select the raised shelf at A and powered conveyor at B. Each new physical trial is initialized at its original recorded arrival. Both cameras track an independent 30 kg case. Inspect its receiver contacts and the QNX permit, then play the failed alignment and occupied outfeed cases. [Handoff controls](index.html#shelftransfer) · [Five native station records](../results/endurance-v2/shelf/review.json)
 
+7. **Cross the packing doorway.** Open **D · Packing annex** and follow its link to **Four carriers at the packing entrance**. Play the fixed camera, then inspect the cable and ramp samples on the floor plan. Open the full-resolution photo at 6.52 s and compare the three speed readings with the native packet. The 2D plan labels the orange-cased carrier and the three parked vehicles. [Fleet replay](Packing-Fleet.html) · [Run record](../results/endurance-v2/portal-fleet/README.md)
+
 <details>
 <summary>Earlier reviewer walkthrough · historical native evidence, rehearsal and Scout</summary>
 

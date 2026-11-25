@@ -3,8 +3,8 @@
   "mode": "RECORDED REPLAY",
   "duration_s": 160.0,
   "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
-  "movie_sha256": "bc0c5514e7d2e6fbb7d5497c1922122d8eb6c45807fa35098d9e0921dcf42c38",
-  "captions_sha256": "876be92fbb27ace687d62cdafbeb9a26e00e628effaa153cdead3b88d35266c0",
+  "movie_sha256": "e9ca7f0d60b4dc72e6c94ce35ee4dad4b437c5bc83975d4655232d1f4034c403",
+  "captions_sha256": "224d2f269374c535d3ad7e60509c47f222b68ed1667b0e44a5c22db642b8a742",
   "narration_voice": "Microsoft Zira Desktop",
   "video": {
     "streams": [
@@ -21,19 +21,25 @@
     ],
     "format": {
       "duration": "160.000000",
-      "size": "9557314"
+      "size": "9845317"
     }
   },
   "source_files_sha256": {
     "results/endurance-review/media.json": "933a49167b6be7d9c12e998171607163fc0e3689b7581e9c112333d8e0d25daf",
     "results/endurance-v2/native/review.json": "551a298b83f5e72dadaa2cc0e57bf26cab933b7652497e81e185e85b2f58728e",
-    "results/endurance-film/captures/dispatch-opening.jpg": "dcc3ccbd11e44a3f4afd386dc26b98658f6ece2ff68d0723fa3faffc7fd672bc",
-    "results/endurance-film/captures/dashboard-receipt.json": "cab2f016208662164e365e05bbd2133ddf826bf5d603579ec8a953bd8d9fd4dd",
     "sim/factory_destinations.json": "a6da8e510b39075808c778917f8a9f013e646a773a3ea21e02a42f3b9feba339",
     "results/endurance-v2/near/raised_offset-adaptive/trace.csv": "787835177055f080c401ddb41c40e54e48b5ed42fb0a1e7d3165ecaf6106e6d8",
     "results/endurance-v2/near/raised_offset-adaptive/mission.json": "9a55bcb471ae5f9730a57b2851e1bc5320d174aed3061ff6ed85da630caaf553",
     "results/endurance-v2/near/raised_offset-adaptive/native.json": "400196171dd475980a84ff1160b749039c340757c87c24de11f55410e259b8a2",
     "results/endurance-v2/near/raised_offset-adaptive/station.json": "245af94489af9dab48121ec56ae4bad8d511f3bc9e401fe317cc9fafb87d64d4",
+    "results/endurance-review/packing-map/studio/Passage.mp4": "6bc024588828d50f6a246c93d991b22fb4db5eeebe1fafe4fd0d4354926a1389",
+    "results/endurance-review/packing-map/studio/passage-camera.json": "a72707238b50fa2c3eab0909582327e583d0c5bb8d7d133a2ff642ec89ad2ac6",
+    "results/endurance-v2/portal-fleet/report.json": "e3316c252ebad26d102eaec0641505c72f55c22e2ad6e408d6afb751491d3b16",
+    "results/endurance-v2/portal-fleet/trial.json": "6c538f447bfe924db1b8422f8df4f6252806f8ec8dc7097ebef095332935d3f7",
+    "results/endurance-v2/portal-fleet/poses.json.gz": "d5ae7a527921734c98e78222274bf6af7222e943f29179e27feede3c95d2da3b",
+    "results/endurance-v2/portal-fleet/wire.json.gz": "00ab78915225a4b0fa5c7db1b416665294ebc2f4a512efd609bf6a0462862964",
+    "results/endurance-v2/portal-fleet/trace.csv": "48bf9e5d2ad39f8dd98f0656531eb4bb7dfede6d9f50e4c0a85f1ea2c5c6502a",
+    "results/endurance-v2/portal-fleet/native.json": "1f54938154565ea5f8376cce7547f4f3c69f76a6083b7506921e03f852d7cde4",
     "results/endurance-v2/native/raised_offset-adaptive/mission.json": "22593a3b18b50c5e3ddae6a337a020f48d34e0bfe81c914fc04800d2d34f7867",
     "results/endurance-v2/native/raised_offset-adaptive/native.json": "b43595fdc938ec79239eb59d374feb86d89b2db50f4c2b6bfaf1689bf8e64f3d",
     "results/endurance-v2/native/raised_offset-adaptive/trace.csv": "39dffaad452d73fc8986ed53c542c2c8621afe1225fd9ffa8e97a13b99352ddf",
@@ -92,7 +98,7 @@
     "results/endurance-v2/shelf/conveyor/trial.json": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
     "results/endurance-v2/shelf/conveyor/receipt.json": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c"
   },
-  "recipe_sha256_lf": "fb6f047c308b83a6df486f49b54b2a20de869b68e48ed1162149a01e5638c15d",
+  "recipe_sha256_lf": "a9836b1d41515d630241c1504f930291daea39a2d0f31d1f331e129355c44242",
   "chapters": [
     {
       "key": "delivery",
@@ -227,15 +233,15 @@
       "chapter_panel_sha256": "83d42d2024de2e5467bf3ecd1bdd2e0b95f1f31370b017196f7abde4fc6fc552"
     },
     {
-      "key": "audit",
-      "title": "Inspect a delivery",
+      "key": "packing",
+      "title": "Through the packing doorway",
       "seconds": 10,
-      "caption": "The operator can select the profile, replay the recorded turn, compare policies and inspect the command and measured speed together. Each evidence file names the run that produced it.",
+      "caption": "In a separate trial, the orange case crosses the packing doorway. Its carrier climbs the cable cover and ramp while three loaded carriers wait.",
       "start_s": 142.0,
       "end_s": 152.0,
-      "narration_duration_s": 9.127573696145125,
-      "narration_sha256": "3cce3dbad57c4e6ef78cd3318a03bb8e0a1be1ab5f7872be01ac7054805bf725",
-      "chapter_panel_sha256": "66f6abe50bb30799433cb560cdac49cd6d7093fdadd8a35c00abe0fa11cadc9e"
+      "narration_duration_s": 8.282811791383219,
+      "narration_sha256": "2b2585dc0a5c7e68f8ef1d6571410a759ffa623a2e78855807caf690651b4ee1",
+      "chapter_panel_sha256": "2608220b3e56e43342b1705b578db0b18191e3acd31b9d579a9abb19673882f7"
     },
     {
       "key": "close",

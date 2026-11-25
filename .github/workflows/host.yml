@@ -14,7 +14,11 @@ jobs:
         run: |
           python -m unittest -v scripts.test_package_source scripts.test_nested_source
           python -m unittest discover -s tests -p test_recorded_vehicle_sources.py
+          python -m unittest discover -s tests -p test_packing_layout.py
           python -m runtime.check_factory_traffic --negative --check
+          python -m gazebo_bridge.check_packing_passage --check --negative
+          python -m gazebo_bridge.check_packing_passage --dir results/endurance-v2/portal-fleet-fine/attempt-01 --expect-host-stop --check --negative
+          python -m gazebo_bridge.check_packing_passage --dir results/endurance-v2/portal-fleet-fine --check --negative --compare-step
           python -m runtime.factory_handoff --build-host
           python -m runtime.check_handoff_wire --check
           python -m runtime.check_factory_handoff --negative --check --replay-host
@@ -23,6 +27,8 @@ jobs:
             python -m gazebo_bridge.check_factory_shelf --dir results/endurance-v2/shelf/repeat-b --case "$case"
           done
           python operator_ui/export_endurance.py --check
+          node operator_ui/check_factory_expansion.mjs --check
+          python operator_ui/export_packing_fleet.py --check --require-media
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check
           python operator_ui/export_scout_grip.py --guided --check

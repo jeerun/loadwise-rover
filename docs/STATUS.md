@@ -1,5 +1,13 @@
 # Engineering status
 
+## East packing annex
+
+Department D adds 178.80 m² to the interactive hall. A 2.0 m wide, 2.7 m high opening connects its transfer aisle to the original building. Open **Packing annex → Connecting doorway** for an eye-level view. A separate QNX/Gazebo trial drove one 30 kg load through the opening, across the protected cable and onto the 60 mm deck while three loaded carriers waited in D. All four carriers shared one world and clock. Pickup from the B conveyor and unloading at D remain untested. [Four-carrier replay](../submission/Packing-Fleet.html) · [Open department D](../submission/index.html#packing) · [Measured Receiving B event](../submission/index.html#conveyor) · [Interactive map evidence](../results/endurance-review/packing-map/browser.json)
+
+At a finer 0.5 ms integration step, the first packing run stopped short. At 2.10 simulation seconds the host measured 0.823 m/s and latched braking after the previous command lease elapsed. Gazebo continued to the 22 s time limit. The vehicle ended at x = 12.184 m against the 17.25 m target. The run retained 996 subsequent positive guest targets suppressed by the host. The ordinary delivery gate rejects the run, and the separate stop-evidence check verifies the failure. [Failed delivery and host timing](../results/endurance-v2/portal-fleet-fine/attempt-01/report.json)
+
+One repeat at the identical 0.5 ms step reached the target in 8.76 simulated seconds. Compared with 1 ms, its final chassis position differed by 5.13 mm and its peak ramp pitch by 0.002°. Both completed runs measured approximately 12 mm axle rise over the cover and 60 mm final body height gain. The run archive retains both finer-step outcomes. [Repeat, comparison criteria and original recordings](../results/endurance-v2/portal-fleet-fine/)
+
 ## Receiving and release
 
 A native QNX stand-to-stand run completed all thirteen pre-registered gates with a free 1 kg case. The two guest processes approved wheel torque, grip, lift and travel. Gazebo measured 0.720345 m of case displacement and 0.198197 m of subsequent withdrawal. [Native transfer](../results/shoulder-transfer/QNX.md) · [Command inspector](../submission/Industrial-Scout.html#native-transfer)

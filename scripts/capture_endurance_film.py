@@ -14,7 +14,8 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / "results/endurance-v2/native"
 MEDIA = ROOT / "results/endurance-review"
-SNAPSHOT = ROOT / "results/endurance-film/captures"
+PACKING = ROOT / "results/endurance-v2/portal-fleet"
+PACKING_CAMERA = MEDIA / "packing-map/studio"
 NEAR = ROOT / "results/endurance-v2/near/raised_offset-adaptive"
 FPS, W, H = 25, 1920, 1080
 CHAPTERS = (
@@ -42,8 +43,8 @@ CHAPTERS = (
      "At Receiving A, a separate experiment starts from the measured docking pose. A station pusher slides the free thirty kilogram case onto the shelf. Solver contacts confirm support after the empty carrier backs away. A shelf ninety millimeters too high blocks the transfer."),
     ("outfeed","Receiving B feeds the conveyor",17,
      "At Receiving B, Q N X waits for shelf contact and for the pusher to retract. The powered conveyor then moves the case another forty-two centimeters to the outgoing position. An occupied station prevents feeding. The case is ready for downstream pickup."),
-    ("audit", "Inspect a delivery", 10,
-     "The operator can select the profile, replay the recorded turn, compare policies and inspect the command and measured speed together. Each evidence file names the run that produced it."),
+    ("packing", "Through the packing doorway", 10,
+     "In a separate trial, the orange case crosses the packing doorway. Its carrier climbs the cable cover and ramp while three loaded carriers wait."),
     ("close", "Reproduce the comparison", 8,
      "The repository contains the native packet traces, physical observations, repeat at a smaller timestep, and instructions for reproducing the factory transfer."),
 )
@@ -233,12 +234,19 @@ class Pages:
             self.label(1224,583,f'{r["expiry_after_stop_request_ms"]:.1f} ms',64,self.accent,True)
             self.label(1224,725,"After the stop request",26,self.muted)
             self.label(71,940,f"Host monotonic time for lease expiry.  Physics continues to {r['terminal']['time_s']:.2f} simulation seconds.",29,self.muted)
-        elif key=="audit":
-            self.header(title,"Recorded operator interface   ·   Inspect the trial and export the evidence")
-            source=SNAPSHOT/"dispatch-opening.jpg"
-            with self.Image.open(source) as screenshot:
-                screenshot=self.ImageOps.contain(screenshot.convert("RGB"),(1750,740),method=self.Image.Resampling.LANCZOS)
-            self.canvas.paste(screenshot,((W-screenshot.width)//2,273))
+        elif key=="packing":
+            record = load(PACKING / "report.json")
+            self.header(title, "One Gazebo world   /   Recorded QNX motion approval   /   Fixed camera at simulation speed")
+            metrics = (
+                ("Parked in staging", f"{len(record['per_vehicle_mass_kg']) - 1} carriers"),
+                ("Front axle rise at cable", f"{1000*record['wheel_measured_cable_crown_rise_m']['fl']:.1f} mm"),
+                ("Final body height gain", f"{1000*record['base_height_gain_m']:.1f} mm"),
+            )
+            for i, (label, value) in enumerate(metrics):
+                y = 305 + 177*i
+                self.label(1290, y, label, 29, self.muted)
+                self.label(1290, y+46, value, 56, self.accent if i == 0 else self.ink, True)
+            self.label(72, 952, record["run_id"] + "   /   The final recorded frame holds after stopping.", 29, self.muted)
         elif key=="traffic":
             record=load(ROOT/"results/endurance-v2/traffic/comparison.json")
             roll=record["records"]["rolling-pass"]
@@ -280,12 +288,21 @@ def evidence():
     if media["mode"]!="RECORDED REPLAY" or media["model_sha256"]!=review["model_sha256"]:
         raise ValueError("The film requires matched recorded motion and physical model identities")
     runs={}
-    checked_ui=load(SNAPSHOT/"dashboard-receipt.json")
-    if sha(SNAPSHOT/"dispatch-opening.jpg")!=checked_ui["screenshots"]["desktop-opening"]:
-        raise ValueError("Dashboard photograph differs from its original browser receipt")
     files={p.relative_to(ROOT).as_posix():sha(p) for p in
-           (MEDIA/"media.json",NATIVE/"review.json",SNAPSHOT/"dispatch-opening.jpg",SNAPSHOT/"dashboard-receipt.json",
+           (MEDIA/"media.json",NATIVE/"review.json",
             ROOT/"sim/factory_destinations.json",NEAR/"trace.csv",NEAR/"mission.json",NEAR/"native.json",NEAR/"station.json")}
+    packing_film = load(PACKING_CAMERA / "passage-camera.json")
+    packing_trial = load(PACKING / "trial.json")
+    packing_audit = load(PACKING / "report.json")
+    if (packing_film["run_id"] != packing_trial["run_id"] or packing_film["run_id"] != packing_audit["run_id"]
+            or packing_audit["status"] != "PASS" or packing_film["file"] != "Passage.mp4"
+            or packing_film["sha256"] != sha(PACKING_CAMERA / "Passage.mp4")
+            or any(packing_film["source_sha256"][name] != sha(PACKING/name) for name in
+                   ("trial.json", "report.json", "native.json", "poses.json.gz", "wire.json.gz", "trace.csv"))):
+        raise ValueError("Packing camera, native packets and four-vehicle measurement differ")
+    for p in (PACKING_CAMERA/"Passage.mp4", PACKING_CAMERA/"passage-camera.json", PACKING/"report.json",
+              PACKING/"trial.json", PACKING/"poses.json.gz", PACKING/"wire.json.gz", PACKING/"trace.csv", PACKING/"native.json"):
+        files[p.relative_to(ROOT).as_posix()] = sha(p)
     near_native=load(NEAR/"native.json")
     if (near_native["trace_sha256"]!=sha(NEAR/"trace.csv") or near_native["mission_sha256"]!=sha(NEAR/"mission.json")
             or load(NEAR/"station.json")["route_id"]!="cell-a" or not load(NEAR/"mission.json")["completed"]):
@@ -380,6 +397,11 @@ def render(work,scenes,args):
                      f"[2:v]setpts={factor}*(PTS-STARTPTS),fps=25,scale=864:486[right];"
                      "[0:v][left]overlay=72:276[a];[a][right]overlay=984:276,format=yuv420p[v]")
             streams+=2
+        elif key=="packing":
+            inputs.extend(["-i",str(PACKING_CAMERA/"Passage.mp4")])
+            filters=("[1:v]fps=25,scale=1168:656[passage];"
+                     "[0:v][passage]overlay=72:272:eof_action=repeat,format=yuv420p[v]")
+            streams+=1
         elif key=="traffic":
             inputs.extend(["-i",str(MEDIA/"passing-bay/passing-bay.mp4")])
             filters=("[1:v]setpts=4*(PTS-STARTPTS),fps=25,scale=1168:656[road];"

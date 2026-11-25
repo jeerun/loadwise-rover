@@ -13,6 +13,7 @@ A line-side engineer needs the 30 kg parts case at a receiving station before a 
 | Reproduce mechanical qualification | [Mass, inertia, wheel clearance, finite actuation, USD readback and physics commands](physics/README.md). [Editable OpenCascade STEP assemblies](../../cad/endurance/). |
 | Run the QNX target and physical plant | [Licensed setup, native builds and full-route commands](../../docs/ENDURANCE_NATIVE.md). [Process-loss exercise](native/raised_offset-adaptive-loss/native.json). |
 | Repeat the passing study | [Registered operating conditions](traffic/plan.json), [two-car physical audit](traffic/comparison.json), [actual QNX decision joins](traffic/native-audit.json). |
+| Follow four loaded vehicles in packing | [Fleet replay and floor profile](../../submission/Packing-Fleet.html), [physical world, QNX approvals and per-wheel efforts](portal-fleet/README.md), [UHD photos and fixed-camera film](../endurance-review/packing-map/README.md). |
 
 ## Physical model and outcomes
 

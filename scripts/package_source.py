@@ -76,6 +76,11 @@ def verify_recorded_trials(extracted, scratch):
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_lift_cycle", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "-m", "gazebo_bridge.check_platform_lift", "--check", "--negative"], cwd=extracted, check=True)
     subprocess.run([sys.executable, "scripts/check_floor_monitor.py"], cwd=extracted, check=True)
+    if (extracted / "submission/Packing-Fleet.html").is_file():
+        subprocess.run([sys.executable, "-m", "gazebo_bridge.check_packing_passage", "--check", "--negative"],
+                       cwd=extracted, check=True)
+        subprocess.run([sys.executable, "operator_ui/export_packing_fleet.py", "--check", "--require-media"],
+                       cwd=extracted, check=True)
     if (extracted / "submission/Industrial-Scout.html").is_file():
         for exporter, flags in (
             ("export_endurance.py", []),

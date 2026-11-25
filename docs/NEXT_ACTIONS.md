@@ -12,9 +12,11 @@ Reproduce the two qualified industrial loads with the [native build and Gazebo c
 
 Open the pickup from the main factory floor. Inspect the recorded support contact at 7.258 s and the later release at 8.068 s. To extend to delivery at another station, register a new route, placement tolerance and held-load contact gates for the rotary-arm model, then record a new run. The guided-hand transfer already provides a separate baseline. [Reproduction and ownership of actuation](../results/scout-pivot-grip/README.md)
 
-## First factory expansion
+## Packing annex and downstream pickup
 
-Extend Receiving B by one packing cell. B already exports a confirmed receiving event tied to a native command and case pose. The next useful plant test is a second delivery arriving while the first case still occupies downstream capacity. [Conveyor command](../submission/index.html#conveyor) · [Measured clear and occupied trials](../results/endurance-v2/shelf/README.md)
+Select **D · Packing annex** on the dispatch floor or in either control-room projection. Choose **Connecting doorway** to view the passage from the packing side. Its 12.0 × 14.9 m floor joins the existing hall on the east, with a 2.0 m clear transfer aisle. The floor drawing reserves one case position for packing. Receiving B already exports a confirmed event with its native command and case pose. A physical pickup connecting that event to D is the next integration test. [Packing annex](../submission/index.html#packing) · [Conveyor command](../submission/index.html#conveyor) · [Clear and occupied trials](../results/endurance-v2/shelf/README.md)
+
+The registered four-carrier trial covers loaded transit through the doorway, cable crossing and arrival on the raised deck. Keep that trial and its checked link poses as the transit regression when implementing pickup and unloading. [Operating conditions and measurements](../results/endurance-v2/portal-fleet/README.md)
 
 1. Start with two work orders, a single-case buffer and one packing destination. Give each case an identity that survives a retry. Register the transfer geometry, occupancy observations and acceptance criteria before running the expanded plant.
 2. Let the operator or planner request a destination. Have the native station interlock grant or withhold transfer from fresh occupancy and pickup acknowledgements. Simulate both cases in one continuing world so a queued order has to wait for physical space.

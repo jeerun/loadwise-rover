@@ -6,6 +6,8 @@
 
 ### What an engineer can do
 
+The floor plan connects the production hall to a packing annex. In a recorded trial one loaded carrier crosses the entrance, a 12 mm cable cover and a 5% ramp while three other loaded vehicles wait in staging. Select a moment on the plan to inspect the request, the native QNX approval, the wheel efforts and the resulting motion. At 02:22 the film follows this crossing from a fixed camera inside packing. [Packing fleet replay](Packing-Fleet.html) · [World, measurements and command trace](../results/endurance-v2/portal-fleet/README.md)
+
 Choose a receiving station on the 3D factory map, lock the case in a low or raised position, choose its lateral offset and set a delivery-time budget. The desk returns the recorded physical outcome for each motion policy. A line-side engineer can see when a faster request saves time, when a deliberately conservative setting suffices and when the carrier rolls over. The station, plant and run identifiers travel with the evidence. [Engineering results](../results/endurance-v2/README.md)
 
 ### Where QNX changes the outcome
@@ -21,7 +23,7 @@ Our C++ motion governor runs on QNX OS 8.0.0 x86-64. It receives a fresh state a
 
 ### What we built during the submission period
 
-The starting project contained a portable C++ braking governor and a one-dimensional simulation. The dated history and run receipts record the subsequent native QNX motion service, guest messaging and timing, guarded host actuator, four-wheel articulated cargo plant, two station routes, physical failure and recovery studies, two-vehicle aisle arbiter, and an offline reviewer desk with original measured-pose footage. This prototype assumes known, secured cargo and a level floor. No physical vehicle or factory commissioning is claimed. [Current source and evidence](../README.md) · [Original starter contract](../docs/STARTER_CONTRACT.md) · [Native reproduction](../docs/ENDURANCE_NATIVE.md) · [Source and asset licenses](../docs/ASSETS.md)
+The starting project contained a portable C++ braking governor and a one-dimensional simulation. During the submission period the team built the native motion service, vehicle and station physics, two-carrier aisle arbiter, fault and recovery experiments, and offline reviewer desk. The three-policy delivery comparison uses known, secured cargo on level ground. The packing experiment tests one registered 12 mm cover and a 60 mm change in floor height. All vehicle outcomes come from simulation. [Current source and evidence](../README.md) · [Original starter contract](../docs/STARTER_CONTRACT.md) · [Native reproduction](../docs/ENDURANCE_NATIVE.md) · [Source and asset licenses](../docs/ASSETS.md)
 
 The team owner supplies the final public repository and YouTube links at release. The current cut, captions, source receipt and second-machine checks are available for review. [Film source receipt](../results/endurance-film/receipt.json) · [Reviewer walkthrough](REVIEW.md)
 

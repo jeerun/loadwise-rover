@@ -403,6 +403,16 @@ def expanded_assets(archive,prefix=""):
                      THREE+"RGBELoader.js",
                      *(name[len(prefix):] for name in archive.namelist()
                        if name.startswith(prefix+"assets/factory-optics/") and not name.endswith("/")))
+    if prefix+"operator_ui/factory_annex.json" in archive.namelist():
+        studio_code += ("operator_ui/factory_annex.json", "operator_ui/static/factory_annex.js",
+                        "operator_ui/check_factory_expansion.mjs", "tests/test_packing_layout.py")
+    if prefix+"submission/Packing-Fleet.html" in archive.namelist():
+        studio_code += ("submission/Packing-Fleet.html","operator_ui/export_packing_fleet.py",
+                        "operator_ui/static/packing_fleet.html","operator_ui/check_packing_fleet.mjs",
+                        "gazebo_bridge/packing_passage.py","gazebo_bridge/check_packing_passage.py",
+                        "isaac_bridge/capture_packing_studio.py","isaac_bridge/capture_portal_fleet.py",
+                        "isaac_bridge/packing_layout_mesh.cjs","isaac_bridge/film_portal_fleet.py",
+                        "isaac_bridge/packing_render_monitor.py")
     grip_code = ()
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
@@ -427,7 +437,7 @@ def expanded_assets(archive,prefix=""):
             relative=item.removeprefix(prefix)
             if (relative.startswith(disclosure_dirs) and not item.endswith("/") and
                     any(key in PurePosixPath(relative).name for key in
-                        ("industrial_", "shoulder", "linear_hop", "factory_plan", "control_room",
+                        ("industrial_", "shoulder", "linear_hop", "factory_plan", "control_room", "packing_",
                          "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station",
                          "scout_finish", "jump_finish", "linear_scout", "hop_production", "hop_studio",
                          "hop_ballistics", "scout_floor_clearance", "grounded_scout", "scout_material_studio",

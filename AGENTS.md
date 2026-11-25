@@ -2,6 +2,8 @@
 
 ## Factory dispatch baseline
 
+For department D, edit `operator_ui/factory_annex.json` and inspect `submission/index.html#packing`. Verify historical fleet playback against the layout archived in `results/endurance-v2/portal-fleet/`. The dedicated offline player, `submission/Packing-Fleet.html`, joins every film frame to the four physical carrier assemblies and the QNX command for the moving carrier. Run `python -m gazebo_bridge.check_packing_passage --check --negative` and `python operator_ui/export_packing_fleet.py --check --require-media` after changing this path.
+
 Start the current factory review at `submission/index.html#control-room`. The 2D map, 3D viewport and motion chart share a recorded sample. Open `#floor` for the dispatch and handoff desk. For Scout changes, recheck the standalone floor, handling or recovery page against its own model and session. The industrial four-wheel carrier uses `endurance-v2`. Historical recordings keep their original SDF, physical configuration and source hashes. Read `results/endurance-v2/README.md` for current native, Gazebo, station and RTX evidence. Use `python operator_ui/export_endurance.py --check` before changing the portable desk. Commit a fresh physical trace when geometry or a controller changes. Preserve the two independent station arrival IDs and the separate Scout fixture frame when editing the 3D floor.
 
 ## Goal and verified status

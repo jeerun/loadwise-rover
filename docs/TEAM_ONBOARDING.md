@@ -14,6 +14,8 @@ Open the standalone two-wheel pickup desk and switch between the movie and recor
 
 ## First factory transfer
 
+Use `operator_ui/factory_annex.json` to edit department D. Its dimensions feed the interactive floor, furniture, doorway and raised-deck geometry. Regenerate the desk with `python operator_ui/export_endurance.py` and run `python -m unittest discover -s tests -p test_packing_layout.py`. For the four-carrier run, reproduce the physical gate with `python -m gazebo_bridge.check_packing_passage --check --negative`. It uses the registered poses and native commands. Simulation owns the physical receiving frame at B and the still-pending pickup that will connect its belt to D. [Shared-world experiment](../results/endurance-v2/portal-fleet/README.md) · [Packing validation sequence](NEXT_ACTIONS.md#packing-annex-and-downstream-pickup)
+
 Open the checked-out `submission/index.html`, choose **Dispatch**, rotate the 3D receiving floor, and select **A** on the map. Set the high deck and the 115 mm right-hand mount. Inspect what happened to all three controllers. Export the decision and check that it contains the destination hash, corresponding native run ID, delivery budget and physical outcome. These steps run offline. [Measured operating domain and reproduction](../results/endurance-v2/README.md)
 
 | Review owner | Files and acceptance evidence |
@@ -21,7 +23,7 @@ Open the checked-out `submission/index.html`, choose **Dispatch**, rotate the 3D
 | Model and mechanics | `sim/endurance-v2.json`, `sim/endurance.py`, `cad/endurance_step.py`. Recalculate full inertia, verify steering clearance and re-import STEP after a geometry change. |
 | QNX and control | `runtime/governord.cpp`, `route_net/endurance_law.hpp`, `runtime/factory_traffic.cpp`. Keep command IDs, model agreement, periodic IPC and host expiry covered. Rebuild and deploy through the licensed target owner. |
 | Simulation and evidence | `gazebo_bridge/endurance_campaign.py`, `factory_station_campaign.py`, `endurance_traffic.py`. Register criteria first. Save independent runs including incomplete runs, their worlds, poses and packets. |
-| Visuals and interface | `isaac_bridge/endurance_vehicle.py`, `operator_ui/static/endurance*`, `factory_map.js`. Keep meshes on their recorded links. Exercise the desktop and narrow browser layouts and inspect real frames. |
+| Visuals and interface | `isaac_bridge/endurance_vehicle.py`, `operator_ui/static/endurance*`, `factory_map.js`. The packing film uses `isaac_bridge/film_portal_fleet.py` to replay 36 recorded link transforms per exposure. Inspect the cable crossing at 3.20 s at full resolution, then verify the same sample on the offline floor plan. [Camera workflow](../results/endurance-review/packing-map/README.md) |
 | Integration and reproduction | `operator_ui/endurance_records.py`, `export_endurance.py`, `scripts/package_submission.py`. Own schema changes, review the model/ELF/receipt joins, re-export, fresh-clone test and review the film. |
 
 Start small branches from the reviewed factory branch. A model version or wire field change needs control, simulation and integration review together. Use a new output directory for a native run. Preserve published model/trajectory pairs.

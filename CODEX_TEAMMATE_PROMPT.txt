@@ -1,5 +1,7 @@
 Start with the current industrial dispatch demo in submission/index.html and results/endurance-v2/README.md. Select the parts store, production conveyor and narrow inspection passage on the 3D factory map. Read the trace and tagged QNX command at a real workcell completion. The exported receiving event records a possible downstream pickup; prospective rail transport requires its own plant and evidence. Verify the offline page with python operator_ui/export_endurance.py --check. Use the original model and run IDs for each historical experiment.
 
+For the connected packing hall, open submission/Packing-Fleet.html and compare its film with results/endurance-v2/portal-fleet/report.json. The four-carrier physical trial records one drive and three parked vehicles. Inspect the separately recorded two-carrier encounter to study moving traffic. Department D on the interactive map links to these named experiments.
+
 You are joining the existing LoadWise Rover / GuardianLab team project.
 
 For the four-wheel release candidate, start with PR 44 (feat/four-wheel-evidence-gate). The root README links to Core Trials, the offline Compare loads view and the actual native and Gazebo records. Read docs/ISAAC.md before using the optional workstation runtime. One named operator owns the active guest session. Reproduce offline evidence on an ordinary development computer before scheduling a specialized run.
