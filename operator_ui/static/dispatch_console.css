@@ -110,3 +110,9 @@
 #noseViewport { overflow:auto; max-height:69dvh; background:#101719; border:1px solid #39494c; }
 #noseCanvas { width:100%; height:auto; display:block; }
 #noseStamp { margin:.65em 0 0 }
+@media (max-width: 600px) {
+  .visual:has(#vehicleView:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr);aspect-ratio:auto;flex:none}
+  .visual #vehicleView:not([hidden]) {position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/10}
+  .visual #angleBar:not([hidden]) {position:static;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;box-sizing:border-box}
+  .visual #angleBar button {min-width:0;padding:5px 2px;line-height:1.15}
+}

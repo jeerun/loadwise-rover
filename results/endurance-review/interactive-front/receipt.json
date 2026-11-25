@@ -1,0 +1,64 @@
+{
+  "schema": "loadwise-interactive-carrier-front/1",
+  "html_sha256": "91bf51a8cceda179cd871a789fa6727d4f1ae0f5bda1da04e01b69827a3f4093",
+  "front_sha256": "1aae75d8bf5a00e0ce2e755f625809e84bf19290c94d60d6fa833da6b7bc937c",
+  "physical_model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "bodywork_sha256": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+  "routes": {
+    "low_centered": {
+      "profile": "low_centered",
+      "id": "curve-94ccedcb579aff4b",
+      "links": 9,
+      "view": "detail",
+      "frame_ndc": [
+        -0.492,
+        0.6141,
+        -0.8,
+        0.5063
+      ]
+    },
+    "raised_centered": {
+      "profile": "raised_centered",
+      "id": "curve-f45193486c4c5a90",
+      "links": 9,
+      "view": "detail",
+      "frame_ndc": [
+        -0.352,
+        0.4273,
+        -0.8,
+        0.5881
+      ]
+    },
+    "raised_offset": {
+      "profile": "raised_offset",
+      "id": "curve-0110201c34775362",
+      "links": 9,
+      "view": "detail",
+      "frame_ndc": [
+        -0.3555,
+        0.4347,
+        -0.8,
+        0.6091
+      ]
+    }
+  },
+  "handoffs": {
+    "low": "handoff-cell-a-f2eca1c706c59aaa",
+    "raised": "handoff-cell-a-934dda19e684131b",
+    "conveyor": "handoff-cell-b-a86c894ab18f4370"
+  },
+  "browser": "Chrome/157.0.8103.80",
+  "phone_frame_ndc": [
+    -0.3945,
+    0.4824,
+    -0.8,
+    0.6091
+  ],
+  "phone_toolbar_clearance_px": 0,
+  "phone_comparison_ndc": [
+    -0.7563,
+    0.86,
+    -0.4761,
+    0.3729
+  ]
+}

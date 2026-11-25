@@ -16,7 +16,7 @@ STATIC = ROOT / "operator_ui/static"
 CASE = BASE + "/CargoFixture/TransitCase"
 
 
-def split(profile, category):
+def station_stage(profile, category):
     stage = stage_for_profile(profile)
     base = stage.GetPrimAtPath(BASE)
     assert stage.GetPrimAtPath(CASE)
@@ -35,6 +35,11 @@ def split(profile, category):
         on_case = path.startswith(CASE + "/")
         if on_case != (category == "case"):
             UsdGeom.Imageable(prim).MakeInvisible()
+    return stage
+
+
+def split(profile, category):
+    stage = station_stage(profile, category)
     geometry = {}
     ids, parts = collect_link(stage, "base", profile, {}, geometry, UsdGeom.XformCache())
     if not parts or any(p.startswith("CargoFixture/TransitCase/") != (category == "case") for p in parts):

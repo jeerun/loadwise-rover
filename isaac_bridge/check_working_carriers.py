@@ -9,6 +9,7 @@ import numpy as np
 from pxr import Gf, Usd, UsdGeom, UsdShade
 
 from isaac_bridge.capture_factory_pass import load_pass
+from isaac_bridge.capture_endurance import recording
 from isaac_bridge.endurance_vehicle import LINKS, stage_for_profile
 from isaac_bridge.product_motion import rigid
 from isaac_bridge.working_hall_vehicles import ROOT, finish_carrier
@@ -90,13 +91,77 @@ def check():
     return receipt
 
 
+def check_startup():
+    """Conservatively separate every fixed replacement from all four steered wheels."""
+    from isaac_bridge.carrier_bodywork import fit_front_module
+    from sim.endurance import wheel_center
+    archive=json.loads((ROOT/"results/endurance-review/media.json").read_bytes())
+    photo=archive["hero"]; profile=photo["profile"]
+    native,_,sample,_,_=recording(ROOT/archive["inputs"][profile]["folder"])
+    frame,command=sample(photo["time_s"])
+    require(native["run_id"]==photo["run_id"] and command["command_seq"]==photo["command_seq"] and
+            frame["step"]==photo["physical_step"],"Wrong native startup sample")
+    radius=SPEC["wheel_radius_m"]
+    # A true cylinder rotated about any steering angle is contained in
+    # this XY square. The conservative housing boxes must stay disjoint.
+    span=math.hypot(radius,SPEC["wheel_width_m"]/2)
+    wheel_half=np.array([span,span,radius])
+    positions=np.array([wheel_center(tag) for tag in CORNERS])
+    root="/World/Cell/Carrier_a"; rover=root+"/Rover/"
+    source=stage_for_profile(profile); smallest_gap=1.
+    with tempfile.TemporaryDirectory() as tmp:
+        file=Path(tmp)/"startup.usdc";source.GetRootLayer().Export(str(file))
+        stage=Usd.Stage.CreateInMemory()
+        node=UsdGeom.Xform.Define(stage,root);node.GetPrim().GetReferences().AddReference(str(file),"/World")
+        finish_carrier(stage,root,profile,"a",ROOT/"assets")
+        proof=fit_front_module(stage,root)
+        body=rover+"base/WorkcellBody"
+        brow=points(UsdGeom.Mesh.Get(stage,body+"/DeepBrow"))
+        center=brow[np.abs(brow[:,1])<1e-6]
+        shoulder=brow[np.abs(brow[:,1])>.1479]
+        reach=float(center[:,0].max()-shoulder[:,0].max())
+        drop=float(center[:,2].max()-shoulder[:,2].max())
+        require(reach>.060 and drop>.020,"The cast brow lost its real three-dimensional sweep")
+        lens_margins=[]
+        for j in (0,1):
+            lens=points(UsdGeom.Mesh.Get(stage,body+f"/Optic{j}CoatedLens"))
+            margin=float(center[:,0].max()-lens[:,0].max())
+            require(margin>.010,"The duplex optics project beyond their guards")
+            lens_margins.append(margin)
+            pad=points(UsdGeom.Mesh.Get(stage,body+f"/ImpactShoe{j}"))
+            require(np.min(np.abs(pad[:,1]))>.036,"Separated EPDM front stops meet across the central cassette")
+        for prim in Usd.PrimRange(stage.GetPrimAtPath(body)):
+            if not prim.IsA(UsdGeom.Mesh):continue
+            p=points(UsdGeom.Mesh(prim))
+            lo=p.min(axis=0);hi=p.max(axis=0)
+            require(hi[0]<=.565+1e-6 and lo[2]>=.045,"Fixed optical skin crossed bumper or floor envelope")
+            sep=np.maximum(lo-(positions+wheel_half),(positions-wheel_half)-hi).max(axis=1).min()
+            smallest_gap=min(smallest_gap,float(sep))
+            require(sep>0,"Fixed optical part enters conservative wheel sweep: "+str(prim.GetPath()))
+        for tag in CORNERS:
+            lip=points(UsdGeom.Mesh.Get(stage,rover+"knuckle_"+tag+"/WorkcellArch/ReturnedLip"))
+            require(np.hypot(lip[:,0],lip[:,2]).min()>.1109,"Steering-mounted return lip enters tyre")
+        for link,observed in zip(LINKS,frame["poses"],strict=True):
+            xf=UsdGeom.Xformable(stage.GetPrimAtPath(rover+link))
+            t,q=xf.GetOrderedXformOps();t.Set(Gf.Vec3d(*observed[:3]));q.Set(Gf.Quatd(observed[6],Gf.Vec3d(*observed[3:6])))
+            require(np.allclose(np.asarray(xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default())),
+                    rigid(observed),atol=1e-8,rtol=0),"Startup visual no longer registered")
+        return {**proof,"run_id":native["run_id"],"profile":profile,"command":command,"measured_brow_sweep_m":reach,
+                "measured_brow_drop_m":drop,"glass_recess_below_center_brow_m":lens_margins,
+                "minimum_fixed_skin_to_steered_wheel_envelope_m":smallest_gap}
+
+
 if __name__ == "__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--output",type=Path,help="Optional optical test receipt")
+    cli.add_argument("--startup",action="store_true",help="Check the duplex service-front photo on the raised load")
     args=cli.parse_args()
-    result=check()
+    result=check_startup() if args.startup else check()
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf8",newline="\n")
-    for k,carrier in result["carriers"].items():
-        print(k,carrier["added_meshes"],"meshes;",carrier["maximum_floor_envelope_difference_m"],"m maximum tread envelope difference")
+    if args.startup:
+        print(result["run_id"],result["command"],result["minimum_fixed_skin_to_steered_wheel_envelope_m"],"m minimum wheel sweep gap")
+    else:
+        for k,carrier in result["carriers"].items():
+            print(k,carrier["added_meshes"],"meshes;",carrier["maximum_floor_envelope_difference_m"],"m maximum tread envelope difference")

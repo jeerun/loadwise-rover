@@ -1,6 +1,13 @@
 /* Browser rendering of the same link-local vehicle meshes used for the GPU shots. */
 function recordedScene(canvas, asset, shapes, stations, redraw) {
   const T = window.THREE;
+  const front=asset.front;
+  if(front && (front.schema!=="loadwise-carrier-front/1" || front.model_sha256!==asset.canonical_sha256 ||
+    front.links.length!==Object.keys(asset.bind).length || front.links.some(name=>!(name in asset.bind)))){
+    throw Error("Carrier bodywork does not match the recorded vehicle.");
+  }
+  const geometryData={...asset.geometry,...front?.geometry};
+  const materialData={...asset.materials,...front?.materials};
   const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:"high-performance"});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
@@ -43,11 +50,11 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
   scene.environment=environment.texture;generator.dispose();
 
   const mats={}, geometries={}, models={};
-  for(const [id,data] of Object.entries(asset.materials)) {
+  for(const [id,data] of Object.entries(materialData)) {
     mats[id]=new T.MeshStandardMaterial({name:id,color:new T.Color(...data.color),metalness:data.metalness,
       roughness:data.roughness,emissive:new T.Color(...data.emissive),side:data.doubleSided?T.DoubleSide:T.FrontSide});
   }
-  for(const [id,data] of Object.entries(asset.geometry)) {
+  for(const [id,data] of Object.entries(geometryData)) {
     const g=new T.BufferGeometry();
     for(const field of ["position","normal","uv"]) if(data[field]) g.setAttribute(field,new T.Float32BufferAttribute(data[field],field==="uv"?2:3));
     g.setIndex(data.index);geometries[id]=g;
@@ -65,7 +72,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
         const center=asset.payload_centers_m[profile], local=new T.Group();
         local.position.set(-center[0],-center[1],-center[2]);links.case.add(local);
         for(const id of separated.case){
-          const m=new T.Mesh(geometries[id],mats[asset.geometry[id].material]);m.castShadow=true;local.add(m);
+          const m=new T.Mesh(geometries[id],mats[geometryData[id].material]);m.castShadow=true;local.add(m);
         }
         batches={...batches,base:separated.carrier};
         for(const part of run.fixture){
@@ -91,8 +98,14 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
           }
         }
       }
+      if(front) {
+        const base=released?front.released_bases[profile]:front.bases[profile];
+        batches=Object.fromEntries(Object.entries(batches).map(([link,ids])=>[
+          link,[...(link==="base"?base:ids),...(front.trim[link]||[])]
+        ]));
+      }
       for(const [link,ids] of Object.entries(batches)) for(const id of ids){
-        const m=new T.Mesh(geometries[id],mats[asset.geometry[id].material]);
+        const m=new T.Mesh(geometries[id],mats[geometryData[id].material]);
         m.castShadow=true;m.receiveShadow=true;links[link].add(m);
       }
     } else {
@@ -107,7 +120,36 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
       }
     }
     if(!raw)surface.decorate(group);
-    group.visible=false; scene.add(group);return models[key]={group,links};
+    const corners=[];
+    if(!released) for(const link of Object.values(links)) {
+      // Each link is still in its authored local frame. Freeze the visual extent
+      // before the first recorded pose sets the link translation and rotation.
+      const box=new T.Box3().setFromObject(link);
+      if(box.isEmpty())continue;
+      for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])
+        for(const z of [box.min.z,box.max.z])corners.push({link,point:new T.Vector3(x,y,z)});
+    }
+    group.visible=false; scene.add(group);return models[key]={group,links,corners};
+  }
+  function frameVehicle(body) {
+    const points=body.corners.map(({link,point})=>point.clone().applyQuaternion(link.quaternion).add(link.position));
+    const center=new T.Box3().setFromPoints(points).getCenter(new T.Vector3());
+    const forward=new T.Vector3(1,0,0).applyQuaternion(body.links.base.quaternion);
+    const bearing=Math.atan2(forward.y,forward.x)-.74;
+    const back=new T.Vector3(Math.cos(bearing),Math.sin(bearing),.34).normalize();
+    const right=new T.Vector3(-back.y,back.x,0).normalize(),up=new T.Vector3().crossVectors(back,right);
+    const tanY=Math.tan(T.MathUtils.degToRad(camera.fov/2)),tanX=tanY*camera.aspect;
+    const extents=points.map(point=>{
+      const delta=point.sub(center);
+      return [delta.dot(right)/tanX,delta.dot(up)/tanY,delta.dot(back)];
+    });
+    // All four measured wheel envelopes and the highest case corner must fit
+    // even on two narrow comparison panes; reserve room for the camera strip.
+    const distance=Math.max(.5,...extents.map(([x,y,z])=>z+Math.max(Math.abs(x)/.86,Math.abs(y)/.80)));
+    camera.position.copy(center).addScaledVector(back,distance);
+    camera.lookAt(center);
+    const xs=extents.map(([x,,z])=>x/(distance-z)),ys=extents.map(([,y,z])=>y/(distance-z));
+    canvas.dataset.detailFrame=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)].map(v=>v.toFixed(4)).join(",");
   }
   const operations=stations && typeof factoryControlLighting==="function" ? factoryControlLighting(T,scene,renderer,sun,side) : null;
   const dispatch = stations ? factoryFloor({T,scene,canvas,stations,block,material,redraw}) : null;
@@ -118,6 +160,7 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
     panes.forEach(({run,index},i)=>{
       const left=Math.round(i*width/panes.length), right=Math.round((i+1)*width/panes.length);
       const body=model(run,raw);
+      canvas.dataset.carrierFinish=raw?"source-shapes":front?"workcell-body":"carrier";
       for(const item of Object.values(models))item.group.visible=item===body;
       const pose=run.poses[index][1];
       run.links.forEach((name,j)=>{const p=pose[j],link=body.links[name];if(!link)throw Error("No visual binding for recorded link "+name);link.position.fromArray(p);link.quaternion.fromArray(p,3);});
@@ -131,15 +174,8 @@ function recordedScene(canvas, asset, shapes, stations, redraw) {
       }
       else if(view==="turn"){camera.position.set(7.95,-3.4,2.0);camera.lookAt(4.65,.38,.4);}
       else if(view==="overhead"){camera.position.set(2.85,1.55,10.6);camera.lookAt(2.8,1.55,0);}
-      else if(view==="detail"){
-        // Use the measured heading but keep the camera upright if a trial rolls.
-        const base=pose[0],q=new T.Quaternion().fromArray(base,3);
-        const forward=new T.Vector3(1,0,0).applyQuaternion(q);
-        const heading=Math.atan2(forward.y,forward.x)-.86;
-        const distance=1.48*Math.max(1,1.02/camera.aspect);
-        camera.position.set(x+distance*Math.cos(heading),y+distance*Math.sin(heading),.43+distance*.43);
-        camera.lookAt(x,y,.43);
-      }else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
+      else if(view==="detail")frameVehicle(body);
+      else{camera.position.set(x+1.85,y-2.32,1.24);camera.lookAt(x,y,.38);}
       camera.updateProjectionMatrix();renderer.setViewport(left,0,right-left,height);renderer.setScissor(left,0,right-left,height);
       if(dispatch){operations?.(run,index);if(mapJob==="scout")body.group.visible=false;const mapCamera=dispatch(run,index,width,height);interior.visible=Boolean(mapCamera.isPerspectiveCamera);renderer.render(scene,mapCamera);}
       else{interior.visible=view!=="overhead";renderer.render(scene,camera);}
