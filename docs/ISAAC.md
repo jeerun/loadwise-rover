@@ -4,6 +4,7 @@ The station-transfer experiments use Gazebo Sim 8 / DART on the host and a nativ
 
 | Current deliverable | Measured scope |
 |---|---|
+| Post-dock cargo handling | A camera fitted across the physical history follows the independent case, pusher and receiving surface at each station. Each movie records the stationary vehicle's transfer and its subsequent empty departure. The two origins are 2.20 m apart. [Shelf and conveyor films](../results/endurance-review/STATION_HANDOFF.md) |
 | Single carrier | Seven native 1920 × 1080 path-traced stills and four 25 fps RTX films. The paired policy films show the same fixed-camera interval from two independent physical runs. [Rendered files and options](../results/endurance-review/README.md) |
 | Two carriers | One path-traced photograph and a native 1080p 76-frame film of the 3.96–6.96 s encounter. The camera registers 18 link transforms to the two vehicles and their original QNX permit sequence. [Passing-bay capture and replay](../results/endurance-review/passing-bay/README.md) |
 | Independent PhysX probe | The CPU PhysX import instantiated all nine moving bodies and ran 3,300 steps at 1 ms. Positive motion, finite braking and maximum tilt passed. Passive rest failed with 0.269 m/s vertical velocity in its measurement window. This backend remains experimental for this vehicle. [Probe and raw trace](../results/endurance-v2/physics/isaac-1ms/) · [Gazebo comparison](../results/endurance-v2/physics/README.md) |

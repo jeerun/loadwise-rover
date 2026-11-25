@@ -8,6 +8,8 @@ From the downloaded checkout, open `submission/index.html` locally in Chrome or 
 4. **Trace a fault.** Under **What if QNX stops?**, verify the target exit, the 72.15 ms interval on the host's monotonic clock, and the incomplete delivery. The asynchronous station trial and synchronous two-car study have different timing contracts. [Native reproduction and clocks](../docs/ENDURANCE_NATIVE.md)
 5. **Check portability.** From the checkout root, run `python operator_ui/export_endurance.py --check`, `python isaac_bridge/check_endurance_media.py` and `python isaac_bridge/check_factory_pass.py`. Record command output and any browser or codec issues before the owner approves publication. [Setup](../docs/SETUP.md)
 
+6. **Verify the receiving operation.** Select the raised shelf at A and powered conveyor at B. Each new physical trial is initialized at its original recorded arrival. Both cameras track an independent 30 kg case. Inspect its receiver contacts and the QNX permit, then play the failed alignment and occupied outfeed cases. [Handoff controls](index.html#shelftransfer) · [Five native station records](../results/endurance-v2/shelf/review.json)
+
 <details>
 <summary>Earlier reviewer walkthrough · historical native evidence, rehearsal and Scout</summary>
 

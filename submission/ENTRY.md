@@ -2,7 +2,7 @@
 
 **Tagline.** Deliver the same 30 kg parts case through a tight factory turn, with QNX deciding how fast its carrier can move.
 
-**Category.** Robotics & Medical. [Demonstration film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt) · [Offline factory dispatch desk](index.html#floor)
+**Category.** Robotics & Medical. [2:40 demonstration film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt) · [Offline factory dispatch desk](index.html#floor)
 
 ### What an engineer can do
 
@@ -14,6 +14,7 @@ Our C++ motion governor runs on QNX OS 8.0.0 x86-64. It receives a fresh state a
 
 | Question | Measured result |
 |---|---|
+| Can the line receive the actual case? | In separate post-dock physical trials, Receiving A took the free case onto its shelf. At Receiving B, contact-dependent conveyor traction moved it onward. The independent case travelled 1.125 m in total and remained supported as the empty rover withdrew. The QNX interlock refused a misaligned shelf and an occupied conveyor. [Station control and solver contacts](../results/endurance-v2/shelf/README.md) |
 | Can the raised, right-offset case reach Receiving B? | The nominal carrier rolled at 2.92 s. The payload-aware trial docked at 5.72 s. A 0.5 ms repeat reproduced the nominal rollover and the governed trial docked at 5.78 s. [Matching films](../results/endurance-review/README.md) |
 | Does an adaptive policy always deliver sooner? | The fixed conservative and payload-aware trials both docked in 5.72 s for that Receiving B configuration. With a low, centered case the corresponding times were 5.74 and 5.08 s. [All recorded cases, including timeouts](../results/endurance-v2/README.md) |
 | Can a second carrier pass without stopping? | On the clear passing bay both loaded vehicles delivered by 11.68 s. The matched stop-and-release trial took 13.44 s. Their closest rolling footprint gap was 0.452 m. Both stopped before entry when the bay was blocked. [Passing-bay film](../results/endurance-review/passing-bay/passing-bay.mp4) · [Native packets and results](../results/endurance-v2/traffic/README.md) |

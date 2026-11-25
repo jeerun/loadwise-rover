@@ -2,8 +2,11 @@
 
 Open `submission/index.html` locally. The scene, the simulated clock, the trial ID and the native command belong to the same recorded job. The desk can run on a second machine without a licensed simulator or a connected guest. [Recorded desk](../submission/index.html#floor) · [Competition film](../submission/Factory-Transfer.mp4) · [English captions](../submission/Factory-Transfer.srt)
 
+The English cut runs **2:40** at 25 fps, with 4,000 frames and 32 caption cues. To present only the station handling, start at **1:50** for the storage shelf and **2:05** for the production outfeed. [All film chapters and sources](../results/endurance-film/README.md)
+
 | Demonstration beat | Operator action and physical evidence |
 |---|---|
+| Deliver to the line or to storage | In **Where does the case go?**, choose Receiving A or B. Watch the separate station controller permit the pusher, wait for receiver contact and, at B, enable outfeed traction. The empty carrier withdraws from the deposited case. The recordings begin at a level, stationary initialization from their linked arrivals. [Post-dock station evidence](../results/endurance-v2/shelf/README.md) |
 | Dispatch a parts case | In **Dispatch**, select Receiving A, then B. Change the locked deck height, case position and time budget. Read the completion, timeout and rollover outcomes before choosing a policy. [Two-station campaign](../results/endurance-v2/README.md) |
 | Compare the turn | Choose Receiving B, raised/right and payload-aware. Inspect the 2.54 s turn sample, then compare nominal and payload-aware on the common 0.96–2.92 s film interval. The fixed camera makes the wheels leaving the floor visible. [Films and exact command joins](../results/endurance-review/README.md) |
 | Show a shared aisle | Open **Traffic**. Play the rolling encounter, compare hold-and-release, then inspect the blocked bay. At 5.44 s the rolling carriers are 0.452 m apart measured between their footprint envelopes. [Passing-bay shot](../results/endurance-review/passing-bay/passing-bay.mp4) · [Both trials](../results/endurance-v2/traffic/comparison.json) |
