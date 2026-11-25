@@ -10,7 +10,9 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from operator_ui.export_endurance import STATIC,factory_hdr_loader
+from operator_ui.scout_finish_review import finish_review
 from gazebo_bridge.crossing_contacts import decode
+from runtime.check_scout_qnx import parse_command
 from runtime.scout_pivot_qnx import read,rows,require
 from runtime.target_proof import sha
 
@@ -91,6 +93,44 @@ def flight_trace(folder,trial):
 def read_gzip(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
+def native_hop():
+    """Associate wheel commands shown in the desk with the measured tire torques."""
+    folder=HOP/"native"
+    motion=folder/"motion"
+    proof=read(folder/"review.json")
+    guest=read(folder/"native.json")
+    require(guest["status"]=="completed" and guest["run_id"]==proof["run_id"] and
+            proof["native_sha256"]==sha(folder/"native.json") and
+            guest["wire_sha256"]==sha(folder/"exchange.jsonl.gz") and
+            guest["motion_sha256"]==sha(motion/"receipt.json") and
+            guest["build"]["binary_sha256"]==guest["guest_readback_sha256"],
+            "Linear-foot native evidence does not match its verified motion")
+    trial=record(motion,dict(run_id=guest["run_id"],receipt_sha256=guest["motion_sha256"]),"hop","LIVE QNX")
+    receipt=read(motion/"receipt.json")
+    require(sha(motion/"wheel-applications.ndjson.gz")==receipt["recorded_sha256"]["wheel-applications.ndjson.gz"],
+            "Linear-foot wheel actuation changed")
+    wire=rows(folder/"exchange.jsonl.gz")
+    applied=rows(motion/"wheel-applications.ndjson.gz")
+    require(len(wire)==len(applied)==int(guest["guest_stats"]["ipc_samples"])==proof["paired_wheel_decisions"],
+            "Native sample count differs from the applied wheel commands")
+    wheel=[]
+    for index,(packet,action) in enumerate(zip(wire,applied,strict=True),1):
+        command=parse_command(packet["reply"])
+        torque=command["wheel_torque_nm"]
+        require(command["tick"]==packet["tick"]==action["tick"]==index and
+                torque==action["left_drive_nm"]==action["right_drive_nm"] and
+                abs(action["t"]-.01*index)<1e-8,"Native wheel output lost its physics sample")
+        wheel.append([action["t"],torque,action["tire_gap_m"]>.002])
+    require(all(torque==0 for _,torque,coast in wheel if coast) and
+            sum(1 for _,_,coast in wheel if coast)==proof["native_airborne_coast_samples"],
+            "Invalid native coasting record")
+    trial["signal"]=flight_trace(motion,trial)
+    trial["wheel"]=wheel
+    trial["native"]=dict(owner="QNX 8.0 · wheel torque",commands=len(wheel),coast=proof["native_airborne_coast_samples"],
+                         rtt_p50_ms=sorted(p["host_roundtrip_ns"] for p in wire)[(len(wire)-1)//2]/1e6,
+                         receipt_sha256=sha(folder/"native.json"))
+    return trial
+
 def build():
     review=read(RET/"review.json")
     trials={}
@@ -135,6 +175,7 @@ def build():
         trial=record(folder,report,"hop")
         trial["signal"]=flight_trace(folder,trial)
         trials["hop-"+key]=trial
+    trials["hop-qnx"]=native_hop()
     optical=read(ART/"native/motion/geometry.json")
     mechanism=json.loads(gzip.decompress((ART/"mechanism.json.gz").read_bytes()))
     require(mechanism["source_geometry_sha256"]==sha(ART/"native/motion/geometry.json") and
@@ -150,6 +191,18 @@ def build():
         for k in ids:
             require(all(v in actual[k] for v in baseline[k]),"Optical mount differs from recorded geometry: "+k)
     mechanism["instances"]=[x for x in mechanism["instances"] if x["link"] in ids]
+    linear=read_gzip(HOP/"production-mechanism.json.gz")
+    source=HOP/"active-1ms"
+    require(linear["source_geometry_sha256"]==sha(source/"geometry.json") and
+            linear["source_world_sha256"]==sha(source/"world.sdf") and
+            linear["source_poses_sha256"]==sha(source/"frames.ndjson.gz"),
+            "Linear-foot hardware finish is registered to another plant")
+    for tr in trials.values():
+        if tr["kind"]=="hop":
+            require(tr["model"]==linear["model_id"] and
+                    {l["name"]:[v["name"] for v in l["visuals"]] for l in tr["geometry"] if l["name"]!="floor"}==linear["replaces"] and
+                    read(ROOT/tr["source"]/"geometry.json")["links"]==read(source/"geometry.json")["links"],
+                    "Articulated finish does not match the selected linear-foot world")
     data=dict(schema="loadwise-recovery-desk/1",mode="RECORDED REPLAY",trials=trials,plan=plan,
               steps_plan=read(STEPS/"plan.json"),optical_surfaces={k:[v["name"] for v in baseline[k]] for k in sorted(ids)},
               sources={p.relative_to(ROOT).as_posix():sha(p) for p in (RET/"review.json",STEPS/"review.json",PUSH/"review.json",HOP/"review.json",ART/"mechanism.json.gz")})
@@ -157,7 +210,7 @@ def build():
     data["cameras"]={}
     photos=[]
     for tag,base,filename,case in (("recovery",RET,"recovery-camera.json","active-1ms"),("apex",HOP,"apex-camera.json","hop-active-1ms")):
-        if not (base/filename).is_file():continue
+        require((base/filename).is_file(),"Missing the registered "+tag+" camera receipt")
         photo=read(base/filename)
         image=(base/photo["file"]).read_bytes()
         hero=trials[case]
@@ -169,6 +222,16 @@ def build():
         data["cameras"][case]={k:photo[k] for k in ("file","run_id","seq","time_s","width","height","sha256","renderer")}
         data["cameras"][case]["id"]="photo-"+tag
         photos.append(f'<script type="application/octet-stream" id="photo-{tag}">{packed(image)}</script>')
+        upgraded=HOP/"production/production-camera.json"
+        if tag=="apex":
+            require(upgraded.is_file(),"Missing the registered production camera receipt")
+            production=read(upgraded)
+            require(all(production[k]==photo[k] for k in ("run_id","seq","time_s","pose_sha256","width","height")) and
+                    production["mechanism_sha256"]==sha(HOP/"production-mechanism.json.gz") and
+                    production["sequence"]["frames"]==photo["sequence"]["frames"],"Revised production plates differ from the source poses")
+            photo=production
+            base=upgraded.parent
+            data["cameras"][case].update(id="photo-production-apex",sha256=photo["sha256"],file=photo["file"])
         if "sequence" in photo:
             seq=photo["sequence"]
             strip=(base/seq["file"]).read_bytes()
@@ -182,13 +245,25 @@ def build():
                          frames=[{k:v[k] for k in ("seq","time_s")} for v in seq["frames"]])
             photos.append(f'<script type="application/octet-stream" id="strip-{tag}">{packed(strip)}</script>')
     data["camera"]=data["cameras"].get("active-1ms")
-    assets={"records":compact(data),"mesh":compact(mechanism),"threeSource":(vendor/"three.min.js").read_bytes()}
+    finish_root=ROOT/"assets/factory-optics/rover-finish-v1"
+    data["surface_spec"]=read(finish_root/"materials.json")
+    require(set(data["surface_spec"]["bindings"])<=set(linear["materials"]),"Surface finish bound to an unknown part")
+    for kind,profile in data["surface_spec"]["finishes"].items():
+        for role in ("normal","roughness"):
+            item=profile[role];file=finish_root/item["file"]
+            require(file.parent==finish_root and sha(file)==item["sha256"],"Frozen Scout texture changed")
+            photos.append(f'<script type="application/octet-stream" id="finish-{kind}-{role}">{packed(file.read_bytes())}</script>')
+    assets={"records":compact(data),"mesh":compact(mechanism),"linearMesh":compact(linear),"threeSource":(vendor/"three.min.js").read_bytes()}
     html=(STATIC/"recovery.html").read_text("utf8")
     values={f"<!-- {k} -->":packed(gzip.compress(v,compresslevel=6,mtime=0)) for k,v in assets.items()}
+    for tag,filename in (("concreteAlbedo","concrete_floor_02_diff_1k.jpg"),("concreteNormal","concrete_floor_02_nor_gl_1k.jpg")):
+        tex=(ROOT/"assets/factory-optics"/filename).read_bytes()
+        photos.append(f'<script type="application/octet-stream" id="{tag}">{packed(tex)}</script>')
     values.update({"/* STYLE */":(STATIC/"recovery.css").read_text("utf8"),"<!-- PHOTOS -->":"".join(photos),"<!-- HDR -->":packed((ROOT/"assets/factory-optics/machine_shop_01_1k.hdr").read_bytes()),
                    "/* APP */":"\n".join([factory_hdr_loader()]+[(STATIC/k).read_text("utf8") for k in
-                                    ("factory_shop_light.js","factory_gripper_mechanism.js","recovery_stage.js","recovery.js")]),
+                                    ("factory_shop_light.js","factory_gripper_mechanism.js","recovery_finishes.js","recovery_stage.js","recovery.js")]),
                    "<!-- THREE LICENSE -->":"<!-- "+(vendor/"LICENSE").read_text("utf8")+" -->"})
+    values['<!-- FINISH REVIEW -->']=finish_review(HOP)
     for tag,value in values.items():
         require(html.count(tag)==1,"Template field missing: "+tag)
         html=html.replace(tag,value)
@@ -198,7 +273,7 @@ def comparable(data):
     import re
     def normalize(match):
         return match[1]+digest(gzip.decompress(base64.b64decode(match[2],validate=True))).encode()
-    return re.sub(rb'(<script type="application/octet-stream" id="(?:records|mesh|threeSource)">)([A-Za-z0-9+/=]+)',normalize,data)
+    return re.sub(rb'(<script type="application/octet-stream" id="(?:records|mesh|linearMesh|threeSource)">)([A-Za-z0-9+/=]+)',normalize,data)
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)

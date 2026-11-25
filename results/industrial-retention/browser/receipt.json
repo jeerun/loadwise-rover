@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-recovery-browser/1",
-  "page_sha256": "14f246724f1d3398990ebbec465cb06f91055818987161e5778fc603ba6983bc",
+  "page_sha256": "a4877feb9fc64653abdb10af27a147dc90491850638a9d1eccf7f532c20d7ba6",
   "product": "Chrome/157.0.8103.80",
   "offline": true,
   "webgl2": true,
@@ -14,8 +14,8 @@
       844
     ]
   ],
-  "camera_sha256": null,
-  "camera_frame": null,
+  "camera_sha256": "e4545c9cf37c50cd3f287e590e3e48ec2e4cee87f199dbd327212d0859606eb9",
+  "camera_frame": 76,
   "native_replies": 2300,
   "fall_and_upright_frames": [
     46,
@@ -25,6 +25,13 @@
   "push_off_peak_frame": 65,
   "hop_apex_pose": 46,
   "hop_longest_flight_s": 0.244,
+  "hop_native_wheel_replies": 600,
+  "hop_native_coast_replies": 37,
+  "hop_registered_shell_sha256": "6f9660fdbd0577d66ef8aa178bf18e5688849b0e490d16024f985fe3a0e3e6bb",
+  "hop_optical_links": 13,
+  "hop_mapped_materials": 18,
+  "hop_camera_sha256": "e711dea4aae1796d5e124b172437e081524950816f82aa7de98d93ab82f2a639",
+  "hop_sequence_sha256": "22535aaf888d25ad0ea298a7beb2bd215fff0d524a4b2e8cdffa0a6018a502d9",
   "verified_runs": {
     "active-1ms": "industrial-recovery-2a70829a0a713a0b",
     "active-0p5ms": "industrial-recovery-e698823141b1e76b",
@@ -39,6 +46,7 @@
     "push-off-1ms": "industrial-push-1d55031fed455e47",
     "hop-active-1ms": "linear-hop-9526490bf9850b00",
     "hop-active-0p5ms": "linear-hop-ccdcabe8b8c96414",
-    "hop-off-1ms": "linear-hop-89a3a330602a74b0"
+    "hop-off-1ms": "linear-hop-89a3a330602a74b0",
+    "hop-qnx": "linear-hop-4b58e6e551fb75e4"
   }
 }

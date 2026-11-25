@@ -28,7 +28,14 @@ Open [Recovery bench](../../submission/Recovery.html) to inspect the impact, scr
 
 The separate [linear-foot experiment](../../submission/Recovery.html#hop) uses two vertical sliders. The original 1 ms host trial measured 244 ms of qualified flight and 122.98 mm maximum clearance under the lowest collider. The display joins the 25 Hz link poses to the 500 Hz clearance curve and every intervening solver ground contact. It includes the 0.5 ms repeat and the same-mass disabled-launch control. [Physical evidence](../industrial-linear-hop/review.json)
 
+Open the [native wheel trace](../../submission/Recovery.html#hop-qnx) to inspect the independent QNX run. The guest issued 600 commands for both wheels, including 37 zero-torque orders when the tires cleared 2 mm. Some of these samples occurred while the shoes still touched the floor. The host drove and retracted the finite linear actuators. [Native command and contact evidence](../industrial-linear-hop/native/review.json)
+
+The [floor contact photograph](recovery.jpg) and [jump photographs](../industrial-linear-hop/OPTICAL.md) record actual solver poses. The three-dimensional linear-foot review mounts the [production equipment shell](../industrial-linear-hop/production-mechanism.json.gz) to 13 recorded moving links. The chassis carries the guide blocks and motor pods. The plungers and shoe treads travel with their two independent prismatic links. Select **Source shapes** to see the solved geometry. The procedural model uses the original LoadWise meshes and the floor uses the documented [factory surface assets](../../assets/factory-optics/README.md).
+
+The powder-coat, rubber and brushed-metal appearances are original design targets. Eighteen optical material bindings use the same [six metric surface maps](../../assets/factory-optics/rover-finish-v1/materials.json) in the browser model and the grounded studio photographs. The contact evidence derives from the recorded rigid colliders.
+
 ```sh
 python -m operator_ui.export_recovery --check
+python -m operator_ui.bake_linear_scout --check
 node operator_ui/check_recovery.mjs <python-executable> <chromium-executable> submission/Recovery.html build/recovery-browser
 ```

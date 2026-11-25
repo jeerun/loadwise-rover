@@ -10,7 +10,8 @@
   const names={"active-1ms":"Closed cradle · active struts","active-0p5ms":"Closed cradle · finer timestep","off-1ms":"Closed cradle · struts held folded",
     "open-1ms":"Aft wall removed · active struts","native-10mm":"10 mm risers · QNX wheel control","10mm-1ms":"10 mm risers · host reference","20mm-1ms":"20 mm risers","contact-ablation":"Aft contact disabled · matched mass",
     "push-active-1ms":"Opposed powered struts","push-active-0p5ms":"Opposed struts · finer timestep","push-off-1ms":"Folded struts · control",
-    "hop-active-1ms":"Linear feet · powered","hop-active-0p5ms":"Linear feet · finer timestep","hop-off-1ms":"Linear feet · launch disabled"};
+    "hop-active-1ms":"Linear feet · powered","hop-active-0p5ms":"Linear feet · finer timestep","hop-off-1ms":"Linear feet · launch disabled",
+    "hop-qnx":"Linear feet · QNX wheel control"};
   const phases={armed:"Balance armed",trip:"Balance tripped",fallen:"Settled on floor",deploy:"Extend struts",catch:"Wheel catch",
     recovered:"Upright hold",retract:"Retract struts",hold:"Hold"};
   const nice=k=>k.replaceAll("_"," ").replace(/^./,v=>v.toUpperCase());
@@ -125,6 +126,10 @@
       row(dl,"Foot stroke · L / R",f[5].map(x=>fixed(x*1000,0)).join(" / ")+" mm");
       row(dl,"Foot force · L / R",f[6].map(x=>fixed(x,0)).join(" / ")+" N");
       row(dl,"Shaft power · L / R",f[7].map(x=>fixed(x,0)).join(" / ")+" W");
+      if(trial.wheel){
+        const [,torque,coast]=trial.wheel[Math.round(f[0]/.01)-1];
+        row(dl,"QNX torque · each wheel",units(torque,2,"Nm")+(coast?" · coast":""));
+      }
     }
     if(in3D&&stage)stage.position(trial,f);else section(f);trend();
   }
@@ -145,6 +150,14 @@
     el("events").replaceChildren();
     for(const [text,time] of items){if(time==null)continue;const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=()=>jump(time);el("events").append(b);}
     if(camera?.sequence){const b=document.createElement("button");b.type="button";b.textContent="Photo sequence ↗";b.onclick=()=>openPhoto(true);el("events").append(b);}
+    if(mode==="hop"&&document.getElementById("finishReview")){
+      const b=document.createElement("button");b.type="button";b.textContent="Finish inspection";
+      b.onclick=()=>{const target=el("finishReview");if(target.tagName==="DETAILS")target.open=true;target.scrollIntoView({block:"start"});};el("events").append(b);
+    }
+    if(mode==="hop"&&!trial.native&&records.trials["hop-qnx"]){
+      const b=document.createElement("button");b.type="button";b.textContent="QNX wheel trace";
+      b.onclick=()=>select("hop-qnx");el("events").append(b);
+    }
   }
   function select(k){
     pause();trial=records.trials[k];i=0;el("time").max=trial.frames.length-1;el("label").textContent=title(k);el("gates").replaceChildren();
@@ -164,8 +177,10 @@
     if(mode==="push")el("method").textContent="Opposed powered struts attempt a push-off on the unloaded, balancing Scout. Each strut is limited to 145 Nm and 350 W. Flight requires all vehicle colliders above 2 mm and no positive floor contact for 20 ms. Peak values in the summary use the finer control stream; event buttons seek to the nearest recorded visual peaks.";
     if(mode==="hop")el("method").textContent="A separate 79.844 kg unloaded Scout has two vertical prismatic feet. Each has 185 mm stroke, a 1,100 N effort rating and an 850 W mechanical power ceiling. The tested drive request is 750 N per foot. The drop-line chart shows the nearest point on any collider to the floor at 500 Hz. Shading marks qualified contact-free intervals; the pose view uses the actual 25 Hz samples. The folded-strut and threshold trials use different mechanisms.";
     if(mode==="impact")el("method").textContent+=" Impact requires cart-to-body contact and at least 0.45 m/s approach speed. Fallen requires at least 75° tilt, floor contact and 0.16 s settled. Contained requires keeper contact, no floor impact, at least 5 mm ground clearance and at most 3 mm envelope excursion. Recovered requires strut contact and a stable final interval on both tires. The matched-mass diagnostic removes only the aft plate contact; the original mass, center of mass and inertia remain in that trial.";
+    if(mode==="hop"&&trial.native)el("method").textContent+=" The QNX guest sets both wheel torques at 100 Hz of simulation time. It commands zero torque when the measured tire gap exceeds 2 mm. The host controls both linear feet and the launch schedule.";
     const proof=el("proof");proof.replaceChildren();row(proof,"Producer",trial.native?trial.native.owner+" · Gazebo / DART":"HOST REFERENCE · Gazebo / DART");row(proof,"Run",trial.run_id);row(proof,"Physics step",units(1000*trial.step_s,1,"ms"));row(proof,"Samples",String(trial.frames.length));row(proof,"Source",trial.source);row(proof,"Receipt SHA-256",trial.receipt_sha256);
     if(trial.native){row(proof,"Native replies applied to both wheels",String(trial.native.commands));row(proof,"Host round-trip median",units(trial.native.rtt_p50_ms,3,"ms"));}
+    if(trial.wheel){row(proof,"QNX zero-torque orders above 2 mm",String(trial.native.coast));row(proof,"Linear feet","Host force control");row(proof,"Guest receipt SHA-256",trial.native.receipt_sha256);}
     el("sourceMode").textContent=trial.native?"Recorded QNX control":"Recorded host simulation";
     el("trial").value=k;camera=records.cameras[k];events();
     el("plotTitle").textContent=mode==="hop"?"Floor clearance":"Chassis pitch";
@@ -215,7 +230,10 @@
   el("time").oninput=e=>{const j=Number(e.target.value);pause();if(inCamera)view(!el("space").disabled);go(j);};el("start").onclick=()=>{pause();if(inCamera)view(!el("space").disabled);go(0);};
   el("play").onclick=()=>{if(playing){pause();return;}if(inCamera){view(!el("space").disabled);go(0);}if(i===trial.frames.length-1)go(0);start=trial.frames[i][0];last=performance.now();playing=true;el("play").textContent="Pause";requestAnimationFrame(animate);};
   new ResizeObserver(()=>{if(trial)paint();}).observe(el("trend"));
-  const initial=location.hash.slice(1);switchMode(Object.hasOwn(selectors,initial)?initial:"impact");
+  const initial=location.hash.slice(1);
+  if(initial==="hop-qnx"&&records.trials[initial]){switchMode("hop");select(initial);}
+  else if(initial==="finishReview")switchMode("hop");
+  else switchMode(Object.hasOwn(selectors,initial)?initial:"impact");
   try{stage=await recoveryStage(unpack,records);paint();}
   catch(err){el("space").disabled=true;el("space").title="3D unavailable on this browser";if(!inCamera)view(false);console.warn("Using the side elevation:",err.message);}
   document.body.dataset.ready="true";
