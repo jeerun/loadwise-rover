@@ -1,4 +1,16 @@
-# Isaac Sim feasibility
+# Isaac Sim · current capture and physical feasibility
+
+The station-transfer experiments use Gazebo Sim 8 / DART on the host and a native QNX OS 8.0.0 controller. Isaac Sim 6.2.0 on a Windows RTX 5080 supplies the optics. Each render repositions the vehicle from the recorded Gazebo link transforms while the Isaac physics timeline is paused. The job sheet and overlay use the original QNX and plant data. [Factory evidence](../results/endurance-v2/README.md) · [Native motion path](ENDURANCE_NATIVE.md)
+
+| Current deliverable | Measured scope |
+|---|---|
+| Single carrier | Seven native 1920 × 1080 path-traced stills and four 25 fps RTX films. The paired policy films show the same fixed-camera interval from two independent physical runs. [Rendered files and options](../results/endurance-review/README.md) |
+| Two carriers | One path-traced photograph and a native 1080p 76-frame film of the 3.96–6.96 s encounter. The camera registers 18 link transforms to the two vehicles and their original QNX permit sequence. [Passing-bay capture and replay](../results/endurance-review/passing-bay/README.md) |
+| Independent PhysX probe | The CPU PhysX import instantiated all nine moving bodies and ran 3,300 steps at 1 ms. Positive motion, finite braking and maximum tilt passed. Passive rest failed with 0.269 m/s vertical velocity in its measurement window. This backend remains experimental for this vehicle. [Probe and raw trace](../results/endurance-v2/physics/isaac-1ms/) · [Gazebo comparison](../results/endurance-v2/physics/README.md) |
+
+From the repository root, `python isaac_bridge/check_endurance_media.py` and `python isaac_bridge/check_factory_pass.py` verify the camera records and their measured samples using the standard library. Each accepts an optional FFmpeg path for full decoding. The respective capture guides include Isaac commands and a fresh output directory.
+
+## Historical validation · previous model, GPU proposal and LW2 integration
 
 The [GPU steering experiment](../results/gpu-proposal/README.md) extends this initial feasibility work with a CUDA planner, a native QNX-approved short bend and a planner shutdown during motion. It includes the first early stop and a separately paced repeat that reached its scheduled brake.
 

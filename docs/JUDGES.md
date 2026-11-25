@@ -1,4 +1,17 @@
-# LoadWise Rover · Robotics & Medical
+# Judge’s guide · Robotics & Medical
+
+Open the downloaded `submission/index.html` in Chrome or Edge. The warehouse desk replays QNX-controlled physical trials and works offline. Start with **Dispatch**, where an engineer has a specific job to qualify. [3D dispatch desk](../submission/index.html#floor) · [Watch the English film](../submission/Factory-Transfer.mp4) · [Captions](../submission/Factory-Transfer.srt)
+
+1. **Choose the station.** Select Receiving A or B on the 3D floor, then set the deck to 680 mm with the case offset to the right. The same approach leads to a different stop line. At A the adaptive trial docked at 4.70 s and the fixed conservative trial timed out. At B both policies docked at 5.72 s in their primary trials. The dispatch sheet includes recorded repeats when evaluating a time budget. [Station results and qualification criteria](../results/endurance-v2/README.md)
+2. **Inspect one real turn.** Select the raised-right adaptive trial at Receiving B. At 2.54 s, state 126 requested 3.150 m/s. QNX command 183 approved 1.544 m/s. Gazebo measured 1.507 m/s. Watch the same raised-right case under the nominal policy at 2.92 s and compare the wheel lift and chassis roll. The rollover repeated with a 0.5 ms physical step. [Physical trace](../results/endurance-v2/native/raised_offset-adaptive/trace.csv) · [Policy films and endpoint photograph](../results/endurance-review/README.md)
+3. **Watch two carriers pass.** In **Traffic**, inspect the rolling pass at 5.44 s. QNX reply 273 assigned the main lane to A and the recessed bay to B. Their measured speeds were 1.050 and 1.033 m/s. The matched stop-and-release trial took 1.76 simulated seconds longer to finish both deliveries. Select the blocked-bay trial to see both vehicles stop before entry. [Passing-bay film](../results/endurance-review/passing-bay/passing-bay.mp4) · [Native audit and recorded actuation](../results/endurance-v2/traffic/native-audit.json)
+4. **Trace the transfer of authority.** Open **Inside the governor** for the QNX 8.0 target and native control path. In the separate producer-loss trial, the vehicle was travelling at 3.113 m/s when the supervisor requested termination. The host took over braking after expiry. The physical run ended at 0.0029 m/s. [QNX implementation and reproduction](ENDURANCE_NATIVE.md) · [Fault trace](../results/endurance-v2/native/raised_offset-adaptive-loss/trace.csv)
+
+The tested vehicle carries a secured, known 30 kg case on a level floor. The route trials record individual outcomes. The passing clearance is a distance calculated between vehicle envelopes at recorded physical poses. The cameras replay those poses. All three clock domains and the separate Isaac physics feasibility result are documented. [Evidence and limits](../results/endurance-v2/README.md) · [Graphics and physics](ISAAC.md)
+
+<details>
+<summary>Earlier judging tour · 48 kg chassis, moving-deck study and GuardianLab archive</summary>
+
 
 When a warehouse changes the height or offset of a 30 kg load, can the same rover still deliver it through the same turn? A C++17 governor on **QNX OS 8.0.0 x86-64** makes the final speed, steering and acceleration decision. The Windows host sends the proposed motion, applies the QNX reply through finite wheel torques and measures the resulting Gazebo trajectory. GuardianLab keeps the requests, replies, poses and failures together so an engineer can replay a decision. [Open the recorded governor view](../submission/LoadWise-Rover.html#cargo/warehouse) · [166-second film with English captions](../results/core-film/README.md)
 
@@ -38,3 +51,5 @@ For a closer look at the guest, an independent native probe sampled the governor
 The full-route evidence covers one flat simulated route, three known rigid payload configurations and a VirtualBox guest. Gazebo independently reports contact, roll, slip and docking. The 18 completed governed missions contained 20–48 infeasible command samples each. A separate one-dimensional host plant braked during a confirmed whole-guest pause and required fresh authorization after resume. Hardware load capacity, timing guarantees and certification remain untested. [Physics gate](PHYSICS_GATE.md) · [Whole-guest pause](../results/qnx_freeze/trial02/freeze.json)
 
 From the repository root, `python -m isaac_bridge.check_motion` matches the filmed decisions to the archived commands and poses. `python results/native-recheck-20261124/verify.py` checks the native proof and fault trials. Both checks run on a teammate's computer without the licensed SDK or a GPU. The native owner can repeat the physical missions from the build guide. [Evidence and repeat commands](../results/native-recheck-20261124/README.md) · [Five-minute reviewer walkthrough](../submission/REVIEW.md) · [Additional experiments](../submission/ENTRY.md)
+
+</details>

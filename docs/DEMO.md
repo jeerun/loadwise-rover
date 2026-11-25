@@ -1,4 +1,19 @@
-# Demonstrate LoadWise Rover
+# Demonstrate a factory transfer
+
+Open `submission/index.html` locally. The scene, the simulated clock, the trial ID and the native command belong to the same recorded job. The desk can run on a second machine without a licensed simulator or a connected guest. [Recorded desk](../submission/index.html#floor) · [Competition film](../submission/Factory-Transfer.mp4) · [English captions](../submission/Factory-Transfer.srt)
+
+| Demonstration beat | Operator action and physical evidence |
+|---|---|
+| Dispatch a parts case | In **Dispatch**, select Receiving A, then B. Change the locked deck height, case position and time budget. Read the completion, timeout and rollover outcomes before choosing a policy. [Two-station campaign](../results/endurance-v2/README.md) |
+| Compare the turn | Choose Receiving B, raised/right and payload-aware. Inspect the 2.54 s turn sample, then compare nominal and payload-aware on the common 0.96–2.92 s film interval. The fixed camera makes the wheels leaving the floor visible. [Films and exact command joins](../results/endurance-review/README.md) |
+| Show a shared aisle | Open **Traffic**. Play the rolling encounter, compare hold-and-release, then inspect the blocked bay. At 5.44 s the rolling carriers are 0.452 m apart measured between their footprint envelopes. [Passing-bay shot](../results/endurance-review/passing-bay/passing-bay.mp4) · [Both trials](../results/endurance-v2/traffic/comparison.json) |
+| Identify the control owner | Show **Inside the governor**, then **What if QNX stops?** In the process-loss trial the guest exited and the simulation kept moving. The host lease expired and wheel braking brought the rover to rest. [Native records](ENDURANCE_NATIVE.md) |
+
+For fresh captures, use the two recording-specific commands and FFmpeg checks in the optical guides. Each camera can be traced to its physical samples, controller decisions, render settings and media hashes. The illustrated failure and matched policy clips use a stationary common camera. [Single-car capture](../results/endurance-review/README.md) · [Two-car capture](../results/endurance-review/passing-bay/README.md) · [Film source receipt](../results/endurance-film/receipt.json)
+
+<details>
+<summary>Archived demo scripts and assets · earlier carrier, moving lift deck, forklift and Scout</summary>
+
 
 For the moving deck, select **4-wheel Cargo Rover → Warehouse → Lift & compare**. **Onboard platform** puts the high and low recordings on one simulation clock. At 6.00 s the raised deck is ready to travel. Inspect the two turn entries at 8.36 s low and 8.54 s high. Continue through 12.54–17.72 s in the high run to see the real tray lower to its starting height. The close camera resolves the moving linkage. In **Forklift station**, the separate forklift lowers a free pallet onto the floor. This last scene uses the host reference actuator. These recordings can be shown independently of the existing 166-second film. [Open Lift & compare](../submission/LoadWise-Rover.html#cargo/platform) · [Deck photograph](../results/lift-height-review/platform.jpg) · [Linkage close-up](../results/lift-height-review/platform-linkage.jpg) · [Film sources](../results/lift-height-review/README.md)
 
@@ -102,3 +117,5 @@ The organizer requests a public repository with a detectable open-source license
 ## Mechanical close-ups
 
 At 6.00 s the Scout holds the specimen over transfer station A. Keep the same frame and move around the working face to distinguish the guided jaws, steel bearing surface, cantilever and remote pedestal. At 4.02 s the four-wheel bench shows the two physical tables and the four visible corner guides. Each axle is one mechanical channel. For separate machine traffic, open the shuttle replay and jump to the brake or contact markers. The early and late cases each have their own measured trajectory and QNX replies. [Matched station photographs](../results/vehicle-atlas/station-before-after.jpg) · [Bench photographs](../results/vehicle-atlas/leveling-before-after.jpg) · [Shuttle replay](../submission/Shuttle-Crossing.html)
+
+</details>

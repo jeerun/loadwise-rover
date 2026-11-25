@@ -1,5 +1,19 @@
 # Assets, attribution and access
 
+The current station map, part carrier and warehouses use team-authored geometry. The physical model, visual model and camera records are available separately so a reviewer can change the appearance and still identify the plant that generated each measurement. [Dispatch desk](../submission/index.html#floor) · [Model and physical gates](../results/endurance-v2/physics/README.md)
+
+| Asset | Origin, build and use |
+|---|---|
+| Line-side carrier, removable orange case and locked tray | Original procedural body, wheel, knuckle, enclosure and cassette meshes. The browser exporter packs the same link-local surfaces for all three load placements. The canonical model supplies the dimensions. The parametric CAD assemblies and build inputs are included. [Vehicle geometry](../isaac_bridge/endurance_vehicle.py) · [Browser exporter](../operator_ui/export_endurance_assets.py) · [CAD](../cad/endurance/) |
+| Dispatch floor and receiving stations | Team-authored digital floor plan and station selection use the two registered route endpoints. Warehouse props provide scale and identify work areas. [Floor renderer](../operator_ui/static/factory_map.js) · [Station definitions](../sim/factory_destinations.json) |
+| Trial photographs and four policy/load films | Team captures of measured Gazebo world poses in Isaac Sim 6.2.0. The manifest records sources, lenses, checksums and the original command and pose samples. The seven photographs and four films are native 1920 × 1080. [Capture guide](../results/endurance-review/README.md) · [Media manifest](../results/endurance-review/media.json) |
+| Passing-bay photograph and film | Original receiving-aisle dressing follows the six physical boundary volumes. Both carriers contribute nine measured links per frame. Isaac photographed QNX traffic sequence 273 and rendered the 76-frame film. [Geometry, receipt and reproduction](../results/endurance-review/passing-bay/README.md) |
+| Competition cut | The English edit ties measured trials and command records to shots. The MP4, SRT and source receipt are supplied together. [Film](../submission/Factory-Transfer.mp4) · [Captions](../submission/Factory-Transfer.srt) · [Source receipt](../results/endurance-film/receipt.json) |
+
+The project license covers original team code and assets. Bundled dependencies retain their license notices. Teams provide their own entitled QNX and Isaac installations to reproduce native and GPU runs. [Project license](../LICENSE) · [Native setup](ENDURANCE_NATIVE.md) · [NVIDIA licensing and capture notes](ISAAC.md)
+
+## Shared dependencies and historical assets
+
 The five **lift-height review films** use the team's existing cargo AMR, forklift, warehouse geometry and materials. Isaac Sim 6.2.0 photographed and filmed the machines from recorded Gazebo world poses. The engineers' close-up shows the onboard tray, sliding shoes, paired lifting links, through-shafts and diagonal damper. The filmed tilt and height come from the measured base, tray and cargo transforms. The linkage uses those transforms as its geometric endpoints. Each H.264 clip plays offline at 1920 × 1080 and 25 fps. The original forklift skin and five texture checksums are available for a fresh capture. [Films and image provenance](../results/lift-height-review/README.md) · [Render manifest](../results/lift-height-review/media.json) · [Asset restoration](../isaac_bridge/prepare_lift_assets.py) · [Linkage geometry](../isaac_bridge/lifting_hardware.py)
 
 The raised-offset rack in the Warehouse Turn and Overhead cameras uses original procedural side plates, deck attachments and a cargo cradle. The camera files link this visual design to the existing rigid-payload run. The archived rod-frame photographs remain available for inspection at the same instant. [Rack geometry and capture provenance](../results/rack-cassette/README.md) · [Earlier camera](../results/editorial-cameras/turn.jpg)

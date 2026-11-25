@@ -1,5 +1,34 @@
 # LoadWise Rover
 
+**Which load position and motion policy will get a 30 kg parts case to its receiving station on time?** LoadWise lets a factory engineer choose a station on a 3D floor plan, set the deck height and compare recorded deliveries on a level factory floor. A native QNX 8.0 governor decides the carrier's allowable motion. GuardianLab connects that decision to the wheel actuation and the physical outcome.
+
+[![Two loaded factory carriers passing one another in a recessed warehouse bay](results/endurance-review/passing-bay/passing-bay.jpg)](submission/index.html#traffic)
+
+**Open the demo.** Download the checkout and open `submission/index.html` locally in Chrome or Edge. Select **Dispatch** to choose Receiving A or B, lock the case on the 260 or 680 mm deck, and set a delivery-time budget. The job sheet shows which recorded trials qualify. It runs offline. [Dispatch floor](submission/index.html#floor) · [English demonstration film](submission/Factory-Transfer.mp4) · [Captions](submission/Factory-Transfer.srt) · [Judge’s guide](docs/JUDGES.md)
+
+| Inspect | What happened in the simulator |
+|---|---|
+| [The same load, two policies](submission/index.html#decision) | At Receiving B the nominal policy rolled the raised, right-offset carrier at 2.92 s. The payload-aware governor docked it in 5.72 s. At 2.54 s the route requested 3.150 m/s, QNX command 183 approved 1.544 m/s and Gazebo measured 1.507 m/s. [Paired films and camera sources](results/endurance-review/README.md) |
+| [Two deliveries, one passing bay](submission/index.html#traffic) | Each carrier carried 30 kg. The native QNX traffic arbiter assigned one carrier the through lane and the other the bay. Both arrived by 11.68 s, versus 13.44 s with a stop and release. The smallest gap between their recorded footprint envelopes was 0.452 m. [Watch the pass](results/endurance-review/passing-bay/passing-bay.mp4) · [Five native traffic trials](results/endurance-v2/traffic/README.md) |
+| [Loss of motion authority](submission/index.html#fault) | A genuine QNX producer exit occurred while the carrier was moving. The independent host command lease expired 72.15 ms after the stop request. Gazebo continued integrating while finite braking stopped the vehicle short of delivery. [Target receipt and physical trace](results/endurance-v2/native/raised_offset-adaptive-loss/) |
+
+QNX OS 8.0.0 x86-64 ran the C++ controller in a virtual guest. Gazebo Harmonic/DART on the Windows host integrated the plant. Isaac Sim 6.2 on an RTX 5080 rendered recorded poses. The three 61.64 kg configurations have equal mass, different centers of mass and mechanically locked trays. Current evidence covers simulated factory transfers with a known rigid payload. [Measured results and limitations](results/endurance-v2/README.md) · [Native build and IPC](docs/ENDURANCE_NATIVE.md) · [Physics checks](results/endurance-v2/physics/README.md)
+
+### Reproduce the review
+
+From the repository root, run these checks with Python 3.11 or newer. They use the committed records and the standard library. For a new licensed target run, follow the native build and deployment instructions. [New teammate quickstart](START_HERE.md) · [Setup and roles](docs/TEAM_ONBOARDING.md) · [Sources and asset licenses](docs/ASSETS.md) · [Project license](LICENSE)
+
+```text
+python operator_ui/export_endurance.py --check
+python -m runtime.check_factory_traffic --negative --check
+python isaac_bridge/check_endurance_media.py
+python isaac_bridge/check_factory_pass.py
+```
+
+<details>
+<summary>Historical studies · earlier cargo chassis, two-wheel Scout, driving practice and original GuardianLab campaigns</summary>
+
+
 A warehouse engineer moves the same 30 kg box from a low central mount to a higher, offset rack. How quickly can the rover still deliver it? LoadWise runs the mission with a **QNX 8.0 motion governor**. GuardianLab records the request, the command QNX approved and the motion the physics engine measured, so the engineer can compare racks and replay a failure.
 
 The workstation's optional screening room plays native 4K camera originals and keeps the lossless frames for editing. The offline console below carries its own 1080p films. [4K capture guide](docs/MASTER_CAPTURE.md)
@@ -164,3 +193,5 @@ The native QNX and independent physics gates passed for these three declared rig
 Use a personal clone and one branch and pull request per task. The integration owner reviews shared protocol and build changes. Continuing teammates can use the supplied teammate prompt with the current status and assigned issue. [Teammate prompt](CODEX_TEAMMATE_PROMPT.txt) · [Contribution workflow](CONTRIBUTING.md) · [Next actions](docs/NEXT_ACTIONS.md)
 
 The original GuardianLab C++17 braking governor, its thirteen-input/five-output contract and historical campaign remain available. Development is private. Public release, video publication and competition submission require owner instruction. [Starter ABI](docs/STARTER_CONTRACT.md) · [MIT license](LICENSE) · [Asset provenance](docs/ASSETS.md) · [Official sources](docs/SOURCES.md)
+
+</details>

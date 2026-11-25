@@ -1,5 +1,33 @@
 # LoadWise Rover
 
+**Tagline.** Deliver the same 30 kg parts case through a tight factory turn, with QNX deciding how fast its carrier can move.
+
+**Category.** Robotics & Medical. [Demonstration film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt) · [Offline factory dispatch desk](index.html#floor)
+
+### What an engineer can do
+
+Choose a receiving station on the 3D factory map, lock the case in a low or raised position, choose its lateral offset and set a delivery-time budget. The desk returns the recorded physical outcome for each motion policy. A line-side engineer can see when a faster request saves time, when a deliberately conservative setting suffices and when the carrier rolls over. The station, plant and run identifiers travel with the evidence. [Engineering results](../results/endurance-v2/README.md)
+
+### Where QNX changes the outcome
+
+Our C++ motion governor runs on QNX OS 8.0.0 x86-64. It receives a fresh state and proposed motion, selects permissible speed, curvature and acceleration, and returns a sample-bound command. A Windows host advances the four-wheel Gazebo plant through finite steering and drive torques. QNX timers and native message passing coordinate the receiver and governor. If the producer exits, an independent host lease applies braking while physics continues. A separate QNX process arbitrates two loaded carriers in an aisle, assigning a lane and speed cap to each. [Native code, target identity and build](../docs/ENDURANCE_NATIVE.md) · [Traffic audit](../results/endurance-v2/traffic/native-audit.json)
+
+| Question | Measured result |
+|---|---|
+| Can the raised, right-offset case reach Receiving B? | The nominal carrier rolled at 2.92 s. The payload-aware trial docked at 5.72 s. A 0.5 ms repeat reproduced the nominal rollover and the governed trial docked at 5.78 s. [Matching films](../results/endurance-review/README.md) |
+| Does an adaptive policy always deliver sooner? | The fixed conservative and payload-aware trials both docked in 5.72 s for that Receiving B configuration. With a low, centered case the corresponding times were 5.74 and 5.08 s. [All recorded cases, including timeouts](../results/endurance-v2/README.md) |
+| Can a second carrier pass without stopping? | On the clear passing bay both loaded vehicles delivered by 11.68 s. The matched stop-and-release trial took 13.44 s. Their closest rolling footprint gap was 0.452 m. Both stopped before entry when the bay was blocked. [Passing-bay film](../results/endurance-review/passing-bay/passing-bay.mp4) · [Native packets and results](../results/endurance-v2/traffic/README.md) |
+
+### What we built during the submission period
+
+The starting project contained a portable C++ braking governor and a one-dimensional simulation. The dated history and run receipts record the subsequent native QNX motion service, guest messaging and timing, guarded host actuator, four-wheel articulated cargo plant, two station routes, physical failure and recovery studies, two-vehicle aisle arbiter, and an offline reviewer desk with original measured-pose footage. This prototype assumes known, secured cargo and a level floor. No physical vehicle or factory commissioning is claimed. [Current source and evidence](../README.md) · [Original starter contract](../docs/STARTER_CONTRACT.md) · [Native reproduction](../docs/ENDURANCE_NATIVE.md) · [Source and asset licenses](../docs/ASSETS.md)
+
+The team owner supplies the final public repository and YouTube links at release. The current cut, captions, source receipt and second-machine checks are available for review. [Film source receipt](../results/endurance-film/receipt.json) · [Reviewer walkthrough](REVIEW.md)
+
+<details>
+<summary>Historical submission notes · previous chassis, native diagnostics and GuardianLab evidence</summary>
+
+
 **Tagline**
 
 QNX decides how fast the same cargo robot can take a turn when its load moves up or to one side.
@@ -92,3 +120,5 @@ python operator_ui/server.py
 ```
 
 [Sub-three-minute demonstration](LoadWise-Rover.mp4) · [Native build, boot and run](../docs/QNX_VM_WINDOWS.md) · [Windows setup](../docs/SETUP.md) · [Captured guest output](../results/robot_motion/target-screen.json) · [Identical-world comparison](../results/robot_motion/README.md) · [Paired results](../results/qnx_curved_replicates/report.md) · [Physical failure search and replay](../results/rollover_replay/report.md) · [License](../LICENSE)
+
+</details>

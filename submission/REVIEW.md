@@ -1,5 +1,17 @@
 # Private reviewer walkthrough
 
+From the downloaded checkout, open `submission/index.html` locally in Chrome or Edge. The desk should identify the data as recorded simulation. Run this review on a second computer and record its OS, browser, checkout revision and outcome. The links below identify what to check. [Factory desk](index.html#floor) · [Film](Factory-Transfer.mp4) · [English captions](Factory-Transfer.srt)
+
+1. **Dispatch.** Select Receiving A and B on the 3D floor. Choose the raised deck, right-offset case and a realistic delivery-time budget. Compare the station-specific trials. The primary payload-aware run took 4.70 s to A and 5.72 s to B. [Station table and exact qualification rule](../results/endurance-v2/README.md)
+2. **Inspect the native decision.** Open the Receiving B raised-offset payload-aware trial. Find command 183 at 2.54 s. Confirm the 3.150 m/s request, 1.544 m/s QNX approval and 1.507 m/s physical speed. Compare the same secured case with nominal control at 2.92 s. [Trace](../results/endurance-v2/native/raised_offset-adaptive/trace.csv) · [Matched views](../results/endurance-review/README.md)
+3. **Compare shared-aisle policies.** Open **Traffic**. Find the closest passing event at 5.44 s in the rolling trial. Both vehicles continue through a 0.452 m envelope gap. Under hold-and-release, the yielding carrier spends 1.00 s below 0.06 m/s. Check the blocked-bay result as well. [76-frame film](../results/endurance-review/passing-bay/passing-bay.mp4) · [Original native joins](../results/endurance-v2/traffic/native-audit.json)
+4. **Trace a fault.** Under **What if QNX stops?**, verify the target exit, the 72.15 ms interval on the host's monotonic clock, and the incomplete delivery. The asynchronous station trial and synchronous two-car study have different timing contracts. [Native reproduction and clocks](../docs/ENDURANCE_NATIVE.md)
+5. **Check portability.** From the checkout root, run `python operator_ui/export_endurance.py --check`, `python isaac_bridge/check_endurance_media.py` and `python isaac_bridge/check_factory_pass.py`. Record command output and any browser or codec issues before the owner approves publication. [Setup](../docs/SETUP.md)
+
+<details>
+<summary>Earlier reviewer walkthrough · historical native evidence, rehearsal and Scout</summary>
+
+
 For a short mechanical walkthrough, choose **Warehouse → Floor monitor → High deck**. At **Turn entry**, compare the value approved by QNX with the one measured in Gazebo. Choose **Floor plan** to see the location, then **Low deck** to compare its own turn. Open **Lift & compare** to inspect the linkage and export the samples. The lift actuator runs on the simulation host and QNX governs driving and turning. [Floor monitor](LoadWise-Rover.html#cargo/floor-monitor) · [Lift detail](LoadWise-Rover.html#cargo/platform) · [Validation limits](../results/platform-lift/README.md)
 
 Open `submission/LoadWise-Rover.html` locally from the extracted private kit or a clone of `feat/raised-rack-cassette`. These checks use recorded target execution and physical observations. A browser and a video player suffice. [Review branch](https://github.com/jeerun/loadwise-rover/tree/feat/raised-rack-cassette) · [Clone and open the demo](../docs/TEAM_ONBOARDING.md)
@@ -30,3 +42,5 @@ A browser and media player are sufficient for this review. The maintainer's auto
 ## Inspect the vehicles
 
 Open [Vehicle Studio](Simulation-Library.html) directly or select **Open vehicle studio** in the warehouse. Select a recording, choose **Vehicle detail** and orbit the vehicle or scrub through the run. Switch on **Show source shapes** to inspect the unadorned model. The hands, wheels, fork carriage and suspension use the positions their individual recorded links supplied. Open the analysis link to inspect that study’s controls, criteria and outcomes. The playable browser yard is under **Drive**.
+
+</details>
