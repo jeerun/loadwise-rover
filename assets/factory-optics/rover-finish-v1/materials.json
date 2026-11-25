@@ -1,0 +1,74 @@
+{
+  "bindings": {
+    "brass": "brushed",
+    "ceramic": "powder",
+    "charcoal": "rubber",
+    "graphite": "powder",
+    "inlay": "powder",
+    "iron": "brushed",
+    "ivory": "powder",
+    "pivot0": "powder",
+    "pivot1": "powder",
+    "pivot2": "powder",
+    "pivot3": "rubber",
+    "pivot4": "brushed",
+    "pivot5": "rubber",
+    "pivot6": "brushed",
+    "rim": "brushed",
+    "service": "powder",
+    "shoe": "rubber",
+    "silver": "brushed"
+  },
+  "dimensions": [
+    512,
+    512
+  ],
+  "finishes": {
+    "brushed": {
+      "normal": {
+        "file": "brushed-normal.png",
+        "pixels_sha256": "491eb7d2f49e7d9886cdd1311003cf01a8a5431d0e60a6b7fa45fca00676ac35",
+        "sha256": "97cf85305ffa6bf74b7e688f9e94842144b2a276b21b8ebab06525b6805d8953"
+      },
+      "roughness": {
+        "file": "brushed-roughness.png",
+        "pixels_sha256": "75d50349216e1365f68178ff9626fe29086dcee29aaf8529116886b3c977b145",
+        "sha256": "a9e6615d91d43d6869aa89e820eb1b98c26ae5e30f6512e0686d573e41d89010"
+      },
+      "tile_m": 0.096
+    },
+    "powder": {
+      "normal": {
+        "file": "powder-normal.png",
+        "pixels_sha256": "9dbf10ebf2f26fc162b527f4777ff836e49949097b30012b147db4f87f2bdcff",
+        "sha256": "fe83bc901f377828b12e1813a37de9b9738999765b8f7c05eb40423b9671677d"
+      },
+      "roughness": {
+        "file": "powder-roughness.png",
+        "pixels_sha256": "21f3ec2ed2c6473c16e787f5e8d5cb5b18534864f60ef8892549e9db02a0d54f",
+        "sha256": "4b8a0479acd5a96c21702758eddf2aa915f2a3e47be6f2c6c2148e67554d1178"
+      },
+      "tile_m": 0.096
+    },
+    "rubber": {
+      "normal": {
+        "file": "rubber-normal.png",
+        "pixels_sha256": "15c17f5c5f7048704cd1a85ad9776555e2a6ed7373e3fd2eed88260eb8d5a339",
+        "sha256": "065ce705c0102755aff2d8b51d4c1d3e52181e4bf5837fd35bd111185ace2f99"
+      },
+      "roughness": {
+        "file": "rubber-roughness.png",
+        "pixels_sha256": "2e1ff90a5bc46d588dd42253bac819cbd8ec09ecfb63e3fb81984033b3ce84fe",
+        "sha256": "851d1b5e29c085c30de8f73f72c04e49c0c52b26b81069c4614d14dc4409e9e2"
+      },
+      "tile_m": 0.08
+    }
+  },
+  "license": "MIT",
+  "normal_space": "Linear OpenGL tangent space (+Y). Strength 1.0.",
+  "recipe": "operator_ui/bake_scout_finishes.py",
+  "recipe_sha256_lf": "876103123cb3f9eee75887f50f43a5532b538f265e5aef757dbcb1b8b9457181",
+  "roughness_space": "Absolute linear perceptual roughness.",
+  "schema": "loadwise-scout-surface-finishes/1",
+  "units": "m"
+}
