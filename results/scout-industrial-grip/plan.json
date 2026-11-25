@@ -1,0 +1,17 @@
+{
+  "schema": "loadwise-industrial-grip-plan/1",
+  "purpose": "Raise and return one free 1 kg specimen using a two-wheel floor-standing vehicle. The support is stationary, both tires and the arms have finite effort limits.",
+  "horizon_s": 18.0,
+  "control_period_s": 0.01,
+  "physics_steps_s": [0.001, 0.0005],
+  "lift_schedule_s": [3.1, 6.9, 11.4, 14.9],
+  "grip_schedule_s": [0.9, 2.9, 15.7, 17.1],
+  "hold_window_s": [8, 11],
+  "return_window_s": [17.5, 18],
+  "min_contact_fraction": 0.95,
+  "minimum_hold_clearance_m": 0.10,
+  "max_pitch_deg": 12,
+  "max_wheel_gap_m": 0.005,
+  "timestep_tolerances": {"clearance_m": 0.005, "peak_pitch_deg": 1, "same_gates": true},
+  "interpretation": "At least 100 mm clearance throughout the window, bilateral contacts at 95% of control samples, no fixture contact during hold, no floor contact of the free specimen, and return with the jaws released on the original fixture. The 5 mm tire criterion uses nominal radius relative to the flat support plane."
+}

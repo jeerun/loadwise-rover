@@ -1,0 +1,166 @@
+{
+  "schema": "loadwise-industrial-grip-audit/1",
+  "plan_sha256": "c23402cc1936e95cbfbc9144e9b4370557776dcf1411901499e0aba0068ca06a",
+  "trials": {
+    "host-1ms": {
+      "run_id": "industrial-grip-64b5dce427f2c394",
+      "step_s": 0.001,
+      "frames": 450,
+      "physics_ticks": 18000,
+      "controls": 1800,
+      "source_sdf_sha256": "7d9bd49d378b03d9656343485a918bda4c36d519b1267149dec03efd11f9fd2e",
+      "mass_kg": 70.164,
+      "specimen_kg": 1.0,
+      "packet_count": 45663,
+      "specimen_contacts": {
+        "balance_scout::pad_l::face | specimen::specimen::loose": 13844,
+        "balance_scout::pad_r::face | specimen::specimen::loose": 13844,
+        "source_table::source::support | specimen::specimen::loose": 7848
+      },
+      "bilateral_first_s": 2.291,
+      "last_source_before_hold_s": 4.097,
+      "first_return_after_hold_s": 14.224,
+      "minimum_hold_clearance_m": 0.22782315332962844,
+      "minimum_from_25hz_poses_m": 0.22782315332962844,
+      "maximum_pitch_deg": 2.488866332294687,
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 1.0,
+      "axle_displacement_range_m": [
+        -0.003085102562786471,
+        0.2550623354881374
+      ],
+      "measured_axle_velocity_range_mps": [
+        -0.13399264797999716,
+        0.14242786576343217
+      ],
+      "peak_abs_wheel_torque_nm": 1.323301905087446,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true
+      },
+      "receipt_sha256": "e5aabb9c7530c265a7b451c2dafe10dac251fecacd1780c89ca50205d28f4637"
+    },
+    "host-fine": {
+      "run_id": "industrial-grip-f8e19d3c4c205a2e",
+      "step_s": 0.0005,
+      "frames": 450,
+      "physics_ticks": 36000,
+      "controls": 1800,
+      "source_sdf_sha256": "2a0c2aa5be826c6f507c43a4b10827620ee5d564bef1f1cf26f5d8a99bda6773",
+      "mass_kg": 70.164,
+      "specimen_kg": 1.0,
+      "packet_count": 91339,
+      "specimen_contacts": {
+        "balance_scout::pad_l::face | specimen::specimen::loose": 27687,
+        "balance_scout::pad_r::face | specimen::specimen::loose": 27687,
+        "source_table::source::support | specimen::specimen::loose": 15736
+      },
+      "bilateral_first_s": 2.29,
+      "last_source_before_hold_s": 4.1285,
+      "first_return_after_hold_s": 14.223,
+      "minimum_hold_clearance_m": 0.22787425920611637,
+      "minimum_from_25hz_poses_m": 0.22787425920611637,
+      "maximum_pitch_deg": 2.4867084577560004,
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 1.0,
+      "axle_displacement_range_m": [
+        -0.0030091143504331363,
+        0.2547682146734023
+      ],
+      "measured_axle_velocity_range_mps": [
+        -0.13316430661019119,
+        0.14166574110648944
+      ],
+      "peak_abs_wheel_torque_nm": 1.2963962756762915,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true
+      },
+      "receipt_sha256": "71683932c006ec15b90bf4d881113e6ea3c3b2ac780275685a0724a517cc7d6e"
+    },
+    "native/motion": {
+      "run_id": "industrial-grip-bf2299f7f9058056",
+      "step_s": 0.001,
+      "frames": 450,
+      "physics_ticks": 18000,
+      "controls": 1800,
+      "source_sdf_sha256": "7d9bd49d378b03d9656343485a918bda4c36d519b1267149dec03efd11f9fd2e",
+      "mass_kg": 70.164,
+      "specimen_kg": 1.0,
+      "packet_count": 45663,
+      "specimen_contacts": {
+        "balance_scout::pad_l::face | specimen::specimen::loose": 13844,
+        "balance_scout::pad_r::face | specimen::specimen::loose": 13844,
+        "source_table::source::support | specimen::specimen::loose": 7848
+      },
+      "bilateral_first_s": 2.291,
+      "last_source_before_hold_s": 4.097,
+      "first_return_after_hold_s": 14.224,
+      "minimum_hold_clearance_m": 0.22782315332931435,
+      "minimum_from_25hz_poses_m": 0.22782315332931435,
+      "maximum_pitch_deg": 2.488866332294604,
+      "hold_contact_fraction": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "returned_contact_fraction": 1.0,
+      "axle_displacement_range_m": [
+        -0.0030851025627862865,
+        0.255062335488233
+      ],
+      "measured_axle_velocity_range_mps": [
+        -0.1339926479799081,
+        0.1424278657634351
+      ],
+      "peak_abs_wheel_torque_nm": 1.3233019050871992,
+      "gate": {
+        "bilateral": true,
+        "unsupported": true,
+        "lifted": true,
+        "balanced": true,
+        "returned": true,
+        "floor_clear": true,
+        "wheel_contact_geometry": true
+      },
+      "receipt_sha256": "8278e115c95fe0b7fb161943ddbdc366d23b2d7f6e7018f2a694e281cfcb5da4"
+    }
+  },
+  "finer_step_absolute_difference": {
+    "clearance_m": 5.110587648793352e-05,
+    "peak_pitch_deg": 0.002157874538686766
+  },
+  "native": {
+    "run_id": "industrial-grip-bf2299f7f9058056",
+    "commands": 1800,
+    "joined_to_both_wheels": 1800,
+    "host_cpp_equal": 1800,
+    "mass_kg": 70.164,
+    "payload_kg": 1.0,
+    "gate": {
+      "bilateral": true,
+      "unsupported": true,
+      "lifted": true,
+      "balanced": true,
+      "returned": true,
+      "floor_clear": true,
+      "wheel_contact_geometry": true
+    }
+  },
+  "passed": true
+}

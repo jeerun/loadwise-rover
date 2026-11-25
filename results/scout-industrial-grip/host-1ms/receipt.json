@@ -1,0 +1,69 @@
+{
+  "schema": "loadwise-industrial-pickup/1",
+  "model": "scout-industrial-pickup-v1",
+  "run_id": "industrial-grip-64b5dce427f2c394",
+  "step_s": 0.001,
+  "decision_owner": "Host reference wheel torque",
+  "hand_owner": "Host drives finite shoulder, elbow, wrist and opposed-finger servo efforts",
+  "mass_g": 1000.0,
+  "mechanics": {
+    "unloaded_mass_kg": 70.164,
+    "effective_translating_mass_kg": 74.664,
+    "upright_first_mass_moment_kg_m": 11.7349900000128,
+    "neutral_pitch_inertia_kg_m2": 3.7512493383378995,
+    "tire_radius_m": 0.12,
+    "gravity_mps2": 9.81,
+    "closed_loop_poles_per_s": [
+      -1.3,
+      -1.65,
+      -6.5,
+      -8.5
+    ],
+    "wheel_gains": [
+      -17.588046920932214,
+      -28.96372460172712,
+      -138.14036201388012,
+      -22.039921500356083
+    ],
+    "per_wheel_effort_limit_nm": 24.0,
+    "specimen_mass_kg": 1.0
+  },
+  "pose_count": 450,
+  "control_samples": 1800,
+  "minimum_hold_clearance_m": 0.22782315332962844,
+  "peak_pitch_deg": 2.488866332294687,
+  "max_wheel_floor_gap_m": 0.00020077807322207986,
+  "hold_contact_fraction": {
+    "l": 1.0,
+    "r": 1.0
+  },
+  "hold_window_s": [
+    8,
+    11
+  ],
+  "returned_contact_fraction": 1.0,
+  "gate": {
+    "bilateral": true,
+    "unsupported": true,
+    "lifted": true,
+    "balanced": true,
+    "returned": true,
+    "floor_clear": true,
+    "wheel_contact_geometry": true
+  },
+  "plan_sha256": "c23402cc1936e95cbfbc9144e9b4370557776dcf1411901499e0aba0068ca06a",
+  "source_sha256_lf": {
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/scout_industrial_pickup.py": "14464e53a52c7cf8d56f86445a6a1ff83cd75957f8331c834c4fbb42ec0a888e",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "811af6325f132b0a010552c5825a1b252a32291d0f1cb014b381663eaa89035d",
+    "contact-times.json.gz": "86b8286ef3a620f36bc082cb1109e494bd421e2c0d1a9d8384c039ea4866e71e",
+    "contacts.json": "9ad9867c24f60be8779545c912cc2ff6d40a678cc28292aab59f9325505487a1",
+    "control.ndjson.gz": "2ecedf4e1e801c72514fbbfe99e4234e7955f8228efb4e8ae05899e5f8e11059",
+    "frames.ndjson.gz": "a97a28cad9feb2f29becde19ddab4691e717a2e1325a399be3c6e6404eac065e",
+    "geometry.json": "c00da9218e195f4996bb09c0e2546835eed6316bdfb2b920b26cdf8ef0451833",
+    "world.sdf": "7d9bd49d378b03d9656343485a918bda4c36d519b1267149dec03efd11f9fd2e"
+  }
+}

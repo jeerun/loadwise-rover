@@ -1,0 +1,96 @@
+{
+  "schema": "loadwise-industrial-grip-qnx/1",
+  "status": "failed",
+  "started_utc": "2026-11-25T01:49:52+00:00",
+  "model": "scout-industrial-pickup-v1",
+  "phase": "static industrial pickup",
+  "decision_owner": "QNX 8 final balancing torque for both drive wheels",
+  "hand_owner": "Host drives finite shoulder, elbow, wrist and opposed-finger servo efforts",
+  "interface": "LWSCFG1 wheels; LWSCOUT1 lockstep 100 Hz simulation samples over SSH",
+  "model_binding": "Host qualifies and matches SDF bytes; native requests carry observations and SDF-derived gains.",
+  "build": {
+    "compiler": "q++.EXE",
+    "compiler_version": "Toolchain:  gcc\tVersion:  12.2.0",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Iinclude",
+      "-ffp-contract=off"
+    ],
+    "target": "gcc_ntox86_64",
+    "source_lf_sha256": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78"
+    },
+    "binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "libraries": [
+      "slog2"
+    ],
+    "service_source_lf_sha256": {
+      "runtime/scout_balance.cpp": "00b83166a07b4b968d6ed811e5536d9eba8e6e3a9a2d9d96209d372c3e87a27b",
+      "include/loadwise/scout_balance.hpp": "275db4b5cd7afe4c6826490a3132befb432a8f0d211beeac324810baf4709d78",
+      "include/loadwise/scout_status.hpp": "b805ace81e901d3995379214d3c0eba4806e45b2bdff38904ea7d0d1018066e1",
+      "runtime/scout_statusd.cpp": "912c31b24a92cfa313df20705757c968be9e16dd9aed94f0ba36c122bed1b584",
+      "runtime/scout_probe.cpp": "4309bd66b0d553250ec3c0187cae6fa9924f6099aa99d4065234b33e1fe70796"
+    },
+    "tools_sha256": {
+      "scout_statusd": "ac2080296ba5b5b96f0a31d8ac5751a097d8320ca8a85407049a9b92919c4ec9",
+      "scout_probe": "40fb942d5693d4542cab435c18ba0ac965aa7c781da2582b148ded2e945def3d"
+    }
+  },
+  "downloaded_guest_elf_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "adapter_sha256_lf": "8b70485fd46175a02d3dec52b89fde66e11b4c0fc917a70756b0e42a3dc83520",
+  "guest_checks": {
+    "matched_replies": 440,
+    "phases": {
+      "lever": [
+        "handling",
+        "fall",
+        "deploy",
+        "wheel_catch",
+        "recovered"
+      ],
+      "wheels": [
+        "handling",
+        "fall",
+        "wheel_only",
+        "recovered"
+      ]
+    },
+    "rejected_streams": 21,
+    "transport": "neutrino-msg",
+    "stalled_governor": {
+      "tick": 3,
+      "error": "ETIMEDOUT",
+      "elapsed_ms": 102,
+      "wheel_torque_nm": 0.0
+    }
+  },
+  "host_gate": {
+    "run_id": "industrial-grip-64b5dce427f2c394",
+    "world_sha256": "7d9bd49d378b03d9656343485a918bda4c36d519b1267149dec03efd11f9fd2e",
+    "receipt_sha256": "e5aabb9c7530c265a7b451c2dafe10dac251fecacd1780c89ca50205d28f4637",
+    "gate": {
+      "bilateral": true,
+      "unsupported": true,
+      "lifted": true,
+      "balanced": true,
+      "returned": true,
+      "floor_clear": true,
+      "wheel_contact_geometry": true
+    }
+  },
+  "error": "The guest did not acknowledge the registered scout configuration",
+  "finished_utc": "2026-11-25T01:49:52+00:00"
+}
