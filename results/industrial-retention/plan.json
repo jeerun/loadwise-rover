@@ -1,0 +1,54 @@
+{
+  "schema": "loadwise-industrial-retention-plan/1",
+  "model": "industrial-scout-retention-v1",
+  "parent": "scout-industrial-pickup-v1",
+  "free_case_kg": 1.0,
+  "robot_initial_pose": "upright, powered balance",
+  "scope": "Backward longitudinal collision on flat ground, case stowed in a separate transport cradle.",
+  "case_size_m": [
+    0.135,
+    0.1275,
+    0.1
+  ],
+  "pocket_center_axle_local_m": [
+    -0.045,
+    0.0,
+    0.414
+  ],
+  "pocket_internal_subspace_m": [
+    0.151,
+    0.1435,
+    0.114
+  ],
+  "crash_cart_mass_kg": 32.0,
+  "cart_start_x_m": 0.94,
+  "launcher_peak_force_n": 240.0,
+  "logic": "A rapid axle acceleration trips balance until fallen posture settles. No wrench is applied to the robot.",
+  "arms": "Open empty gripping arms hold their neutral angles. Two separate finite torque struts push on the ground.",
+  "steps_s": [
+    0.001,
+    0.0005
+  ],
+  "horizon_s": 15.0,
+  "gate": {
+    "min_fall_deg": 75.0,
+    "min_settled_s": 0.16,
+    "settled_rate_radps": 0.22,
+    "max_case_envelope_excursion_m": 0.003,
+    "minimum_case_floor_clearance_m": 0.005,
+    "final_window_s": 0.6,
+    "upright_deg": 4.0,
+    "max_terminal_speed_mps": 0.07,
+    "max_folded_angle_rad": 0.09,
+    "min_unsupported_pad_height_m": 0.02,
+    "min_tyre_contact_fraction": 0.85,
+    "minimum_preimpact_speed_mps": 0.45,
+    "required_impact_pair": "cart nose / machine body",
+    "repeat_max_recovery_time_delta_s": 0.7,
+    "repeat_peak_angle_delta_deg": 3.0
+  },
+  "independent_controls": [
+    "closed retainer, inactive recovery",
+    "open aft retainer, active recovery"
+  ]
+}

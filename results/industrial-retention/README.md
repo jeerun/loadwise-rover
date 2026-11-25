@@ -1,0 +1,20 @@
+# A loose case through a fall
+
+A guided 32 kg carriage struck the industrial v1 robot with its 1 kg case stowed in a passive steel pocket. The grippers stayed open. Gazebo/DART solved the impact, the machine's fall and the free case's contacts. The host supplied bounded torque to two recovery struts and the drive wheels. The separate pickup and floor studies include native QNX wheel control.
+
+| 1 ms experiment | Impact | Peak body tilt | Regained wheel balance | Case touched floor |
+| --- | ---: | ---: | --- | --- |
+| Closed pocket, active struts | 0.942 s | 92.20° | From 6.63 s | No |
+| Closed pocket, wheel-only recovery | 0.942 s | 94.34° | Still at −90.00° at 15 s | No |
+| Aft wall physically removed, active struts | 0.940 s | 44.97° | Full fall gate missed | No |
+
+During the successful run the loose case shifted 15.61 mm within the moving carrier. Its lowest corner kept at least 63.78 mm of ground clearance. The largest contact-model penetration beyond the nominal capture envelope was 0.44 mm, within the 3 mm admission threshold. The solver reported positive ground contact on both tyres throughout the assessed final interval. At 0.5 ms the same closed-pocket experiment reached 92.06° and regained sustained wheel balance at 6.64 s.
+
+The case occupies its own unconstrained six-degree-of-freedom model. The catcher includes a floor, side and end plates and two upper straps. The registered test starts with the case stowed. An actual input force moves a guided cart. The machine trips its wheel balance in response to measured motion, settles on its back, and only then deploys the struts. [Review and trial IDs](review.json) · [Pre-run thresholds](plan.json)
+
+```sh
+pixi run --locked --manifest-path "$LW_PIXI_MANIFEST" python -m gazebo_bridge.industrial_retention --out build/retention/closed --policy active --step .001
+python -m gazebo_bridge.check_industrial_retention
+```
+
+The verifier re-decodes collision packets and tests the eight world-space case corners at each exported pose. During acquisition, each solver step supplied the box orientation and centre used for its minimum body-local and ground margins. This experiment addresses one guided longitudinal impact in simulation. All versions, including the open keeper with a different fall outcome, remain in the report.

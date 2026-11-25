@@ -1,0 +1,56 @@
+{
+  "schema": "loadwise-industrial-retention/1",
+  "model": "industrial-scout-retention-v1",
+  "base_model": "scout-industrial-pickup-v1",
+  "mode": "HOST REFERENCE",
+  "run_id": "industrial-recovery-2a70829a0a713a0b",
+  "step_s": 0.001,
+  "engine": "Gazebo Sim 8.10.0, DART 6.19.5",
+  "keeper": "closed",
+  "recovery": "active",
+  "pose_count": 375,
+  "control_samples": 1500,
+  "gates": {
+    "impact": true,
+    "fallen": true,
+    "contained": true,
+    "recovered": true
+  },
+  "summary": {
+    "max_abs_tilt_deg": 92.20474425644697,
+    "impact_s": 0.942,
+    "maximum_preimpact_cart_speed_mps": 2.1268028094796114,
+    "first_settled_fall_s": 1.81,
+    "first_wheel_catch_s": 3.69,
+    "continuous_qualified_upright_from_s": 6.63,
+    "final_pitch_deg": 0.4344159516149888,
+    "terminal_max_abs_pitch_deg": 0.4344159516149888,
+    "max_terminal_speed_mps": 2.93211273989414e-05,
+    "min_case_floor_clearance_m": 0.06377979111678504,
+    "minimum_case_to_envelope_margin_m": -0.0004404610635231204,
+    "max_case_center_motion_body_frame_m": 0.015606844331935836,
+    "case_floor_contact_steps": 0,
+    "case_keeper_contact_steps": 14884,
+    "foot_floor_contact_steps": 1417,
+    "wheel_support_fraction": {
+      "left": 1.0,
+      "right": 1.0
+    },
+    "max_applied_strut_torque_nm": 131.85852824161745
+  },
+  "plan_sha256": "654833fe1054e475b1e11d7b911777893a5a23540a44b8fea78e9385a56cbde4",
+  "source_sha256_lf": {
+    "sim/industrial_retention.py": "88b410b9409cdcd18f506a588789b98ca93cfe7582ef816b31900206b5f662d5",
+    "gazebo_bridge/industrial_retention.py": "7973ddc82a816d944d2eb410dfc177d584a37089e7dae9e1715eb3b3786d4688",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97"
+  },
+  "recorded_sha256": {
+    "contact-packets.json.gz": "9a18bd55263bd8aa6938444bc76c14effc9fa3255bb808974ba6b15d9d1d24bb",
+    "contact-times.json.gz": "f0e77181ee639e586d0db6efc00902884e08d3c27735c3688a9e63ef7cd8c381",
+    "control.ndjson.gz": "e0af5f333abe3f0092a15108021e8fcd3672ed69615e65ad10f3f32957cf5d6a",
+    "frames.ndjson.gz": "53581c56bd9c9291cc2840f9b2cc4d4b93b2f820c85a7914e5778a001c88e2b5",
+    "geometry.json": "68c0722c80dab95e445b4a8ff827a7ee9ae2e704331ee383cdb4baafddedfa69",
+    "world.sdf": "defe450d67f9437cd4bf9ada67276b42ccfbf3250136ee38eb56a81b451538cb"
+  }
+}
