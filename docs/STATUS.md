@@ -1,5 +1,9 @@
 # Engineering status
 
+## Two-wheel rotary pickup
+
+A new pair of rotary shoulders, elbows and levelling wrists physically picked up a loose 2 g part and returned it to its original support. In the native wheel-control run `pivot-28677752ed96fceb` the two faces held contact for all sampled hold ticks. Minimum clearance was 44.82 mm. An independent 0.5 ms host run gave 44.83 mm. The recorded movie and interactive link inspector share the physical model and 225 pose samples. The earlier guided-hand and machine-inspection studies retain their own geometry and provenance. [Two-wheel desk](../submission/Scout-Grip.html) · [Physics and native receipts](../results/scout-pivot-grip/README.md) · [Registered industrial photography](../results/factory-studio/README.md)
+
 ## Current factory carrier
 
 Two receiving stations, three load configurations and three native QNX policies have independent Gazebo trials. The 3D dispatch desk joins the recorded wheel poses to QNX source and command IDs. A second native QNX arbiter drove the measured two-car passing study. The adaptive, raised-right case docked at A in 4.70 s while its nominal counterpart rolled. Both rolling-pass deliveries finished in 11.68 s. The post-dock study placed a free case on both A shelf levels and delivered a case through B’s powered conveyor. The operator can dispatch the earlier two-wheel Scout into the 320 mm inspection passage. The PhysX rest gate remains open. [Current desk](../submission/index.html#floor) · [Verified outcomes, failures and scope](../results/endurance-v2/README.md)

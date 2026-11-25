@@ -1,5 +1,9 @@
 # Next executable work
 
+## Review the two-wheel pickup
+
+Open the pickup from the main factory floor. Inspect the recorded support contact at 7.258 s and the later release at 8.068 s. To extend to delivery at another station, register a new route, placement tolerance and held-load contact gates for the rotary-arm model, then record a new run. The guided-hand transfer already provides a separate baseline. [Reproduction and ownership of actuation](../results/scout-pivot-grip/README.md)
+
 ## Factory transfer release
 
 1. Open `submission/index.html` from a fresh checkout on another teammate's machine. Select Receiving A on the 3D floor and follow the raised-offset trial, the passing bay and the producer-loss trace. Record browser/OS and the exported run ID. A narrow desktop viewport has been tested; a physical-phone run is still due.

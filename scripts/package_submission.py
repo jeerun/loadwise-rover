@@ -38,7 +38,8 @@ MANIFEST = "MANIFEST.json"
 PROFILES = ("empty", "low_centered", "raised_centered", "raised_offset")
 MOTION = ("low_centered_adaptive", "raised_offset_adaptive", "raised_offset_nominal")
 BLIND_RUNS = ("qnx-blind-ordinary", "qnx-blind-zoned", "qnx-clear-ordinary", "qnx-clear-zoned")
-FIELD_DIRS = ("results/endurance-v2/","results/endurance-review/","results/endurance-film/","cad/endurance/",
+FIELD_DIRS = ("results/endurance-v2/","results/endurance-review/","results/endurance-film/","results/factory-studio/","cad/endurance/",
+              "results/scout-grip-review/", "results/scout-pivot-grip/",
               "results/timing-sweep/", "results/terrain-study/", "results/leveling-study/",
               "results/witness-deck/", "hardware/witness-deck/", "results/field-console/",
               "results/leveling-drive/", "results/leveling-drive-approach/", "results/leveling-native/",
@@ -381,7 +382,38 @@ def expanded_assets(archive,prefix=""):
     paths = (name[len(prefix):] for name in archive.namelist() if name.startswith(prefix) and not name.endswith("/"))
     field = sorted(name for name in paths if name.startswith(directories)
                    or re.fullmatch(r"operator_ui/static/studio_[a-z0-9_]+\.js", name))
-    return tuple(dict.fromkeys((*EXPANDED, *(FRAMES+name for name in sorted(frames)), *field)))
+    studio_code=()
+    if prefix+"results/factory-studio/studio.json" in archive.namelist():
+        studio_code=("isaac_bridge/capture_factory_hall.py","isaac_bridge/factory_survey_mesh.py",
+                     "isaac_bridge/factory_studio_finishes.py",
+                     "isaac_bridge/check_factory_studio.py","isaac_bridge/check_endurance_media.py",
+                     "operator_ui/export_factory_optics.mjs","operator_ui/check_factory_studio.mjs",
+                     "operator_ui/check_factory_surface.mjs","operator_ui/check_factory_workspace.mjs",
+                     "operator_ui/static/factory_camera_desk.js","operator_ui/static/factory_surface.js",
+                     "operator_ui/static/factory_fittings.js","operator_ui/static/factory_interior.js",
+                     "operator_ui/static/factory_floor_tools.js","operator_ui/static/factory_hall.js",
+                     "operator_ui/static/factory_tooling.js","operator_ui/static/factory_map.js",
+                     "operator_ui/static/endurance_scene.js","operator_ui/static/endurance.html","operator_ui/static/endurance.js",
+                     "operator_ui/static/endurance.css","operator_ui/export_endurance.py","operator_ui/factory_workcells.py",
+                     THREE+"RGBELoader.js",
+                     *(name[len(prefix):] for name in archive.namelist()
+                       if name.startswith(prefix+"assets/factory-optics/") and not name.endswith("/")))
+    grip_code = ()
+    if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
+        grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
+                     "operator_ui/export_gripper_mechanism.mjs","operator_ui/check_gripper_mechanism.mjs","operator_ui/check_scout_grip.mjs",
+                     "operator_ui/static/scout_grip.html","operator_ui/static/scout_grip.css",
+                     "operator_ui/static/scout_grip.js","operator_ui/static/factory_shop_light.js",
+                     "operator_ui/static/factory_gripper_mechanism.js","gazebo_bridge/check_scout_grip_review.py",
+                     "isaac_bridge/capture_scout_grip.py","isaac_bridge/grip_photo_cell.py","isaac_bridge/check_scout_film_color.py")
+    pivot_code = ()
+    if prefix+"results/scout-pivot-grip/native/native.json" in archive.namelist():
+        pivot_code = ("submission/Scout-Guided-Grip.html","sim/scout_pivot_grip.py","gazebo_bridge/scout_pivot_pickup.py",
+                      "runtime/scout_pivot_qnx.py","runtime/test_scout_pivot_qnx.py","operator_ui/scout_pivot_record.py","isaac_bridge/capture_scout_pivot.py",
+                      "isaac_bridge/capture_scout_pivot_editorial.py","isaac_bridge/scout_precision_cell.py",
+                      "operator_ui/check_pivot_optics.mjs","operator_ui/export_pivot_mechanism.mjs",
+                      "operator_ui/static/pivot_scout_tooling.js")
+    return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*(FRAMES+name for name in sorted(frames)),*field)))
 
 
 def lift_films(archive, files, viewports):
@@ -631,12 +663,192 @@ def blind_corner_evidence(outer, files):
                       "Blind corner film refers to a different trajectory")
 
 
+def embedded_bytes(page,identifier):
+    tag=f'<script type="application/octet-stream" id="{identifier}">'.encode()
+    check(page.count(tag)==1,"Missing offline payload: "+identifier)
+    start=page.index(tag)+len(tag)
+    return base64.b64decode(page[start:page.index(b"</script>",start)],validate=True)
+
+
+def factory_camera_evidence(archive,files):
+    studio_dir="results/factory-studio/"
+    studio=json.loads(archive.read(studio_dir+"studio.json"))
+    page=archive.read(FACTORY_PAGE)
+    def embedded(identifier):
+        return embedded_bytes(page,identifier)
+    catalog=json.loads(gzip.decompress(embedded("recordData")))["factory_studio"]
+    check(studio["schema"]=="loadwise-factory-studio/1" and
+          files[studio_dir+"studio.json"]["sha256"]==catalog["receipt_sha256"] and
+          files[studio_dir+"layout.json.gz"]["sha256"]==studio["source"]["packed_layout_sha256"] and
+          set(catalog["views"])==set(studio["views"])=={"hall","aisle","storage","outfeed","inspection","line"},
+          "Factory camera collection or source layout identity differs")
+    for key,shot in studio["views"].items():
+        optical=catalog["views"][key]
+        check(shot["file"]==key+".jpg" and
+              optical=={field:shot[field] for field in ("file","height","width","sha256","camera","anchors","pose_source")} and
+              files[studio_dir+shot["file"]]["sha256"]==shot["sha256"] and sha(embedded("layoutPhoto-"+key))==shot["sha256"] and
+              set(shot["anchors"])=={"cell-a","cell-b","service"},"Factory camera or workcell projections differ: "+key)
+    for name,digest in studio["code_sha256_lf"].items():
+        verify_recorded_producer(archive,name,digest)
+    surfaces={"factoryHDR":"machine_shop_01_1k.hdr","floorGrain":"concrete_floor_02_diff_1k.jpg",
+              "floorRelief":"concrete_floor_02_nor_gl_1k.jpg","palletGrain":"plywood_diff_1k.jpg"}
+    for element,filename in surfaces.items():
+        name="assets/factory-optics/"+filename
+        check(studio["environment_sha256"][name]==files[name]["sha256"]==sha(embedded(element)),
+              "Different optical material or lighting source in offline desk: "+filename)
+    verify_recorded_producer(archive,THREE+"RGBELoader.js","f0e87d0008d9484d31358b32befd1bf80e4301f77573cc9a7cf7d871cc3f64b4")
+    browser_dir=studio_dir+"browser/"
+    browser=json.loads(archive.read(browser_dir+"receipt.json"))
+    surfaces=studio_dir+"surfaces/"
+    surface=json.loads(archive.read(surfaces+"inspection.json"))
+    workspace=json.loads(archive.read(surfaces+"workspace.json"))
+    station_dir="results/endurance-review/station-browser/"
+    station=json.loads(archive.read(station_dir+"receipt.json"))
+    check(all(receipt["html_sha256"]==files[FACTORY_PAGE]["sha256"] for receipt in (browser,surface,workspace,station)) and
+          browser["studio_sha256"]==surface["studio_receipt_sha256"]==workspace["studio_sha256"]==catalog["receipt_sha256"],
+          "Factory UI checks cover a different exported page or studio")
+    for directory,receipt in ((browser_dir,browser),(station_dir,station)):
+        for image,digest in receipt["screenshots"].items():
+            check(files[directory+image+".jpg"]["sha256"]==digest,"Factory browser capture changed: "+image)
+    check(files[surfaces+"comparison.jpg"]["sha256"]==surface["comparison"]["sha256"],
+          "Factory optical comparison no longer matches the captured evidence")
+
+
+def grip_view(archive,files,base,page_path):
+    media=json.loads(archive.read(base+"media.json"))
+    page=archive.read(page_path)
+    record=json.loads(gzip.decompress(embedded_bytes(page,"records")))
+    check(record["run_id"]==media["run_id"] and media["source"]==record["source"]+"/motion",
+          "Grip inspection shows a different physical run")
+    for p,digest in record["source_sha256"].items():
+        check(files[p]["sha256"]==digest,"Different gripper physics: "+p)
+    for p,digest in media["code_sha256_lf"].items():
+        verify_recorded_producer(archive,p,digest)
+    for p,digest in media["optical_assets_sha256"].items():
+        check(files[p]["sha256"]==digest,"Changed grip film lighting/material: "+p)
+    check(files[base+"mechanism.json.gz"]["sha256"]==media["mechanism_sha256"]==sha(embedded_bytes(page,"mesh")) and
+          files[base+"grip.mp4"]["sha256"]==media["movie"]["sha256"]==sha(embedded_bytes(page,"movie")),
+          "Offline Scout mechanism or film changed")
+    poster=re.search(rb'poster="data:image/jpeg;base64,([A-Za-z0-9+/=]+)"',page)
+    check(poster and sha(base64.b64decode(poster[1],validate=True))==
+          media["photo"]["sha256"]==files[base+"grip.jpg"]["sha256"],"Different offline Scout photograph")
+    hero=next(s for s in record["frames"] if s[1]==media["photo"]["seq"])
+    check(hero[0]==media["photo"]["time_s"] and hero[3]>25 and hero[5]==3,"Grip photograph lacks bilateral lift")
+    by_seq={s[1]:s for s in record["frames"]}
+    movie=media["movie"]
+    color=media["scene"]["production_color"]
+    check(color["probe_after_all_frames"] and color["maximum_magenta_image_fraction"]<=.0005 and
+          color["hero_pixels_compared"]>0 and max(color["median_absolute_error_rgb"])<=16,
+          "Grip film contains the diagnostic marker or differs from the photographed specimen")
+    check([w["seq"] for w in media["frames"]]==list(range(movie["first_seq"],movie["last_seq"]+1))
+          and movie["frames"]==len(media["frames"]) and movie["fps"]==25
+          and abs(video_duration(archive.read(base+"grip.mp4"))-movie["frames"]/movie["fps"])<.05,
+          "Grip movie does not contain a continuous sampled window")
+    for witness in media["frames"]:
+        f=by_seq[witness["seq"]]
+        bits=int(witness["pad_l_contact"])+2*int(witness["pad_r_contact"])+4*int(witness["source_contact"])
+        check(abs(witness["simulation_s"]-f[0])<1e-8 and bits==f[5]&7 and
+              witness["poses_sha256"]==sha(json.dumps(f[2],separators=(",",":")).encode()),
+              "Scout photo sequence geometry or contacts differ at "+str(witness["seq"]))
+    return record,media
+
+
+def scout_grip_evidence(archive,files):
+    base="results/scout-grip-review/"
+    physics=json.loads(archive.read(base+"physics.json"))
+    paired="results/scout-pivot-grip/native/native.json" in files
+    path="submission/Scout-Guided-Grip.html" if paired else "submission/Scout-Grip.html"
+    record,_=grip_view(archive,files,base,path)
+    check(record["source_sha256"]==physics["source_sha256"] and record["run_id"]==physics["run_id"] and
+          record["source"]==physics["source"] and len(record["frames"])==physics["display_frames"]==964,
+          "Different guided-grip archive or display frames")
+    repeats=(("host_repeat","combined.json","companion_sha256"),("native_repeat","native.json","receipt_sha256"))
+    seen={physics["run_id"]}
+    for key,name,hash_key in repeats:
+        repeat=physics[key]
+        root=repeat["source"]+"/"
+        check(files[root+name]["sha256"]==repeat[hash_key],"Changed fresh Scout physics receipt")
+        evidence=json.loads(archive.read(root+name))
+        identity=evidence["session_id"]
+        check(identity not in seen and identity==repeat["record"]["session_id"],"Reused Scout trial")
+        seen.add(identity)
+        for p,digest in evidence["artifact_sha256"].items():
+            check(files[root+p]["sha256"]==digest,"Different retained Scout repeat: "+root+p)
+        if key=="native_repeat":
+            check(evidence["samples"]==repeat["replay"]["native_replies"]==repeat["replay"]["host_replay_replies"]==3850 and
+                  evidence["downloaded_guest_elf_sha256"]==record["native"]["binary_sha256"],
+                  "Different repeated QNX guest or incomplete physical loop")
+    if paired:
+        check(record["kind"]=="guided","Missing guided study mode")
+        pivot_grip_evidence(archive,files,seen)
+
+
+def pivot_grip_evidence(archive,files,guided_runs):
+    base="results/scout-pivot-grip/"
+    record,media=grip_view(archive,files,base,"submission/Scout-Grip.html")
+    root=base+"native/"
+    native=json.loads(archive.read(root+"native.json"))
+    trial=json.loads(archive.read(root+"motion/receipt.json"))
+    check(record["kind"]=="pivot" and native["run_id"]==trial["run_id"]==record["run_id"] and
+          native["run_id"] not in guided_runs and native["status"]=="completed" and
+          native["configuration"]["policy"]=="wheels" and record["source"]==root.rstrip("/") and
+          trial["model"]==native["model"]=="scout-pivot-pickup-v1" and
+          len(record["frames"])==trial["pose_count"]==225 and record["native"]["commands"]==900 and
+          native["guest_ipc"]["samples"]==trial["control_samples"]==900,
+          "Different rotary-arm session, model or control policy")
+    verify_recorded_producer(archive,"runtime/scout_pivot_qnx.py",native["adapter_sha256_lf"])
+    for p,digest in native["artifact_sha256"].items():
+        check(files[root+p]["sha256"]==digest,"Different rotary-arm native evidence: "+p)
+    for p,digest in trial["source_sha256_lf"].items():
+        verify_recorded_producer(archive,p,digest)
+    check(native["host_gate"]["receipt_sha256"]==files[base+"host-1ms/receipt.json"]["sha256"] and
+          native["host_gate"]["world_sha256"]==files[root+"motion/world.sdf"]["sha256"] and
+          set(trial["gate"])=={"bilateral","unsupported","lifted","balanced","returned"} and all(trial["gate"].values()) and
+          trial["step_s"]==.001 and trial["mass_g"]==2 and
+          all(trial["hold_contact_fraction"][s]>=.95 for s in ("l","r")),
+          "Rotary-arm physical gates or host model changed")
+    for folder,step in (("host-1ms",.001),("host-05ms",.0005)):
+        rbase=base+folder+"/"
+        host=json.loads(archive.read(rbase+"receipt.json"))
+        check(host["model"]==trial["model"] and host["step_s"]==step and host["run_id"]!=trial["run_id"] and
+              host["decision_owner"]=="Host reference wheel torque" and all(host["gate"].values()),
+              "Missing independent host/timestep repeat")
+        for p,digest in host["recorded_sha256"].items():
+            check(files[rbase+p]["sha256"]==digest,"Different rotary-arm host result: "+p)
+    reg=json.loads(archive.read(base+"optical-registration.json"))
+    check(media["schema"]=="loadwise-scout-pivot-review/1" and reg["run_id"]==record["run_id"] and
+          reg["source_frames_sha256"]==files[root+"motion/frames.ndjson.gz"]["sha256"] and
+          reg["source_receipt_sha256"]==files[root+"motion/receipt.json"]["sha256"] and
+          reg["mesh_sha256"]==files[base+"mechanism.json.gz"]["sha256"],
+          "Unregistered rotary-arm optical geometry or source")
+    editorial=json.loads(archive.read(base+"editorial.json"))
+    hd=record["media"]["editorial"]
+    check(editorial["run_id"]==record["run_id"] and (hd["width"],hd["height"])==(3840,2160)
+          and all(editorial[k]==hd[k] for k in ("width","height","seq","time_s","sha256")) and
+          hd["seq"]==media["photo"]["seq"] and hd["time_s"]==media["photo"]["time_s"] and
+          hd["sha256"]==files[base+"editorial-4k.jpg"]["sha256"]==sha(embedded_bytes(archive.read("submission/Scout-Grip.html"),"editorial")),
+          "Different 4K rotary-arm inspection photograph or physical pose")
+    for p,digest in editorial["code_sha256_lf"].items():
+        verify_recorded_producer(archive,p,digest)
+    check(editorial["frame"]==next(f for f in media["frames"] if f["seq"]==hd["seq"]) and
+          editorial["native_files_sha256"]==media["source_files_sha256"] and
+          editorial["mechanism_sha256"]==reg["mesh_sha256"] and
+          editorial["photo"]["native_rgb_shape"]==[2160,3840,3],
+          "4K photograph differs from captured native pose, mechanism, or native resolution")
+
+
 def factory_evidence(archive, files):
     """Connect the recommended review cut, factory gates and receiving records to packaged bytes."""
     def record(key):
         return json.loads(archive.read(key))
     def bound(key,digest):
         return files[key]["sha256"]==digest
+    if "results/factory-studio/studio.json" in files:
+        factory_camera_evidence(archive,files)
+    else:
+        check(b'id="layoutPhoto-hall"' not in archive.read(FACTORY_PAGE),"The factory photos are missing their source receipt")
+    if "results/scout-grip-review/physics.json" in files:
+        scout_grip_evidence(archive,files)
     receipt=record("results/endurance-film/receipt.json")
     duration=video_duration(archive.read(FACTORY_MOVIE))
     check(bound(FACTORY_MOVIE,receipt["movie_sha256"])

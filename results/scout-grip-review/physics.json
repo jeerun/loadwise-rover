@@ -1,0 +1,381 @@
+{
+  "schema": "loadwise-scout-grip-review/1",
+  "source": "results/scout-balanced/native/place/2g-2ms",
+  "run_id": "scout-floor-6ceaef9c535d4bdb",
+  "links": [
+    "floor",
+    "body",
+    "left",
+    "right",
+    "trim",
+    "forearm_l",
+    "pad_l",
+    "forearm_r",
+    "pad_r",
+    "carriage_l",
+    "carriage_r",
+    "left_mount",
+    "left_lever",
+    "right_mount",
+    "right_lever",
+    "balance_high",
+    "balance_low",
+    "specimen",
+    "source",
+    "receiver",
+    "mother",
+    "wheel_fl",
+    "wheel_fr",
+    "wheel_rl",
+    "wheel_rr",
+    "north_wall",
+    "south_wall"
+  ],
+  "display_frames": 964,
+  "native": {
+    "guest": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc",
+      "processor": "x86_64"
+    },
+    "binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+    "commands": 3850,
+    "control_period_s": 0.01,
+    "decision_owner": "QNX x86_64: wheel torque, lever reference, fall, catch and upright decisions",
+    "observation_owner": "Gazebo host: poses, rates, travel schedule, hand and hinge servos, disturbance"
+  },
+  "specimen_size_m": [
+    0.027,
+    0.03,
+    0.02
+  ],
+  "events_s": {
+    "first_grip": 3.564,
+    "last_source": 3.61,
+    "last_pad": 33.602000000000004,
+    "first_receiver": 33.628
+  },
+  "source_sha256": {
+    "results/scout-balanced/native/place/2g-2ms/native.json": "602b00b7f70107df0f85040c7491ab4974df7d9fbc5e581561112d4765c7d1ce",
+    "results/scout-balanced/native/place/2g-2ms/exchange.jsonl.gz": "f644f13972c2ba03f0fc65000f3423787add3f82cad9f83031fc28ab367ff3a8",
+    "results/scout-balanced/native/place/2g-2ms/summary.json": "be9fb06e5a5fe62eb3f730b11cd08dc9cd73d996977fc78db289a143503a06b0",
+    "results/scout-balanced/native/place/2g-2ms/motion/combined.json": "b13965ee33958b7aee8309991bcc06c347c1398091696846880721fb462d3cc4",
+    "results/scout-balanced/native/place/2g-2ms/motion/world.sdf": "b1f7bf1871a78fece10f3f229ca0bd4efafb6ca773bdb5ba99d1111cca09d958",
+    "results/scout-balanced/native/place/2g-2ms/motion/geometry.json": "5fc20f3f713952d1c74d41734ebfd0ceb3a75c72d946ceab3aa5a8b82a3ca354",
+    "results/scout-balanced/native/place/2g-2ms/motion/control.ndjson.gz": "6ecc4ff5d2e29dbdd0fe4bbf2048303f4d824c55e265427fbbabfa4a69081393",
+    "results/scout-balanced/native/place/2g-2ms/motion/frames.ndjson.gz": "1d2e66469f8b0b5a6fd819418b5ad1f0f2ffd13f84424b626b87ea6a6ffbd221",
+    "results/scout-balanced/native/place/2g-2ms/motion/contacts.json": "66a520edc8090ad1534fcc93de14fdcb51390dd17398989dcf760ea899a000fd",
+    "results/scout-balanced/native/place/2g-2ms/motion/receipt.json": "5823cac508f9ac954389c23216eebf6526d5410c13327085df0ff89cc9c0bfdb",
+    "results/scout-balanced/native/place/2g-2ms/motion/scale.json": "0ad0c9f8eb5f9a0259edd98de3f86429733ef8d068a348ab00e221a825ea6950",
+    "results/scout-balanced/native/place/2g-2ms/motion/contact-times.json.gz": "727848ad510bfe986f925d773f8b789b7b6e01cef72e9613e581e71a7f51feda"
+  },
+  "cues": [
+    {
+      "label": "approach",
+      "display_index": 50,
+      "sequence": 51,
+      "physics_time_s": 2.0,
+      "native_tick": 200,
+      "specimen_xyz_m": [
+        0.079,
+        2.299353976384297e-19,
+        0.12999996037786546
+      ],
+      "bottom_above_top_mm": -3.962213453168051e-05,
+      "pad_origins_apart_mm": 70.00000000000001,
+      "contacts": 4,
+      "pitch_deg": -0.06748310187012836,
+      "wheel_torque_nm": [
+        -1.860448676820705e-05,
+        -1.860448676820705e-05
+      ]
+    },
+    {
+      "label": "both pads contact",
+      "display_index": 90,
+      "sequence": 91,
+      "physics_time_s": 3.6,
+      "native_tick": 360,
+      "specimen_xyz_m": [
+        0.07904154730199207,
+        -2.0130558837808154e-08,
+        0.12999732372850875
+      ],
+      "bottom_above_top_mm": -0.008142074886613448,
+      "pad_origins_apart_mm": 28.36626657913013,
+      "contacts": 7,
+      "pitch_deg": -1.026566634456036,
+      "wheel_torque_nm": [
+        -0.00033918810461479787,
+        -0.00033918810461479787
+      ]
+    },
+    {
+      "label": "rising",
+      "display_index": 125,
+      "sequence": 126,
+      "physics_time_s": 5.0,
+      "native_tick": 500,
+      "specimen_xyz_m": [
+        0.08157445645860538,
+        6.464869716298816e-06,
+        0.13592956548423082
+      ],
+      "bottom_above_top_mm": 5.730983427257002,
+      "pad_origins_apart_mm": 31.163245301504748,
+      "contacts": 3,
+      "pitch_deg": 0.0056159840230353,
+      "wheel_torque_nm": [
+        0.0007451869197789563,
+        0.0007451869197789563
+      ]
+    },
+    {
+      "label": "held above source",
+      "display_index": 150,
+      "sequence": 151,
+      "physics_time_s": 6.0,
+      "native_tick": 600,
+      "specimen_xyz_m": [
+        0.10042404175516795,
+        -3.677585755351204e-06,
+        0.15573903254585764
+      ],
+      "bottom_above_top_mm": 25.619987737502125,
+      "pad_origins_apart_mm": 33.15899525766559,
+      "contacts": 3,
+      "pitch_deg": -1.3485410667733082,
+      "wheel_torque_nm": [
+        -8.25121531480181e-05,
+        -8.25121531480181e-05
+      ]
+    },
+    {
+      "label": "carry through aisle",
+      "display_index": 375,
+      "sequence": 376,
+      "physics_time_s": 15.0,
+      "native_tick": 1500,
+      "specimen_xyz_m": [
+        0.3335718400179962,
+        0.0003227918814244134,
+        0.15548671048194193
+      ],
+      "bottom_above_top_mm": 25.423041203036345,
+      "pad_origins_apart_mm": 35.9989455188785,
+      "contacts": 3,
+      "pitch_deg": -1.110898851428223,
+      "wheel_torque_nm": [
+        4.000719523953971e-05,
+        4.000719523953971e-05
+      ]
+    },
+    {
+      "label": "opening above receiver",
+      "display_index": 840,
+      "sequence": 841,
+      "physics_time_s": 33.6,
+      "native_tick": 3360,
+      "specimen_xyz_m": [
+        1.135200475981807,
+        6.046614594697313e-05,
+        0.13384866873236234
+      ],
+      "bottom_above_top_mm": 3.3357607011470085,
+      "pad_origins_apart_mm": 35.99894777656121,
+      "contacts": 3,
+      "pitch_deg": -3.0461089421738934,
+      "wheel_torque_nm": [
+        -0.001844516680359157,
+        -0.001844516680359157
+      ]
+    },
+    {
+      "label": "first rendered deposit",
+      "display_index": 841,
+      "sequence": 842,
+      "physics_time_s": 33.64,
+      "native_tick": 3364,
+      "specimen_xyz_m": [
+        1.1355213440573175,
+        6.023019312959366e-05,
+        0.12971935151943495
+      ],
+      "bottom_above_top_mm": -0.34435777481815755,
+      "pad_origins_apart_mm": 70.20000000128003,
+      "contacts": 8,
+      "pitch_deg": -3.135419255642113,
+      "wheel_torque_nm": [
+        -0.0018569453221129934,
+        -0.0018569453221129934
+      ]
+    },
+    {
+      "label": "resting on receiver",
+      "display_index": 960,
+      "sequence": 961,
+      "physics_time_s": 38.4,
+      "native_tick": 3840,
+      "specimen_xyz_m": [
+        1.1354739767289785,
+        6.026055927015943e-05,
+        0.12999995076843893
+      ],
+      "bottom_above_top_mm": -4.9231573914787496e-05,
+      "pad_origins_apart_mm": 70.2000000003024,
+      "contacts": 8,
+      "pitch_deg": -0.06212210993533108,
+      "wheel_torque_nm": [
+        1.1704544037518994e-06,
+        1.1704544037518994e-06
+      ]
+    }
+  ],
+  "contact_bits": {
+    "left pad": 1,
+    "right pad": 2,
+    "source table": 4,
+    "receiver": 8
+  },
+  "selected_native": {
+    "session_id": "scout-floor-6ceaef9c535d4bdb",
+    "mass_g": 2,
+    "step_s": 0.002,
+    "registered_lift": true,
+    "minimum_lift_rise_m": 0.025542771638381784,
+    "minimum_lift_clearance_m": 0.025541956918936792,
+    "lift_bilateral_fraction": 1.0,
+    "carry_bilateral_fraction": 1.0,
+    "through_door_while_holding": true,
+    "physical_deposit": true,
+    "specimen_rests_on": "receiver",
+    "net_specimen_transfer_m": 1.0564739767289786,
+    "last_source_contact_s": 3.61,
+    "first_receiver_contact_s": 33.628,
+    "hands_withdrawn_and_at_rest": false,
+    "peak_specimen_speed_mps": 0.01962000000000001,
+    "fully_qualified": false
+  },
+  "finer_native": {
+    "session_id": "scout-floor-bc4b4cd5242d657c",
+    "mass_g": 2,
+    "step_s": 0.001,
+    "registered_lift": false,
+    "minimum_lift_rise_m": 0.00048380845539755524,
+    "minimum_lift_clearance_m": 0.00048363801595244227,
+    "lift_bilateral_fraction": 1.0,
+    "carry_bilateral_fraction": 1.0,
+    "through_door_while_holding": true,
+    "physical_deposit": true,
+    "specimen_rests_on": "receiver",
+    "net_specimen_transfer_m": 1.0567432718188579,
+    "last_source_contact_s": 4.832,
+    "first_receiver_contact_s": 33.628,
+    "hands_withdrawn_and_at_rest": true,
+    "peak_specimen_speed_mps": 0.009810000000000001,
+    "fully_qualified": false
+  },
+  "heavier_native": {
+    "session_id": "scout-floor-16d42f6fea4e1c0d",
+    "mass_g": 8,
+    "step_s": 0.002,
+    "registered_lift": true,
+    "minimum_lift_rise_m": 0.024313347347331427,
+    "minimum_lift_clearance_m": 0.024312532627886435,
+    "lift_bilateral_fraction": 1.0,
+    "carry_bilateral_fraction": 1.0,
+    "through_door_while_holding": true,
+    "physical_deposit": false,
+    "specimen_rests_on": "floor",
+    "net_specimen_transfer_m": 1.1192960477336091,
+    "last_source_contact_s": 3.932,
+    "first_receiver_contact_s": null,
+    "hands_withdrawn_and_at_rest": true,
+    "peak_specimen_speed_mps": 0.0,
+    "fully_qualified": false
+  },
+  "native_repeat": {
+    "source": "results/scout-grip-review/repeat-native",
+    "record": {
+      "session_id": "scout-floor-2fd61f2a50ab390f",
+      "mass_g": 2,
+      "step_s": 0.002,
+      "registered_lift": true,
+      "minimum_lift_rise_m": 0.025542771638381784,
+      "minimum_lift_clearance_m": 0.025541956918936792,
+      "lift_bilateral_fraction": 1.0,
+      "carry_bilateral_fraction": 1.0,
+      "through_door_while_holding": true,
+      "physical_deposit": true,
+      "specimen_rests_on": "receiver",
+      "net_specimen_transfer_m": 1.0564739767289786,
+      "last_source_contact_s": 3.61,
+      "first_receiver_contact_s": 33.628,
+      "hands_withdrawn_and_at_rest": false,
+      "peak_specimen_speed_mps": 0.01962000000000001,
+      "fully_qualified": false
+    },
+    "receipt_sha256": "8e9fbfddbca70a4b11ffd3d4bdf036253b2b8aff406589fc438b59ad1c657a02",
+    "replay": {
+      "guest": {
+        "system": "QNX",
+        "release": "8.0.0",
+        "machine": "x86pc",
+        "processor": "x86_64"
+      },
+      "guest_binary_sha256": "45de4bb9de0329390272caa0a96cd7dd0a4d0f37e0d3cc9714d4a44eb6115f6a",
+      "transport": "neutrino-msg",
+      "native_replies": 3850,
+      "replies_equal_to_host_law": 3850,
+      "host_replay_replies": 3850,
+      "phases": [
+        "handling"
+      ],
+      "events": {
+        "settled_s": null,
+        "wheel_catch_s": null,
+        "recovered_s": null
+      },
+      "host_roundtrip_ms": {
+        "p50": 1.1572,
+        "p95": 1.7142,
+        "max": 8.3696
+      },
+      "guest_message_passing_ns": {
+        "min": 3914,
+        "mean": 41893,
+        "max": 389811
+      },
+      "stalled_governor_ms": 103
+    },
+    "command_journal_sha256": "51e1197073483e44f3465a6ed3f49ff4db511eccb4013f2ab7ae0c7dce35710d",
+    "lift_clearance_difference_m": 0.0,
+    "transfer_difference_m": 0.0
+  },
+  "host_repeat": {
+    "source": "results/scout-grip-review/host-repeat",
+    "record": {
+      "session_id": "scout-floor-8b8512842ee0f97e",
+      "mass_g": 2,
+      "step_s": 0.002,
+      "registered_lift": true,
+      "minimum_lift_rise_m": 0.02554277163838184,
+      "minimum_lift_clearance_m": 0.025541956918936848,
+      "lift_bilateral_fraction": 1.0,
+      "carry_bilateral_fraction": 1.0,
+      "through_door_while_holding": true,
+      "physical_deposit": true,
+      "specimen_rests_on": "receiver",
+      "net_specimen_transfer_m": 1.0564739767289761,
+      "last_source_contact_s": 3.61,
+      "first_receiver_contact_s": 33.628,
+      "hands_withdrawn_and_at_rest": false,
+      "peak_specimen_speed_mps": 0.01962000000000001,
+      "fully_qualified": false
+    },
+    "companion_sha256": "f2616822c1f892ead517b6200cc2f4e9e3c4a4cba4a01fb9875bd774166ef130",
+    "lift_clearance_difference_m": 5.551115123125783e-17,
+    "transfer_difference_m": -2.4424906541753444e-15
+  }
+}

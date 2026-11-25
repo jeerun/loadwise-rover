@@ -18,6 +18,10 @@ jobs:
           python -m runtime.check_handoff_wire --check
           python -m runtime.check_factory_handoff --negative --check --replay-host
           python operator_ui/export_endurance.py --check
+          python -m isaac_bridge.check_factory_studio
+          python operator_ui/export_scout_grip.py --check
+          python operator_ui/export_scout_grip.py --guided --check
+          node operator_ui/check_pivot_optics.mjs
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
         run: |
@@ -119,6 +123,8 @@ jobs:
       - run: python results/scout-combined/check.py --check
       - run: python results/scout-combined/balance/check.py --check
       - run: python runtime/build_scout.py
+      - run: python -m runtime.scout_pivot_qnx --out results/scout-pivot-grip/native --verify
+      - run: python -m unittest runtime.test_scout_pivot_qnx
       - run: python runtime/check_scout_qnx.py --check
       - run: python runtime/check_scout_interference.py --check
       - name: Exercise the offline QNX status codelab

@@ -1,4 +1,4 @@
-"""Reject physically or temporally altered Scout evidence even after its local digests are recomputed."""
+"""Cross-check physical balance motion and reject altered Scout states, commands and geometry."""
 import gzip
 import json
 from pathlib import Path
@@ -6,10 +6,24 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from runtime.scout_pivot_qnx import ROOT, read, sha, store, verify
+from runtime.scout_pivot_qnx import ROOT, read, rows, sha, store, verify
 
 
 class PivotReplayTests(unittest.TestCase):
+    def test_wheels_move_forward_and_back(self):
+        motion = ROOT / "results/scout-pivot-grip/native/motion"
+        poses = {round(f["time_s"],2):f for f in rows(motion/"frames.ndjson.gz")}
+        control = {round(r["time_s"],2):r for r in rows(motion/"control.ndjson.gz")}
+        def axle_x(time):
+            pose=poses[time]
+            return sum(pose["poses"][pose["links"].index(name)][0] for name in ("left","right"))/2
+        for start,end,sign in ((2.16,2.20,1),(8.36,8.44,-1)):
+            velocity=(axle_x(end)-axle_x(start))/(end-start)
+            observed=control[round((start+end)/2,2)]["axle_vx_mps"]
+            with self.subTest(t=(start,end)):
+                self.assertGreater(sign*velocity,.025)
+                self.assertAlmostEqual(velocity,observed,delta=.001)
+
     def altered(self, change, field=None):
         source = ROOT / "results/scout-pivot-grip/native"
         with TemporaryDirectory() as temp:

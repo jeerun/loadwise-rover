@@ -1,0 +1,68 @@
+// Exercise the released single-file pickup desk with networking disabled.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {pathToFileURL} from "node:url";
+import {gunzipSync} from "node:zlib";
+import {until,withBrowser} from "./chromium.mjs";
+
+const [python,chrome,html="submission/Scout-Grip.html",out="build/grip-browser"]=process.argv.slice(2);
+if(!chrome)throw Error("Pass the project Python and Chrome executables");
+const hash=raw=>createHash("sha256").update(raw).digest("hex");
+const bytes=await readFile(html),page=bytes.toString();
+const record=JSON.parse(gunzipSync(Buffer.from(page.match(/id="records">([^<]+)</)[1],"base64")));
+const art=JSON.parse(gunzipSync(Buffer.from(page.match(/id="mesh">([^<]+)</)[1],"base64")));
+assert.equal(art.run_id,record.run_id);
+const pivot=record.kind==="pivot";
+const src=path.resolve(record.source),files=record.source_sha256;
+const proof=JSON.parse(await readFile(path.join(src,"native.json")));
+assert.equal(proof.run_id||proof.session_id,record.run_id);
+for(const [file,digest] of Object.entries(files))assert.equal(hash(await readFile(file)),digest);
+const expected=record.frames.find(f=>f[1]===record.media.photo.seq);
+await mkdir(out,{recursive:true});
+await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
+  await cdp("Network.enable");await cdp("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await cdp("Emulation.setDeviceMetricsOverride",{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
+  await cdp("Page.navigate",{url:pathToFileURL(path.resolve(html)).href});
+  await until(async()=>{
+    const state=await evaluate("({ready:document.body?.dataset.ready,error:document.querySelector('#error:not([hidden])')?.textContent})");
+    if(state.error)throw Error(state.error);
+    if(exceptions.length)throw Error(String(exceptions[0]));
+    return state.ready==="true";
+  },"offline desk ready");
+  const seen=()=>evaluate("({seq:+document.querySelector('#stamp').dataset.seq,bits:+document.querySelector('#stamp').dataset.bits,clear:document.querySelector('#clear').textContent,stamp:document.querySelector('#stamp').textContent,error:document.querySelector('#error').hidden?'':document.querySelector('#error').textContent})");
+  const inspect=await seen();assert.deepEqual(inspect,{seq:expected[1],bits:3,clear:expected[3].toFixed(2)+" mm",stamp:expected[0].toFixed(2)+" s",error:""});
+  async function snap(name){const d=await cdp("Page.captureScreenshot",{format:"jpeg",quality:91});await writeFile(path.join(out,name),Buffer.from(d.data,"base64"));}
+  await snap("desktop.jpg");
+  if(pivot){
+    await click("detailPhoto");
+    await until(()=>evaluate("document.querySelector('#photograph').open&&document.querySelector('#fullPhoto').naturalWidth===3840"),"4K editorial photograph");
+    const detail=await evaluate("({seq:document.querySelector('#photoFrame').textContent,href:document.querySelector('#savePhoto').href})");
+    assert.ok(detail.seq.includes("frame "+expected[1]));
+    assert.equal(hash(Buffer.from(detail.href.split(",")[1],"base64")),record.media.editorial.sha256);
+    await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",windowsVirtualKeyCode:27});
+    await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",windowsVirtualKeyCode:27});
+    await until(()=>evaluate("!document.querySelector('#photograph').open"),"close photo with Escape");
+  }
+  await click("play");await until(()=>evaluate("!document.querySelector('#film').paused&&document.querySelector('#film').currentTime>0.12"),"local film decoding and playing");await click("play");
+  assert.ok(await evaluate("document.querySelector('#film').paused"));
+  const receiverTime=pivot?record.events.returned:record.events.first_receiver;
+  await evaluate("document.querySelectorAll('#events button')[3].click()");
+  await until(()=>evaluate("!!document.querySelector('#orbit').getContext('webgl2')&&document.querySelector('#orbitMode').getAttribute('aria-pressed')==='true'&&document.querySelector('#error').hidden"),"measured 3D inspection");
+  const witness=await seen(),next=record.frames.find(f=>f[0]>=receiverTime-1e-8);assert.equal(witness.seq,next[1]);assert.equal(witness.bits,next[5]);
+  await click("raw");assert.ok(await evaluate("document.querySelector('#raw').checked"));await click("raw");
+  await evaluate("document.querySelectorAll('#events button')[2].click();document.querySelector('#orbit').focus()");
+  await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"ArrowRight"});await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"ArrowRight"});
+  await snap("joints.jpg");
+  await click("play");await until(()=>evaluate("Number(document.querySelector('#stamp').dataset.seq)>"+expected[1]),"playing measured link poses");await click("play");
+  await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  await click("filmMode");await evaluate("document.querySelector('#time').value="+expected[1]+"-1;document.querySelector('#time').dispatchEvent(new Event('input'));window.scrollTo(0,0)");
+  await until(()=>evaluate("!document.querySelector('#film').seeking"),"mobile film seek");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  assert.deepEqual(await seen(),inspect);await snap("mobile.jpg");
+  assert.deepEqual(exceptions,[]);
+  const result={schema:"loadwise-pickup-browser/1",kind:record.kind,run_id:record.run_id,page_sha256:hash(bytes),browser:info.product,offline:true,
+    windows_px:[[1600,1000],[390,844]],poster:inspect,return_frame:witness,film_sha256:record.media.movie.sha256};
+  await writeFile(path.join(out,"receipt.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result));
+});

@@ -6,6 +6,8 @@
 
 **Open the demo.** Download the checkout and open `submission/index.html` locally in Chrome or Edge. Select **Dispatch → Whole hall**, then choose **A · Parts store** or **B · Production line**. Use **Workcell** to inspect the selected receiver, lock the case on the 260 or 680 mm deck and set a delivery-time budget. The job sheet shows which recorded trials qualify. It runs offline. [Dispatch floor](submission/index.html#floor) · [Watch the 2:40 English film](submission/Factory-Transfer.mp4) · [Captions](submission/Factory-Transfer.srt) · [Judge’s guide](docs/JUDGES.md)
 
+**Two-wheel pickup.** Watch the two rotary arms grip a loose 2 g part, lift it 44.82 mm clear of its support and return it while QNX balances the wheels. Open **Inspect in 3D** to follow either jaw or switch to the source geometry. The native wheel commands, solver contacts and pictures all refer to the same 9-second run. [Offline pickup study](submission/Scout-Grip.html) · [Measured results and source](results/scout-pivot-grip/README.md) · [Factory camera gallery](results/factory-studio/README.md)
+
 | Inspect | What happened in the simulator |
 |---|---|
 | [Send the case to storage or the production line](submission/index.html#shelftransfer) | At Receiving A, a station pusher moved the free case onto the raised shelf. At B, QNX permitted conveyor traction after contact. The case travelled 1.125 m in total at B. Both carriers then reversed 0.750 m while the receivers supported their cargo. Each post-dock trial starts level and at rest from a recorded arrival. [Five physical handoffs and interlock refusals](results/endurance-v2/shelf/README.md) |

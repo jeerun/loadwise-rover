@@ -1,5 +1,9 @@
 # Join the LoadWise Rover team
 
+## Review the balancing pickup
+
+Open the standalone two-wheel pickup desk and switch between the movie and recorded 3D joints. The mechanics owner maintains the rotary SDF and link inertias. Control owns the QNX wheel governor and native session adapter. Simulation owns measured poses, contacts and fixed-step repeats. Visuals owns the link-local shells and camera. Integration owns the two offline exports and the source-hash checks. The run ID in the camera receipt must follow the physical recording through all five areas. [Two-wheel pickup](../submission/Scout-Grip.html) · [Exact commands and evidence](../results/scout-pivot-grip/README.md)
+
 ## First factory transfer
 
 Open the checked-out `submission/index.html`, choose **Dispatch**, rotate the 3D receiving floor, and select **A** on the map. Set the high deck and the 115 mm right-hand mount. Inspect what happened to all three controllers. Export the decision and check that it contains the destination hash, corresponding native run ID, delivery budget and physical outcome. These steps run offline. [Measured operating domain and reproduction](../results/endurance-v2/README.md)
