@@ -136,11 +136,19 @@ class TransferAuthority:
             return max(-limit_nm,min(limit_nm,-BRAKE_NM_PER_RADPS*speed_radps))
         return self.current["wheel_torque_nm"]
 
+    def mark_application(self):
+        self.expire()
+        self.applied_ns = self.clock()
+        if self.current and not self.latched and self.applied_ns >= self.deadline:
+            self.expire()
+
+    @property
+    def owner(self):
+        return "host-expiry-brake" if self.latched else ("governor" if self.current else "awaiting-first-command")
     def fields(self):
-        producer = "host-expiry-brake" if self.latched else ("governor" if self.current else "awaiting-first-command")
-        return dict(wheel_authority=producer, command_tick=self.last_tick if producer=="governor" else None,
-                    host_observation_ns=self.poses_clock[-1],host_actuation_ns=self.clock(),
-                    phase=self.current["phase"] if producer=="governor" else None)
+        return dict(wheel_authority=self.owner, command_tick=self.last_tick if self.owner=="governor" else None,
+                    host_observation_ns=self.poses_clock[-1],host_actuation_ns=self.applied_ns,
+                    phase=self.current["phase"] if self.owner=="governor" else None)
 
     def summary(self):
         if self.worker:

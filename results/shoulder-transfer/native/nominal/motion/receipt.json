@@ -1,0 +1,121 @@
+{
+  "schema": "loadwise-shoulder-transfer/1",
+  "run_id": "transfer-973d5f3c91f7114b",
+  "model": "scout-industrial-shoulder-v2",
+  "mode": "LIVE QNX",
+  "status": "PASS",
+  "policy": "registered-transfer",
+  "timestep_s": 0.001,
+  "physics": "Gazebo Sim 8 / DART",
+  "plant": {
+    "unloaded_mass_kg": 70.964,
+    "effective_translating_mass_kg": 75.464,
+    "upright_first_mass_moment_kg_m": 12.043750000012517,
+    "neutral_pitch_inertia_kg_m2": 3.8930180603377065,
+    "tire_radius_m": 0.12,
+    "gravity_mps2": 9.81,
+    "closed_loop_poles_per_s": [
+      -2.4,
+      -2.8,
+      -6.5,
+      -8.5
+    ],
+    "wheel_gains": [
+      -56.08580768624034,
+      -58.626648252073565,
+      -183.29710012734742,
+      -31.919735513739585
+    ],
+    "per_wheel_effort_limit_nm": 24.0,
+    "specimen_mass_kg": 1.0
+  },
+  "frames": 675,
+  "control_samples": 2700,
+  "plan_sha256": "afc8d71d49a372aece7da72482534c4670fdc1bb37f339bdba74b1009494aa75",
+  "source_sha256_lf": {
+    "sim/shoulder_transfer.py": "e88d55abb377e5bee9bc89c1aed202b6ba3e258323572cabe3eb5fa920a63061",
+    "sim/scout_shoulder_v2.py": "ed355ad741cca4222c459d9e7e521fcb4e6f75ad0605a8a2921257cac25d2d8a",
+    "sim/scout_industrial_pickup.py": "cbc3da0454d930598aadc52b91868b623dd07d2eafe3fd33b54ec39a163e5f97",
+    "gazebo_bridge/shoulder_transfer.py": "5755bb1852989889cd6f6bdcd3f086e917fb329221c8ab001e95d0b61a9e4449",
+    "gazebo_bridge/scout_shoulder_control.py": "34fe68f8e35ff5c16df8288b623365bc0c0614b521d2d741e1b854ed15f42229",
+    "gazebo_bridge/industrial_control.py": "a60cb97220311dd352dc24f9b1ed091397738179a25a2dc7300c6dda5e76acae",
+    "gazebo_bridge/scout_shoulder_pickup.py": "32a1c0258004d7b390e39bc35e101dd79102987702a25663d0675da3a89d3627",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/transfer_authority.py": "9a44cecf8dcd43caf9a0177aa1e942948192f1e9e581015a193972bfdf3cbf50"
+  },
+  "files_sha256": {
+    "actuation.ndjson.gz": "e50225ed0578f406f5f0ceb26a98e61db21af027b242e8f889a9cb7648a98e51",
+    "contact-packets.json.gz": "524aff074a246e0569aa0792c632a884b7e9c11ab78b1b2b4ac5e4aca1c3b139",
+    "contact-times.json.gz": "70ea7440904ee5fe7ae4822bcd81cfe3e0e630a98412417d438f6a001e97949f",
+    "control.ndjson.gz": "4c2f2a80ab30698d01c0fe284bd11dae4d21564ec8d789798ca53c89da0bfd6a",
+    "frames.ndjson.gz": "ebd1ed2f2383cd87ad0d6996b6a92dfec8fdfb0c973e9f84106d2a1745d39dd2",
+    "geometry.json": "5c75248cffe696e34d6e3bb4fc62572640b80b6b329def1d848c25443db87d30",
+    "world.sdf": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610"
+  },
+  "gates": {
+    "source_supported": true,
+    "bilateral_in_transit": true,
+    "clear_of_both_stations": true,
+    "completely_lifted": true,
+    "axle_carried": true,
+    "payload_transferred": true,
+    "independent_receiver_support": true,
+    "receiver_position": true,
+    "released_and_withdrawn": true,
+    "terminal_case_settled": true,
+    "never_hit_floor": true,
+    "balanced": true,
+    "wheels_supported": true
+  },
+  "metrics": {
+    "axle_transport_m": 0.8418550357958088,
+    "case_transport_m": 0.7203452330020399,
+    "axle_withdrawal_m": 0.1981970154385707,
+    "terminal_case_motion_m": 3.2630132063640284e-19,
+    "min_carry_clearance_m": 0.21765823507636062,
+    "bilateral_fraction": 1.0,
+    "receiver_only_fraction": 0.9900990099009901,
+    "final_case_xyz_m": [
+      -0.41534523300203985,
+      2.319142447192961e-14,
+      0.6499999917873946
+    ],
+    "peak_pitch_deg": 2.746801253238217,
+    "max_wheel_radius_error_m": 0.00020042315697771373,
+    "source_final_contact_s": 4.33,
+    "receiver_first_contact_s": 17.79,
+    "last_pad_contact_s": 20.071,
+    "grip_first_bilateral_s": 2.295
+  },
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:40:34) [MSC v.1944 64 bit (AMD64)]",
+  "physics_packages": {
+    "gz-sim8": [
+      "8.10.0",
+      "h11686cb_6"
+    ],
+    "gz-sim8-python": [
+      "8.10.0",
+      "py314h99d063a_6"
+    ],
+    "dartsim-cpp": [
+      "6.19.5",
+      "pl5321h4809f67_0"
+    ]
+  },
+  "git_revision": "0c2c0baa1623190c0399a379b0a6105ac3ec2747",
+  "dirty": true,
+  "physics_samples": 27000,
+  "authority": {
+    "lease_ms": 60,
+    "fault": false,
+    "accepted": 2700,
+    "rejected": {},
+    "latched": false,
+    "clock": "host monotonic_ns",
+    "intended_sim_per_wall": null,
+    "measured_sim_per_wall": 1.5350405858702216,
+    "max_scheduler_lateness_ms": null,
+    "fallback": "Independent per-wheel dissipative torque and last authorized finite arm targets; session reset required."
+  }
+}

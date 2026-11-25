@@ -79,7 +79,7 @@ def run(out,step,opened,authority=None):
     path=out/"world.sdf";path.write_bytes(world)
     scene=scene_from_world(world);scene["scenarios"]=["shoulder-transfer"];scene.pop("trajectory",None);save(out/"geometry.json",scene)
     fixture=gz.TestFixture(str(path.resolve()));monitor=ContactRecorder()
-    frames=[];samples=[];joints={};links={};efforts={};errors=[]
+    frames=[];samples=[];joints={};links={};efforts={};errors=[];applied_steps=[]
     arm_names=[key+"_"+side for side in ("l","r") for key in ("shoulder","deck_pivot","elbow","wrist_pitch","close")]
     cadence=round(.01/step)
     def advance(info,ecm):
@@ -115,6 +115,7 @@ def run(out,step,opened,authority=None):
                     torque=wheel_command(plant.config,axle,vx,pitch,omega,goal,goal_v)
                     efforts["left_drive"]=efforts["right_drive"]=torque
             if authority:
+                authority.mark_application()
                 lift,grip=authority.arm_targets
                 efforts.update(arm_forces(plant,arm,pitch,lift,grip))
                 for side in ("left_drive","right_drive"):
@@ -134,13 +135,24 @@ def run(out,step,opened,authority=None):
                 tick=n//cadence;samples.append(dict(tick=tick,time_s=t,**telemetry))
                 if tick%4==0:frames.append(dict(seq=len(frames)+1,time_s=t,session_id=rid,links=list(poses),poses=list(poses.values()),telemetry=telemetry))
             for k,value in efforts.items():joints[k].set_force(ecm,[value])
+            if authority:
+                applied_steps.append(dict(iteration=n,time_s=t,host_actuation_ns=authority.applied_ns,
+                    command_tick=None if authority.latched or not authority.current else authority.last_tick,
+                    wheel_authority=authority.owner, lift_fraction=lift,grip_fraction=grip,pitch_rad=pitch,
+                    arm_joint_state=arm,wheel_rates_radps=[joints[k].velocity(ecm)[0] for k in ("left_drive","right_drive")],
+                    applied_efforts=dict(efforts)))
         except Exception as exc:errors.append(exc)
     fixture.on_pre_update(advance);fixture.finalize()
     success=fixture.server().run(True,round(PLAN["duration_s"]/step)+1,False)
     raw=monitor.finish(out)
+    if authority:
+        # The complete original protobuf packets remain the independent contact oracle.
+        (out/"contacts.json").unlink()
     if errors:raise errors[0]
     assert success and len(samples)==round(PLAN["duration_s"]/.01) and len(frames)==len(samples)//4
     for k,rows in (("frames",frames),("control",samples)):save_rows(out/(k+".ndjson.gz"),rows)
+    if authority:
+        save_rows(out/"actuation.ndjson.gz",applied_steps)
     hits=pairs(raw["contacts"]);(out/"contact-times.json.gz").write_bytes(gzip.compress(json.dumps(hits,separators=(",",":")).encode(),mtime=0))
     gates,metrics=evaluate(samples,hits)
     receipt=dict(schema="loadwise-shoulder-transfer/1",run_id=rid,model=MODEL,mode=authority.mode if authority else "HOST REFERENCE",
@@ -149,7 +161,18 @@ def run(out,step,opened,authority=None):
                  plan_sha256=digest(DEST/"plan.json"),source_sha256_lf={k:source_sha256(ROOT/k) for k in SOURCES},
                  files_sha256={p.name:digest(p) for p in out.iterdir() if p.is_file()},gates=gates,metrics=metrics)
     if authority:
-        receipt.update(authority=authority.summary(),policy="registered-transfer",source_sha256_lf={**receipt["source_sha256_lf"],
+        import platform
+        import sys
+        import subprocess
+        packages={}
+        for pattern in ("gz-sim8-*.json","dartsim-cpp-*.json","gz-physics7-*.json"):
+            for file in (Path(sys.prefix)/"conda-meta").glob(pattern):
+                package=json.loads(file.read_bytes())
+                packages[package["name"]]=[package["version"],package["build"]]
+        git=lambda *args:subprocess.check_output(["git",*args],cwd=ROOT,text=True).strip()
+        receipt.update(host_os=platform.platform(),python=sys.version,physics_packages=packages,
+            git_revision=git("rev-parse","HEAD"),dirty=bool(git("status","--porcelain","--untracked-files=no")),
+            physics_samples=len(applied_steps),authority=authority.summary(),policy="registered-transfer",source_sha256_lf={**receipt["source_sha256_lf"],
             "gazebo_bridge/transfer_authority.py":source_sha256(ROOT/"gazebo_bridge/transfer_authority.py")})
     save(out/"receipt.json",receipt)
     print(json.dumps({k:receipt[k] for k in ("run_id","status","policy","gates","metrics")}),flush=True)
