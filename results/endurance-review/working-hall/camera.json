@@ -1,0 +1,532 @@
+{
+  "hall": {
+    "seq": 273,
+    "time_s": 5.44,
+    "native_reply": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 273 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0.003471506102351122 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "reason": "ROLLING_PASS",
+    "clearance_m": 0.45201421620838467,
+    "a_speed_mps": 1.0499999997349885,
+    "b_speed_mps": 1.0333823644309241,
+    "a_state": "main-through",
+    "b_state": "bay-through",
+    "pose_sha256": "3d9ecf8c8737b5138eaf519bfae446745165c28d4816f0d98121a854c2ce0172",
+    "file": "hall.jpg",
+    "sha256": "28f5d1dda80781ec37489453135a0c5fb6defdf40b70cf28669f866e110af959",
+    "width": 3840,
+    "height": 2160,
+    "camera": {
+      "seq": 273,
+      "eye_m": [
+        -3.85,
+        -1.81,
+        1.32
+      ],
+      "target_m": [
+        0.95,
+        0.45,
+        1.03
+      ],
+      "focal_mm": 24.0,
+      "world_matrix": [
+        [
+          0.42597857243894727,
+          -0.904733251197764,
+          0.0,
+          0.0
+        ],
+        [
+          0.049379880512288574,
+          0.02324969374120254,
+          0.9985094286693202,
+          0.0
+        ],
+        [
+          -0.9033846817516161,
+          -0.42534362099138595,
+          0.05457949118916014,
+          0.0
+        ],
+        [
+          -3.85,
+          -1.8100000000000003,
+          1.3200000000000003,
+          1.0
+        ]
+      ],
+      "aperture_mm": 36.0
+    },
+    "vehicle_screen_bounds": {
+      "a": [
+        [
+          0.43179352641672897,
+          0.6426664884948413
+        ],
+        [
+          0.5834757975335384,
+          0.8485043885750021
+        ]
+      ],
+      "b": [
+        [
+          0.6194502222559802,
+          0.6673943708367327
+        ],
+        [
+          0.7678044290205814,
+          0.9184013446016002
+        ]
+      ]
+    },
+    "worst_transform_error": 1.954588935149104e-09,
+    "applied_link_count": 18,
+    "samples_setting": 416,
+    "render_wall_s": 43.17792260000715,
+    "mean_rgb": [
+      126.16858024691358,
+      123.97986882716049,
+      110.59426697530864
+    ]
+  },
+  "carriers": {
+    "seq": 286,
+    "time_s": 5.7,
+    "native_reply": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 286 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+    "reason": "ROLLING_PASS",
+    "clearance_m": 0.4786001097984131,
+    "a_speed_mps": 1.0499999999093566,
+    "b_speed_mps": 1.0386793756303192,
+    "a_state": "main-through",
+    "b_state": "bay-through",
+    "pose_sha256": "a57e8c94de26fcced90604af8a2e697467b499f7601ae3f7627e45fb7342e747",
+    "file": "carriers.jpg",
+    "sha256": "4b052036265931d9549349b19574bdc203063a434dd2b81465f963f4a5e0777d",
+    "width": 3840,
+    "height": 2160,
+    "camera": {
+      "seq": 286,
+      "eye_m": [
+        -2.32,
+        -1.72,
+        0.64
+      ],
+      "target_m": [
+        0.18,
+        -0.76,
+        0.225
+      ],
+      "focal_mm": 38.0,
+      "world_matrix": [
+        [
+          0.35847857436889446,
+          -0.9335379540856628,
+          0.0,
+          0.0
+        ],
+        [
+          0.1429614408088903,
+          0.054897193270613875,
+          0.9882045965349762,
+          0.0
+        ],
+        [
+          -0.9225264972673095,
+          -0.3542501749506468,
+          0.15313939854637335,
+          0.0
+        ],
+        [
+          -2.3200000000000007,
+          -1.7200000000000002,
+          0.6400000000000001,
+          1.0
+        ]
+      ],
+      "aperture_mm": 36.0
+    },
+    "vehicle_screen_bounds": {
+      "a": [
+        [
+          0.09612157265580995,
+          0.3145906998248217
+        ],
+        [
+          0.46735831883560086,
+          0.6650225829657485
+        ]
+      ],
+      "b": [
+        [
+          0.3935151840350692,
+          0.3491889177263775
+        ],
+        [
+          0.8380545621092987,
+          0.9705039568363144
+        ]
+      ]
+    },
+    "worst_transform_error": 1.7935866326868055e-08,
+    "applied_link_count": 18,
+    "samples_setting": 512,
+    "render_wall_s": 46.09843509999337,
+    "mean_rgb": [
+      114.78873456790123,
+      116.59530864197531,
+      108.03985339506173
+    ]
+  },
+  "schema": "loadwise-working-hall-studio/1",
+  "mode": "RECORDED REPLAY",
+  "run_id": "traffic-0b5646146d8b1bcc",
+  "model_id": "endurance-v2",
+  "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+  "source": "results/endurance-v2/traffic/rolling-pass",
+  "profile": "low_centered",
+  "guest": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "source_files_sha256": {
+    "trace.csv": "d64e4e10fced75acb2c48ae6f3dc1a60505acb421a2caa1d60d5ab0bf38aba05",
+    "poses.json.gz": "ef96744227ba9062cede5b12f1b5c8f7c78c4c13fc99e5f9fd330df77545121c",
+    "world.sdf": "1cdb7cf648fe5fc866ba2efed91510b561e95427cd844c4dd30ebb7562ae13e9",
+    "trial.json": "55734f3dd8814bf19b257ab789dcaa48b48c0e6a521043612a37987034ff792a",
+    "receipt.json": "626cdec2a2dc1e582bfbf20f66f9fd52cc7f81335a953d9a30d85a12e21df70f",
+    "exchange.ndjson.gz": "e7c7d9945d4351470e5dc9e15e772aba60fc5053e62e5c1f9e1a1ae69fad92d2"
+  },
+  "original_media_sha256": "83c2e174e4d6830a6cff3b8f57e67cd1a2e43b4f45549a18b076c726ddd26b17",
+  "code_sha256_lf": {
+    "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553",
+    "sim/endurance.py": "a973c70f32a8a4042571852eb23960964634c1316e8c1def5727013bf0da5761",
+    "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+    "isaac_bridge/endurance_scene.py": "06282775e6e5cf988a8e82d4da379e877c2fb6446254e1633ba97d59a899800f",
+    "isaac_bridge/capture_endurance.py": "2c799d712de48f91724cb1a9c4e7c59ccf598613419fe485acae5e21cdaff943",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "isaac_bridge/lifting_hardware.py": "5cb37ca7b7410a9c722e7f1512821c75a6e05f3677c8b444fa6b86b5298a27ac",
+    "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "operator_ui/export_studio_assets.py": "bdc1f47ef3746a4a145641300ce526a19495088e7aed7453a6e1ea9c221f17fc",
+    "results/replay-cameras/industrial/gallery.json": "29cd921d6c2d873b7022886183e8ddbce26bfcc8d443b3134da7f556384a2c64",
+    "isaac_bridge/capture_factory_pass.py": "474e1652a4b9a8c41a7175ec4d20ab7f0907f7b6d91983e5aa9e230e3c0442ec",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/working_hall.py": "ae5d851ff67ef8a8c412aa810b30ae4b461b18d6d40cffe9d0119f11bf63e0ba",
+    "isaac_bridge/working_hall_vehicles.py": "0ed4dce941e918033ffeb6effabb11b668d7400c4abd1502c2018cb2a13655dd",
+    "isaac_bridge/capture_working_hall.py": "b8e7601ffbf1e5574e02cea8b7eee21c0d8860e846ff7dbb4370badd57ddedcc"
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "native_role": "QNX selected lane reservations and speed caps. Gazebo applied steering and wheel effort.",
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB",
+  "plant_optics": {
+    "units": "m",
+    "up_axis": "Z",
+    "root": "/World/WorkingHall",
+    "dimensions_m": [
+      21.0,
+      11.2,
+      5.66
+    ],
+    "authored_parts": {
+      "Building": 342,
+      "PalletStores": 2144,
+      "RollerInduction": 229
+    },
+    "mode": "Optical surroundings of the recorded flat passing fixture",
+    "stationary_equipment": [
+      "selective pallet rack",
+      "roller induction conveyor",
+      "inspection arch",
+      "drive cabinet"
+    ],
+    "surface_assets": [
+      "assets/factory-optics/concrete_floor_02_diff_1k.jpg",
+      "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg",
+      "assets/factory-optics/plywood_diff_1k.jpg",
+      "assets/factory-optics/workcell-print/aisle1.png",
+      "assets/factory-optics/workcell-print/aisle3.png",
+      "assets/factory-optics/workcell-print/bin.png",
+      "assets/factory-optics/workcell-print/freight.png",
+      "assets/factory-optics/workcell-print/line.png",
+      "assets/factory-optics/workcell-print/parts.png",
+      "assets/factory-optics/workcell-print/sealed-roughness.png",
+      "assets/factory-optics/workcell-print/sealed-slab.jpg"
+    ]
+  },
+  "carrier_optics": {
+    "a": {
+      "model_id": "endurance-v2",
+      "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "identifier": "a",
+      "profile": "low_centered",
+      "optical_source": "isaac_bridge/endurance_vehicle.py",
+      "optical_source_sha256_lf": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+      "finish_manifest_sha256": "c0946e56026596ba9d3253fc1101caa7f8ace2da8c31ef91fd3d784a6f6341fe",
+      "moving_links": [
+        "base",
+        "knuckle_fl",
+        "wheel_fl",
+        "knuckle_fr",
+        "wheel_fr",
+        "knuckle_rl",
+        "wheel_rl",
+        "knuckle_rr",
+        "wheel_rr"
+      ],
+      "tire_radius_m": 0.1,
+      "tire_width_m": 0.066,
+      "guard_inner_radius_m": 0.108,
+      "restraint_anchors_m": [
+        [
+          -0.197,
+          -0.191,
+          0.26
+        ],
+        [
+          -0.197,
+          0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          -0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          0.191,
+          0.26
+        ]
+      ],
+      "cargo_mass_kg": 30.0,
+      "covered_original_parts": [
+        "wheel_fl/Rotating/TubelessCarcass",
+        "wheel_fl/Rotating/DirectionalCrown",
+        "wheel_fl/Rotating/Sidewall",
+        "knuckle_fl/PressedGuard",
+        "wheel_fr/Rotating/TubelessCarcass",
+        "wheel_fr/Rotating/DirectionalCrown",
+        "wheel_fr/Rotating/Sidewall",
+        "knuckle_fr/PressedGuard",
+        "wheel_rl/Rotating/TubelessCarcass",
+        "wheel_rl/Rotating/DirectionalCrown",
+        "wheel_rl/Rotating/Sidewall",
+        "knuckle_rl/PressedGuard",
+        "wheel_rr/Rotating/TubelessCarcass",
+        "wheel_rr/Rotating/DirectionalCrown",
+        "wheel_rr/Rotating/Sidewall",
+        "knuckle_rr/PressedGuard",
+        "base/CargoFixture/TransitCase/AssetPlate0",
+        "base/CargoFixture/TransitCase/MassStamp0",
+        "base/CargoFixture/TransitCase/AssetPlate1",
+        "base/CargoFixture/TransitCase/MassStamp1"
+      ],
+      "added_meshes": 122,
+      "metric_mapped_meshes": 96
+    },
+    "b": {
+      "model_id": "endurance-v2",
+      "model_sha256": "fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "identifier": "b",
+      "profile": "low_centered",
+      "optical_source": "isaac_bridge/endurance_vehicle.py",
+      "optical_source_sha256_lf": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+      "finish_manifest_sha256": "c0946e56026596ba9d3253fc1101caa7f8ace2da8c31ef91fd3d784a6f6341fe",
+      "moving_links": [
+        "base",
+        "knuckle_fl",
+        "wheel_fl",
+        "knuckle_fr",
+        "wheel_fr",
+        "knuckle_rl",
+        "wheel_rl",
+        "knuckle_rr",
+        "wheel_rr"
+      ],
+      "tire_radius_m": 0.1,
+      "tire_width_m": 0.066,
+      "guard_inner_radius_m": 0.108,
+      "restraint_anchors_m": [
+        [
+          -0.197,
+          -0.191,
+          0.26
+        ],
+        [
+          -0.197,
+          0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          -0.191,
+          0.26
+        ],
+        [
+          0.056999999999999995,
+          0.191,
+          0.26
+        ]
+      ],
+      "cargo_mass_kg": 30.0,
+      "covered_original_parts": [
+        "wheel_fl/Rotating/TubelessCarcass",
+        "wheel_fl/Rotating/DirectionalCrown",
+        "wheel_fl/Rotating/Sidewall",
+        "knuckle_fl/PressedGuard",
+        "wheel_fr/Rotating/TubelessCarcass",
+        "wheel_fr/Rotating/DirectionalCrown",
+        "wheel_fr/Rotating/Sidewall",
+        "knuckle_fr/PressedGuard",
+        "wheel_rl/Rotating/TubelessCarcass",
+        "wheel_rl/Rotating/DirectionalCrown",
+        "wheel_rl/Rotating/Sidewall",
+        "knuckle_rl/PressedGuard",
+        "wheel_rr/Rotating/TubelessCarcass",
+        "wheel_rr/Rotating/DirectionalCrown",
+        "wheel_rr/Rotating/Sidewall",
+        "knuckle_rr/PressedGuard",
+        "base/CargoFixture/TransitCase/AssetPlate0",
+        "base/CargoFixture/TransitCase/MassStamp0",
+        "base/CargoFixture/TransitCase/AssetPlate1",
+        "base/CargoFixture/TransitCase/MassStamp1"
+      ],
+      "added_meshes": 122,
+      "metric_mapped_meshes": 96
+    }
+  },
+  "lighting": {
+    "environment": "assets/factory-optics/machine_shop_01_1k.hdr",
+    "environment_intensity": 115.0,
+    "sun": {
+      "eye_m": [
+        -3.25,
+        -5.36,
+        4.0
+      ],
+      "target_m": [
+        0.3,
+        -0.18,
+        0
+      ],
+      "intensity": 870.0,
+      "angle_deg": 2.2
+    },
+    "rectangles": [
+      {
+        "name": "NorthClerestory",
+        "position_m": [
+          0.4,
+          2.9,
+          4.05
+        ],
+        "target_m": [
+          -0.1,
+          -0.65,
+          0.22
+        ],
+        "width_m": 4.8,
+        "height_m": 0.95,
+        "intensity": 6200.0,
+        "color_rgb": [
+          0.81,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "name": "WestWindow",
+        "position_m": [
+          -3.9,
+          -3.1,
+          3.1
+        ],
+        "target_m": [
+          0.28,
+          -0.65,
+          0.24
+        ],
+        "width_m": 3.2,
+        "height_m": 1.05,
+        "intensity": 8100.0,
+        "color_rgb": [
+          1.0,
+          0.91,
+          0.79
+        ]
+      },
+      {
+        "name": "ReceivingTasks",
+        "position_m": [
+          4.9,
+          1.8,
+          3.54
+        ],
+        "target_m": [
+          5.1,
+          2.56,
+          0.43
+        ],
+        "width_m": 1.84,
+        "height_m": 1.1,
+        "intensity": 9500.0,
+        "color_rgb": [
+          1.0,
+          0.94,
+          0.85
+        ]
+      },
+      {
+        "name": "DriveFill",
+        "position_m": [
+          1.63,
+          -2.63,
+          1.62
+        ],
+        "target_m": [
+          0.15,
+          -0.73,
+          0.21
+        ],
+        "width_m": 1.35,
+        "height_m": 1.05,
+        "intensity": 2500.0,
+        "color_rgb": [
+          0.8,
+          0.88,
+          1.0
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "rendermode": "PathTracing",
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 9,
+    "pathtracing/optixDenoiser/enabled": true,
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 210.0,
+    "post/tonemap/whitepoint": 6100.0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "post/aa/op": 0
+  },
+  "barriers": 6,
+  "optical_assets_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8",
+    "assets/factory-optics/workcell-print/aisle1.png": "20758f612bd7fbe4e9f831f98c84bba866fcaac0f45115430c950993da213ecd",
+    "assets/factory-optics/workcell-print/aisle3.png": "684317dd70399bc51796e29a8f0b30996365da58a48efa06c6315f97f37905f1",
+    "assets/factory-optics/workcell-print/bin.png": "558329575d903c1ede70058ac4fe440829ed455aecb952fff33e2f44065960f1",
+    "assets/factory-optics/workcell-print/freight.png": "9bed447d9584c89bf6654d37a5fa9188b502a036e65c037bd5730d2b245448ee",
+    "assets/factory-optics/workcell-print/line.png": "5f9a8dd9527c0b5f365b00bf41b16602bd3ac87b8a91d72f8a618ecd0f505a6e",
+    "assets/factory-optics/workcell-print/parts.png": "fb63865b41fa998fb37c376068273a11c778c46e4445d5ff4db492faf7b0d417",
+    "assets/factory-optics/workcell-print/sealed-roughness.png": "93f9496e66a3dcec85fc845fa409c31f99164ab3dec85c0c3ac2d514ae691665",
+    "assets/factory-optics/workcell-print/sealed-slab.jpg": "4f09296ce395cd1ef3a68dd13bc5cc620271a0b3cfc4ec9957913f57de123ef0"
+  }
+}
