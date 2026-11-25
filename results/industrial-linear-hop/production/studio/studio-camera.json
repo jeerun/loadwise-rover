@@ -1,0 +1,413 @@
+{
+  "hero": {
+    "seq": 150,
+    "time_s": 6.0,
+    "telemetry": {
+      "t": 6.0,
+      "phase": "retract",
+      "x_m": 0.007836487407326733,
+      "vx_mps": -0.0026534028564482934,
+      "pitch_deg": -0.007875532283267416,
+      "minimum_collider_z_m": -7.2192482408750536e-09,
+      "min_tire_z_m": -7.2192482408750536e-09,
+      "min_foot_z_m": 0.09491448389507043,
+      "slider_m": [
+        0.00207836151645921,
+        0.0020783615164592082
+      ],
+      "slider_rate_mps": [
+        -4.3839033618542356e-10,
+        -4.3839043853410864e-10
+      ],
+      "slider_force_n": [
+        -10.807479846132761,
+        -10.807479846132743
+      ],
+      "mechanical_power_w": [
+        4.737894723063331e-09,
+        4.7378958291946745e-09
+      ],
+      "wheel_torque_nm": 0.015540772228092217
+    },
+    "pose_sha256": "5fdb5d9b729e10ac2987d824c277f44a45a671db4d8ce019a6765dcf2280b026",
+    "file": "hero.jpg",
+    "sha256": "c38a1d5fb7e179a717c48e76c79bb9087eccd0aba3b3a52f5ce1e16874bf6bd3",
+    "width": 3840,
+    "height": 2160,
+    "samples_setting": 512,
+    "render_wall_s": 49.42431820000638,
+    "full_vehicle_screen_bounds": [
+      [
+        0.2804749212540868,
+        0.11334594024553146
+      ],
+      [
+        0.7279937610291958,
+        0.9061739459466718
+      ]
+    ],
+    "camera": {
+      "eye_m": [
+        1.72,
+        -1.94,
+        0.42
+      ],
+      "target_m": [
+        0.02,
+        0,
+        0.368
+      ],
+      "focal_length_mm": 51.0,
+      "world_matrix": [
+        [
+          0.7520961849364322,
+          0.6590533579339869,
+          -1.734723475976806e-18,
+          0.0
+        ],
+        [
+          -0.013283341761782213,
+          0.015158637069327938,
+          0.9997968636447303,
+          -0.0
+        ],
+        [
+          0.658919480236928,
+          -0.7519434068586119,
+          0.020155184101364854,
+          0.0
+        ],
+        [
+          1.72,
+          -1.9399999999999997,
+          0.41999999999999993,
+          1.0
+        ]
+      ],
+      "horizontal_aperture_mm": 36.0,
+      "vertical_aperture_mm": 20.25
+    }
+  },
+  "detail": {
+    "seq": 150,
+    "time_s": 6.0,
+    "telemetry": {
+      "t": 6.0,
+      "phase": "retract",
+      "x_m": 0.007836487407326733,
+      "vx_mps": -0.0026534028564482934,
+      "pitch_deg": -0.007875532283267416,
+      "minimum_collider_z_m": -7.2192482408750536e-09,
+      "min_tire_z_m": -7.2192482408750536e-09,
+      "min_foot_z_m": 0.09491448389507043,
+      "slider_m": [
+        0.00207836151645921,
+        0.0020783615164592082
+      ],
+      "slider_rate_mps": [
+        -4.3839033618542356e-10,
+        -4.3839043853410864e-10
+      ],
+      "slider_force_n": [
+        -10.807479846132761,
+        -10.807479846132743
+      ],
+      "mechanical_power_w": [
+        4.737894723063331e-09,
+        4.7378958291946745e-09
+      ],
+      "wheel_torque_nm": 0.015540772228092217
+    },
+    "pose_sha256": "5fdb5d9b729e10ac2987d824c277f44a45a671db4d8ce019a6765dcf2280b026",
+    "file": "drive-detail.jpg",
+    "sha256": "405b018fe2f7b46349e9b560ab2dc598e7f0f6f0a57599284d6fad2a6f2815bb",
+    "width": 3840,
+    "height": 2160,
+    "samples_setting": 576,
+    "render_wall_s": 40.70612930000061,
+    "full_vehicle_screen_bounds": [
+      [
+        -0.24559935254315468,
+        -1.1264365739218074
+      ],
+      [
+        0.6998001224971137,
+        0.9061791653780967
+      ]
+    ],
+    "camera": {
+      "eye_m": [
+        -0.89,
+        -0.95,
+        0.165
+      ],
+      "target_m": [
+        0.012,
+        -0.32,
+        0.165
+      ],
+      "focal_length_mm": 53.0,
+      "world_matrix": [
+        [
+          0.5726080312388355,
+          -0.8198292764721108,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.8198292764721108,
+          -0.5726080312388355,
+          0.0,
+          0.0
+        ],
+        [
+          -0.8899999999999999,
+          -0.95,
+          0.165,
+          1.0
+        ]
+      ],
+      "horizontal_aperture_mm": 36.0,
+      "vertical_aperture_mm": 20.25
+    }
+  },
+  "schema": "loadwise-grounded-product-studio/1",
+  "mode": "HOST REFERENCE",
+  "run_id": "linear-hop-9526490bf9850b00",
+  "source": "results/industrial-linear-hop/active-1ms",
+  "physical_model": "industrial-scout-linear-foot-v1",
+  "source_files_sha256": {
+    "contact-packets.json.gz": "f5dd3512a89f87d6cc5ed0a7c2d9c198a900e1b5c92bdd58cad531539408c09e",
+    "control.ndjson.gz": "4600f04d4a7cabe19b45aa35b9a8ff5f5f2099e220e4c0765274fdd8ab50df98",
+    "frames.ndjson.gz": "7e0a2db60fe6b2a0d8fb93d4798b2a9772ddc6a6a2f858421e29c37d104aea23",
+    "geometry.json": "ea726bebf808abd7efc7b61189376c6cee88e9bbcd910e964e484b057047fe0a",
+    "world.sdf": "694a44f33bc128bb30d1b08a8e5ab9cec19d66890fe0d95fd2d438db467ecbed"
+  },
+  "mechanism_sha256": "6f9660fdbd0577d66ef8aa178bf18e5688849b0e490d16024f985fe3a0e3e6bb",
+  "comparison_receipt_sha256": "c0d163dc4eb80f1910d77507791c59eba0541ed260951f56d0d9ebae1b9688ba",
+  "material_receipt_sha256": "c0946e56026596ba9d3253fc1101caa7f8ace2da8c31ef91fd3d784a6f6341fe",
+  "material_receipt": "assets/factory-optics/rover-finish-v1/materials.json",
+  "bound_mesh_batches": {
+    "pivot1": 8,
+    "pivot0": 6,
+    "pivot4": 8,
+    "pivot5": 8,
+    "pivot6": 8,
+    "charcoal": 2,
+    "iron": 5,
+    "rim": 3,
+    "graphite": 3,
+    "silver": 5,
+    "brass": 3,
+    "pivot2": 4,
+    "pivot3": 4,
+    "service": 1,
+    "shoe": 3,
+    "ceramic": 3,
+    "inlay": 1,
+    "ivory": 1
+  },
+  "tire_contacts": {
+    "right": {
+      "time_s": 6.0,
+      "left_collision": "ground::floor::ground",
+      "right_collision": "balance_scout::right::tire",
+      "contact_points": 2
+    },
+    "left": {
+      "time_s": 6.0,
+      "left_collision": "ground::floor::ground",
+      "right_collision": "balance_scout::left::tire",
+      "contact_points": 2
+    }
+  },
+  "code_sha256_lf": {
+    "isaac_bridge/capture_scout_grip.py": "358eb81aa3d36fa28ff7ffb585e3f15f48cd100495c7cc86e15e355a4b930c28",
+    "isaac_bridge/grip_photo_cell.py": "3c1acb71078a53e94b9f8dc65c23749adda1eab6144c587a904170be1f729a5b",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/factory_survey_mesh.py": "3f84b550ad4ba15e60ca2c684cf7cc0a221d9e869216fbe9e4700c3434b8ae44",
+    "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "operator_ui/bake_industrial_scout.py": "7189bdac08d0d4aec0d92c220122274e66e0f2861ff97ccd30fc9334de48fb60",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/scout_factory_station.py": "16246c634c2152f60cf9f8d942240c34f8dbc8661b65d2afcf928fbbc90a0890",
+    "isaac_bridge/capture_recovery_contact.py": "f8e5c8682b8dd85d6b3a45a0b683fe4c729ffe91f59829a55b677518e536c217",
+    "isaac_bridge/industrial_shoulder_lighting.py": "226e0204864cfc50de148ef887d9c8cac7e514d6a32fe6406a4482e9f82b9b33",
+    "isaac_bridge/capture_hop_production.py": "c293f1143bae12c55eedd1a036afaa4dd0f053a7294261265d0d4e46518bf8b7",
+    "isaac_bridge/scout_material_studio.py": "76f54c98375978b1918e0098f30d537140a63b1e440fea7e638d32cb7a23836e",
+    "isaac_bridge/capture_grounded_scout.py": "e31ccc9710c50fb2b703ae2355a6eae0eea8feec95ff77c53cc83be1bca0f3be",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920"
+  },
+  "static_assets_sha256": {
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/machine_shop_01_1k.hdr": "0c4b0aef41f93bd9f3ab598e8ca87c46813b67505d49331d42c86fde0f8d6b63",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"
+  },
+  "renderer": "Isaac Sim 6.2 PathTracing",
+  "settings": {
+    "rendermode": "PathTracing",
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 9,
+    "pathtracing/optixDenoiser/enabled": true,
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 225.0,
+    "post/tonemap/whitepoint": 5900.0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "post/aa/op": 0
+  },
+  "lights": {
+    "shop_probe_intensity": 270.0,
+    "lamps": [
+      {
+        "name": "Window",
+        "position_m": [
+          1.62,
+          -1.7,
+          2.38
+        ],
+        "width_m": 1.65,
+        "height_m": 1.09,
+        "intensity": 13600.0,
+        "linear_rgb": [
+          1.0,
+          0.945,
+          0.864
+        ],
+        "target_m": [
+          0.01,
+          0,
+          0.28
+        ]
+      },
+      {
+        "name": "SkyBounce",
+        "position_m": [
+          1.45,
+          0.94,
+          0.89
+        ],
+        "width_m": 0.72,
+        "height_m": 1.22,
+        "intensity": 3700.0,
+        "linear_rgb": [
+          0.762,
+          0.877,
+          1.0
+        ],
+        "target_m": [
+          0.05,
+          0,
+          0.24
+        ]
+      },
+      {
+        "name": "LongRim",
+        "position_m": [
+          -1.02,
+          0.66,
+          1.51
+        ],
+        "width_m": 0.244,
+        "height_m": 1.28,
+        "intensity": 13700.0,
+        "linear_rgb": [
+          1.0,
+          0.805,
+          0.62
+        ],
+        "target_m": [
+          -0.06,
+          0,
+          0.31
+        ]
+      },
+      {
+        "name": "BrakeStrip",
+        "position_m": [
+          -0.47,
+          -1.46,
+          0.506
+        ],
+        "width_m": 0.23,
+        "height_m": 1.05,
+        "intensity": 6200.0,
+        "linear_rgb": [
+          0.786,
+          0.897,
+          1.0
+        ],
+        "target_m": [
+          0,
+          -0.28,
+          0.15
+        ]
+      }
+    ],
+    "station": "Fixed spindle inspection bench behind the actual robot",
+    "kitting_bench_translation_m": [
+      1.4,
+      1.0,
+      0.0
+    ],
+    "kitting_bench_parts": 81
+  },
+  "scene": {
+    "eye_m": [
+      1.72,
+      -1.94,
+      0.42
+    ],
+    "target_m": [
+      0.02,
+      0,
+      0.368
+    ],
+    "horizontal_aperture_mm": 36.0,
+    "focal_length_mm": 51.0,
+    "links": [
+      "body",
+      "left",
+      "left_foot",
+      "lower_l",
+      "lower_r",
+      "pad_l",
+      "pad_r",
+      "right",
+      "right_foot",
+      "upper_l",
+      "upper_r",
+      "wrist_l",
+      "wrist_r"
+    ],
+    "link_material_batches": 83,
+    "instances": 401,
+    "optical_backdrop": {
+      "kind": "Optical maintenance cell",
+      "front_face_x_m": -0.534,
+      "nearest_physical_pickup_link": "/World/Rig/source",
+      "collision": false
+    },
+    "station": {
+      "name": "Line-side kitting and assembly",
+      "authored_geometry": "Original optical dressing",
+      "door_leaf_height_m": 2.016,
+      "work_surface_top_m": 0.9,
+      "bin_inside_width_m": 0.38,
+      "workstation_center_xy_m": [
+        -1.62,
+        3.62
+      ],
+      "floor_height_m": 0.0,
+      "observed_contact": "Gazebo raw source and robot"
+    }
+  },
+  "worst_transform_error": 0.0,
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49, 16303 MiB"
+}
