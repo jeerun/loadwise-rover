@@ -225,6 +225,9 @@ function select(slot,key="rack",update=true){
   words("supportMin",result.transferred?result.minimum_loaded_wheel_contact_count+" / 4":"—");
   words("clearance",result.transferred?(result.minimum_rack_clearance_while_lowering_m*1000).toFixed(1)+" mm":"—");
   words("placementError",result.transferred?(result.receiver_center_error_m*1000).toFixed(1)+" mm":"—");
+  const chart=rackElement("stabilityPlot");
+  chart.hidden=!selected.stability;
+  if(selected.stability)chart.href=selected.stability.url;else chart.removeAttribute("href");
   rackElement("fleet").href="Pallet-Fleet.html?section=F&carton="+encodeURIComponent(selected.id);
   wholeRack();return show(key,undefined,update);
 }

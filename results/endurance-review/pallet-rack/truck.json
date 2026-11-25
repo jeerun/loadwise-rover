@@ -1,0 +1,41 @@
+{
+  "schema": "loadwise-rack-truck-mesh/1",
+  "source_sha256_lf": {
+    "isaac_bridge/pallet_rack_optics.py": "b56bd4cd393fbf1afa355d9ac704798c524cbb037057a00e48b9d75e3fad4165",
+    "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+    "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "operator_ui/export_pallet_truck.py": "db03bb4f8fddff238bb42f4c8b961c58eeffea7ac62169aa89a242e65e57b525",
+    "gazebo_bridge/shipping_matrix_world.py": "a11b0a6a263a03f265108babe4eef6dada261e54309770418a346ef719c1e3db"
+  },
+  "links": [
+    "base",
+    "knuckle_fl",
+    "wheel_fl",
+    "knuckle_fr",
+    "wheel_fr",
+    "knuckle_rl",
+    "wheel_rl",
+    "knuckle_rr",
+    "wheel_rr",
+    "fork",
+    "mast_assembly"
+  ],
+  "visible_primitives": 194,
+  "draw_batches": 76,
+  "triangles": 64376,
+  "usd": [
+    0,
+    25,
+    11
+  ],
+  "surface_sha256": {
+    "assets/factory-optics/workcell-print/sealed-slab.jpg": "4f09296ce395cd1ef3a68dd13bc5cc620271a0b3cfc4ec9957913f57de123ef0",
+    "assets/factory-optics/workcell-print/sealed-roughness.png": "93f9496e66a3dcec85fc845fa409c31f99164ab3dec85c0c3ac2d514ae691665",
+    "assets/factory-optics/plywood_diff_1k.jpg": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+  },
+  "payload_sha256": "edd72a3e130a158baaa620c20dfe466f018c97aebfa965d7054292dca7540610",
+  "file_sha256": "07700a6b2b0b7afd4bb3c052e8eef1e721e7d8008bb9356d6e2c66488687c4a5"
+}

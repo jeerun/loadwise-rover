@@ -1,0 +1,6883 @@
+{
+  "schema": "loadwise-isolated-pallet-shutters/1",
+  "addresses": 30,
+  "shutters": 90,
+  "depth_match_tolerance_m": 0.035,
+  "independent_capture_processes": 30,
+  "rejected_controls": [
+    "foreign_sku",
+    "extra_deposit"
+  ],
+  "cases": {
+    "F-N1-L1-B1": {
+      "slot": "F-N1-L1-B1",
+      "run_id": "matrix-pick-2d767c6bb1fa374e",
+      "camera_sha256": "73eba56aac45698c74974f3e9d8a8fef73b704f760dfdd3e22cd45a18a99b43b",
+      "pid": 7444,
+      "process_start_utc_ns": 1795640849703472300,
+      "process_instance": "c51c6f4b88d2480380ef5bf3c889f266",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "4ebfd6eba93f985f4e41314d033169fd882c931f51d516a1ef364178814f3197",
+          "depth_sha256": "5bc847b92f6ccbcceda41c6f35bc08d22bf2ce9cd0f172af598c43b777322bbc",
+          "selected_surface": {
+            "rays": 497,
+            "face": 225,
+            "behind": 0,
+            "occluded": 272
+          },
+          "receiver_lanes": {
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "fb71b57d47e0d989151fba9c802c8ade1ae5b83ff0d66123e788f77701591463",
+          "depth_sha256": "43ab952f172fa9b02296ed13b468e05bb0986ee56a14af4af65cea5d81488c17",
+          "selected_surface": {
+            "rays": 551,
+            "face": 510,
+            "behind": 0,
+            "occluded": 41
+          },
+          "receiver_lanes": {
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "c61e5173f8652e890799d583185e04c5e890adebb9596afe67e7b3e5f85e9e84",
+          "depth_sha256": "7c025b7a3e4479b1248642e69d3afefad384290ba8ca0fc21267b8083b72d06c",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L1-B2": {
+      "slot": "F-N1-L1-B2",
+      "run_id": "matrix-pick-cb60b4730d536947",
+      "camera_sha256": "6d2551caf2a56538113dd32e07d5484e29d578572950e668a9fa3e6e7bcdb952",
+      "pid": 33120,
+      "process_start_utc_ns": 1795640741427929900,
+      "process_instance": "0ad431126a0f49ecbe192a1c4218a802",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "c362354c030cda9db1c5e3f5b9f2d82bfbf04bcc4bf67109612b1c8b131cac44",
+          "depth_sha256": "c4f017addff2d7b7a205cea1f2a6e6419015cde4660e21da212558a4056b1a42",
+          "selected_surface": {
+            "rays": 587,
+            "face": 332,
+            "behind": 0,
+            "occluded": 255
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "66aba430f1fb56ebfc59cafb7a7d58b67647b8f2b612f2878774a5b7866ff312",
+          "depth_sha256": "209c95b90b99bc9a5cac42642054e56c31e8a3636fe81f0ff478155bbe48ac36",
+          "selected_surface": {
+            "rays": 643,
+            "face": 596,
+            "behind": 0,
+            "occluded": 47
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "b5a27a8f0f2f6ef34afd9bf0bb92a14e757e064c4918a14e60b859c326d758ef",
+          "depth_sha256": "c410659ccbcb58fbb1b5c902342df992d925007a7a8459163c4cd3e65d19bdaf",
+          "selected_surface": {
+            "rays": 756,
+            "face": 756,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L1-B3": {
+      "slot": "F-N1-L1-B3",
+      "run_id": "matrix-pick-fc9fecc564734c33",
+      "camera_sha256": "b58ec380bed26f631be06dacda2054d552fad1ea05758d63d1b7e3507138df91",
+      "pid": 24392,
+      "process_start_utc_ns": 1795640815526864400,
+      "process_instance": "0674a435dd4e49b0b94d030e74b3f346",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "2b25537274c571d546808a512ea74bc61a56bc09b6550c2e47674a4e29b3cfc3",
+          "depth_sha256": "62b3e516762967dce0efeaf36aec86802d19f3c595bc3cfc6411c6a239e792cd",
+          "selected_surface": {
+            "rays": 497,
+            "face": 225,
+            "behind": 0,
+            "occluded": 272
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "461989f869e5dda911f38d47de0d2fb11c99ab23fa15c3ca0286d21af71eecec",
+          "depth_sha256": "50708775661cabbaf5853de835a12c361029d016848b1d0a795cc2b02c6b5c1d",
+          "selected_surface": {
+            "rays": 551,
+            "face": 510,
+            "behind": 0,
+            "occluded": 41
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "72c39b87cac7dcae6208de7b06ba18520355f6dac568397c0cfca7d29886bc1c",
+          "depth_sha256": "7d9d411ffe14f7eaf592afa6d376840d35adfe313b4171d9cd34f1b2d2528964",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L1-B4": {
+      "slot": "F-N1-L1-B4",
+      "run_id": "matrix-pick-b13816d978a26d53",
+      "camera_sha256": "8365b7311bb33fc4a05c8a2fc37a04fa1ad4809f14f5904227398c268c022158",
+      "pid": 65504,
+      "process_start_utc_ns": 1795640882870857700,
+      "process_instance": "5d098ce5b64b4a9496cf65493c0b0ef2",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "e576c13e9e7b6485da119be889d5dd84c5c1b8c4a608104677ca412c399be8d8",
+          "depth_sha256": "43d37774d7fb0a3d3242194d80df976ec49309d1e725f80d2152e67ec3662643",
+          "selected_surface": {
+            "rays": 587,
+            "face": 332,
+            "behind": 0,
+            "occluded": 255
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "f2adddb4493531d8404833fde48161ac7b4ffce66253fcfec1801ead6868972b",
+          "depth_sha256": "79d72efe41f049ce862e216d58420afb907578ccd3ca3f5b62d5180b54a926ff",
+          "selected_surface": {
+            "rays": 643,
+            "face": 596,
+            "behind": 0,
+            "occluded": 47
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "e6f801371b746f10d6b18b1c33f89df32464dc98248d1378617ffd362d37fc65",
+          "depth_sha256": "08b529fd354bf1e876c42906776ac2ff73e44f5a80a4e575a13fda6047856ac2",
+          "selected_surface": {
+            "rays": 756,
+            "face": 756,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 304,
+              "occluded": 29
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 363,
+              "occluded": 109
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L1-B5": {
+      "slot": "F-N1-L1-B5",
+      "run_id": "matrix-pick-70d0f8c84d2b3dcc",
+      "camera_sha256": "d6dc5ef891744c34545115cf0a3b7acf43b2ea66c8598aa19dd7147b9a064018",
+      "pid": 48464,
+      "process_start_utc_ns": 1795640927249512600,
+      "process_instance": "46a314473cf3438784a68ecc4a4b401f",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "b3afd5bf023a55a2943e062a1a82cd0329785553bc6e791f1940db97c946a56f",
+          "depth_sha256": "fb303db5a62c517d0cab4114c44feba4f92cfa72adfefb390059ea60719d2987",
+          "selected_surface": {
+            "rays": 497,
+            "face": 366,
+            "behind": 0,
+            "occluded": 131
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "91f6b4b90106f85eaaa841dde9191f70e5aefa5d6baa96a7327bb620b8a7dd98",
+          "depth_sha256": "727550ce1a873f7a8554bb13ef8743cdcd08da6a60cce61d335242c7a64c24da",
+          "selected_surface": {
+            "rays": 551,
+            "face": 510,
+            "behind": 0,
+            "occluded": 41
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "0c9d67d785960c2f74314cf2ceb2574e4c3274126df51fb089afded0e28c31d8",
+          "depth_sha256": "a7648b1be264e597bfdd51a469dfd282ae77ec8ab1caef8deffe0c140797223b",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 224,
+              "occluded": 54
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 354,
+              "occluded": 34
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L2-B1": {
+      "slot": "F-N1-L2-B1",
+      "run_id": "matrix-pick-644b908ee613e15d",
+      "camera_sha256": "3b7e1e594632acca535f3af613483005902023629241582b05d9ac12e41c552b",
+      "pid": 62292,
+      "process_start_utc_ns": 1795640968933185800,
+      "process_instance": "b5fe2c4f84374a7e9ef70cb9d6c68274",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "8f1f5780c0de3dbd027279509c9d40d76f4eefe1b7bfa0390b821f6962a28f54",
+          "depth_sha256": "4013020b9e0480f1a5cf3fc4bd1e9491a47a6039c2a1fde4c769dbd945048a1d",
+          "selected_surface": {
+            "rays": 458,
+            "face": 191,
+            "behind": 0,
+            "occluded": 267
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "07f3554ce6759c70e5ab207d0827208fb2efaca655bb8ef0417259f68bf30014",
+          "depth_sha256": "f2da349a591b5dcee2571e370aca8c383425f737d4e442fcd1c7560e303e030d",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "c39318f4756b0644c2c24c3a8cc2dec3332e80ebfa89ef7dfa7972cfaec59016",
+          "depth_sha256": "1dbb93bd96b895468ef675a26359ff5898b955ab3b26e7acd3947133e19cedda",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L2-B2": {
+      "slot": "F-N1-L2-B2",
+      "run_id": "matrix-pick-97dbf64e06d1f426",
+      "camera_sha256": "0e66e2cae75761848851f2416027c6bb1aac09b16089e6e2176c0dba3b617aac",
+      "pid": 59044,
+      "process_start_utc_ns": 1795641011847337300,
+      "process_instance": "f03df295796545698120e871c1b01de5",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "b71753b24bb81c42631e6ff5c7cd98ab77be1207ce8af1d6abf87537b23ce29a",
+          "depth_sha256": "d37dfa402d4b0f1c03c3f2e39056e5f0d00f6a352fe25faec18131846f1220dc",
+          "selected_surface": {
+            "rays": 563,
+            "face": 273,
+            "behind": 0,
+            "occluded": 290
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "13e3d361a6a9221643af0f711d10a35b122d001868fe09f5246cf2f9269e2596",
+          "depth_sha256": "7f8bd5288d1050ec77f6d3f90d15b196f5d9a8a2bdea02b4ee9a8885e831980b",
+          "selected_surface": {
+            "rays": 623,
+            "face": 561,
+            "behind": 0,
+            "occluded": 62
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "c30cffa0ff7cc1e6d9afeb5580d988b25298af1c1da8eff4bdafee5651e573a2",
+          "depth_sha256": "4a97816578c3a78ee866640aa79d992f72c250bef5ac01fd9bec68550f759e5e",
+          "selected_surface": {
+            "rays": 757,
+            "face": 757,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L2-B3": {
+      "slot": "F-N1-L2-B3",
+      "run_id": "matrix-pick-60951e4133a37063",
+      "camera_sha256": "3155bdf2e8f5849acd8d62c2c0d7a30a2ab7ae08e5e53e3df7953055c1bea320",
+      "pid": 71188,
+      "process_start_utc_ns": 1795641054443337400,
+      "process_instance": "33ccf25a216b47b98368ac169abbce79",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "0f811bec4a40334f0476e753a876c2031fbe2fdf29eacf2d147f06bae201e2f9",
+          "depth_sha256": "b6d9d4623e3c26fa7bff202f02b5a2e25fc584c02c9bd64a4e88813d22a7adfd",
+          "selected_surface": {
+            "rays": 458,
+            "face": 191,
+            "behind": 0,
+            "occluded": 267
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "1fc00be3946d810a4db48ae9b18d99327a57137e2bc87843ac1f4487f14f5bbe",
+          "depth_sha256": "88977cad79cf9745c97f0cdd0de34845f9c4c008a90df107d4323d0abe825fae",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "523a14f4345dfd5c587504985107304c39d450905e218622d48050ed5ccebcce",
+          "depth_sha256": "71623716de8d88ef181ec39cffbfaf467376123090395e860cac980b6d825209",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L2-B4": {
+      "slot": "F-N1-L2-B4",
+      "run_id": "matrix-pick-0ee51873c4d2ff06",
+      "camera_sha256": "235642fd38ee8eeea9bfeb114eb7fd1cc8329930586173d3acf3c817e8a4ebd6",
+      "pid": 61412,
+      "process_start_utc_ns": 1795641096991673000,
+      "process_instance": "3642374fbe894349b136b2ad69f3f58b",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "f09119b235a0edb2a7e188c361285658c9d4ef338b2206aa7ce9ae09dc0d27ba",
+          "depth_sha256": "6672d2641fd508e6f2c3167eb91ac79da36a0c4b27759a7c4e101881708bfccd",
+          "selected_surface": {
+            "rays": 563,
+            "face": 273,
+            "behind": 0,
+            "occluded": 290
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "a13e798494cd6e222ffab39957e5493cd421487085415cd031d2d31ae3d18b53",
+          "depth_sha256": "9a1b1c577890a13e7a0cd48d80fa18a44029934425337fb1d07c003535c4cdbe",
+          "selected_surface": {
+            "rays": 623,
+            "face": 561,
+            "behind": 0,
+            "occluded": 62
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "62d89cf464b926491e8d28f4f15e43511a732e8939252636bbe83c33235b3aab",
+          "depth_sha256": "487fe0095c9e9c2fb541cf816f064944f7d5691a1ade23b6970bbf64a8013323",
+          "selected_surface": {
+            "rays": 757,
+            "face": 757,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 304,
+              "occluded": 29
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 363,
+              "occluded": 109
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L2-B5": {
+      "slot": "F-N1-L2-B5",
+      "run_id": "matrix-pick-a6c26b7b4d092a10",
+      "camera_sha256": "df215df8d18dc23f3765658bad327b4f822efddf6f49c4c569a9f4df22ebe664",
+      "pid": 56696,
+      "process_start_utc_ns": 1795641139853417300,
+      "process_instance": "a8dba027c72046c99d6d7880c2bb4dc5",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "a96e3944c2d031b6915690833e075ec4b0871ecfe073d395e4d6802d92da57f3",
+          "depth_sha256": "d43710dd17018bee44d7ce26c00c29f99c1e276bb8e0e1cad0cf04586bdcc805",
+          "selected_surface": {
+            "rays": 458,
+            "face": 335,
+            "behind": 0,
+            "occluded": 123
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "26f476cd3e5781f39bddbc4eb91eb1e2d3669965997f5a1b2d1890e31fb7182c",
+          "depth_sha256": "a9c0ae9f90328b9f654d06420b3c92e2f01680e498b4d89f7858a9655d35bed8",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "d034fbdb1e5dd2ba8e2c2cf53cefaf3ad374dab36626948e1ca99aa45a357c64",
+          "depth_sha256": "ededf14cf4c84c7457ff5d82e0f6f90bbd706acc315af8cb45fb5ccf1cfef454",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 224,
+              "occluded": 54
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 354,
+              "occluded": 34
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L3-B1": {
+      "slot": "F-N1-L3-B1",
+      "run_id": "matrix-pick-e4433833590734cd",
+      "camera_sha256": "1baee387874aae37c1ae74da5287ecad57738f67c2baebb7ecdccc56c1ac1ef8",
+      "pid": 59264,
+      "process_start_utc_ns": 1795641182014211500,
+      "process_instance": "41b020d50f00471d94785bb8b634fe80",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "bbc72acb4abd4e0106e54ac6966d29c0e9cc24580412ae4156cf2d372ad89e5e",
+          "depth_sha256": "0b3ec685e92e773c174e74ea3fdffa910923a1b7dc8973a6d3ffd345b4175aed",
+          "selected_surface": {
+            "rays": 507,
+            "face": 167,
+            "behind": 0,
+            "occluded": 340
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "7cbae7b356960b532303c536f254edfa88ac8042ac2155f82b2c434267ea0874",
+          "depth_sha256": "a63b5c1d4a872a5fbbc2de287d65de536a74301df1c4a08715a2692ad448dd35",
+          "selected_surface": {
+            "rays": 597,
+            "face": 476,
+            "behind": 0,
+            "occluded": 121
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "45149d23699d73ab69596d8b322c56b44f1852e7413e1d7ac735b6d7d4f707fa",
+          "depth_sha256": "5deb80d4f576c5ba0c4e60c94b8f43ae20b73db4a0778c1a33ee775b29b3df49",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1855,
+              "face": 0,
+              "behind": 1855,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L3-B2": {
+      "slot": "F-N1-L3-B2",
+      "run_id": "matrix-pick-d3990b2bfc4b00ae",
+      "camera_sha256": "b83c875da5d8eb1a54756426f79d3544c3ee1ef9bc20ad4232a839abf4a26956",
+      "pid": 67056,
+      "process_start_utc_ns": 1795641224829779600,
+      "process_instance": "9a543fc1085840458175da60c76acde0",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "ef50e0218b8b46f57c14b4cd61cfc475091b51fda324e1ca08243fc93616bc2b",
+          "depth_sha256": "74ac1eee66c07af837f6a448042f64e6062eef38ce9ece29f3f1301277d4d73f",
+          "selected_surface": {
+            "rays": 612,
+            "face": 215,
+            "behind": 0,
+            "occluded": 397
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "1eb0b6736503f08292a0fcc461efb48fadbe8247b574be098a80d4ec16ca1890",
+          "depth_sha256": "84e348bc55852565532d29ce39b04fff353360e8731890e9dfb0919f183f6ec5",
+          "selected_surface": {
+            "rays": 698,
+            "face": 585,
+            "behind": 0,
+            "occluded": 113
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "5c5b947d17a4add0e259cafbdbdf52ea22dd17aa4eea7feaf15fe15749941bf0",
+          "depth_sha256": "54ba28597be0dff3a9a86ee42ae787fbe3a9453e44cd1a178b34eeb43e16b6ac",
+          "selected_surface": {
+            "rays": 756,
+            "face": 756,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B2": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 1310,
+              "face": 0,
+              "behind": 1310,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1603,
+              "face": 0,
+              "behind": 1603,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L3-B3": {
+      "slot": "F-N1-L3-B3",
+      "run_id": "matrix-pick-f8fbcd203c6ee5dc",
+      "camera_sha256": "fbf28f910e76e3df15daecd5d628679e6366add6deda9f8b206c036cea542a4a",
+      "pid": 52028,
+      "process_start_utc_ns": 1795641267500914400,
+      "process_instance": "ac718b0ca8744f2497e4e52ed171a500",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "a34aa1d3900619d610cd63ffb72bcd7a7f8fb8483970285b08961c15cba2e9db",
+          "depth_sha256": "1b142eae528492c03d23f539d7af4e140a296374d99a51ff1c2f4c4516d9247c",
+          "selected_surface": {
+            "rays": 507,
+            "face": 167,
+            "behind": 0,
+            "occluded": 340
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "56d0e4cd01b35df724a8d25a2cd186400de627876e82fbac3dc91493eb7c3366",
+          "depth_sha256": "c7d33f096367899d7247bbc9d712e6a3085d7dd3f0b82dfbb79562cfa78c6afd",
+          "selected_surface": {
+            "rays": 597,
+            "face": 476,
+            "behind": 0,
+            "occluded": 121
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "e82a92a3439397df4bfba0e39b92d2727cec420a0b7132f61c88c7d20ea5065e",
+          "depth_sha256": "43b79b9de91a1a9df88c6e0f6717fb701a96ce9db638035a5fc8a27702ca8a0d",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N1-B3": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 974,
+              "face": 0,
+              "behind": 974,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L3-B4": {
+      "slot": "F-N1-L3-B4",
+      "run_id": "matrix-pick-56a6a73ee5bb58bf",
+      "camera_sha256": "67ee29286d16ec6c71ef15dd146d5025aa1e4e4b89e714b0e3a2063da01020c8",
+      "pid": 63744,
+      "process_start_utc_ns": 1795641305811816500,
+      "process_instance": "d78735572e7d4461b49cb1adae7e76db",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "913f3051abc8383dcfea54224fe8e3872455ca228a5047b38a6302152bde2309",
+          "depth_sha256": "cd3ac9c03042d7a35fa35085b807f8d6eeaad2985c654ddbe291c9a20c27fa36",
+          "selected_surface": {
+            "rays": 612,
+            "face": 215,
+            "behind": 0,
+            "occluded": 397
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 744,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "04dc493595192148dec822fbb3c9409144feb933bd13c5cda250ca4d42dd1995",
+          "depth_sha256": "8a1d29df18f821e0a3d26bea8f10f7ae0c67399f5e95d3ba6fe1dc25b7ee63d1",
+          "selected_surface": {
+            "rays": 698,
+            "face": 585,
+            "behind": 0,
+            "occluded": 113
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 333,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 472,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 0,
+              "behind": 743,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "81944f10952519ec89ce62fe632542380f943fafb7a629fa1c743b7187d866a3",
+          "depth_sha256": "8b8a24bb867f9c525f3854c4916750c1f0f8d1dfa4583505e2d59970a556e508",
+          "selected_surface": {
+            "rays": 756,
+            "face": 756,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 333,
+              "face": 0,
+              "behind": 304,
+              "occluded": 29
+            },
+            "F-N1-B2": {
+              "rays": 472,
+              "face": 0,
+              "behind": 363,
+              "occluded": 109
+            },
+            "F-N1-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B4": {
+              "rays": 744,
+              "face": 744,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 831,
+              "face": 0,
+              "behind": 831,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 2136,
+              "face": 0,
+              "behind": 2136,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2642,
+              "face": 0,
+              "behind": 2642,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N1-L3-B5": {
+      "slot": "F-N1-L3-B5",
+      "run_id": "matrix-pick-62e2a67ec0d2a463",
+      "camera_sha256": "07b7dd813464c3bf879788ef7942003fade8dcbe4d39adf9c329acbe41eb229c",
+      "pid": 58048,
+      "process_start_utc_ns": 1795641342730235800,
+      "process_instance": "21aff26e612e4025af343100a6af698e",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "e3f4476c7307eacee51fafc01648528b13209c764af7880cde24a8c3ae77cb56",
+          "depth_sha256": "f6278903c6187f475616f606ab4c37045569b62781561aa2961d625de215a608",
+          "selected_surface": {
+            "rays": 507,
+            "face": 325,
+            "behind": 0,
+            "occluded": 182
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 634,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "24a783e669da9a0e9ae06e80fb49e8fe0b7b7b8dcc71b9b19396a19348af116e",
+          "depth_sha256": "ca9852ba7b406d3d1a15e6afd8f05979f647fe12a6649711ac0fdf489bbb2b2c",
+          "selected_surface": {
+            "rays": 597,
+            "face": 476,
+            "behind": 0,
+            "occluded": 121
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 278,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 388,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 0,
+              "behind": 631,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "6db16d43c1e307fdcbe52f85e6be3f0497affd51210b3ad0a24bb1204d9044e0",
+          "depth_sha256": "ca986c69b78988a23ba72b3544fe67a7a7dc67694f5fd40e6dd9a033e56109d4",
+          "selected_surface": {
+            "rays": 649,
+            "face": 649,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N1-B1": {
+              "rays": 278,
+              "face": 0,
+              "behind": 224,
+              "occluded": 54
+            },
+            "F-N1-B2": {
+              "rays": 388,
+              "face": 0,
+              "behind": 354,
+              "occluded": 34
+            },
+            "F-N1-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N1-B5": {
+              "rays": 634,
+              "face": 634,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 2456,
+              "face": 0,
+              "behind": 2456,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 2196,
+              "face": 0,
+              "behind": 2196,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L1-B1": {
+      "slot": "F-N2-L1-B1",
+      "run_id": "matrix-pick-7f87afdc98982be1",
+      "camera_sha256": "35d06327a7bd5d3a0cb5bc562537730c480ec7c5b549f00f8620455e857c56a1",
+      "pid": 65732,
+      "process_start_utc_ns": 1795641379519563100,
+      "process_instance": "0f68905789644158bb4a0483c435507f",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "7b39a60e6e3952225a533ce6f263331c247a317ed18b22fb274a80866f5c6dd8",
+          "depth_sha256": "313163c42d8000fe44d6f659af4109076cae8b3d54a0d4ed47537033ac3e7a38",
+          "selected_surface": {
+            "rays": 489,
+            "face": 359,
+            "behind": 0,
+            "occluded": 130
+          },
+          "receiver_lanes": {
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "ac3d5f0b511fbc6788adbe50977f40f7ab8d27938ef74e01a0138678ab0a9fe6",
+          "depth_sha256": "7b355865cafd76ba8f3adff981849e82d1a2551157e60d8543820e120f488595",
+          "selected_surface": {
+            "rays": 559,
+            "face": 508,
+            "behind": 0,
+            "occluded": 51
+          },
+          "receiver_lanes": {
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "e7ba88fdcced039d19df7a37c93d1b52a3068bb635372f511a1460f02781abdb",
+          "depth_sha256": "709e5e2e1e459f1656a4b7af9d8816a81c38289b7bdc57150e519deb82d0b716",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 369,
+              "occluded": 31
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 233,
+              "occluded": 59
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            },
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L1-B2": {
+      "slot": "F-N2-L1-B2",
+      "run_id": "matrix-pick-33b6f5c418e7ea9e",
+      "camera_sha256": "14cd13d64fd096acc8cc8e91e2d840a73b11a76b517726f01623bea7b9f3a578",
+      "pid": 67580,
+      "process_start_utc_ns": 1795641418135253100,
+      "process_instance": "590a7f85d3be4eaba71b14e58e36cf1b",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "ccbb083853cf5332e552126220ee46bbfb4b8a9b501baeb4b44ae4652454165b",
+          "depth_sha256": "b0394778a34dcf3b528a83774fca07ae70c580cea4f51e48d06daa6b2416d0d6",
+          "selected_surface": {
+            "rays": 574,
+            "face": 308,
+            "behind": 0,
+            "occluded": 266
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "0bc80a8c04b6f908b83e0e0fa35536beae4b45a10cc9d1aafa1c7d6563cc7cfd",
+          "depth_sha256": "ec54af8808116ad23e28dfd67aa48136faa8d2ce95770ec03a2c6acd5a64aaa9",
+          "selected_surface": {
+            "rays": 655,
+            "face": 603,
+            "behind": 0,
+            "occluded": 52
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "b4db4bf1d52ea19bbe3abdfa06223d6d66c57a017843caeeade738e61b1c1623",
+          "depth_sha256": "4666b1a2ed8be70c58b551d663ad52d7b310a1739b38437f8aabafc2248b65ad",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 363,
+              "occluded": 108
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 314,
+              "occluded": 23
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L1-B3": {
+      "slot": "F-N2-L1-B3",
+      "run_id": "matrix-pick-d2951c49958f53c1",
+      "camera_sha256": "94010490aa874f2f3b9609855e8551ddecfa3ab4227684f3bea9a125b5c5ba3e",
+      "pid": 70644,
+      "process_start_utc_ns": 1795641457201090400,
+      "process_instance": "f2ad6db296664d42b7b0bbf2917a86d9",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "afb69175150ee48080ac4a4a9448e3b921d7b62b195da4ce4a9b572f0a20d8f5",
+          "depth_sha256": "eaf29403b66b5593681e43741be7af99de19db5d15837c57979fe956db369bae",
+          "selected_surface": {
+            "rays": 489,
+            "face": 201,
+            "behind": 0,
+            "occluded": 288
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "51e7d3d5d3096d6bd0055e0aa130fca812da9960e56427d1dc98a91c75d5012b",
+          "depth_sha256": "3f2e0cb6c53706c2ee715761026d42f3b6805d8541f9c742eb7d3c115f96ddd7",
+          "selected_surface": {
+            "rays": 559,
+            "face": 508,
+            "behind": 0,
+            "occluded": 51
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "2ee38d7dc4fe0663acc2631576f057ec7d96e5603deaa95b636616d3f819a120",
+          "depth_sha256": "f6d3a3ba81ddda2064b08c57c192c6e89b89f78980c260009b5e0c46a8139784",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L1-B4": {
+      "slot": "F-N2-L1-B4",
+      "run_id": "matrix-pick-6aada443cfa91549",
+      "camera_sha256": "574cf8b6e744d59522c93a2563696c7b4aa6068c11dd8ecee24474afb3c4284a",
+      "pid": 6088,
+      "process_start_utc_ns": 1795641496589906500,
+      "process_instance": "829c75c188bc431ab5cd643b7aa0f9e0",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "88981bdf3c1ed0b9f16ff9bf43469f760e43cee54d7a1491fefd26092be104e8",
+          "depth_sha256": "188dd4b4975c63ff4c75d51067e5552a047c4b3c759f39ccb6f7f12dfb7cd29d",
+          "selected_surface": {
+            "rays": 574,
+            "face": 308,
+            "behind": 0,
+            "occluded": 266
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "6b53a3fced03aed8c3ba7d08f9308a350d8ba3b7914fa6129bdcb77a51c9cbe1",
+          "depth_sha256": "d06302a78b263b641aa840ee59142e36fefbfa6e832863698db9b21b553f9f8e",
+          "selected_surface": {
+            "rays": 655,
+            "face": 603,
+            "behind": 0,
+            "occluded": 52
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "67516f5be033e6ab27d2a66a97477ad5cd106d541d61e1dbd2f18d9c1254ca98",
+          "depth_sha256": "dd87b55965592da028781654228d8c9aa95ef2b25954fbe76638a0fd3c9b52b9",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L1-B5": {
+      "slot": "F-N2-L1-B5",
+      "run_id": "matrix-pick-c57e1f48adc99c0c",
+      "camera_sha256": "bb5cd04d5e66e941045f628c90fda8a299812bd293ea3fd30f95a62283eebabb",
+      "pid": 30812,
+      "process_start_utc_ns": 1795641534415988000,
+      "process_instance": "c39bdd097fbd40099e283c0a3e695a26",
+      "shutters": {
+        "entry": {
+          "seq": 633,
+          "rgb_sha256": "d7e61754481b5035e26ce5134eb339f06037d8c5c9126f9e080a6a40a670f99b",
+          "depth_sha256": "a6ba62105d60b1014749f470f73ac8fe6a2233f78e865cbeb347b9399602a174",
+          "selected_surface": {
+            "rays": 489,
+            "face": 201,
+            "behind": 0,
+            "occluded": 288
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 965,
+          "rgb_sha256": "397498aeeb14cbea73245c5c59b828c39fbf53e45a4b8773448fcaffbcd34580",
+          "depth_sha256": "54a31a7be39d790f7be29c0fb267749d44107135aafa62313211598d486478d9",
+          "selected_surface": {
+            "rays": 559,
+            "face": 508,
+            "behind": 0,
+            "occluded": 51
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 1851,
+          "rgb_sha256": "7b7a0d359f3f9fa0d0b139c14a9e38800081be785b73d8c67266bfcf38bd89d1",
+          "depth_sha256": "3c799e65604cfd893896ed47b77e90628397b854fddc10278040d5d0ea034bed",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L2-B1": {
+      "slot": "F-N2-L2-B1",
+      "run_id": "matrix-pick-e80cabaa9c570a35",
+      "camera_sha256": "ca63f1e3c262c7d6e48472bfa3b261fd526357bc67d3bea21af5725f18cf5f6e",
+      "pid": 6304,
+      "process_start_utc_ns": 1795641572917571700,
+      "process_instance": "13c3ce60b63642b9bac83c1ae56cf761",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "c31b9764956aa461eda055855cc3954c5d5983c509dc491b54626ceec56ca84e",
+          "depth_sha256": "d4862c1cc74e7d1589686cdd42f577c1682d61933d9e8adf4067342da90b90fc",
+          "selected_surface": {
+            "rays": 450,
+            "face": 335,
+            "behind": 0,
+            "occluded": 115
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "82b0f04f6cbabedb7fae930c5e9560bfd467d30fb6b5a145f0d75df6d7096d66",
+          "depth_sha256": "7777ada54b4e0ffaef4a3b66309703baf6b160bd89e3af8ad52b1c562fdd3818",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "7577070742b9070be4bca1985affb57b6e7f2af615c609c35295a53f654b53eb",
+          "depth_sha256": "758e5fff82725d5fccb778e5ce5c290f9df7761a5d335cb562003c7d95393d26",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 369,
+              "occluded": 31
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 233,
+              "occluded": 59
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L2-B2": {
+      "slot": "F-N2-L2-B2",
+      "run_id": "matrix-pick-8e5e4fddccfb69cd",
+      "camera_sha256": "4159fcd527c9e41e718ce2183afd41f33a4833b9253b333524d5f9abd90885f9",
+      "pid": 24392,
+      "process_start_utc_ns": 1795641611177104400,
+      "process_instance": "ca1822111c634f389ee688e17ae04685",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "9ac11a8872986b2b0e60e5e5670597d2cfcab570beea517a9383fc421f2d2f8e",
+          "depth_sha256": "f105c6ccb70a0ee6700a7a7c386a4599c8907b8eeae7be0366805ca02c8bb339",
+          "selected_surface": {
+            "rays": 551,
+            "face": 250,
+            "behind": 0,
+            "occluded": 301
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "eeb62fe3ffac05fd9c8dfcac303f222b8e333098bff7e1a84ad87c056ff1beed",
+          "depth_sha256": "1013a57529662bc7c5099ca1c70267c4f5295cdb6e7f6b7a506d01bfd0c83914",
+          "selected_surface": {
+            "rays": 623,
+            "face": 561,
+            "behind": 0,
+            "occluded": 62
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "21f54b5a595097dbb78229fe535965c9a6a3dd9d05652bc15dd70e346de4fc77",
+          "depth_sha256": "1b114891915d416e859feb61f42d5b0c9949ed6bdd375e5c1ef2d924669ef2c7",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 363,
+              "occluded": 108
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 314,
+              "occluded": 23
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L2-B3": {
+      "slot": "F-N2-L2-B3",
+      "run_id": "matrix-pick-70884177f84a7d1c",
+      "camera_sha256": "e60899469e0291014801811c78981e5742c9d9e1747cd0326c2371748a4ae427",
+      "pid": 68340,
+      "process_start_utc_ns": 1795641649077924900,
+      "process_instance": "44a42e341ed94b99a76d5d7b243b2623",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "4887b636f3b26097fe0cabb88f0f06c3748248e0bf1de13f78e93dca7ee95d71",
+          "depth_sha256": "6d2dc21a83987ea0120ee0a2598f1fddeffd2912fd1d32ab4d7d70b9011fd5e1",
+          "selected_surface": {
+            "rays": 450,
+            "face": 171,
+            "behind": 0,
+            "occluded": 279
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "59c99724e22dd00e21d0e0919f3899a6b440ea6532664f6deec796f5ec9e189c",
+          "depth_sha256": "83ba8e54859b7e98942c5344fd97b146609ee2bbdd8d4d80774d2b346bdf706a",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "64ab0491c664e1b863d03f7c3875bb84e16e90770c26b92b5600d6904727a0fd",
+          "depth_sha256": "194bfffe956be31a63617d0b546f6ac3fc4b6ee22cba28f343e3104031202737",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L2-B4": {
+      "slot": "F-N2-L2-B4",
+      "run_id": "matrix-pick-7c0f9fa6d991eeef",
+      "camera_sha256": "f62a82910ebd86c07627fd7a209a1e8ddb2ee6a3616730422327d310635eafdf",
+      "pid": 3576,
+      "process_start_utc_ns": 1795641687286197600,
+      "process_instance": "42668dfc087d4ae9a66d40f91d179eee",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "237e5ebfe35af660df0705f1ff15eb1fcbf2fca07ee90558705455338e7077c0",
+          "depth_sha256": "e6c6f1a6582f8da0833ffbd32be100628f6e2a9015eec3839698c3248b30e343",
+          "selected_surface": {
+            "rays": 551,
+            "face": 250,
+            "behind": 0,
+            "occluded": 301
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "489c3f7fffe6c9ae1617c9d5e03914861b099b4c7c97bb91588cea2dc7aa9f6b",
+          "depth_sha256": "39028177a2cbea8c26f3b71cceedc5ed0a377cbc8d3fafa2b82daa073d98aef3",
+          "selected_surface": {
+            "rays": 623,
+            "face": 561,
+            "behind": 0,
+            "occluded": 62
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "0d4c0d48d42c3ae0d128749e17ff32e10ec72d130e9112e579a9b5b3967dbb0c",
+          "depth_sha256": "4588bae5a7f327be7622e4952657e1b34a49e4215bf56845c0688dab72df4299",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L2-B5": {
+      "slot": "F-N2-L2-B5",
+      "run_id": "matrix-pick-0ff13a8a99b0c214",
+      "camera_sha256": "478ef6e25168d9bcd7f06f07dec32eb65faafed8f910b04c7ee2555e23ff0b26",
+      "pid": 74216,
+      "process_start_utc_ns": 1795641724598958100,
+      "process_instance": "6b829bff83864753973ac8751696e40f",
+      "shutters": {
+        "entry": {
+          "seq": 1107,
+          "rgb_sha256": "7453facc5eed80cb174cb1da5c4d88031f38d8d77a00bfe8a4268ff896c20e97",
+          "depth_sha256": "b05269c134ff4cd340b629c1b9bb5f9f43fa3ae75a4399e8b4db7b1fd8916e34",
+          "selected_surface": {
+            "rays": 450,
+            "face": 171,
+            "behind": 0,
+            "occluded": 279
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1443,
+          "rgb_sha256": "85b0c1711da55b096bc4f97878638cfd3154a96e5af4d7786b5ef68d4cc8683e",
+          "depth_sha256": "a3a4d34df5de3a8ff6cc64497e1ed5d6ffc0a5e48ad6a37ccbbe392ebfcb254c",
+          "selected_surface": {
+            "rays": 516,
+            "face": 466,
+            "behind": 0,
+            "occluded": 50
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 2545,
+          "rgb_sha256": "ed18d7943838553838c8e6c4850b2ed0486828404bda9ccf8ac177e0ee8bb4a8",
+          "depth_sha256": "d0541241c57df3d7dfac55ecaea887c20698f645194ead81c70c9c3b38274904",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L3-B1": {
+      "slot": "F-N2-L3-B1",
+      "run_id": "matrix-pick-bf87146015f7964e",
+      "camera_sha256": "645bdb1e5019ff317be92b84cf5a5c1327616eae97c8b08468263d1b9a9093b5",
+      "pid": 54064,
+      "process_start_utc_ns": 1795641761928777200,
+      "process_instance": "51894c2ef05041c5a1ded782d5d900f9",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "fbd9f93c0d1cc0feabd483531c532c7e6e8dcec460e6f6c0d9d20c9c9ef11596",
+          "depth_sha256": "5a759511dc4c09eefcb7bf6acd727529adc77976b32786fdc405314e70c32eb9",
+          "selected_surface": {
+            "rays": 507,
+            "face": 325,
+            "behind": 0,
+            "occluded": 182
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "59a51ed7f5b0984783fc75d2606c71ea04fd073097ad783e666ef0c999da7309",
+          "depth_sha256": "8b04616d4603572db6551b3d4dc0b14c6ea2cb93dd3606e4513b2fbb5946e01a",
+          "selected_surface": {
+            "rays": 587,
+            "face": 472,
+            "behind": 0,
+            "occluded": 115
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 400,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 292,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "15eb2083c037d6696f02fef304fe480c43f8c1afa13c1d208f39565b6a1fec33",
+          "depth_sha256": "9811759448fe6d721ca3775b57772e92d73089afc9c7f8e562f7a28de9e56e8a",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B3": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N2-B4": {
+              "rays": 400,
+              "face": 0,
+              "behind": 369,
+              "occluded": 31
+            },
+            "F-N2-B5": {
+              "rays": 292,
+              "face": 0,
+              "behind": 233,
+              "occluded": 59
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2447,
+              "face": 0,
+              "behind": 2447,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 1442,
+              "face": 0,
+              "behind": 1442,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L3-B2": {
+      "slot": "F-N2-L3-B2",
+      "run_id": "matrix-pick-2416cc59562c1a8c",
+      "camera_sha256": "1a8bc94bd05f391a6e0381def2b6a1ba6c02bc80a92d50a2128035403addfda9",
+      "pid": 58704,
+      "process_start_utc_ns": 1795641799537785500,
+      "process_instance": "e1dafd909c5a4988ab1f5323faef6f2d",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "0e733a19901aa31d722636232da5f115821a75b239448777f7fd2c032a2ab945",
+          "depth_sha256": "5d72eca422063856d001df6ec8349f015eba9e129ac5b03860984179d0da4014",
+          "selected_surface": {
+            "rays": 618,
+            "face": 229,
+            "behind": 0,
+            "occluded": 389
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "03e327ea67640164bc4e003dfd489eb6d1811118d09ba042ec7c93856697e1db",
+          "depth_sha256": "fe3c023e46bc1bf705be3f84ddc57b79b2e6f91c72d48f0991f2017ad418b156",
+          "selected_surface": {
+            "rays": 687,
+            "face": 567,
+            "behind": 0,
+            "occluded": 120
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 471,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 337,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "350ac13fa67d3620c1ee99800558822621f781801e84ca65fe3b35f101679dbe",
+          "depth_sha256": "050202f31de6774aea276b5849284c88441e75f617380a0dc45d474d5d4d97ab",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N2-B4": {
+              "rays": 471,
+              "face": 0,
+              "behind": 363,
+              "occluded": 108
+            },
+            "F-N2-B5": {
+              "rays": 337,
+              "face": 0,
+              "behind": 314,
+              "occluded": 23
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 2671,
+              "face": 0,
+              "behind": 2671,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2117,
+              "face": 0,
+              "behind": 2117,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L3-B3": {
+      "slot": "F-N2-L3-B3",
+      "run_id": "matrix-pick-aa4c8b345d1bc39d",
+      "camera_sha256": "416b00d96de930ecb8b1212d46e53071e75197062011d9aca7235014b0345e03",
+      "pid": 66660,
+      "process_start_utc_ns": 1795641838882985200,
+      "process_instance": "d2fbac5067264e7dbf48415c67a2ba3e",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "a447cb59f484b983cac7a98f8edad13cad72d6646d25e2c753afc48876769977",
+          "depth_sha256": "e34606fb3e80aa52d27d3f4ea6d4488c789560da4f6e4413acfccfd6cec3ed36",
+          "selected_surface": {
+            "rays": 507,
+            "face": 167,
+            "behind": 0,
+            "occluded": 340
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "cd7365c76dbb4ee9372a6e51b9ae4e165720bcde71af814582ee221cbd561c62",
+          "depth_sha256": "6a49632db4445223aab5d546ff91477dd7d257fdda8fe54d07994a0bb8939bc6",
+          "selected_surface": {
+            "rays": 587,
+            "face": 472,
+            "behind": 0,
+            "occluded": 115
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 592,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 396,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "06829ca3acbb676ff2735ffefd3b14ae7c1268115cf0db890d578444e55f495a",
+          "depth_sha256": "16c1acff4ed74cd19a3a2b5005b4d48312c2abf4f381d497cf97619478580c35",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 592,
+              "face": 0,
+              "behind": 303,
+              "occluded": 289
+            },
+            "F-N2-B5": {
+              "rays": 396,
+              "face": 0,
+              "behind": 318,
+              "occluded": 78
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 244,
+              "face": 0,
+              "behind": 244,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 2212,
+              "face": 0,
+              "behind": 2212,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L3-B4": {
+      "slot": "F-N2-L3-B4",
+      "run_id": "matrix-pick-110b506549abc422",
+      "camera_sha256": "4db0246f6b22b27d647932e0866f9a1679c6e0361695b52c11eeab5cfd94fd25",
+      "pid": 42444,
+      "process_start_utc_ns": 1795641878313257000,
+      "process_instance": "4b48899661334cb9836ebd4500695038",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "de331aac71e03f91fa518516a4039a398c48f712bcbcd1b308fead8e8e7d4235",
+          "depth_sha256": "873d0252a8c328cd81a337a14f8bfdcb37da88fd361d7d8ec5f551e1253fb590",
+          "selected_surface": {
+            "rays": 618,
+            "face": 229,
+            "behind": 0,
+            "occluded": 389
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 763,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "2d175b8e6b6f855d501b17078d3081ecc420c772a270733808d4a2e3ab6cc7e6",
+          "depth_sha256": "e0ba17f87ad49f61b654f59ddddbfe96cd3f882d7241f924c80f9fd940a85b68",
+          "selected_surface": {
+            "rays": 687,
+            "face": 567,
+            "behind": 0,
+            "occluded": 120
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 0,
+              "behind": 762,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 507,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "87442cc16e1539af420f666e1fc9ebe762268bd7b4801a1d762f3d60f8966f1b",
+          "depth_sha256": "0a58c83105e1b5b9c86e6c3e7b76835c2733d35e6d5319b5bcd1aa91daee6c89",
+          "selected_surface": {
+            "rays": 762,
+            "face": 762,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 1604,
+              "face": 0,
+              "behind": 1604,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1313,
+              "face": 0,
+              "behind": 1313,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 830,
+              "face": 0,
+              "behind": 830,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 763,
+              "face": 763,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 507,
+              "face": 0,
+              "behind": 174,
+              "occluded": 333
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 135,
+              "face": 0,
+              "behind": 135,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    },
+    "F-N2-L3-B5": {
+      "slot": "F-N2-L3-B5",
+      "run_id": "matrix-pick-6b9d0d6f8e5bd174",
+      "camera_sha256": "27fc7a96791d6976c28dc8686e719fdd9e2d557985b937be595f6146b437dc83",
+      "pid": 30840,
+      "process_start_utc_ns": 1795640782875834600,
+      "process_instance": "cd69bd4aad8b48d08dcdf06d0d48e080",
+      "shutters": {
+        "entry": {
+          "seq": 1407,
+          "rgb_sha256": "a22835e970d91356877992f47027f7f140494f62d87ba6832a8bf7733673d6f8",
+          "depth_sha256": "774dad01cbef12465cbcf8ef54f0c65c8f3b8de953f4d7cfa6a10f0f90ab4d28",
+          "selected_surface": {
+            "rays": 507,
+            "face": 167,
+            "behind": 0,
+            "occluded": 340
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 649,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "carry": {
+          "seq": 1743,
+          "rgb_sha256": "17cbd6c493c9030fecd3f5c256c47c7dd5270e307155db0bf50273f2137276a0",
+          "depth_sha256": "ff07461252c566bb7472a92015a974f3dc19830a4d351bc65e054458d9145fa0",
+          "selected_surface": {
+            "rays": 587,
+            "face": 472,
+            "behind": 0,
+            "occluded": 115
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 0,
+              "behind": 646,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        },
+        "placed": {
+          "seq": 3085,
+          "rgb_sha256": "8312a6f05ffb5dde4eced616ea008a68bee15188df578d456de78525abf96767",
+          "depth_sha256": "c615c3ba25601899398844914c59ec85c14f01950ddce591ebe4925858646771",
+          "selected_surface": {
+            "rays": 650,
+            "face": 650,
+            "behind": 0,
+            "occluded": 0
+          },
+          "receiver_lanes": {
+            "F-N2-B1": {
+              "rays": 2403,
+              "face": 0,
+              "behind": 2403,
+              "occluded": 0
+            },
+            "F-N2-B2": {
+              "rays": 1850,
+              "face": 0,
+              "behind": 1850,
+              "occluded": 0
+            },
+            "F-N2-B3": {
+              "rays": 1126,
+              "face": 0,
+              "behind": 1126,
+              "occluded": 0
+            },
+            "F-N2-B4": {
+              "rays": 975,
+              "face": 0,
+              "behind": 975,
+              "occluded": 0
+            },
+            "F-N2-B5": {
+              "rays": 649,
+              "face": 649,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B1": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B2": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B3": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B4": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            },
+            "F-N1-B5": {
+              "rays": 0,
+              "face": 0,
+              "behind": 0,
+              "occluded": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

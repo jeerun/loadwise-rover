@@ -4,7 +4,11 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import subprocess
+import sys
+import time
+import uuid
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -140,12 +144,14 @@ def overview(cam,slots,out,preview):
 
 
 def capture(args):
+    started_ns=time.time_ns()
     import numpy as np
     from isaacsim import SimulationApp
     from isaac_bridge.pallet_rack_optics import assemble,location
     from isaac_bridge.product_motion import rigid
     historical=read(LEGACY/"camera.json")
     require(sha(BASE)==historical["base_scene_sha256"] and sha(STOCK)==historical["stock_export_sha256"],"Unknown optical base")
+    require(not args.slots or len(args.slots)==1,"Each photographed bay needs its own Kit process")
     source=sources()
     slot=args.slots[0] if args.slots else REFERENCE
     geometry=world(.001,slot)
@@ -158,7 +164,7 @@ def capture(args):
     args.out.mkdir(parents=True,exist_ok=True)
     cache=ROOT/"build/pallet-rack-textures"/hashlib.sha256((str(args.out.resolve())+slot+str(bool(args.slots))).encode()).hexdigest()[:16]
     app=SimulationApp(dict(headless=True,width=640,height=360,disable_viewport_updates=True,renderer="PathTracing",
-                           multi_gpu=False,fast_shutdown=False))
+                           multi_gpu=False,fast_shutdown=True))
     try:
         import carb,omni.replicator.core as rep,omni.timeline,omni.usd
         from pxr import Gf
@@ -167,7 +173,7 @@ def capture(args):
         ctx.new_stage()
         stage=ctx.get_stage()
         stock=read(STOCK)
-        slots,defaults,ops,receiver=assemble(stage,cache,read(BASE),stock,sdf,slot,order,initial)
+        slots,_,ops,receiver=assemble(stage,cache,read(BASE),stock,sdf,slot,order,initial)
         timeline=omni.timeline.get_timeline_interface()
         timeline.pause()
         timeline.commit()
@@ -199,7 +205,7 @@ def capture(args):
                 eye=[x+side*5.66,2.40,2.04]
                 aim=[x,5.49,1.60]
                 focal=25.
-                cam.look(eye,aim,focal)
+                lens=cam.look(eye,aim,focal)
                 from pxr import UsdLux,Sdf
                 light=UsdLux.RectLight.Define(stage,"/World/WorkcellBounce")
                 light.CreateWidthAttr(3.2)
@@ -213,15 +219,39 @@ def capture(args):
                     vals=frames[index]["poses"]
                     apply("rover",vals["rover"])
                     apply(key,[vals["selected_carton"][0],vals["pallet"][0]])
+                from pxr import Usd,UsdGeom
+                units=stage.GetPrimAtPath("/World/Units")
+                addresses={s["id"]:f"sku{i:02d}" for i,s in enumerate(slots)}
+                def centers():
+                    result={}
+                    for stock_id,group in addresses.items():
+                        bodies={}
+                        for link,label in (("box","carton"),("pallet","pallet")):
+                            xf=UsdGeom.Xformable(units.GetChild(group).GetChild(link))
+                            position=xf.ComputeLocalToWorldTransform(Usd.TimeCode.Default()).ExtractTranslation()
+                            bodies[label+"_world_xyz_m"]=list(position)
+                        result[stock_id]=bodies
+                    return result
+                isolate=dict(slot=address,slots_in_process=[address],process_pid=os.getpid(),process_start_utc_ns=started_ns,
+                             process_instance=uuid.uuid4().hex,stock_positions={},
+                             carton_link_count=sum(bool(p.GetChild("box")) for p in units.GetChildren()),
+                             pallet_link_count=sum(bool(p.GetChild("pallet")) for p in units.GetChildren()),
+                             receiver_world_xyz_m=list(receiver.Get()))
                 photos={}
-                cam.setup((1600,900),56)
+                cam.setup((1600,900),56,True)
                 for label,index in exposures(rows).items():
                     move(index)
                     item=cam.photo(folder/(label+".jpg"))
+                    mm=np.asarray(cam.depth.get_data()).reshape(cam.dim[1],cam.dim[0])
+                    depth=np.rint(np.where(np.isfinite(mm)&(mm>0)&(mm<65.534),mm,0.)*1000).astype("<u2")
+                    df=folder/(label+"-depth.u16.gz")
+                    df.write_bytes(gzip.compress(depth.tobytes(),compresslevel=6,mtime=0))
+                    item.update(depth_file=df.name,depth_sha256=sha(df))
+                    isolate["stock_positions"][label]=centers()
                     photos[label]=dict(item,seq=frames[index]["seq"],time_s=frames[index]["time_s"],phase=rows[index]["phase"])
-                record=dict(base,schema="loadwise-pallet-rack-slot-camera/1",slot=address,run_id=t["run_id"],
+                record=dict(base,schema="loadwise-pallet-rack-slot-camera/2",slot=address,run_id=t["run_id"],
                             world_sha256=t["world_sha256"],poses_sha256=t["files"]["poses.json.gz"],
-                            eye_m=eye,aim_m=aim,focal_mm=focal,photos=photos)
+                            eye_m=eye,aim_m=aim,focal_mm=focal,lens=lens,photos=photos,stage_isolation=isolate)
                 if args.movie==address:
                     require(args.ffmpeg and args.ffmpeg.is_file(),"FFmpeg required")
                     cam.setup((1920,1080),16)
@@ -239,10 +269,19 @@ def capture(args):
                         require(encoder.wait()==0,"Film encoding failed")
                     record["film"]=dict(file=path.name,sha256=sha(path),fps=25,playback_rate=4,
                                         seq=[frames[i]["seq"] for i in indices],seconds=len(indices)/25)
+                elif address==REFERENCE and (folder/"film-camera-v1.json").is_file():
+                    receipt=folder/"film-camera-v1.json"
+                    prior=read(receipt)
+                    require(sha(receipt)=="e367fbb7f71f062cca2eec78917fb5461d5603236bd005e6ccd7d1e1309d8d52"
+                            and prior["run_id"]==record["run_id"] and prior["world_sha256"]==record["world_sha256"]
+                            and prior["poses_sha256"]==record["poses_sha256"] and prior["eye_m"]==eye
+                            and prior["aim_m"]==aim and prior["focal_mm"]==focal
+                            and sha(folder/prior["film"]["file"])==prior["film"]["sha256"],"Changed original single-world film")
+                    record["film"]=dict(prior["film"],original_receipt=receipt.name,original_receipt_sha256=sha(receipt),
+                                        original_source_commit="1e3108e")
                 require(not timeline.is_playing() and sources()==source,"Optical source changed")
                 write(folder/"camera.json",record)
                 print("SHUTTERS",address,t["run_id"],flush=True)
-                apply(key,defaults[key])
         cam.close()
     finally:
         app.close()
@@ -262,12 +301,14 @@ def verify(args):
         folder=args.out/"slots"/s
         rec=read(folder/"camera.json")
         t,pose,rows=native(s)
-        require(rec["run_id"]==t["run_id"] and rec["world_sha256"]==t["world_sha256"] and
+        require(rec["schema"]=="loadwise-pallet-rack-slot-camera/2" and rec["stage_isolation"]["slots_in_process"]==[s] and
+                rec["run_id"]==t["run_id"] and rec["world_sha256"]==t["world_sha256"] and
                 rec["source_sha256_lf"]==sources() and rec["poses_sha256"]==t["files"]["poses.json.gz"],"Mismatched slot receipt")
         for name,i in exposures(rows).items():
             p=rec["photos"][name]
             require(p["seq"]==pose["frames"][i]["seq"] and p["time_s"]==pose["frames"][i]["time_s"] and
-                    p["sha256"]==sha(folder/p["file"]) and list(jpeg_dimensions(folder/p["file"]))==[1600,900],"Wrong slot exposure")
+                    p["sha256"]==sha(folder/p["file"]) and p["depth_sha256"]==sha(folder/p["depth_file"]) and
+                    list(jpeg_dimensions(folder/p["file"]))==[1600,900],"Wrong slot exposure")
         if "film" in rec:
             require(rec["film"]["sha256"]==sha(folder/rec["film"]["file"]),"Wrong slot film")
         print("PASS",s,t["run_id"])
@@ -282,4 +323,14 @@ if __name__=="__main__":
     p.add_argument("--check",action="store_true")
     p.add_argument("--preview",action="store_true")
     a=p.parse_args()
-    verify(a) if a.check else capture(a)
+    if a.check:
+        verify(a)
+    elif a.slots and len(a.slots)>1:
+        require(len(set(a.slots))==len(a.slots),"Duplicate photographed bay")
+        for slot in a.slots:
+            cmd=[sys.executable,"-m","isaac_bridge.capture_pallet_rack","--out",str(a.out),"--slots",slot]
+            if a.movie==slot:
+                cmd+=["--movie",slot,"--ffmpeg",str(a.ffmpeg)]
+            subprocess.run(cmd,check=True)
+    else:
+        capture(a)
