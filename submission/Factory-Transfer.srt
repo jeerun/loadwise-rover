@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:06,843
+A factory engineer has changed the rack for a line-side
+delivery. The parts case still weighs thirty kilograms.
+
+2
+00:00:06,843 --> 00:00:09,433
+Can the same carrier take the same corner?
+
+3
+00:00:10,000 --> 00:00:16,356
+The case locks to its tray before departure. Raising the
+case moves the combined center of mass upward. The third
+
+4
+00:00:16,356 --> 00:00:20,238
+setup moves the same case eleven and a half centimeters
+to the right.
+
+5
+00:00:21,000 --> 00:00:26,258
+Dispatch chooses the destination before departure.
+Receiving A stops one meter beyond the turn. Receiving B
+
+6
+00:00:26,258 --> 00:00:31,712
+extends that exit to three point two meters. Each trace
+shows a separate delivery with the raised, offset load.
+
+7
+00:00:33,000 --> 00:00:38,922
+These are two recorded deliveries on the same route.
+Both carry the same case. The replay uses each trial's
+
+8
+00:00:38,922 --> 00:00:40,803
+own measured wheel and body poses.
+
+9
+00:00:41,000 --> 00:00:46,388
+Gazebo sends the request to a governor running on Q N X
+eight. In this turn the request is three point one five
+
+10
+00:00:46,388 --> 00:00:51,727
+meters per second. Q N X approves one point five four.
+The moving vehicle follows through finite wheel torque.
+
+11
+00:00:53,000 --> 00:00:58,476
+On the raised, offset setup the nominal policy rolls.
+The payload-aware policy makes the turn. Both vehicles
+
+12
+00:00:58,476 --> 00:01:00,758
+see observations from their own trajectories.
+
+13
+00:01:01,000 --> 00:01:06,193
+The nominal run crosses sixty degrees at two point nine
+two seconds. The angle comes from the physics engine.
+
+14
+00:01:06,193 --> 00:01:09,767
+Its physical measurements and native Q N X commands
+share a run identifier.
+
+15
+00:01:11,000 --> 00:01:16,770
+Compare against a fixed policy sized for every admitted
+load. The low case saved zero point six six seconds. The
+
+16
+00:01:16,770 --> 00:01:22,230
+raised, centered case saved zero point two four. With
+the raised, offset case both policies docked at five
+
+17
+00:01:22,230 --> 00:01:23,466
+point seven two seconds.
+
+18
+00:01:25,000 --> 00:01:31,439
+We stop the real governor while the rover is moving.
+Physics continues on the host. The independent command
+
+19
+00:01:31,439 --> 00:01:35,952
+lease expires, braking begins, and the rover comes to
+rest before delivery.
+
+20
+00:01:37,000 --> 00:01:42,035
+Two loaded carriers approach from opposite directions. Q
+N X assigns the passing bay. Both keep moving, with
+
+21
+00:01:42,035 --> 00:01:47,117
+forty-five centimeters of measured clearance. The second
+delivery finishes one point seven six seconds sooner
+
+22
+00:01:47,117 --> 00:01:48,516
+than when it waits in the bay.
+
+23
+00:01:50,000 --> 00:01:55,366
+The operator can select the profile, replay the recorded
+turn, compare policies and inspect the command and
+
+24
+00:01:55,366 --> 00:01:59,128
+measured speed together. Each evidence file names the
+run that produced it.
+
+25
+00:02:00,000 --> 00:02:05,111
+The repository contains the native packet traces,
+physical observations, repeat at a smaller timestep, and
+
+26
+00:02:05,111 --> 00:02:07,522
+instructions for reproducing the factory transfer.
