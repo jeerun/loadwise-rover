@@ -1,0 +1,17 @@
+{
+  "schema": "loadwise-shipping-door-acceptance/1",
+  "vehicle": "endurance-v2",
+  "profile": "raised_centered",
+  "cargo_mass_kg": 30.0,
+  "position_tolerance_m": 0.06,
+  "terminal_speed_limit_mps": 0.04,
+  "terminal_window_s": 0.20,
+  "minimum_overhead_clearance_m": 0.10,
+  "minimum_side_clearance_m": 0.08,
+  "maximum_occupancy_descent_m_per_frame": 0.004,
+  "maximum_terminal_door_gap_m": 0.06,
+  "maximum_pose_interval_s": 0.021,
+  "healthy": "The complete laden vehicle crosses the door slab, settles at the outgoing target and the door closes after the tail leaves.",
+  "jammed": "The door opens part way, the carrier stops before the door slab and its front never enters the slab.",
+  "oracle": "World-axis bounds of the recorded link collision shapes at each optical sample. Minimum sideways clearance uses the registered clear aperture. Terminal speed is reconstructed from the base trajectory. These criteria apply to this straight, level simulation."
+}
