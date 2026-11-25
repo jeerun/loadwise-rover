@@ -1,5 +1,9 @@
 # LoadWise Rover / GuardianLab development instructions
 
+## Factory dispatch baseline
+
+Start the current operator review at `submission/index.html#floor`. The industrial four-wheel carrier uses `endurance-v2`. Historical recordings keep their original SDF, physical configuration and source hashes. Read `results/endurance-v2/README.md` for current native, Gazebo, station and RTX evidence. Use `python operator_ui/export_endurance.py --check` before changing the portable desk. Commit a fresh physical trace when geometry or a controller changes. Preserve the two independent station arrival IDs and the separate Scout fixture frame when editing the 3D floor.
+
 ## Goal and verified status
 Continue LoadWise Rover from the current checkout. The supplied GuardianLab C++ braking governor and one-dimensional experiment remain part of the baseline. The project now also executes the governor on a real QNX 8 virtual guest, drives a Gazebo rover through native decisions, and records measured failures and replay. See docs/STATUS.md for evidence and scope.
 

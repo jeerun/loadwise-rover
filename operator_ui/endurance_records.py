@@ -209,8 +209,9 @@ def load_catalog():
     course_info = dict(fixtures=course_plan["fixtures"],gap_m=dispatch["fixture"]["wall_gap_m"],
                        station_x_m=dispatch["trajectory"]["station_x_m"],source="results/scout-floor-course/audit.json",
                        sha256=digest(course/"audit.json"))
-    return dict(model=MODEL_ID, model_sha256=model_sha256(), fields=SAMPLE_FIELDS, runs=trials, shapes=shapes,
-                stations=stops,traffic=traffic_catalog(),deck_top_m=fleet["deck_top_m"],scout=course_info,
+    from operator_ui.factory_workcells import scout_record, station_records
+    return dict(handoffs=station_records(trials),model=MODEL_ID, model_sha256=model_sha256(), fields=SAMPLE_FIELDS, runs=trials, shapes=shapes,
+                stations=stops,traffic=traffic_catalog(),deck_top_m=fleet["deck_top_m"],scout=scout_record(course,course_info),
                 primary_step_s=plan_data["simulation"]["step_s"],
                 lift_threshold_m=plan_data["failure"]["instability_observation_wheel_gap_m"], plan=plan.relative_to(ROOT).as_posix(),
                 plan_sha256=digest(plan))

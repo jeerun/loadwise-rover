@@ -55,13 +55,36 @@ def build():
     for name,digest in bay_media["source_files_sha256"].items():
         require(hashlib.sha256((ROOT/bay_media["source_folder"]/name).read_bytes()).hexdigest() == digest, "Bay film source changed")
     catalog["bay_camera"] = dict(sequence=bay_media["movie"]["sequence"], run_id=recording["run_id"])
-    js = [(STATIC / name).read_text("utf-8") for name in ("endurance_scene.js","factory_map.js","endurance.js")]
+    require(json.loads(gzip.decompress((STATIC/"factory-station-mesh.json.gz").read_bytes()))["optical_asset_sha256"] ==
+            hashlib.sha256(meshes).hexdigest(), "Released mesh and carrier optics differ")
+    station_media={}
+    optical={}
+    for key,location,element in (("raised","handoff-shelf","shelfFilm"),("conveyor","handoff-conveyor","beltFilm")):
+        folder=ART/location
+        receipt=json.loads((folder/"media.json").read_bytes())
+        trial=next(r for r in catalog["handoffs"] if r["key"]==key)
+        require(receipt["run_id"]==trial["run_id"] and receipt["model_sha256"]==model_sha256(),"Wrong workcell capture")
+        for name,sha in receipt["source_sha256"].items():
+            require(hashlib.sha256((ROOT/trial["source"]/name).read_bytes()).hexdigest()==sha,"Stale workcell capture")
+        for kind,tag in (("movie",element),("photo",element+"Still")):
+            item=receipt[kind]; raw=(folder/item["file"]).read_bytes()
+            require(hashlib.sha256(raw).hexdigest()==item["sha256"],"Changed workcell camera file")
+            optical[tag]=("" if kind=="movie" else "data:image/jpeg;base64,")+encode(raw)
+        seq=receipt["movie"]["sequence"]
+        for i,f in enumerate(seq):
+            sample=trial["samples"][f["seq"]-1]
+            require(sample[0]==f["time_s"] and sample[1]==f["phase"] and
+                    abs(f["time_s"]-seq[0]["time_s"]-i/25)<1e-6,"Camera frame differs from measured station time")
+        station_media[key]=dict(element=element,run_id=trial["run_id"],sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
+    catalog["station_cameras"]=station_media
+    js = [(STATIC / name).read_text("utf-8") for name in ("endurance_scene.js","factory_hall.js","factory_map.js","factory_station.js","station_camera.js","endurance.js")]
     data = json.dumps(catalog, separators=(",", ":"), allow_nan=False).encode()
     # Embed the verified still and both geometry/data archives. No file:// fetch or remote assets.
     text = (STATIC / "endurance.html").read_text("utf-8")
     values = {
         "/* STYLE */": (STATIC / "endurance.css").read_text("utf-8"),
         "<!-- RECORDS -->": encode(gzip.compress(data, compresslevel=6, mtime=0)),
+        "<!-- STATIONMESH -->": encode((STATIC/"factory-station-mesh.json.gz").read_bytes()),
         "<!-- MESHES -->": encode(meshes),
         "<!-- THREE -->": encode(gzip.compress((ROOT / "operator_ui/vendor/three-r160/three.min.js").read_bytes(), mtime=0)),
         "<!-- BAYVIDEO -->": encode(bay_film),
@@ -70,6 +93,7 @@ def build():
         "<!-- HERO -->": "data:image/jpeg;base64," + encode((ART / "hero.jpg").read_bytes()),
         "/* APP */": "\n".join(js),
     }
+    values.update({"<!-- "+tag+" -->":encoded for tag,encoded in optical.items()})
     for key,value in values.items():
         require(text.count(key) == 1, f"Missing or duplicated template marker {key}")
         text = text.replace(key,value)

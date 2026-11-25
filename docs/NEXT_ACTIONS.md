@@ -4,8 +4,9 @@
 
 1. Open `submission/index.html` from a fresh checkout on another teammate's machine. Select Receiving A on the 3D floor and follow the raised-offset trial, the passing bay and the producer-loss trace. Record browser/OS and the exported run ID. A narrow desktop viewport has been tested; a physical-phone run is still due.
 2. Before claiming repeatable throughput, register independent repetitions. Prioritize centered high loads and the conservative timeout at A. Retain failures and timeouts.
-3. Before a real installation, measure the site's transfer height, clearances, tire friction, secured cargo position and stopping distance. The existing validation is a simulation of two specific receiving points on a level route.
-4. For public delivery, the owner reviews the final film, license and repository visibility, publishes the English video and enters the public links in the competition form. [Factory results](../results/endurance-v2/README.md) · [Review checklist](../submission/REVIEW.md)
+3. For an optional downstream rail robot, start at the exported **ready_for_downstream_pickup** event in the conveyor replay. Deduplicate on the station-run/command event ID; add a distinct measured pickup, transfer acknowledgement and timeout before claiming a rail transport.
+4. Before a real installation, measure the site's transfer height, clearances, tire friction, secured cargo position and stopping distance. The existing validation is a simulation of two specific receiving points on a level route.
+5. For public delivery, the owner reviews the final film, license and repository visibility, publishes the English video and enters the public links in the competition form. [Factory results](../results/endurance-v2/README.md) · [Review checklist](../submission/REVIEW.md)
 
 ## Historical experiment queue
 

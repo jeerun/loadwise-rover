@@ -5,6 +5,7 @@ const policies={adaptive:"Payload-aware",conservative:"Fixed conservative",nomin
 const reasons={TURN:"QNX limited speed for the approaching turn.",CLEAR:"QNX admitted the motion request.",DOCK:"QNX limited approach speed for docking.",NOMINAL:"The native nominal policy passed the planned motion.",INFEASIBLE:"The requested motion lies outside the modeled limits.",HOST_EXPIRED:"The host command lease expired. The host applied finite braking.",HOST_REARM:"The host is holding motion pending a fresh rearm.",REARM:"The governor is waiting to rearm."};
 async function bytes(id){const s=atob($(id).textContent.trim());const b=Uint8Array.from(s,c=>c.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
 let data, fields, run, time=0, playing=false, pairMode="policy", view="follow", raw=false, scene, opening=true, filming=false, clock=0, last=0;
+let mapJob="cargo",scoutTime=0,scoutRaf=0,scoutStart=null;
 let activeStation="cell-b", floorScene, sharedAssets, floorVisible=false;
 const primary=(p,k,destination=activeStation)=>data.runs.find(r=>r.key===p+"-"+k&&r.station===destination);
 function assets(){
@@ -38,11 +39,29 @@ async function inspect(){
   })().catch(e=>{$("vehicleView").hidden=true;$("viewNotice").hidden=false;$("viewNotice").textContent="3D view unavailable. The measured speed trace and trial controls are available below. "+e.message;});}
   await initializeScene;update();
 }
+function stopScout(){cancelAnimationFrame(scoutRaf);scoutStart=null;$("sendScout").textContent="▶ Dispatch Scout";}
+function showJob(mode){
+  const isScout=mode==="scout";mapJob=mode;$("scoutForm").hidden=!isScout;$("cargoForm").hidden=isScout;
+  document.querySelectorAll("[data-area=service]").forEach(b=>b.setAttribute("aria-pressed",String(isScout)));
+  if(isScout){stop();document.querySelectorAll("[data-station],[data-pin]").forEach(b=>b.setAttribute("aria-pressed","false"));}
+  else stopScout();
+}
+function dispatchScout(){
+  if(scoutStart!==null){stopScout();return;}showJob("scout");
+  const frames=data.scout.frames,lastT=frames.at(-1)[0];
+  if(scoutTime>=lastT)scoutTime=0;
+  scoutStart=performance.now()-1000*scoutTime;
+  function step(now){scoutTime=Math.min(lastT,(now-scoutStart)/1000);update();
+    if(scoutTime>=lastT)stopScout();else scoutRaf=requestAnimationFrame(step);}
+  $("sendScout").textContent="Ⅱ Pause Scout";scoutRaf=requestAnimationFrame(step);
+}
 function select(r,portrait=false){
-  if(!r)return;stop();run=r;activeStation=r.station;time=decisionTime(r);
+  if(!r)return;stop();showJob("cargo");run=r;activeStation=r.station;time=decisionTime(r);
   $("deck").value=r.profile==="low_centered"?"low":"high";$("mount").value=r.profile==="raised_offset"?"offset":"centered";
   $("mount").disabled=$("deck").value==="low";
   document.querySelectorAll("[data-station],[data-pin]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.station||b.dataset.pin)===activeStation)));
+  $("zoneTitle").textContent=activeStation==="cell-a"?"Parts store / storage shelf":"Production line / receiving conveyor";
+  $("handoffLink").textContent=activeStation==="cell-a"?"Choose storage level ↗":"Send to conveyor ↗";
   const station=data.stations[activeStation];$("stationTitle").textContent=station.title+" · "+station.end_s_m.toFixed(2)+" m route";
   $("qnxGuest").textContent="QNX "+r.guest.release+" / "+r.guest.processor;
   $("nativePeriod").textContent="A monotonic timer wakes the governor every 20 ms. Guest intervals p50 "+r.timing.governor_elapsed_period_ms.p50+" ms and p95 "+r.timing.governor_elapsed_period_ms.p95+" ms across "+r.timing.consecutive_pairs+" consecutive command pairs.";
@@ -116,7 +135,12 @@ function update(){
   if(!opening&&!filming){const panels=panes();$("viewLabel").textContent=panels.map(({run:r})=>(pairMode==="policy"?policies[r.policy]:labels[r.profile])+(time>r.event_s+.001?" · ended":"")).join("   |   ")+" · recorded";if(scene)scene(panels,view,raw);}
   $("sourceShape").setAttribute("aria-pressed",String(raw));
   if(floorVisible&&floorScene)floorScene([{run,index:idx(run,time)}],"floor",false);
-  $("mapStamp").textContent=data.stations[activeStation].title+" / "+secs(s.time);plot();
+  if(mapJob==="scout"){
+    const sc=data.scout, f=sc.frames[idx({samples:sc.frames},scoutTime)];
+    $("scoutNow").textContent="Position "+f[1][0][0].toFixed(3)+" m / "+secs(f[0])+" · host Gazebo recording.";
+    $("mapStamp").textContent="Scout / "+secs(f[0]);
+  }else $("mapStamp").textContent=data.stations[activeStation].title+" / "+secs(s.time);
+  plot();
 }
 async function watchCorner(){
   stop();select(primary("raised_offset","adaptive","cell-b"),true);
@@ -147,7 +171,13 @@ function exportDecision(){
   $("budget").oninput=$("order").oninput=outcomes;$("save").onclick=exportDecision;$("printSheet").onclick=()=>window.print();
   document.querySelectorAll("[data-station],[data-pin]").forEach(b=>b.onclick=()=>select(primary(run.profile,run.policy,b.dataset.station||b.dataset.pin)));
   $("deck").onchange=$("mount").onchange=()=>{const p=$("deck").value==="low"?"low_centered":$("mount").value==="offset"?"raised_offset":"raised_centered";select(primary(p,run.policy));};
-  $("mapReplay").onclick=()=>{if(playing){stop();return;}stop();inspect();time=0;last=0;playing=true;$("play").textContent="Ⅱ Pause";clock=requestAnimationFrame(animate);};
+  document.querySelectorAll("[data-area=service]").forEach(b=>b.onclick=()=>{
+    showJob("scout");scoutTime=data.scout.frames.find(f=>f[1][0][0]>=1.38)?.[0]||0;
+    $("mapFocus").click();update();});
+  const sc=data.scout;$("fitNote").textContent="This "+(sc.gap_m*1000).toFixed(0)+" mm opening admits the "+(sc.scout_width_m*1000).toFixed(0)+" mm Scout. The four-wheel carrier spans "+(sc.carrier_width_m*1000).toFixed(0)+" mm across its tires. This inspection crosses a cable and a low ramp before returning.";
+  $("sendScout").onclick=dispatchScout;
+  $("handoffLink").onclick=()=>window.factoryHandoffSelect(activeStation==="cell-b"?"conveyor":$("deck").value==="low"?"low":"raised",true);
+  $("mapReplay").onclick=()=>{if(mapJob==="scout"){dispatchScout();return;}if(playing){stop();return;}stop();inspect();time=0;last=0;playing=true;$("play").textContent="Ⅱ Pause";clock=requestAnimationFrame(animate);};
   let floorInit;
   new IntersectionObserver(async entries=>{
     floorVisible=entries[0].isIntersecting;
@@ -156,7 +186,7 @@ function exportDecision(){
     else if(floorVisible)update();
   }).observe($("floorMap"));
   new ResizeObserver(()=>{if(floorVisible)update();}).observe($("floorMap"));
-  scoutDiagram(data.scout);trafficDesk(data.traffic||[]);
+  scoutDiagram(data.scout);trafficDesk(data.traffic);stationCamera(data.handoffs,data.station_cameras);stationDesk(data.handoffs);
   $("film").onclick=watchCorner;
   const movie=$("cornerFilm");
   const filmTick=()=>{if(!filming)return;
@@ -178,6 +208,6 @@ function exportDecision(){
   $("faultText").textContent="The native producer was terminated during motion. The host logged command expiry "+loss.expiry_ms.toFixed(1)+" ms after it requested termination. "+loss.outcome+" at "+secs(loss.event_s)+" simulation time.";
   $("faultReplay").onclick=()=>{pairMode="single";$("pair").value=pairMode;select(loss);const kill=loss.termination[0];const s=loss.samples.find(s=>s[0]>=kill.active_sim_ms/1000&&s[fields.authority]==="Host");
     if(s)time=s[0];update();$("main").scrollIntoView();};
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});new ResizeObserver(update).observe($("vehicleView").parentElement);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();stopScout();}});new ResizeObserver(update).observe($("vehicleView").parentElement);
   document.body.dataset.ready="true";
 })().catch(e=>{$("trialName").textContent="Evidence unavailable";$("reason").textContent=e.message;document.body.dataset.error=e.message;});

@@ -1,0 +1,107 @@
+{
+  "schema": "loadwise-station-dispatch-browser/1",
+  "html_sha256": "115ed175b67645054ad570cd475f9c0d42cc3b39506fc9f8e796c830a3bce700",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "trials": {
+        "low": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-f2eca1c706c59aaa",
+          "source_arrival": "curve-34c539e1ac8e4132",
+          "probed_seq": 6,
+          "final_seq": 801,
+          "terminal_feedback": "Case stored on the receiving shelf."
+        },
+        "raised": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-934dda19e684131b",
+          "source_arrival": "curve-9c0e36669acfdc65",
+          "probed_seq": 6,
+          "final_seq": 801,
+          "terminal_feedback": "Case stored on the receiving shelf."
+        },
+        "misaligned": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-673ecdc316d7fe50",
+          "source_arrival": "curve-34c539e1ac8e4132",
+          "probed_seq": 1,
+          "final_seq": 151,
+          "terminal_feedback": "Station inhibited. Case remains on the carrier."
+        },
+        "conveyor": {
+          "station": "cell-b",
+          "run": "handoff-cell-b-a86c894ab18f4370",
+          "source_arrival": "curve-94ccedcb579aff4b",
+          "probed_seq": 443,
+          "final_seq": 1151,
+          "terminal_feedback": "Case available for downstream pickup."
+        },
+        "occupied": {
+          "station": "cell-b",
+          "run": "handoff-cell-b-bba9771d6421cd7f",
+          "source_arrival": "curve-94ccedcb579aff4b",
+          "probed_seq": 1,
+          "final_seq": 151,
+          "terminal_feedback": "Station inhibited. Case remains on the carrier."
+        }
+      }
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "trials": {
+        "low": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-f2eca1c706c59aaa",
+          "source_arrival": "curve-34c539e1ac8e4132",
+          "probed_seq": 6,
+          "final_seq": 801,
+          "terminal_feedback": "Case stored on the receiving shelf."
+        },
+        "raised": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-934dda19e684131b",
+          "source_arrival": "curve-9c0e36669acfdc65",
+          "probed_seq": 6,
+          "final_seq": 801,
+          "terminal_feedback": "Case stored on the receiving shelf."
+        },
+        "misaligned": {
+          "station": "cell-a",
+          "run": "handoff-cell-a-673ecdc316d7fe50",
+          "source_arrival": "curve-34c539e1ac8e4132",
+          "probed_seq": 1,
+          "final_seq": 151,
+          "terminal_feedback": "Station inhibited. Case remains on the carrier."
+        },
+        "conveyor": {
+          "station": "cell-b",
+          "run": "handoff-cell-b-a86c894ab18f4370",
+          "source_arrival": "curve-94ccedcb579aff4b",
+          "probed_seq": 443,
+          "final_seq": 1151,
+          "terminal_feedback": "Case available for downstream pickup."
+        },
+        "occupied": {
+          "station": "cell-b",
+          "run": "handoff-cell-b-bba9771d6421cd7f",
+          "source_arrival": "curve-94ccedcb579aff4b",
+          "probed_seq": 1,
+          "final_seq": 151,
+          "terminal_feedback": "Station inhibited. Case remains on the carrier."
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "desktop-raised": "10ca53aad5460acaa2a3a7b79fd817a25ab41022ea749747652d718c5095d19d",
+    "desktop-conveyor-case": "125963e12c69cd676eafd767b9798aae9af99c9df4ffc2c7c5f1b4b215e83db4",
+    "desktop-occupied": "cc45abb461f433c8b87dddbec08360c5829d99768db365845668d71aebbdb0ac",
+    "phone-raised": "a0a3e7a8201bf7a79c9d89f4c7d25b1013842718ce84bee389c169dc783b4839",
+    "phone-conveyor-case": "77eb307741b4b205c17297357cf9fa9a6d2609e32aa04e4a12aa9e6aa67ea8a0",
+    "phone-occupied": "85b1e1ffa4f60286398d146bf5d528ef11be68b9e7a0fa6d8ab2e6a1f6269d53"
+  },
+  "browser": "Chrome/157.0.8103.80"
+}

@@ -2,7 +2,7 @@
 
 ## Current factory carrier
 
-Two receiving stations, three load configurations and three native QNX policies have independent Gazebo trials. The 3D dispatch desk joins the recorded wheel poses to QNX source and command IDs. A second native QNX arbiter drove the measured two-car passing study. The adaptive, raised-right case docked at A in 4.70 s while its nominal counterpart rolled. Both rolling-pass deliveries finished in 11.68 s. The PhysX rest gate remains open. [Current desk](../submission/index.html#floor) · [Verified outcomes, failures and scope](../results/endurance-v2/README.md)
+Two receiving stations, three load configurations and three native QNX policies have independent Gazebo trials. The 3D dispatch desk joins the recorded wheel poses to QNX source and command IDs. A second native QNX arbiter drove the measured two-car passing study. The adaptive, raised-right case docked at A in 4.70 s while its nominal counterpart rolled. Both rolling-pass deliveries finished in 11.68 s. The post-dock study placed a free case on both A shelf levels and delivered a case through B’s powered conveyor. The operator can dispatch the earlier two-wheel Scout into the 320 mm inspection passage. The PhysX rest gate remains open. [Current desk](../submission/index.html#floor) · [Verified outcomes, failures and scope](../results/endurance-v2/README.md)
 
 ## Earlier experiments
 

@@ -1,5 +1,9 @@
 # Build and run LoadWise Rover
 
+## Current factory dispatch desk
+
+Open `submission/index.html` in a modern Chromium browser after cloning. The factory map, films, loaded-carrier and released-case meshes and recorded QNX decisions are included. Choose **3D floor** for the departments or **Watch the turn** for the matched trial. Offline playback needs no licensed SDK. For rebuilding and verifying the page use a real Python 3.12+ installation with the standard library. On Windows, an unconfigured Microsoft Store alias named `python.exe` may not start an interpreter; use your installed Python executable or project's virtual environment. [Measured results and commands](../results/endurance-v2/README.md) · [Native QNX and Gazebo prerequisites](ENDURANCE_NATIVE.md) · [GPU rendering](ISAAC.md)
+
 The lift and floor monitor run offline from `submission/LoadWise-Rover.html`. **Camera** uses embedded H.264 replay, **Floor plan** uses a 2D canvas, and **Orbit** and **Follow** use WebGL. Run `python -m gazebo_bridge.check_platform_lift --check --negative` for portable validation of the saved missions. Repeating native trials requires the configured QNX guest and Gazebo host. [Exact specialty commands and evidence](../results/platform-lift/README.md)
 
 For Isaac Sim on the Windows RTX workstation, see the [pinned installation, verified compatibility check, PhysX runs and local QNX configuration](ISAAC.md). The specialty runtime is optional for reviewing native evidence, using the cargo console or reproducing host tests.

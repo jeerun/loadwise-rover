@@ -1,98 +1,57 @@
-/* Orthographic dispatch view. Distances and link transforms are in the recorded world frame. */
-function factoryFloor({T,scene,canvas,stations,block,material,redraw}){
-  const camera=new T.OrthographicCamera(-5,5,3.4,-3.4,.05,60);
-  camera.up.set(0,0,1);
-  const target=new T.Vector3(2.75,1.8,.12), concrete=material(0x657574), zinc=material(0x81908e);
-  const guard=material(0xc99c40), rubber=material(0x354343), floorPaint=material(0xe3d4ae);
-  // Floor furniture is visual context. Only the recording supplies the vehicle frames and route.
-  const bins=new Map(),box=new T.BoxGeometry(1,1,1),roller=new T.CylinderGeometry(.032,.032,1,12);
-  const painted=material(0x344d58),wood=material(0x936d48),kraft=material(0xab885e),metal=material(0x607774);
-  const white=material(0xe1ddcf),graphite=material(0x263942),orange=material(0xaf5a28);
-  const dummy=new T.Object3D();
-  function instance(geometry,mat,x,y,z,sx,sy,sz,angle=0){
-    if(!bins.has(mat))bins.set(mat,new Map());
-    const group=bins.get(mat);if(!group.has(geometry))group.set(geometry,[]);
-    dummy.position.set(x,y,z);dummy.rotation.set(0,0,angle);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();
-    group.get(geometry).push(dummy.matrix.clone());
-  }
-  const plate=(m,x,y,z,a,b,c)=>instance(box,m,x,y,z,a,b,c);
-  // Two rows behind the aisle leave a free line of sight from the standard isometric camera.
-  for(let bay=0;bay<3;bay++){
-    const x=-.95+bay*1.62,y=3.42;
-    for(const dx of [-.77,.77])for(const dy of [-.43,.43]){
-      plate(painted,x+dx,y+dy,.75,.050,.055,1.50);
-      plate(guard,x+dx,y+dy,.085,.082,.086,.17);
-    }
-    for(let level=0;level<2;level++){
-      const z=.17+level*.72;
-      for(const dy of [-.43,.43])plate(orange,x,y+dy,z,1.58,.07,.085);
-      plate(metal,x,y,z-.02,1.55,.84,.04);
-      for(let n=0;n<2;n++){
-        const cx=x-.36+n*.71, h=.28+.08*((bay+n+level)%3);
-        for(const dx of [-.24,0,.24])plate(wood,cx+dx,y,z+.055,.065,.68,.08);
-        plate(wood,cx,y,z+.109,.62,.74,.03);plate(kraft,cx,y,z+.125+h/2,.58,.62,h);
-        plate(white,cx+.09,y-.312,z+.17,.12,.004,.055);
-        plate(graphite,cx-.12,y,z+.127+h,.016,.61,.003);
-      }
-    }
-  }
-  // Compact roller tables beside each measured stop line.
-  for(const s of Object.values(stations)){
-    const [x,y]=s.stop_line_midpoint_xy_m;
-    for(let i=0;i<9;i++)instance(roller,metal,x+.82+i*.08,y,.495,1,.87,1);
-    for(const dy of [-.48,.48]){
-      plate(painted,x+1.14,y+dy,.475,.76,.065,.11);
-      plate(guard,x+1.13,y+dy,.534,.73,.028,.012);
-    }
-    for(const dx of [.84,1.42])for(const dy of [-.42,.42])plate(graphite,x+dx,y+dy,.18,.065,.07,.35);
-    plate(orange,x+1.44,y-.44,.30,.14,.10,.16);
-  }
-  for(const [mat,geometries] of bins)for(const [geom,matrices] of geometries){
-    const furniture=new T.InstancedMesh(geom,mat,matrices.length);matrices.forEach((matrix,i)=>furniture.setMatrixAt(i,matrix));
-    furniture.castShadow=true;furniture.receiveShadow=true;scene.add(furniture);
-  }
-  for(const s of Object.values(stations)){
-    const [x,y]=s.stop_line_midpoint_xy_m;
-    block(scene,[x,y,.006],[1.12,.039,.009],floorPaint);
-    block(scene,[x+1.05,y,.17],[.24,.44,.24],concrete);
-    block(scene,[x+1.05,y,.423],[.62,.84,.05],zinc);
-    for(const dy of [-.46,.46]){
-      block(scene,[x+.74,y+dy,.22],[.09,.12,.44],rubber);
-      block(scene,[x+1.31,y+dy,.23],[.08,.08,.46],guard);
-    }
-  }
-  for(let n=0;n<4;n++)block(scene,[.05+n*.14,-.4,.007],[.065,.38,.008],floorPaint);
-  let yaw=-1.05,elevation=.89,zoom=1,drag,lastRun,route,normalView=true;
-  const lineMaterial=new T.LineBasicMaterial({color:0x074948,depthTest:true});
-  function reset(plan){normalView=!plan;yaw=-1.05;elevation=plan?1.565:.89;zoom=1;redraw();}
-  $("mapHome").onclick=()=>reset(false);$("mapPlan").onclick=()=>reset(true);
-  canvas.addEventListener("pointerdown",event=>{drag=[event.clientX,event.clientY];canvas.setPointerCapture(event.pointerId);});
-  canvas.addEventListener("pointermove",event=>{
-    if(!drag)return;normalView=true;yaw-=(event.clientX-drag[0])*.009;elevation=Math.max(.36,Math.min(1.54,elevation+(event.clientY-drag[1])*.008));
-    drag=[event.clientX,event.clientY];redraw();
+/* The cargo route and the Scout fixture have separate physical coordinate frames. */
+function factoryFloor({T,scene,canvas,stations,redraw}){
+  const camera=new T.OrthographicCamera(-9,9,7,-7,.05,90);camera.up.set(0,0,1);
+  let yaw=-1.14,elevation=.86,zoom=1,focused=false,top=false,drag,lastRun,route;
+  const look=new T.Vector3(),dir=new T.Vector3(),v=new T.Vector3(), scout=factoryHall(T,scene,data.scout);
+  const lineMaterial=new T.MeshBasicMaterial({color:0x04645c});
+  function reset(focus,plan=false){focused=focus;top=plan;yaw=-1.14;elevation=plan?1.567:.86;zoom=1;redraw();}
+  $("mapHome").onclick=()=>reset(false);$("mapFocus").onclick=()=>reset(true);$("mapPlan").onclick=()=>reset(false,true);
+  canvas.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{
+    if(!drag)return;top=false;yaw-=(e.clientX-drag[0])*.009;elevation=Math.max(.29,Math.min(1.55,elevation+(e.clientY-drag[1])*.008));
+    drag=[e.clientX,e.clientY];redraw();
   });
   for(const type of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(type,()=>{drag=null;});
   canvas.addEventListener("keydown",e=>{
-    const keys={ArrowLeft:()=>yaw-=.14,ArrowRight:()=>yaw+=.14,ArrowUp:()=>zoom=Math.min(2,zoom+.1),ArrowDown:()=>zoom=Math.max(.65,zoom-.1),Home:()=>reset(false)};
+    const keys={ArrowLeft:()=>yaw-=.14,ArrowRight:()=>yaw+=.14,ArrowUp:()=>zoom=Math.min(2.8,zoom+.15),ArrowDown:()=>zoom=Math.max(.70,zoom-.15),Home:()=>reset(false)};
     if(keys[e.key]){e.preventDefault();keys[e.key]();redraw();}
   });
+  function marker(el,x,y,z){
+    v.set(x,y,z).project(camera);el.style.left=(50+50*v.x)+"%";el.style.top=(50-50*v.y)+"%";
+    el.style.visibility=Math.abs(v.x)>.94||Math.abs(v.y)>.94?"hidden":"visible";
+  }
   return (run,index,width,height)=>{
+    const inspection=mapJob==="scout", s=stations[run.station];
     if(lastRun!==run.run_id){
       if(route){scene.remove(route);route.geometry.dispose();}
-      const points=run.samples.map(s=>new T.Vector3(s[fields.x],s[fields.y],.019));
-      route=new T.Line(new T.BufferGeometry().setFromPoints(points),lineMaterial);scene.add(route);lastRun=run.run_id;
+      const pts=run.samples.map(row=>new T.Vector3(row[fields.x],row[fields.y],.026)).filter((q,j,arr)=>!j||q.distanceToSquared(arr[j-1])>1e-12);
+      if(pts.length>1){
+        const path=new T.CurvePath();for(let j=1;j<pts.length;j++)path.add(new T.LineCurve3(pts[j-1],pts[j]));
+        route=new T.Mesh(new T.TubeGeometry(path,Math.min(240,pts.length),.018,6,false),lineMaterial);scene.add(route);
+      }
+      lastRun=run.run_id;
     }
-    const dir=new T.Vector3(Math.cos(elevation)*Math.cos(yaw),Math.cos(elevation)*Math.sin(yaw),Math.sin(elevation));
-    camera.position.copy(target).addScaledVector(dir,13);camera.lookAt(target);
-    const aspect=width/height,half=Math.max(3.5,4.7/aspect)/zoom;
-    camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;
-    camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    for(const [key,station] of Object.entries(stations)){
-      const [x,y]=station.stop_line_midpoint_xy_m, p=new T.Vector3(x+1.08,y,.50).project(camera);
-      const button=document.querySelector('[data-pin="'+key+'"]');button.style.left=(50+50*p.x)+"%";button.style.top=(50-50*p.y)+"%";
+    if(route)route.visible=!inspection;
+    const sample=scout(scoutTime,inspection);
+    if(focused&&inspection)look.set(-3.7,-1.23,.05);
+    else if(focused)look.set(s.stop_line_midpoint_xy_m[0]-.70,s.stop_line_midpoint_xy_m[1]-.55,.28);
+    else look.set(3.1,2.5,.65);
+    dir.set(Math.cos(elevation)*Math.cos(yaw),Math.cos(elevation)*Math.sin(yaw),Math.sin(elevation));
+    camera.position.copy(look).addScaledVector(dir,28);camera.lookAt(look);
+    const aspect=width/height;
+    camera.updateMatrixWorld();
+    let extent=inspection?Math.max(.9,1.8/aspect):Math.max(1.7,2.8/aspect);
+    if(!focused){extent=0;for(const x of [-6.6,12.6])for(const y of [-5.55,9.35])for(const z of [0,3.4]){
+      v.set(x,y,z).applyMatrix4(camera.matrixWorldInverse);extent=Math.max(extent,Math.abs(v.y),Math.abs(v.x)/aspect);
+    }extent*=1.04;}
+    const half=extent/zoom;
+    camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    for(const [key,st] of Object.entries(stations)){
+      marker(document.querySelector('[data-pin="'+key+'"]'),st.stop_line_midpoint_xy_m[0]-.88,st.stop_line_midpoint_xy_m[1]-.18,.67);
     }
-    $("mapHome").setAttribute("aria-pressed",String(normalView));$("mapPlan").setAttribute("aria-pressed",String(!normalView));
-    canvas.dataset.run=lastRun;canvas.dataset.frame=String(index);canvas.dataset.camera=yaw.toFixed(3);
+    marker($("scoutPin"),-3.52,-1.23,.32);
+    $("mapHome").setAttribute("aria-pressed",String(!focused&&!top));$("mapPlan").setAttribute("aria-pressed",String(top));$("mapFocus").setAttribute("aria-pressed",String(focused));
+    canvas.dataset.run=inspection?data.scout.mission:lastRun;canvas.dataset.frame=String(inspection?sample.index:index);canvas.dataset.camera=yaw.toFixed(3);
     return camera;
   };
 }
