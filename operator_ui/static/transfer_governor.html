@@ -1,0 +1,222 @@
+<section id="native-transfer" class="nt-station" aria-labelledby="nt-heading">
+  <style>
+  #native-transfer{color:#e6e8e2;background:#172220;max-width:1320px;box-sizing:border-box;margin:32px auto;padding:clamp(18px,3.5vw,50px);border:1px solid #42524c;border-radius:9px;font:15px/1.5 system-ui,sans-serif;scroll-margin-top:15px}
+  #native-transfer *{box-sizing:border-box}
+  #native-transfer .nt-head,#native-transfer .nt-tools,#native-transfer .nt-chart-head,#native-transfer .nt-seek{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  #native-transfer .nt-kicker{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:#a9bcb0;margin:0 0 7px}
+  #native-transfer h2{margin:0;color:#fffdf1;font-size:clamp(29px,4.2vw,48px);line-height:1.08;letter-spacing:-.045em}
+  #native-transfer .nt-intro{max-width:75ch;color:#c0ccc3;margin:14px 0 22px}
+  #native-transfer button,#native-transfer select{font:inherit;font-size:13px;color:#e7ede6;background:#263632;border:1px solid #54695e;border-radius:4px;min-height:37px;padding:6px 11px;cursor:pointer}
+  #native-transfer button:focus-visible,#native-transfer select:focus-visible,#native-transfer input:focus-visible,#native-transfer summary:focus-visible{outline:3px solid #ffd385;outline-offset:3px}
+  #native-transfer .nt-case{display:flex;gap:4px;align-items:center}
+  #native-transfer .nt-case [aria-pressed=true]{background:#f3e6c8;color:#192722;border-color:#f3e6c8;font-weight:700}
+  #native-transfer .nt-status{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:baseline;color:#c3cfc6;font-size:13px;margin:12px 0 18px}
+  #native-transfer .nt-status strong{color:#f6eed8}
+  #native-transfer .nt-plot{background:#101a18;border:1px solid #3c4c44;padding:14px clamp(10px,2vw,22px);border-radius:5px}
+  #native-transfer .nt-plot svg{height:auto;width:100%;min-height:138px;max-height:285px;display:block;overflow:visible}
+  #native-transfer .nt-plot svg text{font:12px ui-monospace,monospace;fill:#b4c5bb}
+  #native-transfer .nt-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:5px 0;color:#c2cfc5;font-size:12px}
+  #native-transfer .nt-legend span::before{display:inline-block;width:24px;content:"";margin:0 6px 3px 0;border-top:var(--line,solid) 2px var(--ink)}
+  #native-transfer .nt-seek{flex-wrap:nowrap;margin:13px 0 0}
+  #native-transfer .nt-seek input{flex:1;min-width:0;accent-color:#e3a155}
+  #native-transfer output{font:600 15px ui-monospace,monospace;color:#fff7de;white-space:nowrap}
+  #native-transfer .nt-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a4b42;margin:16px 0 0;border:1px solid #3a4b42;border-radius:4px}
+  #native-transfer .nt-metrics div{padding:10px 13px;background:#1e2c27}
+  #native-transfer dt{color:#baccc0;font-size:12px}#native-transfer dd{margin:3px 0 0;color:#fbf7e5;font:600 15px/1.4 ui-monospace,monospace}
+  #native-transfer .nt-result{margin:13px 0;color:#d6dece}
+  #native-transfer details{border-top:1px solid #42544a;padding:11px 0 0;color:#c6d0c8}
+  #native-transfer summary{cursor:pointer;font-weight:600;color:#eee7cd}
+  #native-transfer details p{margin:10px 0;overflow-wrap:anywhere}
+  #native-transfer code,#native-transfer pre{font:12px/1.5 ui-monospace,monospace;color:#e3e7d9;overflow-wrap:anywhere;white-space:pre-wrap}
+  #native-transfer pre{background:#0f1815;padding:10px;border-left:3px solid #deb16e}
+  @media(max-width:655px){#native-transfer .nt-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#native-transfer .nt-tools,#native-transfer .nt-chart-head{align-items:flex-start;gap:8px}#native-transfer .nt-case{flex-wrap:wrap}}
+  </style>
+  <p class="nt-kicker">Recorded experiment · QNX 8.0 / Gazebo</p>
+  <div class="nt-head"><h2 id="nt-heading">Who controls the wheels?</h2></div>
+  <p class="nt-intro">Follow a 1 kg case from one stand to the next. Inspect the QNX commands, wheel torques and contacts from three physical runs, including a moving controller shutdown and a clamp that stays open.</p>
+  <div class="nt-tools">
+    <div class="nt-case" role="group" aria-label="Recorded experiment">
+      <button type="button" data-nt-case="nominal" aria-pressed="true">Delivery</button>
+      <button type="button" data-nt-case="loss" aria-pressed="false">Controller loss</button>
+      <button type="button" data-nt-case="clamp-open" aria-pressed="false">Clamp stuck open</button>
+    </div>
+    <label>Jump to <select id="nt-event" aria-label="Recorded event"></select></label>
+  </div>
+  <div class="nt-status"><span>Mission <strong id="nt-mission"></strong></span><span id="nt-summary"></span></div>
+  <div class="nt-plot">
+    <div class="nt-chart-head">
+      <label>Signal <select id="nt-signal"><option value="torque">Wheel torque (N·m)</option><option value="position">Position along the aisle (m)</option></select></label>
+      <output id="nt-clock" for="nt-sample"></output>
+    </div>
+    <svg id="nt-graph" viewBox="0 0 880 200" role="img" aria-label="Recorded signal against simulation time"></svg>
+    <div id="nt-legend" class="nt-legend"></div>
+    <div class="nt-seek"><button id="nt-play" type="button">Play</button><input id="nt-sample" type="range" min="0" step="1" aria-label="Physical control sample"></div>
+  </div>
+  <dl class="nt-metrics">
+    <div><dt>Wheel authority</dt><dd id="nt-owner"></dd></div>
+    <div><dt>QNX phase</dt><dd id="nt-phase"></dd></div>
+    <div><dt>Approved per wheel</dt><dd id="nt-approved"></dd></div>
+    <div><dt>Applied left / right (N·m)</dt><dd id="nt-applied"></dd></div>
+    <div><dt>QNX grip / applied grip target</dt><dd id="nt-grip"></dd></div>
+    <div><dt>Applied lift target / case clearance</dt><dd id="nt-arms"></dd></div>
+    <div><dt>Case X / Z (m)</dt><dd id="nt-case-position"></dd></div>
+    <div><dt>Axle X / pitch</dt><dd id="nt-axle"></dd></div>
+    <div><dt>Contacts on the case</dt><dd id="nt-contacts"></dd></div>
+  </dl>
+  <p class="nt-result" id="nt-outcome"></p>
+  <details><summary>Inspect the native command and source files</summary>
+    <p id="nt-source"></p>
+    <pre id="nt-packet"></pre>
+    <p id="nt-path"></p>
+    <p>The slider follows the 100 Hz physical control log. Lease durations use the host monotonic clock. The two-wheel robot's ten bounded joint servos apply the grip and lift targets to the Gazebo plant.</p>
+    <button id="nt-export" type="button">Save this sample as JSON</button>
+  </details>
+  <script id="nt-data" type="application/json">__NATIVE_TRANSFER_DATA__</script>
+  <script>
+  (() => {
+    "use strict";
+    const root=document.getElementById("native-transfer");
+    const $=id=>root.querySelector("#nt-"+id);
+    const data=JSON.parse($("data").textContent), field=Object.fromEntries(data.fields.map((v,i)=>[v,i]));
+    const svgNS="http://www.w3.org/2000/svg", pretty=s=>s.toLowerCase().replaceAll("_"," ");
+    const fmt=(v,d)=>v==null?"—":Number(v).toFixed(d), sTime=v=>fmt(v,3).replace(/0$/,"")+" s";
+    const owners=["Awaiting first approval","QNX governor","Host expiry brake"];
+    let chosen="nominal", study, index=0, raf=null, startWall=0, startIndex=0, curve;
+    function node(name, attrs, value){
+      const n=document.createElementNS(svgNS,name);
+      for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,String(v));
+      if(value!=null)n.textContent=value;
+      return n;
+    }
+    function stop(){
+      if(raf!==null)cancelAnimationFrame(raf);
+      raf=null;$("play").textContent="Play";$("play").setAttribute("aria-pressed","false");
+    }
+    function packet(row){
+      const tick=row[field.command];
+      return tick===null?null:study.commands[tick];
+    }
+    function chart(){
+      const torque=$("signal").value==="torque";
+      const series=torque?[
+        {label:"QNX approved",color:"#e9a75a",dash:"7 4",read:r=>{const p=packet(r);return p?Number(p.split(" ")[7]):null}},
+        {label:"Left applied",color:"#86c9b6",read:r=>r[field.left]},
+        {label:"Right applied",color:"#f2e9cf",dash:"2 5",read:r=>r[field.right]}
+      ]:[
+        {label:"Case centre",color:"#e9a75a",read:r=>r[field.case_x]},
+        {label:"Wheel axle",color:"#86c9b6",read:r=>r[field.axle_x]},
+        {label:"QNX axle target",color:"#f2e9cf",dash:"7 4",read:r=>r[field.goal_x]}
+      ];
+      const values=series.map(s=>study.samples.map(s.read));
+      let lo=0,hi=0;
+      for(const a of values)for(const v of a)if(v!==null){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+      const gap=Math.max((hi-lo)*.06,torque ? .012 : .015);lo-=gap;hi+=gap;
+      const plot=$("graph");plot.replaceChildren();
+      const last=study.samples.at(-1)[field.time];
+      const X=t=>64+798*t/last, Y=v=>160-(v-lo)/(hi-lo)*141;
+      for(let n=0;n<=3;n++){
+        const v=lo+(hi-lo)*n/3,y=Y(v);
+        plot.append(node("line",{x1:64,x2:862,y1:y,y2:y,stroke:"#33463c"}),node("text",{x:56,y:y+4,"text-anchor":"end"},fmt(v,torque?1:2)));
+      }
+      for(const t of [0,5,10,15,20,25,last].filter((t,i,a)=>t<=last&&a.indexOf(t)===i)){
+        plot.append(node("text",{x:X(t),y:183,"text-anchor":"middle"},String(+t.toFixed(2))));
+      }
+      plot.append(node("text",{x:460,y:199,"text-anchor":"middle"},"Simulation time (s)"));
+      series.forEach((s,j)=>{
+        let d="",visible=false;
+        values[j].forEach((v,i)=>{if(v===null){visible=false;return}
+          d+=(visible?"L":"M")+X(study.samples[i][0]).toFixed(1)+" "+Y(v).toFixed(1);visible=true});
+        plot.append(node("path",{d,fill:"none",stroke:s.color,"stroke-width":j===0?2.4:1.6,"stroke-dasharray":s.dash||"none"}));
+      });
+      const transition=study.fault.lease_expired?.time_s??study.interlock?.first_interlock_sim_s;
+      if(transition!=null){
+        const x=X(transition);
+        plot.append(node("line",{x1:x,x2:x,y1:16,y2:160,stroke:"#ef9d8c","stroke-dasharray":"5 3"}),
+                    node("text",{x:x+5,y:15},study.interlock?"low clearance":"lease expired"));
+      }
+      const line=node("line",{y1:16,y2:160,stroke:"#fff","stroke-width":1.8});plot.append(line);
+      curve=t=>{line.setAttribute("x1",X(t));line.setAttribute("x2",X(t))};
+      $("legend").replaceChildren(...series.map(s=>{const label=document.createElement("span");label.textContent=s.label;
+        label.style.setProperty("--ink",s.color);label.style.setProperty("--line",s.dash?"dashed":"solid");return label}));
+      plot.setAttribute("aria-label",(torque?"Wheel torques in newton metres":"Positions in metres")+" over "+last+" simulated seconds. Exact values for the selected sample follow the graph.");
+    }
+    function contacts(mask){
+      const names=["Left pad","Right pad","Stand A","Stand B","Floor"];
+      return names.filter((_,i)=>mask&(1<<i)).join(" + ")||"None sampled";
+    }
+    function render(i){
+      index=Math.max(0,Math.min(study.samples.length-1,Number(i)));
+      const r=study.samples[index],p=packet(r),cmd=p&&p.split(" "),t=r[field.time],own=r[field.owner];
+      $("sample").value=index;$("clock").textContent=sTime(t);
+      $("sample").setAttribute("aria-valuetext",sTime(t)+", "+owners[own]);
+      $("owner").textContent=owners[own];
+      $("phase").textContent=cmd?pretty(cmd[5]):"—";
+      $("approved").textContent=cmd?fmt(cmd[7],3)+" N·m":"—";
+      $("applied").textContent=fmt(r[field.left],3)+" / "+fmt(r[field.right],3);
+      $("grip").textContent=(cmd?fmt(100*cmd[8],0)+"%":"—")+" / "+fmt(100*r[field.grip],0)+"%";
+      $("arms").textContent=fmt(100*r[field.lift],0)+"% / "+fmt(1000*r[field.clearance],1)+" mm";
+      $("case-position").textContent=fmt(r[field.case_x],3)+" / "+fmt(r[field.case_z],3);
+      $("axle").textContent=fmt(r[field.axle_x],3)+" m / "+fmt(r[field.pitch],2)+"°";
+      $("contacts").textContent=contacts(r[field.contact]);curve(t);
+      $("packet").textContent=p|| (own===2?"Host brake applied. This sample has no active QNX command.":"Awaiting the first approved command.");
+      let m=-1;
+      study.markers.forEach((mark,j)=>{if(mark.index<=index)m=j});
+      $("event").value=String(m);
+    }
+    function select(name){
+      stop();chosen=name;study=data.cases[name];
+      root.dataset.case=name;root.dataset.runId=study.run;
+      root.querySelectorAll("[data-nt-case]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ntCase===name)));
+      $("sample").max=study.samples.length-1;
+      $("event").replaceChildren(...study.markers.map((m,j)=>new Option(sTime(m.time_s)+" · "+pretty(m.name),String(j))));
+      $("mission").textContent=study.completed?"Delivered":"Delivery incomplete";
+      $("summary").textContent=study.accepted.toLocaleString("en-US")+" accepted QNX commands · "+study.lease_ms+" ms host lease";
+      const f=study.fault.lease_expired, kill=study.fault.terminate_requested;
+      const terminal="Stand B alone supported the case in "+fmt(study.metrics.receiver_only_fraction*100,1)+"% of final-window samples.";
+      if(f){
+        $("outcome").textContent=(study.terminated?"Both native processes ended. ":"")+
+          (kill?"Termination was requested at "+sTime(kill.time_s)+". ":"")+
+          "At "+sTime(f.time_s)+" the host latched its wheel brake. The last approved sample was "+fmt(f.age_host_ms,2)+
+          " ms old on the host clock. The Scout tipped to "+fmt(study.metrics.peak_pitch_deg,1)+
+          "°. Its axle speed fell to "+fmt(Math.abs(study.terminal_axle_speed_mps),6)+" m/s by "+sTime(study.samples.at(-1)[0])+
+          ". "+(study.gates.released_and_withdrawn?"":"The release failed. ")+(study.gates.never_hit_floor?"The case stayed clear of the floor. ":"")+terminal;
+      } else if(study.interlock){
+        const j=study.interlock;
+        $("outcome").textContent="The host held both clamp targets open. At "+sTime(j.first_interlock_sim_s)+
+          " the measured case clearance was "+fmt(Math.abs(j.clearance_at_interlock_m)*1000,1)+" mm against a "+
+          fmt(j.registered_clearance_m*1000,0)+" mm minimum. QNX held LOW_CLEARANCE for "+j.held_command_count.toLocaleString("en-US")+
+          " commands. Case travel was "+fmt(j.case_displacement_m,3)+" m. Stand A supported it in "+
+          fmt(j.terminal_source_contact_fraction*100,0)+"% of terminal samples.";
+      } else {
+        $("outcome").textContent="The case travelled "+fmt(study.metrics.case_transport_m,3)+" m. "+terminal;
+      }
+      $("source").textContent="Run "+study.run+" · "+study.guest.system+" "+study.guest.release+" / "+study.guest.processor+
+        " · Neutrino message passing between governor PID "+study.processes[0]+" and intake PID "+study.processes[1]+".";
+      $("path").textContent=study.source+" · Compiled governor SHA-256 "+study.elf;
+      chart();render(study.default);
+    }
+    root.querySelectorAll("[data-nt-case]").forEach(b=>b.onclick=()=>select(b.dataset.ntCase));
+    $("event").onchange=()=>{stop();const m=study.markers[Number($("event").value)];if(m)render(m.index)};
+    $("sample").oninput=()=>{stop();render($("sample").value)};
+    $("signal").onchange=()=>{chart();render(index)};
+    $("play").onclick=()=>{
+      if(raf!==null){stop();return}
+      if(index===study.samples.length-1)render(0);
+      startWall=performance.now();startIndex=index;$("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");
+      function step(now){render(startIndex+Math.floor((now-startWall)/10));if(index===study.samples.length-1){stop();return}raf=requestAnimationFrame(step)}
+      raf=requestAnimationFrame(step);
+    };
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+    $("export").onclick=()=>{
+      const r=study.samples[index],obj={schema:"loadwise-transfer-selected-sample/1",mode:"RECORDED REPLAY",run_id:study.run,
+        tick:index+1,units:{time:"s",torque:"N·m",position:"m",pitch:"degrees",grip_lift:"fraction"},
+        sample:Object.fromEntries(data.fields.map((f,i)=>[f,r[i]])),wheel_authority:data.owners[r[field.owner]],
+        measured_contacts:contacts(r[field.contact]),qnx_reply:packet(r),source:study.source,source_sha256:study.sources,
+        outcome_audit:study.audit||{file:study.source+"/interlock.json",sha256:study.sources["interlock.json"]}};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)+"\n"],{type:"application/json"}));
+      const a=document.createElement("a");a.href=url;a.download=study.run+"-"+(index+1)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    select("nominal");
+  })();
+  </script>
+</section>

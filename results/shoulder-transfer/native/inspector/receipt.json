@@ -1,0 +1,27 @@
+{
+  "html_sha256": "6458b2c13d65a207a9c6d532e47a052e0b083e96e9b75fb76ee2c0b515194b2a",
+  "cases": {
+    "nominal": {
+      "run": "transfer-973d5f3c91f7114b",
+      "authority": "QNX governor",
+      "mission": "Delivered",
+      "note": "The case travelled 0.720 m. Stand B alone supported the case in 99.0% of final-window samples.",
+      "export_tick": 1
+    },
+    "loss": {
+      "run": "transfer-cc70dd9e160a0360",
+      "authority": "Host expiry brake",
+      "mission": "Delivery incomplete",
+      "note": "Both native processes ended. Termination was requested at 10.00 s. At 10.105 s the host latched its wheel brake. The last approved sample was 60.05 ms old on the host clock. The Scout tipped to 90.0°. Its axle speed fell to 0.000003 m/s by 27.00 s. The release failed. The case stayed clear of the floor. Stand B alone supported the case in 0.0% of final-window samples.",
+      "export_tick": 2
+    },
+    "clamp-open": {
+      "run": "clamp-fault-aad6308a0064909c",
+      "authority": "QNX governor",
+      "mission": "Delivery incomplete",
+      "note": "The host held both clamp targets open. At 7.50 s the measured case clearance was 0.0 mm against a 100 mm minimum. QNX held LOW_CLEARANCE for 1,951 commands. Case travel was 0.000 m. Stand A supported it in 100% of terminal samples.",
+      "export_tick": 1
+    }
+  },
+  "browser": "Chrome/157.0.8103.80"
+}
