@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise/factory-layout-extension/1",
+  "id": "packing",
+  "label": "Packing annex",
+  "status": "layout_preview",
+  "units": "m",
+  "original_bounds_xy_m": [-6.6, 12.6, -5.55, 9.35],
+  "bounds_xy_m": [12.6, 24.6, -5.55, 9.35],
+  "entry_xy_m": [12.6, 1.5],
+  "transfer_aisle_bounds_xy_m": [12.6, 24.6, 0.5, 2.5],
+  "clear_height_m": 2.7,
+  "anchor_xyz_m": [18.3, 3.1, 1.2],
+  "buffer_capacity_cases": 1,
+  "floor_features": [
+    {"id":"cable-protector","center_y_m":1.5,"width_y_m":2.50,
+     "profile_xz_m":[[13.31,0],[13.36,0.012],[13.44,0.012],[13.49,0]],
+     "cable_radius_m":0.005,"power_lead_xy_m":[[13.40,2.75],[13.40,3.09],[13.46,3.24],[13.59,3.34],[13.91,3.34]]},
+    {"id":"receiving-deck","center_y_m":1.5,"width_y_m":1.70,
+     "profile_xz_m":[[14.4,0],[15.6,0.06],[18.7,0.06],[19.9,0]]}
+  ],
+  "fixtures": [
+    {"id": "pack-infeed", "kind": "outfeed", "center_xy_m": [16.8, 3.4], "size_xy_m": [5.8, 0.86]},
+    {"id": "weigh-label", "kind": "bench", "center_xy_m": [21.3, 3.4], "size_xy_m": [2.1, 0.95]},
+    {"id": "wrap-west", "kind": "bench", "center_xy_m": [16.6, 6.4], "size_xy_m": [2.8, 1.05]},
+    {"id": "wrap-east", "kind": "bench", "center_xy_m": [20.9, 6.4], "size_xy_m": [2.8, 1.05]},
+    {"id": "flat-carton-store", "kind": "supply-rack", "center_xy_m": [16.65, 8.62], "size_xy_m": [3.8, 0.80]},
+    {"id": "packing-materials", "kind": "supply-rack", "center_xy_m": [21.05, 8.62], "size_xy_m": [3.8, 0.80]},
+    {"id": "pallet-01", "kind": "pallet", "center_xy_m": [15.2, -2.8], "size_xy_m": [1.2, 1.0]},
+    {"id": "pallet-02", "kind": "pallet", "center_xy_m": [17.4, -2.8], "size_xy_m": [1.2, 1.0]},
+    {"id": "pallet-03", "kind": "pallet", "center_xy_m": [19.6, -2.8], "size_xy_m": [1.2, 1.0]},
+    {"id": "pallet-04", "kind": "pallet", "center_xy_m": [21.8, -2.8], "size_xy_m": [1.2, 1.0]}
+  ]
+}

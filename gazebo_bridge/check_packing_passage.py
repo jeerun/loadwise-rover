@@ -10,7 +10,6 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from gazebo_bridge.check_endurance_traffic import corners, require, separation
-from scripts.recorded_source import source_matches
 from sim.endurance import CORNERS, MODEL_ID, SPEC, model_sha256, parameters, wheel_center
 from sim.gazebo_world import world_sdf
 
@@ -19,6 +18,8 @@ PROFILE = "low_centered"
 DEFAULT = ROOT/"results/endurance-v2/portal-fleet"
 VEHICLES = ("transfer", "standby_1", "standby_2", "standby_3")
 GROSS_KG = parameters(PROFILE)["mass_kg"]
+PRODUCERS = {"gazebo_bridge/packing_passage.py","gazebo_bridge/endurance_traffic.py",
+             "gazebo_bridge/endurance_plant.py","operator_ui/factory_plan.py"}
 
 
 def sha(path):
@@ -31,6 +32,28 @@ def read_json(path):
 
 def close(actual, expected, tolerance=2e-7):
     return math.isclose(float(actual), float(expected), rel_tol=0., abs_tol=tolerance)
+
+
+def registered_inputs(folder, seal):
+    """Future edits to the shared factory layout or producer must not change historical trials."""
+    trial=read_json(folder/"trial.json")
+    require(set(trial["sources"])==PRODUCERS,"Unregistered producer")
+    dependencies=[(ROOT/"operator_ui/factory_annex.json",folder/"layout.json",trial["layout_sha256"],False)]
+    for name,digest in trial["sources"].items():
+        require(isinstance(digest,str) and len(digest)==64 and all(c in "0123456789abcdef" for c in digest),
+                "Malformed source fingerprint")
+        dependencies.append((ROOT/name,folder/"sources"/(Path(name).stem+"-"+digest[:16]+".gz"),digest,True))
+    for current,archived,digest,compress in dependencies:
+        if not archived.exists():
+            require(seal,"Missing archived input: "+archived.name)
+            raw=current.read_bytes()
+            if compress:raw=raw.replace(b"\r\n",b"\n")
+            require(hashlib.sha256(raw).hexdigest()==digest,"Refusing to seal different historical input: "+current.name)
+            archived.parent.mkdir(exist_ok=True)
+            with archived.open("xb") as fp:fp.write(gzip.compress(raw,mtime=0) if compress else raw)
+        stored=archived.read_bytes()
+        if compress:stored=gzip.decompress(stored)
+        require(hashlib.sha256(stored).hexdigest()==digest,"Changed registered input: "+archived.name)
 
 
 def same_element(actual, expected):
@@ -260,12 +283,11 @@ def native_sample(row,states,commands,run,remaining):
 
 def audit(folder, mutation=None):
     plan_path=folder/"plan.json"
-    if not plan_path.is_file():
-        plan_path=DEFAULT/"plan.json"
     plan,trial=read_json(plan_path),read_json(folder/"trial.json")
     require(plan["schema"]=="loadwise-packing-passage-plan/1" and plan["model_id"]==MODEL_ID and plan["profile"]==PROFILE
             and plan["payload_per_carrier_kg"]==30, "Different operating plan")
-    layout_path=ROOT/plan["source_layout"];layout=read_json(layout_path)
+    require(plan["source_layout"]=="operator_ui/factory_annex.json","Unexpected layout source")
+    layout_path=folder/"layout.json";layout=read_json(layout_path)
     require(trial["model_sha256"]==model_sha256() and trial["layout_sha256"]==sha(layout_path), "Layout or vehicle fingerprint")
     if "plan_sha256" in trial:
         require(sha(plan_path)==trial["plan_sha256"], "Plan fingerprint")
@@ -273,10 +295,7 @@ def audit(folder, mutation=None):
             and trial["control"]=="QNX 8.0" and trial["plant"]=="Gazebo Harmonic Sim8/DART"
             and trial["reached_pose_goal"] and close(trial["step_s"],plan["step_s"])
             and close(trial["control_period_s"],plan["control_period_s"]), "Different trial or unsuccessful goal")
-    required_sources={"gazebo_bridge/packing_passage.py","gazebo_bridge/endurance_traffic.py",
-                      "gazebo_bridge/endurance_plant.py","operator_ui/factory_plan.py"}
-    require(required_sources==set(trial["sources"]) and all(source_matches(ROOT/f,h) for f,h in trial["sources"].items()),
-            "Physical producer changed against the recorded source revision")
+    registered_inputs(folder,False)
     required={"plan.json","poses.json.gz","world.sdf","trace.csv","wire.json.gz","native.json"}
     require(required<=set(trial["files"]), "Missing artifact registration")
     for name,digest in trial["files"].items():
@@ -308,6 +327,9 @@ def audit(folder, mutation=None):
     pair_min={a+"/"+b:math.inf for a,b in itertools.combinations(VEHICLES,2)}
     features=layout["floor_features"]
     require({f["id"] for f in features}=={"cable-protector","receiving-deck"},"Registered ramp and protected cable")
+    thresholds={f["id"]:f["profile_xz_m"] for f in features}
+    cable_top=max(z for x,z in thresholds["cable-protector"])
+    cable_rise={tag:-math.inf for tag in CORNERS};ramp_pitch=0.
     crossings={tag:{} for tag in CORNERS}; axle_rise={tag:0. for tag in CORNERS}; wheel_start={}
     parked_drift=wheel_gap=parked_torque=drive_torque=0.;jamb_min=obstacle_min=math.inf
     enter=leave=None;final_count=0;origin=None;last=None;travel=0.
@@ -337,6 +359,8 @@ def audit(folder, mutation=None):
                     if i==0:wheel_start[tag]=wheel[2]
                     if item and surface>0.:
                         crossings[tag].setdefault(item,t)
+                    if item=="cable-protector" and close(surface,cable_top,1e-9):
+                        cable_rise[tag]=max(cable_rise[tag],wheel[2]-wheel_start[tag])
                     if item=="receiving-deck":
                         axle_rise[tag]=max(axle_rise[tag],wheel[2]-wheel_start[tag])
             else:
@@ -353,6 +377,10 @@ def audit(folder, mutation=None):
             for obstacle in obstacles:
                 obstacle_min=min(obstacle_min,separation(shape,obstacle))
         current=bodies["transfer"]
+        slope=thresholds["receiving-deck"]
+        if slope[0][0]<=current[0]<=slope[1][0]:
+            qx,qy,qz,qw=current[3:]
+            ramp_pitch=max(ramp_pitch,abs(math.degrees(math.asin(max(-1.,min(1.,2*(qw*qy-qz*qx)))))))
         if origin is None:
             origin=current
             require(math.dist(current[:2],plan["spawn_xy_m"]["transfer"])<=.005
@@ -399,6 +427,8 @@ def audit(folder, mutation=None):
                 minimum_fixture_clearance_m=rounded(obstacle_min),maximum_geometric_tire_gap_m=rounded(wheel_gap),
                 base_height_gain_m=rounded(height_gain),wheel_first_surface_sample_s=crossings,
                 wheel_max_measured_axle_rise_m={k:rounded(v) for k,v in axle_rise.items()},
+                wheel_measured_cable_crown_rise_m={k:rounded(v) if math.isfinite(v) else None for k,v in cable_rise.items()},
+                peak_abs_base_pitch_on_rising_ramp_deg=rounded(ramp_pitch),
                 peak_active_wheel_torque_nm=rounded(drive_torque),peak_parked_wheel_torque_nm=parked_torque,
                 maximum_parked_drift_m=rounded(parked_drift))
 
@@ -411,6 +441,7 @@ if __name__=="__main__":
     save.add_argument("--write",action="store_true",help="Write the independently rebuilt compact report")
     save.add_argument("--check",action="store_true",help="Also compare every metric to the archived report")
     options=parser.parse_args()
+    if options.write:registered_inputs(options.dir,True)
     result=audit(options.dir)
     report=options.dir/"report.json"
     if options.write:

@@ -7,6 +7,8 @@ A four-wheel carrier leaves the production hall, crosses the portal, drives over
 | Front enters / rear clears the portal | 2.16 / 3.44 s |
 | Smallest horizontal gap from the moving footprint to a jamb | 0.630 m |
 | Front axle first reaches the cable cover / ramp | 3.20 / 4.50 s |
+| Measured axle rise over cable crown, front / rear | 11.998 / 12.000 mm |
+| Peak body pitch on the rising ramp | 2.864° |
 | Travel / final forward speed | 6.645 m / 0.0058 m/s |
 | Final vehicle height gain | 0.060 m |
 | Minimum footprint separation between the moving carrier and the three parked carriers | 1.419 m |
@@ -32,4 +34,4 @@ pixi run --locked --manifest-path $env:LW_PIXI_MANIFEST python -m gazebo_bridge.
 python -m gazebo_bridge.check_packing_passage --dir build/packing-repeat-01 --negative --write
 ```
 
-Gazebo Harmonic/DART integrated the shared world on Windows at 1 ms. The native law used the `low_centered` profile and the adaptive policy. The host requested up to 0.85 m/s and enforced its independent lease. The 20 ms records keep originating state IDs, approved commands, measured speed and applied wheel torque together. The passing-bay experiment elsewhere on the desk remains the example of two carriers in motion at once. [Two-carrier encounter](../traffic/README.md)
+Gazebo Harmonic/DART integrated the shared world on Windows at 1 ms. The native law used the `low_centered` profile and the adaptive policy. The host requested up to 0.85 m/s and enforced its independent lease. The 20 ms records keep originating state IDs, approved commands, measured speed and applied wheel torque together. The 8.74 simulated seconds between the first and last samples spanned 7.395 s on the host monotonic clock. The passing-bay experiment elsewhere on the desk remains the example of two carriers in motion at once. [Two-carrier encounter](../traffic/README.md)
