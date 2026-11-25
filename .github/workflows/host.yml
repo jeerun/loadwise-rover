@@ -22,8 +22,14 @@ jobs:
           python -m isaac_bridge.check_factory_studio
           python operator_ui/export_scout_grip.py --check
           python operator_ui/export_scout_grip.py --guided --check
+          python -m unittest -v gazebo_bridge.test_transfer_authority
+          python -m runtime.build_shoulder_transfer
+          python -m runtime.check_transfer_protocol --check results/shoulder-transfer/native/protocol.json
+          python -m gazebo_bridge.check_native_transfer --negative
+          python -m gazebo_bridge.transfer_clamp_fault --verify --out results/shoulder-transfer/native/clamp-open
           python -m gazebo_bridge.check_shoulder_transfer --raw
           python isaac_bridge/capture_station_transfer.py --verify results/shoulder-transfer/optics
+          python isaac_bridge/capture_scout_service_finish.py --verify results/shoulder-transfer/service-finish
           python operator_ui/export_scout_grip.py --industrial --check
           python operator_ui/export_industrial_floor.py --check
           python operator_ui/export_recovery.py --check

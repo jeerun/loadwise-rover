@@ -407,6 +407,7 @@ def expanded_assets(archive,prefix=""):
     if prefix+"results/scout-grip-review/physics.json" in archive.namelist():
         grip_code = ("submission/Scout-Grip.html","operator_ui/export_scout_grip.py","operator_ui/scout_grip_record.py",
                      "operator_ui/export_gripper_mechanism.mjs","operator_ui/check_gripper_mechanism.mjs","operator_ui/check_scout_grip.mjs",
+                     "operator_ui/static/scout_service.html","operator_ui/transfer_governor_view.py","operator_ui/static/transfer_governor.html","operator_ui/workcell_scout_view.py","operator_ui/static/workcell_scout_view.html",
                      "operator_ui/static/shoulder_transfer.html","operator_ui/static/scout_grip.html","operator_ui/static/scout_grip.css",
                      "operator_ui/static/scout_grip.js","operator_ui/static/factory_shop_light.js",
                      "operator_ui/static/factory_gripper_mechanism.js","gazebo_bridge/check_scout_grip_review.py",
@@ -430,7 +431,7 @@ def expanded_assets(archive,prefix=""):
                          "recovery.", "recovery_", "gripper_mechanism", "scout_factory_station",
                          "scout_finish", "jump_finish", "linear_scout", "hop_production", "hop_studio",
                          "hop_ballistics", "scout_floor_clearance", "grounded_scout", "scout_material_studio",
-                         "working_hall", "working_carriers", "workcell_print", "self_right", "shoulder_transfer", "working_hero", "carrier_bodywork", "carrier_nose", "carrier_front", "carrier-front", "carrier_portrait", "capture_station_transfer"))):
+                         "transfer_authority", "transfer_clamp_fault", "native_transfer", "transfer_protocol", "workcell_scout", "scout_service_finish", "working_hall", "working_carriers", "workcell_print", "self_right", "shoulder_transfer", "working_hero", "carrier_bodywork", "carrier_nose", "carrier_front", "carrier-front", "carrier_portrait", "capture_station_transfer"))):
                 industrial.append(relative)
     return tuple(dict.fromkeys((*EXPANDED,*studio_code,*grip_code,*pivot_code,*industrial,*(FRAMES+name for name in sorted(frames)),*field)))
 
@@ -879,10 +880,41 @@ def factory_evidence(archive, files):
             payload = json.loads(embedded[1]) if embedded else {}
             photographs = payload.pop("photographs", {})
             check(payload == study, "Different station-transfer samples in the Scout desk")
-            optics = record("results/shoulder-transfer/optics/camera.json")
-            for name, tag in (("carrying", "relayCarryingJpeg"), ("delivered", "relayPlacedJpeg")):
-                check(photographs[name]["sha256"] == optics["shots"][name]["sha256"] == sha(embedded_bytes(page,tag)),
+            optics = record("results/shoulder-transfer/service-finish/camera.json")
+            shots = dict(optics["shots"],assembly=optics["assembly"])
+            check(optics["run_id"] == study["run_id"], "Unrelated Scout photography")
+            for name, tag in (("carrying", "relayCarryingJpeg"), ("delivered", "relayPlacedJpeg"), ("assembly","serviceAssembly")):
+                shot = shots[name]
+                check(photographs[name]["sha256"] == shot["sha256"] == sha(embedded_bytes(page,tag)) and
+                      bound("results/shoulder-transfer/service-finish/"+shot["file"],shot["sha256"]),
                       "Changed Scout transfer photograph")
+            qnx = re.search(rb'<script id="nt-data" type="application/json">(.*?)</script>',page,re.S)
+            check(qnx is not None,"Missing native transfer inspector")
+            cases = json.loads(qnx[1])["cases"]
+            for witness in ("results/shoulder-transfer/native/inspector/receipt.json",
+                            "results/shoulder-transfer/service-finish/browser/receipt.json"):
+                check(bound("submission/Industrial-Scout.html",record(witness)["html_sha256"]),
+                      "Scout inspection was checked on a different page")
+            root = "results/shoulder-transfer/native/"
+            review = record(root+"review.json")
+            for label in ("nominal","loss","clamp-open"):
+                folder = root+label+"/"
+                session = record(folder+"controller/native.json")
+                motion = record(folder+"motion/receipt.json")
+                view = cases[label]
+                check(view["run"] == session["run_id"] == motion["run_id"] and
+                      view["accepted"] == motion["authority"]["accepted"] and
+                      view["completed"] == all(motion["gates"].values()) and
+                      session["ipc"] == "neutrino-msg" and view["elf"] == session["downloaded_guest_elf_sha256"],
+                      "Native Scout page is detached from its physical run: "+label)
+                if label in ("nominal","loss"):
+                    check(all(bound(folder+p,h) for p,h in review[label]["files_sha256"].items()),
+                          "Changed recorded transfer evidence: "+label)
+                else:
+                    clamp = record(folder+"interlock.json")
+                    check(clamp["interlock_verified"] and bound(folder+"motion/receipt.json",clamp["motion_sha256"])
+                          and bound(folder+"controller/native.json",clamp["controller_sha256"]),
+                          "Unbound clamp interlock")
             for label in ("source", "repeat", "open_control"):
                 result = study[label]
                 check(bound("results/shoulder-transfer/"+result["folder"]+"/receipt.json", result["receipt_sha256"]),

@@ -1,5 +1,7 @@
 # Assets, attribution and access
 
+The workcell Scout uses an original editable shoulder-and-drive assembly. One baked link-local mechanism supplies the Three.js inspection and the three 3840 × 2160 Isaac viewpoints. All photographs retain their Gazebo run identity, camera and material hashes. [Sources, geometry and camera receipts](../results/shoulder-transfer/service-finish/README.md)
+
 The Scout’s powder coat, rubber and brushed metal use original procedural normal and roughness maps. The material manifest identifies which surfaces use each finish and the hashes of the maps. [Editable material generator](../operator_ui/bake_scout_finishes.py) · [Material definitions](../assets/factory-optics/rover-finish-v1/materials.json)
 
 The industrial Scout photographs and film use the original registered bearing meshes and recorded Gazebo link poses. The service-floor cameras identify the exact cable and ramp contacts. [Articulated Scout capture](../results/scout-shoulder-v2/OPTICAL.md) · [Service-floor camera and sources](../results/industrial-floor-course/camera.json)

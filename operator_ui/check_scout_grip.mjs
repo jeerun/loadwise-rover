@@ -78,9 +78,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,exceptions,info})=>{
     const declared=JSON.parse(await readFile("results/shoulder-transfer/review.json"));
     const supplied=await evaluate("JSON.parse(document.getElementById('relayData').textContent)");
     const {photographs,...series}=supplied;assert.deepEqual(series,declared);
-    const optics=JSON.parse(await readFile("results/shoulder-transfer/optics/camera.json"));
-    for(const [name,tag] of [["carrying","relayCarryingJpeg"],["delivered","relayPlacedJpeg"]]){
-      const shot=optics.shots[name];assert.equal(photographs[name].seq,shot.seq);
+    const optics=JSON.parse(await readFile("results/shoulder-transfer/service-finish/camera.json"));
+    for(const [name,tag] of [["carrying","relayCarryingJpeg"],["delivered","relayPlacedJpeg"],["assembly","serviceAssembly"]]){
+      const shot=name==="assembly"?optics.assembly:optics.shots[name];
+      await evaluate("document.querySelector('[data-service="+name+"]').click()");
+      await until(()=>evaluate("document.querySelector('#serviceImage').naturalWidth===3840 && document.querySelector('#serviceTime').textContent.includes('Frame "+shot.seq+"')"),"registered Scout service photograph");
+      assert.equal(photographs[name].sha256,shot.sha256);assert.equal(photographs[name].seq,shot.seq);
       const embedded=page.match(new RegExp('id="'+tag+'">([^<]+)<'))[1];
       assert.equal(hash(Buffer.from(embedded,"base64")),shot.sha256);
     }

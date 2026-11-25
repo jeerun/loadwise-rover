@@ -126,13 +126,15 @@ def build(guided=False, industrial=False):
             receipt = review_path.parent / trial["folder"] / "receipt.json"
             require(digest(receipt.read_bytes()) == trial["receipt_sha256"], "Changed transfer receipt")
             require(json.loads(receipt.read_bytes())["run_id"] == trial["run_id"], "Wrong transfer run")
-        plates = review_path.parent / "optics"
+        from operator_ui.workcell_scout_view import workcell_scout_view
+        from operator_ui.transfer_governor_view import transfer_governor_view
+        plates = review_path.parent / "service-finish"
         optics = json.loads((plates / "camera.json").read_bytes())
         require(optics["run_id"] == review["run_id"], "Unrelated station photographic source")
         review["photographs"] = {}
         photos = {}
-        for name, tag in (("carrying", "CARRY"), ("delivered", "PLACED")):
-            shot = optics["shots"][name]
+        for name, tag in (("carrying", "CARRY"), ("delivered", "PLACED"), ("assembly", "ASSEMBLY")):
+            shot = optics["assembly"] if name == "assembly" else optics["shots"][name]
             sample = review["frames"][shot["seq"]-1]
             require(all(shot[k] == v for k, v in sample.items()), "Transfer pose differs from the published station photograph")
             image = (plates / shot["file"]).read_bytes()
@@ -141,6 +143,10 @@ def build(guided=False, industrial=False):
             photos["<!-- "+tag+" PHOTO -->"] = pack(image)
         payload = json.dumps(review, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
         transfer = (STATIC / "shoulder_transfer.html").read_text("utf8").replace("<!-- TRANSFER RECORD -->", payload)
+        service = (STATIC / "scout_service.html").read_text("utf8").replace(
+            "<!-- ASSEMBLY PHOTO -->",photos.pop("<!-- ASSEMBLY PHOTO -->"))
+        html = html.replace('<main><div class="title">', '<main>'+service+transfer_governor_view()+'<div class="title" id="pickupDesk">')
+        transfer = transfer.replace('<div class="relayControls">',workcell_scout_view()+'<div class="relayControls">',1)
         for key, image in photos.items():
             transfer = transfer.replace(key, image)
         html = html.replace('<section class="events">', transfer + '\n<section class="events">')
@@ -155,7 +161,7 @@ def build(guided=False, industrial=False):
 def comparable(html):
     def normalized(m):
         return m[1] + digest(gzip.decompress(base64.b64decode(m[2], validate=True))).encode()
-    return re.sub(rb'(<script type="application/octet-stream" id="(?:records|threeSource)">)([A-Za-z0-9+/=]+)',
+    return re.sub(rb'(<script type="application/octet-stream" id="(?:records|threeSource|relayOrbitMotion)">)([A-Za-z0-9+/=]+)',
                   normalized, html)
 
 

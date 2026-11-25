@@ -1,0 +1,40 @@
+<section id="robot" aria-labelledby="serviceTitle">
+  <div class="serviceTitle"><div><p>Factory handling / Two-wheel Scout</p><h1 id="serviceTitle">The transfer arm</h1></div>
+    <nav aria-label="Scout experiments"><a href="#native-transfer">Native transfer</a><a href="#transfer">Host transfer</a><a href="#pickupDesk">QNX pickup film</a><a href="Recovery.html#self-right">Recovery struts ↗</a></nav></div>
+  <figure class="servicePlate"><img id="serviceImage" alt="The two articulated arms gripping a loose equipment case above the industrial Scout's drive wheels">
+    <figcaption><strong id="serviceCaption">Arm assembly</strong><span id="serviceTime"></span></figcaption></figure>
+  <div class="serviceNav" aria-label="Transfer photographs"><div><button type="button" data-service="assembly" aria-pressed="true">Arm detail</button><button type="button" data-service="carrying" aria-pressed="false">Carrying</button><button type="button" data-service="delivered" aria-pressed="false">After placement</button></div><a href="#transfer-3d">Inspect the mechanism in 3D ↗</a></div>
+  <p class="serviceLegend">Recorded Gazebo poses · Host reference · 1 kg case <span id="serviceId"></span></p>
+</section>
+<style>
+#robot{background:#172023;color:#f1f0e9;scroll-margin:1rem;margin:0 0 2.4rem}
+#robot .serviceTitle{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.2rem clamp(1rem,3vw,2.2rem)}
+#robot h1{font-size:clamp(2rem,4.1vw,3.6rem);line-height:1;margin:.3rem 0;color:#f6f2e8;letter-spacing:-.045em}#robot .serviceTitle p{font:600 .8rem/1.4 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#f4a26e;margin:0}
+#robot nav,.serviceNav,.serviceNav>div{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+#robot a{color:#e9e8df;text-underline-offset:.23em;font-weight:600;font-size:.88rem}#robot a:focus-visible,#robot button:focus-visible{outline:3px solid #ffc699;outline-offset:2px}
+#robot .servicePlate{margin:0;position:relative}#robot img{width:100%;display:block;height:clamp(240px,49vw,700px);object-fit:contain;background:#111819}
+#robot figcaption{position:absolute;bottom:.7rem;left:clamp(.7rem,2vw,1.6rem);background:#162022ed;display:flex;align-items:baseline;gap:.7rem;padding:.4rem .65rem;font-size:.87rem}
+#robot .serviceNav{justify-content:space-between;padding:.8rem clamp(.8rem,2vw,1.6rem) .25rem}#robot button{padding:.45rem .83rem;font:inherit;font-size:.88rem;border:1px solid #728082;color:#f5f0e5;background:#263033;cursor:pointer}#robot button[aria-pressed=true]{background:#f1a46d;color:#151d20;border-color:#f1a46d}
+#robot .serviceLegend{font-size:.8rem;color:#bdcac9;margin:0;padding:.35rem clamp(.8rem,2vw,1.6rem) .95rem}
+@media(max-width:600px){#robot nav{gap:.6rem}#robot img{height:auto;aspect-ratio:16/9}#robot .serviceNav>div{gap:.3rem}#robot figcaption{font-size:.74rem}.serviceLegend span{display:block}}
+</style>
+<script type="application/octet-stream" id="serviceAssembly"><!-- ASSEMBLY PHOTO --></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const element=id=>document.getElementById(id);
+  const study=JSON.parse(element("relayData").textContent);
+  const names={assembly:["Arm assembly","serviceAssembly"],carrying:["Carrying between stands","relayCarryingJpeg"],delivered:["Case on the receiving stand","relayPlacedJpeg"]};
+  const buttons=Array.from(document.querySelectorAll("[data-service]"));
+  function show(name){
+    const [caption,source]=names[name],shot=study.photographs[name];
+    element("serviceImage").src="data:image/jpeg;base64,"+element(source).textContent.trim();
+    element("serviceImage").alt=caption+" in the recorded two-wheel Scout trial";
+    element("serviceCaption").textContent=caption;
+    element("serviceTime").textContent=shot.time_s.toFixed(2)+" s · Frame "+shot.seq;
+    for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.service===name));
+  }
+  for(const button of buttons)button.addEventListener("click",()=>show(button.dataset.service));
+  element("serviceId").textContent=" · "+study.run_id;
+  show("assembly");
+});
+</script>
