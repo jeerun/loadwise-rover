@@ -1,0 +1,188 @@
+{
+  "schema": "loadwise-transfer-wire-fixtures/1",
+  "registration": {
+    "model": "scout-industrial-shoulder-v2",
+    "world_sha256": "dd63e7beab2b2d31514d9d893925a610f9d0b43d3d0473fbb5b6257f24e4f610",
+    "plan_sha256": "e8ece435013547d68db3b36f657a885cd5d59304e6655edfcfbfa03a2da643db",
+    "wheel_gains": [
+      -56.08580768624034,
+      -58.626648252073565,
+      -183.29710012734742,
+      -31.919735513739585
+    ],
+    "per_wheel_limit_nm": 24.0,
+    "step_s": 0.001,
+    "lease_ms": 60,
+    "release_height_tolerance_m": 0.012
+  },
+  "host": {
+    "synthetic_only": true,
+    "phases": [
+      "ALIGN",
+      "CLAMP",
+      "RAISE",
+      "TRANSPORT",
+      "LOWER",
+      "RELEASE",
+      "WITHDRAW",
+      "COMPLETE"
+    ],
+    "accepted": 2700,
+    "rejections": {
+      "old_session": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "wrong_version": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "duplicate": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "wrong_time": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "unbounded_speed": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "not_finite": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "extra_field": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "oversize": {
+        "exit": 7,
+        "replies_before_rejection": 1
+      },
+      "reordered": {
+        "exit": 7,
+        "replies_before_rejection": 2
+      },
+      "wrong_model": {
+        "exit": 6,
+        "replies_before_rejection": 0
+      },
+      "wrong_world": {
+        "exit": 6,
+        "replies_before_rejection": 0
+      },
+      "wrong_plan": {
+        "exit": 6,
+        "replies_before_rejection": 0
+      },
+      "two_kg_free_case": {
+        "challenged_world_sha256": "9328443206f66568eeace4650c0529ea10f0f30f456e081960503677b7048835",
+        "exit": 6,
+        "replies_before_rejection": 0
+      }
+    },
+    "interlocks": {
+      "TILT": {
+        "tick": 9,
+        "observed_reason": "TILT",
+        "next_fresh_sample": "INTERLOCK"
+      },
+      "LOW_CLEARANCE": {
+        "tick": 750,
+        "observed_reason": "LOW_CLEARANCE",
+        "next_fresh_sample": "INTERLOCK"
+      },
+      "RECEIVER_ALIGNMENT": {
+        "tick": 1960,
+        "observed_reason": "RECEIVER_ALIGNMENT",
+        "next_fresh_sample": "INTERLOCK"
+      },
+      "RECEIVER_HEIGHT": {
+        "tick": 1960,
+        "observed_reason": "RECEIVER_ALIGNMENT",
+        "next_fresh_sample": "INTERLOCK"
+      }
+    }
+  },
+  "physical_observation_replay": {
+    "run_id": "transfer-973d5f3c91f7114b",
+    "states": 2700,
+    "trace_sha256": "2b3d3cb2c7590d1665c6c9998cf545a28afcac0bdbdb76c4cbef5cfa74c33b5d",
+    "source": "results/shoulder-transfer/native/nominal/controller/exchange.jsonl.gz",
+    "parity_with_original": {
+      "all_decisions_match": true,
+      "commands": 2700,
+      "text_identical": 422,
+      "max_abs_error": {
+        "wheel_torque_nm": 1.4432899320127035e-14,
+        "grip_fraction": 3.552713678800501e-15,
+        "lift_fraction": 1.5543122344752192e-15,
+        "axle_goal_m": 5.551115123125783e-16,
+        "axle_reference_velocity_mps": 3.596298606134418e-16
+      },
+      "absolute_tolerances": {
+        "wheel_torque_nm": 1e-12,
+        "grip_fraction": 1e-14,
+        "lift_fraction": 1e-14,
+        "axle_goal_m": 1e-14,
+        "axle_reference_velocity_mps": 1e-14
+      }
+    }
+  },
+  "native_physical_observation_replay": {
+    "run_id": "transfer-973d5f3c91f7114b",
+    "states": 2700,
+    "trace_sha256": "2b3d3cb2c7590d1665c6c9998cf545a28afcac0bdbdb76c4cbef5cfa74c33b5d",
+    "source": "results/shoulder-transfer/native/nominal/controller/exchange.jsonl.gz",
+    "parity_with_original": {
+      "all_decisions_match": true,
+      "commands": 2700,
+      "text_identical": 2700,
+      "max_abs_error": {
+        "wheel_torque_nm": 0.0,
+        "grip_fraction": 0.0,
+        "lift_fraction": 0.0,
+        "axle_goal_m": 0.0,
+        "axle_reference_velocity_mps": 0.0
+      },
+      "absolute_tolerances": {
+        "wheel_torque_nm": 1e-12,
+        "grip_fraction": 1e-14,
+        "lift_fraction": 1e-14,
+        "axle_goal_m": 1e-14,
+        "axle_reference_velocity_mps": 1e-14
+      }
+    }
+  },
+  "synthetic_matched_pairs": {
+    "all_decisions_match": true,
+    "commands": 2700,
+    "text_identical": 2147,
+    "max_abs_error": {
+      "wheel_torque_nm": 1.4210854715202004e-14,
+      "grip_fraction": 3.552713678800501e-15,
+      "lift_fraction": 1.5543122344752192e-15,
+      "axle_goal_m": 5.551115123125783e-16,
+      "axle_reference_velocity_mps": 3.596298606134418e-16
+    },
+    "absolute_tolerances": {
+      "wheel_torque_nm": 1e-12,
+      "grip_fraction": 1e-14,
+      "lift_fraction": 1e-14,
+      "axle_goal_m": 1e-14,
+      "axle_reference_velocity_mps": 1e-14
+    }
+  },
+  "guest": "gcc_ntox86_64",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_readback_sha256": "5447143d934cb966c252b43e81c89f324fb43877b916db1068b82ccb287a0846",
+  "guest_proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "target_matches_host": true
+}
