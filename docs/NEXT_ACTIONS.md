@@ -1,5 +1,14 @@
 # Next executable work
 
+## Factory transfer release
+
+1. Open `submission/index.html` from a fresh checkout on another teammate's machine. Select Receiving A on the 3D floor and follow the raised-offset trial, the passing bay and the producer-loss trace. Record browser/OS and the exported run ID. A narrow desktop viewport has been tested; a physical-phone run is still due.
+2. Before claiming repeatable throughput, register independent repetitions. Prioritize centered high loads and the conservative timeout at A. Retain failures and timeouts.
+3. Before a real installation, measure the site's transfer height, clearances, tire friction, secured cargo position and stopping distance. The existing validation is a simulation of two specific receiving points on a level route.
+4. For public delivery, the owner reviews the final film, license and repository visibility, publishes the English video and enters the public links in the competition form. [Factory results](../results/endurance-v2/README.md) · [Review checklist](../submission/REVIEW.md)
+
+## Historical experiment queue
+
 Review the raised-platform 1 ms trial around ticks 418–420 (8.38–8.42 s). Check rear-left wheel angular velocity against the per-step contact impulse and motor torque at the solver rate. The independent 20 ms pose difference localizes the disturbance to that wheel. Its cause remains open. On a second computer open the floor monitor, switch between Low deck and High deck at Turn entry, then read the physical speeds back against the original traces. [Audit](../results/platform-lift/audit.json) · [Floor monitor](../submission/LoadWise-Rover.html#cargo/floor-monitor)
 
 For the first independent review, open the four-wheel console and read back the requested speed, approved speed and measured speed at the turn. Follow the source observation into the QNX reply, then use **Controller loss** to identify who braked when that producer stopped. On **2-wheel Scout**, select **Specimen lift** and confirm the player opens the paused 4 g trial at 6.00 s. Capture whether a teammate can explain the two controllers' roles before reading the judge sheet. A second-machine review remains open. [Start the review](../submission/LoadWise-Rover.html#cargo/warehouse) · [Reviewer sheet](../submission/REVIEW.md)

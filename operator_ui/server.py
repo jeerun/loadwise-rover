@@ -430,7 +430,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
-            recorded_pages = {"/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html",
+            recorded_pages = {"/endurance": "index.html", "/LoadWise-Rover.html": "LoadWise-Rover.html",
+                              "/forklift": "Forklift-Replay.html", "/crossing": "Aisle-Crossing.html",
                               "/blind-corner": "Blind-Corner.html", "/timing": "Crossing-Timing.html",
                               "/terrain": "Floor-Trials.html", "/suspension": "Suspension-Lab.html",
                               "/downhill": "Downhill-Drive.html", "/grades": "Grade-Drive.html",
@@ -447,7 +448,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply((directory / name).read_bytes(),
                                   "text/html; charset=utf-8",
                                   csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
-                                      "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
+                                      "img-src data:; media-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
                                       ("; connect-src 'self'" if name == "Simulation-Desk.html" else ""))
             rack_files = {"/rack": ("rack.html", "text/html; charset=utf-8"),
                           "/rack.css": ("rack.css", "text/css"),

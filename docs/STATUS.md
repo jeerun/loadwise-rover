@@ -1,5 +1,11 @@
 # Engineering status
 
+## Current factory carrier
+
+Two receiving stations, three load configurations and three native QNX policies have independent Gazebo trials. The 3D dispatch desk joins the recorded wheel poses to QNX source and command IDs. A second native QNX arbiter drove the measured two-car passing study. The adaptive, raised-right case docked at A in 4.70 s while its nominal counterpart rolled. Both rolling-pass deliveries finished in 11.68 s. The PhysX rest gate remains open. [Current desk](../submission/index.html#floor) · [Verified outcomes, failures and scope](../results/endurance-v2/README.md)
+
+## Earlier experiments
+
 **Onboard lifting platform.** The same 30 kg case travels 0.50 m vertically on a force-driven tray. Four native QNX/Gazebo runs reached dock at both 2 ms and 1 ms physics steps. Lifting before release changed the turn approval from 1.371 to 1.004 m/s. The raised 1 ms repeat recorded a three-sample rear-left wheel disturbance with an instantaneous slip proxy peak of 19.19 m/s. Traction convergence remains open. RTX footage and the floor monitor follow the recorded poses. [Physical audit](../results/platform-lift/README.md) · [GPU footage](../results/lift-height-review/README.md) · [Operator view](../submission/LoadWise-Rover.html#cargo/floor-monitor)
 
 **Native thread activity and producer loss.** Two new four-wheel runs paired a read-only QNX 8.0.0 x86-64 observer with Windows Gazebo. Before the ordinary mission, 26 consecutive samples showed the receiver stopped while governor CPU time continued to advance. The raised-offset mission docked in 6.56 simulated seconds. In a separate trial the host detected expiry 74.8 host milliseconds after requesting termination and continued finite braking to 0.00249 m/s at 3.12 simulated seconds. The rover was already slowing under its last native command. The observer checked both processes had exited. [Trial evidence](../results/qnx-route-observer/README.md) · [Raw-to-figure comparison](../results/qnx-route-observer/timeline.png) · [Offline and native QNX lab](QNX_STATUS_LAB.md)

@@ -1,5 +1,21 @@
 # Join the LoadWise Rover team
 
+## First factory transfer
+
+Open the checked-out `submission/index.html`, choose **Dispatch**, rotate the 3D receiving floor, and select **A** on the map. Set the high deck and the 115 mm right-hand mount. Inspect what happened to all three controllers. Export the decision and check that it contains the destination hash, corresponding native run ID, delivery budget and physical outcome. These steps run offline. [Measured operating domain and reproduction](../results/endurance-v2/README.md)
+
+| Review owner | Files and acceptance evidence |
+|---|---|
+| Model and mechanics | `sim/endurance-v2.json`, `sim/endurance.py`, `cad/endurance_step.py`. Recalculate full inertia, verify steering clearance and re-import STEP after a geometry change. |
+| QNX and control | `runtime/governord.cpp`, `route_net/endurance_law.hpp`, `runtime/factory_traffic.cpp`. Keep command IDs, model agreement, periodic IPC and host expiry covered. Rebuild and deploy through the licensed target owner. |
+| Simulation and evidence | `gazebo_bridge/endurance_campaign.py`, `factory_station_campaign.py`, `endurance_traffic.py`. Register criteria first. Save independent runs including incomplete runs, their worlds, poses and packets. |
+| Visuals and interface | `isaac_bridge/endurance_vehicle.py`, `operator_ui/static/endurance*`, `factory_map.js`. Keep meshes on their recorded links. Exercise the desktop and narrow browser layouts and inspect real frames. |
+| Integration and reproduction | `operator_ui/endurance_records.py`, `export_endurance.py`, `scripts/package_submission.py`. Own schema changes, review the model/ELF/receipt joins, re-export, fresh-clone test and review the film. |
+
+Start small branches from the reviewed factory branch. A model version or wire field change needs control, simulation and integration review together. Use a new output directory for a native run. Preserve published model/trajectory pairs.
+
+## Historical warehouse walkthrough
+
 For a first UI change, open **Warehouse → Floor monitor** and replay **Turn entry** at each deck height. The native trial folders supply command and pose samples, `operator_ui/lift_records.py` joins these to five camera receipts, and `operator_ui/static/floor_monitor.js` displays the selected run. After exporting the site, use `node operator_ui/check_floor_monitor.mjs <python> <browser> submission/LoadWise-Rover.html results/rover-site` to exercise the camera, floor plan, orbit, follow view and playback. [Source records](../results/platform-lift/README.md) · [Reviewer walkthrough](../submission/REVIEW.md)
 
 The UHD screening room lives on `feat/native-4k-review`, stacked on the judge console in `feat/raised-rack-cassette`. The canonical repository is private and its default branch is `main`. Review this candidate in a separate directory. [Project repository](https://github.com/jeerun/loadwise-rover) · [Screening room and capture guide](MASTER_CAPTURE.md)

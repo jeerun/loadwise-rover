@@ -85,6 +85,8 @@ def world_sdf(profile, dt=0.002, locked=False, model_id=None):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=("empty",)+PROFILES, required=True)
     parser.add_argument("--out", type=Path, required=True)
