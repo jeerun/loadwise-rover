@@ -1,5 +1,9 @@
 # Engineering status
 
+## Receiving and release
+
+The factory desk opens both post-dock handoffs directly. A native QNX permit authorizes the receiving station to push the 30 kg case. A separate two-wheel Scout carries a loose 1 kg case between independent stands using host wheel and joint control. The primary, finer-step and open-jaw trials preserve all contact evidence. At the end of the primary run, the gripper had cleared the case and the receiver alone supported it. [Factory desk](../submission/index.html) · [Scout transfer and source runs](../results/shoulder-transfer/README.md) · [Impact and self-righting film](../submission/Recovery.html#self-right)
+
 ## Industrial Scout and factory control room
 
 The floor-standing arm model weighs 70.964 kg unloaded. Its two additional rotary pivots sit above the lid and move under finite torque. With the same case geometry, actuator limits and handling schedule, 1 and 2 kg cleared the pickup and returned to the support. The 3 and 5 kg runs failed the full cycle. QNX 8.0 wheel control and a finer host repeat were independently verified for both passing masses. [Physical model and load comparison](../results/scout-shoulder-v2/PHYSICS.md) · [Recorded pickup](../submission/Industrial-Scout.html)

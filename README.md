@@ -1,14 +1,14 @@
 # LoadWise Rover
 
-[Open the recorded factory control room](submission/index.html#control-room) to switch between the 3D hall and a 2D floor survey, select a receiving station, scrub the speed trace and inspect a native QNX command. Download the linked HTML files into one folder to use the offline workstation. [Floor-standing Scout and load trials](submission/Industrial-Scout.html) · [Cable and service ramp](submission/Floor-Course.html) · [Impact, recovery and stair trials](submission/Recovery.html) · [Recorded vertical hop](submission/Recovery.html#hop) · [Inspect the Scout body and drive](submission/Recovery.html#finishReview)
+[Open the recorded factory control room](submission/index.html#control-room) to switch between the 3D hall and a 2D floor survey, select a receiving station, scrub the speed trace and inspect a native QNX command. Download the linked HTML files into one folder to use the offline workstation. [Scout carries a loose case between stands](submission/Industrial-Scout.html#transfer) · [Cable and service ramp](submission/Floor-Course.html) · [Watch the Scout fall and self-right](submission/Recovery.html#self-right) · [Recorded vertical hop](submission/Recovery.html#hop) · [Inspect the Scout body and drive](submission/Recovery.html#finishReview)
 
 **Which load position and motion policy will get a 30 kg parts case to its receiving station on time?** LoadWise lets a factory engineer choose a station on a 3D floor plan, set the deck height and compare recorded deliveries on a level factory floor. A native QNX 8.0 governor decides the carrier's allowable motion. GuardianLab connects that decision to the wheel actuation and the physical outcome.
 
-[![Two loaded factory carriers passing one another in a recessed warehouse bay](results/endurance-review/passing-bay/passing-bay.jpg)](submission/index.html#traffic)
+[![Four-wheel cargo carrier with a recessed sensor assembly and raised 30 kg case at the recorded turn](results/endurance-review/working-hero/hero.jpg)](results/endurance-review/working-hero/README.md)
 
-**Open the demo.** Download the checkout and open `submission/index.html` locally in Chrome or Edge. Select **Dispatch → Whole hall**, then choose **A · Parts store** or **B · Production line**. Use **Workcell** to inspect the selected receiver, lock the case on the 260 or 680 mm deck and set a delivery-time budget. The job sheet shows which recorded trials qualify. It runs offline. [Dispatch floor](submission/index.html#floor) · [Watch the 2:40 English film](submission/Factory-Transfer.mp4) · [Captions](submission/Factory-Transfer.srt) · [Judge’s guide](docs/JUDGES.md)
+**Open the demo.** Download the checkout and open `submission/index.html` locally in Chrome or Edge. Select **Watch shelf placement** or **Watch conveyor handoff** to inspect a case leaving the vehicle. For the map, open **Control room**, then choose **A · Parts store** or **B · Production line**. Use **Workcell** to inspect the selected receiver, lock the case on the 260 or 680 mm deck and set a delivery-time budget. The job sheet shows which recorded trials qualify. It runs offline. [Dispatch floor](submission/index.html#floor) · [Watch the 2:40 English film](submission/Factory-Transfer.mp4) · [Captions](submission/Factory-Transfer.srt) · [Judge’s guide](docs/JUDGES.md)
 
-**Two-wheel pickup.** Watch the two rotary arms grip a loose 2 g part, lift it 44.82 mm clear of its support and return it while QNX balances the wheels. Open **Inspect in 3D** to follow either jaw or switch to the source geometry. The native wheel commands, solver contacts and pictures all refer to the same 9-second run. [Offline pickup study](submission/Scout-Grip.html) · [Measured results and source](results/scout-pivot-grip/README.md) · [Factory camera gallery](results/factory-studio/README.md)
+**The Scout can place a part on another stand.** In a host-controlled Gazebo trial, the 70.964 kg balancing Scout carried a free 1 kg case between two independent stands. The case moved 0.720 m and remained on the receiver after both hands opened and the robot withdrew. At half the physics step it moved 0.723 m. With the hands open throughout, it stayed on the pickup stand. The same page also contains the separate pickup experiment with native QNX wheel control. [Recorded stand-to-stand transfer](submission/Industrial-Scout.html#transfer) · [Three trials and reproduction](results/shoulder-transfer/README.md) · [Native pickup and load limits](results/scout-shoulder-v2/PHYSICS.md)
 
 | Inspect | What happened in the simulator |
 |---|---|
@@ -28,6 +28,7 @@ python operator_ui/export_endurance.py --check
 python -m runtime.check_factory_traffic --negative --check
 python isaac_bridge/check_endurance_media.py
 python isaac_bridge/check_factory_pass.py
+python -m gazebo_bridge.check_shoulder_transfer --raw
 ```
 
 <details>

@@ -2,7 +2,9 @@
 
 ## Replay the factory workcells
 
-Open the [control room](../submission/index.html#control-room), select Receiving A, then click the speed chart. Switch to the 2D plan to inspect the vehicle at that same sample. Select **Inspect controller loss** to read the first expired command and the host actuator state. The industrial pickup, unloaded terrain and impact-recovery experiments open as separate, self-contained recordings.
+Open the [control room](../submission/index.html#control-room), select Receiving A, then click the speed chart. Switch to the 2D plan to inspect the vehicle at that same sample. Select **Inspect controller loss** to read the first expired command and the host actuator state. Use **Watch shelf placement** or **Watch conveyor handoff** on the opening desk to inspect the receiving station. Open the two-wheel lift page and select **Stand-to-stand transfer** to see the handoff, both pad contacts and the open-jaw control. [Scout transfer](../submission/Industrial-Scout.html#transfer)
+
+For a native repeat of the Scout stand-to-stand transfer, register the receiving stand in the guest build identity alongside the pickup stand, loose case and robot. The wheel protocol already accepts position and velocity references. A new trial must join each native response to its applied wheel torques and demonstrate host command expiry on a lost response. The published three-way placement experiment uses the host controller. [Registered fixture and physical evidence](../results/shoulder-transfer/README.md)
 
 Reproduce the two qualified industrial loads with the [native build and Gazebo commands](../results/scout-shoulder-v2/PHYSICS.md). The 20 mm step failure, loaded return failures and push-off limits are independent engineering boundaries. Extend any one by registering the modified robot and acceptance criteria before changing the hardware model or rerunning the case.
 
