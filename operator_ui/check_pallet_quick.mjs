@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {mkdir, mkdtemp, readFile, rmdir, unlink, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
+import {gunzipSync} from "node:zlib";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
@@ -18,6 +19,22 @@ const readJson = async name => JSON.parse(await readFile(name));
 const remote = python === "--check-public" || /^https?:\/\//.test(target || "");
 const directory = destination || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
 const [deskHash, baselineHash] = await Promise.all([filename, baseline].map(async name => sha(await readFile(source(name)))));
+// Online maps share the current driver; the original offline pallet map remains the film source.
+const pilotSource = name => readFile(source("operator_ui/static/" + name));
+const recordedPilot = gunzipSync(await pilotSource("square_pilot.34fd60e.js.gz")).toString("utf8");
+const [follow, pilot, filmedMap] = await Promise.all([pilotSource("square_drive_follow.js"),
+  pilotSource("square_pilot.js"), readFile(source(baseline))]);
+const filmedText = filmedMap.toString("utf8");
+assert.equal(sha(recordedPilot), "da3e02aa58d8ff0eeea63c1477adeff0397421b34f71b98806f1bec2fa4f9d0a");
+assert.ok(filmedText.includes(recordedPilot) && filmedText.indexOf(recordedPilot) === filmedText.lastIndexOf(recordedPilot));
+const model = await readJson(source("sim/endurance-v2.json"));
+const mountParts = Object.fromEntries(model.fixed_parts
+  .filter(([name]) => ["crash_nose","front_scanner","rear_crush"].includes(name))
+  .map(([name,,dimensions_m,center_m]) => [name,{center_m,dimensions_m}]));
+const driver = [follow,pilot].map(s=>s.toString("utf8").replaceAll("\r\n","\n")).join("\n")
+  .replace("/*@ONBOARD_PARTS@*/ null", () => JSON.stringify(mountParts));
+const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver));
+const publishedBaseHash = sha(publishedBase);
 const routes = await readJson(source("results/endurance-v2/square-dispatch/report.json"));
 const cargoFiles = ["results/endurance-v2/mixed-floor/report.json", "results/endurance-v2/shelf/raised/trial.json"];
 const [pallet, raisedShelf] = await Promise.all(cargoFiles.map(name => readJson(source(name))));
@@ -42,7 +59,7 @@ async function captureIdentity(response, evaluate) {
   if (wrapper.application_html_sha256 === deskHash) return {...wrapper, transport: "standalone"};
   const html = main.toString("utf8");
   const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/);
-  assert.ok(payload && html.includes('data-base-sha256="' + baselineHash + '"') &&
+  assert.ok(payload && html.includes('data-base-sha256="' + publishedBaseHash + '"') &&
     html.includes('data-offline-sha256="' + deskHash + '"'), "Unregistered public map loader");
   const manifest = await evaluate(`fetch(new URL('../manifest.json',location.href),{cache:'reload',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Missing public manifest');return r.json()})`);
   const expected = manifest.files[filename].sha256;
@@ -50,8 +67,9 @@ async function captureIdentity(response, evaluate) {
   assert.equal(manifest.fleet_orders_application_sha256, deskHash);
   const fetched = await response(new URL("Pallet-Fleet.html", url).href);
   const base = await publicSquareIdentity(fetched.bytes);
-  assert.equal(base.application_html_sha256, baselineHash, "Browser fetched a different base map");
-  const signed = await readFile(source(baseline));
+  assert.equal(base.application_html_sha256, publishedBaseHash, "Browser fetched a different base map");
+  assert.equal(base.application_html_sha256, manifest.files[baseline].sha256);
+  const signed = publishedBase;
   const end = signed.indexOf("</body>");
   assert.ok(end >= 0 && end === signed.lastIndexOf("</body>"), "Expected one insertion point");
   const extension = Buffer.from(payload[1], "base64");
@@ -170,15 +188,15 @@ async function verify(record) {
       const transport = record.served;
       assert.ok(documentRoutes(transport.requested_url).includes(transport.loader_url));
       assert.ok(documentRoutes(new URL('Pallet-Fleet.html',transport.requested_url).href).includes(transport.baseline_url));
-      assert.equal(transport.baseline.application_html_sha256, baselineHash);
+      assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
       assert.equal(transport.loader.application_html_sha256, transport.manifest_wrapper_sha256);
-      const [signed, application] = await Promise.all([baseline, filename].map(name => readFile(source(name))));
+      const signed = publishedBase, application = await readFile(source(filename));
       const end = signed.indexOf("</body>"), size = application.length - signed.length;
       assert.ok(end >= 0 && size > 0);
       const extension = application.subarray(end,end+size);
       assert.equal(transport.extension_sha256, sha(extension));
       const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
-      const loader = template.replace("@BASE_SHA@", baselineHash).replace("@APP_SHA@", deskHash)
+      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", deskHash)
         .replace("@EXTENSION@", extension.toString("base64"));
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");

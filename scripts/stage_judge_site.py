@@ -18,6 +18,7 @@ from scripts.judge_photo_renditions import LENSES, run as renditions
 from scripts.judge_drive_assets import DIRECTORY as DRIVE_TEXTURES, SUBJECT_COLOR, local_wrappers
 from scripts.judge_ground_media import registered as registered_ground_media
 from scripts.judge_fleet_edition import verify as verify_fleet_edition
+from operator_ui.practice_edition import current_practice
 
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
@@ -171,7 +172,7 @@ def stage(out,check,optics=None,gallery=None):
                 from scripts.judge_fleet_orders import compact_page
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
-                files[orders_page]=compact_page(files[pallet_fleet],orders_app)
+                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app)
             base="results/endurance-review/pallet-rack"
             allowed={base+"/rack.jpg",base+"/truck.js",base+"/slots/F-N2-L3-B5/reach.mp4",
                      base+"/slots/F-N2-L3-B5/stability.png"}
@@ -365,6 +366,11 @@ def stage(out,check,optics=None,gallery=None):
         need(digest(raw)==checksum,"Optical registration differs: "+path)
         scan_text(raw)
         files[path]=raw
+    # The camera films and route proofs above belong to the archived full HTML.
+    # Install the same current driver in all public entry points after validating those sources.
+    if orders_page in files:
+        for page in ("submission/Factory-Square.html", fleet_page, pallet_fleet):
+            files[page] = current_practice(files[page])
     files["NOTICES.txt"]=((ROOT/"LICENSE").read_text("utf-8")+"\nThree.js r160 and RGBELoader\n"
         +(ROOT/"operator_ui/vendor/three-r160/LICENSE").read_text("utf-8")
         +"\nPoly Haven, CC0: https://polyhaven.com/license\nMachine Shop 01 by Sergej Majboroda, "

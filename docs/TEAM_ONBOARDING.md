@@ -1,5 +1,14 @@
 # Join the LoadWise Rover team
 
+The current offline practice drive is `submission/Fleet-Orders.html#drive`. The UI owner edits `operator_ui/static/square_pilot.js` and `square_drive_follow.js`, then runs `python -m operator_ui.export_fleet_orders`. The stage builder installs the same driver in the public factory planner and fleet maps. `operator_ui/practice_edition.py` verifies the original driver before replacing it. The filmed HTML, camera plates, route journal and measured geometry retain their original identities. Use `node operator_ui/check_practice_visibility.mjs --check` to verify the former failure and the current local and hosted desktop and portrait receipts. [Practice browser captures](../results/endurance-review/factory-square/practice-visibility/)
+
+Run these commands from the repository root to capture the current driver on the Windows presenter workstation. The first visit uses the standalone file. The second checks the deployed release, including direct front and rear camera links. Integration can use `--check-offline` before deployment. The capture uses Chrome on the workstation GPU and emulates touch in the portrait viewport.
+
+```powershell
+node operator_ui/check_practice_visibility.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"
+node operator_ui/check_practice_visibility.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html"
+```
+
 For the operator desk, the UI owner edits `operator_ui/static/pallet_orders.js` and `pallet_orders.css` and runs `python -m operator_ui.export_fleet_orders`. The edition shares fleet simulation, cargo definitions and native route records with the filmed desk. Integration runs `node operator_ui/check_pallet_quick.mjs --check` and stages the online build with `python -m scripts.stage_judge_site`. [Operator desk](../submission/Fleet-Orders.html)
 
 The handoff list reads the fleet snapshot in `pallet_orders.js`. Each action addresses its own vehicle and order. `operator_ui/static/fleet_shift_log.js` builds the downloadable log from one snapshot. It preserves the guest's route sequence and run ID alongside the browser's event times and receiver inventory. To exercise a change, run `node operator_ui/check_pallet_quick.mjs PYTHON CHROME` with the actual executable paths. This visits the map, dispatches two forklifts, exercises both unloading orders and reads the files downloaded by Chrome. Keep the two-vehicle journey when changing either the quick controls or the exporter.

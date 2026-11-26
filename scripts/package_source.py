@@ -154,6 +154,8 @@ def verify_recorded_trials(extracted, scratch):
         subprocess.run([sys.executable,"-m","operator_ui.export_fleet_orders","--check"],cwd=extracted,check=True)
         for option in ("--check","--check-public"):
             subprocess.run(["node","operator_ui/check_pallet_quick.mjs",option],cwd=extracted,check=True)
+        if (extracted/"operator_ui/check_practice_visibility.mjs").is_file():
+            subprocess.run(["node","operator_ui/check_practice_visibility.mjs","--check"],cwd=extracted,check=True)
     if (extracted/"submission/LoadWise-First-Look.mp4").is_file():
         subprocess.run([sys.executable,"-m","scripts.capture_factory_trailer","--check"],cwd=extracted,check=True)
     for edition, name in (("jury", "Rack-Dispatch"), ("tour", "Factory-Tour")):

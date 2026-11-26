@@ -17,6 +17,7 @@ from operator_ui.export_endurance import factory_hdr_loader
 from operator_ui.display_font import display_font
 from operator_ui.square_fleet_cargo import build_fleet_cargo
 from operator_ui.square_rail_records import public_rail
+from operator_ui.practice_edition import recorded_pilot
 from operator_ui import export_mobile_battery
 from sim.square_layout import surveyed_solids
 from sim.endurance import parts
@@ -132,6 +133,9 @@ def build(site,art,dispatch,rail=None,*,fleet=False):
             source = gzip.decompress((static/HISTORICAL_FLEET_JS).read_bytes())
             check(hashlib.sha256(source).hexdigest() == HISTORICAL_FLEET_SHA, "Historical dispatch script changed")
             scripts.append(source.decode("utf-8"))
+        elif filename == "square_pilot.js":
+            # The filmed editions bind the full application, including its driver.
+            scripts.append(recorded_pilot().decode("utf-8"))
         elif filename == "fleet_rack_geometry.js":
             from operator_ui.shipping_rack_source import rack_geometry_script
             scripts.append(rack_geometry_script(static))

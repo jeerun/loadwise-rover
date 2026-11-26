@@ -40,12 +40,16 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   const links=reg.binds.rover,names=shipping.runs[0].poses.link_order.rover;
   const camera=new T.PerspectiveCamera(44,1,.045,115);camera.up.set(0,0,1);
   const rig=new T.Group(),marker=new T.Group(),zAxis=new T.Vector3(0,0,1),yAxis=new T.Vector3(0,1,0);
+  rig.name="Practice carrier";
   const base=links[names.indexOf("base")];world.updateMatrixWorld(true);
   const origin=base.getWorldPosition(new T.Vector3()),pose=base.getWorldQuaternion(new T.Quaternion());
   const front=new T.Vector3(1,0,0).applyQuaternion(pose);
   const undoHeading=new T.Quaternion().setFromAxisAngle(zAxis,-Math.atan2(front.y,front.x));origin.z=0;
   const wheels=links.map((obj,i)=>{
-    const part=obj.clone(true);part.position.copy(obj.getWorldPosition(new T.Vector3()).sub(origin).applyQuaternion(undoHeading));
+    const part=obj.clone(true);
+    // Fleet mode hides its recorded link roots. The independently driven carrier owns its visibility.
+    part.visible=true;
+    part.position.copy(obj.getWorldPosition(new T.Vector3()).sub(origin).applyQuaternion(undoHeading));
     part.quaternion.copy(obj.getWorldQuaternion(new T.Quaternion()).premultiply(undoHeading));rig.add(part);
     return {part,name:names[i],rest:part.quaternion.clone()};
   });
@@ -80,10 +84,27 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   const framing=sun?{position:sun.position.clone(),target:sun.target.position.clone(),camera:sun.shadow.camera.clone(),bias:sun.shadow.normalBias}:null;
   const aim=new T.Vector3(),eye=new T.Vector3();
   const hasCameras=!!shipping.drivePhotography,shot=document.createElement("output");
+  const follow=createSquareDriveFollow(T,camera,door),viewer=document.createElement("select");
+  const onboard=createSquareDriveOnboard(T,camera,wheels[names.indexOf("base")].part);
+  const practiceRoof=createSquarePracticeRoof(T,reg.aisleFinish?.ceiling,site.bounds_xy_m[0]+.12);
+  viewer.setAttribute("aria-label","Driving camera");
+  viewer.add(new Option("Follow rover","follow"));
+  viewer.add(new Option("Onboard front","onboard-front"));
+  viewer.add(new Option("Onboard rear","onboard-rear"));
+  if(hasCameras)viewer.add(new Option("Floor cameras","floor"));
+  viewer.add(new Option("Overhead","overhead"));
+  viewer.add(new Option("Front detail","front"));
+  const requestedCamera=new URLSearchParams(location.search).get("camera");
+  if(Array.from(viewer.options).some(option=>option.value===requestedCamera))viewer.value=requestedCamera;
+  $("pilotCamera").replaceWith(viewer);viewer.id="pilotCamera";
+  style.textContent+=`
+    @media(min-width:601px) and (min-height:471px){#pilot .pilot-order{top:136px}}
+    @media(max-width:370px){#pilot[data-stick-present] .pilot-order label:first-child{font-size:0;gap:0;padding-left:0}}
+  `;
   shot.id="pilotShot";shot.setAttribute("aria-label","Current camera");
   Object.assign(shot.style,{display:"block",color:"#eadbc6",font:"600 11px/1.4 ui-monospace, monospace",marginTop:"3px"});
   dialog.querySelector(".pilot-head div").append(shot);
-  let photo=null,x,y,yaw,speed,steer,spin,goal,arrived,blocked,lens=hasCameras?3:0,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
+  let photo=null,x,y,yaw,speed,steer,spin,goal,arrived,blocked,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
   let mode="ready",route=null,routeIndex=0,requestNumber=0;
   function manualInput(){if(!arrived){if(mode==="requesting")requestNumber++;mode="manual";}}
   function destinationChanged(){
@@ -116,7 +137,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   }
   function reset(){
     x=door.start_x_m;y=centerY;yaw=0;speed=steer=spin=0;arrived=blocked=false;
-    $("pilotDestination").value="shipping";photo?.reset();destinationChanged();
+    $("pilotDestination").value="shipping";follow.reset();photo?.reset();destinationChanged();
   }
   function clearControls(){
     keys.clear();touch.clear();stick.reset();
@@ -157,7 +178,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     }
   }
   const steerQ=new T.Quaternion(),spinQ=new T.Quaternion();
-  function sync(){
+  function sync(dt=0){
     rig.position.set(x,y,0);rig.rotation.z=yaw;steerQ.setFromAxisAngle(zAxis,steer);spinQ.setFromAxisAngle(yAxis,spin);
     for(const {part,name,rest} of wheels){
       part.quaternion.copy(rest);if(name.startsWith("wheel"))part.quaternion.premultiply(spinQ);
@@ -165,15 +186,21 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     }
     // At portrait aspect retain both rims and the top of the load between the operator controls.
     const portrait=Math.max(1,Math.min(1.75,.88/camera.aspect)),c=Math.cos(yaw),s=Math.sin(yaw);
-    const overhead=lens===2;
+    const lens=viewer.value,overhead=lens==="overhead",mounted=lens.startsWith("onboard-");
     if(reg.aisleFinish)reg.aisleFinish.ceiling.visible=!overhead;
-    if(overhead){eye.set(x-1.75*c,y-1.75*s,4.8*portrait);aim.set(x,y,.05);}
+    practiceRoof.visible=live&&!overhead&&lens!=="floor";
+    const fov=lens==="follow"||lens==="floor"?52:44;
+    if(!mounted){camera.up.set(0,0,1);if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}}
+    if(mounted){onboard.update(lens);}
+    else if(lens==="follow"||lens==="floor"){follow.update(x,y,yaw,speed,dt);}
     else{
-      const forward=lens===1?1.34:-1.57,side=lens===1?-.95:-1.02;
-      eye.set(x+portrait*(forward*c-side*s),y+portrait*(forward*s+side*c),.82+.19*(portrait-1));
-      aim.set(x+(lens===1?0:.17)*c,y+(lens===1?0:.17)*s,.40);
+      if(overhead){eye.set(x-1.75*c,y-1.75*s,4.8*portrait);aim.set(x,y,.05);}
+      else{
+        eye.set(x+portrait*(1.34*c+.95*s),y+portrait*(1.34*s-.95*c),.82+.19*(portrait-1));
+        aim.set(x,y,.40);
+      }
+      camera.position.copy(eye);camera.lookAt(aim);
     }
-    camera.position.copy(eye);camera.lookAt(aim);
     if(sun){sun.target.position.set(x,y,.35);sun.position.copy(framing.position).sub(framing.target).add(sun.target.position);}
     const dist=Math.hypot(x-goal,y-centerY);
     $("pilotSpeed").textContent=Math.abs(speed).toFixed(2)+" m/s";$("pilotDistance").textContent=dist.toFixed(2)+" m";
@@ -195,13 +222,14 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     const dt=Math.min(.12,(now-last)/1000);last=now;
     for(let left=dt;left>1e-6;left-=1/60)step(Math.min(left,1/60));
     const w=view.clientWidth,h=view.clientHeight;if(w&&h){if(canvas.width!==Math.floor(w*gl.getPixelRatio())||canvas.height!==Math.floor(h*gl.getPixelRatio()))gl.setSize(w,h,false);
-      if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync();
+      if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync(dt);
       const travel=Math.sign(speed*Math.cos(yaw))||Math.sign(goal-x)||1;
-      const plate=lens===3&&photo?.render(x,y,yaw,travel);
+      const plate=viewer.value==="floor"&&photo?.render(x,y,yaw,travel);
       if(!plate)gl.render(world,camera);
-      const id=plate?photo.cameraId:["chase","front","overhead","loading"][lens];
-      const note={start:"Dispatch camera",gate:"Gate camera",dock:"Dock camera",chase:"Chase camera",front:"Front camera",overhead:"Overhead camera",
-        loading:photo?.error?"Chase camera · floor cameras unavailable":"Preparing floor cameras…"}[id];
+      const id=plate?photo.cameraId:viewer.value==="floor"?"loading":viewer.value;
+      const note={start:"Dispatch camera",gate:"Gate camera",dock:"Dock camera",follow:speed<-.06?"Follow camera · reversing":"Follow camera",front:"Front detail camera",overhead:"Overhead camera",
+        "onboard-front":"Onboard · facing forward","onboard-rear":"Onboard · facing rearward",
+        loading:photo?.error?"Follow camera · floor cameras unavailable":"Preparing floor cameras…"}[id];
       if(shot.textContent!==note)shot.textContent=note||"Floor camera";
       Object.assign(dialog.dataset,{camera:id,cinemaFrames:String(photo?.rendered||0),
         sceneDepth:String(!!plate&&photo.depthOcclusion),shopLighting:String(!!plate&&photo.probeReady),
@@ -218,14 +246,26 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
       baseURL:new URL("../results/endurance-review/factory-square/drive-plates/",location.href).href});
     view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
   }
-  function close(){
-    if(!live)return;live=false;requestNumber++;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=false;
+  // The fleet closes during the button's capture phase. Remember the workspace that launched practice.
+  let returnToFleet=location.hash==="#drive"&&document.body.classList.contains("fleetEdition");
+  document.addEventListener("click",event=>{
+    if(startButton.contains(event.target))returnToFleet=document.body.dataset.fleet==="true";
+  },true);
+  function close(restoreWorkspace=true){
+    if(!live)return;live=false;requestNumber++;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=practiceRoof.visible=false;
     links.forEach((l,i)=>l.visible=previous[i]);inertRoute.forEach(([o,v])=>o.visible=v);
     if(sun){sun.position.copy(framing.position);sun.target.position.copy(framing.target);sun.shadow.camera.copy(framing.camera);sun.shadow.normalBias=framing.bias;}
-    parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();startButton.focus({preventScroll:true});
+    parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();
+    if(restoreWorkspace){
+      if(location.hash==="#drive")history.replaceState(null,"",location.pathname+location.search);
+      if(returnToFleet&&document.body.dataset.fleet!=="true")document.getElementById("fleetMode").click();
+      const menu=startButton.closest("details");
+      (menu&&!menu.open?menu.querySelector("summary"):startButton).focus({preventScroll:true});
+    }
   }
   document.addEventListener("keydown",e=>{if(!live||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.code==="Escape"){e.preventDefault();close();return;}if(e.target.tagName==="SELECT")return;
+    if(e.code==="Escape"){e.preventDefault();close();return;}
+    if(e.target.tagName==="SELECT"&&!(e.target===viewer&&["KeyW","KeyA","KeyS","KeyD"].includes(e.code)))return;
     if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();manualInput();keys.add(e.code);if(e.code==="Space"&&e.target.tagName==="BUTTON")e.target.blur();}
   },true);
   document.addEventListener("keyup",e=>{if(live&&bindings[e.code]){keys.delete(e.code);e.preventDefault();}},true);
@@ -236,8 +276,9 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
   }
   send.onclick=dispatchMission;$("pilotDestination").onchange=destinationChanged;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
-  const nextLens=["Front view","Overhead view",hasCameras?"Floor cameras":"Chase view","Chase view"];$("pilotCamera").textContent=nextLens[lens];
-  $("pilotCamera").onclick=()=>{lens=(lens+1)%(hasCameras?4:3);$("pilotCamera").textContent=nextLens[lens];};
-  startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close();});
+  viewer.onchange=()=>{follow.reset();sync();};
+  window.squareDriveView=()=>({mode:viewer.value,...(viewer.value==="follow"?follow.inspection:
+    viewer.value.startsWith("onboard-")?onboard.inspection:{})});
+  startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close(false);});
   if(location.hash==="#drive")open();
 }

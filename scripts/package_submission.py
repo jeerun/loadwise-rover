@@ -467,6 +467,9 @@ def expanded_assets(archive,prefix=""):
                         "operator_ui/static/square_console.css", "operator_ui/static/square_live_panel.js",
                         "operator_ui/static/square_pilot.js", "operator_ui/check_square_pilot.mjs",
                         "operator_ui/check_square_live_ui.mjs", "operator_ui/square_live.py", "operator_ui/check_square_live.py")
+        if b"from operator_ui.practice_edition" in archive.read(prefix+"operator_ui/export_factory_square.py"):
+            studio_code+=("operator_ui/practice_edition.py","operator_ui/check_practice_visibility.mjs","operator_ui/static/square_pilot.34fd60e.js.gz",
+                          "operator_ui/static/square_drive_follow.js")
     if prefix+"operator_ui/static/square_aisle_finish.js" in archive.namelist():
         studio_code += ("operator_ui/static/square_aisle_finish.js", "operator_ui/static/square_carrier_finish.js",
                         "operator_ui/capture_square_aisle.mjs")

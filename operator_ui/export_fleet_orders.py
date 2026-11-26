@@ -6,9 +6,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from operator_ui.practice_edition import current_practice
+
 SOURCE = ROOT / "submission" / "Pallet-Fleet.html"
 PAGE = ROOT / "submission" / "Fleet-Orders.html"
 STATIC = ROOT / "operator_ui" / "static"
@@ -42,7 +46,7 @@ def render():
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
              f'<script id="deliveryCatalog" type="application/json">{payload}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')
-    return original.replace(b"</body>", block.encode("utf-8") + b"</body>")
+    return current_practice(original).replace(b"</body>", block.encode("utf-8") + b"</body>")
 
 
 if __name__ == "__main__":
