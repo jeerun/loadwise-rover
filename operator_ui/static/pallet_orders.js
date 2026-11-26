@@ -84,7 +84,10 @@
       <span id="deliveryFeedback" role="status" aria-live="polite"></span>
       <button type="button" id="deliveryPlace" hidden></button>
       <button type="button" id="deliveryAnother" hidden>New order</button>
-    </div>`;
+    </div><span id="deliveryHandoffStatus" class="fleetSr" role="status" aria-live="polite" aria-atomic="true"></span>
+    <section id="deliveryHandoffs" aria-labelledby="deliveryHandoffTitle" hidden>
+      <h2 id="deliveryHandoffTitle">Load handoffs</h2><ul></ul>
+    </section>`;
     const command = document.createElement("div");
     command.className = "deliveryCommand";
     mast.before(command);
@@ -106,9 +109,10 @@
     $("whole").setAttribute("aria-label", "Fit the entire factory in view");
     const advanced = details("deliveryAdvanced", "Manual controls & order history");
     panel.append(advanced);
-    for (const sel of [".fleetOrders", "#fleetStatus", ".fleetNote", "#fleetNativeLifts", "#fleetOrderBook"]) {
+    for (const sel of [".fleetOrders", "#fleetStatus", "#fleetArrivals", ".fleetNote", "#fleetNativeLifts", "#fleetOrderBook"]) {
       advanced.append(panel.querySelector(sel));
     }
+    installFleetShiftLog(advanced, snapshot);
     const heading = panel.querySelector(".fleetHeading h2");
     heading.textContent = "Fleet activity";
     panel.querySelector(".fleetOverview > strong").textContent = "Vehicles";
@@ -140,6 +144,7 @@
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    const renderHandoffs = installHandoffs(snapshot, vehicleName);
     function selectDestinations() {
       picker.replaceChildren(...stationOptions[loadField.value].map(value => new Option(target(value).label, value)));
     }
@@ -167,15 +172,11 @@
       const committed = sentChoice === signature();
       const actor = latest && state.vehicles.find(v => v.id === latest.vehicle);
       const row = latest?.order == null ? null : state.history.find(h => h.order === latest.order && h.vehicle === latest.vehicle);
-      const place = $("deliveryPlace"), again = $("deliveryAnother"), send = $("deliverySend");
+      const again = $("deliveryAnother"), send = $("deliverySend");
       send.disabled = submission || committed || !next;
       setCopy(send, submission ? "Requesting route…" : committed ? "Order sent" : visit ? "Send Scout" : "Send delivery");
       again.hidden = !committed || submission;
-      place.hidden = !row || !actor?.place_option || actor.order_id !== row.order;
-      if (!place.hidden) {
-        place.textContent = actor.place_option.occupied ? "Receiver occupied" : actor.place_option.label;
-        place.disabled = actor.place_option.occupied;
-      }
+      renderHandoffs(state, latest);
       let message;
       if (feedback) message = feedback;
       else if (committed && actor && (row || actor.state === "Requesting" || actor.state === "Live hold")) {
@@ -203,14 +204,6 @@
     loadField.onchange = () => { selectDestinations(); beginChoice(); };
     picker.onchange = beginChoice;
     $("deliveryAnother").onclick = () => { beginChoice(); loadField.focus(); };
-    $("deliveryPlace").onclick = () => {
-      if (!latest?.order) return;
-      const actor = snapshot().vehicles.find(v => v.id === latest.vehicle && v.order_id === latest.order);
-      if (!actor?.place_option || actor.place_option.occupied) return;
-      setField("fleetVehicle", actor.id);
-      if ($("fleetEditMapOrder").dataset.action === "place") $("fleetEditMapOrder").click();
-      render();
-    };
     $("deliveryForm").onsubmit = async event => {
       event.preventDefault();
       if (submission || sentChoice === signature()) return;
@@ -259,6 +252,97 @@
     render();
     window.dispatchEvent(new Event("loadwise:desk-ready"));
     return true;
+  }
+
+  function installHandoffs(snapshot, vehicleName) {
+    const section = $("deliveryHandoffs"), list = section.querySelector("ul");
+    const emptyPlace = $("deliveryPlace");
+    const status = $("deliveryHandoffStatus");
+    const rows = new Map();
+    let currentPlace = emptyPlace;
+    function receiverHold(state, actor) {
+      if (actor.place_option.occupied) return "Receiver occupied";
+      const key = actor.place_option?.key;
+      const reserved = state.vehicles.some(other => other.id !== actor.id && other.handling?.phase === "place" &&
+        key === other.station + "/" + (other.manifest.shelf_level || other.manifest.target_kind));
+      return reserved ? "Receiver in use" : "";
+    }
+    function makeRow(actor) {
+      const row = document.createElement("li");
+      row.innerHTML = '<div><strong></strong><small></small></div><button type="button"></button>';
+      const button = row.querySelector("button");
+      button.dataset.handoffOrder = String(actor.order_id);
+      button.dataset.handoffVehicle = actor.id;
+      list.append(row);
+      return {row, button, title:row.querySelector("strong"), detail:row.querySelector("small")};
+    }
+    function announceOrder(entry, outcome) {
+      const {handoffOrder, handoffVehicle} = entry.button.dataset;
+      const receiving = entry.title.textContent.replaceAll(" · ", ", ");
+      return "Order " + handoffOrder + ", " + vehicleName(handoffVehicle) + " at " + receiving + ". " + outcome + ".";
+    }
+    list.addEventListener("click", event => {
+      const button = event.target.closest("button[data-handoff-order]");
+      if (!button) return;
+      const state = snapshot();
+      const actor = state.vehicles.find(v => v.id === button.dataset.handoffVehicle &&
+        String(v.order_id) === button.dataset.handoffOrder);
+      if (!actor?.place_option || receiverHold(state, actor)) return;
+      const wasFocused = document.activeElement === button;
+      setField("fleetVehicle", actor.id);
+      const action = $("fleetEditMapOrder");
+      if (action.dataset.action !== "place" || action.disabled) return;
+      action.click();
+      if (wasFocused) {
+        const next = Array.from(list.querySelectorAll("button:not(:disabled)")).find(b => b !== button);
+        (next || $("deliveryLoad")).focus({preventScroll:true});
+      }
+    });
+    return (state, latest) => {
+      const active = new Set();
+      const transitions = [];
+      let latestPlace = emptyPlace;
+      for (const actor of state.vehicles) {
+        const placing = actor.handling?.phase === "place";
+        if (!actor.place_option && !placing) continue;
+        const id = actor.order_id, ticket = actor.manifest;
+        active.add(id);
+        if (!rows.has(id)) rows.set(id, makeRow(actor));
+        const {row, button, title, detail} = rows.get(id);
+        const station = departmentName[actor.station] + " " + stations.get(actor.station).department;
+        const receiving = ticket.target_kind === "approach" ? station : station + " · " + ticket.target_label;
+        const blocked = placing ? "" : receiverHold(state, actor);
+        const action = placing ? actor.state : blocked || actor.place_option.label;
+        if (title.textContent !== receiving) title.textContent = receiving;
+        const description = vehicleName(actor.id) + " · " + ticket.cargo_label + " · Order " + id;
+        if (detail.textContent !== description) detail.textContent = description;
+        if (button.textContent !== action) {
+          button.textContent = action;
+          if (!placing) transitions.push(announceOrder(rows.get(id), blocked || "Ready to place"));
+        }
+        button.disabled = placing || Boolean(blocked);
+        button.setAttribute("aria-label", action + " · " + receiving + " · " + description);
+        row.dataset.phase = placing ? "placing" : blocked ? "occupied" : "ready";
+        if (actor.place_option && latest?.order === id && latest.vehicle === actor.id) latestPlace = button;
+      }
+      if (currentPlace !== latestPlace) {
+        currentPlace.removeAttribute("id");
+        latestPlace.id = "deliveryPlace";
+        currentPlace = latestPlace;
+      }
+      for (const [id, entry] of rows) {
+        if (active.has(id)) continue;
+        // Removing a row on reset or on reassignment is not a completed placement.
+        if (state.history.some(h => h.order === id && h.vehicle === entry.button.dataset.handoffVehicle && h.placed_at != null)) {
+          transitions.push(announceOrder(entry, "Placement complete"));
+        }
+        entry.row.remove();
+        rows.delete(id);
+      }
+      section.hidden = !active.size;
+      if (transitions.length) status.textContent = transitions.join(" ");
+      else if (!state.history.length && status.textContent) status.textContent = "";
+    };
   }
 
   function installCartons(snapshot, desk) {

@@ -1,0 +1,120 @@
+{
+  "schema": "loadwise-shift-log/1",
+  "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+  "clock": "browser_simulation_seconds",
+  "captured_sim_s": 48.008000000000905,
+  "orders": [
+    {
+      "order": 1,
+      "vehicle": "forklift",
+      "from": "packing",
+      "to": "shipping",
+      "phase": "placed",
+      "qnx": {
+        "mode": "RECORDED_QNX",
+        "sequence": 99,
+        "decision": "ADMIT",
+        "run_id": "square-dispatch-4f26b7cb870805aa"
+      },
+      "manifest": {
+        "ok": true,
+        "cargo_id": "loaded-pallet",
+        "cargo_label": "Loaded pallet",
+        "mass_kg": 33,
+        "reference": "",
+        "vehicle_id": "forklift",
+        "vehicle_kind": "forklift",
+        "station_id": "shipping",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Shipping gate exit",
+        "target_kind": "approach",
+        "source_run_id": "mixed-d6a58c1a61c2bafb",
+        "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+        "source_href": "Forklift-Replay.html",
+        "completion_event": "station_arrival"
+      },
+      "timeline": {
+        "requested_s": 0.26120000000000004,
+        "loaded_s": 4.2612,
+        "arrived_s": 40.211783870967736,
+        "placement_started_s": 40.473300000000734,
+        "placed_s": 44.073300000000735,
+        "cancelled_s": null
+      },
+      "placed_height_m": 0
+    },
+    {
+      "order": 2,
+      "vehicle": "forklift-2",
+      "from": "storage",
+      "to": "packing",
+      "phase": "placed",
+      "qnx": {
+        "mode": "RECORDED_QNX",
+        "sequence": 65,
+        "decision": "ADMIT",
+        "run_id": "square-dispatch-4f26b7cb870805aa"
+      },
+      "manifest": {
+        "ok": true,
+        "cargo_id": "loaded-pallet",
+        "cargo_label": "Loaded pallet",
+        "mass_kg": 33,
+        "reference": "",
+        "vehicle_id": "forklift-2",
+        "vehicle_kind": "forklift",
+        "station_id": "packing",
+        "shelf_level": null,
+        "height_m": null,
+        "target_label": "Packing handoff",
+        "target_kind": "approach",
+        "source_run_id": "mixed-d6a58c1a61c2bafb",
+        "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+        "source_href": "Forklift-Replay.html",
+        "completion_event": "station_arrival"
+      },
+      "timeline": {
+        "requested_s": 2.018699999999999,
+        "loaded_s": 6.018699999999999,
+        "arrived_s": 24.887915053763468,
+        "placement_started_s": 44.10970000000082,
+        "placed_s": 47.70970000000082,
+        "cancelled_s": null
+      },
+      "placed_height_m": 0
+    }
+  ],
+  "station_inventory": [
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "shipping",
+      "height_m": 0,
+      "order": 1,
+      "vehicle": "forklift",
+      "xy": [
+        46.3,
+        1.5
+      ],
+      "heading_rad": 3.141592653589793
+    },
+    {
+      "cargo_id": "loaded-pallet",
+      "cargo_label": "Loaded pallet",
+      "mass_kg": 33,
+      "reference": "",
+      "station": "packing",
+      "height_m": 0,
+      "order": 2,
+      "vehicle": "forklift-2",
+      "xy": [
+        49.5,
+        16.12
+      ],
+      "heading_rad": 1.5707963267948966
+    }
+  ]
+}

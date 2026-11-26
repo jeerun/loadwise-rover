@@ -40,6 +40,21 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryMessage button{min-height:30px;padding:4px 8px;color:#ffcb98;font:650 12px/1.25 system-ui;background:transparent;border:1px solid #706352;border-radius:3px}
 .deliveryEdition #deliveryMessage button:disabled{color:#a8afaa;border-color:#505856;cursor:default}
 .deliveryEdition #deliveryMessage button[hidden]{display:none}
+.deliveryEdition #deliveryHandoffs{border-top:1px solid var(--edge);padding:10px 16px 12px}
+.deliveryEdition #deliveryHandoffs[hidden]{display:none}
+.deliveryEdition #deliveryHandoffs h2{color:var(--text);margin:0 0 5px;font:650 14px/1.3 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 16px}
+.deliveryEdition #deliveryHandoffs li{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:12px;border-top:1px solid #313536;padding-top:5px}
+.deliveryEdition #deliveryHandoffs li>div{min-width:0}
+.deliveryEdition #deliveryHandoffs strong,.deliveryEdition #deliveryHandoffs small{display:block;overflow-wrap:anywhere}
+.deliveryEdition #deliveryHandoffs strong{color:var(--text);font:620 13px/1.35 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs small{margin-top:2px;color:var(--muted);font:500 12px/1.35 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs button,.deliveryEdition #deliveryAdvanced #saveShiftLog{min-height:44px;padding:6px 11px;border:1px solid #73553e;border-radius:4px;background:#32281f;color:#ffbf8c;font:630 13px/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.deliveryEdition #deliveryHandoffs button{flex-shrink:0;max-width:45%}
+.deliveryEdition #deliveryHandoffs button:not(:disabled):hover,.deliveryEdition #deliveryAdvanced #saveShiftLog:not(:disabled):hover{color:#ffe0c4;background:#433226}
+.deliveryEdition #deliveryHandoffs button:disabled,.deliveryEdition #deliveryAdvanced #saveShiftLog:disabled{color:#bdc2bc;border-color:#44494a;background:#252829;cursor:default}
+.deliveryEdition #deliveryAdvanced #saveShiftLog{display:block;margin:10px 0 6px;background:#232526;border-color:#54595a;color:#e5e7df}
+.deliveryEdition #deliveryAdvanced #saveShiftLog:focus-visible{outline:2px solid var(--lw-focus,#ffd29c);outline-offset:2px}
 .deliveryEdition .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,21vw,326px);border:1px solid #393d3e;border-radius:5px;background:var(--deck)}
 .deliveryEdition #drawing,.deliveryEdition aside,.deliveryEdition #fleetPanel{background:var(--deck);border-color:var(--edge)}
 .deliveryEdition #drawing{border-radius:5px 0 0 5px}
@@ -98,6 +113,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition[data-fleet=true] #deliveryForm{grid-template-columns:minmax(135px,1fr) minmax(160px,1.15fr) minmax(115px,.75fr);gap:12px;padding:0}
   .deliveryEdition[data-fleet=true] .deliveryTitle{display:none}
   .deliveryEdition[data-fleet=true] #deliveryMessage{padding:6px 0 0;min-height:27px}
+  .deliveryEdition[data-fleet=true] #deliveryHandoffs{margin-top:7px;padding:9px 0 0}
   .deliveryEdition[data-fleet=true] #map{height:clamp(384px,calc(100svh - 273px),900px)}
 }
 @media(max-width:900px){
@@ -128,6 +144,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition #deliverySend{grid-area:2/1/3/-1}
   .deliveryEdition #deliveryMessage{padding:5px 10px;min-height:31px;font-size:11px;gap:5px 9px}
   .deliveryEdition #deliveryMessage button{min-height:44px}
+  .deliveryEdition #deliveryHandoffs{padding:8px 10px 10px}
   .deliveryEdition .fleetTools{padding:1px 4px}
   .deliveryEdition .fleetTools :is(button,summary),.deliveryEdition .fleetSectionBar #deliveryCartons,.deliveryEdition .fleetSectionBar select{min-height:44px}
   .deliveryEdition .fleetSectionBar{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:1px 4px}

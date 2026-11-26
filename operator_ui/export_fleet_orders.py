@@ -37,7 +37,8 @@ def render():
     style = (STATIC / "pallet_orders.css").read_text(encoding="utf-8")
     brand = (STATIC / "fleet_brand.css").read_text(encoding="utf-8")
     ident = (STATIC / "loadwise_ident.html").read_text(encoding="utf-8").strip()
-    script = (STATIC / "pallet_orders.js").read_text(encoding="utf-8")
+    script = "\n".join((STATIC / name).read_text(encoding="utf-8")
+                       for name in ("fleet_shift_log.js", "pallet_orders.js"))
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
              f'<script id="deliveryCatalog" type="application/json">{payload}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')

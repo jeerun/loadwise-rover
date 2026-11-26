@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-first-order/1",
-  "page_sha256": "9efadcb7feb503d0322d93494e88bad3167a9294d674d34ef1af781e0f21bcc9",
+  "page_sha256": "a0390c0fa53eb1461cc101c0c70df29e21cb4479a2f257f4fd8b2e2c054bd8b2",
   "baseline_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "views": {
     "desktop": {
@@ -46,7 +46,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.278799999999999
+          "requested_at": 1.2010999999999987
         }
       },
       "entry": {
@@ -98,7 +98,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.8673999999999998
+          "requested_at": 0.7230000000000001
         },
         {
           "order": 2,
@@ -127,7 +127,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.641099999999996
+          "requested_at": 2.530099999999996
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -164,7 +164,277 @@
         "closed": false
       },
       "orders_preserved": true,
-      "returned_to_document": true
+      "returned_to_document": true,
+      "handoffs": {
+        "orders": [
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "from": "packing",
+            "to": "shipping",
+            "seq": 99,
+            "decision": "ADMIT",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "manifest": {
+              "ok": true,
+              "cargo_id": "loaded-pallet",
+              "cargo_label": "Loaded pallet",
+              "mass_kg": 33,
+              "reference": "",
+              "vehicle_id": "forklift",
+              "vehicle_kind": "forklift",
+              "station_id": "shipping",
+              "shelf_level": null,
+              "height_m": null,
+              "target_label": "Shipping gate exit",
+              "target_kind": "approach",
+              "source_run_id": "mixed-d6a58c1a61c2bafb",
+              "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+              "source_href": "Forklift-Replay.html",
+              "completion_event": "station_arrival"
+            },
+            "requested_at": 0.2223000000000002,
+            "loaded_at": 4.222300000000001,
+            "arrived_at": 40.166983870967734
+          },
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "from": "storage",
+            "to": "packing",
+            "seq": 65,
+            "decision": "ADMIT",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "manifest": {
+              "ok": true,
+              "cargo_id": "loaded-pallet",
+              "cargo_label": "Loaded pallet",
+              "mass_kg": 33,
+              "reference": "",
+              "vehicle_id": "forklift-2",
+              "vehicle_kind": "forklift",
+              "station_id": "packing",
+              "shelf_level": null,
+              "height_m": null,
+              "target_label": "Packing handoff",
+              "target_kind": "approach",
+              "source_run_id": "mixed-d6a58c1a61c2bafb",
+              "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+              "source_href": "Forklift-Replay.html",
+              "completion_event": "station_arrival"
+            },
+            "requested_at": 1.8513999999999986,
+            "loaded_at": 5.851399999999998,
+            "arrived_at": 24.715315053763465
+          }
+        ],
+        "ready": [
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "text": "Place pallet",
+            "accessible_name": "Place pallet · Packing D · Forklift 02 · Loaded pallet · Order 2",
+            "destination": "Packing D"
+          },
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "text": "Place pallet",
+            "accessible_name": "Place pallet · Shipping F · Forklift 01 · Loaded pallet · Order 1",
+            "destination": "Shipping F"
+          }
+        ],
+        "confirmed": [
+          1,
+          2
+        ],
+        "placed": [
+          {
+            "order": {
+              "order": 1,
+              "vehicle": "forklift",
+              "from": "packing",
+              "to": "shipping",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "manifest": {
+                "ok": true,
+                "cargo_id": "loaded-pallet",
+                "cargo_label": "Loaded pallet",
+                "mass_kg": 33,
+                "reference": "",
+                "vehicle_id": "forklift",
+                "vehicle_kind": "forklift",
+                "station_id": "shipping",
+                "shelf_level": null,
+                "height_m": null,
+                "target_label": "Shipping gate exit",
+                "target_kind": "approach",
+                "source_run_id": "mixed-d6a58c1a61c2bafb",
+                "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+                "source_href": "Forklift-Replay.html",
+                "completion_event": "station_arrival"
+              },
+              "requested_at": 0.2223000000000002,
+              "loaded_at": 4.222300000000001,
+              "arrived_at": 40.166983870967734,
+              "placement_started_at": 40.44270000000093,
+              "placed_at": 44.042700000000934,
+              "placed_height_m": 0
+            },
+            "state": "Placed",
+            "cargo": null,
+            "started": [
+              1
+            ],
+            "active": [
+              2
+            ],
+            "disabled_during_placement": true
+          },
+          {
+            "order": {
+              "order": 2,
+              "vehicle": "forklift-2",
+              "from": "storage",
+              "to": "packing",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "manifest": {
+                "ok": true,
+                "cargo_id": "loaded-pallet",
+                "cargo_label": "Loaded pallet",
+                "mass_kg": 33,
+                "reference": "",
+                "vehicle_id": "forklift-2",
+                "vehicle_kind": "forklift",
+                "station_id": "packing",
+                "shelf_level": null,
+                "height_m": null,
+                "target_label": "Packing handoff",
+                "target_kind": "approach",
+                "source_run_id": "mixed-d6a58c1a61c2bafb",
+                "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+                "source_href": "Forklift-Replay.html",
+                "completion_event": "station_arrival"
+              },
+              "requested_at": 1.8513999999999986,
+              "loaded_at": 5.851399999999998,
+              "arrived_at": 24.715315053763465,
+              "placement_started_at": 44.17970000000104,
+              "placed_at": 47.77970000000104,
+              "placed_height_m": 0
+            },
+            "state": "Placed",
+            "cargo": null,
+            "started": [
+              1,
+              2
+            ],
+            "active": [],
+            "disabled_during_placement": true
+          }
+        ],
+        "inventory": [
+          {
+            "cargo_id": "loaded-pallet",
+            "cargo_label": "Loaded pallet",
+            "mass_kg": 33,
+            "reference": "",
+            "station": "shipping",
+            "height_m": 0,
+            "order": 1,
+            "vehicle": "forklift",
+            "xy": [
+              46.3,
+              1.5
+            ],
+            "heading_rad": 3.141592653589793
+          },
+          {
+            "cargo_id": "loaded-pallet",
+            "cargo_label": "Loaded pallet",
+            "mass_kg": 33,
+            "reference": "",
+            "station": "packing",
+            "height_m": 0,
+            "order": 2,
+            "vehicle": "forklift-2",
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "heading_rad": 1.5707963267948966
+          }
+        ],
+        "ready_after": [],
+        "manual_open": false,
+        "draft": [
+          "scout-visit",
+          "packing"
+        ],
+        "inputs": [
+          {
+            "order": 2,
+            "type": "keydown",
+            "trusted": true
+          },
+          {
+            "order": 1,
+            "type": "keydown",
+            "trusted": true
+          },
+          {
+            "order": 1,
+            "type": "click",
+            "trusted": true
+          },
+          {
+            "order": 2,
+            "type": "keydown",
+            "trusted": true
+          },
+          {
+            "order": 2,
+            "type": "click",
+            "trusted": true
+          }
+        ],
+        "announcements": {
+          "role": "status",
+          "live": "polite",
+          "atomic": "true",
+          "same_node": true,
+          "messages": [
+            {
+              "text": "Order 2, Forklift 02 at Packing D. Ready to place.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 1, Forklift 01 at Shipping F. Ready to place.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 1, Forklift 01 at Shipping F. Placement complete.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 2, Forklift 02 at Packing D. Placement complete.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            }
+          ]
+        }
+      }
     },
     "phone": {
       "width": 390,
@@ -209,7 +479,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.1787999999999994
+          "requested_at": 1.1737999999999986
         }
       },
       "entry": {
@@ -260,7 +530,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.37809999999999994
+          "requested_at": 0.3727000000000003
         },
         {
           "order": 2,
@@ -289,7 +559,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.213199999999998
+          "requested_at": 2.0913999999999975
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -331,15 +601,282 @@
         "closed": false
       },
       "orders_preserved": true,
-      "returned_to_document": true
+      "returned_to_document": true,
+      "handoffs": {
+        "orders": [
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "from": "packing",
+            "to": "shipping",
+            "seq": 99,
+            "decision": "ADMIT",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "manifest": {
+              "ok": true,
+              "cargo_id": "loaded-pallet",
+              "cargo_label": "Loaded pallet",
+              "mass_kg": 33,
+              "reference": "",
+              "vehicle_id": "forklift",
+              "vehicle_kind": "forklift",
+              "station_id": "shipping",
+              "shelf_level": null,
+              "height_m": null,
+              "target_label": "Shipping gate exit",
+              "target_kind": "approach",
+              "source_run_id": "mixed-d6a58c1a61c2bafb",
+              "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+              "source_href": "Forklift-Replay.html",
+              "completion_event": "station_arrival"
+            },
+            "requested_at": 0.2611999999999999,
+            "loaded_at": 4.2612,
+            "arrived_at": 40.205983870967735
+          },
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "from": "storage",
+            "to": "packing",
+            "seq": 65,
+            "decision": "ADMIT",
+            "mode": "RECORDED_QNX",
+            "run_id": "square-dispatch-4f26b7cb870805aa",
+            "manifest": {
+              "ok": true,
+              "cargo_id": "loaded-pallet",
+              "cargo_label": "Loaded pallet",
+              "mass_kg": 33,
+              "reference": "",
+              "vehicle_id": "forklift-2",
+              "vehicle_kind": "forklift",
+              "station_id": "packing",
+              "shelf_level": null,
+              "height_m": null,
+              "target_label": "Packing handoff",
+              "target_kind": "approach",
+              "source_run_id": "mixed-d6a58c1a61c2bafb",
+              "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+              "source_href": "Forklift-Replay.html",
+              "completion_event": "station_arrival"
+            },
+            "requested_at": 1.9462999999999973,
+            "loaded_at": 5.946299999999997,
+            "arrived_at": 24.810215053763446
+          }
+        ],
+        "ready": [
+          {
+            "order": 2,
+            "vehicle": "forklift-2",
+            "text": "Place pallet",
+            "accessible_name": "Place pallet · Packing D · Forklift 02 · Loaded pallet · Order 2",
+            "destination": "Packing D"
+          },
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "text": "Place pallet",
+            "accessible_name": "Place pallet · Shipping F · Forklift 01 · Loaded pallet · Order 1",
+            "destination": "Shipping F"
+          }
+        ],
+        "confirmed": [
+          2,
+          1
+        ],
+        "placed": [
+          {
+            "order": {
+              "order": 2,
+              "vehicle": "forklift-2",
+              "from": "storage",
+              "to": "packing",
+              "seq": 65,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "manifest": {
+                "ok": true,
+                "cargo_id": "loaded-pallet",
+                "cargo_label": "Loaded pallet",
+                "mass_kg": 33,
+                "reference": "",
+                "vehicle_id": "forklift-2",
+                "vehicle_kind": "forklift",
+                "station_id": "packing",
+                "shelf_level": null,
+                "height_m": null,
+                "target_label": "Packing handoff",
+                "target_kind": "approach",
+                "source_run_id": "mixed-d6a58c1a61c2bafb",
+                "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+                "source_href": "Forklift-Replay.html",
+                "completion_event": "station_arrival"
+              },
+              "requested_at": 1.9462999999999973,
+              "loaded_at": 5.946299999999997,
+              "arrived_at": 24.810215053763446,
+              "placement_started_at": 40.44760000000094,
+              "placed_at": 44.04760000000094,
+              "placed_height_m": 0
+            },
+            "state": "Placed",
+            "cargo": null,
+            "started": [
+              2
+            ],
+            "active": [
+              1
+            ],
+            "disabled_during_placement": true
+          },
+          {
+            "order": {
+              "order": 1,
+              "vehicle": "forklift",
+              "from": "packing",
+              "to": "shipping",
+              "seq": 99,
+              "decision": "ADMIT",
+              "mode": "RECORDED_QNX",
+              "run_id": "square-dispatch-4f26b7cb870805aa",
+              "manifest": {
+                "ok": true,
+                "cargo_id": "loaded-pallet",
+                "cargo_label": "Loaded pallet",
+                "mass_kg": 33,
+                "reference": "",
+                "vehicle_id": "forklift",
+                "vehicle_kind": "forklift",
+                "station_id": "shipping",
+                "shelf_level": null,
+                "height_m": null,
+                "target_label": "Shipping gate exit",
+                "target_kind": "approach",
+                "source_run_id": "mixed-d6a58c1a61c2bafb",
+                "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+                "source_href": "Forklift-Replay.html",
+                "completion_event": "station_arrival"
+              },
+              "requested_at": 0.2611999999999999,
+              "loaded_at": 4.2612,
+              "arrived_at": 40.205983870967735,
+              "placement_started_at": 44.206900000001006,
+              "placed_at": 47.80690000000101,
+              "placed_height_m": 0
+            },
+            "state": "Placed",
+            "cargo": null,
+            "started": [
+              1,
+              2
+            ],
+            "active": [],
+            "disabled_during_placement": true
+          }
+        ],
+        "inventory": [
+          {
+            "cargo_id": "loaded-pallet",
+            "cargo_label": "Loaded pallet",
+            "mass_kg": 33,
+            "reference": "",
+            "station": "packing",
+            "height_m": 0,
+            "order": 2,
+            "vehicle": "forklift-2",
+            "xy": [
+              49.5,
+              16.12
+            ],
+            "heading_rad": 1.5707963267948966
+          },
+          {
+            "cargo_id": "loaded-pallet",
+            "cargo_label": "Loaded pallet",
+            "mass_kg": 33,
+            "reference": "",
+            "station": "shipping",
+            "height_m": 0,
+            "order": 1,
+            "vehicle": "forklift",
+            "xy": [
+              46.3,
+              1.5
+            ],
+            "heading_rad": 3.141592653589793
+          }
+        ],
+        "ready_after": [],
+        "manual_open": false,
+        "draft": [
+          "scout-visit",
+          "packing"
+        ],
+        "inputs": [
+          {
+            "order": 2,
+            "type": "touchstart",
+            "trusted": true
+          },
+          {
+            "order": 2,
+            "type": "click",
+            "trusted": true
+          },
+          {
+            "order": 1,
+            "type": "touchstart",
+            "trusted": true
+          },
+          {
+            "order": 1,
+            "type": "click",
+            "trusted": true
+          }
+        ],
+        "announcements": {
+          "role": "status",
+          "live": "polite",
+          "atomic": "true",
+          "same_node": true,
+          "messages": [
+            {
+              "text": "Order 2, Forklift 02 at Packing D. Ready to place.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 1, Forklift 01 at Shipping F. Ready to place.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 2, Forklift 02 at Packing D. Placement complete.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            },
+            {
+              "text": "Order 1, Forklift 01 at Shipping F. Placement complete.",
+              "draft": "scout-visit",
+              "destination": "packing"
+            }
+          ]
+        }
+      }
     }
   },
   "images": {
-    "desktop-intro.jpg": "e5b7d64e07f59f41b0ec1be45ef8711fd70a0b2ad25e9fbdecc196132728d696",
+    "desktop-intro.jpg": "18d832c324d9a3aa788178d94ee7ead7a848d64fc7d0ee33f6210367584d7fd4",
     "desktop-ready.jpg": "8aeb1ceaef3e5adab2183c716c537dc45474c9deca82686906fbcdd28f3f3345",
-    "desktop-assigned.jpg": "53a6e7ea635c6574d385ca930bc398669ad7c6286b0052675918a31bda9715b7",
+    "desktop-assigned.jpg": "43853342c1c09ba031a78b1d866ce71ab616f3e04dcefa1bec48c1f849e337ba",
+    "desktop-handoffs.jpg": "3e4fd5c596d1b8fdf448f9fa2786f55c2c562390b1a73c1180ae9d0dfb4a679e",
     "phone-ready.jpg": "0ce5d3db8b146751af5c258326b4e3683afaf485b86395d1f92da6447479acb9",
-    "phone-assigned.jpg": "77fa678b4fbd7f3fc6262d4390c23cf32e2a7a339a1199280d0acaaef690167a"
+    "phone-assigned.jpg": "2fd77a92aa12b9465b7cccfb1f06e11059d4a83c50d238fe5af8bca9b2a47bc0",
+    "phone-handoffs.jpg": "8a7bbbf7846b0d6b841cc0020ad7ae12ec425ee0b750672352d30e5230461eb4"
   },
   "browser": "Chrome/157.0.8103.80",
   "intro": {
@@ -350,7 +887,7 @@
     "intercepts_pointer": false,
     "initial_key": null,
     "entry": "judge homepage",
-    "natural_ms": 1293.4000000059605,
+    "natural_ms": 1286.5,
     "return_key": "1",
     "mounts_on_return": 0,
     "reduced_motion": true,
@@ -363,26 +900,26 @@
       "label": "Replay logo animation"
     },
     "escape_pressed": true,
-    "escape_ms": 91.80000001192093
+    "escape_ms": 90.40000000596046
   },
   "served": {
     "transport": "verified-extension",
-    "application_html_sha256": "9efadcb7feb503d0322d93494e88bad3167a9294d674d34ef1af781e0f21bcc9",
+    "application_html_sha256": "a0390c0fa53eb1461cc101c0c70df29e21cb4479a2f257f4fd8b2e2c054bd8b2",
     "loader": {
-      "served_page_sha256": "6aa165701725194d366057d9eedbe3df00f80d9751c0321cd38f857c789579dc",
-      "application_html_sha256": "6aa165701725194d366057d9eedbe3df00f80d9751c0321cd38f857c789579dc",
+      "served_page_sha256": "fafc21dc1cfab4089f5099e09504ec8427d48c65160852c55da514944ab3b97d",
+      "application_html_sha256": "fafc21dc1cfab4089f5099e09504ec8427d48c65160852c55da514944ab3b97d",
       "edge_script_bytes": 0
     },
     "requested_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html",
     "loader_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders",
     "baseline_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Pallet-Fleet",
-    "manifest_wrapper_sha256": "6aa165701725194d366057d9eedbe3df00f80d9751c0321cd38f857c789579dc",
+    "manifest_wrapper_sha256": "fafc21dc1cfab4089f5099e09504ec8427d48c65160852c55da514944ab3b97d",
     "baseline": {
       "served_page_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
       "application_html_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
       "edge_script_bytes": 0
     },
-    "extension_sha256": "b75a606db846112c5fc3888b42312bfdfa2aa49758b70bf3a3dcefe75fd5b6e6"
+    "extension_sha256": "1ad6374545a4fc2c0964fffca720ffdf86241d5c6c5cb223fd34c983e35784ae"
   },
   "placement": {
     "order": {
@@ -412,16 +949,100 @@
         "source_href": "Forklift-Replay.html",
         "completion_event": "station_arrival"
       },
-      "requested_at": 0.21690000000000012,
-      "loaded_at": 4.2169,
-      "arrived_at": 40.22398387096774,
-      "placement_started_at": 41.85810000000006,
-      "placed_at": 45.45810000000006,
+      "requested_at": 0.20559999999999992,
+      "loaded_at": 4.2056,
+      "arrived_at": 40.17768387096774,
+      "placement_started_at": 44.1470000000001,
+      "placed_at": 47.7470000000001,
       "placed_height_m": 0
     },
     "fork_state": "Placed",
     "freight_aboard": null,
-    "after_feedback": "Order 1 · Forklift 01 · Placed at Shipping F."
+    "after_feedback": "Order 1 · Forklift 01 · Placed at Shipping F.",
+    "pending_export": {
+      "log": {
+        "schema": "loadwise-shift-log/1",
+        "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+        "clock": "browser_simulation_seconds",
+        "captured_sim_s": 41.7458000000001,
+        "orders": [
+          {
+            "order": 1,
+            "vehicle": "forklift",
+            "from": "packing",
+            "to": "shipping",
+            "phase": "arrived",
+            "qnx": {
+              "mode": "RECORDED_QNX",
+              "sequence": 99,
+              "decision": "ADMIT",
+              "run_id": "square-dispatch-4f26b7cb870805aa"
+            },
+            "manifest": {
+              "ok": true,
+              "cargo_id": "loaded-pallet",
+              "cargo_label": "Loaded pallet",
+              "mass_kg": 33,
+              "reference": "",
+              "vehicle_id": "forklift",
+              "vehicle_kind": "forklift",
+              "station_id": "shipping",
+              "shelf_level": null,
+              "height_m": null,
+              "target_label": "Shipping gate exit",
+              "target_kind": "approach",
+              "source_run_id": "mixed-d6a58c1a61c2bafb",
+              "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+              "source_href": "Forklift-Replay.html",
+              "completion_event": "station_arrival"
+            },
+            "timeline": {
+              "requested_s": 0.20559999999999992,
+              "loaded_s": 4.2056,
+              "arrived_s": 40.17768387096774,
+              "placement_started_s": null,
+              "placed_s": null,
+              "cancelled_s": null
+            },
+            "placed_height_m": null
+          }
+        ],
+        "station_inventory": []
+      },
+      "orders": [
+        {
+          "order": 1,
+          "vehicle": "forklift",
+          "from": "packing",
+          "to": "shipping",
+          "seq": 99,
+          "decision": "ADMIT",
+          "mode": "RECORDED_QNX",
+          "run_id": "square-dispatch-4f26b7cb870805aa",
+          "manifest": {
+            "ok": true,
+            "cargo_id": "loaded-pallet",
+            "cargo_label": "Loaded pallet",
+            "mass_kg": 33,
+            "reference": "",
+            "vehicle_id": "forklift",
+            "vehicle_kind": "forklift",
+            "station_id": "shipping",
+            "shelf_level": null,
+            "height_m": null,
+            "target_label": "Shipping gate exit",
+            "target_kind": "approach",
+            "source_run_id": "mixed-d6a58c1a61c2bafb",
+            "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+            "source_href": "Forklift-Replay.html",
+            "completion_event": "station_arrival"
+          },
+          "requested_at": 0.20559999999999992,
+          "loaded_at": 4.2056,
+          "arrived_at": 40.17768387096774
+        }
+      ]
+    }
   },
   "scout_visit": {
     "task_label": "Scout visit · route only",
@@ -455,12 +1076,16 @@
         "source_href": null,
         "completion_event": "station_arrival"
       },
-      "requested_at": 66.08009999999987,
-      "arrived_at": 91.45152857142847
+      "requested_at": 51.553400000000046,
+      "arrived_at": 76.92482857142863
     },
     "freight_aboard": null,
     "completion": "Order 2 · Service Scout · Visit complete at Packing D.",
     "placing_available": false
+  },
+  "shift_export": {
+    "filename": "loadwise-shift-log.json",
+    "sha256": "88c345d39b3e1b357b73cf4dec93ebe5cb9f4f5d7eccd5cb48281ce990f22b89"
   },
   "exceptions": []
 }

@@ -555,6 +555,8 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
                       "operator_ui/static/fleet_orders_online.html","operator_ui/static/fleet_orders_intro.html",
                       "operator_ui/static/fleet_brand.css","operator_ui/static/loadwise_ident.html")
+        if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
+            studio_code+=("operator_ui/static/fleet_shift_log.js",)
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
                           ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):

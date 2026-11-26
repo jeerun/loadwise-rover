@@ -1,7 +1,8 @@
 // Exercise the first order, a second simultaneous order, and an address-specific rack replay.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {mkdir, mkdtemp, readFile, rmdir, unlink, writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
@@ -75,6 +76,71 @@ function jpegSize(bytes) {
   throw Error("Missing JPEG dimensions");
 }
 
+function checkHandoffs(trial, mobile) {
+  const issued = trial.orders;
+  assert.deepEqual(issued.map(o => [o.order,o.vehicle,o.to]), [[1,'forklift','shipping'],[2,'forklift-2','packing']]);
+  for (const o of issued) {
+    const grant = routes.cases.find(r => r.seq === o.seq);
+    assert.deepEqual([grant?.vehicle,grant?.origin_station,grant?.destination,grant?.decision,routes.run_id],
+      [o.manifest.vehicle_kind,o.from,o.to,o.decision,o.run_id]);
+    assert.deepEqual([o.mode,o.decision,o.manifest.cargo_id,o.manifest.mass_kg,o.manifest.source_sha256],
+      ['RECORDED_QNX','ADMIT','loaded-pallet',pallet.mass_kg.pallet,cargoHashes[0]]);
+  }
+  assert.ok(issued[1].requested_at < issued[0].arrived_at && issued[1].arrived_at < issued[0].arrived_at);
+  assert.deepEqual(trial.ready.map(btn=>[btn.order,btn.vehicle,btn.text]).sort((a,b)=>a[0]-b[0]),
+    [[1,'forklift','Place pallet'],[2,'forklift-2','Place pallet']]);
+  for (const btn of trial.ready) {
+    const destination = btn.order===1?'Shipping F':'Packing D';
+    assert.equal(btn.destination,destination);
+    assert.ok(btn.accessible_name.includes(destination) && btn.accessible_name.includes('Order '+btn.order));
+  }
+  assert.deepEqual(trial.confirmed, mobile ? [2,1] : [1,2]);
+  assert.deepEqual(trial.manual_open, false);
+  assert.deepEqual(trial.draft, ['scout-visit','packing']);
+  assert.deepEqual(trial.ready_after, []);
+  const assistive=trial.announcements;
+  assert.deepEqual([assistive.role,assistive.live,assistive.atomic,assistive.same_node],['status','polite','true',true]);
+  assert.ok(assistive.messages.length>0 && assistive.messages.every(m=>m.draft==='scout-visit' && m.destination==='packing'));
+  const notice=(order,phase)=>`order ${order}, forklift ${order===1?'01 at shipping f':'02 at packing d'}. ${phase}.`;
+  const sentences=assistive.messages.flatMap(m=>m.text.trim().toLowerCase().split(/(?<=\.) (?=order \d+,)/));
+  assert.deepEqual(sentences,[notice(2,'ready to place'),notice(1,'ready to place'),...trial.confirmed.map(o=>notice(o,'placement complete'))]);
+  assert.deepEqual(trial.inputs.filter(e => e.type==='click').map(e=>e.order),trial.confirmed);
+  for (const order of trial.confirmed) {
+    assert.ok(trial.inputs.some(e=>e.order===order && e.type==='click' && e.trusted));
+    assert.ok(trial.inputs.some(e=>e.order===order && e.type===(mobile?'touchstart':'keydown') && e.trusted));
+  }
+  assert.deepEqual(trial.placed[0].active, [trial.confirmed[1]]);
+  assert.deepEqual(trial.placed[0].started, [trial.confirmed[0]]);
+  assert.deepEqual(trial.placed.map(e=>e.order.order),trial.confirmed);
+  for (const p of trial.placed) {
+    assert.deepEqual([p.state,p.cargo], ['Placed',null]);
+    assert.equal(p.disabled_during_placement,true);
+    assert.ok(p.order.arrived_at <= p.order.placement_started_at && p.order.placement_started_at < p.order.placed_at);
+  }
+  assert.deepEqual(trial.inventory.map(s=>[s.order,s.vehicle,s.station,s.cargo_id,s.mass_kg,s.height_m]).sort((a,b)=>a[0]-b[0]),
+    issued.map(o=>[o.order,o.vehicle,o.to,o.manifest.cargo_id,o.manifest.mass_kg,0]));
+}
+
+function checkLog(log, history, inventory) {
+  assert.equal(log.schema,'loadwise-shift-log/1');
+  assert.equal(log.source_map_sha256,baselineHash);
+  assert.equal(log.clock,'browser_simulation_seconds');
+  assert.deepEqual(log.station_inventory,inventory);
+  assert.equal(log.orders.length,history.length);
+  for (let i=0;i<history.length;i++) {
+    const o=history[i], row=log.orders[i];
+    assert.deepEqual([row.order,row.vehicle,row.from,row.to,row.manifest,row.placed_height_m],
+      [o.order,o.vehicle,o.from,o.to,o.manifest,o.placed_height_m??null]);
+    assert.deepEqual(row.qnx,{mode:o.mode,sequence:o.seq,decision:o.decision,run_id:o.run_id});
+    for (const event of ['requested','loaded','arrived','placement_started','placed','cancelled']) {
+      const value=o[event+'_at']??null;
+      assert.equal(row.timeline[event+'_s'],value);
+      if(value!==null) assert.ok(value<=log.captured_sim_s);
+    }
+    assert.equal(row.phase==='placed',o.placed_at!=null);
+  }
+}
+
 async function verify(record) {
   assert.equal(record.schema, "loadwise-fleet-first-order/1");
   assert.equal(record.page_sha256, deskHash);
@@ -124,6 +190,14 @@ async function verify(record) {
   assert.equal(record.placement.fork_state, "Placed");
   assert.equal(record.placement.freight_aboard, null);
   assert.match(record.placement.after_feedback, /placed/i);
+  const pendingLog=record.placement.pending_export;
+  checkLog(pendingLog.log, pendingLog.orders, []);
+  assert.ok(pendingLog.log.orders[0].timeline.arrived_s!=null && pendingLog.log.orders[0].timeline.placed_s===null);
+  const finalBytes=await readFile(path.join(directory,'shift-log.json'));
+  assert.equal(record.shift_export.filename,'loadwise-shift-log.json');
+  assert.equal(sha(finalBytes),record.shift_export.sha256);
+  const desktopHandoffs=record.views.desktop.handoffs;
+  checkLog(JSON.parse(finalBytes),desktopHandoffs.placed.map(p=>p.order),desktopHandoffs.inventory);
   const scout = record.scout_visit, grant = routes.cases.find(r => r.seq === scout.order.seq);
   assert.deepEqual([scout.task_label, scout.target_label, scout.send_label], ["Scout visit · route only", "Visit station", "Send Scout"]);
   assert.match(scout.preview, /will travel empty from/i);
@@ -135,6 +209,7 @@ async function verify(record) {
   assert.equal(scout.order.decision, "ADMIT");
   for (const [name, width, height, mobile] of sizes) {
     const view = record.views[name];
+    checkHandoffs(view.handoffs, mobile);
     assert.deepEqual([view.width, view.height, view.touch_emulation], [width, height, mobile]);
     assert.ok(view.entry.submit_y >= 0 && view.entry.submit_bottom <= height, name + " first order visible");
     assert.ok(view.entry.horizontal_overflow <= 1 && view.entry.map_height >= 220, name + " usable map");
@@ -175,7 +250,7 @@ async function verify(record) {
     assert.deepEqual(view.returned_focus, ["deliveryInspect", "deliveryCartons"]);
     assert.deepEqual(view.advanced, {initial: false, opened: true, closed: false});
     assert.ok(view.feedback.trim());
-    for (const stage of ["ready", "assigned"]) {
+    for (const stage of ["ready", "assigned", "handoffs"]) {
       const image = name + "-" + stage + ".jpg";
       const bytes = await readFile(path.join(directory, image));
       assert.equal(sha(bytes), record.images[image]);
@@ -227,13 +302,14 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     else await cdp("Input.dispatchKeyEvent", {type: "rawKeyDown", ...common});
     await cdp("Input.dispatchKeyEvent", {type: "keyUp", ...common});
   }
-  async function tabTo(id) {
+  async function tabToSelector(selector) {
     for (let i = 0; i < 105; i++) {
-      if (await focused() === id) return i;
+      if (await evaluate(`document.activeElement.matches(${JSON.stringify(selector)})`)) return i;
       await key("Tab", "Tab", 9);
     }
-    throw Error("Keyboard focus never reached " + id);
+    throw Error("Keyboard focus never reached " + selector);
   }
+  const tabTo = id => tabToSelector('#' + id);
   async function choose(id, value) {
     await tabTo(id);
     const values = await evaluate(`[...document.getElementById(${JSON.stringify(id)}).options].filter(o=>!o.disabled).map(o=>o.value)`);
@@ -287,6 +363,84 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   }
   async function waitOrder(count) {
     return untilMoment(async () => {const jobs = await history(); return jobs.length === count ? jobs : false;}, count + " dispatched orders");
+  }
+  async function downloadShiftLog() {
+    const folder=await mkdtemp(path.join(tmpdir(),'loadwise-shift-download-'));
+    const filename='loadwise-shift-log.json', file=path.join(folder,filename);
+    try {
+      await cdp('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:folder});
+      await press('deliveryAdvanced',false,true,'summary');
+      const snapshot=await evaluate('squareFleetInspection()');
+      await press('saveShiftLog',false);
+      const bytes=await untilMoment(async()=>{
+        try { return await readFile(file); }
+        catch(e) { if(e.code==='ENOENT')return false; throw e; }
+      },'browser download of '+filename);
+      const log=JSON.parse(bytes);
+      checkLog(log,snapshot.history,snapshot.station_inventory);
+      await press('deliveryAdvanced',false,true,'summary');
+      return {bytes,filename,log,orders:snapshot.history};
+    } finally {
+      await cdp('Browser.setDownloadBehavior',{behavior:'default'});
+      await unlink(file).catch(e=>{if(e.code!=='ENOENT')throw e;});
+      await rmdir(folder);
+    }
+  }
+  async function testConcurrentHandoffs(name, mobile) {
+    await open(url,'deliverySend');
+    await evaluate(`window.handoffInputs=[]; window.openedManual=false;
+      const notice=document.getElementById('deliveryHandoffStatus');
+      window.handoffNotice=notice; window.handoffMessages=[];
+      new MutationObserver(()=>window.handoffMessages.push({text:notice.textContent,
+        draft:document.getElementById('deliveryLoad').value,destination:document.getElementById('deliveryTo').value}))
+        .observe(notice,{childList:true,subtree:true,characterData:true});
+      document.getElementById('deliveryAdvanced').addEventListener('toggle',e=>{if(e.newState==='open')window.openedManual=true});
+      for(const type of ['click','touchstart','keydown'])document.addEventListener(type,e=>{
+        const b=e.target.closest('#deliveryHandoffs button[data-handoff-order]');
+        if(b)window.handoffInputs.push({order:Number(b.dataset.handoffOrder),type:e.type,trusted:e.isTrusted});
+      },{capture:true,passive:true});`);
+    await press('deliverySend',mobile);
+    await waitOrder(1);
+    await choose('deliveryTo','packing');
+    await press('deliverySend',mobile);
+    await waitOrder(2);
+    // Editing another task breaks any implicit link to the most recently submitted load.
+    await choose('deliveryLoad','scout-visit');
+    await choose('deliveryTo','packing');
+    const buttons = () => evaluate(`[...document.querySelectorAll('#deliveryHandoffs button[data-handoff-order]')]
+      .filter(b=>!b.hidden&&!b.disabled&&b.getClientRects().length).map(b=>({order:Number(b.dataset.handoffOrder),
+        vehicle:b.dataset.handoffVehicle,text:b.textContent.trim(),accessible_name:b.getAttribute('aria-label'),
+        destination:b.closest('li').querySelector('strong').textContent.trim()}))`);
+    const ready=await until(async()=>{const opts=await buttons();return opts.length===2?opts:false;},'both loaded forklifts ready for individual handoff');
+    const confirmed=mobile?[2,1]:[1,2];
+    const trial={orders:await history(),ready,confirmed,placed:[]};
+    await evaluate(`document.getElementById('deliveryHandoffs').scrollIntoView({block:'center',behavior:'instant'})`);
+    await screenshot(name+'-handoffs.jpg');
+    for(const id of confirmed){
+      const selector='button[data-handoff-order="'+id+'"]';
+      if(mobile) await press('deliveryHandoffs',true,true,selector);
+      else {await tabToSelector('#deliveryHandoffs '+selector);await key('Enter','Enter',13);}
+      const disabled=await untilMoment(()=>evaluate(`document.querySelector('#deliveryHandoffs ${selector}')?.disabled===true`),'repeated placement disabled');
+      const placed=await untilMoment(()=>evaluate(`(()=>{const s=squareFleetInspection(),order=s.history.find(o=>o.order===${id}),v=s.vehicles.find(v=>v.id===order.vehicle);
+        return order.placed_at==null?false:{order,state:v.state,cargo:v.cargo_aboard,started:s.history.filter(o=>o.placement_started_at!=null).map(o=>o.order)};})()`),'handoff completed for order '+id);
+      placed.active=(await buttons()).map(b=>b.order);
+      placed.disabled_during_placement=disabled;
+      trial.placed.push(placed);
+    }
+    trial.inventory=await evaluate('squareFleetInspection().station_inventory');
+    trial.ready_after=await buttons();
+    trial.manual_open=await evaluate("window.openedManual || document.getElementById('deliveryAdvanced').open");
+    trial.draft=[await readValue('deliveryLoad'),await readValue('deliveryTo')];
+    trial.inputs=await evaluate('window.handoffInputs');
+    trial.announcements=await evaluate(`({role:handoffNotice.getAttribute('role'),live:handoffNotice.getAttribute('aria-live'),
+      atomic:handoffNotice.getAttribute('aria-atomic'),same_node:handoffNotice===document.getElementById('deliveryHandoffStatus'),messages:window.handoffMessages})`);
+    checkHandoffs(trial,mobile);
+    if(!mobile){
+      const {bytes,filename}=await downloadShiftLog();
+      await writeFile(path.join(directory,'shift-log.json'),bytes);
+      record.shift_export={filename,sha256:sha(bytes)};
+    }
+    return trial;
   }
   async function checkOpening() {
     const entryUrl = remote ? new URL("/", url).href : url;
@@ -458,11 +612,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       await key("End", "End", 35);
       await press("deliveryAdvanced", false, true, "summary");
       await until(() => evaluate("!document.getElementById('deliveryPlace').hidden && !document.getElementById('deliveryPlace').disabled"), "loaded forklift arrived");
+      const pending = await downloadShiftLog();
       await press("deliveryPlace", false);
       const delivered = await until(() => evaluate(`(()=>{const s=squareFleetInspection();const o=s.history[0],v=s.vehicles.find(a=>a.id===o?.vehicle);
         return o?.placed_at!=null && v.state==='Placed'?{order:o,fork_state:v.state,freight_aboard:v.cargo_aboard,
           after_feedback:document.getElementById('deliveryFeedback').innerText}:null})()`), "browser pallet placed on receiver");
       record.placement = delivered;
+      record.placement.pending_export = {log:pending.log,orders:pending.orders};
       await choose("deliveryLoad", "scout-visit");
       await choose("deliveryTo", "packing");
       record.scout_visit = await evaluate(`({task_label:document.getElementById('deliveryLoad').selectedOptions[0].text,
@@ -475,6 +631,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
           placing_available:!document.getElementById('deliveryPlace').hidden}:null})()`), "empty Scout visited the station");
       Object.assign(record.scout_visit, visit);
     }
+    current.handoffs=await testConcurrentHandoffs(name,mobile);
   }
   record.exceptions = exceptions;
 });

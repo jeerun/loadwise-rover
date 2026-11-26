@@ -6483,6 +6483,21 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryMessage button{min-height:30px;padding:4px 8px;color:#ffcb98;font:650 12px/1.25 system-ui;background:transparent;border:1px solid #706352;border-radius:3px}
 .deliveryEdition #deliveryMessage button:disabled{color:#a8afaa;border-color:#505856;cursor:default}
 .deliveryEdition #deliveryMessage button[hidden]{display:none}
+.deliveryEdition #deliveryHandoffs{border-top:1px solid var(--edge);padding:10px 16px 12px}
+.deliveryEdition #deliveryHandoffs[hidden]{display:none}
+.deliveryEdition #deliveryHandoffs h2{color:var(--text);margin:0 0 5px;font:650 14px/1.3 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 16px}
+.deliveryEdition #deliveryHandoffs li{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:12px;border-top:1px solid #313536;padding-top:5px}
+.deliveryEdition #deliveryHandoffs li>div{min-width:0}
+.deliveryEdition #deliveryHandoffs strong,.deliveryEdition #deliveryHandoffs small{display:block;overflow-wrap:anywhere}
+.deliveryEdition #deliveryHandoffs strong{color:var(--text);font:620 13px/1.35 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs small{margin-top:2px;color:var(--muted);font:500 12px/1.35 "Segoe UI",system-ui,sans-serif}
+.deliveryEdition #deliveryHandoffs button,.deliveryEdition #deliveryAdvanced #saveShiftLog{min-height:44px;padding:6px 11px;border:1px solid #73553e;border-radius:4px;background:#32281f;color:#ffbf8c;font:630 13px/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.deliveryEdition #deliveryHandoffs button{flex-shrink:0;max-width:45%}
+.deliveryEdition #deliveryHandoffs button:not(:disabled):hover,.deliveryEdition #deliveryAdvanced #saveShiftLog:not(:disabled):hover{color:#ffe0c4;background:#433226}
+.deliveryEdition #deliveryHandoffs button:disabled,.deliveryEdition #deliveryAdvanced #saveShiftLog:disabled{color:#bdc2bc;border-color:#44494a;background:#252829;cursor:default}
+.deliveryEdition #deliveryAdvanced #saveShiftLog{display:block;margin:10px 0 6px;background:#232526;border-color:#54595a;color:#e5e7df}
+.deliveryEdition #deliveryAdvanced #saveShiftLog:focus-visible{outline:2px solid var(--lw-focus,#ffd29c);outline-offset:2px}
 .deliveryEdition .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,21vw,326px);border:1px solid #393d3e;border-radius:5px;background:var(--deck)}
 .deliveryEdition #drawing,.deliveryEdition aside,.deliveryEdition #fleetPanel{background:var(--deck);border-color:var(--edge)}
 .deliveryEdition #drawing{border-radius:5px 0 0 5px}
@@ -6541,6 +6556,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition[data-fleet=true] #deliveryForm{grid-template-columns:minmax(135px,1fr) minmax(160px,1.15fr) minmax(115px,.75fr);gap:12px;padding:0}
   .deliveryEdition[data-fleet=true] .deliveryTitle{display:none}
   .deliveryEdition[data-fleet=true] #deliveryMessage{padding:6px 0 0;min-height:27px}
+  .deliveryEdition[data-fleet=true] #deliveryHandoffs{margin-top:7px;padding:9px 0 0}
   .deliveryEdition[data-fleet=true] #map{height:clamp(384px,calc(100svh - 273px),900px)}
 }
 @media(max-width:900px){
@@ -6571,6 +6587,7 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   .deliveryEdition #deliverySend{grid-area:2/1/3/-1}
   .deliveryEdition #deliveryMessage{padding:5px 10px;min-height:31px;font-size:11px;gap:5px 9px}
   .deliveryEdition #deliveryMessage button{min-height:44px}
+  .deliveryEdition #deliveryHandoffs{padding:8px 10px 10px}
   .deliveryEdition .fleetTools{padding:1px 4px}
   .deliveryEdition .fleetTools :is(button,summary),.deliveryEdition .fleetSectionBar #deliveryCartons,.deliveryEdition .fleetSectionBar select{min-height:44px}
   .deliveryEdition .fleetSectionBar{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:1px 4px}
@@ -6729,6 +6746,64 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
 </style>
 <script id="deliveryCatalog" type="application/json">{"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
 <script id="deliveryEdition" data-pallet-sha256="8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7">
+/* The factory clock and the governor's route reply are recorded separately. */
+function fleetShiftLog(state, sourceMapHash) {
+  function phase(row) {
+    if (row.cancelled_at != null) return "cancelled";
+    if (row.decision === "HOLD") return "held";
+    if (row.placed_at != null) return "placed";
+    if (row.placement_started_at != null) return "placing";
+    if (row.arrived_at != null) return "arrived";
+    return "in_progress";
+  }
+  return {
+    schema: "loadwise-shift-log/1",
+    source_map_sha256: sourceMapHash,
+    clock: "browser_simulation_seconds",
+    captured_sim_s: state.time_s,
+    orders: state.history.map(row => ({
+      order: row.order,
+      vehicle: row.vehicle,
+      from: row.from,
+      to: row.to,
+      phase: phase(row),
+      qnx: {mode: row.mode, sequence: row.seq, decision: row.decision, run_id: row.run_id},
+      manifest: row.manifest,
+      timeline: {
+        requested_s: row.requested_at,
+        loaded_s: row.loaded_at ?? null,
+        arrived_s: row.arrived_at ?? null,
+        placement_started_s: row.placement_started_at ?? null,
+        placed_s: row.placed_at ?? null,
+        cancelled_s: row.cancelled_at ?? null
+      },
+      placed_height_m: row.placed_height_m ?? null
+    })),
+    station_inventory: state.station_inventory
+  };
+}
+
+function installFleetShiftLog(panel, snapshot) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "saveShiftLog";
+  button.textContent = "Save shift log";
+  button.addEventListener("click", () => {
+    const sourceMapHash = document.getElementById("deliveryEdition").dataset.palletSha256;
+    const log = fleetShiftLog(snapshot(), sourceMapHash);
+    const file = new Blob([JSON.stringify(log, null, 2) + "\n"], {type: "application/json"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "loadwise-shift-log.json";
+    link.hidden = true;
+    panel.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  });
+  panel.append(button);
+}
+
 /* Task controls for the same running fleet. The original desk owns every order and receipt. */
 (() => {
   "use strict";
@@ -6815,7 +6890,10 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
       <span id="deliveryFeedback" role="status" aria-live="polite"></span>
       <button type="button" id="deliveryPlace" hidden></button>
       <button type="button" id="deliveryAnother" hidden>New order</button>
-    </div>`;
+    </div><span id="deliveryHandoffStatus" class="fleetSr" role="status" aria-live="polite" aria-atomic="true"></span>
+    <section id="deliveryHandoffs" aria-labelledby="deliveryHandoffTitle" hidden>
+      <h2 id="deliveryHandoffTitle">Load handoffs</h2><ul></ul>
+    </section>`;
     const command = document.createElement("div");
     command.className = "deliveryCommand";
     mast.before(command);
@@ -6837,9 +6915,10 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
     $("whole").setAttribute("aria-label", "Fit the entire factory in view");
     const advanced = details("deliveryAdvanced", "Manual controls & order history");
     panel.append(advanced);
-    for (const sel of [".fleetOrders", "#fleetStatus", ".fleetNote", "#fleetNativeLifts", "#fleetOrderBook"]) {
+    for (const sel of [".fleetOrders", "#fleetStatus", "#fleetArrivals", ".fleetNote", "#fleetNativeLifts", "#fleetOrderBook"]) {
       advanced.append(panel.querySelector(sel));
     }
+    installFleetShiftLog(advanced, snapshot);
     const heading = panel.querySelector(".fleetHeading h2");
     heading.textContent = "Fleet activity";
     panel.querySelector(".fleetOverview > strong").textContent = "Vehicles";
@@ -6871,6 +6950,7 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
     const picker = $("deliveryTo"), loadField = $("deliveryLoad");
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    const renderHandoffs = installHandoffs(snapshot, vehicleName);
     function selectDestinations() {
       picker.replaceChildren(...stationOptions[loadField.value].map(value => new Option(target(value).label, value)));
     }
@@ -6898,15 +6978,11 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
       const committed = sentChoice === signature();
       const actor = latest && state.vehicles.find(v => v.id === latest.vehicle);
       const row = latest?.order == null ? null : state.history.find(h => h.order === latest.order && h.vehicle === latest.vehicle);
-      const place = $("deliveryPlace"), again = $("deliveryAnother"), send = $("deliverySend");
+      const again = $("deliveryAnother"), send = $("deliverySend");
       send.disabled = submission || committed || !next;
       setCopy(send, submission ? "Requesting route…" : committed ? "Order sent" : visit ? "Send Scout" : "Send delivery");
       again.hidden = !committed || submission;
-      place.hidden = !row || !actor?.place_option || actor.order_id !== row.order;
-      if (!place.hidden) {
-        place.textContent = actor.place_option.occupied ? "Receiver occupied" : actor.place_option.label;
-        place.disabled = actor.place_option.occupied;
-      }
+      renderHandoffs(state, latest);
       let message;
       if (feedback) message = feedback;
       else if (committed && actor && (row || actor.state === "Requesting" || actor.state === "Live hold")) {
@@ -6934,14 +7010,6 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
     loadField.onchange = () => { selectDestinations(); beginChoice(); };
     picker.onchange = beginChoice;
     $("deliveryAnother").onclick = () => { beginChoice(); loadField.focus(); };
-    $("deliveryPlace").onclick = () => {
-      if (!latest?.order) return;
-      const actor = snapshot().vehicles.find(v => v.id === latest.vehicle && v.order_id === latest.order);
-      if (!actor?.place_option || actor.place_option.occupied) return;
-      setField("fleetVehicle", actor.id);
-      if ($("fleetEditMapOrder").dataset.action === "place") $("fleetEditMapOrder").click();
-      render();
-    };
     $("deliveryForm").onsubmit = async event => {
       event.preventDefault();
       if (submission || sentChoice === signature()) return;
@@ -6990,6 +7058,97 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
     render();
     window.dispatchEvent(new Event("loadwise:desk-ready"));
     return true;
+  }
+
+  function installHandoffs(snapshot, vehicleName) {
+    const section = $("deliveryHandoffs"), list = section.querySelector("ul");
+    const emptyPlace = $("deliveryPlace");
+    const status = $("deliveryHandoffStatus");
+    const rows = new Map();
+    let currentPlace = emptyPlace;
+    function receiverHold(state, actor) {
+      if (actor.place_option.occupied) return "Receiver occupied";
+      const key = actor.place_option?.key;
+      const reserved = state.vehicles.some(other => other.id !== actor.id && other.handling?.phase === "place" &&
+        key === other.station + "/" + (other.manifest.shelf_level || other.manifest.target_kind));
+      return reserved ? "Receiver in use" : "";
+    }
+    function makeRow(actor) {
+      const row = document.createElement("li");
+      row.innerHTML = '<div><strong></strong><small></small></div><button type="button"></button>';
+      const button = row.querySelector("button");
+      button.dataset.handoffOrder = String(actor.order_id);
+      button.dataset.handoffVehicle = actor.id;
+      list.append(row);
+      return {row, button, title:row.querySelector("strong"), detail:row.querySelector("small")};
+    }
+    function announceOrder(entry, outcome) {
+      const {handoffOrder, handoffVehicle} = entry.button.dataset;
+      const receiving = entry.title.textContent.replaceAll(" · ", ", ");
+      return "Order " + handoffOrder + ", " + vehicleName(handoffVehicle) + " at " + receiving + ". " + outcome + ".";
+    }
+    list.addEventListener("click", event => {
+      const button = event.target.closest("button[data-handoff-order]");
+      if (!button) return;
+      const state = snapshot();
+      const actor = state.vehicles.find(v => v.id === button.dataset.handoffVehicle &&
+        String(v.order_id) === button.dataset.handoffOrder);
+      if (!actor?.place_option || receiverHold(state, actor)) return;
+      const wasFocused = document.activeElement === button;
+      setField("fleetVehicle", actor.id);
+      const action = $("fleetEditMapOrder");
+      if (action.dataset.action !== "place" || action.disabled) return;
+      action.click();
+      if (wasFocused) {
+        const next = Array.from(list.querySelectorAll("button:not(:disabled)")).find(b => b !== button);
+        (next || $("deliveryLoad")).focus({preventScroll:true});
+      }
+    });
+    return (state, latest) => {
+      const active = new Set();
+      const transitions = [];
+      let latestPlace = emptyPlace;
+      for (const actor of state.vehicles) {
+        const placing = actor.handling?.phase === "place";
+        if (!actor.place_option && !placing) continue;
+        const id = actor.order_id, ticket = actor.manifest;
+        active.add(id);
+        if (!rows.has(id)) rows.set(id, makeRow(actor));
+        const {row, button, title, detail} = rows.get(id);
+        const station = departmentName[actor.station] + " " + stations.get(actor.station).department;
+        const receiving = ticket.target_kind === "approach" ? station : station + " · " + ticket.target_label;
+        const blocked = placing ? "" : receiverHold(state, actor);
+        const action = placing ? actor.state : blocked || actor.place_option.label;
+        if (title.textContent !== receiving) title.textContent = receiving;
+        const description = vehicleName(actor.id) + " · " + ticket.cargo_label + " · Order " + id;
+        if (detail.textContent !== description) detail.textContent = description;
+        if (button.textContent !== action) {
+          button.textContent = action;
+          if (!placing) transitions.push(announceOrder(rows.get(id), blocked || "Ready to place"));
+        }
+        button.disabled = placing || Boolean(blocked);
+        button.setAttribute("aria-label", action + " · " + receiving + " · " + description);
+        row.dataset.phase = placing ? "placing" : blocked ? "occupied" : "ready";
+        if (actor.place_option && latest?.order === id && latest.vehicle === actor.id) latestPlace = button;
+      }
+      if (currentPlace !== latestPlace) {
+        currentPlace.removeAttribute("id");
+        latestPlace.id = "deliveryPlace";
+        currentPlace = latestPlace;
+      }
+      for (const [id, entry] of rows) {
+        if (active.has(id)) continue;
+        // Removing a row on reset or on reassignment is not a completed placement.
+        if (state.history.some(h => h.order === id && h.vehicle === entry.button.dataset.handoffVehicle && h.placed_at != null)) {
+          transitions.push(announceOrder(entry, "Placement complete"));
+        }
+        entry.row.remove();
+        rows.delete(id);
+      }
+      section.hidden = !active.size;
+      if (transitions.length) status.textContent = transitions.join(" ");
+      else if (!state.history.length && status.textContent) status.textContent = "";
+    };
   }
 
   function installCartons(snapshot, desk) {
