@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-base-sha256="@BASE_SHA@" data-offline-sha256="@APP_SHA@">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fleet orders · LoadWise Rover</title>
+  <style>
+    body{margin:0;background:#10201c;color:#f5f4ed;font:1rem/1.55 system-ui,sans-serif}
+    main{max-width:36rem;margin:14vh auto;padding:1.5rem}
+    h1{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.12}
+    a{color:#ffd18c;text-underline-offset:.22em}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Fleet orders</h1>
+  <p id="loading" role="status">Opening the factory map…</p>
+  <noscript><p>Enable JavaScript to use the map controls.</p></noscript>
+  <a href="Pallet-Fleet.html">Open the original fleet map</a>
+</main>
+<script id="fleetOrderExtension" type="text/plain">@EXTENSION@</script>
+<script>
+(async function openFleetOrders() {
+  const hashes = document.documentElement.dataset;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder("utf-8", {fatal: true});
+  async function digest(value) {
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", value));
+    return Array.from(bytes, part => part.toString(16).padStart(2, "0")).join("");
+  }
+  function withoutEdgeDetector(html) {
+    // Accept the one trailing detector recognized by public_square_identity.mjs.
+    // The resulting map still has to match the original full-document digest.
+    const suffix = "</body></html>\n";
+    const start = html.lastIndexOf("<script>");
+    if (start < 0 || !html.endsWith(suffix)) return html;
+    const addition = html.slice(start, -suffix.length);
+    if (addition.length >= 2600 || !addition.startsWith("<script>(function(){function c(){") ||
+        !addition.endsWith("<\/script>") || !addition.includes("window.__CF$cv$params=") ||
+        !addition.includes("/cdn-cgi/challenge-platform/scripts/jsd/main.js") ||
+        addition.indexOf("<script", 1) !== -1) return html;
+    return html.slice(0, start) + suffix;
+  }
+  try {
+    const original = new URL("Pallet-Fleet.html", location.href);
+    const response = await fetch(original, {credentials: "same-origin", mode: "same-origin", redirect: "follow"});
+    const resolved = new URL(response.url);
+    // Sites canonicalizes .html URLs. A local static server serves the original path.
+    if (!response.ok || resolved.origin !== original.origin ||
+        (resolved.pathname !== original.pathname && resolved.pathname + ".html" !== original.pathname)) {
+      throw Error("Map unavailable");
+    }
+    const base = withoutEdgeDetector(decoder.decode(await response.arrayBuffer()));
+    if (await digest(encoder.encode(base)) !== hashes.baseSha256) throw Error("Base map mismatch");
+    const insertion = base.indexOf("</body>");
+    if (insertion < 0 || insertion !== base.lastIndexOf("</body>")) throw Error("Unknown map layout");
+    const encoded = document.getElementById("fleetOrderExtension").textContent.trim();
+    const extra = decoder.decode(Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0)));
+    const application = base.slice(0, insertion) + extra + base.slice(insertion);
+    if (await digest(encoder.encode(application)) !== hashes.offlineSha256) throw Error("Delivery map mismatch");
+    document.open();
+    document.write(application);
+    document.close();
+  } catch (error) {
+    document.getElementById("loading").textContent = "The delivery map could not be loaded. Reload this page or open the original map.";
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+/* Shared chrome for the public photographic landing and the current fleet desk. */
+body.deliveryEdition,
+body:has(> main > .front > .photo > .stage) {
+  --lw-canvas: #111213;
+  --lw-panel: #191b1c;
+  --lw-control: #242628;
+  --lw-rule: #424647;
+  --lw-type: #f7f5ef;
+  --lw-muted: #b9bdb9;
+  --lw-accent: #ffab69;
+  --lw-action-type: #20150c;
+  --lw-focus: #ffd29c;
+  --lw-heading: "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+/* Photography and recorded media retain their source color and aspect ratio. */
+body:has(> main > .front > .photo > .stage) {
+  --paper: var(--lw-canvas);
+  --ink: var(--lw-type);
+  --soft: var(--lw-muted);
+  --line: var(--lw-rule);
+  --accent: var(--lw-accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+:where(body:has(.front .stage)) > header {
+  background: #141719;
+  border-color: var(--lw-rule);
+}
+:where(body:has(.front .stage)) .wordmark .mark {
+  background: var(--lw-accent);
+  color: var(--lw-action-type);
+}
+:where(body:has(.front .stage)) .topnav a {
+  text-decoration: none;
+  color: var(--lw-muted);
+  font-weight: 570;
+}
+:where(body:has(.front .stage)) .topnav a:hover,
+:where(body:has(.front .stage)) .secondary:hover { color: var(--lw-accent); }
+.front .intro h1,
+:where(body:has(.front .stage)) .replay h2 {
+  font-family: var(--lw-heading);
+  font-weight: 590;
+  letter-spacing: -.055em;
+  line-height: .99;
+}
+.front .intro .eyebrow { color: var(--lw-accent); }
+.front .intro .introText { line-height: 1.6; }
+.front .actions .primary {
+  background: var(--lw-accent);
+  color: var(--lw-action-type);
+  border-radius: 4px;
+  min-height: 44px;
+}
+.front .actions .primary:hover { background: #ffc18f; }
+.front .captionbar { align-items: center; }
+.front .captionbar strong { font-weight: 650; letter-spacing: -.025em; }
+.front .viewButton,
+:where(body:has(.front .stage)) #viewer .tools :is(a,button) {
+  border: 1px solid var(--lw-rule);
+  border-radius: 3px;
+  background: var(--lw-control);
+  color: var(--lw-type);
+}
+.front .viewButton:hover,
+:where(body:has(.front .stage)) #viewer .tools :is(button,a):hover { background: #363a3a; }
+.front .strip button { color: var(--lw-muted); }
+.front .strip button:hover { background: var(--lw-control); }
+.front .strip button[aria-pressed=true] {
+  color: var(--lw-type);
+  border-color: var(--lw-accent);
+}
+.front :is(.drivePreview,.basis) a { text-decoration-color: #838780; }
+:where(body:has(.front .stage)) #viewer {
+  background: var(--lw-panel);
+  color: var(--lw-type);
+}
+:where(body:has(.front .stage)) #viewer::backdrop,
+.deliveryEdition :is(#deliveryCartonDialog,#palletWorkcellDialog)::backdrop { background: rgb(8 9 10 / .84); }
+:where(body:has(.front .stage)) #viewer .viewerBar { border-bottom: 1px solid var(--lw-rule); }
+:where(body:has(.front .stage)) #viewer .tools [aria-pressed=true] {
+  background: var(--lw-accent);
+  border-color: var(--lw-accent);
+  color: var(--lw-action-type);
+}
+:where(body:has(.front .stage)) #viewer .pan { background: var(--lw-canvas); }
+:where(body:has(.front .stage)) :is(button,a,video,[tabindex]):focus-visible {
+  outline: 2px solid var(--lw-focus);
+  outline-offset: 3px;
+}
+
+/* Only the app around a replay is themed. The embedded evidence has its own document. */
+body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text: var(--lw-type); --orange: var(--lw-accent); }
+.deliveryEdition :is(#deliveryCartonDialog,#palletWorkcellDialog,#fleetRackStock) {
+  background: var(--lw-panel);
+  border-color: var(--lw-rule);
+  color: var(--lw-type);
+}
+.deliveryEdition #palletWorkcellDialog > header {
+  background: var(--lw-panel);
+  border-bottom: 1px solid var(--lw-rule);
+}
+.deliveryEdition #palletWorkcellDialog h2 { color: var(--lw-type); }
+.deliveryEdition :is(#palletClose,#deliveryOnMap),
+.deliveryEdition #fleetRackStock :is(select,button) {
+  background: var(--lw-control);
+  color: var(--lw-type);
+  border-color: var(--lw-rule);
+}
+.deliveryEdition #palletPanel { border-color: var(--lw-rule); }
+.deliveryEdition #palletPanel p { color: var(--lw-muted); }
+.deliveryEdition #fleetRackStock #palletWorkcell,
+.deliveryEdition #fleetRackStock button[aria-pressed=true] {
+  background: var(--lw-accent);
+  border-color: var(--lw-accent);
+  color: var(--lw-action-type);
+}
+.deliveryEdition #deliveryEvidence .deliveryEvidenceLinks,
+.deliveryEdition #deliveryScenarios .fleetPresets {
+  border-color: var(--lw-rule);
+  background: var(--lw-panel);
+}
+.deliveryEdition #deliveryEvidence .deliveryEvidenceLinks a:hover,
+.deliveryEdition #fleetLaunch #deliveryScenarios button:not(:disabled):hover { background: var(--lw-control); }
+@media (max-width:720px) {
+  .front .intro h1 { font-size: clamp(42px,11.5vw,64px); }
+  .front .captionbar .viewButton, :where(body:has(.front .stage)) #viewer .tools :is(a,button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}

@@ -51,6 +51,9 @@ jobs:
           python -m runtime.check_shipping_loaded_turn --replay results/endurance-v2/shipping-loaded-turn/native-low results/endurance-v2/shipping-loaded-turn/native-high
           python -m isaac_bridge.check_pallet_shutters --check
           python -m operator_ui.export_pallet_rack --check
+          python -m operator_ui.export_fleet_orders --check
+          node operator_ui/check_pallet_quick.mjs --check
+          node operator_ui/check_pallet_quick.mjs --check-public
           node operator_ui/check_pallet_rack.mjs --check
           node operator_ui/check_pallet_rack.mjs --check-public
           python -m scripts.capture_factory_trailer --check

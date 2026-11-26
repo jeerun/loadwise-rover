@@ -151,6 +151,7 @@ def stage(out,check,optics=None,gallery=None):
     pallet_media={}
     fleet_page="submission/Fleet-Dispatch.html"
     pallet_fleet="submission/Pallet-Fleet.html"
+    orders_page="submission/Fleet-Orders.html"
     has_pallet_fleet=b'href="Pallet-Fleet.html"' in files["submission/Factory-Photographs.html"]
     if has_pallet_fleet or b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
         files[fleet_page]=(ROOT/fleet_page).read_bytes()
@@ -165,6 +166,12 @@ def stage(out,check,optics=None,gallery=None):
             for page,builder in ((pallet_fleet,render_pallet_fleet),(rack_page_name,render_pallet_rack)):
                 files[page]=(ROOT/page).read_bytes()
                 need(files[page]==builder(),"Regenerate the one-map edition or its recorded workcell")
+            if (ROOT/orders_page).is_file():
+                from operator_ui.export_fleet_orders import render as render_orders
+                from scripts.judge_fleet_orders import compact_page
+                orders_app=(ROOT/orders_page).read_bytes()
+                need(orders_app==render_orders(),"Regenerate the delivery order desk")
+                files[orders_page]=compact_page(files[pallet_fleet],orders_app)
             base="results/endurance-review/pallet-rack"
             allowed={base+"/rack.jpg",base+"/truck.js",base+"/slots/F-N2-L3-B5/reach.mp4",
                      base+"/slots/F-N2-L3-B5/stability.png"}
@@ -245,6 +252,19 @@ def stage(out,check,optics=None,gallery=None):
     files[page]=page_html.encode()
     # Use the same landing at the domain root without changing its #shipping anchor.
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
+    if orders_page in files:
+        static = ROOT/"operator_ui/static"
+        intro = (static/"fleet_orders_intro.html").read_text(encoding="utf-8").rstrip()
+        ident = (static/"loadwise_ident.html").read_text(encoding="utf-8").strip()
+        brand = (static/"fleet_brand.css").read_text(encoding="utf-8")
+        need(landing.count("<body>") == 1 and landing.count("</head>") == 1, "Expected the gallery document")
+        landing = landing.replace("</head>", f'<style id="fleetBrand">{brand}</style></head>')
+        landing = landing.replace("<body>", "<body>" + ident)
+        landing = landing.replace("<footer><span>LoadWise Rover</span>",
+                                  '<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>')
+        landing, count = re.subn(r'<div class="intro">.*?(?=<p class="railLink">)', lambda _: intro,
+                                 landing, flags=re.DOTALL)
+        need(count == 1, "Expected one gallery introduction with links to the fleet")
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
@@ -356,6 +376,9 @@ def stage(out,check,optics=None,gallery=None):
         need(len(files[pallet_fleet])<=12*1024*1024 and len(files[rack_page_name])<=4*1024*1024
              and sum(map(len,pallet_media.values()))<=120*1024*1024,"Unexpected recorded rack edition size")
         core_bytes-=len(files[pallet_fleet])+len(files[rack_page_name])
+    if orders_page in files:
+        need(len(files[orders_page])<=192*1024,"Unexpected public delivery extension size")
+        core_bytes-=len(files[orders_page])
     if forklift_media:
         desk_bytes = len(files["submission/Shipping-Forklift.html"])
         need(desk_bytes <= 5*1024*1024 and sum(map(len,forklift_media.values())) <= (len(forklift_media)//2)*CAP,
@@ -408,6 +431,8 @@ def stage(out,check,optics=None,gallery=None):
     if pallet_media:
         manifest["pallet_fleet_sha256"]=digest(files[pallet_fleet])
         manifest["pallet_rack_camera_sha256"]=digest((ROOT/"results/endurance-review/pallet-rack/camera.json").read_bytes())
+    if orders_page in files:
+        manifest["fleet_orders_application_sha256"]=digest(orders_app)
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

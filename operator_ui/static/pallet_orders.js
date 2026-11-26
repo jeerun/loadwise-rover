@@ -1,0 +1,327 @@
+/* Task controls for the same running fleet. The original desk owns every order and receipt. */
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const survey = JSON.parse($("deliveryCatalog").textContent);
+  const loads = new Map(survey.loads.map(load => [load.id, load]));
+  const stations = new Map(survey.stations.map(station => [station.id, station]));
+  const compact = id => {
+    const s = stations.get(id);
+    return s ? s.name + " · " + s.department : id;
+  };
+  const stationOptions = {
+    "loaded-pallet": ["shipping", "dispatch", "storage", "packing"],
+    "parts-case": ["storage-low", "storage-raised", "conveyor"],
+    "scout-visit": ["packing", "service", "dispatch"]
+  };
+  const isVisit = id => id === "scout-visit";
+  const manifestCargo = id => isVisit(id) ? "travel" : id;
+  const departmentName = {shipping:"Shipping", dispatch:"Outbound", storage:"Storage",
+    packing:"Packing", conveyor:"Conveyor", service:"Service"};
+  function target(value) {
+    const shelf = value.startsWith("storage-") ? value.slice(8) : null;
+    const station = shelf ? "storage" : value;
+    let label = departmentName[station] + " " + stations.get(station).department;
+    if (shelf) {
+      label = "Storage " + stations.get(station).department + " · " + (shelf === "low" ? "lower" : "upper") +
+        " shelf (" + Math.round(survey.height_m[shelf] * 1000) + " mm)";
+    }
+    return {station, shelf, label};
+  }
+  function setField(id, value) {
+    const field = $(id);
+    field.value = value;
+    if (field.value !== value) throw new Error("Unregistered selection for " + id);
+    field.dispatchEvent(new Event(field.tagName === "INPUT" ? "input" : "change", {bubbles:true}));
+  }
+  function details(id, label) {
+    const node = document.createElement("details");
+    node.id = id;
+    const title = document.createElement("summary");
+    title.textContent = label;
+    node.append(title);
+    return node;
+  }
+  function install() {
+    if (typeof window.squareFleetInspection !== "function" || !$("palletWorkcell")) return false;
+    const snapshot = () => window.squareFleetInspection();
+    document.body.classList.add("deliveryEdition");
+    document.title = "Fleet orders · LoadWise Rover";
+    const mast = document.querySelector(".fleetMast");
+    mast.querySelector("h1 .dispatchOn").textContent = "Factory dispatch";
+    mast.querySelector(".fleetDirections").textContent = "Choose a task and its destination. The fleet assigns an available vehicle.";
+    const header = document.querySelector("body > header");
+    header.querySelector(".sectionName").textContent = "Operations";
+    const nav = header.querySelector("nav");
+    const evidence = details("deliveryEvidence", "Evidence");
+    const links = document.createElement("div");
+    links.className = "deliveryEvidenceLinks";
+    links.append(...Array.from(nav.children));
+    evidence.append(links);
+    nav.append($("qnxCoverageLink"), evidence);
+    const launch = $("fleetLaunch");
+    const scenarios = details("deliveryScenarios", "Fleet scenarios");
+    scenarios.append(launch.querySelector(".fleetPresets"));
+    launch.append(scenarios);
+    scenarios.addEventListener("click", e => { if (e.target.closest("button")) scenarios.open = false; });
+    for (const menu of [evidence, scenarios]) {
+      document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false; });
+      menu.addEventListener("keydown", event => {
+        if (event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); }
+      });
+    }
+
+    const desk = document.createElement("section");
+    desk.id = "deliveryDesk";
+    desk.className = "dispatchOn";
+    desk.setAttribute("aria-label", "Assign a fleet task");
+    desk.innerHTML = `<form id="deliveryForm">
+      <div class="deliveryTitle"><h2 id="deliveryTitle">New delivery</h2></div>
+      <label>Task<select id="deliveryLoad"></select></label>
+      <label><span id="deliveryTargetLabel">Deliver to</span><select id="deliveryTo"></select></label>
+      <button id="deliverySend" type="submit">Send delivery</button>
+    </form><div id="deliveryMessage">
+      <span id="deliveryFeedback" role="status" aria-live="polite"></span>
+      <button type="button" id="deliveryPlace" hidden></button>
+      <button type="button" id="deliveryAnother" hidden>New order</button>
+    </div>`;
+    const command = document.createElement("div");
+    command.className = "deliveryCommand";
+    mast.before(command);
+    command.append(mast, desk);
+    for (const id of Object.keys(stationOptions)) {
+      if (isVisit(id)) {
+        $("deliveryLoad").add(new Option("Scout visit · route only", id));
+        continue;
+      }
+      const load = loads.get(id);
+      const name = id === "loaded-pallet" ? "Pallet" : load.name;
+      $("deliveryLoad").add(new Option(name + " · " + Number(load.mass_kg) + " kg", id));
+    }
+
+    const panel = $("fleetPanel");
+    const toolbar = document.querySelector(".fleetTools");
+    toolbar.append(document.querySelector(".fleetSectionBar"));
+    $("whole").textContent = "Fit map";
+    $("whole").setAttribute("aria-label", "Fit the entire factory in view");
+    const advanced = details("deliveryAdvanced", "Manual controls & order history");
+    panel.append(advanced);
+    for (const sel of [".fleetOrders", "#fleetStatus", ".fleetNote", "#fleetNativeLifts", "#fleetOrderBook"]) {
+      advanced.append(panel.querySelector(sel));
+    }
+    const heading = panel.querySelector(".fleetHeading h2");
+    heading.textContent = "Fleet activity";
+    panel.querySelector(".fleetOverview > strong").textContent = "Vehicles";
+    const scope = document.createElement("p");
+    scope.id = "deliveryScope";
+    heading.parentElement.after(scope);
+    function updateScope() {
+      let authority = "Recorded QNX routes";
+      if (typeof window.squarePresenterRoute === "function") {
+        // Once connected, dispatch retains live authority and holds requests across a disconnect.
+        authority = window.squareLiveInspection?.().ready === false
+          ? "Live QNX disconnected · New requests held" : "Live QNX route requests";
+      }
+      setCopy(scope, authority + " · Browser motion");
+    }
+    const presenterStatus = $("liveStatus");
+    if (presenterStatus) new MutationObserver(updateScope).observe(presenterStatus, {childList:true});
+    panel.addEventListener("click", e => {
+      if (e.target.closest("[data-next-order]")) advanced.open = true;
+    }, true);
+    $("fleetEditMapOrder").addEventListener("click", () => {
+      if (["edit","review","next"].includes($("fleetEditMapOrder").dataset.action)) advanced.open = true;
+    }, true);
+
+    let latest = null;
+    let sentChoice = null;
+    let submission = false;
+    let feedback = null;
+    const picker = $("deliveryTo"), loadField = $("deliveryLoad");
+    const signature = () => loadField.value + "/" + picker.value;
+    const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
+    function selectDestinations() {
+      picker.replaceChildren(...stationOptions[loadField.value].map(value => new Option(target(value).label, value)));
+    }
+    function candidate(state, dest) {
+      const kinds = isVisit(loadField.value) ? ["scout"] : loads.get(loadField.value).vehicles;
+      const open = $("fleetDoor").value === "open";
+      const routes = survey.routes.filter(([kind, , to, gate]) =>
+        kinds.includes(kind) && to === dest.station && gate === open);
+      const options = [];
+      for (const vehicle of state.vehicles) {
+        if (!kinds.includes(vehicle.kind) || !["Ready", "Arrived", "Placed", "QNX hold", "Live hold"].includes(vehicle.state)
+            || vehicle.handling || vehicle.cargo_aboard) continue;
+        const route = routes.find(([kind, origin]) => kind === vehicle.kind && origin === vehicle.station);
+        if (route) options.push({vehicle, distance:route[4]});
+      }
+      return options.sort((a,b) => a.distance - b.distance)[0]?.vehicle || null;
+    }
+    function setCopy(node, value) { if (node.textContent !== value) node.textContent = value; }
+    function render() {
+      updateScope();
+      const state = snapshot(), dest = target(picker.value), next = candidate(state, dest);
+      const visit = isVisit(loadField.value);
+      setCopy($("deliveryTitle"), visit ? "Station visit" : "New delivery");
+      setCopy($("deliveryTargetLabel"), visit ? "Visit station" : "Deliver to");
+      const committed = sentChoice === signature();
+      const actor = latest && state.vehicles.find(v => v.id === latest.vehicle);
+      const row = latest?.order == null ? null : state.history.find(h => h.order === latest.order && h.vehicle === latest.vehicle);
+      const place = $("deliveryPlace"), again = $("deliveryAnother"), send = $("deliverySend");
+      send.disabled = submission || committed || !next;
+      setCopy(send, submission ? "Requesting route…" : committed ? "Order sent" : visit ? "Send Scout" : "Send delivery");
+      again.hidden = !committed || submission;
+      place.hidden = !row || !actor?.place_option || actor.order_id !== row.order;
+      if (!place.hidden) {
+        place.textContent = actor.place_option.occupied ? "Receiver occupied" : actor.place_option.label;
+        place.disabled = actor.place_option.occupied;
+      }
+      let message;
+      if (feedback) message = feedback;
+      else if (committed && actor && (row || actor.state === "Requesting" || actor.state === "Live hold")) {
+        const prefix = (row ? "Order " + row.order + " · " : "") + vehicleName(actor.id) + " · ";
+        if (actor.state === "Requesting") message = prefix + "Requesting a route from QNX.";
+        else if (actor.state === "Live hold") message = prefix + "Live QNX unavailable. Vehicle held.";
+        else if (row.placed_at != null) message = prefix + "Placed at " + latest.label + ".";
+        else if (row.cancelled_at != null) message = prefix + "Cancelled.";
+        else if (row.decision === "HOLD") message = prefix + "QNX held the route.";
+        else if (row.arrived_at != null) message = prefix + (visit ? "Visit complete at " : "Arrived at ") + latest.label + ".";
+        else if (actor.wait_for) message = prefix + "Waiting for " + vehicleName(actor.wait_for) + ".";
+        else message = prefix + actor.state + " · " + latest.label + ".";
+      } else if (next) {
+        message = vehicleName(next.id) + (visit ? " will travel empty from " : " will collect at ") + compact(next.station) + ".";
+      } else {
+        message = "No available vehicle has an approved route to this destination. Choose another destination or use manual controls.";
+      }
+      setCopy($("deliveryFeedback"), message);
+    }
+    function previewVehicle() {
+      const state = snapshot(), next = candidate(state, target(picker.value));
+      if (next && next.id !== state.selected) setField("fleetVehicle", next.id);
+    }
+    function beginChoice() { sentChoice = null; latest = null; feedback = null; previewVehicle(); render(); }
+    loadField.onchange = () => { selectDestinations(); beginChoice(); };
+    picker.onchange = beginChoice;
+    $("deliveryAnother").onclick = () => { beginChoice(); loadField.focus(); };
+    $("deliveryPlace").onclick = () => {
+      if (!latest?.order) return;
+      const actor = snapshot().vehicles.find(v => v.id === latest.vehicle && v.order_id === latest.order);
+      if (!actor?.place_option || actor.place_option.occupied) return;
+      setField("fleetVehicle", actor.id);
+      if ($("fleetEditMapOrder").dataset.action === "place") $("fleetEditMapOrder").click();
+      render();
+    };
+    $("deliveryForm").onsubmit = async event => {
+      event.preventDefault();
+      if (submission || sentChoice === signature()) return;
+      const state = snapshot(), dest = target(picker.value), actor = candidate(state, dest);
+      if (!actor) { render(); return; }
+      submission = true;
+      feedback = null;
+      const choice = signature();
+      loadField.disabled = picker.disabled = true;
+      try {
+        setField("fleetVehicle", actor.id);
+        setField("fleetLoadReference", "");
+        const cargo = manifestCargo(loadField.value);
+        setField("fleetCargo", cargo);
+        setField("fleetDestination", dest.station);
+        if (dest.shelf) setField("fleetShelfTier", dest.shelf);
+        if ($("fleetAssign").disabled) {
+          feedback = $("fleetStatus").textContent;
+          return;
+        }
+        const intent = {vehicle:actor.id, label:dest.label, order:null};
+        latest = intent;
+        sentChoice = choice;
+        render();
+        // The existing presenter or recorded dispatcher remains the sole route authority.
+        await $("fleetAssign").onclick();
+        if (latest !== intent) return;
+        const after = snapshot();
+        const order = after.history.slice(state.history.length).find(h => h.vehicle === actor.id &&
+          h.to === dest.station && h.manifest?.cargo_id === cargo);
+        if (order) latest.order = order.order;
+        else if (after.vehicles.find(v => v.id === actor.id)?.state !== "Live hold") {
+          sentChoice = null; latest = null; feedback = "No order was issued. Review the vehicle in manual controls.";
+        }
+      } finally {
+        submission = false; loadField.disabled = picker.disabled = false; render();
+      }
+    };
+    selectDestinations();
+    installCartons(snapshot, desk);
+    $("fleetReset").addEventListener("click", beginChoice);
+    $("fleetDoor").addEventListener("change", beginChoice);
+    // Existing rows change on dispatch, arrival, cancellation, load placement and live refusal.
+    new MutationObserver(render).observe($("fleetHistory"), {childList:true});
+    previewVehicle();
+    render();
+    window.dispatchEvent(new Event("loadwise:desk-ready"));
+    return true;
+  }
+
+  function installCartons(snapshot, desk) {
+    const opener = document.createElement("button");
+    opener.id = "deliveryCartons";
+    opener.type = "button";
+    opener.textContent = "Find a rack carton";
+    opener.setAttribute("aria-haspopup", "dialog");
+    opener.setAttribute("aria-controls", "deliveryCartonDialog");
+    document.querySelector(".fleetSectionBar").append(opener);
+    const dialog = document.createElement("dialog");
+    dialog.id = "deliveryCartonDialog";
+    dialog.setAttribute("aria-labelledby", "deliveryCartonTitle");
+    dialog.innerHTML = `<h2 id="deliveryCartonTitle">Find a rack carton</h2>
+      <p>Shipping F · 2 racks, 3 shelf levels</p>
+      <label>Carton address<select id="deliveryCartonSlot"></select></label>
+      <div class="deliveryCartonActions"><button id="deliveryInspect" type="button">Replay pallet pickup</button>
+      <button id="deliveryOnMap" type="button">Show on map</button></div>
+      <button id="deliveryCartonClose" type="button" aria-label="Close carton selection">Close</button>`;
+    desk.after(dialog);
+    const slots = $("deliveryCartonSlot"), items = snapshot().stock.items;
+    const byAddress = new Map(items.map(item => [item.id, item]));
+    const groups = new Map();
+    for (const item of items) {
+      const title = item.rack_id + " · Shelf " + item.level;
+      if (!groups.has(title)) {
+        const group = document.createElement("optgroup"); group.label = title;
+        groups.set(title, group); slots.append(group);
+      }
+      groups.get(title).append(new Option(item.rack_id + " / Shelf " + item.level + " / Bay " + item.bay, item.id));
+    }
+    opener.onclick = () => {
+      const selected = snapshot().stock.selected;
+      if (byAddress.has(selected)) slots.value = selected;
+      dialog.showModal();
+      slots.focus({preventScroll:true});
+    };
+    function mapCarton() {
+      const item = byAddress.get(slots.value);
+      if (!item) return;
+      setField("fleetSection", "F");
+      setField("fleetStockRack", item.rack_id);
+      setField("fleetStockTier", String(item.level));
+      setField("fleetStockItem", item.id);
+      return item;
+    }
+    $("deliveryInspect").onclick = () => {
+      const item = mapCarton();
+      if (item && $("palletWorkcell").dataset.slot === item.id) $("palletWorkcell").click();
+    };
+    $("palletWorkcellDialog").addEventListener("close", () => {
+      if (dialog.open) $("deliveryInspect").focus({preventScroll:true});
+    });
+    $("deliveryOnMap").onclick = () => {
+      mapCarton(); dialog.close(); $("fleetStockDetail").click();
+      $("map").scrollIntoView({block:"center", behavior:"instant"});
+    };
+    $("deliveryCartonClose").onclick = () => dialog.close();
+    dialog.addEventListener("close", () => opener.focus({preventScroll:true}));
+  }
+
+  if (!install()) {
+    const observer = new MutationObserver(() => { if (install()) observer.disconnect(); });
+    observer.observe(document.body, {childList:true, subtree:true});
+  }
+})();

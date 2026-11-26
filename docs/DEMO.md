@@ -1,6 +1,6 @@
 # Demonstrate a factory transfer
 
-Open **Fleet dispatch** and press **Dispatch five jobs**. Click a moving vehicle and read its destination. Click one waiting at a conflict to see the blocker. Switch between **3D map** and **2D plan** with the shift running. At the first arrival, use **Next order** and **Send order**. For the shipping workcell, zoom to department F and choose a carton by rack, tier and bay. The workcell has its own recorded clock. Close it to return to the dispatch shift. [Single-screen operator desk](../submission/Pallet-Fleet.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
+Open the map and send the prepared 33 kg pallet to Shipping F. Follow the assigned vehicle. For a custom job, choose the parts case and a receiving shelf. To inspect the warehouse machinery, choose a carton by rack, tier and bay. The workcell opens on its own recorded clock. Return to the map to continue the shift. [Single-screen operator desk](../submission/Fleet-Orders.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
 
 The candidate film shows actual operator input followed by separately identified physical experiments. The extended edition provides a longer look at the freight route, rail bend, conveyors and two-wheel recovery. Both carry English narration, selectable captions and chapter markers. [Candidate film](../submission/LoadWise-Rack-Dispatch.mp4) · [Extended tour](../submission/LoadWise-Factory-Tour.mp4) · [24.8-second trailer](../submission/LoadWise-First-Look.mp4)
 

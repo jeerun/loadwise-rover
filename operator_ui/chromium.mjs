@@ -37,6 +37,7 @@ export async function withBrowser(python, chromium, visit, serverArgs = [], serv
     await once(socket, "open");
     let id = 0;
     const callbacks = new Map();
+    const eventListeners = new Map();
     const exceptions = [];
     // Browser log entries arrive only after a check calls Log.enable. Existing checks are unaffected.
     const logs = [];
@@ -52,7 +53,14 @@ export async function withBrowser(python, chromium, visit, serverArgs = [], serv
       } else if (msg.method === "Log.entryAdded") {
         logs.push({level: msg.params.entry.level, source: msg.params.entry.source, text: msg.params.entry.text});
       }
+      for (const listener of eventListeners.get(msg.method) || []) listener(msg.params);
     });
+    function onEvent(method, listener) {
+      if (!eventListeners.has(method)) eventListeners.set(method, new Set());
+      const listeners = eventListeners.get(method);
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
     function cdp(method, params = {}) {
       const messageId = ++id;
       return new Promise((resolve, reject) => {
@@ -70,7 +78,7 @@ export async function withBrowser(python, chromium, visit, serverArgs = [], serv
     await cdp("Runtime.enable");
     await cdp("Page.enable");
     const info = await cdp("Browser.getVersion");
-    await visit({origin, cdp, evaluate, click, value, info, exceptions, logs});
+    await visit({origin, cdp, evaluate, click, value, info, exceptions, logs, onEvent});
     await cdp("Browser.close");
   } finally {
     socket?.close();

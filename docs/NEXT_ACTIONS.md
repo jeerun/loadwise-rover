@@ -1,5 +1,7 @@
 # Next executable work
 
+Give a first-time operator the [delivery map](../submission/Fleet-Orders.html). Ask them to send a pallet to Shipping F and a parts case to the upper Storage A shelf. Observe whether they can identify both assigned vehicles and explain any wait without presenter assistance. The browser checks cover the controls and order records. A first-time participant supplies the usability observation.
+
 The palletized Shipping F racks have independent straight retrievals for all thirty addresses. A separate [left-turn study](../results/endurance-v2/shipping-loaded-turn/README.md) starts with the same free load already on the truck and measures the four tire reactions on level ground. The next integration would connect a cross-aisle approach, bay alignment and pickup in one evolving world. Register the rack clearance and a stop outside the bay when the approach is blocked. [Existing shelf trials](../results/endurance-v2/shipping-pallet-matrix/report.json)
 
 Reproduce the concurrent shift using **Lift two pallets**, then **Place pallet** at Storage A and Shipping F. The two-station QNX workcell starts with each truck parked and its tines inserted. A future combined physics experiment can add the two approaches and wheeled departures before repeating the same offset challenge. Record new contacts, routes and mast decisions together so the evidence covers the moving handoff. [Interactive shift](../submission/Fleet-Dispatch.html) · [Native workcell plan and commands](../results/endurance-v2/twin-forklift/README.md)

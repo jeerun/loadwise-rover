@@ -1,0 +1,126 @@
+<style>
+  [data-loadwise-intro] {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    user-select: none;
+    color: #faf6ed;
+    background: radial-gradient(ellipse at 50% 47%, #272a29, #101214 65%);
+    animation: lw-ident-exit 1160ms both;
+  }
+  .lw-ident-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: .38em;
+    font: 600 clamp(28px, 6vw, 76px)/1 system-ui, "Segoe UI", sans-serif;
+    letter-spacing: -.065em;
+    white-space: nowrap;
+  }
+  .lw-ident-mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .055em;
+    width: 1.23em;
+    height: .84em;
+    overflow: hidden;
+    background: #ffac68;
+    clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+    animation: lw-ident-plate 300ms cubic-bezier(.16,1,.3,1) both;
+  }
+  .lw-ident-mark i {
+    display: block;
+    width: .083em;
+    height: .56em;
+    background: #181a19;
+    animation: lw-ident-slash 390ms cubic-bezier(.16,1,.3,1) both;
+  }
+  .lw-ident-mark i:nth-child(2) {animation-delay: 75ms}
+  .lw-ident-mark i:nth-child(3) {animation-delay: 150ms}
+  .lw-ident-word {animation: lw-ident-name 465ms 120ms cubic-bezier(.16,1,.3,1) both}
+  .lw-ident-word b {font-weight: 750}
+  .lw-ident-word span {font-weight: 430}
+  @keyframes lw-ident-plate {
+    from {opacity: 0; transform: scaleX(.69)}
+    to {opacity: 1; transform: scaleX(1)}
+  }
+  @keyframes lw-ident-slash {
+    from {opacity: 0; transform: translate(.25em,-.57em) skewX(-24deg)}
+    to {opacity: 1; transform: translate(0,0) skewX(-24deg)}
+  }
+  @keyframes lw-ident-name {
+    from {clip-path: inset(0 100% -.15em 0); opacity: .2; transform: translateX(-.12em)}
+    to {clip-path: inset(0 -.1em -.15em 0); opacity: 1; transform: translateX(0)}
+  }
+  @keyframes lw-ident-exit {
+    0%, 68% {opacity: 1}
+    100% {opacity: 0}
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-loadwise-intro]:not([data-requested]) {display: none; animation: none}
+  }
+</style>
+<template id="loadwiseIdent">
+  <div data-loadwise-intro aria-hidden="true">
+    <div class="lw-ident-lockup">
+      <span class="lw-ident-mark"><i></i><i></i><i></i></span>
+      <span class="lw-ident-word"><b>LoadWise</b> <span>Rover</span></span>
+    </div>
+  </div>
+</template>
+<script>
+(() => {
+  const key = "loadwise.ident.seen";
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (window.self !== window.top || document.visibilityState === "prerender") return;
+  const pageUrl = new URL(location.href);
+  const requested = pageUrl.searchParams.get("intro") === "replay";
+  if (requested) {
+    pageUrl.searchParams.delete("intro");
+    try { history.replaceState(history.state, "", pageUrl); } catch { /* Local file URL. */ }
+  }
+  try {
+    if (sessionStorage.getItem(key) === "1" && !requested) return;
+    sessionStorage.setItem(key, "1");
+  } catch { /* Some browsers disable storage for local files. */ }
+  if (motion.matches && !requested) return;
+
+  const template = document.getElementById("loadwiseIdent");
+  const intro = template.content.firstElementChild.cloneNode(true);
+  if (requested) intro.setAttribute("data-requested", "");
+  const events = new AbortController();
+  const options = {capture: true, passive: true, signal: events.signal};
+  let fallback;
+  function dismiss() {
+    events.abort();
+    clearTimeout(fallback);
+    intro.remove();
+  }
+  for (const name of ["keydown", "pointerdown", "wheel", "pagehide"]) {
+    window.addEventListener(name, dismiss, options);
+  }
+  motion.addEventListener("change", dismiss, options);
+  intro.addEventListener("animationend", event => {
+    if (event.target === intro) dismiss();
+  }, {signal: events.signal});
+  function show() {
+    if (events.signal.aborted) return;
+    document.body.append(intro);
+    fallback = setTimeout(dismiss, 1400);
+  }
+  function afterScenePaint() {
+    // Cold WebGL setup can occupy the entire ident. Start its clock after the scene has painted.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (window.requestIdleCallback) window.requestIdleCallback(show, {timeout: 250});
+      else setTimeout(show, 0);
+    }));
+  }
+  if (!document.getElementById("deliveryEdition")) show();
+  else if (document.body.classList.contains("deliveryEdition")) afterScenePaint();
+  else window.addEventListener("loadwise:desk-ready", afterScenePaint, {once: true, signal: events.signal});
+})();
+</script>

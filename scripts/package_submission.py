@@ -549,6 +549,12 @@ def expanded_assets(archive,prefix=""):
     if prefix+"submission/Pallet-Fleet.html" in archive.namelist():
         studio_code+=("submission/Pallet-Fleet.html","operator_ui/export_pallet_fleet.py",
                       "operator_ui/static/pallet_fleet.js","operator_ui/check_pallet_fleet.mjs")
+    if prefix+"submission/Fleet-Orders.html" in archive.namelist():
+        studio_code+=("submission/Fleet-Orders.html","operator_ui/export_fleet_orders.py",
+                      "operator_ui/static/pallet_orders.js","operator_ui/static/pallet_orders.css",
+                      "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
+                      "operator_ui/static/fleet_orders_online.html","operator_ui/static/fleet_orders_intro.html",
+                      "operator_ui/static/fleet_brand.css","operator_ui/static/loadwise_ident.html")
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
                           ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):
@@ -1018,7 +1024,7 @@ def mixed_floor_evidence(archive, files):
 
 
 def factory_entry(files):
-    return next(path for path in ("submission/Pallet-Fleet.html",JUDGE_PAGE,SQUARE_PAGE,SHIPPING_PAGE,FACTORY_PAGE)
+    return next(path for path in ("submission/Fleet-Orders.html","submission/Pallet-Fleet.html",JUDGE_PAGE,SQUARE_PAGE,SHIPPING_PAGE,FACTORY_PAGE)
                 if path in files)
 
 

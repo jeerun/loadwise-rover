@@ -50,8 +50,18 @@ async function checkSaved(){
   for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
   assert.match(r.staged_index_sha256,/^[a-f0-9]{64}$/);assert.match(r.staged_manifest_sha256,/^[a-f0-9]{64}$/);
   if(lenses.length===5){
-    const entry=standalone.toString("utf8").replaceAll("../results/","results/")
-      .replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
+    let entry=standalone.toString("utf8").replaceAll("../results/","results/");
+    if(r.fleet_entry==="orders"){
+      const sourceText=async name=>(await readFile(path.join(root,"operator_ui/static",name),"utf8")).replaceAll("\r\n","\n");
+      const intro=(await sourceText("fleet_orders_intro.html")).trimEnd();
+      const ident=(await sourceText("loadwise_ident.html")).trim();
+      const brand=await sourceText("fleet_brand.css");
+      entry=entry.replace("</head>",()=>'<style id="fleetBrand">'+brand+"</style></head>")
+        .replace("<body>",()=>"<body>"+ident)
+        .replace("<footer><span>LoadWise Rover</span>",'<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>');
+      entry=entry.replace(/<div class="intro">[\s\S]*?(?=<p class="railLink">)/,()=>intro);
+    }
+    entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
     assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
   }
   for(const k of lenses){const a=r.registrations[k];assert.equal(a.source_sha256,photo.views[k].sha256);assert.deepEqual(a.original,photo.dimensions);
@@ -72,8 +82,10 @@ async function checkSaved(){
     const fleet=await json(path.join(root,rel,"fleet","browser.json"));
     const integrated=standalone.includes('id="dispatchFleet" href="Pallet-Fleet.html"');
     const separate=integrated||standalone.includes('id="dispatchFleet" href="Fleet-Dispatch.html"');
-    assert.equal(r.fleet_href,integrated?"submission/Pallet-Fleet.html":separate?"submission/Fleet-Dispatch.html":"submission/Factory-Square.html#fleet");
+    const palletDesk=r.fleet_entry==="orders"?"submission/Fleet-Orders.html":"submission/Pallet-Fleet.html";
+    assert.equal(r.fleet_href,integrated?palletDesk:separate?"submission/Fleet-Dispatch.html":"submission/Factory-Square.html#fleet");
     if(separate)assert.equal(r.fleet_operations_sha256,sha(await readFile(path.join(root,r.fleet_href))));
+    if(r.fleet_entry==="orders")assert.match(r.fleet_transport_sha256,/^[a-f0-9]{64}$/);
     assert.deepEqual(r.fleet_snapshots,Object.fromEntries(["desktop.jpg","desktop-plan.jpg"].map(name=>[name,fleet.images[name]])));
     assert.equal(r.phone_fleet_links,2);
   }
@@ -101,6 +113,7 @@ async function checkSaved(){
 if(!args.includes("--check")){
   const [python,chrome]=args;assert.ok(python&&chrome,"Provide Python and Chrome or --check.");await mkdir(out,{recursive:true});
   const manifest=await json(path.join(stage,"manifest.json")),members=new Set(Object.keys(manifest.files));
+  if(members.has("submission/Fleet-Orders.html"))proof.fleet_entry="orders";
   const rackResponses=new Map();
   assert.equal(manifest.camera_sha256,proof.camera_sha256);assert.equal(manifest.renditions_sha256,proof.renditions_sha256);
   proof.staged_index_sha256=sha(await readFile(path.join(stage,"index.html")));proof.staged_manifest_sha256=sha(await readFile(path.join(stage,"manifest.json")));
@@ -209,11 +222,24 @@ if(!args.includes("--check")){
     }
     if(standalone.includes('id="dispatchFleet"')){
       proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
-      if(["submission/Fleet-Dispatch.html","submission/Pallet-Fleet.html"].includes(proof.fleet_href)){
+      if(proof.fleet_entry==="orders"){
+        assert.equal(proof.fleet_href,"submission/Fleet-Orders.html");
+        assert.equal(await evaluate("document.querySelector('h1').textContent"),"Factory dispatch");
+        assert.match(await evaluate("document.querySelector('.actions .primary').innerText"),/^Open factory map/);
+      }
+      if(["submission/Fleet-Dispatch.html","submission/Pallet-Fleet.html","submission/Fleet-Orders.html"].includes(proof.fleet_href)){
         const response=await fetch(origin+"/"+proof.fleet_href);
         assert.equal(response.status,200);
-        proof.fleet_operations_sha256=sha(Buffer.from(await response.arrayBuffer()));
-        assert.equal(proof.fleet_operations_sha256,proof.fleet_href==="submission/Pallet-Fleet.html"?manifest.pallet_fleet_sha256:manifest.fleet_operations_sha256);
+        const received=sha(Buffer.from(await response.arrayBuffer()));
+        if(proof.fleet_entry==="orders"){
+          proof.fleet_transport_sha256=received;
+          assert.equal(received,manifest.files[proof.fleet_href].sha256);
+          proof.fleet_operations_sha256=sha(await readFile(path.join(root,proof.fleet_href)));
+          assert.equal(proof.fleet_operations_sha256,manifest.fleet_orders_application_sha256);
+        }else{
+          proof.fleet_operations_sha256=received;
+          assert.equal(received,proof.fleet_href==="submission/Pallet-Fleet.html"?manifest.pallet_fleet_sha256:manifest.fleet_operations_sha256);
+        }
       }
       proof.fleet_snapshots={};
       for(const name of ["desktop.jpg","desktop-plan.jpg"]){
