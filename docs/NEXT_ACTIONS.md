@@ -1,6 +1,6 @@
 # Next executable work
 
-Give a first-time driver the [public driving gallery](https://loadwise-factory-drive.biggersole5.chatgpt.site/#driverGalleryTitle). Ask them to open the front camera from its photograph, steer through the gate, reverse into the bay using **Onboard rear**, and return to the fleet map. Observe whether they can judge the jamb and stop at the marked receiver without help. Repeat on a physical handset for the first device-level handling check.
+Give a first-time driver the [public entrance](https://loadwise-factory-drive.biggersole5.chatgpt.site/) on a physical handset. Have them choose **Drive a carrier**, steer past the door jamb, select **Onboard rear**, and back into the marked bay. Observe whether they can judge distance from the floor markings, and whether loading new optical samples interrupts steering on that device. The workstation exercises desktop and touch-emulated viewports.
 
 Give a first-time operator the [delivery map](../submission/Fleet-Orders.html). Ask them to send two pallets, one to Shipping F and one to Packing D, and unload the Shipping pallet first after both have arrived. Have them use the saved shift log to identify the two vehicles and the order in which the loads reached their receivers. The automated desktop and touch-layout checks exercise this workflow. A first-time participant can reveal which labels or steps still require a presenter.
 

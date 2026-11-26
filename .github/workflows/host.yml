@@ -55,6 +55,7 @@ jobs:
           node operator_ui/check_pallet_quick.mjs --check
           node operator_ui/check_pallet_quick.mjs --check-public
           node operator_ui/check_practice_visibility.mjs --check
+          python -m isaac_bridge.capture_onboard_optics --check
           node operator_ui/check_pallet_rack.mjs --check
           node operator_ui/check_pallet_rack.mjs --check-public
           python -m scripts.capture_factory_trailer --check

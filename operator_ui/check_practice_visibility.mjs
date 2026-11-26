@@ -46,6 +46,8 @@ function checkMount(sample,mode){
   assert.ok(hfov>=55-.1||sample.camera.vertical_fov_deg>=98.99);
   assert.ok(sample.central_body_pixels<sample.width*sample.height*.01,'front or rear camera obstructed by body');
   assert.ok(sample.scene_color_bins>18,'missing scene detail in onboard image');
+  assert.ok(sample.follow.optics.active && sample.follow.optics.ground && sample.optical_pixel_delta_fraction>.35,
+    'Onboard camera must visibly render the photographed factory surfaces');
 }
 
 function checkFollow(sample) {
@@ -173,7 +175,8 @@ await withBrowser(runtime,chrome,async({cdp,evaluate,info,click,exceptions})=>{
     await evaluate("document.getElementById('pilotCamera').blur()");
   }
   async function onboardShot(mode,condition){
-    await until(async()=>{const p=await state();return p.camera===mode&&condition(p);},mode+' settled');
+    await until(async()=>{const p=await state();return p.camera===mode&&p.onboardOptics==='true'&&condition(p)
+      && await evaluate("window.squareDriveView().optics.ground");},mode+' settled');
     const sample=await evaluate('practiceShutter()');checkMount(sample,mode);return sample;
   }
   for(const [name,[width,height,dpr]] of Object.entries(dimensions)){

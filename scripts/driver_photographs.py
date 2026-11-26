@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -115,6 +116,38 @@ def verified(folder=OUT):
     return files
 
 
+def verified_clip(folder=OUT):
+    """Bind the moving browser preview to both lenses, surveyed assets and docking bays."""
+    trip = json.loads((folder / "drive.json").read_bytes())
+    app = "submission/Fleet-Orders.html"
+    registry = ROOT / "results/endurance-review/factory-square/onboard-optics/optics.json"
+    movie = trip["movie"]
+    file = folder / "onboard-drive.mp4"
+    require(trip["schema"] == "loadwise-onboard-round-trip/1" and trip["source"] == app
+            and trip["app_sha256"] == sha(ROOT / app) and trip["optics_sha256"] == sha(registry),
+            "Driving film belongs to a different application or camera survey")
+    require(movie["file"] == file.name and movie["sha256"] == sha(file) and movie["codec"] == "h264"
+            and (trip["width"], trip["height"]) == (1280, 720) and trip["composited_frames"] > 15
+            and movie["duration_s"] > 0 and abs(movie["duration_s"] - trip["elapsed_s"]) < .35,
+            "Driving film differs from its browser shutters")
+    names = {v["id"] for v in json.loads(registry.read_bytes())["views"]}
+    door = json.loads((ROOT / "sim/shipping_f.json").read_bytes())["door"]
+    start, end = door["start_x_m"], door["exit_x_m"]
+    for lens, a, b in (("front", start, end), ("rear", end, start)):
+        row = trip["cameras"][lens]
+        samples = row["observed_states"]
+        covered = [s for s in samples if s["optics"]["active"] and s["optics"]["ground"]]
+        stations = {n for s in covered for n in s["optics"]["stations"].split(",")}
+        require(math.isclose(row["start_x_m"], a, abs_tol=.1) and math.isclose(row["end_x_m"], b, abs_tol=.1)
+                and len(samples) == row["moving_samples"] >= 5 and abs(row["start_x_m"] - row["end_x_m"]) > 5
+                and all(s["camera"] == "onboard-" + lens and s["speed"] * (b - a) > 0
+                        and not s["optics"]["errors"] for s in samples)
+                and len(covered) == row["samples_with_optics"] >= .9 * len(samples)
+                and stations == set(row["stations"]) and len(stations) >= 2 and stations <= names,
+                f"Missing dock-to-dock optical coverage in the {lens} feed")
+    return {DIRECTORY + "/" + file.name: file.read_bytes()}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", type=Path, default=ROOT / "build/driver-gallery/playable")
@@ -124,3 +157,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     photos = verified() if args.check else make(args.browser, args.isaac, args.exterior)
     print(f"{len(photos)} registered full-frame photographs and previews, {sum(map(len, photos.values())):,} bytes")
+    if args.check:
+        print(f"Registered round-trip film, {sum(map(len, verified_clip().values())):,} bytes")

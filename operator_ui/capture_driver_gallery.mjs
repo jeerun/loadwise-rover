@@ -107,6 +107,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, click, info, exceptions
     })()`);
     await until(async () => {
       const p = await state();
+      if (mode.startsWith("onboard-")) return p.camera === mode && p.onboardOptics === "true" &&
+        await evaluate("window.squareDriveView().optics.ground");
       if (mode !== "floor") return p.camera === mode;
       return ["start", "gate", "dock"].includes(p.camera) &&
         p.sceneDepth === "true" && p.shopLighting === "true" && p.subjectSurface === "true";
@@ -131,6 +133,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, click, info, exceptions
     assert.ok(sample.unstable_pixels < 32 && sample.outside_mesh_pixels < 32, "Unstable proof frame");
     if (mode.startsWith("onboard-")) {
       assert.ok(sample.central_body_pixels < width * height * .01 && sample.scene_color_bins > 18, "Obstructed camera");
+      assert.ok(sample.optical_pixel_delta_fraction > .35, "The photographed factory is missing from this frame");
     } else {
       assert.ok(sample.body_pixels > width * height * .008, "Vehicle too small for an exterior photograph");
     }
@@ -150,6 +153,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, click, info, exceptions
       page_background: sky,
       gpu: sample.gpu, actual_camera: sample.camera, camera_state: sample.follow,
       quality: {
+        optical_pixel_delta_fraction: sample.optical_pixel_delta_fraction,
         body_pixels: sample.body_pixels, central_body_pixels: sample.central_body_pixels,
         stable_redraw_difference_pixels: sample.unstable_pixels, changed_outside_body_pixels: sample.outside_mesh_pixels,
       },

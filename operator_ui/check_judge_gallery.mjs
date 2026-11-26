@@ -95,7 +95,8 @@ async function checkSaved(){
   for(const [name,dim] of Object.entries(screens)){
     const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));
     assert.deepEqual(r.views[name].dimensions,dim);assert.deepEqual(jpegSize(b),dim);}
-  assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
+  assert.ok(Math.abs(r.touch_scroll_css_px)>15);
+  assert.equal(r.drive_href,r.fleet_entry==="orders" ? "submission/Factory-Square.html?camera=onboard-front#drive" : "submission/Factory-Square.html#drive");
   if(hasRackCamera)await checkRackCamera(r.rack_camera);
   if(standalone.includes('id="pickTransfer"')){
     assert.equal(r.pick_href,standalone.includes('id="pickTransfer" href="Pallet-Rack.html"')?"submission/Pallet-Rack.html":"submission/Shipping-Forklift.html");

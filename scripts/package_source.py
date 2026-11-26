@@ -175,6 +175,16 @@ def verify_recorded_trials(extracted, scratch):
         subprocess.run([sys.executable, "-m", "scripts.driver_photographs", "--check"], cwd=extracted, check=True)
         subprocess.run(["node", "operator_ui/check_judge_gallery.mjs", "--check", "--driver-gallery"],
                        cwd=extracted, check=True)
+    if (extracted / "isaac_bridge/capture_onboard_optics.py").is_file():
+        subprocess.run([sys.executable, "-m", "isaac_bridge.capture_onboard_optics", "--check"], cwd=extracted, check=True)
+        factory = extracted / "results/endurance-review/factory-square"
+        drive = json.loads((factory / "driver-gallery/drive.json").read_bytes())
+        for file, digest in ((extracted / "submission/Fleet-Orders.html", drive["app_sha256"]),
+                             (factory / "onboard-optics/optics.json", drive["optics_sha256"]),
+                             (factory / "driver-gallery/onboard-drive.mp4", drive["movie"]["sha256"])):
+            with file.open("rb") as stream:
+                if stream_sha256(stream) != digest:
+                    raise ValueError(f"Source kit has a different onboard trip component: {file.name}")
     if (extracted / "scripts/judge_drive_assets.py").is_file():
         for module in ("scripts.judge_drive_assets","isaac_bridge.capture_square_drive_plates"):
             subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)

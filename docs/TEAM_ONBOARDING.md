@@ -15,7 +15,6 @@ The **At the wheel** spread uses three full-resolution Isaac photographs at Ship
 & "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_driver_gallery
 node operator_ui/capture_driver_gallery.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" build/driver-gallery/playable --gate
 .venv/Scripts/python.exe -m scripts.driver_photographs
-.venv/Scripts/python.exe -m scripts.driver_photographs --check
 ```
 
 On a fresh checkout, the square scene can be regenerated from the original factory page at commit `7884e8ce69277d80778784958ae3f67b29f3e482`. The following Windows commands reproduce the 12,967,653-byte scene with SHA-256 `9aeeffd91e26e44e1cb07c6f04f9284b4627cbc36fa61227362a3672c712d8df`.
@@ -33,7 +32,17 @@ The handoff list reads the fleet snapshot in `pallet_orders.js`. Each action add
 
 The online edition downloads the existing factory scene and the new controls separately. `scripts/judge_fleet_orders.py` builds the loader. Its manifest records both the download hash and the hash of the assembled offline page. After publishing, use `node operator_ui/check_pallet_quick.mjs --check-public` to verify the archived public browser run. [Browser checks and screenshots](../results/endurance-review/factory-square/usability/)
 
-The judge landing and delivery map share their palette in `operator_ui/static/fleet_brand.css` and their first-visit logo in `operator_ui/static/loadwise_ident.html`. The logo uses the tab's session storage, yields to pointer or keyboard input and honors reduced motion. Choose **Replay logo animation** in the gallery footer to play it on demand. The optical gallery and experimental footage keep their registered source colors.
+The judge landing and delivery map share their palette in `operator_ui/static/fleet_brand.css` and their first-visit logo in `operator_ui/static/loadwise_ident.html`. The opening uses a side elevation of the cargo carrier and its scissor lift. It yields to input and honors reduced motion. Use **Replay logo animation** in the gallery footer to revisit it.
+
+The moving front and rear cameras share a surveyed set of optical samples. The rendering owner uses the original square stage reconstruction above and runs the first command below on the Isaac workstation. The UI owner edits `operator_ui/static/square_onboard_optics.js` for runtime projection and visibility. Integration rebuilds the operator HTML after changing the optical registration or either driver script. Keep `results/endurance-review/factory-square/onboard-optics/` beside the submission tree for local-file driving. The hosted driver requests the photographs and depths directly. The recorded physics pages retain their original geometry and images.
+
+```powershell
+& "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_onboard_optics
+.venv/Scripts/python.exe -m isaac_bridge.capture_onboard_optics --check
+.venv/Scripts/python.exe -m operator_ui.export_fleet_orders
+node operator_ui/check_onboard_motion.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" submission/Fleet-Orders.html build/onboard-release/motion --gallery-clip
+.venv/Scripts/python.exe -m scripts.driver_photographs --check
+```
 
 For the Shipping F turn, mechanics owns the donor-to-pad geometry in `gazebo_bridge/shipping_loaded_turn_world.py`. Control owns the world-registered guest in `runtime/shipping_loaded_turn.cpp`. Simulation owns acquisition and the independent wheel-wrench and free-load audit. Visual/UI owns the force and mast chart. Integration owns the case records and the replay commands. Start with the [registered inputs and reproduction steps](../results/endurance-v2/shipping-loaded-turn/README.md).
 

@@ -92,6 +92,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   const hasCameras=!!shipping.drivePhotography,shot=$("pilotShot");
   const follow=createSquareDriveFollow(T,camera,door),viewer=$("pilotCamera");
   const onboard=createSquareDriveOnboard(T,camera,wheels[names.indexOf("base")].part);
+  const optics=createSquareOnboardOptics(T,world,gl,rig,marker,reg.south,links);
   const practiceRoof=createSquarePracticeRoof(T,reg.aisleFinish?.ceiling,site.bounds_xy_m[0]+.12);
   viewer.setAttribute("aria-label","Driving camera");
   viewer.add(new Option("Follow rover","follow"));
@@ -415,6 +416,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     const w=view.clientWidth,h=view.clientHeight;if(w&&h){if(canvas.width!==Math.floor(w*gl.getPixelRatio())||canvas.height!==Math.floor(h*gl.getPixelRatio()))gl.setSize(w,h,false);
       if(camera.aspect!==w/h){camera.aspect=w/h;camera.updateProjectionMatrix();}sync(dt);
       const travel=Math.sign(speed*Math.cos(yaw))||Math.sign(goal-x)||1;
+      optics.update(camera,viewer.value.startsWith("onboard-"));
       const plate=viewer.value==="floor"&&photo?.render(x,y,yaw,travel);
       if(!plate)gl.render(world,camera);
       const id=plate?photo.cameraId:viewer.value==="floor"?"loading":viewer.value;
@@ -422,7 +424,9 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
         "onboard-front":"Onboard · facing forward","onboard-rear":"Onboard · facing rearward",
         loading:photo?.error?"Follow camera · floor cameras unavailable":"Preparing floor cameras…"}[id];
       if(shot.textContent!==note)shot.textContent=note||"Floor camera";
+      const mounted=optics.inspection;
       Object.assign(dialog.dataset,{camera:id,reversing:String(speed<-.06),cinemaFrames:String(photo?.rendered||0),
+        onboardOptics:String(mounted.active),onboardStations:mounted.stations,
         sceneDepth:String(!!plate&&photo.depthOcclusion),shopLighting:String(!!plate&&photo.probeReady),
         subjectSurface:String(!!plate&&photo.subjectReady)});
     }
@@ -436,6 +440,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     if(hasCameras&&!photo)photo=createSquareDriveCamera({T,renderer:gl,world,rig,shipping,marker,shoot:shipping.drivePhotography,
       baseURL:new URL("../results/endurance-review/factory-square/drive-plates/",location.href).href});
     view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);dialog.focus({preventScroll:true});
+    optics.warmStart(()=>live);
   }
   // The fleet closes during the button's capture phase. Remember the workspace that launched practice.
   let returnToFleet=location.hash==="#drive"&&document.body.classList.contains("fleetEdition");
@@ -444,6 +449,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   },true);
   function close(restoreWorkspace=true){
     if(!live)return;live=false;requestNumber++;cancelAnimationFrame(raf);clearControls();rig.visible=marker.visible=practiceRoof.visible=false;
+    optics.hide();
     links.forEach((l,i)=>l.visible=previous[i]);inertRoute.forEach(([o,v])=>o.visible=v);
     if(sun){sun.position.copy(framing.position);sun.target.position.copy(framing.target);sun.shadow.camera.copy(framing.camera);sun.shadow.normalBias=framing.bias;}
     parent.insertBefore(canvas,next);canvas.hidden=canvasWasHidden;gl.setPixelRatio(oldRatio);if(dialog.open)dialog.close();renderMap();
@@ -484,7 +490,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   send.onclick=dispatchMission;$("pilotDestination").onchange=destinationChanged;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
   viewer.onchange=()=>{follow.reset();sync();};
   window.squareDriveView=()=>({mode:viewer.value,...(viewer.value==="follow"?follow.inspection:
-    viewer.value.startsWith("onboard-")?onboard.inspection:{})});
+    viewer.value.startsWith("onboard-")?{...onboard.inspection,optics:optics.inspection}:{})});
   startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close(false);});
   if(location.hash==="#drive")open();
 }

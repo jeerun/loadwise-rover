@@ -10,19 +10,28 @@ TEMPLATE = ROOT / "operator_ui/static/fleet_orders_online.html"
 
 def compact_page(base, application):
     closing = b"</body>"
-    if base.count(closing) != 1:
+    if base.count(closing) != 1 or application.count(closing) != 1:
         raise ValueError("Expected one closing body in the signed pallet map")
     insertion = base.index(closing)
     prefix, tail = base[:insertion], base[insertion:]
-    if not application.startswith(prefix) or not application.endswith(tail):
-        raise ValueError("Delivery application is incompatible with its signed pallet map")
-    extension = application[insertion:-len(tail)]
-    if not extension or len(extension) > 128 * 1024:
-        raise ValueError("Unexpected delivery extension size")
+    if application.startswith(prefix) and application.endswith(tail):
+        extension = application[insertion:-len(tail)]
+        if not 0 < len(extension) <= 128 * 1024:
+            raise ValueError("Unexpected delivery extension size")
+        instruction = base64.b64encode(extension)
+    else:
+        # The original dispatch desk is the same signed map without the pallet extension.
+        # Check the complete round trip here and again after the browser has fetched the map.
+        marker = b'<script id="palletFleetEdition"'
+        start = prefix.find(marker)
+        if (prefix.count(marker) != 1 or not prefix.endswith(b"</script>\n")
+                or insertion - start > 128 * 1024 or prefix[:start] + tail != application):
+            raise ValueError("Dispatch application is incompatible with its signed pallet map")
+        instruction = b"-"
     values = {
         b"@BASE_SHA@": hashlib.sha256(base).hexdigest().encode("ascii"),
         b"@APP_SHA@": hashlib.sha256(application).hexdigest().encode("ascii"),
-        b"@EXTENSION@": base64.b64encode(extension),
+        b"@EXTENSION@": instruction,
     }
     wrapper = TEMPLATE.read_text(encoding="utf-8").encode("utf-8")
     for key, value in values.items():

@@ -19,6 +19,7 @@ from scripts.judge_drive_assets import DIRECTORY as DRIVE_TEXTURES, SUBJECT_COLO
 from scripts.judge_ground_media import registered as registered_ground_media
 from scripts.judge_fleet_edition import verify as verify_fleet_edition
 from operator_ui.practice_edition import current_practice
+from isaac_bridge.capture_onboard_optics import registered_assets as onboard_assets
 
 DIST = ROOT/"build/judge-online/dist"
 SQUARE = "results/endurance-review/factory-square/isaac/"
@@ -255,7 +256,7 @@ def stage(out,check,optics=None,gallery=None):
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
     driving_photos = {}
     if orders_page in files:
-        from scripts.driver_photographs import verified
+        from scripts.driver_photographs import verified, verified_clip
         static = ROOT/"operator_ui/static"
         intro = (static/"fleet_orders_intro.html").read_text(encoding="utf-8").rstrip()
         ident = (static/"loadwise_ident.html").read_text(encoding="utf-8").strip()
@@ -274,6 +275,7 @@ def stage(out,check,optics=None,gallery=None):
         need(landing.count(shipping_story) == 1, "Expected the recorded gate chapter")
         landing = landing.replace(shipping_story, showroom + "\n" + shipping_story)
         driving_photos = verified()
+        driving_photos.update(verified_clip())
         files.update(driving_photos)
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     # Modern section links open the measured lift itself. Older editions retain their
@@ -385,6 +387,15 @@ def stage(out,check,optics=None,gallery=None):
         +"\nPoly Haven, CC0: https://polyhaven.com/license\nMachine Shop 01 by Sergej Majboroda, "
          "https://polyhaven.com/a/machine_shop_01\nConcrete Floor 02 and Plywood by Rob Tuytel, "
          "https://polyhaven.com/a/concrete_floor_02 and https://polyhaven.com/a/plywood\n").encode()
+    dispatch_application_hash = None
+    optics_assets = {}
+    if orders_page in files:
+        dispatch_application_hash = digest(files[fleet_page])
+        files[fleet_page] = compact_page(files[pallet_fleet], files[fleet_page])
+        need(len(files[fleet_page]) < 8192, "The dispatch loader must reuse the shared factory map")
+        optics_assets = onboard_assets()
+        files.update(optics_assets)
+        scan_text(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     check_links(files)
     core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media)
     if pallet_media:
@@ -414,6 +425,8 @@ def stage(out,check,optics=None,gallery=None):
     if driving_photos:
         # Full-size images are fetched only on request; keep previews inside the core budget.
         core_bytes -= sum(len(raw) for path, raw in driving_photos.items() if not path.endswith("-preview.jpg"))
+    # Onboard cameras load their optical samples on approach. The landing never requests this atlas.
+    core_bytes -= sum(map(len, optics_assets.values()))
     if ground_camera:
         # The enhanced offline workcell carries its own HDR environment and detailed factory mesh.
         # Keep it separate from the historical core budget and the five on-demand camera objects.
@@ -451,6 +464,8 @@ def stage(out,check,optics=None,gallery=None):
         manifest["pallet_rack_camera_sha256"]=digest((ROOT/"results/endurance-review/pallet-rack/camera.json").read_bytes())
     if orders_page in files:
         manifest["fleet_orders_application_sha256"]=digest(orders_app)
+        manifest["fleet_dispatch_application_sha256"]=dispatch_application_hash
+        manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}

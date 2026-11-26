@@ -481,6 +481,16 @@ def expanded_assets(archive,prefix=""):
                 "front-preview.jpg", "rear-preview.jpg", "reverse-angle.jpg", "sensor-rtx.jpg",
                 "workstation/browser.json", "workstation/manifest.json", "workstation/desktop.jpg", "workstation/detail.jpg",
                 "workstation/phone.jpg", "workstation/driver-gallery.jpg"))
+        if stage_builder in archive.namelist() and b"from isaac_bridge.capture_onboard_optics import" in archive.read(stage_builder):
+            studio_code += ("isaac_bridge/capture_onboard_optics.py", "operator_ui/static/square_onboard_optics.js",
+                            "operator_ui/check_onboard_motion.mjs",
+                            "results/endurance-review/factory-square/driver-gallery/onboard-drive.mp4",
+                            "results/endurance-review/factory-square/driver-gallery/drive.json")
+            folder = "results/endurance-review/factory-square/onboard-optics/"
+            registration = folder + "optics.json"
+            studio_code += (registration, folder + "floor.webp", folder + "floor.packet.js")
+            for view in json.loads(archive.read(prefix + registration))["views"]:
+                studio_code += tuple(folder + name for name in (view["color"], view["depth"], view["id"] + ".packet.js"))
     if prefix+"operator_ui/static/square_aisle_finish.js" in archive.namelist():
         studio_code += ("operator_ui/static/square_aisle_finish.js", "operator_ui/static/square_carrier_finish.js",
                         "operator_ui/capture_square_aisle.mjs")
@@ -1553,6 +1563,45 @@ def private_edit_evidence(archive,files):
                       "The judge-cut contact sheet differs from its six registered chapter frames")
 
 
+def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):
+    """Join the in-browser round trip to its actual build, lighting samples and encoded video."""
+    receipt = json.loads(archive.read(directory + "drive.json"))
+    name = directory + "onboard-drive.mp4"
+    clip = archive.read(name)
+    movie = receipt["movie"]
+    source = receipt["source"].replace("\\", "/")
+    check(receipt["schema"] == "loadwise-onboard-round-trip/1" and
+          (source == app or source.endswith("/"+app)) and
+          receipt["app_sha256"] == files[app]["sha256"] and
+          receipt["optics_sha256"] == manifest["onboard_optics_sha256"],
+          "Onboard trip was captured from a different desk or lighting set")
+    duration = video_duration(clip, submission_cut=False)
+    check(movie["file"] == "onboard-drive.mp4" and movie["codec"] == "h264" and
+          movie["sha256"] == sha(clip) == files[name]["sha256"] == manifest["files"][name]["sha256"] and
+          abs(movie["duration_s"]-duration) < .05 and abs(receipt["elapsed_s"]-duration) < .35 and
+          receipt["composited_frames"] > 15 and [receipt["width"], receipt["height"]] == [1280, 720],
+          "Onboard trip movie or measured shutter interval differs")
+    cameras = receipt["cameras"]
+    check(set(cameras) == {"front", "rear"} and
+          abs(cameras["front"]["end_x_m"]-cameras["rear"]["start_x_m"]) < .10 and
+          abs(cameras["front"]["start_x_m"]-cameras["rear"]["end_x_m"]) < .10,
+          "The two camera trips do not share a turnaround and return bay")
+    station_ids = {v["id"] for v in atlas["views"]}
+    for lens, sign in (("front", 1), ("rear", -1)):
+        visit = cameras[lens]
+        samples = visit["observed_states"]
+        check(visit["moving_samples"] == len(samples) >= 5 and
+              (visit["end_x_m"]-visit["start_x_m"])*sign > 5 and
+              all(s["mode"] == "auto" and s["camera"] == "onboard-"+lens and s["speed"]*sign > .25 for s in samples),
+              "Wrong direction or camera in onboard trip")
+        lit = [s["optics"] for s in samples if s.get("optics") and s["optics"]["active"] and
+               s["optics"]["ground"] and not s["optics"]["errors"]]
+        used = {part for lighting in lit for part in lighting["stations"].split(",") if part}
+        check(visit["samples_with_optics"] == len(lit) >= .9*len(samples) and
+              set(visit["stations"]) == used and len(used) >= 2 and used <= station_ids,
+              "The moving camera lost its registered aisle or floor")
+
+
 def driver_gallery_evidence(archive, files, folder, photo):
     """Join the photographed vehicle and the playable cameras to their respective sources."""
     directory = folder + "driver-gallery/"
@@ -1586,6 +1635,25 @@ def driver_gallery_evidence(archive, files, folder, photo):
         check(view["sha256"] == files[workstation + name]["sha256"] and view["dimensions"] == expected_size,
               "Changed driver gallery screenshot " + name)
     rows = catalogue["photos"]
+    if "onboard_optics_sha256" in manifest:
+        optics_dir = folder + "onboard-optics/"
+        registry = optics_dir + "optics.json"
+        atlas = json.loads(archive.read(registry))
+        check(manifest["onboard_optics_sha256"] == manifest["files"][registry]["sha256"] == files[registry]["sha256"]
+              and atlas["scene_sha256"] == capture["scene_sha256"], "Onboard optics use a different published scene")
+        floor_image = optics_dir + atlas["floor"]["color"]
+        check(atlas["floor"]["color_sha256"] == files[floor_image]["sha256"] == manifest["files"][floor_image]["sha256"],
+              "Onboard floor texture differs from the registered floor")
+        for view in atlas["views"]:
+            for channel in ("color", "depth"):
+                name = optics_dir + view[channel]
+                check(view[channel + "_sha256"] == files[name]["sha256"] == manifest["files"][name]["sha256"],
+                      "Unregistered onboard camera surface " + name)
+        for lens in ("front", "rear"):
+            shot = rows[lens]["capture"]
+            check(shot["camera_state"]["optics"]["active"] and shot["quality"]["optical_pixel_delta_fraction"] > .35,
+                  "Onboard photograph is missing its runtime optics")
+        onboard_drive_evidence(archive, files, directory, manifest, atlas, app)
     check(set(rows) == set(visit["driver_photos"]) == {"exterior", "front", "rear"}, "Missing driver gallery view")
     for name, row in rows.items():
         inspected = visit["driver_photos"][name]

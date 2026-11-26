@@ -55,8 +55,16 @@
     const insertion = base.indexOf("</body>");
     if (insertion < 0 || insertion !== base.lastIndexOf("</body>")) throw Error("Unknown map layout");
     const encoded = document.getElementById("fleetOrderExtension").textContent.trim();
-    const extra = decoder.decode(Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0)));
-    const application = base.slice(0, insertion) + extra + base.slice(insertion);
+    let application;
+    if (encoded === "-") {
+      const marker = '<script id="palletFleetEdition"';
+      const start = base.indexOf(marker);
+      if (start < 0 || base.lastIndexOf(marker) !== start || start >= insertion) throw Error("Unknown pallet edition");
+      application = base.slice(0, start) + base.slice(insertion);
+    } else {
+      const extra = decoder.decode(Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0)));
+      application = base.slice(0, insertion) + extra + base.slice(insertion);
+    }
     if (await digest(encoder.encode(application)) !== hashes.offlineSha256) throw Error("Delivery map mismatch");
     document.open();
     document.write(application);

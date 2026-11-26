@@ -75,6 +75,22 @@ export function observePracticeFrame() {
           normal=measure();normal.redraw_attempts=pass+1;
           if(normal.unstable_pixels<32&&normal.outside_mesh_pixels<32)break;
         }
+        const surfaces=actor.getObjectByName("Onboard / registered aisle surfaces");
+        if(surfaces?.visible){
+          const layers=[surfaces,actor.getObjectByName("Onboard / optical edge fill")].filter(o=>o?.visible);
+          const illuminated=rgb();
+          for(const layer of layers)layer.visible=false;
+          let fallback;
+          try{draw();fallback=rgb();}finally{for(const layer of layers)layer.visible=true;}
+          let changed=0,total=0;
+          for(let y=2;y<h;y+=4)for(let x=2;x<w;x+=4){
+            const i=(y*w+x)*4;
+            if(Math.max(Math.abs(illuminated[i]-fallback[i]),Math.abs(illuminated[i+1]-fallback[i+1]),
+                Math.abs(illuminated[i+2]-fallback[i+2]))>=10)changed++;
+            total++;
+          }
+          normal.optical_pixel_delta_fraction=changed/total;
+        }
         if(checkOcclusion){
           // A diagnostic below-floor pose establishes that real plate depth still rejects car fragments.
           // This fixture is restored before returning. It is not an operating pose or a route outcome.

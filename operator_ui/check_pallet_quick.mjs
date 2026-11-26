@@ -18,12 +18,13 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const readJson = async name => JSON.parse(await readFile(name));
 const remote = python === "--check-public" || /^https?:\/\//.test(target || "");
 const directory = destination || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
-const [deskHash, baselineHash] = await Promise.all([filename, baseline].map(async name => sha(await readFile(source(name)))));
+const [desk, filmedMap] = await Promise.all([filename, baseline].map(name => readFile(source(name))));
+const deskHash = sha(desk), baselineHash = sha(filmedMap);
 // Online maps share the current driver; the original offline pallet map remains the film source.
 const pilotSource = name => readFile(source("operator_ui/static/" + name));
 const recordedPilot = gunzipSync(await pilotSource("square_pilot.34fd60e.js.gz")).toString("utf8");
-const [follow, pilot, filmedMap] = await Promise.all([pilotSource("square_drive_follow.js"),
-  pilotSource("square_pilot.js"), readFile(source(baseline))]);
+const [follow, opticsSource, pilot] = await Promise.all(["square_drive_follow.js", "square_onboard_optics.js",
+  "square_pilot.js"].map(async name => (await pilotSource(name)).toString("utf8").replaceAll("\r\n","\n")));
 const filmedText = filmedMap.toString("utf8");
 assert.equal(sha(recordedPilot), "da3e02aa58d8ff0eeea63c1477adeff0397421b34f71b98806f1bec2fa4f9d0a");
 assert.ok(filmedText.includes(recordedPilot) && filmedText.indexOf(recordedPilot) === filmedText.lastIndexOf(recordedPilot));
@@ -31,7 +32,29 @@ const model = await readJson(source("sim/endurance-v2.json"));
 const mountParts = Object.fromEntries(model.fixed_parts
   .filter(([name]) => ["crash_nose","front_scanner","rear_crush"].includes(name))
   .map(([name,,dimensions_m,center_m]) => [name,{center_m,dimensions_m}]));
-const driver = [follow,pilot].map(s=>s.toString("utf8").replaceAll("\r\n","\n")).join("\n")
+const opticsReceipt = await readFile(source("results/endurance-review/factory-square/onboard-optics/optics.json"));
+const opticsRegistration = JSON.parse(opticsReceipt);
+const fields = ["id","eye_m","aim_m","up","hfov_deg","width","height","color","depth","depth_width","depth_height"];
+const stations = opticsRegistration.views.map(view => Object.fromEntries(fields.map(key => [key,view[key]])));
+assert.ok(stations.length > 0);
+const ground = Object.fromEntries(["color","width","height","bounds_xy_m"].map(key => [key,opticsRegistration.floor[key]]));
+const segments = opticsSource.split(/\/\*@ONBOARD_OPTICS@\*\/ \[\]|\/\*@ONBOARD_GROUND@\*\/ null/);
+assert.equal(segments.length, 3);
+const deskText = desk.toString("utf8");
+const start = deskText.indexOf(segments[0]);
+const middle = deskText.indexOf(segments[1], start + segments[0].length);
+const end = deskText.indexOf(segments[2], middle + segments[1].length);
+assert.ok(start >= 0 && start === deskText.lastIndexOf(segments[0])
+  && middle > start + segments[0].length && end > middle + segments[1].length,
+  "Standalone optical renderer must match its source around both camera and floor registries");
+// Python and JavaScript serialize integer-valued floats differently. Keep the original
+// literal only after every field in every station matches the independent optical receipt.
+const stationLiteral = deskText.slice(start + segments[0].length, middle);
+const groundLiteral = deskText.slice(middle + segments[1].length, end);
+assert.deepEqual(JSON.parse(stationLiteral), stations);
+assert.deepEqual(JSON.parse(groundLiteral), ground);
+const registeredOptics = segments[0] + stationLiteral + segments[1] + groundLiteral + segments[2];
+const driver = [follow,registeredOptics,pilot].join("\n")
   .replace("/*@ONBOARD_PARTS@*/ null", () => JSON.stringify(mountParts));
 const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver));
 const publishedBaseHash = sha(publishedBase);
@@ -65,6 +88,7 @@ async function captureIdentity(response, evaluate) {
   const expected = manifest.files[filename].sha256;
   assert.equal(wrapper.application_html_sha256, expected, "Served loader differs from published manifest");
   assert.equal(manifest.fleet_orders_application_sha256, deskHash);
+  assert.equal(manifest.onboard_optics_sha256, sha(opticsReceipt));
   const fetched = await response(new URL("Pallet-Fleet.html", url).href);
   const base = await publicSquareIdentity(fetched.bytes);
   assert.equal(base.application_html_sha256, publishedBaseHash, "Browser fetched a different base map");
@@ -78,7 +102,8 @@ async function captureIdentity(response, evaluate) {
   assert.equal(sha(assembled), deskHash, "Fetched extension and verified base do not reconstruct the offline page");
   return {transport: "verified-extension", application_html_sha256: sha(assembled), loader: wrapper,
     requested_url: url, loader_url: mainResponse.url, baseline_url: fetched.url,
-    manifest_wrapper_sha256: expected, baseline: base, extension_sha256: sha(extension)};
+    manifest_wrapper_sha256: expected, onboard_optics_sha256: manifest.onboard_optics_sha256,
+    baseline: base, extension_sha256: sha(extension)};
 }
 
 function jpegSize(bytes) {
@@ -167,6 +192,8 @@ async function verify(record) {
   const intro = record.intro;
   assert.equal(intro.wordmark, "LoadWise Rover");
   assert.equal(intro.stripes, 3);
+  assert.equal(intro.elevation_wheels, 2);
+  assert.equal(intro.exit_animation, "lw-ident-open");
   assert.equal(intro.aria_hidden, "true");
   assert.equal(intro.pointer_events, "none");
   assert.equal(intro.intercepts_pointer, false);
@@ -183,9 +210,10 @@ async function verify(record) {
   if (remote) {
     assert.equal(record.served?.application_html_sha256, deskHash);
     assert.deepEqual(record.intro.gallery_replay, {label:"Replay logo animation", explicit:true, reduced_motion:true,
-      consumed:true, session_key:"1"});
+      active_animations:0, consumed:true, session_key:"1"});
     if (record.served.transport === "verified-extension") {
       const transport = record.served;
+      assert.equal(transport.onboard_optics_sha256, sha(opticsReceipt));
       assert.ok(documentRoutes(transport.requested_url).includes(transport.loader_url));
       assert.ok(documentRoutes(new URL('Pallet-Fleet.html',transport.requested_url).href).includes(transport.baseline_url));
       assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
@@ -489,6 +517,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         if(!word || (${legible} && (performance.now()-s.start<470 || Number(style.opacity)<.75)))return null;
         const hit=document.elementFromPoint(innerWidth/2,innerHeight/2);
         return {wordmark:word.textContent.trim(),stripes:el.querySelectorAll('.lw-ident-mark i').length,
+          elevation_wheels:el.querySelectorAll('.lw-ident-machine use[href="#lwIdentWheel"]').length,exit_animation:style.animationName,
           aria_hidden:el.getAttribute('aria-hidden'),pointer_events:style.pointerEvents,
           intercepts_pointer:el.contains(hit),initial_key:s.initialKey};
       })()`), "visible LoadWise opening").catch(async error => {
@@ -528,6 +557,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       await key("Enter", "Enter", 13);
       await logo(false);
       record.intro.gallery_replay = await evaluate(`({explicit:document.querySelector('[data-loadwise-intro]').hasAttribute('data-requested'),
+        active_animations:document.querySelector('[data-loadwise-intro]').getAnimations({subtree:true}).length,
         reduced_motion:matchMedia('(prefers-reduced-motion:reduce)').matches, consumed:!new URL(location.href).searchParams.has('intro'),
         session_key:sessionStorage.getItem('loadwise.ident.seen')})`);
       record.intro.gallery_replay.label = label;
