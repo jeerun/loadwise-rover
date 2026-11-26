@@ -123,6 +123,18 @@ async function verify(record,expected,edition){
   }
   for(const [name,digest] of Object.entries(record.images)){assert.match(name,/^(desktop|phone)-[a-z-]+\.jpg$/);assert.equal(sha(await readFile(join(record.directory||dir,name))),digest);}
   assert.deepEqual(record.exceptions,[]);
+  if(!negative){
+    const fallback=record.without_webgl;
+    assert.equal(fallback.map_mode,"plan");
+    assert.deepEqual(fallback.video_px,[1280,720]);
+    assert.deepEqual(fallback.orders.map(order=>[order.vehicle,order.to]),[['forklift','storage'],['forklift-2','shipping']]);
+    for(const order of fallback.orders){
+      const row=qnx.cases.find(c=>c.seq===order.seq);
+      assert.ok(row && row.decision==="ADMIT" && row.vehicle==="forklift" && row.destination===order.to);
+      assert.equal(order.run_id,qnx.run_id);
+      assert.equal(order.mode,"RECORDED_QNX");
+    }
+  }
 }
 if(python==="--check"||python==="--check-offline"){
   const editions=python==='--check'?["before","offline","online"]:["before","offline"];
@@ -165,15 +177,17 @@ await withBrowser(runtime,chrome,async({cdp,evaluate,info,click,exceptions})=>{
   const choose = (id,value)=>evaluate(`(()=>{const el=document.getElementById(${JSON.stringify(id)});el.value=${JSON.stringify(value)};
     if(el.value!==${JSON.stringify(value)})throw Error('Missing view or station');el.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   const key=(code,down)=>cdp('Input.dispatchKeyEvent',{type:down?'keyDown':'keyUp',code,key:code.slice(-1).toLowerCase(),windowsVirtualKeyCode:code.charCodeAt(3)});
-  async function chooseLens(value){
-    const idx=await evaluate(`(()=>{const control=document.getElementById('pilotCamera');control.focus();return [...control.options].findIndex(o=>o.value===${JSON.stringify(value)})})()`);
-    assert.ok(idx>=0,'Missing selectable camera '+value);
+  async function chooseOption(id,value){
+    const control='document.getElementById('+JSON.stringify(id)+')';
+    const idx=await evaluate(`(()=>{const control=${control};control.focus();return [...control.options].findIndex(o=>o.value===${JSON.stringify(value)})})()`);
+    assert.ok(idx>=0,'Missing '+id+' option '+value);
     for(const [key,code] of [['Home',36],...Array.from({length:idx},()=>['ArrowDown',40])]){
       for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,code:key,key,windowsVirtualKeyCode:code});
     }
-    assert.equal(await evaluate("document.getElementById('pilotCamera').value"),value);
-    await evaluate("document.getElementById('pilotCamera').blur()");
+    assert.equal(await evaluate(control+".value"),value);
+    await evaluate(control+".blur()");
   }
+  const chooseLens=value=>chooseOption('pilotCamera',value);
   async function onboardShot(mode,condition){
     await until(async()=>{const p=await state();return p.camera===mode&&p.onboardOptics==='true'&&condition(p)
       && await evaluate("window.squareDriveView().optics.ground");},mode+' settled');
@@ -272,6 +286,61 @@ await withBrowser(runtime,chrome,async({cdp,evaluate,info,click,exceptions})=>{
       }
     }
     console.log(name,Object.fromEntries(poses.map(id=>[id,frames[id].body_pixels])));
+  }
+  if(!before){
+    const front=new URL(hosted?'Factory-Square.html':url,url);
+    front.searchParams.set('camera','onboard-front');front.hash='drive';
+    await cdp('Network.enable');
+    await cdp('Network.setCacheDisabled',{cacheDisabled:true});
+    await cdp('Page.navigate',{url:'about:blank'});
+    // Fail only two captures; a healthy neighbouring camera can already be
+    // visible when the missing preferred lens becomes available again.
+    await cdp('Network.setBlockedURLs',{urls:['*onboard-optics/start-front*','*onboard-optics/floor*']});
+    const optics=()=>evaluate("window.squareDriveView?.()?.optics");
+    try{
+      await cdp('Page.navigate',{url:front.href});
+      await until(async()=>{const v=await optics();return v?.active&&!v.ground&&v.errors.some(s=>s.includes('start-front'));},
+        'working alternate lens during a transient capture outage',25000);
+    }finally{await cdp('Network.setBlockedURLs',{urls:[]});}
+    await until(async()=>{const v=await optics();return v?.ground&&v.stations.split(',')[0]==='start-front'&&!v.errors.length;},
+      'stationary front lens and floor recover without reload',15000);
+    await physicalPress('#pilotDispatch',true);
+    await until(async()=>{const v=await state();return v.mission==='auto'&&Number(v.speed)>.3;},'moving shortcut trip');
+    await physicalPress('#leavePilot',true);
+    assert.ok(await evaluate("!document.getElementById('pilot').open && location.hash!=='#drive' && !!document.getElementById('world').closest('body')"));
+  }
+  if(!before){
+    // Simulate context creation failing on a machine with 2D canvas and video support.
+    await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {
+      const original=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(kind,...args){
+        return /webgl/i.test(kind)?null:original.call(this,kind,...args);
+      };
+    })()`});
+    const direct=new URL(hosted?"Factory-Square.html":url,url);
+    direct.hash="drive";
+    await cdp("Page.navigate",{url:"about:blank"});
+    await cdp("Page.navigate",{url:direct.href});
+    await until(()=>evaluate("document.body?.dataset.ready==='yes'&&document.getElementById('driveFallback')?.hidden===false"),"2D driving fallback");
+    const video=await evaluate(`new Promise((resolve,reject)=>{
+      const clip=document.createElement('video');
+      clip.onloadedmetadata=()=>resolve([clip.videoWidth,clip.videoHeight]);
+      clip.onerror=()=>reject(Error('Missing round trip'));
+      clip.preload='metadata';clip.src=document.querySelector('#driveFallback a[href$=".mp4"]').href;
+    })`);
+    await physicalPress('#driveFallback a[href="#fleet"]',true);
+    await until(()=>evaluate("squareFleetInspection().active&&document.getElementById('driveFallback').hidden"),"2D dispatcher from unavailable drive");
+    if(await evaluate("!!document.getElementById('deliveryAdvanced') && !document.getElementById('deliveryAdvanced').open"))
+      await physicalPress('#deliveryAdvanced > summary',true);
+    for(const [vehicle,destination] of [['forklift','storage'],['forklift-2','shipping']]){
+      await chooseOption('fleetVehicle',vehicle);
+      await chooseOption('fleetDestination',destination);
+      assert.ok(await evaluate("!document.getElementById('fleetAssign').disabled"),'admissible route '+vehicle);
+      await physicalPress('#fleetAssign',true);
+      await until(()=>evaluate(`squareFleetInspection().history.some(job=>job.vehicle===${JSON.stringify(vehicle)} && job.to===${JSON.stringify(destination)})`),'manual order '+vehicle,8000);
+    }
+    const orders=await evaluate("squareFleetInspection().history.map(({vehicle,to,seq,run_id,mode})=>({vehicle,to,seq,run_id,mode}))");
+    record.without_webgl={map_mode:await evaluate("squareInspection().mode"),video_px:video,orders};
   }
   record.exceptions=exceptions;
 });

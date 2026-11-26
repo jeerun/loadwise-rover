@@ -574,6 +574,10 @@ def expanded_assets(archive,prefix=""):
         studio_code+=("submission/Pallet-Fleet.html","operator_ui/export_pallet_fleet.py",
                       "operator_ui/static/pallet_fleet.js","operator_ui/check_pallet_fleet.mjs")
     if prefix+"submission/Fleet-Orders.html" in archive.namelist():
+        # Earlier kits kept the first-run guide for the older desk in the source ZIP.
+        start_guide = prefix + "START_HERE.md"
+        if start_guide in archive.namelist() and b"submission/Fleet-Orders.html" in archive.read(start_guide):
+            studio_code += ("START_HERE.md", "CODEX_TEAMMATE_PROMPT.txt")
         studio_code+=("submission/Fleet-Orders.html","operator_ui/export_fleet_orders.py",
                       "operator_ui/static/pallet_orders.js","operator_ui/static/pallet_orders.css",
                       "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
@@ -1565,6 +1569,8 @@ def private_edit_evidence(archive,files):
 
 def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):
     """Join the in-browser round trip to its actual build, lighting samples and encoded video."""
+    from scripts.driver_photographs import sampled_drive_traversal
+
     receipt = json.loads(archive.read(directory + "drive.json"))
     name = directory + "onboard-drive.mp4"
     clip = archive.read(name)
@@ -1594,6 +1600,7 @@ def onboard_drive_evidence(archive, files, directory, manifest, atlas, app):
               (visit["end_x_m"]-visit["start_x_m"])*sign > 5 and
               all(s["mode"] == "auto" and s["camera"] == "onboard-"+lens and s["speed"]*sign > .25 for s in samples),
               "Wrong direction or camera in onboard trip")
+        check(sampled_drive_traversal(visit), "Moving onboard samples do not traverse the recorded aisle")
         lit = [s["optics"] for s in samples if s.get("optics") and s["optics"]["active"] and
                s["optics"]["ground"] and not s["optics"]["errors"]]
         used = {part for lighting in lit for part in lighting["stations"].split(",") if part}

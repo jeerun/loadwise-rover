@@ -20,7 +20,7 @@ const href = /^https?:/.test(target) ? new URL(target) : pathToFileURL(resolve(t
 href.searchParams.set("camera", "onboard-front");
 href.hash = "drive";
 await mkdir(out, {recursive:true});
-const receipt = {schema:"loadwise-onboard-round-trip/1", source: target, app_sha256:pageHash,
+const receipt = {schema:"loadwise-onboard-round-trip/1", source: register ? canonicalPage : target, app_sha256:pageHash,
   optics_sha256:opticsHash, width: 1280, height: 720, cameras: {}};
 
 await withBrowser(python, chrome, async ({cdp, evaluate, click, exceptions, info, onEvent}) => {

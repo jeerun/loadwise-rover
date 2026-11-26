@@ -1,7 +1,36 @@
 /* Human-driven practice in the shipping aisle. The QNX evidence owns its own poses. */
 function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,renderMap,home}) {
   const startButton=document.getElementById("takeControl");
-  if(!gl || !reg){startButton.disabled=true;startButton.title="3D driving requires WebGL. The factory plan is available.";return;}
+  if(!gl || !reg){
+    startButton.disabled=true;
+    startButton.title="3D driving needs WebGL. Use the 2D fleet map or watch the recorded drive.";
+    const notice=document.createElement("section");
+    notice.id="driveFallback";
+    notice.setAttribute("aria-labelledby","driveFallbackTitle");
+    notice.innerHTML=`<h2 id="driveFallbackTitle" tabindex="-1">Driving view unavailable</h2>
+      <p>This browser could not start 3D graphics. You can dispatch vehicles on the 2D plan or watch the onboard cameras drive the same aisle.</p>
+      <div><a href="#fleet">Open 2D fleet map</a><a href="../results/endurance-review/factory-square/driver-gallery/onboard-drive.mp4">Watch the recorded drive</a></div>`;
+    const style=document.createElement("style");
+    style.textContent=`#driveFallback{background:#172422;color:#f4f3ec;padding:clamp(1rem,3vw,1.75rem);border-left:3px solid #f7a56e}
+      #driveFallback h2{margin:0;font:600 1.35rem/1.25 system-ui,sans-serif}#driveFallback p{margin:.5rem 0;max-width:65ch}
+      #driveFallback div{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap}#driveFallback a{display:inline-flex;align-items:center;min-height:44px;color:#ffc297;text-decoration:underline}
+      #driveFallback [tabindex]:focus-visible,#driveFallback a:focus-visible{outline:2px solid #ffc297;outline-offset:2px}`;
+    document.head.append(style);
+    document.getElementById("drawing").prepend(notice);
+    const show=()=>{
+      const leaving=notice.contains(document.activeElement);
+      notice.hidden=location.hash!=="#drive";
+      if(!notice.hidden)notice.querySelector("h2").focus();
+      else if(leaving&&location.hash==="#fleet"){
+        const plan=document.getElementById("diagram");
+        plan.tabIndex=-1;
+        plan.focus({preventScroll:true});
+      }
+    };
+    show();
+    window.addEventListener("hashchange",show);
+    return;
+  }
   const dialog=document.createElement("dialog");
   dialog.id="pilot";dialog.tabIndex=-1;dialog.setAttribute("aria-labelledby","pilotTitle");
   dialog.innerHTML=`
@@ -327,6 +356,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     mode="auto";sync();
   }
   function reset(){
+    optics.retryUnavailable();
     x=door.start_x_m;y=centerY;yaw=0;speed=steer=spin=0;arrived=blocked=false;
     $("pilotDestination").value="shipping";follow.reset();photo?.reset();destinationChanged();
   }
@@ -488,7 +518,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{touch.delete(e.pointerId);b.setAttribute("aria-pressed",String(pressed(b.dataset.drive)));};
   }
   send.onclick=dispatchMission;$("pilotDestination").onchange=destinationChanged;$("resetPilot").onclick=reset;$("leavePilot").onclick=close;dialog.oncancel=e=>{e.preventDefault();close();};
-  viewer.onchange=()=>{follow.reset();sync();};
+  viewer.onchange=()=>{optics.retryUnavailable();follow.reset();sync();};
   window.squareDriveView=()=>({mode:viewer.value,...(viewer.value==="follow"?follow.inspection:
     viewer.value.startsWith("onboard-")?{...onboard.inspection,optics:optics.inspection}:{})});
   startButton.onclick=open;window.addEventListener("hashchange",()=>{if(location.hash==="#drive")open();else if(live)close(false);});

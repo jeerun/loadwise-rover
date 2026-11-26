@@ -10,6 +10,9 @@ body:has(.motor-gallery) > header {
   border-bottom-color: #3a4141;
 }
 body:has(.motor-gallery) .wordmark { letter-spacing: -.045em; }
+.skip-controls { position: absolute; z-index: 3; left: 14px; top: 8px; padding: 9px 14px;
+  background: #ffbe8d; color: #182020; transform: translateY(calc(-100% - 16px)); }
+.skip-controls:focus { transform: none; }
 body:has(.motor-gallery) .topnav { column-gap: clamp(13px, 2.1vw, 36px); }
 body:has(.motor-gallery) .topnav a { font-size: 13px; color: #d4d8d3; }
 body:has(.motor-gallery) .topnav a:hover { color: var(--lw-accent); text-decoration: underline; }
@@ -90,7 +93,7 @@ body:has(.motor-gallery) .replay h2 { font: 560 clamp(38px, 4.8vw, 86px)/1.02 va
 }
 @media (max-width: 600px) {
   body:has(.motor-gallery) > header { padding: 8px 15px 5px; row-gap: 2px; }
-  body:has(.motor-gallery) .topnav { flex-wrap: nowrap; width: 100%; max-width: 100%; overflow-x: auto; justify-content: space-between; gap: 0 12px; scrollbar-width: thin; }
+  body:has(.motor-gallery) .topnav { flex-wrap: wrap; width: 100%; justify-content: flex-start; gap: 0 12px; }
   body:has(.motor-gallery) .topnav a { flex: none; min-height: 34px; font-size: 12px; }
   .front:has(+ .motor-gallery) .intro { padding-inline: 16px; }
   .front:has(+ .motor-gallery) .strip { gap: 6px; }

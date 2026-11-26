@@ -233,7 +233,7 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
     camera.updateMatrixWorld(true);
     return {view, camera, tanH, tanV, direction:camera.getWorldDirection(new T.Vector3()),
       projection:new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
-      mesh:null, color:null, depth:null, pending:false, lastUsed:0, error:null, score:0};
+      mesh:null, color:null, depth:null, pending:false, lastUsed:0, error:null, failures:0, retryAt:0, score:0};
   });
   const loader = new T.TextureLoader();
   function workingSize(texture, limit) {
@@ -265,9 +265,23 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
       document.head.append(script);
     });
   }
-  let groundStarted=false, groundError=null;
+  // A brief loss of a photograph must not strand a driver in the geometric
+  // fallback. Bound automatic retries per view and retry only while it is wanted.
+  function failed(target, message) {
+    target.error=message;
+    target.failures++;
+    target.retryAt=target.failures<3 ? performance.now() + 1000 * target.failures ** 2 : Infinity;
+  }
+  const groundLoad={pending:false, error:null, failures:0, retryAt:0};
+  function retryUnavailable() {
+    for (const target of [groundLoad,...stations]) if (target.error) {
+      target.failures=0;target.retryAt=0;
+    }
+    dirty=true;
+  }
+  window.addEventListener("online", retryUnavailable);
   async function loadGround() {
-    groundStarted=true;
+    groundLoad.pending=true;
     let texture=null;
     try {
       const url=location.protocol==="file:" ? (await localAssets("floor")).color : new URL(ground.color,directory).href;
@@ -277,8 +291,10 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
       workingSize(texture,smallTouchScreen()?3072:ground.width);
       texture.colorSpace=T.NoColorSpace;
       texture.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
-      uniforms.groundPhoto.value=texture;uniforms.groundReady.value=1;
-    } catch (error) {texture?.dispose();groundError=String(error);}
+      uniforms.groundPhoto.value=texture;uniforms.groundReady.value=1;groundLoad.error=null;
+    } catch (error) {
+      texture?.dispose();failed(groundLoad,error instanceof Error ? error.message : "Unavailable onboard floor");
+    } finally {groundLoad.pending=false;}
   }
   async function load(station) {
     station.pending = true;
@@ -312,9 +328,9 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
       // painted from weakest to strongest; a remote sample cannot steal
       // a foreground pixel from the local pinhole.
       fill.onBeforeRender=clearLayerDepth();fill.visible=false;backdrop.add(fill);
-      Object.assign(station, {color,depth,mesh,fill});
+      Object.assign(station, {color,depth,mesh,fill,error:null,failures:0,retryAt:0});
     } catch (error) {
-      color?.dispose(); depth?.dispose(); station.error = String(error);
+      color?.dispose(); depth?.dispose(); failed(station,String(error));
     } finally {station.pending=false;dirty=true;}
   }
   function release(station) {
@@ -326,8 +342,8 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
 
   const direction = new T.Vector3();
   const lastEye = new T.Vector3(Infinity,Infinity,Infinity), lastAxis = new T.Vector3();
-  let dirty = true;
-  let ids = "", weights = [], frameCount = 0, use = 0;
+  let dirty = true, nextRetryAt=Infinity;
+  let ids = "", weights = [], wanted = [], frameCount = 0, use = 0;
   function select(active) {
     if (opticalSet.visible === active) return;
     if (active && !detail.children.length) fixtureEdges();
@@ -335,6 +351,7 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
     for (const [node,order] of foreground) node.renderOrder = active ? layer.renderOrder+1 : order;
   }
   return {
+    retryUnavailable,
     warmStart(isOpen) {
       if (navigator.connection?.saveData) return;
       function idle() {
@@ -349,10 +366,11 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
     },
     update(camera, enabled) {
       if (!enabled) {select(false);dirty=true;return;}
-      if (ground && !groundStarted) loadGround();
+      const now=performance.now();
+      if (ground && !uniforms.groundReady.value && !groundLoad.pending && now>=groundLoad.retryAt) loadGround();
       camera.getWorldDirection(direction);
-      if (!dirty && opticalSet.visible && camera.position.distanceToSquared(lastEye)<1e-12 &&
-          direction.distanceToSquared(lastAxis)<1e-12) {frameCount++;return;}
+      if (!dirty && now<nextRetryAt && camera.position.distanceToSquared(lastEye)<1e-12 &&
+          direction.distanceToSquared(lastAxis)<1e-12) {if(opticalSet.visible)frameCount++;return;}
       dirty=false;lastEye.copy(camera.position);lastAxis.copy(direction);
       use++;
       for (const station of stations) {
@@ -361,12 +379,15 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
         station.score = angle*angle / (.20+station.camera.position.distanceToSquared(camera.position));
       }
       const ordered = stations.slice().sort((a,b)=>b.score-a.score);
-      const choices = ordered.filter(s=>s.score>.0003 && !s.error);
-      const wanted = choices.slice(0,slots.length);
+      const choices = ordered.filter(s=>s.score>.0003);
+      wanted = choices.slice(0,slots.length);
+      nextRetryAt=Infinity;
       let loading = stations.filter(s=>s.pending).length;
       for (const station of wanted) {
         station.lastUsed = use;
-        if (!station.mesh && !station.pending && loading<2) {load(station);loading++;}
+        if (station.mesh || station.pending) continue;
+        if (station.retryAt>now) nextRetryAt=Math.min(nextRetryAt,station.retryAt);
+        else if (loading<2) {load(station);loading++;}
       }
       const ready = choices.filter(s=>s.mesh && s.score>=choices[0].score*0.001).slice(0,slots.length);
       select(!!ready.length);
@@ -393,8 +414,8 @@ function createSquareOnboardOptics(T, world, renderer, rig, marker, bank, record
     },
     hide() {select(false);ids="";dirty=true;},
     get inspection() {
-      const errors=stations.filter(s=>s.error).map(s=>s.error);
-      if (groundError) errors.push(groundError);
+      const errors=wanted.filter(s=>s.error).map(s=>s.error);
+      if (groundLoad.error) errors.push(groundLoad.error);
       return {active:opticalSet.visible, stations:opticalSet.visible?ids:"", weights:opticalSet.visible?weights:[], frames:frameCount,
         ground:uniforms.groundReady.value===1, errors};
     }

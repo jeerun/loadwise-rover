@@ -1,6 +1,6 @@
 # Next executable work
 
-Give a first-time driver the [public entrance](https://loadwise-factory-drive.biggersole5.chatgpt.site/) on a physical handset. Have them choose **Drive a carrier**, steer past the door jamb, select **Onboard rear**, and back into the marked bay. Observe whether they can judge distance from the floor markings, and whether loading new optical samples interrupts steering on that device. The workstation exercises desktop and touch-emulated viewports.
+Give a first-time driver the [public entrance](https://loadwise-factory-drive.biggersole5.chatgpt.site/) on a physical handset. Have them choose **Drive a carrier**, steer past the door jamb, select **Onboard rear**, and back into the marked bay. Record the handset, browser, time to the first usable view and whether the driver can judge distance at the gate. The desktop Chrome tests cover touch-emulated layouts, interrupted image requests and a device with WebGL disabled.
 
 Give a first-time operator the [delivery map](../submission/Fleet-Orders.html). Ask them to send two pallets, one to Shipping F and one to Packing D, and unload the Shipping pallet first after both have arrived. Have them use the saved shift log to identify the two vehicles and the order in which the loads reached their receivers. The automated desktop and touch-layout checks exercise this workflow. A first-time participant can reveal which labels or steps still require a presenter.
 

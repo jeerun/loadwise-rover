@@ -62,8 +62,11 @@ async function checkSaved(){
       entry=entry.replace("</head>",()=>'<style id="fleetBrand">'+brand+'</style><style id="driverShowroom">'+showroomCss+"</style></head>")
         .replace("<body>",()=>"<body>"+ident)
         .replace("<footer><span>LoadWise Rover</span>",'<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>');
-      entry=entry.replace(/<div class="intro">[\s\S]*?(?=<p class="railLink">)/,()=>intro);
-      entry=entry.replace('<section class="replay" id="shipping"',()=>showroom+'\n<section class="replay" id="shipping"');
+      const controls=entry.match(/<figure class="photo">([\s\S]*?)<p class="drivePreview">/);
+      assert.ok(controls);
+      const header=entry.indexOf('<header><a class="wordmark"'), gate=entry.indexOf('<section class="replay" id="shipping"');
+      assert.ok(header>0&&gate>header);
+      entry=entry.slice(0,header)+intro.replace("<!-- registered camera controls -->",()=>controls[1])+"\n"+showroom+"\n"+entry.slice(gate);
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
     assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
@@ -78,6 +81,11 @@ async function checkSaved(){
       assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
     }
     assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
+    assert.equal(r.landing_actions.home,"#title");
+    assert.deepEqual(r.landing_actions.keyboard,["skipControls","dispatchFleet","sendCarrier"]);
+    assert.equal(r.landing_actions.clip,rel+"driver-gallery/onboard-drive.mp4");
+    assert.equal(r.landing_actions.clip_sha256,manifest.files[r.landing_actions.clip].sha256);
+    assert.equal(r.landing_actions.all_phone_nav_visible,true);
     assert.equal(manifest.fleet_orders_application_sha256,r.fleet_operations_sha256);
     assert.deepEqual(Object.keys(r.driver_photos).sort(),["exterior","front","rear"]);
     for(const [name,row] of Object.entries(r.driver_photos)){
@@ -195,6 +203,21 @@ if(!args.includes("--check")){
       await nav();
     }
     await dist(1440,900,1,false);await nav();
+    if(proof.fleet_entry==="orders"){
+      const key=async(name,n)=>{for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key:name,code:name,windowsVirtualKeyCode:n});};
+      const keyboard=[];
+      for(const [name,n] of [["Tab",9],["Enter",13],["Tab",9]]){
+        await key(name,n);keyboard.push(await evaluate("document.activeElement.id"));
+      }
+      assert.deepEqual(keyboard,["skipControls","dispatchFleet","sendCarrier"],"Primary actions must precede the camera gallery");
+      const {home,clip}=await evaluate("({home:document.querySelector('.wordmark').getAttribute('href'),clip:document.getElementById('watchOnboard').getAttribute('href')})");
+      const movie=await fetch(origin+"/"+clip);assert.equal(movie.status,200);
+      proof.landing_actions={home,clip,keyboard,clip_sha256:sha(Buffer.from(await movie.arrayBuffer()))};
+      await dist(320,568,2,true);
+      proof.landing_actions.all_phone_nav_visible=await evaluate("[...document.querySelectorAll('.topnav a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=24})");
+      assert.equal(proof.landing_actions.all_phone_nav_visible,true);
+      await dist(1440,900,1,false);await nav();
+    }
     if(hasRackCamera)await openRackCamera("desktop");
     if(standalone.includes('id="pickTransfer"')){
       proof.pick_href=await evaluate("document.getElementById('pickTransfer').getAttribute('href')");

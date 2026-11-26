@@ -10,6 +10,8 @@ MODEL = STATIC.parents[1] / "sim/endurance-v2.json"
 OPTICS = STATIC.parents[1] / "results/endurance-review/factory-square/onboard-optics/optics.json"
 RECORDED_PILOT = "square_pilot.34fd60e.js.gz"
 RECORDED_SHA256 = "da3e02aa58d8ff0eeea63c1477adeff0397421b34f71b98806f1bec2fa4f9d0a"
+PILOT_CALL = b'installSquarePilot({T,world,gl,canvas,site,shipping,dispatch:data.dispatch,reg,renderMap:render,home:()=>$("whole").click()});'
+RECORDED_CALL = b'if(gl)' + PILOT_CALL + b'\n  else $("takeControl").disabled=true;'
 
 
 @lru_cache(maxsize=1)
@@ -22,8 +24,8 @@ def recorded_pilot():
 
 def current_practice(page):
     original = recorded_pilot()
-    if page.count(original) != 1:
-        raise ValueError("Expected the registered driving component exactly once in the factory map")
+    if page.count(original) != 1 or page.count(RECORDED_CALL) != 1:
+        raise ValueError("Expected the registered driver and its startup call exactly once in the map")
     scripts = ("square_drive_follow.js", "square_onboard_optics.js", "square_pilot.js")
     current = "\n".join((STATIC / name).read_text(encoding="utf-8") for name in scripts)
     model = json.loads(MODEL.read_bytes())
@@ -47,4 +49,4 @@ def current_practice(page):
         raise ValueError("Missing the registered onboard floor survey")
     ground = {key: capture["floor"][key] for key in ("color", "width", "height", "bounds_xy_m")}
     current = current.replace(ground_token, json.dumps(ground, separators=(",", ":"), allow_nan=False))
-    return page.replace(original, current.encode("utf-8"))
+    return page.replace(original, current.encode("utf-8")).replace(RECORDED_CALL, PILOT_CALL)

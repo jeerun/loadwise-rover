@@ -56,7 +56,10 @@ assert.deepEqual(JSON.parse(groundLiteral), ground);
 const registeredOptics = segments[0] + stationLiteral + segments[1] + groundLiteral + segments[2];
 const driver = [follow,registeredOptics,pilot].join("\n")
   .replace("/*@ONBOARD_PARTS@*/ null", () => JSON.stringify(mountParts));
-const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver));
+const install = 'installSquarePilot({T,world,gl,canvas,site,shipping,dispatch:data.dispatch,reg,renderMap:render,home:()=>$("whole").click()});';
+const legacyStartup = 'if(gl)' + install + '\n  else $("takeControl").disabled=true;';
+assert.equal(filmedText.split(legacyStartup).length, 2);
+const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver).replace(legacyStartup, () => install));
 const publishedBaseHash = sha(publishedBase);
 const routes = await readJson(source("results/endurance-v2/square-dispatch/report.json"));
 const cargoFiles = ["results/endurance-v2/mixed-floor/report.json", "results/endurance-v2/shelf/raised/trial.json"];

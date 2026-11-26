@@ -145,7 +145,18 @@ def verified_clip(folder=OUT):
                 and len(covered) == row["samples_with_optics"] >= .9 * len(samples)
                 and stations == set(row["stations"]) and len(stations) >= 2 and stations <= names,
                 f"Missing dock-to-dock optical coverage in the {lens} feed")
+        require(sampled_drive_traversal(row), f"Moving {lens} samples do not traverse the recorded aisle")
     return {DIRECTORY + "/" + file.name: file.read_bytes()}
+
+
+def sampled_drive_traversal(leg):
+    """Check one-way displacement in the measured positions of this straight-aisle film."""
+    start, end = leg["start_x_m"], leg["end_x_m"]
+    direction = 1 if end > start else -1
+    progress = [(sample["x"] - start) * direction for sample in leg["observed_states"]]
+    return (len(progress) >= 2 and progress[-1] - progress[0] > 5
+            and all(0 <= distance <= abs(end - start) for distance in progress)
+            and all(a <= b for a, b in zip(progress, progress[1:])))
 
 
 if __name__ == "__main__":

@@ -268,12 +268,15 @@ def stage(out,check,optics=None,gallery=None):
         landing = landing.replace("<body>", "<body>" + ident)
         landing = landing.replace("<footer><span>LoadWise Rover</span>",
                                   '<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>')
-        landing, count = re.subn(r'<div class="intro">.*?(?=<p class="railLink">)', lambda _: intro,
-                                 landing, flags=re.DOTALL)
-        need(count == 1, "Expected one gallery introduction with links to the fleet")
+        # Keep the registered camera selector and its native photographs in the public entrance.
+        photo = re.search(r'<figure class="photo">(.*?)<p class="drivePreview">', landing, re.DOTALL)
+        header = '<header><a class="wordmark"'
         shipping_story = '<section class="replay" id="shipping"'
-        need(landing.count(shipping_story) == 1, "Expected the recorded gate chapter")
-        landing = landing.replace(shipping_story, showroom + "\n" + shipping_story)
+        marker = "<!-- registered camera controls -->"
+        need(photo and intro.count(marker) == 1 and landing.count(header) == landing.count(shipping_story) == 1,
+             "Expected the registered landing cameras and gate chapter")
+        landing = (landing[:landing.index(header)] + intro.replace(marker, photo.group(1)) + "\n" +
+                   showroom + "\n" + landing[landing.index(shipping_story):])
         driving_photos = verified()
         driving_photos.update(verified_clip())
         files.update(driving_photos)

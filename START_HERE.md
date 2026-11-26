@@ -1,6 +1,12 @@
 # Start here
 
-Open `submission/index.html` locally in Chrome or Edge. The factory desk includes a whole-hall 3D map, separate storage and line-feed receivers, recorded QNX decisions and physical outcomes for a secured 30 kg case. A teammate can inspect it offline. [Dispatch floor](submission/index.html#floor) · [Watch the English film](submission/Factory-Transfer.mp4) · [Judge's guide](docs/JUDGES.md)
+Open the factory map and press **Send delivery**. A forklift takes the prepared 33 kg pallet to Shipping F. Choose **New order** to send a second vehicle. The map schedules the jobs in the browser using route decisions recorded on QNX. [Open the online desk](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html) · [See what QNX controls](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html)
+
+To review offline, extract the kit and open `submission/Fleet-Orders.html` in Chrome or Edge. Keep the `submission` and `results` folders side by side. At Shipping F, select a rack address to see the recorded native fork commands and the measured carton movement for that bay. [Offline fleet desk](submission/Fleet-Orders.html) · [Top-tier pickup](submission/Pallet-Rack.html?carton=F-N2-L3-B5&view=carry) · [English judge film](submission/LoadWise-Rack-Dispatch.mp4) · [Judge’s guide](docs/JUDGES.md)
+
+## Original cargo-governor study
+
+The earlier factory desk compares the measured outcomes of carrying a secured 30 kg case. [Open the original study](submission/index.html#floor) · [Watch its film](submission/Factory-Transfer.mp4)
 
 1. Select **Receiving B**, the **680 mm** deck and **offset right**. Compare the nominal rollover at 2.92 s with the payload-aware docking at 5.72 s. [Camera evidence](results/endurance-review/README.md)
 2. Open **Traffic** and compare a rolling pass with a stop and release. Both carriers delivered in each trial. The rolling pair arrived 1.76 simulated seconds sooner. [Results](results/endurance-v2/traffic/README.md) · [Watch the passing bay](results/endurance-review/passing-bay/passing-bay.mp4)
