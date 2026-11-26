@@ -11,7 +11,8 @@ import {withBrowser,until} from "./chromium.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url)),args=process.argv.slice(2);
 const arg=(k,d)=>args.includes(k)?args[args.indexOf(k)+1]:d;
 const rel="results/endurance-review/factory-square/",rawDir=path.join(root,rel,"isaac"),gallery=path.join(root,rel,"gallery");
-const out=path.resolve(arg("--out",path.join(gallery,"browser"))),stage=path.resolve(arg("--stage",path.join(root,"build/judge-online/dist")));
+const driverDir=path.join(root,rel,"driver-gallery","workstation");
+const out=path.resolve(arg("--out",args.includes("--driver-gallery")?driverDir:path.join(gallery,"browser"))),stage=path.resolve(arg("--stage",path.join(root,"build/judge-online/dist")));
 const sourceDir=path.resolve(arg("--optics",rawDir)),variantDir=path.resolve(arg("--renditions",gallery));
 const sha=b=>createHash("sha256").update(b).digest("hex"),json=async p=>JSON.parse(await readFile(p,"utf8"));
 const photo=await json(path.join(sourceDir,"camera.json")), variants=await json(path.join(variantDir,"renditions.json"));
@@ -47,6 +48,7 @@ async function checkRackCamera(record){
 }
 async function checkSaved(){
   const r=await json(path.join(out,"browser.json"));
+  if(args.includes("--driver-gallery")||out===driverDir)assert.equal(r.fleet_entry,"orders","Expected the current driver gallery receipt");
   for(const k of ["schema","html_sha256","camera_sha256","renditions_sha256","source_dimensions","lenses"])assert.deepEqual(r[k],proof[k]);
   assert.match(r.staged_index_sha256,/^[a-f0-9]{64}$/);assert.match(r.staged_manifest_sha256,/^[a-f0-9]{64}$/);
   if(lenses.length===5){
@@ -56,18 +58,43 @@ async function checkSaved(){
       const intro=(await sourceText("fleet_orders_intro.html")).trimEnd();
       const ident=(await sourceText("loadwise_ident.html")).trim();
       const brand=await sourceText("fleet_brand.css");
-      entry=entry.replace("</head>",()=>'<style id="fleetBrand">'+brand+"</style></head>")
+      const showroomCss=await sourceText("driver_showroom.css"),showroom=(await sourceText("driver_showroom.html")).trim();
+      entry=entry.replace("</head>",()=>'<style id="fleetBrand">'+brand+'</style><style id="driverShowroom">'+showroomCss+"</style></head>")
         .replace("<body>",()=>"<body>"+ident)
         .replace("<footer><span>LoadWise Rover</span>",'<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>');
       entry=entry.replace(/<div class="intro">[\s\S]*?(?=<p class="railLink">)/,()=>intro);
+      entry=entry.replace('<section class="replay" id="shipping"',()=>showroom+'\n<section class="replay" id="shipping"');
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
     assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
   }
   for(const k of lenses){const a=r.registrations[k];assert.equal(a.source_sha256,photo.views[k].sha256);assert.deepEqual(a.original,photo.dimensions);
     assert.ok(a.zoom_error_device_px<1);assert.ok(a.fit_error_px<=1);assert.ok(a.no_page_overflow);}
-  for(const [name,dim] of Object.entries({"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]})){
-    const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));assert.deepEqual(jpegSize(b),dim);}
+  if(r.fleet_entry==="orders"){
+    const catalogue=await json(path.join(root,rel,"driver-gallery/photographs.json"));
+    const manifestBytes=await readFile(path.join(out,"manifest.json")),manifest=JSON.parse(manifestBytes);
+    assert.equal(sha(manifestBytes),r.staged_manifest_sha256);
+    if(args.includes("--check")&&args.includes("--stage")){
+      assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
+    }
+    assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
+    assert.equal(manifest.fleet_orders_application_sha256,r.fleet_operations_sha256);
+    assert.deepEqual(Object.keys(r.driver_photos).sort(),["exterior","front","rear"]);
+    for(const [name,row] of Object.entries(r.driver_photos)){
+      assert.equal(row.full_sha256,catalogue.photos[name].full_sha256);
+      assert.equal(row.preview_sha256,catalogue.photos[name].preview_sha256);
+      assert.equal(row.href,name==="exterior"?rel+"driver-gallery/exterior.jpg":"submission/Factory-Square.html?camera=onboard-"+name+"#drive");
+      const file=rel+"driver-gallery/"+name;
+      assert.equal(manifest.files[file+".jpg"].sha256,row.full_sha256);
+      assert.equal(manifest.files[file+"-preview.jpg"].sha256,row.preview_sha256);
+    }
+  }
+  const screens={"desktop.jpg":[1440,900],"phone.jpg":[780,1688],"detail.jpg":[1440,900]};
+  if(r.driver_photos)screens["driver-gallery.jpg"]=[1440,900];
+  assert.deepEqual(Object.keys(r.views).sort(),Object.keys(screens).sort(),"Unexpected gallery screenshot set");
+  for(const [name,dim] of Object.entries(screens)){
+    const b=await readFile(path.join(out,name));assert.equal(r.views[name].sha256,sha(b));
+    assert.deepEqual(r.views[name].dimensions,dim);assert.deepEqual(jpegSize(b),dim);}
   assert.ok(Math.abs(r.touch_scroll_css_px)>15);assert.equal(r.drive_href,"submission/Factory-Square.html#drive");
   if(hasRackCamera)await checkRackCamera(r.rack_camera);
   if(standalone.includes('id="pickTransfer"')){
@@ -254,6 +281,26 @@ if(!args.includes("--check")){
     proof.caption_registered=await evaluate("caption.textContent.includes('10.56')||photoTitle.textContent==='Loading bay'");
     assert.ok(await evaluate("getComputedStyle(plate).objectFit==='contain' && Math.abs(plate.clientWidth/plate.clientHeight-16/9)<.01"));
     await screenshot("desktop.jpg");
+    if(proof.fleet_entry==="orders"){
+      proof.driver_photos={};
+      const items=await evaluate(`[...document.querySelectorAll('.camera-spread figure')].map(f=>({
+        href:f.querySelector('a').getAttribute('href'),preview:f.querySelector('img').getAttribute('src'),
+        full:f.querySelector('figcaption a[href$=".jpg"]').getAttribute('href')}))`);
+      assert.equal(items.length,3);
+      for(const item of items){
+        const name=path.basename(item.full,".jpg"),row={href:item.href};
+        for(const [file,field] of [[item.full,"full_sha256"],[item.preview,"preview_sha256"]]){
+          const response=await fetch(origin+"/"+file);assert.equal(response.status,200);
+          const bytes=Buffer.from(await response.arrayBuffer());
+          assert.deepEqual(jpegSize(bytes),field==="full_sha256"?[3840,2160]:name==="exterior"?[1440,810]:[960,540]);
+          row[field]=sha(bytes);assert.equal(row[field],manifest.files[file].sha256);
+        }
+        proof.driver_photos[name]=row;
+      }
+      await evaluate("document.getElementById('driverGalleryTitle').scrollIntoView();Promise.all([...document.querySelectorAll('.camera-spread img')].map(i=>i.decode()))");
+      await screenshot("driver-gallery.jpg");
+      await evaluate("window.scrollTo(0,0)");
+    }
     for(const k of lenses){
       await evaluate("document.querySelector('[data-lens="+JSON.stringify(k)+"]').click()");
       await evaluate("plate.decode()");assert.ok(await evaluate("original.href.endsWith('/"+k+".jpg')"));
@@ -282,6 +329,11 @@ if(!args.includes("--check")){
     await until(()=>evaluate("Math.abs(pan.scrollLeft-"+touch.l+")>15"),"touch moved the actual native-resolution photograph");
     proof.touch_scroll_css_px=await evaluate("pan.scrollLeft-"+touch.l);await click("close");assert.deepEqual(exceptions,[]);
   });}finally{http.closeAllConnections();http.close();}
+  if(proof.driver_photos){
+    const saved=await readFile(path.join(stage,"manifest.json"));
+    assert.equal(sha(saved),proof.staged_manifest_sha256,"Staging changed during the browser visit");
+    await writeFile(path.join(out,"manifest.json"),saved);
+  }
   await writeFile(path.join(out,"browser.json"),JSON.stringify(proof,null,2)+"\n");
 }
 await checkSaved();

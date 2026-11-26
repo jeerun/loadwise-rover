@@ -9,6 +9,24 @@ node operator_ui/check_practice_visibility.mjs .venv/Scripts/python.exe "C:/Prog
 node operator_ui/check_practice_visibility.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html"
 ```
 
+The **At the wheel** spread uses three full-resolution Isaac photographs at Shipping F tick 528 and two browser camera captures from a stopped E–F practice trip. The landing requests small previews and opens each original on demand. Run the following from the checkout on the presenter workstation. The first command uses the registered square optical scene and the Isaac installation. The remaining commands use Chrome, the project Python and the existing FFmpeg installation. The portable verification reads the selected camera records and the delivered JPEGs. [Source and photo hashes](../results/endurance-review/factory-square/driver-gallery/photographs.json)
+
+```powershell
+& "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_driver_gallery
+node operator_ui/capture_driver_gallery.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" build/driver-gallery/playable --gate
+.venv/Scripts/python.exe -m scripts.driver_photographs
+.venv/Scripts/python.exe -m scripts.driver_photographs --check
+```
+
+On a fresh checkout, the square scene can be regenerated from the original factory page at commit `7884e8ce69277d80778784958ae3f67b29f3e482`. The following Windows commands reproduce the 12,967,653-byte scene with SHA-256 `9aeeffd91e26e44e1cb07c6f04f9284b4627cbc36fa61227362a3672c712d8df`.
+
+```powershell
+New-Item -ItemType Directory -Force build/driver-gallery/optical-source | Out-Null
+git show --output=build/driver-gallery/optical-source/Factory-Square.html 7884e8ce69277d80778784958ae3f67b29f3e482:submission/Factory-Square.html
+node isaac_bridge/export_square_factory_stage.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe" build/driver-gallery/optical-source/Factory-Square.html build/driver-gallery/optical-source/rebuilt.json.gz
+& "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_driver_gallery --scene build/driver-gallery/optical-source/rebuilt.json.gz
+```
+
 For the operator desk, the UI owner edits `operator_ui/static/pallet_orders.js` and `pallet_orders.css` and runs `python -m operator_ui.export_fleet_orders`. The edition shares fleet simulation, cargo definitions and native route records with the filmed desk. Integration runs `node operator_ui/check_pallet_quick.mjs --check` and stages the online build with `python -m scripts.stage_judge_site`. [Operator desk](../submission/Fleet-Orders.html)
 
 The handoff list reads the fleet snapshot in `pallet_orders.js`. Each action addresses its own vehicle and order. `operator_ui/static/fleet_shift_log.js` builds the downloadable log from one snapshot. It preserves the guest's route sequence and run ID alongside the browser's event times and receiver inventory. To exercise a change, run `node operator_ui/check_pallet_quick.mjs PYTHON CHROME` with the actual executable paths. This visits the map, dispatches two forklifts, exercises both unloading orders and reads the files downloaded by Chrome. Keep the two-vehicle journey when changing either the quick controls or the exporter.

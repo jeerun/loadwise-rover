@@ -138,8 +138,10 @@ jobs:
           node operator_ui/check_drive_photometry.mjs --check
           python -m scripts.judge_photo_renditions --check
           node operator_ui/check_judge_gallery.mjs --check
+          python -m scripts.driver_photographs --check
           python -m scripts.stage_judge_site
           python -m scripts.stage_judge_site --check
+          node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
           python -m isaac_bridge.capture_shipping_door --check
           python -m gazebo_bridge.battery_exchange_check --check --negative
           python -m runtime.check_battery_interlock --check --negative

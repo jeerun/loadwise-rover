@@ -470,6 +470,17 @@ def expanded_assets(archive,prefix=""):
         if b"from operator_ui.practice_edition" in archive.read(prefix+"operator_ui/export_factory_square.py"):
             studio_code+=("operator_ui/practice_edition.py","operator_ui/check_practice_visibility.mjs","operator_ui/static/square_pilot.34fd60e.js.gz",
                           "operator_ui/static/square_drive_follow.js")
+        stage_builder = prefix + "scripts/stage_judge_site.py"
+        if stage_builder in archive.namelist() and b"from scripts.driver_photographs import" in archive.read(stage_builder):
+            studio_code+=("scripts/driver_photographs.py","isaac_bridge/capture_driver_gallery.py",
+                          "operator_ui/practice_shutter.mjs","operator_ui/capture_driver_gallery.mjs",
+                          "operator_ui/static/driver_showroom.html","operator_ui/static/driver_showroom.css")
+            photographs = "results/endurance-review/factory-square/driver-gallery/"
+            studio_code += tuple(photographs + name for name in (
+                "photographs.json", "exterior.jpg", "front.jpg", "rear.jpg", "exterior-preview.jpg",
+                "front-preview.jpg", "rear-preview.jpg", "reverse-angle.jpg", "sensor-rtx.jpg",
+                "workstation/browser.json", "workstation/manifest.json", "workstation/desktop.jpg", "workstation/detail.jpg",
+                "workstation/phone.jpg", "workstation/driver-gallery.jpg"))
     if prefix+"operator_ui/static/square_aisle_finish.js" in archive.namelist():
         studio_code += ("operator_ui/static/square_aisle_finish.js", "operator_ui/static/square_carrier_finish.js",
                         "operator_ui/capture_square_aisle.mjs")
@@ -1542,6 +1553,69 @@ def private_edit_evidence(archive,files):
                       "The judge-cut contact sheet differs from its six registered chapter frames")
 
 
+def driver_gallery_evidence(archive, files, folder, photo):
+    """Join the photographed vehicle and the playable cameras to their respective sources."""
+    directory = folder + "driver-gallery/"
+    workstation = directory + "workstation/"
+    catalogue = json.loads(archive.read(directory + "photographs.json"))
+    visit = json.loads(archive.read(workstation + "browser.json"))
+    manifest = json.loads(archive.read(workstation + "manifest.json"))
+    app = "submission/Fleet-Orders.html"
+    app_hash = files[app]["sha256"]
+    capture = catalogue["native_capture"]
+    browser = catalogue["browser"]
+    check(catalogue["schema"] == "loadwise-driver-photographs/1" and
+          capture["source"] == photo["views"]["carrier"]["source"] and
+          capture["source_links"] == photo["shipping_poses"] and capture["optical_physics_steps"] == 0 and
+          capture["source_photo_registration_sha256"] == files[folder + "isaac/camera.json"]["sha256"] and
+          capture["scene_sha256"] == photo["scene_sha256"], "Driver photograph differs from the recorded carrier")
+    for source, digest in capture["source_file_sha256_lf"].items():
+        check(sha(archive.read(source).replace(b"\r\n", b"\n")) == digest, "Changed optical source " + source)
+    for path_key, digest_key in (("route_report", "route_report_sha256"), ("plate_manifest", "plate_manifest_sha256")):
+        check(files[browser[path_key]]["sha256"] == browser[digest_key], "Changed driving source " + path_key)
+    check(browser["app"] == visit["fleet_href"] == app and browser["app_sha256"] == app_hash and
+          visit["fleet_entry"] == "orders" and visit["fleet_operations_sha256"] == app_hash and
+          manifest["fleet_orders_application_sha256"] == app_hash and
+          files[workstation + "manifest.json"]["sha256"] == visit["staged_manifest_sha256"] and
+          manifest["files"]["index.html"]["sha256"] == visit["staged_index_sha256"] and
+          visit["html_sha256"] == files[JUDGE_PAGE]["sha256"], "Driver gallery belongs to a different judge site")
+    views = visit["views"]
+    check(set(views) == {"desktop.jpg", "detail.jpg", "phone.jpg", "driver-gallery.jpg"}, "Driver screenshot set changed")
+    for name, view in views.items():
+        expected_size = [780, 1688] if name == "phone.jpg" else [1440, 900]
+        check(view["sha256"] == files[workstation + name]["sha256"] and view["dimensions"] == expected_size,
+              "Changed driver gallery screenshot " + name)
+    rows = catalogue["photos"]
+    check(set(rows) == set(visit["driver_photos"]) == {"exterior", "front", "rear"}, "Missing driver gallery view")
+    for name, row in rows.items():
+        inspected = visit["driver_photos"][name]
+        for field, suffix in (("full_sha256", ".jpg"), ("preview_sha256", "-preview.jpg")):
+            path = directory + name + suffix
+            check(inspected[field] == row[field] == files[path]["sha256"] == manifest["files"][path]["sha256"],
+                  "Changed staged driver photograph " + path)
+        shot = row["capture"]
+        if name == "exterior":
+            check(shot in (capture["images"]["operator-side"], capture["images"]["front-quarter"]) and
+                  shot["sha256"] == row["full_sha256"] and inspected["href"] == directory + "exterior.jpg",
+                  "Unregistered hero photograph")
+        else:
+            check(shot["lens"] == "onboard-" + name and shot["camera_state"]["link"] == "base" and
+                  shot["pose"]["routeRun"] == browser["route_run"] and int(shot["pose"]["routeSeq"]) == browser["route_seq"] and
+                  inspected["href"] == SQUARE_PAGE + "?camera=onboard-" + name + "#drive", "Wrong playable camera " + name)
+    opposite = "front-quarter" if rows["exterior"]["capture"] == capture["images"]["operator-side"] else "operator-side"
+    for name, view in (("reverse-angle", opposite), ("sensor-rtx", "onboard-front")):
+        path = directory + name + ".jpg"
+        check(catalogue["originals"][name] == capture["images"][view] and
+              files[path]["sha256"] == manifest["files"][path]["sha256"] == capture["images"][view]["sha256"],
+              "Changed separate recorded perspective " + name)
+    driving = json.loads(archive.read(folder + "practice-visibility/online/check.json"))
+    orders = json.loads(archive.read(folder + "usability/online/browser.json"))
+    check(driving["page_sha256"] == orders["page_sha256"] == app_hash and
+          driving["network"]["entry"]["manifest_file"] == orders["served"]["manifest_wrapper_sha256"] ==
+          manifest["files"][app]["sha256"] and driving["source"] == orders["served"]["requested_url"],
+          "Published operator application differs from the photographed edition")
+
+
 def square_judge_evidence(archive, files, data, photo):
     """Join the public driving practice, static photographs and optional local QNX presenter."""
     folder = "results/endurance-review/factory-square/"
@@ -1550,6 +1624,8 @@ def square_judge_evidence(archive, files, data, photo):
         return json.loads(archive.read(path))
     landing = archive.read(JUDGE_PAGE)
     page = archive.read(SQUARE_PAGE)
+    if "scripts/driver_photographs.py" in files:
+        driver_gallery_evidence(archive, files, folder, photo)
     check(b'href="Factory-Square.html#drive"' in landing and b'href="Shipping-F.html"' in landing
           and b'href="Factory-Photographs.html"' in page and b'id="takeControl"' in page,
           "The public landing page, manual controls or recorded shipping link is missing")

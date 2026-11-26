@@ -253,19 +253,28 @@ def stage(out,check,optics=None,gallery=None):
     files[page]=page_html.encode()
     # Use the same landing at the domain root without changing its #shipping anchor.
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
+    driving_photos = {}
     if orders_page in files:
+        from scripts.driver_photographs import verified
         static = ROOT/"operator_ui/static"
         intro = (static/"fleet_orders_intro.html").read_text(encoding="utf-8").rstrip()
         ident = (static/"loadwise_ident.html").read_text(encoding="utf-8").strip()
         brand = (static/"fleet_brand.css").read_text(encoding="utf-8")
         need(landing.count("<body>") == 1 and landing.count("</head>") == 1, "Expected the gallery document")
-        landing = landing.replace("</head>", f'<style id="fleetBrand">{brand}</style></head>')
+        showroom_css = (static/"driver_showroom.css").read_text(encoding="utf-8")
+        showroom = (static/"driver_showroom.html").read_text(encoding="utf-8").strip()
+        landing = landing.replace("</head>", f'<style id="fleetBrand">{brand}</style><style id="driverShowroom">{showroom_css}</style></head>')
         landing = landing.replace("<body>", "<body>" + ident)
         landing = landing.replace("<footer><span>LoadWise Rover</span>",
                                   '<footer><span>LoadWise Rover</span><a href="?intro=replay">Replay logo animation</a>')
         landing, count = re.subn(r'<div class="intro">.*?(?=<p class="railLink">)', lambda _: intro,
                                  landing, flags=re.DOTALL)
         need(count == 1, "Expected one gallery introduction with links to the fleet")
+        shipping_story = '<section class="replay" id="shipping"'
+        need(landing.count(shipping_story) == 1, "Expected the recorded gate chapter")
+        landing = landing.replace(shipping_story, showroom + "\n" + shipping_story)
+        driving_photos = verified()
+        files.update(driving_photos)
     files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
@@ -402,6 +411,9 @@ def stage(out,check,optics=None,gallery=None):
         # commands, fixtures and local materials. Keep the landing page budget intact.
         need(len(files[mixed_page])<=22*1024*1024, "Unexpected mixed-floor replay size")
         core_bytes-=len(files[mixed_page])
+    if driving_photos:
+        # Full-size images are fetched only on request; keep previews inside the core budget.
+        core_bytes -= sum(len(raw) for path, raw in driving_photos.items() if not path.endswith("-preview.jpg"))
     if ground_camera:
         # The enhanced offline workcell carries its own HDR environment and detailed factory mesh.
         # Keep it separate from the historical core budget and the five on-demand camera objects.

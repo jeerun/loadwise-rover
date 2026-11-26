@@ -3,40 +3,46 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   const startButton=document.getElementById("takeControl");
   if(!gl || !reg){startButton.disabled=true;startButton.title="3D driving requires WebGL. The factory plan is available.";return;}
   const dialog=document.createElement("dialog");
-  dialog.id="pilot";dialog.setAttribute("aria-labelledby","pilotTitle");
-  dialog.innerHTML='<div class="pilot-view"></div><header class="pilot-head"><div><small>LoadWise Rover · Browser driving practice</small><h2 id="pilotTitle">Shipping aisle</h2></div><button type="button" id="leavePilot">Factory map ↗</button></header><div class="pilot-order"><label>Deliver to <select id="pilotDestination"><option value="shipping">Shipping F</option><option value="dispatch">Dispatch E</option></select></label><button type="button" id="pilotCamera">Overhead view</button></div><footer class="pilot-console"><div class="pilot-instruments"><div><small>Ground speed</small><b id="pilotSpeed"></b></div><div><small>To bay</small><b id="pilotDistance"></b></div><button type="button" id="resetPilot">Restart</button></div><p id="pilotHint" role="status"></p><div class="pilot-touch" aria-label="Driving controls"><button data-drive="left" aria-label="Steer left">◀</button><button data-drive="right" aria-label="Steer right">▶</button><button data-drive="reverse">Reverse</button><button data-drive="brake">Brake</button><button data-drive="forward">Drive</button></div><small class="pilot-keys">W / S drive or reverse · A / D steer · Space brake</small></footer>';
-  const style=document.createElement("style");
-  style.textContent=`
-    #pilot{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#9eaeb4;color:#f2f3ed;overflow:hidden;font:500 15px/1.35 system-ui,sans-serif}
-    #pilot::backdrop{background:#20292c}#pilot .pilot-view,#pilot #world{position:absolute;inset:0;width:100%;height:100%;display:block}
-    #pilot button,#pilot select{font:inherit;min-height:42px;padding:7px 14px;cursor:pointer;border:1px solid #6a7978;border-radius:3px;background:#202b2b;color:#fff}
-    #pilot button:focus-visible,#pilot select:focus-visible{outline:3px solid #ffbf71;outline-offset:2px}
-    #pilot header,#pilot footer,#pilot .pilot-order{position:absolute;z-index:1;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
-    #pilot header{top:max(15px,env(safe-area-inset-top));display:flex;align-items:start;justify-content:space-between;gap:8px;pointer-events:none;height:auto;min-height:0;padding:0;border:0;background:transparent}
-    #pilot header div{background:#172425ed;padding:9px 16px;border-left:3px solid #ef9953}#pilot h2{margin:2px 0 0;font:bold clamp(24px,3vw,42px)/1.04 system-ui}#pilot header button{pointer-events:auto}
-    #pilot small{font:600 11px/1.25 ui-monospace,monospace;letter-spacing:.035em;color:#d8dfdb}#pilot .pilot-order{top:106px;right:auto;display:flex;align-items:center;gap:8px}
-    #pilot label{display:flex;align-items:center;gap:7px;padding-left:12px;background:#172425eb;border-radius:3px}
-    #pilot .pilot-console{bottom:max(12px,env(safe-area-inset-bottom));right:auto;max-width:calc(100% - 32px);padding:12px 15px;background:#142122f2;border-left:3px solid #eb9859}
-    #pilot .pilot-instruments{display:flex;gap:23px;align-items:center}#pilot .pilot-instruments b{display:block;color:#fff;font:650 18px ui-monospace,monospace;white-space:nowrap}
-    #pilot p{margin:8px 0;color:#fff;font-size:14px}#pilot .pilot-touch{display:flex;gap:5px;margin-bottom:6px}#pilot .pilot-touch button{touch-action:none;user-select:none;padding:7px 12px}
-    #pilot [data-drive=forward]{background:#edac67;color:#172425;border-color:#edac67;font-weight:700}#pilot [data-drive][aria-pressed=true]{background:#e7efed;color:#152122}
-    @media(max-width:600px){#pilot header{left:8px;right:8px;top:8px}#pilot header div{padding:7px 10px}#pilot header button{font-size:13px;padding:8px}#pilot header small{font-size:9px}#pilot .pilot-order{left:8px;top:76px;font-size:13px}#pilot .pilot-console{left:8px;right:8px;max-width:none}#pilot .pilot-touch button{flex:1;padding:5px}.pilot-keys{display:none}}
-    @media(max-height:470px){#pilot .pilot-order{top:78px}#pilot .pilot-console{left:auto;right:8px}#pilot .pilot-keys{display:none}}
-  `;
-  document.head.append(style);document.body.append(dialog);
+  dialog.id="pilot";dialog.tabIndex=-1;dialog.setAttribute("aria-labelledby","pilotTitle");
+  dialog.innerHTML=`
+    <div class="pilot-view"></div>
+    <header class="pilot-head">
+      <div class="pilot-title">
+        <small>LoadWise Rover <span> / </span> Browser practice</small>
+        <h2 id="pilotTitle">Shipping aisle</h2>
+      </div>
+      <div class="pilot-order">
+        <label for="pilotDestination"><small>Destination</small>
+          <select id="pilotDestination"><option value="shipping">Shipping F</option><option value="dispatch">Dispatch E</option></select>
+        </label>
+        <label for="pilotCamera"><small>Camera</small><select id="pilotCamera" aria-label="Driving camera"></select></label>
+        <button type="button" id="pilotDispatch">Send carrier</button>
+      </div>
+      <button type="button" id="leavePilot">Factory map <span aria-hidden="true">↗</span></button>
+    </header>
+    <footer class="pilot-console" aria-label="Driving instruments">
+      <div class="pilot-instruments">
+        <div><small>Speed</small><b id="pilotSpeed"><span></span> <em>m/s</em></b></div>
+        <div><small>To bay</small><b id="pilotDistance"><span></span> <em>m</em></b></div>
+      </div>
+      <div class="pilot-context">
+        <output id="pilotMission" aria-live="polite"></output>
+        <p id="pilotHint" role="status"></p>
+        <output id="pilotShot" aria-live="off" aria-label="Current camera"></output>
+      </div>
+      <div class="pilot-touch" aria-label="Driving controls">
+        <button type="button" data-drive="left" aria-label="Steer left">◀</button>
+        <button type="button" data-drive="right" aria-label="Steer right">▶</button>
+        <button type="button" data-drive="reverse">Reverse</button>
+        <button type="button" data-drive="brake">Brake</button>
+        <button type="button" data-drive="forward">Drive</button>
+      </div>
+      <button type="button" id="resetPilot">Restart</button>
+      <small class="pilot-keys"><kbd>W</kbd><kbd>S</kbd> drive &nbsp; <kbd>A</kbd><kbd>D</kbd> steer &nbsp; <kbd>Space</kbd> brake</small>
+    </footer>`;
+  document.body.append(dialog);
   const $=id=>dialog.querySelector("#"+id),view=dialog.querySelector(".pilot-view"),parent=canvas.parentNode,next=canvas.nextSibling;
-  dialog.querySelector(".pilot-head small").textContent="LoadWise Rover · Browser simulation";
-  const send=document.createElement("button");
-  send.type="button";send.id="pilotDispatch";send.textContent="Send carrier";
-  $("pilotCamera").before(send);
-  const status=document.createElement("output");status.id="pilotMission";status.setAttribute("aria-live","polite");
-  dialog.querySelector(".pilot-head div").append(status);
-  style.textContent+=`
-    #pilotDispatch{background:#edac67!important;color:#172425!important;border-color:#edac67!important;font-weight:700!important}
-    #pilotMission{display:block;color:#ffe5bf;font:600 12px/1.3 system-ui}
-    @media(max-width:600px){#pilot .pilot-order{top:91px;gap:4px;font-size:12px}#pilot .pilot-order button,#pilot .pilot-order select{padding:6px}}
-    @media(max-height:470px){#pilot .pilot-order{top:8px;left:42%;right:auto}}
-  `;
+  const send=$("pilotDispatch"),status=$("pilotMission");
   const links=reg.binds.rover,names=shipping.runs[0].poses.link_order.rover;
   const camera=new T.PerspectiveCamera(44,1,.045,115);camera.up.set(0,0,1);
   const rig=new T.Group(),marker=new T.Group(),zAxis=new T.Vector3(0,0,1),yAxis=new T.Vector3(0,1,0);
@@ -83,8 +89,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   const sun=world.children.find(o=>o.isDirectionalLight&&o.castShadow);
   const framing=sun?{position:sun.position.clone(),target:sun.target.position.clone(),camera:sun.shadow.camera.clone(),bias:sun.shadow.normalBias}:null;
   const aim=new T.Vector3(),eye=new T.Vector3();
-  const hasCameras=!!shipping.drivePhotography,shot=document.createElement("output");
-  const follow=createSquareDriveFollow(T,camera,door),viewer=document.createElement("select");
+  const hasCameras=!!shipping.drivePhotography,shot=$("pilotShot");
+  const follow=createSquareDriveFollow(T,camera,door),viewer=$("pilotCamera");
   const onboard=createSquareDriveOnboard(T,camera,wheels[names.indexOf("base")].part);
   const practiceRoof=createSquarePracticeRoof(T,reg.aisleFinish?.ceiling,site.bounds_xy_m[0]+.12);
   viewer.setAttribute("aria-label","Driving camera");
@@ -96,14 +102,198 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   viewer.add(new Option("Front detail","front"));
   const requestedCamera=new URLSearchParams(location.search).get("camera");
   if(Array.from(viewer.options).some(option=>option.value===requestedCamera))viewer.value=requestedCamera;
-  $("pilotCamera").replaceWith(viewer);viewer.id="pilotCamera";
-  style.textContent+=`
-    @media(min-width:601px) and (min-height:471px){#pilot .pilot-order{top:136px}}
-    @media(max-width:370px){#pilot[data-stick-present] .pilot-order label:first-child{font-size:0;gap:0;padding-left:0}}
+  // Install after the archived joystick stylesheet. Only this interactive driver uses this instrument panel.
+  const panelStyle=document.createElement("style");
+  panelStyle.textContent=`
+    #pilot{
+      --dash:#181a1b;--line:#454747;--muted:#b9bdbb;--signal:#ffb078;--text:#f6f5f0;
+      --edge:clamp(14px,2.4vw,38px);--display:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;
+      position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;max-width:none;max-height:none;
+      width:100%;height:100dvh;overflow:hidden;background:#828e90;color:var(--text);color-scheme:dark;
+      font:500 14px/1.35 "Segoe UI",system-ui,sans-serif
+    }
+    #pilot::backdrop{background:#181a1b}
+    html:has(#pilot[open]),body:has(#pilot[open]){overflow:hidden}
+    #pilot .pilot-view,#pilot #world{position:absolute;inset:0;display:block;width:100%;height:100%}
+    #pilot .pilot-head,#pilot .pilot-console{z-index:1;box-sizing:border-box}
+    #pilot button,#pilot select{
+      font:600 14px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:0;color:var(--text);
+      min-height:44px;padding:0 14px;background:#282a2b;border:1px solid #585a59;border-radius:5px;cursor:pointer
+    }
+    #pilot :is(button,select,.pilot-stick-pad):focus-visible{outline:3px solid #ffd6a8;outline-offset:2px}
+    #pilot button:disabled{background:#343636;color:#b9bab5;border-color:#565957;cursor:default}
+    #pilot button:active:enabled,#pilot [data-drive][aria-pressed=true]{background:#eee4ce;color:#202224}
+    #pilot small{font:600 10px/1.18 "Segoe UI",system-ui,sans-serif;letter-spacing:.095em;text-transform:uppercase;color:var(--muted)}
+    #pilot[data-stick-present] .pilot-head{
+      position:absolute;inset:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+      align-items:center;gap:clamp(16px,2.6vw,46px);width:100%;height:auto;min-height:0;
+      padding:max(11px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) 12px max(var(--edge),env(safe-area-inset-left));
+      border:0;border-bottom:1px solid #454746;background:var(--dash)
+    }
+    #pilot[data-stick-present] .pilot-head div{max-width:none;margin:0;padding:0;background:none;border:0}
+    #pilot .pilot-title small{display:block;color:#d8d9d3;font-size:10px;letter-spacing:.085em}
+    #pilot .pilot-title small span{color:var(--signal);padding:0 5px}
+    #pilot[data-stick-present] .pilot-head h2{
+      margin:2px 0 0;color:var(--text);font:600 clamp(26px,2.15vw,36px)/.98 var(--display);letter-spacing:.006em;white-space:nowrap
+    }
+    #pilot[data-stick-present] .pilot-order{position:static;display:flex;align-items:stretch;justify-content:start;gap:8px}
+    #pilot[data-stick-present] .pilot-order label{
+      position:relative;display:block;min-width:0;border-radius:5px;padding:0;background:#252728
+    }
+    #pilot[data-stick-present] .pilot-order label small{
+      display:block;position:absolute;top:6px;left:12px;font-size:9px;color:#c5c8c3;pointer-events:none
+    }
+    #pilot[data-stick-present] .pilot-order label::after{
+      content:"";position:absolute;right:13px;top:calc(50% - 4px);width:6px;height:6px;
+      border:solid #d1d3ce;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none
+    }
+    #pilot[data-stick-present] .pilot-order select{
+      width:100%;height:46px;min-height:44px;padding:14px 30px 2px 11px;appearance:none;color:var(--text);
+      font-size:14px;background:transparent;border:1px solid #515554
+    }
+    #pilot .pilot-order option{background:#252728;color:#fff}
+    #pilot[data-stick-present] .pilot-order #pilotDispatch{
+      align-self:stretch;min-width:112px;min-height:44px;padding:0 15px;background:var(--signal);
+      border-color:var(--signal);color:#24190f;font-weight:700
+    }
+    #pilot[data-stick-present] .pilot-order #pilotDispatch:disabled{color:#bfc1bc;background:#373a39;border-color:#565957}
+    #pilot[data-stick-present] #leavePilot{background:transparent;border-color:transparent;min-height:44px;padding:0 4px}
+    #pilot #leavePilot span{margin-left:5px;color:var(--signal)}
+    #pilot[data-stick-present] .pilot-console{
+      --stick-size:88px;position:absolute;inset:auto 0 0;display:grid;width:auto;max-width:none;height:auto;min-height:0;
+      grid-template-columns:auto auto minmax(140px,1fr) auto auto;grid-template-rows:auto auto;
+      grid-template-areas:"stick instruments context touch reset" "stick instruments context keys keys";
+      justify-content:stretch;align-items:center;column-gap:clamp(16px,2vw,36px);row-gap:4px;
+      padding:10px max(var(--edge),env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+      border:0;border-top:1px solid #50524f;border-radius:0;background:var(--dash);box-shadow:none;pointer-events:auto
+    }
+    #pilot[data-stick-present] .pilot-stick-module{align-self:center;display:grid;place-items:center;gap:0;padding:0;background:none;border:0}
+    #pilot .pilot-stick-pad{
+      --knob:33px;border:1px solid #62645f;
+      background:radial-gradient(circle,#2b2d2b 0%,#252725 55%,#393c39 56%,#202221 59%,#1d1f1e 69%,#575b56 71%,#252725 73%);
+      box-shadow:inset 0 1px 2px #aaa99d3b,0 2px 4px #08090973
+    }
+    #pilot .stick-track{border-color:#78796f52}
+    #pilot .stick-mark{font:700 8px/1 "Segoe UI",sans-serif;color:#d4d7cf}
+    #pilot .stick-fwd,#pilot .pilot-stick-pad[data-active=true] .stick-mark{color:var(--signal)}
+    #pilot .stick-caption{display:none}
+    #pilot .pilot-stick-pad[data-active=true]{border-color:var(--signal)}
+    #pilot .pilot-stick-pad [data-stick-knob]{background:linear-gradient(145deg,#8b8d83,#484b47 14%,#272925 47%,#464943)}
+    #pilot .pilot-stick-pad [data-stick-knob] i{background:repeating-linear-gradient(145deg,#393c37 0 1px,#30322e 1px 3px)}
+    #pilot[data-stick-present] .pilot-instruments{
+      display:flex;align-self:center;align-items:start;justify-content:start;gap:clamp(16px,2vw,34px);
+      padding:0 clamp(16px,2.4vw,38px) 0 0;border:0;border-right:1px solid var(--line);border-radius:0;background:none
+    }
+    #pilot[data-stick-present] .pilot-instruments small{display:block;margin:0 0 3px;font-size:10px;color:var(--muted)}
+    #pilot[data-stick-present] .pilot-instruments b{
+      display:block;font:600 clamp(29px,2.8vw,46px)/1 var(--display);font-variant-numeric:tabular-nums;
+      letter-spacing:0;white-space:nowrap;color:var(--text)
+    }
+    #pilot .pilot-instruments em{font:500 12px/1 "Segoe UI",sans-serif;color:#c3c6c1}
+    #pilot .pilot-context{grid-area:context;min-width:0}
+    #pilot #pilotMission{display:block;color:#f7f7f2;font:650 15px/1.25 "Segoe UI",sans-serif;letter-spacing:-.01em}
+    #pilot #pilotMission::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--signal);vertical-align:.1em}
+    #pilot[data-mission=auto] #pilotMission::before,#pilot[data-mission=docked] #pilotMission::before{background:#a5c7aa}
+    #pilot[data-stick-present] #pilotHint{
+      min-height:0;margin:4px 0 0;padding:0;color:#d5d6d1;background:none;font:400 13px/1.32 "Segoe UI",sans-serif
+    }
+    #pilot #pilotShot{display:block;margin:4px 0 0;font:500 11px/1.2 "Segoe UI",sans-serif;color:#bec2bf}
+    #pilot[data-camera=follow]:not([data-reversing=true]) #pilotShot,
+    #pilot:is([data-camera=front],[data-camera=overhead],[data-camera^=onboard-]) #pilotShot{display:none}
+    #pilot[data-stick-present] .pilot-touch{justify-content:end;align-self:end;gap:6px;margin:0;padding:0;background:none}
+    #pilot[data-stick-present] .pilot-touch button,#pilot[data-stick-present] #resetPilot{
+      flex:0 0 auto;min-width:44px;min-height:44px;padding:0 13px;border-radius:5px;font-size:13px
+    }
+    #pilot[data-stick-present] .pilot-touch [data-drive=brake]{
+      background:#e9e6dc;border:1px solid #e9e6dc;color:#252725;font-weight:700
+    }
+    #pilot[data-stick-present] .pilot-touch [data-drive=brake][aria-pressed=true]{background:var(--signal);border-color:var(--signal)}
+    #pilot[data-stick-present] #pilotStickButtons,#pilot[data-stick-present] #resetPilot{
+      color:#e5e6df;background:transparent;border-color:#585a59
+    }
+    #pilot[data-stick-present] #resetPilot{grid-area:reset;align-self:end;justify-self:end}
+    #pilot[data-stick-present] #pilotStickButtons[aria-expanded=true]{color:var(--signal);border-color:var(--signal)}
+    #pilot[data-stick-present] .pilot-keys{
+      display:block;align-self:start;text-align:right;letter-spacing:0;text-transform:none;color:#bfc3bd;font-size:11px;font-weight:400
+    }
+    #pilot .pilot-keys kbd{font:600 10px/1 "Segoe UI",sans-serif;color:#eeeee8}
+    #pilot .pilot-keys kbd+kbd{margin-left:3px}
+    @media(hover:hover){
+      #pilot button:hover:enabled,#pilot .pilot-order select:hover{border-color:#c6c6b9}
+      #pilot[data-stick-present] #leavePilot:hover{color:var(--signal)}
+      #pilot[data-stick-present] .pilot-order #pilotDispatch:hover:enabled{background:#ffc095}
+    }
+    @media(max-width:820px){
+      #pilot[data-stick-present] .pilot-console{--stick-size:76px;column-gap:12px}
+      #pilot[data-stick-present] .pilot-instruments{gap:12px;padding-right:12px}
+      #pilot[data-stick-present] .pilot-keys{display:none}
+      #pilot[data-stick-present] .pilot-console{grid-template-rows:auto;grid-template-areas:"stick instruments context touch reset"}
+      #pilot[data-stick-present] .pilot-touch,#pilot[data-stick-present] #resetPilot{align-self:center}
+    }
+    @media(max-width:650px){
+      #pilot{--edge:12px}
+      #pilot[data-stick-present] .pilot-head{grid-template-columns:1fr auto;row-gap:9px;padding-top:max(9px,env(safe-area-inset-top));padding-bottom:9px}
+      #pilot[data-stick-present] .pilot-title small{display:block;font-size:9px}
+      #pilot[data-stick-present] .pilot-head h2{font-size:27px}
+      #pilot[data-stick-present] #leavePilot{grid-column:2;grid-row:1;min-height:44px;font-size:13px}
+      #pilot[data-stick-present] .pilot-order{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(86px,.95fr);gap:5px}
+      #pilot[data-stick-present] .pilot-order label small{top:5px;left:8px;font-size:9px}
+      #pilot[data-stick-present] .pilot-order label::after{right:9px;width:5px;height:5px}
+      #pilot[data-stick-present] .pilot-order select{font-size:13px;height:44px;padding:13px 19px 1px 7px}
+      #pilot[data-stick-present] .pilot-order #pilotDispatch{min-width:0;padding:0 6px;font-size:13px}
+      #pilot[data-stick-present] .pilot-console{
+        --stick-size:88px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto;row-gap:0;column-gap:12px;
+        grid-template-areas:"context context context" "stick instruments reset" "stick touch touch";
+        padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom))
+      }
+      #pilot .pilot-context{margin:0 0 5px;padding:0 0 6px;border-bottom:1px solid var(--line)}
+      #pilot #pilotMission{display:inline;font-size:13px}
+      #pilot[data-stick-present] #pilotHint,#pilot #pilotShot{display:inline;margin:0 0 0 5px;font-size:12px;line-height:1.25}
+      #pilot[data-stick-present] .pilot-instruments{border:0;padding:0;gap:16px;align-self:center}
+      #pilot[data-stick-present] .pilot-instruments small{margin-bottom:1px;font-size:9px}
+      #pilot[data-stick-present] .pilot-instruments b{font-size:29px}
+      #pilot[data-stick-present] .pilot-touch{align-self:center;justify-content:start;gap:5px}
+      #pilot[data-stick-present] #resetPilot{padding:0 6px;font-size:12px;border-color:transparent}
+      #pilot[data-stick-present] .pilot-touch button{font-size:13px;padding:0 9px}
+    }
+    @media(max-width:355px){
+      #pilot{--edge:8px}
+      #pilot[data-stick-present] .pilot-title small{font-size:8px;letter-spacing:.04em}
+      #pilot[data-stick-present] .pilot-console{--stick-size:75px;column-gap:8px}
+      #pilot[data-stick-present] .pilot-instruments{gap:8px}
+      #pilot[data-stick-present] .pilot-instruments b{font-size:25px}
+      #pilot[data-stick-present] .pilot-order select,#pilot[data-stick-present] .pilot-order #pilotDispatch{font-size:12px}
+    }
+    @media(orientation:landscape) and (max-height:470px) and (min-width:480px){
+      #pilot{--edge:10px}
+      #pilot[data-stick-present] .pilot-head{grid-template-columns:1fr auto auto;gap:8px;padding-block:3px}
+      #pilot[data-stick-present] .pilot-head .pilot-title small{display:none}
+      #pilot[data-stick-present] .pilot-head h2{font-size:22px}
+      #pilot[data-stick-present] .pilot-order{display:flex;grid-area:auto;gap:4px}
+      #pilot[data-stick-present] .pilot-order select{height:44px;font-size:12px;padding-right:20px}
+      #pilot[data-stick-present] .pilot-order #pilotDispatch{min-width:0;padding:0 6px;font-size:12px}
+      #pilot[data-stick-present] #leavePilot{grid-area:auto;font-size:12px}
+      #pilot[data-stick-present] .pilot-console{
+        --stick-size:58px;grid-template-columns:auto auto minmax(90px,1fr) auto auto;grid-template-rows:auto;
+        grid-template-areas:"stick instruments context touch reset";gap:8px;padding-block:4px
+      }
+      #pilot .pilot-stick-pad{--knob:23px}
+      #pilot .stick-mark{font-size:6px}
+      #pilot[data-stick-present] .pilot-instruments{padding:0 8px 0 0;gap:8px;border:0}
+      #pilot[data-stick-present] .pilot-instruments b{font-size:23px}
+      #pilot .pilot-context{align-self:center;border:0;padding:0;margin:0}
+      #pilot #pilotMission{display:block;font-size:12px}
+      #pilot[data-stick-present] #pilotHint,#pilot #pilotShot{display:block;margin:2px 0 0;font-size:11px}
+      #pilot[data-stick-present] .pilot-touch{justify-content:end;gap:2px}
+      #pilot[data-stick-present] .pilot-touch button,#pilot[data-stick-present] #resetPilot{min-width:44px;padding:0 5px;font-size:12px}
+      #pilot[data-stick-buttons=true] .pilot-console{grid-template-columns:auto auto minmax(0,1fr) minmax(120px,26vw) auto}
+    }
+    @media(forced-colors:active){
+      #pilot .pilot-stick-pad,#pilot .stick-track,#pilot [data-stick-knob]{border:1px solid ButtonText}
+      #pilot .pilot-order label::after{border-color:ButtonText}
+    }
   `;
-  shot.id="pilotShot";shot.setAttribute("aria-label","Current camera");
-  Object.assign(shot.style,{display:"block",color:"#eadbc6",font:"600 11px/1.4 ui-monospace, monospace",marginTop:"3px"});
-  dialog.querySelector(".pilot-head div").append(shot);
+  document.head.append(panelStyle);
   let photo=null,x,y,yaw,speed,steer,spin,goal,arrived,blocked,raf=0,last=0,previous=[],oldRatio,canvasWasHidden,inertRoute=[],live=false;
   let mode="ready",route=null,routeIndex=0,requestNumber=0;
   function manualInput(){if(!arrived){if(mode==="requesting")requestNumber++;mode="manual";}}
@@ -203,7 +393,8 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     }
     if(sun){sun.target.position.set(x,y,.35);sun.position.copy(framing.position).sub(framing.target).add(sun.target.position);}
     const dist=Math.hypot(x-goal,y-centerY);
-    $("pilotSpeed").textContent=Math.abs(speed).toFixed(2)+" m/s";$("pilotDistance").textContent=dist.toFixed(2)+" m";
+    $("pilotSpeed").firstElementChild.textContent=Math.abs(speed).toFixed(2);
+    $("pilotDistance").firstElementChild.textContent=dist.toFixed(2);
     const hint=arrived?"Docked. Select the other bay for a return delivery.":blocked?"Aisle boundary. Use the joystick to move back into the lane.":
       mode==="requesting"?"Waiting for the QNX presenter.":mode==="auto"?(route.mode==="LIVE_QNX"?"Route granted by the local QNX guest.":"Following the recorded QNX route.")+" Steer to take over.":mode==="held"?"No admitted aisle route for this destination.":
       mode==="paused"?"Carrier paused. Send it again or take control.":mode==="ready"?"Choose a bay and send the carrier.":"Use the joystick or keys to drive. Brake at the marked bay.";
@@ -231,7 +422,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
         "onboard-front":"Onboard · facing forward","onboard-rear":"Onboard · facing rearward",
         loading:photo?.error?"Follow camera · floor cameras unavailable":"Preparing floor cameras…"}[id];
       if(shot.textContent!==note)shot.textContent=note||"Floor camera";
-      Object.assign(dialog.dataset,{camera:id,cinemaFrames:String(photo?.rendered||0),
+      Object.assign(dialog.dataset,{camera:id,reversing:String(speed<-.06),cinemaFrames:String(photo?.rendered||0),
         sceneDepth:String(!!plate&&photo.depthOcclusion),shopLighting:String(!!plate&&photo.probeReady),
         subjectSurface:String(!!plate&&photo.subjectReady)});
     }
@@ -244,7 +435,7 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
     if(sun){Object.assign(sun.shadow.camera,{left:-5.2,right:5.2,top:5.2,bottom:-5.2});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.004;}
     if(hasCameras&&!photo)photo=createSquareDriveCamera({T,renderer:gl,world,rig,shipping,marker,shoot:shipping.drivePhotography,
       baseURL:new URL("../results/endurance-review/factory-square/drive-plates/",location.href).href});
-    view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);$("leavePilot").focus({preventScroll:true});
+    view.append(canvas);dialog.showModal();rig.visible=marker.visible=true;reset();last=performance.now();raf=requestAnimationFrame(frame);dialog.focus({preventScroll:true});
   }
   // The fleet closes during the button's capture phase. Remember the workspace that launched practice.
   let returnToFleet=location.hash==="#drive"&&document.body.classList.contains("fleetEdition");
@@ -265,10 +456,25 @@ function installSquarePilot({T,world,gl,canvas,site,shipping,dispatch,reg,render
   }
   document.addEventListener("keydown",e=>{if(!live||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.code==="Escape"){e.preventDefault();close();return;}
+    if(e.target.tagName==="BUTTON"&&(e.code==="Space"||e.code==="Enter")){
+      const control=e.target.dataset.drive;
+      if(control){
+        e.preventDefault();manualInput();touch.set(e.code,control);e.target.setAttribute("aria-pressed","true");
+      }
+      return;
+    }
     if(e.target.tagName==="SELECT"&&!(e.target===viewer&&["KeyW","KeyA","KeyS","KeyD"].includes(e.code)))return;
-    if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();manualInput();keys.add(e.code);if(e.code==="Space"&&e.target.tagName==="BUTTON")e.target.blur();}
+    if(e.code==="KeyR"){e.preventDefault();reset();return;}if(bindings[e.code]){e.preventDefault();e.stopPropagation();manualInput();keys.add(e.code);}
   },true);
-  document.addEventListener("keyup",e=>{if(live&&bindings[e.code]){keys.delete(e.code);e.preventDefault();}},true);
+  document.addEventListener("keyup",e=>{
+    if(!live)return;
+    const control=touch.get(e.code);
+    if(control){
+      touch.delete(e.code);dialog.querySelector('[data-drive="'+control+'"]').setAttribute("aria-pressed",String(pressed(control)));
+      e.preventDefault();
+    }
+    if(keys.delete(e.code))e.preventDefault();
+  },true);
   const suspend=()=>{if(live){clearControls();if(mode==="auto"||mode==="requesting"){requestNumber++;mode="paused";}speed=0;sync();last=performance.now();}};
   window.addEventListener("blur",suspend);document.addEventListener("visibilitychange",()=>{if(document.hidden)suspend();});
   for(const b of dialog.querySelectorAll("[data-drive]")){

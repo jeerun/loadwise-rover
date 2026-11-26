@@ -57,6 +57,8 @@ Select **Onboard front** to look outward from the scanner housing. Select **Onbo
 
 **Floor cameras** follows the trip from the registered Dispatch, Gate and Dock photographs. Isaac depth images let the scene geometry in each exposure obscure parts of the moving rover. **Overhead** shows the placement in the aisle. **Front detail** looks back at the rover from outside. For offline driving, keep the shipped `results` directory next to `submission` so the photographic views can read their local assets. The archived `Factory-Square.html` in the kit reproduces the original driving film.
 
+**At the wheel** on the public landing shows the 30 kg carrier at the recorded Shipping F gate crossing. Open either exterior angle at 3840 × 2160. The two smaller photographs open playable front and rear views. **4K still** opens the actual browser photograph. **Recorded pose in RTX** opens a separate Isaac rendering through the front lens at the Gazebo pose. The browser and physics recordings each have their own pose and command identity. [Open the driving gallery](https://loadwise-factory-drive.biggersole5.chatgpt.site/#driverGalleryTitle)
+
 ## Reproduce the Shipping F rack camera
 
 From the repository root, use the project Python to verify the archived 4K shutter and rebuild its offline selector. Keep the `submission` and `results` directories adjacent so the page can open the original JPEG. Open `submission/Shipping-Rack-Camera.html` directly in a browser.

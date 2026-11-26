@@ -171,6 +171,10 @@ def verify_recorded_trials(extracted, scratch):
             subprocess.run(["node","operator_ui/check_twin_lifts.mjs",option],cwd=extracted,check=True)
     if (extracted / "scripts/judge_photo_renditions.py").is_file():
         subprocess.run([sys.executable,"-m","scripts.judge_photo_renditions","--check"],cwd=extracted,check=True)
+    if (extracted / "scripts/driver_photographs.py").is_file():
+        subprocess.run([sys.executable, "-m", "scripts.driver_photographs", "--check"], cwd=extracted, check=True)
+        subprocess.run(["node", "operator_ui/check_judge_gallery.mjs", "--check", "--driver-gallery"],
+                       cwd=extracted, check=True)
     if (extracted / "scripts/judge_drive_assets.py").is_file():
         for module in ("scripts.judge_drive_assets","isaac_bridge.capture_square_drive_plates"):
             subprocess.run([sys.executable,"-m",module,"--check"],cwd=extracted,check=True)
