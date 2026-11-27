@@ -11,12 +11,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from operator_ui.export_freight_loading import digest, require, unpack_page
+from gazebo_bridge.check_twin_mobile_pick import BAYS, WHEELS, document
 
 ARCHIVE = ROOT / "results/endurance-v2/twin-mobile-pick"
 OPTICS = ROOT / "results/endurance-review/twin-mobile-pick"
 PAGE = ROOT / "submission/Twin-Mobile-Pick.html"
 TEMPLATE = ROOT / "operator_ui/static/twin_mobile_pick.html"
 FIELDS = ["x_m", "y_m", "yaw_rad", "pallet_x_m", "pallet_y_m", "bottom_m", "drive_n", "mast_n", "phase"]
+CONTACTS = ("left", "right", "ground")
 
 
 def read_json(path):
@@ -42,20 +44,45 @@ def build_case(name, expected_case, audit):
     require(view["sha256"] == digest(cameras/view["file"]) == web["source_sha256"] and
             web["sha256"] == digest(cameras/web["file"]) and [web["width"],web["height"]] == [1440,810],
             "Unregistered optical preview")
-    wire = json.loads(gzip.decompress((folder/"wire.json.gz").read_bytes()))
+    for file in ("actuation.json.gz", "contact-packets.json.gz"):
+        require(digest(folder/file) == trial["files"][file], "Changed physical source " + file)
+    wire = document(folder/"wire.json.gz")
+    applied = document(folder/"actuation.json.gz")
+    stride = round(trial["control_s"] / trial["step_s"])
+    require(math.isclose(stride * trial["step_s"], trial["control_s"]) and
+            len(applied["rows"]) == trial["physics_steps"] == trial["samples"] * stride and
+            applied["columns"][:2] == ["iteration", "source_seq"], "Invalid actuation timebase")
+    wheel_columns = {bay: [applied["columns"].index(f"{bay}_wheel_{wheel}_nm") for wheel in WHEELS] for bay in BAYS}
+    mast_columns = {bay: applied["columns"].index(f"{bay}_mast_n") for bay in BAYS}
     rows, starts = [], {}
     with (folder/"trace.csv").open(encoding="utf8", newline="") as stream:
         for i, (trace, packet) in enumerate(zip(csv.DictReader(stream), wire, strict=True)):
             seq, t = int(trace["seq"]), float(trace["time_s"])
             cmd = packet["command"].split()
+            request = packet["request"].split()
             require(seq == packet["seq"] == i+1 and math.isclose(t, seq*trial["control_s"]) and
                     cmd[:4] == ["LWTM1","C",run_id,str(seq)] and len(cmd) == 14, "Mismatched paired command")
-            sample = {"seq":seq, "t":t, "command":packet["command"]}
-            for j, bay in enumerate(("a", "b")):
+            require(len(request) == 29 and request[:4] == ["LWTM1",run_id,trial["world_sha256"],str(seq)] and
+                    math.isclose(float(request[4]), t), "Mismatched paired observation")
+            # The bridge applies the new command in the same pre-update callback that receives it.
+            iteration = seq * stride
+            effort = applied["rows"][iteration - 1]
+            require(effort[:2] == [iteration, seq], "Applied effort belongs to a different decision")
+            sample = {"seq":seq, "t":t, "iteration":iteration, "command":packet["command"]}
+            for j, bay in enumerate(BAYS):
                 state = {k:float(trace[bay+"_"+k]) for k in FIELDS if k != "phase"}
                 state["phase"] = trace[bay+"_phase"]
                 require(state["phase"] == cmd[4+j*5] and [state["drive_n"],state["mast_n"]] ==
                         list(map(float,cmd[7+j*5:9+j*5])), "Published actuation diverges from native reply")
+                flags = [trace[f"{bay}_{kind}"] for kind in CONTACTS]
+                require(flags == request[14+12*j:17+12*j] and all(bit in ("0","1") for bit in flags),
+                        "Recorded pallet contact differs from the native observation")
+                state["contact"] = {kind: bit == "1" for kind, bit in zip(CONTACTS, flags)}
+                torques = [effort[column] for column in wheel_columns[bay]]
+                require(len(set(torques)) == 1 and math.isfinite(torques[0]) and
+                        effort[mast_columns[bay]] == state["mast_n"], "Invalid applied wheel or mast effort")
+                state["wheel_nm"] = torques[0]
+                state["applied_mast_n"] = effort[mast_columns[bay]]
                 sample[bay] = state
             starts.setdefault(sample["a"]["phase"], i)
             rows.append(sample)
@@ -67,6 +94,7 @@ def build_case(name, expected_case, audit):
     for (left, top), (right, bottom) in bounds.values():
         require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, "Truck label lies outside the recorded image")
     return dict(run_id=run_id, guest=session["guest_identity"], world=trial["files"]["world.sdf"], poses=trial["files"]["poses.json.gz"],
+                contacts_sha256=trial["files"]["contact-packets.json.gz"], actuation_sha256=trial["files"]["actuation.json.gz"],
                 wire=trial["files"]["wire.json.gz"], trace=trial["files"]["trace.csv"], elf=session["guest_elf_sha256"],
                 starts=starts, rows=rows, lanes=audit["lanes"], overlap=audit["simultaneous_loaded_reverse_s"],
                 shutter=shutter, bounds=bounds, picture=web["sha256"], camera_sha256=digest(cameras/"camera.json"),
@@ -82,7 +110,7 @@ def render():
     require(cases["aligned"]["shutter"] == cases["offset"]["shutter"] and cases["aligned"]["elf"] == cases["offset"]["elf"]
             and cases["aligned"]["run_id"] != cases["offset"]["run_id"], "Cases require common shutter, law and distinct runs")
     record = dict(cases=cases, period=plan["control_s"], seconds=plan["duration_s"], lanes=plan["lanes_y_m"],
-                  load_kg=plan["palletized_mass_kg"], offset_m=plan["second_pallet_offset_m"],
+                  load_kg=plan["palletized_mass_kg"], offset_m=plan["second_pallet_offset_m"], contact_memory_s=plan["contact_memory_s"],
                   place_x=plan["pallet_x_m"]-plan["pick_x_m"]+plan["setdown_x_m"],
                   pickup_x=plan["pallet_x_m"], acceptance_sha256=report["acceptance_sha256"])
     compressed = gzip.compress(json.dumps(record, separators=(",",":"), allow_nan=False).encode(), mtime=0)

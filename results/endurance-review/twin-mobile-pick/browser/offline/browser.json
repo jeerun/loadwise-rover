@@ -1,6 +1,6 @@
 {
-  "schema": "loadwise-mobile-pair-browser/2",
-  "page_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
+  "schema": "loadwise-mobile-pair-browser/3",
+  "page_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
   "source": "submission/Twin-Mobile-Pick.html",
   "views": {
     "desktop": {
@@ -15,9 +15,39 @@
           "run": "twin-mobile-5bf543319a7f46cd",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nGazebo solver contacts 1c6385a7164b4ffd85127a5478a9f851638f883adce40d519dac7f0edc7c65b7\nGazebo actuation 03ee197a4ff727a685bd2aac10bb42a5eabebd5380f0de5ca74d52e0b34bbde8\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=aligned&sample=720&run=twin-mobile-5bf543319a7f46cd",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -74,9 +104,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -133,9 +193,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "5.21 s",
           "range": "520",
+          "inspection": {
+            "stamp": "Sample 521 · 5.21 s",
+            "search": "?case=offset&sample=521&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5210. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-2.62 N·m",
+                "341.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -180,6 +270,91 @@
             ]
           ]
         },
+        "inspectPlaying": {
+          "key": "offset",
+          "index": 530,
+          "seq": 531,
+          "t": 5.3100000000000005,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 531 · 5.31 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 531 CARRY -0.20000000000000001 0.20000000000000001 -65.922342215778386 381.15663563009497 OFFSET_HOLD -3.4479923030700822e-20 0 0.0030879130885342419 58.839899999998934\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "5.31 s",
+          "range": "530",
+          "inspection": {
+            "stamp": "Sample 531 · 5.31 s",
+            "search": "?case=offset&sample=531&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5310. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-1.32 N·m",
+                "381.2 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 180 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "36.67486",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "180.0 mm",
+              "-65.9 N",
+              "381.2 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
         "parked": {
           "key": "offset",
           "index": 1464,
@@ -188,9 +363,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "14.65 s",
           "range": "1464",
+          "inspection": {
+            "stamp": "Sample 1465 · 14.65 s",
+            "search": "?case=offset&sample=1465&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 14650. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Parked"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.07 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -243,9 +448,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "25.00 s",
           "range": "2499",
+          "inspection": {
+            "stamp": "Sample 2500 · 25.00 s",
+            "search": "?case=offset&sample=2500&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 25000. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Parked"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -298,9 +533,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "0.01 s",
           "range": "0",
+          "inspection": {
+            "stamp": "Sample 1 · 0.01 s",
+            "search": "?case=offset&sample=1&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 10. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Clear",
+                "Checking"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Clear",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -353,9 +618,561 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.6843162625987469,
+              "y": 0.2700444928720603
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "sharedPlan": {
+          "key": "offset",
+          "index": 530,
+          "seq": 531,
+          "t": 5.3100000000000005,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 531 · 5.31 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 531 CARRY -0.20000000000000001 0.20000000000000001 -65.922342215778386 381.15663563009497 OFFSET_HOLD -3.4479923030700822e-20 0 0.0030879130885342419 58.839899999998934\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "5.31 s",
+          "range": "530",
+          "inspection": {
+            "stamp": "Sample 531 · 5.31 s",
+            "search": "?case=offset&sample=531&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5310. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-1.32 N·m",
+                "381.2 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 180 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "36.67486",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "180.0 mm",
+              "-65.9 N",
+              "381.2 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "sharedShutter": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.6843162625987469,
+              "y": 0.2700444928720603
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "beforeContact": {
+          "key": "offset",
+          "index": 392,
+          "seq": 393,
+          "t": 3.93,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 393 · 3.93 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 393 LIFT 0.60999999999999999 0.027000000000000007 -2.0784999398296593 70.007096450729478 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839900000000235\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "3.93 s",
+          "range": "392",
+          "inspection": {
+            "stamp": "Sample 393 · 3.93 s",
+            "search": "?case=offset&sample=393&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 3930. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Lifting"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-0.04 N·m",
+                "70.0 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Lifting",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "142.00000",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Lift",
+              "0.0 mm",
+              "-2.1 N",
+              "70.0 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "atContact": {
+          "key": "offset",
+          "index": 393,
+          "seq": 394,
+          "t": 3.94,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 394 · 3.94 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 394 LIFT 0.60999999999999999 0.028500000000000008 -0.3435616629334442 225.84627667737541 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839900000000391\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "3.94 s",
+          "range": "393",
+          "inspection": {
+            "stamp": "Sample 394 · 3.94 s",
+            "search": "?case=offset&sample=394&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 3940. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Contact",
+                "Lifting"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-0.01 N·m",
+                "225.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Lifting",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "141.95053",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Lift",
+              "0.1 mm",
+              "-0.3 N",
+              "225.8 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "invalid_sample": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.6843162625987469,
+              "y": 0.2700444928720603
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "invalid_run": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -421,9 +1238,18 @@
         "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d"
       ],
       "played": true,
+      "pausedAfterDelay": 531,
       "evidenceFocus": "evidenceTitle",
       "evidenceOpen": true,
       "trusted": true,
+      "rawPacketVisible": true,
+      "deniedCopySelectable": true,
+      "sharedInspectorExpanded": true,
+      "sharedInspectorVisible": true,
+      "warnings": {
+        "sample": "This link does not match a recorded sample. Showing the recorded camera frame.",
+        "run": "This link does not match a recorded sample. Showing the recorded camera frame."
+      },
       "fits": true
     },
     "phone": {
@@ -438,9 +1264,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -497,9 +1353,39 @@
           "run": "twin-mobile-5bf543319a7f46cd",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nGazebo solver contacts 1c6385a7164b4ffd85127a5478a9f851638f883adce40d519dac7f0edc7c65b7\nGazebo actuation 03ee197a4ff727a685bd2aac10bb42a5eabebd5380f0de5ca74d52e0b34bbde8\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=aligned&sample=720&run=twin-mobile-5bf543319a7f46cd",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -556,9 +1442,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "5.21 s",
           "range": "520",
+          "inspection": {
+            "stamp": "Sample 521 · 5.21 s",
+            "search": "?case=offset&sample=521&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5210. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-2.62 N·m",
+                "341.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -603,6 +1519,91 @@
             ]
           ]
         },
+        "inspectPlaying": {
+          "key": "offset",
+          "index": 533,
+          "seq": 534,
+          "t": 5.34,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 534 · 5.34 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 534 CARRY -0.20000000000000001 0.20000000000000001 -53.622030507758609 388.05628154456997 OFFSET_HOLD -3.4479923030700822e-20 0 0.0030879130885342419 58.839900000004405\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "5.34 s",
+          "range": "533",
+          "inspection": {
+            "stamp": "Sample 534 · 5.34 s",
+            "search": "?case=offset&sample=534&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5340. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-1.07 N·m",
+                "388.1 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 179 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.18617",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "179.2 mm",
+              "-53.6 N",
+              "388.1 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
         "parked": {
           "key": "offset",
           "index": 1464,
@@ -611,9 +1612,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "14.65 s",
           "range": "1464",
+          "inspection": {
+            "stamp": "Sample 1465 · 14.65 s",
+            "search": "?case=offset&sample=1465&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 14650. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Parked"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.07 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -666,9 +1697,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "25.00 s",
           "range": "2499",
+          "inspection": {
+            "stamp": "Sample 2500 · 25.00 s",
+            "search": "?case=offset&sample=2500&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 25000. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Parked"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -721,9 +1782,39 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "0.01 s",
           "range": "0",
+          "inspection": {
+            "stamp": "Sample 1 · 0.01 s",
+            "search": "?case=offset&sample=1&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 10. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Clear",
+                "Checking"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Clear",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -776,9 +1867,561 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.6842959971910112,
+              "y": 0.2700530586766542
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "sharedPlan": {
+          "key": "offset",
+          "index": 533,
+          "seq": 534,
+          "t": 5.34,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 534 · 5.34 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 534 CARRY -0.20000000000000001 0.20000000000000001 -53.622030507758609 388.05628154456997 OFFSET_HOLD -3.4479923030700822e-20 0 0.0030879130885342419 58.839900000004405\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "5.34 s",
+          "range": "533",
+          "inspection": {
+            "stamp": "Sample 534 · 5.34 s",
+            "search": "?case=offset&sample=534&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 5340. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-1.07 N·m",
+                "388.1 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 179 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.18617",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "179.2 mm",
+              "-53.6 N",
+              "388.1 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "sharedShutter": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.6842959971910112,
+              "y": 0.2700530586766542
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "beforeContact": {
+          "key": "offset",
+          "index": 392,
+          "seq": 393,
+          "t": 3.93,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 393 · 3.93 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 393 LIFT 0.60999999999999999 0.027000000000000007 -2.0784999398296593 70.007096450729478 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839900000000235\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "3.93 s",
+          "range": "392",
+          "inspection": {
+            "stamp": "Sample 393 · 3.93 s",
+            "search": "?case=offset&sample=393&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 3930. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Lifting"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-0.04 N·m",
+                "70.0 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Lifting",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "142.00000",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Lift",
+              "0.0 mm",
+              "-2.1 N",
+              "70.0 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "atContact": {
+          "key": "offset",
+          "index": 393,
+          "seq": 394,
+          "t": 3.94,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "plan",
+          "playing": false,
+          "recorded": "Sample 394 · 3.94 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 394 LIFT 0.60999999999999999 0.028500000000000008 -0.3435616629334442 225.84627667737541 OFFSET_HOLD -3.4479923030700822e-20 0 0.0025602556909679022 58.839900000000391\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "3.94 s",
+          "range": "393",
+          "inspection": {
+            "stamp": "Sample 394 · 3.94 s",
+            "search": "?case=offset&sample=394&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 3940. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Contact",
+                "Lifting"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "-0.01 N·m",
+                "225.8 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Lifting",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
+          "visible": "plan",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "141.95053",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Lift",
+              "0.1 mm",
+              "-0.3 N",
+              "225.8 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "invalid_sample": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.6842959971910112,
+              "y": 0.2700530586766542
+            }
+          ],
+          "visible": "still",
+          "chartRows": [
+            2500,
+            2500
+          ],
+          "heights": [
+            "37.87005",
+            "142.00000"
+          ],
+          "lanes": [
+            [
+              "Carry",
+              "178.0 mm",
+              "0.0 N",
+              "382.5 N"
+            ],
+            [
+              "Offset hold",
+              "0.0 mm",
+              "0.0 N",
+              "58.8 N"
+            ]
+          ]
+        },
+        "invalid_run": {
+          "key": "offset",
+          "index": 719,
+          "seq": 720,
+          "t": 7.2,
+          "run": "twin-mobile-62a9b5eb41209fd4",
+          "view": "still",
+          "playing": false,
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nGazebo solver contacts c92182b80f62ccb08cdc6193795ce37aae703fe81f6786ea2484ca68e6188418\nGazebo actuation c7981ed620d641b63bb83e7650745beee56f164fb6540177b36cd517c9611355\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "clock": "7.20 s",
+          "range": "719",
+          "inspection": {
+            "stamp": "Sample 720 · 7.20 s",
+            "search": "?case=offset&sample=720&run=twin-mobile-62a9b5eb41209fd4",
+            "window": "Contact means Gazebo reported the pallet touching that surface within the preceding 70 ms. Clear means no contact was reported in that window.",
+            "iteration": "First physics step using this command: 7200. Each truck has four driven wheels.",
+            "contacts": [
+              [
+                "Contact",
+                "Contact",
+                "Clear",
+                "Carrying"
+              ],
+              [
+                "Clear",
+                "Clear",
+                "Contact",
+                "Holding"
+              ]
+            ],
+            "applied": [
+              [
+                "0.00 N·m",
+                "382.5 N"
+              ],
+              [
+                "0.00 N·m",
+                "58.8 N"
+              ]
+            ]
+          },
           "decisions": [
             [
               "Truck A",
@@ -844,16 +2487,27 @@
         "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d"
       ],
       "played": true,
+      "pausedAfterDelay": 534,
       "evidenceFocus": "evidenceTitle",
       "evidenceOpen": true,
       "trusted": true,
+      "rawPacketVisible": true,
+      "deniedCopySelectable": true,
+      "sharedInspectorExpanded": true,
+      "sharedInspectorVisible": true,
+      "warnings": {
+        "sample": "This link does not match a recorded sample. Showing the recorded camera frame.",
+        "run": "This link does not match a recorded sample. Showing the recorded camera frame."
+      },
       "fits": true
     }
   },
   "images": {
-    "desktop.jpg": "116aaae67a9eaa77998e8c78e3c3511f2fb4d17349c1125e88a4df091e7ddffd",
-    "plan.jpg": "2b1077ac730af295089d281e77262beaa76c86889756a0598009afadaf39d478",
-    "phone.jpg": "06cdd1a4a280a4440ed9aa57b46cc75ff3dc680ca04808e8792d4609a009f449"
+    "desktop.jpg": "cf6c201a0ad6ce177ffdb6a276edfcf010314e9e97616c40636fb49ed90910a3",
+    "plan.jpg": "cfe69881473bac41fcdbd3267420bda2a43bf5184f012a7d625e8858dff7d8c4",
+    "desktop-inspection.jpg": "ca37fa1d3fc983dd6bd4e293fe499eeed72cc32258631cabaa40660d9363c0c2",
+    "phone.jpg": "06cdd1a4a280a4440ed9aa57b46cc75ff3dc680ca04808e8792d4609a009f449",
+    "phone-inspection.jpg": "05225e276b1602f5d45b982e5dff4a480a7c1046865cf848ae92e40e7f03e135"
   },
   "browser": "Chrome/158.0.8127.38",
   "fitsAt320": true

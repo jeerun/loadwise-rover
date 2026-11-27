@@ -57,12 +57,25 @@ h1{margin:0;font-size:clamp(32px,4.2vw,62px);line-height:1.04;font-weight:590;le
 .lane dd{margin:0;font:14px var(--mono);color:var(--paper);text-align:right;font-variant-numeric:tabular-nums}
 .lane[data-hold=true] .phase{color:var(--amber)}.result{border-top:1px solid var(--rule);margin-top:2px;padding-top:16px}
 .inspect-sample{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);font-size:14px}
-.analysis{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,.85fr);gap:24px;margin-top:24px}
+.analysis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:24px}
 .analysis h2{font-size:21px;letter-spacing:-.025em;margin:0 0 8px;font-weight:580}
 #chart{width:100%;height:auto;display:block}.legend{font:13px var(--mono);color:var(--muted);display:flex;gap:14px;align-items:center}
 .legend i{display:inline-block;width:16px;border-top:2px solid var(--amber);vertical-align:middle}.legend span+span i{border-top:2px dashed var(--teal)}
 details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;padding:10px 0;min-height:44px}
 .source{font:13px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}
+.sample-stamp{margin:0;color:var(--amber);font:600 14px/1.5 var(--mono)}
+.contact-note,.actuation-note{margin:6px 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.journal-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.journal-table caption{text-align:left;font-size:16px;font-weight:650;padding:15px 0 7px}
+.journal-table th,.journal-table td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--rule)}
+.journal-table thead th{font-weight:500;color:var(--muted)}
+.journal-table tbody th{font-weight:600}.journal-table [data-phase]{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.journal-table [data-contact=true]{color:var(--teal);font-weight:650}
+.sample-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:12px 0}
+.sample-links a,.sample-links button{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);font-size:14px;font-weight:600;line-height:1.4}
+.sample-links button{font:inherit;font-size:14px;border-radius:3px;padding-inline:12px}
+#sampleUrl{width:100%;min-height:44px;color:inherit;background:var(--surface);border:1px solid var(--rule);padding:8px}
+#copyStatus:not(:empty),#linkWarning:not(:empty){display:block;margin:8px 0;color:var(--amber);font-size:14px;line-height:1.4}
 .foot{display:block;margin-top:24px;color:var(--muted);font-size:14px;line-height:1.4}
 @media(max-width:900px){.intro{display:block}.switch{margin-top:13px}.console,.analysis{grid-template-columns:minmax(0,1.45fr) minmax(235px,.9fr)}.decision{grid-template-columns:1fr}.inspector{padding:14px}}
 @media(max-width:680px){
@@ -75,6 +88,7 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
   .lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane h3{align-items:start;flex-wrap:wrap}.lane .phase{margin-left:0;width:100%}
   .lane dl{grid-template-columns:1fr;gap:2px}.lane dd{text-align:left;margin-bottom:4px}.analysis{gap:14px}
 }
+@media(min-width:681px) and (max-width:900px){.analysis{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 </style>
 </head>
 <body>
@@ -83,6 +97,7 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
 <main>
 <div class="intro"><div><p class="section-id">Recorded simulation · QNX 8 VM / Gazebo</p><h1>Which truck keeps working?</h1></div>
 <div class="switch" aria-label="Choose a recorded trial" role="group"><button id="aligned" type="button" aria-pressed="true">Both pallets aligned</button><button id="offset" type="button" aria-pressed="false">Pallet B displaced</button></div></div>
+<p id="linkWarning" hidden></p>
 <div class="console"><section class="screen" aria-label="Recorded workcell"><div class="media"><img id="still" width="1440" height="810" alt="">
 <div class="photo-labels" id="photoLabels" hidden aria-hidden="true"><span class="photo-pin" id="pinA">A</span><span class="photo-pin" id="pinB">B</span></div>
 <svg id="plan" hidden viewBox="0 0 720 405" role="img" aria-label="Measured plan view of both trucks and their free pallets"></svg></div>
@@ -97,7 +112,20 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
 <section class="result"><h3 class="section-id">Delivery outcome</h3><p id="outcome" class="summary"></p></section>
 <a class="inspect-sample" id="commandJump" href="#evidence">Inspect this QNX command</a></aside></div>
 <div class="analysis"><section><h2>Pallet clearance above the floor</h2><div class="legend"><span><i></i> Truck A</span><span><i></i> Truck B</span></div><svg id="chart" viewBox="0 0 700 178" role="img" aria-label="Measured height of both pallets through the complete trial"></svg></section>
-<section><h2>Command journal</h2><details id="evidence"><summary id="evidenceTitle">Native command and sources</summary><pre id="recorded" class="source"></pre></details></section></div>
+<section><h2>Command journal</h2><details id="evidence"><summary id="evidenceTitle">Inspect this decision</summary>
+<p class="sample-stamp" id="sampleStamp"></p>
+<table class="journal-table"><caption>Pallet contacts sent to QNX</caption>
+<thead><tr><th scope="col">QNX decision</th><th scope="col">Left fork</th><th scope="col">Right fork</th><th scope="col">Floor</th></tr></thead>
+<tbody id="contactRows"></tbody></table>
+<p class="contact-note" id="contactWindow"></p>
+<table class="journal-table"><caption>Actuation applied in Gazebo</caption>
+<thead><tr><th scope="col">Truck</th><th scope="col">Torque per wheel</th><th scope="col">Mast force</th></tr></thead>
+<tbody id="appliedRows"></tbody></table>
+<p class="actuation-note" id="applyStep"></p>
+<details id="rawEvidence"><summary>Raw QNX reply and source hashes</summary><pre id="recorded" class="source"></pre></details>
+<div class="sample-links"><a id="sampleLink">Open this sample</a><button type="button" id="copySample">Copy sample link</button></div>
+<input id="sampleUrl" aria-label="Sample link to copy" type="text" readonly hidden><span id="copyStatus" role="status"></span>
+</details></section></div>
 <small class="foot">The controller ran on a QNX virtual machine. Gazebo simulated both trucks and measured contact between the forks, loads and floor.</small>
 <noscript>This recorded workcell needs JavaScript to display its measured motion.</noscript>
 </main>
@@ -112,7 +140,10 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
   const phases={CHECK:"Checking",APPROACH:"Approach",LIFT:"Lift",CARRY:"Carry",LOWER:"Lower",WITHDRAW:"Withdraw",PARKED:"Parked",OFFSET_HOLD:"Offset hold"};
   const actions={CHECK:"Checking",APPROACH:"Approaching",LIFT:"Lifting",CARRY:"Carrying",LOWER:"Lowering",WITHDRAW:"Withdrawing",PARKED:"Parked",OFFSET_HOLD:"Holding"};
   const name = bay => "Truck "+bay.toUpperCase();
-  const laneCards={}, decisions={}, actors={}, events={};
+  const laneCards={}, decisions={}, actors={}, events={}, readings={};
+  const formatEffort=(value, digits)=>Number(value.toFixed(digits)).toFixed(digits);
+  $("contactWindow").textContent="Contact means Gazebo reported the pallet touching that surface within the preceding "+
+    Math.round(db.contact_memory_s*1000)+" ms. Clear means no contact was reported in that window.";
   function svg(parent, tag, attrs, text) {
     const el=document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -127,6 +158,12 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
     card.className="lane";
     card.innerHTML="<h3>"+name(bay)+"<span class='phase'></span></h3><dl><dt>Pallet clearance</dt><dd></dd><dt>QNX drive effort</dt><dd></dd><dt>QNX mast effort</dt><dd></dd></dl>";
     $("lanes").append(card);laneCards[bay]=[card.querySelector(".phase"),...card.querySelectorAll("dd")];
+    const contact=$("contactRows").insertRow(), applied=$("appliedRows").insertRow();
+    contact.id="contact"+bay.toUpperCase();applied.id="applied"+bay.toUpperCase();
+    contact.innerHTML="<th scope='row'>"+name(bay)+"<span data-phase></span></th><td data-left></td><td data-right></td><td data-ground></td>";
+    applied.innerHTML="<th scope='row'>"+name(bay)+"</th><td data-wheel></td><td data-mast></td>";
+    readings[bay]={phase:contact.querySelector("[data-phase]"),left:contact.cells[1],right:contact.cells[2],
+      ground:contact.cells[3],wheel:applied.cells[1],mast:applied.cells[2]};
   }
   for (const phase of ["APPROACH","LIFT","CARRY","LOWER","WITHDRAW","PARKED"]) {
     const b=document.createElement("button");b.id="jump"+phase;b.type="button";b.textContent=phases[phase];
@@ -187,6 +224,17 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
     $("clock").textContent=row.t.toFixed(2)+" s";
     $("sourceLens").textContent=(atPhoto?"Recorded still":"Measured floor plan")+" · "+row.t.toFixed(2)+" s";
     $("lens").textContent=atPhoto?"Show moving plan":"Return to recorded still";
+    $("sampleStamp").textContent="Sample "+row.seq+" · "+row.t.toFixed(2)+" s";
+    $("applyStep").textContent="First physics step using this command: "+row.iteration+". Each truck has four driven wheels.";
+    const sampleURL=new URL(location.href);
+    sampleURL.search=new URLSearchParams({case:key,sample:row.seq,run:trial.run_id});
+    if(!atPhoto && index===trial.shutter)sampleURL.searchParams.set("view","plan");
+    sampleURL.hash="evidence";
+    if($("sampleLink").href!==sampleURL.href){
+      $("sampleLink").href=sampleURL.href;
+      $("sampleUrl").hidden=true;
+      $("copyStatus").textContent="";
+    }
     for(const [phase,b] of Object.entries(events)) b.setAttribute("aria-pressed",String(row.a.phase===phase));
     for (const bay of bays) {
       const r=row[bay],c=laneCards[bay];
@@ -200,6 +248,16 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
         (clearance>0?"Pallet "+clearance+" mm above floor":"Pallet at floor level");
       c[0].textContent=phases[r.phase];c[1].textContent=one(r.bottom_m*1000)+" mm";
       c[2].textContent=one(r.drive_n)+" N";c[3].textContent=one(r.mast_n)+" N";
+      const cells=readings[bay];
+      cells.phase.textContent=actions[r.phase];
+      for(const surface of ["left","right","ground"]){
+        cells[surface].textContent=r.contact[surface]?"Contact":"Clear";
+        cells[surface].dataset.contact=String(r.contact[surface]);
+      }
+      cells.wheel.textContent=formatEffort(r.wheel_nm,2)+" N·m";
+      cells.wheel.title=r.wheel_nm+" N·m";
+      cells.mast.textContent=formatEffort(r.applied_mast_n,1)+" N";
+      cells.mast.title=r.applied_mast_n+" N";
       actors[bay].vehicle.setAttribute("transform","translate("+sx(r.y_m)+" "+sy(r.x_m)+") rotate("+(-90-r.yaw_rad*180/Math.PI)+") scale("+scale/69+")");
       actors[bay].cargo.setAttribute("transform","translate("+sx(r.pallet_y_m)+" "+sy(r.pallet_x_m)+") scale("+scale/69+")");
       markers[bay].setAttribute("cx",cx(row.t));markers[bay].setAttribute("cy",cy(r.bottom_m));
@@ -208,7 +266,8 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
     $("recorded").textContent="Sample "+row.seq+" · "+row.t.toFixed(2)+" s\n"+row.command+
       "\n\nController: "+trial.guest.system+" "+trial.guest.release+" "+trial.guest.processor+" virtual machine"+
       "\nMotion and contact: Gazebo simulation\nRun "+trial.run_id+
-      "\nWorld "+trial.world+"\nController ELF "+trial.elf+"\nNative wire journal "+trial.wire+"\nMeasured poses "+trial.poses+"\nIsaac camera receipt "+trial.camera_sha256;
+      "\nWorld "+trial.world+"\nController ELF "+trial.elf+"\nNative wire journal "+trial.wire+"\nMeasured poses "+trial.poses+
+      "\nGazebo solver contacts "+trial.contacts_sha256+"\nGazebo actuation "+trial.actuation_sha256+"\nIsaac camera receipt "+trial.camera_sha256;
   }
   function stop() {playing=false;cancelAnimationFrame(frameId);$("play").textContent="Play";}
   function tick(now) {
@@ -218,6 +277,7 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
   }
   function select(next, first=false) {
     stop();key=next;trial=db.cases[key];
+    $("linkWarning").hidden=true;
     for(const mode of ["aligned","offset"])$(mode).setAttribute("aria-pressed",String(key===mode));
     const displaced=key==="offset", a=trial.lanes.a;
     $("headline").textContent=displaced?"Pallet B misses the forks":"Both pallets line up";
@@ -230,7 +290,26 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
     if(!first)$("caseChange").textContent=$(key).textContent+" at "+trial.rows[index].t.toFixed(2)+" seconds. Truck A "+decisions.a.state.textContent+". Truck B "+decisions.b.state.textContent+". "+decisions.b.detail.textContent+".";
   }
   $("aligned").onclick=()=>select("aligned");$("offset").onclick=()=>select("offset");
-  $("commandJump").onclick=e=>{e.preventDefault();$("evidence").open=true;$("evidenceTitle").focus();$("evidence").scrollIntoView({block:"center"});};
+  function openEvidence(focusTitle){
+    stop();$("evidence").open=true;
+    if(focusTitle)$("evidenceTitle").focus({preventScroll:true});
+    $("evidence").scrollIntoView({block:"start"});
+  }
+  $("commandJump").onclick=e=>{e.preventDefault();openEvidence(true);};
+  $("evidenceTitle").addEventListener("click",stop);
+  $("copySample").onclick=async()=>{
+    stop();
+    const url=$("sampleLink").href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if($("sampleLink").href===url)$("copyStatus").textContent="Sample link copied.";
+    } catch {
+      if($("sampleLink").href!==url)return;
+      const input=$("sampleUrl");
+      input.value=url;input.hidden=false;input.focus();input.select();
+      $("copyStatus").textContent="Select Copy to keep this sample link.";
+    }
+  };
   $("seek").oninput=e=>{stop();showPhoto=false;display(Number(e.target.value));};
   $("lens").onclick=()=>{stop();showPhoto=!showPhoto;display(showPhoto?trial.shutter:index);};
   $("play").onclick=()=>{
@@ -239,7 +318,22 @@ details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;
     playing=true;showPhoto=false;$("play").textContent="Pause";originTime=performance.now()-index*db.period*1000;frameId=requestAnimationFrame(tick);
   };
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
-  select(new URLSearchParams(location.search).get("case")==="offset"?"offset":"aligned",true);
+  const params=new URLSearchParams(location.search), requestedCase=params.get("case");
+  select(requestedCase==="offset"?"offset":"aligned",true);
+  if(params.has("sample")||params.has("run")){
+    const sequence=params.get("sample"), sample=Number(sequence);
+    const validCase=requestedCase==="aligned"||requestedCase==="offset";
+    const validRun=!params.has("run")||params.get("run")===trial.run_id;
+    if(validCase&&validRun&&/^[1-9][0-9]*$/.test(sequence)&&trial.rows[sample-1]?.seq===sample){
+      showPhoto=sample-1===trial.shutter&&params.get("view")!=="plan";
+      display(sample-1);
+      if(location.hash==="#evidence")openEvidence(false);
+    } else {
+      $("linkWarning").textContent="This link does not match a recorded sample. Showing the recorded camera frame.";
+      $("linkWarning").hidden=false;
+      if(location.hash==="#evidence")$("linkWarning").scrollIntoView({block:"center"});
+    }
+  }
   window.twinMobileInspection=()=>({key,index,seq:trial.rows[index].seq,t:trial.rows[index].t,run:trial.run_id,view:$("still").hidden?"plan":"still",playing});
 })().catch(error=>{document.getElementById("headline").textContent="Recorded trial unavailable";document.getElementById("explain").textContent=error.message;});
 </script>
