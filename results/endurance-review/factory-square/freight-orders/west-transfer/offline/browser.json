@@ -1,0 +1,226 @@
+{
+  "map_sha256": "94d2393bab75c27ea4f564b87580b89e13f8c00d493b34794c93a368f0fcf725",
+  "workcell_sha256": "a00cfab9ec8c0eca7396cc6411aae16831181cae659568811319c5acf2a0c572",
+  "machines_sha256": "9523e0d9cecfb78ee04edcca8e66d524df7e0476baf3fd7c6429bb696778d535",
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "touch_emulation": false,
+      "photos": {
+        "map": "9879cb956d805c270f0830060f33e03a4f62eecd08a2db8db6ee7ce3948974d1",
+        "west": "399cc8f763751f3872f34b11b6c49ce04c4e65797317f53103f7bfbe1eecf4f2",
+        "held": "dd7ca8497efd6e3415ee274386990a8bfd5104129bbcecde8ef22edc46661da5"
+      },
+      "loaded_feeder_poses": [
+        {
+          "id": "PT1",
+          "x_m": 56.70363404634864,
+          "y_m": 3.432462584189796,
+          "yaw_rad": 1.2069773699944468,
+          "fork_top_m": 0.225,
+          "speed_m_s": 0.9,
+          "carrying_id": "F-N1-L1-B5",
+          "phase": "to_west",
+          "eta_s": 80.24562956740968,
+          "station_m": 10.27113225188334,
+          "route_id": "shipping-f-west-pt1-v1"
+        },
+        {
+          "id": "PT1",
+          "x_m": 56.9,
+          "y_m": 5.268573129583341,
+          "yaw_rad": 1.5707963267948966,
+          "fork_top_m": 0.225,
+          "speed_m_s": 0.9,
+          "carrying_id": "F-N1-L1-B5",
+          "phase": "to_west",
+          "eta_s": 78.17892956740968,
+          "station_m": 12.13116225188334,
+          "route_id": "shipping-f-west-pt1-v1"
+        }
+      ],
+      "held_unit": "F-N1-L1-B1",
+      "held_order": "RT1-W1",
+      "production_b_receiver": "B-001",
+      "order": [
+        {
+          "slot_id": "P3",
+          "unit_id": "F-N1-L1-B5",
+          "source": "F-N1-L1-B5",
+          "contents": "Cable glands",
+          "mass_kg": 24.3,
+          "net_mass_kg": 4.3,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        },
+        {
+          "slot_id": "P2",
+          "unit_id": "F-N1-L1-B3",
+          "source": "F-N1-L1-B3",
+          "contents": "Air fittings",
+          "mass_kg": 25.1,
+          "net_mass_kg": 5.1,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        },
+        {
+          "slot_id": "P1",
+          "unit_id": "F-N1-L1-B1",
+          "source": "F-N1-L1-B1",
+          "contents": "Sensor cables",
+          "mass_kg": 23,
+          "net_mass_kg": 3,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        }
+      ]
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "touch_emulation": true,
+      "photos": {
+        "map": "11b213a5c678d30d207827a7cc4c2d909ecf823b709fc3ec4723cd77882c912b",
+        "west": "a46fbeee2dee710303552359843654bb2ccdc947dab604c609edb77e05a4e5ee",
+        "held": "c547c0745af7c0befde89fa9a1e8c53584fda2ff2e96cb0e7a94f31c13b3294b"
+      },
+      "loaded_feeder_poses": [
+        {
+          "id": "PT1",
+          "x_m": 56.699998991634615,
+          "y_m": 3.42296441709425,
+          "yaw_rad": 1.2035873699944448,
+          "fork_top_m": 0.225,
+          "speed_m_s": 0.9,
+          "carrying_id": "F-N1-L1-B5",
+          "phase": "to_west",
+          "eta_s": 80.25692956740968,
+          "station_m": 10.260962251883335,
+          "route_id": "shipping-f-west-pt1-v1"
+        },
+        {
+          "id": "PT1",
+          "x_m": 56.9,
+          "y_m": 5.253453129583335,
+          "yaw_rad": 1.5707963267948966,
+          "fork_top_m": 0.225,
+          "speed_m_s": 0.9,
+          "carrying_id": "F-N1-L1-B5",
+          "phase": "to_west",
+          "eta_s": 78.19572956740969,
+          "station_m": 12.116042251883334,
+          "route_id": "shipping-f-west-pt1-v1"
+        }
+      ],
+      "held_unit": "F-N1-L1-B1",
+      "held_order": "RT1-W1",
+      "production_b_receiver": "B-001",
+      "order": [
+        {
+          "slot_id": "P3",
+          "unit_id": "F-N1-L1-B5",
+          "source": "F-N1-L1-B5",
+          "contents": "Cable glands",
+          "mass_kg": 24.3,
+          "net_mass_kg": 4.3,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        },
+        {
+          "slot_id": "P2",
+          "unit_id": "F-N1-L1-B3",
+          "source": "F-N1-L1-B3",
+          "contents": "Air fittings",
+          "mass_kg": 25.1,
+          "net_mass_kg": 5.1,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        },
+        {
+          "slot_id": "P1",
+          "unit_id": "F-N1-L1-B1",
+          "source": "F-N1-L1-B1",
+          "contents": "Sensor cables",
+          "mass_kg": 23,
+          "net_mass_kg": 3,
+          "source_size_m": [
+            0.68,
+            0.79,
+            0.49
+          ],
+          "height_m": 0.63,
+          "cargo_size_m": [
+            0.79,
+            0.68,
+            0.49
+          ],
+          "pallet_interface": "west-through-pockets",
+          "destination": "East receiving",
+          "order": "RT1-W1"
+        }
+      ]
+    }
+  },
+  "browser": "Chrome/158.0.8127.38"
+}
