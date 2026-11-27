@@ -1,0 +1,161 @@
+{
+  "schema": "loadwise-west-setdown-audit/1",
+  "runs": {
+    "primary": {
+      "run_id": "setdown-d5bdcc463bf979c4",
+      "step_s": 0.001,
+      "carton_id": "F-N1-L1-B1",
+      "gross_kg": 23.0,
+      "authority": "HOST FIXTURE",
+      "pass_all": true,
+      "checks": {
+        "both_tines_carry": true,
+        "settled_before_withdrawal": true,
+        "three_runners_after_withdrawal": true,
+        "support_load_consistent": true,
+        "final_pose": true,
+        "stationary": true,
+        "upright": true,
+        "forks_clear": true,
+        "unexpected_contact_absent": true
+      },
+      "expected_weight_n": 225.55295,
+      "carry": {
+        "from_s": 16.3,
+        "to_s": 16.8,
+        "occupied_100ms_bins": {
+          "tine_left": 5,
+          "tine_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 225.55295,
+        "range_total_vertical_n": [
+          225.55295,
+          225.55295
+        ]
+      },
+      "before_withdrawal": {
+        "from_s": 19.9,
+        "to_s": 20.4,
+        "occupied_100ms_bins": {
+          "runner_left": 5,
+          "runner_center": 5,
+          "runner_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 225.552966,
+        "range_total_vertical_n": [
+          225.55295,
+          225.55376
+        ]
+      },
+      "final_dwell": {
+        "from_s": 36.5,
+        "to_s": 37.0,
+        "occupied_100ms_bins": {
+          "runner_left": 5,
+          "runner_center": 5,
+          "runner_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 225.55295,
+        "range_total_vertical_n": [
+          225.55295,
+          225.55295
+        ]
+      },
+      "first_runner_s": 18.4,
+      "first_three_loaded_runners_s": 18.4,
+      "last_tine_contact_s": 18.4,
+      "final_fork_to_deck_gap_m": 0.474999,
+      "final_dwell_max_xy_error_m": 1.6e-08,
+      "final_dwell_max_drift_m": 0.0,
+      "peak_tilt_deg": 0.0,
+      "final_pallet_xyz_m": [
+        27.6,
+        12.34,
+        -0.0
+      ],
+      "unexpected_pairs": [],
+      "source_run_sha256": "5f15640cf0f542017d3cbad6c15101249394764b42171b4ee0bda443ebe2fa58"
+    },
+    "fine": {
+      "run_id": "setdown-4a2843317d3a9faf",
+      "step_s": 0.0005,
+      "carton_id": "F-N1-L1-B1",
+      "gross_kg": 23.0,
+      "authority": "HOST FIXTURE",
+      "pass_all": true,
+      "checks": {
+        "both_tines_carry": true,
+        "settled_before_withdrawal": true,
+        "three_runners_after_withdrawal": true,
+        "support_load_consistent": true,
+        "final_pose": true,
+        "stationary": true,
+        "upright": true,
+        "forks_clear": true,
+        "unexpected_contact_absent": true
+      },
+      "expected_weight_n": 225.55295,
+      "carry": {
+        "from_s": 16.3,
+        "to_s": 16.8,
+        "occupied_100ms_bins": {
+          "tine_left": 5,
+          "tine_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 225.55295,
+        "range_total_vertical_n": [
+          225.55295,
+          225.55295
+        ]
+      },
+      "before_withdrawal": {
+        "from_s": 19.9,
+        "to_s": 20.4,
+        "occupied_100ms_bins": {
+          "runner_left": 5,
+          "runner_center": 5,
+          "runner_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 225.55295,
+        "range_total_vertical_n": [
+          225.55295,
+          225.55295
+        ]
+      },
+      "final_dwell": {
+        "from_s": 36.5,
+        "to_s": 37.0,
+        "occupied_100ms_bins": {
+          "runner_left": 5,
+          "runner_center": 5,
+          "runner_right": 5
+        },
+        "simultaneous_samples": 50,
+        "mean_total_vertical_n": 230.063993,
+        "range_total_vertical_n": [
+          225.55295,
+          451.105098
+        ]
+      },
+      "first_runner_s": 18.3995,
+      "first_three_loaded_runners_s": 18.3995,
+      "last_tine_contact_s": 18.39,
+      "final_fork_to_deck_gap_m": 0.474999,
+      "final_dwell_max_xy_error_m": 1.6e-08,
+      "final_dwell_max_drift_m": 0.0,
+      "peak_tilt_deg": 0.0,
+      "final_pallet_xyz_m": [
+        27.6,
+        12.34,
+        -0.0
+      ],
+      "unexpected_pairs": [],
+      "source_run_sha256": "9fb30b390421b19bdc95a7ce86e3f03092b006115c84bc876d5d6051b72c2101"
+    }
+  }
+}

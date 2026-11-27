@@ -1,0 +1,38 @@
+{
+  "schema": "loadwise-west-setdown/1",
+  "run_id": "setdown-4a2843317d3a9faf",
+  "engine": "Gazebo Sim 8 / DART",
+  "authority": "HOST FIXTURE",
+  "model": "aligned-pt1-fork-locked-west-deck/1",
+  "step_s": 0.0005,
+  "carton_id": "F-N1-L1-B1",
+  "gross_kg": 23.0,
+  "advance_m": 1.4050000000000007,
+  "lowering_m": 0.15000000000000002,
+  "trace_period_s": 0.02,
+  "target_deck_xy_m": [
+    27.6,
+    12.34
+  ],
+  "contact_retention": "First original nonempty packet for each distinct collision-pair set in every 10 ms bin",
+  "total_received_packets": 184985,
+  "retained_packets": 9266,
+  "sources_sha256_lf": {
+    "gazebo_bridge/west_setdown.py": "5498f1b2266b2f352472be0a9bfcdc3b76dae3bcc236026d3cc0ccb527cb5fc1",
+    "gazebo_bridge/west_setdown_world.py": "471ca4de9d7c9a39e5ac5fb0f7a458853d9f9b834b8ee2fb48249a14e1633afd",
+    "results/endurance-v2/west-freight-transfer/report.json": "895fec03632960dfbfce5f6b51af819a54f9319c8dc821483fcbf2580b55c302",
+    "results/endurance-v2/shipping-pallet-matrix/F-N1-L1-B1/world.sdf": "4960e5de113e6bee0cc9890a57535be96c462587287749dca585f50a2deeaa22",
+    "gazebo_bridge/freight_berth_world.py": "b097a84eb5237cd2ef4c3d91e436389ac9aa6d6265ce5822f41af339303cf189",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/square_rail.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+    "gazebo_bridge/shipping_loaded_turn.py": "8212c689ab87ea65a2dcb525666bdf7bf96218d9472635239aa6bf22179957de",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "sim/shipping_west_route.json": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71"
+  },
+  "files": {
+    "contact-packets.json.gz": "34f40da9fc3d0fcd2a5d4c2cc3dfc4b03919242123b853dbc91be42a95212644",
+    "trace.csv": "0e3c8ceb98d4185ef08be37bb026d25c36364373fb70b01686da7a0205622460",
+    "world.sdf": "4f1eb807c9fce4b0132335dba582f4ca2f1c61d8a159ec49b37b854bf90e03b6"
+  }
+}

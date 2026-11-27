@@ -1,0 +1,56 @@
+{
+  "schema": "loadwise-west-dock-interface/1",
+  "frame": "Metres. X east, Y north. The vehicle reference is the half-length envelope centre at floor z=0; yaw positive counterclockwise from +X.",
+  "carton_id": "F-N1-L1-B1",
+  "gross_order_kg": 23.0,
+  "route_run_ids": {
+    "baseline": "apron-6e8f5a9c7f1b7c4a-baseline",
+    "existing": "apron-6e8f5a9c7f1b7c4a-existing",
+    "alternative": "apron-6e8f5a9c7f1b7c4a-alternative"
+  },
+  "geometry": {
+    "staging_xy_yaw_rad": [
+      27.6,
+      10.585,
+      1.570796
+    ],
+    "staged_pallet_center_xy_m": [
+      27.6,
+      10.935
+    ],
+    "setdown_pallet_center_xy_m": [
+      27.6,
+      12.34
+    ],
+    "setdown_pt1_xy_yaw_rad": [
+      27.6,
+      11.99,
+      1.570796
+    ],
+    "additional_straight_travel_m": 1.405,
+    "staged_tine_tip_to_near_deck_m": 0.475,
+    "deck_side_and_end_clearance_m": [
+      0.04,
+      0.13
+    ],
+    "board_side_to_parked_pusher_m": 0.015,
+    "pocket_to_tine_side_clearance_m": 0.1025,
+    "lowered_fork_clearance_above_deck_m": 0.025,
+    "lowered_fork_clearance_below_board_m": 0.03,
+    "apron_to_deck_seam_m": 0.01,
+    "staged_rear_wheel_center_short_of_archived_apron_m": 0.207,
+    "withdrawal_until_tine_tips_exit_deck_m": 0.93,
+    "staged_conservative_vehicle_envelope_to_deck_m": 0.3
+  },
+  "sources_sha256_lf": {
+    "sim/shipping_west_route.json": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71",
+    "results/endurance-v2/west-apron-study/existing-route.json": "5dff580075eab0deffead72f9b1f4cf82ebc4513f4ef14e3b22cf17706eed56b",
+    "results/endurance-v2/west-apron-study/route.json": "cdc59264bfa54dc09602f6769cb727690cb6730827384e360d7fe66d4f2ccd2a",
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "results/endurance-v2/freight-berth/native/world.sdf": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+    "results/endurance-review/factory-square/ground-freight/browser.json": "258579a0c82187ce3a14e347b3806dd4c599452ef126ac3d526cdf00af37e533",
+    "results/endurance-v2/west-apron-study/native/report.json": "d9a6bef37c9dfdc5f5bd05762fbc89754b3591ec6056ac5f93f98fae28a37b67",
+    "sim/west_dock_interface.py": "1ef99c17c1bad44be9a17668f959061d720c028cc6176153c3cdfd86a743ce9b"
+  },
+  "scope": "Nominal registration of two separate experiments. The rear-wheel location comes from the optical mesh. Actuator tracking, wheel support, lifting forces and release require contact trials."
+}
