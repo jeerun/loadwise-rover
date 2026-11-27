@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-first-order/1",
-  "page_sha256": "ae796f501d39b8721d2ef08cf1485fe9747e28bac320688a5e703e65cde4c0b3",
+  "page_sha256": "cd18cdfc20b5192d1c9a0bf65343ff7a956e758f2603075fcae1c6f1d3c520a0",
   "baseline_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "views": {
     "desktop": {
@@ -46,12 +46,12 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.8347000000000002
+          "requested_at": 1.2064999999999992
         }
       },
       "entry": {
-        "submit_y": 110.515625,
-        "submit_bottom": 153.515625,
+        "submit_y": 132.515625,
+        "submit_bottom": 175.515625,
         "viewport_controls": 35,
         "horizontal_overflow": 0,
         "map_height": 627
@@ -61,7 +61,7 @@
         "cartons": "Find a rack carton",
         "advanced": "Manual controls & order history"
       },
-      "tab_stops_to_send": 7,
+      "tab_stops_to_send": 8,
       "current_actions": [
         "Send order"
       ],
@@ -98,7 +98,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.8729000000000001
+          "requested_at": 0.5004000000000001
         },
         {
           "order": 2,
@@ -127,7 +127,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 3.158199999999997
+          "requested_at": 2.3407999999999975
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -194,9 +194,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.23900000000000002,
-            "loaded_at": 4.239,
-            "arrived_at": 40.17808387096773
+            "requested_at": 0.4895999999999999,
+            "loaded_at": 4.4896,
+            "arrived_at": 40.43388387096774
           },
           {
             "order": 2,
@@ -225,9 +225,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 2.2183999999999973,
-            "loaded_at": 6.218399999999997,
-            "arrived_at": 25.087715053763457
+            "requested_at": 2.252099999999998,
+            "loaded_at": 6.252099999999999,
+            "arrived_at": 25.126815053763455
           }
         ],
         "ready": [
@@ -279,11 +279,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.23900000000000002,
-              "loaded_at": 4.239,
-              "arrived_at": 40.17808387096773,
-              "placement_started_at": 40.487100000000794,
-              "placed_at": 44.087100000000795,
+              "requested_at": 0.4895999999999999,
+              "loaded_at": 4.4896,
+              "arrived_at": 40.43388387096774,
+              "placement_started_at": 40.72510000000095,
+              "placed_at": 44.32510000000095,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -324,11 +324,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 2.2183999999999973,
-              "loaded_at": 6.218399999999997,
-              "arrived_at": 25.087715053763457,
-              "placement_started_at": 44.2191000000009,
-              "placed_at": 47.8191000000009,
+              "requested_at": 2.252099999999998,
+              "loaded_at": 6.252099999999999,
+              "arrived_at": 25.126815053763455,
+              "placement_started_at": 44.45050000000106,
+              "placed_at": 48.05050000000106,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -341,6 +341,136 @@
             "disabled_during_placement": true
           }
         ],
+        "tour": {
+          "available": {
+            "label": "Take a tour",
+            "visible": true,
+            "closed": true,
+            "orders": 0
+          },
+          "entry_focus": [
+            "tourStep",
+            "tourStep"
+          ],
+          "guidance": [
+            {
+              "heading": "1 of 3 · Send a pallet",
+              "focus": "deliverySend",
+              "orders": 0
+            },
+            {
+              "heading": "2 of 3 · Assign the second forklift",
+              "focus": "deliveryTo",
+              "orders": 1
+            },
+            {
+              "heading": "3 of 3 · Inspect a QNX decision",
+              "focus": "deliveryLiftLink",
+              "orders": 2
+            }
+          ],
+          "study_visible": [
+            false,
+            false,
+            true
+          ],
+          "skip": {
+            "closed": true,
+            "focus": "tourStart",
+            "orders": 0
+          },
+          "source": {
+            "href": "Twin-Mobile-Pick.html?case=offset",
+            "target": "_blank",
+            "description": "Recorded QNX experiment · Opens in a new tab",
+            "title": "Two-truck pallet transfer · LoadWise Rover",
+            "opened": {
+              "key": "offset",
+              "run": "twin-mobile-62a9b5eb41209fd4"
+            }
+          },
+          "finish": {
+            "closed": true,
+            "focus": "tourStart",
+            "orders": 2
+          },
+          "inputs": [
+            {
+              "type": "keydown",
+              "id": "tourEnd",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "tourStart",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "deliverySend",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "deliverySend",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "deliveryLiftLink",
+              "trusted": true
+            },
+            {
+              "type": "keydown",
+              "id": "tourEnd",
+              "trusted": true
+            }
+          ]
+        },
+        "shift": {
+          "initial": [
+            0,
+            0,
+            0
+          ],
+          "placed": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "arrived": [
+            0,
+            2,
+            0
+          ],
+          "reset": [
+            0,
+            0,
+            0
+          ]
+        },
         "inventory": [
           {
             "cargo_id": "loaded-pallet",
@@ -479,13 +609,13 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.240099999999999
+          "requested_at": 1.212399999999998
         }
       },
       "entry": {
-        "submit_y": 188.1875,
-        "submit_bottom": 232.1875,
-        "viewport_controls": 26,
+        "submit_y": 223.375,
+        "submit_bottom": 267.375,
+        "viewport_controls": 27,
         "horizontal_overflow": 0,
         "map_height": 405.109375
       },
@@ -530,7 +660,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.37790000000000007
+          "requested_at": 0.37249999999999994
         },
         {
           "order": 2,
@@ -559,7 +689,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.312899999999997
+          "requested_at": 2.1465999999999985
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -631,9 +761,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.2945999999999999,
-            "loaded_at": 4.2946,
-            "arrived_at": 40.23398387096774
+            "requested_at": 0.6285999999999999,
+            "loaded_at": 4.6286,
+            "arrived_at": 40.567383870967745
           },
           {
             "order": 2,
@@ -662,9 +792,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 2.1410999999999993,
-            "loaded_at": 6.1411,
-            "arrived_at": 25.01051505376346
+            "requested_at": 1.0678999999999994,
+            "loaded_at": 5.0679,
+            "arrived_at": 23.93701505376345
           }
         ],
         "ready": [
@@ -716,11 +846,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 2.1410999999999993,
-              "loaded_at": 6.1411,
-              "arrived_at": 25.01051505376346,
-              "placement_started_at": 40.48960000000068,
-              "placed_at": 44.08960000000068,
+              "requested_at": 1.0678999999999994,
+              "loaded_at": 5.0679,
+              "arrived_at": 23.93701505376345,
+              "placement_started_at": 40.7572000000011,
+              "placed_at": 44.3572000000011,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -761,11 +891,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.2945999999999999,
-              "loaded_at": 4.2946,
-              "arrived_at": 40.23398387096774,
-              "placement_started_at": 44.20620000000082,
-              "placed_at": 47.80620000000082,
+              "requested_at": 0.6285999999999999,
+              "loaded_at": 4.6286,
+              "arrived_at": 40.567383870967745,
+              "placement_started_at": 44.516200000001135,
+              "placed_at": 48.116200000001136,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -778,6 +908,136 @@
             "disabled_during_placement": true
           }
         ],
+        "tour": {
+          "available": {
+            "label": "Take a tour",
+            "visible": true,
+            "closed": true,
+            "orders": 0
+          },
+          "entry_focus": [
+            "tourStep",
+            "tourStep"
+          ],
+          "guidance": [
+            {
+              "heading": "1 of 3 · Send a pallet",
+              "focus": "deliverySend",
+              "orders": 0
+            },
+            {
+              "heading": "2 of 3 · Assign the second forklift",
+              "focus": "deliveryTo",
+              "orders": 1
+            },
+            {
+              "heading": "3 of 3 · Inspect a QNX decision",
+              "focus": "deliveryLiftLink",
+              "orders": 2
+            }
+          ],
+          "study_visible": [
+            false,
+            false,
+            true
+          ],
+          "skip": {
+            "closed": true,
+            "focus": "tourStart",
+            "orders": 0
+          },
+          "source": {
+            "href": "Twin-Mobile-Pick.html?case=offset",
+            "target": "_blank",
+            "description": "Recorded QNX experiment · Opens in a new tab",
+            "title": "Two-truck pallet transfer · LoadWise Rover",
+            "opened": {
+              "key": "offset",
+              "run": "twin-mobile-62a9b5eb41209fd4"
+            }
+          },
+          "finish": {
+            "closed": true,
+            "focus": "tourStart",
+            "orders": 2
+          },
+          "inputs": [
+            {
+              "type": "touchstart",
+              "id": "tourEnd",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "tourStart",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "deliverySend",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "deliverySend",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "tourFocus",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "deliveryLiftLink",
+              "trusted": true
+            },
+            {
+              "type": "touchstart",
+              "id": "tourEnd",
+              "trusted": true
+            }
+          ]
+        },
+        "shift": {
+          "initial": [
+            0,
+            0,
+            0
+          ],
+          "placed": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "arrived": [
+            0,
+            2,
+            0
+          ],
+          "reset": [
+            0,
+            0,
+            0
+          ]
+        },
         "inventory": [
           {
             "cargo_id": "loaded-pallet",
@@ -870,26 +1130,27 @@
     }
   },
   "images": {
-    "desktop-intro.jpg": "e17cb17645e8ab1543f93cd150e5de0b86e61d0d3d02e7d4dc23c219f9a7b383",
-    "desktop-ready.jpg": "8aeb1ceaef3e5adab2183c716c537dc45474c9deca82686906fbcdd28f3f3345",
-    "desktop-assigned.jpg": "3f3f0ce71959eea0d85a1c2e6ee3b8de33330a2ff4c3a1c7263eda0c089d9773",
-    "desktop-handoffs.jpg": "3e4fd5c596d1b8fdf448f9fa2786f55c2c562390b1a73c1180ae9d0dfb4a679e",
-    "phone-ready.jpg": "0ce5d3db8b146751af5c258326b4e3683afaf485b86395d1f92da6447479acb9",
-    "phone-assigned.jpg": "b39ea3dc8012a6600cb3d1a1d681f8a36daf8e4c1bea128076f0dc3cead6e671",
-    "phone-handoffs.jpg": "8a7bbbf7846b0d6b841cc0020ad7ae12ec425ee0b750672352d30e5230461eb4"
+    "desktop-intro.jpg": "fd231f1fe8ec368d2edda66f015e47fc9a2810cd66d06e9f337cc5d581f610f0",
+    "desktop-ready.jpg": "769ccbde2b98275d5f6899a76d24cfb10adbc33c674bbb2e3c9d11d750f6b892",
+    "desktop-assigned.jpg": "f5615536827a1317925aeb5bf3dc5a616164c8f736d213f34762771ebf3f7116",
+    "desktop-handoffs.jpg": "90e75645663ed8f88a56b025f9363880c803ed0664de796c5cbac2becf4bdb27",
+    "phone-ready.jpg": "5c894ece48a7bfb9a4bbbd5643187a85e9d56453a666911e8c941d9117db0924",
+    "phone-assigned.jpg": "8164fe375300bf27bfdca9616777c3f5e531ce940a9017483aa7281e27688fcb",
+    "phone-handoffs.jpg": "6503a431f2c2b0078251a89c322251378f305b1126e84d9f869d6fbd6a945a02"
   },
-  "browser": "Chrome/157.0.8103.80",
+  "browser": "Chrome/158.0.8127.38",
   "intro": {
     "wordmark": "LoadWise Rover",
     "stripes": 3,
     "elevation_wheels": 2,
     "exit_animation": "lw-ident-open",
+    "duration_ms": 3900,
     "aria_hidden": "true",
     "pointer_events": "none",
     "intercepts_pointer": false,
     "initial_key": null,
     "entry": "judge homepage",
-    "natural_ms": 1899.0999999642372,
+    "natural_ms": 4055.5999999996275,
     "return_key": "1",
     "mounts_on_return": 0,
     "reduced_motion": true,
@@ -903,27 +1164,27 @@
       "label": "Replay logo animation"
     },
     "escape_pressed": true,
-    "escape_ms": 107
+    "escape_ms": 57.90000000037253
   },
   "served": {
     "transport": "verified-extension",
-    "application_html_sha256": "ae796f501d39b8721d2ef08cf1485fe9747e28bac320688a5e703e65cde4c0b3",
+    "application_html_sha256": "cd18cdfc20b5192d1c9a0bf65343ff7a956e758f2603075fcae1c6f1d3c520a0",
     "loader": {
-      "served_page_sha256": "da9343ac381401998dadad0374184b0fb31e3c35b53ee2271cf7a2604098bc8e",
-      "application_html_sha256": "da9343ac381401998dadad0374184b0fb31e3c35b53ee2271cf7a2604098bc8e",
+      "served_page_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
+      "application_html_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
       "edge_script_bytes": 0
     },
     "requested_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html",
     "loader_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders",
     "baseline_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Pallet-Fleet",
-    "manifest_wrapper_sha256": "da9343ac381401998dadad0374184b0fb31e3c35b53ee2271cf7a2604098bc8e",
+    "manifest_wrapper_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
     "onboard_optics_sha256": "ba1565ee18c75d043e89551b9c9cac14d3fe2659b41eeebe390814b4d95d8220",
     "baseline": {
       "served_page_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
       "application_html_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
       "edge_script_bytes": 0
     },
-    "extension_sha256": "12fcb152c78cefa43f1805096bc150214c79a4038da3cdf3a3597c9a96946bdc"
+    "extension_sha256": "c255462811eb993178e3fa167bc00a922f7b55c954b887b7525ed782d02bbf80"
   },
   "placement": {
     "order": {
@@ -953,11 +1214,11 @@
         "source_href": "Forklift-Replay.html",
         "completion_event": "station_arrival"
       },
-      "requested_at": 0.2388000000000002,
-      "loaded_at": 4.2388,
-      "arrived_at": 40.32158387096773,
-      "placement_started_at": 46.088500000000046,
-      "placed_at": 49.68850000000005,
+      "requested_at": 0.2168000000000002,
+      "loaded_at": 4.2168,
+      "arrived_at": 40.20508387096774,
+      "placement_started_at": 45.23880000000005,
+      "placed_at": 48.83880000000005,
       "placed_height_m": 0
     },
     "fork_state": "Placed",
@@ -968,7 +1229,7 @@
         "schema": "loadwise-shift-log/1",
         "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
         "clock": "browser_simulation_seconds",
-        "captured_sim_s": 42.21850000000005,
+        "captured_sim_s": 42.836400000000054,
         "orders": [
           {
             "order": 1,
@@ -1001,9 +1262,9 @@
               "completion_event": "station_arrival"
             },
             "timeline": {
-              "requested_s": 0.2388000000000002,
-              "loaded_s": 4.2388,
-              "arrived_s": 40.32158387096773,
+              "requested_s": 0.2168000000000002,
+              "loaded_s": 4.2168,
+              "arrived_s": 40.20508387096774,
               "placement_started_s": null,
               "placed_s": null,
               "cancelled_s": null
@@ -1041,9 +1302,9 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.2388000000000002,
-          "loaded_at": 4.2388,
-          "arrived_at": 40.32158387096773
+          "requested_at": 0.2168000000000002,
+          "loaded_at": 4.2168,
+          "arrived_at": 40.20508387096774
         }
       ]
     }
@@ -1080,8 +1341,8 @@
         "source_href": null,
         "completion_event": "station_arrival"
       },
-      "requested_at": 54.29530000000004,
-      "arrived_at": 79.66672857142862
+      "requested_at": 52.911599999999986,
+      "arrived_at": 78.28302857142857
     },
     "freight_aboard": null,
     "completion": "Order 2 · Service Scout · Visit complete at Packing D.",
@@ -1089,7 +1350,7 @@
   },
   "shift_export": {
     "filename": "loadwise-shift-log.json",
-    "sha256": "a0c9a376787d05be772c109b945cb819740ff5006bece96387ba43c1b1cf7981"
+    "sha256": "57ee1a4411d6cce36a3a8ef4447080740fbf85247ae5271296c5c188caca2f64"
   },
   "exceptions": []
 }
