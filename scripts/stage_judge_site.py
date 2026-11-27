@@ -174,6 +174,18 @@ def stage(out,check,optics=None,gallery=None):
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
                 files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app)
+                if b'Twin-Mobile-Pick.html?case=offset' in orders_app:
+                    from operator_ui.export_twin_mobile_pick import render as render_pickup
+                    from operator_ui.export_freight_loading import unpack_page
+                    viewer = "submission/Twin-Mobile-Pick.html"
+                    files[viewer] = (ROOT / viewer).read_bytes()
+                    need(unpack_page(files[viewer]) == unpack_page(render_pickup()), "Rebuild the paired transfer from its native trials")
+                    camera = "results/endurance-review/twin-mobile-pick/native-offset/"
+                    photo = load(camera+"camera.json")["web_view"]
+                    need(photo["file"] == "review.jpg", "Expected the registered B-offset preview")
+                    preview_path = camera+photo["file"]
+                    files[preview_path] = (ROOT/preview_path).read_bytes()
+                    need(digest(files[preview_path]) == photo["sha256"], "Incorrect landing camera for Bay B")
             base="results/endurance-review/pallet-rack"
             allowed={base+"/rack.jpg",base+"/truck.js",base+"/slots/F-N2-L3-B5/reach.mp4",
                      base+"/slots/F-N2-L3-B5/stability.png"}
@@ -277,6 +289,11 @@ def stage(out,check,optics=None,gallery=None):
              "Expected the registered landing cameras and gate chapter")
         landing = (landing[:landing.index(header)] + intro.replace(marker, photo.group(1)) + "\n" +
                    showroom + "\n" + landing[landing.index(shipping_story):])
+        rail_open = '<section class="replay railStory"'
+        rail_end = '</figure></section></main>'
+        need(landing.count(rail_open) == landing.count(rail_end) == 1, "Expected the optional rail chapter")
+        landing = landing.replace(rail_open, '<details class="railOption"><summary>Explore the fixed-route rail study</summary>'+rail_open)
+        landing = landing.replace(rail_end, '</figure></section></details></main>')
         driving_photos = verified()
         driving_photos.update(verified_clip())
         files.update(driving_photos)
@@ -408,6 +425,11 @@ def stage(out,check,optics=None,gallery=None):
     if orders_page in files:
         need(len(files[orders_page])<=192*1024,"Unexpected public delivery extension size")
         core_bytes-=len(files[orders_page])
+    mobile_pick = "submission/Twin-Mobile-Pick.html"
+    if mobile_pick in files:
+        # Loading the map or the landing never downloads these 5,000 paired observations.
+        need(len(files[mobile_pick]) <= 1536*1024, "Unexpected paired transfer replay size")
+        core_bytes -= len(files[mobile_pick])
     if forklift_media:
         desk_bytes = len(files["submission/Shipping-Forklift.html"])
         need(desk_bytes <= 5*1024*1024 and sum(map(len,forklift_media.values())) <= (len(forklift_media)//2)*CAP,

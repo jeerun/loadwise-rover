@@ -1,5 +1,7 @@
 # Start here
 
+For a first shift, choose **Take a tour**. Send two floor pallets to different departments, watch their ETAs and unload each at its receiver. The public map schedules the shift in the browser using recorded QNX grants. The separate paired transfer opens on two measured forklifts and shows what happens when one pallet is displaced. [Take the tour](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html?tour=1) · [Inspect the native QNX trial](submission/Twin-Mobile-Pick.html?case=offset)
+
 Open the factory map and press **Send delivery**. A forklift takes the prepared 33 kg pallet to Shipping F. Choose **New order** to send a second vehicle. The map schedules the jobs in the browser using route decisions recorded on QNX. [Open the online desk](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html) · [See what QNX controls](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html)
 
 To review offline, extract the kit and open `submission/Fleet-Orders.html` in Chrome or Edge. Keep the `submission` and `results` folders side by side. At Shipping F, select a rack address to see the recorded native fork commands and the measured carton movement for that bay. [Offline fleet desk](submission/Fleet-Orders.html) · [Top-tier pickup](submission/Pallet-Rack.html?carton=F-N2-L3-B5&view=carry) · [English judge film](submission/LoadWise-Rack-Dispatch.mp4) · [Judge’s guide](docs/JUDGES.md)

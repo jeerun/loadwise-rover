@@ -19,7 +19,7 @@
     user-select: none;
     color: #f5f2e7;
     background: radial-gradient(ellipse at 70% 49%, #2a342f 0%, #18201d 37%, #101614 83%);
-    animation: lw-ident-open 1740ms both;
+    animation: lw-ident-open 3900ms cubic-bezier(.42,0,.38,1) both;
   }
   .lw-ident-field {
     position: relative;
@@ -36,7 +36,7 @@
     content: "";
     background: linear-gradient(90deg, transparent, #77857b55 15%, #77857b55 84%, transparent);
     transform-origin: 29% center;
-    animation: lw-ident-rule 600ms var(--ease) both;
+    animation: lw-ident-rule 1050ms var(--ease) both;
   }
   .lw-ident-field::before { top: 0; }
   .lw-ident-field::after { bottom: 0; }
@@ -53,15 +53,15 @@
     border-radius: .018em;
     clip-path: polygon(7% 0,100% 0,93% 100%,0 100%);
     background: var(--cut);
-    animation: lw-ident-stamp 480ms var(--ease) both;
+    animation: lw-ident-stamp 570ms 1430ms var(--ease) both;
   }
   .lw-ident-mark i {
     width: .065em; height: .53em; background: #1a201d;
-    animation: lw-ident-notch 410ms var(--ease) 50ms both;
+    animation: lw-ident-notch 480ms var(--ease) 1550ms both;
   }
-  .lw-ident-mark i:nth-child(2) { animation-delay: 95ms; }
-  .lw-ident-mark i:nth-child(3) { animation-delay: 140ms; }
-  .lw-ident-word { padding: .12em .10em .14em 0; animation: lw-ident-type 450ms 70ms var(--ease) both; }
+  .lw-ident-mark i:nth-child(2) { animation-delay: 1650ms; }
+  .lw-ident-mark i:nth-child(3) { animation-delay: 1750ms; }
+  .lw-ident-word { padding: .12em .10em .14em 0; animation: lw-ident-type 780ms 1650ms var(--ease) both; }
   .lw-ident-word b { font-weight: 690; }
   .lw-ident-word span { font-weight: 350; }
   .lw-ident-drawing {
@@ -69,7 +69,8 @@
     color: var(--metal);
   }
   .lw-ident-construction { stroke: #a7b9ac; opacity: .35; }
-  .lw-ident-machine { animation: lw-ident-ink 345ms var(--ease) both; }
+  .lw-ident-machine { animation: lw-ident-ink 720ms var(--ease) both; }
+  .lw-ident-headlamp { animation: lw-ident-lamp 620ms 640ms ease-out both; }
   .lw-ident-stage { transform: translateY(0); }
   .lw-ident-joint { transform: translate(156px,113px); }
   .lw-ident-near { transform: rotate(-55deg); }
@@ -77,7 +78,7 @@
   /* Each 88-unit arm rotates about the moving centre pin. Its ends slide on
      the lower and upper guides, keeping the deck on both arms throughout. */
   @supports (height: calc(1px * sin(30deg))) {
-    .lw-ident-drawing { animation: lw-ident-lift 650ms 110ms var(--ease) both; }
+    .lw-ident-drawing { animation: lw-ident-lift 1420ms 520ms cubic-bezier(.42,.04,.16,1) both; }
     .lw-ident-stage { transform: translateY(calc(72px - 88px * sin(var(--lw-ident-pitch)))); }
     .lw-ident-joint { transform: translate(156px,calc(149px - 44px * sin(var(--lw-ident-pitch)))); }
     .lw-ident-near { transform: rotate(calc(0deg - var(--lw-ident-pitch))); }
@@ -86,7 +87,7 @@
   .lw-ident-case { color: var(--cut); }
   .lw-ident-trace {
     stroke: var(--cut); stroke-dasharray: 1; stroke-dashoffset: 1;
-    animation: lw-ident-etch 760ms 110ms var(--ease) both;
+    animation: lw-ident-etch 1100ms 770ms var(--ease) both;
   }
   @keyframes lw-ident-rule { from {transform:scaleX(.16);opacity:0} to {transform:scaleX(1);opacity:1} }
   @keyframes lw-ident-stamp {
@@ -97,10 +98,11 @@
   @keyframes lw-ident-type { from {clip-path:inset(0 100% 0 0);transform:translateX(-.16em)} to {clip-path:inset(0);transform:translateX(0)} }
   @keyframes lw-ident-ink { from {clip-path:inset(0 100% 0 0);opacity:.25} to {clip-path:inset(0);opacity:1} }
   @keyframes lw-ident-etch { to {stroke-dashoffset:0} }
+  @keyframes lw-ident-lamp { from {opacity:0} to {opacity:1} }
   @keyframes lw-ident-lift { from {--lw-ident-pitch:19deg} to {--lw-ident-pitch:55deg} }
   @keyframes lw-ident-open {
-    0%,67% {clip-path:polygon(0 0,123% 0,100% 100%,-23% 100%)}
-    100% {clip-path:polygon(123% 0,123% 0,100% 100%,100% 100%)}
+    0%,78% {opacity:1;clip-path:polygon(0 0,123% 0,100% 100%,-23% 100%)}
+    100% {opacity:0;clip-path:polygon(123% 0,123% 0,100% 100%,100% 100%)}
   }
   @media (max-width:680px) {
     .lw-ident-field { grid-template-columns: minmax(0,1fr); justify-items:center; gap: 24px; padding: 31px 0; width:min(83vw,410px); }
@@ -129,6 +131,7 @@
       <!-- An identity illustration of the Endurance carrier in side elevation. -->
       <svg class="lw-ident-drawing" viewBox="0 0 336 214" fill="none" aria-hidden="true" focusable="false">
         <defs>
+          <linearGradient id="lwIdentBeam"><stop stop-color="#f4e5b9" stop-opacity=".36"/><stop offset="1" stop-color="#eee7cf" stop-opacity="0"/></linearGradient>
           <g id="lwIdentWheel" stroke-linejoin="round">
             <circle r="19" fill="#171e1b" stroke="currentColor" stroke-width="1.6"/>
             <circle r="16.2" stroke="#79877e" stroke-width="1.4" stroke-dasharray="2 2"/>
@@ -167,7 +170,10 @@
           <path d="M68 173h204l-7 9-14 4H94l-24-7z" fill="#26372d"/>
           <path d="m103 156 86 1-4 7h-74zM197 158l27 3m-100 13h67m-61 5h50" stroke="#28372d"/>
           <path d="M118 168h39m5 0h16" stroke="#eaab70" stroke-width="2"/>
-          <path d="M260 165h9m-4 6h9" stroke="#e9f2de" stroke-width="2"/>
+          <g class="lw-ident-headlamp">
+            <path d="m269 164 60-7v21l-60-11z" fill="url(#lwIdentBeam)" stroke="none"/>
+            <path d="M260 165h9m-4 6h9" stroke="#fff2cd" stroke-width="2"/>
+          </g>
           <use href="#lwIdentWheel" x="88" y="181"/>
           <use href="#lwIdentWheel" x="237" y="181"/>
           <path d="M66 173q2-12 13-15 15-5 27 7m110 7q3-13 15-15 16-2 26 12" stroke="#abb8ab" stroke-width="3"/>
@@ -215,7 +221,7 @@
     if (events.signal.aborted) return;
     document.body.append(intro);
     // Explicit replay with reduced motion displays one stationary lockup.
-    fallback = setTimeout(dismiss, motion.matches ? 950 : 1970);
+    fallback = setTimeout(dismiss, motion.matches ? 950 : 4300);
   }
   function afterScenePaint() {
     // Cold WebGL setup can occupy the entire ident. Start its clock after the scene has painted.

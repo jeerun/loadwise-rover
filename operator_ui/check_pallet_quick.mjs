@@ -62,6 +62,7 @@ assert.equal(filmedText.split(legacyStartup).length, 2);
 const publishedBase = Buffer.from(filmedText.replace(recordedPilot, () => driver).replace(legacyStartup, () => install));
 const publishedBaseHash = sha(publishedBase);
 const routes = await readJson(source("results/endurance-v2/square-dispatch/report.json"));
+const mobilePick = await readJson(source("results/endurance-v2/twin-mobile-pick/report.json"));
 const cargoFiles = ["results/endurance-v2/mixed-floor/report.json", "results/endurance-v2/shelf/raised/trial.json"];
 const [pallet, raisedShelf] = await Promise.all(cargoFiles.map(name => readJson(source(name))));
 const cargoHashes = await Promise.all(cargoFiles.map(async name => sha(await readFile(source(name)))));
@@ -144,6 +145,9 @@ function checkHandoffs(trial, mobile) {
   assert.deepEqual(trial.manual_open, false);
   assert.deepEqual(trial.draft, ['scout-visit','packing']);
   assert.deepEqual(trial.ready_after, []);
+  assert.deepEqual(trial.shift, {
+    initial:[0,0,0], arrived:[0,2,0], placed:[[0,1,1],[0,0,2]], reset:[0,0,0]
+  });
   const assistive=trial.announcements;
   assert.deepEqual([assistive.role,assistive.live,assistive.atomic,assistive.same_node],['status','polite','true',true]);
   assert.ok(assistive.messages.length>0 && assistive.messages.every(m=>m.draft==='scout-visit' && m.destination==='packing'));
@@ -206,7 +210,10 @@ async function verify(record) {
   assert.equal(intro.reduced_motion, true);
   assert.equal(intro.mounts_with_reduced_motion, 0);
   assert.equal(intro.escape_pressed, true);
-  assert.ok(intro.escape_ms < intro.natural_ms && intro.natural_ms <= 3000);
+  assert.equal(intro.duration_ms, 3900);
+  assert.ok(intro.natural_ms >= 3750 && intro.natural_ms < 4300,
+    "The observed opening should finish with the 3900 ms animation before its watchdog");
+  assert.ok(intro.escape_ms < intro.natural_ms);
   const opening = await readFile(path.join(directory, "desktop-intro.jpg"));
   assert.equal(sha(opening), record.images["desktop-intro.jpg"]);
   assert.deepEqual(jpegSize(opening), [1440,900]);
@@ -259,6 +266,26 @@ async function verify(record) {
   for (const [name, width, height, mobile] of sizes) {
     const view = record.views[name];
     checkHandoffs(view.handoffs, mobile);
+    const tour = view.handoffs.tour;
+    assert.deepEqual(tour.available, {label:"Take a tour", visible:true, closed:true, orders:0});
+    assert.deepEqual(tour.skip, {closed:true, focus:"tourStart", orders:0});
+    assert.deepEqual(tour.guidance.map(s => [s.heading, s.focus, s.orders]), [
+      ["1 of 3 · Send a pallet","deliverySend",0],
+      ["2 of 3 · Assign the second forklift","deliveryTo",1],
+      ["3 of 3 · Inspect a QNX decision","deliveryLiftLink",2]
+    ]);
+    assert.deepEqual(tour.entry_focus, ["tourStep","tourStep"]);
+    assert.deepEqual(tour.study_visible, [false,false,true]);
+    assert.equal(tour.source.href, "Twin-Mobile-Pick.html?case=offset");
+    assert.equal(tour.source.target, "_blank");
+    assert.match(tour.source.description, /Recorded QNX experiment/);
+    assert.equal(tour.source.title, "Two-truck pallet transfer · LoadWise Rover");
+    assert.deepEqual(tour.source.opened, {key:"offset", run:mobilePick.cases["native-offset"].run_id});
+    assert.deepEqual(tour.finish, {closed:true, focus:"tourStart", orders:2});
+    for (const id of ["tourEnd","tourStart","tourFocus","deliverySend","deliveryLiftLink"]) {
+      const type = mobile ? "touchstart" : "keydown";
+      assert.ok(tour.inputs.some(e => e.id === id && e.type === type && e.trusted), name + " genuine tour interaction on " + id);
+    }
     assert.deepEqual([view.width, view.height, view.touch_emulation], [width, height, mobile]);
     assert.ok(view.entry.submit_y >= 0 && view.entry.submit_bottom <= height, name + " first order visible");
     assert.ok(view.entry.horizontal_overflow <= 1 && view.entry.map_height >= 220, name + " usable map");
@@ -437,6 +464,46 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   }
   async function testConcurrentHandoffs(name, mobile) {
     await open(url,'deliverySend');
+    const totals = () => evaluate(`["shiftMoving","shiftUnload","shiftPlaced"].map(id=>
+      Number(document.getElementById(id).textContent))`);
+    const shift = {initial:await totals(), placed:[]};
+    const available = await evaluate(`(()=>{const b=document.getElementById('tourStart'),r=b.getBoundingClientRect();
+      const x=r.left+r.width/2,y=r.top+r.height/2;
+      return {label:b.textContent,visible:y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)),
+        closed:document.getElementById('deliveryTour').hidden,orders:squareFleetInspection().history.length};})()`);
+    // The homepage link starts the guide. The offline equivalent is the same registered deep link.
+    if (remote) {
+      await cdp("Page.navigate", {url:new URL("/",url).href});
+      await untilMoment(()=>evaluate("!!document.getElementById('factoryTour')"),"homepage tour link");
+      await activate("factoryTour");
+      await waitForDesk("deliverySend","homepage tour destination");
+    } else {
+      const guided = new URL(url);
+      guided.searchParams.set("tour","1");
+      await open(guided.href,"deliverySend");
+    }
+    const tour = {available, entry_focus:[await focused()], guidance:[], study_visible:[]};
+    await evaluate(`window.tourInputs=[];for(const type of ['touchstart','keydown'])document.addEventListener(type,e=>{
+      if (type==='keydown'&&e.key!=='Enter')return;
+      if (['tourStart','tourFocus','tourEnd','deliverySend','deliveryLiftLink'].includes(e.target.id))
+        window.tourInputs.push({type,id:e.target.id,trusted:e.isTrusted});
+    },{capture:true,passive:true});`);
+    async function activate(id) {
+      if (mobile) await press(id,true);
+      else {await tabTo(id);await key("Enter","Enter",13);}
+    }
+    const closed = () => evaluate(`({closed:document.getElementById('deliveryTour').hidden,
+      focus:document.activeElement.id,orders:squareFleetInspection().history.length})`);
+    async function showControl() {
+      await activate("tourFocus");
+      tour.guidance.push(await evaluate(`({heading:document.getElementById('tourStep').textContent,
+        focus:document.activeElement.id,orders:squareFleetInspection().history.length})`));
+      tour.study_visible.push(await evaluate("document.getElementById('deliveryLiftLink').getClientRects().length > 0"));
+    }
+    await activate("tourEnd");
+    tour.skip = await closed();
+    await activate("tourStart");
+    tour.entry_focus.push(await focused());
     await evaluate(`window.handoffInputs=[]; window.openedManual=false;
       const notice=document.getElementById('deliveryHandoffStatus');
       window.handoffNotice=notice; window.handoffMessages=[];
@@ -448,11 +515,55 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         const b=e.target.closest('#deliveryHandoffs button[data-handoff-order]');
         if(b)window.handoffInputs.push({order:Number(b.dataset.handoffOrder),type:e.type,trusted:e.isTrusted});
       },{capture:true,passive:true});`);
-    await press('deliverySend',mobile);
+    await showControl();
+    await activate('deliverySend');
     await waitOrder(1);
+    await showControl();
     await choose('deliveryTo','packing');
-    await press('deliverySend',mobile);
+    await activate('deliverySend');
     await waitOrder(2);
+    await showControl();
+    tour.source = await evaluate(`(()=>{const a=document.getElementById('deliveryLiftLink');return {
+      href:a.getAttribute('href'),target:a.target,description:document.getElementById(a.getAttribute('aria-describedby')).textContent}
+    })()`);
+    const expectedSource = new URL(tour.source.href,url);
+    await activate("deliveryLiftLink");
+    const sourceTab = await untilMoment(async()=>(await cdp("Target.getTargets")).targetInfos.find(t=>
+      t.type==="page" && documentRoutes(expectedSource.href).includes(t.url) && t.title.includes("LoadWise Rover")),
+      "misaligned-pallet study in a separate tab");
+    tour.source.title = sourceTab.title;
+    const {sessionId} = await cdp("Target.attachToTarget",{targetId:sourceTab.targetId,flatten:false});
+    let observed;
+    const unlisten = onEvent("Target.receivedMessageFromTarget", e => {
+      if (e.sessionId === sessionId) {
+        const reply = JSON.parse(e.message);
+        if (reply.id === 1) observed = reply;
+      }
+    });
+    try {
+      await cdp("Target.sendMessageToTarget",{sessionId,message:JSON.stringify({
+        id:1,method:"Runtime.evaluate",params:{
+          expression:`new Promise((resolve,reject)=>{
+            const deadline=performance.now()+10000;
+            function ready(){
+              if(window.twinMobileInspection){const {key,run}=window.twinMobileInspection();resolve({key,run});}
+              else if(performance.now()>=deadline)reject(Error('Study data never loaded'));
+              else setTimeout(ready,50);
+            }
+            ready();
+          })`,returnByValue:true,awaitPromise:true
+        }
+      })});
+      const reply = await untilMoment(()=>observed,"opened study's selected native run");
+      assert.ok(!reply.error && !reply.result.exceptionDetails,"Study did not expose its registered replay");
+      tour.source.opened = reply.result.result.value;
+    } finally {
+      unlisten();
+      await cdp("Target.closeTarget",{targetId:sourceTab.targetId});
+    }
+    await activate("tourEnd");
+    tour.finish = await closed();
+    tour.inputs = await evaluate("window.tourInputs");
     // Editing another task breaks any implicit link to the most recently submitted load.
     await choose('deliveryLoad','scout-visit');
     await choose('deliveryTo','packing');
@@ -461,8 +572,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         vehicle:b.dataset.handoffVehicle,text:b.textContent.trim(),accessible_name:b.getAttribute('aria-label'),
         destination:b.closest('li').querySelector('strong').textContent.trim()}))`);
     const ready=await until(async()=>{const opts=await buttons();return opts.length===2?opts:false;},'both loaded forklifts ready for individual handoff');
+    shift.arrived = await totals();
     const confirmed=mobile?[2,1]:[1,2];
-    const trial={orders:await history(),ready,confirmed,placed:[]};
+    const trial={orders:await history(),ready,confirmed,placed:[],tour,shift};
     await evaluate(`document.getElementById('deliveryHandoffs').scrollIntoView({block:'center',behavior:'instant'})`);
     await screenshot(name+'-handoffs.jpg');
     for(const id of confirmed){
@@ -475,6 +587,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       placed.active=(await buttons()).map(b=>b.order);
       placed.disabled_during_placement=disabled;
       trial.placed.push(placed);
+      shift.placed.push(await totals());
     }
     trial.inventory=await evaluate('squareFleetInspection().station_inventory');
     trial.ready_after=await buttons();
@@ -483,12 +596,16 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     trial.inputs=await evaluate('window.handoffInputs');
     trial.announcements=await evaluate(`({role:handoffNotice.getAttribute('role'),live:handoffNotice.getAttribute('aria-live'),
       atomic:handoffNotice.getAttribute('aria-atomic'),same_node:handoffNotice===document.getElementById('deliveryHandoffStatus'),messages:window.handoffMessages})`);
-    checkHandoffs(trial,mobile);
     if(!mobile){
       const {bytes,filename}=await downloadShiftLog();
       await writeFile(path.join(directory,'shift-log.json'),bytes);
       record.shift_export={filename,sha256:sha(bytes)};
     }
+    await press("deliveryAdvanced",mobile,true,"summary");
+    await activate("fleetReset");
+    await untilMoment(async()=>(await history()).length===0,"reset both completed jobs");
+    shift.reset = await totals();
+    checkHandoffs(trial,mobile);
     return trial;
   }
   async function checkOpening() {
@@ -521,6 +638,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         const hit=document.elementFromPoint(innerWidth/2,innerHeight/2);
         return {wordmark:word.textContent.trim(),stripes:el.querySelectorAll('.lw-ident-mark i').length,
           elevation_wheels:el.querySelectorAll('.lw-ident-machine use[href="#lwIdentWheel"]').length,exit_animation:style.animationName,
+          duration_ms:parseFloat(style.animationDuration)*1000,
           aria_hidden:el.getAttribute('aria-hidden'),pointer_events:style.pointerEvents,
           intercepts_pointer:el.contains(hit),initial_key:s.initialKey};
       })()`), "visible LoadWise opening").catch(async error => {

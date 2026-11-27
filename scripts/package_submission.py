@@ -532,6 +532,12 @@ def expanded_assets(archive,prefix=""):
                       "gazebo_bridge/check_twin_forklift.py")
     if prefix+"results/endurance-review/factory-square/twin-optics/camera.json" in archive.namelist():
         studio_code+=("isaac_bridge/capture_twin_forklift.py",)
+    if prefix+"submission/Twin-Mobile-Pick.html" in archive.namelist():
+        studio_code+=("submission/Twin-Mobile-Pick.html","operator_ui/export_twin_mobile_pick.py",
+                      "operator_ui/static/twin_mobile_pick.html","operator_ui/check_twin_mobile_pick.mjs",
+                      "runtime/twin_mobile_pick.cpp","runtime/twin_mobile_pick.py","runtime/replay_twin_mobile.py",
+                      "gazebo_bridge/twin_mobile_pick.py","gazebo_bridge/twin_mobile_world.py",
+                      "gazebo_bridge/check_twin_mobile_pick.py","isaac_bridge/capture_twin_mobile_pick.py")
     if prefix+"submission/Shipping-Rack-Camera.html" in archive.namelist():
         studio_code+=("submission/Shipping-Rack-Camera.html","operator_ui/export_rack_camera.py",
                       "operator_ui/check_rack_camera.mjs","operator_ui/static/rack_camera.html",
@@ -1689,6 +1695,16 @@ def driver_gallery_evidence(archive, files, folder, photo):
           driving["network"]["entry"]["manifest_file"] == orders["served"]["manifest_wrapper_sha256"] ==
           manifest["files"][app]["sha256"] and driving["source"] == orders["served"]["requested_url"],
           "Published operator application differs from the photographed edition")
+    paired = "submission/Twin-Mobile-Pick.html"
+    if paired in files:
+        base = "results/endurance-review/twin-mobile-pick/native-offset/"
+        camera = json.loads(archive.read(base+"camera.json"))
+        preview = base+camera["web_view"]["file"]
+        check(manifest["files"][paired]["sha256"] == files[paired]["sha256"] and
+              visit["landing_actions"]["pair"] == paired+"?case=offset" and
+              visit["landing_actions"]["pair_preview_sha256"] == files[preview]["sha256"] ==
+              manifest["files"][preview]["sha256"] == camera["web_view"]["sha256"],
+              "Published moving-forklift replay or entrance photograph differs from the kit")
 
 
 def square_judge_evidence(archive, files, data, photo):

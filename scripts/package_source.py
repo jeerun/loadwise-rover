@@ -162,6 +162,12 @@ def verify_recorded_trials(extracted, scratch):
         if (extracted/f"submission/LoadWise-{name}.mp4").is_file():
             subprocess.run([sys.executable,"-m","scripts.capture_dispatch_edit","--edition",edition,"--check"],
                            cwd=extracted,check=True)
+    if (extracted/"submission/Twin-Mobile-Pick.html").is_file():
+        for module in ("gazebo_bridge.check_twin_mobile_pick", "isaac_bridge.capture_twin_mobile_pick",
+                       "operator_ui.export_twin_mobile_pick"):
+            subprocess.run([sys.executable, "-m", module, "--check"], cwd=extracted, check=True)
+        for option in ("--check", "--check-public"):
+            subprocess.run(["node", "operator_ui/check_twin_mobile_pick.mjs", option], cwd=extracted, check=True)
     if (extracted/"submission/Twin-Lifts.html").is_file():
         subprocess.run([sys.executable,"-m","gazebo_bridge.check_twin_forklift","--check"],cwd=extracted,check=True)
         if (extracted/"results/endurance-review/factory-square/twin-optics/camera.json").is_file():

@@ -75,7 +75,10 @@
     desk.id = "deliveryDesk";
     desk.className = "dispatchOn";
     desk.setAttribute("aria-label", "Assign a fleet task");
-    desk.innerHTML = `<form id="deliveryForm">
+    desk.innerHTML = `<section id="deliveryTour" aria-labelledby="tourStep" hidden>
+      <div aria-live="polite" aria-atomic="true"><h2 id="tourStep" tabindex="-1"></h2><p id="tourInstruction"></p></div>
+      <button type="button" id="tourFocus">Show control</button><button type="button" id="tourEnd">End tour</button>
+    </section><form id="deliveryForm">
       <div class="deliveryTitle"><h2 id="deliveryTitle">New delivery</h2></div>
       <label>Task<select id="deliveryLoad"></select></label>
       <label><span id="deliveryTargetLabel">Deliver to</span><select id="deliveryTo"></select></label>
@@ -87,7 +90,11 @@
     </div><span id="deliveryHandoffStatus" class="fleetSr" role="status" aria-live="polite" aria-atomic="true"></span>
     <section id="deliveryHandoffs" aria-labelledby="deliveryHandoffTitle" hidden>
       <h2 id="deliveryHandoffTitle">Load handoffs</h2><ul></ul>
-    </section>`;
+    </section>
+    <p id="deliveryLiftStudy" hidden>
+      <a id="deliveryLiftLink" href="Twin-Mobile-Pick.html?case=offset" target="_blank" rel="noopener" aria-describedby="deliveryLiftSource">What if one pallet is misaligned?</a>
+      <span id="deliveryLiftSource">Recorded QNX experiment · Opens in a new tab</span>
+    </p>`;
     const command = document.createElement("div");
     command.className = "deliveryCommand";
     mast.before(command);
@@ -119,6 +126,11 @@
     const scope = document.createElement("p");
     scope.id = "deliveryScope";
     heading.parentElement.after(scope);
+    const shift = document.createElement("dl");
+    shift.id = "deliveryTotals";
+    shift.setAttribute("aria-label", "Current shift");
+    shift.innerHTML = '<div><dt>En route</dt><dd id="shiftMoving">0</dd></div><div><dt>Awaiting unload</dt><dd id="shiftUnload">0</dd></div><div><dt>Placed</dt><dd id="shiftPlaced">0</dd></div>';
+    scope.after(shift);
     function updateScope() {
       let authority = "Recorded QNX routes";
       if (typeof window.squarePresenterRoute === "function") {
@@ -145,6 +157,30 @@
     const signature = () => loadField.value + "/" + picker.value;
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
     const renderHandoffs = installHandoffs(snapshot, vehicleName);
+    const tour = $("deliveryTour");
+    const tourStart = document.createElement("button");
+    tourStart.id = "tourStart";
+    tourStart.type = "button";
+    tourStart.textContent = "Take a tour";
+    tourStart.setAttribute("aria-controls", tour.id);
+    launch.prepend(tourStart);
+    function openTour() {
+      tour.hidden = false;
+      tourStart.hidden = true;
+      render();
+      $("tourStep").focus();
+    }
+    tourStart.onclick = openTour;
+    $("tourEnd").onclick = () => {
+      tour.hidden = true;
+      tourStart.hidden = false;
+      tourStart.focus();
+    };
+    $("tourFocus").onclick = () => {
+      const control = $(tour.dataset.control);
+      control.focus();
+      control.scrollIntoView({block:"center", behavior:"instant"});
+    };
     function selectDestinations() {
       picker.replaceChildren(...stationOptions[loadField.value].map(value => new Option(target(value).label, value)));
     }
@@ -177,6 +213,30 @@
       setCopy(send, submission ? "Requesting route…" : committed ? "Order sent" : visit ? "Send Scout" : "Send delivery");
       again.hidden = !committed || submission;
       renderHandoffs(state, latest);
+      setCopy($("shiftMoving"), String(state.vehicles.filter(v => v.eta_remaining_s != null).length));
+      setCopy($("shiftUnload"), String(state.vehicles.filter(v => v.place_option && v.handling?.phase !== "place").length));
+      setCopy($("shiftPlaced"), String(state.history.filter(order => order.placed_at != null).length));
+      const palletJobs = state.history.filter(order =>
+        order.decision === "ADMIT" && order.cancelled_at == null &&
+        order.manifest?.vehicle_kind === "forklift" && order.manifest.cargo_id === "loaded-pallet"
+      );
+      const assignedForklifts = new Set(palletJobs.map(order => order.vehicle));
+      $("deliveryLiftStudy").hidden = assignedForklifts.size < 2;
+      if (!tour.hidden) {
+        const step = Math.min(3, assignedForklifts.size + 1);
+        const destination = palletJobs[0]?.to === "shipping" ? "packing" : "shipping";
+        const zone = target(destination).label;
+        setCopy($("tourStep"), ["1 of 3 · Send a pallet", "2 of 3 · Assign the second forklift", "3 of 3 · Inspect a QNX decision"][step-1]);
+        setCopy($("tourInstruction"), step === 1 ? "Choose Pallet and Shipping F, then press Send delivery." :
+          step === 2 ? "Keep Pallet selected. Choose " + zone + " and press Send delivery. Both trucks appear on the map." :
+          "Open the misaligned-pallet experiment. Compare what happens to Bay A and Bay B while your shift continues here.");
+        const control = step === 3 ? $("deliveryLiftLink") : loadField.value !== "loaded-pallet" ? loadField :
+          picker.value !== (step === 1 ? "shipping" : destination) ? picker :
+          send.disabled && !again.hidden ? again : send.disabled ? picker : send;
+        tour.dataset.control = control.id;
+        setCopy($("tourFocus"), step === 3 ? "Find experiment" : "Show control");
+        setCopy($("tourEnd"), step === 3 ? "Finish tour" : "End tour");
+      }
       let message;
       if (feedback) message = feedback;
       else if (committed && actor && (row || actor.state === "Requesting" || actor.state === "Live hold")) {
@@ -250,6 +310,12 @@
     new MutationObserver(render).observe($("fleetHistory"), {childList:true});
     previewVehicle();
     render();
+    const entry = new URL(location.href);
+    if (entry.searchParams.get("tour") === "1") {
+      entry.searchParams.delete("tour");
+      try { history.replaceState(history.state, "", entry); } catch { /* Local-file history can be restricted. */ }
+      openTour();
+    }
     window.dispatchEvent(new Event("loadwise:desk-ready"));
     return true;
   }

@@ -48,3 +48,21 @@ python -m gazebo_bridge.twin_mobile_pick --out build/twin-mobile-repeat/native-o
 python -m gazebo_bridge.check_twin_mobile_pick --root build/twin-mobile-repeat --write
 python -m gazebo_bridge.check_twin_mobile_pick --root build/twin-mobile-repeat --check
 ```
+
+The [offline two-truck replay](../../../submission/Twin-Mobile-Pick.html) opens both trials at sample 720 (7.20 s). Choose **Pallet B displaced** to compare that instant across runs, or play the measured plan and inspect either truck's drive and mast effort. The two stills use a matched Isaac camera and the recorded link poses. The chart and the moving plan read the native trials' synchronized Gazebo samples.
+
+Verify the registered photographs, rebuild the page, and check its local browser receipt from the project root.
+
+```sh
+python -m isaac_bridge.capture_twin_mobile_pick --check
+python -m operator_ui.export_twin_mobile_pick
+python -m operator_ui.export_twin_mobile_pick --check
+node operator_ui/check_twin_mobile_pick.mjs --check
+```
+
+On the rendering workstation, capture new photographs in an independent output folder with the installed Isaac Python. To repeat the desktop and touch-width checks using the local Chrome installation, run the second command in PowerShell. The review archive contains [desktop](../../endurance-review/twin-mobile-pick/browser/offline/desktop.jpg), [phone-width](../../endurance-review/twin-mobile-pick/browser/offline/phone.jpg), and [plan](../../endurance-review/twin-mobile-pick/browser/offline/plan.jpg) screenshots.
+
+```powershell
+& "$env:USERPROFILE/isaac62/python.bat" -m isaac_bridge.capture_twin_mobile_pick --out build/twin-mobile-photo
+node operator_ui/check_twin_mobile_pick.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"
+```

@@ -67,6 +67,8 @@ async function checkSaved(){
       const header=entry.indexOf('<header><a class="wordmark"'), gate=entry.indexOf('<section class="replay" id="shipping"');
       assert.ok(header>0&&gate>header);
       entry=entry.slice(0,header)+intro.replace("<!-- registered camera controls -->",()=>controls[1])+"\n"+showroom+"\n"+entry.slice(gate);
+      if (showroom.includes("pairedStudyTitle")) entry=entry.replace('<section class="replay railStory"', '<details class="railOption"><summary>Explore the fixed-route rail study</summary><section class="replay railStory"')
+        .replace('</figure></section></main>','</figure></section></details></main>');
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
     assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
@@ -86,6 +88,12 @@ async function checkSaved(){
     assert.equal(r.landing_actions.clip,rel+"driver-gallery/onboard-drive.mp4");
     assert.equal(r.landing_actions.clip_sha256,manifest.files[r.landing_actions.clip].sha256);
     assert.equal(r.landing_actions.all_phone_nav_visible,true);
+    if (manifest.files["submission/Twin-Mobile-Pick.html"]) {
+      assert.equal(r.landing_actions.tour,"submission/Fleet-Orders.html?tour=1");
+      assert.equal(r.landing_actions.pair,"submission/Twin-Mobile-Pick.html?case=offset");
+      assert.equal(r.landing_actions.pair_preview_sha256,manifest.files["results/endurance-review/twin-mobile-pick/native-offset/review.jpg"].sha256);
+      assert.equal(r.landing_actions.rail_optional,true);
+    }
     assert.equal(manifest.fleet_orders_application_sha256,r.fleet_operations_sha256);
     assert.deepEqual(Object.keys(r.driver_photos).sort(),["exterior","front","rear"]);
     for(const [name,row] of Object.entries(r.driver_photos)){
@@ -213,6 +221,17 @@ if(!args.includes("--check")){
       const {home,clip}=await evaluate("({home:document.querySelector('.wordmark').getAttribute('href'),clip:document.getElementById('watchOnboard').getAttribute('href')})");
       const movie=await fetch(origin+"/"+clip);assert.equal(movie.status,200);
       proof.landing_actions={home,clip,keyboard,clip_sha256:sha(Buffer.from(await movie.arrayBuffer()))};
+      if(members.has("submission/Twin-Mobile-Pick.html")){
+        const {tour,pair,preview}=await evaluate("({tour:factoryTour.getAttribute('href'),pair:document.querySelector('.paired-study a').getAttribute('href'),preview:document.querySelector('.paired-study img').getAttribute('src')})");
+        assert.equal(tour,"submission/Fleet-Orders.html?tour=1");assert.equal(pair,"submission/Twin-Mobile-Pick.html?case=offset");
+        const previewBytes=Buffer.from(await (await fetch(origin+"/"+preview)).arrayBuffer());
+        assert.deepEqual(jpegSize(previewBytes),[1440,810]);
+        assert.equal(await evaluate("document.querySelector('.railOption').open"),false);
+        await evaluate("document.querySelector('.railOption summary').click()");
+        assert.equal(await evaluate("document.querySelector('.railOption').open && !!document.querySelector('.railStory video').getClientRects().length"),true);
+        await evaluate("document.querySelector('.railOption summary').click()");
+        Object.assign(proof.landing_actions,{tour,pair,pair_preview_sha256:sha(previewBytes),rail_optional:true});
+      }
       await dist(320,568,2,true);
       proof.landing_actions.all_phone_nav_visible=await evaluate("[...document.querySelectorAll('.topnav a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=24})");
       assert.equal(proof.landing_actions.all_phone_nav_visible,true);
