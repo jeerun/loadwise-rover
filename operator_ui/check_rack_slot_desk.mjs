@@ -298,7 +298,7 @@ if(check) {
         v.weights.push(await massReadout());v.reslotted[slot]=(await faceLabels())[slot].text;
       }
       await tap("#rackSlotStability > summary");
-      const figure=await evaluate(`(async()=>{const details=document.getElementById("rackSlotStability"),a=details.querySelector("a"),
+      const figure=await evaluate(`(async()=>{const details=document.getElementById("rackSlotStability"),a=details.querySelector("a[data-static-plot]"),
         image=new Image();if(!details.open)throw Error("Stability explanation is closed");image.src=a.href;await image.decode();
         let sha256=null;
         if(location.protocol==="https:"){
@@ -308,7 +308,7 @@ if(check) {
         return {label:details.querySelector("summary").innerText.trim(),href:a.getAttribute("href"),
           url:a.href,dimensions:[image.naturalWidth,image.naturalHeight],sha256};
       })()`);
-      await tap("#rackSlotStability a");
+      await tap("#rackSlotStability a[data-static-plot]");
       const plotTab=await until(async()=>(await cdp("Target.getTargets")).targetInfos.find(t=>t.type==="page" && t.url===figure.url),"registered wheel load plot");
       await cdp("Target.closeTarget",{targetId:plotTab.targetId});
       v.graph={label:figure.label,href:figure.href,dimensions:figure.dimensions,opened:true,sha256:remote?figure.sha256:sha(graph)};

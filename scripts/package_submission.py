@@ -580,6 +580,11 @@ def expanded_assets(archive,prefix=""):
         studio_code+=("submission/Pallet-Fleet.html","operator_ui/export_pallet_fleet.py",
                       "operator_ui/static/pallet_fleet.js","operator_ui/check_pallet_fleet.mjs")
     if prefix+"submission/Fleet-Orders.html" in archive.namelist():
+        if b"Shipping-Turn-Evidence.html" in archive.read(prefix+"submission/Fleet-Orders.html"):
+            studio_code+=("submission/Shipping-Turn-Evidence.html", "operator_ui/static/shipping_turn_evidence.html",
+                          "operator_ui/export_shipping_turn_evidence.py", "operator_ui/shipping_turn_evidence.py",
+                          "operator_ui/test_shipping_turn_evidence.py", "operator_ui/check_shipping_turn_evidence.mjs",
+                          "operator_ui/shipping_turn_archive.py")
         # Earlier kits kept the first-run guide for the older desk in the source ZIP.
         start_guide = prefix + "START_HERE.md"
         if start_guide in archive.namelist() and b"submission/Fleet-Orders.html" in archive.read(start_guide):

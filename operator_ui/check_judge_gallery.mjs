@@ -83,6 +83,10 @@ async function checkSaved(){
       assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
     }
     assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
+    if(manifest.shared_page_application_sha256?.[r.ground_href]){
+      assert.equal(r.ground_transport_sha256,manifest.files[r.ground_href].sha256);
+      assert.equal(r.ground_page_sha256,manifest.shared_page_application_sha256[r.ground_href]);
+    }
     assert.equal(r.landing_actions.home,"#title");
     assert.deepEqual(r.landing_actions.keyboard,["skipControls","dispatchFleet","sendCarrier"]);
     assert.equal(r.landing_actions.clip,rel+"driver-gallery/onboard-drive.mp4");
@@ -259,7 +263,34 @@ if(!args.includes("--check")){
       proof.ground_href=await evaluate("groundFreight.getAttribute('href')");
       const served=await fetch(origin+"/"+proof.ground_href);
       assert.equal(served.status,200);
-      const page=Buffer.from(await served.arrayBuffer()),optics=groundOptics(page);
+      let page=Buffer.from(await served.arrayBuffer());
+      if(manifest.shared_page_application_sha256?.[proof.ground_href]){
+        proof.ground_transport_sha256=sha(page);
+        assert.equal(proof.ground_transport_sha256,manifest.files[proof.ground_href].sha256);
+        const observed=await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+          if(location.pathname==='/submission/Ground-Freight.html' && parent!==window){
+            const original=Document.prototype.write;
+            Document.prototype.write=function(...pieces){
+              parent.postMessage({groundReview:pieces.join('')},location.origin);
+              return original.apply(this,pieces);
+            };
+          }`});
+        try{
+          const original=await evaluate(`new Promise((resolve,reject)=>{
+            const frame=document.createElement('iframe');frame.hidden=true;
+            function finish(){clearTimeout(timer);window.removeEventListener('message',receive);frame.remove()}
+            function receive(event){
+              if(event.origin!==location.origin || event.source!==frame.contentWindow || typeof event.data?.groundReview!=='string')return;
+              finish();resolve(event.data.groundReview);
+            }
+            const timer=setTimeout(()=>{finish();reject(Error('No reconstructed ground application'))},20000);
+            window.addEventListener('message',receive);frame.src='/submission/Ground-Freight.html';document.body.append(frame);
+          })`);
+          page=Buffer.from(original);
+          assert.equal(sha(page),manifest.shared_page_application_sha256[proof.ground_href]);
+        }finally{await cdp("Page.removeScriptToEvaluateOnNewDocument",{identifier:observed.identifier})}
+      }
+      const optics=groundOptics(page);
       proof.ground_page_sha256=sha(page);
       if(optics){
         assert.equal(optics.camera_sha256,manifest.ground_camera_sha256);

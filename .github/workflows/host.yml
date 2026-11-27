@@ -13,6 +13,7 @@ jobs:
       - name: Verify the portable factory desk and native recording identities
         run: |
           python -m unittest -v scripts.test_package_source scripts.test_nested_source
+          python -m unittest -v scripts.test_kit_download
           python -m unittest discover -s tests -p test_recorded_vehicle_sources.py
           python -m unittest discover -s tests -p test_onboard_traversal.py
           python -m unittest discover -s tests -p test_packing_layout.py
@@ -47,6 +48,11 @@ jobs:
           python -m gazebo_bridge.check_shipping_matrix --check
           python -m gazebo_bridge.check_shipping_matrix --repetitions --check
           python -m gazebo_bridge.check_shipping_loaded_turn --check
+          python -m unittest operator_ui.test_shipping_turn_evidence
+          python -m operator_ui.export_shipping_turn_evidence --check
+          python -m operator_ui.shipping_turn_archive --check
+          node operator_ui/check_shipping_turn_evidence.mjs --check
+          node operator_ui/check_shipping_turn_evidence.mjs --check-public
           python -m runtime.shipping_loaded_turn
           python -m runtime.check_shipping_loaded_turn
           python -m runtime.check_shipping_loaded_turn --replay results/endurance-v2/shipping-loaded-turn/native-low results/endurance-v2/shipping-loaded-turn/native-high

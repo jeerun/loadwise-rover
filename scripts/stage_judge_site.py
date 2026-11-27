@@ -128,7 +128,7 @@ def check_links(files):
             need(path in files,"Unpublished link from "+dest+" to "+path)
 
 
-def stage(out,check,optics=None,gallery=None):
+def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     need(out.resolve().is_relative_to((ROOT/"build").resolve()),"Use a staging folder within build")
     preview=optics is not None
     if preview:
@@ -151,6 +151,7 @@ def stage(out,check,optics=None,gallery=None):
     pick_media={}
     forklift_media={}
     pallet_media={}
+    turn_evidence={}
     fleet_page="submission/Fleet-Dispatch.html"
     pallet_fleet="submission/Pallet-Fleet.html"
     orders_page="submission/Fleet-Orders.html"
@@ -178,6 +179,19 @@ def stage(out,check,optics=None,gallery=None):
                 turn_plot="results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
                 if turn_plot.encode() in orders_app:
                     files[turn_plot]=(ROOT/turn_plot).read_bytes()
+                if b'Shipping-Turn-Evidence.html' in orders_app:
+                    from operator_ui.export_shipping_turn_evidence import PAGE as evidence_page, render as render_turn, sources as turn_sources
+                    from operator_ui.shipping_turn_archive import check_archives
+                    desk = evidence_page.relative_to(ROOT).as_posix()
+                    raw = evidence_page.read_bytes()
+                    need(raw == render_turn(), "Rebuild the turn evidence desk from its recorded runs and physical repeats")
+                    check_archives(inspect_text=scan_text)
+                    turn_evidence = turn_sources()
+                    turn_evidence[desk] = raw
+                    for name, source in turn_evidence.items():
+                        if not name.endswith(".tar.xz"):
+                            scan_text(gzip.decompress(source) if name.endswith(".gz") else source)
+                    files.update(turn_evidence)
                 if b'Twin-Mobile-Pick.html?case=offset' in orders_app:
                     from operator_ui.export_twin_mobile_pick import render as render_pickup
                     from operator_ui.export_freight_loading import unpack_page
@@ -421,7 +435,9 @@ def stage(out,check,optics=None,gallery=None):
         files.update(optics_assets)
         scan_text(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     check_links(files)
-    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media)
+    core_bytes=sum(len(v) for k,v in files.items() if k not in ground_media and k not in pick_media and k not in forklift_media and k not in pallet_media and k not in turn_evidence)
+    if turn_evidence:
+        need(sum(map(len, turn_evidence.values())) < 35*1024*1024, "Unexpected evidence payload for nine turn trials")
     if pallet_media:
         need(len(files[pallet_fleet])<=12*1024*1024 and len(files[rack_page_name])<=4*1024*1024
              and sum(map(len,pallet_media.values()))<=120*1024*1024,"Unexpected recorded rack edition size")
@@ -465,9 +481,18 @@ def stage(out,check,optics=None,gallery=None):
         need(desk_bytes<=desk_limit,"Unexpected offline freight-viewer size")
     need(all(len(v)<=CAP for v in files.values()) and core_bytes<=40*1024*1024 and
          sum(map(len,ground_media.values()))<=32*1024*1024,"Unexpected public payload")
+    shared_pages = {}
+    if turn_evidence:
+        from scripts.judge_shared_pages import compact_shared_pages, register_files
+        if register_shared_pages:
+            register_files(files)
+        shared_pages = compact_shared_pages(files)
+        check_links(files)
     manifest=dict(schema="loadwise-public-judge-stage/3",camera_sha256=photo_record["camera_sha256"],
                   renditions_sha256=digest((gallery/"renditions.json").read_bytes()),
                   files={k:dict(bytes=len(v),sha256=digest(v)) for k,v in sorted(files.items())})
+    if shared_pages:
+        manifest["shared_page_application_sha256"] = shared_pages
     if drive_hash:
         manifest["drive_camera_sha256"]=drive_hash
     if pick_media:
@@ -496,6 +521,8 @@ def stage(out,check,optics=None,gallery=None):
         manifest["fleet_dispatch_application_sha256"]=dispatch_application_hash
         manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
+    if turn_evidence:
+        need(sum(map(len, files.values())) < 256*1024*1024 - 1024*1024, "Public build exceeds the expanded hosting budget")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
     need(present<=files.keys(),"Output contains off-register files; select a clean staging directory")
@@ -516,5 +543,9 @@ if __name__=="__main__":
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--preview-optics",type=Path)
     parser.add_argument("--preview-gallery",type=Path)
+    parser.add_argument("--register-shared-pages",action="store_true",
+                        help="Refresh the stored transport bytes after changing a secondary simulation")
     opts=parser.parse_args()
-    stage(opts.out,opts.check,opts.preview_optics,opts.preview_gallery)
+    if opts.register_shared_pages and (opts.check or opts.preview_optics or opts.preview_gallery):
+        parser.error("Register shared pages from a full stage build")
+    stage(opts.out,opts.check,opts.preview_optics,opts.preview_gallery,register_shared_pages=opts.register_shared_pages)

@@ -293,6 +293,9 @@ async function verify(record) {
   assert.deepEqual(jpegSize(opening), [1440,900]);
   if (remote) {
     assert.equal(record.served?.application_html_sha256, deskHash);
+    assert.equal(record.web_entry.control, "deliverySend");
+    assert.ok(record.web_entry.requests > 0);
+    assert.deepEqual(record.web_entry.optional_downloads, []);
     assert.deepEqual(record.intro.gallery_replay, {label:"Replay logo animation", explicit:true, reduced_motion:true,
       active_animations:0, consumed:true, session_key:"1"});
     if (record.served.transport === "verified-extension") {
@@ -434,7 +437,12 @@ const record = {schema: "loadwise-fleet-first-order/1", page_sha256: deskHash, b
 await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEvent}) => {
   record.browser = info.product;
   const responses = new Map();
+  let entryRequests = null;
   if (remote) {
+    onEvent("Network.requestWillBeSent", ({request}) => {
+      if (entryRequests && request.url.startsWith("https:")) entryRequests.add(new URL(request.url).pathname);
+    });
+    await cdp("Network.enable");
     // Copy each original response before Blink evicts the large base from its inspector cache.
     // Continue with the original status, headers and bytes; the application performs its own verification.
     const watched = [requestedDocument.href, new URL("Pallet-Fleet.html", url).href].flatMap(documentRoutes);
@@ -514,8 +522,16 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   async function open(page, readyControl) {
     await cdp("Page.navigate", {url: "about:blank"});
     await untilMoment(() => evaluate("!window.squareFleetInspection"), "fresh document");
+    const auditEntry = remote && readyControl === "deliverySend" && !record.web_entry;
+    if (auditEntry) entryRequests = new Set();
     await cdp("Page.navigate", {url: page});
     await waitForDesk(readyControl, readyControl);
+    if (auditEntry) {
+      record.web_entry = {control: readyControl, requests: entryRequests.size,
+        optional_downloads: [...entryRequests].filter(p => p.includes("/shipping-loaded-turn/") || /\.(zip|xz|exe|msi)$/i.test(p))};
+      assert.deepEqual(record.web_entry.optional_downloads, []);
+      entryRequests = null;
+    }
     assert.equal((await history()).length, 0);
   }
   function entry(button) {

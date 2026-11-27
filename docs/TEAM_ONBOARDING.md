@@ -58,6 +58,8 @@ The driving browser check interrupts the nearest camera and floor image requests
 
 For the Shipping F turn, mechanics owns the donor-to-pad geometry in `gazebo_bridge/shipping_loaded_turn_world.py`. Control owns the world-registered guest in `runtime/shipping_loaded_turn.cpp`. Simulation owns acquisition and the independent wheel-wrench and free-load audit. Visual/UI owns the force and mast chart. Integration owns the case records and the replay commands. Start with the [registered inputs and reproduction steps](../results/endurance-v2/shipping-loaded-turn/README.md).
 
+Open the [Shipping F turn evidence desk](../submission/Shipping-Turn-Evidence.html) to compare inside wheel loads, inspect the recorded QNX lowering command and scrub the rear tire's braking gap. The source drawer pairs the three November 27 host-direct physics repetitions with their archived runs. To reproduce the desk, follow the commands for `operator_ui.shipping_turn_evidence`, `operator_ui.export_shipping_turn_evidence` and `operator_ui/check_shipping_turn_evidence.mjs`. [Run IDs, physical results and reproduction commands](../results/endurance-v2/shipping-loaded-turn/README.md#fresh-gazebo-repetitions-on-november-27)
+
 For the complete stock installation, mechanics owns the versioned matrix plan, SDF and assembled inertia. Control owns the SDF-bound native executable and its finite command law. Simulation owns separately initialized Gazebo acquisitions and independent contact checks. Visual/UI owns link-local truck meshes, registered shutters and the shelf inspector. Integration owns the fleet-map entry, release hashes, Chrome tests and film assembly. The five areas share the recorded slot, run ID and world digest. [Mechanics and runs](../results/endurance-v2/shipping-pallet-matrix/) · [Camera source](../isaac_bridge/capture_pallet_rack.py) · [Film recipe](../scripts/capture_dispatch_edit.py)
 
 For a new shipping address, mechanics owns the original rack survey in `sim/shipping_f.json` and versions the local workcell and any fixture relocation in `gazebo_bridge/shipping_pallet_world.py`. Control owns the world-bound native model and command law in `runtime/shipping_pallet.py` and `.cpp`. Simulation owns the registered acceptance criteria, Gazebo acquisition, independent contact audit and finer-step comparison. Visual/UI owns the registered camera, shelf-label selection and measured pocket diagram. Integration owns the offline viewer, media checks, browser receipts and publication manifest. Add a new trial directory when the shelf, route or pallet changes. [B4 run and commands](../results/endurance-v2/shipping-pallet-pick/README.md) · [B1/B5 run and commands](../results/endurance-v2/shipping-mobile-pick/README.md)
@@ -205,6 +207,19 @@ Open the loopback URL printed by the console. Choose a payload, inspect its COM 
 A fresh private HTTPS clone at `73393e71d2a5a6eaccb5bf88d67e1ddce3c13acd` exercised the published 3D candidate on November 23, 2026. Windows bootstrap created its own environment and ran the host checks. The clone rebuilt the host runtime, verified 7,083 recorded pose frames, the STEP files and the film, and opened all three missions in Chrome. Camera, scrubbing, the upright dock, the rollover and a mobile viewport passed. The checkout stayed clean. The installed host compiler and Chrome were available to the new clone. The saved visual inspection required no target login. [Corresponding Linux pull-request run](https://github.com/jeerun/loadwise-rover/actions/runs/45170818075)
 
 The [history-free packager](../scripts/package_submission.py) also created and independently verified a 42,407,546-byte ZIP from that exact feature revision. Regenerate the kit from the desired release commit to record its own SHA-256. [Kit instructions](../submission/HANDOFF.md)
+
+## Resume a private team-kit download
+
+The public factory map opens directly in a browser. For a full offline checkout and media, integration can distribute an existing verified submission ZIP on a team file share or team HTTPS server. Run the distributor with a trusted local Python 3 installation. The example splits the v26 kit into 256 MiB parts. The default is 1 GiB. Keep `kit.json` beside its `parts` directory for each release. [Distributor](../scripts/kit_download.py)
+
+```powershell
+python scripts/kit_download.py pack build/rack26/LoadWise-Rover-Submission-Kit-v26.zip build/turn27/kit-distribution/v26 --version v26 --part-mib 256
+python scripts/kit_download.py fetch build/turn27/kit-distribution/v26/kit.json build/received-v26
+```
+
+For a hosted release, replace the manifest path with the team's private HTTPS link and run the same `fetch` command after a disconnect. For a separately verified manifest, add `--manifest-sha256` followed by the digest printed by `pack`. The receiver checks each complete part, the assembled ZIP and its embedded source revision before making the final file available. Reserve approximately twice the ZIP size for cached parts and assembly, plus space for extraction if needed. Once verified, the ZIP can be unpacked normally. Keeping the `.loadwise-parts` directory allows matching parts to be reused across releases.
+
+The v26 drill transferred the real 7,663,673,586-byte ZIP over loopback. After an interrupted second part and a corrupt replacement, the client reused the first part, downloaded 28 others and reproduced SHA-256 `0732e5a1090e5a5e35618c88f512ac4fc96cf1dc65408c4a08660f3b96bd183f`. Results cover local transfer. A separate unit test checks the arithmetic for a 100 GiB manifest. [Fault injection and reproducible drill](../scripts/test_kit_download.py)
 
 ## Pick up a task
 
