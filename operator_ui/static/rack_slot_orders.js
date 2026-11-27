@@ -36,6 +36,7 @@ function createRackSlotOrders(items, plan, catalog) {
   const locations = new Map(), parcels = new Map(), tierHeadroom = new Map(), listeners = new Set();
   const phases = ["approach","lift","carry","lower"];
   const freightClaims = new Map(), handedOff = new Set();
+  let freightPickupTicket=null;
   let clock=0, serial=0, revision=0, active=null, jobs=[];
 
   for (const item of items) {
@@ -97,6 +98,8 @@ function createRackSlotOrders(items, plan, catalog) {
   function deny(code,reason) {return {ok:false,code,reason};}
   function validate(unit,fromId,toId) {
     if(unit!==vehicle) return deny("vehicle","Choose the Shipping F reach truck.");
+    if(freightClaims.size && !freightPickupTicket)
+      return deny("freight","F-RT is assigned to the freight transfer. Wait for the last RT1 position to be secured.");
     const from=locations.get(fromId),to=locations.get(toId);
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
     if(from===to) return deny("address","Choose two different locations.");
@@ -277,13 +280,13 @@ function createRackSlotOrders(items, plan, catalog) {
   }
   // Reserve an actual stand and all selected source addresses as one order. The
   // reach truck still executes its ordinary shelf-to-stand trajectory for each pick.
-  function reserveFreight(ids, ticket) {
+  function reserveFreight(ids, ticket, standId) {
     const rows=ids.map(id=>[...locations.values()].find(p=>p.cargo_id===id));
     if(!ticket || active || freightClaims.size || !ids.length || new Set(ids).size!==ids.length ||
       rows.some(p=>!p || p.reserved_by || p.kind!=="slot")) return deny("busy","Select available rack cartons and wait for the reach truck.");
-    const stand=[...locations.values()].find(p=>p.kind==="stand" && !p.cargo_id && !p.reserved_by &&
+    const stand=[...locations.values()].find(p=>p.kind==="stand" && (!standId || p.id===standId) && !p.cargo_id && !p.reserved_by &&
       rows.every(row=>fits(p,parcels.get(row.cargo_id)) && fits(row,parcels.get(row.cargo_id))));
-    if(!stand)return deny("stand","No compatible transfer stand is free.");
+    if(!stand)return deny("stand",standId ? standId+" must be clear for the freight transfer." : "No compatible transfer stand is free.");
     for(const p of [...rows,stand])freightClaims.set(p.id,ticket);
     revision++;notify();return {ok:true,stand:stand.id};
   }
@@ -293,8 +296,8 @@ function createRackSlotOrders(items, plan, catalog) {
       return deny("reservation","Freight reservation changed.");
     freightClaims.delete(from.id);freightClaims.delete(stand);
     let result;
-    try {result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
-    finally {freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
+    try {freightPickupTicket=ticket;result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
+    finally {freightPickupTicket=null;freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
     return result;
   }
   function takeFreight(id, stand, ticket) {

@@ -176,10 +176,14 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
                 if b"factory-freight.js" in orders_app:
-                    from operator_ui.export_freight_orders import ASSET, render as freight_asset
+                    from operator_ui.export_freight_orders import ASSET, MACHINES, render as freight_asset, render_machines
                     from operator_ui.export_roller_commands import render as roller_commands
+                    from operator_ui.export_west_transfer import PAGE as west_page, render as render_west
                     files["submission/factory-freight.js"]=ASSET.read_bytes()
                     need(files["submission/factory-freight.js"]==freight_asset(),"Regenerate west receiving controls")
+                    for asset,build in ((MACHINES,render_machines),(west_page,render_west)):
+                        files["submission/"+asset.name]=asset.read_bytes()
+                        need(files["submission/"+asset.name]==build(),"Regenerate "+asset.name)
                     roller="submission/Roller-Commands.html"
                     files[roller]=(ROOT/roller).read_bytes()
                     rendered=roller_commands()
@@ -471,11 +475,15 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # separate document opened from its evidence link, like the picking film.
         cell=files["submission/factory-freight.js"]
         commands=files["submission/Roller-Commands.html"]
-        need(len(cell)<=64*1024 and len(commands)<=160*1024 and
-             b'createElement("script");fetching.src="factory-freight.js"' in orders_app and
-             b'src="factory-freight.js"' not in orders_app.split(b'<script id="deliveryEdition"')[0] and
-             b'href="Roller-Commands.html"' in cell,"Unexpected on-demand freight resources")
-        core_bytes-=len(cell)+len(commands)
+        machines=files["submission/factory-rollers.js"]
+        transfer=files["submission/West-Transfer.html"]
+        need(len(cell)<=64*1024 and len(commands)<=160*1024 and len(machines)<=64*1024
+             and len(transfer)<=128*1024 and all(
+                 b'await script("'+name+b'")' in orders_app and b'src="'+name+b'"' not in orders_app
+                 for name in (b'factory-freight.js',b'factory-rollers.js'))
+             and all(name in cell for name in (b'Roller-Commands.html',b'West-Transfer.html')),
+             "Unexpected on-demand freight resources")
+        core_bytes-=sum(map(len,(cell,commands,machines,transfer)))
     mobile_pick = "submission/Twin-Mobile-Pick.html"
     if mobile_pick in files:
         # Loading the map or the landing never downloads these 5,000 paired observations.

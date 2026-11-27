@@ -85,7 +85,7 @@ python -m scripts.judge_photo_renditions --check
 python -m scripts.judge_drive_assets --check
 python -m scripts.stage_judge_site
 python -m scripts.stage_judge_site --check
-node operator_ui/check_judge_gallery.mjs --check
+node operator_ui/check_judge_gallery.mjs --driver-gallery --check --stage build/judge-online/dist
 python -m http.server --bind 127.0.0.1 --directory build/judge-online/dist 8090
 ```
 

@@ -114,6 +114,14 @@ function createRailLoadingSequence(inputs) {
         guards.deck_locked === false || guards.empty_deck === false)
       throw Error("Loading requires an empty, stationary, locked shuttle at West.");
     const ordered = plan(orders), timeline = [];
+    const alreadySecured = guards.secured_pallets ?? [];
+    if (alreadySecured.length) {
+      const combined = plan([...alreadySecured, ...orders]);
+      if (!alreadySecured.every((row, i) => combined[i].unit_id === row.unit_id))
+        throw Error("Load the furthest empty position first; the path to this position is occupied.");
+    }
+    if (guards.feeder_arrives_loaded && ordered.length !== 1)
+      throw Error("PT1 can arrive with exactly one pallet.");
     let end = 0;
     function leg(i, phase, stroke) {
       const startTime = end;
@@ -124,7 +132,7 @@ function createRailLoadingSequence(inputs) {
       const stroke = (phase, distance, speed, acceleration) =>
         leg(i, phase, railLoadingStroke(distance, speed, acceleration));
       // The low feeder retrieves one externally staged unit at the local workcell boundary.
-      stroke("pick_up", fork.raised_top_m-fork.lowered_top_m, 0.10, 0.15);
+      if (!guards.feeder_arrives_loaded) stroke("pick_up", fork.raised_top_m-fork.lowered_top_m, 0.10, 0.15);
       const drive = Math.min(0.55, g.feeder_control.max_speed_mps);
       const accel = Math.min(0.40, g.feeder_control.acceleration_mps2, g.feeder_control.service_brake_mps2);
       stroke("approach", g.dock_y_m-g.home_y_m, drive, accel);

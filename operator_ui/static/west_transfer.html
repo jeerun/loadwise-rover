@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>West receiving trial · LoadWise Rover</title><style>
+*{box-sizing:border-box}body{margin:0;background:#12201d;color:#eff4ed;font:1rem/1.5 system-ui,sans-serif}
+nav,main{max-width:72rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}nav{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #43554c}
+a{color:#fbce9c}header{margin:1.5rem 0}header p{max-width:56rem}h1{font:500 clamp(2rem,6vw,4rem)/1.03 Georgia,serif;margin:.45rem 0}
+h2{font-size:1.25rem}p{margin:.6rem 0}.kicker,dt,.muted{color:#b9c9bc}.kicker{letter-spacing:.055em;font-size:.87rem}
+button{font:inherit;color:inherit;background:#21352e;border:1px solid #5b7064;border-radius:.3rem;padding:.5rem .8rem;cursor:pointer}
+button[aria-pressed=true]{color:#19251e;background:#f0c595;border-color:#f0c595}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f4c186;outline-offset:3px}
+.buttons,.events{display:flex;flex-wrap:wrap;gap:.55rem}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.3rem 0}
+.metrics div{border-top:1px solid #63786a;padding:.65rem 0}.metrics dd{font:600 clamp(1.2rem,2.4vw,1.65rem)/1.3 ui-monospace,monospace;margin:.25rem 0}
+.sheet{padding:clamp(.85rem,2vw,1.4rem);background:#1b2c25;border:1px solid #42584b;border-radius:.4rem}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;color:#d5e0d4;font-size:.9rem}.legend i{display:inline-block;width:1.4rem;border-bottom:3px solid #e6ac72;vertical-align:middle;margin-right:.4rem}.legend i.measured{border-color:#a3d1bd;border-bottom-style:dashed}
+svg{width:100%;height:auto;display:block;margin:.8rem 0}label.seek{display:flex;gap:1rem;align-items:center}input{flex:1;min-width:3rem;accent-color:#e9bb89}
+output,code{font-family:ui-monospace,monospace}.events button{text-align:left}.events small{display:block;color:#c5d4c9}details{margin:1.5rem 0;border-top:1px solid #42574b;padding:.8rem 0}
+dt{font-size:.88rem}dd{margin:0 0 .65rem;overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:620px){.metrics{grid-template-columns:1fr 1fr}.events{display:grid;grid-template-columns:1fr 1fr}.events button{font-size:.9rem}nav{font-size:.92rem}}
+</style></head><body><nav><b>LoadWise Rover</b><a href="Fleet-Orders.html?workcell=receiving">Factory map</a></nav>
+<main><header><div class="kicker">West receiving · Recorded QNX trial</div><h1>One pallet on hold.</h1>
+<p id="summary"></p></header><div class="buttons" role="group" aria-label="Recorded condition"><button data-case="restraint_hold">Restraint open at pickup</button><button data-case="clear">Restraint closed at pickup</button></div>
+<dl class="metrics"><div><dt>Carton and freight pallet</dt><dd id="weight"></dd></div><div><dt>Pickup hold replies</dt><dd id="holds"></dd></div>
+<div><dt>Production B received</dt><dd id="received"></dd></div><div><dt>PT1 reached West</dt><dd id="arrived"></dd></div></dl>
+<section class="sheet"><h2>PT1 signed speed</h2><div class="legend"><span><i></i>QNX command</span><span><i class="measured"></i>Host plant observation</span></div>
+<svg viewBox="0 0 800 176" role="img" aria-label="Recorded speed traces in metres per second, against simulation seconds">
+<g id="axes"></g><polyline id="command" fill="none" stroke="#e6ac72" stroke-width="3"/><polyline id="observed" fill="none" stroke="#a3d1bd" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line id="cursor" y1="8" y2="144" stroke="white" stroke-width="1.25"/></svg>
+<label class="seek">Sample<input id="seek" type="range" min="0" step="1" value="0"><output id="now"></output></label>
+<p id="sample"></p><p id="companion" class="muted"></p></section>
+<h2>Inspect an event</h2><div class="events" id="events"></div>
+<details><summary>Trial scope, identities and timing</summary><p id="scope"></p><p>The graph samples the journals every 0.20 s and includes the event and gear-stop replies. Positive and negative speed show fork-forward and reverse travel. Event times use the host simulation clock.</p><dl id="sources"></dl></details>
+</main><script id="trial" type="application/json">@@DATA@@</script><script>
+"use strict";
+const r=JSON.parse(document.getElementById("trial").textContent),get=id=>document.getElementById(id),main=document.querySelector("main");
+main.dataset.run=r.run_id;let current;
+const seconds=t=>t.toFixed(2)+" s",labels={restraint_open:"Restraint open",load_accepted:"PT1 accepts pallet",companion_received:"Production B receives case",at_west:"PT1 reaches West"};
+get("summary").textContent="Follow shipping carton "+r.carton_id+" through the "+r.route_length_m.toFixed(2)+" m floor transfer. Production B operates a separate conveyor on the same QNX guest.";
+get("scope").textContent=r.scope;get("weight").textContent=r.gross_kg+" kg";
+function details(){const values={"Run":r.run_id,"QNX target":r.guest_identity.release+" / "+r.guest_identity.processor,
+"PT1 order":current.order_id,"Production B order":current.companion_order_id,"Route SHA-256":r.route_sha256,"Model SHA-256":r.model_sha256,
+"PT1 ELF SHA-256":r.elf_sha256,"Production B ELF SHA-256":r.companion_elf_sha256};
+get("sources").replaceChildren();for(const [key,value] of Object.entries(values)){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=key;dd.textContent=value;get("sources").append(dt,dd);}}
+const xt=s=>42+747*(s-1)/(current.pt1_replies-1),yt=v=>77-62*v;
+function draw(){
+  get("axes").replaceChildren();const ns="http://www.w3.org/2000/svg";
+  function svg(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt)e.textContent=txt;get("axes").append(e);}
+  for(const n of [-1,0,1]){svg("line",{x1:42,x2:789,y1:yt(n),y2:yt(n),stroke:"#485d50"});svg("text",{x:4,y:yt(n)+4,fill:"#bbccbc","font-size":14},String(n));}
+  for(const t of [0,20,40,60,80,100].filter(t=>t<current.events.at_west.time_s))svg("text",{x:xt(1+t/r.step_s),y:165,fill:"#bbccbc","font-size":14},t+" s");
+  for(const [id,index,k] of [["command",1,1000],["observed",2,1]])get(id).setAttribute("points",current.series.map(s=>xt(s[0]).toFixed(2)+","+yt(s[index]/k).toFixed(2)).join(" "));
+}
+function inspect(index){get("seek").value=index;const [seq,cmd,v,s,reason,latched,b]=current.series[index];
+  const time=seconds((seq-1)*r.step_s);get("now").value=time;
+  const cursor=get("cursor");cursor.setAttribute("x1",xt(seq));cursor.setAttribute("x2",xt(seq));
+  get("sample").textContent="Reply "+seq+" · "+reason+" · "+(cmd/1000).toFixed(3)+" m/s commanded · "+v.toFixed(3)+" m/s observed · "+s.toFixed(3)+" m from Shipping F.";
+  get("companion").textContent="Restraint "+(latched?"closed":"open")+" · Production B "+(b[0]||"cycle complete")+".";
+}
+function choose(key){current=r.cases[key];for(const b of document.querySelectorAll("[data-case]"))b.setAttribute("aria-pressed",String(b.dataset.case===key));
+  get("holds").textContent=current.held_replies;get("received").textContent=seconds(current.events.companion_received.time_s);get("arrived").textContent=seconds(current.events.at_west.time_s);
+  get("events").replaceChildren();for(const [key,e] of Object.entries(current.events).sort((a,b)=>a[1].seq-b[1].seq)){
+    const button=document.createElement("button"),time=document.createElement("small");button.dataset.event=key;button.dataset.seq=e.seq;button.textContent=labels[key];
+    time.textContent=seconds(e.time_s)+" · "+e.reason;button.append(time);button.onclick=()=>inspect(current.series.findIndex(s=>s[0]===e.seq));get("events").append(button);}
+  get("seek").max=current.series.length-1;draw();details();get("events").querySelector("[data-event=companion_received]").click();
+}
+for(const b of document.querySelectorAll("[data-case]"))b.onclick=()=>choose(b.dataset.case);
+get("seek").oninput=()=>inspect(Number(get("seek").value));choose("restraint_hold");
+</script></body></html>

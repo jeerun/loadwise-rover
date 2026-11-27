@@ -1,0 +1,16 @@
+.freightCargoPin{
+  position:absolute;z-index:12;min-width:2.2rem;min-height:1.8rem;padding:.25rem .48rem;
+  border:1px solid #d99859;border-radius:3px;background:#23352f;color:#fff4e4;
+  box-shadow:0 2px 5px #10282066;font:600 .76rem/1.1 system-ui,sans-serif;white-space:nowrap;cursor:pointer;
+}
+.freightCargoPin.selected{background:#f3c28f;color:#172c27;border-color:#45372a}
+.freightCargoPin:focus-visible{outline:3px solid white;outline-offset:2px}
+.freightCargoPin[hidden]{display:none}
+.freightTrace{
+  position:absolute;left:.7rem;bottom:.5rem;z-index:11;max-width:calc(100% - 1.4rem);padding:.4rem .8rem;
+  border:1px solid #a3b9aa;border-left:3px solid #f1b77e;border-radius:3px;background:#182d27f5;color:#f3f3ea;
+  box-shadow:0 2px 8px #13292044;text-align:left;cursor:pointer;line-height:1.35
+}
+.freightTrace strong,.freightTrace span{display:block}.freightTrace strong{font:600 .84rem/1.4 ui-monospace,monospace}
+.freightTrace span{font:500 .8rem/1.4 system-ui,sans-serif;color:#ecd5b8}
+.freightTrace[hidden],.hasFreightTrace #mapCaption{display:none}.freightTrace:focus-visible{outline:3px solid #ffd194}

@@ -1,12 +1,17 @@
 # Join the LoadWise Rover team
 
-Open `submission/Fleet-Orders.html?workcell=receiving` over HTTP, or open the local HTML and choose **Factory orders → Load cartons on RT1**. Keep the adjacent `factory-freight.js` file for offline loading. **Fill three positions → Collect and load** uses the three dimension-checked cartons from the mixed native study. **Send to East shipping** moves the mixed browser batch. **Release to East receiving** completes the order. The global factory clock controls the vehicles and workcells together. Save the shift log to inspect source address, carton, destination bay and handoffs.
+Open `submission/Fleet-Orders.html?workcell=receiving` over HTTP, or open the local HTML and choose **Factory orders → Load cartons on RT1**. Keep both adjacent workcell scripts, `factory-rollers.js` and `factory-freight.js`, for offline use. Choose up to three cartons and deck positions. **Restraint test** lets the operator leave one pallet unsecured, run Production B independently and confirm the restraint. The factory map and receiving drawer share the shift clock, goods and vehicle positions.
 
-The mechanics owner maintains pallet and fork dimensions and shelf fits. QNX control owns `runtime/rail_loading_zones.cpp` and the geometry-bound guest binary. Simulation/evidence owns the host plant and native journals under `results/endurance-v2/freight-berth/roller-zones/`. UI owns the freight order and cutaway sources in `operator_ui/static/`. Integration regenerates and checks both exports, then runs the desktop and touch-viewport checks from the repository root.
+Mechanics owns PT1 dimensions and the survey in `sim/shipping_west_route.py`. Control owns the registered PT1 guest executable from `runtime/west_freight.cpp` and the separate station controller. Simulation/evidence owns the finite host axes, packet recordings and auditor. UI owns the two receiving scripts, custody overlays and journal viewer. Integration regenerates the exports below, captures camera receipts against the final map SHA and verifies both the local desk and deployed edition. The native acquisition requires the licensed desktop toolchain and guest. [Inputs, acquisition and original measurements](../results/endurance-v2/west-freight-transfer/README.md)
 
 ```powershell
 python -m operator_ui.export_freight_orders
 python -m operator_ui.export_fleet_orders
+python -m operator_ui.export_west_transfer --check
+python -m sim.shipping_west_route --check --negative
+python -m runtime.check_west_freight --negative
+node operator_ui/check_freight_transfer_sequence.mjs
+node operator_ui/check_freight_traffic.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"
 python -m operator_ui.export_roller_commands --check
 python -m runtime.check_rail_loading_zones
 node operator_ui/check_rail_loading_sequence.mjs

@@ -289,6 +289,7 @@ function createRackSlotOrders(items, plan, catalog) {
   const locations = new Map(), parcels = new Map(), tierHeadroom = new Map(), listeners = new Set();
   const phases = ["approach","lift","carry","lower"];
   const freightClaims = new Map(), handedOff = new Set();
+  let freightPickupTicket=null;
   let clock=0, serial=0, revision=0, active=null, jobs=[];
 
   for (const item of items) {
@@ -350,6 +351,8 @@ function createRackSlotOrders(items, plan, catalog) {
   function deny(code,reason) {return {ok:false,code,reason};}
   function validate(unit,fromId,toId) {
     if(unit!==vehicle) return deny("vehicle","Choose the Shipping F reach truck.");
+    if(freightClaims.size && !freightPickupTicket)
+      return deny("freight","F-RT is assigned to the freight transfer. Wait for the last RT1 position to be secured.");
     const from=locations.get(fromId),to=locations.get(toId);
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
     if(from===to) return deny("address","Choose two different locations.");
@@ -530,13 +533,13 @@ function createRackSlotOrders(items, plan, catalog) {
   }
   // Reserve an actual stand and all selected source addresses as one order. The
   // reach truck still executes its ordinary shelf-to-stand trajectory for each pick.
-  function reserveFreight(ids, ticket) {
+  function reserveFreight(ids, ticket, standId) {
     const rows=ids.map(id=>[...locations.values()].find(p=>p.cargo_id===id));
     if(!ticket || active || freightClaims.size || !ids.length || new Set(ids).size!==ids.length ||
       rows.some(p=>!p || p.reserved_by || p.kind!=="slot")) return deny("busy","Select available rack cartons and wait for the reach truck.");
-    const stand=[...locations.values()].find(p=>p.kind==="stand" && !p.cargo_id && !p.reserved_by &&
+    const stand=[...locations.values()].find(p=>p.kind==="stand" && (!standId || p.id===standId) && !p.cargo_id && !p.reserved_by &&
       rows.every(row=>fits(p,parcels.get(row.cargo_id)) && fits(row,parcels.get(row.cargo_id))));
-    if(!stand)return deny("stand","No compatible transfer stand is free.");
+    if(!stand)return deny("stand",standId ? standId+" must be clear for the freight transfer." : "No compatible transfer stand is free.");
     for(const p of [...rows,stand])freightClaims.set(p.id,ticket);
     revision++;notify();return {ok:true,stand:stand.id};
   }
@@ -546,8 +549,8 @@ function createRackSlotOrders(items, plan, catalog) {
       return deny("reservation","Freight reservation changed.");
     freightClaims.delete(from.id);freightClaims.delete(stand);
     let result;
-    try {result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
-    finally {freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
+    try {freightPickupTicket=ticket;result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
+    finally {freightPickupTicket=null;freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
     return result;
   }
   function takeFreight(id, stand, ticket) {
@@ -5711,7 +5714,7 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
         c.edge_ids.length!==c.waypoints.length-1||!c.edge_ids.every((edge,i)=>site.edges.some(e=>e.id===edge&&
           [e.a,e.b].includes(c.waypoints[i])&&[e.a,e.b].includes(c.waypoints[i+1])&&c.waypoints[i]!==c.waypoints[i+1]))))throw Error("Unregistered live waypoints");
     }
-    a.job={ordinal:++serial,route:c,manifest:ticket};a.waitFor=null;
+    if(c.decision==="ADMIT"&&globalThis.loadWiseFreightRoad?.issue(c.xy_m,a.radius)){if(a.state==="Requesting")a.state="Ready";return false;}a.job={ordinal:++serial,route:c,manifest:ticket};a.waitFor=null;
     history.push({order:serial,vehicle:id,from:a.station,to:destination,seq:c.seq,decision:c.decision,mode:live?"LIVE_QNX":"RECORDED_QNX",run_id:c.run_id||null,manifest:ticket,requested_at:clock});
     if(c.decision==="HOLD"){a.state="QNX hold";return true;}
     if(c.decision!=="ADMIT"||c.xy_m.length<2||c.xy_m.length!==c.waypoints.length)throw Error("Invalid recorded route");
@@ -5774,7 +5777,7 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
 
 function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,project,fit,photo,camera,focusRack,floorLiftReferenceM}){
   const $=id=>document.getElementById(id),btn=$("fleetMode"),panel=$("fleetPanel"),map=$("map");
-  const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo);
+  const inventory=shipping.squareFleet.inventory.equipment,model=squareFleetSchedule(site,cases,inventory,runId,shipping.fleetCargo);window.loadWiseFleetTraffic=()=>[...model.actors.values()].map(a=>({id:a.code,xy:a.xy,yaw:a.angle,size:inventory.find(p=>p.id===a.asset).envelope_m,radius:a.radius,path:a.plan?[a.xy,...a.plan.filter(s=>s.t1>model.time).map(s=>s.b)]:(a.pendingRoute||(a.state==="Waiting"||a.handling?.phase==="pickup"?a.job?.route:null))?.xy_m||[]}));
   const stations=new Map(site.stations.map(s=>[s.id,s])),nodes=new Map(site.nodes.map(n=>[n.id,n.xy_m]));
   const stage=new T.Group(),rigs=new Map(),buttons=new Map(),pins=new Map(),trails=new Map(),hiddenOriginals=new Map();
   stage.name="Dispatch session · browser trajectories";stage.visible=false;
@@ -6085,7 +6088,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(a.station===destination)destination=site.stations.find(s=>s.id!==a.station).id;
     const c=model.record(selected,destination,opened);
     updateEstimates();
-    const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal,v.plan?.[0].t0]))+selected+destination+opened+paused;
+    const sig=JSON.stringify([...model.actors.values()].map(v=>[v.state,v.station,v.waitFor,v.job?.ordinal,v.plan?.[0].t0]))+selected+destination+opened+paused+(globalThis.loadWiseFreightRoad?.mode||"");
     if(!force&&sig===rendered){updateMapFocus(a);return;}rendered=sig;
     for(const v of model.actors.values()){
       const b=buttons.get(v.id);b.setAttribute("aria-pressed",String(v.id===selected));
@@ -6115,7 +6118,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
       if(proposed.target_kind==="approach")note.querySelector("span").textContent="Order target · "+stations.get(destination).name+".";
       link.textContent="Separate recording · "+recording+" ↗";
     }
-    const cargoIssue=model.cargoIssue(a,proposed);
+    const cargoIssue=model.cargoIssue(a,proposed)||(c?.decision==="ADMIT"&&globalThis.loadWiseFreightRoad?.issue(c.xy_m,a.radius));
     $("fleetAssign").disabled=blocked||!c||requesting.has(a.id)||proposed?.ok===false||!!cargoIssue;$("fleetCancel").hidden=!(a.state==="Waiting"&&!a.plan);
     $("fleetAssign").textContent=requesting.has(a.id)?"Requesting route…":a.state==="Moving"?"Vehicle en route":
       a.handling?"Handling in progress":a.state==="Waiting"?"Order waiting":"Send order";
@@ -6222,17 +6225,17 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     const a=model.actors.get(id),row=model.record(id,to,door);
     if(!row||a.plan||a.handling||a.state==="Waiting"||requesting.has(id))return;
     const ticket=orders?.manifest(a,stations.get(to),{preset})||null;
-    if(ticket?.ok===false||model.cargoIssue(a,ticket))return;
+    if(ticket?.ok===false||model.cargoIssue(a,ticket)||(row.decision==="ADMIT"&&globalThis.loadWiseFreightRoad?.issue(row.xy_m,a.radius)))return;
     if(ticket&&!preset)rackStock?.attach(ticket);
     if(typeof window.squarePresenterRoute==="function"){
-      const token=generation;requesting.add(id);a.state="Requesting";a.job=null;paint(true);
+      const token=generation;a.pendingRoute=row;requesting.add(id);a.state="Requesting";a.job=null;paint(true);
       try{
         const reply=await window.squarePresenterRoute(row);
         if(token!==generation)return;
         if(!reply||reply.mode!=="LIVE_QNX")throw Error("Live permit missing");
         model.dispatch(id,to,door,reply,ticket);
       }catch(e){if(token===generation){a.state="Live hold";a.job=null;}}
-      finally{if(token===generation)requesting.delete(id);}
+      finally{if(token===generation){a.pendingRoute=null;requesting.delete(id);}}
     }else model.dispatch(id,to,door,null,ticket);
     paint(true);render();
   }
@@ -6887,7 +6890,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     if(seconds>=end())selectTime(0);playing=true;previous=null;paint();animation=requestAnimationFrame(tick);};
   seek.oninput=()=>{stop();selectTime(Number(seek.value));paint();};
   function positionPin(){
-    if(!visible)return;
+    transferMap?.pin(visible&&!active);if(!visible)return;
     leader.hidden=true;
     for(const [id,b] of berthPins){
       const st=stations[id],xy=st.xy_m||[st.x_m,st.y_m];
@@ -6922,7 +6925,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     }
     pin.style.left=px+"px";pin.style.top=py+"px";
   }
-  window.factoryRailMap={record,apply(state){if(active)return;if(state.scope==="browser freight"){browserPose=[state.x_m,state.y_m,0];layers.setState({x_m:state.x_m,car_pose:browserPose,v_mps:state.speed_m_s});}else if(state.case_id&&allCases[state.case_id]){browserPose=null;key=state.case_id;selectTime(state.time_s);paint();}else{browserPose=null;key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);window.paintFactoryFreightUnit?.(T,unit,state.slots[i],spec.car.deck_top_m);});},restore(){browserPose=null;for(const unit of layers.cargoUnits){unit.visible=true;window.paintFactoryFreightUnit?.(T,unit,null,spec.car.deck_top_m);}}};
+  let transferMap=null;window.factoryRailMap={record,attachTransfer(build){transferMap=build({T,world,map,project});},apply(state){if(active)return;transferMap?.update(state.scope==="browser freight"?state:null);if(state.scope==="browser freight"){browserPose=[state.x_m,state.y_m,0];layers.setState({x_m:state.x_m,car_pose:browserPose,v_mps:state.speed_m_s});}else if(state.case_id&&allCases[state.case_id]){browserPose=null;key=state.case_id;selectTime(state.time_s);paint();}else{browserPose=null;key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);window.paintFactoryFreightUnit?.(T,unit,state.slots[i],spec.car.deck_top_m);});},restore(){transferMap?.update(null);browserPose=null;for(const unit of layers.cargoUnits){unit.visible=true;window.paintFactoryFreightUnit?.(T,unit,null,spec.car.deck_top_m);}}};
   window.squareRailInspection=()=>browserPose?{active,visible,mode:"browser freight",x_m:browserPose[0],y_m:browserPose[1],command_m_s:null,seq:null,run_id:null,source_sha256:null,mesh:layers.inspection()}:({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,
     origin:trial()?.origin,destination:trial()?.destination,x_m:currentX(),time_s:time(sample),speed_m_s:value(sample,"v_m_s"),
     command_m_s:value(sample,"command_m_s"),reason:value(sample,"reason"),seq:value(sample,"seq"),
@@ -6933,7 +6936,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     get corner(){return atCorner?curve.spec.segments.find(s=>s.kind==="arc"):null;},northBerth:stations.north?.xy_m,
     focusHeight:height,open,close,showBend,
     releaseCamera:()=>{following=false;atCorner=false;},positionPin,sync:fleetActive=>setVisible(active||!!fleetActive),
-    drawPlan:(ctx,project,scale)=>{if(visible)layers.drawPlan(ctx,project,scale);}};
+    drawPlan:(ctx,project,scale)=>{if(visible){layers.drawPlan(ctx,project,scale);if(!active)transferMap?.plan(ctx,project,scale);}}};
 }
 
 /* Fleet edition only. Coordinates are metres in the Shipping F world frame. */
@@ -9687,8 +9690,10 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     mount.textContent="Opening the loading cell…";
     const ready=()=>{
       try{
+        railMap.attachTransfer(window.createFactoryTransferMap);
         freight=window.mountFactoryFreightJobs(mount,{rack:window.shippingRackMap.rack,
           activateRack:()=>window.shippingRackMap.activate(),legacyState:()=>makeRail().state(),
+          startLine:()=>makeConveyor().enqueue(),lineState:()=>conveyor?.snapshot()??null,
           onMap:s=>{railMap.apply(s);lastRailState="";
             const value="RT1 · "+(s.at_berth||"in transit")+" · "+Number(s.slots.reduce((m,p)=>m+p.mass_kg,0).toFixed(1))+" kg";
             if(railActivity.textContent!==value)railActivity.textContent=value;
@@ -9696,12 +9701,19 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
         freight.paint();
       }catch(err){mount.textContent="Loading cell unavailable. "+err.message;}
     };
-    if(window.mountFactoryFreightJobs){ready();return;}
-    fetching=document.createElement("script");fetching.src="factory-freight.js";
-    fetching.onload=()=>{fetching=null;ready();};
-    fetching.onerror=()=>{fetching.remove();fetching=null;mount.textContent="The loading cell could not be opened. ";
-      const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=loadFreight;mount.append(retry);};
-    document.head.append(fetching);
+    function script(src) {
+      return new Promise((resolve,reject)=>{
+        const el=document.createElement("script");el.src=src;el.onload=resolve;
+        el.onerror=()=>{el.remove();reject(new Error(src));};document.head.append(el);
+      });
+    }
+    fetching=(async()=>{
+      if(!window.LoadWiseRailLoading)await script("factory-rollers.js");
+      if(!window.mountFactoryFreightJobs)await script("factory-freight.js");
+      ready();
+    })().catch(()=>{mount.textContent="The loading cell could not be opened. ";
+      const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=loadFreight;mount.append(retry);
+    }).finally(()=>{fetching=null;});
   }
   function show(panel) {
     if(!["floor","rail","conveyor","receiving"].includes(panel))panel="floor";
@@ -9740,7 +9752,8 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     return true;
   }
   makeRail();
-  return {open,receiveCase,resyncRail(){lastRailState="";if(freight?.ownsDeck())railMap.apply(freight.snapshot().deck);else syncRail(rail.state());},advance(dt){
+  return {open,receiveCase,focusCargo(id){if(!freight)return;open("receiving");freight.focusCargo(id);},
+    resyncRail(){lastRailState="";if(freight?.ownsDeck())railMap.apply(freight.snapshot().deck);else syncRail(rail.state());},advance(dt){
     elapsed+=dt;
     if(elapsed<.10)return;
     const seconds=elapsed;elapsed=0;

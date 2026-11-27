@@ -8,4 +8,13 @@
 .freight-plan select{width:100%}.freight-plan [data-total]{font-variant-numeric:tabular-nums;margin:12px 0}
 #factoryWorkcellDesk .freight-plan [data-go]{background:#e8b27b;color:#18201d;width:100%}
 .freight-now{margin:10px 0}.freight-now p{font-size:13px}.freight-watch{min-width:0}
+.freight-plan [data-go]{margin:8px 0}.freight-route{background:#11221e;border:1px solid #486154;border-radius:5px;overflow:hidden;padding:12px 14px}
+.freight-route b,.freight-route small{display:block}.freight-route canvas{width:100%;height:134px;display:block}
+.freight-route small,.freight-tracking small{font:11px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#b7cbc2}
+.freight-interlock{border-left:3px solid #edac65;background:#30291e;padding:10px 12px;margin:9px 0}
+.freight-interlock p{margin:4px 0 8px}.freight-interlock button{margin:0 4px 4px 0}.freight-interlock span{display:block;color:#d2dbc9;font-size:12px}
+.freight-tracking h4{margin:8px 0}.freight-tracking [data-rows]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px}
+.freight-tracking [data-track]{min-width:0;text-align:left;display:grid;gap:4px;align-content:start;line-height:1.35;padding:9px 11px}
+.freight-tracking [data-track][aria-pressed=true]{border-color:#efa767;box-shadow:inset 3px 0 #efa767}.freight-tracking [data-track] span,.freight-tracking p{font-size:12px}
+.freight-route[hidden],.freight-interlock[hidden],.freight-tracking[hidden]{display:none}
 @media(max-width:640px){.freight-body{grid-template-columns:1fr}.freight-now{align-items:flex-start}}

@@ -115,8 +115,10 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     mount.textContent="Opening the loading cell…";
     const ready=()=>{
       try{
+        railMap.attachTransfer(window.createFactoryTransferMap);
         freight=window.mountFactoryFreightJobs(mount,{rack:window.shippingRackMap.rack,
           activateRack:()=>window.shippingRackMap.activate(),legacyState:()=>makeRail().state(),
+          startLine:()=>makeConveyor().enqueue(),lineState:()=>conveyor?.snapshot()??null,
           onMap:s=>{railMap.apply(s);lastRailState="";
             const value="RT1 · "+(s.at_berth||"in transit")+" · "+Number(s.slots.reduce((m,p)=>m+p.mass_kg,0).toFixed(1))+" kg";
             if(railActivity.textContent!==value)railActivity.textContent=value;
@@ -124,12 +126,19 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
         freight.paint();
       }catch(err){mount.textContent="Loading cell unavailable. "+err.message;}
     };
-    if(window.mountFactoryFreightJobs){ready();return;}
-    fetching=document.createElement("script");fetching.src="factory-freight.js";
-    fetching.onload=()=>{fetching=null;ready();};
-    fetching.onerror=()=>{fetching.remove();fetching=null;mount.textContent="The loading cell could not be opened. ";
-      const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=loadFreight;mount.append(retry);};
-    document.head.append(fetching);
+    function script(src) {
+      return new Promise((resolve,reject)=>{
+        const el=document.createElement("script");el.src=src;el.onload=resolve;
+        el.onerror=()=>{el.remove();reject(new Error(src));};document.head.append(el);
+      });
+    }
+    fetching=(async()=>{
+      if(!window.LoadWiseRailLoading)await script("factory-rollers.js");
+      if(!window.mountFactoryFreightJobs)await script("factory-freight.js");
+      ready();
+    })().catch(()=>{mount.textContent="The loading cell could not be opened. ";
+      const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=loadFreight;mount.append(retry);
+    }).finally(()=>{fetching=null;});
   }
   function show(panel) {
     if(!["floor","rail","conveyor","receiving"].includes(panel))panel="floor";
@@ -168,7 +177,8 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     return true;
   }
   makeRail();
-  return {open,receiveCase,resyncRail(){lastRailState="";if(freight?.ownsDeck())railMap.apply(freight.snapshot().deck);else syncRail(rail.state());},advance(dt){
+  return {open,receiveCase,focusCargo(id){if(!freight)return;open("receiving");freight.focusCargo(id);},
+    resyncRail(){lastRailState="";if(freight?.ownsDeck())railMap.apply(freight.snapshot().deck);else syncRail(rail.state());},advance(dt){
     elapsed+=dt;
     if(elapsed<.10)return;
     const seconds=elapsed;elapsed=0;

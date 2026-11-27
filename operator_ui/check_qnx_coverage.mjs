@@ -18,8 +18,9 @@ const hasShippingPick=pageData.includes('id="item-shipping-pick"');
 const hasForklift=pageData.includes('id="item-shipping-forklift"');
 const hasMatrix=pageData.includes('id="item-shipping-pallet-matrix"');
 const hasRoller=pageData.includes('id="item-rail-roller-zones"');
+const hasWest=pageData.includes('id="item-west-freight-transfer"');
 const fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
-const edition=hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
+const edition=hasWest?"/west-transfer":hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
 const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+edition));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const pageHash=sha(pageData),fleetHash=sha(await readFile(fleet));
@@ -47,6 +48,26 @@ async function verify(r){
   const twin=await sourceJSON("results/endurance-v2/twin-forklift/report.json");
   const measures=[["factory-routes",[route.counts.ADMIT,route.counts.HOLD]],
                  ["twin-lifts",[twin.cases.native.longest_simultaneous_loaded_ascent_s]]];
+  if(hasWest){
+    const folder="results/endurance-v2/west-freight-transfer/";
+    const report=await sourceJSON(folder+"report.json"),native=await sourceJSON(folder+"native.json");
+    const held=report.cases.restraint_hold.events,clear=report.cases.clear.events;
+    const rows=gunzipSync(await readFile(folder+native.journals.restraint_hold.file)).toString().trim().split("\n").map(line=>JSON.parse(line));
+    const b=rows[held.companion_received.seq-1],load=rows[held.load_accepted.seq-1];
+    assert.equal(b.b[1].split(" ")[9],"OUTBOUND_RECEIVED");
+    assert.equal(b.pt[1].split(" ")[5],"RESTRAINT_OPEN");assert.deepEqual(b.pt_state,[0,0]);
+    assert.equal(load.pt[1].split(" ")[5],"LOAD_ACCEPTED");
+    const expected={run:report.run_id,restraint_open:held.restraint_open.seq,companion_received:b.seq,
+      load_accepted:load.seq,held_arrived:held.at_west.seq,clear_arrived:clear.at_west.seq,
+      page_sha256:sha(await readFile("submission/West-Transfer.html"))};
+    measures.push(["west-freight-transfer",[held.companion_received.time_s,report.gross_kg,held.load_accepted.time_s,
+                                         held.at_west.time_s,clear.at_west.time_s]]);
+    for(const [label] of labels){
+      assert.deepEqual(r.views[label].west_transfer,expected);
+      const file=label+"-west-transfer.jpg",bytes=await readFile(join(dir,file));
+      assert.equal(bytes.readUInt16BE(0),0xffd8);assert.equal(r.images[file],sha(bytes));
+    }
+  }
   if(hasRoller){
     const folder="results/endurance-v2/freight-berth/roller-zones/";
     const receipt=await sourceJSON(folder+"native.json");
@@ -237,6 +258,27 @@ if(checking){
           command:t('reply'),observation:t('request'),journal_sha256:t('journal'),elf_sha256:t('elf'),
           model:t('model'),back:document.getElementById('home').getAttribute('href')};})()`);
         r.views[label].roller_zones={...selected,page_sha256:linked.application_html_sha256};
+      }
+      if(hasWest){
+        await cdp("Page.navigate",{url:target});
+        await until(()=>evaluate("!!document.querySelector('#item-west-freight-transfer a.replay')"),"PT1 restraint study link");
+        await activate("#item-west-freight-transfer a.replay");
+        await until(()=>evaluate("document.querySelector('[data-case=restraint_hold]')?.getAttribute('aria-pressed')==='true'"),"held delivery");
+        const observed=await evaluate(`(()=>{
+          const seq=id=>Number(document.querySelector('[data-event='+id+']')?.dataset.seq);
+          return {run:document.querySelector('main').dataset.run,restraint_open:seq('restraint_open'),
+            companion_received:seq('companion_received'),load_accepted:seq('load_accepted'),held_arrived:seq('at_west')};
+        })()`);
+        const {frameTree:{frame}}=await cdp("Page.getResourceTree");
+        const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
+        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        const filename=label+"-west-transfer.jpg";
+        const photo=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:90})).data,"base64");
+        await writeFile(join(dir,filename),photo);r.images[filename]=sha(photo);
+        await activate("[data-case=clear]");
+        await until(()=>evaluate("document.querySelector('[data-case=clear]')?.getAttribute('aria-pressed')==='true'"),"clear delivery");
+        r.views[label].west_transfer={...observed,clear_arrived:await evaluate("Number(document.querySelector('[data-event=at_west]')?.dataset.seq)"),
+          page_sha256:linked.application_html_sha256};
       }
       if(hasMatrix){
         await cdp("Page.navigate",{url:target});

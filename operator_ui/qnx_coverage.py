@@ -46,6 +46,14 @@ GROUPS = (
               "QNX permitted release of the {r[load_kg]:g} kg pallet at {r[cases][clear][release_s]:.2f} s with a clear "
               "doorway and {r[cases][occupied][release_s]:.2f} s after the obstruction.",
               "Ground-Freight.html"),
+        Entry("west-freight-transfer", "Hold a loose pallet while the conveyor runs", V2 + "west-freight-transfer/report.json",
+              "Keep PT1 at Shipping F until its named pallet is restrained. An independent QNX process controls the Production B line.",
+              "The host advances the ground carrier, pusher and belt with finite speed changes. Restraint and contact switches are simulated inputs.",
+              "Production B received its case at {r[cases][restraint_hold][events][companion_received][time_s]:.2f} s. "
+              "PT1 accepted the {r[gross_kg]:g} kg pallet at {r[cases][restraint_hold][events][load_accepted][time_s]:.2f} s "
+              "and reached West at {r[cases][restraint_hold][events][at_west][time_s]:.2f} s. The clear delivery took "
+              "{r[cases][clear][events][at_west][time_s]:.2f} s.", "West-Transfer.html",
+              extra=V2 + "west-freight-transfer/native.json"),
         Entry("packing-passage", "Loaded carrier through packing", V2 + "portal-fleet/report.json",
               "Approve steering and drive for the active carrier over a cable cover and onto a raised deck.",
               "Gazebo models four loaded carriers together. Three stay parked during this delivery.",
@@ -251,6 +259,10 @@ def build_coverage(root: Path) -> dict:
                 if relative.suffix == ".json":
                     values["r" if relative == path else "extra"] = json.loads(content)
             record = values["r"]
+            if entry.id == "west-freight-transfer":
+                from runtime.check_west_freight import review
+                if review((root/path).parent) != record:
+                    raise ValueError("PT1 and conveyor results differ from the two native journals")
             if entry.id == "rail-roller-zones":
                 from runtime.rail_loading_zones import audit
                 if audit((root/path).parent) != record:

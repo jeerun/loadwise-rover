@@ -1,5 +1,7 @@
 # Next executable work
 
+The surveyed West apron requires 27 stopped direction changes for PT1 to align with the lift. Before adopting the layout in a factory, compare a wider turning pocket or a reoriented inlet against this baseline. Keep the 3 m turning radius, loaded envelope, existing rack locations and stop criterion explicit. Repacking remains an externally confirmed handoff. A physical repacker study needs independent grasp, pallet support and release measurements. [Survey](../results/endurance-v2/shipping-west-route/survey.json) · [Native baseline](../results/endurance-v2/west-freight-transfer/report.json)
+
 The west lift has a registered P1 loading cycle. Extending physical loading to P2 and P3 needs an indexed deck or a second transfer axis. Register its moving geometry, actuator and restraint observations before comparing loading sequences in Gazebo with a new native QNX run. The browser deck plan already checks the three loaded positions together. [West receiving trial](../results/endurance-v2/freight-berth/README.md)
 
 Have a first-time operator open the factory map on a physical phone, send a pallet to Shipping F and identify the assigned truck. Time that first task, then ask them to find and explain the displaced-pallet experiment while keeping their order. Record the participant's own actions separately from the automated browser results. [First-visit protocol](JUDGES.md)
