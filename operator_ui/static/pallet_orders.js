@@ -158,6 +158,7 @@
     const vehicleName = id => Array.from($("fleetVehicle").options).find(o => o.value === id)?.text || id;
     const renderHandoffs = installHandoffs(snapshot, vehicleName);
     const tour = $("deliveryTour");
+    const markTourControl = installTourSpotlight(desk);
     const tourStart = document.createElement("button");
     tourStart.id = "tourStart";
     tourStart.type = "button";
@@ -168,10 +169,11 @@
       tour.hidden = false;
       tourStart.hidden = true;
       render();
-      $("tourStep").focus();
+      $("tourStep").focus({preventScroll:true});
     }
     tourStart.onclick = openTour;
     $("tourEnd").onclick = () => {
+      markTourControl(null);
       tour.hidden = true;
       tourStart.hidden = false;
       tourStart.focus();
@@ -234,6 +236,8 @@
           picker.value !== (step === 1 ? "shipping" : destination) ? picker :
           send.disabled && !again.hidden ? again : send.disabled ? picker : send;
         tour.dataset.control = control.id;
+        $("tourFocus").disabled = submission;
+        markTourControl(submission ? null : control, step);
         setCopy($("tourFocus"), step === 3 ? "Find experiment" : "Show control");
         setCopy($("tourEnd"), step === 3 ? "Finish tour" : "End tour");
       }
@@ -318,6 +322,75 @@
     }
     window.dispatchEvent(new Event("loadwise:desk-ready"));
     return true;
+  }
+
+  // Native selects cannot paint a pseudo-element consistently. The ring follows
+  // the real control and lets every pointer and keyboard event reach it.
+  function installTourSpotlight(desk) {
+    const ring = document.createElement("div");
+    ring.id = "tourSpotlight";
+    ring.setAttribute("aria-hidden", "true");
+    const number = document.createElement("span");
+    ring.append(number);
+    let target = null, frame = 0, events, observer, reveal = false;
+    function place() {
+      frame = 0;
+      if (!target) return;
+      const width = document.documentElement.clientWidth, height = window.innerHeight;
+      let rect = target.getBoundingClientRect();
+      if (reveal && (rect.top < 26 || rect.bottom > height - 14 || rect.left < 0 || rect.right > width)) {
+        target.scrollIntoView({block:"center", inline:"nearest", behavior:"instant"});
+        rect = target.getBoundingClientRect();
+      }
+      reveal = false;
+      const left = Math.max(3, rect.left - 5), top = Math.max(3, rect.top - 5);
+      const right = Math.min(width - 3, rect.right + 5), bottom = Math.min(height - 3, rect.bottom + 5);
+      ring.hidden = !rect.width || !rect.height || right <= left || bottom <= top;
+      if (ring.hidden) return;
+      Object.assign(ring.style, {left:left+"px", top:top+"px", width:(right-left)+"px", height:(bottom-top)+"px"});
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(place); }
+    function release() {
+      if (!target) return;
+      target.removeAttribute("data-tour-target");
+      const ids = (target.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== "tourInstruction");
+      if (ids.length) target.setAttribute("aria-describedby", ids.join(" "));
+      else target.removeAttribute("aria-describedby");
+      observer.unobserve(target);
+      target = null;
+    }
+    return (next, step) => {
+      if (next === target && (!next || number.textContent === String(step))) return;
+      release();
+      if (!next) {
+        events.abort();
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        frame = 0;
+        ring.remove();
+        return;
+      }
+      if (!ring.isConnected) {
+        events = new AbortController();
+        const options = {capture:true, passive:true, signal:events.signal};
+        window.addEventListener("scroll", schedule, options);
+        window.addEventListener("resize", schedule, options);
+        window.visualViewport?.addEventListener("resize", schedule, options);
+        window.visualViewport?.addEventListener("scroll", schedule, options);
+        observer = new ResizeObserver(schedule);
+        observer.observe(desk);
+        ring.hidden = true;
+        document.body.append(ring);
+      }
+      target = next;
+      target.dataset.tourTarget = "true";
+      const description = target.getAttribute("aria-describedby");
+      target.setAttribute("aria-describedby", [description,"tourInstruction"].filter(Boolean).join(" "));
+      observer.observe(target);
+      number.textContent = String(step);
+      reveal = true;
+      schedule();
+    };
   }
 
   function installHandoffs(snapshot, vehicleName) {

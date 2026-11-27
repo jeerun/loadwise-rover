@@ -194,3 +194,20 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryTotals dd{color:#f2f5f4;margin:0;font:600 24px/1 ui-monospace,Consolas,monospace}
 .deliveryEdition #deliveryTotals #shiftUnload{color:#ffbf70}
 @media(max-width:640px){.deliveryEdition .fleetMast{flex-wrap:wrap}.deliveryEdition #fleetLaunch{max-width:100%;display:flex;align-items:center;flex-wrap:wrap}}
+
+.deliveryEdition #tourSpotlight {
+  position:fixed; z-index:40; pointer-events:none; box-sizing:border-box;
+  border:3px solid #ffd06e; border-radius:12px;
+  box-shadow:inset 0 0 0 2px #161c20,0 0 0 2px #161c20;
+}
+.deliveryEdition #tourSpotlight[hidden] { display:none; }
+.deliveryEdition #tourStep:focus { outline:none; }
+.deliveryEdition #tourSpotlight span {
+  position:absolute; right:10px; top:-2px;
+  display:grid; place-items:center; min-width:23px; height:23px; padding-inline:4px;
+  border-radius:4px 4px 10px 10px; color:#151b1e; background:#ffd06e; box-shadow:0 1px 0 1px #182128;
+  font:750 14px/1 ui-monospace,Consolas,monospace;
+}
+.deliveryEdition #tourSpotlight span::after {
+  content:""; position:absolute; top:100%; border:4px solid transparent; border-top-color:#ffd06e;
+}

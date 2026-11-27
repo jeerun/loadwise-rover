@@ -123,6 +123,62 @@ function jpegSize(bytes) {
   throw Error("Missing JPEG dimensions");
 }
 
+// Execute in the inspected document so the receipt records the actual drawn CSS boxes.
+async function observeTourMarker() {
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const ring = document.getElementById("tourSpotlight");
+  const targets = [...document.querySelectorAll('[data-tour-target="true"]')];
+  if (targets.length !== 1 || !ring?.getClientRects().length) return null;
+  const target = targets[0], badge = ring.querySelector("span");
+  const box = el => {
+    const r = el.getBoundingClientRect();
+    return [r.left,r.top,r.right,r.bottom];
+  };
+  const [left,top,right,bottom] = box(target);
+  const ink = getComputedStyle(ring), pointer = getComputedStyle(badge, "::after");
+  const badgeBox = badge.getBoundingClientRect();
+  const otherControls = new Set();
+  for (const fx of [.25,.5,.75]) for (const fy of [.25,.5,.75]) {
+    const under = document.elementFromPoint(badgeBox.left+fx*badgeBox.width,badgeBox.top+fy*badgeBox.height);
+    const control = under?.closest("button,select,input,a[href],summary");
+    if (control && control !== target) otherControls.add(control.id || control.tagName);
+  }
+  return {
+    target:target.id, step:badge.textContent, target_box:[left,top,right,bottom], ring_box:box(ring),
+    badge_box:box(badge), badge_over_other_controls:[...otherControls],
+    viewport:[document.documentElement.clientWidth,innerHeight],
+    focus:document.activeElement.id, scroll_y:scrollY, disabled:target.matches(":disabled"),
+    clickable:target.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2)),
+    descriptions:(target.getAttribute("aria-describedby")||"").split(/\s+/),
+    border_px:parseFloat(ink.borderTopWidth), border:ink.borderTopColor, shadow:ink.boxShadow,
+    pointer_visible:pointer.content !== "none" && parseFloat(pointer.borderTopWidth) >= 3,
+    pointer_events:ink.pointerEvents, hidden_from_at:ring.getAttribute("aria-hidden"),
+    reduced:matchMedia("(prefers-reduced-motion: reduce)").matches,
+    animations:ring.getAnimations({subtree:true}).length
+  };
+}
+
+function checkTourMarker(sample, target, step, reduced) {
+  assert.ok(sample, "Missing visible tour marker for " + target);
+  assert.deepEqual([sample.target,sample.step,sample.reduced], [target,String(step),reduced]);
+  assert.deepEqual([sample.clickable,sample.disabled,sample.pointer_visible,sample.pointer_events,
+    sample.hidden_from_at,sample.animations], [true,false,true,"none","true",0]);
+  assert.ok(sample.descriptions.includes("tourInstruction"));
+  assert.deepEqual(sample.badge_over_other_controls,[], "Step number covers a different control at " + target);
+  if (target === "deliveryLiftLink") assert.ok(sample.descriptions.includes("deliveryLiftSource"));
+  assert.ok(sample.border_px >= 3 && sample.border === "rgb(255, 208, 110)" &&
+    sample.shadow.includes("rgb(22, 28, 32)"), "Missing bright ring or dark separator");
+  const [width,height] = sample.viewport;
+  const [l,t,r,b] = sample.target_box;
+  const expected = [Math.max(3,l-5),Math.max(3,t-5),Math.min(width-3,r+5),Math.min(height-3,b+5)];
+  assert.ok(expected.every((v,i)=>Math.abs(v-sample.ring_box[i])<1), "Marker drift at " + target);
+  const [x1,y1,x2,y2] = sample.badge_box;
+  assert.ok(0 <= x1 && x1 < x2 && x2 <= width && 0 <= y1 && y1 < y2 && y2 <= height,
+    "Numbered cue outside viewport at " + target);
+  assert.ok(l <= (x1+x2)/2 && (x1+x2)/2 <= r && t <= (y1+y2)/2 && (y1+y2)/2 <= b,
+    "Step number is outside its active control at " + target);
+}
+
 function checkHandoffs(trial, mobile) {
   const issued = trial.orders;
   assert.deepEqual(issued.map(o => [o.order,o.vehicle,o.to]), [[1,'forklift','shipping'],[2,'forklift-2','packing']]);
@@ -268,7 +324,7 @@ async function verify(record) {
     checkHandoffs(view.handoffs, mobile);
     const tour = view.handoffs.tour;
     assert.deepEqual(tour.available, {label:"Take a tour", visible:true, closed:true, orders:0});
-    assert.deepEqual(tour.skip, {closed:true, focus:"tourStart", orders:0});
+    assert.deepEqual(tour.skip, {closed:true, focus:"tourStart", orders:0, tagged:0, marker_visible:false});
     assert.deepEqual(tour.guidance.map(s => [s.heading, s.focus, s.orders]), [
       ["1 of 3 · Send a pallet","deliverySend",0],
       ["2 of 3 · Assign the second forklift","deliveryTo",1],
@@ -276,12 +332,24 @@ async function verify(record) {
     ]);
     assert.deepEqual(tour.entry_focus, ["tourStep","tourStep"]);
     assert.deepEqual(tour.study_visible, [false,false,true]);
+    const stages = [["deliverySend",1],["deliveryTo",2],["deliverySend",2],["deliveryLiftLink",3]];
+    assert.equal(tour.highlights.length,stages.length);
+    stages.forEach(([target,step],i)=>checkTourMarker(tour.highlights[i],target,step,mobile));
+    assert.equal(tour.highlights[0].focus,"tourStep","Deep-link launch should leave context focused");
+    assert.equal(tour.highlights[2].focus,"deliveryTo","Choosing a destination should retain keyboard focus");
+    assert.ok(tour.resize_observers.opened >= 1);
+    assert.equal(tour.resize_observers.disconnected,tour.resize_observers.opened,"Closed tour retained its observation");
+    assert.deepEqual(tour.study_description_after,["deliveryLiftSource"]);
+    if(mobile){
+      checkTourMarker(tour.after_scroll,"deliverySend",1,true);
+      assert.ok(Math.abs(tour.after_scroll.scroll_y-tour.highlights[0].scroll_y)>25);
+    }
     assert.equal(tour.source.href, "Twin-Mobile-Pick.html?case=offset");
     assert.equal(tour.source.target, "_blank");
     assert.match(tour.source.description, /Recorded QNX experiment/);
     assert.equal(tour.source.title, "Two-truck pallet transfer · LoadWise Rover");
     assert.deepEqual(tour.source.opened, {key:"offset", run:mobilePick.cases["native-offset"].run_id});
-    assert.deepEqual(tour.finish, {closed:true, focus:"tourStart", orders:2});
+    assert.deepEqual(tour.finish, {closed:true, focus:"tourStart", orders:2, tagged:0, marker_visible:false});
     for (const id of ["tourEnd","tourStart","tourFocus","deliverySend","deliveryLiftLink"]) {
       const type = mobile ? "touchstart" : "keydown";
       assert.ok(tour.inputs.some(e => e.id === id && e.type === type && e.trusted), name + " genuine tour interaction on " + id);
@@ -326,7 +394,7 @@ async function verify(record) {
     assert.deepEqual(view.returned_focus, ["deliveryInspect", "deliveryCartons"]);
     assert.deepEqual(view.advanced, {initial: false, opened: true, closed: false});
     assert.ok(view.feedback.trim());
-    for (const stage of ["ready", "assigned", "handoffs"]) {
+    for (const stage of ["ready", "assigned", "handoffs", "tour"]) {
       const image = name + "-" + stage + ".jpg";
       const bytes = await readFile(path.join(directory, image));
       assert.equal(sha(bytes), record.images[image]);
@@ -463,6 +531,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     }
   }
   async function testConcurrentHandoffs(name, mobile) {
+    await cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:mobile?"reduce":"no-preference"}]});
     await open(url,'deliverySend');
     const totals = () => evaluate(`["shiftMoving","shiftUnload","shiftPlaced"].map(id=>
       Number(document.getElementById(id).textContent))`);
@@ -482,7 +551,21 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       guided.searchParams.set("tour","1");
       await open(guided.href,"deliverySend");
     }
-    const tour = {available, entry_focus:[await focused()], guidance:[], study_visible:[]};
+    const tour = {available, entry_focus:[await focused()], guidance:[], study_visible:[], highlights:[]};
+    const sampleMarker = async id => {
+      const shot = await untilMoment(async()=>{
+        const sample = await evaluate("(" + observeTourMarker.toString() + ")()");
+        return sample?.target === id ? sample : null;
+      }, "visible guide at " + id);
+      return shot;
+    };
+    tour.highlights.push(await sampleMarker("deliverySend"));
+    await screenshot(name+"-tour.jpg");
+    if(mobile){
+      // Scroll while the target stays visible. The marker must track it without moving focus.
+      await evaluate(`scrollBy({top:scrollY>60?-48:48,behavior:"instant"})`);
+      tour.after_scroll=await sampleMarker("deliverySend");
+    }
     await evaluate(`window.tourInputs=[];for(const type of ['touchstart','keydown'])document.addEventListener(type,e=>{
       if (type==='keydown'&&e.key!=='Enter')return;
       if (['tourStart','tourFocus','tourEnd','deliverySend','deliveryLiftLink'].includes(e.target.id))
@@ -493,7 +576,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       else {await tabTo(id);await key("Enter","Enter",13);}
     }
     const closed = () => evaluate(`({closed:document.getElementById('deliveryTour').hidden,
-      focus:document.activeElement.id,orders:squareFleetInspection().history.length})`);
+      focus:document.activeElement.id,orders:squareFleetInspection().history.length,
+      tagged:document.querySelectorAll('[data-tour-target="true"]').length,
+      marker_visible:!!document.getElementById('tourSpotlight')?.getClientRects().length})`);
     async function showControl() {
       await activate("tourFocus");
       tour.guidance.push(await evaluate(`({heading:document.getElementById('tourStep').textContent,
@@ -502,6 +587,22 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     }
     await activate("tourEnd");
     tour.skip = await closed();
+    await evaluate(`(() => {
+      const {observe,disconnect}=ResizeObserver.prototype, owners=new WeakSet();
+      window.tourObservers={opened:0,disconnected:0};
+      ResizeObserver.prototype.observe=function(el,...args){
+        if(el.id==='deliveryDesk'&&!owners.has(this)) {
+          owners.add(this);
+          window.tourObservers.opened++;
+        }
+        return observe.call(this,el,...args);
+      };
+      ResizeObserver.prototype.disconnect=function(){
+        if(owners.delete(this)) window.tourObservers.disconnected++;
+        return disconnect.call(this);
+      };
+      window.removeTourProbe=()=>Object.assign(ResizeObserver.prototype,{observe,disconnect});
+    })()`);
     await activate("tourStart");
     tour.entry_focus.push(await focused());
     await evaluate(`window.handoffInputs=[]; window.openedManual=false;
@@ -518,13 +619,17 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     await showControl();
     await activate('deliverySend');
     await waitOrder(1);
+    tour.highlights.push(await sampleMarker("deliveryTo"));
     await showControl();
     await choose('deliveryTo','packing');
+    tour.highlights.push(await sampleMarker("deliverySend"));
     await activate('deliverySend');
     await waitOrder(2);
+    tour.highlights.push(await sampleMarker("deliveryLiftLink"));
     await showControl();
     tour.source = await evaluate(`(()=>{const a=document.getElementById('deliveryLiftLink');return {
-      href:a.getAttribute('href'),target:a.target,description:document.getElementById(a.getAttribute('aria-describedby')).textContent}
+      href:a.getAttribute('href'),target:a.target,description:a.getAttribute('aria-describedby').split(/\\s+/)
+        .map(id=>document.getElementById(id).textContent).join(' ')}
     })()`);
     const expectedSource = new URL(tour.source.href,url);
     await activate("deliveryLiftLink");
@@ -563,6 +668,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     }
     await activate("tourEnd");
     tour.finish = await closed();
+    tour.resize_observers=await evaluate("window.removeTourProbe();window.tourObservers");
+    tour.study_description_after=await evaluate("document.getElementById('deliveryLiftLink').getAttribute('aria-describedby').split(/\\s+/)");
     tour.inputs = await evaluate("window.tourInputs");
     // Editing another task breaks any implicit link to the most recently submitted load.
     await choose('deliveryLoad','scout-visit');

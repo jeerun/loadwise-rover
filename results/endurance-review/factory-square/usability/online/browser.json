@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-fleet-first-order/1",
-  "page_sha256": "cd18cdfc20b5192d1c9a0bf65343ff7a956e758f2603075fcae1c6f1d3c520a0",
+  "page_sha256": "7dfcd6dff8f52024b835c8bcc3684f1b2f72a6c144e212bbda742ece433f7d4b",
   "baseline_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "views": {
     "desktop": {
@@ -46,7 +46,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.2064999999999992
+          "requested_at": 1.1565999999999983
         }
       },
       "entry": {
@@ -98,7 +98,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.5004000000000001
+          "requested_at": 0.7115999999999995
         },
         {
           "order": 2,
@@ -127,7 +127,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.3407999999999975
+          "requested_at": 2.5297999999999954
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -194,9 +194,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.4895999999999999,
-            "loaded_at": 4.4896,
-            "arrived_at": 40.43388387096774
+            "requested_at": 0.6229,
+            "loaded_at": 4.6229,
+            "arrived_at": 40.56218387096774
           },
           {
             "order": 2,
@@ -225,9 +225,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 2.252099999999998,
-            "loaded_at": 6.252099999999999,
-            "arrived_at": 25.126815053763455
+            "requested_at": 2.446699999999997,
+            "loaded_at": 6.446699999999997,
+            "arrived_at": 25.310715053763463
           }
         ],
         "ready": [
@@ -279,11 +279,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.4895999999999999,
-              "loaded_at": 4.4896,
-              "arrived_at": 40.43388387096774,
-              "placement_started_at": 40.72510000000095,
-              "placed_at": 44.32510000000095,
+              "requested_at": 0.6229,
+              "loaded_at": 4.6229,
+              "arrived_at": 40.56218387096774,
+              "placement_started_at": 40.853400000000704,
+              "placed_at": 44.453400000000705,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -324,11 +324,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 2.252099999999998,
-              "loaded_at": 6.252099999999999,
-              "arrived_at": 25.126815053763455,
-              "placement_started_at": 44.45050000000106,
-              "placed_at": 48.05050000000106,
+              "requested_at": 2.446699999999997,
+              "loaded_at": 6.446699999999997,
+              "arrived_at": 25.310715053763463,
+              "placement_started_at": 44.53460000000088,
+              "placed_at": 48.13460000000088,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -374,15 +374,188 @@
             false,
             true
           ],
+          "highlights": [
+            {
+              "target": "deliverySend",
+              "step": "1",
+              "target_box": [
+                1201.03125,
+                171.3125,
+                1388.984375,
+                214.3125
+              ],
+              "ring_box": [
+                1196.03125,
+                166.3125,
+                1393.984375,
+                219.3125
+              ],
+              "badge_box": [
+                1357.984375,
+                167.3125,
+                1380.984375,
+                190.3125
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                1425,
+                900
+              ],
+              "focus": "tourStep",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": false,
+              "animations": 0
+            },
+            {
+              "target": "deliveryTo",
+              "step": "2",
+              "target_box": [
+                900.828125,
+                191.609375,
+                1189.03125,
+                234.609375
+              ],
+              "ring_box": [
+                895.828125,
+                186.609375,
+                1194.03125,
+                239.609375
+              ],
+              "badge_box": [
+                1158.03125,
+                187.609375,
+                1181.03125,
+                210.609375
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                1425,
+                900
+              ],
+              "focus": "",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": false,
+              "animations": 0
+            },
+            {
+              "target": "deliverySend",
+              "step": "2",
+              "target_box": [
+                1201.03125,
+                191.609375,
+                1388.984375,
+                234.609375
+              ],
+              "ring_box": [
+                1196.03125,
+                186.609375,
+                1393.984375,
+                239.609375
+              ],
+              "badge_box": [
+                1357.984375,
+                187.609375,
+                1380.984375,
+                210.609375
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                1425,
+                900
+              ],
+              "focus": "deliveryTo",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": false,
+              "animations": 0
+            },
+            {
+              "target": "deliveryLiftLink",
+              "step": "3",
+              "target_box": [
+                654.21875,
+                275.609375,
+                875.171875,
+                319.609375
+              ],
+              "ring_box": [
+                649.21875,
+                270.609375,
+                880.171875,
+                324.609375
+              ],
+              "badge_box": [
+                844.171875,
+                271.609375,
+                867.171875,
+                294.609375
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                1425,
+                900
+              ],
+              "focus": "",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "deliveryLiftSource",
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": false,
+              "animations": 0
+            }
+          ],
           "skip": {
             "closed": true,
             "focus": "tourStart",
-            "orders": 0
+            "orders": 0,
+            "tagged": 0,
+            "marker_visible": false
           },
           "source": {
             "href": "Twin-Mobile-Pick.html?case=offset",
             "target": "_blank",
-            "description": "Recorded QNX experiment · Opens in a new tab",
+            "description": "Recorded QNX experiment · Opens in a new tab Open the misaligned-pallet experiment. Compare what happens to Bay A and Bay B while your shift continues here.",
             "title": "Two-truck pallet transfer · LoadWise Rover",
             "opened": {
               "key": "offset",
@@ -392,8 +565,17 @@
           "finish": {
             "closed": true,
             "focus": "tourStart",
-            "orders": 2
+            "orders": 2,
+            "tagged": 0,
+            "marker_visible": false
           },
+          "resize_observers": {
+            "opened": 3,
+            "disconnected": 3
+          },
+          "study_description_after": [
+            "deliveryLiftSource"
+          ],
           "inputs": [
             {
               "type": "keydown",
@@ -609,7 +791,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 1.212399999999998
+          "requested_at": 1.2067999999999988
         }
       },
       "entry": {
@@ -660,7 +842,7 @@
             "source_href": "Forklift-Replay.html",
             "completion_event": "station_arrival"
           },
-          "requested_at": 0.37249999999999994
+          "requested_at": 0.378
         },
         {
           "order": 2,
@@ -689,7 +871,7 @@
             "source_href": "index.html#shelftransfer",
             "completion_event": "station_arrival"
           },
-          "requested_at": 2.1465999999999985
+          "requested_at": 2.124299999999998
         }
       ],
       "feedback": "Order 2 · Endurance 02 · Loading · Storage A · upper shelf (679 mm).",
@@ -761,9 +943,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 0.6285999999999999,
-            "loaded_at": 4.6286,
-            "arrived_at": 40.567383870967745
+            "requested_at": 0.8008000000000001,
+            "loaded_at": 4.8008,
+            "arrived_at": 40.751483870967746
           },
           {
             "order": 2,
@@ -792,9 +974,9 @@
               "source_href": "Forklift-Replay.html",
               "completion_event": "station_arrival"
             },
-            "requested_at": 1.0678999999999994,
-            "loaded_at": 5.0679,
-            "arrived_at": 23.93701505376345
+            "requested_at": 1.3067999999999997,
+            "loaded_at": 5.3068,
+            "arrived_at": 24.17121505376345
           }
         ],
         "ready": [
@@ -846,11 +1028,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 1.0678999999999994,
-              "loaded_at": 5.0679,
-              "arrived_at": 23.93701505376345,
-              "placement_started_at": 40.7572000000011,
-              "placed_at": 44.3572000000011,
+              "requested_at": 1.3067999999999997,
+              "loaded_at": 5.3068,
+              "arrived_at": 24.17121505376345,
+              "placement_started_at": 41.030800000001015,
+              "placed_at": 44.63080000000102,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -891,11 +1073,11 @@
                 "source_href": "Forklift-Replay.html",
                 "completion_event": "station_arrival"
               },
-              "requested_at": 0.6285999999999999,
-              "loaded_at": 4.6286,
-              "arrived_at": 40.567383870967745,
-              "placement_started_at": 44.516200000001135,
-              "placed_at": 48.116200000001136,
+              "requested_at": 0.8008000000000001,
+              "loaded_at": 4.8008,
+              "arrived_at": 40.751483870967746,
+              "placement_started_at": 44.790600000001156,
+              "placed_at": 48.39060000000116,
               "placed_height_m": 0
             },
             "state": "Placed",
@@ -941,15 +1123,230 @@
             false,
             true
           ],
+          "highlights": [
+            {
+              "target": "deliverySend",
+              "step": "1",
+              "target_box": [
+                16,
+                325.171875,
+                374,
+                369.171875
+              ],
+              "ring_box": [
+                11,
+                320.171875,
+                379,
+                374.171875
+              ],
+              "badge_box": [
+                343,
+                321.171875,
+                366,
+                344.171875
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                390,
+                844
+              ],
+              "focus": "tourStep",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": true,
+              "animations": 0
+            },
+            {
+              "target": "deliveryTo",
+              "step": "2",
+              "target_box": [
+                181.5,
+                293.46875,
+                374,
+                337.46875
+              ],
+              "ring_box": [
+                176.5,
+                288.46875,
+                379,
+                342.46875
+              ],
+              "badge_box": [
+                343,
+                289.46875,
+                366,
+                312.46875
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                390,
+                844
+              ],
+              "focus": "",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": true,
+              "animations": 0
+            },
+            {
+              "target": "deliverySend",
+              "step": "2",
+              "target_box": [
+                16,
+                345.46875,
+                374,
+                389.46875
+              ],
+              "ring_box": [
+                11,
+                340.46875,
+                379,
+                394.46875
+              ],
+              "badge_box": [
+                343,
+                341.46875,
+                366,
+                364.46875
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                390,
+                844
+              ],
+              "focus": "deliveryTo",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": true,
+              "animations": 0
+            },
+            {
+              "target": "deliveryLiftLink",
+              "step": "3",
+              "target_box": [
+                22,
+                457.46875,
+                242.953125,
+                501.46875
+              ],
+              "ring_box": [
+                17,
+                452.46875,
+                247.953125,
+                506.46875
+              ],
+              "badge_box": [
+                211.953125,
+                453.46875,
+                234.953125,
+                476.46875
+              ],
+              "badge_over_other_controls": [],
+              "viewport": [
+                390,
+                844
+              ],
+              "focus": "",
+              "scroll_y": 0,
+              "disabled": false,
+              "clickable": true,
+              "descriptions": [
+                "deliveryLiftSource",
+                "tourInstruction"
+              ],
+              "border_px": 3,
+              "border": "rgb(255, 208, 110)",
+              "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+              "pointer_visible": true,
+              "pointer_events": "none",
+              "hidden_from_at": "true",
+              "reduced": true,
+              "animations": 0
+            }
+          ],
+          "after_scroll": {
+            "target": "deliverySend",
+            "step": "1",
+            "target_box": [
+              16,
+              277.171875,
+              374,
+              321.171875
+            ],
+            "ring_box": [
+              11,
+              272.171875,
+              379,
+              326.171875
+            ],
+            "badge_box": [
+              343,
+              273.171875,
+              366,
+              296.171875
+            ],
+            "badge_over_other_controls": [],
+            "viewport": [
+              390,
+              844
+            ],
+            "focus": "tourStep",
+            "scroll_y": 48,
+            "disabled": false,
+            "clickable": true,
+            "descriptions": [
+              "tourInstruction"
+            ],
+            "border_px": 3,
+            "border": "rgb(255, 208, 110)",
+            "shadow": "rgb(22, 28, 32) 0px 0px 0px 2px inset, rgb(22, 28, 32) 0px 0px 0px 2px",
+            "pointer_visible": true,
+            "pointer_events": "none",
+            "hidden_from_at": "true",
+            "reduced": true,
+            "animations": 0
+          },
           "skip": {
             "closed": true,
             "focus": "tourStart",
-            "orders": 0
+            "orders": 0,
+            "tagged": 0,
+            "marker_visible": false
           },
           "source": {
             "href": "Twin-Mobile-Pick.html?case=offset",
             "target": "_blank",
-            "description": "Recorded QNX experiment · Opens in a new tab",
+            "description": "Recorded QNX experiment · Opens in a new tab Open the misaligned-pallet experiment. Compare what happens to Bay A and Bay B while your shift continues here.",
             "title": "Two-truck pallet transfer · LoadWise Rover",
             "opened": {
               "key": "offset",
@@ -959,8 +1356,17 @@
           "finish": {
             "closed": true,
             "focus": "tourStart",
-            "orders": 2
+            "orders": 2,
+            "tagged": 0,
+            "marker_visible": false
           },
+          "resize_observers": {
+            "opened": 3,
+            "disconnected": 3
+          },
+          "study_description_after": [
+            "deliveryLiftSource"
+          ],
           "inputs": [
             {
               "type": "touchstart",
@@ -1130,12 +1536,14 @@
     }
   },
   "images": {
-    "desktop-intro.jpg": "fd231f1fe8ec368d2edda66f015e47fc9a2810cd66d06e9f337cc5d581f610f0",
+    "desktop-intro.jpg": "3a6bc9ca71973f8c46d00f8af6e572eaff47722e68462071d74d983eb7cf0863",
     "desktop-ready.jpg": "769ccbde2b98275d5f6899a76d24cfb10adbc33c674bbb2e3c9d11d750f6b892",
-    "desktop-assigned.jpg": "f5615536827a1317925aeb5bf3dc5a616164c8f736d213f34762771ebf3f7116",
+    "desktop-assigned.jpg": "d7ee21d559bdf6ac936930ebc8b42ae9121574daec92e8fb483f1f17d4713879",
+    "desktop-tour.jpg": "673b311fe2442ada36f078c65d3776be0f1b42349e713de80bb9b2d79d3f65a0",
     "desktop-handoffs.jpg": "90e75645663ed8f88a56b025f9363880c803ed0664de796c5cbac2becf4bdb27",
-    "phone-ready.jpg": "5c894ece48a7bfb9a4bbbd5643187a85e9d56453a666911e8c941d9117db0924",
-    "phone-assigned.jpg": "8164fe375300bf27bfdca9616777c3f5e531ce940a9017483aa7281e27688fcb",
+    "phone-ready.jpg": "eba8cdf38818fa6a06940d771c5717db9a66ec7c2153ec73a63dc2308676fa0a",
+    "phone-assigned.jpg": "b2f6674e02d774b0786fcb20dae0b32da0a8a79acb911e6902472fa87c19fd75",
+    "phone-tour.jpg": "16c91b4c9513f11b126afbea87598b4f88c30cfef81f04df7f7d200044a9b228",
     "phone-handoffs.jpg": "6503a431f2c2b0078251a89c322251378f305b1126e84d9f869d6fbd6a945a02"
   },
   "browser": "Chrome/158.0.8127.38",
@@ -1150,7 +1558,7 @@
     "intercepts_pointer": false,
     "initial_key": null,
     "entry": "judge homepage",
-    "natural_ms": 4055.5999999996275,
+    "natural_ms": 4109.299999998882,
     "return_key": "1",
     "mounts_on_return": 0,
     "reduced_motion": true,
@@ -1164,27 +1572,27 @@
       "label": "Replay logo animation"
     },
     "escape_pressed": true,
-    "escape_ms": 57.90000000037253
+    "escape_ms": 91.30000000074506
   },
   "served": {
     "transport": "verified-extension",
-    "application_html_sha256": "cd18cdfc20b5192d1c9a0bf65343ff7a956e758f2603075fcae1c6f1d3c520a0",
+    "application_html_sha256": "7dfcd6dff8f52024b835c8bcc3684f1b2f72a6c144e212bbda742ece433f7d4b",
     "loader": {
-      "served_page_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
-      "application_html_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
+      "served_page_sha256": "4e2c04478af7613b172b7b20de4b38d9573d0c7779a381f5026939c7ca23bfa3",
+      "application_html_sha256": "4e2c04478af7613b172b7b20de4b38d9573d0c7779a381f5026939c7ca23bfa3",
       "edge_script_bytes": 0
     },
     "requested_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html",
     "loader_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders",
     "baseline_url": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Pallet-Fleet",
-    "manifest_wrapper_sha256": "bba297ca37429ee838d7dc6482a60ef61efe7df2c137b0bb90807f46e77436c6",
+    "manifest_wrapper_sha256": "4e2c04478af7613b172b7b20de4b38d9573d0c7779a381f5026939c7ca23bfa3",
     "onboard_optics_sha256": "ba1565ee18c75d043e89551b9c9cac14d3fe2659b41eeebe390814b4d95d8220",
     "baseline": {
       "served_page_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
       "application_html_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
       "edge_script_bytes": 0
     },
-    "extension_sha256": "c255462811eb993178e3fa167bc00a922f7b55c954b887b7525ed782d02bbf80"
+    "extension_sha256": "f62c14088d9d40668780cfe5df9852fd6c9cda20a9250ef3ba34590c17c1aced"
   },
   "placement": {
     "order": {
@@ -1216,9 +1624,9 @@
       },
       "requested_at": 0.2168000000000002,
       "loaded_at": 4.2168,
-      "arrived_at": 40.20508387096774,
-      "placement_started_at": 45.23880000000005,
-      "placed_at": 48.83880000000005,
+      "arrived_at": 40.294383870967735,
+      "placement_started_at": 45.12770000000001,
+      "placed_at": 48.72770000000001,
       "placed_height_m": 0
     },
     "fork_state": "Placed",
@@ -1229,7 +1637,7 @@
         "schema": "loadwise-shift-log/1",
         "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
         "clock": "browser_simulation_seconds",
-        "captured_sim_s": 42.836400000000054,
+        "captured_sim_s": 42.59210000000004,
         "orders": [
           {
             "order": 1,
@@ -1264,7 +1672,7 @@
             "timeline": {
               "requested_s": 0.2168000000000002,
               "loaded_s": 4.2168,
-              "arrived_s": 40.20508387096774,
+              "arrived_s": 40.294383870967735,
               "placement_started_s": null,
               "placed_s": null,
               "cancelled_s": null
@@ -1304,7 +1712,7 @@
           },
           "requested_at": 0.2168000000000002,
           "loaded_at": 4.2168,
-          "arrived_at": 40.20508387096774
+          "arrived_at": 40.294383870967735
         }
       ]
     }
@@ -1341,8 +1749,8 @@
         "source_href": null,
         "completion_event": "station_arrival"
       },
-      "requested_at": 52.911599999999986,
-      "arrived_at": 78.28302857142857
+      "requested_at": 53.06689999999996,
+      "arrived_at": 78.43832857142854
     },
     "freight_aboard": null,
     "completion": "Order 2 · Service Scout · Visit complete at Packing D.",
@@ -1350,7 +1758,7 @@
   },
   "shift_export": {
     "filename": "loadwise-shift-log.json",
-    "sha256": "57ee1a4411d6cce36a3a8ef4447080740fbf85247ae5271296c5c188caca2f64"
+    "sha256": "7b754b13a496d99547d7ab4fc9e1dccb66573ceab91846f284b8fb87061caf54"
   },
   "exceptions": []
 }

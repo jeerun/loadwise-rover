@@ -341,9 +341,9 @@
   },
   "browser": {
     "revision": null,
-    "checkout_base": "b45548bdef221bad64a886099e226e47e451f071",
+    "checkout_base": "c17f8f6d448b41ea26b7f356a1474d5217817327",
     "app": "submission/Fleet-Orders.html",
-    "app_sha256": "cd18cdfc20b5192d1c9a0bf65343ff7a956e758f2603075fcae1c6f1d3c520a0",
+    "app_sha256": "7dfcd6dff8f52024b835c8bcc3684f1b2f72a6c144e212bbda742ece433f7d4b",
     "view": "Actual WebGL browser practice at a 3840 \u00d7 2160 framebuffer.",
     "route_run": "square-dispatch-4f26b7cb870805aa",
     "route_case": "carrier-dispatch-shipping-open",
@@ -401,8 +401,8 @@
       "capture": {
         "id": "gate-onboard",
         "file": "gate-onboard.png",
-        "sha256": "417674151288e1d018dcfa7b087fac412270c94d09e1d7f5cd20aa8891771fec",
-        "bytes": 2375402,
+        "sha256": "2118044d5b5ba97db8413e97da3dc901d874732348c82945ba787c1971a5c9b5",
+        "bytes": 2376003,
         "dimensions": [
           3840,
           2160
@@ -426,7 +426,7 @@
           "routeRun": "square-dispatch-4f26b7cb870805aa",
           "camera": "onboard-front",
           "reversing": "false",
-          "cinemaFrames": "535",
+          "cinemaFrames": "559",
           "onboardOptics": "true",
           "onboardStations": "gate-front,approach-front,shipping-front",
           "sceneDepth": "false",
@@ -438,7 +438,7 @@
         "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "actual_camera": {
           "eye": [
-            43.120643082364914,
+            43.12067429192049,
             1.515999999999999,
             0.15199999684884385
           ],
@@ -461,7 +461,7 @@
             -7.000536091141188e-15,
             1,
             0,
-            42.58984308238892,
+            42.58987429194449,
             1.5,
             -3.234972222295231e-09,
             1
@@ -481,12 +481,12 @@
             -0.07845909572784494
           ],
           "eye_m": [
-            43.120643082364914,
+            43.12067429192049,
             1.515999999999999,
             0.15199999684884385
           ],
           "aim_m": [
-            44.11756041611043,
+            44.117591625666,
             1.5159999999999993,
             0.07354090127841717
           ],
@@ -500,9 +500,9 @@
             "active": true,
             "stations": "gate-front,approach-front,shipping-front",
             "weights": [
-              0.8812962435838722,
-              0.07288304005430304,
-              0.04582071636182469
+              0.8812977920601969,
+              0.07288013649224433,
+              0.045822071447558795
             ],
             "frames": 10,
             "ground": true,
@@ -510,7 +510,7 @@
           }
         },
         "quality": {
-          "optical_pixel_delta_fraction": 0.9177662037037037,
+          "optical_pixel_delta_fraction": 0.9177449845679012,
           "body_pixels": 0,
           "central_body_pixels": 0,
           "stable_redraw_difference_pixels": 0,
@@ -518,22 +518,22 @@
         },
         "interface": {
           "file": "gate-onboard-controls.png",
-          "sha256": "876b7e7a29aaa01b464497047c2f03adb3eab12d6957f1eecde2a5bfdc2ac3fe",
+          "sha256": "127d5eb4b7b59341d632adab7c3e3eecde76f55a9360b249a4a6ceae626c5a0f",
           "dimensions": [
             3840,
             2160
           ]
         }
       },
-      "full_sha256": "015d8655a900e67b5c937bf0f3702460d0aab2f5e1e181fd942209a0ed2ca96a",
-      "preview_sha256": "ae3039e3fb59ceac41ecb8c35de209503812ec68e85539be19d9986ab280b5e7"
+      "full_sha256": "9a34e1112d36d5698fd3e2faa75bbaf31c5836d2421dc87c58387b8e6cf373ed",
+      "preview_sha256": "3019edd52c1598685cbbb56b614231c63e20563a19aa5f9e74498e072daab260"
     },
     "rear": {
       "capture": {
         "id": "gate-onboard-rear",
         "file": "gate-onboard-rear.png",
-        "sha256": "d6e2a72832aefd7cb067103b212a3b63e04dbb6db62a714efdc64410abd9b6cd",
-        "bytes": 3053936,
+        "sha256": "4f96a2d47bf2e5fe4d3dcda0b12e5e595719fdec21e658169b425a37839fbf7c",
+        "bytes": 3055862,
         "dimensions": [
           3840,
           2160
@@ -557,7 +557,7 @@
           "routeRun": "square-dispatch-4f26b7cb870805aa",
           "camera": "onboard-rear",
           "reversing": "false",
-          "cinemaFrames": "535",
+          "cinemaFrames": "559",
           "onboardOptics": "true",
           "onboardStations": "gate-rear,approach-rear,shipping-rear",
           "sceneDepth": "false",
@@ -569,7 +569,7 @@
         "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "actual_camera": {
           "eye": [
-            42.06284308236365,
+            42.06287429191922,
             1.499999999999999,
             0.1599999966818118
           ],
@@ -592,7 +592,7 @@
             -7.000536091141188e-15,
             1,
             0,
-            42.58984308238892,
+            42.58987429194449,
             1.5,
             -3.234972222295231e-09,
             1
@@ -612,12 +612,12 @@
             -0.07845909572784494
           ],
           "eye_m": [
-            42.06284308236365,
+            42.06287429191922,
             1.499999999999999,
             0.1599999966818118
           ],
           "aim_m": [
-            41.06592574864291,
+            41.065956958198484,
             1.4999999999999993,
             0.0815409007965486
           ],
@@ -631,17 +631,17 @@
             "active": true,
             "stations": "gate-rear,approach-rear,shipping-rear",
             "weights": [
-              0.8812962435838096,
-              0.07288304005442074,
-              0.045820716361769785
+              0.8812977920601343,
+              0.07288013649236198,
+              0.04582207144750387
             ],
-            "frames": 336,
+            "frames": 363,
             "ground": true,
             "errors": []
           }
         },
         "quality": {
-          "optical_pixel_delta_fraction": 0.9888734567901235,
+          "optical_pixel_delta_fraction": 0.9888541666666667,
           "body_pixels": 0,
           "central_body_pixels": 0,
           "stable_redraw_difference_pixels": 0,
@@ -649,15 +649,15 @@
         },
         "interface": {
           "file": "gate-onboard-rear-controls.png",
-          "sha256": "93c6be1ee308087b703bb4d2333a3ebacd650d2f38f407872b12a4289f87a7e5",
+          "sha256": "5a6c37b381a5d0d253faf4cab92ba46ebda1349fb48afca12107b3a83b686ed7",
           "dimensions": [
             3840,
             2160
           ]
         }
       },
-      "full_sha256": "e75af0b9c019617f2733efb26108f33204d642a25e523b08495f46459a3395ac",
-      "preview_sha256": "296ba97e4da20ce7ab2aea5a66f46842f7b77f905def2327fc398c9e5ad7b944"
+      "full_sha256": "f0a99b9ed5bc5c668c2a0f5b2c4f2553d0d4d3297edcc84361775957d7914139",
+      "preview_sha256": "6cd8a61df28850b63fe21e233087a3b0af1c196b1cf974fb16bb3064663d4c75"
     }
   },
   "originals": {
