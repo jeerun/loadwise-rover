@@ -1,7 +1,7 @@
 // Enter through the operating map, place an address-specific request and verify its real download.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdir,mkdtemp,readFile,writeFile} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,rmdir,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -9,9 +9,25 @@ import {until,withBrowser} from "./chromium.mjs";
 
 const [python,chrome,entry,output]=process.argv.slice(2);
 const file=resolve("submission/Fleet-Orders.html"), url=entry||pathToFileURL(file).href;
-const out=resolve(output||"results/endurance-review/factory-square/shelf-directory/"+(/^https:/.test(url)?"online":"offline"));
+const check=["--check","--check-public"].includes(python),remote=python==="--check-public"||/^https:/.test(url);
+const out=resolve(output||"results/endurance-review/factory-square/shelf-directory/"+(remote?"online":"offline"));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const brief={schema:"loadwise-factory-shelf-ui/1",application_sha256:sha(await readFile(file)),views:{}};
+async function verify(proof){
+  assert.equal(proof.schema,brief.schema);assert.equal(proof.application_sha256,brief.application_sha256);assert.deepEqual(proof.exceptions,[]);
+  if(remote){assert.equal(proof.served.manifest,brief.application_sha256);assert.equal(proof.served.offline,brief.application_sha256);}
+  for(const [name,width,height] of [["desktop",1440,900],["phone",390,844]]){
+    const v=proof.views[name];assert.deepEqual([v.width,v.height,v.addresses],[width,height,163]);assert.ok(v.overflow<=1);
+    assert.equal(v.requests.length,1);const request=v.requests[0];
+    assert.deepEqual([request.from,request.to,request.gross_mass_kg,request.dispatch_authority,request.status],
+      ["D-D02-L3-B4","A-R03-L3-B2",null,null,"engineering review"]);
+    assert.deepEqual([request.pickup_m[2],request.destination_m[2]],[1.57,1.729]);
+    assert.deepEqual(v.job,{from:"F-N2-L3-B5",to:"F-STAND-1",mass_kg:16,scope:"browser workcell"});
+    for(const xy of [v.marker.orbit,v.marker.plan])assert.ok(xy.length===2&&xy.every(s=>Number.isFinite(parseFloat(s))));
+    assert.equal(sha(await readFile(join(out,name+"-shelf-transfer.jpg"))),v.screenshot_sha256);
+  }
+}
+if(check){await verify(JSON.parse(await readFile(join(out,"browser.json"),"utf8")));console.log("PASS registered shelf transfer browser receipt");process.exit(0);}
 assert.ok(python&&chrome,"PYTHON CHROME [URL] [OUTPUT]");await mkdir(out,{recursive:true});
 await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
   brief.browser=info.product;
@@ -69,6 +85,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     assert.equal(part.requests[0].status,"engineering review");assert.equal(part.requests[0].gross_mass_kg,null);
     await tap("#shelfDownload");
     const doc=await until(async()=>{try{return JSON.parse(await readFile(join(downloads,"factory-shelf-requests.json"),"utf8"));}catch{return null;}},"real shelf request download");
+    await unlink(join(downloads,"factory-shelf-requests.json"));await rmdir(downloads);
     assert.deepEqual(doc.requests,part.requests);assert.equal(doc.schema,"loadwise-factory-shelf-requests/1");
     await evaluate("document.getElementById('factoryShelfDesk').scrollTo(0,0)");
     part.overflow=await evaluate("(()=>{const d=document.getElementById('factoryShelfDesk');return d.scrollWidth-d.clientWidth;})()");assert.ok(part.overflow<=1);
@@ -95,5 +112,6 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
   assert.deepEqual(exceptions,[]);brief.exceptions=exceptions;
 });
 assert.equal(sha(await readFile(file)),brief.application_sha256,"Application changed during visit");
+await verify(brief);
 await writeFile(join(out,"browser.json"),JSON.stringify(brief,null,2)+"\n");
 console.log("PASS floor entry, all 163 addresses, occupied hold, real plan export, prepared upper intake and selected F pickup on desktop/phone viewport");

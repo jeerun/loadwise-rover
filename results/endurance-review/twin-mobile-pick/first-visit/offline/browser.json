@@ -1,9 +1,9 @@
 {
-  "schema": "loadwise-paired-first-visit/1",
-  "scope": "Scripted first visits on a workstation with browser cache disabled. Timings cover opening the homepage through the end of its first-visit logo, and activating the comparison link through the first observed recorded answer with its image ready. Phone sizes use touch emulation. No human comprehension was timed.",
-  "source": "staged index.html",
-  "landing_intro_sha256": "1ed08abdd6fc172bf79e10c888483eae5a74ae45bd5bb8dd3b7a5731e6927ebe",
-  "paired_application_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
+  "schema": "loadwise-map-first-visit/2",
+  "scope": "Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.",
+  "source": "loopback staged release",
+  "map_application_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "paired_application_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
   "views": {
     "desktop": {
       "viewport": [
@@ -11,31 +11,76 @@
         900
       ],
       "input": "keyboard",
-      "home_to_entry_ms": 4315,
-      "saw_first_visit_logo": true,
+      "home_to_entry_ms": 4452,
+      "map": {
+        "width": 1048.609375,
+        "height": 627,
+        "visible_height": 598.59375,
+        "drawn": true
+      },
+      "operator_path": "/submission/Fleet-Orders.html",
+      "before_orders": 0,
       "reduced_motion": false,
-      "entry": {
-        "text": "Compare the two pickups",
-        "href": "submission/Twin-Mobile-Pick.html?case=offset",
-        "x": 162.59375,
-        "y": 530.78125,
-        "height": 44,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 1295.0078125,
+        "y": 154.015625,
+        "height": 43,
         "visible": true,
         "hit": true
       },
-      "home_fits": true,
       "optional_media_requests_before_action": [],
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 0.3945000000000001
+      },
+      "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
-        "skipControls",
-        "///\nLoadWise Rover",
-        "4K rack camera",
-        "What QNX controls",
-        "Plan a route",
-        "Gate replay",
-        "pairedOpening"
+        "mapPickupReplay"
       ],
       "entry_focus_visible": true,
-      "activation_to_answer_ms": 263,
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 1286.1640625,
+        "y": 72,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 331,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -59,9 +104,9 @@
         ]
       },
       "case_keyboard": [
-        "///\nLoadWise Rover",
-        "Factory map",
-        "Stationary lift study",
+        "A",
+        "A",
+        "A",
         "aligned"
       ],
       "case_focus_visible": true,
@@ -86,7 +131,30 @@
             "detail": "Pallet 178 mm above floor"
           }
         ]
-      }
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "keydown",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
     },
     "phone": {
       "viewport": [
@@ -94,21 +162,72 @@
         844
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 116,
-      "saw_first_visit_logo": false,
+      "home_to_entry_ms": 2763,
+      "map": {
+        "width": 376,
+        "height": 405.109375,
+        "visible_height": 405.109375,
+        "drawn": true
+      },
+      "operator_path": "/submission/Fleet-Orders.html",
+      "before_orders": 0,
       "reduced_motion": true,
-      "entry": {
-        "text": "Compare the two pickups",
-        "href": "submission/Twin-Mobile-Pick.html?case=offset",
-        "x": 111.59375,
-        "y": 254.484375,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 195,
+        "y": 245.375,
         "height": 44,
         "visible": true,
         "hit": true
       },
-      "home_fits": true,
       "optional_media_requests_before_action": [],
-      "activation_to_answer_ms": 134,
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 0.3557999999999997
+      },
+      "optional_media_requests_after_dispatch": [],
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 276.1640625,
+        "y": 70,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 356,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -152,7 +271,30 @@
             "detail": "Pallet 178 mm above floor"
           }
         ]
-      }
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
     },
     "narrow": {
       "viewport": [
@@ -160,21 +302,72 @@
         700
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 3979,
-      "saw_first_visit_logo": true,
+      "home_to_entry_ms": 2584,
+      "map": {
+        "width": 306,
+        "height": 336,
+        "visible_height": 190.625,
+        "drawn": true
+      },
+      "operator_path": "/submission/Fleet-Orders.html",
+      "before_orders": 0,
       "reduced_motion": false,
-      "entry": {
-        "text": "Compare the two pickups",
-        "href": "submission/Twin-Mobile-Pick.html?case=offset",
-        "x": 111.59375,
-        "y": 318.8125,
+      "home_fits": true,
+      "saw_first_visit_logo": false,
+      "saw_opening_hero": false,
+      "send": {
+        "text": "Send delivery",
+        "href": null,
+        "enabled": true,
+        "x": 160,
+        "y": 289.375,
         "height": 44,
         "visible": true,
         "hit": true
       },
-      "home_fits": true,
       "optional_media_requests_before_action": [],
-      "activation_to_answer_ms": 135,
+      "order": {
+        "order": 1,
+        "vehicle": "forklift",
+        "from": "packing",
+        "to": "shipping",
+        "seq": 99,
+        "decision": "ADMIT",
+        "mode": "RECORDED_QNX",
+        "run_id": "square-dispatch-4f26b7cb870805aa",
+        "manifest": {
+          "ok": true,
+          "cargo_id": "loaded-pallet",
+          "cargo_label": "Loaded pallet",
+          "mass_kg": 33,
+          "reference": "",
+          "vehicle_id": "forklift",
+          "vehicle_kind": "forklift",
+          "station_id": "shipping",
+          "shelf_level": null,
+          "height_m": null,
+          "target_label": "Shipping gate exit",
+          "target_kind": "approach",
+          "source_run_id": "mixed-d6a58c1a61c2bafb",
+          "source_sha256": "e8c1d275a72bd1aafafcbb75e6d8bf328df2142857f054042b568a8fbc7b0a97",
+          "source_href": "Forklift-Replay.html",
+          "completion_event": "station_arrival"
+        },
+        "requested_at": 0.3446999999999998
+      },
+      "optional_media_requests_after_dispatch": [],
+      "entry": {
+        "text": "Compare two forklift pickups",
+        "href": "Twin-Mobile-Pick.html?case=offset",
+        "target": "_blank",
+        "enabled": true,
+        "x": 206.1640625,
+        "y": 70,
+        "height": 40,
+        "visible": true,
+        "hit": true
+      },
+      "activation_to_answer_ms": 357,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -218,26 +411,64 @@
             "detail": "Pallet 178 mm above floor"
           }
         ]
-      }
+      },
+      "inputs": [
+        {
+          "id": "deliverySend",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "deliverySend",
+          "type": "click",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "touchstart",
+          "trusted": true
+        },
+        {
+          "id": "mapPickupReplay",
+          "type": "click",
+          "trusted": true
+        }
+      ],
+      "order_preserved": true
     }
   },
   "screenshots": {
-    "desktop-home.jpg": "7d10ae919a656350bab99a706f9b20b68889e96785035311fe2c52da31601236",
-    "desktop-offset.jpg": "c16a0c2273fcc8eac9466ca0647c6f53a0d40e0c93225aa5f2e817cd8a55a595",
-    "desktop-aligned.jpg": "13d2c8bb5b60f62a015a225edbb9c658fb990210695523c371ae6eaa0d0f9313",
-    "phone-home.jpg": "8b610b859fd42ee71357689ebd794d9240ac0320a58b25d7781b0eefbf464b5f",
+    "desktop-home.jpg": "72cbfe7da43116fee3cffb81379232f2f8b7396157f341bbb00f47a865ac18b7",
+    "desktop-dispatched.jpg": "9644967fdbd0ecc0f17fa27ef1e39f4ce4bb15c5b8f65908c6fae6921b1f996d",
+    "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
+    "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
+    "phone-home.jpg": "be948ba7ee985cd10061d226f7a7e3caaa1bf518a37a10507c7424d1961c3d70",
+    "phone-dispatched.jpg": "59cd0d23d70e7c45ab1d733f4c071d3b70a79786b3ed4f451736ca4aad542ff5",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "388bbae2cd751ed41b6c06dc8861835a8e65c646f7b3682462a4028d036e314b",
-    "narrow-home.jpg": "062bd47e757439fc9d59c86d28c5d98624ae7b5811a0ea8be3e588f524ad13b3",
+    "narrow-home.jpg": "789a7df2a58627046f0b51e873e7e951452d189f029c53c391225e9fcbe086ac",
+    "narrow-dispatched.jpg": "5ea749fddf99bcef79d9cb6e11fa65f7985520bc9521f6a01d2b5a6fa274200d",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
     "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c"
   },
   "browser": "Chrome/158.0.8127.38",
-  "landing_application_sha256": "74a0933816ae8efa02da1aa05a2d76a3480da1dbfa99a713fc2e84914958a069",
+  "manifest_landing_sha256": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a",
+  "landing_application_sha256": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a",
+  "public_pair_identity": {
+    "served_page_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+    "application_html_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+    "edge_script_bytes": 0
+  },
+  "tour_bookmark": {
+    "destination": "/submission/Fleet-Orders.html",
+    "visible": true,
+    "request": "?tour=1"
+  },
+  "showroom_url": "/showroom.html#shipping",
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1455,
+    "played_s": 0.1494,
     "paused": true,
     "controls": true,
     "plays_inline": true,

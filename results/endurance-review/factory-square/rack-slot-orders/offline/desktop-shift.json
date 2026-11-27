@@ -2,7 +2,7 @@
   "schema": "loadwise-shift-log/1",
   "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "clock": "browser_simulation_seconds",
-  "captured_sim_s": 414.14050000002595,
+  "captured_sim_s": 448.7459000000207,
   "orders": [
     {
       "order": 1,
@@ -35,9 +35,9 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 3.8200999999999956,
-        "loaded_s": 7.820099999999996,
-        "arrived_s": 43.80358387096774,
+        "requested_s": 15.91350000000003,
+        "loaded_s": 19.913500000000028,
+        "arrived_s": 56.072583870967776,
         "placement_started_s": null,
         "placed_s": null,
         "cancelled_s": null
@@ -48,7 +48,7 @@
   "station_inventory": [],
   "rack_workcell": {
     "scope": "browser workcell",
-    "time_s": 414.14050000002595,
+    "time_s": 448.7459000000207,
     "revision": 20,
     "vehicle_id": "F-RT",
     "catalog_id": "shipping-f-parts-shift-v1",
@@ -1603,13 +1603,13 @@
         "from": "F-N1-L1-B1",
         "to": "F-STAND-1",
         "status": "completed",
-        "requested_s": 7.112100000000001,
-        "started_s": 7.112100000000001,
-        "picked_s": 38.95800909090909,
-        "completed_s": 56.14439004745453,
+        "requested_s": 31.902700000000042,
+        "started_s": 31.902700000000042,
+        "picked_s": 63.74860909090913,
+        "completed_s": 80.93499004745458,
         "cancelled_s": null,
         "duration_s": 49.03229004745453,
-        "eta_s": 56.14439004745453,
+        "eta_s": 80.93499004745458,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1642,16 +1642,16 @@
         "from": "F-N2-L3-B5",
         "to": "F-STAND-2",
         "status": "completed",
-        "requested_s": 59.84610000000006,
-        "started_s": 59.84610000000006,
-        "picked_s": 133.1874636363637,
-        "completed_s": 176.45077966072733,
+        "requested_s": 93.06309999999985,
+        "started_s": 93.06309999999985,
+        "picked_s": 166.40446363636352,
+        "completed_s": 209.66777966072715,
         "cancelled_s": null,
         "duration_s": 116.60467966072729,
-        "eta_s": 176.45077966072733,
+        "eta_s": 209.66777966072715,
         "phase": "complete",
-        "progress": 0.9999999999999999,
-        "phase_progress": 0.9999999999999772,
+        "progress": 1,
+        "phase_progress": 1,
         "remaining_s": 0,
         "cargo_center_xyz_m": [
           51.47,
@@ -1662,7 +1662,7 @@
           51.47,
           4.5649999999999995
         ],
-        "mast_m": 0.33000000000000285
+        "mast_m": 0.33
       },
       {
         "id": "F-RT-3",
@@ -1681,13 +1681,13 @@
         "from": "F-STAND-1",
         "to": "F-N2-L3-B5",
         "status": "completed",
-        "requested_s": 179.12970000000234,
-        "started_s": 179.12970000000234,
-        "picked_s": 212.10970000000233,
-        "completed_s": 286.188614598366,
+        "requested_s": 212.60990000000209,
+        "started_s": 212.60990000000209,
+        "picked_s": 245.58990000000207,
+        "completed_s": 319.6688145983657,
         "cancelled_s": null,
         "duration_s": 107.05891459836363,
-        "eta_s": 286.188614598366,
+        "eta_s": 319.6688145983657,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1720,13 +1720,13 @@
         "from": "F-STAND-2",
         "to": "F-N1-L1-B1",
         "status": "completed",
-        "requested_s": 287.6469000000115,
-        "started_s": 287.6469000000115,
-        "picked_s": 360.9882636363751,
-        "completed_s": 409.5947614789206,
+        "requested_s": 321.6815000000072,
+        "started_s": 321.6815000000072,
+        "picked_s": 395.02286363637086,
+        "completed_s": 443.6293614789163,
         "cancelled_s": null,
         "duration_s": 121.94786147890909,
-        "eta_s": 409.5947614789206,
+        "eta_s": 443.6293614789163,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1745,5 +1745,96 @@
     ],
     "active": null,
     "completed": 4
+  },
+  "placement_workcells": {
+    "rail": {
+      "phase": "empty",
+      "active": false,
+      "paused": false,
+      "loaded": false,
+      "at_berth": "west",
+      "origin": "west",
+      "destination": "east",
+      "completed": 0,
+      "progress": 0,
+      "eta_s": null,
+      "x_m": 30.45,
+      "y_m": 12.34,
+      "yaw_rad": 0,
+      "z_m": 2.88,
+      "release_permit": false,
+      "seq": null,
+      "time_s": null,
+      "speed_m_s": null,
+      "command_m_s": null,
+      "reason": null,
+      "run_id": null,
+      "case_id": null,
+      "case": null,
+      "source_sha256": null,
+      "selected": "P1",
+      "consignment": "RT1-01",
+      "stowage": {
+        "errors": [],
+        "full": false,
+        "secured": true,
+        "ready": false,
+        "payload_kg": 0,
+        "gross_kg": 520,
+        "center_xy_m": [
+          0,
+          0
+        ],
+        "bogie_n": [
+          2550.6,
+          2550.6
+        ]
+      },
+      "payload_kg": 0,
+      "slots": [
+        {
+          "id": "P1",
+          "offset_xy_m": [
+            -1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P2",
+          "offset_xy_m": [
+            0,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P3",
+          "offset_xy_m": [
+            1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        }
+      ]
+    },
+    "conveyor": null,
+    "received_orders": [],
+    "shelf_requests": []
   }
 }

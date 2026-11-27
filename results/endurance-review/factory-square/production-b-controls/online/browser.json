@@ -1,0 +1,130 @@
+{
+  "browser": "Chrome/158.0.8127.38",
+  "viewport": [
+    390,
+    844
+  ],
+  "scope": "Scripted browser practice linked to archived QNX and Gazebo transfer decisions.",
+  "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html",
+  "standalone_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "order": {
+    "order": 1,
+    "vehicle": "carrier",
+    "from": "dispatch",
+    "to": "conveyor",
+    "seq": 43,
+    "decision": "ADMIT",
+    "mode": "RECORDED_QNX",
+    "run_id": "square-dispatch-4f26b7cb870805aa",
+    "manifest": {
+      "ok": true,
+      "cargo_id": "parts-case",
+      "cargo_label": "Parts case",
+      "mass_kg": 30,
+      "reference": "",
+      "vehicle_id": "carrier",
+      "vehicle_kind": "carrier",
+      "station_id": "conveyor",
+      "shelf_level": null,
+      "height_m": 0.259,
+      "target_label": "Conveyor infeed · 259 mm",
+      "target_kind": "conveyor",
+      "source_run_id": "handoff-cell-b-a86c894ab18f4370",
+      "source_sha256": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+      "source_href": "index.html#conveyor",
+      "completion_event": "station_arrival"
+    },
+    "requested_at": 14.05610000000004,
+    "loaded_at": 17.25610000000004,
+    "arrived_at": 65.04636086956528,
+    "placement_started_at": 67.00690000000017,
+    "placed_at": 71.40690000000018,
+    "placed_height_m": 0.259
+  },
+  "first_blocker": "carrier-2",
+  "empty_relocation": {
+    "order": 2,
+    "vehicle": "carrier-2",
+    "from": "conveyor",
+    "to": "shipping",
+    "seq": 19,
+    "decision": "ADMIT",
+    "mode": "RECORDED_QNX",
+    "run_id": "square-dispatch-4f26b7cb870805aa",
+    "manifest": {
+      "ok": true,
+      "cargo_id": "travel",
+      "cargo_label": "Travel only",
+      "mass_kg": null,
+      "reference": "",
+      "vehicle_id": "carrier-2",
+      "vehicle_kind": "carrier",
+      "station_id": "shipping",
+      "shelf_level": null,
+      "height_m": null,
+      "target_label": "Shipping gate exit",
+      "target_kind": "approach",
+      "source_run_id": null,
+      "source_sha256": null,
+      "source_href": null,
+      "completion_event": "station_arrival"
+    },
+    "requested_at": 21.367300000000046
+  },
+  "fleet_receipts": [
+    1
+  ],
+  "blocked_receiver": {
+    "equipment": "sorter_b",
+    "phase": "Outfeed occupied",
+    "held": false,
+    "blocked": true,
+    "queued": [
+      "Fleet order 1"
+    ],
+    "capacity": 4,
+    "active": null,
+    "receiver": "B-002",
+    "completed": 2,
+    "elapsed_s": 12.28,
+    "remaining_s": 0,
+    "sample": {
+      "run_id": "handoff-cell-b-bba9771d6421cd7f",
+      "seq": 1,
+      "t": 0,
+      "travel_mm": 0,
+      "phase": "WAIT",
+      "reason": "SHELF_OCCUPIED",
+      "pusher": false,
+      "belt": false,
+      "contact": false,
+      "retained": false
+    }
+  },
+  "delivered": {
+    "equipment": "sorter_b",
+    "phase": "Ready to collect",
+    "held": false,
+    "blocked": false,
+    "queued": [],
+    "capacity": 4,
+    "active": null,
+    "receiver": "Fleet order 1",
+    "completed": 3,
+    "elapsed_s": 12.28,
+    "remaining_s": 0,
+    "sample": {
+      "run_id": "handoff-cell-b-a86c894ab18f4370",
+      "seq": 615,
+      "t": 12.28,
+      "travel_mm": 1122,
+      "phase": "COMPLETE",
+      "reason": "OUTBOUND_RECEIVED",
+      "pusher": false,
+      "belt": false,
+      "contact": true,
+      "retained": false
+    }
+  },
+  "screenshot_sha256": "975fe8c88adeb7e14caaa3e18d63ba288d6224a2fe65c29f385350ebbacc3af3"
+}

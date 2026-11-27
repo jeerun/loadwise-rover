@@ -2,7 +2,7 @@
   "schema": "loadwise-shift-log/1",
   "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "clock": "browser_simulation_seconds",
-  "captured_sim_s": 48.62680000000102,
+  "captured_sim_s": 48.78300000000109,
   "orders": [
     {
       "order": 1,
@@ -35,11 +35,11 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 0.7394000000000001,
-        "loaded_s": 4.7394,
-        "arrived_s": 40.67838387096774,
-        "placement_started_s": 41.02580000000051,
-        "placed_s": 44.62580000000051,
+        "requested_s": 0.9287999999999994,
+        "loaded_s": 4.928799999999999,
+        "arrived_s": 40.878783870967744,
+        "placement_started_s": 41.19190000000058,
+        "placed_s": 44.79190000000058,
         "cancelled_s": null
       },
       "placed_height_m": 0
@@ -75,11 +75,11 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 3.0969999999999964,
-        "loaded_s": 7.096999999999996,
-        "arrived_s": 25.966515053763462,
-        "placement_started_s": 44.75120000000074,
-        "placed_s": 48.351200000000745,
+        "requested_s": 3.3585999999999925,
+        "loaded_s": 7.358599999999992,
+        "arrived_s": 26.22791505376348,
+        "placement_started_s": 44.86240000000086,
+        "placed_s": 48.46240000000086,
         "cancelled_s": null
       },
       "placed_height_m": 0
@@ -119,7 +119,7 @@
   ],
   "rack_workcell": {
     "scope": "browser workcell",
-    "time_s": 48.62680000000102,
+    "time_s": 48.78300000000109,
     "revision": 0,
     "vehicle_id": "F-RT",
     "catalog_id": "shipping-f-parts-shift-v1",
@@ -1659,5 +1659,96 @@
     "jobs": [],
     "active": null,
     "completed": 0
+  },
+  "placement_workcells": {
+    "rail": {
+      "phase": "empty",
+      "active": false,
+      "paused": false,
+      "loaded": false,
+      "at_berth": "west",
+      "origin": "west",
+      "destination": "east",
+      "completed": 0,
+      "progress": 0,
+      "eta_s": null,
+      "x_m": 30.45,
+      "y_m": 12.34,
+      "yaw_rad": 0,
+      "z_m": 2.88,
+      "release_permit": false,
+      "seq": null,
+      "time_s": null,
+      "speed_m_s": null,
+      "command_m_s": null,
+      "reason": null,
+      "run_id": null,
+      "case_id": null,
+      "case": null,
+      "source_sha256": null,
+      "selected": "P1",
+      "consignment": "RT1-01",
+      "stowage": {
+        "errors": [],
+        "full": false,
+        "secured": true,
+        "ready": false,
+        "payload_kg": 0,
+        "gross_kg": 520,
+        "center_xy_m": [
+          0,
+          0
+        ],
+        "bogie_n": [
+          2550.6,
+          2550.6
+        ]
+      },
+      "payload_kg": 0,
+      "slots": [
+        {
+          "id": "P1",
+          "offset_xy_m": [
+            -1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P2",
+          "offset_xy_m": [
+            0,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        },
+        {
+          "id": "P3",
+          "offset_xy_m": [
+            1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": false,
+          "secured": false,
+          "origin": null,
+          "unit_id": null,
+          "berth": "west"
+        }
+      ]
+    },
+    "conveyor": null,
+    "received_orders": [],
+    "shelf_requests": []
   }
 }

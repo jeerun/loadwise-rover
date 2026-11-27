@@ -9,6 +9,35 @@ import vm from "node:vm";
 import {until, withBrowser} from "./chromium.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
+const [python, chrome, address, output] = process.argv.slice(2);
+const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+if (python === "--check" || python === "--check-public") {
+  const publicCheck = python === "--check-public";
+  const folder = chrome || path.join(root, "results/endurance-review/factory-square/production-b-controls", publicCheck ? "online" : "offline");
+  const saved = JSON.parse(await readFile(path.join(folder, "browser.json"), "utf8"));
+  const native = JSON.parse(await readFile(path.join(root, "results/endurance-v2/shelf/native-audit.json"), "utf8"));
+  assert.equal(saved.standalone_sha256, sha(await readFile(path.join(root, "submission/Fleet-Orders.html"))));
+  assert.equal(saved.screenshot_sha256, sha(await readFile(path.join(folder, "fleet-outfeed.jpg"))));
+  assert.equal(saved.source.startsWith("https://"), publicCheck);
+  assert.deepEqual(saved.viewport, [390,844]);
+  const {order, empty_relocation:move, blocked_receiver:blocked, delivered} = saved;
+  assert.equal(saved.first_blocker, move.vehicle);
+  assert.deepEqual([move.from,move.to,move.decision,move.manifest.cargo_id], ["conveyor","shipping","ADMIT","travel"]);
+  assert.deepEqual([order.to,order.decision,order.manifest.cargo_id,order.manifest.mass_kg], ["conveyor","ADMIT","parts-case",30]);
+  assert.ok(order.arrived_at <= order.placement_started_at && order.placement_started_at < order.placed_at);
+  assert.deepEqual(saved.fleet_receipts, [order.order]);
+  const job = "Fleet order " + order.order;
+  assert.deepEqual(blocked.queued,[job]);
+  assert.ok(blocked.blocked && !blocked.sample.belt && !blocked.sample.pusher);
+  assert.equal(blocked.sample.run_id,native.trials.occupied.run_id);
+  assert.equal(blocked.sample.reason,"SHELF_OCCUPIED");
+  assert.equal(delivered.receiver, job);
+  assert.equal(delivered.sample.run_id, native.trials.conveyor.run_id);
+  assert.equal(delivered.sample.t, Number(native.trials.conveyor.first_complete_s.toFixed(2)));
+  assert.equal(delivered.sample.reason,"OUTBOUND_RECEIVED");
+  console.log("PASS saved conveyor, real fleet relocation and handoff, native identities and captured view.");
+  process.exit(0);
+}
 const makeRecord="import json; from operator_ui.factory_conveyor_control import conveyor_record; print(json.dumps(conveyor_record()))";
 const record=JSON.parse(execFileSync(process.argv[2] || "python",["-c",makeRecord],{cwd:root,encoding:"utf8"}));
 const window={};
@@ -64,10 +93,8 @@ assert.ok(line.snapshot().active);
 console.log("PASS Production B queue, both native evidence joins, hold/resume, retained receiver and finite capacity.");
 
 // Optional end-to-end check. Use real operator input and let the map's clock advance the line.
-const [python, chrome, address, output] = process.argv.slice(2);
 if (chrome) await withBrowser(python, chrome, async ({cdp, evaluate, exceptions, info, onEvent}) => {
   const url = address || pathToFileURL(path.join(root, "submission/Fleet-Orders.html")).href;
-  const sha = bytes => createHash("sha256").update(bytes).digest("hex");
   const expected = sha(await readFile(path.join(root, "submission/Fleet-Orders.html")));
   let responseId;
   await cdp("Network.enable", {maxResourceBufferSize:32000000,maxTotalBufferSize:64000000});
