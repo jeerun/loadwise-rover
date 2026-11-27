@@ -1,0 +1,43 @@
+{
+  "schema": "loadwise-west-dock-intake/1",
+  "sources": {
+    "world_sha256": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+    "guest_elf_sha256": "a252bf1184e4a8663f3c7166b7b2b493834a601d5f106e96de7732b9d357ad04",
+    "source_run": "berth-9008f339f4c16384",
+    "source_wire_sha256": "512875602505ef2f7160271b7440909d55d37a1c4af377a8b28046ce1a121c66",
+    "freight_order_sha256_lf": "d9a6bef37c9dfdc5f5bd05762fbc89754b3591ec6056ac5f93f98fae28a37b67",
+    "carton_id": "F-N1-L1-B1",
+    "arriving_gross_kg": 23.0,
+    "commissioned_gross_kg": 120.0
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "started_utc": "2026-11-27T21:43:07+00:00",
+  "cases": {
+    "arriving_pt1": {
+      "run_id": "dock-446a8e702ed5c1b3-arriving_pt1",
+      "request": "LWBERTH1 dock-446a8e702ed5c1b3-arriving_pt1 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 1 1 1 0 1 0 0 1 1 1 23.0 0",
+      "stdout": [
+        "LWBERTH1 READY dock-446a8e702ed5c1b3-arriving_pt1 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 194002968 193994775",
+        "LWBERTH1 C dock-446a8e702ed5c1b3-arriving_pt1 1 HOLD LOAD_MASS",
+        "LWBERTH1 END dock-446a8e702ed5c1b3-arriving_pt1 1"
+      ],
+      "exit_code": 0
+    },
+    "commissioned_reference": {
+      "run_id": "dock-446a8e702ed5c1b3-commissioned_reference",
+      "request": "LWBERTH1 dock-446a8e702ed5c1b3-commissioned_reference 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 1 0.01 1 1 1 0 1 0 0 1 1 1 120.0 0",
+      "stdout": [
+        "LWBERTH1 READY dock-446a8e702ed5c1b3-commissioned_reference 4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15 194039832 194031639",
+        "LWBERTH1 C dock-446a8e702ed5c1b3-commissioned_reference 1 RAISE FLOOR_SUPPORT",
+        "LWBERTH1 END dock-446a8e702ed5c1b3-commissioned_reference 1"
+      ],
+      "exit_code": 0
+    }
+  },
+  "ended_utc": "2026-11-27T21:43:08+00:00"
+}
