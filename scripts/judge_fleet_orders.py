@@ -1,6 +1,7 @@
 """Serve the signed pallet map and its delivery controls once on the judge site."""
 import base64
 import hashlib
+import json
 from pathlib import Path
 
 
@@ -8,7 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "operator_ui/static/fleet_orders_online.html"
 
 
-def compact_page(base, application):
+def compact_page(base, application, edits=None):
+    signed_hash = hashlib.sha256(base).hexdigest().encode("ascii")
+    for original, replacement in (edits or {}).items():
+        before = original.encode()
+        if base.count(before) != 1:
+            raise ValueError("The shared map does not contain the registered workcell attachment")
+        base = base.replace(before, replacement.encode())
     closing = b"</body>"
     if base.count(closing) != 1 or application.count(closing) != 1:
         raise ValueError("Expected one closing body in the signed pallet map")
@@ -29,7 +36,8 @@ def compact_page(base, application):
             raise ValueError("Dispatch application is incompatible with its signed pallet map")
         instruction = b"-"
     values = {
-        b"@BASE_SHA@": hashlib.sha256(base).hexdigest().encode("ascii"),
+        b"@BASE_SHA@": signed_hash,
+        b"@MAP_EDITS@": base64.b64encode(json.dumps(list((edits or {}).items()), separators=(",", ":")).encode()),
         b"@APP_SHA@": hashlib.sha256(application).hexdigest().encode("ascii"),
         b"@EXTENSION@": instruction,
     }

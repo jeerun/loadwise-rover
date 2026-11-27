@@ -170,10 +170,14 @@ def stage(out,check,optics=None,gallery=None):
                 need(files[page]==builder(),"Regenerate the one-map edition or its recorded workcell")
             if (ROOT/orders_page).is_file():
                 from operator_ui.export_fleet_orders import render as render_orders
+                from operator_ui.rack_order_edition import rack_map_edits
                 from scripts.judge_fleet_orders import compact_page
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
-                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app)
+                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits())
+                turn_plot="results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
+                if turn_plot.encode() in orders_app:
+                    files[turn_plot]=(ROOT/turn_plot).read_bytes()
                 if b'Twin-Mobile-Pick.html?case=offset' in orders_app:
                     from operator_ui.export_twin_mobile_pick import render as render_pickup
                     from operator_ui.export_freight_loading import unpack_page

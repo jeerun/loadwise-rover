@@ -78,6 +78,22 @@ function documentRoutes(href) {
   return [href, canonical.href];
 }
 
+function applyPublishedMapEdits(encoded) {
+  assert.equal(typeof encoded, "string", "Missing public rack-map edits");
+  const bytes = Buffer.from(encoded, "base64");
+  assert.equal(bytes.toString("base64"),encoded,"Noncanonical map edits");
+  const edits = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  assert.ok(Array.isArray(edits) && edits.length > 0);
+  let html = publishedBase.toString("utf8");
+  for (const pair of edits) {
+    assert.ok(Array.isArray(pair) && pair.length === 2 && pair.every(v=>typeof v==="string"));
+    const [before,after] = pair, index = html.indexOf(before);
+    assert.ok(before.length && index >= 0 && index === html.lastIndexOf(before), "Missing or ambiguous map hook");
+    html = html.slice(0,index) + after + html.slice(index+before.length);
+  }
+  return Buffer.from(html);
+}
+
 async function captureIdentity(response, evaluate) {
   assert.ok(documentRoutes(url).includes(await evaluate("location.href")), "Compact loader lost the requested route");
   const mainResponse = await response(requestedDocument.href);
@@ -86,6 +102,8 @@ async function captureIdentity(response, evaluate) {
   if (wrapper.application_html_sha256 === deskHash) return {...wrapper, transport: "standalone"};
   const html = main.toString("utf8");
   const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/);
+  const mapEdits = [...html.matchAll(/<script id="fleetMapEdits" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/g)];
+  assert.equal(mapEdits.length,1,"Expected one registered set of rack hooks");
   assert.ok(payload && html.includes('data-base-sha256="' + publishedBaseHash + '"') &&
     html.includes('data-offline-sha256="' + deskHash + '"'), "Unregistered public map loader");
   const manifest = await evaluate(`fetch(new URL('../manifest.json',location.href),{cache:'reload',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Missing public manifest');return r.json()})`);
@@ -97,7 +115,7 @@ async function captureIdentity(response, evaluate) {
   const base = await publicSquareIdentity(fetched.bytes);
   assert.equal(base.application_html_sha256, publishedBaseHash, "Browser fetched a different base map");
   assert.equal(base.application_html_sha256, manifest.files[baseline].sha256);
-  const signed = publishedBase;
+  const signed = applyPublishedMapEdits(mapEdits[0][1]);
   const end = signed.indexOf("</body>");
   assert.ok(end >= 0 && end === signed.lastIndexOf("</body>"), "Expected one insertion point");
   const extension = Buffer.from(payload[1], "base64");
@@ -107,7 +125,7 @@ async function captureIdentity(response, evaluate) {
   return {transport: "verified-extension", application_html_sha256: sha(assembled), loader: wrapper,
     requested_url: url, loader_url: mainResponse.url, baseline_url: fetched.url,
     manifest_wrapper_sha256: expected, onboard_optics_sha256: manifest.onboard_optics_sha256,
-    baseline: base, extension_sha256: sha(extension)};
+    baseline: base, map_edits_base64:mapEdits[0][1], extension_sha256: sha(extension)};
 }
 
 function jpegSize(bytes) {
@@ -284,14 +302,16 @@ async function verify(record) {
       assert.ok(documentRoutes(new URL('Pallet-Fleet.html',transport.requested_url).href).includes(transport.baseline_url));
       assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
       assert.equal(transport.loader.application_html_sha256, transport.manifest_wrapper_sha256);
-      const signed = publishedBase, application = await readFile(source(filename));
+      const signed = applyPublishedMapEdits(transport.map_edits_base64), application = await readFile(source(filename));
       const end = signed.indexOf("</body>"), size = application.length - signed.length;
       assert.ok(end >= 0 && size > 0);
       const extension = application.subarray(end,end+size);
       assert.equal(transport.extension_sha256, sha(extension));
+      assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),deskHash,
+        "The recorded base, hooks and controls must reproduce the entire current map");
       const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
       const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", deskHash)
-        .replace("@EXTENSION@", extension.toString("base64"));
+        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", extension.toString("base64"));
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }

@@ -108,6 +108,7 @@
       const name = id === "loaded-pallet" ? "Pallet" : load.name;
       $("deliveryLoad").add(new Option(name + " · " + Number(load.mass_kg) + " kg", id));
     }
+    $("deliveryLoad").add(new Option("Rack transfer · Shipping F…", "rack-transfer"));
 
     const panel = $("fleetPanel");
     const toolbar = document.querySelector(".fleetTools");
@@ -265,7 +266,16 @@
       if (next && next.id !== state.selected) setField("fleetVehicle", next.id);
     }
     function beginChoice() { sentChoice = null; latest = null; feedback = null; previewVehicle(); render(); }
-    loadField.onchange = () => { selectDestinations(); beginChoice(); };
+    let previousTask = loadField.value;
+    loadField.onchange = () => {
+      if (loadField.value === "rack-transfer") {
+        loadField.value = previousTask;
+        openRackMap();
+        return;
+      }
+      previousTask = loadField.value;
+      selectDestinations(); beginChoice();
+    };
     picker.onchange = beginChoice;
     $("deliveryAnother").onclick = () => { beginChoice(); loadField.focus(); };
     $("deliveryForm").onsubmit = async event => {
@@ -307,7 +317,24 @@
       }
     };
     selectDestinations();
-    installCartons(snapshot, desk);
+    const cartons = installCartons(snapshot, desk);
+    const rackMap = window.shippingRackMap;
+    const rackDesk = installRackSlotDesk({rack:rackMap.rack, onMap:cartons.show, onReplay:cartons.replay});
+    const rackButton = document.createElement("button");
+    rackButton.type="button";
+    rackButton.id="deliveryRackMap";
+    rackButton.textContent="Rack map";
+    rackButton.setAttribute("aria-label","Shipping F rack map · choose a shelf and bay");
+    rackButton.setAttribute("aria-controls","rackSlotDesk");
+    rackButton.setAttribute("aria-haspopup","dialog");
+    $("deliveryCartons").before(rackButton);
+    function openRackMap(slotId) {
+      rackMap.activate();
+      rackDesk.open(slotId || snapshot().stock.selected);
+    }
+    rackButton.onclick=()=>openRackMap();
+    window.addEventListener("loadwise:rack-address",e=>openRackMap(e.detail));
+    rackMap.onChange=()=>{if ($("rackSlotDesk").open) rackDesk.refresh();};
     $("fleetReset").addEventListener("click", beginChoice);
     $("fleetDoor").addEventListener("change", beginChoice);
     // Existing rows change on dispatch, arrival, cancellation, load placement and live refusal.
@@ -315,6 +342,7 @@
     previewVehicle();
     render();
     const entry = new URL(location.href);
+    if (entry.searchParams.has("rack")) openRackMap(entry.searchParams.get("rack"));
     if (entry.searchParams.get("tour") === "1") {
       entry.searchParams.delete("tour");
       try { history.replaceState(history.state, "", entry); } catch { /* Local-file history can be restricted. */ }
@@ -488,7 +516,7 @@
     const opener = document.createElement("button");
     opener.id = "deliveryCartons";
     opener.type = "button";
-    opener.textContent = "Find a rack carton";
+    opener.textContent = "Pickup records";
     opener.setAttribute("aria-haspopup", "dialog");
     opener.setAttribute("aria-controls", "deliveryCartonDialog");
     document.querySelector(".fleetSectionBar").append(opener);
@@ -519,8 +547,8 @@
       dialog.showModal();
       slots.focus({preventScroll:true});
     };
-    function mapCarton() {
-      const item = byAddress.get(slots.value);
+    function mapCarton(id = slots.value) {
+      const item = byAddress.get(id);
       if (!item) return;
       setField("fleetSection", "F");
       setField("fleetStockRack", item.rack_id);
@@ -534,6 +562,7 @@
     };
     $("palletWorkcellDialog").addEventListener("close", () => {
       if (dialog.open) $("deliveryInspect").focus({preventScroll:true});
+      else if ($("rackSlotDesk")?.open) $("rackSlotReplay").focus({preventScroll:true});
     });
     $("deliveryOnMap").onclick = () => {
       mapCarton(); dialog.close(); $("fleetStockDetail").click();
@@ -541,6 +570,17 @@
     };
     $("deliveryCartonClose").onclick = () => dialog.close();
     dialog.addEventListener("close", () => opener.focus({preventScroll:true}));
+    return {
+      show(id) {
+        if (!mapCarton(id)) return;
+        $("fleetStockDetail").click();
+        $("map").scrollIntoView({block:"center",behavior:"instant"});
+        $("deliveryRackMap").focus({preventScroll:true});
+      },
+      replay(id) {
+        if (mapCarton(id) && $("palletWorkcell").dataset.slot === id) $("palletWorkcell").click();
+      }
+    };
   }
 
   if (!install()) {

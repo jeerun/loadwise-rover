@@ -211,3 +211,14 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #tourSpotlight span::after {
   content:""; position:absolute; top:100%; border:4px solid transparent; border-top-color:#ffd06e;
 }
+.deliveryEdition .fleetSectionBar #deliveryRackMap {
+  min-height:38px; padding:5px 11px; color:#ffe0a6; background:#302b22;
+  border:1px solid #907545; border-radius:3px; font:650 13px/1.2 system-ui; cursor:pointer;
+}
+.deliveryEdition .fleetSectionBar #deliveryRackMap:focus-visible {outline:2px solid #ffce77;outline-offset:2px}
+@media(max-width:700px){.deliveryEdition .fleetSectionBar #deliveryRackMap{min-height:44px}}
+.deliveryEdition #fleetLayer #rackFloorPin {
+  transform:translate(-50%,-100%); padding:3px 7px; border:1px solid #f4cd83; border-radius:3px;
+  color:#fff1cd; background:#332a20; font:650 11px/1.2 system-ui;
+}
+.deliveryEdition #rackFloorPin::after {content:"";position:absolute;top:100%;left:45%;border:4px solid transparent;border-top-color:#f4cd83}

@@ -31,7 +31,8 @@ function fleetShiftLog(state, sourceMapHash) {
       },
       placed_height_m: row.placed_height_m ?? null
     })),
-    station_inventory: state.station_inventory
+    station_inventory: state.station_inventory,
+    rack_workcell: state.rack_workcell
   };
 }
 

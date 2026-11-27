@@ -12,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from operator_ui.practice_edition import current_practice
+from operator_ui.rack_order_edition import rack_order_edition
 
 SOURCE = ROOT / "submission" / "Pallet-Fleet.html"
 PAGE = ROOT / "submission" / "Fleet-Orders.html"
@@ -39,14 +40,16 @@ def render():
     payload = json.dumps(choices, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     digest = hashlib.sha256(original).hexdigest()
     style = (STATIC / "pallet_orders.css").read_text(encoding="utf-8")
+    style += "\n" + (STATIC / "rack_slot_desk.css").read_text(encoding="utf-8")
     brand = (STATIC / "fleet_brand.css").read_text(encoding="utf-8")
     ident = (STATIC / "loadwise_ident.html").read_text(encoding="utf-8").strip()
     script = "\n".join((STATIC / name).read_text(encoding="utf-8")
-                       for name in ("fleet_shift_log.js", "pallet_orders.js"))
+                       for name in ("fleet_shift_log.js", "rack_slot_desk.js", "pallet_orders.js"))
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
              f'<script id="deliveryCatalog" type="application/json">{payload}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')
-    return current_practice(original).replace(b"</body>", block.encode("utf-8") + b"</body>")
+    current = rack_order_edition(current_practice(original))
+    return current.replace(b"</body>", block.encode("utf-8") + b"</body>")
 
 
 if __name__ == "__main__":

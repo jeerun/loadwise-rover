@@ -19,6 +19,7 @@
   <a href="Pallet-Fleet.html">Open the original fleet map</a>
 </main>
 <script id="fleetOrderExtension" type="text/plain">@EXTENSION@</script>
+<script id="fleetMapEdits" type="text/plain">@MAP_EDITS@</script>
 <script>
 (async function openFleetOrders() {
   const hashes = document.documentElement.dataset;
@@ -50,8 +51,14 @@
         (resolved.pathname !== original.pathname && resolved.pathname + ".html" !== original.pathname)) {
       throw Error("Map unavailable");
     }
-    const base = withoutEdgeDetector(decoder.decode(await response.arrayBuffer()));
+    let base = withoutEdgeDetector(decoder.decode(await response.arrayBuffer()));
     if (await digest(encoder.encode(base)) !== hashes.baseSha256) throw Error("Base map mismatch");
+    const edits = decoder.decode(Uint8Array.from(atob(document.getElementById("fleetMapEdits").textContent), ch => ch.charCodeAt(0)));
+    for (const [before,after] of JSON.parse(edits)) {
+      const start = base.indexOf(before);
+      if (start < 0 || start !== base.lastIndexOf(before)) throw Error("Unknown rack map attachment");
+      base = base.slice(0,start) + after + base.slice(start+before.length);
+    }
     const insertion = base.indexOf("</body>");
     if (insertion < 0 || insertion !== base.lastIndexOf("</body>")) throw Error("Unknown map layout");
     const encoded = document.getElementById("fleetOrderExtension").textContent.trim();

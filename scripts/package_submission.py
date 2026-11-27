@@ -591,6 +591,13 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/static/fleet_brand.css","operator_ui/static/loadwise_ident.html")
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
+        if b"rack_order_edition" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
+            studio_code+=("operator_ui/rack_order_edition.py","operator_ui/static/rack_slot_desk.js",
+                          "operator_ui/static/rack_slot_desk.css","operator_ui/static/rack_slot_scene.js",
+                          "operator_ui/static/rack_slot_orders.js","operator_ui/check_rack_slot_desk.mjs",
+                          "operator_ui/check_rack_slot_orders.mjs")
+            if prefix+"sim/shipping_f_cartons.json" in archive.namelist():
+                studio_code+=("sim/shipping_f_cartons.json",)
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
                           ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):

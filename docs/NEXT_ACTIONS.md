@@ -1,5 +1,9 @@
 # Next executable work
 
+To extend the high-lift evidence beyond the centered 12 kg carton and level floor, register the carton mass and offset, floor grade, approach speed and braking request before a new physical run. Measure individual tire reactions, wheel clearance, body tilt and pallet motion. The browser shift exports declared carton weights and its own handling times. [Existing matched turn and braking observations](../results/endurance-v2/shipping-loaded-turn/README.md)
+
+For the addressed Shipping F workflow, have a first-time operator select a bay from the map, clear it to a stand and store a different carton there. Record whether they can find the destination tier and tell the carton ID from its current address. The remaining physical validation is a continuous cross-bay put-away with alignment, support contact and fork withdrawal at the destination shelf. [Open the rack workcell](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html?rack=F-N2-L3-B5)
+
 Give a first-time driver the [public entrance](https://loadwise-factory-drive.biggersole5.chatgpt.site/) on a physical handset. Have them choose **Drive a carrier**, steer past the door jamb, select **Onboard rear**, and back into the marked bay. Record the handset, browser, time to the first usable view and whether the driver can judge distance at the gate. The desktop Chrome tests cover touch-emulated layouts, interrupted image requests and a device with WebGL disabled.
 
 Give a first-time operator the [delivery map](../submission/Fleet-Orders.html). Ask them to send two pallets, one to Shipping F and one to Packing D, and unload the Shipping pallet first after both have arrived. Have them use the saved shift log to identify the two vehicles and the order in which the loads reached their receivers. The automated desktop and touch-layout checks exercise this workflow. A first-time participant can reveal which labels or steps still require a presenter.

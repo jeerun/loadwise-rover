@@ -1,0 +1,112 @@
+#rackSlotDesk {
+  --rs-edge:#465154;--rs-ink:#f3f3ea;--rs-dim:#c0c9c4;--rs-orange:#ffc07e;
+  width:min(920px,calc(100% - 36px));max-width:none;max-height:calc(100dvh - 34px);
+  box-sizing:border-box;padding:0;margin:auto;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #667377;border-radius:9px;background:#20272a;color:var(--rs-ink);
+  box-shadow:0 18px 70px #05080bb3;font:14px/1.4 system-ui,sans-serif;color-scheme:dark;
+}
+#rackSlotDesk[open]{display:block}
+#rackSlotDesk::backdrop{background:#071014bb}
+#rackSlotDesk *{box-sizing:border-box}
+#rackSlotDesk [hidden]{display:none!important}
+#rackSlotDesk h2,#rackSlotDesk h3,#rackSlotDesk p,#rackSlotDesk dl,#rackSlotDesk dd{margin:0}
+#rackSlotDesk h2{font:650 clamp(25px,3.2vw,38px)/1.1 system-ui;letter-spacing:-.045em}
+#rackSlotDesk h3{font:650 16px/1.2 system-ui;letter-spacing:-.025em}
+#rackSlotDesk button{min-height:43px;padding:6px 12px;border:1px solid var(--rs-edge);border-radius:4px;background:#293337;color:var(--rs-ink);font:600 13px/1.25 system-ui;cursor:pointer}
+#rackSlotDesk button:hover:not(:disabled){border-color:#b4c5c7}
+#rackSlotDesk button:focus-visible{outline:3px solid #e7f7fe;outline-offset:2px;z-index:2}
+#rackSlotDesk button:disabled{cursor:not-allowed}
+#rackSlotDesk .rsHead{position:static;height:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px;border-bottom:1px solid var(--rs-edge);background:#172126}
+#rackSlotDesk .rsHead p{margin:0 0 3px;color:var(--rs-orange);font:650 12px/1.2 ui-monospace,monospace}
+#rackSlotDesk .rsHead button{min-width:65px}
+#rackSlotDesk .rsBody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(242px,1fr)}
+#rackSlotDesk .rsMap{padding:20px 22px 22px;min-width:0;border-right:1px solid var(--rs-edge)}
+#rackSlotDesk .rsTop,#rackSlotDesk .rsOrderHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rackSlotDesk #rackSlotBanks,#rackSlotDesk .rsModes{display:flex;gap:4px}
+#rackSlotDesk #rackSlotBanks button{min-width:48px;font-family:ui-monospace,monospace}
+#rackSlotDesk #rackSlotBanks [aria-pressed=true],#rackSlotDesk .rsModes [aria-pressed=true]{color:#192026;background:#f2e8d2;border-color:#f2e8d2}
+#rackSlotDesk #rackSlotHint,#rackSlotDesk #rackSlotScope{font:13px/1.45 system-ui;color:var(--rs-dim)}
+#rackSlotDesk #rackSlotHint{margin:10px 0 14px}
+#rackSlotDesk .rsElevation{position:relative;padding:2px 5px 5px;border:1px solid #56666a;border-radius:5px;background:#151c20}
+#rackSlotDesk .rsShelf{position:relative;display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px;align-items:end;padding:7px 0 0}
+#rackSlotDesk .rsShelf::after{content:"";grid-column:2/-1;display:block;height:5px;margin-top:-2px;background:#b67145;border-top:1px solid #df995b;box-shadow:0 2px 0 #0b1012}
+#rackSlotDesk .rsLevel{align-self:center;text-align:center;color:#edf0e7;font:650 13px/1.2 ui-monospace,monospace}
+#rackSlotDesk .rsLevel small{display:block;margin-top:3px;color:#bdc9c7;font:10px/1.2 ui-monospace,monospace;white-space:nowrap}
+#rackSlotDesk .rsCell{position:relative;display:grid;align-content:end;justify-items:center;gap:4px;height:62px;padding:5px 2px 3px;border-color:#4f5958;border-radius:3px;min-width:0;background:linear-gradient(#242b2c,#2c3434);color:#eef1e8}
+#rackSlotDesk .rsCell .rsAddress{font:650 11px/1.1 ui-monospace,monospace}
+#rackSlotDesk .rsCarton{position:relative;display:grid;place-items:center;width:min(94%,76px);height:calc(var(--rs-case-height,.49)*53px);min-height:24px;border:1px solid #b7976e;border-top:3px solid #dfbc8d;border-radius:2px;background:linear-gradient(90deg,#ab8058 0 3%,#ba946a 3% 46%,#e7c490 46% 55%,#bd976b 55% 93%,#9f7851 93%);box-shadow:1px 2px 0 #121817}
+#rackSlotDesk .rsCarton::before{content:"";position:absolute;top:-3px;left:2px;right:2px;height:2px;border-top:1px solid #ecd3ad;background:#cba678}
+#rackSlotDesk .rsCellMass{padding:0 3px;border-radius:1px;background:#fff3d9;color:#271d13;font:700 13px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rackSlotDesk .rsCell[data-loaded=false] .rsCarton{height:24px;background:transparent;box-shadow:none;border:1px dashed #879391}
+#rackSlotDesk .rsCell[data-loaded=false] .rsCarton::before{display:none}
+#rackSlotDesk .rsCell[data-loaded=false] .rsCellMass{color:var(--rs-dim);background:transparent;font-weight:500}
+#rackSlotDesk .rsCell[data-state=reserved]::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:repeating-linear-gradient(-45deg,#fff0c1 0 2px,#6d5a3f 2px 4px);border:1px solid #f4dfbc}
+#rackSlotDesk .rsCell[aria-pressed=true],#rackSlotDesk #rackSlotStands [aria-pressed=true]{border-color:var(--rs-orange);box-shadow:inset 0 0 0 2px var(--rs-orange);background:#3b352c}
+#rackSlotDesk .rsStaging{margin-top:20px}
+#rackSlotDesk #rackSlotStands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+#rackSlotDesk #rackSlotStands button{text-align:left;min-height:52px;padding:8px 11px}
+#rackSlotDesk #rackSlotStands strong,#rackSlotDesk #rackSlotStands small{display:block}
+#rackSlotDesk #rackSlotStands small{margin-top:3px;color:var(--rs-dim);font:11px/1.2 ui-monospace,monospace}
+#rackSlotDesk .rsOrder{padding:22px 18px;background:#1a2226;min-width:0}
+#rackSlotDesk #rackSlotTruck{color:#cfdbd1;font:12px/1.3 ui-monospace,monospace}
+#rackSlotDesk .rsModes{margin:16px 0 12px}
+#rackSlotDesk .rsModes button{flex:1;padding-inline:6px}
+#rackSlotDesk .rsRoute>div{padding:5px 0;display:grid;grid-template-columns:80px minmax(0,1fr);gap:6px}
+#rackSlotDesk .rsMasses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rs-edge);margin:8px 0 0;padding:8px 0}
+#rackSlotDesk .rsMasses>div+div{border-left:1px solid var(--rs-edge);padding-left:10px}
+#rackSlotDesk .rsMasses dt{font-size:12px}
+#rackSlotDesk .rsMasses dd{font:650 16px/1.4 ui-monospace,monospace;color:var(--rs-ink)}
+#rackSlotDesk .rsMasses>div:last-child dd{color:var(--rs-orange)}
+#rackSlotDesk dt{color:var(--rs-dim)}
+#rackSlotDesk dd{font:550 13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+#rackSlotDesk #rackSlotContents{display:block;color:var(--rs-dim);font:12px/1.35 system-ui,sans-serif}
+#rackSlotDesk #rackSlotSend{width:100%;margin-top:13px;background:#ffb674;color:#21190e;border-color:#ffb674}
+#rackSlotDesk #rackSlotSend:disabled{background:#40484a;color:#c2cbca;border-color:#586162}
+#rackSlotDesk #rackSlotFeedback{min-height:36px;padding-top:7px;color:#ecdac3;font-size:13px}
+#rackSlotDesk .rsInspect{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--rs-edge);margin-top:10px;padding-top:4px}
+#rackSlotDesk .rsInspect button{padding:3px 0;border:0;background:transparent;color:var(--rs-orange);text-align:left;text-decoration:underline;text-underline-offset:3px}
+#rackSlotDesk .rsStability{margin:9px 0 0;padding:0;border:0;border-top:1px solid var(--rs-edge);border-radius:0;background:transparent;color:var(--rs-ink)}
+#rackSlotDesk .rsStability summary{cursor:pointer;padding:11px 0;font:600 13px/1.4 system-ui}
+#rackSlotDesk .rsStability p{margin:0 0 8px;color:var(--rs-dim);font:13px/1.45 system-ui}
+#rackSlotDesk .rsStability a{display:inline-block;padding:3px 0;color:var(--rs-orange);font:600 13px/1.4 system-ui;text-decoration:underline;text-underline-offset:3px}
+#rackSlotDesk .rsStability :is(summary,a):focus-visible{outline:3px solid #e7f7fe;outline-offset:2px}
+#rackSlotDesk .rsHistory{border-top:1px solid var(--rs-edge);padding:15px 22px 18px}
+#rackSlotDesk #rackSlotNoJobs{margin-top:6px;color:var(--rs-dim)}
+#rackSlotDesk #rackSlotJobs{padding:0;margin:0;list-style:none}
+#rackSlotDesk #rackSlotJobs li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rs-edge);padding:8px 0}
+#rackSlotDesk #rackSlotJobs li:first-child{border:0}
+#rackSlotDesk #rackSlotJobs li>div{flex:1;min-width:0}
+#rackSlotDesk #rackSlotJobs strong,#rackSlotDesk #rackSlotJobs small{display:block;overflow-wrap:anywhere}
+#rackSlotDesk #rackSlotJobs strong{font:600 12px/1.35 ui-monospace,monospace}
+#rackSlotDesk #rackSlotJobs small{margin-top:3px;color:var(--rs-dim)}
+#rackSlotDesk #rackSlotJobs li>span{color:var(--rs-orange);font-size:13px;text-align:right}
+@media(max-width:740px){
+  #rackSlotDesk .rsBody{grid-template-columns:1fr}
+  #rackSlotDesk .rsMap{border-right:0;border-bottom:1px solid var(--rs-edge)}
+  #rackSlotDesk .rsMap,#rackSlotDesk .rsOrder{padding:14px 15px}
+  #rackSlotDesk .rsOrder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;align-items:start}
+  #rackSlotDesk .rsOrderHead,#rackSlotDesk #rackSlotScope{grid-column:1/-1}
+  #rackSlotDesk .rsModes{margin:4px 0;grid-column:1/-1}
+  #rackSlotDesk .rsRoute{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px}
+  #rackSlotDesk .rsRoute>div{display:block;padding:4px 0}
+  #rackSlotDesk .rsMasses{grid-column:1/-1;margin:0 0 3px}
+  #rackSlotDesk #rackSlotSend{margin-top:2px}
+  #rackSlotDesk #rackSlotFeedback{padding-top:2px}
+  #rackSlotDesk .rsInspect{grid-column:1/-1;margin-top:2px}
+  #rackSlotDesk .rsStability{grid-column:1/-1;margin-top:2px}
+}
+@media(max-width:480px){
+  #rackSlotDesk{width:calc(100% - 10px);max-height:calc(100dvh - 12px);border-radius:6px}
+  #rackSlotDesk .rsHead,#rackSlotDesk .rsHistory{padding:12px}
+  #rackSlotDesk .rsMap,#rackSlotDesk .rsOrder{padding:12px 9px}
+  #rackSlotDesk .rsShelf{grid-template-columns:34px repeat(5,minmax(0,1fr));gap:3px}
+  #rackSlotDesk .rsCell{height:53px}
+  #rackSlotDesk .rsCarton{width:100%;height:calc(var(--rs-case-height,.49)*43px)}
+  #rackSlotDesk .rsCellMass{padding:0 2px;font-size:12px}
+  #rackSlotDesk .rsStaging{margin-top:12px}
+}
+@media(max-width:350px){
+  #rackSlotDesk .rsShelf{grid-template-columns:29px repeat(5,minmax(0,1fr));gap:2px}
+  #rackSlotDesk .rsCell{padding-inline:0}
+  #rackSlotDesk .rsCellMass{padding-inline:1px}
+}
