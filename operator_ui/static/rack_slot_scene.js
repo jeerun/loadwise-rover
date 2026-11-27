@@ -189,6 +189,12 @@ function rackInventoryGeometry(T,world,registry,printed,plan) {
       }
       if (stand.cargo_id) placeCargo(stand.cargo_id,stand.cargo_center_xyz_m,changed);
     }
+    // Original instanced cartons are batched with the hall. Move handed-off
+    // instances below the slab while the freight workcell owns their display.
+    for (const id of state.freight_handoffs || []) {
+      const [x,y]=byCargo.get(id).item.center_xyz_m;
+      placeCargo(id,[x,y,-5],changed);
+    }
     const job = state.active;
     if (job?.picked_s != null) placeCargo(job.cargo_id,job.cargo_center_xyz_m,changed);
     for (const mesh of changed) mesh.computeBoundingSphere();

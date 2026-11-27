@@ -125,7 +125,7 @@
     }
     $("deliveryLoad").add(new Option("Rack transfer · Shipping F…", "rack-transfer"));
     const equipmentTasks = new Map([["shelves","Choose shelf, tier & bay…"],["conveyor","Place on conveyor…"],
-      ["rail","Load the court shuttle…"]]);
+      ["receiving","Load shelf cartons on the shuttle…"],["rail","Replay a recorded shuttle trip…"]]);
     const equipmentGroup = document.createElement("optgroup");
     equipmentGroup.label = "Placement workcells";
     for (const [key,label] of equipmentTasks) equipmentGroup.append(new Option(label,"plant-"+key));

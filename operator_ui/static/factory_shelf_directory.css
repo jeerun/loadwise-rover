@@ -35,6 +35,13 @@
 #factoryShelfDesk dd{margin:2px 0 8px;overflow-wrap:anywhere}
 #factoryShelfDesk #shelfIssue{background:var(--accent);border-color:var(--accent);color:#1c2528}
 #factoryShelfDesk #shelfReason{margin-top:8px}
+#factoryShelfDesk .fsActions{display:flex;flex-wrap:wrap;gap:6px}
+#factoryShelfDesk #shelfMove{color:#162e2b;background:#bce0d4;border-color:#bce0d4}
+#factoryShelfDesk #shelfMove:not([hidden])+#shelfIssue{color:var(--light);background:transparent;border-color:var(--edge)}
+#factoryShelfDesk #shelfLedgerScope{margin-top:9px}
+#factoryShelfDesk #shelfMovePanel{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--edge)}
+#factoryShelfDesk #shelfMoves li{padding:6px 0;flex-wrap:wrap}
+#factoryShelfDesk #shelfMoves li>div{display:flex;flex-wrap:wrap;gap:5px}
 #factoryShelfDesk footer{border-top:1px solid var(--edge)}
 #factoryShelfDesk footer p,#factoryShelfDesk footer button{margin-top:6px}
 #factoryShelfDesk ol{padding:0;margin:0;list-style:none}

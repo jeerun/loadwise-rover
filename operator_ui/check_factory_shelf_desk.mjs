@@ -4,11 +4,12 @@ import {createHash} from "node:crypto";
 import {mkdir,mkdtemp,readFile,rmdir,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 
 const [python,chrome,entry,output]=process.argv.slice(2);
-const file=resolve("submission/Fleet-Orders.html"), url=entry||pathToFileURL(file).href;
+const file=entry?.startsWith("file:") ? fileURLToPath(entry) : resolve("submission/Fleet-Orders.html");
+const url=entry||pathToFileURL(file).href;
 const check=["--check","--check-public"].includes(python),remote=python==="--check-public"||/^https:/.test(url);
 const out=resolve(output||"results/endurance-review/factory-square/shelf-directory/"+(remote?"online":"offline"));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -22,6 +23,8 @@ async function verify(proof){
     assert.deepEqual([request.from,request.to,request.gross_mass_kg,request.dispatch_authority,request.status],
       ["D-D02-L3-B4","A-R03-L3-B2",null,null,"engineering review"]);
     assert.deepEqual([request.pickup_m[2],request.destination_m[2]],[1.57,1.729]);
+    assert.equal(v.inventory_move.state,"received");assert.equal(v.inventory_move.pickup_after,"Empty");
+    assert.equal(v.inventory_move.destination_after,"Occupied");assert.match(v.inventory_move.label,/LOT\/D-D02-L3-B4/);
     assert.deepEqual(v.job,{from:"F-N2-L3-B5",to:"F-STAND-1",mass_kg:16,scope:"browser workcell"});
     for(const xy of [v.marker.orbit,v.marker.plan])assert.ok(xy.length===2&&xy.every(s=>Number.isFinite(parseFloat(s))));
     assert.equal(sha(await readFile(join(out,name+"-shelf-transfer.jpg"))),v.screenshot_sha256);
@@ -100,6 +103,17 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     part.marker.plan=await until(pinPoint,"same bay in 2D plan");
     await tap('#factoryShelfPin');assert.equal(await text("shelfTo"),"Deliver toA-R03-L3-B2");
     await tap('[data-remove-plan="1"]');assert.equal(await evaluate("factoryWorkcells.inspection().shelf_requests.length"),0);
+    await tap("#shelfMove");assert.match(await text("shelfMoves"),/D-D02-L3-B4 → A-R03-L3-B2 · reserved/);
+    assert.equal(await evaluate("document.getElementById('shelfMove').disabled"),true);
+    await tap('[data-stock-action="pickup"]');assert.match(await text("shelfMoves"),/in transit/);
+    await tap('[data-stock-action="place"]');assert.match(await text("shelfMoves"),/D-D02-L3-B4 → A-R03-L3-B2 · received/);
+    const movement=await text("shelfMoves");
+    part.inventory_move={label:movement,state:movement.split(" · ").at(-1),
+      destination_after:await evaluate("document.querySelector('[data-shelf-bay=\"A-R03-L3-B2\"]').dataset.occupancy")};
+    assert.equal(part.inventory_move.destination_after,"Occupied");
+    await tap("#shelfFrom");part.inventory_move.pickup_after=await evaluate("document.querySelector('[data-shelf-bay=\"D-D02-L3-B4\"]').dataset.occupancy");
+    assert.equal(part.inventory_move.pickup_after,"Empty");
+    await tap("#shelfTo");
     await choose("A","INTAKE",2,"A-INTAKE-L2-B1");await tap("#shelfSpecial");
     assert.equal(await field("deliveryLoad"),"parts-case");assert.equal(await field("deliveryTo"),"storage-raised");
     const deep=new URL(url);deep.searchParams.set("shelf","F-N2-L3-B5");await cdp("Page.navigate",{url:deep.href});

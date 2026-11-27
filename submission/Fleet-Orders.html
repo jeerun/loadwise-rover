@@ -288,6 +288,7 @@ function createRackSlotOrders(items, plan, catalog) {
     gross_mass_kg:plan.carton_mass_kg+plan.pallet_mass_kg};
   const locations = new Map(), parcels = new Map(), tierHeadroom = new Map(), listeners = new Set();
   const phases = ["approach","lift","carry","lower"];
+  const freightClaims = new Map(), handedOff = new Set();
   let clock=0, serial=0, revision=0, active=null, jobs=[];
 
   for (const item of items) {
@@ -334,7 +335,7 @@ function createRackSlotOrders(items, plan, catalog) {
   }
   function describePlace(place) {
     const actual=parcels.get(place.cargo_id);
-    return {...copy(place),...(actual?.load||emptyLoad),bottom_m:place.height_m+palletHeight,
+    return {...copy(place),...(actual?.load||emptyLoad),reserved_by:place.reserved_by || freightClaims.get(place.id) || null,bottom_m:place.height_m+palletHeight,
       center_xyz_m:cartonCenter(place,{size_m:place.size_m}),
       cargo_center_xyz_m:actual?cartonCenter(place,actual):null,
       cargo_size_m:actual?[...actual.size_m]:null};
@@ -353,7 +354,7 @@ function createRackSlotOrders(items, plan, catalog) {
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
     if(from===to) return deny("address","Choose two different locations.");
     if(from.kind==="stand"&&to.kind==="stand") return deny("handling","Choose a shelf bay for at least one end of the transfer.");
-    if(from.reserved_by||to.reserved_by) return deny("reserved","A transfer already has this location reserved.");
+    if(from.reserved_by||to.reserved_by||freightClaims.has(fromId)||freightClaims.has(toId)) return deny("reserved","A transfer already has this location reserved.");
     if(active) return deny("busy","The reach truck is handling another load.");
     if(!from.cargo_id) return deny("empty","The pickup location is empty.");
     if(to.cargo_id) return deny("occupied","The destination is occupied. Choose an empty location.");
@@ -470,7 +471,7 @@ function createRackSlotOrders(items, plan, catalog) {
       vehicle_xy_m:executing?executing.vehicle_xy_m:[...rest.xy],mast_m:executing?executing.mast_m:rest.mast,
       vehicle_heading_rad:Math.PI/2,
       slots:places.filter(p=>p.kind==="slot"),stands:places.filter(p=>p.kind==="stand"),
-      jobs:history,active:executing,completed:history.filter(j=>j.status==="completed").length};
+      freight_handoffs:[...handedOff],jobs:history,active:executing,completed:history.filter(j=>j.status==="completed").length};
   }
   function notify() {
     if(listeners.size){const state=snapshot();for(const listener of listeners)listener(state);}
@@ -493,6 +494,7 @@ function createRackSlotOrders(items, plan, catalog) {
     if(active.picked_s!==null)return deny("aboard","The load is aboard. Finish the transfer at its reserved destination.");
     locations.get(active.from).reserved_by=null;
     locations.get(active.to).reserved_by=null;
+    if(active.freight_ticket)freightClaims.set(active.from,active.freight_ticket);
     const pose=sampleAt(active,clock);rest={xy:pose.xy,mast:pose.mast};
     active.status="cancelled";active.cancelled_s=clock;active=null;revision++;notify();
     return {ok:true,reason:""};
@@ -516,6 +518,7 @@ function createRackSlotOrders(items, plan, catalog) {
     notify();
   }
   function reset() {
+    freightClaims.clear();handedOff.clear();
     clock=0;active=null;jobs=[];rest=copy(home);revision++;
     for(const place of locations.values()){place.cargo_id=place.initial_cargo_id;place.reserved_by=null;}
     notify();
@@ -525,7 +528,38 @@ function createRackSlotOrders(items, plan, catalog) {
     listeners.add(callback);
     return ()=>listeners.delete(callback);
   }
-  return {preview,submit,cancel,update,reset,snapshot,subscribe,
+  // Reserve an actual stand and all selected source addresses as one order. The
+  // reach truck still executes its ordinary shelf-to-stand trajectory for each pick.
+  function reserveFreight(ids, ticket) {
+    const rows=ids.map(id=>[...locations.values()].find(p=>p.cargo_id===id));
+    if(!ticket || active || freightClaims.size || !ids.length || new Set(ids).size!==ids.length ||
+      rows.some(p=>!p || p.reserved_by || p.kind!=="slot")) return deny("busy","Select available rack cartons and wait for the reach truck.");
+    const stand=[...locations.values()].find(p=>p.kind==="stand" && !p.cargo_id && !p.reserved_by &&
+      rows.every(row=>fits(p,parcels.get(row.cargo_id)) && fits(row,parcels.get(row.cargo_id))));
+    if(!stand)return deny("stand","No compatible transfer stand is free.");
+    for(const p of [...rows,stand])freightClaims.set(p.id,ticket);
+    revision++;notify();return {ok:true,stand:stand.id};
+  }
+  function retrieveFreight(id, stand, ticket) {
+    const from=[...locations.values()].find(p=>p.kind==="slot" && p.cargo_id===id);
+    if(!from || !ticket || freightClaims.get(from.id)!==ticket || freightClaims.get(stand)!==ticket)
+      return deny("reservation","Freight reservation changed.");
+    freightClaims.delete(from.id);freightClaims.delete(stand);
+    let result;
+    try {result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
+    finally {freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
+    return result;
+  }
+  function takeFreight(id, stand, ticket) {
+    const place=locations.get(stand);
+    if(!ticket || freightClaims.get(stand)!==ticket || place?.cargo_id!==id || place.reserved_by)return false;
+    place.cargo_id=null;handedOff.add(id);revision++;notify();return true;
+  }
+  function releaseFreight(ticket) {
+    for(const [id,owner] of freightClaims)if(owner===ticket)freightClaims.delete(id);
+    revision++;notify();
+  }
+  return {preview,submit,cancel,update,reset,snapshot,subscribe,reserveFreight,retrieveFreight,takeFreight,releaseFreight,
     get revision(){return revision;}, get busy(){return active!==null;}};
 }
 
@@ -719,6 +753,12 @@ function rackInventoryGeometry(T,world,registry,printed,plan) {
         seenStands.add(stand.id);
       }
       if (stand.cargo_id) placeCargo(stand.cargo_id,stand.cargo_center_xyz_m,changed);
+    }
+    // Original instanced cartons are batched with the hall. Move handed-off
+    // instances below the slab while the freight workcell owns their display.
+    for (const id of state.freight_handoffs || []) {
+      const [x,y]=byCargo.get(id).item.center_xyz_m;
+      placeCargo(id,[x,y,-5],changed);
     }
     const job = state.active;
     if (job?.picked_s != null) placeCargo(job.cargo_id,job.cargo_center_xyz_m,changed);
@@ -6754,7 +6794,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
   const end=()=>trial()?.frames.length?time(trial().frames.at(-1)):0;
   const currentX=()=>sample?value(sample,"x_m"):spec.stations[0].x_m;
   const height=spec.car.deck_top_m+.32;
-  const carPose=()=>[currentX(),value(sample,"y_m")??spec.track.center_y_m,value(sample,"yaw_rad")??0];
+  let browserPose=null;const carPose=()=>browserPose||[currentX(),value(sample,"y_m")??spec.track.center_y_m,value(sample,"yaw_rad")??0];
   const speed=n=>Number.isFinite(n)?n.toFixed(2)+" m/s":"—";
   const pretty=s=>String(s||"No native command").replaceAll("_"," ").toLowerCase();
   function selectTime(position){
@@ -6882,8 +6922,8 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     }
     pin.style.left=px+"px";pin.style.top=py+"px";
   }
-  window.factoryRailMap={record,apply(state){if(active)return;if(state.case_id&&allCases[state.case_id]){key=state.case_id;selectTime(state.time_s);paint();}else{key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);});},restore(){for(const unit of layers.cargoUnits)unit.visible=true;}};
-  window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,
+  window.factoryRailMap={record,apply(state){if(active)return;if(state.scope==="browser freight"){browserPose=[state.x_m,state.y_m,0];layers.setState({x_m:state.x_m,car_pose:browserPose,v_mps:state.speed_m_s});}else if(state.case_id&&allCases[state.case_id]){browserPose=null;key=state.case_id;selectTime(state.time_s);paint();}else{browserPose=null;key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);window.paintFactoryFreightUnit?.(T,unit,state.slots[i],spec.car.deck_top_m);});},restore(){browserPose=null;for(const unit of layers.cargoUnits){unit.visible=true;window.paintFactoryFreightUnit?.(T,unit,null,spec.car.deck_top_m);}}};
+  window.squareRailInspection=()=>browserPose?{active,visible,mode:"browser freight",x_m:browserPose[0],y_m:browserPose[1],command_m_s:null,seq:null,run_id:null,source_sha256:null,mesh:layers.inspection()}:({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,
     origin:trial()?.origin,destination:trial()?.destination,x_m:currentX(),time_s:time(sample),speed_m_s:value(sample,"v_m_s"),
     command_m_s:value(sample,"command_m_s"),reason:value(sample,"reason"),seq:value(sample,"seq"),
     y_m:carPose()[1],yaw_rad:carPose()[2],s_m:value(sample,"s_m"),source_sha256:sources.get(key)?.source.source_sha256,
@@ -8218,6 +8258,13 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 #factoryShelfDesk dd{margin:2px 0 8px;overflow-wrap:anywhere}
 #factoryShelfDesk #shelfIssue{background:var(--accent);border-color:var(--accent);color:#1c2528}
 #factoryShelfDesk #shelfReason{margin-top:8px}
+#factoryShelfDesk .fsActions{display:flex;flex-wrap:wrap;gap:6px}
+#factoryShelfDesk #shelfMove{color:#162e2b;background:#bce0d4;border-color:#bce0d4}
+#factoryShelfDesk #shelfMove:not([hidden])+#shelfIssue{color:var(--light);background:transparent;border-color:var(--edge)}
+#factoryShelfDesk #shelfLedgerScope{margin-top:9px}
+#factoryShelfDesk #shelfMovePanel{padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--edge)}
+#factoryShelfDesk #shelfMoves li{padding:6px 0;flex-wrap:wrap}
+#factoryShelfDesk #shelfMoves li>div{display:flex;flex-wrap:wrap;gap:5px}
 #factoryShelfDesk footer{border-top:1px solid var(--edge)}
 #factoryShelfDesk footer p,#factoryShelfDesk footer button{margin-top:6px}
 #factoryShelfDesk ol{padding:0;margin:0;list-style:none}
@@ -8393,7 +8440,7 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
   }
 }
 </style>
-<script id="deliveryCatalog" type="application/json">{"departments":[{"id":"A","name":"Parts storage","anchor_xy_m":[36.6,20],"href":"index.html#shelftransfer"},{"id":"B","name":"Production infeed","anchor_xy_m":[40.9,27.2],"href":"index.html#conveyor"},{"id":"C","name":"Scout service","anchor_xy_m":[27.5,21.1],"href":"Scout-Factory.html"},{"id":"D","name":"Packing","anchor_xy_m":[49.5,25.4],"href":"index.html#packing"},{"id":"E","name":"Outbound","anchor_xy_m":[33.9,5.7],"href":"Mixed-Floor-3D.html"},{"id":"F","name":"Shipping","anchor_xy_m":[48.7,5.8],"href":"Shipping-F.html"}],"shelves":{"schema":"loadwise-factory-shelf-directory/1","slots":[{"id":"A-R01-L1-B1","zone":"A","rack":"R01","level":1,"bay":1,"xyz_m":[26.215,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B2","zone":"A","rack":"R01","level":1,"bay":2,"xyz_m":[26.985,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B3","zone":"A","rack":"R01","level":1,"bay":3,"xyz_m":[27.915,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B4","zone":"A","rack":"R01","level":1,"bay":4,"xyz_m":[28.685,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B5","zone":"A","rack":"R01","level":1,"bay":5,"xyz_m":[29.615,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B6","zone":"A","rack":"R01","level":1,"bay":6,"xyz_m":[30.385,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B7","zone":"A","rack":"R01","level":1,"bay":7,"xyz_m":[31.315,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B8","zone":"A","rack":"R01","level":1,"bay":8,"xyz_m":[32.085,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B1","zone":"A","rack":"R01","level":2,"bay":1,"xyz_m":[26.215,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B2","zone":"A","rack":"R01","level":2,"bay":2,"xyz_m":[26.985,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B3","zone":"A","rack":"R01","level":2,"bay":3,"xyz_m":[27.915,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B4","zone":"A","rack":"R01","level":2,"bay":4,"xyz_m":[28.685,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B5","zone":"A","rack":"R01","level":2,"bay":5,"xyz_m":[29.615,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B6","zone":"A","rack":"R01","level":2,"bay":6,"xyz_m":[30.385,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B7","zone":"A","rack":"R01","level":2,"bay":7,"xyz_m":[31.315,24.1,0.939],"contents":null,"category":"stock"},{"id":"A-R01-L2-B8","zone":"A","rack":"R01","level":2,"bay":8,"xyz_m":[32.085,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B1","zone":"A","rack":"R01","level":3,"bay":1,"xyz_m":[26.215,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B2","zone":"A","rack":"R01","level":3,"bay":2,"xyz_m":[26.985,24.1,1.729],"contents":null,"category":"stock"},{"id":"A-R01-L3-B3","zone":"A","rack":"R01","level":3,"bay":3,"xyz_m":[27.915,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B4","zone":"A","rack":"R01","level":3,"bay":4,"xyz_m":[28.685,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B5","zone":"A","rack":"R01","level":3,"bay":5,"xyz_m":[29.615,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B6","zone":"A","rack":"R01","level":3,"bay":6,"xyz_m":[30.385,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B7","zone":"A","rack":"R01","level":3,"bay":7,"xyz_m":[31.315,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B8","zone":"A","rack":"R01","level":3,"bay":8,"xyz_m":[32.085,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B1","zone":"A","rack":"R02","level":1,"bay":1,"xyz_m":[26.215,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B2","zone":"A","rack":"R02","level":1,"bay":2,"xyz_m":[26.985,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B3","zone":"A","rack":"R02","level":1,"bay":3,"xyz_m":[27.915,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B4","zone":"A","rack":"R02","level":1,"bay":4,"xyz_m":[28.685,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B5","zone":"A","rack":"R02","level":1,"bay":5,"xyz_m":[29.615,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B6","zone":"A","rack":"R02","level":1,"bay":6,"xyz_m":[30.385,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B7","zone":"A","rack":"R02","level":1,"bay":7,"xyz_m":[31.315,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B8","zone":"A","rack":"R02","level":1,"bay":8,"xyz_m":[32.085,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B1","zone":"A","rack":"R02","level":2,"bay":1,"xyz_m":[26.215,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B2","zone":"A","rack":"R02","level":2,"bay":2,"xyz_m":[26.985,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B3","zone":"A","rack":"R02","level":2,"bay":3,"xyz_m":[27.915,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B4","zone":"A","rack":"R02","level":2,"bay":4,"xyz_m":[28.685,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B5","zone":"A","rack":"R02","level":2,"bay":5,"xyz_m":[29.615,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B6","zone":"A","rack":"R02","level":2,"bay":6,"xyz_m":[30.385,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B7","zone":"A","rack":"R02","level":2,"bay":7,"xyz_m":[31.315,26.13,0.939],"contents":null,"category":"stock"},{"id":"A-R02-L2-B8","zone":"A","rack":"R02","level":2,"bay":8,"xyz_m":[32.085,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B1","zone":"A","rack":"R02","level":3,"bay":1,"xyz_m":[26.215,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B2","zone":"A","rack":"R02","level":3,"bay":2,"xyz_m":[26.985,26.13,1.729],"contents":null,"category":"stock"},{"id":"A-R02-L3-B3","zone":"A","rack":"R02","level":3,"bay":3,"xyz_m":[27.915,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B4","zone":"A","rack":"R02","level":3,"bay":4,"xyz_m":[28.685,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B5","zone":"A","rack":"R02","level":3,"bay":5,"xyz_m":[29.615,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B6","zone":"A","rack":"R02","level":3,"bay":6,"xyz_m":[30.385,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B7","zone":"A","rack":"R02","level":3,"bay":7,"xyz_m":[31.315,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B8","zone":"A","rack":"R02","level":3,"bay":8,"xyz_m":[32.085,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B1","zone":"A","rack":"R03","level":1,"bay":1,"xyz_m":[26.265,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B2","zone":"A","rack":"R03","level":1,"bay":2,"xyz_m":[27.035,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B3","zone":"A","rack":"R03","level":1,"bay":3,"xyz_m":[27.965,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B4","zone":"A","rack":"R03","level":1,"bay":4,"xyz_m":[28.735,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B5","zone":"A","rack":"R03","level":1,"bay":5,"xyz_m":[29.665,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B6","zone":"A","rack":"R03","level":1,"bay":6,"xyz_m":[30.435,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B7","zone":"A","rack":"R03","level":1,"bay":7,"xyz_m":[31.365,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B8","zone":"A","rack":"R03","level":1,"bay":8,"xyz_m":[32.135,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B9","zone":"A","rack":"R03","level":1,"bay":9,"xyz_m":[33.065,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B10","zone":"A","rack":"R03","level":1,"bay":10,"xyz_m":[33.835,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B1","zone":"A","rack":"R03","level":2,"bay":1,"xyz_m":[26.265,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B2","zone":"A","rack":"R03","level":2,"bay":2,"xyz_m":[27.035,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B3","zone":"A","rack":"R03","level":2,"bay":3,"xyz_m":[27.965,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B4","zone":"A","rack":"R03","level":2,"bay":4,"xyz_m":[28.735,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B5","zone":"A","rack":"R03","level":2,"bay":5,"xyz_m":[29.665,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B6","zone":"A","rack":"R03","level":2,"bay":6,"xyz_m":[30.435,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B7","zone":"A","rack":"R03","level":2,"bay":7,"xyz_m":[31.365,28.59,0.939],"contents":null,"category":"stock"},{"id":"A-R03-L2-B8","zone":"A","rack":"R03","level":2,"bay":8,"xyz_m":[32.135,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B9","zone":"A","rack":"R03","level":2,"bay":9,"xyz_m":[33.065,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B10","zone":"A","rack":"R03","level":2,"bay":10,"xyz_m":[33.835,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B1","zone":"A","rack":"R03","level":3,"bay":1,"xyz_m":[26.265,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B2","zone":"A","rack":"R03","level":3,"bay":2,"xyz_m":[27.035,28.59,1.729],"contents":null,"category":"stock"},{"id":"A-R03-L3-B3","zone":"A","rack":"R03","level":3,"bay":3,"xyz_m":[27.965,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B4","zone":"A","rack":"R03","level":3,"bay":4,"xyz_m":[28.735,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B5","zone":"A","rack":"R03","level":3,"bay":5,"xyz_m":[29.665,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B6","zone":"A","rack":"R03","level":3,"bay":6,"xyz_m":[30.435,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B7","zone":"A","rack":"R03","level":3,"bay":7,"xyz_m":[31.365,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B8","zone":"A","rack":"R03","level":3,"bay":8,"xyz_m":[32.135,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B9","zone":"A","rack":"R03","level":3,"bay":9,"xyz_m":[33.065,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B10","zone":"A","rack":"R03","level":3,"bay":10,"xyz_m":[33.835,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-INTAKE-L1-B1","zone":"A","rack":"INTAKE","level":1,"bay":1,"xyz_m":[35.93,22.83,0.259],"contents":null,"category":"intake","tier":"low","reference_kg":30.0,"run_id":"handoff-cell-a-f2eca1c706c59aaa"},{"id":"A-INTAKE-L2-B1","zone":"A","rack":"INTAKE","level":2,"bay":1,"xyz_m":[35.93,22.83,0.679],"contents":null,"category":"intake","tier":"raised","reference_kg":30.0,"run_id":"handoff-cell-a-934dda19e684131b"},{"id":"D-D01-L1-B1","zone":"D","rack":"D01","level":1,"bay":1,"xyz_m":[46.47,29.72,0.17],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L1-B2","zone":"D","rack":"D01","level":1,"bay":2,"xyz_m":[47.39,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L1-B3","zone":"D","rack":"D01","level":1,"bay":3,"xyz_m":[48.31,29.72,0.17],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L1-B4","zone":"D","rack":"D01","level":1,"bay":4,"xyz_m":[49.23,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L2-B1","zone":"D","rack":"D01","level":2,"bay":1,"xyz_m":[46.47,29.72,0.87],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L2-B2","zone":"D","rack":"D01","level":2,"bay":2,"xyz_m":[47.39,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L2-B3","zone":"D","rack":"D01","level":2,"bay":3,"xyz_m":[48.31,29.72,0.87],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L2-B4","zone":"D","rack":"D01","level":2,"bay":4,"xyz_m":[49.23,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L3-B1","zone":"D","rack":"D01","level":3,"bay":1,"xyz_m":[46.47,29.72,1.57],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L3-B2","zone":"D","rack":"D01","level":3,"bay":2,"xyz_m":[47.39,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L3-B3","zone":"D","rack":"D01","level":3,"bay":3,"xyz_m":[48.31,29.72,1.57],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L3-B4","zone":"D","rack":"D01","level":3,"bay":4,"xyz_m":[49.23,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L1-B1","zone":"D","rack":"D02","level":1,"bay":1,"xyz_m":[50.87,29.72,0.17],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L1-B2","zone":"D","rack":"D02","level":1,"bay":2,"xyz_m":[51.79,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L1-B3","zone":"D","rack":"D02","level":1,"bay":3,"xyz_m":[52.71,29.72,0.17],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L1-B4","zone":"D","rack":"D02","level":1,"bay":4,"xyz_m":[53.63,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B1","zone":"D","rack":"D02","level":2,"bay":1,"xyz_m":[50.87,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B2","zone":"D","rack":"D02","level":2,"bay":2,"xyz_m":[51.79,29.72,0.87],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L2-B3","zone":"D","rack":"D02","level":2,"bay":3,"xyz_m":[52.71,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B4","zone":"D","rack":"D02","level":2,"bay":4,"xyz_m":[53.63,29.72,0.87],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B1","zone":"D","rack":"D02","level":3,"bay":1,"xyz_m":[50.87,29.72,1.57],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B2","zone":"D","rack":"D02","level":3,"bay":2,"xyz_m":[51.79,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L3-B3","zone":"D","rack":"D02","level":3,"bay":3,"xyz_m":[52.71,29.72,1.57],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B4","zone":"D","rack":"D02","level":3,"bay":4,"xyz_m":[53.63,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"E-E01-L1-B1","zone":"E","rack":"E01","level":1,"bay":1,"xyz_m":[25.68,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L1-B2","zone":"E","rack":"E01","level":1,"bay":2,"xyz_m":[27.15,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L1-B3","zone":"E","rack":"E01","level":1,"bay":3,"xyz_m":[28.62,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L2-B1","zone":"E","rack":"E01","level":2,"bay":1,"xyz_m":[25.68,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L2-B2","zone":"E","rack":"E01","level":2,"bay":2,"xyz_m":[27.15,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L2-B3","zone":"E","rack":"E01","level":2,"bay":3,"xyz_m":[28.62,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L3-B1","zone":"E","rack":"E01","level":3,"bay":1,"xyz_m":[25.68,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L3-B2","zone":"E","rack":"E01","level":3,"bay":2,"xyz_m":[27.15,7.27,2.626],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L3-B3","zone":"E","rack":"E01","level":3,"bay":3,"xyz_m":[28.62,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L1-B1","zone":"E","rack":"E02","level":1,"bay":1,"xyz_m":[30.88,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L1-B2","zone":"E","rack":"E02","level":1,"bay":2,"xyz_m":[32.35,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L1-B3","zone":"E","rack":"E02","level":1,"bay":3,"xyz_m":[33.82,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L2-B1","zone":"E","rack":"E02","level":2,"bay":1,"xyz_m":[30.88,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L2-B2","zone":"E","rack":"E02","level":2,"bay":2,"xyz_m":[32.35,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L2-B3","zone":"E","rack":"E02","level":2,"bay":3,"xyz_m":[33.82,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L3-B1","zone":"E","rack":"E02","level":3,"bay":1,"xyz_m":[30.88,7.27,2.626],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L3-B2","zone":"E","rack":"E02","level":3,"bay":2,"xyz_m":[32.35,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L3-B3","zone":"E","rack":"E02","level":3,"bay":3,"xyz_m":[33.82,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L1-B1","zone":"E","rack":"E03","level":1,"bay":1,"xyz_m":[36.08,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E03-L1-B2","zone":"E","rack":"E03","level":1,"bay":2,"xyz_m":[37.55,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L1-B3","zone":"E","rack":"E03","level":1,"bay":3,"xyz_m":[39.02,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L2-B1","zone":"E","rack":"E03","level":2,"bay":1,"xyz_m":[36.08,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E03-L2-B2","zone":"E","rack":"E03","level":2,"bay":2,"xyz_m":[37.55,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L2-B3","zone":"E","rack":"E03","level":2,"bay":3,"xyz_m":[39.02,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B1","zone":"E","rack":"E03","level":3,"bay":1,"xyz_m":[36.08,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B2","zone":"E","rack":"E03","level":3,"bay":2,"xyz_m":[37.55,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B3","zone":"E","rack":"E03","level":3,"bay":3,"xyz_m":[39.02,7.27,2.626],"contents":"Pallet of cartons","category":"stock"}]},"conveyor":{"equipment":{"id":"sorter_b","name":"Roller infeed","kind":"roller","department":"B","xy_m":[37.75,25.25],"yaw_deg":0,"envelope_m":[2.2,0.8,0.95],"state":"Workcell","href":"index.html#conveyor","purpose":"Receive a case at the production line."},"trial":{"clear":{"run_id":"handoff-cell-b-a86c894ab18f4370","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","DOCK_SETTLING",false,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,true],["SETTLE","WITHDRAW_PUSHER",false,false,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,true]],"samples":[[0.0,1,0,0],[0.1,6,0,1],[0.2,11,0,1],[0.4,21,0,1],[0.6,31,0,1],[0.8,41,0,1],[1.0,51,2,1],[1.2,61,24,1],[1.4,71,57,1],[1.6,81,80,1],[1.8,91,104,1],[2.0,101,133,1],[2.2,111,158,1],[2.4,121,183,1],[2.6,131,210,1],[2.8,141,236,1],[2.98,150,259,2],[3.0,151,262,2],[3.2,161,289,2],[3.36,169,310,1],[3.38,170,312,2],[3.4,171,314,2],[3.6,181,340,2],[3.8,191,366,2],[4.0,201,392,2],[4.2,211,417,2],[4.4,221,444,2],[4.6,231,470,2],[4.8,241,495,2],[5.0,251,522,2],[5.2,261,548,2],[5.4,271,574,2],[5.6,281,600,2],[5.8,291,626,2],[6.0,301,652,2],[6.2,311,678,2],[6.32,317,693,3],[6.4,321,702,3],[6.48,325,706,4],[6.6,331,707,4],[6.68,335,707,5],[6.8,341,707,5],[7.0,351,707,5],[7.2,361,707,5],[7.4,371,707,5],[7.6,381,707,5],[7.8,391,707,5],[8.0,401,707,5],[8.2,411,707,5],[8.4,421,707,5],[8.6,431,707,5],[8.8,441,707,5],[8.84,443,707,6],[8.88,445,708,7],[9.0,451,720,7],[9.2,461,745,7],[9.4,471,769,7],[9.6,481,794,7],[9.8,491,818,7],[10.0,501,843,7],[10.2,511,867,7],[10.4,521,892,7],[10.6,531,916,7],[10.8,541,941,7],[11.0,551,965,7],[11.2,561,990,7],[11.4,571,1015,7],[11.6,581,1039,7],[11.8,591,1064,7],[12.0,601,1088,7],[12.2,611,1113,7],[12.28,615,1122,8]],"decision_count":1151,"complete_s":12.28,"trace_sha256":"d43b5bca0251bb747d70c68de425babbcf3a2b90bd43c83e29bde672f48de0a9","wire_sha256":"b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d"},"occupied":{"run_id":"handoff-cell-b-bba9771d6421cd7f","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","SHELF_OCCUPIED",false,false,false,false]],"samples":[[0.0,1,0,0]],"decision_count":151,"complete_s":null,"trace_sha256":"70fb1858f2e111e191992d0c18675d1fe175bf3b5ecf7a502170f80522d0182f","wire_sha256":"92fde5278bf31d13d36dd742f9de08215ffd6cf0e48d9cec30a527732fd66ede"}}},"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
+<script id="deliveryCatalog" type="application/json">{"departments":[{"id":"A","name":"Parts storage","anchor_xy_m":[36.6,20],"href":"index.html#shelftransfer"},{"id":"B","name":"Production infeed","anchor_xy_m":[40.9,27.2],"href":"index.html#conveyor"},{"id":"C","name":"Scout service","anchor_xy_m":[27.5,21.1],"href":"Scout-Factory.html"},{"id":"D","name":"Packing","anchor_xy_m":[49.5,25.4],"href":"index.html#packing"},{"id":"E","name":"Outbound","anchor_xy_m":[33.9,5.7],"href":"Mixed-Floor-3D.html"},{"id":"F","name":"Shipping","anchor_xy_m":[48.7,5.8],"href":"Shipping-F.html"}],"shelves":{"schema":"loadwise-factory-shelf-directory/1","slots":[{"id":"A-R01-L1-B1","zone":"A","rack":"R01","level":1,"bay":1,"xyz_m":[26.215,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B2","zone":"A","rack":"R01","level":1,"bay":2,"xyz_m":[26.985,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L1-B3","zone":"A","rack":"R01","level":1,"bay":3,"xyz_m":[27.915,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L1-B4","zone":"A","rack":"R01","level":1,"bay":4,"xyz_m":[28.685,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L1-B5","zone":"A","rack":"R01","level":1,"bay":5,"xyz_m":[29.615,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L1-B6","zone":"A","rack":"R01","level":1,"bay":6,"xyz_m":[30.385,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B7","zone":"A","rack":"R01","level":1,"bay":7,"xyz_m":[31.315,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L1-B8","zone":"A","rack":"R01","level":1,"bay":8,"xyz_m":[32.085,24.1,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B1","zone":"A","rack":"R01","level":2,"bay":1,"xyz_m":[26.215,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B2","zone":"A","rack":"R01","level":2,"bay":2,"xyz_m":[26.985,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L2-B3","zone":"A","rack":"R01","level":2,"bay":3,"xyz_m":[27.915,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L2-B4","zone":"A","rack":"R01","level":2,"bay":4,"xyz_m":[28.685,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L2-B5","zone":"A","rack":"R01","level":2,"bay":5,"xyz_m":[29.615,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L2-B6","zone":"A","rack":"R01","level":2,"bay":6,"xyz_m":[30.385,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L2-B7","zone":"A","rack":"R01","level":2,"bay":7,"xyz_m":[31.315,24.1,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R01-L2-B8","zone":"A","rack":"R01","level":2,"bay":8,"xyz_m":[32.085,24.1,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B1","zone":"A","rack":"R01","level":3,"bay":1,"xyz_m":[26.215,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B2","zone":"A","rack":"R01","level":3,"bay":2,"xyz_m":[26.985,24.1,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R01-L3-B3","zone":"A","rack":"R01","level":3,"bay":3,"xyz_m":[27.915,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R01-L3-B4","zone":"A","rack":"R01","level":3,"bay":4,"xyz_m":[28.685,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L3-B5","zone":"A","rack":"R01","level":3,"bay":5,"xyz_m":[29.615,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R01-L3-B6","zone":"A","rack":"R01","level":3,"bay":6,"xyz_m":[30.385,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B7","zone":"A","rack":"R01","level":3,"bay":7,"xyz_m":[31.315,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R01-L3-B8","zone":"A","rack":"R01","level":3,"bay":8,"xyz_m":[32.085,24.1,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B1","zone":"A","rack":"R02","level":1,"bay":1,"xyz_m":[26.215,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B2","zone":"A","rack":"R02","level":1,"bay":2,"xyz_m":[26.985,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L1-B3","zone":"A","rack":"R02","level":1,"bay":3,"xyz_m":[27.915,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L1-B4","zone":"A","rack":"R02","level":1,"bay":4,"xyz_m":[28.685,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L1-B5","zone":"A","rack":"R02","level":1,"bay":5,"xyz_m":[29.615,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L1-B6","zone":"A","rack":"R02","level":1,"bay":6,"xyz_m":[30.385,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B7","zone":"A","rack":"R02","level":1,"bay":7,"xyz_m":[31.315,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L1-B8","zone":"A","rack":"R02","level":1,"bay":8,"xyz_m":[32.085,26.13,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B1","zone":"A","rack":"R02","level":2,"bay":1,"xyz_m":[26.215,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B2","zone":"A","rack":"R02","level":2,"bay":2,"xyz_m":[26.985,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L2-B3","zone":"A","rack":"R02","level":2,"bay":3,"xyz_m":[27.915,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L2-B4","zone":"A","rack":"R02","level":2,"bay":4,"xyz_m":[28.685,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L2-B5","zone":"A","rack":"R02","level":2,"bay":5,"xyz_m":[29.615,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L2-B6","zone":"A","rack":"R02","level":2,"bay":6,"xyz_m":[30.385,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L2-B7","zone":"A","rack":"R02","level":2,"bay":7,"xyz_m":[31.315,26.13,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R02-L2-B8","zone":"A","rack":"R02","level":2,"bay":8,"xyz_m":[32.085,26.13,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B1","zone":"A","rack":"R02","level":3,"bay":1,"xyz_m":[26.215,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B2","zone":"A","rack":"R02","level":3,"bay":2,"xyz_m":[26.985,26.13,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R02-L3-B3","zone":"A","rack":"R02","level":3,"bay":3,"xyz_m":[27.915,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R02-L3-B4","zone":"A","rack":"R02","level":3,"bay":4,"xyz_m":[28.685,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L3-B5","zone":"A","rack":"R02","level":3,"bay":5,"xyz_m":[29.615,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R02-L3-B6","zone":"A","rack":"R02","level":3,"bay":6,"xyz_m":[30.385,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B7","zone":"A","rack":"R02","level":3,"bay":7,"xyz_m":[31.315,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R02-L3-B8","zone":"A","rack":"R02","level":3,"bay":8,"xyz_m":[32.085,26.13,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B1","zone":"A","rack":"R03","level":1,"bay":1,"xyz_m":[26.265,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B2","zone":"A","rack":"R03","level":1,"bay":2,"xyz_m":[27.035,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B3","zone":"A","rack":"R03","level":1,"bay":3,"xyz_m":[27.965,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B4","zone":"A","rack":"R03","level":1,"bay":4,"xyz_m":[28.735,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L1-B5","zone":"A","rack":"R03","level":1,"bay":5,"xyz_m":[29.665,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L1-B6","zone":"A","rack":"R03","level":1,"bay":6,"xyz_m":[30.435,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B7","zone":"A","rack":"R03","level":1,"bay":7,"xyz_m":[31.365,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L1-B8","zone":"A","rack":"R03","level":1,"bay":8,"xyz_m":[32.135,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B9","zone":"A","rack":"R03","level":1,"bay":9,"xyz_m":[33.065,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L1-B10","zone":"A","rack":"R03","level":1,"bay":10,"xyz_m":[33.835,28.59,0.149],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B1","zone":"A","rack":"R03","level":2,"bay":1,"xyz_m":[26.265,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L2-B2","zone":"A","rack":"R03","level":2,"bay":2,"xyz_m":[27.035,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B3","zone":"A","rack":"R03","level":2,"bay":3,"xyz_m":[27.965,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B4","zone":"A","rack":"R03","level":2,"bay":4,"xyz_m":[28.735,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L2-B5","zone":"A","rack":"R03","level":2,"bay":5,"xyz_m":[29.665,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L2-B6","zone":"A","rack":"R03","level":2,"bay":6,"xyz_m":[30.435,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L2-B7","zone":"A","rack":"R03","level":2,"bay":7,"xyz_m":[31.365,28.59,0.939],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R03-L2-B8","zone":"A","rack":"R03","level":2,"bay":8,"xyz_m":[32.135,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B9","zone":"A","rack":"R03","level":2,"bay":9,"xyz_m":[33.065,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L2-B10","zone":"A","rack":"R03","level":2,"bay":10,"xyz_m":[33.835,28.59,0.939],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B1","zone":"A","rack":"R03","level":3,"bay":1,"xyz_m":[26.265,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B2","zone":"A","rack":"R03","level":3,"bay":2,"xyz_m":[27.035,28.59,1.729],"contents":null,"category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":null},{"id":"A-R03-L3-B3","zone":"A","rack":"R03","level":3,"bay":3,"xyz_m":[27.965,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B4","zone":"A","rack":"R03","level":3,"bay":4,"xyz_m":[28.735,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L3-B5","zone":"A","rack":"R03","level":3,"bay":5,"xyz_m":[29.665,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-R03-L3-B6","zone":"A","rack":"R03","level":3,"bay":6,"xyz_m":[30.435,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B7","zone":"A","rack":"R03","level":3,"bay":7,"xyz_m":[31.365,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.644]},{"id":"A-R03-L3-B8","zone":"A","rack":"R03","level":3,"bay":8,"xyz_m":[32.135,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B9","zone":"A","rack":"R03","level":3,"bay":9,"xyz_m":[33.065,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.49]},{"id":"A-R03-L3-B10","zone":"A","rack":"R03","level":3,"bay":10,"xyz_m":[33.835,28.59,1.729],"contents":"Palletised carton","category":"stock","support_size_m":[0.77,0.8,0.695],"retention":"flat","unit_size_m":[0.66,0.7,0.567]},{"id":"A-INTAKE-L1-B1","zone":"A","rack":"INTAKE","level":1,"bay":1,"xyz_m":[35.93,22.83,0.259],"contents":null,"category":"intake","tier":"low","reference_kg":30.0,"run_id":"handoff-cell-a-f2eca1c706c59aaa"},{"id":"A-INTAKE-L2-B1","zone":"A","rack":"INTAKE","level":2,"bay":1,"xyz_m":[35.93,22.83,0.679],"contents":null,"category":"intake","tier":"raised","reference_kg":30.0,"run_id":"handoff-cell-a-934dda19e684131b"},{"id":"D-D01-L1-B1","zone":"D","rack":"D01","level":1,"bay":1,"xyz_m":[46.47,29.72,0.17],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.15650000000000003]},{"id":"D-D01-L1-B2","zone":"D","rack":"D01","level":1,"bay":2,"xyz_m":[47.39,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.245]},{"id":"D-D01-L1-B3","zone":"D","rack":"D01","level":1,"bay":3,"xyz_m":[48.31,29.72,0.17],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.15650000000000003]},{"id":"D-D01-L1-B4","zone":"D","rack":"D01","level":1,"bay":4,"xyz_m":[49.23,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.245]},{"id":"D-D01-L2-B1","zone":"D","rack":"D01","level":2,"bay":1,"xyz_m":[46.47,29.72,0.87],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.18250000000000002]},{"id":"D-D01-L2-B2","zone":"D","rack":"D01","level":2,"bay":2,"xyz_m":[47.39,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.292]},{"id":"D-D01-L2-B3","zone":"D","rack":"D01","level":2,"bay":3,"xyz_m":[48.31,29.72,0.87],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.18250000000000002]},{"id":"D-D01-L2-B4","zone":"D","rack":"D01","level":2,"bay":4,"xyz_m":[49.23,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.292]},{"id":"D-D01-L3-B1","zone":"D","rack":"D01","level":3,"bay":1,"xyz_m":[46.47,29.72,1.57],"contents":"Flat carton stock","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.20850000000000002]},{"id":"D-D01-L3-B2","zone":"D","rack":"D01","level":3,"bay":2,"xyz_m":[47.39,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.33899999999999997]},{"id":"D-D01-L3-B3","zone":"D","rack":"D01","level":3,"bay":3,"xyz_m":[48.31,29.72,1.57],"contents":"Flat carton stock","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.664,0.6080000000000001,0.20850000000000002]},{"id":"D-D01-L3-B4","zone":"D","rack":"D01","level":3,"bay":4,"xyz_m":[49.23,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.33899999999999997]},{"id":"D-D02-L1-B1","zone":"D","rack":"D02","level":1,"bay":1,"xyz_m":[50.87,29.72,0.17],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L1-B2","zone":"D","rack":"D02","level":1,"bay":2,"xyz_m":[51.79,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.245]},{"id":"D-D02-L1-B3","zone":"D","rack":"D02","level":1,"bay":3,"xyz_m":[52.71,29.72,0.17],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L1-B4","zone":"D","rack":"D02","level":1,"bay":4,"xyz_m":[53.63,29.72,0.17],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.245]},{"id":"D-D02-L2-B1","zone":"D","rack":"D02","level":2,"bay":1,"xyz_m":[50.87,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.55,0.584,0.292]},{"id":"D-D02-L2-B2","zone":"D","rack":"D02","level":2,"bay":2,"xyz_m":[51.79,29.72,0.87],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L2-B3","zone":"D","rack":"D02","level":2,"bay":3,"xyz_m":[52.71,29.72,0.87],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.5,0.584,0.292]},{"id":"D-D02-L2-B4","zone":"D","rack":"D02","level":2,"bay":4,"xyz_m":[53.63,29.72,0.87],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B1","zone":"D","rack":"D02","level":3,"bay":1,"xyz_m":[50.87,29.72,1.57],"contents":"Kraft rolls","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B2","zone":"D","rack":"D02","level":3,"bay":2,"xyz_m":[51.79,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"flat","unit_size_m":[0.525,0.584,0.33899999999999997]},{"id":"D-D02-L3-B3","zone":"D","rack":"D02","level":3,"bay":3,"xyz_m":[52.71,29.72,1.57],"contents":"Kraft rolls","category":"stock","support_size_m":[0.92,0.66,0.612],"retention":"roll-chocks","unit_size_m":[0.5640000000000001,0.5216000000000001,0.279]},{"id":"D-D02-L3-B4","zone":"D","rack":"D02","level":3,"bay":4,"xyz_m":[53.63,29.72,1.57],"contents":"Supply carton","category":"stock","support_size_m":[0.88,0.66,0.612],"retention":"flat","unit_size_m":[0.47500000000000003,0.584,0.33899999999999997]},{"id":"E-E01-L1-B1","zone":"E","rack":"E01","level":1,"bay":1,"xyz_m":[25.68,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L1-B2","zone":"E","rack":"E01","level":1,"bay":2,"xyz_m":[27.15,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E01-L1-B3","zone":"E","rack":"E01","level":1,"bay":3,"xyz_m":[28.62,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L2-B1","zone":"E","rack":"E01","level":2,"bay":1,"xyz_m":[25.68,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L2-B2","zone":"E","rack":"E01","level":2,"bay":2,"xyz_m":[27.15,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E01-L2-B3","zone":"E","rack":"E01","level":2,"bay":3,"xyz_m":[28.62,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L3-B1","zone":"E","rack":"E01","level":3,"bay":1,"xyz_m":[25.68,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E01-L3-B2","zone":"E","rack":"E01","level":3,"bay":2,"xyz_m":[27.15,7.27,2.626],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E01-L3-B3","zone":"E","rack":"E01","level":3,"bay":3,"xyz_m":[28.62,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E02-L1-B1","zone":"E","rack":"E02","level":1,"bay":1,"xyz_m":[30.88,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L1-B2","zone":"E","rack":"E02","level":1,"bay":2,"xyz_m":[32.35,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L1-B3","zone":"E","rack":"E02","level":1,"bay":3,"xyz_m":[33.82,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L2-B1","zone":"E","rack":"E02","level":2,"bay":1,"xyz_m":[30.88,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L2-B2","zone":"E","rack":"E02","level":2,"bay":2,"xyz_m":[32.35,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L2-B3","zone":"E","rack":"E02","level":2,"bay":3,"xyz_m":[33.82,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E02-L3-B1","zone":"E","rack":"E02","level":3,"bay":1,"xyz_m":[30.88,7.27,2.626],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E02-L3-B2","zone":"E","rack":"E02","level":3,"bay":2,"xyz_m":[32.35,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E02-L3-B3","zone":"E","rack":"E02","level":3,"bay":3,"xyz_m":[33.82,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L1-B1","zone":"E","rack":"E03","level":1,"bay":1,"xyz_m":[36.08,7.27,0.236],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E03-L1-B2","zone":"E","rack":"E03","level":1,"bay":2,"xyz_m":[37.55,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L1-B3","zone":"E","rack":"E03","level":1,"bay":3,"xyz_m":[39.02,7.27,0.236],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.019],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L2-B1","zone":"E","rack":"E03","level":2,"bay":1,"xyz_m":[36.08,7.27,1.436],"contents":"Pallet with bin","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.82]},{"id":"E-E03-L2-B2","zone":"E","rack":"E03","level":2,"bay":2,"xyz_m":[37.55,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L2-B3","zone":"E","rack":"E03","level":2,"bay":3,"xyz_m":[39.02,7.27,1.436],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,1.009],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L3-B1","zone":"E","rack":"E03","level":3,"bay":1,"xyz_m":[36.08,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]},{"id":"E-E03-L3-B2","zone":"E","rack":"E03","level":3,"bay":2,"xyz_m":[37.55,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.852]},{"id":"E-E03-L3-B3","zone":"E","rack":"E03","level":3,"bay":3,"xyz_m":[39.02,7.27,2.626],"contents":"Pallet of cartons","category":"stock","support_size_m":[1.47,1.2400000000000002,0.909],"retention":"flat","unit_size_m":[1.14,0.9,0.812]}]},"conveyor":{"equipment":{"id":"sorter_b","name":"Roller infeed","kind":"roller","department":"B","xy_m":[37.75,25.25],"yaw_deg":0,"envelope_m":[2.2,0.8,0.95],"state":"Workcell","href":"index.html#conveyor","purpose":"Receive a case at the production line."},"trial":{"clear":{"run_id":"handoff-cell-b-a86c894ab18f4370","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","DOCK_SETTLING",false,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,true],["SETTLE","WITHDRAW_PUSHER",false,false,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,true]],"samples":[[0.0,1,0,0],[0.1,6,0,1],[0.2,11,0,1],[0.4,21,0,1],[0.6,31,0,1],[0.8,41,0,1],[1.0,51,2,1],[1.2,61,24,1],[1.4,71,57,1],[1.6,81,80,1],[1.8,91,104,1],[2.0,101,133,1],[2.2,111,158,1],[2.4,121,183,1],[2.6,131,210,1],[2.8,141,236,1],[2.98,150,259,2],[3.0,151,262,2],[3.2,161,289,2],[3.36,169,310,1],[3.38,170,312,2],[3.4,171,314,2],[3.6,181,340,2],[3.8,191,366,2],[4.0,201,392,2],[4.2,211,417,2],[4.4,221,444,2],[4.6,231,470,2],[4.8,241,495,2],[5.0,251,522,2],[5.2,261,548,2],[5.4,271,574,2],[5.6,281,600,2],[5.8,291,626,2],[6.0,301,652,2],[6.2,311,678,2],[6.32,317,693,3],[6.4,321,702,3],[6.48,325,706,4],[6.6,331,707,4],[6.68,335,707,5],[6.8,341,707,5],[7.0,351,707,5],[7.2,361,707,5],[7.4,371,707,5],[7.6,381,707,5],[7.8,391,707,5],[8.0,401,707,5],[8.2,411,707,5],[8.4,421,707,5],[8.6,431,707,5],[8.8,441,707,5],[8.84,443,707,6],[8.88,445,708,7],[9.0,451,720,7],[9.2,461,745,7],[9.4,471,769,7],[9.6,481,794,7],[9.8,491,818,7],[10.0,501,843,7],[10.2,511,867,7],[10.4,521,892,7],[10.6,531,916,7],[10.8,541,941,7],[11.0,551,965,7],[11.2,561,990,7],[11.4,571,1015,7],[11.6,581,1039,7],[11.8,591,1064,7],[12.0,601,1088,7],[12.2,611,1113,7],[12.28,615,1122,8]],"decision_count":1151,"complete_s":12.28,"trace_sha256":"d43b5bca0251bb747d70c68de425babbcf3a2b90bd43c83e29bde672f48de0a9","wire_sha256":"b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d"},"occupied":{"run_id":"handoff-cell-b-bba9771d6421cd7f","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","SHELF_OCCUPIED",false,false,false,false]],"samples":[[0.0,1,0,0]],"decision_count":151,"complete_s":null,"trace_sha256":"70fb1858f2e111e191992d0c18675d1fe175bf3b5ecf7a502170f80522d0182f","wire_sha256":"92fde5278bf31d13d36dd742f9de08215ffd6cf0e48d9cec30a527732fd66ede"}}},"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
 <script id="deliveryEdition" data-pallet-sha256="8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7">
 /* The factory clock and the governor's route reply are recorded separately. */
 function fleetShiftLog(state, sourceMapHash) {
@@ -8728,11 +8775,19 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
   return {open,refresh,close};
 }
 
-/* Optical stock belongs to the floor layout. The Shipping F truck owns its live inventory. */
+/* The optical layout seeds a browser shift ledger. Shipping F owns its live inventory. */
 function createFactoryShelfDirectory(catalog, rack) {
   if (catalog?.schema !== "loadwise-factory-shelf-directory/1") throw Error("Missing factory shelf catalog");
-  const plans = [];
-  let serial = 0;
+  const plans = [], moves = [], stock = new Map(), reservations = new Map();
+  let serial = 0, moveSerial = 0;
+  function seedStock() {
+    stock.clear();
+    for (const bay of catalog.slots.filter(l=>l.category==="stock"&&l.contents)) {
+      stock.set(bay.id, {cargo_id:bay.cargo_id || "LOT/"+bay.id, contents:bay.contents,
+        size_m:bay.unit_size_m?.slice(), retention:bay.retention, mass_kg:bay.mass_kg ?? null, origin:bay.id});
+    }
+  }
+  seedStock();
   function locations() {
     const current = rack.snapshot();
     const shipping = [...current.slots, ...current.stands].map(loc => ({
@@ -8741,7 +8796,12 @@ function createFactoryShelfDirectory(catalog, rack) {
       category:loc.kind, contents:loc.contents, cargo_id:loc.cargo_id,
       mass_kg:loc.gross_mass_kg, reserved:loc.reserved_by, occupied:Boolean(loc.cargo_id)
     }));
-    return [...catalog.slots.map(loc => ({...loc, occupied:loc.category === "intake" ? null : Boolean(loc.contents)})), ...shipping];
+    const own = catalog.slots.map(loc => {
+      const unit=stock.get(loc.id);
+      return {...loc, contents:unit?.contents ?? null, cargo_id:unit?.cargo_id ?? null, mass_kg:unit?.mass_kg ?? null,
+        reserved:reservations.get(loc.id) ?? null, occupied:loc.category === "intake" ? null : Boolean(unit)};
+    });
+    return [...own, ...shipping];
   }
   function evaluate(from, to) {
     if (!from || !to) return {ok:false, reason:"Choose a pickup and a destination."};
@@ -8751,10 +8811,10 @@ function createFactoryShelfDirectory(catalog, rack) {
       return {...decision, mode:"workcell", reason:decision.ok ? "Browser reach truck · " + Math.ceil(decision.duration_s) + " simulated seconds." : decision.reason};
     }
     if (from.category === "intake") return {ok:false, reason:"Receiving A accepts deliveries. Choose stocked goods for pickup."};
-    if (from.reserved || to.reserved) return {ok:false, reason:"A Shipping F transfer has reserved this address."};
+    if (from.reserved || to.reserved) return {ok:false, reason:"A transfer has reserved this address."};
     if (!from.occupied) return {ok:false, reason:"The pickup bay is empty."};
     if (to.occupied) return {ok:false, reason:"The destination is occupied. Choose a vacant bay or a receiving point."};
-    if (plans.some(p => p.from === from.id || p.to === to.id)) return {ok:false, reason:"Your request list already includes this pickup or destination."};
+    if (plans.some(p => [p.from,p.to].some(id=>id===from.id || id===to.id))) return {ok:false, reason:"Your request list already includes this pickup or destination."};
     return {ok:true, mode:"request", reason:"Save for engineering review. Vehicle reach, load rating and transfer path require validation for this pair."};
   }
   function issue(fromId, toId) {
@@ -8769,9 +8829,57 @@ function createFactoryShelfDirectory(catalog, rack) {
     plans.push(ticket);
     return {...verdict, ticket};
   }
+  function inventoryCheck(from, to) {
+    if (from?.category!=="stock" || to?.category!=="stock")
+      return {ok:false,reason:"Use a stock bay in Parts storage, Packing or Outbound at both ends."};
+    const vacancy=evaluate(from,to);
+    if (!vacancy.ok) return vacancy;
+    const unit=stock.get(from.id), cap=to.support_size_m;
+    if (!unit?.retention || !to.retention || !Array.isArray(unit.size_m) || !Array.isArray(cap) ||
+        unit.size_m.length!==3 || cap.length!==3 || ![...unit.size_m,...cap].every(v=>Number.isFinite(v)&&v>0))
+      return {ok:false,reason:"Package dimensions or the receiving envelope are unavailable."};
+    if (unit.retention!==to.retention)
+      return {ok:false,reason:"Kraft rolls need a pair of chocks. Flat loads need a clear shelf surface."};
+    if (unit.size_m.some((axis,i)=>axis>cap[i]+1e-7))
+      return {ok:false,reason:"This load exceeds the centered width, depth or height of the selected bay."};
+    return {ok:true,reason:"Package fits the registered bay envelope."};
+  }
+  function reserveInventory(fromId, toId) {
+    const rows=locations();
+    const from=rows.find(l=>l.id===fromId), to=rows.find(l=>l.id===toId);
+    const verdict=inventoryCheck(from,to);
+    if (!verdict.ok) return verdict;
+    const move={id:"M"+(++moveSerial), from:from.id, to:to.id, unit:{...stock.get(from.id)},
+      status:"reserved", scope:"browser inventory shift", dispatch_authority:null};
+    reservations.set(from.id,move.id); reservations.set(to.id,move.id);
+    moves.push(move);
+    return {ok:true, move:structuredClone(move)};
+  }
+  function changeMove(id, action) {
+    const move=moves.find(m=>m.id===id);
+    if (!move || reservations.get(move.from)!==id || reservations.get(move.to)!==id)
+      return {ok:false, reason:"This move no longer owns both addresses."};
+    if (action==="pickup" && move.status==="reserved" && stock.get(move.from)?.cargo_id===move.unit.cargo_id) {
+      stock.delete(move.from);
+      move.status="in transit";
+    } else if (action==="place" && move.status==="in transit" && !stock.has(move.to)) {
+      stock.set(move.to,{...move.unit});
+      move.status="received";
+    } else if (action==="cancel" && move.status==="reserved") {
+      move.status="cancelled";
+    } else if (action==="return" && move.status==="in transit" && !stock.has(move.from)) {
+      stock.set(move.from,{...move.unit});
+      move.status="returned";
+    } else return {ok:false,reason:"This action does not match the current custody state."};
+    if (move.status!=="in transit") {
+      reservations.delete(move.from); reservations.delete(move.to);
+    }
+    return {ok:true,move:structuredClone(move)};
+  }
   return {locations, evaluate, issue, requests:()=>structuredClone(plans),
+    inventoryCheck, reserveInventory, changeMove, moves:()=>structuredClone(moves),
     remove(id) {const i=plans.findIndex(p=>p.id===id); if (i>=0) plans.splice(i,1);},
-    reset(){plans.length=0;}};
+    reset(){plans.length=0;moves.length=0;reservations.clear();seedStock();}};
 }
 
 function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sendPartsCase,showSection}) {
@@ -8789,9 +8897,13 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     <p class="fsScope" id="shelfDetail"></p><div class="fsLinks"><button type="button" id="shelfLocate">Locate bay on map</button>
       <button type="button" id="shelfSpecial"></button></div></section>
     <aside><h3>Transfer request</h3><dl><dt>Load</dt><dd id="shelfLoad"></dd><dt>Pickup height</dt><dd id="shelfPickHeight"></dd>
-      <dt>Delivery height</dt><dd id="shelfPlaceHeight"></dd></dl><button type="button" id="shelfIssue" aria-describedby="shelfReason"></button>
+      <dt>Delivery height</dt><dd id="shelfPlaceHeight"></dd></dl>
+      <div class="fsActions"><button type="button" id="shelfMove" hidden aria-describedby="shelfLedgerScope">Reserve inventory move</button>
+      <button type="button" id="shelfIssue" aria-describedby="shelfReason"></button></div>
+      <p class="fsScope" id="shelfLedgerScope" hidden>Browser inventory shift. Confirm each pickup and placement here. Truck reach, travel and shelf ratings have no physical validation for this pair.</p>
       <p id="shelfReason" role="status" aria-live="polite"></p></aside></div>
-    <footer><h3>Planned requests</h3><ol id="shelfRequests"></ol><p id="shelfNoRequests">No requests saved this shift.</p>
+    <footer><section id="shelfMovePanel" hidden><h3>Stock movements</h3><ol id="shelfMoves"></ol></section>
+      <h3>Planned requests</h3><ol id="shelfRequests"></ol><p id="shelfNoRequests">No requests saved this shift.</p>
       <button type="button" id="shelfDownload" hidden>Export requests</button></footer>`;
   document.body.append(dialog);
   const get=id=>dialog.querySelector("#"+id), zoneField=get("shelfZone"), rackField=get("shelfRack"), levelField=get("shelfLevel");
@@ -8845,14 +8957,37 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     get("shelfLoad").textContent=from?.contents ? from.contents+(from.mass_kg!=null?" · "+from.mass_kg+" kg gross":" · mass unverified") : "—";
     get("shelfPickHeight").textContent=height(from);get("shelfPlaceHeight").textContent=height(to);
     const verdict=model.evaluate(from,to);
+    const inventoryPair=from?.category==="stock" && to?.category==="stock";
+    get("shelfMove").hidden=!inventoryPair;get("shelfLedgerScope").hidden=!inventoryPair;
+    const fit=model.inventoryCheck(from,to);
+    get("shelfMove").disabled=!fit.ok;
     get("shelfIssue").textContent=verdict.mode==="workcell"?"Send reach truck":"Save transfer request";
-    get("shelfIssue").disabled=!verdict.ok;get("shelfReason").textContent=notice||verdict.reason;
+    get("shelfIssue").disabled=!verdict.ok;
+    get("shelfReason").textContent=notice||(inventoryPair && verdict.ok && !fit.ok ? fit.reason+" You can save a review request." : verdict.reason);
     const saved=model.requests();get("shelfNoRequests").hidden=Boolean(saved.length);get("shelfDownload").hidden=!saved.length;
     const log=get("shelfRequests"), logKey=saved.map(p=>p.id).join("|");
     if(log.dataset.ids!==logKey){
       log.replaceChildren(...saved.map(p=>{const li=document.createElement("li"),text=document.createElement("span"),del=document.createElement("button");
         text.textContent=p.from+" → "+p.to+" · Engineering review";del.type="button";del.textContent="Remove";del.dataset.removePlan=p.id;
         del.setAttribute("aria-label","Remove request "+p.id);li.append(text,del);return li;}));log.dataset.ids=logKey;
+    }
+    const movementList=model.moves(), movementLog=get("shelfMoves");
+    get("shelfMovePanel").hidden=!movementList.length;
+    const movementKey=movementList.map(m=>m.id+" "+m.status).join("|");
+    if(movementLog.dataset.key!==movementKey) {
+      movementLog.replaceChildren(...movementList.slice().reverse().map(m=>{
+        const row=document.createElement("li"), label=document.createElement("span"), actions=document.createElement("div");
+        label.textContent=m.id+" · "+m.unit.cargo_id+" · "+m.from+" → "+m.to+" · "+m.status;
+        const buttons=m.status==="reserved"?[["pickup","Confirm pickup"],["cancel","Cancel"]]:
+          m.status==="in transit"?[["place","Confirm placement"],["return","Return to pickup"]]:[];
+        for(const [action,title] of buttons) {
+          const button=document.createElement("button");button.type="button";button.textContent=title;
+          button.dataset.move=m.id;button.dataset.stockAction=action;button.setAttribute("aria-label",title+" · "+m.id);
+          actions.append(button);
+        }
+        row.append(label,actions);return row;
+      }));
+      movementLog.dataset.key=movementKey;
     }
   }
   function chooseEnd(next){intent=next;notice="";focusLocation(currentLocation(model.locations()));refresh();}
@@ -8864,6 +8999,20 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     if(intent==="from")fromId=cell.dataset.shelfBay;else toId=cell.dataset.shelfBay;
     notice="";refresh();};
   get("shelfRequests").onclick=e=>{const remove=e.target.closest("[data-remove-plan]");if(remove){model.remove(Number(remove.dataset.removePlan));notice="Request removed.";refresh();}};
+  get("shelfMove").onclick=()=>{
+    const result=model.reserveInventory(fromId,toId);
+    notice=result.ok ? result.move.id+" reserved. Confirm pickup under Stock movements." : result.reason;
+    refresh();
+    if(result.ok) get("shelfMoves").querySelector('[data-stock-action="pickup"]')?.focus();
+  };
+  get("shelfMoves").onclick=e=>{
+    const button=e.target.closest("[data-stock-action]");if(!button)return;
+    const result=model.changeMove(button.dataset.move,button.dataset.stockAction);
+    notice=result.ok?result.move.id+" · "+result.move.status+".":result.reason;
+    refresh();
+    const next=[...get("shelfMoves").querySelectorAll("[data-move]")].find(b=>b.dataset.move===button.dataset.move);
+    (next || get("shelfFrom")).focus({preventScroll:true});
+  };
   get("shelfIssue").onclick=()=>{
     if(fromId?.startsWith("F-")&&toId?.startsWith("F-"))activateShipping?.();
     const order=model.issue(fromId,toId);
@@ -8890,7 +9039,7 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     notice="";if(!dialog.open){opener=document.activeElement;dialog.showModal();get("factoryShelfTitle").focus({preventScroll:true});}
     refresh();
   }
-  return {open,close,refresh,requests:model.requests,reset(){model.reset();window.shippingRackMap.markLocation(null);
+  return {open,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
     fromId=toId=null;notice="";intent="from";refresh();}};
 }
 
@@ -9426,32 +9575,49 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
   const button = document.createElement("button");
   button.type = "button";
   button.id = "factoryControlButton";
-  button.textContent = "Place cargo";
+  button.textContent = "Factory orders";
   button.setAttribute("aria-haspopup","dialog");
   button.setAttribute("aria-controls","factoryWorkcellDesk");
   launch.prepend(button);
   const dialog = document.createElement("dialog");
   dialog.id = "factoryWorkcellDesk";
   dialog.setAttribute("aria-labelledby","factoryWorkcellTitle");
-  dialog.innerHTML = `<header class="workcellHeader"><div><p>Transfer court</p>
-    <h2 id="factoryWorkcellTitle">Place cargo</h2></div><button type="button" id="workcellClose" aria-label="Close placement controls">Close</button></header>
+  dialog.innerHTML = `<header class="workcellHeader"><div><p>LoadWise / Control room</p>
+    <h2 id="factoryWorkcellTitle">Factory orders</h2></div><button type="button" id="workcellClose" aria-label="Close placement controls">Close</button></header>
     <nav class="workcellNav" aria-label="Receiving equipment">
       <button type="button" data-workcell="floor">Factory floor</button>
       <button type="button" data-workcell="conveyor">Conveyor B</button>
-      <button type="button" data-workcell="rail">Freight shuttle</button>
+      <button type="button" data-workcell="receiving">Load cartons on RT1</button>
+      <button type="button" data-workcell="rail">Recorded shuttle</button>
     </nav><section data-workcell-panel="floor">
       <h3>Choose a receiving surface</h3><div class="workcellSurfaces">
       <button type="button" id="deliveryShelfDirectory"><strong>Storage shelf</strong><span>Choose rack, tier and bay</span></button>
       <button type="button" id="workcellTable"><strong>Receiving table</strong><span>Shipping F · pick a carton and stand</span></button>
       <button type="button" data-workcell="conveyor"><strong>Roller conveyor</strong><span>Production B · place and feed a case</span></button>
-      <button type="button" data-workcell="rail"><strong>Shuttle deck</strong><span>Central court · load a pallet position</span></button>
-      </div><h3>Departments</h3><div id="workcellZones"></div></section>
+      <button type="button" data-workcell="receiving"><strong>Shuttle deck</strong><span>Pick cartons and deck positions</span></button>
+      </div><h3>Departments</h3><div id="workcellZones"></div>
+      <details id="workcellTraffic"><summary>Shipping gate and route availability</summary>
+      <label>Gate state for new fleet orders <select id="workcellGate"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+      <p id="workcellGateState" role="status"></p></details></section>
     <section data-workcell-panel="conveyor" hidden><div class="workcellTransfer">
       <button type="button" id="workcellCaseDelivery">Deliver a parts case to B</button>
       <span id="workcellFleetReceipt" role="status"></span></div><div id="workcellBerth"></div><div id="workcellConveyor"></div></section>
-    <section data-workcell-panel="rail" hidden><div id="workcellRail"></div></section>`;
+    <section data-workcell-panel="receiving" hidden><div id="freightOrderMount"></div></section>
+    <section data-workcell-panel="rail" hidden><button type="button" data-workcell="receiving">Load shelf cartons with PT1</button>
+      <p id="freightOwnsDeck" hidden>The current freight order has reserved RT1. Finish the order and return the shuttle to West to operate the recorded trip.</p><div id="workcellRail"></div></section>`;
   document.body.append(dialog);
   const get = id => document.getElementById(id);
+  function syncGate(){
+    const gate=get("fleetDoor").value;
+    get("workcellGate").value=gate;
+    const routes=data.routes.filter(row=>row[3]===(gate==="open"));
+    get("workcellGateState").textContent=routes.length+" admitted vehicle–route combinations in the recorded "+gate+"-gate survey.";
+  }
+  get("workcellGate").onchange=()=>{
+    get("fleetDoor").value=get("workcellGate").value;
+    get("fleetDoor").dispatchEvent(new Event("change",{bubbles:true}));syncGate();
+  };
+  get("fleetDoor").addEventListener("change",syncGate);
   const activity=document.createElement("div");
   activity.id="workcellActivity";
   activity.setAttribute("aria-label","Equipment in this shift");
@@ -9460,11 +9626,24 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const b=document.createElement("button");
     b.type="button";b.textContent=label;b.onclick=()=>open(panel);activity.append(b);return b;
   }
-  const railActivity=activityButton("RT1 · West receiving","rail");
+  const railActivity=activityButton("RT1 · West receiving","receiving");
   const lineActivity=activityButton("Conveyor B · Ready","conveyor");
   const fields = {A:["parts-case","storage-low"],B:["parts-case","conveyor"],C:["scout-visit","service"],
     D:["loaded-pallet","packing"],E:["loaded-pallet","dispatch"],F:["loaded-pallet","shipping"]};
   const submitOrder = (type,destination) => {dialog.close();prepareOrder(type,destination);};
+  const zoneAction = zone=>{
+    if(["A","D","E"].includes(zone)){if(dialog.open)dialog.close();shelves.open(zone);}
+    else if(zone==="B")open("conveyor");
+    else if(zone==="F")open("receiving");
+    else if(zone==="C")submitOrder(...fields.C);
+    else open("floor");
+  };
+  const zoneButton=document.createElement("button");
+  zoneButton.type="button";zoneButton.id="workcellSectionAction";
+  const section=get("fleetSection");
+  function sectionLabel(){zoneButton.hidden=!section.value;zoneButton.textContent="Operate "+section.value;}
+  section.addEventListener("change",sectionLabel);sectionLabel();
+  zoneButton.onclick=()=>zoneAction(section.value);section.after(zoneButton);
   for(const d of data.departments) {
     const row=document.createElement("div"), name=document.createElement("strong");
     const focus=document.createElement("button"), order=document.createElement("button");
@@ -9473,14 +9652,19 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     focus.setAttribute("aria-label","View "+d.name+" on map");order.setAttribute("aria-label",order.textContent+" · "+d.name);
     focus.onclick=()=>{dialog.close();showSection(d.id);get("map").scrollIntoView({block:"center"});};
     order.onclick=()=>submitOrder(...fields[d.id]);
-    row.append(name,focus,order);get("workcellZones").append(row);
+    const specific=document.createElement("button");specific.type="button";
+    specific.textContent={A:"Shelf bays",B:"Run conveyor",C:"Assign Scout",D:"Supply racks",E:"Pallet racks",F:"Pick for shuttle"}[d.id];
+    specific.onclick=()=>zoneAction(d.id);
+    // C's service lane has a Scout task and no freight shelf.
+    if(d.id==="C")row.append(name,focus,specific);else row.append(name,focus,order,specific);
+    get("workcellZones").append(row);
   }
-  let rail, conveyor, lastRailState="", activePanel="floor", elapsed=0;
+  let rail, conveyor, freight, fetching, lastRailState="", activePanel="floor", elapsed=0;
   let receipts = new Set();
   const railMap = window.factoryRailMap;
   const berthRelease=installFactoryBerthRelease({mount:get("workcellBerth"),shift});
   function syncRail(s) {
-    if(!railMap||!s?.slots)return;
+    if(!railMap||!s?.slots||freight?.ownsDeck())return;
     const stamp=[s.case_id,s.time_s,s.at_berth,s.slots.map(p=>Number(p.loaded)).join("")].join("/");
     if(stamp===lastRailState)return;
     lastRailState=stamp;railMap.apply(s);
@@ -9496,17 +9680,44 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     if(!conveyor) conveyor=window.LoadWiseConveyor.mount(get("workcellConveyor"),data.conveyor);
     return conveyor;
   }
+  function loadFreight() {
+    if(freight){freight.paint();return;}
+    if(fetching)return;
+    const mount=get("freightOrderMount");
+    mount.textContent="Opening the loading cell…";
+    const ready=()=>{
+      try{
+        freight=window.mountFactoryFreightJobs(mount,{rack:window.shippingRackMap.rack,
+          activateRack:()=>window.shippingRackMap.activate(),legacyState:()=>makeRail().state(),
+          onMap:s=>{railMap.apply(s);lastRailState="";
+            const value="RT1 · "+(s.at_berth||"in transit")+" · "+Number(s.slots.reduce((m,p)=>m+p.mass_kg,0).toFixed(1))+" kg";
+            if(railActivity.textContent!==value)railActivity.textContent=value;
+          }});
+        freight.paint();
+      }catch(err){mount.textContent="Loading cell unavailable. "+err.message;}
+    };
+    if(window.mountFactoryFreightJobs){ready();return;}
+    fetching=document.createElement("script");fetching.src="factory-freight.js";
+    fetching.onload=()=>{fetching=null;ready();};
+    fetching.onerror=()=>{fetching.remove();fetching=null;mount.textContent="The loading cell could not be opened. ";
+      const retry=document.createElement("button");retry.textContent="Retry";retry.onclick=loadFreight;mount.append(retry);};
+    document.head.append(fetching);
+  }
   function show(panel) {
-    if(!["floor","rail","conveyor"].includes(panel))panel="floor";
+    if(!["floor","rail","conveyor","receiving"].includes(panel))panel="floor";
     activePanel=panel;
     if(panel==="rail")makeRail();
     if(panel==="conveyor"){makeConveyor();berthRelease.refresh();}
     for(const node of dialog.querySelectorAll("[data-workcell-panel]"))node.hidden=node.dataset.workcellPanel!==panel;
+    if(panel==="receiving")loadFreight();
+    if(panel==="rail"){get("workcellRail").inert=Boolean(freight?.ownsDeck());get("freightOwnsDeck").hidden=!freight?.ownsDeck();}
+    if(panel==="floor")syncGate();
     for(const tab of dialog.querySelectorAll(".workcellNav button"))tab.setAttribute("aria-pressed",String(tab.dataset.workcell===panel));
   }
   function open(panel="floor") {
     show(panel);
     if(!dialog.open) dialog.showModal();
+    if(panel==="receiving")freight?.paint();
     dialog.querySelector('.workcellNav [aria-pressed="true"]').focus({preventScroll:true});
   }
   button.onclick=()=>open();
@@ -9518,7 +9729,7 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
   // In fleet mode the shuttle pin opens the operating deck. The independent commissioning replay keeps its own controls.
   get("railPin").addEventListener("click",e=>{
     if(document.body.dataset.fleet!=="true")return;
-    e.stopImmediatePropagation();open("rail");
+    e.stopImmediatePropagation();open(rail?.state().loaded || rail?.state().active?"rail":"receiving");
   },{capture:true});
   function receiveCase(cargo) {
     if(receipts.has(cargo.order))return false;
@@ -9529,12 +9740,13 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     return true;
   }
   makeRail();
-  return {open,receiveCase,resyncRail(){lastRailState="";syncRail(rail.state());},advance(dt){
+  return {open,receiveCase,resyncRail(){lastRailState="";if(freight?.ownsDeck())railMap.apply(freight.snapshot().deck);else syncRail(rail.state());},advance(dt){
     elapsed+=dt;
     if(elapsed<.10)return;
     const seconds=elapsed;elapsed=0;
     if(activePanel==="conveyor"&&dialog.open)berthRelease.refresh();
     if(rail){rail.update(seconds);syncRail(rail.state());}
+    if(freight){freight.advance(seconds);}
     if(conveyor) {
       if(conveyor.snapshot().active)conveyor.advance(seconds);
       const s=conveyor.snapshot(),label="Conveyor B · "+s.phase+(s.receiver?" · "+s.receiver:"");
@@ -9542,11 +9754,11 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     }
   },reset(){
     elapsed=0;receipts.clear();lastRailState="";
-    rail?.reset();
+    freight?.reset();rail?.reset();
     if(conveyor){conveyor.destroy();conveyor=null;if(activePanel==="conveyor")makeConveyor();}
     lineActivity.textContent="Conveyor B · Ready";get("workcellFleetReceipt").textContent="";shelves.reset();
-  },inspection(){return {rail:rail?.state()??null,conveyor:conveyor?.snapshot()??null,
-    received_orders:[...receipts],shelf_requests:shelves.requests()};}};
+  },inspection(){return {rail:freight?.ownsDeck()?freight.snapshot().deck:rail?.state()??null,conveyor:conveyor?.snapshot()??null,
+    freight_orders:freight?.snapshot()??null,received_orders:[...receipts],shelf_requests:shelves.requests(),shelf_moves:shelves.moves?.()??[]};}};
 }
 
 /* Task controls for the same running fleet. The original desk owns every order and receipt. */
@@ -9676,7 +9888,7 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     }
     $("deliveryLoad").add(new Option("Rack transfer · Shipping F…", "rack-transfer"));
     const equipmentTasks = new Map([["shelves","Choose shelf, tier & bay…"],["conveyor","Place on conveyor…"],
-      ["rail","Load the court shuttle…"]]);
+      ["receiving","Load shelf cartons on the shuttle…"],["rail","Replay a recorded shuttle trip…"]]);
     const equipmentGroup = document.createElement("optgroup");
     equipmentGroup.label = "Placement workcells";
     for (const [key,label] of equipmentTasks) equipmentGroup.append(new Option(label,"plant-"+key));

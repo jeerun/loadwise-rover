@@ -35,6 +35,7 @@ function createRackSlotOrders(items, plan, catalog) {
     gross_mass_kg:plan.carton_mass_kg+plan.pallet_mass_kg};
   const locations = new Map(), parcels = new Map(), tierHeadroom = new Map(), listeners = new Set();
   const phases = ["approach","lift","carry","lower"];
+  const freightClaims = new Map(), handedOff = new Set();
   let clock=0, serial=0, revision=0, active=null, jobs=[];
 
   for (const item of items) {
@@ -81,7 +82,7 @@ function createRackSlotOrders(items, plan, catalog) {
   }
   function describePlace(place) {
     const actual=parcels.get(place.cargo_id);
-    return {...copy(place),...(actual?.load||emptyLoad),bottom_m:place.height_m+palletHeight,
+    return {...copy(place),...(actual?.load||emptyLoad),reserved_by:place.reserved_by || freightClaims.get(place.id) || null,bottom_m:place.height_m+palletHeight,
       center_xyz_m:cartonCenter(place,{size_m:place.size_m}),
       cargo_center_xyz_m:actual?cartonCenter(place,actual):null,
       cargo_size_m:actual?[...actual.size_m]:null};
@@ -100,7 +101,7 @@ function createRackSlotOrders(items, plan, catalog) {
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
     if(from===to) return deny("address","Choose two different locations.");
     if(from.kind==="stand"&&to.kind==="stand") return deny("handling","Choose a shelf bay for at least one end of the transfer.");
-    if(from.reserved_by||to.reserved_by) return deny("reserved","A transfer already has this location reserved.");
+    if(from.reserved_by||to.reserved_by||freightClaims.has(fromId)||freightClaims.has(toId)) return deny("reserved","A transfer already has this location reserved.");
     if(active) return deny("busy","The reach truck is handling another load.");
     if(!from.cargo_id) return deny("empty","The pickup location is empty.");
     if(to.cargo_id) return deny("occupied","The destination is occupied. Choose an empty location.");
@@ -217,7 +218,7 @@ function createRackSlotOrders(items, plan, catalog) {
       vehicle_xy_m:executing?executing.vehicle_xy_m:[...rest.xy],mast_m:executing?executing.mast_m:rest.mast,
       vehicle_heading_rad:Math.PI/2,
       slots:places.filter(p=>p.kind==="slot"),stands:places.filter(p=>p.kind==="stand"),
-      jobs:history,active:executing,completed:history.filter(j=>j.status==="completed").length};
+      freight_handoffs:[...handedOff],jobs:history,active:executing,completed:history.filter(j=>j.status==="completed").length};
   }
   function notify() {
     if(listeners.size){const state=snapshot();for(const listener of listeners)listener(state);}
@@ -240,6 +241,7 @@ function createRackSlotOrders(items, plan, catalog) {
     if(active.picked_s!==null)return deny("aboard","The load is aboard. Finish the transfer at its reserved destination.");
     locations.get(active.from).reserved_by=null;
     locations.get(active.to).reserved_by=null;
+    if(active.freight_ticket)freightClaims.set(active.from,active.freight_ticket);
     const pose=sampleAt(active,clock);rest={xy:pose.xy,mast:pose.mast};
     active.status="cancelled";active.cancelled_s=clock;active=null;revision++;notify();
     return {ok:true,reason:""};
@@ -263,6 +265,7 @@ function createRackSlotOrders(items, plan, catalog) {
     notify();
   }
   function reset() {
+    freightClaims.clear();handedOff.clear();
     clock=0;active=null;jobs=[];rest=copy(home);revision++;
     for(const place of locations.values()){place.cargo_id=place.initial_cargo_id;place.reserved_by=null;}
     notify();
@@ -272,6 +275,37 @@ function createRackSlotOrders(items, plan, catalog) {
     listeners.add(callback);
     return ()=>listeners.delete(callback);
   }
-  return {preview,submit,cancel,update,reset,snapshot,subscribe,
+  // Reserve an actual stand and all selected source addresses as one order. The
+  // reach truck still executes its ordinary shelf-to-stand trajectory for each pick.
+  function reserveFreight(ids, ticket) {
+    const rows=ids.map(id=>[...locations.values()].find(p=>p.cargo_id===id));
+    if(!ticket || active || freightClaims.size || !ids.length || new Set(ids).size!==ids.length ||
+      rows.some(p=>!p || p.reserved_by || p.kind!=="slot")) return deny("busy","Select available rack cartons and wait for the reach truck.");
+    const stand=[...locations.values()].find(p=>p.kind==="stand" && !p.cargo_id && !p.reserved_by &&
+      rows.every(row=>fits(p,parcels.get(row.cargo_id)) && fits(row,parcels.get(row.cargo_id))));
+    if(!stand)return deny("stand","No compatible transfer stand is free.");
+    for(const p of [...rows,stand])freightClaims.set(p.id,ticket);
+    revision++;notify();return {ok:true,stand:stand.id};
+  }
+  function retrieveFreight(id, stand, ticket) {
+    const from=[...locations.values()].find(p=>p.kind==="slot" && p.cargo_id===id);
+    if(!from || !ticket || freightClaims.get(from.id)!==ticket || freightClaims.get(stand)!==ticket)
+      return deny("reservation","Freight reservation changed.");
+    freightClaims.delete(from.id);freightClaims.delete(stand);
+    let result;
+    try {result=submit(vehicle,from.id,stand);if(result.ok)active.freight_ticket=ticket;}
+    finally {freightClaims.set(stand,ticket);if(!result?.ok)freightClaims.set(from.id,ticket);}
+    return result;
+  }
+  function takeFreight(id, stand, ticket) {
+    const place=locations.get(stand);
+    if(!ticket || freightClaims.get(stand)!==ticket || place?.cargo_id!==id || place.reserved_by)return false;
+    place.cargo_id=null;handedOff.add(id);revision++;notify();return true;
+  }
+  function releaseFreight(ticket) {
+    for(const [id,owner] of freightClaims)if(owner===ticket)freightClaims.delete(id);
+    revision++;notify();
+  }
+  return {preview,submit,cancel,update,reset,snapshot,subscribe,reserveFreight,retrieveFreight,takeFreight,releaseFreight,
     get revision(){return revision;}, get busy(){return active!==null;}};
 }

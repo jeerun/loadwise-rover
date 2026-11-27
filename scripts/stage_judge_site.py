@@ -175,6 +175,15 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                 from scripts.judge_fleet_orders import compact_page
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
+                if b"factory-freight.js" in orders_app:
+                    from operator_ui.export_freight_orders import ASSET, render as freight_asset
+                    from operator_ui.export_roller_commands import render as roller_commands
+                    files["submission/factory-freight.js"]=ASSET.read_bytes()
+                    need(files["submission/factory-freight.js"]==freight_asset(),"Regenerate west receiving controls")
+                    roller="submission/Roller-Commands.html"
+                    files[roller]=(ROOT/roller).read_bytes()
+                    rendered=roller_commands()
+                    need(files[roller]==(rendered.encode() if isinstance(rendered,str) else rendered),"Regenerate the native roller replay")
                 files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits())
                 turn_plot="results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
                 if turn_plot.encode() in orders_app:
@@ -457,6 +466,16 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     if orders_page in files:
         need(len(files[orders_page])<=192*1024,"Unexpected public delivery extension size")
         core_bytes-=len(files[orders_page])
+    if "submission/factory-freight.js" in files:
+        # The operator loads the cell from a button. The native replay is a
+        # separate document opened from its evidence link, like the picking film.
+        cell=files["submission/factory-freight.js"]
+        commands=files["submission/Roller-Commands.html"]
+        need(len(cell)<=64*1024 and len(commands)<=160*1024 and
+             b'createElement("script");fetching.src="factory-freight.js"' in orders_app and
+             b'src="factory-freight.js"' not in orders_app.split(b'<script id="deliveryEdition"')[0] and
+             b'href="Roller-Commands.html"' in cell,"Unexpected on-demand freight resources")
+        core_bytes-=len(cell)+len(commands)
     mobile_pick = "submission/Twin-Mobile-Pick.html"
     if mobile_pick in files:
         # Loading the map or the landing never downloads these 5,000 paired observations.

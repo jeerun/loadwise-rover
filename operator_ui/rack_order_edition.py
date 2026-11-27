@@ -57,11 +57,18 @@ def rack_map_edits():
             'requesting.clear();window.factoryWorkcells?.reset();window.shippingRackMap.reset();rackStock?.reset();model.reset();',
         'window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,':
             'window.factoryRailMap={record,apply(state){if(active)return;'
-            'if(state.case_id&&allCases[state.case_id]){key=state.case_id;selectTime(state.time_s);paint();}'
-            'else{key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}'
-            'layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);});'
-            '},restore(){for(const unit of layers.cargoUnits)unit.visible=true;}};\n'
-            '  window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,',
+            'if(state.scope==="browser freight"){browserPose=[state.x_m,state.y_m,0];layers.setState({x_m:state.x_m,car_pose:browserPose,v_mps:state.speed_m_s});}'
+            'else if(state.case_id&&allCases[state.case_id]){browserPose=null;key=state.case_id;selectTime(state.time_s);paint();}'
+            'else{browserPose=null;key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}'
+            'layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);'
+            'window.paintFactoryFreightUnit?.(T,unit,state.slots[i],spec.car.deck_top_m);});'
+            '},restore(){browserPose=null;for(const unit of layers.cargoUnits){unit.visible=true;'
+            'window.paintFactoryFreightUnit?.(T,unit,null,spec.car.deck_top_m);}}};\n'
+            '  window.squareRailInspection=()=>browserPose?{active,visible,mode:"browser freight",x_m:browserPose[0],y_m:browserPose[1],'
+            'command_m_s:null,seq:null,run_id:null,source_sha256:null,mesh:layers.inspection()}:'
+            '({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,',
+        'const carPose=()=>[currentX(),value(sample,"y_m")??spec.track.center_y_m,value(sample,"yaw_rad")??0];':
+            'let browserPose=null;const carPose=()=>browserPose||[currentX(),value(sample,"y_m")??spec.track.center_y_m,value(sample,"yaw_rad")??0];',
         'if(active)return;active=true;panel.hidden=false;document.body.dataset.rail="true";':
             'if(active)return;window.factoryRailMap?.restore();active=true;panel.hidden=false;document.body.dataset.rail="true";',
         'for(const p of d.pallets)rotated(...p.offset_xy_m,...p.size_xy_m,body,':

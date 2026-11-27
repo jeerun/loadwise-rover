@@ -17,8 +17,9 @@ const pageData=await readFile(page);
 const hasShippingPick=pageData.includes('id="item-shipping-pick"');
 const hasForklift=pageData.includes('id="item-shipping-forklift"');
 const hasMatrix=pageData.includes('id="item-shipping-pallet-matrix"');
+const hasRoller=pageData.includes('id="item-rail-roller-zones"');
 const fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
-const edition=hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
+const edition=hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
 const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+edition));
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const pageHash=sha(pageData),fleetHash=sha(await readFile(fleet));
@@ -46,6 +47,20 @@ async function verify(r){
   const twin=await sourceJSON("results/endurance-v2/twin-forklift/report.json");
   const measures=[["factory-routes",[route.counts.ADMIT,route.counts.HOLD]],
                  ["twin-lifts",[twin.cases.native.longest_simultaneous_loaded_ascent_s]]];
+  if(hasRoller){
+    const folder="results/endurance-v2/freight-berth/roller-zones/";
+    const receipt=await sourceJSON(folder+"native.json");
+    const mixed=receipt.cases.three_cartons_on_freight_carriers;
+    const audit=(await sourceJSON(folder+"audit.json")).three_cartons_on_freight_carriers;
+    const wire=gunzipSync(await readFile(folder+mixed.journal)).toString().trim().split("\n").map(line=>JSON.parse(line));
+    const secured=wire.find(([input,reply])=>input.split(" ")[2]==="2"&&reply.split(" ")[2]==="SECURED");
+    const expected={command:secured[1],observation:secured[0],journal_sha256:mixed.sha256,
+      elf_sha256:receipt.guest_elf_sha256,model:receipt.build.model,back:"Fleet-Orders.html?workcell=receiving",
+      page_sha256:sha(await readFile("submission/Roller-Commands.html"))};
+    measures.push(["rail-roller-zones",[...audit.secured.map(unit=>unit.gross_kg),wire.length,audit.max_speed_mps,
+      Object.values(audit.refusals).reduce((total,count)=>total+count,0)]]);
+    for(const [label] of labels)assert.deepEqual(r.views[label].roller_zones,expected);
+  }
   if(hasShippingPick){
     const pick=await sourceJSON("results/endurance-v2/shipping-pick/report.json");
     const linkedPageHash=sha(await readFile("submission/Shipping-Pick.html"));
@@ -208,6 +223,20 @@ if(checking){
         const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
         const run_ids=await evaluate(`[...new Set([...document.querySelectorAll('script[type="application/json"]')].flatMap(s=>s.textContent.match(/(?:mobile|pallet)-pick-[0-9a-f]{16}/g)||[]))].sort()`);
         r.views[label].shipping_forklift={run_ids,page_sha256:linked.application_html_sha256};
+      }
+      if(hasRoller){
+        await cdp("Page.navigate",{url:target});
+        await until(()=>evaluate("!!document.querySelector('#item-rail-roller-zones a.replay')"),"roller controller entry");
+        await activate("#item-rail-roller-zones a.replay");
+        await until(()=>evaluate("document.getElementById('reply')?.textContent.startsWith('LWZONE1 ')"),"native roller replay");
+        await activate("#moves button[data-bay='2']");
+        const {frameTree:{frame}}=await cdp("Page.getResourceTree");
+        const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
+        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        const selected=await evaluate(`(()=>{const t=id=>document.getElementById(id).textContent;return {
+          command:t('reply'),observation:t('request'),journal_sha256:t('journal'),elf_sha256:t('elf'),
+          model:t('model'),back:document.getElementById('home').getAttribute('href')};})()`);
+        r.views[label].roller_zones={...selected,page_sha256:linked.application_html_sha256};
       }
       if(hasMatrix){
         await cdp("Page.navigate",{url:target});

@@ -45,6 +45,33 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,onEvent,info})=>{
     assert.equal(await evaluate("document.querySelectorAll('#workcellZones>div').length"),6);
     assert.equal(await evaluate("document.querySelector('#factoryWorkcellDesk').scrollWidth>document.querySelector('#factoryWorkcellDesk').clientWidth+1"),false);
     const floor=await screenshot(name+"-placement");
+    const departments={};
+    const loads=["parts-case","parts-case","scout-visit","loaded-pallet","loaded-pallet","loaded-pallet"];
+    const targets=["storage-low","conveyor","service","packing","dispatch","shipping"];
+    for(const [idx,zone] of [..."ABCDEF"].entries()){
+      const row="#workcellZones>div:nth-child("+(idx+1)+")";
+      await tap(row+" button:first-of-type",touch);
+      assert.equal(await evaluate("fleetSection.value"),zone);await tap("#factoryControlButton",touch);
+      if(zone!=="C"){
+        await tap(row+" button:nth-of-type(2)",touch);
+        assert.deepEqual(await evaluate("[deliveryLoad.value,deliveryTo.value]"),[loads[idx],targets[idx]]);
+        await tap("#factoryControlButton",touch);
+      }
+      await tap(row+" button:last-of-type",touch);
+      if(["A","D","E"].includes(zone)){
+        assert.equal(await evaluate("factoryShelfDesk.open && shelfZone.value"),zone);await tap("#shelfClose",touch);
+      }else if(zone==="C"){
+        assert.deepEqual(await evaluate("[deliveryLoad.value,deliveryTo.value]"),[loads[idx],targets[idx]]);
+      }else{
+        const panel=zone==="B"?"conveyor":"receiving";
+        assert.equal(await evaluate("document.querySelector('[data-workcell-panel=\""+panel+"\"]').hidden"),false);
+        if(zone==="F")await until(()=>evaluate("Boolean(document.querySelector('#freightOrderMount [data-go]'))"),"F freight cell");
+        await tap("#workcellClose",touch);
+      }
+      departments[zone]={target:targets[idx],load:loads[idx],
+        operation:{A:"stock ledger",B:"case conveyor",C:"Scout route",D:"stock ledger",E:"stock ledger",F:"freight pickup"}[zone]};
+      await tap("#factoryControlButton",touch);
+    }
     await tap("#workcellTable",touch);
     assert.equal(await evaluate("rackSlotDesk.open && rackSlotStands.querySelectorAll('button').length"),2);
     await tap("#rackSlotClose",touch);await tap("#factoryControlButton",touch);
@@ -74,7 +101,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,onEvent,info})=>{
     await tap("#factoryControlButton",touch);await tap('.workcellNav [data-workcell="rail"]',touch);
     await tap('#rtAction[data-action="unload"]',touch);
     assert.equal(await evaluate("squareRailInspection().mesh.loaded_positions.length"),2);
-    receipt.views[name]={width,height,touch_emulated:touch,joined,manifest:{slots:manifest.slots,checks:manifest.stowage},arrival:{seq:arrival.seq,time_s:arrival.time_s,
+    receipt.views[name]={width,height,touch_emulated:touch,departments,joined,manifest:{slots:manifest.slots,checks:manifest.stowage},arrival:{seq:arrival.seq,time_s:arrival.time_s,
       command_m_s:arrival.command_m_s,at_berth:arrival.at_berth,release_permit:arrival.release_permit},
       screenshots:{[name+"-placement.jpg"]:floor,[name+"-stowage.jpg"]:stowage}};
     assert.deepEqual(exceptions,[]);

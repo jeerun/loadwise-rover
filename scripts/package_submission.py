@@ -583,6 +583,15 @@ def expanded_assets(archive,prefix=""):
         studio_code+=("submission/Pallet-Fleet.html","operator_ui/export_pallet_fleet.py",
                       "operator_ui/static/pallet_fleet.js","operator_ui/check_pallet_fleet.mjs")
     if prefix+"submission/Fleet-Orders.html" in archive.namelist():
+        if b"factory-freight.js" in archive.read(prefix+"submission/Fleet-Orders.html"):
+            studio_code+=("submission/factory-freight.js","submission/Roller-Commands.html",
+                          "operator_ui/export_freight_orders.py","operator_ui/export_roller_commands.py",
+                          "operator_ui/static/factory_freight_jobs.js","operator_ui/static/factory_freight_jobs.css",
+                          "operator_ui/static/rail_loading_sequence.js","operator_ui/static/rail_loading_visual.js",
+                          "operator_ui/static/rail_loading_visual.css","operator_ui/static/roller_commands.html",
+                          "operator_ui/check_factory_freight_orders.mjs","operator_ui/check_roller_commands.mjs",
+                          "operator_ui/check_rail_loading_sequence.mjs",
+                          "runtime/rail_loading_zones.cpp","runtime/rail_loading_zones.py","runtime/check_rail_loading_zones.py")
         if b"Shipping-Turn-Evidence.html" in archive.read(prefix+"submission/Fleet-Orders.html"):
             studio_code+=("submission/Shipping-Turn-Evidence.html", "operator_ui/static/shipping_turn_evidence.html",
                           "operator_ui/export_shipping_turn_evidence.py", "operator_ui/shipping_turn_evidence.py",
@@ -1096,6 +1105,8 @@ def recommended_film(files):
 
 
 def coverage_receipt_folder(page):
+    if b'id="item-rail-roller-zones"' in page:
+        return "qnx-coverage/roller-zones/"
     if b'id="item-shipping-pallet-matrix"' in page:
         return "qnx-coverage/pallet-rack/"
     if b'id="item-shipping-forklift"' in page:

@@ -1,8 +1,16 @@
-/* Optical stock belongs to the floor layout. The Shipping F truck owns its live inventory. */
+/* The optical layout seeds a browser shift ledger. Shipping F owns its live inventory. */
 function createFactoryShelfDirectory(catalog, rack) {
   if (catalog?.schema !== "loadwise-factory-shelf-directory/1") throw Error("Missing factory shelf catalog");
-  const plans = [];
-  let serial = 0;
+  const plans = [], moves = [], stock = new Map(), reservations = new Map();
+  let serial = 0, moveSerial = 0;
+  function seedStock() {
+    stock.clear();
+    for (const bay of catalog.slots.filter(l=>l.category==="stock"&&l.contents)) {
+      stock.set(bay.id, {cargo_id:bay.cargo_id || "LOT/"+bay.id, contents:bay.contents,
+        size_m:bay.unit_size_m?.slice(), retention:bay.retention, mass_kg:bay.mass_kg ?? null, origin:bay.id});
+    }
+  }
+  seedStock();
   function locations() {
     const current = rack.snapshot();
     const shipping = [...current.slots, ...current.stands].map(loc => ({
@@ -11,7 +19,12 @@ function createFactoryShelfDirectory(catalog, rack) {
       category:loc.kind, contents:loc.contents, cargo_id:loc.cargo_id,
       mass_kg:loc.gross_mass_kg, reserved:loc.reserved_by, occupied:Boolean(loc.cargo_id)
     }));
-    return [...catalog.slots.map(loc => ({...loc, occupied:loc.category === "intake" ? null : Boolean(loc.contents)})), ...shipping];
+    const own = catalog.slots.map(loc => {
+      const unit=stock.get(loc.id);
+      return {...loc, contents:unit?.contents ?? null, cargo_id:unit?.cargo_id ?? null, mass_kg:unit?.mass_kg ?? null,
+        reserved:reservations.get(loc.id) ?? null, occupied:loc.category === "intake" ? null : Boolean(unit)};
+    });
+    return [...own, ...shipping];
   }
   function evaluate(from, to) {
     if (!from || !to) return {ok:false, reason:"Choose a pickup and a destination."};
@@ -21,10 +34,10 @@ function createFactoryShelfDirectory(catalog, rack) {
       return {...decision, mode:"workcell", reason:decision.ok ? "Browser reach truck · " + Math.ceil(decision.duration_s) + " simulated seconds." : decision.reason};
     }
     if (from.category === "intake") return {ok:false, reason:"Receiving A accepts deliveries. Choose stocked goods for pickup."};
-    if (from.reserved || to.reserved) return {ok:false, reason:"A Shipping F transfer has reserved this address."};
+    if (from.reserved || to.reserved) return {ok:false, reason:"A transfer has reserved this address."};
     if (!from.occupied) return {ok:false, reason:"The pickup bay is empty."};
     if (to.occupied) return {ok:false, reason:"The destination is occupied. Choose a vacant bay or a receiving point."};
-    if (plans.some(p => p.from === from.id || p.to === to.id)) return {ok:false, reason:"Your request list already includes this pickup or destination."};
+    if (plans.some(p => [p.from,p.to].some(id=>id===from.id || id===to.id))) return {ok:false, reason:"Your request list already includes this pickup or destination."};
     return {ok:true, mode:"request", reason:"Save for engineering review. Vehicle reach, load rating and transfer path require validation for this pair."};
   }
   function issue(fromId, toId) {
@@ -39,9 +52,57 @@ function createFactoryShelfDirectory(catalog, rack) {
     plans.push(ticket);
     return {...verdict, ticket};
   }
+  function inventoryCheck(from, to) {
+    if (from?.category!=="stock" || to?.category!=="stock")
+      return {ok:false,reason:"Use a stock bay in Parts storage, Packing or Outbound at both ends."};
+    const vacancy=evaluate(from,to);
+    if (!vacancy.ok) return vacancy;
+    const unit=stock.get(from.id), cap=to.support_size_m;
+    if (!unit?.retention || !to.retention || !Array.isArray(unit.size_m) || !Array.isArray(cap) ||
+        unit.size_m.length!==3 || cap.length!==3 || ![...unit.size_m,...cap].every(v=>Number.isFinite(v)&&v>0))
+      return {ok:false,reason:"Package dimensions or the receiving envelope are unavailable."};
+    if (unit.retention!==to.retention)
+      return {ok:false,reason:"Kraft rolls need a pair of chocks. Flat loads need a clear shelf surface."};
+    if (unit.size_m.some((axis,i)=>axis>cap[i]+1e-7))
+      return {ok:false,reason:"This load exceeds the centered width, depth or height of the selected bay."};
+    return {ok:true,reason:"Package fits the registered bay envelope."};
+  }
+  function reserveInventory(fromId, toId) {
+    const rows=locations();
+    const from=rows.find(l=>l.id===fromId), to=rows.find(l=>l.id===toId);
+    const verdict=inventoryCheck(from,to);
+    if (!verdict.ok) return verdict;
+    const move={id:"M"+(++moveSerial), from:from.id, to:to.id, unit:{...stock.get(from.id)},
+      status:"reserved", scope:"browser inventory shift", dispatch_authority:null};
+    reservations.set(from.id,move.id); reservations.set(to.id,move.id);
+    moves.push(move);
+    return {ok:true, move:structuredClone(move)};
+  }
+  function changeMove(id, action) {
+    const move=moves.find(m=>m.id===id);
+    if (!move || reservations.get(move.from)!==id || reservations.get(move.to)!==id)
+      return {ok:false, reason:"This move no longer owns both addresses."};
+    if (action==="pickup" && move.status==="reserved" && stock.get(move.from)?.cargo_id===move.unit.cargo_id) {
+      stock.delete(move.from);
+      move.status="in transit";
+    } else if (action==="place" && move.status==="in transit" && !stock.has(move.to)) {
+      stock.set(move.to,{...move.unit});
+      move.status="received";
+    } else if (action==="cancel" && move.status==="reserved") {
+      move.status="cancelled";
+    } else if (action==="return" && move.status==="in transit" && !stock.has(move.from)) {
+      stock.set(move.from,{...move.unit});
+      move.status="returned";
+    } else return {ok:false,reason:"This action does not match the current custody state."};
+    if (move.status!=="in transit") {
+      reservations.delete(move.from); reservations.delete(move.to);
+    }
+    return {ok:true,move:structuredClone(move)};
+  }
   return {locations, evaluate, issue, requests:()=>structuredClone(plans),
+    inventoryCheck, reserveInventory, changeMove, moves:()=>structuredClone(moves),
     remove(id) {const i=plans.findIndex(p=>p.id===id); if (i>=0) plans.splice(i,1);},
-    reset(){plans.length=0;}};
+    reset(){plans.length=0;moves.length=0;reservations.clear();seedStock();}};
 }
 
 function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sendPartsCase,showSection}) {
@@ -59,9 +120,13 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     <p class="fsScope" id="shelfDetail"></p><div class="fsLinks"><button type="button" id="shelfLocate">Locate bay on map</button>
       <button type="button" id="shelfSpecial"></button></div></section>
     <aside><h3>Transfer request</h3><dl><dt>Load</dt><dd id="shelfLoad"></dd><dt>Pickup height</dt><dd id="shelfPickHeight"></dd>
-      <dt>Delivery height</dt><dd id="shelfPlaceHeight"></dd></dl><button type="button" id="shelfIssue" aria-describedby="shelfReason"></button>
+      <dt>Delivery height</dt><dd id="shelfPlaceHeight"></dd></dl>
+      <div class="fsActions"><button type="button" id="shelfMove" hidden aria-describedby="shelfLedgerScope">Reserve inventory move</button>
+      <button type="button" id="shelfIssue" aria-describedby="shelfReason"></button></div>
+      <p class="fsScope" id="shelfLedgerScope" hidden>Browser inventory shift. Confirm each pickup and placement here. Truck reach, travel and shelf ratings have no physical validation for this pair.</p>
       <p id="shelfReason" role="status" aria-live="polite"></p></aside></div>
-    <footer><h3>Planned requests</h3><ol id="shelfRequests"></ol><p id="shelfNoRequests">No requests saved this shift.</p>
+    <footer><section id="shelfMovePanel" hidden><h3>Stock movements</h3><ol id="shelfMoves"></ol></section>
+      <h3>Planned requests</h3><ol id="shelfRequests"></ol><p id="shelfNoRequests">No requests saved this shift.</p>
       <button type="button" id="shelfDownload" hidden>Export requests</button></footer>`;
   document.body.append(dialog);
   const get=id=>dialog.querySelector("#"+id), zoneField=get("shelfZone"), rackField=get("shelfRack"), levelField=get("shelfLevel");
@@ -115,14 +180,37 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     get("shelfLoad").textContent=from?.contents ? from.contents+(from.mass_kg!=null?" · "+from.mass_kg+" kg gross":" · mass unverified") : "—";
     get("shelfPickHeight").textContent=height(from);get("shelfPlaceHeight").textContent=height(to);
     const verdict=model.evaluate(from,to);
+    const inventoryPair=from?.category==="stock" && to?.category==="stock";
+    get("shelfMove").hidden=!inventoryPair;get("shelfLedgerScope").hidden=!inventoryPair;
+    const fit=model.inventoryCheck(from,to);
+    get("shelfMove").disabled=!fit.ok;
     get("shelfIssue").textContent=verdict.mode==="workcell"?"Send reach truck":"Save transfer request";
-    get("shelfIssue").disabled=!verdict.ok;get("shelfReason").textContent=notice||verdict.reason;
+    get("shelfIssue").disabled=!verdict.ok;
+    get("shelfReason").textContent=notice||(inventoryPair && verdict.ok && !fit.ok ? fit.reason+" You can save a review request." : verdict.reason);
     const saved=model.requests();get("shelfNoRequests").hidden=Boolean(saved.length);get("shelfDownload").hidden=!saved.length;
     const log=get("shelfRequests"), logKey=saved.map(p=>p.id).join("|");
     if(log.dataset.ids!==logKey){
       log.replaceChildren(...saved.map(p=>{const li=document.createElement("li"),text=document.createElement("span"),del=document.createElement("button");
         text.textContent=p.from+" → "+p.to+" · Engineering review";del.type="button";del.textContent="Remove";del.dataset.removePlan=p.id;
         del.setAttribute("aria-label","Remove request "+p.id);li.append(text,del);return li;}));log.dataset.ids=logKey;
+    }
+    const movementList=model.moves(), movementLog=get("shelfMoves");
+    get("shelfMovePanel").hidden=!movementList.length;
+    const movementKey=movementList.map(m=>m.id+" "+m.status).join("|");
+    if(movementLog.dataset.key!==movementKey) {
+      movementLog.replaceChildren(...movementList.slice().reverse().map(m=>{
+        const row=document.createElement("li"), label=document.createElement("span"), actions=document.createElement("div");
+        label.textContent=m.id+" · "+m.unit.cargo_id+" · "+m.from+" → "+m.to+" · "+m.status;
+        const buttons=m.status==="reserved"?[["pickup","Confirm pickup"],["cancel","Cancel"]]:
+          m.status==="in transit"?[["place","Confirm placement"],["return","Return to pickup"]]:[];
+        for(const [action,title] of buttons) {
+          const button=document.createElement("button");button.type="button";button.textContent=title;
+          button.dataset.move=m.id;button.dataset.stockAction=action;button.setAttribute("aria-label",title+" · "+m.id);
+          actions.append(button);
+        }
+        row.append(label,actions);return row;
+      }));
+      movementLog.dataset.key=movementKey;
     }
   }
   function chooseEnd(next){intent=next;notice="";focusLocation(currentLocation(model.locations()));refresh();}
@@ -134,6 +222,20 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     if(intent==="from")fromId=cell.dataset.shelfBay;else toId=cell.dataset.shelfBay;
     notice="";refresh();};
   get("shelfRequests").onclick=e=>{const remove=e.target.closest("[data-remove-plan]");if(remove){model.remove(Number(remove.dataset.removePlan));notice="Request removed.";refresh();}};
+  get("shelfMove").onclick=()=>{
+    const result=model.reserveInventory(fromId,toId);
+    notice=result.ok ? result.move.id+" reserved. Confirm pickup under Stock movements." : result.reason;
+    refresh();
+    if(result.ok) get("shelfMoves").querySelector('[data-stock-action="pickup"]')?.focus();
+  };
+  get("shelfMoves").onclick=e=>{
+    const button=e.target.closest("[data-stock-action]");if(!button)return;
+    const result=model.changeMove(button.dataset.move,button.dataset.stockAction);
+    notice=result.ok?result.move.id+" · "+result.move.status+".":result.reason;
+    refresh();
+    const next=[...get("shelfMoves").querySelectorAll("[data-move]")].find(b=>b.dataset.move===button.dataset.move);
+    (next || get("shelfFrom")).focus({preventScroll:true});
+  };
   get("shelfIssue").onclick=()=>{
     if(fromId?.startsWith("F-")&&toId?.startsWith("F-"))activateShipping?.();
     const order=model.issue(fromId,toId);
@@ -160,6 +262,6 @@ function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sen
     notice="";if(!dialog.open){opener=document.activeElement;dialog.showModal();get("factoryShelfTitle").focus({preventScroll:true});}
     refresh();
   }
-  return {open,close,refresh,requests:model.requests,reset(){model.reset();window.shippingRackMap.markLocation(null);
+  return {open,close,refresh,requests:model.requests,moves:model.moves,reset(){model.reset();window.shippingRackMap.markLocation(null);
     fromId=toId=null;notice="";intent="from";refresh();}};
 }

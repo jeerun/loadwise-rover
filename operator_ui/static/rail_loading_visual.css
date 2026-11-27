@@ -1,0 +1,56 @@
+.rail-cut {
+  --rc-ink: #dce6dc;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3d5556;
+  border-radius: 6px;
+  background: #182b2e;
+  color: var(--rc-ink);
+}
+.rail-cut-bar, .rail-cut figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 12px;
+  padding: 8px 12px;
+}
+.rail-cut-bar { border-bottom: 1px solid #3d5556; }
+.rail-cut-bar b {
+  font: 600 .84rem/1.2 system-ui, sans-serif;
+  color: var(--rc-ink);
+}
+.rail-cut-bar [role="group"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #49605e;
+  border-radius: 4px;
+}
+.rail-cut .rail-cut-bar button {
+  min-height: 28px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #b9cac1;
+  font: 600 .73rem/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.rail-cut .rail-cut-bar button[aria-pressed="true"],
+#factoryWorkcellDesk .rail-cut-bar button[aria-pressed="true"] { background: #c9d9c9; color: #203537; }
+.rail-cut .rail-cut-bar button:focus-visible { outline: 2px solid #ffba71; outline-offset: 2px; }
+.rail-cut canvas { display: block; width: 100%; height: clamp(254px, 47vw, 440px); touch-action: pan-y; }
+.rail-cut figcaption {
+  flex-wrap: wrap;
+  border-top: 1px solid #3d5556;
+  font: 500 .75rem/1.4 system-ui, sans-serif;
+  color: #c1d2c9;
+}
+.rail-cut-feed { color: #a0dfcb; }
+.rail-cut-support { color: #ffbf7c; }
+@media (max-width: 530px) {
+  .rail-cut-bar, .rail-cut figcaption { padding: 6px 8px; }
+  .rail-cut .rail-cut-bar button { min-height: 34px; }
+}

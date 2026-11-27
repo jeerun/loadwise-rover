@@ -1,0 +1,11 @@
+.freight-intro,.freight-now{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.freight-intro p,.freight-now p,.freight-plan p{margin:4px 0 9px}
+.freight-intro>span{font:12px ui-monospace,monospace;color:#b8cfbd}
+.freight-body{display:grid;grid-template-columns:minmax(185px,.82fr) minmax(245px,1.5fr);gap:16px;margin:12px 0}
+.freight-plan h4{margin:0 0 8px}.freight-plan [data-bays]{display:grid;gap:8px}
+.freight-plan [data-fill]{margin-bottom:10px}
+.freight-plan label,.freight-now label{display:grid;gap:3px;color:#b7c9c0;font-size:12px}
+.freight-plan select{width:100%}.freight-plan [data-total]{font-variant-numeric:tabular-nums;margin:12px 0}
+#factoryWorkcellDesk .freight-plan [data-go]{background:#e8b27b;color:#18201d;width:100%}
+.freight-now{margin:10px 0}.freight-now p{font-size:13px}.freight-watch{min-width:0}
+@media(max-width:640px){.freight-body{grid-template-columns:1fr}.freight-now{align-items:flex-start}}

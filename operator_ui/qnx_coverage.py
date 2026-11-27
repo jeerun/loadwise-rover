@@ -118,6 +118,12 @@ GROUPS = (
               "Gazebo models a free 120 kg pallet and the fixed receiver at the west berth.",
               "The pallet moved {r[cases][native][x_travel_m]:.3f} m across the joint onto the "
               "{r[cases][native][final_xyz_m][2]:.2f} m deck.", "Freight-Loading.html", run="cases.native.run_id"),
+        Entry("rail-roller-zones", "Index pallets into P3, P2 and P1", V2 + "freight-berth/roller-zones/audit.json",
+              "Command roller speed toward the selected bay, wait for the restraint switch, and withhold travel through occupied positions.",
+              "The QNX guest governed a finite one-axis roller model. The host screened the carton dimensions. Support, restraint and berth-lock switches were supplied inputs.",
+              "The mixed-stock run secured {weights} kg gross in loading order. Of {samples} replies, {refused} withheld motion for injected faults. Peak roller speed was {peak:.3f} m/s.",
+              "Roller-Commands.html", guide="results/endurance-v2/freight-berth/README.md",
+              extra=V2 + "freight-berth/roller-zones/native.json"),
         Entry("rail-transfer", "Shuttle movement and berth release", V2 + "rail-transfer/audit.json",
               "Set signed speed limits, hold for an occupied block or overload, and release at the destination.",
               "The host integrates longitudinal position and applies finite braking, including after transport loss.",
@@ -245,6 +251,14 @@ def build_coverage(root: Path) -> dict:
                 if relative.suffix == ".json":
                     values["r" if relative == path else "extra"] = json.loads(content)
             record = values["r"]
+            if entry.id == "rail-roller-zones":
+                from runtime.rail_loading_zones import audit
+                if audit((root/path).parent) != record:
+                    raise ValueError("The roller entry differs from its original native journals")
+                mixed=record["three_cartons_on_freight_carriers"]
+                values.update(weights=", ".join(f"{item['gross_kg']:g}" for item in mixed["secured"]),
+                              samples=mixed["checked_replies"],refused=sum(mixed["refusals"].values()),
+                              peak=mixed["max_speed_mps"])
             if entry.id == "shipping-pallet-matrix":
                 guest, cases = values["extra"], record["cases"]
                 slots={f"F-N{rack}-L{tier}-B{bay}" for rack in (1,2) for tier in (1,2,3) for bay in range(1,6)}

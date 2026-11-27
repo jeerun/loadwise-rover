@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RT1 roller commands · LoadWise Rover</title>
+<style>
+:root{color-scheme:dark;--paper:#eef4f1;--dim:#acbfba;--line:#374d4d;--brass:#ffbe75;--mint:#77dbc7;--base:#101c20;--surface:#17272b;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:var(--base)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem max(5vw,1rem);border-bottom:1px solid var(--line);background:#101a1d}
+header strong{font-weight:650;letter-spacing:-.03em}header strong i{font:italic 800 1rem monospace;color:#1c2121;background:var(--brass);padding:.1rem .4rem;margin-right:.5rem}a{color:var(--paper);text-underline-offset:4px}
+main{max-width:88rem;margin:auto;padding:clamp(1.1rem,3vw,3.5rem) max(3vw,1rem) 4rem}h1{font-size:clamp(2.1rem,4.4vw,4.3rem);margin:.1rem 0 .35rem;line-height:1.05;letter-spacing:-.055em;font-weight:640}h2{margin:0;font-size:1.14rem;font-weight:640}p{margin:.3rem 0 .8rem}small,.muted{color:var(--dim)}.eyebrow{color:var(--brass);font:500 .86rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.5rem}.heading p{color:var(--dim);margin:0}.heading label{min-width:min(18rem,100%)}label{font-size:.92rem;display:block;color:var(--dim)}select,button{font:inherit;color:var(--paper);background:#24383b;border:1px solid #657e7b;border-radius:4px;min-height:2.65rem;padding:.42rem .68rem}select{width:100%;margin-top:.2rem}button{cursor:pointer}button:hover{background:#344d4c}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(16rem,.85fr);gap:1rem}.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(.8rem,1.6vw,1.45rem);min-width:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.7rem}.mono,output,dd,code{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.topline small{font-size:.86rem}
+.deck{display:block;width:100%;max-height:14.5rem;background:#102023;border:1px solid #2d4444;border-radius:4px}.deck text,.chart text{font-family:ui-monospace,Consolas,monospace}.deck text{fill:var(--dim)}.deck .boxLabel{fill:#081717;font-weight:700}.deck .outline{fill:none;stroke:#809894;stroke-dasharray:4 5}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.75rem 0 1.3rem}.moves button{text-align:left;font-size:.92rem;line-height:1.3}.moves button[aria-pressed=true]{background:#352d23;border-color:var(--brass)}.moves small{display:block;font-size:.82rem;margin:.18rem 0 0}.legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;color:var(--dim);font-size:.9rem;margin-bottom:.25rem}.legend b{color:var(--brass)}.legend i{color:var(--mint);font-style:normal}
+.chart{width:100%;display:block;min-height:5rem;max-height:10.5rem}.chart text{fill:var(--dim);font-size:11px}.playback{border-top:1px solid var(--line);padding-top:.75rem;display:flex;align-items:center;gap:.8rem}.playback button{min-width:4.7rem;color:#181c1a;background:var(--brass);border-color:var(--brass);font-weight:650}.playback input{width:100%;min-width:2rem;accent-color:var(--mint)}.playback output{font-size:.85rem;white-space:nowrap}
+.decision{font-size:clamp(1.5rem,2.8vw,2.7rem);line-height:1.12;letter-spacing:-.04em;color:var(--brass);margin:.4rem 0}.why{min-height:3.6rem;color:var(--dim)}dl{margin:.7rem 0 1.15rem;display:grid;grid-template-columns:1fr auto;gap:0;font-size:.93rem}dt,dd{border-top:1px solid var(--line);padding:.4rem 0}dd{text-align:right;margin:0;color:var(--paper)}.inspector button{margin-top:.45rem}
+details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.75rem}summary{cursor:pointer;font-weight:600}details p{margin:.5rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0 .85rem;padding:.7rem;border-left:2px solid #53897f;background:#102023;font-size:.83rem}code{overflow-wrap:anywhere}.notes{max-width:78ch;color:var(--dim);margin-top:1.4rem}.notes strong{color:var(--paper)}@media(max-width:780px){.heading{align-items:stretch;flex-direction:column}.layout{grid-template-columns:1fr}.why{min-height:0}.moves{gap:.3rem}.moves button{padding:.4rem}.playback{gap:.45rem}.topline{align-items:flex-start}.heading label{max-width:100%}}
+@media(max-width:520px){.deck text{font-size:21px}.deck .boxLabel{font-size:21px}.chart text{font-size:17px}.playback output{font-size:.8rem}}
+</style></head><body>
+<header><strong><i aria-hidden="true">///</i>LoadWise Rover</strong><a id="home" href="Fleet-Orders.html?workcell=receiving">Factory map</a></header>
+<main>
+<div class="heading"><div><div class="eyebrow">WEST BERTH · QNX COMMAND REPLAY</div><h1>RT1 roller commands</h1><p>Follow each pallet from the deck entrance to its restraint.</p></div>
+<label>Commissioning run<select id="case"><option value="1">Mixed Shipping F cartons</option><option value="0">Three 120 kg unit loads</option></select></label></div>
+<div class="layout"><section class="panel"><div class="topline"><h2>Parked freight deck</h2><small class="mono" id="locks"></small></div>
+<svg id="deck" class="deck" viewBox="0 0 620 164" role="img" aria-labelledby="deckTitle"><title id="deckTitle">Pallet and secured positions on RT1</title>
+<defs><pattern id="rollers" width="7" height="55" patternUnits="userSpaceOnUse"><rect width="7" height="55" fill="#172c2e"/><path d="M4 0V55" stroke="#526865" stroke-width="2.3"/></pattern></defs>
+<path d="M20 114H600M20 120H600" stroke="#344d4e"/><path d="M35 44H585V112H35Z" fill="#253735" stroke="#8a9e99"/><rect x="39" y="50" width="542" height="55" rx="2" fill="url(#rollers)"/>
+<g id="bayLabels"></g><g id="units"></g><text x="40" y="145" font-size="14">FEED END</text><text x="580" y="145" text-anchor="end" font-size="14">STOP END</text></svg>
+<div id="moves" class="moves" aria-label="Inspect pallet"></div>
+<div class="topline"><h2>Roller speed</h2><small>m/s</small></div>
+<div class="legend"><span><b>━━</b> QNX request</span><span><i>┄┄</i> Host roller</span></div>
+<svg id="chart" class="chart" viewBox="0 0 620 116" role="img" aria-label="Requested and host roller speeds by controller sample">
+<path d="M47 15H611M47 56H611M47 98H611" stroke="#334948"/><g><text x="0" y="19">0.30</text><text x="0" y="60">0.15</text><text x="0" y="101">0.00</text></g>
+<path id="commandLine" fill="none" stroke="#ffbe75" stroke-width="2"/><path id="rollerLine" fill="none" stroke="#77dbc7" stroke-dasharray="5 3" stroke-width="2"/>
+<path id="cursor" stroke="#fff" stroke-width="1.5"/></svg>
+<div class="playback"><button id="play">Play</button><input type="range" min="1" step="1" id="scrub" aria-label="Controller sample"><output id="seq" for="scrub"></output></div></section>
+<section class="panel inspector"><div class="topline"><h2>QNX decision</h2><small id="os"></small></div>
+<h3 id="decision" class="decision"></h3><p class="why" id="why"></p>
+<dl><dt>Requested bay</dt><dd id="bay"></dd><dt>Observed gross mass</dt><dd id="kg"></dd><dt>From deck entry</dt><dd id="position"></dd><dt>Requested speed</dt><dd id="speed"></dd><dt>Host roller speed</dt><dd id="measured"></dd></dl>
+<label>Inspect an injected fault<select id="fault"></select></label><button id="showFault">Show refused request</button>
+<details id="evidence"><summary>Inspect command packet</summary><p>Host observation</p><pre id="request"></pre><p>QNX reply</p><pre id="reply"></pre>
+<p>Guest executable SHA-256 <code id="elf"></code></p><p>Journal SHA-256 <code id="journal"></code></p><p>Model SHA-256 <code id="model"></code></p></details>
+</section></div>
+<p id="fit" class="notes"></p>
+<p class="notes"><strong>Recorded commissioning study.</strong> Each speed request came from a QNX guest. A host model advanced the pallet along one axis with finite acceleration and braking. Support, berth lock and restraint switches were supplied inputs. The chart includes injected sensor samples. The earlier free-pallet contact trial measured the lift and pusher into P1.</p>
+</main>
+<script type="application/json" id="records">__ZONE_RECORDS__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("records").textContent);
+const el=id=>document.getElementById(id);
+const reasons={
+  INDEX:["Index pallet","The berth is locked and the pusher is home. QNX requests forward roller motion toward the assigned bay."],
+  CAPTURE:["Close restraint","The unit is inside the position and speed tolerances. QNX is waiting for the restraint switch."],
+  SECURED:["Pallet secured","The stopped pallet has a confirmed restraint. Its bay is now occupied."],
+  STALE:["Hold · stale input","The observation is older than the registered limit."],
+  BERTH_UNLOCKED:["Hold · berth unlocked","The parked-car lock switch is open."],
+  PUSHER_EXTENDED:["Hold · pusher extended","The station pusher has not returned to its home switch."],
+  NO_SUPPORT:["Hold · no support","Support under the unit is unconfirmed."],
+  UNIT_MASS:["Hold · overload","The observed unit exceeds the selected bay’s gross mass limit."],
+  OCCUPANCY_MISMATCH:["Hold · occupancy mismatch","The occupied-bay switches disagree with the controller’s secured positions."],
+  PATH_OCCUPIED:["Hold · occupied path","A secured unit blocks the requested travel or already occupies that bay."]
+};
+let run,rows,at=0,playing=0;
+const fmt=(n,d=3)=>Number(n).toFixed(d);
+function element(tag,attrs,text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  if(text!=null)node.textContent=text;
+  return node;
+}
+const coordinate=x=>310+(x-data.spec.targets[1])*125;
+function stop(){clearInterval(playing);playing=0;el("play").textContent="Play";}
+function setAt(i){at=Math.min(rows.length-1,Math.max(0,i));el("scrub").value=at+1;display();}
+function display(){
+  const row=rows[at], [input,output]=run.packets[at];
+  const ok=["INDEX","CAPTURE","SECURED"].includes(row.reason);
+  const group=el("units");group.replaceChildren();
+  function drawBox(x,label,active){
+    const g=element("g",{});const left=coordinate(x)-72;
+    g.append(element("rect",{x:left,y:52,width:144,height:49,rx:2,fill:active?"#e8a562":"#83b9a9",stroke:"#081717","stroke-width":2}));
+    g.append(element("path",{d:"M"+(left+16)+" 54v45m112-45v45",stroke:"#5e6052","stroke-width":3}));
+    g.append(element("text",{x:left+72,y:82,"text-anchor":"middle","font-size":14,class:"boxLabel"},label));group.append(g);
+  }
+  let count=0;for(const unit of run.units){const n=+unit.bay.slice(1);if(row.mask & 1<<(n-1)){count++;drawBox(data.spec.targets[n-1],unit.gross_kg+" kg",false);}}
+  if(ok&&row.reason!=="SECURED")drawBox(row.x,row.kg+" kg",true);
+  el("locks").textContent=count+" / "+run.units.length+" secured";
+  el("decision").textContent=reasons[row.reason][0];el("why").textContent=reasons[row.reason][1];
+  for(const [id,value] of Object.entries({bay:"P"+row.bay,kg:row.kg+" kg",position:fmt(row.x,5)+" m",
+         speed:fmt(row.request)+" m/s",measured:fmt(row.speed)+" m/s",seq:"Sample "+(at+1)+" / "+rows.length,
+         request:input,reply:output}))el(id).textContent=value;
+  el("cursor").setAttribute("d","M"+(47+at*564/(rows.length-1))+" 6v97");
+  for(const button of el("moves").children)button.setAttribute("aria-pressed",String(ok&&+button.dataset.bay===row.bay));
+}
+function load(){
+  stop();run=data.cases[+el("case").value];
+  rows=run.packets.map(([input,output])=>{const f=input.split(" "),a=output.split(" ");return {
+    bay:+f[2],kg:+f[3],x:+f[4],speed:+f[5],reason:a[2],request:+a[3],mask:+a[4]};});
+  el("scrub").max=rows.length;el("journal").textContent=run.hash;
+  const fit=run.units.filter(u=>u.height!=null);
+  el("fit").textContent=fit.length?"Stock fit · "+fit.map(u=>u.unit_id+" on "+u.bay+" at "+fmt(u.height,3)+" m").join(" · ")+
+    ". Each unit includes a 20 kg freight pallet. The bay permits 0.660 m loaded height.":"The reference run uses three registered 120 kg gross freight units.";
+  const moves=el("moves");moves.replaceChildren();
+  for(const unit of run.units){const b=document.createElement("button"),small=document.createElement("small");
+    b.type="button";b.dataset.bay=unit.bay.slice(1);b.textContent=unit.bay+" · "+unit.gross_kg+" kg";
+    small.textContent=unit.contents;b.append(small);
+    b.onclick=()=>{stop();setAt(rows.findIndex(r=>r.bay===+b.dataset.bay&&r.reason==="SECURED"));};
+    moves.append(b);}
+  const faults=el("fault");faults.replaceChildren();
+  for(const key of Object.keys(reasons).filter(k=>!["INDEX","CAPTURE","SECURED"].includes(k)))
+    faults.add(new Option(reasons[key][0].replace("Hold · ",""),key));
+  faults.value="PATH_OCCUPIED";
+  for(const [id,key] of [["commandLine","request"],["rollerLine","speed"]]){
+    const points=rows.map((r,i)=>(i?"L":"M")+fmt(47+i*564/(rows.length-1),2)+" "+fmt(98-r[key]*83/data.spec.vmax,2));
+    el(id).setAttribute("d",points.join(""));}
+  setAt(rows.findIndex(r=>r.bay===2&&r.reason==="INDEX"&&r.x>0.5));
+}
+el("case").onchange=load;el("scrub").oninput=()=>{stop();setAt(+el("scrub").value-1);};
+el("showFault").onclick=()=>{stop();setAt(rows.findIndex(r=>r.reason===el("fault").value));};
+el("play").onclick=()=>{if(playing){stop();return;}if(at===rows.length-1)setAt(0);
+  el("play").textContent="Pause";playing=setInterval(()=>{setAt(at+1);if(at===rows.length-1)stop();},data.spec.interval*1000);};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+for(let i=0;i<3;i++){const x=coordinate(data.spec.targets[i]);
+  el("bayLabels").append(element("text",{x,y:31,"text-anchor":"middle","font-size":16},"P"+(i+1)),
+    element("rect",{x:x-75,y:48,width:150,height:59,class:"outline"}));}
+el("os").textContent=data.guest.system+" "+data.guest.release;el("model").textContent=data.model;el("elf").textContent=data.elf;
+load();
+</script></body></html>

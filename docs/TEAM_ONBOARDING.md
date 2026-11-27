@@ -1,6 +1,19 @@
 # Join the LoadWise Rover team
 
-The **Place cargo** panel uses the existing fleet clock. The shelf catalog joins the surveyed supports to their stock and the Shipping F workcell. The conveyor consumes a placed fleet receipt once its own queue accepts it. The rail panel reads the commissioning record already held by the map. Each 120 kg virtual consignment may occupy one captive position and the displayed map follows that manifest. The export includes the consignments, their positions, restraints, static checks, conveyor receipts and saved shelf requests. [Integration](../operator_ui/static/factory_controls.js) · [Shelf definitions](../operator_ui/factory_shelf_catalog.py) · [Conveyor evidence adapter](../operator_ui/factory_conveyor_control.py) · [Rail stowage and interlocks](../operator_ui/static/factory_rail_control.js)
+Open `submission/Fleet-Orders.html?workcell=receiving` over HTTP, or open the local HTML and choose **Factory orders → Load cartons on RT1**. Keep the adjacent `factory-freight.js` file for offline loading. **Fill three positions → Collect and load** uses the three dimension-checked cartons from the mixed native study. **Send to East shipping** moves the mixed browser batch. **Release to East receiving** completes the order. The global factory clock controls the vehicles and workcells together. Save the shift log to inspect source address, carton, destination bay and handoffs.
+
+The mechanics owner maintains pallet and fork dimensions and shelf fits. QNX control owns `runtime/rail_loading_zones.cpp` and the geometry-bound guest binary. Simulation/evidence owns the host plant and native journals under `results/endurance-v2/freight-berth/roller-zones/`. UI owns the freight order and cutaway sources in `operator_ui/static/`. Integration regenerates and checks both exports, then runs the desktop and touch-viewport checks from the repository root.
+
+```powershell
+python -m operator_ui.export_freight_orders
+python -m operator_ui.export_fleet_orders
+python -m operator_ui.export_roller_commands --check
+python -m runtime.check_rail_loading_zones
+node operator_ui/check_rail_loading_sequence.mjs
+node operator_ui/check_factory_freight_orders.mjs .venv/Scripts/python.exe "C:/Program Files/Google/Chrome/Application/chrome.exe"
+```
+
+The **Factory orders** panel uses the existing fleet clock. The shelf catalog joins the surveyed supports to their stock and the Shipping F workcell. The conveyor consumes a placed fleet receipt once its own queue accepts it. The rail panel reads the commissioning record already held by the map. Each 120 kg virtual consignment may occupy one captive position and the displayed map follows that manifest. The export includes the consignments, their positions, restraints, static checks, conveyor receipts and saved shelf requests. [Integration](../operator_ui/static/factory_controls.js) · [Shelf definitions](../operator_ui/factory_shelf_catalog.py) · [Conveyor evidence adapter](../operator_ui/factory_conveyor_control.py) · [Rail stowage and interlocks](../operator_ui/static/factory_rail_control.js)
 
 Run `python -m operator_ui.export_factory_square --fleet --check`, `python -m operator_ui.export_fleet_orders` and `python -m operator_ui.export_fleet_orders --check` from the project root. Run `node operator_ui/check_factory_workcells.mjs PYTHON CHROME` for the integrated placement test and `node operator_ui/check_factory_rail_control.mjs PYTHON CHROME` for manifest and travel interlocks. Supply full paths to the project Python and Chromium executables. The four surface photographs use original project frames. Run `python -m operator_ui.workcell_photos --check` to verify them or omit `--check` to rebuild with FFmpeg.
 
