@@ -1,0 +1,65 @@
+{
+  "route_id": "shipping-f-west-pt1-recess-v1",
+  "route_sha256_lf": "cdc59264bfa54dc09602f6769cb727690cb6730827384e360d7fe66d4f2ccd2a",
+  "length_m": 52.2363185035,
+  "sources_sha256_lf": {
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "sim/square_rail.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+    "sim/square_rail_curve.json": "a1dce0fd9b3ac0cd0156308114fd5d1689206441092a95897ee47d77ba267af0",
+    "sim/factory_square.json": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+    "sim/square_equipment.json": "40dfe4865b3e2ff51554dada18b1a9495979cdf6a3cec250e1e0c24795306b67",
+    "sim/shipping_f.json": "379d3977d470e9adc745794deb3918406466ce5bf9eac7652cad759088bcaa19",
+    "results/endurance-v2/shipping-pallet-matrix/plan.json": "42900b990504cb426b2ee1dd0d98fedecc64fca7afe32f12cfecd8d7cb8917ff",
+    "results/endurance-review/factory-square/shipping-stock-optics/camera.json": "0897ca881521d6921122da1b62f2ce0e2ffa8032412448120db7a0017021c716",
+    "results/endurance-v2/freight-berth/native/trial.json": "29e23510566024954b7f972564b0c6ddf0c5502159529189ee981fff21ef80e1",
+    "results/endurance-v2/shipping-pallet-matrix/F-N1-L1-B3/world.sdf": "a8f29002c2ee6dd6cf0b5aef8d78c75f5a64922b05ea74ec88d7457d4a8e325e",
+    "results/endurance-v2/shipping-door/nominal/world.sdf": "21838ae554f4ffc74afbf6b88d38d09becdb5b7a2bdde236e564a56ad9d744c6",
+    "results/endurance-v2/freight-berth/native/world.sdf": "4cb79953f64c7e7fc36baab2a7ac297c2725bdd7f2d255c33de95ba469bdfe15",
+    "sim/shipping_west_route.py": "a1371c8684a3ee41edcbae9dcca1f596aa8aaa05b23df35374c8fe09a0bc1391",
+    "sim/square_layout.py": "f8fa0eedebc5048ab73398925e92e66e4575b382bf38fb23f4df1f0ca0052526",
+    "sim/square_rail.py": "49fc5311e67c5b1d90b23398de936c78bb7e9fbbeb4b9544e1326c45ee234af2",
+    "sim/ground_freight.py": "036305128cd28eaf9c90f975169a93c7e78991b800b7087dae109515185ab616",
+    "sim/west_apron_study.py": "084af5e7dbe612d4e8918c792a1430d4c967652a7df351ba43ee991b4958f1e0",
+    "sim/shipping_west_route.json": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71"
+  },
+  "sampled_poses": 4194,
+  "fixed_envelopes": 98,
+  "maximum_sample_spacing_m": 0.0125,
+  "required_gap_m": 0.1,
+  "continuous_fixed_gap_lower_bound_m": 0.17282,
+  "limiting_obstacle": "recess/back",
+  "limiting_station_m": 49.95132,
+  "minimum_turn_radius_m": 3,
+  "stopped_direction_changes": 4,
+  "loaded_top_m": 0.93,
+  "vertical_clearance_lower_bounds_m": {
+    "shipping_east_lintel": 1.77,
+    "railcar_underbody": 1.82,
+    "rail_beam": 2.71,
+    "rail_bent": 3.05
+  },
+  "floor_assumption": "The registered square slab provides continuous floor around the reserved West hoist footprint. Suspended-floor strength, pit edge detailing and wheel support are untested. The historic standalone berth world modeled only its pit slab, deck and south apron.",
+  "scope": "Stationary layout and loaded/empty footprint clearance in either direction, with exclusive shared-route authority. Planar kinematics assume a through-pocket unit on the registered PT1 fork. Tyre contact, actuator tracking, free-payload stability and automated repacking require separate physical tests.",
+  "layout_id": "west-closed-apron-recess-v1",
+  "recess": {
+    "x_interval_m": [
+      25.4,
+      29.5
+    ],
+    "original_court_face_y_m": 9.41,
+    "back_wall_y_m": 8.6,
+    "wall_thickness_m": 0.16,
+    "occupied_wall_envelopes_replaced": [
+      "e_north_wall/facility/envelope",
+      "square/wall_024"
+    ],
+    "clear_width_m": 3.78,
+    "clear_depth_m": 0.73,
+    "additional_clear_apron_area_m2": 2.7594,
+    "back_wall_to_existing_rack_m": 0.47,
+    "description": "Closed U-shaped inset in the existing facade. The rack, hoist and gantry shoes retain their original footprints. The new clear apron area occupies former Outbound E space and excludes the side returns."
+  },
+  "continuous_floor_boundary_gap_lower_bound_m": 1.214277,
+  "original_layout_rejection": "Found -0.5572 m at square/wall_024 / station 49.951 m",
+  "fixed_layout_scope": "Proposed geometry on the continuous Factory Square slab. No clearance through a wall or beneath a lintel is assumed at the recess. Wall structure, services, slab load rating and pit construction have not been validated. The dedicated West hoist contact world is unchanged."
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "loadwise-west-apron-edges/1",
+  "sample_spacing_m": 0.002,
+  "cases": {
+    "original": {
+      "route_id": "shipping-f-west-pt1-v1",
+      "samples": 25624,
+      "sampled_signed_gap_m": 0.112277,
+      "continuous_gap_lower_bound_m": 0.110935,
+      "limiting_obstacle": "lift/base",
+      "limiting_station_m": 48.94249
+    },
+    "existing_refined": {
+      "route_id": "shipping-f-west-pt1-existing-refined-v1",
+      "samples": 25945,
+      "sampled_signed_gap_m": 0.109029,
+      "continuous_gap_lower_bound_m": 0.107682,
+      "limiting_obstacle": "square/wall_024",
+      "limiting_station_m": 49.807758
+    },
+    "recess": {
+      "route_id": "shipping-f-west-pt1-recess-v1",
+      "samples": 26135,
+      "sampled_signed_gap_m": 0.181216,
+      "continuous_gap_lower_bound_m": 0.179867,
+      "limiting_obstacle": "recess/back",
+      "limiting_station_m": 49.951319
+    },
+    "recess_on_original_walls": {
+      "route_id": "shipping-f-west-pt1-recess-v1",
+      "samples": 26135,
+      "sampled_signed_gap_m": -0.548784,
+      "continuous_gap_lower_bound_m": null,
+      "limiting_obstacle": "square/wall_024",
+      "limiting_station_m": 49.951319
+    }
+  },
+  "sources_sha256_lf": {
+    "sim/check_west_apron_edges.py": "8e811609288ac0d95ec5c5e57f6c38711ebcb3b42c51b803eed2cf1dea283f5b",
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+    "sim/shipping_west_route.json": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71",
+    "results/endurance-v2/west-apron-study/existing-route.json": "5dff580075eab0deffead72f9b1f4cf82ebc4513f4ef14e3b22cf17706eed56b",
+    "results/endurance-v2/west-apron-study/route.json": "cdc59264bfa54dc09602f6769cb727690cb6730827384e360d7fe66d4f2ccd2a",
+    "results/endurance-v2/shipping-west-route/survey.json": "27fe44014f24596d265174c35f2b97ef66e7dd8565ef40aa0b3df48fefef5de0",
+    "results/endurance-v2/west-apron-study/existing-survey.json": "643a7e452cd0ff559c82fec170419ad8307cbef87b901e0a67fabb1d66f117ec",
+    "results/endurance-v2/west-apron-study/survey.json": "ca1e6e00bbbbbd6390406078f638aab318097f8d8d4f81b297b9ee925bd7263a"
+  },
+  "scope": "Independent planar arc integration and edge-distance computation using the same registered rectangle obstacles, vehicle dimensions and path primitives as the route surveys. Negative sampled clearance denotes overlap. This is a geometry cross-check."
+}

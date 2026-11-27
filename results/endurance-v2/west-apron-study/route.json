@@ -1,0 +1,276 @@
+{
+  "schema": "loadwise-shipping-west-route/1",
+  "id": "shipping-f-west-pt1-recess-v1",
+  "frame": "XY metres in Factory Square, yaw radians counterclockwise from +X; body +X is fork-forward.",
+  "vehicle_id": "PT1",
+  "stand_id": "F-STAND-1",
+  "repack": {
+    "stand_id": "F-STAND-1",
+    "stand_surface_xyz_m": [
+      46.05,
+      5.45,
+      0.336
+    ],
+    "floor_pallet_xyz_m": [
+      48.1,
+      3.33,
+      0.0
+    ],
+    "interface": "west-through-pockets",
+    "type": "declared_repack",
+    "scope": "An externally confirmed repack transfers the carton from its shelf pallet to the freight handling unit at the marked floor datum. The table stand has no modeled onboard repacker."
+  },
+  "origin_pose": [
+    47.75,
+    3.33,
+    0.0
+  ],
+  "west_pose": [
+    27.6,
+    10.584999999999999,
+    1.5707963267948966
+  ],
+  "length_m": 52.2363185035,
+  "segments": [
+    {
+      "s_m": 0.0,
+      "length_m": 2.407129278,
+      "start_pose": [
+        47.75,
+        3.33,
+        0.0
+      ],
+      "end_pose": [
+        49.907029207034526,
+        2.415,
+        -0.8023764259945195
+      ],
+      "direction": 1,
+      "curvature_per_m": -0.3333333333333333
+    },
+    {
+      "s_m": 2.407129278,
+      "length_m": 2.407129278,
+      "start_pose": [
+        49.907029207034526,
+        2.415,
+        -0.8023764259945195
+      ],
+      "end_pose": [
+        52.06405841406905,
+        1.5000000000000002,
+        0.0
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.3333333333333333
+    },
+    {
+      "s_m": 4.814258556,
+      "length_m": 1.8359415859,
+      "start_pose": [
+        52.06405841406905,
+        1.5000000000000002,
+        0.0
+      ],
+      "end_pose": [
+        53.9,
+        1.5000000000000002,
+        0.0
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.0
+    },
+    {
+      "s_m": 6.6502001419,
+      "length_m": 4.7123889804,
+      "start_pose": [
+        53.9,
+        1.5000000000000002,
+        0.0
+      ],
+      "end_pose": [
+        56.9,
+        4.5,
+        1.5707963267948966
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.3333333333333333
+    },
+    {
+      "s_m": 11.3625891223,
+      "length_m": 3.2984033644,
+      "start_pose": [
+        56.9,
+        4.5,
+        1.5707963267948966
+      ],
+      "end_pose": [
+        56.9,
+        7.798403364388156,
+        1.5707963267948966
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.0
+    },
+    {
+      "s_m": 14.6609924867,
+      "length_m": 4.7123889804,
+      "start_pose": [
+        56.9,
+        7.798403364388156,
+        1.5707963267948966
+      ],
+      "end_pose": [
+        53.9,
+        10.798403364388156,
+        3.141592653589793
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.3333333333333333
+    },
+    {
+      "s_m": 19.3733814671,
+      "length_m": 28.150548056,
+      "start_pose": [
+        53.9,
+        10.798403364388156,
+        3.141592653589793
+      ],
+      "end_pose": [
+        25.7494519439959,
+        10.79840336438816,
+        3.141592653589793
+      ],
+      "direction": 1,
+      "curvature_per_m": 0.0
+    },
+    {
+      "s_m": 47.5239295231,
+      "length_m": 2.4273889804,
+      "start_pose": [
+        25.7494519439959,
+        10.79840336438816,
+        3.141592653589793
+      ],
+      "end_pose": [
+        27.920512350438443,
+        9.8687890075903,
+        2.3324629934615633
+      ],
+      "direction": -1,
+      "curvature_per_m": 0.3333333333333333
+    },
+    {
+      "s_m": 49.9513185035,
+      "length_m": 0.845,
+      "start_pose": [
+        27.920512350438443,
+        9.8687890075903,
+        2.3324629934615633
+      ],
+      "end_pose": [
+        27.43058798854313,
+        10.553837124167991,
+        2.0507963267948965
+      ],
+      "direction": 1,
+      "curvature_per_m": -0.3333333333333333
+    },
+    {
+      "s_m": 50.7963185035,
+      "length_m": 0.725,
+      "start_pose": [
+        27.43058798854313,
+        10.553837124167991,
+        2.0507963267948965
+      ],
+      "end_pose": [
+        27.68480161010264,
+        9.876749798771773,
+        1.8091296601282298
+      ],
+      "direction": -1,
+      "curvature_per_m": 0.3333333333333333
+    },
+    {
+      "s_m": 51.5213185035,
+      "length_m": 0.715,
+      "start_pose": [
+        27.68480161010264,
+        9.876749798771773,
+        1.8091296601282298
+      ],
+      "end_pose": [
+        27.6,
+        10.585000000000003,
+        1.5707963267948966
+      ],
+      "direction": 1,
+      "curvature_per_m": -0.3333333333333333
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "shipping_repack",
+      "s_m": 0.0
+    },
+    {
+      "id": "east_arcade",
+      "s_m": 11.3625891223
+    },
+    {
+      "id": "south_court",
+      "s_m": 19.3733814671
+    },
+    {
+      "id": "west_approach",
+      "s_m": 47.5239295231
+    },
+    {
+      "id": "west_staging",
+      "s_m": 52.2363185035
+    }
+  ],
+  "legs": [
+    {
+      "start_s_m": 0.0,
+      "end_s_m": 47.5239295231,
+      "gear": 1,
+      "max_speed_mps": 0.9
+    },
+    {
+      "start_s_m": 47.5239295231,
+      "end_s_m": 49.9513185035,
+      "gear": -1,
+      "max_speed_mps": 0.16
+    },
+    {
+      "start_s_m": 49.9513185035,
+      "end_s_m": 50.7963185035,
+      "gear": 1,
+      "max_speed_mps": 0.16
+    },
+    {
+      "start_s_m": 50.7963185035,
+      "end_s_m": 51.5213185035,
+      "gear": -1,
+      "max_speed_mps": 0.16
+    },
+    {
+      "start_s_m": 51.5213185035,
+      "end_s_m": 52.2363185035,
+      "gear": 1,
+      "max_speed_mps": 0.16
+    }
+  ],
+  "stops_s_m": [
+    0.0,
+    47.5239295231,
+    49.9513185035,
+    50.7963185035,
+    51.5213185035,
+    52.2363185035
+  ],
+  "reservation": "Shipping F loading area, east arcade and lower transfer court reserved. No simultaneous local traffic within the reserved area; Production B stays in its separate northern workcell. The closed West apron recess must be installed and clear.",
+  "layout_id": "west-closed-apron-recess-v1"
+}
