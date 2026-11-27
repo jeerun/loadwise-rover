@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-factory-shelf-ui/1",
-  "application_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "application_sha256": "545ce7b5fb3c7fd3b4b59fea1d935dd1abf095649a5a567397f01169e8b0fb31",
   "views": {
     "desktop": {
       "width": 1440,
@@ -12,7 +12,7 @@
           "from": "D-D02-L3-B4",
           "to": "A-R03-L3-B2",
           "cargo": "Supply carton",
-          "cargo_id": null,
+          "cargo_id": "LOT/D-D02-L3-B4",
           "gross_mass_kg": null,
           "pickup_m": [
             53.63,
@@ -30,7 +30,7 @@
         }
       ],
       "overflow": 0,
-      "screenshot_sha256": "97ff271dea6fe52c83bb234c777868f216fa8c7f5637c3c8d443030b032924fc",
+      "screenshot_sha256": "0b79502fbfc6fd9e0d9d795f1fb8451dda9429dc47ad6b3caf3d7537d118d38b",
       "marker": {
         "orbit": [
           "524.5px",
@@ -40,6 +40,12 @@
           "524.5px",
           "313.5px"
         ]
+      },
+      "inventory_move": {
+        "label": "M1 · LOT/D-D02-L3-B4 · D-D02-L3-B4 → A-R03-L3-B2 · received",
+        "state": "received",
+        "destination_after": "Occupied",
+        "pickup_after": "Empty"
       },
       "job": {
         "from": "F-N2-L3-B5",
@@ -58,7 +64,7 @@
           "from": "D-D02-L3-B4",
           "to": "A-R03-L3-B2",
           "cargo": "Supply carton",
-          "cargo_id": null,
+          "cargo_id": "LOT/D-D02-L3-B4",
           "gross_mass_kg": null,
           "pickup_m": [
             53.63,
@@ -76,7 +82,7 @@
         }
       ],
       "overflow": 0,
-      "screenshot_sha256": "7a7ad58b223cfeae4bcd74191a727383e13b87eace684ead5aad927f3256dea4",
+      "screenshot_sha256": "ea89d5bcd19414d3577c2be9e96cf583f68f53cfb438672e45f6592468e5e08b",
       "marker": {
         "orbit": [
           "188px",
@@ -86,6 +92,12 @@
           "188px",
           "202.5px"
         ]
+      },
+      "inventory_move": {
+        "label": "M1 · LOT/D-D02-L3-B4 · D-D02-L3-B4 → A-R03-L3-B2 · received",
+        "state": "received",
+        "destination_after": "Occupied",
+        "pickup_after": "Empty"
       },
       "job": {
         "from": "F-N2-L3-B5",
@@ -98,8 +110,8 @@
   "browser": "Chrome/158.0.8127.38",
   "served": {
     "location": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders",
-    "manifest": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
-    "offline": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a"
+    "manifest": "545ce7b5fb3c7fd3b4b59fea1d935dd1abf095649a5a567397f01169e8b0fb31",
+    "offline": "545ce7b5fb3c7fd3b4b59fea1d935dd1abf095649a5a567397f01169e8b0fb31"
   },
   "exceptions": []
 }
