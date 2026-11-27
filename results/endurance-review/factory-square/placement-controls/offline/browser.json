@@ -1,23 +1,55 @@
 {
   "scope": "Browser placement shift; rail commands and host-plant pose from archived native trials.",
-  "map_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "map_sha256": "545ce7b5fb3c7fd3b4b59fea1d935dd1abf095649a5a567397f01169e8b0fb31",
   "views": {
     "desktop": {
       "width": 1440,
       "height": 900,
       "touch_emulated": false,
+      "departments": {
+        "A": {
+          "target": "storage-low",
+          "load": "parts-case",
+          "operation": "stock ledger"
+        },
+        "B": {
+          "target": "conveyor",
+          "load": "parts-case",
+          "operation": "case conveyor"
+        },
+        "C": {
+          "target": "service",
+          "load": "scout-visit",
+          "operation": "Scout route"
+        },
+        "D": {
+          "target": "packing",
+          "load": "loaded-pallet",
+          "operation": "stock ledger"
+        },
+        "E": {
+          "target": "dispatch",
+          "load": "loaded-pallet",
+          "operation": "stock ledger"
+        },
+        "F": {
+          "target": "shipping",
+          "load": "loaded-pallet",
+          "operation": "freight pickup"
+        }
+      },
       "joined": {
         "run": "rail-curve-473e50b4f7f2902a",
-        "seq": 294,
-        "map_seq": 294,
+        "seq": 91,
+        "map_seq": 91,
         "case": "corner_north",
         "pose": [
-          36.57306000000002,
+          31.503,
           12.34,
           0
         ],
         "drawn": [
-          36.57306000000002,
+          31.503,
           12.34,
           0
         ],
@@ -94,26 +126,58 @@
         "release_permit": true
       },
       "screenshots": {
-        "desktop-placement.jpg": "cff9ffd8a2f83b8cd599a0eae9ac77bfef5dc589d74171feec25720d03e17694",
-        "desktop-stowage.jpg": "9951e0a89354bd0e24a5da19773eeaaeb956501a1f83d4b3b836b15aef299b13"
+        "desktop-placement.jpg": "e5c2923f5942de8dc33ac54fb623918b3f325fd99d04f27b7423101a17bbc4aa",
+        "desktop-stowage.jpg": "4d2ab53672ef32fcf7745a88023cb011f7937c5d6f19af8340ebb4fac912e933"
       }
     },
     "phone": {
       "width": 390,
       "height": 844,
       "touch_emulated": true,
+      "departments": {
+        "A": {
+          "target": "storage-low",
+          "load": "parts-case",
+          "operation": "stock ledger"
+        },
+        "B": {
+          "target": "conveyor",
+          "load": "parts-case",
+          "operation": "case conveyor"
+        },
+        "C": {
+          "target": "service",
+          "load": "scout-visit",
+          "operation": "Scout route"
+        },
+        "D": {
+          "target": "packing",
+          "load": "loaded-pallet",
+          "operation": "stock ledger"
+        },
+        "E": {
+          "target": "dispatch",
+          "load": "loaded-pallet",
+          "operation": "stock ledger"
+        },
+        "F": {
+          "target": "shipping",
+          "load": "loaded-pallet",
+          "operation": "freight pickup"
+        }
+      },
       "joined": {
         "run": "rail-curve-473e50b4f7f2902a",
-        "seq": 124,
-        "map_seq": 124,
+        "seq": 67,
+        "map_seq": 67,
         "case": "corner_north",
         "pose": [
-          32.32306,
+          31.016280000000002,
           12.34,
           0
         ],
         "drawn": [
-          32.32306,
+          31.016280000000002,
           12.34,
           0
         ],
@@ -190,8 +254,8 @@
         "release_permit": true
       },
       "screenshots": {
-        "phone-placement.jpg": "c0015a32634c9ccc120d0526255ee0d23083b2a2f287a6c148cbc40c840a3795",
-        "phone-stowage.jpg": "7b77731ae8891ed3e36015eeff33f77dcdbb0ced82b2842d684ea91b483a767d"
+        "phone-placement.jpg": "f6500de971e319e01ad8e51ee28ef08bd75eb77c6af70b1babae6b751561085d",
+        "phone-stowage.jpg": "b9e5313da9e052a09cd2c67757b34ecd76ad651a38d82c70e2265ad2b176150a"
       }
     }
   },
