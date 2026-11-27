@@ -8230,9 +8230,9 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #factoryShelfPin::after{content:"";position:absolute;top:100%;left:calc(50% - 5px + var(--locator-offset,0px));border:5px solid transparent;border-top:7px solid #ffd08c}
 
 .factoryConveyor{--machine-rule:#46565b;--machine-ink:#e7eef0;--machine-dim:#b7c7c9;--machine-amber:#ffbf76;
-  min-width:0;color:var(--machine-ink);font-family:system-ui,sans-serif}
+  min-width:0;padding-block-start:16px;color:var(--machine-ink);font-family:system-ui,sans-serif}
 .factoryConveyor>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;
-  background:transparent;border:0;box-shadow:none}
+  height:auto;min-height:0;margin:0;background:transparent;border:0;box-shadow:none}
 .factoryConveyor>header p{margin:0 0 3px;color:var(--machine-dim);font:600 12px/1.4 ui-monospace,monospace}
 .factoryConveyor h3{margin:0;font-size:clamp(21px,2vw,28px);line-height:1.15}
 .factoryConveyor [data-status]{color:#a6ddd3;text-align:right;font-size:15px}

@@ -177,6 +177,7 @@ if (chrome) await withBrowser(python, chrome, async ({cdp, evaluate, exceptions,
   await press('.factoryConveyor [data-section="outfeed"]');
   if (output) {
     await mkdir(output, {recursive:true});
+    await evaluate("document.getElementById('factoryWorkcellDesk').scrollTo({top:0,behavior:'instant'})");
     const screenshot=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:88})).data, "base64");
     await writeFile(path.join(output,"fleet-outfeed.jpg"),screenshot);
     const report={browser:info.product,viewport:[390,844],scope:"Scripted browser practice linked to archived QNX and Gazebo transfer decisions.",

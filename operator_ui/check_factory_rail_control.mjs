@@ -8,7 +8,8 @@ import {runInNewContext} from "node:vm";
 import {withBrowser, until} from "./chromium.mjs";
 
 const [python, chrome, target] = process.argv.slice(2);
-assert.ok(python && chrome, "Usage: node operator_ui/check_factory_rail_control.mjs PYTHON CHROME [FLEET_ORDERS_URL]");
+const portable=["--check","--check-public"].includes(python);
+assert.ok(portable || python && chrome, "Usage: node operator_ui/check_factory_rail_control.mjs PYTHON CHROME [FLEET_ORDERS_URL] | --check | --check-public");
 const script=await readFile("operator_ui/static/factory_rail_control.js","utf8");
 const railSpec=JSON.parse(await readFile("sim/square_rail.json","utf8"));
 const car=railSpec.car;
@@ -43,11 +44,41 @@ const reports=await Promise.all(["rail-transfer","rail-curve"].map(async folder 
   JSON.parse(await readFile("results/endurance-v2/"+folder+"/report.json"))));
 const localMap=resolve("submission/Fleet-Orders.html");
 const app=target ?? pathToFileURL(localMap).href;
-const hosted=/^https:/.test(app);
+const hosted=python==="--check-public" || /^https:/.test(app);
 const evidence=resolve("results/endurance-review/factory-square/rail-stowage",hosted?"online":"offline");
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const receipt={scope:"Static stowage assumptions, browser shift manifest, separate recorded native QNX rail and parked-receiver lift trials.",
   map_sha256:sha(await readFile(localMap)), loader_sha256:sha(await readFile("submission/Freight-Loading.html")),views:{}};
+const nativeDir="results/endurance-v2/freight-berth/native";
+const nativeTrial=JSON.parse(await readFile(join(nativeDir,"trial.json")));
+const trace=(await readFile(join(nativeDir,"trace.csv"),"utf8")).trim().split(/\r?\n/).map(row=>row.split(","));
+const get=(row,name)=>row[trace[0].indexOf(name)];
+const received=trace.find(row=>get(row,"action")==="RETRACT" && get(row,"train_contacts")==="7");
+assert.ok(received && get(received,"lift_contacts")==="0");
+async function verifyReceipt(actual) {
+  assert.equal(actual.map_sha256,receipt.map_sha256);
+  assert.equal(actual.loader_sha256,receipt.loader_sha256);
+  for (const [name,size] of [["desktop",[1440,900]],["phone",[390,844]]]){
+    const view=actual.views[name];
+    assert.deepEqual(view.viewport,size);assert.equal(view.touch_emulated,name==="phone");
+    assert.deepEqual(view.slots.map(p=>p.unit_id),["RT1-03","RT1-01","RT1-02"]);
+    assert.ok(view.slots.every(p=>p.loaded && p.secured && p.berth==="west"));
+    assert.equal(view.stowage.gross_kg,normal.gross_kg);assert.equal(view.stowage.ready,true);
+    assert.ok(view.stowage.bogie_n.every((v,i)=>v===normal.bogie_n[i]));
+    assert.equal(view.lift.identity,nativeTrial.run_id);
+    assert.equal(view.lift.time,Number(get(received,"time_s")).toFixed(2)+" s");
+    assert.equal(view.lift.contacts,"Runner contacts · lift 0/3   ·   receiver 3/3");
+    for (const suffix of ["deck","received"]) {
+      const file=name+"-"+suffix+".jpg";
+      assert.equal(sha(await readFile(join(evidence,file))),view.screenshots[file]);
+    }
+  }
+}
+if(portable){
+  await verifyReceipt(JSON.parse(await readFile(join(evidence,"browser.json"))));
+  console.log("PASS rail deck and 3D receiver screenshots, source hashes, native contact sample and stowage calculations");
+  process.exit(0);
+}
 await mkdir(evidence,{recursive:true});
 function verifyRow(s, report, trip, time) {
   const source=report.cases[trip].frames;
@@ -169,5 +200,6 @@ await withBrowser(python,chrome,async({evaluate,cdp,exceptions,info})=>{
   await until(()=>evaluate("!document.querySelector('#gateRail #rtLoader iframe')"),"release the embedded lift when closed");
   assert.deepEqual(exceptions,[]);
 });
+await verifyReceipt(receipt);
 await writeFile(join(evidence,"browser.json"),JSON.stringify(receipt,null,2)+"\n");
 console.log("PASS all four recorded rail routes, deck positions, berth release, sample poses, pause, mobile deck and on-demand West P1 lift");

@@ -1,0 +1,199 @@
+{
+  "scope": "Browser placement shift; rail commands and host-plant pose from archived native trials.",
+  "map_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "touch_emulated": false,
+      "joined": {
+        "run": "rail-curve-473e50b4f7f2902a",
+        "seq": 294,
+        "map_seq": 294,
+        "case": "corner_north",
+        "pose": [
+          36.57306000000002,
+          12.34,
+          0
+        ],
+        "drawn": [
+          36.57306000000002,
+          12.34,
+          0
+        ],
+        "loaded": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "manifest": {
+        "slots": [
+          {
+            "id": "P1",
+            "offset_xy_m": [
+              -1.34,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-01",
+            "berth": "west"
+          },
+          {
+            "id": "P2",
+            "offset_xy_m": [
+              0,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-02",
+            "berth": "west"
+          },
+          {
+            "id": "P3",
+            "offset_xy_m": [
+              1.34,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-03",
+            "berth": "west"
+          }
+        ],
+        "checks": {
+          "errors": [],
+          "full": true,
+          "secured": true,
+          "ready": true,
+          "payload_kg": 360,
+          "gross_kg": 880,
+          "center_xy_m": [
+            0,
+            0
+          ],
+          "bogie_n": [
+            4316.400000000001,
+            4316.400000000001
+          ]
+        }
+      },
+      "arrival": {
+        "seq": 2070,
+        "time_s": 41.38,
+        "command_m_s": 0,
+        "at_berth": "north",
+        "release_permit": true
+      },
+      "screenshots": {
+        "desktop-placement.jpg": "cff9ffd8a2f83b8cd599a0eae9ac77bfef5dc589d74171feec25720d03e17694",
+        "desktop-stowage.jpg": "9951e0a89354bd0e24a5da19773eeaaeb956501a1f83d4b3b836b15aef299b13"
+      }
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "touch_emulated": true,
+      "joined": {
+        "run": "rail-curve-473e50b4f7f2902a",
+        "seq": 124,
+        "map_seq": 124,
+        "case": "corner_north",
+        "pose": [
+          32.32306,
+          12.34,
+          0
+        ],
+        "drawn": [
+          32.32306,
+          12.34,
+          0
+        ],
+        "loaded": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "manifest": {
+        "slots": [
+          {
+            "id": "P1",
+            "offset_xy_m": [
+              -1.34,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-01",
+            "berth": "west"
+          },
+          {
+            "id": "P2",
+            "offset_xy_m": [
+              0,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-02",
+            "berth": "west"
+          },
+          {
+            "id": "P3",
+            "offset_xy_m": [
+              1.34,
+              0
+            ],
+            "mass_kg": 120,
+            "loaded": true,
+            "secured": true,
+            "origin": "west",
+            "unit_id": "RT1-03",
+            "berth": "west"
+          }
+        ],
+        "checks": {
+          "errors": [],
+          "full": true,
+          "secured": true,
+          "ready": true,
+          "payload_kg": 360,
+          "gross_kg": 880,
+          "center_xy_m": [
+            0,
+            0
+          ],
+          "bogie_n": [
+            4316.400000000001,
+            4316.400000000001
+          ]
+        }
+      },
+      "arrival": {
+        "seq": 2070,
+        "time_s": 41.38,
+        "command_m_s": 0,
+        "at_berth": "north",
+        "release_permit": true
+      },
+      "screenshots": {
+        "phone-placement.jpg": "c0015a32634c9ccc120d0526255ee0d23083b2a2f287a6c148cbc40c840a3795",
+        "phone-stowage.jpg": "7b77731ae8891ed3e36015eeff33f77dcdbb0ced82b2842d684ea91b483a767d"
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.38"
+}

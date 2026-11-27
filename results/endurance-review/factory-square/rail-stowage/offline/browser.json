@@ -1,0 +1,154 @@
+{
+  "scope": "Static stowage assumptions, browser shift manifest, separate recorded native QNX rail and parked-receiver lift trials.",
+  "map_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "loader_sha256": "833a318a9f252359d99caea0cc07e9e49d5315d7c9a465350cff5b1e3ce03e06",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "touch_emulated": false,
+      "slots": [
+        {
+          "id": "P1",
+          "offset_xy_m": [
+            -1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-03",
+          "berth": "west"
+        },
+        {
+          "id": "P2",
+          "offset_xy_m": [
+            0,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-01",
+          "berth": "west"
+        },
+        {
+          "id": "P3",
+          "offset_xy_m": [
+            1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-02",
+          "berth": "west"
+        }
+      ],
+      "stowage": {
+        "errors": [],
+        "full": true,
+        "secured": true,
+        "ready": true,
+        "payload_kg": 360,
+        "gross_kg": 880,
+        "center_xy_m": [
+          0,
+          0
+        ],
+        "bogie_n": [
+          4316.400000000001,
+          4316.400000000001
+        ]
+      },
+      "lift": {
+        "identity": "berth-9008f339f4c16384",
+        "time": "18.06 s",
+        "contacts": "Runner contacts · lift 0/3   ·   receiver 3/3"
+      },
+      "screenshots": {
+        "desktop-deck.jpg": "735d25de1f92c8aa867b09a9ede2a4ae3a76ffbb3f365bb4e4ee7f9f55162d78",
+        "desktop-received.jpg": "2eb74d44233029e891df275f621ac8a2090f2eb0c9a0b6d168a8704a63f16dcf"
+      }
+    },
+    "phone": {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch_emulated": true,
+      "slots": [
+        {
+          "id": "P1",
+          "offset_xy_m": [
+            -1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-03",
+          "berth": "west"
+        },
+        {
+          "id": "P2",
+          "offset_xy_m": [
+            0,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-01",
+          "berth": "west"
+        },
+        {
+          "id": "P3",
+          "offset_xy_m": [
+            1.34,
+            0
+          ],
+          "mass_kg": 120,
+          "loaded": true,
+          "secured": true,
+          "origin": "west",
+          "unit_id": "RT1-02",
+          "berth": "west"
+        }
+      ],
+      "stowage": {
+        "errors": [],
+        "full": true,
+        "secured": true,
+        "ready": true,
+        "payload_kg": 360,
+        "gross_kg": 880,
+        "center_xy_m": [
+          0,
+          0
+        ],
+        "bogie_n": [
+          4316.400000000001,
+          4316.400000000001
+        ]
+      },
+      "lift": {
+        "identity": "berth-9008f339f4c16384",
+        "time": "18.06 s",
+        "contacts": "Runner contacts · lift 0/3   ·   receiver 3/3"
+      },
+      "screenshots": {
+        "phone-deck.jpg": "96790d8063b8f6b89d246b4c4d1292f7811f1ed1185699d3d675aa25afd9fbf3",
+        "phone-received.jpg": "2e6220c8cfaab7ce96b9f90f8301fdcc4949997c5821e74f2818965f82fa6a1d"
+      }
+    }
+  },
+  "browser": "Chrome/158.0.8127.38"
+}

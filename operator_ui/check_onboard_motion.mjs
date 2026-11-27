@@ -85,20 +85,27 @@ await withBrowser(python, chrome, async ({cdp, evaluate, click, exceptions, info
     remove();
   }
   assert.deepEqual(exceptions, []);
-  assert.ok(frames.length > 15, "Too few composited browser frames");
-  // Preserve real Chrome shutter times in the preview, including the change of camera.
+  // Screencast JPEGs can arrive out of order. Display them at their actual
+  // compositor timestamps; two callbacks for one shutter have no duration between them.
+  assert.ok(frames.every(f=>Number.isFinite(f.time)),"Missing Chrome compositor timestamp");
+  receipt.callbacks=frames.length;
+  receipt.out_of_order_callbacks=frames.filter((f,i)=>i>0&&f.time<frames[i-1].time).length;
+  frames.sort((a,b)=>a.time-b.time);
+  const shutters=frames.filter((f,i)=>i===frames.length-1||f.time!==frames[i+1].time);
+  receipt.identical_timestamps=frames.length-shutters.length;
+  assert.ok(shutters.length > 15, "Too few distinct composited browser shutters");
   const dir = join(out,"frames");
   await mkdir(dir,{recursive:true});
   const list = [];
-  for (let i=0;i<frames.length;i++) {
+  for (let i=0;i<shutters.length;i++) {
     const name="frame-"+String(i).padStart(5,"0")+".jpg";
-    await writeFile(join(dir,name),Buffer.from(frames[i].data,"base64"));
+    await writeFile(join(dir,name),Buffer.from(shutters[i].data,"base64"));
     list.push("file 'frames/"+name+"'");
-    if(i+1<frames.length)list.push("duration "+Math.max(.001,frames[i+1].time-frames[i].time).toFixed(6));
+    if(i+1<shutters.length)list.push("duration "+(shutters[i+1].time-shutters[i].time).toFixed(6));
   }
   await writeFile(join(out,"shutters.txt"),list.join("\n")+"\n");
-  receipt.composited_frames = frames.length;
-  receipt.elapsed_s = frames.at(-1).time - frames[0].time;
+  receipt.composited_frames = shutters.length;
+  receipt.elapsed_s = shutters.at(-1).time - shutters[0].time;
 });
 const lookup = spawnSync(python,["-c","import json; from scripts.check_review_master import tools_for; print(json.dumps(list(map(str,tools_for(None)))))"],{encoding:"utf8"});
 assert.equal(lookup.status,0,lookup.stderr);
