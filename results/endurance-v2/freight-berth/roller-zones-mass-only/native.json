@@ -1,0 +1,105 @@
+{
+  "schema": "loadwise-rail-loading-native/1",
+  "started_utc": "2026-11-27T19:36:54+00:00",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "31815f479ba80bf6fbc90f9b5b1106d8775f79b6ec89e6b2813e6e35ccd6a323",
+  "build": {
+    "model": "0ee7e7a1ceb9388c1d4352c5cb78b7aafee801f19101093c3e5106e3fade7dca",
+    "source_sha256_lf": "b37889affbd3a16e1e6dd6b48850a9cc82c058591b17f4132f4c2f713f696f77",
+    "elf_sha256": "31815f479ba80bf6fbc90f9b5b1106d8775f79b6ec89e6b2813e6e35ccd6a323",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ibuild/rail-loading-zones-qnx",
+      "runtime/rail_loading_zones.cpp",
+      "-o",
+      "build/rail-loading-zones-qnx/rail-zones"
+    ]
+  },
+  "model": {
+    "sources": {
+      "sim/square_rail.json": "33bec5de726b20096fb36c4f8e1233a2a1ccb212479a0bcdbd3803460730ab13",
+      "sim/shipping_f_cartons.json": "6eb326ec3dba444ea5cd2e6386fb64eb1a15eed61bf7db0847f76d4e6e02d4fc",
+      "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+      "gazebo_bridge/freight_berth_world.py": "b097a84eb5237cd2ef4c3d91e436389ac9aa6d6265ce5822f41af339303cf189"
+    },
+    "targets": [
+      0.0,
+      1.34,
+      2.68
+    ],
+    "capacities": [
+      120,
+      120,
+      120
+    ],
+    "parked_x": 30.45,
+    "entry_x": 29.11,
+    "interval": 0.02,
+    "tolerance": 0.025,
+    "stopped": 0.012,
+    "max_age_ms": 100,
+    "vmax": 0.3,
+    "accel": 0.25
+  },
+  "host_source_sha256_lf": "89c130d8ae666e02836f0c6175329686223dc4aada03dd0343d4e94a5d9a1cf6",
+  "cases": {
+    "three_design_units": {
+      "ready": "LWZONE1 READY 0ee7e7a1ceb9388c1d4352c5cb78b7aafee801f19101093c3e5106e3fade7dca 189636631",
+      "manifest": [
+        [
+          3,
+          "RT1-03",
+          120.0
+        ],
+        [
+          2,
+          "RT1-02",
+          120.0
+        ],
+        [
+          1,
+          "RT1-01",
+          120.0
+        ]
+      ],
+      "journal": "three_design_units.jsonl.gz",
+      "sha256": "bc885398504be7e49b38ff7b5ae4333c43bcd431cb38258330fedf60f441a867"
+    },
+    "three_cartons_on_freight_carriers": {
+      "ready": "LWZONE1 READY 0ee7e7a1ceb9388c1d4352c5cb78b7aafee801f19101093c3e5106e3fade7dca 189669399",
+      "manifest": [
+        [
+          3,
+          "F-N1-L1-B4",
+          29.4
+        ],
+        [
+          2,
+          "F-N1-L1-B2",
+          27.8
+        ],
+        [
+          1,
+          "F-N1-L1-B1",
+          23.0
+        ]
+      ],
+      "journal": "three_cartons_on_freight_carriers.jsonl.gz",
+      "sha256": "2365244815c6abd40bcafddecce2740a43e2cdd0e62d95122ae30dde025a22b8"
+    }
+  },
+  "scope": "QNX interlock and a one-dimensional finite roller plant. Support, latches and berth lock are declared sensor inputs.",
+  "wrong_model_exit": 6
+}

@@ -10,6 +10,16 @@ The project forklift's 600 × 65 × 25 mm tines on 230 mm centres can physically
 
 The earlier mobile forklift carried a **33 kg** loose pallet assembly to **428 mm** measured runner clearance. The earlier stationary vehicle lift brought a loaded carrier's own tray to **950 mm**. These are the measured limits of the cited trials. The freight workcell adds its own guided lift for the 2.880 m berth. [Fork height cycle](../../lift-cycle/README.md) · [Whole-vehicle lift](../floor-lift/README.md).
 
+## Second and third pallets
+
+The proposed feeder is the **low-lift pallet AGV**. Its earlier QNX study carried one 120 kg unit on the separate E–F floor route. At the west berth the proposed AGV approaches fork-first along +Y, deposits its unit on the floor inlet and withdraws. The station raises the unit and pushes it east onto the end of the parked car. A proposed powered roller bed carries it along the deck. For a full manifest the first unit passes through P1 and P2 to reach P3, the second stops at P2, and the third stays at P1. Each stop has its own restraint. [Registered feeder and route](../ground-freight/README.md) · [Car and bay dimensions](../../../sim/square_rail.json)
+
+Two fresh runs exercised the roller controller on **QNX 8.0.0 x86_64**. Each produced 815 paired requests and replies. One loaded three 120 kg gross units. The other used cable glands at P3 (24.3 kg gross), air fittings at P2 (25.1 kg) and sensor cables at P1 (23.0 kg). Each lighter unit uses one declared Shipping F carton on a 20 kg freight pallet, with its original 4 kg rack pallet removed. The three loaded units stand 0.630 m high inside a 0.660 m envelope. The AGV handoff, repalletizing and securing of the cartons are assumptions in this experiment. [Replay the QNX commands](../../../submission/Roller-Commands.html) · [Stock register](../../../sim/shipping_f_cartons.json) · [QNX binary receipt, fit survey and manifests](roller-zones/native.json)
+
+The preliminary gross-mass pilot exercised the controller with N1/L1/B2 and B4. Subsequent geometry screening found each 0.590 m carton stands 0.730 m high on the freight pallet, 70 mm above the bay envelope. Both were excluded from the physically fitting manifest before running the new commissioning cases. [Preserved mass-only pilot](roller-zones-mass-only/native.json)
+
+The native controller issued speed requests for a host one-dimensional roller model sampled every 20 ms. The maximum observed speed was 0.300 m/s and the maximum acceleration was 0.250 m/s². Measured stops lay at 2.680061 m, 1.340061 m and 0 m from the P1 entry datum. In each run QNX withheld 20 commands on injected faults, including an occupied path, an extended pusher and a 121 kg unit. Support, lock and latch switches were supplied inputs. Roller traction, retention forces and the west AGV pickup still need contact trials. The physical DART result below covers the original P1 transfer. [Independent motion and guard audit](roller-zones/audit.json) · [120 kg command journal](roller-zones/three_design_units.jsonl.gz) · [Mixed-mass command journal](roller-zones/three_cartons_on_freight_carriers.jsonl.gz)
+
 ## Measured transfers
 
 | Trial | Observed result |
@@ -31,6 +41,9 @@ The following portable checks reconstruct the archived measurements from source 
 ```powershell
 python -m gazebo_bridge.check_freight_berth --check --negative
 python -m runtime.check_freight_berth --check --negative
+python -m runtime.rail_loading_zones --check
+python -m runtime.check_rail_loading_zones
+python -m operator_ui.export_roller_commands --check
 ```
 
 On the configured Gazebo host, choose fresh output directories and use the project's locked Gazebo Python environment. The native trial additionally uses the owner's local, verified QNX guest configuration. The native executable registers the exact SDF hashes for the straight and offset fixtures before use.
@@ -43,6 +56,10 @@ python -m runtime.freight_berth --build --world results/endurance-v2/freight-ber
 # In the Gazebo environment, with the owner's existing private configuration
 python -m gazebo_bridge.freight_berth --out build/berth-native --owner-config $ownerConfig
 python -m gazebo_bridge.freight_berth --out build/berth-offset --offset --owner-config $ownerConfig
+# With the SDP active, acquire a new roller-zone commissioning run
+python -m runtime.rail_loading_zones --build
+python -m runtime.rail_loading_zones --owner-config $ownerConfig --out build/roller-zones-repeat
+python -m runtime.rail_loading_zones --check --out build/roller-zones-repeat
 ```
 
 The physics audit rejects a re-signed false endpoint and a fixed freight model. The failed first commissioning setup and first passing host run preserve the exact acquisition source as `producer.py.txt` beside their raw journals. The contact packet captures are binary Gazebo messages encoded in a compressed JSON list for portable inspection.

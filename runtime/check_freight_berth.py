@@ -76,6 +76,10 @@ if __name__=="__main__":
     parser.add_argument("--check",action="store_true");parser.add_argument("--negative",action="store_true")
     a=parser.parse_args();records={}
     for f in sorted(a.root.glob("*/native.json")):
+        schema=json.loads(f.read_bytes()).get("schema")
+        if schema=="loadwise-rail-loading-native/1":
+            continue  # The downstream roller controller has its own journals and decoder.
+        need(schema=="loadwise-freight-berth-control/1","Unknown native workcell receipt: "+str(f))
         records[f.parent.name]=audit(f.parent)
         if a.negative:
             for k in ("dock","sequence"):

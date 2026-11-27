@@ -1,0 +1,76 @@
+{
+  "three_design_units": {
+    "checked_replies": 815,
+    "max_speed_mps": 0.3,
+    "max_accel_mps2": 0.25,
+    "secured": [
+      {
+        "unit_id": "RT1-03",
+        "bay": "P3",
+        "gross_kg": 120.0,
+        "measured_x_from_entry_m": 2.680061,
+        "position_error_mm": 0.061
+      },
+      {
+        "unit_id": "RT1-02",
+        "bay": "P2",
+        "gross_kg": 120.0,
+        "measured_x_from_entry_m": 1.340061,
+        "position_error_mm": 0.061
+      },
+      {
+        "unit_id": "RT1-01",
+        "bay": "P1",
+        "gross_kg": 120.0,
+        "measured_x_from_entry_m": 0.0,
+        "position_error_mm": 0.0
+      }
+    ],
+    "refusals": {
+      "STALE": 3,
+      "BERTH_UNLOCKED": 3,
+      "PUSHER_EXTENDED": 3,
+      "NO_SUPPORT": 3,
+      "UNIT_MASS": 3,
+      "OCCUPANCY_MISMATCH": 3,
+      "PATH_OCCUPIED": 2
+    }
+  },
+  "three_cartons_on_freight_carriers": {
+    "checked_replies": 815,
+    "max_speed_mps": 0.3,
+    "max_accel_mps2": 0.25,
+    "secured": [
+      {
+        "unit_id": "F-N1-L1-B4",
+        "bay": "P3",
+        "gross_kg": 29.4,
+        "measured_x_from_entry_m": 2.680061,
+        "position_error_mm": 0.061
+      },
+      {
+        "unit_id": "F-N1-L1-B2",
+        "bay": "P2",
+        "gross_kg": 27.8,
+        "measured_x_from_entry_m": 1.340061,
+        "position_error_mm": 0.061
+      },
+      {
+        "unit_id": "F-N1-L1-B1",
+        "bay": "P1",
+        "gross_kg": 23.0,
+        "measured_x_from_entry_m": 0.0,
+        "position_error_mm": 0.0
+      }
+    ],
+    "refusals": {
+      "STALE": 3,
+      "BERTH_UNLOCKED": 3,
+      "PUSHER_EXTENDED": 3,
+      "NO_SUPPORT": 3,
+      "UNIT_MASS": 3,
+      "OCCUPANCY_MISMATCH": 3,
+      "PATH_OCCUPIED": 2
+    }
+  }
+}
