@@ -1,0 +1,538 @@
+{
+  "schema": "loadwise-shipping-loaded-turn-audit/1",
+  "plan_sha256": "6ade167a014ea199ad90cc8f68087d1b6a2c8c6d1306c6ab55b4985b0b409390",
+  "observer_sha256_lf": "cea3e6d9ec89b6634fdc4d49dc957d4cdd578b78fad3933b8202e049e6afdef7",
+  "runs": [
+    {
+      "run_id": "loaded-turn-e438edd2087a93de",
+      "mode": "HOST_DIRECT",
+      "initial_height": "low",
+      "step_s": 0.001,
+      "world_sha256": "30b08784252c7735d73d93b7adcfd92e2a189ab31f2b78725e8439ec1bb6903a",
+      "trial_sha256": "de7b124a47b9e4d06e6ec35301f22a7bfa042e40bd828455603272fa335d14cc",
+      "control_samples": 1650,
+      "verified_physics_steps": 33000,
+      "sdf_mass_kg": {
+        "rover": 84.0,
+        "pallet": 4.0,
+        "selected_carton": 12.0
+      },
+      "loaded_weight_n": 980.665,
+      "static_calibration": {
+        "window_s": [
+          0.8,
+          1.4
+        ],
+        "unique_solver_times_with_tire_contact": 61,
+        "all_four_wrenches": 61,
+        "max_all_four_sample_gap_s": 0.010000000000000009,
+        "expected_10ms_buckets": 61,
+        "occupied_all_four_10ms_buckets": 61,
+        "missing_wheels_at_recorded_times": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 0,
+          "rr": 0
+        },
+        "wheel_mean_n": {
+          "fl": 330.70118684049385,
+          "fr": 330.70118683829855,
+          "rl": 159.63122354980243,
+          "rr": 159.63122354886838
+        },
+        "wheel_min_n": {
+          "fl": 330.6953759344709,
+          "fr": 330.6953759172325,
+          "rl": 159.62958281088828,
+          "rr": 159.62958282772107
+        },
+        "wheel_max_n": {
+          "fl": 330.70291800633044,
+          "fr": 330.70291798636947,
+          "rl": 159.63536338275233,
+          "rr": 159.63536339693053
+        },
+        "inside_mean_n": 490.3324103902963,
+        "outside_mean_n": 490.33241038716693,
+        "outside_minus_inside_mean_n": -3.129343895125203e-09,
+        "total_mean_n": 980.6648207774632,
+        "relative_weight_error": 1.8275612646322785e-07
+      },
+      "motion": {
+        "peak_heading_change_deg": 91.1977359736912,
+        "end_heading_change_deg": 91.1977359736912,
+        "maximum_base_roll_deg": 0.010302627366606747,
+        "maximum_base_pitch_deg": 0.0007681009504148988,
+        "stopping_window_peak_horizontal_speed_mps": 5.03309876960231e-05,
+        "maximum_wheel_floor_gap_m": {
+          "fl": 2.210102026323213e-05,
+          "fr": 7.91046009266938e-05,
+          "rl": 3.121702585220931e-05,
+          "rr": 7.638118823921625e-05
+        },
+        "maximum_gap_time_s": {
+          "fl": 5.54,
+          "fr": 5.5200000000000005,
+          "rl": 5.54,
+          "rr": 5.5200000000000005
+        },
+        "samples_above_wheel_gap": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 0,
+          "rr": 0
+        },
+        "longest_lifted_sample_span_s": {
+          "fl": 0.0,
+          "fr": 0.0,
+          "rl": 0.0,
+          "rr": 0.0
+        },
+        "maximum_pallet_fork_xy_shift_m": 0.0045400944205542144,
+        "maximum_carton_pallet_xy_shift_m": 5.476857540344876e-05,
+        "maximum_pallet_fork_z_change_m": 0.00011675938574245287,
+        "maximum_carton_pallet_z_change_m": 1.2008772800331524e-05,
+        "observed_support": {
+          "observations": 1576,
+          "preceding_s": 0.07,
+          "with_contact": {
+            "left_tine": 1576,
+            "right_tine": 1576,
+            "carton": 1576
+          }
+        },
+        "solver_wheel_sample_counts_by_contact_count": {
+          "1": 3,
+          "2": 9,
+          "3": 48,
+          "4": 3103
+        },
+        "comparison_segment": {
+          "time_s": [
+            2.46,
+            4.28
+          ],
+          "observed_yaw_deg": [
+            15.332805328274855,
+            60.09334976960097
+          ],
+          "path_m": 1.171826902730348,
+          "mean_ground_speed_mps": 0.6438609355661252,
+          "observed_curvature_per_m": 0.6666674691169423
+        },
+        "comparison_normal_load_n": {
+          "window_s": [
+            2.46,
+            4.28
+          ],
+          "unique_solver_times_with_tire_contact": 183,
+          "all_four_wrenches": 183,
+          "max_all_four_sample_gap_s": 0.010000000000000675,
+          "expected_10ms_buckets": 183,
+          "occupied_all_four_10ms_buckets": 183,
+          "missing_wheels_at_recorded_times": {
+            "fl": 0,
+            "fr": 0,
+            "rl": 0,
+            "rr": 0
+          },
+          "wheel_mean_n": {
+            "fl": 315.6393879110102,
+            "fr": 348.1246898052977,
+            "rl": 139.48690663886188,
+            "rr": 177.41401565259207
+          },
+          "wheel_min_n": {
+            "fl": 311.83521263251004,
+            "fr": 343.45099370414584,
+            "rl": 138.51516706821704,
+            "rr": 176.67069019438722
+          },
+          "wheel_max_n": {
+            "fl": 316.3990778053976,
+            "fr": 349.0800357045591,
+            "rl": 144.23343113534756,
+            "rr": 181.14536257505907
+          },
+          "inside_mean_n": 455.1262945498721,
+          "outside_mean_n": 525.5387054578898,
+          "outside_minus_inside_mean_n": 70.4124109080177,
+          "total_mean_n": 980.6650000077618,
+          "relative_weight_error": 7.914889548016513e-12
+        }
+      },
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      },
+      "authorization": {
+        "reason_counts": {
+          "HOST_SETTLE": 74,
+          "HOST_DIRECT": 200,
+          "HOST_STOP": 1376
+        },
+        "first_turn_request_s": 1.5,
+        "stop_request_s": 5.5,
+        "first_curve_approval_s": 1.5,
+        "mast_at_first_curve_approval_m": 0.4550000000061736
+      },
+      "guest": null
+    },
+    {
+      "run_id": "loaded-turn-51583a557cfc714c",
+      "mode": "HOST_DIRECT",
+      "initial_height": "high",
+      "step_s": 0.001,
+      "world_sha256": "71303a6af5872c510d105807064b7bf343fd8f16398389c59dd9c3ad3d1fb927",
+      "trial_sha256": "985c0d14e0f0e31ceaaa8fe09df39f3a294fdb4e7f9be460a38498cb598688e8",
+      "control_samples": 1650,
+      "verified_physics_steps": 33000,
+      "sdf_mass_kg": {
+        "rover": 84.0,
+        "pallet": 4.0,
+        "selected_carton": 12.0
+      },
+      "loaded_weight_n": 980.665,
+      "static_calibration": {
+        "window_s": [
+          0.8,
+          1.4
+        ],
+        "unique_solver_times_with_tire_contact": 61,
+        "all_four_wrenches": 61,
+        "max_all_four_sample_gap_s": 0.010000000000000009,
+        "expected_10ms_buckets": 61,
+        "occupied_all_four_10ms_buckets": 61,
+        "missing_wheels_at_recorded_times": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 0,
+          "rr": 0
+        },
+        "wheel_mean_n": {
+          "fl": 330.70329791947455,
+          "fr": 330.703297916202,
+          "rl": 159.62908195155737,
+          "rr": 159.6290819517384
+        },
+        "wheel_min_n": {
+          "fl": 330.69380961890096,
+          "fr": 330.6938096028233,
+          "rl": 159.62580412289063,
+          "rr": 159.625804107775
+        },
+        "wheel_max_n": {
+          "fl": 330.70669511352327,
+          "fr": 330.70669512552405,
+          "rl": 159.63661238943433,
+          "rr": 159.63661240239838
+        },
+        "inside_mean_n": 490.3323798710319,
+        "outside_mean_n": 490.3323798679404,
+        "outside_minus_inside_mean_n": -3.0914861781639047e-09,
+        "total_mean_n": 980.6647597389724,
+        "relative_weight_error": 2.449980651463023e-07
+      },
+      "motion": {
+        "peak_heading_change_deg": 90.84920985906928,
+        "end_heading_change_deg": 87.66620592780261,
+        "maximum_base_roll_deg": 0.21767011271140524,
+        "maximum_base_pitch_deg": 0.08361809228860688,
+        "stopping_window_peak_horizontal_speed_mps": 5.020510823156547e-05,
+        "maximum_wheel_floor_gap_m": {
+          "fl": 0.0016675141657422066,
+          "fr": 0.0016669114163904986,
+          "rl": 0.0023060024859797856,
+          "rr": 0.0016666253600730596
+        },
+        "maximum_gap_time_s": {
+          "fl": 5.82,
+          "fr": 5.62,
+          "rl": 5.78,
+          "rr": 5.62
+        },
+        "samples_above_wheel_gap": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 2,
+          "rr": 0
+        },
+        "longest_lifted_sample_span_s": {
+          "fl": 0.0,
+          "fr": 0.0,
+          "rl": 0.019999999999999574,
+          "rr": 0.0
+        },
+        "maximum_pallet_fork_xy_shift_m": 0.000646039531050469,
+        "maximum_carton_pallet_xy_shift_m": 0.00011956768619799388,
+        "maximum_pallet_fork_z_change_m": 2.7518557288146867e-05,
+        "maximum_carton_pallet_z_change_m": 1.5623465476621856e-05,
+        "observed_support": {
+          "observations": 1576,
+          "preceding_s": 0.07,
+          "with_contact": {
+            "left_tine": 1576,
+            "right_tine": 1576,
+            "carton": 1576
+          }
+        },
+        "solver_wheel_sample_counts_by_contact_count": {
+          "1": 21,
+          "2": 392,
+          "3": 2,
+          "4": 2833
+        },
+        "comparison_segment": {
+          "time_s": [
+            2.46,
+            4.28
+          ],
+          "observed_yaw_deg": [
+            15.332779573808587,
+            60.09331663560188
+          ],
+          "path_m": 1.1718267174375798,
+          "mean_ground_speed_mps": 0.6438608337569119,
+          "observed_curvature_per_m": 0.6666674646209839
+        },
+        "comparison_normal_load_n": {
+          "window_s": [
+            2.46,
+            4.28
+          ],
+          "unique_solver_times_with_tire_contact": 183,
+          "all_four_wrenches": 183,
+          "max_all_four_sample_gap_s": 0.010000000000000675,
+          "expected_10ms_buckets": 183,
+          "occupied_all_four_10ms_buckets": 183,
+          "missing_wheels_at_recorded_times": {
+            "fl": 0,
+            "fr": 0,
+            "rl": 0,
+            "rr": 0
+          },
+          "wheel_mean_n": {
+            "fl": 303.58789194514287,
+            "fr": 369.7608872384601,
+            "rl": 117.4299857682479,
+            "rr": 189.88623505706693
+          },
+          "wheel_min_n": {
+            "fl": 293.93180526164974,
+            "fr": 362.2727668974181,
+            "rl": 115.91448901314133,
+            "rr": 187.94257588419538
+          },
+          "wheel_max_n": {
+            "fl": 305.5129632477516,
+            "fr": 371.2949433133406,
+            "rl": 124.81517783785631,
+            "rr": 199.64525005749837
+          },
+          "inside_mean_n": 421.01787771339076,
+          "outside_mean_n": 559.647122295527,
+          "outside_minus_inside_mean_n": 138.6292445821362,
+          "total_mean_n": 980.6650000089178,
+          "relative_weight_error": 9.093648620639062e-12
+        }
+      },
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      },
+      "authorization": {
+        "reason_counts": {
+          "HOST_SETTLE": 74,
+          "HOST_DIRECT": 200,
+          "HOST_STOP": 1376
+        },
+        "first_turn_request_s": 1.5,
+        "stop_request_s": 5.5,
+        "first_curve_approval_s": 1.5,
+        "mast_at_first_curve_approval_m": 2.8317000000230075
+      },
+      "guest": null
+    },
+    {
+      "run_id": "loaded-turn-5fb6f760c9eb11b3",
+      "mode": "HOST_DIRECT",
+      "initial_height": "high",
+      "step_s": 0.0005,
+      "world_sha256": "52e11fa0d9471b8e73e40d55e5f37c1bafd9a4234ce3afb8e81f29975d9d5da1",
+      "trial_sha256": "d886115ee6854936f548d54fadf988a8ad84cc59369e63705a6be351a8c2970b",
+      "control_samples": 1650,
+      "verified_physics_steps": 66000,
+      "sdf_mass_kg": {
+        "rover": 84.0,
+        "pallet": 4.0,
+        "selected_carton": 12.0
+      },
+      "loaded_weight_n": 980.665,
+      "static_calibration": {
+        "window_s": [
+          0.8,
+          1.4
+        ],
+        "unique_solver_times_with_tire_contact": 61,
+        "all_four_wrenches": 61,
+        "max_all_four_sample_gap_s": 0.010000000000000009,
+        "expected_10ms_buckets": 61,
+        "occupied_all_four_10ms_buckets": 61,
+        "missing_wheels_at_recorded_times": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 0,
+          "rr": 0
+        },
+        "wheel_mean_n": {
+          "fl": 330.7027341637386,
+          "fr": 330.7027341578208,
+          "rl": 159.62965548801762,
+          "rr": 159.62965548233612
+        },
+        "wheel_min_n": {
+          "fl": 330.6926007381967,
+          "fr": 330.69260073759835,
+          "rl": 159.62630731259154,
+          "rr": 159.62630731533136
+        },
+        "wheel_max_n": {
+          "fl": 330.7061932244063,
+          "fr": 330.7061932100202,
+          "rl": 159.63776210756004,
+          "rr": 159.6377620965077
+        },
+        "inside_mean_n": 490.3323896517562,
+        "outside_mean_n": 490.332389640157,
+        "outside_minus_inside_mean_n": -1.159924067906104e-08,
+        "total_mean_n": 980.6647792919132,
+        "relative_weight_error": 2.2505961441674006e-07
+      },
+      "motion": {
+        "peak_heading_change_deg": 90.8405109703784,
+        "end_heading_change_deg": 85.77164609004245,
+        "maximum_base_roll_deg": 0.2190982611263923,
+        "maximum_base_pitch_deg": 0.08295583294449028,
+        "stopping_window_peak_horizontal_speed_mps": 5.0235139708399474e-05,
+        "maximum_wheel_floor_gap_m": {
+          "fl": 0.0016799486275868025,
+          "fr": 0.001667704946113291,
+          "rl": 0.002102939805192175,
+          "rr": 0.0016676898478795166
+        },
+        "maximum_gap_time_s": {
+          "fl": 6.12,
+          "fr": 5.62,
+          "rl": 5.78,
+          "rr": 5.62
+        },
+        "samples_above_wheel_gap": {
+          "fl": 0,
+          "fr": 0,
+          "rl": 2,
+          "rr": 0
+        },
+        "longest_lifted_sample_span_s": {
+          "fl": 0.0,
+          "fr": 0.0,
+          "rl": 0.019999999999999574,
+          "rr": 0.0
+        },
+        "maximum_pallet_fork_xy_shift_m": 0.0012079302506352223,
+        "maximum_carton_pallet_xy_shift_m": 8.079192948390574e-05,
+        "maximum_pallet_fork_z_change_m": 0.00014621787836395853,
+        "maximum_carton_pallet_z_change_m": 1.4262107362827958e-05,
+        "observed_support": {
+          "observations": 1576,
+          "preceding_s": 0.07,
+          "with_contact": {
+            "left_tine": 1576,
+            "right_tine": 1576,
+            "carton": 1576
+          }
+        },
+        "solver_wheel_sample_counts_by_contact_count": {
+          "1": 24,
+          "2": 598,
+          "3": 1,
+          "4": 2680
+        },
+        "comparison_segment": {
+          "time_s": [
+            2.46,
+            4.28
+          ],
+          "observed_yaw_deg": [
+            15.326301449467875,
+            60.08709999052435
+          ],
+          "path_m": 1.1718325697542424,
+          "mean_ground_speed_mps": 0.6438640493155178,
+          "observed_curvature_per_m": 0.6666680296547385
+        },
+        "comparison_normal_load_n": {
+          "window_s": [
+            2.46,
+            4.28
+          ],
+          "unique_solver_times_with_tire_contact": 183,
+          "all_four_wrenches": 183,
+          "max_all_four_sample_gap_s": 0.010000000000000675,
+          "expected_10ms_buckets": 183,
+          "occupied_all_four_10ms_buckets": 183,
+          "missing_wheels_at_recorded_times": {
+            "fl": 0,
+            "fr": 0,
+            "rl": 0,
+            "rr": 0
+          },
+          "wheel_mean_n": {
+            "fl": 303.58322311043764,
+            "fr": 369.7564220025712,
+            "rl": 117.43443947264983,
+            "rr": 189.89091541360608
+          },
+          "wheel_min_n": {
+            "fl": 293.9261644621765,
+            "fr": 362.2763337634026,
+            "rl": 115.92452761345095,
+            "rr": 187.9503652692949
+          },
+          "wheel_max_n": {
+            "fl": 305.50507668632963,
+            "fr": 371.2850015330728,
+            "rl": 124.81118012845938,
+            "rr": 199.65132164464404
+          },
+          "inside_mean_n": 421.0176625830875,
+          "outside_mean_n": 559.6473374161773,
+          "outside_minus_inside_mean_n": 138.62967483308978,
+          "total_mean_n": 980.6649999992648,
+          "relative_weight_error": 7.497083912913083e-13
+        }
+      },
+      "outcome": {
+        "corner_exercised": true,
+        "stopped": true,
+        "overturned": false,
+        "sustained_wheel_lift": false
+      },
+      "authorization": {
+        "reason_counts": {
+          "HOST_SETTLE": 74,
+          "HOST_DIRECT": 200,
+          "HOST_STOP": 1376
+        },
+        "first_turn_request_s": 1.5,
+        "stop_request_s": 5.5,
+        "first_curve_approval_s": 1.5,
+        "mast_at_first_curve_approval_m": 2.8317000000101054
+      },
+      "guest": null
+    }
+  ]
+}
