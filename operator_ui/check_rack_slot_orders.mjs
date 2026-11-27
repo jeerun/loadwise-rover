@@ -64,7 +64,9 @@ for(const slot of initial.slots){
 conserved(initial);
 assert.equal(desk.preview("forklift",first,s1).code,"vehicle");
 assert.equal(desk.preview(reach,"F-N2-L4-B1",s1).code,"address");
-assert.equal(desk.preview(reach,first,upper).code,"handling");
+assert.equal(desk.preview(reach,first,upper).code,"occupied");
+assert.equal(desk.preview(reach,first,first).code,"address");
+assert.equal(desk.preview(reach,s1,s2).code,"handling");
 assert.equal(desk.preview(reach,s1,first).code,"empty");
 assert.equal(desk.preview(reach,s1,first).gross_mass_kg,null);
 
@@ -142,6 +144,24 @@ assert.ok(Math.abs(find(s,first).cargo_center_xyz_m[2]-(find(s,first).height_m+p
 s=complete(reach,s2,upper);
 assert.equal(find(s,upper).cargo_id,first);assert.equal(s.completed,4);
 assert.ok(s.jobs.every(j=>j.scope==="browser workcell"));
+// Free a high bay, then relocate from another rack. The lateral stroke is only
+// permitted with the loaded mast down and clear of both rack fronts.
+s=complete(reach,upper,s1);
+const relocation=desk.submit(reach,first,upper);
+assert.ok(relocation.ok,relocation.reason);assert.equal(relocation.operation,"relocate");
+let previousPose=desk.snapshot(),lateralTravel=0;
+while(desk.busy){
+  desk.update(.1);const pose=desk.snapshot();
+  const dx=Math.abs(pose.vehicle_xy_m[0]-previousPose.vehicle_xy_m[0]);
+  if(pose.held_load && dx>0.00001){
+    assert.ok(pose.mast_m<=plan.travel_mast_m+.1*plan.mast_slew_mps);
+    assert.ok(pose.active.cargo_center_xyz_m[1]+find(initial,first).size_m[1]/2<plan.rack_front_y_m);
+    lateralTravel+=dx;
+  }
+  previousPose=pose;
+}
+s=desk.snapshot();conserved(s);assert.ok(lateralTravel>1);
+assert.equal(find(s,upper).cargo_id,upper);assert.equal(find(s,first).cargo_id,null);
 for(const job of s.jobs){
   const row=catalog.cartons.find(c=>c.cargo_id===job.cargo_id);
   assert.equal(job.net_mass_kg,row.net_mass_kg);assert.equal(job.pallet_mass_kg,catalog.pallet_mass_kg);
@@ -149,7 +169,7 @@ for(const job of s.jobs){
 }
 assert.ok(notifications.length>2);unsubscribe();
 
-const old=desk.submit(reach,first,s1);desk.update(4);desk.reset();
+const old=desk.submit(reach,upper,s2);desk.update(4);desk.reset();
 assert.equal(desk.snapshot().jobs.length,0);assert.equal(desk.snapshot().time_s,0);
 assert.equal(find(desk.snapshot(),first).cargo_id,first);assert.ok(!desk.busy);
 const resetOrder=desk.submit(reach,upper,s1);assert.notEqual(resetOrder.job_id,old.job_id);

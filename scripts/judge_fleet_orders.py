@@ -1,5 +1,6 @@
 """Serve the signed pallet map and its delivery controls once on the judge site."""
 import base64
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -23,9 +24,12 @@ def compact_page(base, application, edits=None):
     prefix, tail = base[:insertion], base[insertion:]
     if application.startswith(prefix) and application.endswith(tail):
         extension = application[insertion:-len(tail)]
-        if not 0 < len(extension) <= 128 * 1024:
+        if not extension:
+            raise ValueError("Missing delivery extension")
+        compressed = gzip.compress(extension, compresslevel=9, mtime=0)
+        if len(compressed) > 128 * 1024:
             raise ValueError("Unexpected delivery extension size")
-        instruction = base64.b64encode(extension)
+        instruction = b"gz." + base64.b64encode(compressed)
     else:
         # The original dispatch desk is the same signed map without the pallet extension.
         # Check the complete round trip here and again after the browser has fetched the map.

@@ -597,8 +597,20 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
                       "operator_ui/static/fleet_orders_online.html","operator_ui/static/fleet_orders_intro.html",
                       "operator_ui/static/fleet_brand.css","operator_ui/static/loadwise_ident.html")
+        if b"factory_entry.html" in archive.read(prefix+"scripts/stage_judge_site.py"):
+            studio_code+=("operator_ui/static/factory_entry.html",)
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/static/fleet_shift_log.js",)
+        if b"factory_controls.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
+            studio_code+=("operator_ui/factory_shelf_catalog.py", "operator_ui/factory_conveyor_control.py",
+                          "operator_ui/workcell_photos.py", "operator_ui/static/workcell_surfaces.jpg",
+                          "operator_ui/static/workcell_surfaces.json", "operator_ui/static/factory_controls.js",
+                          "operator_ui/static/factory_controls.css", "operator_ui/static/factory_shelf_directory.js",
+                          "operator_ui/static/factory_shelf_directory.css", "operator_ui/static/factory_berth_release.js",
+                          "operator_ui/static/factory_conveyor_control.js", "operator_ui/static/factory_conveyor_control.css",
+                          "operator_ui/static/factory_rail_control.js", "operator_ui/check_factory_workcells.mjs",
+                          "operator_ui/check_factory_rail_control.mjs", "operator_ui/check_factory_conveyor.mjs",
+                          "operator_ui/check_factory_shelf_desk.mjs", "operator_ui/check_factory_shelves.mjs")
         if b"rack_order_edition" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
             studio_code+=("operator_ui/rack_order_edition.py","operator_ui/static/rack_slot_desk.js",
                           "operator_ui/static/rack_slot_desk.css","operator_ui/static/rack_slot_scene.js",
@@ -1656,6 +1668,9 @@ def driver_gallery_evidence(archive, files, folder, photo):
           files[workstation + "manifest.json"]["sha256"] == visit["staged_manifest_sha256"] and
           manifest["files"]["index.html"]["sha256"] == visit["staged_index_sha256"] and
           visit["html_sha256"] == files[JUDGE_PAGE]["sha256"], "Driver gallery belongs to a different judge site")
+    if "showroom.html" in manifest["files"]:
+        check(manifest["files"]["showroom.html"]["sha256"] == visit["staged_gallery_sha256"],
+              "Staged showroom differs from the recorded browser gallery")
     views = visit["views"]
     check(set(views) == {"desktop.jpg", "detail.jpg", "phone.jpg", "driver-gallery.jpg"}, "Driver screenshot set changed")
     for name, view in views.items():

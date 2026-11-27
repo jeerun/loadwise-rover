@@ -291,7 +291,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         page_html=page_html.replace("/isaac/carrier.jpg","/isaac/"+offered[0]+".jpg")
         page_html=page_html.replace('let active="carrier"','let active="'+offered[0]+'"')
     files[page]=page_html.encode()
-    # Use the same landing at the domain root without changing its #shipping anchor.
+    # Stage camera chapters separately so the factory operator opens directly on the map.
     landing=files["submission/"+PAGES[0]].decode().replace("../results/","results/")
     driving_photos = {}
     if orders_page in files:
@@ -324,7 +324,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         driving_photos = verified()
         driving_photos.update(verified_clip())
         files.update(driving_photos)
-    files["index.html"]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
+    gallery_page = "showroom.html" if orders_page in files else "index.html"
+    files[gallery_page]=re.sub(r'href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"',r'href="submission/\1"',landing).encode()
+    if gallery_page == "showroom.html":
+        files["index.html"] = (static / "factory_entry.html").read_text(encoding="utf-8").encode()
     # Modern section links open the measured lift itself. Older editions retain their
     # small station directory at this URL. Neither application preloads the replay.
     mixed_page = "submission/Mixed-Floor-3D.html"
@@ -459,7 +462,7 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # Loading the map or the landing never downloads these 5,000 paired observations.
         need(len(files[mobile_pick]) <= 1536*1024, "Unexpected paired transfer replay size")
         core_bytes -= len(files[mobile_pick])
-        need(len(opening) <= 1024*1024 and b'preload="none"' in files["index.html"],
+        need(len(opening) <= 1024*1024 and b'preload="none"' in files[gallery_page],
              "The optional opening film must stay under 1 MiB and load on demand")
         core_bytes -= len(opening)
     if forklift_media:

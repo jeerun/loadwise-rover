@@ -101,7 +101,7 @@ async function captureIdentity(response, evaluate) {
   const wrapper = await publicSquareIdentity(main);
   if (wrapper.application_html_sha256 === deskHash) return {...wrapper, transport: "standalone"};
   const html = main.toString("utf8");
-  const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/);
+  const payload = html.match(/<script id="fleetOrderExtension" type="text\/plain">(gz\.)?([A-Za-z0-9+/=]+)<\/script>/);
   const mapEdits = [...html.matchAll(/<script id="fleetMapEdits" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/g)];
   assert.equal(mapEdits.length,1,"Expected one registered set of rack hooks");
   assert.ok(payload && html.includes('data-base-sha256="' + publishedBaseHash + '"') &&
@@ -118,14 +118,16 @@ async function captureIdentity(response, evaluate) {
   const signed = applyPublishedMapEdits(mapEdits[0][1]);
   const end = signed.indexOf("</body>");
   assert.ok(end >= 0 && end === signed.lastIndexOf("</body>"), "Expected one insertion point");
-  const extension = Buffer.from(payload[1], "base64");
-  assert.equal(extension.toString("base64"), payload[1], "Noncanonical public extension");
+  const wire = Buffer.from(payload[2], "base64");
+  assert.equal(wire.toString("base64"), payload[2], "Noncanonical public extension");
+  const extension = payload[1] ? gunzipSync(wire) : wire;
   const assembled = Buffer.concat([signed.subarray(0,end), extension, signed.subarray(end)]);
   assert.equal(sha(assembled), deskHash, "Fetched extension and verified base do not reconstruct the offline page");
   return {transport: "verified-extension", application_html_sha256: sha(assembled), loader: wrapper,
     requested_url: url, loader_url: mainResponse.url, baseline_url: fetched.url,
     manifest_wrapper_sha256: expected, onboard_optics_sha256: manifest.onboard_optics_sha256,
-    baseline: base, map_edits_base64:mapEdits[0][1], extension_sha256: sha(extension)};
+    baseline: base, map_edits_base64:mapEdits[0][1], extension_sha256: sha(extension),
+    ...(payload[1] ? {gzip_base64:payload[2]} : {})};
 }
 
 function jpegSize(bytes) {
@@ -313,8 +315,10 @@ async function verify(record) {
       assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),deskHash,
         "The recorded base, hooks and controls must reproduce the entire current map");
       const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
+      if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
+      const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
       const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", deskHash)
-        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", extension.toString("base64"));
+        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded);
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
@@ -576,12 +580,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
       const x=r.left+r.width/2,y=r.top+r.height/2;
       return {label:b.textContent,visible:y>=0&&y<innerHeight&&b.contains(document.elementFromPoint(x,y)),
         closed:document.getElementById('deliveryTour').hidden,orders:squareFleetInspection().history.length};})()`);
-    // The homepage link starts the guide. The offline equivalent is the same registered deep link.
+    // On the public entrance the tour starts directly from the working map.
     if (remote) {
-      await cdp("Page.navigate", {url:new URL("/",url).href});
-      await untilMoment(()=>evaluate("!!document.getElementById('factoryTour')"),"homepage tour link");
-      await activate("factoryTour");
-      await waitForDesk("deliverySend","homepage tour destination");
+      await open(new URL("/",url).href,"deliverySend");
+      await activate("tourStart");
     } else {
       const guided = new URL(url);
       guided.searchParams.set("tour","1");
@@ -752,7 +754,6 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     return trial;
   }
   async function checkOpening() {
-    const entryUrl = remote ? new URL("/", url).href : url;
     const watch = await cdp("Page.addScriptToEvaluateOnNewDocument", {source: `(()=>{
       if(location.protocol==='about:')return;
       let key=null;try{key=sessionStorage.getItem('loadwise.ident.seen')}catch{}
@@ -796,15 +797,14 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     }
     const clearFreshVisit = () => evaluate("sessionStorage.removeItem('loadwise.ident.seen')");
     await media("no-preference");
-    await go(entryUrl);
+    await go(url);
     record.intro = await logo(true);
-    record.intro.entry = remote ? "judge homepage" : "offline fleet map";
+    record.intro.entry = remote ? "direct public fleet map" : "offline fleet map";
     await screenshot("desktop-intro.jpg");
     const natural = await gone();
     assert.equal(natural.mounts, 1);
     record.intro.natural_ms = natural.ms;
-    if (remote) await press("dispatchFleet", false);
-    else await go(url);
+    await go(url);
     await waitForDesk('deliverySend', 'return to fleet');
     record.intro.return_key = await evaluate("sessionStorage.getItem('loadwise.ident.seen')");
     record.intro.mounts_on_return = await evaluate("window.__fleetIntroVisit.mounts");
@@ -815,7 +815,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     record.intro.reduced_motion = await evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches");
     record.intro.mounts_with_reduced_motion = await evaluate("window.__fleetIntroVisit.mounts");
     if (remote) {
-      await go(entryUrl);
+      await go(new URL("/showroom.html",url).href);
       const label = await untilMoment(() => evaluate(`(()=>{const link=document.querySelector('footer a[href="?intro=replay"]');
         if(!link)return null;link.focus();return link.innerText})()`), "gallery replay link");
       await key("Enter", "Enter", 13);

@@ -1,0 +1,27 @@
+.factoryConveyor{--machine-rule:#46565b;--machine-ink:#e7eef0;--machine-dim:#b7c7c9;--machine-amber:#ffbf76;
+  min-width:0;padding-block-start:16px;color:var(--machine-ink);font-family:system-ui,sans-serif}
+.factoryConveyor>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;
+  height:auto;min-height:0;margin:0;background:transparent;border:0;box-shadow:none}
+.factoryConveyor>header p{margin:0 0 3px;color:var(--machine-dim);font:600 12px/1.4 ui-monospace,monospace}
+.factoryConveyor h3{margin:0;font-size:clamp(21px,2vw,28px);line-height:1.15}
+.factoryConveyor [data-status]{color:#a6ddd3;text-align:right;font-size:15px}
+.factoryConveyor[data-held=true] [data-status]{color:var(--machine-amber)}
+.factoryConveyor .conveyorTrack{position:relative;height:46px;margin:18px 4px 0;border-inline:3px solid #9bafa9}
+.factoryConveyor .conveyorRail{position:absolute;inset:13px 0 1px;border-block:4px solid #41565b;
+  background:repeating-linear-gradient(90deg,#a9b9ba 0,#a9b9ba 2px,#657578 3px,#374b51 5px,#1f3034 6px,#1f3034 11px)}
+.factoryConveyor .conveyorCase,.factoryConveyor .conveyorNext{position:absolute;top:1px;width:clamp(17px,7%,35px);height:26px;
+  border:2px solid #785035;transform:translateX(-50%);border-radius:2px;
+  background:linear-gradient(90deg,#cc965c 43%,#f0d3a0 44%,#f0d3a0 54%,#cc965c 56%);box-shadow:0 4px 0 #27323675}
+.factoryConveyor .conveyorNext{left:7%}
+.factoryConveyor .conveyorSections,.factoryConveyor .conveyorActions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.factoryConveyor .conveyorSections button{flex:1 1 auto}
+.factoryConveyor button{min-height:40px;background:#253034;color:var(--machine-ink);border:1px solid var(--machine-rule);border-radius:3px;
+  padding:5px 10px;font:600 14px/1.3 system-ui,sans-serif;cursor:pointer}
+#factoryWorkcellDesk .factoryConveyor button[aria-pressed=true]{border-color:var(--machine-amber);color:var(--machine-amber)}
+#factoryWorkcellDesk .factoryConveyor button[data-action=queue]{background:var(--machine-amber);border-color:var(--machine-amber);color:#211a14}
+.factoryConveyor button:disabled{opacity:.53;cursor:default}.factoryConveyor :focus-visible{outline:2px solid var(--machine-amber);outline-offset:2px}
+.factoryConveyor p[data-detail],.factoryConveyor p[data-queue],.factoryConveyor details p{margin:8px 0;color:var(--machine-dim);font-size:14px;line-height:1.4}
+.factoryConveyor dl{display:flex;flex-wrap:wrap;margin:12px 0;border-block:1px solid var(--machine-rule);gap:8px 20px;padding-block:8px}
+.factoryConveyor dl div{flex:1 1 auto}.factoryConveyor dt{font-size:13px;color:var(--machine-dim)}.factoryConveyor dd{margin:3px 0 0;font:600 15px/1.3 ui-monospace,monospace}
+.factoryConveyor details{border-top:1px solid var(--machine-rule);margin-top:12px}.factoryConveyor summary,.factoryConveyor details a{color:var(--machine-amber);font-size:14px;padding-block:8px;cursor:pointer}
+.factoryConveyor [data-source]{overflow-wrap:anywhere}

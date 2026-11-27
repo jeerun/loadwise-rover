@@ -56,6 +56,21 @@
     const evidence = details("deliveryEvidence", "Evidence");
     const links = document.createElement("div");
     links.className = "deliveryEvidenceLinks";
+    const showroom = location.protocol === "file:" ? "Factory-Photographs.html" : "../showroom.html";
+    for (const [id, href, title] of [
+      ["mapPickupReplay", "Twin-Mobile-Pick.html?case=offset", "Compare two forklift pickups"],
+      ["mapPickupFilm", "Paired-Pickup.mp4", "Watch the pickup film · 20 s"],
+      ["mapShowroom", showroom, "Factory showroom"]
+    ]) {
+      const link = document.createElement("a");
+      link.id = id;
+      link.href = href;
+      link.textContent = title;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", title + " (opens in a new tab)");
+      links.append(link);
+    }
     links.append(...Array.from(nav.children));
     evidence.append(links);
     nav.append($("qnxCoverageLink"), evidence);
@@ -109,6 +124,12 @@
       $("deliveryLoad").add(new Option(name + " · " + Number(load.mass_kg) + " kg", id));
     }
     $("deliveryLoad").add(new Option("Rack transfer · Shipping F…", "rack-transfer"));
+    const equipmentTasks = new Map([["shelves","Choose shelf, tier & bay…"],["conveyor","Place on conveyor…"],
+      ["rail","Load the court shuttle…"]]);
+    const equipmentGroup = document.createElement("optgroup");
+    equipmentGroup.label = "Placement workcells";
+    for (const [key,label] of equipmentTasks) equipmentGroup.append(new Option(label,"plant-"+key));
+    $("deliveryLoad").append(equipmentGroup);
 
     const panel = $("fleetPanel");
     const toolbar = document.querySelector(".fleetTools");
@@ -268,6 +289,12 @@
     function beginChoice() { sentChoice = null; latest = null; feedback = null; previewVehicle(); render(); }
     let previousTask = loadField.value;
     loadField.onchange = () => {
+      if (loadField.value.startsWith("plant-")) {
+        const section = loadField.value.slice(6);
+        loadField.value = previousTask;
+        if(section === "shelves") shelves.open(); else plant.open(section);
+        return;
+      }
       if (loadField.value === "rack-transfer") {
         loadField.value = previousTask;
         openRackMap();
@@ -333,8 +360,22 @@
       rackDesk.open(slotId || snapshot().stock.selected);
     }
     rackButton.onclick=()=>openRackMap();
+    function prepareOrder(task,destination) {
+      if(submission)return;
+      setField("deliveryLoad",task);
+      setField("deliveryTo",destination);
+      const send=$("deliverySend");
+      (send.disabled?picker:send).focus();
+    }
+    const shelves=installFactoryShelfDesk({catalog:survey.shelves,rack:rackMap.rack,
+      activateShipping:()=>rackMap.activate(),openShipping:openRackMap,
+      showSection:zone=>setField("fleetSection",zone),
+      sendPartsCase:tier=>prepareOrder("parts-case","storage-"+tier)});
+    const plant=installFactoryControls({data:survey,launch,shelves,prepareOrder,openRackMap,
+      shift:snapshot,showSection:zone=>setField("fleetSection",zone)});
+    window.factoryWorkcells=plant;
     window.addEventListener("loadwise:rack-address",e=>openRackMap(e.detail));
-    rackMap.onChange=()=>{if ($("rackSlotDesk").open) rackDesk.refresh();};
+    rackMap.onChange=()=>{if ($("rackSlotDesk").open) rackDesk.refresh();shelves.refresh();};
     $("fleetReset").addEventListener("click", beginChoice);
     $("fleetDoor").addEventListener("change", beginChoice);
     // Existing rows change on dispatch, arrival, cancellation, load placement and live refusal.
@@ -343,6 +384,8 @@
     render();
     const entry = new URL(location.href);
     if (entry.searchParams.has("rack")) openRackMap(entry.searchParams.get("rack"));
+    else if (entry.searchParams.has("shelf")) shelves.open(entry.searchParams.get("shelf"));
+    else if (entry.searchParams.has("workcell")) plant.open(entry.searchParams.get("workcell"));
     if (entry.searchParams.get("tour") === "1") {
       entry.searchParams.delete("tour");
       try { history.replaceState(history.state, "", entry); } catch { /* Local-file history can be restricted. */ }

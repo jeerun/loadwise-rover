@@ -1,6 +1,6 @@
 /* The addressed workcell moves the original surveyed carton instances and their
    printed faces. QNX recordings remain independently accessible per address. */
-function installShippingRackMap(T, registry, world, printed) {
+function installShippingRackMap(T, registry, world, printed, focusRack) {
   const plan = JSON.parse(document.getElementById("rackSlotPlan").textContent);
   const manifest = JSON.parse(document.getElementById("rackCartonManifest").textContent);
   const rack = createRackSlotOrders(registry.items, plan, manifest);
@@ -14,6 +14,11 @@ function installShippingRackMap(T, registry, world, printed) {
   pin.setAttribute("aria-label","Open Shipping F racks N1 and N2");
   pin.setAttribute("aria-haspopup","dialog"); pin.setAttribute("aria-controls","rackSlotDesk");
   group.append(pin);
+  const targetPin=document.createElement("button");
+  targetPin.type="button";targetPin.id="factoryShelfPin";targetPin.hidden=true;
+  targetPin.setAttribute("aria-haspopup","dialog");targetPin.setAttribute("aria-controls","factoryShelfDesk");
+  group.append(targetPin);
+  let marked=null;
   const anchor=items.get("F-N1-L3-B5").center_xyz_m;
   pin.onclick=()=>api.open(null);
   const api = {
@@ -37,10 +42,28 @@ function installShippingRackMap(T, registry, world, printed) {
     },
     reset() { rack.reset(); if (enabled) sync(rack.snapshot()); },
     show(visible) { if (enabled && draw) draw(visible?rack.snapshot():null); },
+    markLocation(location,reopen) {
+      marked=location;
+      targetPin.hidden=true;
+      if(location){
+        targetPin.textContent=location.id;
+        targetPin.setAttribute("aria-label","Inspect selected bay "+location.id);
+        targetPin.onclick=()=>reopen(location.id);
+        focusRack(location.xyz_m,.17);
+      }else targetPin.onclick=null;
+    },
     pin(project,section) {
       const xy=project(anchor[0]+.48,anchor[1],anchor[2]+.55);
       pin.hidden=(section && section!=="F") || !xy || xy[0]<30 || xy[0]>map.clientWidth-30 || xy[1]<24 || xy[1]>map.clientHeight;
       if (!pin.hidden) {pin.style.left=xy[0]+"px";pin.style.top=xy[1]+"px";}
+      const at=marked&&(!section||section===marked.zone)?project(...marked.xyz_m):null;
+      targetPin.hidden=!at||at[0]<8||at[0]>map.clientWidth-8||at[1]<50||at[1]>map.clientHeight-4;
+      if(!targetPin.hidden){
+        if(!pin.hidden&&Math.abs(at[0]-xy[0])<92&&Math.abs(at[1]-xy[1])<46)pin.hidden=true;
+        const left=Math.max(targetPin.offsetWidth/2+3,Math.min(map.clientWidth-targetPin.offsetWidth/2-3,at[0]));
+        targetPin.style.left=left+"px";targetPin.style.top=at[1]+"px";
+        targetPin.style.setProperty("--locator-offset",(at[0]-left)+"px");
+      }
     },
     occupied: id => filled.has(id),
     label: id => rackLabels.get(id) || id,

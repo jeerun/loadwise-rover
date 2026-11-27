@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
-import {pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
 
@@ -20,15 +19,14 @@ const json = async path => JSON.parse(await readFile(path));
 const camera = {aligned: await json(join(suite, "native/camera.json")), offset: await json(join(suite, "native-offset/camera.json"))};
 const plan = await json("results/endurance-v2/twin-mobile-pick/plan.json");
 const pairHash = sha(await readFile(pairFile));
-const introHash = sha((await readFile("operator_ui/static/fleet_orders_intro.html", "utf8")).replaceAll("\r\n", "\n"));
-const schema = "loadwise-paired-first-visit/1";
+const schema = "loadwise-map-first-visit/2";
 
 // These observations run inside the reviewed page and return only visible operator-facing copy.
 function elementBox(id) {
-  const el = document.getElementById(id);
+  const el = id==="evidenceMenu" ? document.querySelector("#deliveryEvidence > summary") : document.getElementById(id);
   if (!el) return null;
   const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-  return {text:el.innerText, href:el.getAttribute("href"), x, y, height:r.height,
+  return {text:el.innerText, href:el.getAttribute("href"), target:el.target, enabled:!el.disabled, x, y, height:r.height,
     visible:r.width > 0 && r.height > 0 && r.top >= 0 && r.left >= 0 &&
       r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && el.checkVisibility(),
     hit:el.contains(document.elementFromPoint(x, y))};
@@ -55,16 +53,21 @@ function verifySample(sample, key) {
   }
 }
 
+const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
+const mapHash = sha(await readFile("submission/Fleet-Orders.html"));
 async function verify(r) {
   assert.equal(r.schema, schema);
-  assert.equal(r.landing_intro_sha256, introHash);
-  assert.equal(r.paired_application_sha256, pairHash);
+  assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
-  assert.match(r.landing_application_sha256, /^[a-f0-9]{64}$/);
-  if (online) {
-    assert.equal(r.landing_application_sha256, r.manifest_landing_sha256);
-    assert.equal(r.paired_application_sha256, r.public_pair_identity.application_html_sha256);
-  }
+  assert.equal(r.landing_application_sha256, entryHash);
+  assert.equal(r.paired_application_sha256, pairHash);
+  assert.equal(r.map_application_sha256, mapHash);
+  assert.equal(r.manifest_landing_sha256, entryHash);
+  assert.equal(r.public_pair_identity.application_html_sha256,pairHash);
+  assert.equal(r.tour_bookmark.request,"?tour=1");
+  assert.ok(r.tour_bookmark.visible);
+  assert.match(r.tour_bookmark.destination,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
+  assert.match(r.showroom_url,/\/showroom(?:\.html)?#shipping$/);
   assert.equal(r.film.file, filmFile);
   assert.equal(r.film.sha256, sha(await readFile(filmFile)));
   assert.ok(r.film.duration_s > 0 && r.film.played_s > 0 && r.film.paused);
@@ -74,65 +77,78 @@ async function verify(r) {
   assert.equal(r.film.autoplay, false);
   assert.deepEqual(r.exceptions, []);
   for (const [name, w, h] of sizes) {
-    const v = r.views[name];
-    assert.deepEqual(v.viewport, [w, h]);
-    assert.equal(v.entry.href, pairFile + "?case=offset");
-    assert.ok(v.entry.visible && v.entry.hit, "Opening entry in first viewport");
-    assert.ok(v.home_fits);
-    assert.equal(v.reduced_motion, name === "phone");
-    assert.equal(v.saw_first_visit_logo, !v.reduced_motion);
-    assert.deepEqual(v.optional_media_requests_before_action, []);
-    assert.ok(Number.isFinite(v.home_to_entry_ms) && v.home_to_entry_ms >= 0);
-    assert.ok(v.input === (name === "desktop" ? "keyboard" : "emulated touch"));
-    if (name === "desktop") {
-      assert.ok(v.entry_keyboard.at(-1) === "pairedOpening" && v.case_keyboard.at(-1) === "aligned");
+    const v=r.views[name];
+    assert.deepEqual(v.viewport,[w,h]);
+    assert.equal(v.input,name==="desktop"?"keyboard":"emulated touch");
+    assert.equal(v.reduced_motion,name==="phone");
+    assert.equal(v.saw_first_visit_logo,false);
+    assert.equal(v.saw_opening_hero,false);
+    assert.ok(v.home_fits && v.send.visible && v.send.hit && v.send.enabled);
+    assert.equal(v.before_orders,0);
+    assert.ok(v.map.height>=220 && v.map.visible_height>=55,"Map must occupy part of the first viewport");
+    assert.ok(v.map.width>200 && v.map.drawn,"Rendered map should be visible");
+    assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
+    assert.deepEqual(v.optional_media_requests_before_action,[]);
+    assert.deepEqual(v.optional_media_requests_after_dispatch,[]);
+    assert.equal(v.order.order,1);
+    assert.equal(v.order.manifest.cargo_id,"loaded-pallet");
+    assert.equal(v.order.to,"shipping");
+    assert.equal(v.order.manifest.vehicle_kind,"forklift");
+    assert.ok(v.order_preserved);
+    assert.equal(v.entry.href,"Twin-Mobile-Pick.html?case=offset");
+    assert.ok(v.entry.visible && v.entry.hit);
+    assert.equal(v.entry.target,"_blank");
+    assert.ok(v.inputs.some(e=>e.id==="deliverySend" && e.type==="click" && e.trusted));
+    assert.ok(v.inputs.some(e=>e.id==="mapPickupReplay" && e.type==="click" && e.trusted));
+    assert.ok(v.home_to_entry_ms>=0 && v.activation_to_answer_ms>=0);
+    if(name==="desktop"){
+      assert.ok(v.entry_keyboard.includes("mapPickupReplay") && v.case_keyboard.includes("aligned"));
       assert.ok(v.entry_focus_visible && v.case_focus_visible);
     }
-    assert.ok(Number.isFinite(v.activation_to_answer_ms) && v.activation_to_answer_ms >= 0);
-    verifySample(v.offset, "offset");
-    verifySample(v.aligned, "aligned");
-    for (const state of ["home", "offset", "aligned"]) {
-      const file = name + "-" + state + ".jpg";
-      assert.equal(sha(await readFile(join(out, file))), r.screenshots[file]);
+    verifySample(v.offset,"offset");
+    verifySample(v.aligned,"aligned");
+    for(const state of ["home","dispatched","offset","aligned"]){
+      const file=name+"-"+state+".jpg";
+      assert.equal(sha(await readFile(join(out,file))),r.screenshots[file]);
     }
   }
 }
-
-if (check) {
-  await verify(await json(join(out, "browser.json")));
-  console.log("PASS saved first-visit navigation, visible decisions and screenshots");
+if(check){
+  await verify(await json(join(out,"browser.json")));
+  console.log("PASS saved map-first dispatch, optional replay, film and screenshots");
   process.exit(0);
 }
-assert.ok(python && chrome && entry, "PYTHON CHROME STAGED_INDEX_OR_HTTPS [OUT], or --check[-public] [OUT]");
-const homepage = online ? new URL(entry) : pathToFileURL(resolve(entry));
-const report = {schema, scope:"Scripted first visits on a workstation with browser cache disabled. Timings cover opening the homepage through the end of its first-visit logo, and activating the comparison link through the first observed recorded answer with its image ready. Phone sizes use touch emulation. No human comprehension was timed.",
-  source:online ? homepage.href : "staged index.html", landing_intro_sha256:introHash, paired_application_sha256:pairHash,
-  views:{}, screenshots:{}};
-await mkdir(out, {recursive:true});
-await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEvent}) => {
-  report.browser = info.product;
-  const box = id => evaluate("(" + elementBox + ")(" + JSON.stringify(id) + ")");
-  const key = async (name, code) => {
-    for (const type of ["keyDown", "keyUp"]) await cdp("Input.dispatchKeyEvent", {type, key:name, code:code === 32 ? "Space" : name, windowsVirtualKeyCode:code});
-  };
-  async function tabTo(id) {
-    const order = [];
-    for (let i = 0; i < 24; i++) {
-      await key("Tab", 9);
-      const focused = await evaluate("document.activeElement.id || document.activeElement.innerText || document.activeElement.tagName");
-      order.push(focused);
-      if (focused === id) return order;
-    }
-    assert.fail("Could not tab to " + id + " via " + order.join(", "));
+assert.ok(python && chrome && /^https?:\/\//.test(entry),"PYTHON CHROME STAGED_LOOPBACK_OR_PUBLIC_ORIGIN [OUT], or --check[-public] [OUT]");
+const homepage=new URL(entry);
+if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostname),"Local stage must be served on loopback");
+const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
+await mkdir(out,{recursive:true});
+await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
+  report.browser=info.product;
+  let cdp=mainCDP, evaluate=mainEvaluate;
+  const box=id=>evaluate("("+elementBox+")("+JSON.stringify(id)+")");
+  async function key(name,code,reverse=false){
+    const common={key:name,code:code===32?"Space":name,windowsVirtualKeyCode:code,modifiers:reverse?8:0};
+    await cdp("Input.dispatchKeyEvent",name==="Enter"?{type:"keyDown",text:"\r",...common}:{type:"rawKeyDown",...common});
+    await cdp("Input.dispatchKeyEvent",{type:"keyUp",...common});
   }
-  async function activate(id, touch) {
-    const point = await box(id);
-    assert.ok(point?.visible && point.hit, id + " must be in view and unobstructed");
-    if (touch) {
-      await cdp("Input.dispatchTouchEvent", {type:"touchStart", touchPoints:[{x:point.x, y:point.y}]});
-      await cdp("Input.dispatchTouchEvent", {type:"touchEnd", touchPoints:[]});
-    } else if (id === "aligned") await key(" ", 32);
-    else await key("Enter", 13);
+  async function tabTo(id,reverse=false){
+    const order=[];
+    for(let i=0;i<100;i++){
+      await key("Tab",9,reverse);
+      const focused=await evaluate("document.activeElement.id || (document.activeElement.matches('#deliveryEvidence > summary') ? 'evidenceMenu' : document.activeElement.tagName)");
+      order.push(focused);
+      if(focused===id)return order;
+    }
+    assert.fail("Could not tab to "+id+" via "+order.join(", "));
+  }
+  async function activate(id,touch){
+    const point=await box(id);
+    assert.ok(point?.visible && point.hit,id+" must be in view and unobstructed");
+    if(touch){
+      await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
+      await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    }else await key("Enter",13);
   }
   async function screenshot(name) {
     const image = Buffer.from((await cdp("Page.captureScreenshot", {format:"jpeg", quality:86})).data, "base64");
@@ -158,85 +174,138 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
   }
   await cdp("Network.enable");
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
-  // The observer records the optional welcome. It never triggers or dismisses it.
-  await cdp("Page.addScriptToEvaluateOnNewDocument", {source:"try {sessionStorage.removeItem('loadwise.ident.seen')} catch {};" +
-    "window.firstVisitLogoSeen=false;new MutationObserver(()=>{if(document.querySelector('[data-loadwise-intro]'))window.firstVisitLogoSeen=true}).observe(document,{subtree:true,childList:true})"});
-  const optional = new Set();
-  onEvent("Network.requestWillBeSent", ({request}) => {
-    if (/\/(?:Paired-Pickup\.mp4|[^/]*\.(?:tar\.xz|zip))(?:[?#]|$)/i.test(request.url))
-      optional.add(new URL(request.url).pathname.split("/").at(-1));
+// Clear the opt-in splash history only at the original entry, before its redirect sets it.
+  await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+    if(location.pathname==="/" || location.pathname==="/index.html"){ try{sessionStorage.clear()}catch{} }
+    window.firstVisitLogoSeen=false;
+    window.firstVisitHeroSeen=false;
+    new MutationObserver(()=>{
+      if(document.querySelector('[data-loadwise-intro]'))window.firstVisitLogoSeen=true;
+      if(document.getElementById('pairedOpening'))window.firstVisitHeroSeen=true;
+    }).observe(document,{subtree:true,childList:true});
+  `});
+  const optional=new Set();
+  onEvent("Network.requestWillBeSent",({request})=>{
+    const url=new URL(request.url);
+    if(/^https?:$/.test(url.protocol)&&/Paired-Pickup|Twin-Mobile-Pick|showroom(?:\.html)?$|\.(?:mp4|xz|zip)$/i.test(url.pathname))optional.add(url.pathname);
   });
-  for (const [name, width, height] of sizes) {
-    const touch = name !== "desktop", v = {viewport:[width,height], input:touch ? "emulated touch" : "keyboard"};
-    report.views[name] = v;
-    await cdp("Page.navigate", {url:"about:blank"});
-    await cdp("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor:1, mobile:touch});
-    await cdp("Emulation.setTouchEmulationEnabled", {enabled:touch, maxTouchPoints:2});
-    const reduced = name === "phone";
-    await cdp("Emulation.setEmulatedMedia", {features:[{name:"prefers-reduced-motion", value:reduced ? "reduce" : "no-preference"}]});
-    optional.clear();
-    const navigationStart = performance.now();
-    await cdp("Page.navigate", {url:homepage.href});
-    await until(() => evaluate("document.readyState === 'complete' && !!document.getElementById('pairedOpening') && (matchMedia('(prefers-reduced-motion:reduce)').matches || firstVisitLogoSeen) && !document.querySelector('[data-loadwise-intro]')"), "first-visit logo clears the opening", 30000);
-    v.home_to_entry_ms = Math.round(performance.now() - navigationStart);
-    v.saw_first_visit_logo = await evaluate("firstVisitLogoSeen");
-    v.reduced_motion = await evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches");
-    if (!touch) {
-      if (online) {
-        const identity = await evaluate("(" + publicSquareIdentity + ")()");
-        report.landing_application_sha256 = identity.application_html_sha256;
-        report.manifest_landing_sha256 = await evaluate("fetch(new URL('manifest.json', location.href),{credentials:'omit',cache:'reload'}).then(r=>r.json()).then(m=>m.files['index.html'].sha256)");
-        assert.equal(report.landing_application_sha256, report.manifest_landing_sha256);
-      } else report.landing_application_sha256 = sha(await readFile(homepage));
-    }
-    v.entry = await box("pairedOpening");
-    v.home_fits = await evaluate("document.documentElement.scrollWidth <= innerWidth + 1");
-    assert.ok(v.entry.visible && v.entry.hit, name + " opening link is hidden");
-    // Native video controls briefly animate over an unloaded poster, even with reduced motion.
-    // Capture the settled entrance separately from the action-readiness measurement above.
-    await until(() => evaluate("performance.now() >= 1200"), "settled native poster controls");
-    await screenshot(name + "-home.jpg");
-    v.optional_media_requests_before_action = [...optional];
-    if (!touch) {
-      v.entry_keyboard = await tabTo("pairedOpening");
-      v.entry_focus_visible = await evaluate("document.activeElement.matches(':focus-visible')");
-    }
-    const start = performance.now();
-    await activate("pairedOpening", touch);
-    await until(() => evaluate("typeof twinMobileInspection === 'function' && twinMobileInspection().key === 'offset' && document.getElementById('still').naturalWidth > 0 && !!document.querySelector('#decisionB [data-detail]')"), "paired recorded answer", 30000);
-    v.activation_to_answer_ms = Math.round(performance.now() - start);
-    assert.equal(await evaluate("new URLSearchParams(location.search).get('case')"), "offset");
-    if (!touch && online) {
-      const identity = await evaluate("(" + publicSquareIdentity + ")()");
-      assert.equal(identity.application_html_sha256, pairHash);
-      report.public_pair_identity = identity;
-    }
-    v.offset = await snapshot();
-    verifySample(v.offset, "offset");
-    await screenshot(name + "-offset.jpg");
-    if (!touch) {
-      v.case_keyboard = await tabTo("aligned");
-      v.case_focus_visible = await evaluate("document.activeElement.matches(':focus-visible')");
-    }
-    await activate("aligned", touch);
-    await until(() => evaluate("twinMobileInspection().key === 'aligned'"), "aligned recording", 5000);
-    v.aligned = await snapshot();
-    verifySample(v.aligned, "aligned");
-    await screenshot(name + "-aligned.jpg");
+  const motion=(reduced)=>cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:reduced?"reduce":"no-preference"}]});
+  async function viewport(w,h,touch){
+    await cdp("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile:touch});
+    await cdp("Emulation.setTouchEmulationEnabled",{enabled:touch,maxTouchPoints:2});
   }
-  await cdp("Emulation.setDeviceMetricsOverride", {width:1440, height:900, deviceScaleFactor:1, mobile:false});
-  await cdp("Emulation.setTouchEmulationEnabled", {enabled:false});
-  await cdp("Page.navigate", {url:homepage.href});
-  await until(() => evaluate("!!document.getElementById('pairedFilm')"), "film controls", 30000);
+  async function evidenceTab(url,visit){
+    const target=await until(async()=>(await mainCDP("Target.getTargets")).targetInfos.find(t=>t.type==="page" &&
+      t.url.replace(/\.html(?=\?|$)/,"")===url.replace(/\.html(?=\?|$)/,"")),"separate paired study tab",20000);
+    const {sessionId}=await mainCDP("Target.attachToTarget",{targetId:target.targetId,flatten:false});
+    let id=0;const pending=new Map();
+    const off=onEvent("Target.receivedMessageFromTarget",e=>{
+      if(e.sessionId!==sessionId)return;
+      const msg=JSON.parse(e.message);
+      if(msg.method==="Runtime.exceptionThrown")exceptions.push(msg.params.exceptionDetails.text);
+      const cb=pending.get(msg.id);
+      if(cb){pending.delete(msg.id);if(msg.error)cb.reject(Error(msg.error.message));else cb.resolve(msg.result);}
+    });
+    try{
+      cdp=(method,params={})=>new Promise((resolve,reject)=>{
+        const request=++id;pending.set(request,{resolve,reject});
+        mainCDP("Target.sendMessageToTarget",{sessionId,message:JSON.stringify({id:request,method,params})}).catch(reject);
+      });
+      evaluate=async expression=>{
+        const result=await cdp("Runtime.evaluate",{expression,awaitPromise:true,returnByValue:true});
+        if(result.exceptionDetails)throw Error(result.result.description);
+        return result.result.value;
+      };
+      await cdp("Runtime.enable");await cdp("Page.enable");
+      await visit();
+    }finally{
+      cdp=mainCDP;evaluate=mainEvaluate;
+      off();await mainCDP("Target.closeTarget",{targetId:target.targetId});
+    }
+  }
+  for(const [name,width,height] of sizes){
+    const touch=name!=="desktop", v={viewport:[width,height],input:touch?"emulated touch":"keyboard"};
+    report.views[name]=v;
+    await cdp("Page.navigate",{url:"about:blank"});
+    await viewport(width,height,touch);
+    await motion(name==="phone");
+    optional.clear();
+    const start=performance.now();
+    await cdp("Page.navigate",{url:homepage.href});
+    await until(()=>evaluate("!!window.squareFleetInspection && !!document.getElementById('mapPickupReplay') && !document.getElementById('deliverySend').disabled"),"ready factory map",30000);
+    v.home_to_entry_ms=Math.round(performance.now()-start);
+    const initial=await evaluate(`(()=>{
+      const map=document.getElementById("map"),r=map.getBoundingClientRect();
+      const drawn=[...map.querySelectorAll("canvas,img")].some(c=>c.getBoundingClientRect().width>100 && c.width>0 && c.height>0);
+      const url=new URL(location.href);
+      return {map:{width:r.width,height:r.height,visible_height:Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top)),drawn},
+        operator_path:url.pathname, before_orders:squareFleetInspection().history.length,
+        reduced_motion:matchMedia("(prefers-reduced-motion:reduce)").matches,home_fits:document.documentElement.scrollWidth<=innerWidth+1,
+        saw_first_visit_logo:firstVisitLogoSeen,saw_opening_hero:firstVisitHeroSeen};})()`);
+    Object.assign(v,initial);
+    assert.match(v.operator_path,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
+    v.send=await box("deliverySend");
+    assert.ok(v.send.visible && v.send.hit && v.send.enabled,"Visible enabled dispatch on "+name);
+    await screenshot(name+"-home.jpg");
+    v.optional_media_requests_before_action=[...optional];
+    await evaluate(`window.visitInputs=[];for(const type of ["click","keydown","touchstart"])document.addEventListener(type,e=>{
+      const id=e.target.closest("a,button")?.id;if(id==="mapPickupReplay"||id==="deliverySend")window.visitInputs.push({id,type,trusted:e.isTrusted})},{capture:true,passive:true});`);
+    if(!touch)await tabTo("deliverySend");
+    await activate("deliverySend",touch);
+    v.order=await until(()=>evaluate("squareFleetInspection().history[0]"),"first assigned order",20000);
+    v.optional_media_requests_after_dispatch=[...optional];
+    await screenshot(name+"-dispatched.jpg");
+    if(!touch){
+      const m=await evaluate("fetch('../manifest.json',{cache:'reload'}).then(r=>r.json())");
+      report.map_application_sha256=m.fleet_orders_application_sha256;
+      report.manifest_landing_sha256=m.files["index.html"].sha256;
+      const identity=await evaluate("(async()=>{const b=await(await fetch('/',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
+      report.landing_application_sha256=identity.application_html_sha256;
+      await tabTo("evidenceMenu",true);
+    }
+    await activate("evidenceMenu",touch);
+    await until(()=>evaluate("document.getElementById('deliveryEvidence').open"),"open map evidence");
+    if(!touch){
+      v.entry_keyboard=await tabTo("mapPickupReplay");
+      v.entry_focus_visible=await evaluate("document.activeElement.matches(':focus-visible')");
+    }
+    v.entry=await box("mapPickupReplay");
+    const studyURL=await evaluate("document.getElementById('mapPickupReplay').href");
+    const action=performance.now();
+    await activate("mapPickupReplay",touch);
+    await evidenceTab(studyURL,async()=>{
+      await viewport(width,height,touch);await motion(name==="phone");
+      await until(()=>evaluate("!!window.twinMobileInspection && twinMobileInspection().key==='offset' && document.getElementById('still').naturalWidth>0"),"registered offset shutter",20000);
+      v.activation_to_answer_ms=Math.round(performance.now()-action);
+      if(!touch)report.public_pair_identity=await evaluate("("+publicSquareIdentity+")()");
+      v.offset=await snapshot();verifySample(v.offset,"offset");
+      await screenshot(name+"-offset.jpg");
+      if(!touch){v.case_keyboard=await tabTo("aligned");v.case_focus_visible=await evaluate("document.activeElement.matches(':focus-visible')");}
+      await activate("aligned",touch);
+      await until(()=>evaluate("twinMobileInspection().key==='aligned'"),"aligned shutter",5000);
+      v.aligned=await snapshot();verifySample(v.aligned,"aligned");
+      await screenshot(name+"-aligned.jpg");
+    });
+    v.inputs=await evaluate("visitInputs");
+    v.order_preserved=await evaluate("squareFleetInspection().history[0]?.order === 1 && document.getElementById('deliveryEvidence').open");
+  }
+  await viewport(1440,900,false);
+  await cdp("Page.navigate",{url:new URL("?tour=1",homepage).href});
+  await until(()=>evaluate("!!window.squareFleetInspection && document.getElementById('deliveryTour') && !document.getElementById('deliveryTour').hidden"),"bookmarked tour opens",30000);
+  report.tour_bookmark=await evaluate("({destination:location.pathname,visible:document.getElementById('deliveryTour').getBoundingClientRect().height>0})");
+  report.tour_bookmark.request="?tour=1";
+  await cdp("Page.navigate",{url:new URL("#shipping",homepage).href});
+  await until(()=>evaluate("!!document.getElementById('pairedFilm') && !!document.getElementById('shipping')"),"legacy gallery bookmark",30000);
+  report.showroom_url=await evaluate("location.pathname+location.hash");
+  await until(()=>evaluate("!document.querySelector('[data-loadwise-intro]')"),"optional gallery is interactive",12000);
+  await evaluate("scrollTo(0,0)");
   await tabTo("pairedFilm");
   await key(" ", 32);
   await until(() => evaluate("pairedFilm.currentTime > 0.1 && !pairedFilm.paused"), "keyboard film play", 15000);
   await key(" ", 32);
   await until(() => evaluate("pairedFilm.paused"), "keyboard film pause", 5000);
   report.film = await evaluate("({file:pairedFilm.getAttribute('src'), duration_s:pairedFilm.duration, played_s:pairedFilm.currentTime, paused:pairedFilm.paused, controls:pairedFilm.controls, plays_inline:pairedFilm.playsInline, name:pairedFilm.getAttribute('aria-label'), preload:pairedFilm.preload, autoplay:pairedFilm.autoplay, poster:pairedFilm.getAttribute('poster')})");
-  report.film.sha256 = online
-    ? await evaluate("(async()=>{const r=await fetch(pairedFilm.currentSrc);if(!r.ok)throw Error('Film unavailable');const hash=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')})()")
-    : sha(await readFile(new URL(report.film.file, homepage)));
+  report.film.sha256=await evaluate("(async()=>{const r=await fetch(pairedFilm.currentSrc);if(!r.ok)throw Error('Film unavailable');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('')})()");
   report.exceptions = [...exceptions];
 });
 await verify(report);

@@ -1,0 +1,33 @@
+.deliveryEdition #fleetLaunch #factoryControlButton{background:#e9b37b;color:#18201e;font:650 14px/1.2 system-ui;min-height:42px;padding:0 15px;margin:0 12px 0 0;border:1px solid #f7cfa3;border-radius:4px}
+#factoryWorkcellDesk{box-sizing:border-box;color:#e8ede9;background:#172421;border:1px solid #57655f;border-radius:10px;width:min(760px,calc(100% - 22px));max-height:90dvh;overflow:auto;padding:0;box-shadow:0 24px 90px #06100db3;font:14px/1.5 system-ui}
+#factoryWorkcellDesk::backdrop{background:#0a1210b8}
+#factoryWorkcellDesk [hidden]{display:none!important}
+.workcellHeader,.workcellTransfer,.workcellNav,#workcellZones>div{display:flex;align-items:center;gap:9px}
+#factoryWorkcellDesk .workcellHeader,#factoryWorkcellDesk .workcellNav{position:static;height:auto;width:auto}
+#workcellActivity{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 10px}
+#workcellActivity button{border:1px solid #46564d;border-radius:4px;min-height:36px;background:#26332f;color:#e1e9e2;padding:5px 9px;font:600 12px/1.35 system-ui}
+#workcellRail progress{accent-color:#f3b474}#workcellRail details{border-top:1px solid #40534b;padding:10px 0}#workcellRail summary{cursor:pointer;font-weight:650}
+#workcellRail .rt-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#rtPhase{color:#b7dcc8}#factoryWorkcellDesk #rtAction{background:#e7b47f;color:#1c211d}
+.workcellHeader{justify-content:space-between;padding:17px 23px;border-bottom:1px solid #42524a}
+.workcellHeader p{color:#e3b889;margin:0;font:600 12px/1.4 ui-monospace,monospace}
+.workcellHeader h2{margin:2px 0 0;font:620 clamp(24px,4vw,33px)/1.15 system-ui;letter-spacing:-.04em}
+#factoryWorkcellDesk button,#factoryWorkcellDesk select{font:600 14px/1.3 system-ui;color:#edf2ed;background:#273630;border:1px solid #596860;border-radius:4px;padding:9px 12px;min-height:42px;cursor:pointer}
+#factoryWorkcellDesk button:disabled{opacity:.48;cursor:default}
+#factoryWorkcellDesk button:hover:not(:disabled){border-color:#f1c18f}
+#factoryWorkcellDesk :focus-visible{outline:3px solid #f5bd7c;outline-offset:2px}
+.workcellNav{flex-wrap:wrap;padding:10px 22px;background:#131d1b;border-bottom:1px solid #3a4942}
+#factoryWorkcellDesk .workcellNav button{border-color:transparent;background:none;color:#b8c5ba}
+#factoryWorkcellDesk .workcellNav button[aria-pressed=true]{color:#ffcf9d;background:#334137}
+#factoryWorkcellDesk [data-workcell-panel]{padding:16px 22px 22px}
+#factoryWorkcellDesk h3{font:650 17px/1.4 system-ui;margin:0 0 9px;color:#f1f1e8}
+.workcellSurfaces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+#factoryWorkcellDesk .workcellSurfaces button{text-align:left;display:grid;gap:5px;padding:13px 15px}
+.workcellSurfaces strong{font-size:17px}.workcellSurfaces span{font-weight:450;color:#c0c9c1;font-size:13px}
+.workcellSurfaces button::before{content:"";display:block;width:100%;aspect-ratio:26/15;background-image:var(--workcell-strip);background-size:400% 100%;border-radius:3px}
+.workcellSurfaces button:nth-child(2)::before{background-position:33.3333% 0}.workcellSurfaces button:nth-child(3)::before{background-position:66.6667% 0}.workcellSurfaces button:nth-child(4)::before{background-position:100% 0}
+@media(min-width:551px){#factoryWorkcellDesk .workcellSurfaces button{grid-template-columns:92px 1fr;column-gap:12px;align-content:center;padding:8px}
+  .workcellSurfaces button::before{grid-row:1/3;align-self:center}.workcellSurfaces button strong{align-self:end}.workcellSurfaces button span{align-self:start}}
+#workcellZones>div{border-top:1px solid #394940;padding:5px 0}#workcellZones strong{margin-right:auto}
+.workcellTransfer{flex-wrap:wrap;margin-bottom:14px}.workcellTransfer span{color:#b4c9bd}
+@media(max-width:550px){#factoryWorkcellDesk .workcellHeader,#factoryWorkcellDesk [data-workcell-panel],.workcellNav{padding:12px}.workcellNav{gap:2px}#factoryWorkcellDesk .workcellNav button{padding:8px;font-size:13px}.workcellSurfaces{gap:5px}#factoryWorkcellDesk .workcellSurfaces button{padding:9px}.workcellSurfaces strong{font-size:15px}#workcellZones strong{font-size:13px}#workcellZones button{font-size:12px;padding:5px}.deliveryEdition #fleetLaunch #factoryControlButton{min-height:40px;margin-right:7px;padding:0 9px;font-size:13px}}

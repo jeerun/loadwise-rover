@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10191b">
+<title>Factory dispatch · LoadWise Rover</title>
+<style>html{color-scheme:dark;background:#10191b;color:#edf1f2;font:1rem system-ui}a{color:#ffba71}</style>
+<script>
+  // Preserve bookmarks from the camera gallery that previously occupied this URL.
+  const gallery = ["#shipping", "#shippingTitle", "#railTitle", "#viewerTitle", "#title",
+    "#floorToolsTitle", "#driverGalleryTitle", "#pairedOpening"];
+  const page = gallery.includes(location.hash) ? "showroom.html" : "submission/Fleet-Orders.html";
+  const target = new URL(page, location.href);
+  target.search = location.search;
+  target.hash = location.hash;
+  if (page !== "showroom.html") {
+    // The public operator entrance goes straight to work. Explicit logo replay still works.
+    try { sessionStorage.setItem("loadwise.ident.seen", "1"); } catch {}
+  }
+  location.replace(target.href);
+</script>
+</head>
+<body><p><a href="submission/Fleet-Orders.html">Open factory dispatch</a></p><p><a href="showroom.html">View the films and recorded experiments</a></p></body>
+</html>

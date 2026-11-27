@@ -98,7 +98,8 @@ function createRackSlotOrders(items, plan, catalog) {
     if(unit!==vehicle) return deny("vehicle","Choose the Shipping F reach truck.");
     const from=locations.get(fromId),to=locations.get(toId);
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
-    if(from.kind===to.kind) return deny("handling","Move between a shelf bay and one of the two transfer stands.");
+    if(from===to) return deny("address","Choose two different locations.");
+    if(from.kind==="stand"&&to.kind==="stand") return deny("handling","Choose a shelf bay for at least one end of the transfer.");
     if(from.reserved_by||to.reserved_by) return deny("reserved","A transfer already has this location reserved.");
     if(active) return deny("busy","The reach truck is handling another load.");
     if(!from.cargo_id) return deny("empty","The pickup location is empty.");
@@ -183,7 +184,8 @@ function createRackSlotOrders(items, plan, catalog) {
     const details={...result,...load,mass_kg:load.gross_mass_kg,
       loaded_raise_mps:parcel?loadedRaiseSpeed(load):null};
     if(!result.ok)return details;
-    return {...details,operation:a.kind==="slot"?"pick":"putaway",duration_s:motion(a,b,parcel).duration};
+    const operation=b.kind==="stand"?"pick":a.kind==="stand"?"putaway":"relocate";
+    return {...details,operation,duration_s:motion(a,b,parcel).duration};
   }
   function sampleAt(job,time) {
     const {trajectory}=job;

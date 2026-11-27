@@ -71,7 +71,7 @@ async function checkSaved(){
         .replace('</figure></section></main>','</figure></section></details></main>');
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
-    assert.equal(r.staged_index_sha256,sha(entry),"Staged root page differs from the registered offline landing");
+    assert.equal(r.staged_gallery_sha256 || r.staged_index_sha256,sha(entry),"Staged gallery differs from the registered source");
   }
   for(const k of lenses){const a=r.registrations[k];assert.equal(a.source_sha256,photo.views[k].sha256);assert.deepEqual(a.original,photo.dimensions);
     assert.ok(a.zoom_error_device_px<1);assert.ok(a.fit_error_px<=1);assert.ok(a.no_page_overflow);}
@@ -83,11 +83,14 @@ async function checkSaved(){
       assert.equal(sha(await readFile(path.join(stage,"manifest.json"))),r.staged_manifest_sha256,"Rebuilt stage differs from the observed release");
     }
     assert.equal(manifest.files["index.html"].sha256,r.staged_index_sha256);
+    assert.equal(manifest.files["showroom.html"].sha256,r.staged_gallery_sha256);
+    const entrance=(await readFile(path.join(root,"operator_ui/static/factory_entry.html"),"utf8")).replaceAll("\r\n","\n");
+    assert.equal(r.staged_index_sha256,sha(entrance));
     if(manifest.shared_page_application_sha256?.[r.ground_href]){
       assert.equal(r.ground_transport_sha256,manifest.files[r.ground_href].sha256);
       assert.equal(r.ground_page_sha256,manifest.shared_page_application_sha256[r.ground_href]);
     }
-    assert.equal(r.landing_actions.home,"#title");
+    assert.equal(r.landing_actions.home,"./index.html");
     assert.deepEqual(r.landing_actions.keyboard,["skipControls","pairedOpening","dispatchFleet"]);
     assert.equal(r.landing_actions.clip,rel+"driver-gallery/onboard-drive.mp4");
     assert.equal(r.landing_actions.clip_sha256,manifest.files[r.landing_actions.clip].sha256);
@@ -162,6 +165,8 @@ if(!args.includes("--check")){
   const [python,chrome]=args;assert.ok(python&&chrome,"Provide Python and Chrome or --check.");await mkdir(out,{recursive:true});
   const manifest=await json(path.join(stage,"manifest.json")),members=new Set(Object.keys(manifest.files));
   if(members.has("submission/Fleet-Orders.html"))proof.fleet_entry="orders";
+  const galleryPage=members.has("showroom.html")?"showroom.html":"index.html";
+  proof.staged_gallery_sha256=sha(await readFile(path.join(stage,galleryPage)));
   const rackResponses=new Map();
   assert.equal(manifest.camera_sha256,proof.camera_sha256);assert.equal(manifest.renditions_sha256,proof.renditions_sha256);
   proof.staged_index_sha256=sha(await readFile(path.join(stage,"index.html")));proof.staged_manifest_sha256=sha(await readFile(path.join(stage,"manifest.json")));
@@ -180,7 +185,7 @@ if(!args.includes("--check")){
     const screenshot=async name=>{await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
       const b=Buffer.from((await cdp("Page.captureScreenshot",{format:"jpeg",quality:93,fromSurface:true})).data,"base64");
       await writeFile(path.join(out,name),b);proof.views[name]={sha256:sha(b),dimensions:jpegSize(b)};};
-    const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged hero");
+    const nav=async()=>{await cdp("Page.navigate",{url:origin+"/"+galleryPage});await until(()=>evaluate("document.getElementById('plate')?.complete && document.getElementById('plate').naturalWidth>0"),"staged gallery");
       await evaluate("Promise.all([...document.querySelectorAll('.strip img')].map(i=>i.decode()))");};
     async function openRackCamera(device){
       rackResponses.clear();

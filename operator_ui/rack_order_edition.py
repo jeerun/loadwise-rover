@@ -42,13 +42,32 @@ def rack_map_edits():
             '    const [x,y]=item.center_xy_m,[w,d,h]=item.size_m;',
         'if(reg&&typeof applyFleetCartonFinish==="function")applyFleetCartonFinish(T,items,world,shipping.site.fixtures);':
             'const printed=reg&&applyFleetCartonFinish(T,items,world,shipping.site.fixtures);\n'
-            '  const rackMap=installShippingRackMap(T,registry,world,printed);',
+            '  const rackMap=installShippingRackMap(T,registry,world,printed,focusRack);',
         'if(!paused&&!document.hidden&&!$("pilot")?.open)model.update(dt);':
-            'if(!paused&&!document.hidden&&!$("pilot")?.open){model.update(dt);window.shippingRackMap.step(dt);}',
+            'if(!paused&&!document.hidden&&!$("pilot")?.open){model.update(dt);window.shippingRackMap.step(dt);'
+            'window.factoryWorkcells?.advance(dt);'
+            'if(window.factoryWorkcells)model.feedConveyor(window.factoryWorkcells.receiveCase);}',
+        'reset();return {actors,dispatch,place,placeOption,handlingState,cargoIssue,update,record,reset,cancel,snapshot,eta,arrivals,':
+            'function feedConveyor(receive){const key="conveyor/conveyor",cargo=receivers.get(key);'
+            'if(cargo?.cargo_id==="parts-case"&&receive(cargo))receivers.delete(key);}\n'
+            '  reset();return {actors,dispatch,place,placeOption,handlingState,cargoIssue,update,record,reset,cancel,snapshot,eta,arrivals,feedConveyor,',
         'stock:rackStock?.inspection()??null,':
             'stock:rackStock?.inspection()??null, rack_workcell:window.shippingRackMap?.rack.snapshot()??null,',
         'requesting.clear();rackStock?.reset();model.reset();':
-            'requesting.clear();window.shippingRackMap.reset();rackStock?.reset();model.reset();',
+            'requesting.clear();window.factoryWorkcells?.reset();window.shippingRackMap.reset();rackStock?.reset();model.reset();',
+        'window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,':
+            'window.factoryRailMap={record,apply(state){if(active)return;'
+            'if(state.case_id&&allCases[state.case_id]){key=state.case_id;selectTime(state.time_s);paint();}'
+            'else{key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}'
+            'layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);});'
+            '},restore(){for(const unit of layers.cargoUnits)unit.visible=true;}};\n'
+            '  window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,',
+        'if(active)return;active=true;panel.hidden=false;document.body.dataset.rail="true";':
+            'if(active)return;window.factoryRailMap?.restore();active=true;panel.hidden=false;document.body.dataset.rail="true";',
+        'for(const p of d.pallets)rotated(...p.offset_xy_m,...p.size_xy_m,body,':
+            'for(const [i,p] of d.pallets.entries())if(cargoUnits[i].visible)rotated(...p.offset_xy_m,...p.size_xy_m,body,',
+        'pallet_count:cargoUnits.length,gantry_count:d.portalX.length':
+            'pallet_count:cargoUnits.length,loaded_positions:d.pallets.filter((p,i)=>cargoUnits[i].visible).map(p=>p.id),gantry_count:d.portalX.length',
         'return covered?null:item;':
             'return covered?null:rackMap.hitLocation(hit.object,item);',
         'if(plan&&section()!=="F")return;':
@@ -60,7 +79,7 @@ def rack_map_edits():
         'rackStock?.positionTag();':
             'rackStock?.positionTag();window.shippingRackMap?.pin(project,viewedSection()?.id);',
         'active=true;stage.visible=true;panel.hidden=false;layer.hidden=false;':
-            'active=true;window.shippingRackMap?.show(true);stage.visible=true;panel.hidden=false;layer.hidden=false;',
+            'active=true;window.shippingRackMap?.show(true);window.factoryWorkcells?.resyncRail();stage.visible=true;panel.hidden=false;layer.hidden=false;',
         'if(!active)return;active=false;cancelAnimationFrame(raf);stage.visible=false;':
             'if(!active)return;active=false;window.shippingRackMap?.show(false);cancelAnimationFrame(raf);stage.visible=false;',
         'ctx.fillStyle=i.id===selected?"#f3bd75":"#aa8865";':

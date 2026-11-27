@@ -351,7 +351,8 @@ function createRackSlotOrders(items, plan, catalog) {
     if(unit!==vehicle) return deny("vehicle","Choose the Shipping F reach truck.");
     const from=locations.get(fromId),to=locations.get(toId);
     if(!from||!to) return deny("address","Choose a surveyed shelf bay and a transfer stand.");
-    if(from.kind===to.kind) return deny("handling","Move between a shelf bay and one of the two transfer stands.");
+    if(from===to) return deny("address","Choose two different locations.");
+    if(from.kind==="stand"&&to.kind==="stand") return deny("handling","Choose a shelf bay for at least one end of the transfer.");
     if(from.reserved_by||to.reserved_by) return deny("reserved","A transfer already has this location reserved.");
     if(active) return deny("busy","The reach truck is handling another load.");
     if(!from.cargo_id) return deny("empty","The pickup location is empty.");
@@ -436,7 +437,8 @@ function createRackSlotOrders(items, plan, catalog) {
     const details={...result,...load,mass_kg:load.gross_mass_kg,
       loaded_raise_mps:parcel?loadedRaiseSpeed(load):null};
     if(!result.ok)return details;
-    return {...details,operation:a.kind==="slot"?"pick":"putaway",duration_s:motion(a,b,parcel).duration};
+    const operation=b.kind==="stand"?"pick":a.kind==="stand"?"putaway":"relocate";
+    return {...details,operation,duration_s:motion(a,b,parcel).duration};
   }
   function sampleAt(job,time) {
     const {trajectory}=job;
@@ -529,7 +531,7 @@ function createRackSlotOrders(items, plan, catalog) {
 
 /* The addressed workcell moves the original surveyed carton instances and their
    printed faces. QNX recordings remain independently accessible per address. */
-function installShippingRackMap(T, registry, world, printed) {
+function installShippingRackMap(T, registry, world, printed, focusRack) {
   const plan = JSON.parse(document.getElementById("rackSlotPlan").textContent);
   const manifest = JSON.parse(document.getElementById("rackCartonManifest").textContent);
   const rack = createRackSlotOrders(registry.items, plan, manifest);
@@ -543,6 +545,11 @@ function installShippingRackMap(T, registry, world, printed) {
   pin.setAttribute("aria-label","Open Shipping F racks N1 and N2");
   pin.setAttribute("aria-haspopup","dialog"); pin.setAttribute("aria-controls","rackSlotDesk");
   group.append(pin);
+  const targetPin=document.createElement("button");
+  targetPin.type="button";targetPin.id="factoryShelfPin";targetPin.hidden=true;
+  targetPin.setAttribute("aria-haspopup","dialog");targetPin.setAttribute("aria-controls","factoryShelfDesk");
+  group.append(targetPin);
+  let marked=null;
   const anchor=items.get("F-N1-L3-B5").center_xyz_m;
   pin.onclick=()=>api.open(null);
   const api = {
@@ -566,10 +573,28 @@ function installShippingRackMap(T, registry, world, printed) {
     },
     reset() { rack.reset(); if (enabled) sync(rack.snapshot()); },
     show(visible) { if (enabled && draw) draw(visible?rack.snapshot():null); },
+    markLocation(location,reopen) {
+      marked=location;
+      targetPin.hidden=true;
+      if(location){
+        targetPin.textContent=location.id;
+        targetPin.setAttribute("aria-label","Inspect selected bay "+location.id);
+        targetPin.onclick=()=>reopen(location.id);
+        focusRack(location.xyz_m,.17);
+      }else targetPin.onclick=null;
+    },
     pin(project,section) {
       const xy=project(anchor[0]+.48,anchor[1],anchor[2]+.55);
       pin.hidden=(section && section!=="F") || !xy || xy[0]<30 || xy[0]>map.clientWidth-30 || xy[1]<24 || xy[1]>map.clientHeight;
       if (!pin.hidden) {pin.style.left=xy[0]+"px";pin.style.top=xy[1]+"px";}
+      const at=marked&&(!section||section===marked.zone)?project(...marked.xyz_m):null;
+      targetPin.hidden=!at||at[0]<8||at[0]>map.clientWidth-8||at[1]<50||at[1]>map.clientHeight-4;
+      if(!targetPin.hidden){
+        if(!pin.hidden&&Math.abs(at[0]-xy[0])<92&&Math.abs(at[1]-xy[1])<46)pin.hidden=true;
+        const left=Math.max(targetPin.offsetWidth/2+3,Math.min(map.clientWidth-targetPin.offsetWidth/2-3,at[0]));
+        targetPin.style.left=left+"px";targetPin.style.top=at[1]+"px";
+        targetPin.style.setProperty("--locator-offset",(at[0]-left)+"px");
+      }
     },
     occupied: id => filled.has(id),
     label: id => rackLabels.get(id) || id,
@@ -5702,7 +5727,8 @@ function squareFleetSchedule(site,cases,inventory,runId,catalog=null){
       eta_remaining_s:eta(a),wait_until_s:a.state==="Waiting"&&a.plan?a.plan[0].t0:null,waypoints:a.job?.route.waypoints||[]})),
       history:history.map(h=>({...h})),arrivals:arrivals(),station_inventory:[...receivers.values()].map(c=>({...c}))};
   }
-  reset();return {actors,dispatch,place,placeOption,handlingState,cargoIssue,update,record,reset,cancel,snapshot,eta,arrivals,
+  function feedConveyor(receive){const key="conveyor/conveyor",cargo=receivers.get(key);if(cargo?.cargo_id==="parts-case"&&receive(cargo))receivers.delete(key);}
+  reset();return {actors,dispatch,place,placeOption,handlingState,cargoIssue,update,record,reset,cancel,snapshot,eta,arrivals,feedConveyor,
     get stock(){return [...receivers.values()];},get time(){return clock;}};
 }
 
@@ -6129,14 +6155,14 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
   function animate(now){
     if(!active)return;
     const dt=last?Math.min((now-last)/1000,.10)*rate:0;last=now;
-    if(!paused&&!document.hidden&&!$("pilot")?.open){model.update(dt);window.shippingRackMap.step(dt);}
+    if(!paused&&!document.hidden&&!$("pilot")?.open){model.update(dt);window.shippingRackMap.step(dt);window.factoryWorkcells?.advance(dt);if(window.factoryWorkcells)model.feedConveyor(window.factoryWorkcells.receiveCase);}
     sync();paint();render();raf=requestAnimationFrame(animate);
   }
   function open(){
     if(active||photo)return;
     if(reg&&!rigs.size){reg.root.updateWorldMatrix(true,true);for(const a of model.actors.values())makeRig(a);world.add(stage);}
     if(reg)for(const o of [...reg.binds.rover,reg.equipment.forklift_d,reg.equipment.scout_c]){hiddenOriginals.set(o,o.visible);o.visible=false;}
-    active=true;window.shippingRackMap?.show(true);stage.visible=true;panel.hidden=false;layer.hidden=false;document.body.dataset.fleet="true";btn.setAttribute("aria-pressed","true");
+    active=true;window.shippingRackMap?.show(true);window.factoryWorkcells?.resyncRail();stage.visible=true;panel.hidden=false;layer.hidden=false;document.body.dataset.fleet="true";btn.setAttribute("aria-pressed","true");
     fit();sync();paint(true);
     if(sectionField&&!initialSectionApplied){
       initialSectionApplied=true;const params=new URLSearchParams(location.search),id=params.get("section");
@@ -6184,7 +6210,7 @@ function installSquareFleet({T,world,reg,site,shipping,cases,runId,render,projec
     if(epoch!==generation)return;await order(id,to,$("fleetDoor").value==="open",true);
   }};
   $("fleetPause").onclick=()=>{paused=!paused;last=0;paint(true);};$("fleetRate").onchange=e=>{rate=Number(e.target.value);};
-  $("fleetReset").onclick=()=>{generation++;requesting.clear();window.shippingRackMap.reset();rackStock?.reset();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
+  $("fleetReset").onclick=()=>{generation++;requesting.clear();window.factoryWorkcells?.reset();window.shippingRackMap.reset();rackStock?.reset();model.reset();announced.clear();$("fleetAnnouncement").textContent="";selected="carrier";destination="shipping";paused=false;rate=1;$("fleetRate").value="1";last=0;
     $("fleetDoor").value="open";for(const t of trails.values())delete t.userData.order;sync();paint(true);render();};
   window.squareFleetInspection=info;
   return {get active(){return active;},open,close,drawPlan,positionPins};
@@ -6601,7 +6627,7 @@ function buildSquareRailMesh(T,world,survey,curveSurvey=null) {
     }),color,stroke);
     const body={x,y,yaw};
     rotated(0,0,d.length,d.width,body,"#4a7678","#102d32");
-    for(const p of d.pallets)rotated(...p.offset_xy_m,...p.size_xy_m,body,
+    for(const [i,p] of d.pallets.entries())if(cargoUnits[i].visible)rotated(...p.offset_xy_m,...p.size_xy_m,body,
       p===d.pallets[1]?"#d98a49":"#d6d0b6","#625d4f");
     for(const p of truckPoses)for(const sy of [-1,1])rotated(0,sy*outerSide,.49,.085,p,"#273d3d");
     ctx.restore();
@@ -6612,7 +6638,7 @@ function buildSquareRailMesh(T,world,survey,curveSurvey=null) {
       bogie_poses:truckPoses.map(p=>[p.x,p.y,p.yaw]),v_mps:speed,deck_top_m:d.deckTop,car_bottom_m:d.deckBottom,
       wheel_centres_m:wheels.map(w=>w.getWorldPosition(v).toArray()),wheel_angles_rad:wheels.map(w=>w.rotation.y),wheel_radius_m:d.radius,
       wheel_contact_z_m:wheelDatum-d.radius,rail_surface_m:d.running,cargo_centres_xy_m:cargoUnits.map(g=>g.getWorldPosition(v).toArray().slice(0,2)),
-      pallet_count:cargoUnits.length,gantry_count:d.portalX.length};
+      pallet_count:cargoUnits.length,loaded_positions:d.pallets.filter((p,i)=>cargoUnits[i].visible).map(p=>p.id),gantry_count:d.portalX.length};
   }
   setState({x_m:x,v_mps:0});
   return {root,track,car,wheels,bogieGroups,cargo,cargoUnits,setState,setVisible,drawPlan,inspection};
@@ -6804,7 +6830,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     stop();selectTime(time(apex));inspect();atCorner=true;paint();
   }
   function open(){
-    if(active)return;active=true;panel.hidden=false;document.body.dataset.rail="true";
+    if(active)return;window.factoryRailMap?.restore();active=true;panel.hidden=false;document.body.dataset.rail="true";
     button.setAttribute("aria-pressed","true");setVisible(true);choices();inspect();
   }
   function close(){
@@ -6856,6 +6882,7 @@ function installCourtRail({T,world,has3D,record,render,project,focusCar,setMode,
     }
     pin.style.left=px+"px";pin.style.top=py+"px";
   }
+  window.factoryRailMap={record,apply(state){if(active)return;if(state.case_id&&allCases[state.case_id]){key=state.case_id;selectTime(state.time_s);paint();}else{key=state.at_berth==="north"?"corner_north":"eastbound";selectTime(state.at_berth==="west"?0:end());paint();}layers.cargoUnits.forEach((unit,i)=>{unit.visible=Boolean(state.slots[i]?.loaded);});},restore(){for(const unit of layers.cargoUnits)unit.visible=true;}};
   window.squareRailInspection=()=>({active,visible,following,corner_camera:atCorner,playing,case:key,frame_index:frameIndex,
     origin:trial()?.origin,destination:trial()?.destination,x_m:currentX(),time_s:time(sample),speed_m_s:value(sample,"v_m_s"),
     command_m_s:value(sample,"command_m_s"),reason:value(sample,"reason"),seq:value(sample,"seq"),
@@ -7153,7 +7180,7 @@ function installFleetRackStock({T,world,reg,shipping,camera,focusRack,project,re
   const registry=registerShippingRackStock(T,reg,shipping);
   const items=registry.items,byId=new Map(items.map(row=>[row.id,row]));
   const printed=reg&&applyFleetCartonFinish(T,items,world,shipping.site.fixtures);
-  const rackMap=installShippingRackMap(T,registry,world,printed);
+  const rackMap=installShippingRackMap(T,registry,world,printed,focusRack);
   const heightReference=floorLiftReferenceM;
   if(!Number.isFinite(heightReference)||heightReference<=0)throw Error("Missing measured E vehicle-lift reference");
   const panel=document.createElement("section");panel.id="fleetRackStock";panel.setAttribute("aria-label","Shipping F rack inventory");
@@ -8120,6 +8147,117 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
   #rackSlotDesk .rsCellMass{padding-inline:1px}
 }
 
+.deliveryEdition #fleetLaunch #factoryControlButton{background:#e9b37b;color:#18201e;font:650 14px/1.2 system-ui;min-height:42px;padding:0 15px;margin:0 12px 0 0;border:1px solid #f7cfa3;border-radius:4px}
+#factoryWorkcellDesk{box-sizing:border-box;color:#e8ede9;background:#172421;border:1px solid #57655f;border-radius:10px;width:min(760px,calc(100% - 22px));max-height:90dvh;overflow:auto;padding:0;box-shadow:0 24px 90px #06100db3;font:14px/1.5 system-ui}
+#factoryWorkcellDesk::backdrop{background:#0a1210b8}
+#factoryWorkcellDesk [hidden]{display:none!important}
+.workcellHeader,.workcellTransfer,.workcellNav,#workcellZones>div{display:flex;align-items:center;gap:9px}
+#factoryWorkcellDesk .workcellHeader,#factoryWorkcellDesk .workcellNav{position:static;height:auto;width:auto}
+#workcellActivity{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 10px}
+#workcellActivity button{border:1px solid #46564d;border-radius:4px;min-height:36px;background:#26332f;color:#e1e9e2;padding:5px 9px;font:600 12px/1.35 system-ui}
+#workcellRail progress{accent-color:#f3b474}#workcellRail details{border-top:1px solid #40534b;padding:10px 0}#workcellRail summary{cursor:pointer;font-weight:650}
+#workcellRail .rt-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#rtPhase{color:#b7dcc8}#factoryWorkcellDesk #rtAction{background:#e7b47f;color:#1c211d}
+.workcellHeader{justify-content:space-between;padding:17px 23px;border-bottom:1px solid #42524a}
+.workcellHeader p{color:#e3b889;margin:0;font:600 12px/1.4 ui-monospace,monospace}
+.workcellHeader h2{margin:2px 0 0;font:620 clamp(24px,4vw,33px)/1.15 system-ui;letter-spacing:-.04em}
+#factoryWorkcellDesk button,#factoryWorkcellDesk select{font:600 14px/1.3 system-ui;color:#edf2ed;background:#273630;border:1px solid #596860;border-radius:4px;padding:9px 12px;min-height:42px;cursor:pointer}
+#factoryWorkcellDesk button:disabled{opacity:.48;cursor:default}
+#factoryWorkcellDesk button:hover:not(:disabled){border-color:#f1c18f}
+#factoryWorkcellDesk :focus-visible{outline:3px solid #f5bd7c;outline-offset:2px}
+.workcellNav{flex-wrap:wrap;padding:10px 22px;background:#131d1b;border-bottom:1px solid #3a4942}
+#factoryWorkcellDesk .workcellNav button{border-color:transparent;background:none;color:#b8c5ba}
+#factoryWorkcellDesk .workcellNav button[aria-pressed=true]{color:#ffcf9d;background:#334137}
+#factoryWorkcellDesk [data-workcell-panel]{padding:16px 22px 22px}
+#factoryWorkcellDesk h3{font:650 17px/1.4 system-ui;margin:0 0 9px;color:#f1f1e8}
+.workcellSurfaces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+#factoryWorkcellDesk .workcellSurfaces button{text-align:left;display:grid;gap:5px;padding:13px 15px}
+.workcellSurfaces strong{font-size:17px}.workcellSurfaces span{font-weight:450;color:#c0c9c1;font-size:13px}
+.workcellSurfaces button::before{content:"";display:block;width:100%;aspect-ratio:26/15;background-image:var(--workcell-strip);background-size:400% 100%;border-radius:3px}
+.workcellSurfaces button:nth-child(2)::before{background-position:33.3333% 0}.workcellSurfaces button:nth-child(3)::before{background-position:66.6667% 0}.workcellSurfaces button:nth-child(4)::before{background-position:100% 0}
+@media(min-width:551px){#factoryWorkcellDesk .workcellSurfaces button{grid-template-columns:92px 1fr;column-gap:12px;align-content:center;padding:8px}
+  .workcellSurfaces button::before{grid-row:1/3;align-self:center}.workcellSurfaces button strong{align-self:end}.workcellSurfaces button span{align-self:start}}
+#workcellZones>div{border-top:1px solid #394940;padding:5px 0}#workcellZones strong{margin-right:auto}
+.workcellTransfer{flex-wrap:wrap;margin-bottom:14px}.workcellTransfer span{color:#b4c9bd}
+@media(max-width:550px){#factoryWorkcellDesk .workcellHeader,#factoryWorkcellDesk [data-workcell-panel],.workcellNav{padding:12px}.workcellNav{gap:2px}#factoryWorkcellDesk .workcellNav button{padding:8px;font-size:13px}.workcellSurfaces{gap:5px}#factoryWorkcellDesk .workcellSurfaces button{padding:9px}.workcellSurfaces strong{font-size:15px}#workcellZones strong{font-size:13px}#workcellZones button{font-size:12px;padding:5px}.deliveryEdition #fleetLaunch #factoryControlButton{min-height:40px;margin-right:7px;padding:0 9px;font-size:13px}}
+
+#factoryShelfDesk{--edge:#3b4d51;--light:#e9f0ec;--dim:#b6c4c5;--accent:#ffc581;max-width:none;width:min(890px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;background:#152226;color:var(--light);border:1px solid #587074;border-radius:10px;box-shadow:0 20px 70px #071011aa;color-scheme:dark;font:14px/1.4 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#factoryShelfDesk::backdrop{background:#081217bb}
+#factoryShelfDesk *{box-sizing:border-box}
+#factoryShelfDesk [hidden]{display:none!important}
+#factoryShelfDesk header,#factoryShelfDesk footer{position:static;height:auto;padding:16px 20px;background:#1d2c30}
+#factoryShelfDesk header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#factoryShelfDesk h2,#factoryShelfDesk h3,#factoryShelfDesk p,#factoryShelfDesk dl,#factoryShelfDesk dd{margin:0}
+#factoryShelfDesk header small{color:var(--accent);font:600 12px ui-monospace,monospace}
+#factoryShelfDesk h2{font:650 clamp(23px,3vw,34px)/1.2 system-ui;letter-spacing:-.04em}
+#factoryShelfDesk h3{font:650 16px/1.3 system-ui}
+#factoryShelfDesk :is(button,select){min-height:44px;border:1px solid var(--edge);border-radius:4px;padding:7px 12px;background:#26373b;color:var(--light);font:600 13px/1.3 system-ui;cursor:pointer}
+#factoryShelfDesk :is(button,select):focus-visible{outline:3px solid #beefff;outline-offset:2px}
+#factoryShelfDesk button:disabled{opacity:.53;cursor:default}
+#factoryShelfDesk .fsBody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,.85fr)}
+#factoryShelfDesk .fsBody>section,#factoryShelfDesk aside{padding:18px 20px;min-width:0}
+#factoryShelfDesk aside{border-left:1px solid var(--edge);background:#19292c}
+#factoryShelfDesk .fsEndpoints,#factoryShelfDesk .fsFilters,#factoryShelfDesk .fsBays,#factoryShelfDesk .fsLinks{display:flex;flex-wrap:wrap;gap:7px}
+#factoryShelfDesk .fsEndpoints button{flex:1;min-width:100px;text-align:left}
+#factoryShelfDesk .fsEndpoints button[aria-pressed=true],#factoryShelfDesk .fsBays button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:#354044}
+#factoryShelfDesk :is(.fsEndpoints,.fsBays) :is(small,strong){display:block}
+#factoryShelfDesk .fsEndpoints small,#factoryShelfDesk .fsFilters label,#factoryShelfDesk dt{color:var(--dim);font:600 12px/1.4 system-ui}
+#factoryShelfDesk .fsEndpoints strong{overflow-wrap:anywhere;margin-top:3px;font:600 13px/1.4 ui-monospace,monospace}
+#factoryShelfDesk .fsFilters{margin:16px 0;align-items:end}
+#factoryShelfDesk .fsFilters label{flex:1;min-width:70px}
+#factoryShelfDesk .fsFilters select{display:block;width:100%;margin-top:4px;padding-inline:7px}
+#factoryShelfDesk .fsBays{margin:8px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px}
+#factoryShelfDesk .fsBays button{padding:8px 4px;min-height:52px}
+#factoryShelfDesk .fsBays small{font-size:11px;color:var(--dim);margin-top:3px}
+#factoryShelfDesk .fsBays [data-occupancy=Empty]{border-style:dashed;background:#1d302e}
+#factoryShelfDesk .fsBays [data-occupancy=Occupied] strong{color:#f3d8b4}
+#factoryShelfDesk .fsScope,#factoryShelfDesk #shelfReason,#factoryShelfDesk #shelfNoRequests{color:var(--dim);font-size:13px;line-height:1.45}
+#factoryShelfDesk .fsLinks{margin-top:10px}
+#factoryShelfDesk .fsLinks button{padding-inline:4px;color:var(--accent);background:none;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#factoryShelfDesk aside dl{margin:12px 0}
+#factoryShelfDesk dd{margin:2px 0 8px;overflow-wrap:anywhere}
+#factoryShelfDesk #shelfIssue{background:var(--accent);border-color:var(--accent);color:#1c2528}
+#factoryShelfDesk #shelfReason{margin-top:8px}
+#factoryShelfDesk footer{border-top:1px solid var(--edge)}
+#factoryShelfDesk footer p,#factoryShelfDesk footer button{margin-top:6px}
+#factoryShelfDesk ol{padding:0;margin:0;list-style:none}
+#factoryShelfDesk li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);font:13px/1.4 ui-monospace,monospace}
+#factoryShelfDesk li span{overflow-wrap:anywhere}
+@media(max-width:650px){#factoryShelfDesk .fsBody{grid-template-columns:1fr}#factoryShelfDesk aside{border-left:0;border-top:1px solid var(--edge)}#factoryShelfDesk .fsBody>section,#factoryShelfDesk aside,#factoryShelfDesk header,#factoryShelfDesk footer{padding:12px}#factoryShelfDesk aside dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}#factoryShelfDesk dd{margin:0}#factoryShelfDesk .fsBays{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}}
+@media(prefers-reduced-motion:reduce){#factoryShelfDesk{scroll-behavior:auto}}
+.deliveryEdition #fleetLayer #factoryShelfPin{position:absolute;transform:translate(-50%,calc(-100% - 7px));z-index:8;pointer-events:auto;min-height:30px;padding:5px 8px;border:1px solid #ffd08c;border-radius:3px;background:#253337;color:#ffdcab;font:650 12px/1.3 ui-monospace,monospace;cursor:pointer;white-space:nowrap}
+.deliveryEdition #factoryShelfPin[hidden]{display:none!important}
+.deliveryEdition #factoryShelfPin::after{content:"";position:absolute;top:100%;left:calc(50% - 5px + var(--locator-offset,0px));border:5px solid transparent;border-top:7px solid #ffd08c}
+
+.factoryConveyor{--machine-rule:#46565b;--machine-ink:#e7eef0;--machine-dim:#b7c7c9;--machine-amber:#ffbf76;
+  min-width:0;color:var(--machine-ink);font-family:system-ui,sans-serif}
+.factoryConveyor>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;
+  background:transparent;border:0;box-shadow:none}
+.factoryConveyor>header p{margin:0 0 3px;color:var(--machine-dim);font:600 12px/1.4 ui-monospace,monospace}
+.factoryConveyor h3{margin:0;font-size:clamp(21px,2vw,28px);line-height:1.15}
+.factoryConveyor [data-status]{color:#a6ddd3;text-align:right;font-size:15px}
+.factoryConveyor[data-held=true] [data-status]{color:var(--machine-amber)}
+.factoryConveyor .conveyorTrack{position:relative;height:46px;margin:18px 4px 0;border-inline:3px solid #9bafa9}
+.factoryConveyor .conveyorRail{position:absolute;inset:13px 0 1px;border-block:4px solid #41565b;
+  background:repeating-linear-gradient(90deg,#a9b9ba 0,#a9b9ba 2px,#657578 3px,#374b51 5px,#1f3034 6px,#1f3034 11px)}
+.factoryConveyor .conveyorCase,.factoryConveyor .conveyorNext{position:absolute;top:1px;width:clamp(17px,7%,35px);height:26px;
+  border:2px solid #785035;transform:translateX(-50%);border-radius:2px;
+  background:linear-gradient(90deg,#cc965c 43%,#f0d3a0 44%,#f0d3a0 54%,#cc965c 56%);box-shadow:0 4px 0 #27323675}
+.factoryConveyor .conveyorNext{left:7%}
+.factoryConveyor .conveyorSections,.factoryConveyor .conveyorActions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.factoryConveyor .conveyorSections button{flex:1 1 auto}
+.factoryConveyor button{min-height:40px;background:#253034;color:var(--machine-ink);border:1px solid var(--machine-rule);border-radius:3px;
+  padding:5px 10px;font:600 14px/1.3 system-ui,sans-serif;cursor:pointer}
+#factoryWorkcellDesk .factoryConveyor button[aria-pressed=true]{border-color:var(--machine-amber);color:var(--machine-amber)}
+#factoryWorkcellDesk .factoryConveyor button[data-action=queue]{background:var(--machine-amber);border-color:var(--machine-amber);color:#211a14}
+.factoryConveyor button:disabled{opacity:.53;cursor:default}.factoryConveyor :focus-visible{outline:2px solid var(--machine-amber);outline-offset:2px}
+.factoryConveyor p[data-detail],.factoryConveyor p[data-queue],.factoryConveyor details p{margin:8px 0;color:var(--machine-dim);font-size:14px;line-height:1.4}
+.factoryConveyor dl{display:flex;flex-wrap:wrap;margin:12px 0;border-block:1px solid var(--machine-rule);gap:8px 20px;padding-block:8px}
+.factoryConveyor dl div{flex:1 1 auto}.factoryConveyor dt{font-size:13px;color:var(--machine-dim)}.factoryConveyor dd{margin:3px 0 0;font:600 15px/1.3 ui-monospace,monospace}
+.factoryConveyor details{border-top:1px solid var(--machine-rule);margin-top:12px}.factoryConveyor summary,.factoryConveyor details a{color:var(--machine-amber);font-size:14px;padding-block:8px;cursor:pointer}
+.factoryConveyor [data-source]{overflow-wrap:anywhere}
+
+.workcellSurfaces{--workcell-strip:url(data:image/jpeg;base64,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)}
 /* Shared chrome for the public photographic landing and the current fleet desk. */
 body.deliveryEdition,
 body:has(> main > .front > .photo > .stage) {
@@ -8255,7 +8393,7 @@ body.deliveryEdition { --deep: var(--lw-canvas); --deck: var(--lw-panel); --text
   }
 }
 </style>
-<script id="deliveryCatalog" type="application/json">{"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
+<script id="deliveryCatalog" type="application/json">{"departments":[{"id":"A","name":"Parts storage","anchor_xy_m":[36.6,20],"href":"index.html#shelftransfer"},{"id":"B","name":"Production infeed","anchor_xy_m":[40.9,27.2],"href":"index.html#conveyor"},{"id":"C","name":"Scout service","anchor_xy_m":[27.5,21.1],"href":"Scout-Factory.html"},{"id":"D","name":"Packing","anchor_xy_m":[49.5,25.4],"href":"index.html#packing"},{"id":"E","name":"Outbound","anchor_xy_m":[33.9,5.7],"href":"Mixed-Floor-3D.html"},{"id":"F","name":"Shipping","anchor_xy_m":[48.7,5.8],"href":"Shipping-F.html"}],"shelves":{"schema":"loadwise-factory-shelf-directory/1","slots":[{"id":"A-R01-L1-B1","zone":"A","rack":"R01","level":1,"bay":1,"xyz_m":[26.215,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B2","zone":"A","rack":"R01","level":1,"bay":2,"xyz_m":[26.985,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B3","zone":"A","rack":"R01","level":1,"bay":3,"xyz_m":[27.915,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B4","zone":"A","rack":"R01","level":1,"bay":4,"xyz_m":[28.685,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B5","zone":"A","rack":"R01","level":1,"bay":5,"xyz_m":[29.615,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B6","zone":"A","rack":"R01","level":1,"bay":6,"xyz_m":[30.385,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B7","zone":"A","rack":"R01","level":1,"bay":7,"xyz_m":[31.315,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L1-B8","zone":"A","rack":"R01","level":1,"bay":8,"xyz_m":[32.085,24.1,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B1","zone":"A","rack":"R01","level":2,"bay":1,"xyz_m":[26.215,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B2","zone":"A","rack":"R01","level":2,"bay":2,"xyz_m":[26.985,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B3","zone":"A","rack":"R01","level":2,"bay":3,"xyz_m":[27.915,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B4","zone":"A","rack":"R01","level":2,"bay":4,"xyz_m":[28.685,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B5","zone":"A","rack":"R01","level":2,"bay":5,"xyz_m":[29.615,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B6","zone":"A","rack":"R01","level":2,"bay":6,"xyz_m":[30.385,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L2-B7","zone":"A","rack":"R01","level":2,"bay":7,"xyz_m":[31.315,24.1,0.939],"contents":null,"category":"stock"},{"id":"A-R01-L2-B8","zone":"A","rack":"R01","level":2,"bay":8,"xyz_m":[32.085,24.1,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B1","zone":"A","rack":"R01","level":3,"bay":1,"xyz_m":[26.215,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B2","zone":"A","rack":"R01","level":3,"bay":2,"xyz_m":[26.985,24.1,1.729],"contents":null,"category":"stock"},{"id":"A-R01-L3-B3","zone":"A","rack":"R01","level":3,"bay":3,"xyz_m":[27.915,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B4","zone":"A","rack":"R01","level":3,"bay":4,"xyz_m":[28.685,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B5","zone":"A","rack":"R01","level":3,"bay":5,"xyz_m":[29.615,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B6","zone":"A","rack":"R01","level":3,"bay":6,"xyz_m":[30.385,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B7","zone":"A","rack":"R01","level":3,"bay":7,"xyz_m":[31.315,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R01-L3-B8","zone":"A","rack":"R01","level":3,"bay":8,"xyz_m":[32.085,24.1,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B1","zone":"A","rack":"R02","level":1,"bay":1,"xyz_m":[26.215,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B2","zone":"A","rack":"R02","level":1,"bay":2,"xyz_m":[26.985,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B3","zone":"A","rack":"R02","level":1,"bay":3,"xyz_m":[27.915,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B4","zone":"A","rack":"R02","level":1,"bay":4,"xyz_m":[28.685,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B5","zone":"A","rack":"R02","level":1,"bay":5,"xyz_m":[29.615,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B6","zone":"A","rack":"R02","level":1,"bay":6,"xyz_m":[30.385,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B7","zone":"A","rack":"R02","level":1,"bay":7,"xyz_m":[31.315,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L1-B8","zone":"A","rack":"R02","level":1,"bay":8,"xyz_m":[32.085,26.13,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B1","zone":"A","rack":"R02","level":2,"bay":1,"xyz_m":[26.215,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B2","zone":"A","rack":"R02","level":2,"bay":2,"xyz_m":[26.985,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B3","zone":"A","rack":"R02","level":2,"bay":3,"xyz_m":[27.915,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B4","zone":"A","rack":"R02","level":2,"bay":4,"xyz_m":[28.685,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B5","zone":"A","rack":"R02","level":2,"bay":5,"xyz_m":[29.615,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B6","zone":"A","rack":"R02","level":2,"bay":6,"xyz_m":[30.385,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L2-B7","zone":"A","rack":"R02","level":2,"bay":7,"xyz_m":[31.315,26.13,0.939],"contents":null,"category":"stock"},{"id":"A-R02-L2-B8","zone":"A","rack":"R02","level":2,"bay":8,"xyz_m":[32.085,26.13,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B1","zone":"A","rack":"R02","level":3,"bay":1,"xyz_m":[26.215,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B2","zone":"A","rack":"R02","level":3,"bay":2,"xyz_m":[26.985,26.13,1.729],"contents":null,"category":"stock"},{"id":"A-R02-L3-B3","zone":"A","rack":"R02","level":3,"bay":3,"xyz_m":[27.915,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B4","zone":"A","rack":"R02","level":3,"bay":4,"xyz_m":[28.685,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B5","zone":"A","rack":"R02","level":3,"bay":5,"xyz_m":[29.615,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B6","zone":"A","rack":"R02","level":3,"bay":6,"xyz_m":[30.385,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B7","zone":"A","rack":"R02","level":3,"bay":7,"xyz_m":[31.315,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R02-L3-B8","zone":"A","rack":"R02","level":3,"bay":8,"xyz_m":[32.085,26.13,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B1","zone":"A","rack":"R03","level":1,"bay":1,"xyz_m":[26.265,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B2","zone":"A","rack":"R03","level":1,"bay":2,"xyz_m":[27.035,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B3","zone":"A","rack":"R03","level":1,"bay":3,"xyz_m":[27.965,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B4","zone":"A","rack":"R03","level":1,"bay":4,"xyz_m":[28.735,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B5","zone":"A","rack":"R03","level":1,"bay":5,"xyz_m":[29.665,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B6","zone":"A","rack":"R03","level":1,"bay":6,"xyz_m":[30.435,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B7","zone":"A","rack":"R03","level":1,"bay":7,"xyz_m":[31.365,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B8","zone":"A","rack":"R03","level":1,"bay":8,"xyz_m":[32.135,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B9","zone":"A","rack":"R03","level":1,"bay":9,"xyz_m":[33.065,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L1-B10","zone":"A","rack":"R03","level":1,"bay":10,"xyz_m":[33.835,28.59,0.149],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B1","zone":"A","rack":"R03","level":2,"bay":1,"xyz_m":[26.265,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B2","zone":"A","rack":"R03","level":2,"bay":2,"xyz_m":[27.035,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B3","zone":"A","rack":"R03","level":2,"bay":3,"xyz_m":[27.965,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B4","zone":"A","rack":"R03","level":2,"bay":4,"xyz_m":[28.735,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B5","zone":"A","rack":"R03","level":2,"bay":5,"xyz_m":[29.665,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B6","zone":"A","rack":"R03","level":2,"bay":6,"xyz_m":[30.435,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B7","zone":"A","rack":"R03","level":2,"bay":7,"xyz_m":[31.365,28.59,0.939],"contents":null,"category":"stock"},{"id":"A-R03-L2-B8","zone":"A","rack":"R03","level":2,"bay":8,"xyz_m":[32.135,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B9","zone":"A","rack":"R03","level":2,"bay":9,"xyz_m":[33.065,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L2-B10","zone":"A","rack":"R03","level":2,"bay":10,"xyz_m":[33.835,28.59,0.939],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B1","zone":"A","rack":"R03","level":3,"bay":1,"xyz_m":[26.265,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B2","zone":"A","rack":"R03","level":3,"bay":2,"xyz_m":[27.035,28.59,1.729],"contents":null,"category":"stock"},{"id":"A-R03-L3-B3","zone":"A","rack":"R03","level":3,"bay":3,"xyz_m":[27.965,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B4","zone":"A","rack":"R03","level":3,"bay":4,"xyz_m":[28.735,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B5","zone":"A","rack":"R03","level":3,"bay":5,"xyz_m":[29.665,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B6","zone":"A","rack":"R03","level":3,"bay":6,"xyz_m":[30.435,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B7","zone":"A","rack":"R03","level":3,"bay":7,"xyz_m":[31.365,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B8","zone":"A","rack":"R03","level":3,"bay":8,"xyz_m":[32.135,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B9","zone":"A","rack":"R03","level":3,"bay":9,"xyz_m":[33.065,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-R03-L3-B10","zone":"A","rack":"R03","level":3,"bay":10,"xyz_m":[33.835,28.59,1.729],"contents":"Palletised carton","category":"stock"},{"id":"A-INTAKE-L1-B1","zone":"A","rack":"INTAKE","level":1,"bay":1,"xyz_m":[35.93,22.83,0.259],"contents":null,"category":"intake","tier":"low","reference_kg":30.0,"run_id":"handoff-cell-a-f2eca1c706c59aaa"},{"id":"A-INTAKE-L2-B1","zone":"A","rack":"INTAKE","level":2,"bay":1,"xyz_m":[35.93,22.83,0.679],"contents":null,"category":"intake","tier":"raised","reference_kg":30.0,"run_id":"handoff-cell-a-934dda19e684131b"},{"id":"D-D01-L1-B1","zone":"D","rack":"D01","level":1,"bay":1,"xyz_m":[46.47,29.72,0.17],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L1-B2","zone":"D","rack":"D01","level":1,"bay":2,"xyz_m":[47.39,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L1-B3","zone":"D","rack":"D01","level":1,"bay":3,"xyz_m":[48.31,29.72,0.17],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L1-B4","zone":"D","rack":"D01","level":1,"bay":4,"xyz_m":[49.23,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L2-B1","zone":"D","rack":"D01","level":2,"bay":1,"xyz_m":[46.47,29.72,0.87],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L2-B2","zone":"D","rack":"D01","level":2,"bay":2,"xyz_m":[47.39,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L2-B3","zone":"D","rack":"D01","level":2,"bay":3,"xyz_m":[48.31,29.72,0.87],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L2-B4","zone":"D","rack":"D01","level":2,"bay":4,"xyz_m":[49.23,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L3-B1","zone":"D","rack":"D01","level":3,"bay":1,"xyz_m":[46.47,29.72,1.57],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L3-B2","zone":"D","rack":"D01","level":3,"bay":2,"xyz_m":[47.39,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D01-L3-B3","zone":"D","rack":"D01","level":3,"bay":3,"xyz_m":[48.31,29.72,1.57],"contents":"Flat carton stock","category":"stock"},{"id":"D-D01-L3-B4","zone":"D","rack":"D01","level":3,"bay":4,"xyz_m":[49.23,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L1-B1","zone":"D","rack":"D02","level":1,"bay":1,"xyz_m":[50.87,29.72,0.17],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L1-B2","zone":"D","rack":"D02","level":1,"bay":2,"xyz_m":[51.79,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L1-B3","zone":"D","rack":"D02","level":1,"bay":3,"xyz_m":[52.71,29.72,0.17],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L1-B4","zone":"D","rack":"D02","level":1,"bay":4,"xyz_m":[53.63,29.72,0.17],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B1","zone":"D","rack":"D02","level":2,"bay":1,"xyz_m":[50.87,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B2","zone":"D","rack":"D02","level":2,"bay":2,"xyz_m":[51.79,29.72,0.87],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L2-B3","zone":"D","rack":"D02","level":2,"bay":3,"xyz_m":[52.71,29.72,0.87],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L2-B4","zone":"D","rack":"D02","level":2,"bay":4,"xyz_m":[53.63,29.72,0.87],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B1","zone":"D","rack":"D02","level":3,"bay":1,"xyz_m":[50.87,29.72,1.57],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B2","zone":"D","rack":"D02","level":3,"bay":2,"xyz_m":[51.79,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"D-D02-L3-B3","zone":"D","rack":"D02","level":3,"bay":3,"xyz_m":[52.71,29.72,1.57],"contents":"Kraft rolls","category":"stock"},{"id":"D-D02-L3-B4","zone":"D","rack":"D02","level":3,"bay":4,"xyz_m":[53.63,29.72,1.57],"contents":"Supply carton","category":"stock"},{"id":"E-E01-L1-B1","zone":"E","rack":"E01","level":1,"bay":1,"xyz_m":[25.68,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L1-B2","zone":"E","rack":"E01","level":1,"bay":2,"xyz_m":[27.15,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L1-B3","zone":"E","rack":"E01","level":1,"bay":3,"xyz_m":[28.62,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L2-B1","zone":"E","rack":"E01","level":2,"bay":1,"xyz_m":[25.68,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L2-B2","zone":"E","rack":"E01","level":2,"bay":2,"xyz_m":[27.15,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L2-B3","zone":"E","rack":"E01","level":2,"bay":3,"xyz_m":[28.62,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L3-B1","zone":"E","rack":"E01","level":3,"bay":1,"xyz_m":[25.68,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E01-L3-B2","zone":"E","rack":"E01","level":3,"bay":2,"xyz_m":[27.15,7.27,2.626],"contents":"Pallet with bin","category":"stock"},{"id":"E-E01-L3-B3","zone":"E","rack":"E01","level":3,"bay":3,"xyz_m":[28.62,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L1-B1","zone":"E","rack":"E02","level":1,"bay":1,"xyz_m":[30.88,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L1-B2","zone":"E","rack":"E02","level":1,"bay":2,"xyz_m":[32.35,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L1-B3","zone":"E","rack":"E02","level":1,"bay":3,"xyz_m":[33.82,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L2-B1","zone":"E","rack":"E02","level":2,"bay":1,"xyz_m":[30.88,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L2-B2","zone":"E","rack":"E02","level":2,"bay":2,"xyz_m":[32.35,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L2-B3","zone":"E","rack":"E02","level":2,"bay":3,"xyz_m":[33.82,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L3-B1","zone":"E","rack":"E02","level":3,"bay":1,"xyz_m":[30.88,7.27,2.626],"contents":"Pallet with bin","category":"stock"},{"id":"E-E02-L3-B2","zone":"E","rack":"E02","level":3,"bay":2,"xyz_m":[32.35,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E02-L3-B3","zone":"E","rack":"E02","level":3,"bay":3,"xyz_m":[33.82,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L1-B1","zone":"E","rack":"E03","level":1,"bay":1,"xyz_m":[36.08,7.27,0.236],"contents":"Pallet with bin","category":"stock"},{"id":"E-E03-L1-B2","zone":"E","rack":"E03","level":1,"bay":2,"xyz_m":[37.55,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L1-B3","zone":"E","rack":"E03","level":1,"bay":3,"xyz_m":[39.02,7.27,0.236],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L2-B1","zone":"E","rack":"E03","level":2,"bay":1,"xyz_m":[36.08,7.27,1.436],"contents":"Pallet with bin","category":"stock"},{"id":"E-E03-L2-B2","zone":"E","rack":"E03","level":2,"bay":2,"xyz_m":[37.55,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L2-B3","zone":"E","rack":"E03","level":2,"bay":3,"xyz_m":[39.02,7.27,1.436],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B1","zone":"E","rack":"E03","level":3,"bay":1,"xyz_m":[36.08,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B2","zone":"E","rack":"E03","level":3,"bay":2,"xyz_m":[37.55,7.27,2.626],"contents":"Pallet of cartons","category":"stock"},{"id":"E-E03-L3-B3","zone":"E","rack":"E03","level":3,"bay":3,"xyz_m":[39.02,7.27,2.626],"contents":"Pallet of cartons","category":"stock"}]},"conveyor":{"equipment":{"id":"sorter_b","name":"Roller infeed","kind":"roller","department":"B","xy_m":[37.75,25.25],"yaw_deg":0,"envelope_m":[2.2,0.8,0.95],"state":"Workcell","href":"index.html#conveyor","purpose":"Receive a case at the production line."},"trial":{"clear":{"run_id":"handoff-cell-b-a86c894ab18f4370","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","DOCK_SETTLING",false,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,false,false],["TRANSFER","DRIVE_RECEIVER",true,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,false],["SETTLE","VERIFY_RETENTION",false,false,true,true],["SETTLE","WITHDRAW_PUSHER",false,false,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,true],["CONVEY","OUTFEED_DRIVE",false,true,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,false],["COMPLETE","OUTBOUND_RECEIVED",false,false,true,true]],"samples":[[0.0,1,0,0],[0.1,6,0,1],[0.2,11,0,1],[0.4,21,0,1],[0.6,31,0,1],[0.8,41,0,1],[1.0,51,2,1],[1.2,61,24,1],[1.4,71,57,1],[1.6,81,80,1],[1.8,91,104,1],[2.0,101,133,1],[2.2,111,158,1],[2.4,121,183,1],[2.6,131,210,1],[2.8,141,236,1],[2.98,150,259,2],[3.0,151,262,2],[3.2,161,289,2],[3.36,169,310,1],[3.38,170,312,2],[3.4,171,314,2],[3.6,181,340,2],[3.8,191,366,2],[4.0,201,392,2],[4.2,211,417,2],[4.4,221,444,2],[4.6,231,470,2],[4.8,241,495,2],[5.0,251,522,2],[5.2,261,548,2],[5.4,271,574,2],[5.6,281,600,2],[5.8,291,626,2],[6.0,301,652,2],[6.2,311,678,2],[6.32,317,693,3],[6.4,321,702,3],[6.48,325,706,4],[6.6,331,707,4],[6.68,335,707,5],[6.8,341,707,5],[7.0,351,707,5],[7.2,361,707,5],[7.4,371,707,5],[7.6,381,707,5],[7.8,391,707,5],[8.0,401,707,5],[8.2,411,707,5],[8.4,421,707,5],[8.6,431,707,5],[8.8,441,707,5],[8.84,443,707,6],[8.88,445,708,7],[9.0,451,720,7],[9.2,461,745,7],[9.4,471,769,7],[9.6,481,794,7],[9.8,491,818,7],[10.0,501,843,7],[10.2,511,867,7],[10.4,521,892,7],[10.6,531,916,7],[10.8,541,941,7],[11.0,551,965,7],[11.2,561,990,7],[11.4,571,1015,7],[11.6,581,1039,7],[11.8,591,1064,7],[12.0,601,1088,7],[12.2,611,1113,7],[12.28,615,1122,8]],"decision_count":1151,"complete_s":12.28,"trace_sha256":"d43b5bca0251bb747d70c68de425babbcf3a2b90bd43c83e29bde672f48de0a9","wire_sha256":"b1e07513936db3484fa597993d56aaecd592a041e487c0caf3f8f046e34acc2d"},"occupied":{"run_id":"handoff-cell-b-bba9771d6421cd7f","arrival_run_id":"curve-94ccedcb579aff4b","mass_kg":30.0,"states":[["WAIT","SHELF_OCCUPIED",false,false,false,false]],"samples":[[0.0,1,0,0]],"decision_count":151,"complete_s":null,"trace_sha256":"70fb1858f2e111e191992d0c18675d1fe175bf3b5ecf7a502170f80522d0182f","wire_sha256":"92fde5278bf31d13d36dd742f9de08215ffd6cf0e48d9cec30a527732fd66ede"}}},"loads":[{"id":"parts-case","name":"Parts case","mass_kg":30.0,"vehicles":["carrier"]},{"id":"loaded-pallet","name":"Loaded pallet","mass_kg":33.0,"vehicles":["forklift"]},{"id":"travel","name":"Travel only","mass_kg":null,"vehicles":["carrier","forklift","scout"]}],"stations":[{"id":"storage","name":"Parts storage","node":"store","vehicles":["carrier","forklift"],"department":"A"},{"id":"conveyor","name":"Production conveyor","node":"infeed","vehicles":["carrier"],"department":"B"},{"id":"service","name":"Narrow service bay","node":"scout_bay","vehicles":["scout"],"department":"C"},{"id":"packing","name":"Packing handoff","node":"pack","vehicles":["carrier","forklift","scout"],"department":"D"},{"id":"dispatch","name":"Outbound dispatch","node":"outbound","vehicles":["carrier","forklift","scout"],"department":"E"},{"id":"shipping","name":"Shipping gate exit","node":"ship","vehicles":["carrier","forklift"],"department":"F"}],"height_m":{"low":0.259,"raised":0.679,"conveyor":0.259},"routes":[["carrier","storage","conveyor",true,9.64],["carrier","storage","conveyor",false,9.64],["carrier","storage","packing",true,17.54],["carrier","storage","packing",false,17.54],["carrier","storage","dispatch",true,20.62],["carrier","storage","dispatch",false,20.62],["carrier","storage","shipping",true,24.319999999999997],["carrier","storage","shipping",false,46.32],["carrier","conveyor","storage",true,9.64],["carrier","conveyor","storage",false,9.64],["carrier","conveyor","packing",true,12.54],["carrier","conveyor","packing",false,12.54],["carrier","conveyor","dispatch",true,25.62],["carrier","conveyor","dispatch",false,25.62],["carrier","conveyor","shipping",true,29.319999999999997],["carrier","conveyor","shipping",false,41.32],["carrier","service","storage",true,13.740000000000002],["carrier","service","storage",false,13.740000000000002],["carrier","service","conveyor",true,18.740000000000002],["carrier","service","conveyor",false,18.740000000000002],["carrier","service","packing",true,26.64],["carrier","service","packing",false,26.64],["carrier","service","dispatch",true,29.720000000000006],["carrier","service","dispatch",false,29.720000000000006],["carrier","service","shipping",true,33.42],["carrier","service","shipping",false,55.42],["carrier","packing","storage",true,17.54],["carrier","packing","storage",false,17.54],["carrier","packing","conveyor",true,12.54],["carrier","packing","conveyor",false,12.54],["carrier","packing","dispatch",true,24.52],["carrier","packing","dispatch",false,24.52],["carrier","packing","shipping",true,28.219999999999995],["carrier","packing","shipping",false,33.42],["carrier","dispatch","storage",true,20.62],["carrier","dispatch","storage",false,20.62],["carrier","dispatch","conveyor",true,25.62],["carrier","dispatch","conveyor",false,25.62],["carrier","dispatch","packing",true,24.520000000000003],["carrier","dispatch","packing",false,24.520000000000003],["carrier","dispatch","shipping",true,6.699999999999996],["carrier","dispatch","shipping",false,47.4],["carrier","shipping","storage",true,24.32],["carrier","shipping","storage",false,46.32],["carrier","shipping","conveyor",true,29.32],["carrier","shipping","conveyor",false,41.32],["carrier","shipping","packing",true,28.22],["carrier","shipping","packing",false,33.42],["carrier","shipping","dispatch",true,6.699999999999996],["carrier","shipping","dispatch",false,47.4],["forklift","storage","packing",true,17.54],["forklift","storage","packing",false,17.54],["forklift","storage","dispatch",true,43.42],["forklift","storage","dispatch",false,43.42],["forklift","storage","shipping",true,46.32],["forklift","storage","shipping",false,46.32],["forklift","conveyor","storage",true,9.64],["forklift","conveyor","storage",false,9.64],["forklift","conveyor","packing",true,12.54],["forklift","conveyor","packing",false,12.54],["forklift","conveyor","dispatch",true,48.019999999999996],["forklift","conveyor","dispatch",false,48.42],["forklift","conveyor","shipping",true,41.32],["forklift","conveyor","shipping",false,41.32],["forklift","packing","storage",true,17.54],["forklift","packing","storage",false,17.54],["forklift","packing","dispatch",true,40.12],["forklift","packing","dispatch",false,56.32000000000001],["forklift","packing","shipping",true,33.42],["forklift","packing","shipping",false,33.42],["forklift","dispatch","storage",true,43.42],["forklift","dispatch","storage",false,43.42],["forklift","dispatch","packing",true,40.12],["forklift","dispatch","packing",false,56.32],["forklift","dispatch","shipping",true,6.699999999999996],["forklift","dispatch","shipping",false,79.2],["forklift","shipping","storage",true,46.32],["forklift","shipping","storage",false,46.32],["forklift","shipping","packing",true,33.42],["forklift","shipping","packing",false,33.42],["forklift","shipping","dispatch",true,6.699999999999996],["forklift","shipping","dispatch",false,79.2],["scout","storage","service",true,13.740000000000002],["scout","storage","service",false,13.740000000000002],["scout","storage","packing",true,17.54],["scout","storage","packing",false,17.54],["scout","storage","dispatch",true,20.62],["scout","storage","dispatch",false,20.62],["scout","conveyor","service",true,18.740000000000002],["scout","conveyor","service",false,18.740000000000002],["scout","conveyor","packing",true,12.54],["scout","conveyor","packing",false,12.54],["scout","conveyor","dispatch",true,25.62],["scout","conveyor","dispatch",false,25.62],["scout","service","packing",true,26.64],["scout","service","packing",false,26.64],["scout","service","dispatch",true,29.720000000000006],["scout","service","dispatch",false,29.720000000000006],["scout","packing","service",true,26.64],["scout","packing","service",false,26.64],["scout","packing","dispatch",true,24.52],["scout","packing","dispatch",false,24.52],["scout","dispatch","service",true,29.720000000000002],["scout","dispatch","service",false,29.720000000000002],["scout","dispatch","packing",true,24.520000000000003],["scout","dispatch","packing",false,24.520000000000003],["scout","shipping","service",true,33.42],["scout","shipping","service",false,55.42],["scout","shipping","packing",true,28.22],["scout","shipping","packing",false,33.42],["scout","shipping","dispatch",true,6.699999999999996],["scout","shipping","dispatch",false,47.4]]}</script>
 <script id="deliveryEdition" data-pallet-sha256="8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7">
 /* The factory clock and the governor's route reply are recorded separately. */
 function fleetShiftLog(state, sourceMapHash) {
@@ -8303,6 +8441,7 @@ function installFleetShiftLog(panel, snapshot) {
   button.addEventListener("click", () => {
     const sourceMapHash = document.getElementById("deliveryEdition").dataset.palletSha256;
     const log = fleetShiftLog(snapshot(), sourceMapHash);
+    if (window.factoryWorkcells) log.placement_workcells = window.factoryWorkcells.inspection();
     const file = new Blob([JSON.stringify(log, null, 2) + "\n"], {type: "application/json"});
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);
@@ -8589,6 +8728,827 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
   return {open,refresh,close};
 }
 
+/* Optical stock belongs to the floor layout. The Shipping F truck owns its live inventory. */
+function createFactoryShelfDirectory(catalog, rack) {
+  if (catalog?.schema !== "loadwise-factory-shelf-directory/1") throw Error("Missing factory shelf catalog");
+  const plans = [];
+  let serial = 0;
+  function locations() {
+    const current = rack.snapshot();
+    const shipping = [...current.slots, ...current.stands].map(loc => ({
+      id:loc.id, zone:"F", rack:loc.rack || "STANDS", level:loc.level || 1,
+      bay:loc.bay || Number(loc.id.split("-").at(-1)), xyz_m:loc.surface_xyz_m,
+      category:loc.kind, contents:loc.contents, cargo_id:loc.cargo_id,
+      mass_kg:loc.gross_mass_kg, reserved:loc.reserved_by, occupied:Boolean(loc.cargo_id)
+    }));
+    return [...catalog.slots.map(loc => ({...loc, occupied:loc.category === "intake" ? null : Boolean(loc.contents)})), ...shipping];
+  }
+  function evaluate(from, to) {
+    if (!from || !to) return {ok:false, reason:"Choose a pickup and a destination."};
+    if (from.id === to.id) return {ok:false, reason:"Choose a different destination."};
+    if (from.zone === "F" && to.zone === "F") {
+      const decision = rack.preview("F-RT", from.id, to.id);
+      return {...decision, mode:"workcell", reason:decision.ok ? "Browser reach truck · " + Math.ceil(decision.duration_s) + " simulated seconds." : decision.reason};
+    }
+    if (from.category === "intake") return {ok:false, reason:"Receiving A accepts deliveries. Choose stocked goods for pickup."};
+    if (from.reserved || to.reserved) return {ok:false, reason:"A Shipping F transfer has reserved this address."};
+    if (!from.occupied) return {ok:false, reason:"The pickup bay is empty."};
+    if (to.occupied) return {ok:false, reason:"The destination is occupied. Choose a vacant bay or a receiving point."};
+    if (plans.some(p => p.from === from.id || p.to === to.id)) return {ok:false, reason:"Your request list already includes this pickup or destination."};
+    return {ok:true, mode:"request", reason:"Save for engineering review. Vehicle reach, load rating and transfer path require validation for this pair."};
+  }
+  function issue(fromId, toId) {
+    const snapshot = locations();
+    const from = snapshot.find(l => l.id === fromId), to = snapshot.find(l => l.id === toId);
+    const verdict = evaluate(from, to);
+    if (!verdict.ok) return verdict;
+    if (verdict.mode === "workcell") return {...rack.submit("F-RT", from.id, to.id), mode:"workcell"};
+    const ticket = {id:++serial, from:from.id, to:to.id, cargo:from.contents, cargo_id:from.cargo_id || null,
+      gross_mass_kg:from.mass_kg ?? null, pickup_m:from.xyz_m, destination_m:to.xyz_m,
+      scope:"layout planning", status:"engineering review", dispatch_authority:null};
+    plans.push(ticket);
+    return {...verdict, ticket};
+  }
+  return {locations, evaluate, issue, requests:()=>structuredClone(plans),
+    remove(id) {const i=plans.findIndex(p=>p.id===id); if (i>=0) plans.splice(i,1);},
+    reset(){plans.length=0;}};
+}
+
+function installFactoryShelfDesk({catalog,rack,openShipping,activateShipping,sendPartsCase,showSection}) {
+  const model = createFactoryShelfDirectory(catalog,rack);
+  const zones = {A:"Parts storage",D:"Packing",E:"Outbound",F:"Shipping"};
+  const dialog = document.createElement("dialog");
+  dialog.id="factoryShelfDesk"; dialog.setAttribute("aria-labelledby","factoryShelfTitle");
+  dialog.innerHTML=`<header><div><small>Factory dispatch</small><h2 id="factoryShelfTitle" tabindex="-1">Shelf transfers</h2></div><button type="button" id="shelfClose">Close</button></header>
+    <div class="fsBody"><section><div class="fsEndpoints" aria-label="Choose which end of the transfer to edit">
+      <button type="button" id="shelfFrom"><small>Pick up from</small><strong></strong></button>
+      <button type="button" id="shelfTo"><small>Deliver to</small><strong></strong></button></div>
+    <div class="fsFilters"><label>Department<select id="shelfZone"></select></label><label>Rack<select id="shelfRack"></select></label>
+    <label>Level<select id="shelfLevel"></select></label></div>
+    <h3 id="shelfBaysTitle">Bays</h3><div class="fsBays" role="group" aria-labelledby="shelfBaysTitle" id="shelfBays"></div>
+    <p class="fsScope" id="shelfDetail"></p><div class="fsLinks"><button type="button" id="shelfLocate">Locate bay on map</button>
+      <button type="button" id="shelfSpecial"></button></div></section>
+    <aside><h3>Transfer request</h3><dl><dt>Load</dt><dd id="shelfLoad"></dd><dt>Pickup height</dt><dd id="shelfPickHeight"></dd>
+      <dt>Delivery height</dt><dd id="shelfPlaceHeight"></dd></dl><button type="button" id="shelfIssue" aria-describedby="shelfReason"></button>
+      <p id="shelfReason" role="status" aria-live="polite"></p></aside></div>
+    <footer><h3>Planned requests</h3><ol id="shelfRequests"></ol><p id="shelfNoRequests">No requests saved this shift.</p>
+      <button type="button" id="shelfDownload" hidden>Export requests</button></footer>`;
+  document.body.append(dialog);
+  const get=id=>dialog.querySelector("#"+id), zoneField=get("shelfZone"), rackField=get("shelfRack"), levelField=get("shelfLevel");
+  let intent="from", fromId=null, toId=null, zone="F", bank="", level=1, notice="", opener=null;
+  const name=loc=>loc?.id || "Choose a location";
+  const height=loc=>loc ? loc.xyz_m[2].toFixed(3)+" m" : "—";
+  const state=loc=>loc.reserved ? "Reserved" : loc.category==="intake" ? "Receiving point" : loc.occupied ? "Occupied" : "Empty";
+  function options(el,values,format) {
+    const key=values.join("|");
+    if (el.dataset.options===key) return;
+    el.replaceChildren(...values.map(v=>new Option(format(v),v)));
+    el.dataset.options=key;
+  }
+  function focusLocation(loc){if(loc){zone=loc.zone;bank=loc.rack;level=loc.level;}}
+  function currentLocation(list){return list.find(l=>l.id===(intent==="from"?fromId:toId));}
+  function refresh() {
+    if(!dialog.open)return;
+    const list=model.locations(), from=list.find(l=>l.id===fromId), to=list.find(l=>l.id===toId);
+    for (const [id,side,loc] of [["shelfFrom","from",from],["shelfTo","to",to]]) {
+      get(id).setAttribute("aria-pressed",String(intent===side));get(id).querySelector("strong").textContent=name(loc);
+    }
+    const rows=list.filter(l=>l.zone===zone), banks=[...new Set(rows.map(l=>l.rack))];
+    if (!banks.includes(bank)) bank=banks[0];
+    const levels=[...new Set(rows.filter(l=>l.rack===bank).map(l=>l.level))].sort((a,b)=>a-b);
+    if(!levels.includes(level))level=levels[0];
+    options(zoneField,Object.keys(zones),v=>zones[v]+" · "+v);zoneField.value=zone;
+    options(rackField,banks,v=>v==="INTAKE"?"Receiving point":v==="STANDS"?"Transfer stands":v);rackField.value=bank;
+    options(levelField,levels,v=>"Level "+v);levelField.value=String(level);
+    const bays=rows.filter(l=>l.rack===bank&&l.level===level).sort((a,b)=>a.bay-b.bay);
+    const group=get("shelfBays"), selected=currentLocation(list);
+    // Preserve keyboard focus when an unrelated Shipping F job advances.
+    if(group.dataset.rows!==bays.map(l=>l.id).join("|")){
+      group.replaceChildren(...bays.map(loc=>{
+        const btn=document.createElement("button");btn.type="button";btn.dataset.shelfBay=loc.id;
+        btn.innerHTML="<strong></strong><small></small>";return btn;
+      }));group.dataset.rows=bays.map(l=>l.id).join("|");
+    }
+    for(const [i,loc] of bays.entries()){
+      const b=group.children[i];b.dataset.occupancy=state(loc);b.setAttribute("aria-pressed",String(selected?.id===loc.id));
+      b.setAttribute("aria-label",loc.id+" · "+state(loc)+(loc.contents?" · "+loc.contents:""));
+      b.firstElementChild.textContent=(loc.category==="stand"?"Stand ":"Bay ")+loc.bay;
+      b.lastElementChild.textContent=state(loc);
+    }
+    const visible=bays.find(l=>l.id===selected?.id);
+    get("shelfLocate").disabled=!visible;
+    get("shelfDetail").textContent=visible ? (visible.contents || state(visible))+" · "+height(visible)+
+      (visible.zone==="F" ? (visible.mass_kg!=null ? " · "+visible.mass_kg+" kg with pallet" : "")+" · Browser workcell" : visible.category==="intake" ? " · Recorded receiving surface" : " · Layout inventory; mass and rated capacity unavailable")
+      : "Select a bay for "+(intent==="from"?"pickup.":"delivery.");
+    get("shelfSpecial").hidden=!(visible?.category==="intake" || visible?.category==="slot");
+    get("shelfSpecial").textContent=visible?.category==="intake"?"Prepare standard case delivery":"Open Shipping F reach truck";
+    get("shelfLoad").textContent=from?.contents ? from.contents+(from.mass_kg!=null?" · "+from.mass_kg+" kg gross":" · mass unverified") : "—";
+    get("shelfPickHeight").textContent=height(from);get("shelfPlaceHeight").textContent=height(to);
+    const verdict=model.evaluate(from,to);
+    get("shelfIssue").textContent=verdict.mode==="workcell"?"Send reach truck":"Save transfer request";
+    get("shelfIssue").disabled=!verdict.ok;get("shelfReason").textContent=notice||verdict.reason;
+    const saved=model.requests();get("shelfNoRequests").hidden=Boolean(saved.length);get("shelfDownload").hidden=!saved.length;
+    const log=get("shelfRequests"), logKey=saved.map(p=>p.id).join("|");
+    if(log.dataset.ids!==logKey){
+      log.replaceChildren(...saved.map(p=>{const li=document.createElement("li"),text=document.createElement("span"),del=document.createElement("button");
+        text.textContent=p.from+" → "+p.to+" · Engineering review";del.type="button";del.textContent="Remove";del.dataset.removePlan=p.id;
+        del.setAttribute("aria-label","Remove request "+p.id);li.append(text,del);return li;}));log.dataset.ids=logKey;
+    }
+  }
+  function chooseEnd(next){intent=next;notice="";focusLocation(currentLocation(model.locations()));refresh();}
+  get("shelfFrom").onclick=()=>chooseEnd("from");get("shelfTo").onclick=()=>chooseEnd("to");
+  zoneField.onchange=()=>{zone=zoneField.value;bank="";level=1;notice="";refresh();};
+  rackField.onchange=()=>{bank=rackField.value;notice="";refresh();};
+  levelField.onchange=()=>{level=Number(levelField.value);notice="";refresh();};
+  get("shelfBays").onclick=e=>{const cell=e.target.closest("[data-shelf-bay]");if(!cell)return;
+    if(intent==="from")fromId=cell.dataset.shelfBay;else toId=cell.dataset.shelfBay;
+    notice="";refresh();};
+  get("shelfRequests").onclick=e=>{const remove=e.target.closest("[data-remove-plan]");if(remove){model.remove(Number(remove.dataset.removePlan));notice="Request removed.";refresh();}};
+  get("shelfIssue").onclick=()=>{
+    if(fromId?.startsWith("F-")&&toId?.startsWith("F-"))activateShipping?.();
+    const order=model.issue(fromId,toId);
+    notice=order.ok?(order.mode==="workcell"?"Reach truck working · "+fromId+" → "+toId:"Request saved for review · "+fromId+" → "+toId):order.reason;
+    refresh();
+  };
+  get("shelfDownload").onclick=()=>{
+    const doc={schema:"loadwise-factory-shelf-requests/1",requests:model.requests()};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)+"\n"],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="factory-shelf-requests.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  get("shelfLocate").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;
+    const end=intent;close();showSection(loc.zone);window.shippingRackMap.markLocation(loc,id=>open(id,end));
+    document.getElementById("map").scrollIntoView({block:"center",behavior:"instant"});};
+  get("shelfSpecial").onclick=()=>{const loc=currentLocation(model.locations());if(!loc)return;close();
+    if(loc.category==="intake")sendPartsCase(loc.tier);else if(loc.category==="slot")openShipping(loc.id);};
+  get("shelfClose").onclick=close;
+  dialog.addEventListener("close",()=>{if(opener?.isConnected&&!document.querySelector("dialog[open]"))opener.focus({preventScroll:true});});
+  function close(){if(dialog.open)dialog.close();}
+  function open(address,endpoint){
+    const list=model.locations(), target=list.find(l=>l.id===address);
+    if(target){intent=endpoint || (target.occupied?"from":"to");if(intent==="from")fromId=target.id;else toId=target.id;focusLocation(target);}
+    else if(Object.hasOwn(zones,address)){zone=address;bank="";level=1;}
+    notice="";if(!dialog.open){opener=document.activeElement;dialog.showModal();get("factoryShelfTitle").focus({preventScroll:true});}
+    refresh();
+  }
+  return {open,close,refresh,requests:model.requests,reset(){model.reset();window.shippingRackMap.markLocation(null);
+    fromId=toId=null;notice="";intent="from";refresh();}};
+}
+
+/* Reposition an empty, idle carrier through the existing fleet dispatch authority. */
+function installFactoryBerthRelease({mount, shift = () => window.squareFleetInspection()}) {
+  const get = id => document.getElementById(id);
+  const catalog = JSON.parse(get("deliveryCatalog").textContent);
+  const stations = new Map(catalog.stations.map(s => [s.id, s]));
+  const source = "conveyor";
+  const parked = new Set(["Ready", "Arrived", "Placed", "QNX hold", "Live hold"]);
+  const status = document.createElement("p"), button = document.createElement("button");
+  status.id = "workcellBerthStatus";
+  status.setAttribute("role", "status");
+  button.id = "workcellClearBerth";
+  button.type = "button";
+  mount.append(status, button);
+  function label(id) {
+    const name = get("fleetVehicle").querySelector('option[value="' + id + '"]')?.textContent;
+    return name || id;
+  }
+  function choice() {
+    const {vehicles} = shift();
+    const vehicle = vehicles.find(v => v.kind === "carrier" && v.station === source);
+    if (!vehicle) return {message:"The carrier berth is clear."};
+    const name = label(vehicle.id);
+    if (!parked.has(vehicle.state)) {
+      const target = stations.get(vehicle.target);
+      return {message: name + " · " + vehicle.state + (target ? " to " + target.name : "") +
+        (vehicle.wait_for ? " · waiting for " + label(vehicle.wait_for) : "") + "."};
+    }
+    if (vehicle.handling || vehicle.cargo_aboard)
+      return {message:name + " holds cargo at B. Complete its handoff to release the berth."};
+    const open = get("fleetDoor").value === "open";
+    const reserved = new Set();
+    for (const other of vehicles) if (other.id !== vehicle.id) {
+      reserved.add(other.station);
+      if (other.target && !parked.has(other.state)) reserved.add(other.target);
+    }
+    const routes = catalog.routes.filter(([kind, from, to, gate]) =>
+      kind === vehicle.kind && from === source && gate === open && !reserved.has(to));
+    const to = routes.sort((a,b) => a[4] - b[4])[0]?.[2];
+    if (!to) return {message:name + " occupies B. No unoccupied destination has an admitted route."};
+    return {id:vehicle.id, to, message:name + " is parked at B. Move it empty so the next carrier can dock.",
+      action:"Move " + name + " to " + stations.get(to).name + " · " + stations.get(to).department};
+  }
+  function refresh() {
+    const next = choice();
+    if (status.textContent !== next.message) status.textContent = next.message;
+    button.hidden = !next.id;
+    if (next.id && button.textContent !== next.action) button.textContent = next.action;
+  }
+  function setControl(id, value) {
+    const field = get(id);
+    if (field.value === value) return;
+    field.value = value;
+    if (field.value === value)
+      field.dispatchEvent(new Event(id === "fleetLoadReference" ? "input" : "change", {bubbles:true}));
+  }
+  button.onclick = () => {
+    const next = choice();
+    if (!next.id || next.action !== button.textContent) {refresh();return;}
+    const selected = get("fleetVehicle").value, destination = get("fleetDestination").value;
+    setControl("fleetVehicle", next.id);
+    const cargo = get("fleetCargo").value, reference = get("fleetLoadReference").value;
+    setControl("fleetLoadReference", "");
+    setControl("fleetCargo", "travel");
+    setControl("fleetDestination", next.to);
+    const assign = get("fleetAssign");
+    if (!assign.disabled && get("fleetVehicle").value === next.id && get("fleetDestination").value === next.to &&
+        get("fleetCargo").value === "travel") assign.click();
+    // Restore the two operators' drafts after the existing dispatcher has captured the manifest.
+    setControl("fleetCargo", cargo);
+    setControl("fleetLoadReference", reference);
+    setControl("fleetVehicle", selected);
+    setControl("fleetDestination", destination);
+    refresh();
+  };
+  refresh();
+  return {refresh};
+}
+
+/* Production B operator practice. Timing, decisions and case travel come from two archived trials. */
+(() => {
+  "use strict";
+  const names = {WAIT:"Docking", TRANSFER:"Pushing", SETTLE:"Securing", CONVEY:"Conveying", COMPLETE:"Received"};
+  function create(record) {
+    const {equipment, trial} = record;
+    if (equipment.id !== "sorter_b" || !trial.clear.samples.length || !trial.occupied.samples.length)
+      throw new Error("Production B requires its registered station and both recordings.");
+    let queue = [], active = null, output = null, completed = 0, clock = 0, sampleIndex = 0, held = false, serial = 0;
+    const used = new Set(), limit = 4;
+    function start() {
+      if (active || output || held || !queue.length) return;
+      active = queue.shift();
+      clock = 0;
+      sampleIndex = 0;
+    }
+    function enqueue(job) {
+      if (queue.length >= limit) return false;
+      if (job === undefined) {
+        let id;
+        do { id = "B-" + String(++serial).padStart(3, "0"); } while (used.has(id));
+        job = {id, mass_kg:trial.clear.mass_kg};
+      }
+      if (!job || typeof job.id !== "string" || !job.id.trim() || used.has(job.id)
+          || job.mass_kg !== trial.clear.mass_kg) return false;
+      used.add(job.id);
+      queue.push({id:job.id, mass_kg:job.mass_kg});
+      start();
+      return true;
+    }
+    function advance(seconds) {
+      if (!active || held || !Number.isFinite(seconds) || seconds <= 0) return;
+      clock = Math.min(clock + seconds, trial.clear.complete_s);
+      if (trial.clear.complete_s - clock < 1e-9) clock = trial.clear.complete_s;
+      const rows = trial.clear.samples;
+      while (sampleIndex + 1 < rows.length && rows[sampleIndex + 1][0] <= clock + 1e-9) sampleIndex++;
+      if (clock >= trial.clear.complete_s) {
+        output = active;
+        active = null;
+        completed++;
+      }
+    }
+    function release() {
+      if (!output || held) return false;
+      output = null;
+      clock = 0;
+      sampleIndex = 0;
+      start();
+      return true;
+    }
+    function snapshot() {
+      const blocked = Boolean(output && queue.length);
+      const sampleSource = blocked ? trial.occupied : trial.clear;
+      const row = blocked ? sampleSource.samples[0] : sampleSource.samples[sampleIndex];
+      const [phase, reason, pusher, belt, contact, retained] = sampleSource.states[row[3]];
+      const observed = Boolean(active || output);
+      return {equipment:equipment.id, phase:held ? "Held" : blocked ? "Outfeed occupied" :
+        active ? names[phase] : output ? "Ready to collect" : "Ready",
+        held, blocked, queued:queue.map(x => x.id), capacity:limit, active:active?.id ?? null,
+        receiver:output?.id ?? null, completed, elapsed_s:clock, remaining_s:active ? Math.max(0, trial.clear.complete_s-clock) : 0,
+        sample:observed ? {run_id:sampleSource.run_id, seq:row[1], t:row[0], travel_mm:row[2],
+          phase, reason, pusher, belt, contact, retained} : null};
+    }
+    return {enqueue, advance, release, snapshot, hold(){held=true;}, resume(){held=false;start();}};
+  }
+
+  function mount(container, record) {
+    const machine = create(record);
+    const root = document.createElement("section");
+    root.className = "factoryConveyor";
+    root.setAttribute("aria-label","Production B conveyor controls");
+    root.innerHTML = `<header><div><p>Production B · Browser line control</p><h3>Roller infeed</h3></div><strong data-status role="status">Ready</strong></header>
+      <div class="conveyorTrack" role="img" aria-label="Schematic of the pusher, powered rollers and outfeed">
+        <div class="conveyorRail"></div><span class="conveyorCase" hidden></span><span class="conveyorNext" hidden></span>
+      </div>
+      <div class="conveyorSections" role="group" aria-label="Inspect a section">
+        <button type="button" data-section="pusher">Pusher</button><button type="button" data-section="belt">Roller bed</button><button type="button" data-section="outfeed">Outfeed</button>
+      </div><p data-detail></p>
+      <dl><div><dt>Moving case</dt><dd data-active></dd></div><div><dt>Outfeed</dt><dd data-receiver></dd></div><div><dt>Delivered</dt><dd data-completed></dd></div></dl>
+      <p data-queue></p><div class="conveyorActions">
+        <button type="button" data-action="queue"></button><button type="button" data-action="hold">Hold line</button>
+        <button type="button" data-action="release">Collect case</button></div>
+      <details><summary>Recorded QNX cycle</summary><p>Operator controls replay the registered cycle. The host applied belt traction when the QNX guest granted outfeed.</p><p data-source></p><a data-study target="_blank" rel="noopener">Open station experiment</a></details>`;
+    container.append(root);
+    const get = s => root.querySelector(s);
+    const elements = Object.fromEntries(["status","detail","active","receiver","completed","queue","source"].map(k => [k,get("[data-"+k+"]")]));
+    const sections = [...root.querySelectorAll("[data-section]")], actions = Object.fromEntries(
+      [...root.querySelectorAll("[data-action]")].map(b=>[b.dataset.action,b]));
+    const cargo = get(".conveyorCase"), nextCase = get(".conveyorNext");
+    const finalTravel = record.trial.clear.samples.at(-1)[2];
+    let selected = "pusher", previous = "", disposed = false;
+    get("[data-study]").href=record.equipment.href;
+    actions.queue.textContent="Queue "+record.trial.clear.mass_kg+" kg case";
+    function render() {
+      if(disposed)return;
+      const s=machine.snapshot(), sample=s.sample;
+      const signature=[selected,s.phase,s.held,s.queued.join("|"),s.active,s.receiver,s.completed,sample?.seq,Math.ceil(s.remaining_s)].join("/");
+      if(signature===previous)return;
+      previous=signature;
+      if(elements.status.textContent!==s.phase)elements.status.textContent=s.phase;
+      root.dataset.held=String(s.held || s.blocked);
+      const progress=s.receiver?1:sample?Math.min(1,Math.max(0,sample.travel_mm/finalTravel)):0;
+      cargo.hidden=!(s.active || s.receiver);cargo.style.left=(7+85*progress)+"%";
+      nextCase.hidden=!s.blocked;
+      for(const b of sections)b.setAttribute("aria-pressed",String(b.dataset.section===selected));
+      if(selected==="pusher"){
+        let detail="Pusher waiting for a docked case and an available receiver.";
+        if(s.held)detail="Pusher replay paused.";
+        else if(s.blocked)detail="Outfeed occupied. QNX withheld the pusher permit.";
+        else if(sample?.pusher)detail="Recorded QNX pusher permit is active.";
+        else if(sample?.phase==="SETTLE")detail="Transfer permit released. The station checks retention and pusher clearance.";
+        else if(sample?.phase==="CONVEY" || s.receiver)detail="Pusher clear. The case rests on the receiving bed.";
+        elements.detail.textContent=detail;
+      }else if(selected==="belt"){
+        let detail="Belt waits for case retention and pusher clearance.";
+        if(s.held)detail="Belt replay paused.";
+        else if(s.blocked)detail="Outfeed occupied. QNX withheld the belt permit.";
+        else if(s.receiver)detail="Transfer complete. The belt stopped at the receiver.";
+        else if(sample?.belt)detail="Outfeed granted. The receiver supports the case.";
+        elements.detail.textContent=detail;
+      }else{
+        elements.detail.textContent=s.receiver?"Collect "+s.receiver+" to free the receiver for the next case.":"Downstream receiving position is clear.";
+      }
+      elements.active.textContent=s.active? s.active+" · "+Math.ceil(s.remaining_s)+" s" : "None";
+      elements.receiver.textContent=s.receiver ?? "Clear";
+      elements.completed.textContent=String(s.completed);
+      elements.queue.textContent=s.queued.length?"Waiting · "+s.queued.join(", "):"Queue empty";
+      actions.queue.disabled=s.queued.length>=s.capacity;
+      actions.hold.textContent=s.held?"Resume line":"Hold line";
+      actions.release.disabled=!s.receiver || s.held;
+      elements.source.textContent=sample?(s.blocked?"Occupied-lane recording":"Clear-lane recording")+" · "+sample.run_id+" · sample "+
+        sample.seq+" · "+sample.t.toFixed(2)+" s · "+sample.reason:"Select a case to replay the clear-lane handoff.";
+    }
+    function perform(method,...args) {
+      if(disposed)return false;
+      const result=machine[method](...args);
+      render();
+      return result;
+    }
+    root.addEventListener("click",event=>{
+      const button=event.target.closest("button");if(!button || button.disabled)return;
+      if(button.dataset.section){selected=button.dataset.section;render();return;}
+      if(button===actions.queue)perform("enqueue");
+      else if(button===actions.release)perform("release");
+      else if(button===actions.hold)perform(machine.snapshot().held?"resume":"hold");
+    });
+    render();
+    return {enqueue:job=>perform("enqueue",job),advance:dt=>perform("advance",dt),hold:()=>perform("hold"),
+      resume:()=>perform("resume"),release:()=>perform("release"),snapshot:machine.snapshot,
+      destroy(){disposed=true;root.remove();}};
+  }
+  window.LoadWiseConveyor=Object.freeze({create,mount});
+})();
+
+/* Operate RT1 in a browser shift using the recorded 360 kg commissioning trips. */
+"use strict";
+// Both the deck and its undeformed restraints use the car frame (+X along the deck).
+// Centered tare and uniformly distributed rectangular units are static design assumptions.
+function assessRailStowage(car, units, manifest) {
+  const errors = [], occupied = [], seen = new Set(), assigned = new Set();
+  const tolerance = 1e-9;
+  let payload = 0, mx = 0, my = 0;
+  for (const item of manifest.filter(item => item.loaded)) {
+    const bay = car.pallets.find(p => p.id === item.id);
+    const unit = units.find(c => c.id === item.unit_id);
+    if (!bay || !unit) { errors.push("Unknown position or consignment."); continue; }
+    if (seen.has(unit.id)) errors.push(unit.id + " appears in more than one position.");
+    if (assigned.has(bay.id)) errors.push(bay.id + " is assigned twice.");
+    seen.add(unit.id); assigned.add(bay.id);
+    const [x, y] = item.offset_xy_m, [length, width] = unit.size_xy_m;
+    if (![x, y, length, width, unit.height_m, unit.mass_kg].every(Number.isFinite) ||
+        Math.min(length, width, unit.height_m, unit.mass_kg) <= 0) {
+      errors.push(unit.id + " has invalid dimensions, mass or position."); continue;
+    }
+    if (2*Math.abs(x-bay.offset_xy_m[0]) + length > bay.size_xy_m[0]+tolerance ||
+        2*Math.abs(y-bay.offset_xy_m[1]) + width > bay.size_xy_m[1]+tolerance)
+      errors.push(unit.id + " exceeds the " + bay.id + " captive footprint.");
+    if (unit.height_m > bay.top_m-car.deck_top_m+tolerance)
+      errors.push(unit.id + " exceeds the " + bay.id + " unit-load height.");
+    if (2*Math.abs(x)+length > car.length_m+tolerance || 2*Math.abs(y)+width > car.width_m+tolerance)
+      errors.push(unit.id + " extends beyond the deck.");
+    for (const previous of occupied)
+      if (2*Math.abs(x-previous.x)<length+previous.length-tolerance &&
+          2*Math.abs(y-previous.y)<width+previous.width-tolerance)
+        errors.push(unit.id + " overlaps " + previous.id + ".");
+    occupied.push({id:unit.id,x,y,length,width});
+    if (Math.abs(unit.mass_kg-bay.design_loaded_kg)>tolerance)
+      errors.push(bay.id + " requires its recorded " + bay.design_loaded_kg + " kg unit load.");
+    payload += unit.mass_kg; mx += unit.mass_kg*x; my += unit.mass_kg*y;
+  }
+  if (payload > car.design_payload_limit_kg+tolerance) errors.push("Payload exceeds the deck design limit.");
+  const gross = car.tare_design_kg+payload;
+  const [westX, eastX] = car.bogie_center_offsets_x_m;
+  const center = [mx/gross, my/gross];
+  const east = gross*9.81*(center[0]-westX)/(eastX-westX), west = gross*9.81-east;
+  if (west < -tolerance || east < -tolerance) errors.push("Combined load centre lies outside the supports.");
+  const full = assigned.size===car.pallets.length;
+  const secured = manifest.every(item=>!item.loaded || item.secured);
+  return {
+    errors, full, secured, ready:full && secured && !errors.length,
+    payload_kg:payload, gross_kg:gross, center_xy_m:center, bogie_n:[west,east],
+  };
+}
+window.createFactoryRailControl = function ({root, record, onChange}) {
+  const berths = new Map();
+  const trips = [];
+  for (const source of [record, record.curve].filter(Boolean)) {
+    for (const berth of source.spec.stations) berths.set(berth.id, berth);
+    const col = Object.fromEntries(source.fields.map((field, index) => [field, index]));
+    for (const key of ["eastbound", "westbound", "corner_north", "corner_west"]) {
+      const trial = source.cases[key];
+      if (!trial) continue;
+      const final = trial.frames.at(-1);
+      if (!trial.arrived || !final[col.release_permit] || final[col.v_m_s] !== 0) {
+        throw new Error("Rail shift requires a stopped and released arrival for " + key);
+      }
+      trips.push({source, col, key, trial, end:final[col.time_s]});
+    }
+  }
+  const car = record.spec.car;
+  const mass = car.pallets.reduce((kg, pallet) => kg + pallet.design_loaded_kg, 0);
+  const units = car.pallets.map((p, i) => ({
+    id:"RT1-" + String(i+1).padStart(2,"0"), mass_kg:p.design_loaded_kg, size_xy_m:p.size_xy_m,
+    height_m:p.top_m-car.deck_top_m
+  }));
+  let berth = "west", destination, phase, trip, elapsed, frame, completed, slots, selected, consignment;
+  const nextDestinations = () => trips.filter(t => t.trial.origin === berth).map(t => t.trial.destination);
+  const field = name => trip?.trial.frames[frame][trip.col[name]] ?? null;
+  const moving = () => phase === "moving" || phase === "paused";
+  function state() {
+    const station = berths.get(berth);
+    const xy = station.xy_m || [station.x_m, station.y_m];
+    return {
+      phase, active:moving(), paused:phase === "paused", loaded:slots.some(slot => slot.loaded),
+      at_berth:moving() ? null : berth, origin:moving() || phase === "arrived" ? trip.trial.origin : berth,
+      destination, completed, progress:trip ? elapsed / trip.end : 0,
+      eta_s:trip ? Math.max(0, trip.end - elapsed) : null,
+      x_m:field("x_m") ?? xy[0], y_m:field("y_m") ?? (trip ? record.spec.track.center_y_m : xy[1]),
+      yaw_rad:field("yaw_rad") ?? 0, z_m:car.deck_top_m,
+      release_permit:(moving() || phase === "arrived") && field("release_permit") === true, seq:field("seq"),
+      time_s:field("time_s"), speed_m_s:field("v_m_s"), command_m_s:field("command_m_s"),
+      reason:field("reason"), run_id:trip?.source.run_id ?? null, case_id:trip?.key ?? null, case:trip?.key ?? null,
+      source_sha256:trip?.source.source_sha256 ?? null, selected, consignment,
+      stowage:assessRailStowage(car,units,slots),
+      payload_kg:slots.reduce((kg, slot) => kg + (slot.loaded ? slot.mass_kg : 0), 0),
+      slots:slots.map(slot => ({...slot, berth:slot.loaded && moving() ? null : berth,
+        offset_xy_m:slot.offset_xy_m.slice()}))
+    };
+  }
+
+  const instruction = {empty:"Deck empty", loading:"Preparing freight", secured:"Ready to dispatch",
+    moving:"In transit", paused:"Replay paused", arrived:"At destination · release granted"};
+  root.innerHTML = '<div class="rt-heading"><strong>RT1 · Court shuttle</strong> <span id="rtPhase" role="status"></span></div>' +
+    '<p id="rtAt"></p><h3>Deck load plan</h3><div id="rtDeck" role="group" aria-label="Choose a pallet position on the deck" style="position:relative;margin:.7rem 0;width:100%;max-width:27rem;min-height:94px;aspect-ratio:2.67;background:#26343a;border:2px solid #8f9c9d;border-radius:6px"></div>' +
+    '<p id="rtPosition"></p><label>Consignment <select id="rtUnit"></select></label><p id="rtSlot"></p>' +
+    '<p id="rtCheck" role="status"></p><details><summary>Fit and load distribution</summary><p id="rtFit"></p><p id="rtReactions"></p>' +
+    '<p>Each position holds one secured unit load. Inner cartons and their contents are unscanned. Static reactions assume centered tare and uniform loads at rest. Structural certification and dynamic loads are outside this check.</p></details>' +
+    '<label>Next berth <select id="rtDestination"></select></label> ' +
+    '<button type="button" id="rtAction"></button>' +
+    '<button type="button" id="rtRemove" hidden>Remove from plan</button>' +
+    '<p><progress id="rtProgress" max="1" value="0" aria-label="Transfer playback"></progress> <output id="rtEta"></output></p>' +
+    '<p id="rtReading"></p><details><summary>How freight reaches the deck</summary><div id="rtElevation"></div>' +
+    '<p id="rtHandling"></p></details>' +
+    '<details id="rtLoader"><summary>Inspect the recorded lift to West P1</summary><p>One free 120 kg pallet rises from the factory floor to the parked deck. Use Play or select a transfer event.</p>' +
+    '<div id="rtLoaderView"></div><a href="Freight-Loading.html" target="_blank" rel="noopener">Open full-size lift view</a></details>' +
+    '<details><summary>Control record</summary><p>Load and unload confirmations belong to this browser shift. ' +
+    'RT1 follows a recorded QNX speed command and host-model position on each trip. Pausing freezes playback.</p>' +
+    '<p id="rtSource" style="overflow-wrap:anywhere"></p></details>';
+  const el = id => root.querySelector("#" + id);
+  const y = m => 124 - 23 * m;
+  const deckY = y(car.deck_top_m), railY = y(record.spec.track.running_surface_m), topY = y(record.spec.gantries.crossmember_top_m);
+  el("rtElevation").innerHTML = '<svg viewBox="0 0 330 145" role="img" aria-label="Side elevation of the west floor lift, overhead support wheels and freight deck" style="display:block;width:100%;max-width:28rem">' +
+    '<g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 124H322"/>' +
+    '<path d="M142 124V'+topY+'H288V124" opacity=".48"/><path d="M128 '+railY+'H300"/>' +
+    '<rect x="167" y="'+deckY+'" width="100" height="5"/><path d="M178 '+(railY-4)+'V'+deckY+' M255 '+(railY-4)+'V'+deckY+'"/>' +
+    '<circle cx="178" cy="'+(railY-4)+'" r="4"/><circle cx="255" cy="'+(railY-4)+'" r="4"/>' +
+    '<rect x="47" y="118" width="53" height="6"/><path d="M47 118V'+deckY+'H162" stroke-dasharray="4 3"/>' +
+    '<path d="M156 '+(deckY-4)+'l6 4-6 4"/></g><g fill="currentColor" font-family="system-ui,sans-serif" font-size="11">' +
+    '<text x="135" y="'+(topY-6)+'">Overhead track</text><text x="180" y="'+(deckY+20)+'">Deck '+car.deck_top_m.toFixed(2)+' m</text>' +
+    '<text x="10" y="103">Pallet lift</text><text x="10" y="139">Factory floor</text></g></svg>';
+  el("rtHandling").textContent = "The overhead wheels support the deck. At West receiving, a floor lift raises one 120 kg pallet and a pusher slides it into P1. The measured lift trial uses a parked receiver.";
+  el("rtLoader").addEventListener("toggle", () => {
+    const view = el("rtLoaderView");
+    if (!el("rtLoader").open) { view.replaceChildren(); return; }
+    if (view.firstElementChild) return;
+    const viewer = document.createElement("iframe");
+    viewer.title = "West P1 · recorded QNX and Gazebo loading cell";
+    viewer.src = "Freight-Loading.html#diagram";
+    viewer.style.cssText = "width:100%;height:clamp(320px,60vh,580px);box-sizing:border-box;border:1px solid #627177";
+    view.append(viewer);
+  });
+  for (const pallet of car.pallets) {
+    const button = document.createElement("button");
+    button.type = "button"; button.id = "rt" + pallet.id;
+    button.style.cssText = "position:absolute;min-height:44px;transform:translate(-50%,-50%);padding:2px 0;line-height:1.2;";
+    button.style.left = (50 + 100*pallet.offset_xy_m[0]/car.length_m) + "%";
+    button.style.top = (50 - 100*pallet.offset_xy_m[1]/car.width_m) + "%";
+    button.style.width = (100*pallet.size_xy_m[0]/car.length_m) + "%";
+    button.style.height = (100*pallet.size_xy_m[1]/car.width_m) + "%";
+    button.addEventListener("click", () => act("slot", pallet.id));
+    el("rtDeck").append(button);
+  }
+  el("rtAction").addEventListener("click", () => act(el("rtAction").dataset.action));
+  el("rtRemove").addEventListener("click", () => act("remove"));
+  el("rtUnit").addEventListener("change", event => act("consignment", event.target.value));
+  for (const unit of units) el("rtUnit").add(new Option(unit.id,unit.id));
+  el("rtDestination").addEventListener("change", event => act("destination", event.target.value));
+
+  function selectAvailableUnit() {
+    const slot=slots.find(p=>p.id===selected);
+    consignment=slot.unit_id ?? units.find(unit=>!slots.some(p=>p.loaded && p.unit_id===unit.id))?.id ?? "";
+  }
+  function choices() {
+    const select = el("rtDestination");
+    select.replaceChildren(...nextDestinations().map(id => new Option(berths.get(id).name, id)));
+    destination = select.value;
+  }
+  function paint() {
+    const s = state();
+    const location = moving() ? berths.get(trip.trial.origin).name + " to " + berths.get(trip.trial.destination).name : berths.get(berth).name;
+    el("rtAt").textContent = location + " · " + s.payload_kg + " / " + mass + " kg aboard";
+    if (el("rtPhase").textContent !== instruction[phase]) el("rtPhase").textContent = instruction[phase];
+    const slot = slots.find(p => p.id === selected);
+    for (const p of slots) {
+      const button = el("rt" + p.id), status = p.secured ? "Secured" : p.loaded ? "Loaded" : "Empty";
+      button.setAttribute("aria-pressed", String(p.id === selected));
+      button.style.outline = p.id === selected ? "2px solid #ffbd76" : "";
+      button.textContent = p.id + " · " + (p.loaded ? p.unit_id + " · " : "") + status;
+    }
+    const design=car.pallets.find(p=>p.id===selected);
+    const [x]=design.offset_xy_m;
+    el("rtPosition").textContent=selected+" · "+(x<0?"West lift inlet aligns with this end position.":x>0?
+      "This end position balances an equal load in P1.":"A centered load adds equal weight to both bogies.")+
+      " Any of the three matching consignments fits here.";
+    el("rtUnit").value=consignment;
+    el("rtUnit").disabled=slot.loaded || moving() || phase==="arrived";
+    for (const option of el("rtUnit").options) {
+      const used=slots.find(p=>p.loaded && p.unit_id===option.value);
+      option.disabled=Boolean(used && used.id!==selected);
+      option.textContent=option.value+(used?" · "+used.id:" · available");
+    }
+    el("rtRemove").hidden=!slot.loaded || moving() || phase==="arrived";
+    const plan=s.stowage;
+    const remaining=slots.filter(p=>!p.loaded).length;
+    const checks=plan.errors.length?plan.errors.join(" "):moving()?
+      "Three consignments secured for this trip.":phase==="arrived"?
+      "Release granted. Choose an occupied position to unload.":!plan.full?
+      "Fill "+remaining+" remaining "+(remaining===1?"position.":"positions."):
+      !plan.secured?"Secure each loaded position.":"Ready to dispatch · footprint, mass and restraints checked.";
+    if(el("rtCheck").textContent!==checks)el("rtCheck").textContent=checks;
+    el("rtCheck").dataset.ready=String(plan.ready);
+    el("rtCheck").style.color=plan.ready?"#9de3b7":"";
+    el("rtFit").textContent=[...design.size_xy_m,design.top_m-car.deck_top_m].map(m=>m.toFixed(2)).join(" × ")+" m unit-load envelope including the pallet · "+
+      car.length_m.toFixed(2)+" × "+car.width_m.toFixed(2)+" m deck · "+plan.gross_kg+" kg gross including "+car.tare_design_kg+" kg tare.";
+    el("rtReactions").textContent="Longitudinal centre of mass "+plan.center_xy_m[0].toFixed(3)+" m from deck centre · bogie reactions "+
+      plan.bogie_n.map((force,i)=>(i?"positive-X ":"negative-X ")+(force/1000).toFixed(2)+" kN").join(" / ")+".";
+    el("rtSlot").textContent = selected + " · " + slot.mass_kg + " kg pallet · " + (slot.loaded ?
+      "on deck from " + berths.get(slot.origin).name : "at " + berths.get(berth).name) +
+      ((selected !== "P1" || berth !== "west") && !moving() ? " · browser handling" : "");
+    let command, caption;
+    if (phase === "moving") [command, caption] = ["pause","Pause replay"];
+    else if (phase === "paused") [command, caption] = ["resume","Resume replay"];
+    else if (phase === "secured") [command, caption] = ["dispatch","Dispatch freight"];
+    else if (phase === "arrived") [command, caption] = ["unload","Unload " + selected];
+    else if (!slot.loaded) [command, caption] = ["load","Load " + selected];
+    else [command, caption] = ["secure","Secure " + selected];
+    el("rtAction").dataset.action = command;
+    el("rtAction").textContent = caption;
+    el("rtAction").disabled = command === "secure" && slot.secured || command === "unload" && !slot.loaded ||
+      command==="dispatch" && !plan.ready;
+    el("rtDestination").disabled = moving() || phase === "arrived";
+    el("rtProgress").value = s.progress;
+    el("rtEta").textContent = moving() ? s.eta_s.toFixed(1) + " s remaining" : completed + (completed === 1 ? " transfer complete" : " transfers complete");
+    el("rtReading").textContent = phase==="secured" ? "Select a berth, then dispatch the "+mass+" kg load." :
+      !moving() && phase !== "arrived" ? "Load and secure all three positions for the recorded " + mass + " kg trip." :
+      "QNX " + s.command_m_s.toFixed(2) + " m/s · measured " + s.speed_m_s.toFixed(2) + " m/s · " + s.reason.toLowerCase().replaceAll("_"," ");
+    el("rtSource").textContent = s.seq === null ? "Select a berth and dispatch to inspect its recorded run." :
+      s.run_id + " · " + s.case_id + " · reply " + s.seq + " at " + s.time_s.toFixed(2) + " s · " + s.source_sha256;
+    onChange?.(s);
+  }
+  function act(action, value) {
+    const slot = slots.find(p => p.id === selected);
+    const preparing = phase === "empty" || phase === "loading";
+    if (action === "slot") {
+      if (!slots.some(p => p.id === value)) return false;
+      selected = value; selectAvailableUnit();
+    } else if (action === "consignment") {
+      if (!preparing || slot.loaded || !units.some(u=>u.id===value) ||
+          slots.some(p=>p.loaded && p.unit_id===value)) return false;
+      consignment=value;
+    } else if (action === "destination") {
+      if (moving() || phase === "arrived" || !nextDestinations().includes(value)) return false;
+      destination = value;
+      el("rtDestination").value = value;
+    } else if (action === "load" && preparing && !slot.loaded) {
+      const unit_id=value??consignment;
+      const proposed=slots.map(p=>p.id===slot.id?{...p,loaded:true,unit_id}:p);
+      if (assessRailStowage(car,units,proposed).errors.length) return false;
+      slot.loaded = true; slot.unit_id=unit_id; slot.origin = berth; phase = "loading";
+      selectAvailableUnit();
+    } else if (action === "remove" && (preparing || phase==="secured") && slot.loaded) {
+      slot.loaded=false;slot.secured=false;slot.origin=null;slot.unit_id=null;
+      phase=slots.some(p=>p.loaded)?"loading":"empty";selectAvailableUnit();
+    } else if (action === "secure" && preparing && slot.loaded && !slot.secured) {
+      slot.secured = true;
+      const next = slots.find(p => !p.secured);
+      if (next) {selected=next.id;selectAvailableUnit();} else phase = "secured";
+    } else if (action === "dispatch" && phase === "secured" && assessRailStowage(car,units,slots).ready) {
+        const selected = trips.find(t => t.trial.origin === berth && t.trial.destination === destination);
+        if (!selected || selected.trial.frames[0][selected.col.payload_kg] !== mass) return false;
+        trip = selected; elapsed = 0; frame = 0; phase = "moving";
+    } else if (action === "pause" && phase === "moving") phase = "paused";
+    else if (action === "resume" && phase === "paused") phase = "moving";
+    else if (action === "unload" && phase === "arrived" && slot.loaded) {
+        if (!field("release_permit") || field("v_m_s") !== 0 || berth !== destination) return false;
+        slot.loaded = false; slot.secured = false; slot.unit_id=null;slot.origin=null;
+        const next = slots.find(p => p.loaded);
+        if (next) selected = next.id;
+        else { phase = "empty"; completed++; selected = slots[0].id; choices(); }
+        selectAvailableUnit();
+    } else return false;
+    paint();
+    return true;
+  }
+  function update(dtSeconds) {
+    if (phase !== "moving" || !Number.isFinite(dtSeconds) || dtSeconds <= 0) return;
+    elapsed = Math.min(trip.end, elapsed + dtSeconds);
+    const frames = trip.trial.frames, time = trip.col.time_s;
+    let i = frame, j = frames.length - 1;
+    while (i < j) {
+      const mid = Math.ceil((i+j)/2);
+      if (frames[mid][time] <= elapsed) i = mid; else j = mid-1;
+    }
+    if (i === frame) return;
+    frame = i;
+    if (elapsed >= trip.end) { berth = trip.trial.destination; phase = "arrived"; }
+    paint();
+  }
+  function reset() {
+    berth = "west"; phase = "empty"; trip = null; elapsed = 0; frame = 0; completed = 0;
+    slots = car.pallets.map(p => ({id:p.id, offset_xy_m:p.offset_xy_m, mass_kg:p.design_loaded_kg,
+      loaded:false, secured:false, origin:null,unit_id:null}));
+    selected = slots[0].id;
+    selectAvailableUnit();choices();paint();
+  }
+  reset();
+  return {state, update, reset, act};
+};
+
+/* Receiving surfaces and equipment share the operator's existing factory shift. */
+function installFactoryControls({data, launch, shelves, prepareOrder, openRackMap, shift, showSection}) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "factoryControlButton";
+  button.textContent = "Place cargo";
+  button.setAttribute("aria-haspopup","dialog");
+  button.setAttribute("aria-controls","factoryWorkcellDesk");
+  launch.prepend(button);
+  const dialog = document.createElement("dialog");
+  dialog.id = "factoryWorkcellDesk";
+  dialog.setAttribute("aria-labelledby","factoryWorkcellTitle");
+  dialog.innerHTML = `<header class="workcellHeader"><div><p>Transfer court</p>
+    <h2 id="factoryWorkcellTitle">Place cargo</h2></div><button type="button" id="workcellClose" aria-label="Close placement controls">Close</button></header>
+    <nav class="workcellNav" aria-label="Receiving equipment">
+      <button type="button" data-workcell="floor">Factory floor</button>
+      <button type="button" data-workcell="conveyor">Conveyor B</button>
+      <button type="button" data-workcell="rail">Freight shuttle</button>
+    </nav><section data-workcell-panel="floor">
+      <h3>Choose a receiving surface</h3><div class="workcellSurfaces">
+      <button type="button" id="deliveryShelfDirectory"><strong>Storage shelf</strong><span>Choose rack, tier and bay</span></button>
+      <button type="button" id="workcellTable"><strong>Receiving table</strong><span>Shipping F · pick a carton and stand</span></button>
+      <button type="button" data-workcell="conveyor"><strong>Roller conveyor</strong><span>Production B · place and feed a case</span></button>
+      <button type="button" data-workcell="rail"><strong>Shuttle deck</strong><span>Central court · load a pallet position</span></button>
+      </div><h3>Departments</h3><div id="workcellZones"></div></section>
+    <section data-workcell-panel="conveyor" hidden><div class="workcellTransfer">
+      <button type="button" id="workcellCaseDelivery">Deliver a parts case to B</button>
+      <span id="workcellFleetReceipt" role="status"></span></div><div id="workcellBerth"></div><div id="workcellConveyor"></div></section>
+    <section data-workcell-panel="rail" hidden><div id="workcellRail"></div></section>`;
+  document.body.append(dialog);
+  const get = id => document.getElementById(id);
+  const activity=document.createElement("div");
+  activity.id="workcellActivity";
+  activity.setAttribute("aria-label","Equipment in this shift");
+  get("deliveryTotals").after(activity);
+  function activityButton(label,panel) {
+    const b=document.createElement("button");
+    b.type="button";b.textContent=label;b.onclick=()=>open(panel);activity.append(b);return b;
+  }
+  const railActivity=activityButton("RT1 · West receiving","rail");
+  const lineActivity=activityButton("Conveyor B · Ready","conveyor");
+  const fields = {A:["parts-case","storage-low"],B:["parts-case","conveyor"],C:["scout-visit","service"],
+    D:["loaded-pallet","packing"],E:["loaded-pallet","dispatch"],F:["loaded-pallet","shipping"]};
+  const submitOrder = (type,destination) => {dialog.close();prepareOrder(type,destination);};
+  for(const d of data.departments) {
+    const row=document.createElement("div"), name=document.createElement("strong");
+    const focus=document.createElement("button"), order=document.createElement("button");
+    name.textContent=d.id+" · "+d.name;
+    focus.type=order.type="button"; focus.textContent="Map";order.textContent=d.id==="C"?"Scout visit":"Prepare order";
+    focus.setAttribute("aria-label","View "+d.name+" on map");order.setAttribute("aria-label",order.textContent+" · "+d.name);
+    focus.onclick=()=>{dialog.close();showSection(d.id);get("map").scrollIntoView({block:"center"});};
+    order.onclick=()=>submitOrder(...fields[d.id]);
+    row.append(name,focus,order);get("workcellZones").append(row);
+  }
+  let rail, conveyor, lastRailState="", activePanel="floor", elapsed=0;
+  let receipts = new Set();
+  const railMap = window.factoryRailMap;
+  const berthRelease=installFactoryBerthRelease({mount:get("workcellBerth"),shift});
+  function syncRail(s) {
+    if(!railMap||!s?.slots)return;
+    const stamp=[s.case_id,s.time_s,s.at_berth,s.slots.map(p=>Number(p.loaded)).join("")].join("/");
+    if(stamp===lastRailState)return;
+    lastRailState=stamp;railMap.apply(s);
+    const place=s.active ? "to "+s.destination+" · "+Math.ceil(s.eta_s)+" s" : s.at_berth;
+    const label="RT1 · "+place+" · "+s.payload_kg+" kg";
+    if(railActivity.textContent!==label)railActivity.textContent=label;
+  }
+  function makeRail() {
+    if(!rail) rail=window.createFactoryRailControl({root:get("workcellRail"),record:railMap.record,onChange:syncRail});
+    return rail;
+  }
+  function makeConveyor() {
+    if(!conveyor) conveyor=window.LoadWiseConveyor.mount(get("workcellConveyor"),data.conveyor);
+    return conveyor;
+  }
+  function show(panel) {
+    if(!["floor","rail","conveyor"].includes(panel))panel="floor";
+    activePanel=panel;
+    if(panel==="rail")makeRail();
+    if(panel==="conveyor"){makeConveyor();berthRelease.refresh();}
+    for(const node of dialog.querySelectorAll("[data-workcell-panel]"))node.hidden=node.dataset.workcellPanel!==panel;
+    for(const tab of dialog.querySelectorAll(".workcellNav button"))tab.setAttribute("aria-pressed",String(tab.dataset.workcell===panel));
+  }
+  function open(panel="floor") {
+    show(panel);
+    if(!dialog.open) dialog.showModal();
+    dialog.querySelector('.workcellNav [aria-pressed="true"]').focus({preventScroll:true});
+  }
+  button.onclick=()=>open();
+  get("workcellClose").onclick=()=>dialog.close();
+  dialog.addEventListener("click",e=>{const destination=e.target.closest("[data-workcell]");if(destination)show(destination.dataset.workcell);});
+  get("deliveryShelfDirectory").onclick=()=>{dialog.close();shelves.open();};
+  get("workcellTable").onclick=()=>{dialog.close();openRackMap();};
+  get("workcellCaseDelivery").onclick=()=>submitOrder("parts-case","conveyor");
+  // In fleet mode the shuttle pin opens the operating deck. The independent commissioning replay keeps its own controls.
+  get("railPin").addEventListener("click",e=>{
+    if(document.body.dataset.fleet!=="true")return;
+    e.stopImmediatePropagation();open("rail");
+  },{capture:true});
+  function receiveCase(cargo) {
+    if(receipts.has(cargo.order))return false;
+    const id="Fleet order "+cargo.order;
+    if(!makeConveyor().enqueue({id,mass_kg:cargo.mass_kg}))return false;
+    receipts.add(cargo.order);
+    get("workcellFleetReceipt").textContent=id+" received from "+cargo.vehicle+".";
+    return true;
+  }
+  makeRail();
+  return {open,receiveCase,resyncRail(){lastRailState="";syncRail(rail.state());},advance(dt){
+    elapsed+=dt;
+    if(elapsed<.10)return;
+    const seconds=elapsed;elapsed=0;
+    if(activePanel==="conveyor"&&dialog.open)berthRelease.refresh();
+    if(rail){rail.update(seconds);syncRail(rail.state());}
+    if(conveyor) {
+      if(conveyor.snapshot().active)conveyor.advance(seconds);
+      const s=conveyor.snapshot(),label="Conveyor B · "+s.phase+(s.receiver?" · "+s.receiver:"");
+      if(lineActivity.textContent!==label)lineActivity.textContent=label;
+    }
+  },reset(){
+    elapsed=0;receipts.clear();lastRailState="";
+    rail?.reset();
+    if(conveyor){conveyor.destroy();conveyor=null;if(activePanel==="conveyor")makeConveyor();}
+    lineActivity.textContent="Conveyor B · Ready";get("workcellFleetReceipt").textContent="";shelves.reset();
+  },inspection(){return {rail:rail?.state()??null,conveyor:conveyor?.snapshot()??null,
+    received_orders:[...receipts],shelf_requests:shelves.requests()};}};
+}
+
 /* Task controls for the same running fleet. The original desk owns every order and receipt. */
 (() => {
   "use strict";
@@ -8647,6 +9607,21 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     const evidence = details("deliveryEvidence", "Evidence");
     const links = document.createElement("div");
     links.className = "deliveryEvidenceLinks";
+    const showroom = location.protocol === "file:" ? "Factory-Photographs.html" : "../showroom.html";
+    for (const [id, href, title] of [
+      ["mapPickupReplay", "Twin-Mobile-Pick.html?case=offset", "Compare two forklift pickups"],
+      ["mapPickupFilm", "Paired-Pickup.mp4", "Watch the pickup film · 20 s"],
+      ["mapShowroom", showroom, "Factory showroom"]
+    ]) {
+      const link = document.createElement("a");
+      link.id = id;
+      link.href = href;
+      link.textContent = title;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", title + " (opens in a new tab)");
+      links.append(link);
+    }
     links.append(...Array.from(nav.children));
     evidence.append(links);
     nav.append($("qnxCoverageLink"), evidence);
@@ -8700,6 +9675,12 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
       $("deliveryLoad").add(new Option(name + " · " + Number(load.mass_kg) + " kg", id));
     }
     $("deliveryLoad").add(new Option("Rack transfer · Shipping F…", "rack-transfer"));
+    const equipmentTasks = new Map([["shelves","Choose shelf, tier & bay…"],["conveyor","Place on conveyor…"],
+      ["rail","Load the court shuttle…"]]);
+    const equipmentGroup = document.createElement("optgroup");
+    equipmentGroup.label = "Placement workcells";
+    for (const [key,label] of equipmentTasks) equipmentGroup.append(new Option(label,"plant-"+key));
+    $("deliveryLoad").append(equipmentGroup);
 
     const panel = $("fleetPanel");
     const toolbar = document.querySelector(".fleetTools");
@@ -8859,6 +9840,12 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     function beginChoice() { sentChoice = null; latest = null; feedback = null; previewVehicle(); render(); }
     let previousTask = loadField.value;
     loadField.onchange = () => {
+      if (loadField.value.startsWith("plant-")) {
+        const section = loadField.value.slice(6);
+        loadField.value = previousTask;
+        if(section === "shelves") shelves.open(); else plant.open(section);
+        return;
+      }
       if (loadField.value === "rack-transfer") {
         loadField.value = previousTask;
         openRackMap();
@@ -8924,8 +9911,22 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
       rackDesk.open(slotId || snapshot().stock.selected);
     }
     rackButton.onclick=()=>openRackMap();
+    function prepareOrder(task,destination) {
+      if(submission)return;
+      setField("deliveryLoad",task);
+      setField("deliveryTo",destination);
+      const send=$("deliverySend");
+      (send.disabled?picker:send).focus();
+    }
+    const shelves=installFactoryShelfDesk({catalog:survey.shelves,rack:rackMap.rack,
+      activateShipping:()=>rackMap.activate(),openShipping:openRackMap,
+      showSection:zone=>setField("fleetSection",zone),
+      sendPartsCase:tier=>prepareOrder("parts-case","storage-"+tier)});
+    const plant=installFactoryControls({data:survey,launch,shelves,prepareOrder,openRackMap,
+      shift:snapshot,showSection:zone=>setField("fleetSection",zone)});
+    window.factoryWorkcells=plant;
     window.addEventListener("loadwise:rack-address",e=>openRackMap(e.detail));
-    rackMap.onChange=()=>{if ($("rackSlotDesk").open) rackDesk.refresh();};
+    rackMap.onChange=()=>{if ($("rackSlotDesk").open) rackDesk.refresh();shelves.refresh();};
     $("fleetReset").addEventListener("click", beginChoice);
     $("fleetDoor").addEventListener("change", beginChoice);
     // Existing rows change on dispatch, arrival, cancellation, load placement and live refusal.
@@ -8934,6 +9935,8 @@ function installRackSlotDesk({rack, onMap, onReplay}) {
     render();
     const entry = new URL(location.href);
     if (entry.searchParams.has("rack")) openRackMap(entry.searchParams.get("rack"));
+    else if (entry.searchParams.has("shelf")) shelves.open(entry.searchParams.get("shelf"));
+    else if (entry.searchParams.has("workcell")) plant.open(entry.searchParams.get("workcell"));
     if (entry.searchParams.get("tour") === "1") {
       entry.searchParams.delete("tour");
       try { history.replaceState(history.state, "", entry); } catch { /* Local-file history can be restricted. */ }

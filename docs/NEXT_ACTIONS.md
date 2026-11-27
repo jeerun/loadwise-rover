@@ -1,6 +1,8 @@
 # Next executable work
 
-Have a new operator open the public entrance on a physical phone. Use the 30-second observation in the judge guide to see whether they can identify what each forklift does with the displaced pallet. Record the participant's own answer separately from the browser measurements. [First-visit protocol](JUDGES.md)
+The west lift has a registered P1 loading cycle. Extending physical loading to P2 and P3 needs an indexed deck or a second transfer axis. Register its moving geometry, actuator and restraint observations before comparing loading sequences in Gazebo with a new native QNX run. The browser deck plan already checks the three loaded positions together. [West receiving trial](../results/endurance-v2/freight-berth/README.md)
+
+Have a first-time operator open the factory map on a physical phone, send a pallet to Shipping F and identify the assigned truck. Time that first task, then ask them to find and explain the displaced-pallet experiment while keeping their order. Record the participant's own actions separately from the automated browser results. [First-visit protocol](JUDGES.md)
 
 To extend the high-lift evidence beyond the centered 12 kg carton and level floor, register the carton mass and offset, floor grade, approach speed and braking request before a new physical run. Measure individual tire reactions, wheel clearance, body tilt and pallet motion. The browser shift exports declared carton weights and its own handling times. [Existing matched turn and braking observations](../results/endurance-v2/shipping-loaded-turn/README.md)
 

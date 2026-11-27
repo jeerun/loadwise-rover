@@ -44,6 +44,7 @@ function installFleetShiftLog(panel, snapshot) {
   button.addEventListener("click", () => {
     const sourceMapHash = document.getElementById("deliveryEdition").dataset.palletSha256;
     const log = fleetShiftLog(snapshot(), sourceMapHash);
+    if (window.factoryWorkcells) log.placement_workcells = window.factoryWorkcells.inspection();
     const file = new Blob([JSON.stringify(log, null, 2) + "\n"], {type: "application/json"});
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);

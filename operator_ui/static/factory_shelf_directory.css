@@ -1,0 +1,47 @@
+#factoryShelfDesk{--edge:#3b4d51;--light:#e9f0ec;--dim:#b6c4c5;--accent:#ffc581;max-width:none;width:min(890px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;background:#152226;color:var(--light);border:1px solid #587074;border-radius:10px;box-shadow:0 20px 70px #071011aa;color-scheme:dark;font:14px/1.4 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+#factoryShelfDesk::backdrop{background:#081217bb}
+#factoryShelfDesk *{box-sizing:border-box}
+#factoryShelfDesk [hidden]{display:none!important}
+#factoryShelfDesk header,#factoryShelfDesk footer{position:static;height:auto;padding:16px 20px;background:#1d2c30}
+#factoryShelfDesk header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+#factoryShelfDesk h2,#factoryShelfDesk h3,#factoryShelfDesk p,#factoryShelfDesk dl,#factoryShelfDesk dd{margin:0}
+#factoryShelfDesk header small{color:var(--accent);font:600 12px ui-monospace,monospace}
+#factoryShelfDesk h2{font:650 clamp(23px,3vw,34px)/1.2 system-ui;letter-spacing:-.04em}
+#factoryShelfDesk h3{font:650 16px/1.3 system-ui}
+#factoryShelfDesk :is(button,select){min-height:44px;border:1px solid var(--edge);border-radius:4px;padding:7px 12px;background:#26373b;color:var(--light);font:600 13px/1.3 system-ui;cursor:pointer}
+#factoryShelfDesk :is(button,select):focus-visible{outline:3px solid #beefff;outline-offset:2px}
+#factoryShelfDesk button:disabled{opacity:.53;cursor:default}
+#factoryShelfDesk .fsBody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,.85fr)}
+#factoryShelfDesk .fsBody>section,#factoryShelfDesk aside{padding:18px 20px;min-width:0}
+#factoryShelfDesk aside{border-left:1px solid var(--edge);background:#19292c}
+#factoryShelfDesk .fsEndpoints,#factoryShelfDesk .fsFilters,#factoryShelfDesk .fsBays,#factoryShelfDesk .fsLinks{display:flex;flex-wrap:wrap;gap:7px}
+#factoryShelfDesk .fsEndpoints button{flex:1;min-width:100px;text-align:left}
+#factoryShelfDesk .fsEndpoints button[aria-pressed=true],#factoryShelfDesk .fsBays button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:#354044}
+#factoryShelfDesk :is(.fsEndpoints,.fsBays) :is(small,strong){display:block}
+#factoryShelfDesk .fsEndpoints small,#factoryShelfDesk .fsFilters label,#factoryShelfDesk dt{color:var(--dim);font:600 12px/1.4 system-ui}
+#factoryShelfDesk .fsEndpoints strong{overflow-wrap:anywhere;margin-top:3px;font:600 13px/1.4 ui-monospace,monospace}
+#factoryShelfDesk .fsFilters{margin:16px 0;align-items:end}
+#factoryShelfDesk .fsFilters label{flex:1;min-width:70px}
+#factoryShelfDesk .fsFilters select{display:block;width:100%;margin-top:4px;padding-inline:7px}
+#factoryShelfDesk .fsBays{margin:8px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px}
+#factoryShelfDesk .fsBays button{padding:8px 4px;min-height:52px}
+#factoryShelfDesk .fsBays small{font-size:11px;color:var(--dim);margin-top:3px}
+#factoryShelfDesk .fsBays [data-occupancy=Empty]{border-style:dashed;background:#1d302e}
+#factoryShelfDesk .fsBays [data-occupancy=Occupied] strong{color:#f3d8b4}
+#factoryShelfDesk .fsScope,#factoryShelfDesk #shelfReason,#factoryShelfDesk #shelfNoRequests{color:var(--dim);font-size:13px;line-height:1.45}
+#factoryShelfDesk .fsLinks{margin-top:10px}
+#factoryShelfDesk .fsLinks button{padding-inline:4px;color:var(--accent);background:none;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#factoryShelfDesk aside dl{margin:12px 0}
+#factoryShelfDesk dd{margin:2px 0 8px;overflow-wrap:anywhere}
+#factoryShelfDesk #shelfIssue{background:var(--accent);border-color:var(--accent);color:#1c2528}
+#factoryShelfDesk #shelfReason{margin-top:8px}
+#factoryShelfDesk footer{border-top:1px solid var(--edge)}
+#factoryShelfDesk footer p,#factoryShelfDesk footer button{margin-top:6px}
+#factoryShelfDesk ol{padding:0;margin:0;list-style:none}
+#factoryShelfDesk li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);font:13px/1.4 ui-monospace,monospace}
+#factoryShelfDesk li span{overflow-wrap:anywhere}
+@media(max-width:650px){#factoryShelfDesk .fsBody{grid-template-columns:1fr}#factoryShelfDesk aside{border-left:0;border-top:1px solid var(--edge)}#factoryShelfDesk .fsBody>section,#factoryShelfDesk aside,#factoryShelfDesk header,#factoryShelfDesk footer{padding:12px}#factoryShelfDesk aside dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}#factoryShelfDesk dd{margin:0}#factoryShelfDesk .fsBays{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}}
+@media(prefers-reduced-motion:reduce){#factoryShelfDesk{scroll-behavior:auto}}
+.deliveryEdition #fleetLayer #factoryShelfPin{position:absolute;transform:translate(-50%,calc(-100% - 7px));z-index:8;pointer-events:auto;min-height:30px;padding:5px 8px;border:1px solid #ffd08c;border-radius:3px;background:#253337;color:#ffdcab;font:650 12px/1.3 ui-monospace,monospace;cursor:pointer;white-space:nowrap}
+.deliveryEdition #factoryShelfPin[hidden]{display:none!important}
+.deliveryEdition #factoryShelfPin::after{content:"";position:absolute;top:100%;left:calc(50% - 5px + var(--locator-offset,0px));border:5px solid transparent;border-top:7px solid #ffd08c}

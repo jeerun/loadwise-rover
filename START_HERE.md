@@ -1,6 +1,8 @@
 # Start here
 
-Two forklifts receive pickup requests. Choose the recording with pallet B off center and compare both trucks at the same instant. The 20-second opening film shows the two camera frames and the measured pallet travel. Select **Compare the two pickups** to inspect the commands from the QNX guest. [Open the public demo](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Watch the opening film](submission/Paired-Pickup.mp4)
+From the map, **Place cargo** opens the receiving surfaces. Choose a shelf address, a Shipping F transfer stand, the Production B conveyor or a position on the central shuttle. On the shuttle, assign a consignment to a position, check its fit, secure it and repeat for the other two. **Fit and load distribution** explains the static reactions. **Inspect the recorded lift to West P1** shows how a pallet gets up there. [Open the shuttle deck](https://loadwise-factory-drive.biggersole5.chatgpt.site/?workcell=rail)
+
+The public link opens **Factory dispatch**. Choose a task and destination on the factory map and press **Send delivery**. You can assign the next load while the first truck travels. Open **Evidence** for the recorded two-forklift comparison, its 20-second film and the camera gallery. [Open the public demo](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Watch the opening film](submission/Paired-Pickup.mp4)
 
 Open the factory map and press **Send delivery**. A forklift takes the prepared 33 kg pallet to Shipping F. Choose **New order** to send a second vehicle. The map schedules the jobs in the browser using route decisions recorded on QNX. [Open the online desk](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html) · [See what QNX controls](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html)
 
