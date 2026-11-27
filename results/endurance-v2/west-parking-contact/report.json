@@ -1,0 +1,240 @@
+{
+  "schema": "loadwise-pt1-parking-comparison/1",
+  "runs": {
+    "baseline-1ms": {
+      "run_id": "pt1-park-ecb8a5778a5a",
+      "qnx_source": "apron-6e8f5a9c7f1b7c4a-baseline",
+      "step_s": 0.001,
+      "recorded_qnx_ticks": 1898,
+      "duration_after_release_s": 38.71,
+      "position_error_m": 0.087672,
+      "heading_error_deg": 90.0,
+      "net_turn_deg": -1e-06,
+      "max_heading_excursion_deg": 1e-06,
+      "final_speed_mps": 0.009275,
+      "min_sampled_envelope_gap_m": 0.416761,
+      "max_pallet_relative_xy_error_m": 0.0,
+      "max_abs_roll_deg": 0.0,
+      "other_contact_pairs": {
+        "freight::secured_unit::runner_center / pt1::base::carriage": 169
+      },
+      "supports": {
+        "rl": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 419.4081,
+          "mean_abs_vertical_n": 432.956,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fl": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 166.2158,
+          "mean_abs_vertical_n": 179.765,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "rr": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 419.4033,
+          "mean_abs_vertical_n": 432.954,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fr": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 166.2162,
+          "mean_abs_vertical_n": 179.765,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_left": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 112.7764,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_right": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 112.7764,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        }
+      },
+      "position_tolerance_m": 0.025,
+      "stopped_tolerance_mps": 0.012,
+      "staging_result": "outside_registered_position_tolerance"
+    },
+    "baseline-0p5ms": {
+      "run_id": "pt1-park-06e1e4876cc8",
+      "qnx_source": "apron-6e8f5a9c7f1b7c4a-baseline",
+      "step_s": 0.0005,
+      "recorded_qnx_ticks": 1898,
+      "duration_after_release_s": 38.71,
+      "position_error_m": 0.087659,
+      "heading_error_deg": 90.0,
+      "net_turn_deg": -1e-06,
+      "max_heading_excursion_deg": 1e-06,
+      "final_speed_mps": 0.009294,
+      "min_sampled_envelope_gap_m": 0.416796,
+      "max_pallet_relative_xy_error_m": 0.0,
+      "max_abs_roll_deg": 0.0,
+      "other_contact_pairs": {},
+      "supports": {
+        "rl": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 419.4247,
+          "mean_abs_vertical_n": 432.959,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fl": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 166.2247,
+          "mean_abs_vertical_n": 179.765,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "rr": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 419.4052,
+          "mean_abs_vertical_n": 432.951,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fr": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 166.226,
+          "mean_abs_vertical_n": 179.764,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_left": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 112.7765,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_right": {
+          "samples_above_1n": 1936,
+          "min_abs_vertical_n": 112.7765,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        }
+      },
+      "position_tolerance_m": 0.025,
+      "stopped_tolerance_mps": 0.012,
+      "staging_result": "outside_registered_position_tolerance"
+    },
+    "alternative-1ms": {
+      "run_id": "pt1-park-c75a8e7620fb",
+      "qnx_source": "apron-6e8f5a9c7f1b7c4a-alternative",
+      "step_s": 0.001,
+      "recorded_qnx_ticks": 1536,
+      "duration_after_release_s": 31.47,
+      "position_error_m": 0.330635,
+      "heading_error_deg": 90.0,
+      "net_turn_deg": -1e-06,
+      "max_heading_excursion_deg": 1e-06,
+      "final_speed_mps": 0.009816,
+      "min_sampled_envelope_gap_m": 0.386597,
+      "max_pallet_relative_xy_error_m": 0.0,
+      "max_abs_roll_deg": 0.0,
+      "other_contact_pairs": {
+        "freight::secured_unit::runner_center / pt1::base::carriage": 327
+      },
+      "supports": {
+        "rl": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 419.4213,
+          "mean_abs_vertical_n": 432.965,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fl": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 166.1626,
+          "mean_abs_vertical_n": 179.754,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "rr": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 419.4277,
+          "mean_abs_vertical_n": 432.965,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fr": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 166.1625,
+          "mean_abs_vertical_n": 179.754,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_left": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 112.7764,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_right": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 112.7764,
+          "mean_abs_vertical_n": 112.776,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        }
+      },
+      "position_tolerance_m": 0.025,
+      "stopped_tolerance_mps": 0.012,
+      "staging_result": "outside_registered_position_tolerance"
+    },
+    "alternative-0p5ms": {
+      "run_id": "pt1-park-48a290cfcc05",
+      "qnx_source": "apron-6e8f5a9c7f1b7c4a-alternative",
+      "step_s": 0.0005,
+      "recorded_qnx_ticks": 1536,
+      "duration_after_release_s": 31.47,
+      "position_error_m": 0.330627,
+      "heading_error_deg": 90.0,
+      "net_turn_deg": -1e-06,
+      "max_heading_excursion_deg": 1e-06,
+      "final_speed_mps": 0.009837,
+      "min_sampled_envelope_gap_m": 0.386597,
+      "max_pallet_relative_xy_error_m": 0.0,
+      "max_abs_roll_deg": 0.0,
+      "other_contact_pairs": {
+        "freight::secured_unit::runner_center / pt1::base::carriage": 254,
+        "freight::secured_unit::pallet_deck / pt1::base::carriage": 30
+      },
+      "supports": {
+        "rl": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 419.4208,
+          "mean_abs_vertical_n": 432.965,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fl": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 166.1719,
+          "mean_abs_vertical_n": 179.754,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "rr": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 419.4467,
+          "mean_abs_vertical_n": 432.966,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "fr": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 166.1718,
+          "mean_abs_vertical_n": 179.754,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_left": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 112.7765,
+          "mean_abs_vertical_n": 112.796,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        },
+        "tine_right": {
+          "samples_above_1n": 1574,
+          "min_abs_vertical_n": 109.53,
+          "mean_abs_vertical_n": 112.757,
+          "longest_gap_between_positive_witnesses_s": 0.02
+        }
+      },
+      "position_tolerance_m": 0.025,
+      "stopped_tolerance_mps": 0.012,
+      "staging_result": "outside_registered_position_tolerance"
+    }
+  }
+}

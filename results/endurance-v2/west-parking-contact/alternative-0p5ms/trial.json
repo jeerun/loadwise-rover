@@ -1,0 +1,52 @@
+{
+  "schema": "loadwise-pt1-parking/1",
+  "run_id": "pt1-park-48a290cfcc05",
+  "layout": "alternative",
+  "physics": "Gazebo Sim 8 / DART",
+  "solver_step_s": 0.0005,
+  "record_period_s": 0.02,
+  "settle_s": 0.75,
+  "post_stop_s": 0.75,
+  "qnx_run": "apron-6e8f5a9c7f1b7c4a-alternative",
+  "journal_sha256": "95942083bb809c46407793b618ad6fd9b1658e79ee905f9a63c56059fc028073",
+  "route_sha256": "cdc59264bfa54dc09602f6769cb727690cb6730827384e360d7fe66d4f2ccd2a",
+  "first_sequence": 2723,
+  "last_sequence": 4258,
+  "recorded_steps": 64441,
+  "mass_readback": {
+    "load": {
+      "mass_kg": 23.0,
+      "world_force_n": [
+        0.0,
+        0.0,
+        -225.55294999999998
+      ],
+      "initial_world_com_m": [
+        25.4018814671,
+        10.7984033644,
+        0.242217391304
+      ]
+    },
+    "base_kg": 97.0,
+    "rl": 2.0,
+    "fl": 0.48,
+    "rr": 2.0,
+    "fr": 0.48
+  },
+  "source_sha256_lf": {
+    "gazebo_bridge/west_parking.py": "9024dd1309f12e61664836b2a86fa9bfc70e58269deca64ab14e9afd7ef5ec18",
+    "gazebo_bridge/west_parking_world.py": "29134d370e43e5d06c3a7865d93c68385f2ef0470224631e02377b84e1366466",
+    "gazebo_bridge/west_setdown_world.py": "471ca4de9d7c9a39e5ac5fb0f7a458853d9f9b834b8ee2fb48249a14e1633afd",
+    "gazebo_bridge/pallet_weight.py": "cfdb66d091b40b587aa213ea7d2e8be9ace0e9dc30c908573a3d5d524ee9456f",
+    "gazebo_bridge/freight_berth_world.py": "b097a84eb5237cd2ef4c3d91e436389ac9aa6d6265ce5822f41af339303cf189",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "operator_ui/static/ground_freight_mesh.js": "62c81ab46bc91930eb54c74080b773f6d34d0a488645e6d5c3627bc18eb79876",
+    "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a"
+  },
+  "files": {
+    "contacts.json.gz": "ffa04120304a32cde450e713c8be23dd25f8deba1bc106923b8c225d59fcfc54",
+    "trace.csv.gz": "763bf482e81be9fcce8a2a1fb877eda6b1e0157bfbc4431359b842a513eb6214",
+    "world.sdf": "bff7cea570456e8206ba21cfbf501fd6f6c5df67fa5cdab4eca4d5706ce1e4dd"
+  }
+}
