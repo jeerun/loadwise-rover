@@ -1,0 +1,357 @@
+{
+  "schema": "loadwise-west-commissioning/1",
+  "run_id": "west-8a82213140c42406",
+  "started_utc": "2026-11-27T20:30:46+00:00",
+  "authority": "QNX",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "owner_proof_sha256_lf": "258233605941fb1b5beb378613b38688d8285a3348f117972e7c26bf5d8d7a05",
+  "spec": {
+    "route_id": "shipping-f-west-pt1-v1",
+    "route_sha256": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71",
+    "length_m": 51.1574895193,
+    "controls": {
+      "step_s": 0.02,
+      "max_speed_mps": 0.9,
+      "acceleration_mps2": 0.45,
+      "service_brake_mps2": 0.75,
+      "emergency_brake_mps2": 1.1,
+      "berth_tolerance_m": 0.025,
+      "stopped_tolerance_mps": 0.012,
+      "max_observation_age_ms": 100
+    },
+    "legs": [
+      {
+        "end_m": 46.4451005389,
+        "gear": 1,
+        "cap_mps": 0.9
+      },
+      {
+        "end_m": 47.8024895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 48.4524895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 48.7474895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 48.9424895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.0874895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.2024895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.2974895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.3774895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.4524895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.5224895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.5874895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.6524895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.7124895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.7674895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.8274895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.8924895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 49.9574895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.0224895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.0924895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.1724895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.2624895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.3624895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.4774895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.6174895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 50.7924895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 51.0174895193,
+        "gear": 1,
+        "cap_mps": 0.16
+      },
+      {
+        "end_m": 51.1574895193,
+        "gear": -1,
+        "cap_mps": 0.16
+      }
+    ],
+    "cargo_id": "F-N1-L1-B1",
+    "net_kg": 3.0,
+    "gross_kg": 23.0,
+    "reference_sha256_lf": {
+      "sim/ground_freight.json": "00000b6935c99679676c825f1e9f9e0ff931c4315e916ce28301098a43fd4c1a",
+      "sim/shipping_f_cartons.json": "6eb326ec3dba444ea5cd2e6386fb64eb1a15eed61bf7db0847f76d4e6e02d4fc",
+      "gazebo_bridge/freight_berth_world.py": "b097a84eb5237cd2ef4c3d91e436389ac9aa6d6265ce5822f41af339303cf189",
+      "runtime/rail_loading_zones.py": "90594ff572ce759b16f01e919ef3df85efea906767945cbc7df6e7654dc892a6"
+    }
+  },
+  "pt1_build": {
+    "model_sha256": "09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad",
+    "source_sha256_lf": "0bfc856245df8dafb66161ec895bd959548cdd05940c7dfa4a41a9aeba21db33",
+    "header_sha256": "ede0d834923b1c9abf88ad2f132216ab3d51fa07864b48de04f43e46cf376528",
+    "elf_sha256": "4e807732c22836ba428910ed0cc45a3959a71b45b52687b7b42b15e140899b0a",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Ibuild/west-freight-qnx",
+      "runtime/west_freight.cpp",
+      "-o",
+      "build/west-freight-qnx/west-freight"
+    ],
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t"
+  },
+  "b_elf_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "b_build_sha256_lf": "caf5d2cfe3c7adfd803d3032dba7bbc2b27d31e0acdd33091c2371f11faa32c1",
+  "b_dock_trial_sha256_lf": "6d3cc78276b5b63b915e2a481fcfe121a6d29faf4f918e7e831fa0d9da7bde74",
+  "source_sha256_lf": {
+    "runtime/west_freight.py": "c21cd825da1ffa00d6ac7ea85848cd025bb7753256fea602a67457834bc976e4",
+    "runtime/west_freight.cpp": "0bfc856245df8dafb66161ec895bd959548cdd05940c7dfa4a41a9aeba21db33",
+    "runtime/factory_handoff.cpp": "4e5f1ac72780c63e6f7e81525e4e2303d31c97f8d80fbc5892b93126457c0944",
+    "runtime/rail_transfer.py": "97c4e1dc797f643df1f834a6f48017dca0fa5b2c9a6c0076cb632fefc1fb9a68"
+  },
+  "sessions": {
+    "clear": {
+      "pt1_ready": "LWWEST1 READY west-8a82213140c42406-clear-PT1 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191455258 1",
+      "b_ready": "LWHANDOFF1 READY west-8a82213140c42406-clear-sorterB curve-94ccedcb579aff4b conveyor endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "pt1_pid": 191455258,
+      "b_pid": 191442969,
+      "pt1_channel": 1,
+      "pidin_threads": {
+        "pt1": [
+          "     pid tid name                         thread name          STATE          Blocked                     ",
+          "191455258   1 f1a4555f221e2e/scout_balance 1                    REPLY          167949                      ",
+          "191455258   2 f1a4555f221e2e/scout_balance 2                    RECEIVE        1                           "
+        ],
+        "sorter_b": [
+          "     pid tid name                         thread name          STATE          Blocked                     ",
+          "191442969   1 28833ef4e9e4c2/scout_balance 1                    REPLY          167949                      "
+        ]
+      },
+      "pt1_end": "LWWEST1 END west-8a82213140c42406-clear-PT1 4560"
+    },
+    "restraint_hold": {
+      "pt1_ready": "LWWEST1 READY west-8a82213140c42406-restraint_hold-PT1 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191586330 1",
+      "b_ready": "LWHANDOFF1 READY west-8a82213140c42406-restraint_hold-sorterB curve-94ccedcb579aff4b conveyor endurance-v2 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63",
+      "pt1_pid": 191586330,
+      "b_pid": 191586329,
+      "pt1_channel": 1,
+      "pidin_threads": {
+        "pt1": [
+          "     pid tid name                         thread name          STATE          Blocked                     ",
+          "191586330   1 f1a4555f221e2e/scout_balance 1                    REPLY          167949                      ",
+          "191586330   2 f1a4555f221e2e/scout_balance 2                    RECEIVE        1                           "
+        ],
+        "sorter_b": [
+          "     pid tid name                         thread name          STATE          Blocked                     ",
+          "191586329   1 28833ef4e9e4c2/scout_balance 1                    REPLY          167949                      "
+        ]
+      },
+      "pt1_end": "LWWEST1 END west-8a82213140c42406-restraint_hold-PT1 5460"
+    }
+  },
+  "journals": {
+    "clear": {
+      "file": "clear.jsonl.gz",
+      "sha256": "fdb1d163aaf6ae7e60f42e0a549c3561d652e9a96a8a9efd3248530f2a46d8fc",
+      "ticks": 4560
+    },
+    "restraint_hold": {
+      "file": "restraint_hold.jsonl.gz",
+      "sha256": "9e6a0b5c6cf590eff15159057635c84995ba07548d94c87e1e87137b4d95fa0e",
+      "ticks": 5460
+    }
+  },
+  "scope": "Two live QNX processes on one x86_64 virtual guest, sampled in lockstep. PT1 follows a surveyed centreline with finite longitudinal actuation. Production B drives a separate finite pusher and belt model. Repacking, restraint, support and contact switches are declared inputs. No fresh rigid-body contact, path tracking, tyre or hardware test.",
+  "negative_probes": {
+    "old_model": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 1 0"
+      ],
+      "responses": [],
+      "exit": 6
+    },
+    "wrong_order": {
+      "requests": [
+        "LWWEST1 other 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191172631 1"
+      ],
+      "exit": 3
+    },
+    "duplicate": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 1 0",
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191205399 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 LOAD_ACCEPTED 0 0"
+      ],
+      "exit": 3
+    },
+    "unknown_carton": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B4 0 0 23000 1 1 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191238167 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B4 WRONG_CARGO 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    },
+    "incorrect_gross": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 30000 1 1 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191270935 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 WRONG_MASS 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    },
+    "expired": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 1 101"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191303703 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 STALE_INPUT 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    },
+    "no_lane": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 0 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191336471 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 ROUTE_UNRESERVED 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    },
+    "closed_door": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 0 23000 1 1 0 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191369239 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 DOOR_CLOSED 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    },
+    "rolling_load": {
+      "requests": [
+        "LWWEST1 west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 1 F-N1-L1-B1 0 50 23000 1 1 1 0"
+      ],
+      "responses": [
+        "LWWEST1 READY west-negative 09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad 191402007 1",
+        "LWWEST1 C west-negative 1 F-N1-L1-B1 OFF_PICKUP 0 0",
+        "LWWEST1 END west-negative 1"
+      ],
+      "exit": 0
+    }
+  },
+  "ended_utc": "2026-11-27T20:31:02+00:00"
+}

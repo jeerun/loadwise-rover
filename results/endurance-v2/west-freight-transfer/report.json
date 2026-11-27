@@ -1,0 +1,475 @@
+{
+  "schema": "loadwise-west-freight-review/1",
+  "run_id": "west-8a82213140c42406",
+  "authority": "QNX",
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "model_sha256": "09ea3311fc5dfaf22329501cdc64feca5d7b1f27cbb422b96ee45eb197d4b0ad",
+  "route_sha256": "def0fef0a5001631d5658fea4ef61f8ea0b52a6abf856be23a0952c04ede2e71",
+  "elf_sha256": "4e807732c22836ba428910ed0cc45a3959a71b45b52687b7b42b15e140899b0a",
+  "companion_elf_sha256": "91f1c2d8a3fcc043b806bf1f5bb53ad164919eafbba12852ead36e0b941744d7",
+  "carton_id": "F-N1-L1-B1",
+  "carton_net_kg": 3.0,
+  "gross_kg": 23.0,
+  "route_length_m": 51.1574895193,
+  "scope": "Two live QNX processes on one x86_64 virtual guest, sampled in lockstep. PT1 follows a surveyed centreline with finite longitudinal actuation. Production B drives a separate finite pusher and belt model. Repacking, restraint, support and contact switches are declared inputs. No fresh rigid-body contact, path tracking, tyre or hardware test.",
+  "cases": {
+    "clear": {
+      "order_id": "west-8a82213140c42406-clear-PT1",
+      "companion_order_id": "west-8a82213140c42406-clear-sorterB",
+      "pt1_replies": 4560,
+      "companion_replies": 590,
+      "held_replies": 0,
+      "events": {
+        "load_accepted": {
+          "time_s": 0.0,
+          "seq": 1,
+          "reason": "LOAD_ACCEPTED",
+          "command_mps": 0.0,
+          "progress_m": 0.0
+        },
+        "companion_received": {
+          "time_s": 11.78,
+          "seq": 590,
+          "reason": "OUTBOUND_RECEIVED",
+          "progress_m": 1.120404,
+          "pt1_progress_m": 9.684
+        },
+        "at_west": {
+          "time_s": 91.18,
+          "seq": 4560,
+          "reason": "AT_WEST",
+          "command_mps": 0.0,
+          "progress_m": 51.15448
+        }
+      },
+      "gear_stops": [
+        {
+          "time_s": 53.24,
+          "seq": 2663,
+          "leg": 0,
+          "measured_mps": 0.0,
+          "error_mm": -2.481
+        },
+        {
+          "time_s": 62.04,
+          "seq": 3103,
+          "leg": 1,
+          "measured_mps": 0.0,
+          "error_mm": -2.95
+        },
+        {
+          "time_s": 66.42,
+          "seq": 3322,
+          "leg": 2,
+          "measured_mps": 0.0,
+          "error_mm": -2.91
+        },
+        {
+          "time_s": 68.58,
+          "seq": 3430,
+          "leg": 3,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 70.12,
+          "seq": 3507,
+          "leg": 4,
+          "measured_mps": 0.0,
+          "error_mm": -3.15
+        },
+        {
+          "time_s": 71.34,
+          "seq": 3568,
+          "leg": 5,
+          "measured_mps": 0.0,
+          "error_mm": -2.99
+        },
+        {
+          "time_s": 72.38,
+          "seq": 3620,
+          "leg": 6,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 73.28,
+          "seq": 3665,
+          "leg": 7,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 74.1,
+          "seq": 3706,
+          "leg": 8,
+          "measured_mps": 0.0,
+          "error_mm": -2.91
+        },
+        {
+          "time_s": 74.88,
+          "seq": 3745,
+          "leg": 9,
+          "measured_mps": 0.0,
+          "error_mm": -3.15
+        },
+        {
+          "time_s": 75.64,
+          "seq": 3783,
+          "leg": 10,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 76.36,
+          "seq": 3819,
+          "leg": 11,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 77.08,
+          "seq": 3855,
+          "leg": 12,
+          "measured_mps": 0.0,
+          "error_mm": -3.11
+        },
+        {
+          "time_s": 77.76,
+          "seq": 3889,
+          "leg": 13,
+          "measured_mps": -0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 78.42,
+          "seq": 3922,
+          "leg": 14,
+          "measured_mps": 0.0,
+          "error_mm": -3.23
+        },
+        {
+          "time_s": 79.1,
+          "seq": 3956,
+          "leg": 15,
+          "measured_mps": -0.0,
+          "error_mm": -3.19
+        },
+        {
+          "time_s": 79.82,
+          "seq": 3992,
+          "leg": 16,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 80.54,
+          "seq": 4028,
+          "leg": 17,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 81.26,
+          "seq": 4064,
+          "leg": 18,
+          "measured_mps": 0.0,
+          "error_mm": -3.11
+        },
+        {
+          "time_s": 82.02,
+          "seq": 4102,
+          "leg": 19,
+          "measured_mps": 0.0,
+          "error_mm": -2.99
+        },
+        {
+          "time_s": 82.84,
+          "seq": 4143,
+          "leg": 20,
+          "measured_mps": 0.0,
+          "error_mm": -2.87
+        },
+        {
+          "time_s": 83.72,
+          "seq": 4187,
+          "leg": 21,
+          "measured_mps": 0.0,
+          "error_mm": -2.85
+        },
+        {
+          "time_s": 84.66,
+          "seq": 4234,
+          "leg": 22,
+          "measured_mps": 0.0,
+          "error_mm": -3.21
+        },
+        {
+          "time_s": 85.7,
+          "seq": 4286,
+          "leg": 23,
+          "measured_mps": 0.0,
+          "error_mm": -2.89
+        },
+        {
+          "time_s": 86.88,
+          "seq": 4345,
+          "leg": 24,
+          "measured_mps": 0.0,
+          "error_mm": -3.05
+        },
+        {
+          "time_s": 88.28,
+          "seq": 4415,
+          "leg": 25,
+          "measured_mps": 0.0,
+          "error_mm": -3.01
+        },
+        {
+          "time_s": 90.0,
+          "seq": 4501,
+          "leg": 26,
+          "measured_mps": 0.0,
+          "error_mm": -3.05
+        }
+      ],
+      "peak_mps": 0.9,
+      "arrival_error_mm": -3.01
+    },
+    "restraint_hold": {
+      "order_id": "west-8a82213140c42406-restraint_hold-PT1",
+      "companion_order_id": "west-8a82213140c42406-restraint_hold-sorterB",
+      "pt1_replies": 5460,
+      "companion_replies": 590,
+      "held_replies": 900,
+      "events": {
+        "restraint_open": {
+          "time_s": 0.0,
+          "seq": 1,
+          "reason": "RESTRAINT_OPEN",
+          "command_mps": 0.0,
+          "progress_m": 0.0
+        },
+        "companion_received": {
+          "time_s": 11.78,
+          "seq": 590,
+          "reason": "OUTBOUND_RECEIVED",
+          "progress_m": 1.120404,
+          "pt1_progress_m": 0.0
+        },
+        "load_accepted": {
+          "time_s": 18.0,
+          "seq": 901,
+          "reason": "LOAD_ACCEPTED",
+          "command_mps": 0.0,
+          "progress_m": 0.0
+        },
+        "at_west": {
+          "time_s": 109.18,
+          "seq": 5460,
+          "reason": "AT_WEST",
+          "command_mps": 0.0,
+          "progress_m": 51.15448
+        }
+      },
+      "gear_stops": [
+        {
+          "time_s": 71.24,
+          "seq": 3563,
+          "leg": 0,
+          "measured_mps": 0.0,
+          "error_mm": -2.481
+        },
+        {
+          "time_s": 80.04,
+          "seq": 4003,
+          "leg": 1,
+          "measured_mps": 0.0,
+          "error_mm": -2.95
+        },
+        {
+          "time_s": 84.42,
+          "seq": 4222,
+          "leg": 2,
+          "measured_mps": 0.0,
+          "error_mm": -2.91
+        },
+        {
+          "time_s": 86.58,
+          "seq": 4330,
+          "leg": 3,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 88.12,
+          "seq": 4407,
+          "leg": 4,
+          "measured_mps": 0.0,
+          "error_mm": -3.15
+        },
+        {
+          "time_s": 89.34,
+          "seq": 4468,
+          "leg": 5,
+          "measured_mps": 0.0,
+          "error_mm": -2.99
+        },
+        {
+          "time_s": 90.38,
+          "seq": 4520,
+          "leg": 6,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 91.28,
+          "seq": 4565,
+          "leg": 7,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 92.1,
+          "seq": 4606,
+          "leg": 8,
+          "measured_mps": 0.0,
+          "error_mm": -2.91
+        },
+        {
+          "time_s": 92.88,
+          "seq": 4645,
+          "leg": 9,
+          "measured_mps": 0.0,
+          "error_mm": -3.15
+        },
+        {
+          "time_s": 93.64,
+          "seq": 4683,
+          "leg": 10,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 94.36,
+          "seq": 4719,
+          "leg": 11,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 95.08,
+          "seq": 4755,
+          "leg": 12,
+          "measured_mps": 0.0,
+          "error_mm": -3.11
+        },
+        {
+          "time_s": 95.76,
+          "seq": 4789,
+          "leg": 13,
+          "measured_mps": -0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 96.42,
+          "seq": 4822,
+          "leg": 14,
+          "measured_mps": 0.0,
+          "error_mm": -3.23
+        },
+        {
+          "time_s": 97.1,
+          "seq": 4856,
+          "leg": 15,
+          "measured_mps": -0.0,
+          "error_mm": -3.19
+        },
+        {
+          "time_s": 97.82,
+          "seq": 4892,
+          "leg": 16,
+          "measured_mps": 0.0,
+          "error_mm": -3.03
+        },
+        {
+          "time_s": 98.54,
+          "seq": 4928,
+          "leg": 17,
+          "measured_mps": 0.0,
+          "error_mm": -3.07
+        },
+        {
+          "time_s": 99.26,
+          "seq": 4964,
+          "leg": 18,
+          "measured_mps": 0.0,
+          "error_mm": -3.11
+        },
+        {
+          "time_s": 100.02,
+          "seq": 5002,
+          "leg": 19,
+          "measured_mps": 0.0,
+          "error_mm": -2.99
+        },
+        {
+          "time_s": 100.84,
+          "seq": 5043,
+          "leg": 20,
+          "measured_mps": 0.0,
+          "error_mm": -2.87
+        },
+        {
+          "time_s": 101.72,
+          "seq": 5087,
+          "leg": 21,
+          "measured_mps": 0.0,
+          "error_mm": -2.85
+        },
+        {
+          "time_s": 102.66,
+          "seq": 5134,
+          "leg": 22,
+          "measured_mps": 0.0,
+          "error_mm": -3.21
+        },
+        {
+          "time_s": 103.7,
+          "seq": 5186,
+          "leg": 23,
+          "measured_mps": 0.0,
+          "error_mm": -2.89
+        },
+        {
+          "time_s": 104.88,
+          "seq": 5245,
+          "leg": 24,
+          "measured_mps": 0.0,
+          "error_mm": -3.05
+        },
+        {
+          "time_s": 106.28,
+          "seq": 5315,
+          "leg": 25,
+          "measured_mps": 0.0,
+          "error_mm": -3.01
+        },
+        {
+          "time_s": 108.0,
+          "seq": 5401,
+          "leg": 26,
+          "measured_mps": 0.0,
+          "error_mm": -3.05
+        }
+      ],
+      "peak_mps": 0.9,
+      "arrival_error_mm": -3.01
+    }
+  }
+}
