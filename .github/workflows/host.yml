@@ -66,6 +66,8 @@ jobs:
           python -m operator_ui.export_twin_mobile_pick --check
           node operator_ui/check_twin_mobile_pick.mjs --check
           node operator_ui/check_twin_mobile_pick.mjs --check-public
+          node operator_ui/check_first_visit.mjs --check
+          node operator_ui/check_first_visit.mjs --check-public
           node operator_ui/check_pallet_quick.mjs --check
           node operator_ui/check_pallet_quick.mjs --check-public
           node operator_ui/check_rack_slot_orders.mjs

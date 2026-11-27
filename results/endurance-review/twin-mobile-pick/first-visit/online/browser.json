@@ -1,0 +1,257 @@
+{
+  "schema": "loadwise-paired-first-visit/1",
+  "scope": "Scripted first visits on a workstation with browser cache disabled. Timings cover opening the homepage through the end of its first-visit logo, and activating the comparison link through the first observed recorded answer with its image ready. Phone sizes use touch emulation. No human comprehension was timed.",
+  "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/",
+  "landing_intro_sha256": "1ed08abdd6fc172bf79e10c888483eae5a74ae45bd5bb8dd3b7a5731e6927ebe",
+  "paired_application_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "input": "keyboard",
+      "home_to_entry_ms": 4318,
+      "saw_first_visit_logo": true,
+      "reduced_motion": false,
+      "entry": {
+        "text": "Compare the two pickups",
+        "href": "submission/Twin-Mobile-Pick.html?case=offset",
+        "x": 162.59375,
+        "y": 530.78125,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
+      "home_fits": true,
+      "optional_media_requests_before_action": [],
+      "entry_keyboard": [
+        "skipControls",
+        "///\nLoadWise Rover",
+        "4K rack camera",
+        "What QNX controls",
+        "Plan a route",
+        "Gate replay",
+        "pairedOpening"
+      ],
+      "entry_focus_visible": true,
+      "activation_to_answer_ms": 378,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "case_keyboard": [
+        "///\nLoadWise Rover",
+        "Factory map",
+        "Stationary lift study",
+        "aligned"
+      ],
+      "case_focus_visible": true,
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      }
+    },
+    "phone": {
+      "viewport": [
+        390,
+        844
+      ],
+      "input": "emulated touch",
+      "home_to_entry_ms": 310,
+      "saw_first_visit_logo": false,
+      "reduced_motion": true,
+      "entry": {
+        "text": "Compare the two pickups",
+        "href": "submission/Twin-Mobile-Pick.html?case=offset",
+        "x": 111.59375,
+        "y": 254.484375,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
+      "home_fits": true,
+      "optional_media_requests_before_action": [],
+      "activation_to_answer_ms": 360,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      }
+    },
+    "narrow": {
+      "viewport": [
+        320,
+        700
+      ],
+      "input": "emulated touch",
+      "home_to_entry_ms": 4233,
+      "saw_first_visit_logo": true,
+      "reduced_motion": false,
+      "entry": {
+        "text": "Compare the two pickups",
+        "href": "submission/Twin-Mobile-Pick.html?case=offset",
+        "x": 111.59375,
+        "y": 318.8125,
+        "height": 44,
+        "visible": true,
+        "hit": true
+      },
+      "home_fits": true,
+      "optional_media_requests_before_action": [],
+      "activation_to_answer_ms": 372,
+      "offset": {
+        "run": "twin-mobile-62a9b5eb41209fd4",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "offset",
+        "selected_button": "offset",
+        "photo": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nHolding\n\n720 mm off the fork line",
+            "state": "Holding",
+            "detail": "720 mm off the fork line"
+          }
+        ]
+      },
+      "aligned": {
+        "run": "twin-mobile-5bf543319a7f46cd",
+        "seq": 720,
+        "time_s": 7.2,
+        "selection": "aligned",
+        "selected_button": "aligned",
+        "photo": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+        "first_screen": true,
+        "fits": true,
+        "cards": [
+          {
+            "text": "Truck A\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          },
+          {
+            "text": "Truck B\nCarrying\n\nPallet 178 mm above floor",
+            "state": "Carrying",
+            "detail": "Pallet 178 mm above floor"
+          }
+        ]
+      }
+    }
+  },
+  "screenshots": {
+    "desktop-home.jpg": "7d10ae919a656350bab99a706f9b20b68889e96785035311fe2c52da31601236",
+    "desktop-offset.jpg": "c16a0c2273fcc8eac9466ca0647c6f53a0d40e0c93225aa5f2e817cd8a55a595",
+    "desktop-aligned.jpg": "d328c0f543e75b06ec267083bc08fbbb2f2463b3b7a0e7e3b76745a08f37a66f",
+    "phone-home.jpg": "390a362f9a998b5152a25f504e262be88342509f28b539f9a2579dc179e902e2",
+    "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
+    "phone-aligned.jpg": "317d3db773ecc142f0e901740a7d37ffa5d3d3b0c7279a86fef9a6b2706e0a8d",
+    "narrow-home.jpg": "15e61193a460cc7b8e1c66e1ef31c685f969d3e87f76f3b277e09be01aaf8917",
+    "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
+    "narrow-aligned.jpg": "a50f3d734fa7fbabbcc5662e2dca41af55a4eb45f10e209dee22b55270c21d97"
+  },
+  "browser": "Chrome/158.0.8127.38",
+  "landing_application_sha256": "74a0933816ae8efa02da1aa05a2d76a3480da1dbfa99a713fc2e84914958a069",
+  "manifest_landing_sha256": "74a0933816ae8efa02da1aa05a2d76a3480da1dbfa99a713fc2e84914958a069",
+  "public_pair_identity": {
+    "served_page_sha256": "a5323ba3b2c335fa5394225f360d551183cef724f765a428fe20a2fcf919bdf1",
+    "application_html_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
+    "edge_script_bytes": 1114
+  },
+  "film": {
+    "file": "submission/Paired-Pickup.mp4",
+    "duration_s": 20,
+    "played_s": 0.1592,
+    "paused": true,
+    "controls": true,
+    "plays_inline": true,
+    "name": "Recorded forklift comparison. Truck A carries its pallet while truck B holds.",
+    "preload": "none",
+    "autoplay": false,
+    "poster": "results/endurance-review/twin-mobile-pick/native-offset/review.jpg",
+    "sha256": "9d06ed0418780f584cfb5ddefbc1e3dce9e23d6bf49a23622812bd96bd234da5"
+  },
+  "exceptions": []
+}

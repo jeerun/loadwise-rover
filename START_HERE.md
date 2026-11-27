@@ -1,5 +1,7 @@
 # Start here
 
+Two forklifts receive pickup requests. Choose the recording with pallet B off center and compare both trucks at the same instant. The 20-second opening film shows the two camera frames and the measured pallet travel. Select **Compare the two pickups** to inspect the commands from the QNX guest. [Open the public demo](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Watch the opening film](submission/Paired-Pickup.mp4)
+
 Open the factory map and press **Send delivery**. A forklift takes the prepared 33 kg pallet to Shipping F. Choose **New order** to send a second vehicle. The map schedules the jobs in the browser using route decisions recorded on QNX. [Open the online desk](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html) · [See what QNX controls](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html)
 
 To see what happens to a loaded forklift in a corner, open **Lift stability charts**. Select **Wheel loads** and tap the shaded region to compare the force on the inside wheels. Switch to **QNX turn hold** to see when the guest first permitted motion, or **Braking contact** to inspect the rear wheel as the truck stopped. The three charts work offline. [Explore the measurements](submission/Shipping-Turn-Evidence.html)

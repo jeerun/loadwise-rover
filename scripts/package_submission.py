@@ -538,6 +538,9 @@ def expanded_assets(archive,prefix=""):
                       "runtime/twin_mobile_pick.cpp","runtime/twin_mobile_pick.py","runtime/replay_twin_mobile.py",
                       "gazebo_bridge/twin_mobile_pick.py","gazebo_bridge/twin_mobile_world.py",
                       "gazebo_bridge/check_twin_mobile_pick.py","isaac_bridge/capture_twin_mobile_pick.py")
+    if prefix+"submission/Paired-Pickup.mp4" in archive.namelist():
+        studio_code+=("submission/Paired-Pickup.mp4","scripts/paired_pickup_film.py",
+                      "results/endurance-review/twin-mobile-pick/film.json","operator_ui/check_first_visit.mjs")
     if prefix+"submission/Shipping-Rack-Camera.html" in archive.namelist():
         studio_code+=("submission/Shipping-Rack-Camera.html","operator_ui/export_rack_camera.py",
                       "operator_ui/check_rack_camera.mjs","operator_ui/static/rack_camera.html",
@@ -1717,6 +1720,12 @@ def driver_gallery_evidence(archive, files, folder, photo):
               visit["landing_actions"]["pair_preview_sha256"] == files[preview]["sha256"] ==
               manifest["files"][preview]["sha256"] == camera["web_view"]["sha256"],
               "Published moving-forklift replay or entrance photograph differs from the kit")
+        opening = "submission/Paired-Pickup.mp4"
+        if opening in manifest["files"]:
+            record = json.loads(archive.read("results/endurance-review/twin-mobile-pick/film.json"))
+            check(record["film"] == opening and record["film_sha256"] == files[opening]["sha256"] ==
+                  manifest["files"][opening]["sha256"] and record["shutter_s"] == camera["time_s"],
+                  "Opening film differs from its two registered trials")
 
 
 def square_judge_evidence(archive, files, data, photo):

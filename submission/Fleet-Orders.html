@@ -7869,9 +7869,9 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #fleetPanel .fleetOverview{color:#c5cdc8}
 .deliveryEdition #fleetRoster{gap:0;margin:8px 0 15px}
 .deliveryEdition #fleetRoster button{grid-template-columns:34px 1fr auto;min-height:44px;padding:9px 8px;border:0;border-bottom:1px solid #333637;border-radius:0;background:transparent;color:#eef0e9;font:550 13px/1.3 "Segoe UI",system-ui,sans-serif}
-.deliveryEdition #fleetRoster button:hover{background:#242628}
-.deliveryEdition #fleetRoster button[aria-pressed=true]{background:#2c2926;box-shadow:inset 3px 0 var(--orange);color:#fff8ef}
-.deliveryEdition #fleetRoster button b{font:650 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.015em}
+.deliveryEdition #fleetRoster button:hover{background:#26353d}
+.deliveryEdition #fleetRoster button[aria-pressed=true]{background:#34302b;box-shadow:inset 3px 0 var(--orange);color:#fff8ef}
+.deliveryEdition #fleetRoster button b{font:650 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.015em;border:1px solid currentColor;padding:3px 1px;text-align:center;border-radius:2px}
 .deliveryEdition #fleetRoster small{color:#b8bfba;font:500 11px/1.25 "Segoe UI",system-ui,sans-serif;text-align:right}
 .deliveryEdition #fleetRoster [data-fleet-eta]{color:#d9c8b6;font-variant-numeric:tabular-nums}
 .deliveryEdition #fleetRoster button:focus-visible{outline-offset:-2px}
@@ -7954,15 +7954,16 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 }
 @media(prefers-reduced-motion:reduce){.deliveryEdition *{scroll-behavior:auto!important}}
 
-.deliveryEdition>header{background:#101a21;border-bottom:1px solid #41535e}
+.deliveryEdition>header{background:#101a21;border-bottom:1px solid #41535e;box-shadow:inset 0 2px #f9b168}
 .deliveryEdition .brand b{background:var(--lw-accent);color:#241b0d}
-.deliveryEdition .fleetMast h1{color:#edf3f5}
+.deliveryEdition .fleetMast h1{color:#edf3f5;font-weight:650;letter-spacing:-.065em}
+.deliveryEdition .fleetMast .fleetDirections{color:#b7c8cf}
 .deliveryEdition .fleetTools,.deliveryEdition #deliveryDesk,.deliveryEdition #deliveryTour{background:#202d35}
 .deliveryEdition #deliveryTour{border-left-color:var(--lw-accent)}
 .deliveryEdition #deliveryForm select{background:#223039;border-color:#51636c}
 .deliveryEdition #deliverySend:not(:disabled){box-shadow:inset 0 -2px 0 #b57a32}
-.deliveryEdition .workspace{border-color:#485862;box-shadow:0 6px 28px #08111740}
-.deliveryEdition .fleetTools .modes [aria-pressed=true]{background:#3b505c;color:#f2f6f7}
+.deliveryEdition .workspace{border-color:#50626d;box-shadow:0 8px 30px #060e144d}
+.deliveryEdition .fleetTools .modes [aria-pressed=true]{background:#efb372;color:#181c1f;box-shadow:inset 0 -2px #995a32}
 .deliveryEdition #fleetPanel .fleetHeading{border-bottom-color:#475a64}
 .deliveryEdition #deliveryTotals{display:flex;margin:9px 0 14px;border-block:1px solid #42525c;padding:10px 0;gap:0}
 .deliveryEdition #deliveryTotals div{flex:1;display:flex;flex-direction:column-reverse;gap:4px;min-width:0;padding-inline:8px;border-left:1px solid #3a4b55}
@@ -7970,6 +7971,12 @@ body.deliveryEdition{--deck:#191b1c;--deep:#111213;--edge:#383b3c;--text:#f7f5ef
 .deliveryEdition #deliveryTotals dt{color:#bccbd1;font:500 12px/1.2 system-ui}
 .deliveryEdition #deliveryTotals dd{color:#f2f5f4;margin:0;font:600 24px/1 ui-monospace,Consolas,monospace}
 .deliveryEdition #deliveryTotals #shiftUnload{color:#ffbf70}
+.deliveryEdition #deliveryTotals #shiftMoving{color:#a4dcda}
+.deliveryEdition #deliveryTotals dd{font-variant-numeric:tabular-nums}
+.deliveryEdition #fleetRoster [data-fleet-eta]{color:#e0d5bf}
+.deliveryEdition #fleetRoster progress{accent-color:#9ed9d5}
+.deliveryEdition #fleetPanel .fleetHeading h2{letter-spacing:-.045em;font-weight:650}
+.deliveryEdition #deliveryTour{box-shadow:inset 3px 0 #ffba68}
 @media(max-width:640px){.deliveryEdition .fleetMast{flex-wrap:wrap}.deliveryEdition #fleetLaunch{max-width:100%;display:flex;align-items:center;flex-wrap:wrap}}
 
 .deliveryEdition #tourSpotlight {

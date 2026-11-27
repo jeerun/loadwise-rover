@@ -204,6 +204,15 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                     preview_path = camera+photo["file"]
                     files[preview_path] = (ROOT/preview_path).read_bytes()
                     need(digest(files[preview_path]) == photo["sha256"], "Incorrect landing camera for Bay B")
+                    from scripts.paired_pickup_film import FILM, RECEIPT, source as film_source
+                    film_record = json.loads(RECEIPT.read_bytes())
+                    story, _ = film_source()
+                    film_path = FILM.relative_to(ROOT).as_posix()
+                    opening = FILM.read_bytes()
+                    need(all(film_record.get(key) == value for key, value in story.items()) and
+                         film_record["film"] == film_path and film_record["film_sha256"] == digest(opening)
+                         and film_record["film_bytes"] == len(opening), "Opening film differs from its paired trial records")
+                    files[film_path] = opening
             base="results/endurance-review/pallet-rack"
             allowed={base+"/rack.jpg",base+"/truck.js",base+"/slots/F-N2-L3-B5/reach.mp4",
                      base+"/slots/F-N2-L3-B5/stability.png"}
@@ -450,6 +459,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         # Loading the map or the landing never downloads these 5,000 paired observations.
         need(len(files[mobile_pick]) <= 1536*1024, "Unexpected paired transfer replay size")
         core_bytes -= len(files[mobile_pick])
+        need(len(opening) <= 1024*1024 and b'preload="none"' in files["index.html"],
+             "The optional opening film must stay under 1 MiB and load on demand")
+        core_bytes -= len(opening)
     if forklift_media:
         desk_bytes = len(files["submission/Shipping-Forklift.html"])
         need(desk_bytes <= 5*1024*1024 and sum(map(len,forklift_media.values())) <= (len(forklift_media)//2)*CAP,

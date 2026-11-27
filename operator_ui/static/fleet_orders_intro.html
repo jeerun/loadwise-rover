@@ -1,4 +1,4 @@
-<a class="skip-controls" id="skipControls" href="#dispatchFleet">Skip to factory controls</a>
+<a class="skip-controls" id="skipControls" href="#pairedOpening">Skip to the forklift comparison</a>
 <header>
   <a class="wordmark" href="#title" aria-label="LoadWise Rover home"><span class="mark" aria-hidden="true">///</span>LoadWise Rover</a>
   <nav class="topnav" aria-label="Factory tools">
@@ -8,16 +8,36 @@
     <a href="#shipping">Gate replay</a>
   </nav>
 </header>
-<main><section class="front" aria-labelledby="title">
+<main>
+<section class="paired-study" aria-labelledby="title">
+  <div class="paired-story">
+    <p class="eyebrow">Shipping floor <span>/</span> Two-truck pickup</p>
+    <h1 id="title" tabindex="-1">One pallet is <em>off center.</em></h1>
+    <p class="paired-question">Truck B’s pallet is 72 cm to the side. Can Truck A still finish its delivery?</p>
+    <div class="paired-actions">
+      <a class="primary" id="pairedOpening" href="submission/Twin-Mobile-Pick.html?case=offset">Compare the two pickups</a>
+      <a id="dispatchFleet" href="Fleet-Orders.html">Open factory map</a>
+    </div>
+  </div>
+  <figure class="paired-camera">
+    <video controls playsinline preload="none" width="1440" height="810" id="pairedFilm"
+      poster="results/endurance-review/twin-mobile-pick/native-offset/review.jpg"
+      src="submission/Paired-Pickup.mp4" aria-label="Recorded forklift comparison. Truck A carries its pallet while truck B holds.">
+      <a href="submission/Paired-Pickup.mp4">Watch the recorded comparison</a>
+    </video>
+    <figcaption><strong>Recorded simulation</strong><span>QNX 8.0 virtual machine · Gazebo motion</span></figcaption>
+  </figure>
+</section>
+<section class="front" aria-labelledby="floorToolsTitle">
   <div class="intro">
     <p class="eyebrow">Transfer Court <span>/</span> Operations</p>
-    <h1 id="title" tabindex="-1">Factory <em>dispatch</em></h1>
+    <h2 id="floorToolsTitle">Factory <em>dispatch</em></h2>
     <p class="introText">Choose a load and its destination. Track the truck, check its arrival time and release the load at the receiver.</p>
     <div class="actions">
-      <a class="primary" id="dispatchFleet" href="Fleet-Orders.html">Open factory map</a>
+      <a class="primary" id="factoryTour" href="submission/Fleet-Orders.html?tour=1">Take a tour</a>
       <a class="secondary" id="sendCarrier" href="submission/Factory-Square.html?camera=onboard-front#drive">Drive a carrier</a>
     </div>
-    <p class="railLink"><a id="factoryTour" href="submission/Fleet-Orders.html?tour=1">Take a tour</a><a class="secondary" id="groundFreight" href="Ground-Freight.html">Follow the 120 kg floor transfer</a></p>
+    <p class="railLink"><a class="secondary" id="groundFreight" href="Ground-Freight.html">Follow the 120 kg floor transfer</a></p>
     <p class="basis">Fleet snapshots&nbsp; <a href="results/endurance-review/factory-square/fleet/desktop.jpg">3D floor</a> · <a href="results/endurance-review/factory-square/fleet/desktop-plan.jpg">2D route plan</a> · <a href="Shipping-Turn-Evidence.html">Lift stability charts</a></p>
   </div>
   <figure class="photo">

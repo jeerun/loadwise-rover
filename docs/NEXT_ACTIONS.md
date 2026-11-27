@@ -1,5 +1,7 @@
 # Next executable work
 
+Have a new operator open the public entrance on a physical phone. Use the 30-second observation in the judge guide to see whether they can identify what each forklift does with the displaced pallet. Record the participant's own answer separately from the browser measurements. [First-visit protocol](JUDGES.md)
+
 To extend the high-lift evidence beyond the centered 12 kg carton and level floor, register the carton mass and offset, floor grade, approach speed and braking request before a new physical run. Measure individual tire reactions, wheel clearance, body tilt and pallet motion. The browser shift exports declared carton weights and its own handling times. [Existing matched turn and braking observations](../results/endurance-v2/shipping-loaded-turn/README.md)
 
 For the addressed Shipping F workflow, have a first-time operator select a bay from the map, clear it to a stand and store a different carton there. Record whether they can find the destination tier and tell the carton ID from its current address. The remaining physical validation is a continuous cross-bay put-away with alignment, support contact and fork withdrawal at the destination shelf. [Open the rack workcell](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html?rack=F-N2-L3-B5)

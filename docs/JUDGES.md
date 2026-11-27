@@ -1,5 +1,16 @@
 # Judge’s guide · Robotics & Medical
 
+Open the factory entrance and select the two-truck comparison. At 7.20 seconds, look at the pallets under each truck's forks, then switch to the aligned run at the same instant. Each image comes from its own Gazebo recording and native QNX command journal. [Factory entrance](https://loadwise-factory-drive.biggersole5.chatgpt.site/) · [Open the matched comparison directly](../submission/Twin-Mobile-Pick.html?case=offset)
+
+<details>
+<summary>Moderator’s 30-second first-visit check</summary>
+
+Invite five people who have never used LoadWise to try the public entrance individually. Include someone on a physical phone. Open the homepage at the top in a fresh browser session with the first image visible. Ask **“One pallet is out of place. Show me what happens to each truck and tell me why.”** Start the timer and give them up to 30 seconds to explore. Keep the answer, controls and links below out of sight.
+
+Count a success when the participant opens the recorded comparison unaided and explains that A continues carrying while B holds because its pallet is off the fork line. Record the device/browser, first action, elapsed seconds, what they said and where they got stuck. Use `timeout`, `partial` or `assisted` when applicable. After the timer, ask what they expected to happen. Report the five individual results alongside the count so the next edit targets an observed misunderstanding. **Human testing is pending.** The scripted viewport checks measure whether the controls work and the result is visible. [Staged Chrome check](../results/endurance-review/twin-mobile-pick/first-visit/offline/browser.json) · [Public Chrome check and screenshot hashes](../results/endurance-review/twin-mobile-pick/first-visit/online/browser.json)
+
+</details>
+
 Choose **Take a tour** at the entrance to issue two ground-vehicle orders yourself. Watch the two arrivals and use **Place pallet** at the receiver you want to unload first. After both forklifts have orders, **What if one pallet is misaligned?** opens a separate recorded experiment while the shift stays open. At the same 7.20 s shutter, Truck A is carrying a pallet in both trials. Switching to **Pallet B displaced** shows B holding with empty tines. The floor map uses stored QNX route grants. The separate experiment used one native QNX program to command both moving forklifts every 10 ms of simulated time. [Guided operator shift](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Orders.html?tour=1) · [Paired transfer](../submission/Twin-Mobile-Pick.html?case=offset)
 
 **Can the truck turn with the forks raised?** Open **Lift stability charts** at the factory entrance. In **Wheel loads**, compare the inside tires through the same 15–60° segment. In **QNX turn hold**, select **Start high** and inspect the first grant at 13.72 s. In **Braking contact**, compare the two timestep traces around 5.78 s. **Independent Gazebo repeats** lists three fresh physical runs. Each force, command and wheel gap links back to its source. [Interactive charts](../submission/Shipping-Turn-Evidence.html) · [Reproduction records](../results/endurance-v2/shipping-loaded-turn/recheck-20261127/report.json)

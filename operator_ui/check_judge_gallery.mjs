@@ -67,7 +67,7 @@ async function checkSaved(){
       const header=entry.indexOf('<header><a class="wordmark"'), gate=entry.indexOf('<section class="replay" id="shipping"');
       assert.ok(header>0&&gate>header);
       entry=entry.slice(0,header)+intro.replace("<!-- registered camera controls -->",()=>controls[1])+"\n"+showroom+"\n"+entry.slice(gate);
-      if (showroom.includes("pairedStudyTitle")) entry=entry.replace('<section class="replay railStory"', '<details class="railOption"><summary>Explore the fixed-route rail study</summary><section class="replay railStory"')
+      if (intro.includes('id="pairedFilm"')||showroom.includes("pairedStudyTitle")) entry=entry.replace('<section class="replay railStory"', '<details class="railOption"><summary>Explore the fixed-route rail study</summary><section class="replay railStory"')
         .replace('</figure></section></main>','</figure></section></details></main>');
     }
     entry=entry.replace(/href="([A-Za-z-]+\.html(?:#[A-Za-z-]+)?)"/g,'href="submission/$1"');
@@ -88,7 +88,7 @@ async function checkSaved(){
       assert.equal(r.ground_page_sha256,manifest.shared_page_application_sha256[r.ground_href]);
     }
     assert.equal(r.landing_actions.home,"#title");
-    assert.deepEqual(r.landing_actions.keyboard,["skipControls","dispatchFleet","sendCarrier"]);
+    assert.deepEqual(r.landing_actions.keyboard,["skipControls","pairedOpening","dispatchFleet"]);
     assert.equal(r.landing_actions.clip,rel+"driver-gallery/onboard-drive.mp4");
     assert.equal(r.landing_actions.clip_sha256,manifest.files[r.landing_actions.clip].sha256);
     assert.equal(r.landing_actions.all_phone_nav_visible,true);
@@ -221,12 +221,12 @@ if(!args.includes("--check")){
       for(const [name,n] of [["Tab",9],["Enter",13],["Tab",9]]){
         await key(name,n);keyboard.push(await evaluate("document.activeElement.id"));
       }
-      assert.deepEqual(keyboard,["skipControls","dispatchFleet","sendCarrier"],"Primary actions must precede the camera gallery");
+      assert.deepEqual(keyboard,["skipControls","pairedOpening","dispatchFleet"],"Recorded comparison and map must precede the gallery");
       const {home,clip}=await evaluate("({home:document.querySelector('.wordmark').getAttribute('href'),clip:document.getElementById('watchOnboard').getAttribute('href')})");
       const movie=await fetch(origin+"/"+clip);assert.equal(movie.status,200);
       proof.landing_actions={home,clip,keyboard,clip_sha256:sha(Buffer.from(await movie.arrayBuffer()))};
       if(members.has("submission/Twin-Mobile-Pick.html")){
-        const {tour,pair,preview}=await evaluate("({tour:factoryTour.getAttribute('href'),pair:document.querySelector('.paired-study a').getAttribute('href'),preview:document.querySelector('.paired-study img').getAttribute('src')})");
+        const {tour,pair,preview}=await evaluate("({tour:factoryTour.getAttribute('href'),pair:pairedOpening.getAttribute('href'),preview:pairedFilm.getAttribute('poster')})");
         assert.equal(tour,"submission/Fleet-Orders.html?tour=1");assert.equal(pair,"submission/Twin-Mobile-Pick.html?case=offset");
         const previewBytes=Buffer.from(await (await fetch(origin+"/"+preview)).arrayBuffer());
         assert.deepEqual(jpegSize(previewBytes),[1440,810]);
@@ -322,11 +322,11 @@ if(!args.includes("--check")){
       proof.rail_film={movie_sha256:sha(movie),poster_sha256:sha(poster),...meta,source_frame_count:film.frame_count};
     }
     if(standalone.includes('id="dispatchFleet"')){
-      proof.fleet_href=await evaluate("document.querySelector('.actions .primary').getAttribute('href')");
+      proof.fleet_href=await evaluate("document.querySelector('#dispatchFleet').getAttribute('href')");
       if(proof.fleet_entry==="orders"){
         assert.equal(proof.fleet_href,"submission/Fleet-Orders.html");
-        assert.equal(await evaluate("document.querySelector('h1').textContent"),"Factory dispatch");
-        assert.match(await evaluate("document.querySelector('.actions .primary').innerText"),/^Open factory map/);
+        assert.equal(await evaluate("document.querySelector('h1').textContent"),"One pallet is off center.");
+        assert.match(await evaluate("document.getElementById('dispatchFleet').innerText"),/^Open factory map/);
       }
       if(["submission/Fleet-Dispatch.html","submission/Pallet-Fleet.html","submission/Fleet-Orders.html"].includes(proof.fleet_href)){
         const response=await fetch(origin+"/"+proof.fleet_href);
