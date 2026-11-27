@@ -1,0 +1,276 @@
+{
+  "schema": "loadwise-twin-mobile-pick/audit-1",
+  "plan_sha256": "a17daf28198b0920d86a899047baa22b5a3119945bd03286b125702167774cce",
+  "acceptance_sha256": "dd78d5d0af2afdd8455229af32efe4b5ae09897446ab7bd80b18fea812534808",
+  "cases": {
+    "native": {
+      "run_id": "twin-mobile-5bf543319a7f46cd",
+      "mode": "QNX",
+      "case": "aligned",
+      "physics_step_s": 0.001,
+      "simulated_duration_s": 25.0,
+      "source_samples": 2500,
+      "physics_steps": 25000,
+      "world_sha256": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+      "controller_sha256": "b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4",
+      "lanes": {
+        "a": {
+          "terminal_phase": "PARKED",
+          "approach_m": 0.6099037151792256,
+          "peak_clearance_m": 0.18139262658803706,
+          "loaded_reverse_m": 0.8090841702261511,
+          "pallet_travel_m": 0.8065972616699268,
+          "terminal_pallet_xy_m": [
+            0.49340273833007325,
+            -1.5000000000156102
+          ],
+          "maximum_pallet_displacement_xy_m": 0.8065972616699271,
+          "maximum_base_displacement_xy_m": 0.850001624003204,
+          "maximum_drive_effort_n": 131.04170674663735,
+          "maximum_mast_effort_n": 502.35312663103963,
+          "decision_counts": {
+            "CHECK": 29,
+            "APPROACH": 346,
+            "LIFT": 145,
+            "CARRY": 437,
+            "LOWER": 142,
+            "WITHDRAW": 365,
+            "PARKED": 1036
+          },
+          "phase_start_s": {
+            "CHECK": 0.01,
+            "APPROACH": 0.3,
+            "LIFT": 3.7600000000000002,
+            "CARRY": 5.21,
+            "LOWER": 9.58,
+            "WITHDRAW": 11.0,
+            "PARKED": 14.65
+          },
+          "supported_slip_xy_m": 7.854936701079396e-10,
+          "terminal_receiver_error_m": 0.0034027383300731517,
+          "withdrawal_after_setdown_m": 0.6500723456750463,
+          "final_tine_gap_m": 0.16090234090774452
+        },
+        "b": {
+          "terminal_phase": "PARKED",
+          "approach_m": 0.6099037152254597,
+          "peak_clearance_m": 0.1813926265880372,
+          "loaded_reverse_m": 0.8090841702726252,
+          "pallet_travel_m": 0.8065972632566529,
+          "terminal_pallet_xy_m": [
+            0.4934027367433471,
+            1.5000000000154043
+          ],
+          "maximum_pallet_displacement_xy_m": 0.8065972632566532,
+          "maximum_base_displacement_xy_m": 0.8500016240032039,
+          "maximum_drive_effort_n": 131.04170650307722,
+          "maximum_mast_effort_n": 502.3531266344432,
+          "decision_counts": {
+            "CHECK": 29,
+            "APPROACH": 346,
+            "LIFT": 145,
+            "CARRY": 437,
+            "LOWER": 142,
+            "WITHDRAW": 365,
+            "PARKED": 1036
+          },
+          "phase_start_s": {
+            "CHECK": 0.01,
+            "APPROACH": 0.3,
+            "LIFT": 3.7600000000000002,
+            "CARRY": 5.21,
+            "LOWER": 9.58,
+            "WITHDRAW": 11.0,
+            "PARKED": 14.65
+          },
+          "supported_slip_xy_m": 7.854896733050509e-10,
+          "terminal_receiver_error_m": 0.0034027367433470124,
+          "withdrawal_after_setdown_m": 0.6500723456750221,
+          "final_tine_gap_m": 0.1609023393211364
+        }
+      },
+      "simultaneous_loaded_reverse_s": 4.58,
+      "retained_solver_packets": 5275
+    },
+    "native-offset": {
+      "run_id": "twin-mobile-62a9b5eb41209fd4",
+      "mode": "QNX",
+      "case": "offset-b",
+      "physics_step_s": 0.001,
+      "simulated_duration_s": 25.0,
+      "source_samples": 2500,
+      "physics_steps": 25000,
+      "world_sha256": "ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4",
+      "controller_sha256": "b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4",
+      "lanes": {
+        "a": {
+          "terminal_phase": "PARKED",
+          "approach_m": 0.6099037151792256,
+          "peak_clearance_m": 0.18139262658803706,
+          "loaded_reverse_m": 0.809084170226151,
+          "pallet_travel_m": 0.8065972616699268,
+          "terminal_pallet_xy_m": [
+            0.49340273833007314,
+            -1.50000000001561
+          ],
+          "maximum_pallet_displacement_xy_m": 0.8065972616699272,
+          "maximum_base_displacement_xy_m": 0.850001624003204,
+          "maximum_drive_effort_n": 131.04170674663732,
+          "maximum_mast_effort_n": 502.35312663103963,
+          "decision_counts": {
+            "CHECK": 29,
+            "APPROACH": 346,
+            "LIFT": 145,
+            "CARRY": 437,
+            "LOWER": 142,
+            "WITHDRAW": 365,
+            "PARKED": 1036
+          },
+          "phase_start_s": {
+            "CHECK": 0.01,
+            "APPROACH": 0.3,
+            "LIFT": 3.7600000000000002,
+            "CARRY": 5.21,
+            "LOWER": 9.58,
+            "WITHDRAW": 11.0,
+            "PARKED": 14.65
+          },
+          "supported_slip_xy_m": 7.854935590856666e-10,
+          "terminal_receiver_error_m": 0.0034027383300730407,
+          "withdrawal_after_setdown_m": 0.6500723456750462,
+          "final_tine_gap_m": 0.1609023409077443
+        },
+        "b": {
+          "terminal_phase": "OFFSET_HOLD",
+          "approach_m": 0.00026707623410419137,
+          "peak_clearance_m": 0.00046063425,
+          "loaded_reverse_m": 0.0,
+          "pallet_travel_m": 0.0,
+          "terminal_pallet_xy_m": [
+            1.3,
+            2.2199999999999998
+          ],
+          "maximum_pallet_displacement_xy_m": 0.0,
+          "maximum_base_displacement_xy_m": 0.0003425680811557508,
+          "maximum_drive_effort_n": 11.563168531887525,
+          "maximum_mast_effort_n": 58.83990000051144,
+          "decision_counts": {
+            "OFFSET_HOLD": 2500
+          },
+          "phase_start_s": {
+            "OFFSET_HOLD": 0.01
+          }
+        }
+      },
+      "simultaneous_loaded_reverse_s": 0.0,
+      "retained_solver_packets": 3955
+    },
+    "host-2ms": {
+      "run_id": "twin-mobile-edf2bc4ccc30a553",
+      "mode": "HOST",
+      "case": "aligned",
+      "physics_step_s": 0.002,
+      "simulated_duration_s": 25.0,
+      "source_samples": 2500,
+      "physics_steps": 12500,
+      "world_sha256": "e1f635a4815258ae6454891cd20a47fe7c793da6771075cfa6f9ba6bb1276400",
+      "controller_sha256": "9ba9715e23475029064d21a52a9c7a782063f8c2fdc649dd970fb2f7c4d5298b",
+      "lanes": {
+        "a": {
+          "terminal_phase": "PARKED",
+          "approach_m": 0.6098905643461655,
+          "peak_clearance_m": 0.18134427569848385,
+          "loaded_reverse_m": 0.80908843082757,
+          "pallet_travel_m": 0.8065762941884225,
+          "terminal_pallet_xy_m": [
+            0.4934237058115776,
+            -1.4999999999947333
+          ],
+          "maximum_pallet_displacement_xy_m": 0.8065762941884238,
+          "maximum_base_displacement_xy_m": 0.8500010893320793,
+          "maximum_drive_effort_n": 131.07015116895963,
+          "maximum_mast_effort_n": 502.03305135651686,
+          "decision_counts": {
+            "CHECK": 29,
+            "APPROACH": 346,
+            "LIFT": 145,
+            "CARRY": 438,
+            "LOWER": 142,
+            "WITHDRAW": 365,
+            "PARKED": 1035
+          },
+          "phase_start_s": {
+            "CHECK": 0.01,
+            "APPROACH": 0.3,
+            "LIFT": 3.7600000000000002,
+            "CARRY": 5.21,
+            "LOWER": 9.59,
+            "WITHDRAW": 11.01,
+            "PARKED": 14.66
+          },
+          "supported_slip_xy_m": 1.5063478242538508e-09,
+          "terminal_receiver_error_m": 0.003423705811577471,
+          "withdrawal_after_setdown_m": 0.6500728698391638,
+          "final_tine_gap_m": 0.1609237904083607
+        },
+        "b": {
+          "terminal_phase": "PARKED",
+          "approach_m": 0.60989056433096,
+          "peak_clearance_m": 0.1813442756984835,
+          "loaded_reverse_m": 0.8090884308123198,
+          "pallet_travel_m": 0.806576293756952,
+          "terminal_pallet_xy_m": [
+            0.4934237062430481,
+            1.4999999998978677
+          ],
+          "maximum_pallet_displacement_xy_m": 0.8065762937569534,
+          "maximum_base_displacement_xy_m": 0.8500010893320784,
+          "maximum_drive_effort_n": 131.07015124026432,
+          "maximum_mast_effort_n": 502.03305135651675,
+          "decision_counts": {
+            "CHECK": 29,
+            "APPROACH": 346,
+            "LIFT": 145,
+            "CARRY": 438,
+            "LOWER": 142,
+            "WITHDRAW": 365,
+            "PARKED": 1035
+          },
+          "phase_start_s": {
+            "CHECK": 0.01,
+            "APPROACH": 0.3,
+            "LIFT": 3.7600000000000002,
+            "CARRY": 5.21,
+            "LOWER": 9.59,
+            "WITHDRAW": 11.01,
+            "PARKED": 14.66
+          },
+          "supported_slip_xy_m": 1.5063470470977342e-09,
+          "terminal_receiver_error_m": 0.0034237062430479987,
+          "withdrawal_after_setdown_m": 0.6500728698391685,
+          "final_tine_gap_m": 0.16092379082211467
+        }
+      },
+      "simultaneous_loaded_reverse_s": 4.58,
+      "retained_solver_packets": 5282
+    }
+  },
+  "rejected_mutations": [
+    {
+      "mutation": "crossed bay decisions",
+      "reason": "Native per-bay motion phase"
+    },
+    {
+      "mutation": "frozen free load",
+      "reason": "a observation joined to measured truck and free pallet"
+    },
+    {
+      "mutation": "missing solver packets",
+      "reason": "Causal solver receipt prefix"
+    },
+    {
+      "mutation": "unapplied wheel effort",
+      "reason": "Native decision mapped to four wheels, mast and steering"
+    }
+  ]
+}

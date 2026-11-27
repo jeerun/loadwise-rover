@@ -1,0 +1,78 @@
+{
+  "schema": "loadwise-twin-mobile-pick/trial-1",
+  "case": "aligned",
+  "run_id": "twin-mobile-5bf543319a7f46cd",
+  "mode": "QNX",
+  "engine": "Gazebo Sim 8 / DART",
+  "step_s": 0.001,
+  "control_s": 0.01,
+  "samples": 2500,
+  "physics_steps": 25000,
+  "contact_packets": 5275,
+  "received_contact_packets": 52235,
+  "contact_retention": "First positive raw packet per collision set per control-period simulation bucket",
+  "world_sha256": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+  "plan_sha256": "a17daf28198b0920d86a899047baa22b5a3119945bd03286b125702167774cce",
+  "acceptance_sha256": "dd78d5d0af2afdd8455229af32efe4b5ae09897446ab7bd80b18fea812534808",
+  "source_sha256_lf": {
+    "gazebo_bridge/twin_mobile_pick.py": "4f795967b18ae04e312513a5a689e6f9656fccf06106fdddbd9a2b654c2dd729",
+    "gazebo_bridge/twin_mobile_world.py": "740a20726f7569baa7c1290d1c6b86aa846bea2d0c8d085ff204943de0d63869",
+    "gazebo_bridge/twin_forklift_world.py": "659c7fb4b98a2f9633ee70af5bd208bcfe6b37030908b0a568202a4dfc5d7d2c",
+    "results/endurance-v2/twin-forklift/plan.json": "a71cc38d07b4fa5b77572578ea9651fe3b2bf9c1c85c60ac22eee2feb52d8475",
+    "sim/forklift_world.py": "517e811a1acaf0694dc696b6c5c573c87fb53bcdec0a7d2a9f6a92fd4c006915",
+    "sim/gazebo_world.py": "993afd787fecf1e0df706c5c1981d77e4cc67252617694e1e0ff098fc49e9da0",
+    "sim/parameters.py": "ec163b84366d388dcc767e9459be367a7b349009f3df5778cb0f3e01907c4a9e",
+    "sim/profiles.json": "915fb4d9c58e25ec708a16aa516bdfb7ea0660cc4b62834095c06e28c8b87810",
+    "sim/scout_world.py": "a08310a2def5ad363686198a3d878f7b5c19d54fd2ba929f93c35afe59dcedcb",
+    "gazebo_bridge/mission.py": "6c6616a1cc4f2144d461b543a861ea178f6b471aba01988ee6aa99f8c7d66ae5",
+    "gazebo_bridge/forklift_trial.py": "8810fc6bca979f8092f9f73b8445aee6bf55aca4adc08c0499cd9f57f136dce0",
+    "gazebo_bridge/leveling_trial.py": "3d8e537758459920a4d28c9c7b54398eb9cf1ffc9dbd26b88dc79501820f18bc",
+    "gazebo_bridge/crossing_contacts.py": "ebd76609dd42c144f4bd7e18e4bb3d4e5550779e27e306ecd992838f0f027920",
+    "gazebo_bridge/mixed_floor.py": "293bb890b9a8b2bce7d2ba59fe6f7d27f804a61d06d6bf1c85704dd5435680ee",
+    "runtime/twin_mobile_pick.cpp": "c0687ab956daacc86081c44f728d6acfa2ad114e36be49b41db4c1a580956479",
+    "runtime/twin_mobile_pick.py": "fb88cd9545a0b7f8ce28ad0c3ca334da61a694a5e509d7ea99e0a42aa9b72cdd"
+  },
+  "mass_readback_kg": {
+    "forklift_a": {
+      "base": 17.32,
+      "knuckle_fl": 0.05,
+      "wheel_fl": 0.12,
+      "knuckle_fr": 0.05,
+      "wheel_fr": 0.12,
+      "knuckle_rl": 0.05,
+      "wheel_rl": 0.12,
+      "knuckle_rr": 0.05,
+      "wheel_rr": 0.12,
+      "mast_assembly": 32.0,
+      "fork": 6.0
+    },
+    "pallet_a": {
+      "load": 33.0
+    },
+    "forklift_b": {
+      "base": 17.32,
+      "knuckle_fl": 0.05,
+      "wheel_fl": 0.12,
+      "knuckle_fr": 0.05,
+      "wheel_fr": 0.12,
+      "knuckle_rl": 0.05,
+      "wheel_rl": 0.12,
+      "knuckle_rr": 0.05,
+      "wheel_rr": 0.12,
+      "mast_assembly": 32.0,
+      "fork": 6.0
+    },
+    "pallet_b": {
+      "load": 33.0
+    }
+  },
+  "files": {
+    "actuation.json.gz": "03ee197a4ff727a685bd2aac10bb42a5eabebd5380f0de5ca74d52e0b34bbde8",
+    "contact-packets.json.gz": "1c6385a7164b4ffd85127a5478a9f851638f883adce40d519dac7f0edc7c65b7",
+    "native.json": "488269e959b9e7a160445de58e9aa1d9d06a85cea383c9c016e44320fff61389",
+    "poses.json.gz": "614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309",
+    "trace.csv": "08bff7fba0bceb5a337632db58bcddb8fe344edbf9a682e9f98f1208b49cce34",
+    "wire.json.gz": "113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe",
+    "world.sdf": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064"
+  }
+}

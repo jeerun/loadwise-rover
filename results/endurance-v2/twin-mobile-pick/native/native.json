@@ -1,0 +1,47 @@
+{
+  "schema": "loadwise-twin-mobile-pick/controller-1",
+  "mode": "QNX",
+  "run_id": "twin-mobile-5bf543319a7f46cd",
+  "world_sha256": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+  "build": {
+    "target": "QNX x86_64",
+    "elf_sha256": "b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4",
+    "compiler": "Toolchain:  gcc\tVersion:  12.2.0\t",
+    "flags": [
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/twin-mobile-pick-qnx",
+      "runtime/twin_mobile_pick.cpp",
+      "-o",
+      "build/twin-mobile-pick-qnx/twin_mobile_pick"
+    ],
+    "source_sha256_lf": "c0687ab956daacc86081c44f728d6acfa2ad114e36be49b41db4c1a580956479",
+    "plan_sha256": "a17daf28198b0920d86a899047baa22b5a3119945bd03286b125702167774cce",
+    "world_hashes": [
+      "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+      "ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4",
+      "e1f635a4815258ae6454891cd20a47fe7c793da6771075cfa6f9ba6bb1276400",
+      "24cea7c1eb52785eda44948f75264eadca07dfbe8b537bad9eec2d1a10482693"
+    ],
+    "header_sha256": "ce73367d5ef65607fea7174d2c4b1848fcaf2ad5321b2e4c4629d9f4c54809f0"
+  },
+  "guest_identity": {
+    "system": "QNX",
+    "release": "8.0.0",
+    "machine": "x86pc",
+    "processor": "x86_64"
+  },
+  "guest_elf_sha256": "b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4",
+  "proof_sha256": "56d9bfc432609d5bef2d857467cab1e642910bdbc4ff298b5c36fecea8ec9e8c",
+  "wrong_world_exit": 6,
+  "invalid_pair_exit": 3,
+  "ready": "LWTM1 READY twin-mobile-5bf543319a7f46cd 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064 188723223",
+  "pid": 188723223,
+  "end": "LWTM1 END twin-mobile-5bf543319a7f46cd 2500",
+  "status": "complete"
+}

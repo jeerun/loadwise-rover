@@ -1,0 +1,183 @@
+{
+  "schema": "loadwise-twin-mobile-shutter/1",
+  "case": "native",
+  "run_id": "twin-mobile-5bf543319a7f46cd",
+  "seq": 720,
+  "time_s": 7.2,
+  "common_reverse_seq_interval": [
+    527,
+    914
+  ],
+  "command": "LWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634",
+  "source_files": {
+    "world.sdf": "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+    "poses.json.gz": "614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309",
+    "trace.csv": "08bff7fba0bceb5a337632db58bcddb8fe344edbf9a682e9f98f1208b49cce34",
+    "native.json": "488269e959b9e7a160445de58e9aa1d9d06a85cea383c9c016e44320fff61389",
+    "wire.json.gz": "113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe",
+    "trial.json": "d118527eb073fe8729dd3dbde8ad10b2bafee06fc57e7f68ee782809a0236fec",
+    "../report.json": "c7a8134db0e5e36d2140535c9b289f1a67675735c8f7b3f43b9b78781ff1c9a9"
+  },
+  "pose_sha256": "8d27656c7b0549026ddf91910aca01765e053487281d317a69a255f37922c182",
+  "phases": {
+    "a": "CARRY",
+    "b": "CARRY"
+  },
+  "pallet_clearances_m": {
+    "a": 0.17799991341481625,
+    "b": 0.17799991341481647
+  },
+  "code_sha256_lf": {
+    "isaac_bridge/capture_twin_forklift.py": "6adacca7f56063a10fa6b81bf8389a06f5f9d692dd1415bf9b5b8447f5380468",
+    "isaac_bridge/forklift_casting.py": "197d287d6ffcc1bacacfbe3f62e5f29bd4beede18dcc9bc70a595607d3e1c57e",
+    "isaac_bridge/mixed_floor_studio.py": "3bf0b8455c4efcb0713dab9d478585ad0faf210ba1eb3bccb00de91271cd7db5",
+    "isaac_bridge/industrial_gallery.py": "1024a96c2786e35bdfce2aef3314e375967cd4122cf657e4763fc570122d3d95",
+    "isaac_bridge/industrial_racks.py": "7555e0f1e8553927d474daa72b2641224ce885195ab07b9d22b77f8da05ab4bd",
+    "isaac_bridge/finish.py": "d5e7d7df42840535528678b5f3159bac313970f37f65937e1ac8a1bd7c7a1833",
+    "isaac_bridge/studio_atlas.py": "7cba39067c2fe0b60a11b1a98d20efbfc8047483fec9f35dca04ec03c55a28f1",
+    "isaac_bridge/product_motion.py": "98cafa252e0f7bd89a8c9cb99efe82fca4c2cc72bedfe3c2aec23c0e6f86b07d",
+    "isaac_bridge/carrier_bodywork.py": "af546fdfa8fb416aaae80c4aba51ba243e5e5a2c4a73e220e36db98a7e304d6d",
+    "isaac_bridge/endurance_vehicle.py": "3b5c6a4be36d892391598867f3bcbc88ee6d75f00cb631576d13a2e7e3b6b649",
+    "isaac_bridge/industrial_vehicle.py": "0add6aa924c8ba9052a91964526352ae799a84db83a17fdc6dd379d109f59840",
+    "isaac_bridge/capture_twin_mobile_pick.py": "49eb811e21b1d88c199948f7db8d5c98d45c747b0addd14a861548148cadf80d"
+  },
+  "asset_sha256": {
+    "results/lift-height-review/fork-skin-07.json.gz": "bafe1e7827d8f3de679bfe8be577992c64c79c07d76630f00445f22c489c96c9",
+    "results/vehicle-atlas/atlas.json": "447a5d540bbf491a7dc57ad32c6e88563f6c2d7419488bbb9908f22cfe450deb",
+    "results/forklift/qnx-low/poses.json.gz": "2ba594e8dd5099b3f583bf1c078ef93c4f702db3015d5ebab0cf59ad68294c46",
+    "operator_ui/static/studio-assets.json.gz": "a937ed1d979dc9bb4b2a3358b1100909a2ee037375491ad96728909230e06c4f",
+    "assets/factory-optics/concrete_floor_02_diff_1k.jpg": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+    "assets/factory-optics/concrete_floor_02_nor_gl_1k.jpg": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"
+  },
+  "actors": {
+    "forklift_a": {
+      "base_link": "base",
+      "base_xyz_m": [
+        0.20412812117713394,
+        -1.4999999999954148,
+        -2.2874993647909592e-08
+      ],
+      "link_count": 11,
+      "image_bounds_uv": [
+        [
+          0.13328972126742422,
+          0.3268281520200902
+        ],
+        [
+          0.36007614810709754,
+          0.7775991040344925
+        ]
+      ]
+    },
+    "pallet_a": {
+      "base_link": "load",
+      "base_xyz_m": [
+        0.8974563727244753,
+        -1.5000000000078333,
+        0.17799992649615862
+      ],
+      "link_count": 1,
+      "image_bounds_uv": [
+        [
+          0.20006801724302786,
+          0.5480800065333375
+        ],
+        [
+          0.36522505003065886,
+          0.7493839390130923
+        ]
+      ]
+    },
+    "forklift_b": {
+      "base_link": "base",
+      "base_xyz_m": [
+        0.20412812116008572,
+        1.499999999994893,
+        -2.2874993639397775e-08
+      ],
+      "link_count": 11,
+      "image_bounds_uv": [
+        [
+          0.5948407295080684,
+          0.27342679251890345
+        ],
+        [
+          0.8240660109312864,
+          0.5730103040718237
+        ]
+      ]
+    },
+    "pallet_b": {
+      "base_link": "load",
+      "base_xyz_m": [
+        0.8974563711207266,
+        1.5000000000077203,
+        0.1779999264961588
+      ],
+      "link_count": 1,
+      "image_bounds_uv": [
+        [
+          0.7038875306931165,
+          0.421078465490207
+        ],
+        [
+          0.820678979508988,
+          0.5386644462518599
+        ]
+      ]
+    }
+  },
+  "maximum_transform_error": 8.881784197001252e-16,
+  "lens": {
+    "eye_m": [
+      4.19,
+      -2.9,
+      1.4
+    ],
+    "aim_m": [
+      0.44,
+      -0.08,
+      0.36
+    ],
+    "focal_mm": 33.0,
+    "aperture_mm": [
+      36.0,
+      20.25
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5080, 596.49",
+  "renderer": "Isaac Sim 6.2 RTX PathTracing",
+  "settings": {
+    "rendermode": "PathTracing",
+    "post/tonemap/op": 4,
+    "post/tonemap/filmIso": 200.0,
+    "post/tonemap/whitepoint": 6300.0,
+    "post/aa/op": 0,
+    "post/dof/enabled": false,
+    "post/motionblur/enabled": false,
+    "pathtracing/totalSpp": 160,
+    "pathtracing/spp": 8,
+    "pathtracing/maxBounces": 7,
+    "pathtracing/optixDenoiser/enabled": true
+  },
+  "scope": "Recorded Gazebo link transforms and native commands. Scenery and lighting are visual.",
+  "view": {
+    "file": "transfer.jpg",
+    "sha256": "958a40ae3d3b675e8cef201410daf1cc34432352d1ef1347d9effffc3e4cb4df",
+    "width": 3840,
+    "height": 2160,
+    "rgb_mean": [
+      126.82375771604939,
+      112.94030092592592,
+      92.5796450617284
+    ],
+    "rgb_std": 48.92432724122741
+  },
+  "web_view": {
+    "file": "review.jpg",
+    "sha256": "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
+    "width": 1440,
+    "height": 810,
+    "source_sha256": "958a40ae3d3b675e8cef201410daf1cc34432352d1ef1347d9effffc3e4cb4df"
+  }
+}

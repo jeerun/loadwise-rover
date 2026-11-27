@@ -1,0 +1,38 @@
+{
+  "schema": "loadwise-twin-mobile-pick/controller-1",
+  "mode": "HOST",
+  "run_id": "twin-mobile-edf2bc4ccc30a553",
+  "world_sha256": "e1f635a4815258ae6454891cd20a47fe7c793da6771075cfa6f9ba6bb1276400",
+  "build": {
+    "target": "host",
+    "elf_sha256": "9ba9715e23475029064d21a52a9c7a782063f8c2fdc649dd970fb2f7c4d5298b",
+    "compiler": "clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)",
+    "flags": [
+      "-static",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Ibuild/twin-mobile-pick-host",
+      "runtime/twin_mobile_pick.cpp",
+      "-o",
+      "build/twin-mobile-pick-host/twin_mobile_pick.exe"
+    ],
+    "source_sha256_lf": "c0687ab956daacc86081c44f728d6acfa2ad114e36be49b41db4c1a580956479",
+    "plan_sha256": "a17daf28198b0920d86a899047baa22b5a3119945bd03286b125702167774cce",
+    "world_hashes": [
+      "16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064",
+      "ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4",
+      "e1f635a4815258ae6454891cd20a47fe7c793da6771075cfa6f9ba6bb1276400",
+      "24cea7c1eb52785eda44948f75264eadca07dfbe8b537bad9eec2d1a10482693"
+    ],
+    "header_sha256": "ce73367d5ef65607fea7174d2c4b1848fcaf2ad5321b2e4c4629d9f4c54809f0"
+  },
+  "wrong_world_exit": 6,
+  "invalid_pair_exit": 3,
+  "ready": "LWTM1 READY twin-mobile-edf2bc4ccc30a553 e1f635a4815258ae6454891cd20a47fe7c793da6771075cfa6f9ba6bb1276400 0",
+  "pid": 0,
+  "end": "LWTM1 END twin-mobile-edf2bc4ccc30a553 2500",
+  "status": "complete"
+}

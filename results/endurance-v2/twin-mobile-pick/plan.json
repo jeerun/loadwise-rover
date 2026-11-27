@@ -1,0 +1,19 @@
+{
+  "schema": "loadwise-twin-mobile-pick/plan-1",
+  "description": "Two four-wheel trucks on separate parallel level lanes in one Gazebo/DART world. Each rigid 33 kg palletized load is initially free on the floor. Start with both forks outside the load, approach, lift, reverse under load, lower and withdraw. In the offset condition only pallet B starts displaced sideways.",
+  "frame": "World x forward, y left, z up; metres, seconds, newtons and newton-metres.",
+  "lanes_y_m": [-1.5, 1.5],
+  "start_x_m": 0.0,
+  "pallet_x_m": 1.30,
+  "pick_x_m": 0.61,
+  "setdown_x_m": -0.20,
+  "park_x_m": -0.85,
+  "second_pallet_offset_m": 0.72,
+  "palletized_mass_kg": 33.0,
+  "height_m": [0.20, 0.20],
+  "max_effort_n": 750.0,
+  "duration_s": 25.0,
+  "control_s": 0.01,
+  "physics_steps_s": [0.001, 0.002],
+  "contact_memory_s": 0.07
+}
