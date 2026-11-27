@@ -63,10 +63,13 @@ def build_case(name, expected_case, audit):
     require(len(rows) == trial["samples"] == audit["source_samples"] and 0 <= shutter < len(rows) and
             rows[shutter]["t"] == camera["time_s"] and rows[shutter]["command"] == camera["command"],
             "Photograph and time cursor require the same native sample")
-    return dict(run_id=run_id, world=trial["files"]["world.sdf"], poses=trial["files"]["poses.json.gz"],
+    bounds = {bay: camera["actors"]["forklift_" + bay]["image_bounds_uv"] for bay in ("a", "b")}
+    for (left, top), (right, bottom) in bounds.values():
+        require(0 <= left < right <= 1 and 0 <= top < bottom <= 1, "Truck label lies outside the recorded image")
+    return dict(run_id=run_id, guest=session["guest_identity"], world=trial["files"]["world.sdf"], poses=trial["files"]["poses.json.gz"],
                 wire=trial["files"]["wire.json.gz"], trace=trial["files"]["trace.csv"], elf=session["guest_elf_sha256"],
                 starts=starts, rows=rows, lanes=audit["lanes"], overlap=audit["simultaneous_loaded_reverse_s"],
-                shutter=shutter, picture=web["sha256"], camera_sha256=digest(cameras/"camera.json"),
+                shutter=shutter, bounds=bounds, picture=web["sha256"], camera_sha256=digest(cameras/"camera.json"),
                 photo=base64.b64encode((cameras/web["file"]).read_bytes()).decode("ascii"))
 
 

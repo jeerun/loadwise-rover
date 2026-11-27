@@ -25,19 +25,30 @@ for(const [key,name] of [["aligned","native"],["offset","native-offset"]]){
     wire:JSON.parse(gunzipSync(await readFile(join(dir,"wire.json.gz")))),
     trial:await json(join(dir,"trial.json")),camera:await json(join(optics,name,"camera.json"))};
 }
-const record={schema:"loadwise-mobile-pair-browser/1",page_sha256:sha(await readFile(page)),
+const record={schema:"loadwise-mobile-pair-browser/2",page_sha256:sha(await readFile(page)),
   source:remote?url:"submission/Twin-Mobile-Pick.html",views:{},images:{}};
 const phase={CHECK:"Checking",APPROACH:"Approach",LIFT:"Lift",CARRY:"Carry",LOWER:"Lower",WITHDRAW:"Withdraw",PARKED:"Parked",OFFSET_HOLD:"Offset hold"};
+const action={CHECK:"Checking",APPROACH:"Approaching",LIFT:"Lifting",CARRY:"Carrying",LOWER:"Lowering",WITHDRAW:"Withdrawing",PARKED:"Parked",OFFSET_HOLD:"Holding"};
 const fmt=(num,unit)=>Number(num).toFixed(1).replace(/^-0\.0$/,"0.0")+" "+unit;
 function verifySample(s){
   const ref=source[s.key], row=ref.rows[s.index], packet=ref.wire[s.index];
   assert.equal(s.run,ref.trial.run_id);
   assert.equal(s.seq,packet.seq);assert.equal(s.t,Number(row.time_s));assert.equal(s.index+1,s.seq);
   assert.equal(s.recorded.split("\n")[1],packet.command);
+  assert.ok(s.recorded.includes("QNX 8.0.0 x86_64 virtual machine")&&s.recorded.includes("Motion and contact: Gazebo simulation"));
   assert.ok(s.recorded.includes(ref.trial.files["world.sdf"])&&s.recorded.includes(ref.trial.files["wire.json.gz"]));
   assert.equal(s.clock,s.t.toFixed(2)+" s");assert.equal(s.range,String(s.index));
   assert.equal(s.visible,s.view);assert.equal(s.chartRows.length,2);assert.deepEqual(s.chartRows,[ref.rows.length,ref.rows.length]);
   for(const [i,b] of ["a","b"].entries()){
+    const status=row[b+"_phase"], height=Math.round(Number(row[b+"_bottom_m"])*1000);
+    const lateral=Math.abs(Number(ref.rows[0][b+"_pallet_y_m"])-Number(source.aligned.rows[0][b+"_pallet_y_m"]));
+    assert.deepEqual(s.decisions[i],["Truck "+b.toUpperCase(),action[status],status==="OFFSET_HOLD"?
+      Math.round(lateral*1000)+" mm off the fork line":height>0?"Pallet "+height+" mm above floor":"Pallet at floor level"]);
+    assert.equal(s.pins[i].visible,s.view==="still");
+    if(s.view==="still"){
+      const [[left,top],[right]]=ref.camera.actors["forklift_"+b].image_bounds_uv;
+      assert.ok(Math.abs(s.pins[i].x-(left+right)/2)<.002 && Math.abs(s.pins[i].y-top)<.002,"Pin must mark the recorded truck's bounds");
+    }
     assert.deepEqual(s.lanes[i],[phase[row[b+"_phase"]],fmt(Number(row[b+"_bottom_m"])*1000,"mm"),fmt(row[b+"_drive_n"],"N"),fmt(row[b+"_mast_n"],"N")]);
     assert.equal(s.heights[i],(142-117*Number(row[b+"_bottom_m"])/.2).toFixed(5));
   }
@@ -57,6 +68,9 @@ async function verify(r){
     assert.equal(v.samples.parked.lanes[1][0],"Offset hold");assert.equal(v.samples.last.view,"plan");
     assert.equal(v.samples.first.seq,1);assert.equal(v.samples.restored.seq,source.offset.camera.seq);
     assert.ok(v.samples.restored.view==="still"&&v.samples.restored.key==="offset");
+    assert.deepEqual(v.initialOverview,{image:true,states:true,details:true,switches:true});
+    assert.equal(v.evidenceFocus,"evidenceTitle");assert.ok(v.evidenceOpen);
+    assert.ok(v.caseAnnouncement.includes("seconds. Truck A Carrying. Truck B "));
     assert.equal(sha(await readFile(join(out,name+".jpg"))),r.images[name+".jpg"]);
   }
   assert.ok(r.fitsAt320);assert.equal(sha(await readFile(join(out,"plan.jpg"))),r.images["plan.jpg"]);
@@ -77,7 +91,11 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
     const v={width,height,samples:{}};record.views[label]=v;
     await evaluate("window.trustedInputs=[];document.addEventListener('click',e=>{if(e.isTrusted)trustedInputs.push(e.target.id)},true)");
     const sample=()=>evaluate(`(()=>{const g=id=>document.getElementById(id);
+      const image=g("still").getBoundingClientRect();
       return {...twinMobileInspection(),recorded:g("recorded").textContent,clock:g("clock").textContent,range:g("seek").value,
+        decisions:["A","B"].map(b=>{const el=g("decision"+b);return ["h3","[data-state]","[data-detail]"].map(sel=>el.querySelector(sel).textContent)}),
+        pins:["A","B"].map(b=>{const box=g("pin"+b).getBoundingClientRect();return box.height>0?
+          {visible:true,x:((box.left+box.right)/2-image.left)/image.width,y:(box.bottom+7-image.top)/image.height}:{visible:false}}),
         visible:g("still").getBoundingClientRect().height>0&&g("plan").getBoundingClientRect().height===0?"still":
           g("plan").getBoundingClientRect().height>0&&g("still").getBoundingClientRect().height===0?"plan":"ambiguous",
         chartRows:[...g("chart").querySelectorAll("polyline")].map(l=>l.points.numberOfItems),
@@ -100,8 +118,12 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
       await writeFile(join(out,name+".jpg"),b);record.images[name+".jpg"]=sha(b);
     }
     await capture("initial");const firstPhoto=await photo();await screen(label);
+    v.initialOverview=await evaluate(`(()=>{function visible(el){const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}
+      const all=s=>[...document.querySelectorAll(s)].every(visible);
+      return {image:visible(document.getElementById("still")),states:all(".decision [data-state]"),details:all(".decision [data-detail]"),switches:all(".switch button")};})()`);
     v.links=await evaluate("[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href'))");
     await tap(touch?"aligned":"offset");await capture("other");const secondPhoto=await photo();
+    v.caseAnnouncement=await evaluate("document.querySelector('[role=status]').textContent");
     v.images=touch?[secondPhoto,firstPhoto]:[firstPhoto,secondPhoto];
     if(touch)await tap("offset");
     await tap("jumpCARRY");await capture("carry");if(!touch)await screen("plan");
@@ -112,6 +134,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,exceptions,info})=>{
       for(const type of ["keyDown","keyUp"])await cdp("Input.dispatchKeyEvent",{type,key,code:key,windowsVirtualKeyCode:code});}
     await press("End",35);await capture("last");await press("Home",36);await capture("first");
     await tap("lens");await capture("restored");
+    await tap("commandJump");v.evidenceFocus=await evaluate("document.activeElement.id");v.evidenceOpen=await evaluate("document.getElementById('evidence').open");
     v.trusted=await evaluate("['play','jumpCARRY','jumpPARKED','lens'].every(id=>trustedInputs.includes(id))");
     v.fits=await fits();
     if(touch){await cdp("Emulation.setDeviceMetricsOverride",{width:320,height:700,deviceScaleFactor:1,mobile:true});record.fitsAt320=await fits();}

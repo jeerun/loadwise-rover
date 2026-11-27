@@ -1,0 +1,57 @@
+{
+  "schema": "loadwise-paired-pickup-film/1",
+  "film": "submission/Paired-Pickup.mp4",
+  "frame_rate": 24,
+  "size": [
+    1280,
+    720
+  ],
+  "frames": 480,
+  "duration_s": 20.0,
+  "shots": [
+    {
+      "shot": "question",
+      "frames": 72
+    },
+    {
+      "shot": "aligned",
+      "frames": 96
+    },
+    {
+      "shot": "offset",
+      "frames": 120
+    },
+    {
+      "shot": "trace",
+      "frames": 192
+    }
+  ],
+  "shutter_s": 7.2,
+  "shutter_seq": 720,
+  "cases": {
+    "native": {
+      "run_id": "twin-mobile-5bf543319a7f46cd",
+      "camera_sha256": "008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
+      "shutter_photo_sha256": "958a40ae3d3b675e8cef201410daf1cc34432352d1ef1347d9effffc3e4cb4df",
+      "trace_sha256": "08bff7fba0bceb5a337632db58bcddb8fe344edbf9a682e9f98f1208b49cce34",
+      "wire_sha256": "113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe"
+    },
+    "native-offset": {
+      "run_id": "twin-mobile-62a9b5eb41209fd4",
+      "camera_sha256": "6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+      "shutter_photo_sha256": "45a4eea038955e09aaf5e88ff7801f1a02958c15791d029009044d6726dc15a5",
+      "trace_sha256": "51ce38d72ae5ccdea7a7f50d4bf5fb7014ba6254311f86c82f7056be9faf6874",
+      "wire_sha256": "4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603"
+    }
+  },
+  "qnx_elf_sha256": "b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4",
+  "report_sha256": "c7a8134db0e5e36d2140535c9b289f1a67675735c8f7b3f43b9b78781ff1c9a9",
+  "offset_mm": 720,
+  "parked_s": 14.65,
+  "truck_b_holds": 2500,
+  "palletized_load_kg": 33.0,
+  "scope": "Two registered Isaac stills at a common shutter. Moving chart reads displaced-trial Gazebo samples. QNX 8.0 x86_64 virtual guest.",
+  "film_sha256": "9d06ed0418780f584cfb5ddefbc1e3dce9e23d6bf49a23622812bd96bd234da5",
+  "film_bytes": 654686,
+  "edit_sha256_lf": "382f684e7ad71f1e5106dcb7d69dc54dc7e84c83e584c3e9a79792c387d3951c"
+}

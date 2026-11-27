@@ -1,6 +1,6 @@
 {
-  "schema": "loadwise-mobile-pair-browser/1",
-  "page_sha256": "cd90f4a84776f8675fba22b6c8bf51936a45e3b9020a4786e2676c1bf2a13ff6",
+  "schema": "loadwise-mobile-pair-browser/2",
+  "page_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
   "source": "https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Twin-Mobile-Pick.html",
   "views": {
     "desktop": {
@@ -15,9 +15,33 @@
           "run": "twin-mobile-5bf543319a7f46cd",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.7094456551348406,
+              "y": 0.2734041587215109
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -50,9 +74,33 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.6843162625987469,
+              "y": 0.2700444928720603
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -85,9 +133,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "5.21 s",
           "range": "520",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 181 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -120,9 +188,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "14.65 s",
           "range": "1464",
+          "decisions": [
+            [
+              "Truck A",
+              "Parked",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -155,9 +243,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "25.00 s",
           "range": "2499",
+          "decisions": [
+            [
+              "Truck A",
+              "Parked",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -190,9 +298,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "0.01 s",
           "range": "0",
+          "decisions": [
+            [
+              "Truck A",
+              "Checking",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -225,9 +353,33 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.2466800599291746,
+              "y": 0.32682587245376676
+            },
+            {
+              "visible": true,
+              "x": 0.6843162625987469,
+              "y": 0.2700444928720603
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -253,15 +405,24 @@
           ]
         }
       },
+      "initialOverview": {
+        "image": true,
+        "states": true,
+        "details": true,
+        "switches": true
+      },
       "links": [
         "Fleet-Orders.html",
         "Twin-Lifts.html"
       ],
+      "caseAnnouncement": "Pallet B displaced at 7.20 seconds. Truck A Carrying. Truck B Holding. 720 mm off the fork line.",
       "images": [
         "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
         "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d"
       ],
       "played": true,
+      "evidenceFocus": "evidenceTitle",
+      "evidenceOpen": true,
       "trusted": true,
       "fits": true
     },
@@ -277,9 +438,33 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.6842959971910112,
+              "y": 0.2700530586766542
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -312,9 +497,33 @@
           "run": "twin-mobile-5bf543319a7f46cd",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-5bf543319a7f46cd 720 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487603015767 382.45936610136346 CARRY -0.20000000000000001 0.20000000000000001 -0.00014743487576666475 382.4593661013634\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-5bf543319a7f46cd\nWorld 16bcba381bc1274e38d76d2d31fa92758ce5d585daa0fdb43f28d5dca426e064\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 113c790d7de6962529e4b6fc9b7ad336d31f01cf415a5425c434b5447b39aebe\nMeasured poses 614decf6b851e9d2998aadd2fc50cc0ecee2f1a6ff1ce271a20823ea72623309\nIsaac camera receipt 008c43242371424628b15a988e07a3098375638e0b39d6e69cedbab9865e80c6",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.7094452247191011,
+              "y": 0.27340823970037453
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -347,9 +556,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 521 · 5.21 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 521 CARRY -0.20000000000000001 0.20000000000000001 -131.04170674663732 341.51021557308223 OFFSET_HOLD -3.4479923030700822e-20 0 0.0051251923759431054 58.839899999586969\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "5.21 s",
           "range": "520",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 181 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -382,9 +611,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1465 · 14.65 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1465 PARKED -0.84999999999999998 0 3.3290486054543726 58.839900006216503 OFFSET_HOLD -3.4479923030700822e-20 0 0.0028340603293319834 58.83990000000086\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "14.65 s",
           "range": "1464",
+          "decisions": [
+            [
+              "Truck A",
+              "Parked",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -417,9 +666,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 2500 · 25.00 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 2500 PARKED -0.84999999999999998 0 -0.0039645300512545882 58.839900000000306 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0058259939453946209 58.839900000162366\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "25.00 s",
           "range": "2499",
+          "decisions": [
+            [
+              "Truck A",
+              "Parked",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -452,9 +721,29 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "plan",
           "playing": false,
-          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 1 · 0.01 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 1 CHECK 0 0 2.3636258897970585e-15 58.8399 OFFSET_HOLD -3.4479923030700822e-20 0 2.3404553815204274e-15 58.8399\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "0.01 s",
           "range": "0",
+          "decisions": [
+            [
+              "Truck A",
+              "Checking",
+              "Pallet at floor level"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": false
+            },
+            {
+              "visible": false
+            }
+          ],
           "visible": "plan",
           "chartRows": [
             2500,
@@ -487,9 +776,33 @@
           "run": "twin-mobile-62a9b5eb41209fd4",
           "view": "still",
           "playing": false,
-          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
+          "recorded": "Sample 720 · 7.20 s\nLWTM1 C twin-mobile-62a9b5eb41209fd4 720 CARRY -0.20000000000000001 0.20000000000000001 -0.0001474348760795626 382.45936610136346 OFFSET_HOLD -3.4479923030700822e-20 0 -0.0044969417036757713 58.839900000000952\n\nController: QNX 8.0.0 x86_64 virtual machine\nMotion and contact: Gazebo simulation\nRun twin-mobile-62a9b5eb41209fd4\nWorld ebc30f17f79288e03c4facc44d6edd9f022d967d2c76d0e9d939995e071d4fe4\nController ELF b350248c1ff109912bef5bd669500e74f827af8299c0829866e73b972e4a2ca4\nNative wire journal 4ca9f6c9a6b52037d73ca9af5fbeaa11561f0f8c7d012dd50cc4c1f9d1354603\nMeasured poses c12ca5476c65dc1dc9d94cb85e66410c7f8cd49ba837eb504efcf26f255d18ad\nIsaac camera receipt 6036b3f19bfa08538b9c9096f4bcccd7ea4a5a8e877923e7fa839faa8e8c183e",
           "clock": "7.20 s",
           "range": "719",
+          "decisions": [
+            [
+              "Truck A",
+              "Carrying",
+              "Pallet 178 mm above floor"
+            ],
+            [
+              "Truck B",
+              "Holding",
+              "720 mm off the fork line"
+            ]
+          ],
+          "pins": [
+            {
+              "visible": true,
+              "x": 0.24666432584269662,
+              "y": 0.3267790262172285
+            },
+            {
+              "visible": true,
+              "x": 0.6842959971910112,
+              "y": 0.2700530586766542
+            }
+          ],
           "visible": "still",
           "chartRows": [
             2500,
@@ -515,27 +828,36 @@
           ]
         }
       },
+      "initialOverview": {
+        "image": true,
+        "states": true,
+        "details": true,
+        "switches": true
+      },
       "links": [
         "Fleet-Orders.html",
         "Twin-Lifts.html"
       ],
+      "caseAnnouncement": "Both pallets aligned at 7.20 seconds. Truck A Carrying. Truck B Carrying. Pallet 178 mm above floor.",
       "images": [
         "ebebb12c89c020f3a0810e21437a57ded17055bfe707cbdf1d8200df95ad8d34",
         "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d"
       ],
       "played": true,
+      "evidenceFocus": "evidenceTitle",
+      "evidenceOpen": true,
       "trusted": true,
       "fits": true
     }
   },
   "images": {
-    "desktop.jpg": "aa51a91d883c2945b9bf372c8e9b8df8e1ccf142d893961263901ffe172d37a8",
-    "plan.jpg": "08a126b1d7ad8aeb25c24563feccac95f8ead54cf4d7bad01a7190a160de377b",
-    "phone.jpg": "ffb3c6177acaadec3c688de4ea2b31924a621f0d555ff92ad388df225034923d"
+    "desktop.jpg": "116aaae67a9eaa77998e8c78e3c3511f2fb4d17349c1125e88a4df091e7ddffd",
+    "plan.jpg": "2b1077ac730af295089d281e77262beaa76c86889756a0598009afadaf39d478",
+    "phone.jpg": "06cdd1a4a280a4440ed9aa57b46cc75ff3dc680ca04808e8792d4609a009f449"
   },
   "browser": "Chrome/158.0.8127.38",
-  "served_page_sha256": "b1664b30db323122d8d16784f99096e3dfb687eed87cff13dc9836c25a002f13",
-  "application_html_sha256": "cd90f4a84776f8675fba22b6c8bf51936a45e3b9020a4786e2676c1bf2a13ff6",
+  "served_page_sha256": "37be398add630a67a2f721c4860153fc46626e1c19e82340d259278cfcd2920e",
+  "application_html_sha256": "9466ad907180d4ce4443a719efd5a99ab4d060f79385a661e0cd5fcad8b33928",
   "edge_script_bytes": 1114,
   "fitsAt320": true
 }

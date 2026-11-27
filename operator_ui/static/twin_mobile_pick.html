@@ -4,30 +4,101 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141a19"><title>Two-truck pallet transfer · LoadWise Rover</title>
 <style>
-:root{color-scheme:dark;font-family:"Segoe UI",Arial,sans-serif;color:#f2efe6;background:#121716;--muted:#afb9b4;--rule:#414a46;--amber:#ffb178;--sage:#a1c9bc;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.22em}button,input{font:inherit}button{border:1px solid var(--rule);background:#202724;color:#efefe9;padding:8px 13px;min-height:44px;cursor:pointer}button:hover,a:hover{color:var(--amber)}button[aria-pressed=true]{background:#eac0a1;border-color:#eac0a1;color:#191c19}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}[hidden]{display:none!important}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px clamp(18px,4vw,64px);border-bottom:1px solid var(--rule)}.word{display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:720;letter-spacing:-.7px;text-decoration:none}.mark{background:var(--amber);color:#161a16;transform:skew(-8deg);font:italic 700 16px/1 var(--mono);padding:4px 6px}nav{display:flex;gap:clamp(14px,3vw,32px);align-items:center}nav a{font-size:14px}
-main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,64px) 50px}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(14px,2vw,26px)}.section-id{margin:0 0 8px;color:var(--amber);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}h1{margin:0;letter-spacing:-.055em;font-size:clamp(34px,4vw,66px);font-weight:630;line-height:1.03}.switch{display:flex;gap:0;flex-wrap:wrap}.switch button+button{margin-left:-1px}
-.console{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(275px,.85fr);border:1px solid var(--rule)}.screen{background:#191f1d;min-width:0}.media{aspect-ratio:16/9;position:relative;background:#1e2924}.media img,.media svg{display:block;width:100%;height:100%;object-fit:contain}.media img{background:#171917}.viewbar{display:flex;min-height:50px;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px;border-block:1px solid var(--rule);font:12px var(--mono);color:var(--muted)}.viewbar button{font:600 13px "Segoe UI",Arial,sans-serif;padding:5px 9px;border:0;background:none;text-decoration:underline;color:#eac0a1}.transport{display:flex;align-items:center;gap:14px;padding:10px 14px}.transport button{background:var(--amber);color:#171c18;border:0;min-width:72px;font-weight:650}.transport input{min-width:42px;flex:1;accent-color:var(--amber);cursor:pointer;min-height:44px}.transport output{font:14px var(--mono);white-space:nowrap}.events{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}.events button{font-size:13px;padding:5px 9px}
-.inspector{border-left:1px solid var(--rule);padding:clamp(14px,2vw,25px);background:#1e2522}.inspector h2{line-height:1.1;font-size:clamp(25px,2.4vw,39px);font-weight:590;letter-spacing:-.035em;margin:6px 0 10px}.explain{margin:0 0 16px;color:#c1c9c3;font-size:15px;line-height:1.5}.lane{border-top:1px solid var(--rule);padding:12px 0 9px}.lane h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}.lane h3:before{content:"";width:13px;height:3px;background:var(--amber)}.lane+.lane h3:before{background:var(--sage)}.lane .phase{margin-left:auto;font:600 12px var(--mono);color:#f1c5a6}.lane dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:9px 0 0;font-size:13px}.lane dt{color:var(--muted)}.lane dd{margin:0;font:13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-.analysis{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(275px,.85fr);gap:22px;margin-top:24px}.analysis h2{font-size:19px;letter-spacing:-.02em;margin:0 0 5px;font-weight:580}#chart{width:100%;height:auto;display:block}.legend{font:12px var(--mono);color:var(--muted);display:flex;gap:14px;align-items:center}.legend i{display:inline-block;width:15px;border-top:2px solid var(--amber);vertical-align:middle}.legend span+span i{border-top:2px dashed var(--sage)}.summary{margin:0;color:#d5dad5;padding:10px 0 0;font-size:15px;line-height:1.55}.summary strong{color:var(--amber)}details{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;padding:7px 0;min-height:40px}.source{font:12px/1.55 var(--mono);color:#c1cbc5;overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}.foot{display:block;margin-top:24px;color:var(--muted);font-size:13px}
-@media(max-width:890px){.intro{display:block}.switch{margin-top:13px}.console,.analysis{grid-template-columns:minmax(0,1.45fr) minmax(235px,.9fr)}.inspector{padding:14px}.explain{font-size:14px}.transport{gap:9px}}@media(max-width:680px){header{align-items:flex-start;flex-wrap:wrap;gap:6px 15px;padding-block:10px}.word{font-size:17px}nav{flex-wrap:wrap;gap:8px 16px}nav a{display:flex;align-items:center;min-height:30px;font-size:13px}main{padding-top:18px}.console,.analysis{grid-template-columns:minmax(0,1fr)}.inspector{border-left:0;border-top:1px solid var(--rule)}.events{gap:4px}.events button{font-size:12px}.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lane h3{align-items:start;flex-wrap:wrap}.lane .phase{margin-left:0;width:100%}.analysis{gap:8px}.lane dl{grid-template-columns:1fr;gap:1px}.lane dd{text-align:left;margin-bottom:4px}.transport{padding:7px 10px;gap:8px}.transport button{min-width:57px}.transport output{font-size:12px}.viewbar{font-size:11px}.viewbar button{font-size:12px}}
+:root {
+  color-scheme:dark;
+  font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;
+  --paper:#edf1f2; --muted:#b5c1c8; --rule:#35434b; --ink:#0d1317; --surface:#151e24;
+  --amber:#ffb65a; --teal:#9ad9d2; --mono:ui-monospace,Consolas,monospace;
+  color:var(--paper);background:var(--ink);
+}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.24em}
+button,input{font:inherit}button{border:1px solid var(--rule);background:#19232a;color:var(--paper);padding:8px 13px;min-height:44px;cursor:pointer}
+button:hover,a:hover,summary:hover{color:var(--amber)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,4vw,64px);border-bottom:1px solid var(--rule);background:#10171c}
+.word{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:-.045em;text-decoration:none}
+.mark{background:var(--amber);color:#161917;transform:skew(-8deg);font:italic 700 16px/1 var(--mono);padding:4px 6px}
+nav{display:flex;gap:clamp(14px,3vw,32px);align-items:center}nav a{font-size:14px;color:#d1dbe1}
+main{max-width:1570px;margin:auto;padding:clamp(20px,2.4vw,36px) clamp(16px,4vw,64px) 44px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:clamp(16px,1.65vw,25px)}
+.section-id{margin:0 0 8px;color:var(--muted);font:600 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+h1,h2,.decision [data-state]{font-family:Bahnschrift,"Segoe UI Variable Display","Segoe UI",Arial,sans-serif}
+h1{margin:0;font-size:clamp(32px,4.2vw,62px);line-height:1.04;font-weight:590;letter-spacing:-.048em}
+.switch{display:inline-flex;max-width:100%;border:1px solid #526069;padding:3px;background:#11191e;border-radius:5px}
+.switch button{margin:0;border:0;border-radius:2px;background:transparent;font-size:15px;font-weight:600}
+.switch button[aria-pressed=true],.transport button{background:var(--amber);color:#161715}
+.console{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,.85fr);overflow:clip;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+.screen{min-width:0;background:#11191e}
+.media{aspect-ratio:16/9;position:relative;isolation:isolate;background:#192127}
+.media img,.media svg{display:block;width:100%;height:100%;object-fit:contain}
+.photo-labels{position:absolute;inset:0;pointer-events:none}
+.photo-pin{position:absolute;transform:translate(-50%,-100%);display:grid;place-items:center;width:25px;height:24px;margin-top:-7px;background:#10191eef;color:white;border:1px solid #f0f4f7;border-radius:3px;font:700 14px/1 var(--mono);box-shadow:0 1px 5px #0007}
+.photo-pin::after{position:absolute;content:"";top:100%;height:7px;border-left:1px solid white}
+.decisions{display:grid;grid-template-columns:1fr 1fr;background:#182329;border-block:1px solid var(--rule)}
+.decision{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:baseline;gap:4px 13px;padding:clamp(12px,1.2vw,18px) clamp(12px,1.45vw,22px)}
+.decision+.decision{border-left:1px solid var(--rule)}.decision h3{margin:0;font:600 14px/1.3 var(--mono);color:#d5dfe2}
+.decision [data-state]{color:var(--teal);font-size:clamp(20px,1.9vw,28px);line-height:1.1;font-weight:600;letter-spacing:-.025em}
+.decision[data-hold=true] [data-state]{color:var(--amber)}.decision [data-detail]{grid-column:1/-1;margin:0;color:#c2cdd2;font-size:15px;line-height:1.35}
+.viewbar,.transport{display:flex;align-items:center;gap:12px;padding:5px clamp(10px,1.2vw,18px)}
+.viewbar{justify-content:space-between;min-height:44px;color:var(--muted);font:13px var(--mono)}
+.viewbar button{padding:6px 3px;border:0;background:none;color:var(--paper);text-decoration:underline;text-underline-offset:.23em;font:600 14px "Segoe UI",Arial,sans-serif}
+.transport{padding-block:3px 7px}.transport button{border:0;min-width:68px;font-weight:650;border-radius:2px}
+.transport input{min-width:40px;flex:1;accent-color:var(--amber);cursor:pointer;min-height:44px}
+.transport output{font:14px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.events{display:flex;flex-wrap:wrap;gap:3px;padding:0 clamp(10px,1.2vw,18px) 10px}
+.events button{border:0;background:none;border-bottom:2px solid transparent;color:var(--muted);font-size:14px;padding:4px 9px}
+.events button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.inspector{min-width:0;border-left:1px solid var(--rule);padding:clamp(16px,1.8vw,28px);background:var(--surface)}
+.inspector h2{font-size:clamp(25px,2.5vw,39px);font-weight:580;line-height:1.08;letter-spacing:-.035em;margin:0 0 10px}
+.explain,.summary{margin:0;font-size:16px;line-height:1.5;color:#cbd4d8}.explain{margin-bottom:16px}
+.lane{border-top:1px solid var(--rule);padding:13px 0}.lane h3{margin:0;font-size:16px;display:flex;align-items:center;gap:7px}
+.lane .phase{margin-left:auto;font:600 13px var(--mono);color:var(--teal)}
+.lane dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:9px 0 0;font-size:14px;color:var(--muted)}
+.lane dd{margin:0;font:14px var(--mono);color:var(--paper);text-align:right;font-variant-numeric:tabular-nums}
+.lane[data-hold=true] .phase{color:var(--amber)}.result{border-top:1px solid var(--rule);margin-top:2px;padding-top:16px}
+.inspect-sample{display:inline-flex;align-items:center;min-height:44px;color:var(--amber);font-size:14px}
+.analysis{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,.85fr);gap:24px;margin-top:24px}
+.analysis h2{font-size:21px;letter-spacing:-.025em;margin:0 0 8px;font-weight:580}
+#chart{width:100%;height:auto;display:block}.legend{font:13px var(--mono);color:var(--muted);display:flex;gap:14px;align-items:center}
+.legend i{display:inline-block;width:16px;border-top:2px solid var(--amber);vertical-align:middle}.legend span+span i{border-top:2px dashed var(--teal)}
+details{border-top:1px solid var(--rule);padding-top:4px}summary{cursor:pointer;padding:10px 0;min-height:44px}
+.source{font:13px/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}
+.foot{display:block;margin-top:24px;color:var(--muted);font-size:14px;line-height:1.4}
+@media(max-width:900px){.intro{display:block}.switch{margin-top:13px}.console,.analysis{grid-template-columns:minmax(0,1.45fr) minmax(235px,.9fr)}.decision{grid-template-columns:1fr}.inspector{padding:14px}}
+@media(max-width:680px){
+  header{align-items:flex-start;flex-wrap:wrap;gap:4px 15px;padding-block:9px}.word{font-size:17px}nav{flex-wrap:wrap;gap:8px 16px}nav a{display:flex;align-items:center;min-height:28px}
+  .intro{margin-bottom:14px}.switch{margin-top:11px}.switch button{padding:7px 10px;font-size:14px}.console,.analysis{grid-template-columns:minmax(0,1fr)}
+  .inspector{border:0;border-top:1px solid var(--rule);padding:16px}.photo-pin{width:20px;height:19px;font-size:12px}
+  .decision{gap:4px;padding:11px 10px 12px}.decision h3{font-size:13px}.decision [data-state]{font-size:21px}.decision [data-detail]{font-size:14px}
+  .viewbar{font-size:12px;gap:6px}.viewbar button{font-size:13px}.transport{gap:8px}.transport output{font-size:12px}.transport button{min-width:58px}
+  .events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.events button{font-size:13px}
+  .lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane h3{align-items:start;flex-wrap:wrap}.lane .phase{margin-left:0;width:100%}
+  .lane dl{grid-template-columns:1fr;gap:2px}.lane dd{text-align:left;margin-bottom:4px}.analysis{gap:14px}
+}
 </style>
 </head>
 <body>
 <header><a class="word" href="Fleet-Orders.html"><span class="mark" aria-hidden="true">///</span> LoadWise Rover</a>
 <nav aria-label="Factory navigation"><a href="Fleet-Orders.html">Factory map</a><a href="Twin-Lifts.html">Stationary lift study</a></nav></header>
 <main>
-<div class="intro"><div><p class="section-id">Recorded simulation · QNX 8 / Gazebo</p><h1>Two-truck pallet transfer</h1></div>
+<div class="intro"><div><p class="section-id">Recorded simulation · QNX 8 VM / Gazebo</p><h1>Which truck keeps working?</h1></div>
 <div class="switch" aria-label="Choose a recorded trial" role="group"><button id="aligned" type="button" aria-pressed="true">Both pallets aligned</button><button id="offset" type="button" aria-pressed="false">Pallet B displaced</button></div></div>
 <div class="console"><section class="screen" aria-label="Recorded workcell"><div class="media"><img id="still" width="1440" height="810" alt="">
+<div class="photo-labels" id="photoLabels" hidden aria-hidden="true"><span class="photo-pin" id="pinA">A</span><span class="photo-pin" id="pinB">B</span></div>
 <svg id="plan" hidden viewBox="0 0 720 405" role="img" aria-label="Measured plan view of both trucks and their free pallets"></svg></div>
+<div class="decisions" role="group" aria-label="Truck decisions at the selected time">
+<section class="decision" id="decisionA"><h3>Truck A</h3><strong data-state></strong><p data-detail></p></section>
+<section class="decision" id="decisionB"><h3>Truck B</h3><strong data-state></strong><p data-detail></p></section></div>
+<span id="caseChange" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
 <div class="viewbar"><span id="sourceLens">Loading recorded camera…</span><button id="lens" type="button">Show moving plan</button></div>
 <div class="transport"><button type="button" id="play">Play</button><input id="seek" type="range" min="0" step="1" aria-label="Simulation time"><output id="clock" for="seek"></output></div>
 <div class="events" id="events" aria-label="Jump to a recorded phase of truck A" role="group"></div></section>
-<aside class="inspector" aria-label="Truck measurements"><p class="section-id">QNX decision</p><h2 id="headline">Loading trial</h2><p class="explain" id="explain"></p><div class="lanes" id="lanes"></div></aside></div>
+<aside class="inspector" aria-label="Truck measurements"><p class="section-id">QNX control</p><h2 id="headline">Loading trial</h2><p class="explain" id="explain"></p><div class="lanes" id="lanes"></div>
+<section class="result"><h3 class="section-id">Delivery outcome</h3><p id="outcome" class="summary"></p></section>
+<a class="inspect-sample" id="commandJump" href="#evidence">Inspect this QNX command</a></aside></div>
 <div class="analysis"><section><h2>Pallet clearance above the floor</h2><div class="legend"><span><i></i> Truck A</span><span><i></i> Truck B</span></div><svg id="chart" viewBox="0 0 700 178" role="img" aria-label="Measured height of both pallets through the complete trial"></svg></section>
-<section><h2>Delivery outcome</h2><p id="outcome" class="summary"></p><details id="evidence"><summary>Inspect native command and sources</summary><pre id="recorded" class="source"></pre></details></section></div>
-<small class="foot">QNX issued drive and mast efforts for each truck. Gazebo measured motion and contact between the forks, loads and floor.</small>
+<section><h2>Command journal</h2><details id="evidence"><summary id="evidenceTitle">Native command and sources</summary><pre id="recorded" class="source"></pre></details></section></div>
+<small class="foot">The controller ran on a QNX virtual machine. Gazebo simulated both trucks and measured contact between the forks, loads and floor.</small>
 <noscript>This recorded workcell needs JavaScript to display its measured motion.</noscript>
 </main>
 <script id="record" type="application/octet-stream">@@TRACE@@</script>
@@ -39,8 +110,9 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
   const db = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
   let key, trial, index, showPhoto, playing=false, originTime=0, frameId=0;
   const phases={CHECK:"Checking",APPROACH:"Approach",LIFT:"Lift",CARRY:"Carry",LOWER:"Lower",WITHDRAW:"Withdraw",PARKED:"Parked",OFFSET_HOLD:"Offset hold"};
+  const actions={CHECK:"Checking",APPROACH:"Approaching",LIFT:"Lifting",CARRY:"Carrying",LOWER:"Lowering",WITHDRAW:"Withdrawing",PARKED:"Parked",OFFSET_HOLD:"Holding"};
   const name = bay => "Truck "+bay.toUpperCase();
-  const laneCards={}, actors={}, events={};
+  const laneCards={}, decisions={}, actors={}, events={};
   function svg(parent, tag, attrs, text) {
     const el=document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -49,6 +121,8 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
     return el;
   }
   for (const bay of bays) {
+    const decision=$("decision"+bay.toUpperCase());
+    decisions[bay]={card:decision, state:decision.querySelector("[data-state]"), detail:decision.querySelector("[data-detail]")};
     const card=document.createElement("section");
     card.className="lane";
     card.innerHTML="<h3>"+name(bay)+"<span class='phase'></span></h3><dl><dt>Pallet clearance</dt><dd></dd><dt>QNX drive effort</dt><dd></dd><dt>QNX mast effort</dt><dd></dd></dl>";
@@ -64,22 +138,22 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
     chart.replaceChildren();
     for (const height of [0,100,200]) {
       const y=cy(height/1000);
-      svg(chart,"line",{x1:44,x2:686,y1:y,y2:y,stroke:"#47514b","stroke-width":.8});
+      svg(chart,"line",{x1:44,x2:686,y1:y,y2:y,stroke:"#35434b","stroke-width":.8});
       svg(chart,"text",{x:35,y:y+4,"text-anchor":"end",fill:"#abb7b1","font-size":13},height);
     }
     for (let t=0;t<=db.seconds;t+=5) svg(chart,"text",{x:cx(t),y:164,"text-anchor":t===db.seconds?"end":"middle",fill:"#bbc5bf","font-size":13},t+" s");
     svg(chart,"text",{x:10,y:13,fill:"#bbc5bf","font-size":11},"mm");
     for (const bay of bays) {
       const pts=trial.rows.map(row=>cx(row.t).toFixed(2)+","+cy(row[bay].bottom_m).toFixed(2)).join(" ");
-      svg(chart,"polyline",{points:pts,fill:"none",stroke:bay==="a"?"#ffb178":"#a1c9bc","stroke-width":bay==="a"?3.5:2,"stroke-dasharray":bay==="b"?"7 6":"none"});
+      svg(chart,"polyline",{points:pts,fill:"none",stroke:bay==="a"?"var(--amber)":"var(--teal)","stroke-width":bay==="a"?3.5:2,"stroke-dasharray":bay==="b"?"7 6":"none"});
     }
     cursor=svg(chart,"line",{y1:14,y2:146,stroke:"#f2f3e9","stroke-width":1,"stroke-dasharray":"3 3"});
-    for (const bay of bays) markers[bay]=svg(chart,"circle",{r:3.5,fill:bay==="a"?"#ffb178":"#a1c9bc",stroke:"#14241d"});
+    for (const bay of bays) markers[bay]=svg(chart,"circle",{r:3.5,fill:bay==="a"?"var(--amber)":"var(--teal)",stroke:"#10191e"});
   }
   const scale=128, sx=y=>360-(y-.22)*scale, sy=x=>237-x*scale, draw=$("plan");
   for (const [i,bay] of bays.entries()) {
     const x=sx(db.lanes[i]);
-    svg(draw,"rect",{x:x-64,y:47,width:128,height:338,fill:"#26352d",rx:3});
+    svg(draw,"rect",{x:x-64,y:47,width:128,height:338,fill:"#253138",rx:3});
     svg(draw,"line",{x1:x,x2:x,y1:50,y2:385,stroke:"#72837b","stroke-dasharray":"8 6"});
     svg(draw,"text",{x:x,y:34,"text-anchor":"middle",fill:"#c2d0c7","font-size":15},name(bay)+" lane");
     const destination=svg(draw,"g",{});destination.setAttribute("transform","translate("+x+" "+sy(db.place_x)+")");
@@ -99,11 +173,16 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
   function setPicture() {
     $("still").src="data:image/jpeg;base64,"+trial.photo;
     $("still").alt=key==="aligned"?"Both trucks reversing with their loaded pallets above the floor":"Truck A carrying its pallet while truck B remains beside the displaced floor pallet";
+    for(const bay of bays){
+      const [[left,top],[right]]=trial.bounds[bay], pin=$("pin"+bay.toUpperCase());
+      pin.style.left=(50*(left+right))+"%";
+      pin.style.top=(100*top)+"%";
+    }
   }
   function display(i) {
     index=Math.max(0,Math.min(trial.rows.length-1,i));
     const row=trial.rows[index], atPhoto=showPhoto&&index===trial.shutter;
-    $("still").hidden=!atPhoto;draw.toggleAttribute("hidden",atPhoto);
+    $("still").hidden=!atPhoto;$("photoLabels").hidden=!atPhoto;draw.toggleAttribute("hidden",atPhoto);
     $("seek").value=index;$("seek").setAttribute("aria-valuetext",row.t.toFixed(2)+" seconds");
     $("clock").textContent=row.t.toFixed(2)+" s";
     $("sourceLens").textContent=(atPhoto?"Recorded still":"Measured floor plan")+" · "+row.t.toFixed(2)+" s";
@@ -112,6 +191,13 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
     for (const bay of bays) {
       const r=row[bay],c=laneCards[bay];
       const one=v=>v.toFixed(1).replace(/^-0\.0$/,"0.0");
+      const decision=decisions[bay], holding=r.phase==="OFFSET_HOLD";
+      decision.card.dataset.hold=String(holding);
+      c[0].closest(".lane").dataset.hold=String(holding);
+      decision.state.textContent=actions[r.phase];
+      const clearance=Math.round(r.bottom_m*1000);
+      decision.detail.textContent=holding?Math.round(db.offset_m*1000)+" mm off the fork line":
+        (clearance>0?"Pallet "+clearance+" mm above floor":"Pallet at floor level");
       c[0].textContent=phases[r.phase];c[1].textContent=one(r.bottom_m*1000)+" mm";
       c[2].textContent=one(r.drive_n)+" N";c[3].textContent=one(r.mast_n)+" N";
       actors[bay].vehicle.setAttribute("transform","translate("+sx(r.y_m)+" "+sy(r.x_m)+") rotate("+(-90-r.yaw_rad*180/Math.PI)+") scale("+scale/69+")");
@@ -119,7 +205,9 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
       markers[bay].setAttribute("cx",cx(row.t));markers[bay].setAttribute("cy",cy(r.bottom_m));
     }
     cursor.setAttribute("x1",cx(row.t));cursor.setAttribute("x2",cx(row.t));
-    $("recorded").textContent="Sample "+row.seq+" · "+row.t.toFixed(2)+" s\n"+row.command+"\n\nRun "+trial.run_id+
+    $("recorded").textContent="Sample "+row.seq+" · "+row.t.toFixed(2)+" s\n"+row.command+
+      "\n\nController: "+trial.guest.system+" "+trial.guest.release+" "+trial.guest.processor+" virtual machine"+
+      "\nMotion and contact: Gazebo simulation\nRun "+trial.run_id+
       "\nWorld "+trial.world+"\nController ELF "+trial.elf+"\nNative wire journal "+trial.wire+"\nMeasured poses "+trial.poses+"\nIsaac camera receipt "+trial.camera_sha256;
   }
   function stop() {playing=false;cancelAnimationFrame(frameId);$("play").textContent="Play";}
@@ -132,15 +220,17 @@ main{max-width:1540px;margin:auto;padding:clamp(20px,3.4vw,50px) clamp(16px,4vw,
     stop();key=next;trial=db.cases[key];
     for(const mode of ["aligned","offset"])$(mode).setAttribute("aria-pressed",String(key===mode));
     const displaced=key==="offset", a=trial.lanes.a;
-    $("headline").textContent=displaced?"Truck B holds position":"Both trucks deliver";
-    $("explain").textContent=displaced?"Pallet B starts "+(db.offset_m*1000).toFixed(0)+" mm to the side. QNX holds truck B while truck A completes the transfer.":
-      "Each truck picks up its own "+db.load_kg+" kg palletized load, reverses to its receiving position and withdraws its forks.";
+    $("headline").textContent=displaced?"Pallet B misses the forks":"Both pallets line up";
+    $("explain").textContent=displaced?"Pallet B starts "+(db.offset_m*1000).toFixed(0)+" mm to the side. QNX holds B in its lane while A delivers its "+db.load_kg+" kg load.":
+      "Both pallets start in line with the forks. QNX lets each truck lift its own "+db.load_kg+" kg load and reverse to its receiving position.";
     $("outcome").textContent=displaced?"Truck A parked at "+a.phase_start_s.PARKED.toFixed(2)+" s. Truck B received an offset hold on all "+trial.lanes.b.decision_counts.OFFSET_HOLD.toLocaleString("en-US")+" decisions. Its pallet stayed in place.":
       "The two loaded trucks reversed together for "+trial.overlap.toFixed(2)+" s. Both parked at "+a.phase_start_s.PARKED.toFixed(2)+" s.";
     if(first){index=trial.shutter;showPhoto=true;}
     setPicture();plot();$("seek").max=trial.rows.length-1;display(index);
+    if(!first)$("caseChange").textContent=$(key).textContent+" at "+trial.rows[index].t.toFixed(2)+" seconds. Truck A "+decisions.a.state.textContent+". Truck B "+decisions.b.state.textContent+". "+decisions.b.detail.textContent+".";
   }
   $("aligned").onclick=()=>select("aligned");$("offset").onclick=()=>select("offset");
+  $("commandJump").onclick=e=>{e.preventDefault();$("evidence").open=true;$("evidenceTitle").focus();$("evidence").scrollIntoView({block:"center"});};
   $("seek").oninput=e=>{stop();showPhoto=false;display(Number(e.target.value));};
   $("lens").onclick=()=>{stop();showPhoto=!showPhoto;display(showPhoto?trial.shutter:index);};
   $("play").onclick=()=>{
