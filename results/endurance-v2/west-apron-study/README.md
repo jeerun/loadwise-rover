@@ -1,5 +1,7 @@
 # West lift approach
 
+The subsequent Gazebo test replayed these parking commands on a roller-and-wheel model. It missed the target heading by 90° in both tested aisles. Use the timings below for prescribed-path comparison and see the measured chassis response before making a dispatch decision. [Follow-up wheel contact and fork handoff](../west-dock-interface/README.md)
+
 PT1 carries the same carton from the Shipping F repack stand to the West lift staging mark in three individually registered routes. The decision is whether changing the path is enough, or whether to dedicate some Outbound E floor space to turning.
 
 ![Three West approach paths viewed at the same scale, with a signed speed trace for each run](comparison.png)

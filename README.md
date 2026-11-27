@@ -28,6 +28,8 @@ Press **See why it brakes**. At **16.72 s**, QNX commands zero while the 120 kg 
 
 At the West lift, does changing the aisle help more than changing the route? In matched QNX trials with a 23 kg order, the original route needed 27 reversals. A route adjustment cut that to 24. A 2.76 m² turning pocket cut it to 4 and saved 6.04 simulated seconds. [Compare the three approaches](results/endurance-v2/west-apron-study/README.md)
 
+In the follow-up wheel-contact test, the loaded truck finished facing across the required approach. A guided fixture starting already aligned placed the same order on all three pallet runners. Open the traces to see where the truck test ends, when the deck takes the load, and why the commissioned lift holds this order. [West docking and fork withdrawal](results/endurance-v2/west-dock-interface/README.md)
+
 The two cargo carriers, two forklifts and service Scout can take separate assignments. To create one, select a vehicle and choose **Edit order** beneath the map. Choose the receiving point and load. A storage order also takes a shelf level. **Send order** confirms the assignment. [Local map](submission/Fleet-Dispatch.html) · [Operator guide](docs/JUDGE_DRIVE.md)
 
 [![Five vehicles on the factory dispatch map. CV2 has a 30 kg case bound for the upper shelf at Receiving A and is waiting for FL1.](results/endurance-review/factory-square/fleet/desktop.jpg)](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Factory-Square.html#fleet)
