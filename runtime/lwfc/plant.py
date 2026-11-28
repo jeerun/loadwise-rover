@@ -70,6 +70,18 @@ def shift_ops(shift):
     return sorted(ops, key=lambda o: o[0])
 
 
+def plant_injections(shift, fault=None):
+    """Plant-side injections of a shift plus those of a registered fault case (results/lwfc/faults.json)."""
+    out = [dict(i) for i in shift.get("injections", [])]
+    if fault and fault["action"]["kind"] == "inject":
+        when = fault["when"]
+        inj = dict(fault["action"]["inject"], after_ms=when["after_ms"], when=when["trigger"])
+        if "veh" in when:
+            inj["veh"] = when["veh"]
+        out.append(inj)
+    return out
+
+
 def parse_reply(text, run):
     """Parse a controller->host LWFC1 frame. Returns a dict or None when the frame is malformed or for another run."""
     if not text or len(text) > 512 or text != text.strip(" ") or "  " in text or any(c != " " and not ("!" <= c <= "~") for c in text):
