@@ -1073,18 +1073,19 @@ def plant_replay(run):
 
 
 def check_registration(run):
-    """A run of a registered shift (results/lwfc/plan.json) must use the registered bytes of the shift and, for a
-    fault run, of faults.json, and must run for the registered duration. Unregistered shifts (test fixtures) are
-    reported as such. While plan.json has registered_utc null the plan is a draft: a matching run is a pilot."""
+    """A run of a shift that results/lwfc/plan.json binds by digest must use exactly those bytes of the shift and, for
+    a fault run, of faults.json, and must run for the shift's full duration. Shifts the plan does not bind (test
+    fixtures) are reported as such. While plan.json has registered_utc null the plan is a draft: a matching run is a
+    pilot, and bound_by_plan_digest says only that the plan binds the shift, not that anything is registered."""
     plan_path = ROOT / "results/lwfc/plan.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.is_file() else {}
     registered = plan.get("registered_sha256", {})
     path = run.receipt["shift"]["path"]
     digest = hashlib.sha256((run.folder / "shift.json").read_bytes()).hexdigest()
-    out = dict(shift=path, shift_sha256=digest, registered=path in registered, plan_registered_utc=plan.get("registered_utc"),
+    out = dict(shift=path, shift_sha256=digest, bound_by_plan_digest=path in registered, plan_registered_utc=plan.get("registered_utc"),
                purpose=run.receipt.get("purpose"))
     if path not in registered:
-        return dict(out, ok=True, note="not a registered shift (test or development fixture)")
+        return dict(out, ok=True, note="not a shift bound by results/lwfc/plan.json (test or development fixture)")
     ok = registered[path] == digest
     if run.fault:
         out["faults_sha256"] = run.fault.get("faults_sha256")
@@ -1093,7 +1094,7 @@ def check_registration(run):
     out.update(duration_s=shift.get("duration_s"), registered_duration_s=shift.get("registered_duration_s"))
     if shift.get("duration_s") != shift.get("registered_duration_s"):
         ok = False
-        out["note"] = "shortened run of a registered shift: development only, never a registered result"
+        out["note"] = "shortened run of a shift bound by plan.json: development only, never a registered result"
     if plan.get("registered_utc") is None:
         out.setdefault("note", "plan.json is not registered yet (registered_utc null): this run is a pilot, not registered evidence")
     return dict(out, ok=ok)

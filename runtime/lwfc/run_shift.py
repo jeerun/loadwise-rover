@@ -1,4 +1,6 @@
-"""Run a registered LWFC shift (optionally with one registered fault) and keep everything per run.
+"""Run an LWFC shift of results/lwfc/plan.json (optionally with one fault case of faults.json) and keep everything per run.
+
+The plan is a draft until its registered_utc is set; guest runs made before that are development pilots (--pilot).
 
 Two controllers, never confused:
 
