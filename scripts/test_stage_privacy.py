@@ -31,7 +31,8 @@ class HomeFolders(unittest.TestCase):
                 scan_text(text.encode())
 
     def test_other_markers_still_apply(self):
-        for text in ("~/.ssh/known_hosts", "operator-local.json", "-----BEGIN OPENSSH PRIVATE KEY-----", "github_pat_x"):
+        # The key marker is assembled at run time, so no key header appears in the repository text.
+        for text in ("~/.ssh/known_hosts", "operator-local.json", "-----begin " + "openssh private key", "github_pat_x"):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 scan_text(text.encode())
 
