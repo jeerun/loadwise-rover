@@ -92,8 +92,9 @@ class Hygiene(unittest.TestCase):
     def test_print_baseline_round_trip(self):
         commit(self.repo, {"data/huge.bin": b"y" * 101}, "grow")
         baseline_file = Path(self.tmp.name, "baseline.json")
-        out = subprocess.run([sys.executable, "-m", "scripts.check_repo_hygiene", "--repo", str(self.repo),
-                              "--print-baseline", "--changed-limit", "50"], cwd=hygiene.ROOT, capture_output=True,
+        # Run the file directly so the check does not depend on how an interpreter resolves -m from its cwd.
+        out = subprocess.run([sys.executable, str(Path(hygiene.__file__)), "--repo", str(self.repo),
+                              "--print-baseline", "--changed-limit", "50"], cwd=self.tmp.name, capture_output=True,
                              check=True).stdout
         baseline_file.write_bytes(out)
         record = json.loads(out)
