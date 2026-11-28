@@ -382,6 +382,7 @@ struct Scenario {
     Ms stall_ms = 180000;                          // no order completed for this long: reported as a deadlock
     bool record_inputs = false;                    // journal I records for the bit-for-bit replay test
     bool tolerate_door_fault = false;              // the scenario injects a door fault under a gate lease
+    std::vector<std::pair<std::string, std::string>> start_at;  // vehicle id -> start node (default: its home)
     std::function<void(Ms, Core&, sim::Plant&)> probe;
 };
 
@@ -413,6 +414,7 @@ static Result run(const Scenario& sc) {
     core->start(0);
     sim::Plant plant(core.get());
     plant.cell(kConveyor).arrivals = sc.conveyor_cases;
+    for (const auto& [veh, node] : sc.start_at) plant.vehicle(vehicle_index(veh)).node = node_index(node);
     plant.hello(0);
     std::size_t next_op = 0;
     int gate = -1;
@@ -736,7 +738,9 @@ static void test_random_streams() {
     int total = 0, complete = 0;
     Ms worst_gap = 0;
     std::string worst;
-    for (const Kind& k : {Kind{1, 200, false, false}, Kind{1001, 100, true, false}, Kind{2001, 60, true, true}}) {
+    // 3001..3100: no conveyor pickups with a traffic restart, a combination the suite did not run before the review of
+    // lwfc/integrated (it holds seed 3007, the restart deadlock, and seed 3089, the door reversal, with its restart).
+    for (const Kind& k : {Kind{1, 200, false, false}, Kind{1001, 100, true, false}, Kind{2001, 60, true, true}, Kind{3001, 100, false, true}}) {
         for (int j = 0; j < k.n; ++j) {
             Scenario s = random_stream(k.seed0 + unsigned(j), k.conveyor, k.restart);
             Result r = run(s);
@@ -891,6 +895,49 @@ static void test_breach_into_lease() {
     CHECK(count_records(plant.journal(), "INTRUDED") >= 1 && count_records(plant.journal(), "INTRUSION_CLEAR") >= 1,
           "the intrusion and its end are recorded");
     CHECK(done, "after RESUME SC1 re-syncs, CV1 is released and the order completes");
+}
+
+// Regression (review of lwfc/integrated, finding 3): after a traffic restart a wait-for cycle between vehicles that all
+// have orders deadlocked for good. In random stream 3007 (no conveyor pickups, restart at 102 s) CV2 at ship waits for
+// FL2 at outbound and FL2 for CV2; CV2 (the lowest id) had no parking node, so detour() gave up silently and the stream
+// ended at 4/13 orders. Now every member of the cycle is tried. The stream without its restart completed before too.
+// A cycle that no member can leave is reported with D CYCLE_STUCK and HOLD CYCLE_STUCK:<veh>, and resolves when the
+// aisles reopen. Here CV2 at ship and FL2 at outbound want each other's node; shipping_east, outbound_west and
+// outbound_court (too narrow for a forklift anyway) are closed, so neither has anywhere to go until 30 s.
+static void test_restart_cycle() {
+    {
+        Scenario s = random_stream(3007, false, true);
+        Result r = run(s);
+        report(r, s.name + " (restart " + std::to_string(s.restart_at) + ")");
+        int cycles = 0;
+        for (const auto& l : r.journal) cycles += l.find(" D DETOUR ") != std::string::npos && l.find(" CYCLE ") != std::string::npos;
+        CHECK(s.restart_at == 102000 && r.all_done && r.violations == 0,
+              "random stream 3007 completes across its restart at 102 s: " << r.done << "/" << r.orders << " " << r.first_violation);
+        CHECK(cycles >= 1, "its wait-for cycle is broken by a detour: " << cycles);
+    }
+    Scenario s;
+    s.name = "cycle-stuck";
+    s.start_at = {{"CV2", "ship"}, {"FL2", "outbound"}, {"CV1", "infeed"}};
+    s.ops = {{0, "CLOSE shipping_east"}, {0, "CLOSE outbound_west"}, {0, "CLOSE outbound_court"},
+             {0, "ORDER A shipping dispatch none"}, {0, "ORDER B dispatch shipping none"},
+             {30000, "OPEN shipping_east"}, {30000, "OPEN outbound_west"}, {30000, "OPEN outbound_court"}};
+    s.end_ms = 300000;
+    std::string cv2_reason, fl2_reason;
+    s.probe = [&](Ms now, Core& core, sim::Plant&) {
+        if (now == 20000) {
+            cv2_reason = core.traffic().permit(vehicle_index("CV2")).reason;
+            fl2_reason = core.traffic().permit(vehicle_index("FL2")).reason;
+        }
+    };
+    Result r = run(s);
+    report(r, s.name);
+    int stuck = count_records(r.journal, "CYCLE_STUCK"), cycles = 0;
+    for (const auto& l : r.journal) cycles += l.find(" D DETOUR ") != std::string::npos && l.find(" CYCLE ") != std::string::npos;
+    CHECK(cv2_reason == "CYCLE_STUCK:FL2" && fl2_reason == "CYCLE_STUCK:CV2",
+          "a cycle no member can leave holds with CYCLE_STUCK: " << cv2_reason << " " << fl2_reason);
+    CHECK(stuck == 1, "the stuck cycle is recorded once while it lasts: " << stuck);
+    CHECK(cycles >= 1 && r.all_done && r.violations == 0,
+          "after the aisles reopen a member detours and both orders complete: " << r.done << "/" << r.orders << " " << r.first_violation);
 }
 
 // Regression (review of lwfc/integrated, finding 1): random stream 3089 (no conveyor pickups, no restart). Traffic
@@ -1120,6 +1167,7 @@ int main(int argc, char** argv) {
     test_conveyor_drop();
     test_breach_protects_position();
     test_breach_into_lease();
+    test_restart_cycle();
     test_door_reversal_stream();
     test_second_sender();
     test_random_streams();

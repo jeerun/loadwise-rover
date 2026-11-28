@@ -916,6 +916,7 @@ private:
                 detour(now, u, avoid, "EVICT", i);
             }
         }
+        std::vector<std::string> stuck_now;
         for (int i = 0; i < V; ++i) {
             std::vector<int> chain = {i};
             int at = vehicles_[i].wait_for;
@@ -923,35 +924,67 @@ private:
                 chain.push_back(at);
                 at = vehicles_[at].wait_for;
             }
-            if (at != i || chain.size() < 2) continue;
+            // Each cycle once, from its lowest id (the first i of the loop that lies on it).
+            if (at != i || chain.size() < 2 || *std::min_element(chain.begin(), chain.end()) != i) continue;
             bool stuck = true;
             for (int k : chain) stuck = stuck && at_rest(vehicles_[k]) && vehicles_[k].detour < 0 && handling_here(k) == TaskCmd::NONE;
             if (!stuck) continue;
-            int m = *std::min_element(chain.begin(), chain.end());
-            std::vector<std::pair<int, int>> avoid;
-            for (int k : chain)
-                if (k != m)
-                    for (int z : vehicles_[k].want) avoid.push_back({z, cls(k)});
-            detour(now, m, avoid, "CYCLE", chain[1 % chain.size()]);
+            // One member detours, clear of the other members' wanted routes: the lowest id first, then the others by
+            // id. Before, only the lowest id was tried, and when it had no parking node the cycle stayed silently
+            // (review of lwfc/integrated, finding 3: random stream 3007 with a traffic restart, CV2 boxed in at ship by
+            // FL2 at outbound and FL1 at east_s while FL2 could have moved).
+            std::vector<int> members = chain;
+            std::sort(members.begin(), members.end());
+            bool broken = false;
+            for (int m : members) {
+                std::vector<std::pair<int, int>> avoid;
+                for (int k : chain)
+                    if (k != m)
+                        for (int z : vehicles_[k].want) avoid.push_back({z, cls(k)});
+                std::size_t pos = std::size_t(std::find(chain.begin(), chain.end(), m) - chain.begin());
+                if (detour(now, m, avoid, "CYCLE", chain[(pos + 1) % chain.size()])) { broken = true; break; }
+            }
+            if (broken) continue;
+            // No member can leave: the cycle is reported, not waited out silently. Its members hold with
+            // CYCLE_STUCK:<the vehicle each one waits for>, and D CYCLE_STUCK records the members when the set changes.
+            std::string ids;
+            for (std::size_t k = 0; k < chain.size(); ++k) {
+                int next = chain[(k + 1) % chain.size()];
+                wait(vehicles_[chain[k]], std::string("CYCLE_STUCK:") + site::fleet[next].id, next);
+                ids += (k ? "," : "") + std::string(site::fleet[chain[k]].id);
+            }
+            stuck_now.push_back(ids);
+        }
+        if (stuck_now != stuck_) {
+            for (const auto& ids : stuck_now)
+                if (std::find(stuck_.begin(), stuck_.end(), ids) == stuck_.end()) record(now, 'D', {"CYCLE_STUCK", ids});
+            stuck_ = stuck_now;
         }
     }
 
-    // Send a vehicle to the nearest free parking node: its home if idle and free, else a compatible station or siding.
-    void detour(Ms now, int veh, const std::vector<std::pair<int, int>>& avoid, const char* why, int for_veh) {
+    // Send a vehicle to the nearest free parking node: its home if idle and free, else a compatible station or siding,
+    // else (last resort) any other node that is free, nobody's stop and clear of the routes the others wait for. Returns
+    // false when no node qualifies.
+    bool detour(Ms now, int veh, const std::vector<std::pair<int, int>>& avoid, const char* why, int for_veh) {
         Vehicle& v = vehicles_[veh];
-        if (v.detour >= 0) return;
+        if (v.detour >= 0) return true;
         int c = cls(veh), here = rest_node(v);
         std::vector<int> candidates;
         if (v.order < 0) candidates.push_back(home_node(veh));
         for (int s = 0; s < S; ++s)
             if (station_serves(s, c)) candidates.push_back(site::destinations[s].node);
         for (int n : site::sidings) candidates.push_back(n);
+        const std::size_t parking = candidates.size();
+        for (int n = 0; n < N; ++n)
+            if (station_at_node(n) < 0 && std::find(std::begin(site::sidings), std::end(site::sidings), n) == std::end(site::sidings))
+                candidates.push_back(n);
         const Geometry& g = geometry();
         std::array<bool, E> closed = avoiding(veh, here);
         bool door = door_plannable();
         int best = -1;
         double best_d = 0;
         for (std::size_t k = 0; k < candidates.size(); ++k) {
+            if (k == parking && best >= 0) break;  // other nodes only when no station or siding qualifies
             int p = candidates[k];
             if (p == here || conflicting(veh, c, p, false) >= 0) continue;
             bool ok = true;
@@ -964,9 +997,10 @@ private:
             if (k == 0 && v.order < 0) { best = p; break; }  // an idle vehicle prefers its free home
             if (best < 0 || a.distance + 1e-10 < best_d || (a.distance <= best_d + 1e-10 && p < best)) { best = p; best_d = a.distance; }
         }
-        if (best < 0) return;
+        if (best < 0) return false;
         v.detour = best;
         record(now, 'D', {"DETOUR", site::fleet[veh].id, site::nodes[best].key, why, site::fleet[for_veh].id});
+        return true;
     }
 
     // ---- cells --------------------------------------------------------------------------------------------------
@@ -1140,6 +1174,7 @@ private:
     std::array<std::uint32_t, C> epoch_{};
     std::array<int, S> picked_{}, placed_{};
     std::vector<std::string> journal_;
+    std::vector<std::string> stuck_;  // wait-for cycles that no member could leave, as of the last tick (CYCLE_STUCK)
     std::string recovery_error_;
     std::uint64_t jseq_ = 0, ticks_ = 0;
     std::uint32_t incarnation_ = 0, epoch_counter_ = 0, route_counter_ = 0, resets_ = 0;
