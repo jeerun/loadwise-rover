@@ -83,9 +83,18 @@ class PublicHTML(HTMLParser):
                 scan_text(raw)
 
 
+# Home folders of any account, on the lower-cased text with backslashes turned into slashes: a Windows drive's
+# Users folder (c:/users/, d://users//), a Linux /home/<name> and a macOS /users/<name>. A path inside a URL
+# (https://host/home/x/) is not a home folder, so the leading slash must not follow a name or host character.
+HOME_PATH=re.compile(r"(?<![a-z0-9])[a-z]:/+users/+|(?<![a-z0-9_.~-])/+(?:home|users)/+[a-z0-9_.-]+")
+
+
 def scan_text(raw):
     decoded=raw.decode("utf-8","replace").lower().replace("\\","/")
-    for marker in ("c:/users/","/users/jeeru","/home/jeeru","/users//jeeru",".ssh/",
+    home=HOME_PATH.search(decoded)
+    need(not home,"Private marker found in public material: home folder "+
+         (re.sub(r"(home|users)(/+)[a-z0-9_.-]+",r"\1\2<name>",home.group()) if home else ""))
+    for marker in (".ssh/",
                    "operator-local.json",'"identity_file":','"known_hosts":',"-----begin private key",
                    "-----begin openssh private key","github_pat_"):
         need(marker not in decoded,"Private marker found in public material: "+marker)
