@@ -5,13 +5,13 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
-import {publishedRelease} from "./published_release.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python, chrome, entry, customOut] = process.argv.slice(2);
 const check = python === "--check" || python === "--check-public";
 const online = python === "--check-public" || /^https:\/\//.test(entry || "");
 const suite = "results/endurance-review/twin-mobile-pick";
-const out = resolve((check ? chrome : customOut) || join(suite, "first-visit", online ? "online" : "offline"));
+let out = resolve((check ? chrome : customOut) || join(suite, "first-visit", online ? "online" : "offline"));
 const pairFile = "submission/Twin-Mobile-Pick.html";
 const filmFile = "submission/Paired-Pickup.mp4";
 const sizes = [["desktop", 1440, 900], ["phone", 390, 844], ["narrow", 320, 700]];
@@ -56,17 +56,21 @@ function verifySample(sample, key) {
 
 const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
 const mapHash = sha(await readFile("submission/Fleet-Orders.html"));
-// A stored online receipt describes the published release: check it against that release's record.
-// The pages in this checkout are covered by the offline and loopback-staged receipts.
-const release = python === "--check-public" ? await publishedRelease() : null;
-const expected = release ? {entry:release.application("index.html"), pair:release.application("submission/Twin-Mobile-Pick.html"),
-  map:release.application("submission/Fleet-Orders.html"), landing:release.manifestFile("index.html"),
-  film:release.application(filmFile)} : {entry:entryHash, pair:pairHash, map:mapHash, landing:entryHash, film:null};
+// A stored online receipt describes the published release it observed: check it against that release's
+// record. The pages in this checkout are covered by the offline and loopback-staged receipts.
+const published = python === "--check-public" ? await publishedReleases() : null;
+let release = null, expected = {entry:entryHash, pair:pairHash, map:mapHash, landing:entryHash, film:null};
+function observe(observed) {
+  release = observed;
+  expected = {entry:release.application("index.html"), pair:release.application("submission/Twin-Mobile-Pick.html"),
+    map:release.application("submission/Fleet-Orders.html"), landing:release.manifestFile("index.html"),
+    film:release.application(filmFile)};
+}
 async function verify(r) {
   assert.equal(r.schema, schema);
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
-  if (release) assert.equal(new URL(r.source).origin, release.origin, "Online receipt from another site");
+  if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
   assert.equal(r.landing_application_sha256, expected.entry);
   assert.equal(r.paired_application_sha256, expected.pair);
   assert.equal(r.map_application_sha256, expected.map);
@@ -122,17 +126,28 @@ async function verify(r) {
   }
 }
 if(check){
-  if(release){
-    release.observedBy(join(out,"browser.json"));
-    for(const page of ["index.html","submission/Fleet-Orders.html","submission/Twin-Mobile-Pick.html"])await release.drift(page);
+  if(!published){
+    await verify(await json(join(out,"browser.json")));
+    console.log("PASS saved map-first dispatch, optional replay, film and screenshots");
+    process.exit(0);
   }
-  await verify(await json(join(out,"browser.json")));
-  console.log("PASS saved map-first dispatch, optional replay, film and screenshots"+(release?" (published release "+release.repository_revision.slice(0,12)+")":""));
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts=chrome?[{receipt:join(out,"browser.json"),release:published.releaseOf(join(out,"browser.json"))}]
+    :published.observations("check_first_visit.mjs");
+  for(const observation of receipts){
+    out=resolve(observation.receipt,"..");observe(observation.release);
+    for(const page of ["index.html","submission/Fleet-Orders.html","submission/Twin-Mobile-Pick.html"])await release.drift(page);
+    await verify(await json(observation.receipt));
+    console.log("PASS saved map-first dispatch, optional replay, film and screenshots (release "+release.id+", revision "+release.repository_revision.slice(0,12)+")");
+  }
   process.exit(0);
 }
 assert.ok(python && chrome && /^https?:\/\//.test(entry),"PYTHON CHROME STAGED_LOOPBACK_OR_PUBLIC_ORIGIN [OUT], or --check[-public] [OUT]");
 const homepage=new URL(entry);
 if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostname),"Local stage must be served on loopback");
+else (await publishedReleases()).guardOutput(join(out,"browser.json"));
+// The site's own entry, at the server root or under a project path such as /loadwise-rover/.
+const entryPath=new URL(".",homepage).pathname;
 const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
@@ -188,7 +203,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
 // Clear the opt-in splash history only at the original entry, before its redirect sets it.
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
-    if(location.pathname==="/" || location.pathname==="/index.html"){ try{sessionStorage.clear()}catch{} }
+    if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){ try{sessionStorage.clear()}catch{} }
     window.firstVisitLogoSeen=false;
     window.firstVisitHeroSeen=false;
     new MutationObserver(()=>{

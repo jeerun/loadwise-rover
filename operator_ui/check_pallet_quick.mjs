@@ -8,7 +8,7 @@ import {gunzipSync} from "node:zlib";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
-import {publishedRelease} from "./published_release.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const [python, chrome, target, destination] = process.argv.slice(2);
@@ -18,14 +18,20 @@ const source = name => path.join(root, name);
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const readJson = async name => JSON.parse(await readFile(name));
 const remote = python === "--check-public" || /^https?:\/\//.test(target || "");
-const directory = destination || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
+// --check-public [OUT] checks the receipt in OUT, or every registered online receipt of this check.
+let directory = (python === "--check-public" ? chrome : destination)
+  || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
 const [desk, filmedMap] = await Promise.all([filename, baseline].map(name => readFile(source(name))));
 const deskHash = sha(desk), baselineHash = sha(filmedMap);
-// A stored online receipt describes the published release: check it against that release's record.
-// The pages in this checkout are covered by the offline and loopback-staged receipts.
-const release = python === "--check-public" ? await publishedRelease() : null;
-const appHash = release ? release.application(filename) : deskHash;
-const mapHash = release ? release.application(baseline) : baselineHash;
+// A stored online receipt describes the published release it observed: check it against that release's
+// record. The pages in this checkout are covered by the offline and loopback-staged receipts.
+const published = python === "--check-public" ? await publishedReleases() : null;
+let release = null, appHash = deskHash, mapHash = baselineHash;
+function observe(observed) {
+  release = observed;
+  appHash = release.application(filename);
+  mapHash = release.application(baseline);
+}
 // Online maps share the current driver; the original offline pallet map remains the film source.
 const pilotSource = name => readFile(source("operator_ui/static/" + name));
 const recordedPilot = gunzipSync(await pilotSource("square_pilot.34fd60e.js.gz")).toString("utf8");
@@ -301,6 +307,8 @@ async function verify(record) {
   assert.deepEqual(jpegSize(opening), [1440,900]);
   if (remote) {
     assert.equal(record.served?.application_html_sha256, appHash);
+    if (release && record.served.requested_url)
+      assert.ok(release.contains(record.served.requested_url), "Online receipt from another site than release " + release.id);
     assert.equal(record.web_entry.control, "deliverySend");
     assert.ok(record.web_entry.requests > 0);
     assert.deepEqual(record.web_entry.optional_downloads, []);
@@ -447,15 +455,24 @@ async function verify(record) {
 }
 
 if (python?.startsWith("--check")) {
-  if (release) {
-    release.observedBy(path.join(directory, "browser.json"));
-    for (const page of [filename, baseline]) await release.drift(page);
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts = !published ? [{receipt: path.join(directory, "browser.json")}]
+    : chrome ? [{receipt: path.join(directory, "browser.json"), release: published.releaseOf(path.join(directory, "browser.json"))}]
+    : published.observations("check_pallet_quick.mjs");
+  for (const observation of receipts) {
+    directory = path.dirname(observation.receipt);
+    if (observation.release) {
+      observe(observation.release);
+      for (const page of [filename, baseline]) await release.drift(page);
+    }
+    await verify(await readJson(observation.receipt));
+    console.log("PASS first-order desktop/phone visits, two recorded QNX routes and one clicked rack address per visit"
+      + (release ? ` (release ${release.id})` : ""));
   }
-  await verify(await readJson(path.join(directory, "browser.json")));
-  console.log("PASS first-order desktop/phone visits, two recorded QNX routes and one clicked rack address per visit");
   process.exit(0);
 }
-assert.ok(python && chrome, "PYTHON CHROME [URL] [OUT] | --check | --check-public");
+assert.ok(python && chrome, "PYTHON CHROME [URL] [OUT] | --check | --check-public [OUT]");
+if (remote) (await publishedReleases()).guardOutput(path.join(directory, "browser.json"));
 await mkdir(directory, {recursive: true});
 const record = {schema: "loadwise-fleet-first-order/1", page_sha256: deskHash, baseline_sha256: baselineHash, views: {}, images: {}};
 await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEvent}) => {

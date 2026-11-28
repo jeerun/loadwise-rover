@@ -2,12 +2,12 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
-import {resolve,join} from "node:path";
+import {dirname,resolve,join} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 import {observePracticeFrame} from "./practice_shutter.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
-import {publishedRelease} from "./published_release.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python,browser,target,output]=process.argv.slice(2);
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -17,12 +17,16 @@ const before=python==="--before";
 const [runtime,chrome,entry,folder]=before?process.argv.slice(3,7):[python,browser,target,output];
 const hosted=/^https?:/.test(entry||"");
 const url=hosted?entry:pathToFileURL(resolve(entry||app)).href;
-const publicOrigin='https://loadwise-factory-drive.biggersole5.chatgpt.site';
-const publicEntry=publicOrigin+'/submission/Fleet-Orders.html';
-const edition=before?'before':!hosted?'offline':url===publicEntry?'online':'stage';
+// A hosted run on loopback is a staged release; any other https site is a published release, at its
+// root or under a project path such as https://<owner>.github.io/loadwise-rover/.
+const loopback=hosted&&["localhost","127.0.0.1","[::1]"].includes(new URL(url).hostname);
+const edition=before?'before':!hosted?'offline':loopback||!url.startsWith('https:')?'stage':'online';
 if(edition==='stage'&&!folder)throw Error('A staged run needs a separate output directory');
 const dir=folder?resolve(folder):join(root,edition);
 if(edition==='stage'&&[root,join(root,'before'),join(root,'offline'),join(root,'online')].includes(dir))throw Error('Staging cannot overwrite signed evidence');
+if(edition==='online'&&python!=='--check'&&python!=='--check-offline')(await publishedReleases()).guardOutput(join(dir,'check.json'));
+// The site folder of a hosted source .../submission/Fleet-Orders.html: '/' or a project path.
+const sitePath=source=>new URL('..',source).pathname;
 const archivedDigest="a0390c0fa53eb1461cc101c0c70df29e21cb4479a2f257f4fd8b2e2c054bd8b2";
 const archivedRevision="34fd60ef9222083042083a3f74f714a272da8637";
 const pageHash=before?archivedDigest:sha(await readFile(app));
@@ -67,19 +71,23 @@ function checkFollow(sample) {
   for(const p of [sample.follow.subject_uv,sample.follow.road_uv])assert.ok(p.every(n=>n>0&&n<1));
 }
 
-async function verify(record,expected,edition){
+async function verify(record,expected,edition,release=null){
   const negative=edition==='before';
   assert.equal(record.schema,"loadwise-aisle-body-visibility/1");assert.equal(record.page_sha256,expected);
-  if(edition==='online')assert.equal(record.source,publicEntry,'Live public source must match the judge site');
+  if(edition==='online'){
+    assert.match(record.source,/^https:\/\/[^/]+(?:\/[^?#]*)?\/submission\/Fleet-Orders\.html$/,'Live public source must be a hosted judge site');
+    if(release)assert.equal(record.source,release.base+'submission/Fleet-Orders.html','Live public source must match the judge site of release '+release.id);
+  }
   if(edition==='offline')assert.equal(record.source,'submission/Fleet-Orders.html','Offline source identity');
   if(negative)assert.equal(record.source,archivedRevision+':submission/Fleet-Orders.html','Original revision and page identity');
   if(edition==='online'||edition==='stage'){
+    const site=sitePath(record.source);
     for(const [key,id] of [['entry','Fleet-Orders.html'],['shortcut','Factory-Square.html']]){
       const served=record.network[key];assert.equal(served.file,'submission/'+id);
       assert.equal(served.application_html_sha256,served.manifest_file);
       assert.equal(served.manifest_fleet,expected);
       const finalURL=new URL(served.actual_path);assert.equal(finalURL.origin,new URL(record.source).origin);
-      assert.ok(['/submission/'+id,'/submission/'+id.slice(0,-5)].includes(finalURL.pathname));
+      assert.ok([site+'submission/'+id,site+'submission/'+id.slice(0,-5)].includes(finalURL.pathname));
       if(key==='entry')assert.equal(served.declared_app_sha256||served.application_html_sha256,expected);
     }
   }
@@ -123,7 +131,8 @@ async function verify(record,expected,edition){
         const recorded=view.preset_links[mode];
         if(edition==='online'||edition==='stage'){
           const link=new URL(recorded);assert.equal(link.searchParams.get('camera'),mode);assert.equal(link.hash,'#drive');
-          assert.equal(link.origin,new URL(record.source).origin);assert.ok(['/submission/Factory-Square','/submission/Factory-Square.html'].includes(link.pathname));
+          const site=sitePath(record.source);
+          assert.equal(link.origin,new URL(record.source).origin);assert.ok([site+'submission/Factory-Square',site+'submission/Factory-Square.html'].includes(link.pathname));
         }else{
           // A local preset is recorded relative to the checkout, never as a workstation file URL.
           assert.ok(!/^[a-z][a-z0-9+.-]*:/i.test(recorded)&&!recorded.startsWith('/'),'Checkout-relative preset link: '+recorded);
@@ -152,22 +161,19 @@ async function verify(record,expected,edition){
   }
 }
 if(python==="--check"||python==="--check-offline"){
-  const editions=python==='--check'?["before","offline","online"]:["before","offline"];
-  // The online edition describes the published release, so it is checked against that release's record.
-  // The offline edition covers the page in this checkout.
-  const release=python==='--check'?await publishedRelease():null;
-  if(release){
-    assert.equal(publicOrigin,release.origin,'Judge site differs from the release record');
-    release.observedBy(join(root,'online','check.json'));
-    await release.drift('submission/Fleet-Orders.html');
-  }
-  for(const n of editions){const directory=join(root,n);const record=JSON.parse(await readFile(join(directory,"check.json")));
+  // The online editions describe published releases: each registered online receipt is checked against
+  // the record of the release it observed. The offline edition covers the page in this checkout.
+  const editions=[["before",join(root,"before","check.json"),null],["offline",join(root,"offline","check.json"),null]];
+  if(python==='--check')for(const {receipt,release} of (await publishedReleases()).observations('check_practice_visibility.mjs'))
+    editions.push(["online",receipt,release]);
+  for(const [n,receipt,release] of editions){const directory=dirname(receipt);const record=JSON.parse(await readFile(receipt));
+    if(release)await release.drift('submission/Fleet-Orders.html');
     const expected=n==="before"?archivedDigest:n==="online"?release.application('submission/Fleet-Orders.html'):pageHash;
-    await verify({...record,directory},expected,n);
+    await verify({...record,directory},expected,n,release);
     if(n==='online')for(const [key,file] of [['entry','submission/Fleet-Orders.html'],['shortcut','submission/Factory-Square.html']])
       assert.equal(record.network[key].manifest_file,release.manifestFile(file),'Published manifest entry for '+file);
     if(n==='offline')await assert.rejects(()=>verify({...record,directory},pageHash,'online'),/Live public source/);}
-  console.log("PASS verified driving views:",editions.join(', '));process.exit(0);
+  console.log("PASS verified driving views:",editions.map(([n,,release])=>release?n+" (release "+release.id+")":n).join(', '));process.exit(0);
 }
 await mkdir(dir,{recursive:true});
 if(!hosted)assert.equal(sha(await readFile(fileURLToPath(url))),pageHash,'Opened local page must have the expected digest');

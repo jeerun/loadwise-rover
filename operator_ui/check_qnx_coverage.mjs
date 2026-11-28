@@ -2,12 +2,12 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
-import {join,resolve} from "node:path";
+import {dirname,join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
-import {publishedRelease} from "./published_release.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python,chrome,url,output]=process.argv.slice(2);
 const checking=python==="--check"||python==="--check-public";
@@ -17,25 +17,31 @@ const target=url||pathToFileURL(resolve(page)).href;
 const pageData=await readFile(page);
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const sourceJSON=async path=>JSON.parse(await readFile(path,"utf8"));
-// A stored online receipt describes the published release. Its edition, page and fleet identities come
-// from that release's record, not from the page in this checkout, which the offline receipt covers.
-const release=python==="--check-public"?await publishedRelease():null;
-const publishedReceipt=release&&resolve("results/endurance-review/factory-square/online",release.publication.qnx_coverage_evidence);
-const published=release&&await sourceJSON(publishedReceipt);
-const section=key=>Boolean(published?.views?.desktop?.[key]);
-const hasShippingPick=release?section("shipping_pick"):pageData.includes('id="item-shipping-pick"');
-const hasForklift=release?section("shipping_forklift"):pageData.includes('id="item-shipping-forklift"');
-const hasMatrix=release?section("pallet_rack"):pageData.includes('id="item-shipping-pallet-matrix"');
-const hasRoller=release?section("roller_zones"):pageData.includes('id="item-rail-roller-zones"');
-const hasWest=release?section("west_transfer"):pageData.includes('id="item-west-freight-transfer"');
-const fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
-const edition=hasWest?"/west-transfer":hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
-const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+edition));
-if(release)assert.equal(join(dir,"browser.json"),publishedReceipt,"The published edition's receipt");
-const pageHash=release?release.application(page):sha(pageData);
-const fleetHash=release?release.application(fleet):sha(await readFile(fleet));
+// A stored online receipt describes the published release it observed. Its edition, page and fleet
+// identities come from that release's record, not from the page in this checkout, which the offline
+// receipt covers. --check-public [OUT] checks the receipt in OUT, or every registered online receipt.
+const releases=python==="--check-public"?await publishedReleases():null;
+let release=null,published=null,hasShippingPick,hasForklift,hasMatrix,hasRoller,hasWest,fleet,dir,pageHash,fleetHash,receiptPath;
+function edition(receipt,observed,publishedRecord){
+  release=observed;published=publishedRecord;
+  const section=key=>Boolean(published?.views?.desktop?.[key]);
+  hasShippingPick=release?section("shipping_pick"):pageData.includes('id="item-shipping-pick"');
+  hasForklift=release?section("shipping_forklift"):pageData.includes('id="item-shipping-forklift"');
+  hasMatrix=release?section("pallet_rack"):pageData.includes('id="item-shipping-pallet-matrix"');
+  hasRoller=release?section("roller_zones"):pageData.includes('id="item-rail-roller-zones"');
+  hasWest=release?section("west_transfer"):pageData.includes('id="item-west-freight-transfer"');
+  fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
+  const folder=hasWest?"/west-transfer":hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
+  dir=receipt?dirname(receipt):resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+folder));
+  receiptPath=join(dir,"browser.json");
+}
+edition(null,null,null);
+async function identities(){
+  pageHash=release?release.application(page):sha(pageData);
+  fleetHash=release?release.application(fleet):sha(await readFile(fleet));
+}
+await identities();
 const labels=[["desktop",1440,900],["phone",390,844]];
-const receiptPath=join(dir,"browser.json");
 
 async function verify(r){
   assert.equal(r.schema,"loadwise-qnx-coverage-browser/1");
@@ -43,7 +49,7 @@ async function verify(r){
   assert.equal(r.fleet_sha256,fleetHash);
   if(remote){
     assert.match(r.source,/^https:\/\/.+\/submission\/QNX-Coverage\.html$/);
-    if(release)assert.equal(new URL(r.source).origin,release.origin,"Online receipt from another site");
+    if(release)assert.ok(release.contains(r.source),"Online receipt from another site than release "+release.id);
     assert.equal(r.application_html_sha256,pageHash);
     assert.match(r.served_page_sha256,/^[a-f0-9]{64}$/);
   }else assert.equal(r.source,page);
@@ -152,10 +158,22 @@ async function verify(r){
   }
 }
 if(checking){
-  if(release){release.observedBy(receiptPath);for(const file of [page,fleet])await release.drift(file);}
-  await verify(JSON.parse(await readFile(receiptPath)));
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts=!releases?[{receipt:receiptPath}]
+    :chrome?[{receipt:resolve(chrome,"browser.json"),release:releases.releaseOf(resolve(chrome,"browser.json"))}]
+    :releases.observations("check_qnx_coverage.mjs");
+  for(const observation of receipts){
+    if(observation.release){
+      edition(observation.receipt,observation.release,await sourceJSON(observation.receipt));
+      await identities();
+      for(const file of [page,fleet])await release.drift(file);
+    }
+    await verify(JSON.parse(await readFile(observation.receipt)));
+    if(release)console.log(`PASS ${receiptPath.replaceAll("\\","/").split("/factory-square/")[1]} (release ${release.id})`);
+  }
 }else{
-  assert.ok(python&&chrome,"Usage: PYTHON CHROME [URL] [OUT], --check or --check-public");
+  assert.ok(python&&chrome,"Usage: PYTHON CHROME [URL] [OUT], --check or --check-public [OUT]");
+  if(remote)(await publishedReleases()).guardOutput(receiptPath);
   await mkdir(dir,{recursive:true});
   const r={schema:"loadwise-qnx-coverage-browser/1",source:remote?target:page,
     page_sha256:pageHash,fleet_sha256:fleetHash,images:{},views:{}};
