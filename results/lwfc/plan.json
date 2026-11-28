@@ -1,0 +1,24 @@
+{
+  "schema": "loadwise-lwfc-plan/1",
+  "status": "Registered before the first guest run. The digests below bind the shifts and the fault matrix; runtime/lwfc/check_lwfc.py fails a run whose shift or fault file differs from them. A changed plan needs a new shift or case id, not an edit.",
+  "controller_under_test": "lwfc_super, lwfc_traffic, lwfc_cell, lwfc_gw and lwfc_statusd from build/gcc_ntox86_64/lwfc, deployed into /tmp/lwfc-<run>/ on the QNX 8.0 guest",
+  "plant": "runtime/lwfc/plant.py: host kinematic plant in real time on the host monotonic clock; not physics",
+  "checker": "runtime/lwfc/check_lwfc.py: host-side frames and plant facts plus the guest journal; never the controller's own verdicts",
+  "registered_sha256": {
+    "results/lwfc/shift-a.json": "f558fd66f9d90bd083ecad5b9ec9ec73dc1439dc26a082164f47a6c2c9edf623",
+    "results/lwfc/shift-f.json": "fc66b8eb913d7e01529314d31e123560f4eff0977ee0b16ca262124803ddf74b",
+    "results/lwfc/faults.json": "05991276d293d8a6a5fef3c00d812690ce04fc9e852b40f7cae04789ab737b7f"
+  },
+  "runs": [
+    {"id": "shift-a", "command": "python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift results/lwfc/shift-a.json"},
+    {"id": "faults", "command": "python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift results/lwfc/shift-f.json --fault <case>",
+     "cases": ["door-cell-kill", "traffic-stop", "traffic-kill", "gw-kill", "stale-vobs", "door-obstruction", "forged"]}
+  ],
+  "pass": "A run passes when check_lwfc.py reports PASS: every check in check.json ok and the runner status completed. Expectations are those in the shift file (shift-a) or the fault case plus faults.json common_expect (faults).",
+  "per_run_evidence": ["run.json runner receipt (host and guest clocks kept separate)", "shift.json and fault.json copies", "plant.ndjson.gz and frames.ndjson.gz",
+                       "actions.ndjson", "controller/guest/*.journal.gz traffic write-ahead journal with decisions and inputs", "controller/slog2info.txt (lwfc* buffer sets)",
+                       "controller/snapshot-*.txt (/dev/lwfc/fleet, cells, orders and pidin names, priorities and states)", "controller/super.ndjson (lwfc_super output, period statistics if printed)",
+                       "run.json deployment digests (local and guest round trip)", "check.json"],
+  "not_claimed": ["Motion is a host kinematic model, not physics.", "Host stand-in runs (build/lwfc-runs/) are development and CI evidence, never QNX evidence.",
+                  "The cell laws are discrete factory-level interlocks; they do not replace the Gazebo-validated continuous laws."]
+}

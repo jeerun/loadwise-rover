@@ -159,3 +159,6 @@ submission/Recovery.html -text
 
 # Generated LWFC site model (its digest is checked by runtime/lwfc/gen_model.py --check).
 include/lwfc/*.inc text eol=lf
+
+# Registered LWFC shifts, fault matrix and run folders are hashed as recorded bytes.
+results/lwfc/** -text
