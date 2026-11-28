@@ -1,0 +1,71 @@
+Nov 27 16:09:45.718                 lwfc.199962647                super*     0  lwfc_super 199962647 supervises run dev-b8c4bd (RR30)
+Nov 27 16:09:45.720                 lwfc.199962647                super      0  spawned lwfc_traffic as pid 199970840 at SCHED_RR 22 (attempt 1)
+Nov 27 16:09:45.721                 lwfc.199962647                super      0  spawned lwfc_cell.door_f as pid 199970841 at SCHED_RR 20 (attempt 1)
+Nov 27 16:09:45.722                 lwfc.199962647                super      0  spawned lwfc_cell.lift_w as pid 199970842 at SCHED_RR 20 (attempt 1)
+Nov 27 16:09:45.728                 lwfc.199970841               door_f*     0  process 199970841 stays root with its abilities denied and locked
+Nov 27 16:09:45.728                 lwfc.199970841               door_f      0  lwfc_cell.door_f 199970841 ready (RR20), 20 ms period
+Nov 27 16:09:45.729                 lwfc.199970842               lift_w*     0  process 199970842 stays root with its abilities denied and locked
+Nov 27 16:09:45.729                 lwfc.199970842               lift_w      0  lwfc_cell.lift_w 199970842 ready (RR20), 20 ms period
+Nov 27 16:09:45.732                 lwfc.199970840              traffic*     0  process 199970840 stays root with its abilities denied and locked
+Nov 27 16:09:45.732                 lwfc.199970840              traffic      0  lwfc_traffic 199970840 ready (RR22): 0 journal lines recovered, incarnation 1
+Nov 27 16:09:45.733                 lwfc.199962647                super      0  spawned lwfc_cell.conveyor_b as pid 199970843 at SCHED_RR 18 (attempt 1)
+Nov 27 16:09:45.734                 lwfc.199962647                super      0  spawned lwfc_gw as pid 199970845 at SCHED_RR 15 (attempt 1)
+Nov 27 16:09:45.736                 lwfc.199970843           conveyor_b*     0  process 199970843 stays root with its abilities denied and locked
+Nov 27 16:09:45.736                 lwfc.199970843           conveyor_b      0  lwfc_cell.conveyor_b 199970843 ready (RR18), 20 ms period
+Nov 27 16:09:45.736                 lwfc.199970845                   gw*     0  process 199970845 stays root with its abilities denied and locked
+Nov 27 16:09:45.736                 lwfc.199970845                   gw      0  lwfc_gw 199970845 ready (RR15) on UDP port 47210, uid 0
+Nov 27 16:09:45.739                 lwfc.199962647                super      0  spawned lwfc_statusd as pid 199970846 at SCHED_RR 10 (attempt 1)
+Nov 27 16:09:45.739                 lwfc.199970840              traffic      0  refused a system message: type 0x106, 16 bytes from pid 199962647 (1 refused so far)
+Nov 27 16:09:45.742                 lwfc.199970846              statusd*     0  process 199970846 stays root with its abilities denied and locked
+Nov 27 16:09:45.742                 lwfc.199970846              statusd      0  lwfc_statusd 199970846 serves /dev/lwfc as user 0
+Nov 27 16:09:49.779                 lwfc.199970840              traffic      0  operator line from pid 199970846: 'ESTOP' -> ACCEPTED ESTOP
+Nov 27 16:09:49.779                 lwfc.199970846              statusd      0  /dev/lwfc/control: 'ESTOP' accepted: ESTOP
+Nov 27 16:09:49.786                 lwfc.199970840              traffic      0  operator line from pid 199970846: 'RESUME' -> ACCEPTED RESUME
+Nov 27 16:09:49.786                 lwfc.199970846              statusd      0  /dev/lwfc/control: 'RESUME' accepted: RESUME
+Nov 27 16:09:49.788                 lwfc.199970846              statusd      0  /dev/lwfc/control: malformed line (ENTITY) after 0 applied lines
+Nov 27 16:09:49.792                 lwfc.199970840              traffic      0  operator line from pid 199970846: 'ORDER P1 dispatch shipping case' -> ACCEPTED QUEUED
+Nov 27 16:09:49.792                 lwfc.199970846              statusd      0  /dev/lwfc/control: 'ORDER P1 dispatch shipping case' accepted: QUEUED
+Nov 27 16:09:51.842                 lwfc.199970845                   gw      0  lwfc_gw 199970845 stopping after 0 datagrams
+Nov 27 16:09:51.863                 lwfc.199970843           conveyor_b      0  lwfc_cell.conveyor_b 199970843 stopping
+Nov 27 16:09:51.885                 lwfc.199970842               lift_w      0  lwfc_cell.lift_w 199970842 stopping
+Nov 27 16:09:51.906                 lwfc.199970841               door_f      0  lwfc_cell.door_f 199970841 stopping
+Nov 27 16:09:51.927                 lwfc.199970840              traffic      0  lwfc_traffic 199970840 stopping after 123 ticks
+Nov 27 16:09:51.954                 lwfc.199962647                super      0  lwfc_super 199962647 stopped the set
+Nov 27 16:10:57.514                 lwfc.200736796                super*     0  lwfc_super 200736796 supervises run dev-08da4e (RR30)
+Nov 27 16:10:57.516                 lwfc.200736796                super      0  spawned lwfc_traffic as pid 200744990 at SCHED_RR 22 (attempt 1)
+Nov 27 16:10:57.517                 lwfc.200736796                super      0  spawned lwfc_cell.door_f as pid 200744991 at SCHED_RR 20 (attempt 1)
+Nov 27 16:10:57.518                 lwfc.200736796                super      0  spawned lwfc_cell.lift_w as pid 200744992 at SCHED_RR 20 (attempt 1)
+Nov 27 16:10:57.522                 lwfc.200744991               door_f*     0  process 200744991 stays root with its abilities denied and locked
+Nov 27 16:10:57.522                 lwfc.200744991               door_f      0  lwfc_cell.door_f 200744991 ready (RR20), 20 ms period
+Nov 27 16:10:57.523                 lwfc.200744992               lift_w*     0  process 200744992 stays root with its abilities denied and locked
+Nov 27 16:10:57.523                 lwfc.200744992               lift_w      0  lwfc_cell.lift_w 200744992 ready (RR20), 20 ms period
+Nov 27 16:10:57.526                 lwfc.200744990              traffic*     0  process 200744990 stays root with its abilities denied and locked
+Nov 27 16:10:57.526                 lwfc.200744990              traffic      0  lwfc_traffic 200744990 ready (RR22): 0 journal lines recovered, incarnation 1
+Nov 27 16:10:57.527                 lwfc.200736796                super      0  spawned lwfc_cell.conveyor_b as pid 200744993 at SCHED_RR 18 (attempt 1)
+Nov 27 16:10:57.529                 lwfc.200736796                super      0  spawned lwfc_gw as pid 200744994 at SCHED_RR 15 (attempt 1)
+Nov 27 16:10:57.531                 lwfc.200744993           conveyor_b*     0  process 200744993 stays root with its abilities denied and locked
+Nov 27 16:10:57.531                 lwfc.200744993           conveyor_b      0  lwfc_cell.conveyor_b 200744993 ready (RR18), 20 ms period
+Nov 27 16:10:57.532                 lwfc.200744994                   gw*     0  process 200744994 stays root with its abilities denied and locked
+Nov 27 16:10:57.532                 lwfc.200744994                   gw      0  lwfc_gw 200744994 ready (RR15) on UDP port 47210, uid 0
+Nov 27 16:10:57.536                 lwfc.200736796                super      0  spawned lwfc_statusd as pid 200744995 at SCHED_RR 10 (attempt 1)
+Nov 27 16:10:57.536                 lwfc.200744990              traffic      0  refused a system message: type 0x106, 16 bytes from pid 200736796 (1 refused so far)
+Nov 27 16:10:57.542                 lwfc.200744995              statusd*     0  process 200744995 stays root with its abilities denied and locked
+Nov 27 16:10:57.542                 lwfc.200744995              statusd      0  lwfc_statusd 200744995 serves /dev/lwfc as user 0
+Nov 27 16:10:57.810                 lwfc.200744991               door_f      0  lwfc_cell.door_f: UNKNOWN -> CLOSED (SENSED)
+Nov 27 16:10:57.810                 lwfc.200744992               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Nov 27 16:10:57.810                 lwfc.200744993           conveyor_b      0  lwfc_cell.conveyor_b: UNKNOWN -> RUNNING (SENSED)
+Nov 27 16:10:58.814                 lwfc.200744990              traffic      0  operator line from pid 200744995: 'ORDER S01 dispatch shipping case' -> ACCEPTED QUEUED
+Nov 27 16:10:58.814                 lwfc.200744995              statusd      0  /dev/lwfc/control: 'ORDER S01 dispatch shipping case' accepted: QUEUED
+Nov 27 16:10:59.315                 lwfc.200744990              traffic      0  operator line from pid 200744995: 'CLOSE outbound_court' -> ACCEPTED CLOSED
+Nov 27 16:10:59.315                 lwfc.200744995              statusd      0  /dev/lwfc/control: 'CLOSE outbound_court' accepted: CLOSED
+Nov 27 16:11:02.163                 lwfc.200744991               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Nov 27 16:11:05.212                 lwfc.200744991               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Nov 27 16:11:06.818                 lwfc.200744990              traffic      0  operator line from pid 200744995: 'ESTOP' -> ACCEPTED ESTOP
+Nov 27 16:11:06.818                 lwfc.200744995              statusd      0  /dev/lwfc/control: 'ESTOP' accepted: ESTOP
+Nov 27 16:11:08.817                 lwfc.200744990              traffic      0  operator line from pid 200744995: 'RESUME' -> ACCEPTED RESUME
+Nov 27 16:11:08.817                 lwfc.200744995              statusd      0  /dev/lwfc/control: 'RESUME' accepted: RESUME
+Nov 27 16:11:17.818                 lwfc.200744990              traffic      0  operator line from pid 200744995: 'OPEN outbound_court' -> ACCEPTED OPENED
+Nov 27 16:11:17.818                 lwfc.200744995              statusd      0  /dev/lwfc/control: 'OPEN outbound_court' accepted: OPENED
+Nov 27 16:11:18.504                 lwfc.200744991               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Nov 27 16:11:20.264                 lwfc.200744991               door_f      0  lwfc_cell.door_f: CLOSING -> OPENING (DEMAND_OPEN)
+Nov 27 16:11:22.116                 lwfc.200744991               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)

@@ -1,0 +1,6 @@
+$ date -u; uname -sr; ls -d /tmp/lwfc-* 2>&1; pidin -F '%a %N' | grep -c lwfc_; ls /dev/lwfc 2>&1   [exit 1]
+Fri Nov 27 19:08:53 GMT 2026
+QNX 8.0.0
+ls: /tmp/lwfc-*: No such file or directory
+0
+ls: /dev/lwfc: No such file or directory

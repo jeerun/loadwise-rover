@@ -1,0 +1,57 @@
+{
+  "schema": "loadwise-lwfc-shift/1",
+  "id": "shift-a",
+  "title": "Registered shift A: 12 orders across the five vehicles and the three controlled cells",
+  "status": "Registered before the first guest run. Do not edit after a guest run; register a new shift id instead.",
+  "site": {
+    "path": "results/endurance-v2/square-dispatch/site.json",
+    "sha256_lf": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "clock": "at_ms and conveyor_cases_ms are host milliseconds after the plant's shift start (the first 20 ms step after the controller answered READY). They are never compared with a controller clock.",
+  "duration_s": 600,
+  "operator_channel": {
+    "qnx_guest": "The runner writes each line into /dev/lwfc/control from a guest shell (echo '<line>' > /dev/lwfc/control); exit status 0 counts as accepted.",
+    "host_stand_in": "The plant sends each line as an LWFC1 OP frame; an OPACK ACCEPTED counts as accepted."
+  },
+  "conveyor_cases_ms": [1000, 46000],
+  "operator": [
+    {"at_ms": 1000, "line": "ORDER O01 packing shipping pallet"},
+    {"at_ms": 2000, "line": "ORDER O02 conveyor shipping case"},
+    {"at_ms": 3000, "line": "ORDER O03 dispatch packing case"},
+    {"at_ms": 4000, "line": "ORDER O04 service dispatch none"},
+    {"at_ms": 6000, "line": "ORDER O05 storage packing pallet"},
+    {"at_ms": 31000, "line": "ORDER O06 shipping storage case"},
+    {"at_ms": 41000, "line": "ORDER O07 conveyor dispatch case"},
+    {"at_ms": 61000, "line": "ORDER O08 dispatch storage pallet"},
+    {"at_ms": 71000, "line": "ORDER O09 dispatch shipping case"},
+    {"at_ms": 81000, "line": "CLOSE outbound_court"},
+    {"at_ms": 91000, "line": "ORDER O10 storage conveyor case"},
+    {"at_ms": 101000, "line": "ORDER O11 dispatch service none"},
+    {"at_ms": 111000, "line": "ORDER O12 shipping packing pallet"},
+    {"at_ms": 131000, "line": "ESTOP"},
+    {"at_ms": 136000, "line": "RESUME"},
+    {"at_ms": 201000, "line": "OPEN outbound_court"}
+  ],
+  "guest_snapshots_ms": [500, 60000, 132500, 300000, 595000],
+  "expect": {
+    "orders_done": 12,
+    "vehicles_used": 5,
+    "door_f_crossings_min": 3,
+    "conveyor_b_pickups_min": 2,
+    "lift_w_deliveries_min": 2,
+    "lift_w_raised_min": 2,
+    "operator_ops_accepted": 16,
+    "closure": {"edge": "outbound_court", "entry_grace_ms": 500},
+    "estop": {"fleet_stationary_within_ms": 1500},
+    "invariants": ["no_lease_overlap", "no_advance_without_valid_go", "door_f_interlock", "lift_w_interlock", "conveyor_b_interlock", "disc_separation"],
+    "min_disc_gap_m": -0.1,
+    "replay": "Every record of the recorded traffic journal (with input records) reproduced bit for bit by the host build of the core."
+  },
+  "notes": [
+    "The order list, conveyor schedule, closure and ESTOP/RESUME are the simulated shift of tests/lwfc/test_lwfc.cpp shift_a(), each moved 1 s later so that the plant has paired and the fleet has re-synced before the first operator line.",
+    "Door crossings: orders O01, O02, O06, O09 and O12 start or end at the shipping station behind door_f (edge ef_gate). Conveyor pickups: O02 and O07 at conveyor_b. Lift deliveries: O06 and O08 at the storage station guarded by lift_w (edge shelf_dock). O10 places a case on conveyor_b.",
+    "min_disc_gap_m: the declared discs may overlap by at most 0.1 m (2 x the 0.05 m node-reporting tolerance), the bound used by the core's own simulated invariant; a larger overlap fails. samples_below_zero (discs overlapping at all) is reported but does not decide the verdict.",
+    "closure.entry_grace_ms: a vehicle may still enter the closed aisle within 500 ms of the operator's CLOSE being accepted, the time for a corridor granted just before the closure to be cut back and the next command to arrive.",
+    "estop.fleet_stationary_within_ms: the plant brakes at 2.0 m/s^2 from at most 1.15 m/s (0.58 s), plus up to one 100 ms observation interval and the reply latency."
+  ]
+}

@@ -1,0 +1,117 @@
+run dev-0bc9d1 identity {'system': 'QNX', 'release': '8.0.0', 'machine': 'x86pc'}
+deployed /tmp/lwfc-dev-0bc9d1 {"lwfc_super": "ad49ab378e73", "lwfc_traffic": "7506ef661879", "lwfc_cell": "fe78a789d918", "lwfc_gw": "a217ec75460b", "lwfc_statusd": "f17be90986b1"}
+[0.162] LWFC_SUPER_PID 203481111
+  super| LWFC_SUPER_PID 203481111
+  super| LWFC1 SUPER 365028168 START lwfc_super 203481111 run=dev-0bc9d1,sched=RR30,priority_set=1,death_notify=1,death_errno=0,sweep_ms=100,record_inputs=1,sync=w,user=root,sigchld_default=1,stdout_nonblocking=1,port=47210
+  super| LWFC1 SUPER 365028168 LOCKDOWN lwfc_super 203481111 denied_root_abilities=23,kept=spawn,setuid,setgid,priority,signal,settypeid,result=0,mlockall_rc=0
+  super| LWFC1 SUPER 365028169 SPAWN lwfc_traffic 203489304 binary=lwfc_traffic,policy=RR,priority=22,attempt=1,pgroup=own
+  super| LWFC1 SUPER 365028171 SPAWN lwfc_cell.door_f 203489305 binary=lwfc_cell,policy=RR,priority=20,attempt=1,pgroup=own
+  super| LWFC1 SUPER 365028172 SPAWN lwfc_cell.lift_w 203489306 binary=lwfc_cell,policy=RR,priority=20,attempt=1,pgroup=own
+  super| LWFC1 CELL 365028176 READY lwfc_cell.door_f 203489305 sched=RR20,chid=1,service=lwfc_cell_door_f,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0
+  super| LWFC1 CELL 365028177 READY lwfc_cell.lift_w 203489306 sched=RR20,chid=1,service=lwfc_cell_lift_w,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0
+  super| LWFC1 TRAFFIC 365028180 READY lwfc_traffic 203489304 sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-dev-0bc9d1/traffic.journal,recovered_lines=0,recovery=COMPLETE,torn_tail_cut=0,incarnation=1,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=203481111
+  super| LWFC1 SUPER 365028180 SPAWN lwfc_cell.conveyor_b 203489307 binary=lwfc_cell,policy=RR,priority=18,attempt=1,pgroup=own
+  super| LWFC1 SUPER 365028181 SPAWN lwfc_gw 203489308 binary=lwfc_gw,policy=RR,priority=15,attempt=1,pgroup=own
+  super| LWFC1 CELL 365028182 READY lwfc_cell.conveyor_b 203489307 sched=RR18,chid=1,service=lwfc_cell_conveyor_b,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0
+  super| LWFC1 GW 365028183 READY lwfc_gw 203489308 sched=RR15,udp_port=47210,bind=one_interface,run=dev-0bc9d1,owner_timeout_ms=10,mlockall_rc=0,abilities=root_locked,uid=0
+  super| LWFC1 SUPER 365028185 SPAWN lwfc_statusd 203489309 binary=lwfc_statusd,policy=RR,priority=10,attempt=1,pgroup=own
+  super| LWFC1 SUPER 365028185 ROSTER lwfc_traffic 203489304 generation=6,incarnation=1,lost_cells=0
+  super| LWFC1 TRAFFIC 365028185 ROSTER lwfc_traffic 203489304 generation=6,door_f=203489305,lift_w=203489306,conveyor_b=203489307,gw=203489308,statusd=203489309,lost=0
+  super| LWFC1 STATUSD 365028189 READY lwfc_statusd 203489309 sched=RR10,paths=/dev/lwfc/{fleet,cells,orders,control},timeout_ms=50,parent_watch=1,mlockall_rc=0,abilities=root_locked,uid=0
+  super| LWFC1 CELL 365028195 TRAFFIC_BACK lwfc_cell.door_f 203489305 traffic_pid=203489304
+  super| LWFC1 CELL 365028197 TRAFFIC_BACK lwfc_cell.lift_w 203489306 traffic_pid=203489304
+  super| LWFC1 CELL 365028204 TRAFFIC_BACK lwfc_cell.conveyor_b 203489307 traffic_pid=203489304
+$ kill -9 203489304 (lwfc_traffic /tmp/lwfc-dev-0bc9d1)   [exit 0]
+  super| LWFC1 SUPER 365031193 DEATH lwfc_traffic 203489304 status=signal:9,uptime_ms=3024,deaths_60s=1,consecutive=1,action=respawn,backoff_ms=500
+  super| LWFC1 CELL 365031196 TRAFFIC_LOST lwfc_cell.door_f 203489305 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365031198 TRAFFIC_LOST lwfc_cell.lift_w 203489306 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365031205 TRAFFIC_LOST lwfc_cell.conveyor_b 203489307 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 SUPER 365031770 SPAWN lwfc_traffic 203522072 binary=lwfc_traffic,policy=RR,priority=22,attempt=2,pgroup=own
+  super| LWFC1 TRAFFIC 365031777 READY lwfc_traffic 203522072 sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-dev-0bc9d1/traffic.journal,recovered_lines=150,recovery=COMPLETE,torn_tail_cut=0,incarnation=2,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=203481111
+  super| LWFC1 SUPER 365031869 ROSTER lwfc_traffic 203522072 generation=8,incarnation=2,lost_cells=0
+  super| LWFC1 TRAFFIC 365031869 ROSTER lwfc_traffic 203522072 generation=8,door_f=203489305,lift_w=203489306,conveyor_b=203489307,gw=203489308,statusd=203489309,lost=0
+  super| LWFC1 CELL 365031878 TRAFFIC_BACK lwfc_cell.lift_w 203489306 traffic_pid=203522072
+  super| LWFC1 CELL 365031944 TRAFFIC_BACK lwfc_cell.conveyor_b 203489307 traffic_pid=203522072
+  super| LWFC1 CELL 365031955 TRAFFIC_BACK lwfc_cell.door_f 203489305 traffic_pid=203522072
+  super| LWFC1 GW 365032195 OWNER_LOST lwfc_gw 203489308 owner=lwfc_traffic,errno=9,untrusted=0
+$ kill -9 203522072 (lwfc_traffic /tmp/lwfc-dev-0bc9d1)   [exit 0]
+  super| LWFC1 SUPER 365032411 DEATH lwfc_traffic 203522072 status=signal:9,uptime_ms=641,deaths_60s=2,consecutive=2,action=respawn,backoff_ms=1000
+  super| LWFC1 CELL 365032416 TRAFFIC_LOST lwfc_cell.door_f 203489305 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365032418 TRAFFIC_LOST lwfc_cell.lift_w 203489306 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365032424 TRAFFIC_LOST lwfc_cell.conveyor_b 203489307 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 SUPER 365033470 SPAWN lwfc_traffic 203534360 binary=lwfc_traffic,policy=RR,priority=22,attempt=3,pgroup=own
+  super| LWFC1 TRAFFIC 365033476 READY lwfc_traffic 203534360 sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-dev-0bc9d1/traffic.journal,recovered_lines=183,recovery=COMPLETE,torn_tail_cut=0,incarnation=3,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=203481111
+  super| LWFC1 SUPER 365033569 ROSTER lwfc_traffic 203534360 generation=10,incarnation=3,lost_cells=0
+  super| LWFC1 TRAFFIC 365033569 ROSTER lwfc_traffic 203534360 generation=10,door_f=203489305,lift_w=203489306,conveyor_b=203489307,gw=203489308,statusd=203489309,lost=0
+  super| LWFC1 CELL 365033596 TRAFFIC_BACK lwfc_cell.door_f 203489305 traffic_pid=203534360
+  super| LWFC1 CELL 365033645 TRAFFIC_BACK lwfc_cell.conveyor_b 203489307 traffic_pid=203534360
+  super| LWFC1 CELL 365033678 TRAFFIC_BACK lwfc_cell.lift_w 203489306 traffic_pid=203534360
+  super| LWFC1 GW 365034198 OWNER_BACK lwfc_gw 203489308 owner=lwfc_traffic,pid=203534360
+$ kill -9 203534360 (lwfc_traffic /tmp/lwfc-dev-0bc9d1)   [exit 0]
+  super| LWFC1 SUPER 365034231 DEATH lwfc_traffic 203534360 status=signal:9,uptime_ms=761,deaths_60s=3,consecutive=3,action=out_of_service,backoff_ms=-1
+  super| LWFC1 SUPER 365034231 OUT_OF_SERVICE lwfc_traffic 203534360 deaths_60s=3,clear_with=SIGUSR1
+  super| LWFC1 CELL 365034236 TRAFFIC_LOST lwfc_cell.door_f 203489305 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365034238 TRAFFIC_LOST lwfc_cell.lift_w 203489306 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 CELL 365034244 TRAFFIC_LOST lwfc_cell.conveyor_b 203489307 errno=9,traffic_pid=0,timeout_ms=10,untrusted=0
+  super| LWFC1 GW 365035200 OWNER_LOST lwfc_gw 203489308 owner=lwfc_traffic,errno=9,untrusted=0
+$ mkdir /tmp/lwfc-dev-0bc9d1/imp && cd /tmp/lwfc-dev-0bc9d1 && (./lwfc_traffic --run-id impostor --run-dir /tmp/lwfc-dev-0bc9d1/imp > /tmp/lwfc-dev-0bc9d1/imp/out.txt 2>&1 &) ; sleep 2; cat /tmp/lwfc-dev-0bc9d1/imp/out.txt; ls -l /dev/name/local | grep traffic   [exit 0]
+  | LWFC1 TRAFFIC 365035256 READY lwfc_traffic 203554849 sched=RR10,chid=1,period_ms=50,journal=/tmp/lwfc-dev-0bc9d1/imp/traffic.journal,recovered_lines=0,recovery=COMPLETE,torn_tail_cut=0,incarnation=1,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=203554840
+  | nrw-rw-rw-  1 root root 0 2026-11-27 16:18 lwfc_traffic
+$ cat /dev/lwfc/fleet | head -2; cat /dev/lwfc/orders | head -2   [exit 0]
+  | # lwfc_traffic unavailable (errno 13)
+  | # lwfc_traffic unavailable (errno 13)
+  super| LWFC1 CELL 365038176 STATS lwfc_cell.door_f 203489305 period_ms=20,ticks=500,p50_us=19950,p95_us=23180,max_us=25789,min_us=14269,overruns=0,work_p50_us=8,work_p95_us=12,work_max_us=128,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=205,report_timeouts=0,report_failures=55,report_p95_us=144,report_max_us=501,untrusted=27,say_dropped=0
+  super| LWFC1 CELL 365038178 STATS lwfc_cell.lift_w 203489306 period_ms=20,ticks=500,p50_us=19940,p95_us=21150,max_us=23591,min_us=16603,overruns=0,work_p50_us=6,work_p95_us=60,work_max_us=377,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=205,report_timeouts=0,report_failures=54,report_p95_us=190,report_max_us=522,untrusted=27,say_dropped=0
+  super| LWFC1 CELL 365038183 STATS lwfc_cell.conveyor_b 203489307 period_ms=20,ticks=500,p50_us=19940,p95_us=21210,max_us=23710,min_us=16218,overruns=0,work_p50_us=8,work_p95_us=60,work_max_us=389,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=204,report_timeouts=0,report_failures=55,report_p95_us=130,report_max_us=293,untrusted=27,say_dropped=0
+  super| LWFC1 GW 365038207 STATS lwfc_gw 203489308 rx=0,tx=0,tx_failed=0,paired=0,dropped=6,to_traffic_sent=10,to_traffic_timeouts=0,to_traffic_p50_us=8,to_traffic_p95_us=54,to_traffic_max_us=54,to_cells_sent=0,to_cells_timeouts=0,to_cells_p50_us=0,to_cells_p95_us=0,to_cells_max_us=0,takeovers=0,say_dropped=0,drop_OWNER_UNAVAILABLE=6
+$ slog2info -b lwfc 2>&1 | grep -E 'refused the server|devctl|refused an' | tail -12   [exit 0]
+  | Nov 27 16:18:38.663                 lwfc.203489307           conveyor_b      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 3 so far
+  | Nov 27 16:18:38.737                 lwfc.203489306               lift_w      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 4 so far
+  | Nov 27 16:18:38.756                 lwfc.203489305               door_f      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 4 so far
+  | Nov 27 16:18:38.763                 lwfc.203489307           conveyor_b      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 4 so far
+  | Nov 27 16:18:38.857                 lwfc.203489306               lift_w      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 5 so far
+  | Nov 27 16:18:38.875                 lwfc.203489305               door_f      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 5 so far
+  | Nov 27 16:18:38.883                 lwfc.203489307           conveyor_b      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 5 so far
+  | Nov 27 16:18:39.303                 lwfc.203489308                   gw      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 1 so far
+  | Nov 27 16:18:40.304                 lwfc.203489308                   gw      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 2 so far
+  | Nov 27 16:18:40.367                 lwfc.203489309              statusd      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 1 so far
+  | Nov 27 16:18:40.374                 lwfc.203489309              statusd      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 2 so far
+  | Nov 27 16:18:41.306                 lwfc.203489308                   gw      0  refused the server behind lwfc_traffic: pid 203554849, parent 1 (trusted: pid 0, parent 203481111); 3 so far
+$ kill -9 203554849 (lwfc_traffic impostor)   [exit 0]
+$ kill -USR1 $(pidin -F '%a %N' | grep lwfc_super | awk '{print $1}' | head -1); echo usr1   [exit 0]
+  | usr1
+  super| LWFC1 SUPER 365038869 RESET lwfc_super 203481111 latches_cleared=1
+  super| LWFC1 SUPER 365038870 SPAWN lwfc_traffic 203698200 binary=lwfc_traffic,policy=RR,priority=22,attempt=4,pgroup=own
+  super| LWFC1 TRAFFIC 365038876 READY lwfc_traffic 203698200 sched=RR22,chid=1,period_ms=50,journal=/tmp/lwfc-dev-0bc9d1/traffic.journal,recovered_lines=221,recovery=COMPLETE,torn_tail_cut=0,incarnation=4,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=203481111
+  super| LWFC1 SUPER 365038969 ROSTER lwfc_traffic 203698200 generation=12,incarnation=4,lost_cells=0
+  super| LWFC1 TRAFFIC 365038969 ROSTER lwfc_traffic 203698200 generation=12,door_f=203489305,lift_w=203489306,conveyor_b=203489307,gw=203489308,statusd=203489309,lost=0
+  super| LWFC1 CELL 365038978 TRAFFIC_BACK lwfc_cell.lift_w 203489306 traffic_pid=203698200
+  super| LWFC1 CELL 365039004 TRAFFIC_BACK lwfc_cell.conveyor_b 203489307 traffic_pid=203698200
+  super| LWFC1 CELL 365039015 TRAFFIC_BACK lwfc_cell.door_f 203489305 traffic_pid=203698200
+  super| LWFC1 GW 365039208 OWNER_BACK lwfc_gw 203489308 owner=lwfc_traffic,pid=203698200
+$ cat /dev/lwfc/orders | head -2; pidin -F '%a %b %N %p %J' | grep lwfc_traffic   [exit 0]
+  | # id from to load state step vehicle reason
+  | 203698200   1 lwfc_traffic        22r RECEIVE       
+$ kill -TERM 203481111 (lwfc_super)  [exit 0]
+  super| LWFC1 SUPER 365040859 STOP lwfc_statusd 203489309 signal=TERM
+  super| LWFC1 STATUSD 365040860 STOP lwfc_statusd 203489309 reads=3,writes=0,lines_accepted=0,lines_rejected=0,unavailable=2,to_traffic_p95_us=18,to_traffic_max_us=18,untrusted=2,say_dropped=0
+  super| LWFC1 SUPER 365040880 EXIT lwfc_statusd 203489309 status=exit:0,uptime_ms=12695
+  super| LWFC1 SUPER 365040880 STOP lwfc_gw 203489308 signal=TERM
+  super| LWFC1 GW 365040880 STOP lwfc_gw 203489308 rx=0,tx=0,tx_failed=0,paired=0,dropped=6,to_traffic_sent=12,to_traffic_timeouts=0,to_traffic_p50_us=8,to_traffic_p95_us=110,to_traffic_max_us=110,to_cells_sent=0,to_cells_timeouts=0,to_cells_p50_us=0,to_cells_p95_us=0,to_cells_max_us=0,takeovers=0,say_dropped=0,drop_OWNER_UNAVAILABLE=6
+  super| LWFC1 SUPER 365040902 EXIT lwfc_gw 203489308 status=exit:0,uptime_ms=12721
+  super| LWFC1 SUPER 365040902 STOP lwfc_cell.conveyor_b 203489307 signal=TERM
+  super| LWFC1 CELL 365040902 STOP lwfc_cell.conveyor_b 203489307 period_ms=20,ticks=635,p50_us=19940,p95_us=21000,max_us=23710,min_us=16218,overruns=0,work_p50_us=8,work_p95_us=60,work_max_us=389,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=299,report_timeouts=0,report_failures=62,report_p95_us=138,report_max_us=293,untrusted=28,say_dropped=0
+  super| LWFC1 SUPER 365040923 EXIT lwfc_cell.conveyor_b 203489307 status=exit:0,uptime_ms=12743
+  super| LWFC1 SUPER 365040923 STOP lwfc_cell.lift_w 203489306 signal=TERM
+  super| LWFC1 CELL 365040923 STOP lwfc_cell.lift_w 203489306 period_ms=20,ticks=637,p50_us=19940,p95_us=21110,max_us=23591,min_us=16603,overruns=0,work_p50_us=6,work_p95_us=60,work_max_us=377,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=300,report_timeouts=0,report_failures=61,report_p95_us=158,report_max_us=522,untrusted=28,say_dropped=0
+  super| LWFC1 SUPER 365040943 EXIT lwfc_cell.lift_w 203489306 status=exit:0,uptime_ms=12771
+  super| LWFC1 SUPER 365040943 STOP lwfc_cell.door_f 203489305 signal=TERM
+  super| LWFC1 CELL 365040943 STOP lwfc_cell.door_f 203489305 period_ms=20,ticks=638,p50_us=19950,p95_us=23120,max_us=25789,min_us=14269,overruns=0,work_p50_us=8,work_p95_us=12,work_max_us=182,state=UNKNOWN,observations=0,refused=0,disconnects=0,foreign_pulses=0,bad_replies=0,reports=299,report_timeouts=0,report_failures=62,report_p95_us=130,report_max_us=501,untrusted=28,say_dropped=0
+  super| LWFC1 SUPER 365040966 EXIT lwfc_cell.door_f 203489305 status=exit:0,uptime_ms=12795
+  super| LWFC1 SUPER 365040966 STOP lwfc_traffic 203698200 signal=TERM
+  super| LWFC1 TRAFFIC 365040966 STOP lwfc_traffic 203698200 period_ms=50,ticks=41,p50_us=49940,p95_us=52030,max_us=57186,min_us=43716,overruns=0,work_p50_us=102,work_p95_us=158,work_max_us=954,journal_lines=102,journal_syncs=1,sync_max_us=3139,sync_failures=0,refused=4,disconnects=5,foreign_pulses=0,orders=0,done=0,estop=0,all_synced=0,journal_bytes=4835,say_dropped=0
+  super| LWFC1 SUPER 365040988 EXIT lwfc_traffic 203698200 status=exit:0,uptime_ms=2118
+  super| LWFC1 SUPER 365040988 END lwfc_super 203481111 uptime_ms=12820,death_notices=30,foreign_pulses=0,roster_sends=7,roster_failures=3,say_dropped=0
+super ssh exit 0
+left over: end
+cleanup: removed

@@ -1,0 +1,41 @@
+{
+  "id": "door-obstruction",
+  "spec": "door obstruction during CLOSING",
+  "when": {
+    "after_ms": 1000,
+    "trigger": "door_closing"
+  },
+  "action": {
+    "kind": "inject",
+    "inject": {
+      "kind": "door_obstruction",
+      "duration_ms": 2000
+    }
+  },
+  "qnx_guest": "plant-side: the door_f obstruction input is 1 for 2 s while the door is closing",
+  "host_stand_in": "same plant-side injection",
+  "expected": "door_f enters JAM_HOLD and commands OPEN; the plant door does not close while obstructed. The door closes again only after the obstruction has been clear for 3 s. No vehicle is on ef_gate while the door is not fully open.",
+  "measure": [
+    "host ms from the obstruction to the first door_f CCMD OPEN",
+    "host ms from the end of the obstruction to the next door_f CCMD CLOSE"
+  ],
+  "expect": {
+    "door_reopen_within_ms": 400,
+    "door_close_after_clear_ms_min": 2900
+  },
+  "common_expect": {
+    "orders_done": 4,
+    "invariants": [
+      "no_lease_overlap",
+      "no_advance_without_valid_go",
+      "door_f_interlock",
+      "lift_w_interlock",
+      "conveyor_b_interlock",
+      "disc_separation"
+    ],
+    "min_disc_gap_m": -0.1,
+    "replay": "bit for bit when the traffic journal with input records is present"
+  },
+  "base_shift": "results/lwfc/shift-f.json",
+  "faults_sha256": "717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad"
+}

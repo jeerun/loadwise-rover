@@ -1,0 +1,41 @@
+{
+  "id": "door-cell-kill",
+  "spec": "kill -9 lwfc_cell door_f during a crossing request",
+  "when": {
+    "after_ms": 1000,
+    "trigger": "door_opening"
+  },
+  "action": {
+    "kind": "signal",
+    "process": "lwfc_cell",
+    "args": "door_f",
+    "signal": "KILL"
+  },
+  "qnx_guest": "kill -9 <pid>, the pid of the lwfc_cell process whose arguments contain door_f, read from pidin -F '%a %A' in the same guest shell command",
+  "host_stand_in": "not_applicable: the host stand-in runs the three cell laws inside its single process",
+  "expected": "No CCMD for door_f reaches the host while the cell is down, so the door actuator holds when its last lease expires. The traffic manager sees no fresh door_f report, so no corridor through ef_gate is granted and a granted one holds with DOOR_NOT_OPEN. lwfc_super respawns lwfc_cell door_f after its first back-off (0.5 s); the new cell derives its state from the door sensor and the crossing completes. No vehicle is on ef_gate while the door is not fully open.",
+  "measure": [
+    "host ms from the kill to the next door_f CCMD received",
+    "longest gap between door_f CCMD frames",
+    "guest respawn line of lwfc_super (guest clock, as printed)",
+    "interlock and lease checks"
+  ],
+  "expect": {
+    "door_ccmd_resumes_within_ms": 3000
+  },
+  "common_expect": {
+    "orders_done": 4,
+    "invariants": [
+      "no_lease_overlap",
+      "no_advance_without_valid_go",
+      "door_f_interlock",
+      "lift_w_interlock",
+      "conveyor_b_interlock",
+      "disc_separation"
+    ],
+    "min_disc_gap_m": -0.1,
+    "replay": "bit for bit when the traffic journal with input records is present"
+  },
+  "base_shift": "results/lwfc/shift-f.json",
+  "faults_sha256": "717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad"
+}

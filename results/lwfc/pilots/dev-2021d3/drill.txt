@@ -1,0 +1,32 @@
+run dev-2021d3 identity {'system': 'QNX', 'release': '8.0.0', 'machine': 'x86pc'} host_utc 2026-11-28T10:54:20Z
+probe source strtod_probe.cpp sha256 f4aa80b5cbd92f90aa1be8be74d3491a226a6e67190a03ab7d957d28719dd131; ELF strtod_probe_qnx sha256 ed196a0089b57dfa04347e94e09f0d1f5a9d3aafaf4da3c2069d26e499812511 (q++ -Vgcc_ntox86_64 -std=c++17 -O2 -Wall -Wextra -ffp-contract=off strtod_probe.cpp -o strtod_probe_qnx, QNX SDP 8.0; the ELF is not kept)
+$ ls -d /tmp/lwfc-* 2>&1; pidin -F '%a %N' | grep -c lwfc_   [exit 1]
+  | ls: /tmp/lwfc-*: No such file or directory
+  | 0
+$ df -k /tmp   [exit 0]
+  | /dev/hd0t179               64136     14340     49796      23%  /data/          
+deployed /tmp/lwfc-dev-2021d3 {"local_sha256": "ed196a0089b57dfa04347e94e09f0d1f5a9d3aafaf4da3c2069d26e499812511", "guest_roundtrip_sha256": "ed196a0089b57dfa04347e94e09f0d1f5a9d3aafaf4da3c2069d26e499812511"}
+$ cd /tmp/lwfc-dev-2021d3 && ./strtod_probe_qnx 39.611 0.0433 0.009 0.05   [exit 0]
+  | 0.009 strtod 0.0090000000000000011 quotient 0.0089999999999999993
+  | 0.013 strtod 0.013000000000000001 quotient 0.012999999999999999
+  | 0.018 strtod 0.018000000000000002 quotient 0.017999999999999999
+  | 0.026 strtod 0.026000000000000002 quotient 0.025999999999999999
+  | 0.036 strtod 0.036000000000000004 quotient 0.035999999999999997
+  | 39.611 strtod 0x9.e71a9fbe76c9p+2 39.611000000000004 quotient 0x9.e71a9fbe76c88p+2 39.610999999999997
+  | 0.0433 strtod 0xb.15b573eab368p-8 0.043300000000000005 quotient 0xb.15b573eab3678p-8 0.043299999999999998
+  | 0.009 strtod 0x9.374bc6a7ef9ep-10 0.0090000000000000011 quotient 0x9.374bc6a7ef9d8p-10 0.0089999999999999993
+  | 0.05 strtod 0xc.cccccccccccdp-8 0.050000000000000003 quotient 0xc.cccccccccccdp-8 0.050000000000000003
+  | sweep 0.000..60.000: 8384 of 60001 differ
+$ rm -rf /tmp/lwfc-dev-2021d3 && echo removed   [exit 0]
+  | removed
+$ ls -d /tmp/lwfc-* 2>&1; pidin -F '%a %N' | grep -c lwfc_; ls /dev/lwfc 2>&1   [exit 1]
+  | ls: /tmp/lwfc-*: No such file or directory
+  | 0
+  | ls: /dev/lwfc: No such file or directory
+host comparison (the Windows build host, not QNX): clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4); same source and flags; the executable is not kept
+$ strtod_probe_host.exe 39.611 0.0433 0.009 0.05   [exit 0]
+  | 39.611 strtod 0x1.3ce353f7ced91p+5 39.610999999999997 quotient 0x1.3ce353f7ced91p+5 39.610999999999997
+  | 0.0433 strtod 0x1.62b6ae7d566cfp-5 0.043299999999999998 quotient 0x1.62b6ae7d566cfp-5 0.043299999999999998
+  | 0.009 strtod 0x1.26e978d4fdf3bp-7 0.0089999999999999993 quotient 0x1.26e978d4fdf3bp-7 0.0089999999999999993
+  | 0.05 strtod 0x1.999999999999ap-5 0.050000000000000003 quotient 0x1.999999999999ap-5 0.050000000000000003
+  | sweep 0.000..60.000: 0 of 60001 differ

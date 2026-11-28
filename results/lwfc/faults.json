@@ -1,0 +1,109 @@
+{
+  "schema": "loadwise-lwfc-faults/1",
+  "status": "Draft until results/lwfc/plan.json is registered. Each case is one run of the base shift with one fault injected. After registration a case is not edited after a guest run of it; a new case id is added instead.",
+  "revisions": [
+    "2026-11-28, after the first guest pilots (plan.json pilots), before registration: (1) door-cell-kill: the expected text claimed the waiting vehicle holds and then crosses; the pilot showed that the traffic manager plans around a door that is not reporting (the vehicle took shipping_east), which is the core's existing rule, so the text now says so; the case's measurable expectation is unchanged. A new case door-cell-kill-gate kills the door cell with a vehicle on the gate edge, where the crossing must complete. (2) gw-kill: fleet_stationary_within_ms assumed the fleet comes to rest before the gateway is back; on the guest lwfc_gw was respawned and re-paired in about 0.6 s, before a vehicle braking from 1.15 m/s had stopped, and the vehicles resumed under new GOs. The case now measures what the fault guarantees: every host lease runs out within 500 ms of the kill with no reply in between (the permits check verifies the 2.0 m/s^2 braking). (3) check_lwfc.py no longer copies the base shift's door crossing and conveyor pickup minimums into every fault run (they are not in common_expect and depend on routing that a fault may change); a case that needs a crossing names it."
+  ],
+  "base_shift": "results/lwfc/shift-f.json",
+  "clock": "when.after_ms is host milliseconds after the plant's shift start. Triggers are evaluated on the plant's own state at every 20 ms step. Guest-side timings (respawn, journal) are on the guest's CLOCK_MONOTONIC and are reported separately; host and guest times are never subtracted from each other.",
+  "how_to_run": {
+    "qnx_guest": "python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift results/lwfc/shift-f.json --fault <case id>",
+    "host_stand_in": "python runtime/lwfc/run_shift.py --stand-in --shift results/lwfc/shift-f.json --fault <case id>"
+  },
+  "common_expect": {
+    "orders_done": 4,
+    "invariants": ["no_lease_overlap", "no_advance_without_valid_go", "door_f_interlock", "lift_w_interlock", "conveyor_b_interlock", "disc_separation"],
+    "min_disc_gap_m": -0.1,
+    "replay": "bit for bit when the traffic journal with input records is present"
+  },
+  "cases": [
+    {
+      "id": "door-cell-kill",
+      "spec": "kill -9 lwfc_cell door_f during a crossing request",
+      "when": {"after_ms": 1000, "trigger": "door_opening"},
+      "action": {"kind": "signal", "process": "lwfc_cell", "args": "door_f", "signal": "KILL"},
+      "qnx_guest": "kill -9 <pid>, the pid of the lwfc_cell process whose arguments contain door_f, read from pidin -F '%a %A' in the same guest shell command",
+      "host_stand_in": "not_applicable: the host stand-in runs the three cell laws inside its single process",
+      "expected": "No CCMD for door_f reaches the host while the cell is down, so the door actuator holds when its last lease expires. The traffic manager sees no fresh door_f report, so no corridor through ef_gate is granted and a granted one holds with DOOR_NOT_OPEN; a vehicle still waiting for its corridor is planned without the door (through shipping_east when that admits it). lwfc_super respawns lwfc_cell door_f after its first back-off (0.5 s); the new cell derives its state from the door sensor and adopts the current demand without a FAULT, and door_f is commanded again. Every order completes. No vehicle is on ef_gate while the door is not fully open.",
+      "measure": ["host ms from the kill to the next door_f CCMD received", "longest gap between door_f CCMD frames", "guest respawn line of lwfc_super (guest clock, as printed)", "interlock and lease checks"],
+      "expect": {"door_ccmd_resumes_within_ms": 3000}
+    },
+    {
+      "id": "door-cell-kill-gate",
+      "spec": "kill -9 lwfc_cell door_f during a crossing (a vehicle on the gate edge ef_gate)",
+      "when": {"after_ms": 1000, "trigger": "gate_occupied"},
+      "action": {"kind": "signal", "process": "lwfc_cell", "args": "door_f", "signal": "KILL"},
+      "qnx_guest": "kill -9 <pid>, the pid of the lwfc_cell process whose arguments contain door_f, read from pidin -F '%a %A', as soon as a plant vehicle is on ef_gate",
+      "host_stand_in": "not_applicable: the host stand-in runs the three cell laws inside its single process",
+      "expected": "lwfc_traffic learns from lwfc_super's roster that the door cell is gone (door_f UNKNOWN) and holds the vehicle on the gate with DOOR_NOT_OPEN inside its lease; no CCMD reaches the door, whose actuator holds when its last command expires, so the door never closes onto the vehicle. lwfc_super respawns lwfc_cell door_f after 0.5 s; the new cell finds the door open, adopts the current OPEN demand and reports OPEN_LOCKED for its epoch, and the vehicle completes the crossing. Every order completes.",
+      "measure": ["host ms from the kill to the next door_f CCMD received", "door_f crossings", "guest respawn line of lwfc_super (guest clock, as printed)", "interlock and lease checks"],
+      "expect": {"door_ccmd_resumes_within_ms": 3000, "door_f_crossings_min": 1}
+    },
+    {
+      "id": "traffic-stop",
+      "spec": "SIGSTOP lwfc_traffic 2 s then SIGCONT",
+      "when": {"after_ms": 15000, "trigger": "any_moving"},
+      "action": {"kind": "stop_cont", "process": "lwfc_traffic", "stop_ms": 2000},
+      "qnx_guest": "kill -STOP <pid>; sleep 2; kill -CONT <pid> in one guest shell command, pid of lwfc_traffic from pidin",
+      "host_stand_in": "emulated: the whole stand-in process is suspended for 2 s (SIGSTOP/SIGCONT on POSIX, NtSuspendProcess/NtResumeProcess on Windows)",
+      "expected": "lwfc_gw's MsgSend to lwfc_traffic times out, so no vehicle receives a new permit; every host lease expires within valid_ms and every moving vehicle brakes to rest. After SIGCONT the stale observations are replaced, the leases that were kept resume and the shift completes. No vehicle advances without a valid GO.",
+      "measure": ["host ms from the stop to the whole fleet at rest", "host ms from the continue to the first valid GO with motion", "permit-obedience and lease checks"],
+      "expect": {"fleet_stationary_within_ms": 1500, "motion_resumes_within_ms": 10000}
+    },
+    {
+      "id": "traffic-kill",
+      "spec": "kill -9 lwfc_traffic (respawn + journal recovery)",
+      "when": {"after_ms": 25000, "trigger": "any_moving"},
+      "action": {"kind": "signal", "process": "lwfc_traffic", "signal": "KILL"},
+      "qnx_guest": "kill -9 <pid of lwfc_traffic from pidin>",
+      "host_stand_in": "emulated: the whole stand-in process is killed and started again 0.5 s later on the same journal (the stand-in has no lwfc_super; this emulates the respawn back-off)",
+      "expected": "Host leases expire and the fleet comes to rest. lwfc_super respawns lwfc_traffic, which recovers orders, assignments, handling progress and inventory from its write-ahead journal (a second BOOT record). No lease is recovered: every vehicle holds with RESYNC until it has reported two fresh stationary observations, then the orders resume. No order is assigned or completed twice. Both incarnations replay bit for bit on the host build.",
+      "measure": ["host ms from the kill to the whole fleet at rest", "host ms from the kill to the first valid GO with motion", "journal incarnations and recovered lines", "replay of each incarnation"],
+      "expect": {"fleet_stationary_within_ms": 2500, "motion_resumes_within_ms": 15000, "journal_incarnations_min": 2}
+    },
+    {
+      "id": "gw-kill",
+      "spec": "kill -9 lwfc_gw (host leases expire -> brake; respawn; resume)",
+      "when": {"after_ms": 25000, "trigger": "any_moving"},
+      "action": {"kind": "signal", "process": "lwfc_gw", "signal": "KILL"},
+      "qnx_guest": "kill -9 <pid of lwfc_gw from pidin>",
+      "host_stand_in": "emulated by the same whole-process restart as traffic-kill (the stand-in's gateway and traffic manager are one process)",
+      "expected": "No reply reaches the host, so every host lease expires (valid_ms 300 after the last reply) and every moving vehicle brakes at 2.0 m/s^2. lwfc_traffic and the cells keep running, so leases and orders stay with them. After 600 ms of silence the plant sends HELLO every 500 ms; the respawned lwfc_gw answers READY, the vehicles get new commands (from standstill, or while still braking) and the shift completes.",
+      "measure": ["host ms from the kill to the expiry of the last host lease (no reply in between)", "host ms from the kill to the whole fleet at rest (reported; the fleet need not stop when the gateway is back first)", "host ms from the kill to the next READY", "host ms from the kill to the first valid GO with motion", "guest respawn of lwfc_gw (DEATH to READY, guest clock)"],
+      "expect": {"leases_expire_within_ms": 500, "re_paired_within_ms": 5000, "motion_resumes_within_ms": 15000}
+    },
+    {
+      "id": "stale-vobs",
+      "spec": "stale VOBS for one vehicle (host stops sending 1 s)",
+      "when": {"after_ms": 5000, "trigger": "moving", "veh": "FL1"},
+      "action": {"kind": "inject", "inject": {"kind": "silence", "veh": "FL1", "duration_ms": 1000, "min_speed_mps": 0.3}},
+      "qnx_guest": "plant-side: no VOBS for FL1 for 1 s",
+      "host_stand_in": "same plant-side injection",
+      "expected": "FL1 gets no new VCMD, its host lease expires and it brakes to rest; the controller marks it STALE_OBS and keeps its leases. The other vehicles are never held for STALE_OBS. When FL1 reports again it continues and the shift completes.",
+      "measure": ["host ms from the start of the silence to FL1 at rest", "reasons of the other vehicles' commands during the silence"],
+      "expect": {"silenced_vehicle_stationary_within_ms": 1000, "others_not_stale": true}
+    },
+    {
+      "id": "door-obstruction",
+      "spec": "door obstruction during CLOSING",
+      "when": {"after_ms": 1000, "trigger": "door_closing"},
+      "action": {"kind": "inject", "inject": {"kind": "door_obstruction", "duration_ms": 2000}},
+      "qnx_guest": "plant-side: the door_f obstruction input is 1 for 2 s while the door is closing",
+      "host_stand_in": "same plant-side injection",
+      "expected": "door_f enters JAM_HOLD and commands OPEN; the plant door does not close while obstructed. The door closes again only after the obstruction has been clear for 3 s. No vehicle is on ef_gate while the door is not fully open.",
+      "measure": ["host ms from the obstruction to the first door_f CCMD OPEN", "host ms from the end of the obstruction to the next door_f CCMD CLOSE"],
+      "expect": {"door_reopen_within_ms": 400, "door_close_after_clear_ms_min": 2900}
+    },
+    {
+      "id": "forged",
+      "spec": "forged frame/sender",
+      "when": {"after_ms": 10000, "trigger": "time"},
+      "action": {"kind": "inject", "inject": {"kind": "forge"}},
+      "qnx_guest": "plant-side: a replayed sequence number, a VCMD sent in the wrong direction, an unknown run id, a field out of range, bad framing, and from a second UDP socket a HELLO with the right run id and site digest followed by a well-formed VOBS",
+      "host_stand_in": "same plant-side injection",
+      "expected": "lwfc_gw drops every forged frame and answers none of them: the second socket's HELLO does not pair it while the plant is heard from (FOREIGN_SENDER), so it gets no READY and its VOBS moves no lease (UNPAIRED); the paired session continues; drop counters increase by reason (reported by the controller, not trusted by the checker).",
+      "measure": ["replies carrying a forged sequence number", "datagrams received on the forged sender's socket", "controller drop counters as reported"],
+      "expect": {"forged_replies": 0}
+    }
+  ]
+}
