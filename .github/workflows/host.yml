@@ -72,6 +72,7 @@ jobs:
           python -m unittest -v scripts.test_verify_pages_site
           python -m unittest -v scripts.test_judge_fleet_orders
           python -m unittest -v scripts.test_check_public_release
+          python -m unittest -v scripts.test_recheck_lwfc_pilots
           python scripts/host.py preflight
           make test
           make build/route_governor
@@ -349,20 +350,18 @@ jobs:
         env:
           CXX: g++
         run: |
-          # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs (development runs: plan.json is not registered).
+          # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs (development runs: plan.json is a draft).
           (cd results/lwfc/pilots && sha256sum --check --quiet SHA256SUMS)
           python runtime/lwfc/build_lwfc.py --host
           # The eleven build-D run folders ran the portable core now in include/lwfc/, so the host build replays their
           # journals and the checker must pass them again. The first-round runs ran an earlier core: their replay
           # provenance differs by design (results/lwfc/pilots/README.md), and the drills are not run_shift.py runs.
-          # check_lwfc.py writes check.json into the folder it checks, so it checks copies under build/.
-          rm -rf build/ci-lwfc
-          mkdir -p build/ci-lwfc
-          for run in dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a; do
-            cp -R "results/lwfc/pilots/$run" build/ci-lwfc/
-            python runtime/lwfc/check_lwfc.py "build/ci-lwfc/$run"
-          done
-          python runtime/lwfc/check_lwfc.py build/ci-lwfc/dev-504ed3 --negative
+          # The script checks copies under build/ci-lwfc (check_lwfc.py writes check.json into the folder it checks).
+          # Besides a checker PASS it accepts only a pilot of a superseded draft shift listed in plan.json whose
+          # shift.json differs from the current one in its title and status alone, and it says so for each run.
+          python -m scripts.recheck_lwfc_pilots dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a --negative dev-504ed3
+          # The strtod rounding count quoted for the first smoke pilot, recounted from its retained journal and wire.
+          python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e --expect 215
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           node operator_ui/check_web_sweep.mjs --check
