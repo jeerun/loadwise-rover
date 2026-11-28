@@ -2,7 +2,7 @@
   "schema": "loadwise-map-first-visit/2",
   "scope": "Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.",
   "source": "loopback staged release",
-  "map_application_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+  "map_application_sha256": "d07bbf6a4e8b100102851eff989f1b5f6748313f5acdaa0b0e729edaaa264e8f",
   "paired_application_sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
   "views": {
     "desktop": {
@@ -11,11 +11,11 @@
         900
       ],
       "input": "keyboard",
-      "home_to_entry_ms": 4452,
+      "home_to_entry_ms": 4183,
       "map": {
         "width": 1048.609375,
         "height": 627,
-        "visible_height": 598.59375,
+        "visible_height": 528.59375,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -29,7 +29,7 @@
         "href": null,
         "enabled": true,
         "x": 1295.0078125,
-        "y": 154.015625,
+        "y": 224.015625,
         "height": 43,
         "visible": true,
         "hit": true
@@ -62,7 +62,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 0.3945000000000001
+        "requested_at": 0.728399999999999
       },
       "optional_media_requests_after_dispatch": [],
       "entry_keyboard": [
@@ -80,7 +80,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 331,
+      "activation_to_answer_ms": 250,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -162,11 +162,11 @@
         844
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 2763,
+      "home_to_entry_ms": 2627,
       "map": {
         "width": 376,
         "height": 405.109375,
-        "visible_height": 405.109375,
+        "visible_height": 331.625,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -180,7 +180,7 @@
         "href": null,
         "enabled": true,
         "x": 195,
-        "y": 245.375,
+        "y": 341.375,
         "height": 44,
         "visible": true,
         "hit": true
@@ -213,7 +213,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 0.3557999999999997
+        "requested_at": 0.3168000000000002
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -227,7 +227,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 356,
+      "activation_to_answer_ms": 293,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -302,11 +302,11 @@
         700
       ],
       "input": "emulated touch",
-      "home_to_entry_ms": 2584,
+      "home_to_entry_ms": 2622,
       "map": {
         "width": 306,
         "height": 336,
-        "visible_height": 190.625,
+        "visible_height": 74.625,
         "drawn": true
       },
       "operator_path": "/submission/Fleet-Orders.html",
@@ -320,7 +320,7 @@
         "href": null,
         "enabled": true,
         "x": 160,
-        "y": 289.375,
+        "y": 405.375,
         "height": 44,
         "visible": true,
         "hit": true
@@ -353,7 +353,7 @@
           "source_href": "Forklift-Replay.html",
           "completion_event": "station_arrival"
         },
-        "requested_at": 0.3446999999999998
+        "requested_at": 0.31680000000000014
       },
       "optional_media_requests_after_dispatch": [],
       "entry": {
@@ -367,7 +367,7 @@
         "visible": true,
         "hit": true
       },
-      "activation_to_answer_ms": 357,
+      "activation_to_answer_ms": 309,
       "offset": {
         "run": "twin-mobile-62a9b5eb41209fd4",
         "seq": 720,
@@ -438,16 +438,16 @@
     }
   },
   "screenshots": {
-    "desktop-home.jpg": "72cbfe7da43116fee3cffb81379232f2f8b7396157f341bbb00f47a865ac18b7",
-    "desktop-dispatched.jpg": "9644967fdbd0ecc0f17fa27ef1e39f4ce4bb15c5b8f65908c6fae6921b1f996d",
+    "desktop-home.jpg": "59fa6dc13e7dce4d99c3c0a9d8d05a5405100bb779ba324e446a28c4083dc717",
+    "desktop-dispatched.jpg": "f7a20936b1beef9b52fe99064f6ef9e99dcce48921e4afe8134548cf6bf5c285",
     "desktop-offset.jpg": "1f714eb4102ac8bf5d17ce299c6c886af530a5cd367fc1a8bbda3df2d2105924",
-    "desktop-aligned.jpg": "8b50bdf4c89cf1cd5125da4cb130044a84afa88f825bcaf471e65f8bc29eb6b1",
-    "phone-home.jpg": "be948ba7ee985cd10061d226f7a7e3caaa1bf518a37a10507c7424d1961c3d70",
-    "phone-dispatched.jpg": "59cd0d23d70e7c45ab1d733f4c071d3b70a79786b3ed4f451736ca4aad542ff5",
+    "desktop-aligned.jpg": "f3deacb5271e78156874e7445a5fd274c011d6c41afc3b3ed359958c671ce3f5",
+    "phone-home.jpg": "1d2d1847828a2d79845c33665123e948d0d02f7351b474ad2e594affea5ff003",
+    "phone-dispatched.jpg": "ae3695d4848011b4ccaa445a3ae04d3a48544099edf5eeee1917798f0cf044c3",
     "phone-offset.jpg": "55605ddbd14d67f70ce21100d15544f7aa2e70e916fb6faf2d9ed05a1a9fe1b5",
     "phone-aligned.jpg": "388bbae2cd751ed41b6c06dc8861835a8e65c646f7b3682462a4028d036e314b",
-    "narrow-home.jpg": "789a7df2a58627046f0b51e873e7e951452d189f029c53c391225e9fcbe086ac",
-    "narrow-dispatched.jpg": "5ea749fddf99bcef79d9cb6e11fa65f7985520bc9521f6a01d2b5a6fa274200d",
+    "narrow-home.jpg": "f179167f55e6166964b182a3d25ce9ce3654a4bf478e261f962642e86f0296d5",
+    "narrow-dispatched.jpg": "b99b07e5d122a708a28ec42760463b52db2c98ba311c26471b287f054d163a0c",
     "narrow-offset.jpg": "0d15a18fb2afbc0b7d364cc9529c88c76bdc83f6f8ef02e7eef2c0810e632d59",
     "narrow-aligned.jpg": "cd33a6c2aede3f6c0ca9f374831ee72f17a8d624d5ca6080626522a43cde375c"
   },
@@ -468,7 +468,7 @@
   "film": {
     "file": "submission/Paired-Pickup.mp4",
     "duration_s": 20,
-    "played_s": 0.1494,
+    "played_s": 0.2117,
     "paused": true,
     "controls": true,
     "plays_inline": true,

@@ -1,6 +1,22 @@
 # Demonstrate a factory transfer
 
-Open the map and send the prepared 33 kg pallet to Shipping F. Follow the assigned vehicle. For a custom job, choose the parts case and a receiving shelf. To inspect the warehouse machinery, choose a carton by rack, tier and bay. The workcell opens on its own recorded clock. Return to the map to continue the shift. [Single-screen operator desk](../submission/Fleet-Orders.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
+## Five-minute presenter script
+
+Present from the factory control room, `submission/Fleet-Orders.html`, opened from disk in Chrome or Edge. Use only the controls below. They are the same controls the [judge's guide](JUDGES.md#five-minute-path) names, and `node operator_ui/check_judge_path.mjs` presses them on a desktop and a phone. Say "recorded" for every QNX decision on screen. The page replays the decisions; it does not contact a guest.
+
+| Time | Do | Say |
+| --- | --- | --- |
+| 0:00–0:30 | Point at the strip: **LoadWise · factory control on QNX 8.0**, then the three labels. Open **What runs where** and close it. | LoadWise is a factory controller for QNX 8.0. Each route here is a recorded reply from a native QNX route-admission process: 186 requests, 114 admitted, 72 held. Motion runs in the browser. The physics comes from recorded Gazebo or host-model trials. |
+| 0:30–1:30 | With **Pallet · 33 kg** and **Shipping F** selected, press **Send delivery**. Read the vehicle in the message. Set the clock to **12×**. | The fleet picks a free forklift that has an admitted route to Shipping F. The browser schedules the trip on the recorded route. |
+| 1:30–2:30 | Press **Pickup records**, choose **Rack N2 / Shelf 3 / Bay 5**, press **Replay pallet pickup**, then **Return to map**. | A rack pick has its own recorded trial: the QNX guest commanded the truck every 20 ms of simulation time and Gazebo measured the load. All 30 rack addresses passed, with 129,000 guest replies. The shift kept running. |
+| 2:30–3:30 | Open **Factory orders** to show the workcells, close it, then **Evidence → Compare two forklift pickups**. | When one pallet is displaced, QNX holds that truck and lets the other carry. That is a recorded fault case, not an animation. |
+| 3:30–5:00 | Press **See the QNX proof**. Open an area, then **Evidence and scope** on **Factory route admission**. Return with **Factory control room**. | Every claim on this page names its QNX action, its observed result and the records with their digests. |
+
+Close with the limits: one VirtualBox guest, simulation only, no hardware and no timing guarantee.
+
+## Further demonstrations
+
+Open the map and send the prepared 33 kg pallet to Shipping F with **Send delivery**. Follow the assigned vehicle. For a custom job, choose **Parts case · 30 kg** and a receiving shelf. To inspect the warehouse machinery, press **Pickup records** and choose a carton by rack, shelf and bay. **Replay pallet pickup** opens the workcell on its own recorded clock. Return to the map to continue the shift. [Factory control room](../submission/Fleet-Orders.html) · [Recorded stock workcell](../submission/Pallet-Rack.html)
 
 The candidate film shows actual operator input followed by separately identified physical experiments. The extended edition provides a longer look at the freight route, rail bend, conveyors and two-wheel recovery. Both carry English narration, selectable captions and chapter markers. [Candidate film](../submission/LoadWise-Rack-Dispatch.mp4) · [Extended tour](../submission/LoadWise-Factory-Tour.mp4) · [24.8-second trailer](../submission/LoadWise-First-Look.mp4)
 
@@ -19,7 +35,7 @@ foreach ($edition in "jury","tour") {
 }
 ```
 
-Open the ground delivery and press **See why it brakes**. At 16.72 s QNX requests zero while the vehicle still travels at 0.90 m/s. The same button advances to the stopped vehicle at 17.92 s, renewed motion permission at 19.72 s and the delivered pallet. **2D plan** locates that moment on the factory floor. **Inspect the QNX decision** reveals the original guest reply. For an interactive order use **Dispatch the fleet** and select a destination on the fleet map. [Ground delivery](../submission/Ground-Freight.html) · [Fleet map](../submission/Fleet-Dispatch.html)
+Open the ground delivery and press **See why it brakes**. At 16.72 s QNX requests zero while the vehicle still travels at 0.90 m/s. The same button advances to the stopped vehicle at 17.92 s, renewed motion permission at 19.72 s and the delivered pallet. **2D plan** locates that moment on the factory floor. **Inspect the QNX decision** reveals the original guest reply. For an interactive order, return to the factory control room and press **Send delivery**. [Ground delivery](../submission/Ground-Freight.html) · [Factory control room](../submission/Fleet-Orders.html)
 
 Start in **Transfer Court**. Show the 36 × 36 m plan, select the carrier at Outbound and request Shipping. Compare the direct route with the same job when the door is closed. Then inspect the separate Shipping F replay at the physical gate. Use the archived event time for each workcell. [Square site](../submission/Factory-Square.html) · [Guest requests and route decisions](../results/endurance-v2/square-dispatch/report.json)
 

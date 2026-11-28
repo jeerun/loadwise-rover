@@ -28,7 +28,7 @@ GROUPS = (
               "Choose a route or hold the vehicle using its width, gate state and available aisles.",
               "The public map reuses recorded decisions and schedules the five vehicles locally. A presenter can request a fresh route on the local QNX bridge.",
               "Across {route_count} recorded requests, the guest admitted {r[counts][ADMIT]} and held {r[counts][HOLD]}.",
-              "Fleet-Dispatch.html", extra=V2 + "square-dispatch-live/receipt.json"),
+              "Fleet-Orders.html", extra=V2 + "square-dispatch-live/receipt.json"),
         Entry("passing-bay", "Two-car passing bay", V2 + "traffic/comparison.json",
               "Assign priority, a lane and bounded speed targets to two approaching carriers.",
               "Gazebo advances both loaded vehicles in one mapped aisle and measures clearance.",

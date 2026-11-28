@@ -114,7 +114,9 @@ def build(receipts):
         require(fps > 0 and abs((end-start)*fps + 1 - clip["frame_count"]) < 1e-5 and
                 subject["samples"][0][0] <= start < end <= subject["samples"][-1][0]+1e-8,
                 "Lift frames do not match the simulation clock: " + key)
-        film = dict(src="data:video/mp4;base64,"+base64.b64encode(movie).decode("ascii"),
+        # The page lives in submission/ and plays the verified film from its evidence folder.
+        # Posters stay embedded so each camera shows its first frame before the video loads.
+        film = dict(src="../" + directory + clip["video"],
                     poster="data:image/jpeg;base64,"+base64.b64encode(poster).decode("ascii"),
                     first_sim_time_s=start,last_sim_time_s=end,fps=fps,poster_sim_time_s=clip["poster_sim_time_s"])
         if key == "platform":
