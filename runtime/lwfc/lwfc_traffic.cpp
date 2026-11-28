@@ -296,7 +296,15 @@ int main(int argc, char** argv) {
         std::uint16_t type;
         std::memcpy(&type, buf, sizeof type);
         if (type == _IO_CONNECT) { MsgReply(rcvid, EOK, nullptr, 0); continue; }  // name_open() by a client
-        if (type <= ipc::kSystemMax) { refuse(rcvid, ENOSYS, "a system message", info, type); continue; }
+        if (type <= ipc::kSystemMax) {
+            if (type == _IO_DEVCTL && info.msglen >= 8) {  // seen once per lwfc_super name_open on the guest; record which
+                std::int32_t dcmd = 0;
+                std::memcpy(&dcmd, buf + 4, sizeof dcmd);
+                LWFC_NOTE(SLOG2_INFO, "devctl 0x%x from pid %d answered ENOSYS", unsigned(dcmd), int(info.pid));
+            }
+            refuse(rcvid, ENOSYS, "a system message", info, type);
+            continue;
+        }
         const std::size_t need = ipc::request_size(type);
         if (!need || std::size_t(info.msglen) != need || std::size_t(info.srcmsglen) != need) {
             refuse(rcvid, EBADMSG, "a message of the wrong size", info, type);

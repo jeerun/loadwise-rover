@@ -351,8 +351,15 @@ public:
             }
             _server_info info{};
             server_ = ConnectServerInfo(0, coid_, &info) == coid_ ? info.pid : 0;
-            if ((expect_ != 0 && server_ != expect_) || (parent_ != 0 && (server_ == 0 || parent_of(server_) != parent_))) {
+            const pid_t server_parent = parent_ != 0 ? parent_of(server_) : 0;
+            if ((expect_ != 0 && server_ != expect_) || (parent_ != 0 && (server_ == 0 || server_parent != parent_))) {
+                if (untrusted_ < 5 || untrusted_ % 100 == 0)
+                    LWFC_NOTE(SLOG2_WARNING, "refused the server behind %s: pid %d, parent %d (trusted: pid %d, parent %d); %llu so far",
+                              name_.c_str(), int(server_), int(server_parent), int(expect_), int(parent_),
+                              (unsigned long long)(untrusted_ + 1));
+                const pid_t refused = server_;
                 close();
+                server_ = refused;  // kept for the caller's report
                 ++untrusted_;
                 stats.refused();
                 return EACCES;

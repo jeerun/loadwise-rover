@@ -66,6 +66,9 @@ void fetch(Reader* reader, int which) {
     m.which = which;
     std::vector<char> reply(sizeof(ipc::TextReplyHeader) + ipc::kTextMax);
     int e = traffic->send(&m, sizeof m, reply.data(), reply.size(), ipc::kStatusdTimeoutNs, ipc_stats, *cycles);
+    // A connection to an lwfc_traffic that has died (EBADF, ESRCH) is closed by the client; open the name once more so
+    // a read right after a respawn shows the new process instead of an error.
+    if (e == EBADF || e == ESRCH) e = traffic->send(&m, sizeof m, reply.data(), reply.size(), ipc::kStatusdTimeoutNs, ipc_stats, *cycles);
     std::string text;
     if (e) {
         ++unavailable;
@@ -141,6 +144,7 @@ int io_write(resmgr_context_t* ctp, io_write_t* msg, Reader* reader) {
         ipc::OpMsg m = ipc::op_msg(line, ipc::kFromControlFile);
         ipc::OpReply r{};
         int s = traffic->send(&m, sizeof m, &r, sizeof r, ipc::kStatusdTimeoutNs, ipc_stats, *cycles);
+        if (s == EBADF || s == ESRCH) s = traffic->send(&m, sizeof m, &r, sizeof r, ipc::kStatusdTimeoutNs, ipc_stats, *cycles);
         if (s) {
             ++unavailable;
             LWFC_NOTE(SLOG2_ERROR, "/dev/lwfc/control: lwfc_traffic unavailable (errno %d) after %d applied lines", s, applied);

@@ -63,6 +63,7 @@ struct Shared {
     bool have_reply = false;
     ipc::IpcSummary ipc{};             // reporter's MsgSend statistics
     int last_error = 0;
+    std::uint64_t untrusted = 0;       // lwfc_traffic servers refused because lwfc_super did not spawn them
 };
 
 struct Reporter {
@@ -107,6 +108,7 @@ void* reporter_main(void* arg) {
             s.have_reply = true;
         }
         s.last_error = e;
+        s.untrusted = traffic.untrusted();
         if (refresh) s.ipc = summary;
         pthread_mutex_unlock(&s.mu);
         if (e && reachable) {
@@ -207,14 +209,16 @@ int main(int argc, char** argv) {
     auto stats_line = [&](const char* event) {
         pthread_mutex_lock(&shared.mu);
         ipc::IpcSummary i = shared.ipc;
+        const std::uint64_t untrusted = shared.untrusted;
         pthread_mutex_unlock(&shared.mu);
         qnx::say("CELL", event, name, self,
                  "%s,state=%s,observations=%llu,refused=%llu,disconnects=%llu,foreign_pulses=%llu,bad_replies=%llu,"
-                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u,say_dropped=%llu",
+                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u,untrusted=%llu,say_dropped=%llu",
                  period_detail(period.summary()).c_str(), lwfc::name(svc.law().state()), (unsigned long long)observations,
                  (unsigned long long)refused, (unsigned long long)disconnects, (unsigned long long)foreign_pulses,
                  (unsigned long long)bad_replies, (unsigned long long)i.replied, (unsigned long long)i.timeouts,
-                 (unsigned long long)(i.failed + i.refused), i.p95_us, i.max_us, (unsigned long long)qnx::g_say_dropped.load());
+                 (unsigned long long)(i.failed + i.refused), i.p95_us, i.max_us, (unsigned long long)untrusted,
+                 (unsigned long long)qnx::g_say_dropped.load());
     };
 
     alignas(8) unsigned char buf[ipc::kMaxRequest + 64];
