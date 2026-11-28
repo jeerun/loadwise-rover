@@ -49,6 +49,7 @@ public:
         obstruction_ = obstruction;
         fault_in_ = fault;
         last_obs_ = now;
+        ++readings_;
         if (!have_obs_ || stale_) {  // first observation, or observations resumed after a watchdog trip
             have_obs_ = true;
             stale_ = false;
@@ -88,10 +89,16 @@ public:
 
 private:
     void to(Ms now, CellState s, const char* why) {
-        if (s != state_) since_ = now;
+        if (s != state_) { since_ = now; readings_ = 0; }
         state_ = s;
         reason_ = why;
     }
+    // A travel (OPENING, CLOSING, MOVING, STOPPING) completes only on a reading taken after the plant had the travel's
+    // command: the cell answers each reading with its command, so the second reading received in the travel is the
+    // first one sampled under it (one observation period per round trip). The reading that arrived before a demand
+    // reversal, or with it, still shows the old travel (seed 3089: OPEN_LOCKED from the OPEN reading taken while the
+    // plant was executing CLOSE, and a GO through a closing door).
+    bool confirmed() const { return readings_ >= 2; }
     void init_from_sensor(Ms now) {
         switch (sensor_) {
         case Sensor::CLOSED: to(now, CellState::CLOSED, "SENSED"); break;
@@ -136,7 +143,7 @@ private:
             else if (open) to(now, CellState::OPENING, "DEMAND_OPEN");
             break;
         case CellState::OPENING:
-            if (sensor_ == Sensor::OPEN) to(now, CellState::OPEN_LOCKED, "OPEN");
+            if (sensor_ == Sensor::OPEN && confirmed()) to(now, CellState::OPEN_LOCKED, "OPEN");
             else if (close) to(now, CellState::CLOSING, "DEMAND_CLOSE");
             else if (timed_out(now, t_.door_travel_ms)) to(now, CellState::FAULT, "OPEN_TIMEOUT");
             break;
@@ -146,7 +153,7 @@ private:
             break;
         case CellState::CLOSING:
             if (obstruction_) { to(now, CellState::JAM_HOLD, "OBSTRUCTION"); jam_clear_since_ = -1; }
-            else if (sensor_ == Sensor::CLOSED) to(now, CellState::CLOSED, "CLOSED");
+            else if (sensor_ == Sensor::CLOSED && confirmed()) to(now, CellState::CLOSED, "CLOSED");
             else if (open) to(now, CellState::OPENING, "DEMAND_OPEN");
             else if (timed_out(now, t_.door_travel_ms)) to(now, CellState::FAULT, "CLOSE_TIMEOUT");
             break;
@@ -179,10 +186,10 @@ private:
             break;
         case CellState::MOVING:
             if (obstruction_) to(now, CellState::FAULT, "OBSTRUCTION");
-            else if (up_ && sensor_ == Sensor::RAISED) to(now, CellState::RAISED, "RAISED");
-            else if (!up_ && sensor_ == Sensor::HOME) to(now, CellState::HOME_LOCKED, "HOME");
-            else if (up_ && home) { since_ = now; up_ = false; reason_ = "DEMAND_HOME"; }
-            else if (!up_ && raise) { since_ = now; up_ = true; reason_ = "DEMAND_RAISE"; }
+            else if (up_ && sensor_ == Sensor::RAISED && confirmed()) to(now, CellState::RAISED, "RAISED");
+            else if (!up_ && sensor_ == Sensor::HOME && confirmed()) to(now, CellState::HOME_LOCKED, "HOME");
+            else if (up_ && home) { since_ = now; up_ = false; readings_ = 0; reason_ = "DEMAND_HOME"; }
+            else if (!up_ && raise) { since_ = now; up_ = true; readings_ = 0; reason_ = "DEMAND_RAISE"; }
             else if (timed_out(now, t_.lift_travel_ms)) to(now, CellState::FAULT, "TRAVEL_TIMEOUT");
             break;
         default: to(now, CellState::FAULT, "BAD_STATE"); break;
@@ -203,8 +210,8 @@ private:
             if (stop && now - run_since_ >= t_.conveyor_index_ms) to(now, CellState::STOPPING, "DEMAND_STOP");
             break;
         case CellState::STOPPING:
-            if (sensor_ == Sensor::STOPPED_EMPTY) to(now, CellState::STOPPED_EMPTY, "STOPPED");
-            else if (sensor_ == Sensor::STOPPED_LOADED) to(now, CellState::STOPPED_LOADED, "STOPPED");
+            if (sensor_ == Sensor::STOPPED_EMPTY && confirmed()) to(now, CellState::STOPPED_EMPTY, "STOPPED");
+            else if (sensor_ == Sensor::STOPPED_LOADED && confirmed()) to(now, CellState::STOPPED_LOADED, "STOPPED");
             else if (want_ == Want::RUN) { to(now, CellState::RUNNING, "DEMAND_RUN"); run_since_ = now; }
             else if (timed_out(now, t_.conveyor_stop_ms)) to(now, CellState::FAULT, "STOP_TIMEOUT");
             break;
@@ -231,6 +238,7 @@ private:
     Sensor sensor_ = Sensor::CLOSED;
     bool obstruction_ = false, fault_in_ = false, have_obs_ = false, stale_ = false, have_demand_ = false, up_ = false;
     bool travel_unknown_ = false;  // a lift found MOVING before any demand: direction unknown until one arrives
+    int readings_ = 0;             // readings received since the state (or the lift's direction) last changed
     Want want_ = Want::KEEP;
     std::uint32_t epoch_ = 0, reset_seen_ = 0;
     Ms last_obs_ = 0, since_ = 0, run_since_ = 0, jam_clear_since_ = -1;

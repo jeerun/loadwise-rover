@@ -297,6 +297,52 @@ static void test_cells() {
     hold_sensor(door2, 7000, 7200, Sensor::OPEN);
     CHECK(door2.state() == CellState::OPEN_LOCKED && door2.epoch() == 13, "the respawned door locks open for the adopted epoch");
 
+    // Regression (review of lwfc/integrated, finding 1): a CLOSE then OPEN demand flip between two readings. The reading
+    // that arrived before the flip still says OPEN although the cell answered it with CLOSE, and the plant then closes.
+    // The law used to lock open on that stale reading (random stream 3089: OPEN_LOCKED while the plant door was at 0.993
+    // and closing, then a GO through it). A travel now completes only on a reading taken after the cell answered one
+    // reading of that travel with the travel's command.
+    for (bool plant_closed : {true, false}) {
+        const char* how = plant_closed ? " (the plant executed the CLOSE)" : " (the CLOSE never reached the plant)";
+        CellLaw door3(kDoor);
+        hold_sensor(door3, 0, 200, Sensor::OPEN);
+        door3.set_demand(200, {Want::OPEN, 21, 0});
+        hold_sensor(door3, 200, 300, Sensor::OPEN);
+        CHECK(door3.state() == CellState::OPEN_LOCKED && door3.command() == CellCmd::OPEN, "door open and locked" << how);
+        door3.set_demand(340, {Want::CLOSE, 22, 0});
+        door3.observe(400, Sensor::OPEN, false, false);
+        CHECK(door3.state() == CellState::CLOSING && door3.command() == CellCmd::CLOSE, "the reading at 400 ms is answered CLOSE" << how);
+        door3.set_demand(400, {Want::OPEN, 23, 0});
+        door3.step(420);
+        CHECK(door3.state() == CellState::OPENING && door3.command() == CellCmd::OPEN && door3.epoch() == 23,
+              "the OPEN reading answered CLOSE never locks the door open" << how << ": " << name(door3.state()));
+        hold_sensor(door3, 420, 500, Sensor::OPEN);
+        CHECK(door3.state() == CellState::OPENING, "no lock between readings" << how << ": " << name(door3.state()));
+        hold_sensor(door3, 500, 600, plant_closed ? Sensor::CLOSING : Sensor::OPEN);
+        CHECK(door3.state() == CellState::OPENING, "the first reading after the flip was sampled under the CLOSE" << how << ": "
+                                                                                                          << name(door3.state()));
+        if (plant_closed) hold_sensor(door3, 600, 3500, Sensor::OPENING);
+        Ms open_at = plant_closed ? 3500 : 600;
+        hold_sensor(door3, open_at, open_at + 100, Sensor::OPEN);
+        CHECK(door3.state() == CellState::OPEN_LOCKED && door3.epoch() == 23, "the door locks open on a reading taken under OPEN" << how);
+    }
+    // The same for the lift: a RAISE then HOME flip must not lock HOME on the HOME reading answered RAISE.
+    CellLaw lift5(kLift);
+    hold_sensor(lift5, 0, 200, Sensor::HOME);
+    lift5.set_demand(200, {Want::HOME, 31, 0});
+    hold_sensor(lift5, 200, 300, Sensor::HOME);
+    lift5.set_demand(340, {Want::RAISE, 32, 0});
+    lift5.observe(400, Sensor::HOME, false, false);
+    CHECK(lift5.state() == CellState::MOVING && lift5.command() == CellCmd::RAISE, "the HOME reading at 400 ms is answered RAISE");
+    lift5.set_demand(400, {Want::HOME, 33, 0});
+    lift5.step(420);
+    CHECK(lift5.state() == CellState::MOVING && lift5.command() == CellCmd::LOWER,
+          "the HOME reading answered RAISE never locks the lift home: " << name(lift5.state()));
+    hold_sensor(lift5, 420, 600, Sensor::MOVING);
+    CHECK(lift5.state() == CellState::MOVING, "the lift is still travelling");
+    hold_sensor(lift5, 600, 700, Sensor::HOME);
+    CHECK(lift5.state() == CellState::HOME_LOCKED && lift5.epoch() == 33, "the lift locks home on a reading taken under LOWER");
+
     // Conveyor: RUNNING -> STOPPING -> STOPPED_EMPTY -> (pick wanted) re-index -> STOPPING -> STOPPED_LOADED.
     CellLaw conv(kConveyor);
     hold_sensor(conv, 0, 100, Sensor::RUNNING);
@@ -780,6 +826,18 @@ static void test_breach_protects_position() {
     CHECK(done, "after RESUME SC1 re-syncs where it is and the order completes");
 }
 
+// Regression (review of lwfc/integrated, finding 1): random stream 3089 (no conveyor pickups, no restart). Traffic
+// demanded CLOSE after 3 s idle and OPEN again 40 ms later; door_f locked open on the reading taken before the plant
+// executed the CLOSE, CV2 got GO on ef_gate with the door at 0.98 and closing, the door then faulted and the stream
+// ended at 0/10 orders with 14100 samples of a gate lease under a door that was not fully open.
+static void test_door_reversal_stream() {
+    Scenario s = random_stream(3089, false, false);
+    Result r = run(s);
+    report(r, s.name);
+    CHECK(r.all_done && r.violations == 0, "random stream 3089 completes with no gate lease under a moving door: " << r.done << "/"
+                                               << r.orders << " " << r.first_violation);
+}
+
 // Regression (safety finding 3): a second UDP sender that knew the run id paired with HELLO and moved CV1's lease with a
 // false VOBS. Now the HELLO is refused while the paired plant is heard from, and CV1's lease is unchanged.
 static void test_second_sender() {
@@ -994,6 +1052,7 @@ int main(int argc, char** argv) {
     test_livelock_streams();
     test_conveyor_drop();
     test_breach_protects_position();
+    test_door_reversal_stream();
     test_second_sender();
     test_random_streams();
     test_replay();
