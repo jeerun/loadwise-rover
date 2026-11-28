@@ -1,18 +1,24 @@
 # LWFC guest pilots (development runs, not registered evidence)
 
-These folders hold the raw outputs of the LWFC development pilots on the QNX 8.0.0 x86_64 VirtualBox guest (2 vCPU, 1 GB) of 2026-11-28: a first round with the lwfc/integrated builds and a second round with the lwfc/hardened build. They were made before registration to bring the QNX process set up and to try the fault matrix. `results/lwfc/plan.json` is still a draft (`registered_utc` null), so none of them is a registered result.
+These folders hold the raw outputs of the LWFC development pilots of 2026-11-28 on the QNX 8.0 guest: a first round with the lwfc/integrated builds and a second round with the lwfc/hardened build. They were made before registration to bring the QNX process set up and to try the fault matrix. `results/lwfc/plan.json` is still a draft (`registered_utc` null), so none of them is a registered result. The study's front page is [`results/lwfc/README.md`](../README.md).
 
+- **Guest.** Every `run.json` records the guest's own identity, `uname`: QNX 8.0.0, machine `x86pc` (also in `dev-2021d3/drill.txt`). The guest is the project's VirtualBox virtual machine; its configuration (VirtualBox 7.2.22, 2 virtual CPUs, 1024 MiB) comes from [`docs/QNX_VM_WINDOWS.md`](../../../docs/QNX_VM_WINDOWS.md). No pilot output records it, and it was not re-checked on 2026-11-28.
 - **Origin.** First round: copied byte for byte from `build/lwfc-pilots-2026-11-28/` of the main checkout, which is an identical copy (`diff -r`) of `build/lwfc-dev/` in the lwfc-integrate worktree where `run_shift.py --pilot` and the drill scripts wrote them. Second round: copied byte for byte from `build/lwfc-dev/` of the lwfc-hardened worktree. Nothing was re-encoded or recompressed. The `.gz` files are the files the runner wrote.
 - **Digests.** `SHA256SUMS` lists every file here except this README and itself: 211 of the first round, 168 of the second and `round2-final-guest-check.txt` (`sha256sum -c SHA256SUMS` in this folder). `.gitattributes` keeps `results/lwfc/**` byte-exact (`-text`).
 - **Privacy scan.** Before each copy, every file, and the decompressed content of every `.gz`, was scanned for IPv4 addresses, SSH host keys and fingerprints, private key material, e-mail addresses and workstation paths. Nothing was found in either round, so **nothing was redacted** in this copy. `dev-f6d124/bringup.txt` already holds one `<ipv4>` placeholder: the redaction made when that drill was recorded (an unredacted `pidin fds` line; see its plan entry). The guest address appears nowhere: runs record `<guest address from the owner configuration>` or `<guest address>` instead.
-- **Clocks.** Every `LWFC1 ... <ms>` value in `super.ndjson`, `bringup.txt`, the journals and `slog2info.txt` is guest `CLOCK_MONOTONIC` (milliseconds) or guest wall time (slog2). `ns` in `super.ndjson`, `actions.ndjson` and `frames.ndjson.gz`, and `t` in `plant.ndjson.gz`, are host monotonic time after the shift start. The two are never subtracted from each other.
+- **Clocks.** Every `LWFC1 ... <ms>` value in `super.ndjson`, `bringup.txt`, the journals and `slog2info.txt` is guest `CLOCK_MONOTONIC` (milliseconds) or guest wall time (slog2). `ns` in `super.ndjson`, `actions.ndjson` and `frames.ndjson.gz`, and `t` in `plant.ndjson.gz`, are host monotonic time after the shift start. The two are never subtracted from each other. The UTC times in this README (run start and end, other host jobs) are host wall-clock times.
 
 ## What each folder is
 
 - A `run_shift.py --pilot` run: `run.json`, `shift.json`, `fault.json` (fault cases), `actions.ndjson`, `plant.ndjson.gz`, `frames.ndjson.gz`, `check.json`, and `controller/` with `qnx-build.json`, `super.ndjson`, `snapshot-*.txt`, `slog2info.txt` and `guest/traffic.journal.gz`.
-- A drill: one `bringup.txt` with the deployed digests (first 12 hex digits of the guest round-trip SHA-256), every guest command with its exit code, and the `lwfc_super` output lines prefixed `super|`; or, for the probe drill dev-2021d3, `drill.txt` (full round-trip digest, every command and its output) and the probe source.
+- A drill: one `bringup.txt` with the deployed digests (first 12 hex digits of the guest round-trip SHA-256), every guest command with its exit code, and the `lwfc_super` output lines prefixed `super|`; or, for the probe drill dev-2021d3, `drill.txt` (full round-trip digest, every command and its output) and the probe source. Drills never went through the checker; their outcomes below are read from these logs.
 
-`check.json` is the checker's verdict at the time of the pilot (the matrix then in force). To check a pilot again, check a copy (for example `cp -r results/lwfc/pilots/dev-4263ad build/recheck/`), never the folder itself: `check_lwfc.py` writes `check.json` into the folder it checks, and its replay needs `build/lwfc-host` built from the same core. The current core (`include/lwfc/*.hpp`) differs from the one the first round ran, so a re-check of a first-round copy reports the replay provenance as a different core; the recorded data stay what the guest produced then.
+`check.json` is the checker's verdict at the time of the pilot (the fault matrix then in force), with one exception: the retained `dev-4263ad/check.json` is a re-check that overwrote the first, failing check (see its row). Two of its fields need reading with care:
+
+- `registration.registered: true` means only that `plan.json` bound that shift by digest. It never meant a registered run: the same record holds `plan_registered_utc: null`. The checker now writes this field as `bound_by_plan_digest`; the retained files keep the old name.
+- Each run's `shift.json` is the shift file it ran, and its title and status say "Registered shift A" or "Registered before the first guest run". That wording was premature (the plan was a draft all along) and was corrected in `results/lwfc/shift-a.json` and `shift-f.json` after these pilots; nothing else in those files changed. `plan.json` lists the digests these pilots ran under `superseded_draft_sha256`.
+
+To check a pilot again, check a copy, never the folder itself: `check_lwfc.py` writes `check.json` into the folder it checks, and its replay needs `build/lwfc-host` built from the same core. `python -m scripts.recheck_lwfc_pilots <id> ...` does this for the build-D runs in CI (copies under `build/ci-lwfc/`). Because `plan.json` now binds the corrected shift bytes, the checker fails `registration` on these copies; the script accepts that, and prints it, only when every other check passes, the copy's `shift.json` digest is a listed superseded draft that equals the current shift file apart from title and status, and the retained `check.json` passed for the same digest. The current core (`include/lwfc/*.hpp`) differs from the one the first round ran, so a re-check of a first-round copy reports the replay provenance as a different core; the recorded data stay what the guest produced then.
 
 ## Builds
 
@@ -31,30 +37,32 @@ Full digests come from each run's `controller/qnx-build.json` and `run.json`; fo
 
 ### First round: builds A, B, C and X, 2026-11-28 (UTC)
 
-"Verdict" is `check.json`; for drills, the outcome is read from `bringup.txt`.
+"Verdict" is `check.json`; for drills, the outcome is read from `bringup.txt` and was not checker-verified. Fault runs marked "first matrix" ran `faults.json` `717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad`, the matrix before the revision of 341c647; the current draft matrix is `e5b1c129…`. A first-matrix PASS was never checked against the revised matrix.
 
 | Id | Kind, build | What was tried | Outcome |
 | --- | --- | --- | --- |
 | dev-b8c4bd | drill, A | Bring-up: deploy, `lwfc_super` start, `pidin`, `/dev/lwfc` views, ESTOP, RESUME and ORDER through `/dev/lwfc/control`, a bad ORDER line, `slog2info -b lwfc` | All six processes READY at SCHED_RR 22/20/20/18/15/10 under `lwfc_super` at 30; the bad line gave exit 1; the buffers are listed in slog2info |
-| dev-08da4e | run, A | Smoke shift (`tests/lwfc/shift_smoke.json`, 30 s) | **FAIL** `wire_vs_journal`: the guest's `strtod` is not correctly rounded, so VOBS values parsed one ULP off; fixed in 4679ab2 (exact decimal parse). The journal holds 187 of 6020 VOBS values one ULP off (review of lwfc/integrated) |
-| dev-41bfe8 | scratch strtod probe ELF | `strtod` against the exact quotient for 0.000..60.000 | **No retained output.** The result (8384 of 60001 inputs one ULP off on the guest, 0 on the host) was printed to the session only; the indirect evidence is the dev-08da4e journal above |
-| dev-6eeb07 | run, B | Smoke shift again | PASS |
+| dev-08da4e | run, A | Smoke shift (`tests/lwfc/shift_smoke.json`, 30 s) | **FAIL** `wire_vs_journal`: the guest's `strtod` is not correctly rounded, so VOBS values parsed one ULP off; fixed in 4679ab2 (exact decimal parse). The retained journal holds 215 of its 6020 VOBS values (in 183 of 1505 `I VOBS` records: 100 x, 84 speed, 31 progress) exactly one ULP from the correctly rounded parse of the wire text in `frames.ndjson.gz`; `python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e` counts them two independent ways. An earlier figure of 187 had no retained source and does not match the journal |
+| dev-41bfe8 | scratch strtod probe ELF | `strtod` against the exact quotient for 0.000..60.000 | **No retained output.** The result (8384 of 60001 inputs differ from the exact quotient on the guest, 0 on the host) was printed to the session only, and the probe ELF's digest was not kept; the indirect evidence is the dev-08da4e journal above |
+| dev-6eeb07 | run, B | Smoke shift again | PASS (its journal: 0 of 6020 VOBS values off) |
 | dev-1b3440 | drill, B | `kill -9` of `lwfc_cell door_f`, `lwfc_gw` and `lwfc_traffic`; `kill -STOP`/`-CONT` of `lwfc_traffic`; three traffic deaths in 60 s; a hand-started `lwfc_traffic`; `kill -USR1 lwfc_super` | DEATH `status=signal:9` and SPAWN after the back-off for each; DEATH to READY 569 ms (door_f), 542 ms (gw), 524 ms (traffic); clients timed out while traffic was stopped; OUT_OF_SERVICE after the third death and RESET on SIGUSR1. The impostor drill gave no evidence without logging (added in b4bfbad) |
 | dev-0bc9d1 | drill, C | Impostor: `lwfc_traffic` latched OUT_OF_SERVICE, then a second `lwfc_traffic` started from the guest shell took the name | Refused by all three cells, `lwfc_gw` and `lwfc_statusd` (EACCES, parent not `lwfc_super`); after the kill and SIGUSR1 the real `lwfc_traffic` came back; first DEATH to READY 584 ms |
-| dev-4263ad | run, C | shift-a, full 600 s | PASS (the first check failed only on replay provenance, which compared `include/lwfc/qnx/qnx.hpp`; fixed in f363e6a, and the same data then passed, including the four tampered copies rejected) |
+| dev-4263ad | run, C | shift-a, full 600 s | The retained `check.json` is PASS, but it is a re-check made at 08:28:41Z with the checker change later committed as f363e6a (08:30:36Z), which stopped the replay provenance from comparing `include/lwfc/qnx/qnx.hpp`, a header the host replay build does not compile; its provenance already lists 10 core files, and `run.json` still names the checker of run time (`81d1a503…`). **The first check, FAIL on replay provenance only, was overwritten** by the re-check and is not retained. The re-check's tampered-copy result (four copies rejected) was printed to the session only |
 | dev-288898 | drill, C | Recovery: the dev-4263ad journal (4,691,973 bytes) preloaded, `lwfc_super` started, then `kill -9 lwfc_traffic` | Both incarnations recovered the whole journal (59,112 and 59,257 lines). DEATH to READY 656 ms, SPAWN to READY 92 ms. Journal `fdatasync` max 52,885 µs in the incarnation on the preloaded journal (before the kill), 3,796 µs (1 sync) in the incarnation after it |
 | dev-250790 | run, C | Fault door-cell-kill (first matrix) | **FAIL** `expectations`: door_f crossings 0 < 2, a base-shift count the checker had added; CV1 was planned around the door. Matrix revised in 341c647 |
-| dev-f416ec | run, C | Fault traffic-stop | PASS |
+| dev-f416ec | run, C | Fault traffic-stop (first matrix) | PASS under the first matrix |
 | dev-75d368 | run, C | Fault traffic-kill (first matrix) | **FAIL** `expectations`: door_f crossings 1 < 2 (base-shift count). Matrix revised in 341c647 |
 | dev-00f4f4 | run, C | Fault gw-kill (first matrix) | **FAIL** `fault`: the fleet was not at rest within 1.5 s because `lwfc_gw` was back before the braking vehicle stopped. Matrix revised in 341c647 |
-| dev-26c65d | run, C | Fault stale-vobs | PASS |
-| dev-0ff092 | run, C | Fault door-obstruction | PASS |
-| dev-29f6b8 | run, C | Fault forged (with the second socket's HELLO) | PASS |
+| dev-26c65d | run, C | Fault stale-vobs (first matrix) | PASS under the first matrix |
+| dev-0ff092 | run, C | Fault door-obstruction (first matrix) | PASS under the first matrix |
+| dev-29f6b8 | run, C | Fault forged, with the second socket's HELLO (first matrix) | PASS under the first matrix |
 | dev-8c7c2c | run, C | Fault door-cell-kill (revised matrix) | PASS |
 | dev-cd0d24 | run, C | Fault door-cell-kill-gate (new case) | PASS |
 | dev-b377bf | run, C | Fault traffic-kill (revised matrix) | PASS |
 | dev-d51002 | run, C | Fault gw-kill (revised matrix) | PASS |
 | dev-f6d124 | drill, X | Experimental build with close-on-exec on client connections: `kill -9` of `lwfc_gw`, `lwfc_traffic` and `lwfc_cell lift_w`; slog2 and `pidin fds` | Respawns as before; `lwfc_super` still sends one `_IO_DEVCTL` (dcmd 0x318, `DCMD_CHR_ISATTY`) per connection to `lwfc_traffic`, so the change was reverted. The `pidin fds` listing printed the gateway's socket address in a form `guest.redact()` missed (a.b.c.d.port): fixed in 007c9bf, and this log was redacted then |
+
+Retained checker failures of the first round: four (dev-08da4e, dev-250790, dev-75d368, dev-00f4f4). A fifth, the first check of dev-4263ad, was overwritten.
 
 ### Second round: build D (lwfc/hardened), 2026-11-28
 
@@ -62,9 +70,9 @@ Deployed into fresh `/tmp/lwfc-dev-<hex>/` folders with the digest round trip (`
 
 | Id | Kind, build | What was tried | Outcome |
 | --- | --- | --- | --- |
-| dev-07494b | run, D | Smoke shift (30 s) | PASS; 1500 replies compared, 0 mismatched; replay MATCH; slog2 45 kept, 0 dropped |
-| dev-bc77ed | run, D | shift-a, full 600 s | PASS; 12/12 orders, 3 door crossings, 2 conveyor pickups, 2 lift deliveries raised; 30000 replies compared, 0 mismatched; replay MATCH (58,954 records); ESTOP: fleet at rest 696 ms after the send. The host ran a checker job (`check_lwfc.py --negative` of dev-07494b) during the first minutes, so its timer figures are not used |
-| dev-504ed3 | run, D | shift-a again, nothing else running on the host | PASS; same counts; 30000 compared, 0 mismatched; replay MATCH (58,857 records); ESTOP at rest 696 ms after the send. Timer periods: `lwfc_traffic` 50 ms p95 54.68 ms, max 64.5 ms, 0 overruns; cells 20 ms p95 22.7-23.6 ms, max 31.9-44.8 ms, 12 to 61 overruns in about 30,000 periods; gateway to `lwfc_traffic` MsgSend p50 34 µs, p95 210 µs, max 4.3 ms; journal `fdatasync` max 11.0 ms; journal 58,857 lines, 4,675,654 bytes. These periods are less regular than in dev-4263ad (build C: traffic p95 52.65 ms, max 55.6 ms; cells 1 to 3 overruns); the per-tick work stayed at p95 0.39 ms (traffic) and 0.06 ms (cells), and the cause of the extra timer latency was not identified (host load is not controlled) |
+| dev-07494b | run, D | Smoke shift (30 s) | PASS; 1500 replies compared, 0 mismatched; replay MATCH; slog2 45 kept, 0 dropped; its journal: 0 of 6020 VOBS values off |
+| dev-bc77ed | run, D | shift-a, full 600 s | PASS; 12/12 orders, 3 door crossings, 2 conveyor pickups, 2 lift deliveries raised; 30000 replies compared, 0 mismatched; replay MATCH (58,954 records); ESTOP: fleet at rest 696 ms after the send. The host was not idle (see [Host load](#host-load)), so its timer figures are not used |
+| dev-504ed3 | run, D | shift-a again | PASS; same counts; 30000 compared, 0 mismatched; replay MATCH (58,857 records); ESTOP at rest 696 ms after the send. Timer periods: `lwfc_traffic` 50 ms p95 54.68 ms, max 64.5 ms, 0 overruns; cells 20 ms p95 22.7-23.6 ms, max 31.9-44.8 ms, 12 to 61 overruns in about 30,000 periods; gateway to `lwfc_traffic` MsgSend p50 34 µs, p95 210 µs, max 4.3 ms; journal `fdatasync` max 11.0 ms; journal 58,857 lines, 4,675,654 bytes. These periods are less regular than in dev-4263ad (build C: traffic p95 52.65 ms, max 55.6 ms; cells 1 to 3 overruns), while the per-tick work stayed at p95 0.39 ms (traffic) and 0.06 ms (cells). **The host was not idle during this run**: a 7.7 GB kit build and its two verifications ran throughout (see [Host load](#host-load)), and dev-4263ad also overlapped other host jobs, so the comparison is confounded and the cause of the extra timer latency is not identified |
 | dev-d91144 | run, D | Fault door-obstruction | PASS; reopen 82.9 ms after the obstruction (limit 400), close 3082 ms after it cleared (minimum 2900), no CLOSE while obstructed |
 | dev-7fb9be | run, D | Fault door-cell-kill | PASS; DEATH to READY 590 ms (guest clock); door CCMD resumed after a 700 ms gap (limit 3000) |
 | dev-dbbb17 | run, D | Fault door-cell-kill-gate | PASS; DEATH to READY 505 ms; door CCMD gap 601 ms; 2 crossings completed |
@@ -73,16 +81,32 @@ Deployed into fresh `/tmp/lwfc-dev-<hex>/` folders with the digest round trip (`
 | dev-40970c | run, D | Fault gw-kill | PASS; leases expired 289.5 ms after the kill (limit 500) with 0 replies before READY; re-paired 608 ms; DEATH to READY 603 ms |
 | dev-2fef27 | run, D | Fault stale-vobs | PASS; the silenced vehicle stationary within 400 ms (limit 1000); no other vehicle got STALE_OBS |
 | dev-a98d7a | run, D | Fault forged | PASS; 7 forged frames, 0 replies to them, 0 datagrams on the forged socket |
-| dev-2021d3 | drill, probe | The strtod probe of dev-41bfe8 again (same ELF bytes), with `df -k /tmp`; the host comparison appended | Guest: 8384 of 60001 inputs 0.000..60.000 differ from the exact quotient (for example 39.611 parses to 39.611000000000004); build host: 0 of 60001. `/tmp` is `/data` with 49,796 KB available of 64,136 KB |
+| dev-2021d3 | drill, probe | A strtod probe (ELF `ed196a00…`, built from the retained `strtod_probe.cpp`) repeating dev-41bfe8, with `df -k /tmp`; the host comparison appended. Whether this ELF is byte-identical to the dev-41bfe8 probe cannot be checked: dev-41bfe8 kept no digest | Guest: 8384 of 60001 inputs 0.000..60.000 differ bitwise from the exact quotient N/10^k, which is the correctly rounded value for every input of the sweep (checked on the host with Python's correctly rounded `float()`). The five sweep examples printed and the three named inputs that differ (for example 39.611 parses to 39.611000000000004) are each one ULP apart; the probe does not measure the distance of the other differing inputs. Build host: 0 of 60001. `/tmp` is `/data` with 49,796 KB available of 64,136 KB |
 
-These pilots ran the fixed core, but none of the fault cases exercises the three fixed defects directly (they are host-test regressions: `test_cells`, `test_door_reversal_stream`, `test_breach_into_lease`, `test_restart_cycle`). They show that the hardened build runs the registered shift and the whole draft fault matrix on the guest.
+These pilots ran the fixed core, but none of the fault cases exercises the three fixed defects directly (they are host-test regressions: `test_cells`, `test_door_reversal_stream`, `test_breach_into_lease`, `test_restart_cycle`). They show that the hardened build runs the draft shift-a and the whole draft fault matrix on the guest.
 
 ### All pilots
 
 DEATH to READY of the first death of a process (0.5 s back-off), first round: 524 to 656 ms (dev-1b3440 524, 542, 569; dev-f6d124 545, 568, 583; dev-8c7c2c 582; dev-0bc9d1 584; dev-250790 585; dev-00f4f4 599; dev-cd0d24 601; dev-d51002 601; dev-75d368 605; dev-b377bf 607; dev-288898 656, on the 4.7 MB journal). Second deaths within 60 s (1 s back-off) took 1,065 and 1,095 ms. Second round (build D): 505 (dev-dbbb17), 590 (dev-7fb9be), 603 (dev-40970c) and 605 ms (dev-f19abd).
 
+## Host load
+
+The host (the Windows workstation that ran the plant, the runner and the checker) was not kept idle, and no pilot recorded host load. The jobs below are known to have overlapped the three shift-a runs. Run times are each `run.json` `started_utc` to `finished_utc`. The other jobs' times are the creation and last-write times of their own scratch logs, which are not retained in the repository; the plant's step lateness is retained in each `run.json`.
+
+| Run | Run time (UTC) | Other host jobs that overlapped it | Plant step lateness p95, max (retained) |
+| --- | --- | --- | --- |
+| dev-4263ad | 08:18:06-08:28:10 | The web-land task's evidence step 9 (portable factory desk, 436 s, 08:16:55-08:24:11) and a kit build attempt that stopped with an error after 210 s (08:24:11-08:27:41) | 0.565 ms, 13.592 ms |
+| dev-bc77ed | 10:19:20-10:29:24 | A checker job (`check_lwfc.py --negative` of dev-07494b) during the first minutes; the web-land task's Chrome receipt recorder (10:19:00-10:20:47) and its local CI run of both jobs (10:22:17-10:36:11) | 0.565 ms, 1.058 ms |
+| dev-504ed3 | 10:54:47-11:04:51 | The web-land task's kit build (`package_submission.py`, 600 s, 7,687,691,095 bytes) and its two verifications (66 s and 61 s), 10:52:59-11:05:06 | 0.567 ms, 10.428 ms |
+
+So none of the timer figures is a measurement on an idle host, and the second round's extra timer latency cannot be attributed to build D, the guest or the host. A registered run should record host load (or run only after other jobs have stopped) and the guest's `pidin info`.
+
 ## Known defects of this evidence
 
 - **slog2 dumps of 7 runs hold other runs' lines.** slogger2 keeps the buffers of processes that have exited, and the runner then kept every `lwfc*` line. Counted by pid (`lwfc_super` plus its SPAWN pids, from `super.ndjson`): dev-08da4e 33 of 71 lines, dev-75d368 53 of 110, dev-00f4f4 99 of 152, dev-0ff092 49 of 94, dev-8c7c2c 49 of 94, dev-cd0d24 100 of 150 and dev-b377bf 129 of 186 belong to other runs; the other seven dumps hold only their own run. The files are kept as recorded. Later runs keep only their own processes (`run_shift.py` `slog2_for_run`; `tests/test_lwfc_slog2.py` checks the filter on these dumps).
-- **dev-41bfe8 has no output** (see the table).
+- **dev-41bfe8 has no output** (see the table), and its probe ELF digest was not kept.
+- **dev-4263ad's first check is not retained**: the re-check overwrote it, and the re-check's tampered-copy result was not saved.
+- **Host load was not controlled or recorded** (see [Host load](#host-load)).
+- **The `shift.json` copies and `check.json` files say "registered"** in the sense explained above; they are kept as recorded.
+- **The guest's VM configuration is not recorded** by any pilot.
 - The first-round pilots ran the core before the fixes of lwfc/hardened (cell travel completion, breach hold, wait-for cycles), so they are not evidence for those fixes; neither is the second round, which only shows that build D runs the shifts and the fault matrix.
