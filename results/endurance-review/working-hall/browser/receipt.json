@@ -1,6 +1,6 @@
 {
   "schema": "loadwise-working-hall-browser/1",
-  "page_sha256": "475708469d2c2cdbd92cf4b74a98bd3352f69967c90447d2355e96d452ec0e1f",
+  "page_sha256": "2743655db7f0f7369ea431fa83acd60fa4dc58b794e6d6c0be1343215d5dc52b",
   "camera_sha256": "ac89243a1ee6e65cd8eb9cf61b9a4ebdc184f448e2933ae206d9de5bf7a26b60",
   "run_id": "traffic-0b5646146d8b1bcc",
   "recovery_page_sha256": "4e3c09367cd1d4847e2032428832538c0b3a621b7df0e73caab66215fb449016",
@@ -27,13 +27,14 @@
           "permit": "LWTRAFFIC1 C traffic-0b5646146d8b1bcc 286 main bay 0 0 -0.65000000000000002 1.05 1.05 ROLLING_PASS 0.40939135820199568 0 fe43d1e163b4b87b056a713c3f478b55e887b231b5d172e83fa3433357388b63"
         }
       },
-      "movie_sample": 207,
+      "movie_sample": 205,
       "receiving": {
         "shelf": {
           "station": "cell-a",
           "run_id": "handoff-cell-a-934dda19e684131b",
           "arrival": "curve-9c0e36669acfdc65",
           "receipt": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+          "movie_file": "results/endurance-review/handoff-shelf/handoff.mp4",
           "movie_sha256": "381a994deae9aead470a80e3ee3596e435b8549e81fa1c90e9320e59a958061c",
           "terminal_seq": 327,
           "receiver_contact": true
@@ -43,6 +44,7 @@
           "run_id": "handoff-cell-b-a86c894ab18f4370",
           "arrival": "curve-94ccedcb579aff4b",
           "receipt": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+          "movie_file": "results/endurance-review/handoff-conveyor/handoff.mp4",
           "movie_sha256": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
           "terminal_seq": 615,
           "receiver_contact": true
@@ -79,6 +81,7 @@
           "run_id": "handoff-cell-a-934dda19e684131b",
           "arrival": "curve-9c0e36669acfdc65",
           "receipt": "97216ea1631cac6130933a6aefd15d815e5af42f35666eba9e4fe5117e0edc62",
+          "movie_file": "results/endurance-review/handoff-shelf/handoff.mp4",
           "movie_sha256": "381a994deae9aead470a80e3ee3596e435b8549e81fa1c90e9320e59a958061c",
           "terminal_seq": 327,
           "receiver_contact": true
@@ -88,6 +91,7 @@
           "run_id": "handoff-cell-b-a86c894ab18f4370",
           "arrival": "curve-94ccedcb579aff4b",
           "receipt": "6981f36f84dad36d87d38165aa918fdfaa2e76c0fe090174879924e3cbcc708c",
+          "movie_file": "results/endurance-review/handoff-conveyor/handoff.mp4",
           "movie_sha256": "be611a1504af136dfc0b55b34932362c80cc2b7717bbaac708f0377c66b5a086",
           "terminal_seq": 615,
           "receiver_contact": true
@@ -98,9 +102,9 @@
     }
   },
   "screenshots": {
-    "hall.jpg": "0503112186f3d2a9baab94ae01cf3e3c43fe04c6147aa70d7110035e035bafee",
-    "carriers-mobile.jpg": "3823ccc68803bf5bfaa17d2149eec551f650e5665d670ae317eadecdcbb1d6c7"
+    "hall.jpg": "469eae1b4081b03436b2a90900ba718a0561425c346dc8b94cfa8dd686e06eb9",
+    "carriers-mobile.jpg": "ca59e2eb461499adcff0e761197be9594b1ebd6e1ec4174263eabbb7007b33cb"
   },
-  "browser": "Chrome/157.0.8103.80",
+  "browser": "Chrome/158.0.8127.38",
   "self_right_film_sha256": "8ac2666b4db7c65e254aca753e042a748f4ac0122167643e71b0dd472c3b4fbd"
 }
