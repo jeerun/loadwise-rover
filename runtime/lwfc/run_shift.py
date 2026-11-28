@@ -53,7 +53,36 @@ DEFAULT_PORT = contract.UDP_PORT
 FAULTS = ROOT / "results/lwfc/faults.json"
 STAND_IN_LABEL = "HOST STAND-IN: decisions by build/lwfc-host/lwfc_host, one host process on the host monotonic clock (NOT QNX)"
 GUEST_LABEL = "QNX %s guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC"
-SLOG2_LINE = re.compile(r"\s%s[A-Za-z0-9_]*\.[0-9]+\s" % contract.SLOG2_BUFFER_SET)
+SLOG2_LINE = re.compile(r"\s%s[A-Za-z0-9_]*\.([0-9]+)\s" % contract.SLOG2_BUFFER_SET)
+SPAWN_LINE = re.compile(r"LWFC1 SUPER [0-9]+ SPAWN \S+ ([1-9][0-9]*) ")
+
+
+def run_pids(super_pid, super_lines):
+    """The pids of one run's LWFC processes: lwfc_super itself and every child it spawned, respawns included (the SPAWN
+    lines of its stdout)."""
+    pids = {int(super_pid)}
+    for line in super_lines:
+        m = SPAWN_LINE.match(line)
+        if m:
+            pids.add(int(m.group(1)))
+    return pids
+
+
+def slog2_for_run(text, pids):
+    """The slog2info lines of one run: lines of an lwfc buffer set (named lwfc.<pid> by slog2info) whose pid is one of
+    the run's pids. slogger2 keeps the buffers of processes that have exited, so a dump also holds the lines of every
+    earlier run on the guest; those are counted, not kept (the guest's logs are never cleared). Returns (kept lines,
+    number of lwfc lines of other processes)."""
+    kept, other = [], 0
+    for line in text.splitlines():
+        m = SLOG2_LINE.search(line)
+        if not m:
+            continue
+        if int(m.group(1)) in pids:
+            kept.append(line)
+        else:
+            other += 1
+    return kept, other
 # The portable core sources whose LF digests tie a guest build to the host build that replays its journal: the files
 # directly in include/lwfc/ (traffic, cells, protocol, journal, admission, site model). include/lwfc/qnx/ holds the QNX
 # process logic, which the host replay build (lwfc_host) does not compile.
@@ -432,16 +461,22 @@ class GuestController:
 
     def finish(self):
         self.snapshot("end")
-        r = self.snap.run("slog2info", timeout=60)
-        lines = [l for l in self.gm.redact(r.get("output", "")).splitlines() if SLOG2_LINE.search(l)]
-        (self.dir / "slog2info.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-        self._record("slog2info", r, kept_lines=len(lines), filter="buffer sets named lwfc*", file="controller/slog2info.txt")
         r = self.ctl.run("kill -TERM %d" % self.super_pid)
         self._record("super_stop", r, pid=self.super_pid)
         code = self.super.close(timeout=10)
         with open(self.dir / "super.ndjson", "w", encoding="utf-8", newline="\n") as f:
             for ns, line in self.super.captured:
                 f.write(json.dumps(dict(ns=self.actions.rel(ns), line=line), separators=(",", ":")) + "\n")
+        # After the stop, so that every SPAWN line (respawns included) is in hand and the processes' last lines are in
+        # slog2: the dump keeps only this run's processes (review of lwfc/integrated: 7 of 14 pilot dumps held earlier
+        # runs' lines, which slogger2 keeps after their processes exit).
+        pids = run_pids(self.super_pid, [line for _, line in self.super.captured])
+        r = self.snap.run("slog2info", timeout=60)
+        lines, other = slog2_for_run(self.gm.redact(r.get("output", "")), pids)
+        (self.dir / "slog2info.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        self._record("slog2info", r, kept_lines=len(lines), dropped_other_processes=other, pids=sorted(pids),
+                     filter="lwfc buffer sets (lwfc.<pid>) of lwfc_super and of every pid in its SPAWN lines",
+                     file="controller/slog2info.txt")
         listing = self.ctl.run("ls -1 %s" % self.remote).get("output", "").split()
         fetched = {}
         guest_dir = self.dir / "guest"

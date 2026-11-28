@@ -314,7 +314,7 @@ python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift re
 4. It writes the operator lines from a persistent guest shell (`echo '<line>' > /dev/lwfc/control`), at their shift times.
 5. It takes snapshots (`cat /dev/lwfc/fleet /dev/lwfc/cells /dev/lwfc/orders`, `pidin -F '%a %b %N %p %J %B'`).
 6. It injects process faults by name, with pids read from `pidin -F '%a %A'`.
-7. At the end it stores a `slog2info` dump filtered to `lwfc*` buffer sets. It sends SIGTERM to `lwfc_super` and fetches every non-binary file from the run directory. A `*.journal` file is stored gzip-compressed.
+7. At the end it sends SIGTERM to `lwfc_super`, then stores the `slog2info` lines of this run's processes only: the buffer sets `lwfc.<pid>` of `lwfc_super` and of every pid in its SPAWN lines, respawns included. slogger2 keeps the buffers of processes that have exited, so the guest's dump also shows earlier runs; their lines are counted in `actions.ndjson` (`dropped_other_processes`) and not kept, and the guest's logs are never cleared. Before this filter, 7 of the 14 pilot dumps held other runs' lines (`results/lwfc/pilots/README.md`; `tests/test_lwfc_slog2.py`). It then fetches every non-binary file from the run directory. A `*.journal` file is stored gzip-compressed.
 
 Every captured guest text passes through a redaction of IPv4 (also in the `a.b.c.d.port` form QNX prints for sockets), IPv6 and e-mail addresses.
 
@@ -329,7 +329,7 @@ One contract, kept in `runtime/lwfc/contract.py` and checked by `tests/test_lwfc
 | Gateway address | `{bind}` is the guest's own address from the owner configuration, so `lwfc_gw` receives only on the host-only interface (`--bind-any` turns this off). The runner records only the template; a literal address in `--super-args` is refused |
 | UDP port | 47210 (`lwfc_super --port`, also `lwfc_gw`'s default); `lwfc_super` refuses a port outside 1..65535 |
 | Journal | `<run-dir>/traffic.journal`, input records on by default, times on the guest's `CLOCK_MONOTONIC`; fetched gzip-compressed as `controller/guest/traffic.journal.gz` |
-| slog2 | one buffer set `lwfc` per process, buffers `super traffic door_f lift_w conveyor_b gw statusd`; the runner keeps the `lwfc*` lines of `slog2info` |
+| slog2 | one buffer set `lwfc` per process, buffers `super traffic door_f lift_w conveyor_b gw statusd`; the runner keeps the `slog2info` lines of the run's own pids (`run_shift.slog2_for_run`) |
 | `/dev/lwfc` | `fleet`, `cells`, `orders` (0444) and `control` (0200). `echo '<line>' > /dev/lwfc/control`: exit 0 when `lwfc_traffic` accepted the line; the write fails with EINVAL (shell exit 1) for a malformed or rejected line and with EAGAIN when `lwfc_traffic` did not answer within 50 ms |
 | Cells and roles | `lwfc_cell <door_f\|lift_w\|conveyor_b> --run-id …`; roles `lwfc_traffic lwfc_cell.door_f lwfc_cell.lift_w lwfc_cell.conveyor_b lwfc_gw lwfc_statusd` at SCHED_RR 22, 20, 20, 18, 15, 10, `lwfc_super` at 30 |
 | stdout | `LWFC1 <SUPER\|TRAFFIC\|CELL\|GW\|STATUSD> <guest_ms> <EVENT> <name> <pid> <detail>` on `lwfc_super`'s stdout, recorded as `controller/super.ndjson` with host receipt times |
