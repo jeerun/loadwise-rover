@@ -282,12 +282,13 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     await cdp("Emulation.setTouchEmulationEnabled", {enabled: mobile, maxTouchPoints: mobile ? 5 : 1});
     await cdp("Page.navigate", {url: "about:blank"});
     await sleep(200);
-    // A deep link opens paused at its plant time.
-    await cdp("Page.navigate", {url: url + "#t=131200"});
+    // A deep link opens paused at its plant time (131.2 s, or the middle of a shorter run).
+    const deep = Math.min(131200, Math.floor(x.endNs / 2 / 100e6) * 100);
+    await cdp("Page.navigate", {url: url + "#t=" + deep});
     await until(() => evaluate("Boolean(window.factoryControl) && document.readyState === 'complete'"), "the page", 30000);
     await sleep(400);
     const opened = await evaluate(READ);
-    if (opened.now !== 131200e6 || opened.playing) fail(name, "the #t=131200 deep link did not open paused at 131.2 s");
+    if (opened.now !== deep * 1e6 || opened.playing) fail(name, "the #t=" + deep + " deep link did not open paused there");
     // Labels and links.
     const page = await evaluate(`({text: document.body.innerText, title: document.title,
       links: [...document.querySelectorAll("a[href]")].map(a => a.href).filter(h => h.startsWith("file:")),
@@ -357,9 +358,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
       if (problems.length) fail(name, "t=" + ns + " ns: " + problems.join(", "));
       view.samples_compared++;
     }
-    // Terminal tabs, verbatim.
-    await evaluate("window.factoryControl.seekNs(" + x.alerts[0] + ")");
-    const snap = expectedAt(x, x.alerts[0]).snap, split = snap.text.indexOf("# --- pidin\n"), pidin = snap.text.slice(split + "# --- pidin\n".length);
+    // Terminal tabs, verbatim (at the first alert, or mid-run when the run has none).
+    const mid = Math.floor(x.endNs / 2), tabAt = x.alerts.length ? x.alerts[0] : mid;
+    await evaluate("window.factoryControl.seekNs(" + tabAt + ")");
+    const snap = expectedAt(x, tabAt).snap, split = snap.text.indexOf("# --- pidin\n"), pidin = snap.text.slice(split + "# --- pidin\n".length);
     await evaluate(`document.getElementById("tab-pidin").click()`);
     const excerpt = await evaluate(`document.getElementById("termOut").textContent`);
     const pidinLines = new Set(pidin.split("\n"));
@@ -374,7 +376,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     await evaluate("window.factoryControl.seekNs(0)");
     await evaluate(`document.getElementById("nextAlert").click()`);
     const jumped = await evaluate("window.factoryControl.now");
-    if (jumped !== x.alerts[0]) fail(name, "next fault/ESTOP went to " + jumped + ", not " + x.alerts[0]);
+    if (jumped !== (x.alerts.length ? x.alerts[0] : 0)) fail(name, "next fault/ESTOP went to " + jumped + ", not " + (x.alerts[0] ?? "nowhere"));
     await evaluate(`document.getElementById("nextAlert").click()`);
     const jumped2 = await evaluate("window.factoryControl.now");
     if (x.alerts.length > 1 && jumped2 !== x.alerts[1]) fail(name, "second next fault/ESTOP went to " + jumped2);
@@ -383,7 +385,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     const slid = Math.floor(x.endNs * .4 / 100e6) * 100;  // ms, on the slider's 100 ms steps
     await evaluate(`(() => { const s = document.getElementById("seek"); s.value = "${slid}"; s.dispatchEvent(new Event("input", {bubbles: true})); })()`);
     if (await evaluate("window.factoryControl.now") !== slid * 1e6) fail(name, "slider seek");
-    await evaluate(`document.getElementById("rate").value = "60"; document.getElementById("rate").dispatchEvent(new Event("change")); document.getElementById("play").click()`);
+    await evaluate(`document.getElementById("rate").value = "10"; document.getElementById("rate").dispatchEvent(new Event("change")); document.getElementById("play").click()`);
     await sleep(1500);
     const playing = await evaluate(READ);
     await evaluate(`document.getElementById("play").click()`);
@@ -391,9 +393,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     if (!playing.playing || paused.playing || !(paused.now > slid * 1e6)) fail(name, "play/pause did not advance and stop the replay");
     const want = expectedAt(x, paused.now);
     for (const c of paused.veh) if ([c.x, c.y].join() !== [x.veh[c.id][want.i].x, x.veh[c.id][want.i].y].map(String).join()) fail(name, c.id + " pose after playback");
-    view.transport = {first_alert_ns: jumped, played_from_ns: slid * 1e6, paused_at_ns: paused.now, rate: 60};
+    view.transport = {deep_link_ms: deep, first_alert_ns: x.alerts.length ? jumped : null, played_from_ns: slid * 1e6, paused_at_ns: paused.now, rate: 10};
     // A picture of the first QNX alert (the ESTOP decision in a shift) for reviewers.
-    const pictured = (x.rows.find(r => r.k === "J" && r.alert) || {pos: x.alerts[0]}).pos;
+    const pictured = (x.rows.find(r => r.k === "J" && r.alert) || {pos: x.alerts.length ? x.alerts[0] : mid}).pos;
     await evaluate("window.factoryControl.seekNs(" + pictured + "); scrollTo(0, document.querySelector('.desk').offsetTop - (" + mobile + " ? 0 : document.getElementById('transport').offsetHeight) - 8)");
     await sleep(300);
     const shot = Buffer.from((await cdp("Page.captureScreenshot", {format: "jpeg", quality: 88})).data, "base64");

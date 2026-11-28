@@ -582,7 +582,7 @@
   $("pidinAll").addEventListener("click", () => { pidinAll = !pidinAll; shownSnap = null; showTerminal(stateAt(now).snapshot); });
 
   // ---- transport --------------------------------------------------------------------------------------------------
-  function seekNs(ns) { now = Math.max(0, Math.min(END_NS, Math.round(ns))); render(); }
+  function seekNs(ns) { if (!Number.isFinite(ns)) return; now = Math.max(0, Math.min(END_NS, Math.round(ns))); render(); }
   function play() {
     if (playing) return;
     if (now >= END_NS) seekNs(0);
