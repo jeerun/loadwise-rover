@@ -1,0 +1,165 @@
+{
+  "schema": "loadwise-lwfc-qnx-build/1",
+  "target": "gcc_ntox86_64",
+  "platform": "win32",
+  "note": "Cross-compiled with the QNX SDP 8.0 q++ on the build host; nothing was run. These ELFs become QNX evidence only after they are copied to the guest, their SHA-256 compared there and the set started by lwfc_super.",
+  "compiler": "q++",
+  "compiler_version": "Toolchain: gcc Version: 12.2.0",
+  "flags": [
+    "-Vgcc_ntox86_64",
+    "-D_QNX_SOURCE",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "-Iinclude"
+  ],
+  "libraries": {
+    "lwfc_super": [
+      "-lslog2"
+    ],
+    "lwfc_traffic": [
+      "-lslog2"
+    ],
+    "lwfc_cell": [
+      "-lslog2"
+    ],
+    "lwfc_gw": [
+      "-lsocket",
+      "-lslog2"
+    ],
+    "lwfc_statusd": [
+      "-lslog2"
+    ]
+  },
+  "commands": {
+    "lwfc_super": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_super.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_super",
+      "-lslog2"
+    ],
+    "lwfc_traffic": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_traffic.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_traffic",
+      "-lslog2"
+    ],
+    "lwfc_cell": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_cell.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_cell",
+      "-lslog2"
+    ],
+    "lwfc_gw": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_gw.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_gw",
+      "-lsocket",
+      "-lslog2"
+    ],
+    "lwfc_statusd": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-D_QNX_SOURCE",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-ffp-contract=off",
+      "-Iinclude",
+      "runtime/lwfc/lwfc_statusd.cpp",
+      "-o",
+      "build/gcc_ntox86_64/lwfc/lwfc_statusd",
+      "-lslog2"
+    ]
+  },
+  "warnings": 0,
+  "site_model": {
+    "path": "include/lwfc/site_model.inc",
+    "sha256_lf": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+    "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "source_sha256_lf": {
+    "include/lwfc/admission.hpp": "afbe97b32fd01542de89f7437ad7ef26b2c214b76931528a334edf45c8db318b",
+    "include/lwfc/cells.hpp": "1d9180953cf13832d9fd10869fc3ebcd21940f3eb8ee168b436d0bc9118f361f",
+    "include/lwfc/core.hpp": "aace42491b38b2225704af95b87da1265d21f8e563a746b1f63f2b4aacbb4148",
+    "include/lwfc/journal.hpp": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+    "include/lwfc/protocol.hpp": "1ccfc8b81231e082e6f577c06d201da3c1dcfedcdb4591df22abab4ddcb07e76",
+    "include/lwfc/replay.hpp": "9a3b4dd407075dd3172ca333d8be61cddcc006a497c3da846ac775ed7c21fbcc",
+    "include/lwfc/site.hpp": "8fdb2575db1d285aad58c15aa25e4660b5e22863d28b61f8122c2b03809be775",
+    "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+    "include/lwfc/traffic.hpp": "91c2b13d958c622f9be57ba7319722e1af532267a179ba5e1538b1dc9514cc52",
+    "include/lwfc/types.hpp": "b3e94dcd439d8a008765f135a437f16fd618e9317bed9cf96bc7fa1e1d493d88",
+    "include/lwfc/qnx/gateway.hpp": "88bbf95ead5fa0b1ef0535c7b163db05341d158ad672177dd290543fcea10b0a",
+    "include/lwfc/qnx/journal_file.hpp": "11e8968eda74004ffcbe0d826926d8d8d8e28a101eb9d9c0abe50c47d8864573",
+    "include/lwfc/qnx/msg.hpp": "d2c395f33898dcf71482d9492b2f2176beb999e21e7821a381a46bbb13dadc15",
+    "include/lwfc/qnx/period.hpp": "ae5da988d6d16f2c77399d2febf2e0db3a1d2ce29958e65d125fb3ccff165afb",
+    "include/lwfc/qnx/qnx.hpp": "e6c102fd2a5d7e187578df4841d14a81544a76cd750b3ccf291c1b84768fc216",
+    "include/lwfc/qnx/services.hpp": "9917ff5c1d8e8ec6535f1d07a67984108e4b58f2464cc1e0dc880f71d816f361",
+    "include/lwfc/qnx/supervision.hpp": "d454cb3ba55f64456dd1a0e4ee54157d2fee6b954a81bc3e094c3a3d43c883bb",
+    "runtime/lwfc/lwfc_super.cpp": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88",
+    "runtime/lwfc/lwfc_traffic.cpp": "77d4662a94ae8973f4603e04689e9e8d9330e88994547d59ff956c853ae6913d",
+    "runtime/lwfc/lwfc_cell.cpp": "daf55b1faa0c4e9b9fa0eaf67f72c98b3bddf6e50f67c07721f2d9e7c2f9a7cb",
+    "runtime/lwfc/lwfc_gw.cpp": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81",
+    "runtime/lwfc/lwfc_statusd.cpp": "f53c6ebcc72ca9fe6a10d06fa4e85d228988faba6fd187db7fb6bb4303eb6935",
+    "runtime/lwfc/gen_model.py": "d350457ce72e536b732d568ef8c7bdaa9ed3cd9a331e39e7aaad3ab3f7c6a9db",
+    "runtime/lwfc/build_lwfc.py": "d0c3e984bfe64f3c79fa74f45f00fe15a88e397965be55047bffe96d8ab5cea4"
+  },
+  "elf_sha256": {
+    "lwfc_super": "579e5db3bdc94a1b93b19185a3b1a6b63f5c01bc0d0d984308777b8988a1feab",
+    "lwfc_traffic": "9053b0839797cb57cb328ef569f5b64e3f4696674ef9480fd4a7a59dfcfeeb82",
+    "lwfc_cell": "0dd98a45bde42bcc1abf81ed9d7b6b8fc86df0f68b5487d5dccf306f4e3385e6",
+    "lwfc_gw": "e0d746dcd66bd989c6b8b0cd12caea7ae677d6ad06fb04b5abc5537cb015e849",
+    "lwfc_statusd": "a929e5133c6b5e660908ce42b577312e63aafb6de4bb126652c2226b40c61eb3"
+  },
+  "elf_bytes": {
+    "lwfc_super": 58720,
+    "lwfc_traffic": 178392,
+    "lwfc_cell": 47728,
+    "lwfc_gw": 108320,
+    "lwfc_statusd": 45712
+  },
+  "guest_layout": {
+    "folder": "/tmp/lwfc-<run>/",
+    "start": "lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run>",
+    "journal": "/tmp/lwfc-<run>/traffic.journal"
+  }
+}

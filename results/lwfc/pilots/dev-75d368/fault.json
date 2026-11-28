@@ -1,0 +1,42 @@
+{
+  "id": "traffic-kill",
+  "spec": "kill -9 lwfc_traffic (respawn + journal recovery)",
+  "when": {
+    "after_ms": 25000,
+    "trigger": "any_moving"
+  },
+  "action": {
+    "kind": "signal",
+    "process": "lwfc_traffic",
+    "signal": "KILL"
+  },
+  "qnx_guest": "kill -9 <pid of lwfc_traffic from pidin>",
+  "host_stand_in": "emulated: the whole stand-in process is killed and started again 0.5 s later on the same journal (the stand-in has no lwfc_super; this emulates the respawn back-off)",
+  "expected": "Host leases expire and the fleet comes to rest. lwfc_super respawns lwfc_traffic, which recovers orders, assignments, handling progress and inventory from its write-ahead journal (a second BOOT record). No lease is recovered: every vehicle holds with RESYNC until it has reported two fresh stationary observations, then the orders resume. No order is assigned or completed twice. Both incarnations replay bit for bit on the host build.",
+  "measure": [
+    "host ms from the kill to the whole fleet at rest",
+    "host ms from the kill to the first valid GO with motion",
+    "journal incarnations and recovered lines",
+    "replay of each incarnation"
+  ],
+  "expect": {
+    "fleet_stationary_within_ms": 2500,
+    "motion_resumes_within_ms": 15000,
+    "journal_incarnations_min": 2
+  },
+  "common_expect": {
+    "orders_done": 4,
+    "invariants": [
+      "no_lease_overlap",
+      "no_advance_without_valid_go",
+      "door_f_interlock",
+      "lift_w_interlock",
+      "conveyor_b_interlock",
+      "disc_separation"
+    ],
+    "min_disc_gap_m": -0.1,
+    "replay": "bit for bit when the traffic journal with input records is present"
+  },
+  "base_shift": "results/lwfc/shift-f.json",
+  "faults_sha256": "717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad"
+}

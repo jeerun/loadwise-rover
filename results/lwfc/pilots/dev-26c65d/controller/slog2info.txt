@@ -1,0 +1,43 @@
+Nov 27 16:43:47.893                 lwfc.209465373                super*     0  lwfc_super 209465373 supervises run dev-26c65d (RR30)
+Nov 27 16:43:47.894                 lwfc.209465373                super      0  spawned lwfc_traffic as pid 209489950 at SCHED_RR 22 (attempt 1)
+Nov 27 16:43:47.896                 lwfc.209465373                super      0  spawned lwfc_cell.door_f as pid 209489951 at SCHED_RR 20 (attempt 1)
+Nov 27 16:43:47.897                 lwfc.209465373                super      0  spawned lwfc_cell.lift_w as pid 209489952 at SCHED_RR 20 (attempt 1)
+Nov 27 16:43:47.900                 lwfc.209489950              traffic*     0  process 209489950 stays root with its abilities denied and locked
+Nov 27 16:43:47.900                 lwfc.209489950              traffic      0  lwfc_traffic 209489950 ready (RR22): 0 journal lines recovered, incarnation 1
+Nov 27 16:43:47.901                 lwfc.209489951               door_f*     0  process 209489951 stays root with its abilities denied and locked
+Nov 27 16:43:47.901                 lwfc.209489951               door_f      0  lwfc_cell.door_f 209489951 ready (RR20), 20 ms period
+Nov 27 16:43:47.902                 lwfc.209489952               lift_w*     0  process 209489952 stays root with its abilities denied and locked
+Nov 27 16:43:47.902                 lwfc.209489952               lift_w      0  lwfc_cell.lift_w 209489952 ready (RR20), 20 ms period
+Nov 27 16:43:47.902                 lwfc.209465373                super      0  spawned lwfc_cell.conveyor_b as pid 209489953 at SCHED_RR 18 (attempt 1)
+Nov 27 16:43:47.905                 lwfc.209465373                super      0  spawned lwfc_gw as pid 209489954 at SCHED_RR 15 (attempt 1)
+Nov 27 16:43:47.906                 lwfc.209489953           conveyor_b*     0  process 209489953 stays root with its abilities denied and locked
+Nov 27 16:43:47.906                 lwfc.209489953           conveyor_b      0  lwfc_cell.conveyor_b 209489953 ready (RR18), 20 ms period
+Nov 27 16:43:47.907                 lwfc.209465373                super      0  spawned lwfc_statusd as pid 209489955 at SCHED_RR 10 (attempt 1)
+Nov 27 16:43:47.907                 lwfc.209489950              traffic      0  devctl 0x318 from pid 209465373 answered ENOSYS
+Nov 27 16:43:47.907                 lwfc.209489950              traffic      0  refused a system message: type 0x106, 16 bytes from pid 209465373 (1 refused so far)
+Nov 27 16:43:47.907                 lwfc.209489954                   gw*     0  process 209489954 stays root with its abilities denied and locked
+Nov 27 16:43:47.908                 lwfc.209489954                   gw      0  lwfc_gw 209489954 ready (RR15) on UDP port 47210, uid 0
+Nov 27 16:43:47.911                 lwfc.209489955              statusd*     0  process 209489955 stays root with its abilities denied and locked
+Nov 27 16:43:47.911                 lwfc.209489955              statusd      0  lwfc_statusd 209489955 serves /dev/lwfc as user 0
+Nov 27 16:43:48.178                 lwfc.209489951               door_f      0  lwfc_cell.door_f: UNKNOWN -> CLOSED (SENSED)
+Nov 27 16:43:48.178                 lwfc.209489952               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Nov 27 16:43:48.179                 lwfc.209489953           conveyor_b      0  lwfc_cell.conveyor_b: UNKNOWN -> RUNNING (SENSED)
+Nov 27 16:43:49.181                 lwfc.209489950              traffic      0  operator line from pid 209489955: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Nov 27 16:43:49.181                 lwfc.209489955              statusd      0  /dev/lwfc/control: 'ORDER F01 dispatch shipping case' accepted: QUEUED
+Nov 27 16:43:50.181                 lwfc.209489950              traffic      0  operator line from pid 209489955: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Nov 27 16:43:50.181                 lwfc.209489955              statusd      0  /dev/lwfc/control: 'ORDER F02 conveyor dispatch case' accepted: QUEUED
+Nov 27 16:43:50.227                 lwfc.209489953           conveyor_b      0  lwfc_cell.conveyor_b: RUNNING -> STOPPING (DEMAND_STOP)
+Nov 27 16:43:51.183                 lwfc.209489950              traffic      0  operator line from pid 209489955: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Nov 27 16:43:51.183                 lwfc.209489955              statusd      0  /dev/lwfc/control: 'ORDER F03 packing shipping pallet' accepted: QUEUED
+Nov 27 16:43:51.879                 lwfc.209489953           conveyor_b      0  lwfc_cell.conveyor_b: STOPPING -> STOPPED_LOADED (STOPPED)
+Nov 27 16:43:52.183                 lwfc.209489950              traffic      0  operator line from pid 209489955: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Nov 27 16:43:52.183                 lwfc.209489955              statusd      0  /dev/lwfc/control: 'ORDER F04 storage packing pallet' accepted: QUEUED
+Nov 27 16:43:52.522                 lwfc.209489951               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Nov 27 16:43:55.180                 lwfc.209489953           conveyor_b      0  lwfc_cell.conveyor_b: STOPPED_LOADED -> RUNNING (INDEX_FOR_PICK)
+Nov 27 16:43:55.580                 lwfc.209489951               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Nov 27 16:44:06.023                 lwfc.209489951               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Nov 27 16:44:09.084                 lwfc.209489951               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Nov 27 16:44:26.822                 lwfc.209489951               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Nov 27 16:44:29.888                 lwfc.209489951               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Nov 27 16:44:38.682                 lwfc.209489951               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Nov 27 16:44:41.692                 lwfc.209489951               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)

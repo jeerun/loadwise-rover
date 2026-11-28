@@ -1,0 +1,165 @@
+{
+  "schema": "loadwise-lwfc-run/1",
+  "run_id": "dev-29f6b8",
+  "status": "completed",
+  "started_utc": "2026-11-28T08:48:54Z",
+  "mode": "qnx-guest",
+  "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+  "purpose": "guest development pilot (not registered evidence)",
+  "motion": "host kinematic plant (runtime/lwfc/plant.py), real time; not physics",
+  "shift": {
+    "path": "results/lwfc/shift-f.json",
+    "id": "shift-f",
+    "sha256": "fc66b8eb913d7e01529314d31e123560f4eff0977ee0b16ca262124803ddf74b",
+    "duration_s": 180,
+    "registered_duration_s": 180
+  },
+  "fault": {
+    "id": "forged",
+    "faults_sha256": "717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad"
+  },
+  "clocks": {
+    "host": "host monotonic clock: plant step k at k*20 ms after the shift start; frame and action times in ns after the same start",
+    "guest": "controller clock (guest CLOCK_MONOTONIC on QNX; host steady clock in the stand-in): STATUS guest_ms, journal ms and lwfc_super output, recorded as received and never subtracted from host times",
+    "simulated": "none: the plant runs in real time"
+  },
+  "sources_sha256_lf": {
+    "runtime/lwfc/plant.py": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
+    "runtime/lwfc/model.py": "d7445afd7391f79165387bb2cf04cb47eb07a1b7e6b1aaa82744bef5d63770d1",
+    "runtime/lwfc/run_shift.py": "3b0170ec392916a40ae51e23726f33dd48f43f4f0ed5a42469590e7d58f2eb4a",
+    "runtime/lwfc/guest.py": "92d2ca7bae19e4d861e6f606a8bb3148e732da0a6e397fecd5d2d7fda91be43d",
+    "runtime/lwfc/check_lwfc.py": "3d4f2b5e4c7609da543545478b8f8edecbfe0fbc156d905735ef90e6e5b43c59",
+    "runtime/lwfc/contract.py": "b069b4829f864d450657acdae891b8d14df6cf03e7bcacbe2ea544cbc0ed2776",
+    "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7"
+  },
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "plant": {
+    "steps": 9001,
+    "step_lateness_ms": {
+      "n": 9001,
+      "p50": 0.337,
+      "p95": 0.564,
+      "max": 0.912,
+      "quantiles": "nearest rank"
+    },
+    "steps_late_over_20ms": 0,
+    "host_round_trip_ms": {
+      "n": 14400,
+      "p50": 1.162,
+      "p95": 2.023,
+      "max": 5.486,
+      "quantiles": "nearest rank"
+    },
+    "foreign_datagrams": 0,
+    "replies_on_forged_sender": 0,
+    "plant": {
+      "counts": {
+        "rx_CCMD": 5400,
+        "rx_READY": 1,
+        "rx_ROUTE": 581,
+        "rx_STATUS": 180,
+        "rx_VCMD": 9000
+      },
+      "hard_stops": {
+        "CV1": 0,
+        "CV2": 0,
+        "FL1": 0,
+        "FL2": 0,
+        "SC1": 0
+      },
+      "lift_raised_total": 0,
+      "conveyor_cases_arrived": 1,
+      "conveyor_cases_consumed": 0,
+      "forged_seqs": [
+        793,
+        801,
+        802,
+        803,
+        804,
+        null,
+        805
+      ],
+      "readies": [
+        {
+          "host_ms": -5.308,
+          "controller_pid": 211152930
+        }
+      ],
+      "opacks": []
+    }
+  },
+  "controller": {
+    "kind": "QNX guest",
+    "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+    "identity": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc"
+    },
+    "remote_dir": "/tmp/lwfc-dev-29f6b8",
+    "binaries": {
+      "lwfc_super": {
+        "local_sha256": "ad49ab378e73ccab7fec5cd0cd008c682f1f4eab3cc10ecf9fa55f34be8712f9",
+        "guest_roundtrip_sha256": "ad49ab378e73ccab7fec5cd0cd008c682f1f4eab3cc10ecf9fa55f34be8712f9"
+      },
+      "lwfc_traffic": {
+        "local_sha256": "7506ef66187937b49d25bccb5755055e220ed5c55dbf85cfaef7ad7e093ccf8f",
+        "guest_roundtrip_sha256": "7506ef66187937b49d25bccb5755055e220ed5c55dbf85cfaef7ad7e093ccf8f"
+      },
+      "lwfc_cell": {
+        "local_sha256": "fe78a789d91859e008338c4747edd17afff92c13779cd7f258d5cf44cd094212",
+        "guest_roundtrip_sha256": "fe78a789d91859e008338c4747edd17afff92c13779cd7f258d5cf44cd094212"
+      },
+      "lwfc_gw": {
+        "local_sha256": "a217ec75460b8a07aadb436bf336bc12d775c13f09c106965ab77de237e660ca",
+        "guest_roundtrip_sha256": "a217ec75460b8a07aadb436bf336bc12d775c13f09c106965ab77de237e660ca"
+      },
+      "lwfc_statusd": {
+        "local_sha256": "f17be90986b1b7812873aa57d98403c2f901ce9d1571b75fdcb0a8cb5f6d4899",
+        "guest_roundtrip_sha256": "f17be90986b1b7812873aa57d98403c2f901ce9d1571b75fdcb0a8cb5f6d4899"
+      }
+    },
+    "build_receipt": "build/gcc_ntox86_64/lwfc/build.json",
+    "build_receipt_copy": "controller/qnx-build.json",
+    "build_receipt_sha256": "a95bf95e2cf335239a4f5a9575a554ce10ad1c14758bfa0784ed2757f3f53740",
+    "core_sources_sha256_lf": {
+      "include/lwfc/admission.hpp": "afbe97b32fd01542de89f7437ad7ef26b2c214b76931528a334edf45c8db318b",
+      "include/lwfc/cells.hpp": "1d9180953cf13832d9fd10869fc3ebcd21940f3eb8ee168b436d0bc9118f361f",
+      "include/lwfc/core.hpp": "aace42491b38b2225704af95b87da1265d21f8e563a746b1f63f2b4aacbb4148",
+      "include/lwfc/journal.hpp": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+      "include/lwfc/protocol.hpp": "95be15db3eeb7107e3449b7843f7003de9253abe3bed6977f98b4c29462ac8d2",
+      "include/lwfc/replay.hpp": "9a3b4dd407075dd3172ca333d8be61cddcc006a497c3da846ac775ed7c21fbcc",
+      "include/lwfc/site.hpp": "8fdb2575db1d285aad58c15aa25e4660b5e22863d28b61f8122c2b03809be775",
+      "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+      "include/lwfc/traffic.hpp": "91c2b13d958c622f9be57ba7319722e1af532267a179ba5e1538b1dc9514cc52",
+      "include/lwfc/types.hpp": "b3e94dcd439d8a008765f135a437f16fd618e9317bed9cf96bc7fa1e1d493d88"
+    },
+    "super_pid": 211128348,
+    "super_ssh_exit": 0,
+    "super_args": "--run-id {run} --bin-dir {dir} --run-dir {dir} --port {port} --bind {bind}",
+    "udp_port": 47210,
+    "guest_files": {
+      "traffic.journal": {
+        "sha256": "7d63f936d9cccf7e0debed78093da0afed585bc4232eb0ff74b0dce37ec49e58",
+        "stored_as": "traffic.journal.gz"
+      }
+    },
+    "address": "from the owner configuration (not recorded)"
+  },
+  "finished_utc": "2026-11-28T08:51:58Z",
+  "files_sha256": {
+    "actions.ndjson": "f7be74fa403c9a8f1a8c986b72f8d31c6203a5b79760e317217192d4b6ec42b5",
+    "controller/guest/traffic.journal.gz": "c070022b41bde0a381916a3b636e0375a412a758d3274908d4ed1bff82dd1f37",
+    "controller/qnx-build.json": "a95bf95e2cf335239a4f5a9575a554ce10ad1c14758bfa0784ed2757f3f53740",
+    "controller/slog2info.txt": "25b1ae8a82a21f111be3df28a5b3690457b4ac9cc17f33740fc7c4c6b9e3e8c6",
+    "controller/snapshot-boot.txt": "ab738d03d442907bc0f29abd4fa5e9417614eeeef329a7ee02e82cb217b69d43",
+    "controller/snapshot-end.txt": "61cdab132380122935e2a71c608981a1569be2f3b383945faac95355c24c7afe",
+    "controller/snapshot-t000500.txt": "cbc168e5d529fd160da9b8d8a80c61ebbf1a08de94450b1db489f0da0c25b9e0",
+    "controller/snapshot-t175000.txt": "93aa540b40d8bca97190560f9d8cdfd23ffb41eb5dff5e355bfbda88d25b9cab",
+    "controller/super.ndjson": "22f1a0f68f83b8a7d27467b2c8f0ea00f8383d116c72ac403c3e5eb207f59c09",
+    "fault.json": "5ff526d08a26d721c6319552dececd3fcb52b5696e586da3e1d179ed785f82e2",
+    "frames.ndjson.gz": "61cb484a33fb7a1f0d3f89f9fae3870b80e044792a07bbf7b0bbf399452408b8",
+    "plant.ndjson.gz": "5690d19f7bec3ca29ef4cd70841c62d32affbd013076f9f30b5ed7925699bef2",
+    "shift.json": "fc66b8eb913d7e01529314d31e123560f4eff0977ee0b16ca262124803ddf74b"
+  }
+}

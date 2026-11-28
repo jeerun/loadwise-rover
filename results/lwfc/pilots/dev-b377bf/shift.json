@@ -1,0 +1,33 @@
+{
+  "schema": "loadwise-lwfc-shift/1",
+  "id": "shift-f",
+  "title": "Fault base shift: four orders with two door_f crossings, a conveyor_b pickup and a lift_w approach",
+  "status": "Registered before the first guest run as the base of every case in results/lwfc/faults.json. Do not edit after a guest run.",
+  "site": {
+    "path": "results/endurance-v2/square-dispatch/site.json",
+    "sha256_lf": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803"
+  },
+  "clock": "at_ms and conveyor_cases_ms are host milliseconds after the plant's shift start (the first 20 ms step after the controller answered READY). They are never compared with a controller clock.",
+  "duration_s": 180,
+  "operator_channel": {
+    "qnx_guest": "The runner writes each line into /dev/lwfc/control from a guest shell (echo '<line>' > /dev/lwfc/control); exit status 0 counts as accepted.",
+    "host_stand_in": "The plant sends each line as an LWFC1 OP frame; an OPACK ACCEPTED counts as accepted."
+  },
+  "conveyor_cases_ms": [1000],
+  "operator": [
+    {"at_ms": 1000, "line": "ORDER F01 dispatch shipping case"},
+    {"at_ms": 2000, "line": "ORDER F02 conveyor dispatch case"},
+    {"at_ms": 3000, "line": "ORDER F03 packing shipping pallet"},
+    {"at_ms": 4000, "line": "ORDER F04 storage packing pallet"}
+  ],
+  "guest_snapshots_ms": [500, 175000],
+  "expect": {
+    "orders_done": 4,
+    "door_f_crossings_min": 2,
+    "conveyor_b_pickups_min": 1,
+    "operator_ops_accepted": 4,
+    "invariants": ["no_lease_overlap", "no_advance_without_valid_go", "door_f_interlock", "lift_w_interlock", "conveyor_b_interlock", "disc_separation"],
+    "min_disc_gap_m": -0.1,
+    "replay": "Every record of the recorded traffic journal (with input records) reproduced bit for bit by the host build of the core."
+  }
+}
