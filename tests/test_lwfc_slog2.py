@@ -5,7 +5,8 @@ earlier run. The runner used to keep every line of an `lwfc*` buffer set, and 7 
 (results/lwfc/pilots/) hold other runs' lines (review of lwfc/integrated). run_shift.slog2_for_run() keeps only the
 buffer sets `lwfc.<pid>` of lwfc_super and of every pid in its SPAWN lines (run_shift.run_pids()). This test checks the
 filter on a constructed dump and on the retained pilot dumps, where the run id that each lwfc_super logs is an
-independent witness. Host test, standard library only:
+independent witness: the 14 recorded before the filter (7 of them mixed) and every later one, which must hold only its
+own run. Host test, standard library only:
 
   python -m unittest discover -s tests -p test_lwfc_slog2.py
 """
@@ -25,6 +26,10 @@ SUPERVISES = re.compile(r"lwfc_super [0-9]+ supervises run (dev-[0-9a-f]{6})")
 # lwfc lines of other runs in the retained dumps (README.md of results/lwfc/pilots): run -> (lwfc lines, other runs')
 MIXED = {"dev-08da4e": (71, 33), "dev-75d368": (110, 53), "dev-00f4f4": (152, 99), "dev-0ff092": (94, 49),
          "dev-8c7c2c": (94, 49), "dev-cd0d24": (150, 100), "dev-b377bf": (186, 129)}
+# The run_shift.py pilots recorded before the filter; every later dump was written by slog2_for_run and must hold only
+# its own run.
+EARLIER = {"dev-08da4e", "dev-6eeb07", "dev-4263ad", "dev-250790", "dev-f416ec", "dev-75d368", "dev-00f4f4", "dev-26c65d",
+           "dev-0ff092", "dev-29f6b8", "dev-8c7c2c", "dev-cd0d24", "dev-b377bf", "dev-d51002"}
 
 
 def pilot(folder):
@@ -55,7 +60,8 @@ class Slog2PerRun(unittest.TestCase):
 
     def test_retained_pilot_dumps(self):
         folders = sorted(p.parents[1] for p in PILOTS.glob("dev-*/controller/slog2info.txt"))
-        self.assertEqual(len(folders), 14, "the 14 retained run_shift.py pilots with a slog2 dump")
+        earlier = [f for f in folders if f.name in EARLIER]
+        self.assertEqual(len(earlier), 14, "the 14 run_shift.py pilots recorded with the previous filter")
         for folder in folders:
             with self.subTest(run=folder.name):
                 super_pid, super_lines, dump = pilot(folder)

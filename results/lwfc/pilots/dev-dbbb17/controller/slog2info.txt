@@ -1,0 +1,30 @@
+Nov 27 18:36:42.967                 lwfc.220475422                super*     0  lwfc_super 220475422 supervises run dev-dbbb17 (RR30)
+Nov 27 18:36:42.968                 lwfc.220475422                super      0  spawned lwfc_traffic as pid 220491805 at SCHED_RR 22 (attempt 1)
+Nov 27 18:36:42.970                 lwfc.220475422                super      0  spawned lwfc_cell.door_f as pid 220491807 at SCHED_RR 20 (attempt 1)
+Nov 27 18:36:42.970                 lwfc.220475422                super      0  spawned lwfc_cell.lift_w as pid 220491808 at SCHED_RR 20 (attempt 1)
+Nov 27 18:36:42.974                 lwfc.220491805              traffic*     0  process 220491805 stays root with its abilities denied and locked
+Nov 27 18:36:42.974                 lwfc.220491805              traffic      0  lwfc_traffic 220491805 ready (RR22): 0 journal lines recovered, incarnation 1
+Nov 27 18:36:42.977                 lwfc.220475422                super      0  spawned lwfc_cell.conveyor_b as pid 220491809 at SCHED_RR 18 (attempt 1)
+Nov 27 18:36:42.978                 lwfc.220475422                super      0  spawned lwfc_gw as pid 220491810 at SCHED_RR 15 (attempt 1)
+Nov 27 18:36:42.981                 lwfc.220475422                super      0  spawned lwfc_statusd as pid 220491811 at SCHED_RR 10 (attempt 1)
+Nov 27 18:36:42.981                 lwfc.220491805              traffic      0  devctl 0x318 from pid 220475422 answered ENOSYS
+Nov 27 18:36:42.981                 lwfc.220491805              traffic      0  refused a system message: type 0x106, 16 bytes from pid 220475422 (1 refused so far)
+Nov 27 18:36:44.263                 lwfc.220491805              traffic      0  operator line from pid 220491811: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Nov 27 18:36:45.263                 lwfc.220491805              traffic      0  operator line from pid 220491811: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Nov 27 18:36:46.262                 lwfc.220491805              traffic      0  operator line from pid 220491811: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Nov 27 18:36:47.263                 lwfc.220491805              traffic      0  operator line from pid 220491811: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Nov 27 18:36:53.272                 lwfc.220475422                super      0  lwfc_cell.door_f (pid 220491807) ended with signal:9 after 10303 ms
+Nov 27 18:36:53.272                 lwfc.220491805              traffic      0  cell door_f lost its process: its state is UNKNOWN until the new process reports
+Nov 27 18:36:53.774                 lwfc.220475422                super      0  spawned lwfc_cell.door_f as pid 220569631 at SCHED_RR 20 (attempt 2)
+Nov 27 18:36:53.777                 lwfc.220569631               door_f*     0  process 220569631 stays root with its abilities denied and locked
+Nov 27 18:36:53.777                 lwfc.220569631               door_f      0  lwfc_cell.door_f 220569631 ready (RR20), 20 ms period
+Nov 27 18:36:53.861                 lwfc.220569631               door_f      0  lwfc_cell.door_f: UNKNOWN -> OPEN_LOCKED (SENSED)
+Nov 27 18:37:01.457                 lwfc.220569631               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Nov 27 18:37:04.463                 lwfc.220569631               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Nov 27 18:37:22.298                 lwfc.220569631               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Nov 27 18:37:25.369                 lwfc.220569631               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Nov 27 18:37:34.198                 lwfc.220569631               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Nov 27 18:37:37.272                 lwfc.220569631               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Nov 27 18:39:43.462                 lwfc.220569631               door_f      0  lwfc_cell.door_f 220569631 stopping
+Nov 27 18:39:43.484                 lwfc.220491805              traffic      0  lwfc_traffic 220491805 stopping after 3610 ticks
+Nov 27 18:39:43.511                 lwfc.220475422                super      0  lwfc_super 220475422 stopped the set

@@ -1,0 +1,177 @@
+# id class node edge progress synced stale motion end reason route_version task order step load zones
+CV1 carrier outbound - 0 1 6ms HOLD - IDLE 1048600 NONE - - - outbound
+CV2 carrier infeed - 0 1 6ms HOLD - IDLE 1048596 NONE - - - infeed
+FL1 forklift pack - 0 1 5ms HOLD - IDLE 1048591 NONE - - - pack
+FL2 forklift store - 0 1 5ms HOLD - IDLE 1048601 NONE - - - store
+SC1 scout scout_bay - 0 1 5ms HOLD - IDLE 1048589 NONE - - - scout_bay
+# --- cells
+# cell want epoch reported_state reported_epoch report_age_ms
+door_f CLOSE 1048593 CLOSED 1048593 10
+lift_w HOME 1048595 HOME_LOCKED 1048595 32
+conveyor_b RUN 1048591 RUNNING 1048591 59
+lift_load 0 lift_up 2
+# cell_process cell pid state command adopted epoch reason report_age_ms
+cell_process door_f 217825311 CLOSED CLOSE CLOSE 1048593 CLOSED 10
+cell_process lift_w 217825312 HOME_LOCKED LOWER HOME 1048595 HOME 13
+cell_process conveyor_b 217825313 RUNNING RUN RUN 1048591 DEMAND_RUN 6
+# period process pid period_ms ticks p50_us p95_us max_us min_us overruns work_p50_us work_p95_us work_max_us
+period lwfc_traffic 217825310 50 11908 49990 54030 66742 33364 0 122 362 6544
+period lwfc_cell.door_f 217825311 20 29761 20010 23790 44654 140 68 8 60 769
+period lwfc_cell.lift_w 217825312 20 29771 20010 24000 37709 2925 41 10 62 900
+period lwfc_cell.conveyor_b 217825313 20 29771 20060 26090 36591 3818 91 8 62 1086
+# ipc client server sent replied timeouts refused failed p50_us p95_us max_us
+ipc lwfc_cell.door_f lwfc_traffic 29771 29771 0 0 0 16 146 5601
+ipc lwfc_cell.lift_w lwfc_traffic 29771 29771 0 0 0 18 192 3746
+ipc lwfc_cell.conveyor_b lwfc_traffic 29771 29771 0 0 0 16 206 5270
+ipc lwfc_gw lwfc_traffic 30328 30328 0 0 0 32 216 6072
+ipc lwfc_gw lwfc_cell 17841 17841 0 0 0 8 62 650
+# gateway pid paired rx tx dropped suppressed report_age_ms
+gateway 217825314 1 47577 50822 0 0 371
+# journal recovered_lines lines bytes writes syncs sync_max_us sync_failures recovery
+journal 0 58457 4644593 58194 70 10388 0 COMPLETE
+# --- orders
+# id from to load state step vehicle reason
+O01 packing shipping pallet DONE DONE FL1 DONE
+O02 conveyor shipping case DONE DONE CV2 DONE
+O03 dispatch packing case DONE DONE CV1 DONE
+O04 service dispatch none DONE DONE SC1 DONE
+O05 storage packing pallet DONE DONE FL2 DONE
+O06 shipping storage case DONE DONE CV1 DONE
+O07 conveyor dispatch case DONE DONE CV2 DONE
+O08 dispatch storage pallet DONE DONE FL2 DONE
+O09 dispatch shipping case DONE DONE CV2 DONE
+O10 storage conveyor case DONE DONE CV2 DONE
+O11 dispatch service none DONE DONE SC1 DONE
+O12 shipping packing pallet DONE DONE FL1 DONE
+# --- pidin
+     pid tid name               prio STATE          Blocked                     
+       1   1 procnto-smp-instr    0f RUNNING                                    
+       1   2 procnto-smp-instr    0f READY                                      
+       1   3 procnto-smp-instr  255i INTR                                       
+       1   4 procnto-smp-instr  255i INTR                                       
+       1   5 procnto-smp-instr  254i INTR                                       
+       1   6 procnto-smp-instr  254i INTR                                       
+       1   7 procnto-smp-instr    1f NANOSLEEP                                  
+       1   8 procnto-smp-instr   10r ???                                        
+       1   9 procnto-smp-instr   30r RECEIVE        1                           
+       1  10 procnto-smp-instr   10r RECEIVE        1                           
+       1  11 procnto-smp-instr   10r RECEIVE        1                           
+       1  12 procnto-smp-instr   10r RUNNING                                    
+       1  13 procnto-smp-instr   10r RECEIVE        1                           
+       1  14 procnto-smp-instr   10r RECEIVE        1                           
+       1  15 procnto-smp-instr   10r RECEIVE        1                           
+       1  16 procnto-smp-instr   22r RECEIVE        1                           
+   16387   1 slogger2            10r RECEIVE        1                           
+   28676   1 pci-server          10r RECEIVE        1                           
+   28676   2 pci-server          10r RECEIVE        1                           
+   28676   3 pci-server          10r RECEIVE        1                           
+   49157   1 devc-con            10r RECEIVE        1                           
+   49157   2 devc-con           254i INTR                                       
+   57351   1 ksh                 10r REPLY          49157                       
+   65544   1 ksh                 10r REPLY          49157                       
+   73737   1 ksh                 10r REPLY          49157                       
+   81930   1 ksh                 10r REPLY          49157                       
+   86022   1 fsevmgr             10r SIGWAITINFO                                
+   86022   2 fsevmgr             10r RECEIVE        1                           
+   86022   3 fsevmgr             10r RECEIVE        2                           
+   86022   4 fsevmgr             10r RECEIVE        1                           
+   90123   1 devb-eide           10r SIGWAITINFO                                
+   90123   2 devb-eide           21r RECEIVE        1                           
+   90123   3 devb-eide          254i INTR                                       
+   90123   4 devb-eide           21r RECEIVE        3                           
+   90123   5 devb-eide           10r RECEIVE        4                           
+   90123   6 devb-eide           10r RECEIVE        5                           
+   90123   7 devb-eide           10r RECEIVE        2                           
+   90123   8 devb-eide           10r RECEIVE        2                           
+   90123   9 devb-eide           10r RECEIVE        2                           
+   90123  10 devb-eide           10r RECEIVE        2                           
+   90123  11 devb-eide           22r RECEIVE        2                           
+   90123  12 devb-eide           21r RECEIVE        2                           
+   90123  13 devb-eide           22r RECEIVE        2                           
+   90123  14 devb-eide           15r RECEIVE        2                           
+  155660   1 random              10r SIGWAITINFO                                
+  155660   2 random              10r NANOSLEEP                                  
+  155660   3 random              21r RECEIVE        1                           
+  155660   4 random              10r RECEIVE        2                           
+  167949   1 pipe                10r SIGWAITINFO                                
+  167949   2 pipe                10r RECEIVE        1                           
+  167949   3 pipe                10r RECEIVE        1                           
+  167949   4 pipe                10r RECEIVE        1                           
+  167949   6 pipe                10r RECEIVE        1                           
+  180238   1 devc-pty            10r RECEIVE        1                           
+  184335   1 dumper              10r RECEIVE        1                           
+  184335   2 dumper              10r RECEIVE        2                           
+  188432   1 io-sock             21r SIGWAITINFO                                
+  188432   2 io-sock             21r SIGWAITINFO                                
+  188432   3 io-sock             21r SEM            48904871d8                  
+  188432   4 io-sock             21r SEM            48904870d8                  
+  188432   5 io-sock             21r SEM            4890486ed8                  
+  188432   6 io-sock             21r SEM            4890486dd8                  
+  188432   7 io-sock             21r SEM            4890486cd8                  
+  188432   8 io-sock             21r SEM            4890486bd8                  
+  188432   9 io-sock             21r SEM            4890486ad8                  
+  188432  10 io-sock             21r SEM            48904869d8                  
+  188432  11 io-sock             21r SEM            48904868d8                  
+  188432  12 io-sock             21r RECEIVE        3                           
+  188432  13 io-sock             21r RECEIVE        4                           
+  188432  14 io-sock             21r RECEIVE        5                           
+  188432  15 io-sock             21r RECEIVE        6                           
+  188432  16 io-sock             21r RECEIVE        7                           
+  188432  17 io-sock             21r SEM            48904858d8                  
+  188432  18 io-sock             21r SEM            4890484ad8                  
+  188432  19 io-sock             21r CONDVAR        (0x489032a34c)              
+  188432  20 io-sock             21r CONDVAR        (0x489032a3cc)              
+  188432  21 io-sock             21r RECEIVE        8                           
+  188432  22 io-sock             21r RECEIVE        9                           
+  188432  23 io-sock             21r CONDVAR        (0x489032a54c)              
+  188432  24 io-sock             21r RECEIVE        10                          
+  188432  25 io-sock             21r RECEIVE        1                           
+  188432  26 io-sock             21r RECEIVE        1                           
+  188432  27 io-sock             21r RECEIVE        1                           
+  188432  28 io-sock             21r RECEIVE        2                           
+  188432  29 io-sock             21r RECEIVE        2                           
+  188432  30 io-sock             21r RECEIVE        2                           
+  188432  31 io-sock             21r SEM            48910f63d8                  
+  188432  32 io-sock             21r SEM            48911ea5d8                  
+  188432  33 io-sock             21r SEM            48911ea4d8                  
+  188432  34 io-sock             21r SEM            48911ea0d8                  
+  188432  35 io-sock             21r INTR                                       
+  188432  36 io-sock             21r SEM            48911e99d8                  
+  188432  37 io-sock             21r SEM            48911e98d8                  
+  188432  38 io-sock             21r RECEIVE        2                           
+  188432  39 io-sock             21r RECEIVE        2                           
+  188432  40 io-sock             21r RECEIVE        1                           
+  188432  41 io-sock             21r RECEIVE        1                           
+  249876   1 dhcpcd              10r SIGWAITINFO                                
+  274450   1 sshd                10r SIGWAITINFO                                
+  278545   1 qconn               10r SIGWAITINFO                                
+  278545   2 qconn               10r RECEIVE        1                           
+  282643   1 mqueue              10r RECEIVE        1                           
+  307222   1 io-usb-otg          10r SIGWAITINFO                                
+  307222   2 io-usb-otg          10r CONDVAR        (0x353e4018e0)              
+  307222   3 io-usb-otg          10r CONDVAR        (0x353e402400)              
+  307222   4 io-usb-otg          10r CONDVAR        (0x353e402f20)              
+  307222   5 io-usb-otg          21r RECEIVE        1                           
+  307222   6 io-usb-otg          10r RECEIVE        2                           
+  307222   7 io-usb-otg          21r RECEIVE        1                           
+  307222   8 io-usb-otg          21r RECEIVE        1                           
+  307222   9 io-usb-otg          10r RECEIVE        2                           
+217763842   1 sshd-session        10r SIGWAITINFO                                
+217763863   1 sshd-session        10r SIGWAITINFO                                
+217767957   1 sshd-session        10r SIGWAITINFO                                
+217796632   1 sshd-session        10r SIGWAITINFO                                
+217796633   1 sshd-session        10r REPLY                                      
+217796634   1 sh                  10r REPLY          167949                      
+217796636   1 sh                  10r SIGSUSPEND                                 
+217817115   1 sshd-session        10r SIGWAITINFO                                
+217817117   1 lwfc_super          30r RECEIVE        1                           
+217825310   1 lwfc_traffic        22r RECEIVE        1                           
+217825311   1 lwfc_cell           20r RECEIVE        1                           
+217825311   2 lwfc_cell           20r CONDVAR        (0x510564c708)              
+217825312   1 lwfc_cell           20r RECEIVE        1                           
+217825312   2 lwfc_cell           20r CONDVAR        (0x45f1f808d8)              
+217825313   1 lwfc_cell           18r RECEIVE        1                           
+217825313   2 lwfc_cell           18r CONDVAR        (0x5adc223858)              
+217825314   1 lwfc_gw             15r SIGWAITINFO                                
+217825315   1 lwfc_statusd        10r RECEIVE        1                           
+218095652   1 pidin               10r REPLY          1                           
