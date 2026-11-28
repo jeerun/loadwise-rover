@@ -1,5 +1,14 @@
 # Next executable work
 
+## Land the integration line on main
+
+1. **UI owner.** Re-record the browser receipts that still bind the published page `a5a9f346…` while `submission/Fleet-Orders.html` is now `94d2393b…`. Seven `evidence` commands fail on this: `check_first_visit.mjs`, `check_pallet_quick.mjs` and `check_rack_slot_desk.mjs`, each with `--check` and `--check-public`, and the online edition in `check_practice_visibility.mjs --check`. `check_qnx_coverage.mjs --check-public` also fails because `results/endurance-review/factory-square/online/qnx-coverage/west-transfer/browser.json` is missing. Make `check_practice_visibility.mjs` record repository-relative file URLs. Otherwise a re-recorded offline receipt brings back the workstation home path that was redacted on November 27.
+2. **Integration.** Push the integration branch and open one pull request to main. The `core` job runs on it. Then use **Run workflow** on the branch so `evidence` and the kit run on that exact commit. Do not use `[skip ci]` from here to the December 12 freeze.
+3. **Owner.** Once that full run is green, fast-forward main from the command line with `git push origin <green-sha>:main`. Squash, rebase and web merges would add merge commits or drop the commit SHAs that receipts cite. Tag the release candidate and let the tag run.
+4. **Integration.** Split `submission/LoadWise-Rover.html` or move its embedded media out. At 99,618,078 bytes it is 5.0 MiB under GitHub's 100 MiB limit. Remove its entry from `scripts/size_baseline.json` once it is under 50 MiB. [Size and branch-link guard](../scripts/check_repo_hygiene.py)
+
+## Factory engineering queue
+
 Give PT1 a steerable drive arrangement and verify a single loaded 3 m radius turn under wheel contact before repeating West parking. Feed back measured heading, speed and position to the parking controller. Once PT1 reaches the correct staging pose, carry that same vehicle and pallet state through the final 1.405 m, setdown and withdrawal in one trial. Verify pusher clearance, three-runner support and vehicle clearance before registering a 23 kg lift profile. The current native profile admits the separately commissioned 120 kg load. [Parking, fork contact and native intake results](../results/endurance-v2/west-dock-interface/README.md)
 
 The west lift has a registered P1 loading cycle. Extending physical loading to P2 and P3 needs an indexed deck or a second transfer axis. Register its moving geometry, actuator and restraint observations before comparing loading sequences in Gazebo with a new native QNX run. The browser deck plan already checks the three loaded positions together. [West receiving trial](../results/endurance-v2/freight-berth/README.md)
