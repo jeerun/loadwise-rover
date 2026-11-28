@@ -528,10 +528,13 @@ class Plant:
         out.append(("main", "range", "LWFC1 VOBS %s %d CV1 ship - 0 46.3 1.5 0 99 - IDLE" % (run, self.seq), self.seq))
         self.seq += 1
         out.append(("main", "framing", "LWFC1  VOBS %s %d CV1 ship - 0 46.3 1.5 0 0 - IDLE" % (run, self.seq), self.seq))
+        # A second socket that knows the run id and the site digest: its HELLO must not pair it while this plant is
+        # heard from, and its VOBS must move no lease (safety review, finding 3).
+        out.append(("forge", "foreign_hello", self.hello(), None))
         self.seq += 1
         out.append(("forge", "unpaired_sender", "LWFC1 VOBS %s %d CV1 ship - 0 46.3 1.5 0 0 - IDLE" % (run, self.seq), self.seq))
         for channel, why, text, seq in out:
-            if why != "replayed_seq":
+            if why not in ("replayed_seq", "foreign_hello"):
                 self.sent[seq] = ("FORGED", why)
             self.forged_seqs.append(seq)
             tx.append((channel, text))

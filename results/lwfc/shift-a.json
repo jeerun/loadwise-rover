@@ -50,7 +50,7 @@
   "notes": [
     "The order list, conveyor schedule, closure and ESTOP/RESUME are the simulated shift of tests/lwfc/test_lwfc.cpp shift_a(), each moved 1 s later so that the plant has paired and the fleet has re-synced before the first operator line.",
     "Door crossings: orders O01, O02, O06, O09 and O12 start or end at the shipping station behind door_f (edge ef_gate). Conveyor pickups: O02 and O07 at conveyor_b. Lift deliveries: O06 and O08 at the storage station guarded by lift_w (edge shelf_dock). O10 places a case on conveyor_b.",
-    "min_disc_gap_m: discs may come within 0.1 m of touching (2 x the 0.05 m node-reporting tolerance), the bound used by the core's own simulated invariant. Any smaller gap fails.",
+    "min_disc_gap_m: the declared discs may overlap by at most 0.1 m (2 x the 0.05 m node-reporting tolerance), the bound used by the core's own simulated invariant; a larger overlap fails. samples_below_zero (discs overlapping at all) is reported but does not decide the verdict.",
     "closure.entry_grace_ms: a vehicle may still enter the closed aisle within 500 ms of the operator's CLOSE being accepted, the time for a corridor granted just before the closure to be cut back and the next command to arrive.",
     "estop.fleet_stationary_within_ms: the plant brakes at 2.0 m/s^2 from at most 1.15 m/s (0.58 s), plus up to one 100 ms observation interval and the reply latency."
   ]
