@@ -2,6 +2,7 @@
   "schema": "loadwise-size-baseline/1",
   "description": "Tracked files above the 25 MiB pull-request limit when the size guard was introduced. Each entry is exempt only while its path holds this exact Git blob. Split, shrink or move a listed file to retire its entry. Adding or refreshing an entry needs owner review.",
   "recorded_at": "84f67d6207e6af38a271de34d3007ebc19b485a3",
+  "refreshed": "submission/LoadWise-Rover.html (99,618,078 -> 29,296,614 bytes) and submission/index.html (50,214,994 -> 29,975,540 bytes) shrank when their films moved to results/ (ff2e552 and 8c33680). Both are still over 25 MiB, so their entries name the new blobs. Every other entry is unchanged.",
   "files": {
     "results/endurance-v2/freight-berth/commissioning/flush-lip/contact-packets.json.gz": {
       "bytes": 32459522,
@@ -72,16 +73,16 @@
       "blob": "d35572b00c66a0d83ca7b9cca4bd66dc1641ed21"
     },
     "submission/LoadWise-Rover.html": {
-      "bytes": 99618078,
-      "blob": "ad407475ab3a777b507172c7f121b9829fcab92d"
+      "bytes": 29296614,
+      "blob": "4033c1c7546b37467ce58ff2eb68ce5d7a760c98"
     },
     "submission/Recovery.html": {
       "bytes": 34915481,
       "blob": "ff486e8ab19bc1ff94563595b1e0a968c63921cf"
     },
     "submission/index.html": {
-      "bytes": 50214994,
-      "blob": "5baff6aa07b9161acefccb38c275b08ad9ed6f25"
+      "bytes": 29975540,
+      "blob": "0fee95dd1ed3f2123ce3a3de81db272316f4fb83"
     }
   }
 }

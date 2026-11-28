@@ -299,6 +299,8 @@ jobs:
           python isaac_bridge/capture_station_transfer.py --verify results/shoulder-transfer/optics
           python isaac_bridge/capture_scout_service_finish.py --verify results/shoulder-transfer/service-finish
           python operator_ui/export_scout_grip.py --industrial --check
+          python -m gazebo_bridge.check_scout_shoulder
+          python -m gazebo_bridge.check_scout_industrial_grip
           python operator_ui/export_industrial_floor.py --check
           python operator_ui/export_recovery.py --check
           python -m gazebo_bridge.industrial_steps --review --check
@@ -326,6 +328,13 @@ jobs:
           python -m gazebo_bridge.west_setdown_check --check --negative
           python -m runtime.west_dock_intake --check --negative
           python -m runtime.check_west_freight --negative
+          python -m operator_ui.export_west_transfer --check
+      - name: Verify the offline page sweep, the five-minute judge path and the published-release record
+        run: |
+          node operator_ui/check_web_sweep.mjs --check
+          node operator_ui/check_judge_path.mjs --check
+          node operator_ui/check_factory_surface.mjs --check
+          python -m scripts.check_public_release
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
         run: |
