@@ -1104,7 +1104,26 @@ def recommended_film(files):
     return "submission/LoadWise-Rack-Dispatch.mp4" if "submission/LoadWise-Rack-Dispatch.mp4" in files else FACTORY_MOVIE
 
 
+def published_release(archive, folder):
+    """The record of the release that the hosted site served and the online receipts observed.
+
+    Online receipts are checked against it rather than against this checkout's pages, which the offline
+    and staged receipts cover (results/endurance-review/factory-square/online/README.md).
+    """
+    release = json.loads(archive.read(folder + "online/release.json"))
+    publication = json.loads(archive.read(folder + "online/" + release["publication_record"]))
+    check(release["schema"] == "loadwise-public-release/1" and publication["schema"] == "loadwise-publication/1"
+          and release["url"] == publication["url"] and re.fullmatch(r"[0-9a-f]{40}", release["repository_revision"])
+          and release["manifest_observed"]["fleet_orders_application_sha256"]
+          == release["applications"]["submission/Fleet-Orders.html"],
+          "Inconsistent record of the published release")
+    return dict(release, publication=publication)
+
+
 def coverage_receipt_folder(page):
+    # The same edition order as operator_ui/check_qnx_coverage.mjs.
+    if b'id="item-west-freight-transfer"' in page:
+        return "qnx-coverage/west-transfer/"
     if b'id="item-rail-roller-zones"' in page:
         return "qnx-coverage/roller-zones/"
     if b'id="item-shipping-pallet-matrix"' in page:
@@ -1732,9 +1751,13 @@ def driver_gallery_evidence(archive, files, folder, photo):
               "Changed separate recorded perspective " + name)
     driving = json.loads(archive.read(folder + "practice-visibility/online/check.json"))
     orders = json.loads(archive.read(folder + "usability/online/browser.json"))
-    check(driving["page_sha256"] == orders["page_sha256"] == app_hash and
+    # The online receipts describe the release the hosted site served (online/release.json), which this
+    # checkout's page may have moved on from. The staged manifest above binds the current application.
+    release = published_release(archive, folder)
+    check(driving["page_sha256"] == orders["page_sha256"] == release["applications"][app] and
           driving["network"]["entry"]["manifest_file"] == orders["served"]["manifest_wrapper_sha256"] ==
-          manifest["files"][app]["sha256"] and driving["source"] == orders["served"]["requested_url"],
+          release["manifest_observed"]["files"][app] and driving["source"] == orders["served"]["requested_url"]
+          and driving["source"].startswith(release["url"] + "/"),
           "Published operator application differs from the photographed edition")
     paired = "submission/Twin-Mobile-Pick.html"
     if paired in files:
@@ -1827,18 +1850,30 @@ def square_judge_evidence(archive, files, data, photo):
                 coverage="submission/QNX-Coverage.html"
                 coverage_dir=coverage_receipt_folder(archive.read(coverage))
                 local=loaded(folder+coverage_dir+"browser.json")
-                public=loaded(folder+"online/"+coverage_dir+"browser.json")
-                for prefix,receipt in (("",local),("online/",public)):
+                # The online receipt is the one the publication record cites. It describes the index edition,
+                # page and fleet digests that the hosted site served (online/release.json); the local receipt
+                # covers this checkout's index.
+                release=published_release(archive,folder)
+                public_receipt=release["publication"]["qnx_coverage_evidence"]
+                public_dir=posixpath.dirname(public_receipt)+"/"
+                public=loaded(folder+"online/"+public_receipt)
+                for prefix,receipt,directory,page_digest,fleet_digest in (
+                        ("",local,coverage_dir,files[coverage]["sha256"],files[fleet_page]["sha256"]),
+                        ("online/",public,public_dir,release["applications"][coverage],release["applications"][fleet_page])):
                     check(receipt["schema"]=="loadwise-qnx-coverage-browser/1"
-                          and receipt["page_sha256"]==files[coverage]["sha256"]
-                          and receipt["fleet_sha256"]==files[fleet_page]["sha256"]
+                          and receipt["page_sha256"]==page_digest
+                          and receipt["fleet_sha256"]==fleet_digest
                           and set(receipt["views"])=={"desktop","phone"} and all(
                               v["evidence_open"] and v["arrived_from_fleet"] and v["replay_loaded"]
                               and v["fits"] and v["opened_groups"]==receipt["groups"] for v in receipt["views"].values()),
                           "Coverage inspection differs from the map, index or recorded replay")
                     for screen in ("desktop.jpg","phone.jpg"):
-                        check(receipt["images"][screen]==files[folder+prefix+coverage_dir+screen]["sha256"],
+                        check(receipt["images"][screen]==files[folder+prefix+directory+screen]["sha256"],
                               "Coverage screen differs: "+screen)
+                    if prefix:
+                        # The published edition's own records were checked against its revision when it was
+                        # recorded (python -m scripts.check_public_release --history repeats that in a full clone).
+                        continue
                     if "submission/Shipping-Pick.html" in files:
                         recorded=loaded("results/endurance-v2/shipping-pick/report.json")
                         expected=dict(placed_run=recorded["cases"]["native"]["run_id"],
@@ -1867,9 +1902,11 @@ def square_judge_evidence(archive, files, data, photo):
                         check(any(i["id"]=="shipping-pallet-matrix" for i in receipt["items"])
                               and all(v["pallet_rack"]==expected for v in receipt["views"].values()),
                               "QNX index did not open the registered high-bay transfer")
-                check(public["sources"]==local["sources"] and public["items"]==local["items"]
-                      and public["application_html_sha256"]==files[coverage]["sha256"],
-                      "Published QNX responsibilities differ from the local application")
+                check(public["application_html_sha256"]==release["applications"][coverage]
+                      and public["source"].startswith(release["url"]+"/")
+                      and all(path in files for path in public["sources"])
+                      and {i["id"] for i in public["items"]}<={i["id"] for i in local["items"]},
+                      "Published QNX responsibilities differ from the published release or are missing locally")
                 for path,hash_lf in local["sources"].items():
                     check(sha(archive.read(path).replace(b"\r\n",b"\n"))==hash_lf,
                           "Changed QNX responsibility evidence: "+path)
@@ -1913,7 +1950,9 @@ def square_judge_evidence(archive, files, data, photo):
         check(inspection["html_sha256"]==files[JUDGE_PAGE]["sha256"] and inspection["camera_sha256"]==gallery["camera_sha256"]
               and inspection["renditions_sha256"]==files[folder+"gallery/renditions.json"]["sha256"]
               and set(inspection["registrations"])==set(photo["views"])
-              and set(inspection["views"])=={"desktop.jpg","detail.jpg","phone.jpg"}, "Gallery inspection refers to different assets")
+              # check_judge_gallery.mjs has also captured the driver gallery section since b58dd3e.
+              and set(inspection["views"])-{"driver-gallery.jpg"}=={"desktop.jpg","detail.jpg","phone.jpg"},
+              "Gallery inspection refers to different assets")
         for key,view in inspection["registrations"].items():
             check(view["source_sha256"]==photo["views"][key]["sha256"] and view["original"]==photo["dimensions"]
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
@@ -1932,6 +1971,9 @@ def square_judge_evidence(archive, files, data, photo):
         integrated=b'id="dispatchFleet" href="Pallet-Fleet.html"' in landing
         if integrated or b'href="Fleet-Dispatch.html"' in landing:
             fleet_page="submission/Pallet-Fleet.html" if integrated else "submission/Fleet-Dispatch.html"
+            if integrated and inspection.get("fleet_entry")=="orders":
+                # The staged entrance opens the factory order desk, as operator_ui/check_judge_gallery.mjs records.
+                fleet_page="submission/Fleet-Orders.html"
             check(inspection["fleet_href"]==fleet_page
                   and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],
                   "Judge entrance opened another fleet application")
@@ -1953,8 +1995,11 @@ def square_judge_evidence(archive, files, data, photo):
         if "drivePhotography" in data["shipping"]:
             publication=loaded(folder+"online/publication.json")
             visit=loaded(folder+"online/practice.json")
+            # The publication record describes the hosted release; the gallery inspection above covers the
+            # current staged package. They are joined through online/release.json, not through equal manifests.
             check(publication["verified_access"]=="anonymous" and publication["url"]==visit["url"]
-                  and publication["public_manifest_sha256"]==inspection["staged_manifest_sha256"]
+                  and published_release(archive,folder)["publication"]==publication
+                  and re.fullmatch(r"[0-9a-f]{64}",publication["public_manifest_sha256"])
                   and visit["application_html_sha256"]==page_sha and visit["gameplay_sha256"]==driving["gameplay"]["sha256"]
                   and visit["public_authority"]=="RECORDED_QNX" and visit["arrival"]["complete"]=="true"
                   and visit["gate_camera"]["subjectSurface"]=="true" and not visit["errors"],
