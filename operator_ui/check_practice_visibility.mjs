@@ -29,6 +29,14 @@ const poses=["departure","gate","shipping","reverse","dispatch","restart"];
 const cameras=["start","gate","dock","gate","start","start"];
 const qnx=JSON.parse(await readFile("results/endurance-v2/square-dispatch/report.json"));
 const dimensions={desktop:[1440,900,1],phone:[390,844,2]};
+// Offline receipts name local pages relative to the checkout, so no workstation path enters the record.
+const checkout=pathToFileURL(resolve(".")).href.replace(/\/?$/,"/");
+function repositoryURL(href){
+  if(!href.startsWith("file:"))return href;
+  assert.ok(href.toLowerCase().startsWith(checkout.toLowerCase()),"Local page outside the checkout: "+href);
+  return href.slice(checkout.length);
+}
+const repositoryBase="file:///checkout/";
 const mountOffsets={'onboard-front':[.5308,.016,.152],'onboard-rear':[-.527,0,.160]};
 
 function checkMount(sample,mode){
@@ -111,10 +119,16 @@ async function verify(record,expected,edition){
       assert.ok(a.reduce((sum,x,i)=>sum+x*b[i],0)<-.98);
       assert.ok(+view.onboard.rear_turn.pose.speed<0&&Math.abs(+view.onboard.rear_turn.pose.heading)>.08);
       for(const mode of Object.keys(mountOffsets)){
-        const link=new URL(view.preset_links[mode]);assert.equal(link.searchParams.get('camera'),mode);assert.equal(link.hash,'#drive');
+        const recorded=view.preset_links[mode];
         if(edition==='online'||edition==='stage'){
+          const link=new URL(recorded);assert.equal(link.searchParams.get('camera'),mode);assert.equal(link.hash,'#drive');
           assert.equal(link.origin,new URL(record.source).origin);assert.ok(['/submission/Factory-Square','/submission/Factory-Square.html'].includes(link.pathname));
-        }else{assert.equal(link.protocol,'file:');assert.ok(link.pathname.endsWith('/submission/Fleet-Orders.html'));}
+        }else{
+          // A local preset is recorded relative to the checkout, never as a workstation file URL.
+          assert.ok(!/^[a-z][a-z0-9+.-]*:/i.test(recorded)&&!recorded.startsWith('/'),'Checkout-relative preset link: '+recorded);
+          const link=new URL(recorded,repositoryBase);assert.equal(link.searchParams.get('camera'),mode);assert.equal(link.hash,'#drive');
+          assert.equal(link.pathname,'/checkout/submission/Fleet-Orders.html');
+        }
       }
     }
     assert.ok(view.returned_jobs_preserved&&view.manual_takeover);
@@ -281,7 +295,7 @@ await withBrowser(runtime,chrome,async({cdp,evaluate,info,click,exceptions})=>{
         const preset=new URL(direct);preset.searchParams.set('camera',mode);
         await cdp('Page.navigate',{url:'about:blank'});await cdp('Page.navigate',{url:preset.href});
         view.onboard['preset_'+mode]=await onboardShot(mode,p=>p.mission==='ready');
-        view.preset_links[mode]=await evaluate('location.href');
+        view.preset_links[mode]=repositoryURL(await evaluate('location.href'));
         assert.equal(await evaluate("document.getElementById('pilotCamera').value"),mode);
       }
     }
