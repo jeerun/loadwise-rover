@@ -79,7 +79,8 @@ export async function withBrowser(python, chromium, visit, serverArgs = [], serv
     await cdp("Page.enable");
     const info = await cdp("Browser.getVersion");
     await visit({origin, cdp, evaluate, click, value, info, exceptions, logs, onEvent});
-    await cdp("Browser.close");
+    // Chrome can exit before it answers Browser.close; a reply that never comes must not hold the caller.
+    await Promise.race([cdp("Browser.close"), once(socket, "close"), delay(5000)]);
   } finally {
     socket?.close();
     server?.kill();
