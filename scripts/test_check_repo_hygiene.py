@@ -114,7 +114,9 @@ class Hygiene(unittest.TestCase):
         self.assertEqual((hygiene.promisor(clone), hygiene.promisor(self.repo)), ("origin", None))
         errors, _, summary = hygiene.check(clone, **LIMITS)
         self.assertEqual(sorted(path for path, _ in errors), ["data/huge.bin", "docs/branch.md:1"])
-        self.assertGreater(summary["prefetched"], 0)
+        version = tuple(int(part) for part in run(clone, "version").split()[2].split(".")[:2])
+        if version >= (2, 45):  # GIT_NO_LAZY_FETCH identifies missing blobs; older Git fetches them lazily
+            self.assertGreater(summary["prefetched"], 0)
         errors, _, summary = hygiene.check(clone, base="HEAD^1", **LIMITS)
         self.assertEqual(sorted(path for path, _ in errors), ["data/huge.bin", "docs/branch.md:1"])
         self.assertEqual(summary["prefetched"], 0)
