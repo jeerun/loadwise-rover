@@ -59,6 +59,7 @@ jobs:
             results/endurance-v2/west-dock-interface
             results/endurance-v2/west-apron-study
             results/endurance-v2/west-freight-transfer
+            results/lwfc
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -100,6 +101,14 @@ jobs:
           python -m runtime.check_ground_freight --check --negative
           python -m runtime.west_dock_intake --check --negative
           python -m runtime.west_apron_comparison --check --negative
+      - name: Build and test the LWFC factory-control core, its QNX process logic and the host stand-in (host build, not QNX evidence)
+        env:
+          CXX: g++
+        run: |
+          "$CXX" --version
+          python runtime/lwfc/gen_model.py --check
+          python runtime/lwfc/build_lwfc.py --host
+          python -m unittest discover -s tests -p "test_lwfc_*.py" -v
       - name: Preserve finite-plant diagnostics when a core check fails
         if: failure()
         uses: actions/upload-artifact@v4
@@ -336,6 +345,24 @@ jobs:
           python -m runtime.west_dock_intake --check --negative
           python -m runtime.check_west_freight --negative
           python -m operator_ui.export_west_transfer --check
+      - name: Re-check the retained LWFC guest pilots with the host replay build (copies of the recorded runs; no guest)
+        env:
+          CXX: g++
+        run: |
+          # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs (development runs: plan.json is not registered).
+          (cd results/lwfc/pilots && sha256sum --check --quiet SHA256SUMS)
+          python runtime/lwfc/build_lwfc.py --host
+          # The eleven build-D run folders ran the portable core now in include/lwfc/, so the host build replays their
+          # journals and the checker must pass them again. The first-round runs ran an earlier core: their replay
+          # provenance differs by design (results/lwfc/pilots/README.md), and the drills are not run_shift.py runs.
+          # check_lwfc.py writes check.json into the folder it checks, so it checks copies under build/.
+          rm -rf build/ci-lwfc
+          mkdir -p build/ci-lwfc
+          for run in dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a; do
+            cp -R "results/lwfc/pilots/$run" build/ci-lwfc/
+            python runtime/lwfc/check_lwfc.py "build/ci-lwfc/$run"
+          done
+          python runtime/lwfc/check_lwfc.py build/ci-lwfc/dev-504ed3 --negative
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           node operator_ui/check_web_sweep.mjs --check
