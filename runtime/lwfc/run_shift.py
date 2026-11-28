@@ -354,7 +354,8 @@ class GuestController:
         submit = time.monotonic_ns()
         pid = self.pid_of(action["process"], action.get("args"))
         if action["kind"] == "signal":
-            r = self.ctl.run("kill -%s %d" % (action["signal"], pid))
+            # SIGKILL is 9 everywhere; other signals by name (QNX numbers STOP/CONT differently from Linux).
+            r = self.ctl.run("kill -%s %d" % ("9" if action["signal"] == "KILL" else action["signal"], pid))
             self._record("fault", r, fault="kill", process=action["process"], args=action.get("args"), signal=action["signal"], pid=pid,
                          submit_ns=self.actions.rel(submit))
         elif action["kind"] == "stop_cont":
