@@ -281,6 +281,7 @@ struct Scenario {
     Ms restart_at = -1;                            // traffic manager restarted from its journal
     Ms end_ms = 900000;
     bool record_inputs = false;                    // journal I records for the bit-for-bit replay test
+    bool tolerate_door_fault = false;              // the scenario injects a door fault under a gate lease
     std::function<void(Ms, Core&, sim::Plant&)> probe;
 };
 
@@ -368,7 +369,8 @@ static Result run(const Scenario& sc) {
                     gate_leased = gate_leased || guarded(kDoor, z - N);
                     approach_leased = approach_leased || guarded(kLift, z - N);
                 }
-        if (gate_leased && (core->cell(kDoor).state() != CellState::OPEN_LOCKED || plant.cell(kDoor).pos < 1))
+        bool door_faulted = sc.tolerate_door_fault && (plant.cell(kDoor).fault || core->cell(kDoor).state() == CellState::FAULT);
+        if (gate_leased && !door_faulted && (core->cell(kDoor).state() != CellState::OPEN_LOCKED || plant.cell(kDoor).pos < 1))
             violate(now, std::string("gate leased while door ") + name(core->cell(kDoor).state()));
         if (gate_leased && t.demand(kDoor).want == Want::CLOSE) violate(now, "door close demanded under a gate lease");
         if (approach_leased && (core->cell(kLift).state() != CellState::HOME_LOCKED || plant.cell(kLift).pos > 0))
@@ -540,6 +542,33 @@ static void test_obstruction() {
     CHECK(r.all_done && r.violations == 0, "crossings before and after the jam complete: " << r.first_violation);
 }
 
+static void test_door_fault() {
+    Scenario s;
+    s.name = "door-fault";
+    s.ops = {{0, "ORDER F1 dispatch shipping case"}};
+    s.tolerate_door_fault = true;
+    s.end_ms = 120000;
+    Ms injected = -1, held = -1;
+    bool moving_in_gate_while_faulted = false;
+    int cv1 = vehicle_index("CV1"), gate = edge_index("ef_gate");
+    s.probe = [&](Ms now, Core& core, sim::Plant& plant) {
+        const auto& zones = core.traffic().vehicle(cv1).zones;
+        bool in_gate = std::find(zones.begin(), zones.end(), N + gate) != zones.end();
+        if (injected < 0 && in_gate && plant.vehicle(cv1).v > 0.3) { plant.cell(kDoor).fault = true; injected = now; }
+        if (injected >= 0 && held < 0 && core.traffic().permit(cv1).reason == "DOOR_NOT_OPEN") held = now;
+        if (injected >= 0 && held >= 0 && now > held + 1500 && plant.vehicle(cv1).v > 0 && core.cell(kDoor).state() == CellState::FAULT)
+            moving_in_gate_while_faulted = true;
+        if (injected >= 0 && now == injected + 3000) plant.cell(kDoor).fault = false;
+        if (injected >= 0 && now == injected + 3500) plant.op(now, "RESUME");
+    };
+    Result r = run(s);
+    report(r, "door-fault");
+    CHECK(injected >= 0 && held >= injected && held - injected <= 200,
+          "a door fault under a gate lease holds the crossing vehicle within one observation and tick: " << held - injected << " ms");
+    CHECK(!moving_in_gate_while_faulted, "the vehicle came to rest while the door was faulted");
+    CHECK(r.all_done && r.violations == 0, "the crossing completes after RESUME clears the latched fault: " << r.first_violation);
+}
+
 static void test_estop_and_stale() {
     Scenario s;
     s.name = "estop";
@@ -641,6 +670,7 @@ int main(int argc, char** argv) {
     test_recovery();
     test_replay();
     test_obstruction();
+    test_door_fault();
     test_estop_and_stale();
     std::cout << (g_failures ? "FAILED " : "PASSED ") << g_checks - g_failures << "/" << g_checks << " checks" << std::endl;
     return g_failures ? 1 : 0;

@@ -52,6 +52,7 @@ build/lwfc-host/lwfc_host --replay build/lwfc-host/dev.journal
   - A corridor that contains `ef_gate` asks `door_f` to OPEN. The manager grants it only when the door reports OPEN_LOCKED for the current demand epoch. The manager demands CLOSE once no lease covers the gate edge and no vehicle has asked for it for 3 s.
   - A corridor that contains `shelf_dock` needs `lift_w` HOME_LOCKED. Handling at the lift station also needs HOME_LOCKED. A load placed at the lift is raised (RAISE, then RAISED, then a `LIFT_UP` record, then HOME). This happens only when no lease covers `shelf_dock` and no vehicle is handling there.
   - `conveyor_b` serves one customer at a time. Pickups come first, then drops, each in order sequence. A drop customer may enter only when the conveyor is STOPPED_EMPTY. A PICK permit needs STOPPED_LOADED and a PLACE permit needs STOPPED_EMPTY, both for the current demand epoch.
+  - The door and lift interlocks are checked again on every tick, not only at the grant. A vehicle whose lease covers `ef_gate` while the door is not OPEN_LOCKED for the current epoch gets `HOLD DOOR_NOT_OPEN` and stays inside its leased zones. That case covers a door fault mid-crossing, and the first tick after a restart. A vehicle whose lease covers `shelf_dock` while the lift is not HOME_LOCKED gets `HOLD LIFT_NOT_HOME` in the same way.
 - **Permits.** The manager computes each vehicle's permit every tick:
   - `GO <corridor end> <speed>`;
   - `HOLD <reason>`, which carries `PICK` or `PLACE` when a handling permit is granted, with reason `HANDLING`;
@@ -153,7 +154,9 @@ These are host tests on simulated time:
 - A registered 12-order shift with all five vehicles and all three cells. It includes three or more door crossings, two conveyor pickups, two lift deliveries raised, an aisle closure, and an ESTOP and RESUME.
 - The same shift with a restart of the traffic manager from its journal.
 - Bit-for-bit replay with one and two incarnations; one altered decision is detected.
-- A door obstruction while closing, an ESTOP case and a stale-vehicle case.
+- A door obstruction while closing.
+- A door fault under a gate lease. The crossing vehicle is held within 200 ms and finishes after RESUME.
+- An ESTOP case and a stale-vehicle case.
 
 Each step of every scenario checks these invariants:
 

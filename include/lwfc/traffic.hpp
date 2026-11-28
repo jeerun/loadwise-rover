@@ -499,6 +499,11 @@ private:
         return fresh_cell(kDoor, now_) && cells_[kDoor].state != CellState::FAULT && cells_[kDoor].state != CellState::UNKNOWN;
     }
     int cls(int veh) const { return site::fleet[veh].cls; }
+    static bool leases_guarded(const Vehicle& v, int cell) {
+        for (int z : v.zones)
+            if (z >= N && guarded(cell, z - N)) return true;
+        return false;
+    }
     int home_node(int veh) const { return site::destinations[site::fleet[veh].home].node; }
     // parked: the lease has shrunk to one node. at_rest: parked and reported stationary, so a new route may start.
     static bool stopped(const Vehicle& v) { return v.speed <= 0.01 && v.speed >= -0.01; }
@@ -907,7 +912,11 @@ private:
             else if (v.stale) p = hold_permit(v, "STALE_OBS");
             else if (!at_rest(v)) {
                 // Moving, or reported within 0.05 m of the corridor end but still rolling: keep the GO to that node.
+                // The interlocks are re-checked on every tick, not only at the grant: a door or lift that leaves its
+                // locked state (fault, or an unacknowledged epoch after a restart) holds the vehicles that lease it.
                 if (parked(v) && v.zones[0] != v.end) p = hold_permit(v, "SETTLING");
+                else if (leases_guarded(v, kDoor) && !door_open_ok()) p = hold_permit(v, "DOOR_NOT_OPEN");
+                else if (leases_guarded(v, kLift) && !lift_home_ok()) p = hold_permit(v, "LIFT_NOT_HOME");
                 else p = Permit{Motion::GO, v.end, site::fleet[i].speed, cfg_.permit_valid_ms, "GRANTED", v.route_version, TaskCmd::NONE};
             }
             else {
