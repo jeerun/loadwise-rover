@@ -269,7 +269,7 @@ Development pilots on the QNX 8.0.0 VirtualBox guest (2 vCPU, 1 GB), before any 
 - Bring-up: all six processes print READY with the table's SCHED_RR priorities; `pidin` shows the real names and priorities (the cells' reporter threads in CONDVAR, `lwfc_gw` in SIGWAITINFO inside `poll()`); `/dev/lwfc/{fleet,cells,orders}` read with `cat`; `echo … > /dev/lwfc/control` takes ORDER, ESTOP and RESUME (exit 0) and refuses a bad line (exit 1); `slog2info -b lwfc` lists the seven buffers.
 - Drills: `kill -9` of a cell, `lwfc_traffic` or `lwfc_gw` prints DEATH `status=signal:9` in the same millisecond and SPAWN after the back-off (about 0.58 to 0.60 s DEATH to READY on the guest clock); a new `lwfc_traffic` recovers its journal; `kill -STOP` of `lwfc_traffic` makes the cells and the gateway time out (errno 260, ETIMEDOUT) and `cat /dev/lwfc/fleet` report it unavailable; three deaths in 60 s latch OUT_OF_SERVICE and `kill -USR1` resets it; an impostor `lwfc_traffic` is refused by every client.
 - Found on the guest and fixed: the QNX 8.0 `strtod()` is not correctly rounded (see `proto::detail::decimal`); the replay provenance compared a QNX-only header; three draft fault expectations did not fit the real process isolation (`faults.json` revisions).
-- Seen and left as is: every `lwfc_super` connection to `lwfc_traffic` delivers one `_IO_DEVCTL` (0x106, 16 bytes) that `lwfc_traffic` answers with ENOSYS (its dcmd is now logged in slog2); a respawned `lwfc_traffic` refuses the cells' first reports (EPERM) for the ~100 ms until `lwfc_super`'s roster reaches it.
+- Seen and left as is: every `lwfc_super` connection to `lwfc_traffic` delivers one `_IO_DEVCTL` (0x106, 16 bytes, dcmd 0x318 = `DCMD_CHR_ISATTY`, logged in slog2) that `lwfc_traffic` answers with ENOSYS; the other clients' connections do not, and marking the connection close-on-exec did not change it; a respawned `lwfc_traffic` refuses the cells' first reports (EPERM) for the ~100 ms until `lwfc_super`'s roster reaches it.
 - shift-a pilot (600 s): checker PASS; timer periods on the guest: `lwfc_traffic` 50 ms p95 52.65 ms, max 55.6 ms, 0 overruns; cells 20 ms p95 21-22.5 ms, max 30-34 ms, 1 to 3 overruns (> 30 ms) in about 30,000 periods; gateway to `lwfc_traffic` MsgSend p50 34 µs, p95 182 µs, max 4.9 ms; journal `fdatasync` max 10.3 ms.
 
 ## Host side: plant, runner and checker
@@ -316,7 +316,7 @@ python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift re
 6. It injects process faults by name, with pids read from `pidin -F '%a %A'`.
 7. At the end it stores a `slog2info` dump filtered to `lwfc*` buffer sets. It sends SIGTERM to `lwfc_super` and fetches every non-binary file from the run directory. A `*.journal` file is stored gzip-compressed.
 
-Every captured guest text passes through a redaction of IPv4, IPv6 and e-mail addresses.
+Every captured guest text passes through a redaction of IPv4 (also in the `a.b.c.d.port` form QNX prints for sockets), IPv6 and e-mail addresses.
 
 ### Runner and QNX process contract
 

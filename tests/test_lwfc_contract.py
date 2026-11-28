@@ -161,6 +161,9 @@ class GuestSide(unittest.TestCase):
         from runtime.lwfc import guest as guest_mod
         self.assertTrue(guest_mod.has_address("--bind 192.0.2.7"))
         self.assertFalse(guest_mod.has_address(contract.SUPER_ARGS + " " + contract.SUPER_BIND_ARGS))
+        # QNX pidin and netstat print a socket as a.b.c.d.port; a guest drill once printed it unredacted.
+        self.assertNotIn("192.0.2.7", guest_mod.redact("3  188432 rw 0 I4UDP  192.0.2.7.47210 *.*"))
+        self.assertEqual(guest_mod.redact("QNX 8.0.0 2026/10/30-09:10:05EDT"), "QNX 8.0.0 2026/10/30-09:10:05EDT")
 
     def test_stdout_lines(self):
         qnx = source("include/lwfc/qnx/qnx.hpp")
