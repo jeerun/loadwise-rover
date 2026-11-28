@@ -1,5 +1,7 @@
 /* Control-room framing: product line, evidence legend, QNX proof and the "What runs where" disclosure. */
-.deliveryEdition #controlRoom{--cr-qnx:#ffb65a;--cr-browser:#7cc4f2;--cr-physics:#97cf8f;position:relative;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px;padding:7px 8px 7px 14px;border:1px solid #3a4b55;border-left:3px solid var(--cr-qnx);border-radius:5px;background:#15212a;color:#dfe7e9;font:500 13px/1.35 system-ui,"Segoe UI",sans-serif}
+/* An open header menu stays above the strip and the "Fleet scenarios" summary, which share its stacking level. */
+.deliveryEdition #deliveryEvidence[open]{z-index:13}
+.deliveryEdition #controlRoom{--cr-qnx:#ffb65a;--cr-browser:#7cc4f2;--cr-physics:#97cf8f;position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px;padding:7px 8px 7px 14px;border:1px solid #3a4b55;border-left:3px solid var(--cr-qnx);border-radius:5px;background:#15212a;color:#dfe7e9;font:500 13px/1.35 system-ui,"Segoe UI",sans-serif}
 .deliveryEdition #controlRoom .crProduct{margin:0;color:#f3f5f2;font-weight:560;letter-spacing:.01em}
 .deliveryEdition #controlRoom .crProduct b{font-weight:700}
 .deliveryEdition #controlRoom .crProduct b:last-child{color:var(--cr-qnx)}

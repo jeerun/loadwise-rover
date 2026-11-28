@@ -59,6 +59,7 @@ async function verify(receipt) {
     assert.deepEqual([view.rack.run, view.rack.world, matrix.mode], [matrix.run_id, matrix.world_sha256, "QNX"], "The rack workcell is the recorded QNX trial");
     assert.deepEqual(view.factory_orders, ["Factory floor", "Conveyor B", "Load cartons on RT1", "Recorded shuttle"]);
     assert.equal(view.evidence.href, "Twin-Mobile-Pick.html?case=offset");
+    assert.ok(view.evidence.reachable);
     assert.ok(view.proof.items > 10 && view.proof.records > 10 && view.proof.evidence_open);
     assert.equal(view.proof.routes_study, "Fleet-Orders.html");
     assert.deepEqual([view.proof.home_text, view.proof.home_href], ["Factory control room", "Fleet-Orders.html"]);
@@ -156,7 +157,10 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     // 5. The paired-forklift experiment is one menu away.
     await press("#deliveryEvidence > summary");
     await until(() => evaluate("deliveryEvidence.open"), name + " evidence menu");
-    view.evidence = await evaluate(`({text: mapPickupReplay.innerText, href: mapPickupReplay.getAttribute("href")})`);
+    // The link opens a new tab, so check that a press would reach it instead of pressing it.
+    view.evidence = await evaluate(`(() => { const e = mapPickupReplay, r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return {text: e.innerText, href: e.getAttribute("href"), reachable: r.width > 0 && y > 0 && y < innerHeight && e.contains(document.elementFromPoint(x, y))}; })()`);
+    assert.ok(view.evidence.reachable, name + ": Compare two forklift pickups is covered");
     assert.ok(existsSync(path.join(root, "submission", view.evidence.href.split("?")[0])));
     await collect();
     await press("#deliveryEvidence > summary");
