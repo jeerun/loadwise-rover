@@ -79,7 +79,7 @@ Each cell law steps every 20 ms. It takes `observe(now, sensor, obstruction, fau
 | Cell | States | Rules |
 | --- | --- | --- |
 | door_f | CLOSED, OPENING, OPEN_LOCKED, CLOSING, JAM_HOLD, FAULT | OPEN or CLOSE on demand; OPENING moves to OPEN_LOCKED on the OPEN sensor; an obstruction while CLOSING moves to JAM_HOLD, which commands OPEN; after 3 s clear and open the door goes back to CLOSING, or to OPEN_LOCKED if OPEN is wanted; travel longer than 3.0 + 1.0 s is a FAULT |
-| lift_w | HOME_LOCKED, MOVING, RAISED, FAULT | RAISE and HOME on demand; travel longer than 4.0 + 1.0 s, or an obstruction while MOVING, is a FAULT; a lift found mid-travel at start is a FAULT |
+| lift_w | HOME_LOCKED, MOVING, RAISED, FAULT | RAISE and HOME on demand; travel longer than 4.0 + 1.0 s, or an obstruction while MOVING, is a FAULT |
 | conveyor_b | RUNNING, STOPPING, STOPPED_EMPTY, STOPPED_LOADED, FAULT | STOP_PICK and STOP_PLACE stop the belt after at least 2 s of running (index time); a STOPPED_EMPTY with STOP_PICK runs again to index a case; a stop longer than 1.5 + 1.0 s, or an obstruction, is a FAULT |
 
 These rules apply to every cell:
@@ -88,6 +88,7 @@ These rules apply to every cell:
 - A fault input moves the cell to FAULT.
 - FAULT latches until the demand's `reset` count changes (each RESUME increments it) while the fault input is 0. The law then derives its state again from the sensor.
 - With more than 250 ms between observations (2 missed observations at 100 ms), the law commands HOLD and reports FAULT/`STALE_OBS`. When observations resume, the law derives its state from the sensor again.
+- **Start and respawn mid-travel.** A cell process that starts (or is respawned by `lwfc_super`) while its actuator is moving derives OPENING, CLOSING or MOVING from the sensor. Such a state is never a locked one, so no interlock trusts it. The law commands HOLD until its first demand arrives in a report reply; a lift found MOVING takes the direction of that demand. The travel timeout counts from the adoption of the demand, not from the start of the process, so a respawn alone never latches a FAULT. Before this rule a lift found MOVING latched FAULT `UNKNOWN_TRAVEL` at once, and only RESUME cleared it; the registered `door-cell-kill` case has no RESUME (lwfc/host report). `test_cells` and the split test `split-lift_w-killed-mid-travel` keep the case; the latter fails with the earlier law.
 - The manager trusts a reported cell state only when the cell echoes the epoch of the current demand. `KEEP` tells a cell to continue its last adopted demand; the manager sends it after a restart.
 
 ## LWFC1 wire protocol (`include/lwfc/protocol.hpp`)

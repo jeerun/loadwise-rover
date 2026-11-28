@@ -326,6 +326,7 @@ struct SplitScenario {
     std::vector<Ms> conveyor_cases;
     Ms restart_at = -1;         // lwfc_traffic killed and respawned from its journal
     bool kill_door = false;     // lwfc_cell door_f killed while a vehicle holds the gate lease
+    int kill_moving = -1;       // this cell's process killed while its plant actuator is mid-travel (door: opening)
     Ms kill_after = 20000, respawn_delay = 500;
     Ms end_ms = 900000;
 };
@@ -333,6 +334,7 @@ struct SplitResult {
     bool all_done = false;
     int violations = 0, orders = 0, done = 0, door_crossings = 0;
     Ms done_ms = -1, killed_at = -1, held_within_ms = -1;
+    int faults_after_respawn = 0;  // steps with the respawned cell in FAULT
     std::string first_violation;
     std::vector<std::string> journal;
     std::uint64_t drops = 0, refused = 0;
@@ -394,10 +396,20 @@ static SplitResult run_split(const SplitScenario& sc) {
                 respawn_at = now + sc.respawn_delay;
             }
         }
+        const int victim = sc.kill_moving >= 0 ? sc.kill_moving : kDoor;
+        if (sc.kill_moving >= 0 && res.killed_at < 0 && now >= sc.kill_after) {
+            const auto& k = plant.cell(sc.kill_moving);
+            if ((sc.kill_moving == kDoor ? k.dir > 0 : k.dir != 0) && k.pos > 0 && k.pos < 1) {
+                core.kill_cell(now, sc.kill_moving);
+                res.killed_at = now;
+                respawn_at = now + sc.respawn_delay;
+            }
+        }
         if (respawn_at >= 0 && now >= respawn_at) {
-            core.respawn_cell(now, kDoor);
+            core.respawn_cell(now, victim);
             respawn_at = -1;
         }
+        if (res.killed_at >= 0 && respawn_at < 0 && core.cell(victim).state() == CellState::FAULT) ++res.faults_after_respawn;
         while (next_op < sc.ops.size() && sc.ops[next_op].first <= now) {
             const std::string& line = sc.ops[next_op].second;
             std::string ack = plant.op(now, line);
@@ -513,6 +525,24 @@ static void test_split_faults() {
           "the loss is a recorded input at the time of the roster");
     ReplayResult rr = replay(r.journal);
     CHECK(rr.ok() && rr.compared == r.journal.size(), "the journal with a lost cell replays bit for bit: " << rr.first_mismatch);
+
+    // Regression (lwfc/host report, door-cell-kill risk): a cell process killed while its actuator is mid-travel. The
+    // respawned cell finds the door opening or the lift moving; it must adopt the current demand from its first report
+    // reply and never latch a FAULT (UNKNOWN_TRAVEL, or a travel timeout counted from before the demand) that only RESUME
+    // would clear: the registered door-cell-kill case has no RESUME.
+    for (int c : {kDoor, kLift}) {
+        SplitScenario o = registered_shift();
+        o.name = std::string("split-") + site::cells[c].name + "-killed-mid-travel";
+        o.kill_moving = c;
+        o.kill_after = 1000;
+        SplitResult q = run_split(o);
+        report(q, o.name);
+        CHECK(q.killed_at >= 0, o.name << ": the cell process was killed while its actuator moved");
+        CHECK(q.faults_after_respawn == 0, o.name << ": the respawned cell never enters FAULT: " << q.faults_after_respawn << " steps");
+        CHECK(q.all_done && q.violations == 0, o.name << ": the shift completes after the respawn: " << q.first_violation);
+        ReplayResult qr = replay(q.journal);
+        CHECK(qr.ok() && qr.compared == q.journal.size(), o.name << ": the journal replays bit for bit: " << qr.first_mismatch);
+    }
 
     SplitScenario t = registered_shift();
     t.name = "split-traffic-restart";

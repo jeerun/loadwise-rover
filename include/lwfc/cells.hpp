@@ -63,6 +63,13 @@ public:
             if (state_ == CellState::FAULT && !fault_in_ && have_obs_ && !stale_) init_from_sensor(now);
         }
         if (d.want != Want::KEEP && want_valid(kind_, d.want) && (d.epoch != epoch_ || d.want != want_)) {
+            // A cell that started (or was respawned) while its equipment was mid-travel only holds until its first
+            // demand; the travel timeout counts from that adoption, and a lift found moving takes the direction of
+            // the demand. A restart therefore never latches a FAULT by itself.
+            if (!have_demand_) {
+                since_ = now;
+                if (travel_unknown_) { up_ = d.want == Want::RAISE; travel_unknown_ = false; }
+            }
             want_ = d.want;
             epoch_ = d.epoch;
             have_demand_ = true;
@@ -93,7 +100,11 @@ private:
         case Sensor::CLOSING: to(now, CellState::CLOSING, "SENSED"); break;
         case Sensor::HOME: to(now, CellState::HOME_LOCKED, "SENSED"); break;
         case Sensor::RAISED: to(now, CellState::RAISED, "SENSED"); break;
-        case Sensor::MOVING: to(now, CellState::FAULT, "UNKNOWN_TRAVEL"); break;
+        case Sensor::MOVING:  // found mid-travel: not trusted (never locked); holds until a demand gives the direction
+            to(now, CellState::MOVING, "FOUND_MOVING");
+            travel_unknown_ = !have_demand_;
+            if (have_demand_) up_ = want_ == Want::RAISE;
+            break;
         case Sensor::RUNNING: to(now, CellState::RUNNING, "SENSED"); break;
         case Sensor::STOPPED_EMPTY: to(now, CellState::STOPPED_EMPTY, "SENSED"); break;
         case Sensor::STOPPED_LOADED: to(now, CellState::STOPPED_LOADED, "SENSED"); break;
@@ -102,7 +113,8 @@ private:
         jam_clear_since_ = -1;
         if (fault_in_) to(now, CellState::FAULT, "FAULT_INPUT");
     }
-    bool timed_out(Ms now, int nominal) const { return now - since_ > Ms(nominal + t_.travel_slack_ms); }
+    // Travel is timed only while a demand drives it (without one the cell commands HOLD).
+    bool timed_out(Ms now, int nominal) const { return have_demand_ && now - since_ > Ms(nominal + t_.travel_slack_ms); }
 
     void evaluate(Ms now) {
         if (!have_obs_ || stale_) { cmd_ = CellCmd::HOLD; if (!have_obs_) state_ = CellState::UNKNOWN; return; }
@@ -218,6 +230,7 @@ private:
     std::string reason_ = "NO_OBS";
     Sensor sensor_ = Sensor::CLOSED;
     bool obstruction_ = false, fault_in_ = false, have_obs_ = false, stale_ = false, have_demand_ = false, up_ = false;
+    bool travel_unknown_ = false;  // a lift found MOVING before any demand: direction unknown until one arrives
     Want want_ = Want::KEEP;
     std::uint32_t epoch_ = 0, reset_seen_ = 0;
     Ms last_obs_ = 0, since_ = 0, run_since_ = 0, jam_clear_since_ = -1;

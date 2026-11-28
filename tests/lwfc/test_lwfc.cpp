@@ -240,9 +240,33 @@ static void test_cells() {
     lift2.set_demand(100, {Want::RAISE, 1, 0});
     hold_sensor(lift2, 100, 5300, Sensor::MOVING);
     CHECK(lift2.state() == CellState::FAULT && lift2.reason() == "TRAVEL_TIMEOUT", "lift travel timeout");
+    // A cell (re)started while its lift is mid-travel: never trusted as locked, holds until a demand, then takes the
+    // demand's direction; the travel timeout counts from that adoption (a respawn alone never latches a FAULT).
     CellLaw lift3(kLift);
-    hold_sensor(lift3, 0, 100, Sensor::MOVING);
-    CHECK(lift3.state() == CellState::FAULT, "a lift found mid-travel is not trusted");
+    hold_sensor(lift3, 0, 6000, Sensor::MOVING);
+    CHECK(lift3.state() == CellState::MOVING && lift3.command() == CellCmd::HOLD,
+          "a lift found mid-travel is not trusted and holds without a demand: " << name(lift3.state()) << " " << lift3.reason());
+    lift3.set_demand(6000, {Want::HOME, 11, 0});
+    CHECK(lift3.state() == CellState::MOVING && lift3.command() == CellCmd::LOWER, "the HOME demand gives the direction");
+    hold_sensor(lift3, 6000, 10000, Sensor::MOVING);
+    CHECK(lift3.state() == CellState::MOVING, "no travel timeout 4 s after the adoption (10 s after the start)");
+    hold_sensor(lift3, 10000, 10200, Sensor::HOME);
+    CHECK(lift3.state() == CellState::HOME_LOCKED && lift3.epoch() == 11, "locked only on the HOME sensor");
+    CellLaw lift4(kLift);
+    hold_sensor(lift4, 0, 200, Sensor::MOVING);
+    lift4.set_demand(200, {Want::RAISE, 12, 0});
+    hold_sensor(lift4, 200, 5300, Sensor::MOVING);
+    CHECK(lift4.state() == CellState::FAULT && lift4.reason() == "TRAVEL_TIMEOUT", "travel after the adoption is still timed");
+    // The same for the door: a door cell respawned while the door was opening.
+    CellLaw door2(kDoor);
+    hold_sensor(door2, 0, 4500, Sensor::OPENING);
+    CHECK(door2.state() == CellState::OPENING && door2.command() == CellCmd::HOLD, "a door found opening holds without a demand");
+    door2.set_demand(4500, {Want::OPEN, 13, 0});
+    hold_sensor(door2, 4500, 7000, Sensor::OPENING);
+    CHECK(door2.state() == CellState::OPENING && door2.command() == CellCmd::OPEN, "no OPEN_TIMEOUT from the time before the demand");
+    hold_sensor(door2, 7000, 7200, Sensor::OPEN);
+    CHECK(door2.state() == CellState::OPEN_LOCKED && door2.epoch() == 13, "the respawned door locks open for the adopted epoch");
+
 
     // Conveyor: RUNNING -> STOPPING -> STOPPED_EMPTY -> (pick wanted) re-index -> STOPPING -> STOPPED_LOADED.
     CellLaw conv(kConveyor);
