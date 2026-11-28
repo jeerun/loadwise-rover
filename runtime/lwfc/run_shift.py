@@ -269,11 +269,11 @@ class StandIn:
 
 # ---- QNX guest ---------------------------------------------------------------------------------------------------
 class GuestController:
-    label = GUEST_LABEL
+    label = GUEST_LABEL % "(release not yet read)"
     mode = "qnx-guest"
     ops_on_wire = False
 
-    def __init__(self, owner_config, bundle, out, run_id, port, super_args, actions, bind=True):
+    def __init__(self, owner_config, bundle, out, run_id, port, super_args, actions, bind=True, clean=False):
         from runtime.lwfc import guest as guest_mod
         self.gm = guest_mod
         self.guest = guest_mod.Guest(owner_config)
@@ -282,6 +282,7 @@ class GuestController:
         if self.gm.has_address(super_args):
             raise ValueError("--super-args must not contain an address; the gateway's bind address comes from the owner configuration")
         self.super_args = super_args + (" " + contract.SUPER_BIND_ARGS if bind and "{bind}" not in super_args else "")
+        self.clean = clean  # remove the deployed folder from the guest once its files are fetched
         self.dir = out / "controller"
         self.dir.mkdir()
         self.address = (self.guest.address, port)
@@ -306,6 +307,7 @@ class GuestController:
                 raise SystemExit("run_shift: %s is missing from its QNX build receipt or differs from it" % name)
         shutil.copyfile(receipt, self.dir / "qnx-build.json")
         self.identity = self.guest.identity()
+        self.label = GUEST_LABEL % self.identity["release"]
         self.remote, self.binaries = self.guest.deploy(self.bundle, QNX_BINARIES, self.run_id)
         self.actions.write("deploy", remote_dir=self.remote, binaries=self.binaries, identity=self.identity)
         self.ctl = self.gm.Shell(self.guest)
@@ -385,12 +387,30 @@ class GuestController:
         else:
             raise ValueError("unknown fault action %r" % action["kind"])
 
+    def remove_remote(self):
+        """Remove the deployed folder (binaries, journal) from the guest; only the folder this run created."""
+        if not (self.remote and re.fullmatch(r"/tmp/lwfc-[a-z0-9][a-z0-9-]{0,47}", self.remote) and self.ctl):
+            return None
+        r = self.ctl.run("rm -rf %s && echo removed" % self.remote, timeout=30)
+        self.actions.write("guest_cleanup", remote_dir=self.remote, exit=r.get("exit"))
+        return r.get("exit")
+
     def abort(self):
-        """After a failure: stop lwfc_super (it owns the other LWFC processes) and close the SSH sessions. The deployed
-        directory stays on the guest for inspection."""
+        """After a failure: stop lwfc_super (it owns the other LWFC processes), fetch the journal if it can, remove the
+        deployed folder when asked to (--clean-guest, the default for --pilot), and close the SSH sessions. Otherwise
+        the folder stays on the guest for inspection."""
         try:
             if self.super_pid and self.ctl:
                 self.ctl.run("kill -TERM %d" % self.super_pid, timeout=5)
+                time.sleep(3)  # lwfc_super stops the set in order (2 s grace per process at most)
+            if self.clean and self.ctl:
+                keep = self.dir / "guest-abort"
+                keep.mkdir(exist_ok=True)
+                try:
+                    self.guest.get(self.remote + "/" + contract.JOURNAL, keep / contract.JOURNAL)
+                except Exception:
+                    pass
+                self.remove_remote()
         except Exception:
             pass
         for stream in (self.super, self.ctl, self.snap):
@@ -431,6 +451,8 @@ class GuestController:
             else:
                 fetched[name] = dict(sha256=sha256(local), stored_as=name)
         self.actions.write("fetch", files=fetched)
+        if self.clean:
+            self.remove_remote()
         self.ctl.close()
         self.snap.close()
         core = {k: v for k, v in self.build.get("source_sha256_lf", {}).items() if k.startswith(CORE_PREFIX)}
@@ -537,7 +559,8 @@ def run(args):
         if args.stand_in:
             controller = StandIn(out, run_id, port, actions)
         else:
-            controller = GuestController(args.owner_config, args.bundle, out, run_id, port, args.super_args, actions, bind=not args.bind_any)
+            controller = GuestController(args.owner_config, args.bundle, out, run_id, port, args.super_args, actions, bind=not args.bind_any,
+                                         clean=args.clean_guest or args.pilot)
         controller.prepare(duration_s)
         if not args.stand_in:
             receipt["label"] = GUEST_LABEL % controller.identity["release"]
@@ -601,7 +624,9 @@ def main():
     parser.add_argument("--bind-any", action="store_true",
                         help="let lwfc_gw listen on every interface (default: only the guest address from the owner configuration)")
     parser.add_argument("--pilot", action="store_true",
-                        help="guest development run before registration: output to build/lwfc-dev/<run>/, labelled as a pilot")
+                        help="guest development run before registration: output to build/lwfc-dev/<run>/, labelled as a pilot; "
+                             "implies --clean-guest")
+    parser.add_argument("--clean-guest", action="store_true", help="remove /tmp/lwfc-<run>/ from the guest after its files are fetched")
     parser.add_argument("--duration-s", type=float, help="run shorter than registered (development only; recorded in run.json)")
     parser.add_argument("--no-check", action="store_true")
     args = parser.parse_args()
