@@ -1,6 +1,6 @@
-# LWFC portable core: LoadWise Factory Control
+# LWFC: LoadWise Factory Control
 
-This module is the portable C++17 core of LoadWise Factory Control (LWFC) for the Transfer Court factory. It holds the traffic manager, the three cell laws, the LWFC1 wire protocol and the journal. These headers make no OS calls. Every API takes the time as an explicit integer millisecond argument on one clock that the caller supplies. On QNX that clock is the guest's `CLOCK_MONOTONIC`. In the host stand-in it is the host's monotonic clock. In the tests it is simulated time. Values from different clocks are never subtracted.
+This module is LoadWise Factory Control (LWFC) for the Transfer Court factory. Its portable C++17 core holds the traffic manager, the three cell laws, the LWFC1 wire protocol and the journal. These headers make no OS calls. Every API takes the time as an explicit integer millisecond argument on one clock that the caller supplies. On QNX that clock is the guest's `CLOCK_MONOTONIC`. In the host stand-in it is the host's monotonic clock. In the tests it is simulated time. Values from different clocks are never subtracted. On QNX the core runs as a supervised set of five programs (see [QNX process set](#qnx-process-set)).
 
 What exists and what has been run:
 
@@ -9,8 +9,9 @@ What exists and what has been run:
 | Site model generated from the archived survey | `runtime/lwfc/gen_model.py` → `include/lwfc/site_model.inc` | Generated; `--check` passes |
 | Route admission identical to `runtime/square_dispatch.cpp` `judge()` | `include/lwfc/admission.hpp` | Host test reproduces all 186 archived replies bit for bit |
 | Traffic manager, cell laws, protocol, journal, replay | `include/lwfc/*.hpp` | Host tests pass on simulated time |
-| Host stand-in | `runtime/lwfc/lwfc_host.cpp` | Built on Windows (llvm-mingw); UDP smoke test passed on loopback |
-| QNX processes (`lwfc_super`, `lwfc_traffic`, `lwfc_cell`, `lwfc_gw`, `lwfc_statusd`) | not in this module | **Not implemented here.** `build_lwfc.py --qnx-target` exits with a TODO |
+| Host stand-in | `runtime/lwfc/lwfc_host.cpp` | Built on Windows (llvm-mingw); UDP smoke test and `lwfc_probe.py` passed on loopback |
+| Request logic of the QNX processes (IPC structures, sender authority, gateway, traffic and cell services, period statistics, respawn policy) | `include/lwfc/qnx/*.hpp` except `qnx.hpp` | Host tests pass, including the registered shift through the split logic, a door cell killed under a gate lease, and a traffic restart (simulated time) |
+| QNX processes `lwfc_super`, `lwfc_traffic`, `lwfc_cell`, `lwfc_gw`, `lwfc_statusd` | `runtime/lwfc/lwfc_*.cpp`, `include/lwfc/qnx/qnx.hpp` | Cross-compiled with the QNX SDP 8.0 `q++` (gcc 12.2.0) with `-Wall -Wextra`, no warnings. **Not yet run on the QNX guest** |
 
 The host stand-in and the in-process simulation are development and CI tools. Their output is never QNX evidence. The cell laws are discrete, factory-level interlocks. They do not replace or change the Gazebo-validated continuous laws in `shipping_door.cpp`, `freight_berth.cpp` or `factory_handoff.cpp`.
 
@@ -18,9 +19,12 @@ The host stand-in and the in-process simulation are development and CI tools. Th
 
 ```sh
 python runtime/lwfc/gen_model.py --check     # the committed site_model.inc matches the survey
-python runtime/lwfc/build_lwfc.py --host     # builds build/lwfc-host/{test_lwfc,lwfc_host}, runs the tests, writes build.json
+python runtime/lwfc/build_lwfc.py --host     # builds build/lwfc-host/{test_lwfc,test_lwfc_qnx,lwfc_host}, runs both tests, writes build.json
 build/lwfc-host/lwfc_host --run-id dev-1 --port 47210 --journal build/lwfc-host/dev.journal --record-inputs
 build/lwfc-host/lwfc_host --replay build/lwfc-host/dev.journal
+python runtime/lwfc/lwfc_probe.py --host 127.0.0.1 --port 47210 --run-id dev-1   # scripted LWFC1 conversation
+# inside the QNX SDP environment (qnxsdp-env.bat / qnxsdp-env.sh):
+python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64   # build/gcc_ntox86_64/lwfc/{5 ELFs, build.json}
 ```
 
 `build_lwfc.py` uses `CXX` when it is set. Otherwise it uses the pinned llvm-mingw `g++` on Windows, or `g++`/`clang++` on the PATH. The script writes the archived fixture to `build/lwfc-host/square_dispatch_fixture.txt` after it checks the study files against the digests in `native.json`. The receipt `build/lwfc-host/build.json` records the compiler, version, flags, the LF SHA-256 of each source, the SHA-256 of each output, the fixture digests and the test summary line.
@@ -170,3 +174,74 @@ Each step of every scenario checks these invariants:
 - No lease breach occurs.
 
 Every scenario also checks that orders keep completing, so a deadlock is detected.
+
+`tests/lwfc/test_lwfc_qnx.cpp` tests the request logic of the QNX processes on the host (simulated time, not QNX evidence): the IPC structures and their range checks, the sender authority matrix, the gateway's drops and replies, the period histograms, the respawn policy and the journal cut offsets. It also runs the registered 12-order shift through `tests/lwfc/split_core.hpp`, which connects the gateway, the traffic service and three cell services with copies of the real IPC structures and the same sender checks. The shift runs three ways: plain, with the door cell killed while a vehicle holds the gate lease and respawned 0.5 s later, and with `lwfc_traffic` restarted from its journal at 52 s. Each journal replays bit for bit.
+
+## QNX process set
+
+On the QNX 8.0 guest LWFC runs as five programs from one folder, for example `/tmp/lwfc-<run>/`, under their real names. `lwfc_super` starts the others.
+
+| Process | SCHED_RR | Channel and name | Role |
+| --- | --- | --- | --- |
+| `lwfc_super` | 30 | private channel | `posix_spawn` of the static table (`include/lwfc/qnx/supervision.hpp`) with explicit policy and priority, an empty signal mask, default dispositions and its own process group per child. `procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH)` with an event registered by `MsgRegisterEvent(SYSMGR_COID)` and made updateable, so the pulse carries the dead pid; `waitpid()` gives the status; a 100 ms timer pulse sweeps `waitpid()` as well. Respawn back-off 0.5 s, 1 s, then 2 s; OUT_OF_SERVICE after 3 deaths in 60 s; `kill -USR1` clears the latch. After every spawn and death it sends the roster (the pid of every role) to the `lwfc_traffic` it spawned, checked with `ConnectServerInfo()`. |
+| `lwfc_traffic` | 22 | `/dev/name/local/lwfc_traffic` | The traffic manager. 50 ms `SIGEV_PULSE` timer on `CLOCK_MONOTONIC`. Write-ahead journal `<run-dir>/traffic.journal`: every record is written before the reply it covers, and a batch with a W record is `fdatasync()`ed first (`--sync w`, the default). On start it recovers the journal and cuts a torn tail. Input records are on by default, so the journal replays on the host (`lwfc_host --replay`). |
+| `lwfc_cell <name>` | 20 (door_f, lift_w), 18 (conveyor_b) | `/dev/name/local/lwfc_cell_<name>` | One binary; the law is chosen by argv. 20 ms pulse timer; the law's watchdog commands HOLD and reports FAULT/STALE_OBS after more than 250 ms without an observation. A reporter thread sends the cell state to `lwfc_traffic` under `TimerTimeout(10 ms)` after every release and at once after a state change; the reply carries the demand and the gateway pid. |
+| `lwfc_gw` | 15 | no channel | The only networked process. It binds the UDP port, then locks its abilities (with `-U` it continues as that user). It forwards VOBS and OP to `lwfc_traffic` and COBS to the cell, each under `TimerTimeout(10 ms)`, and returns the owner's reply as ROUTE/VCMD, CCMD or OPACK. When an owner times out, refuses or is gone it sends nothing (the plant's lease runs out) and skips that owner for 50 ms. STATUS once a second. |
+| `lwfc_statusd` | 10 (base) | `/dev/lwfc/{fleet,cells,orders}` 0444, `/dev/lwfc/control` 0200 | Resource manager. Its channel has no fixed priority, so each request runs at the client's priority. Reads take a fresh text from `lwfc_traffic`; writes are parsed with the OP parser and forwarded. A malformed or rejected line fails the write with EINVAL; an unreachable `lwfc_traffic` fails it with EAGAIN. |
+
+Rules every process follows:
+
+- **IPC.** Requests are the fixed-size structures of `include/lwfc/qnx/msg.hpp`, with types above `_IO_MAX`. A server accepts a request only when the received and the sent lengths equal the structure size, the header is valid and the sender's pid is the one the roster registered for that role. Otherwise it answers `MsgError` with EBADMSG, EPERM, EINVAL or ENOSYS. Only the parent may send the roster. A cell accepts COBS only from the gateway pid that `lwfc_traffic` names. `_IO_CONNECT` from `name_open()` is answered EOK.
+- **Channels.** The server channels are created by the process itself (`ChannelCreate` + `dispatch_create_channel` + `name_attach`) with `_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT`. A `_PULSE_CODE_DISCONNECT` releases the client's server connection with `ConnectDetach(scoid)`. `_NTO_CHF_UNBLOCK` is deliberately not set: a client whose `TimerTimeout` expires while REPLY-blocked is released by the kernel at once, so a stopped server cannot hold a control client past its timeout. This is the same choice `runtime/governord.cpp` makes. The pulse handler still answers `_PULSE_CODE_UNBLOCK`. Timer pulses carry a random cookie, and a pulse with another value is counted and ignored.
+- **Clients.** Every `MsgSend` is preceded by `TimerTimeout` on the SEND and REPLY states. The timeouts are 10 ms for the gateway and the cells, and 50 ms for the supervisor's roster and the resource manager. A connection whose server is gone is reopened by name on the next call.
+- **Privileges.** After setup each process calls `mlockall()`, which the QNX 8.0 library reference documents as a no-op because all memory stays locked. It then locks its abilities. With `-U uid[:gid]` (passed on by `lwfc_super`) it denies and locks every non-root ability except CHANNEL_CONNECT and continues as that user. Without `-U` it stays root, denies and locks every root ability except PROT_EXEC, MAP_FIXED and CHANNEL_CONNECT, and reports `abilities=root_locked`. `lwfc_super` keeps root and denies and locks 24 root abilities it never uses; the change is not inherited by its children. `--no-lockdown` (on `lwfc_super`, passed to every child) turns this off for diagnosis only.
+- **Logs.** Each process registers its own slog2 buffer set `lwfc` with one buffer named after its role (`super`, `traffic`, `door_f`, `lift_w`, `conveyor_b`, `gw`, `statusd`). On the supervisor's stdout, which the children share, each process prints one line per event, written with a single `write()`:
+
+  ```
+  LWFC1 <SUPER|TRAFFIC|CELL|GW|STATUSD> <guest_ms> <EVENT> <name> <pid> <detail>
+  ```
+
+  `guest_ms` is the guest's `CLOCK_MONOTONIC` in ms. `detail` is one token of comma-separated `key=value` pairs. The events are:
+  - `lwfc_super`: START, LOCKDOWN, SPAWN, SPAWN_FAILED, DEATH, OUT_OF_SERVICE, RESET, ROSTER, STOP, EXIT, END, ERROR.
+  - The services: READY, STATS (every 10 s and at stop), ERROR and ORPHANED.
+  - `lwfc_traffic` also prints ROSTER, CELL_LOST and OP.
+  - Each cell also prints STATE, TRAFFIC_LOST and TRAFFIC_BACK.
+  - `lwfc_gw` also prints OWNER_LOST and OWNER_BACK.
+
+  A service ends by itself (ORPHANED) when its parent is gone.
+- **Period statistics.** `lwfc_traffic` and each cell measure the interval between timer releases and the work time per release with `ClockCycles()` (SYSPAGE `cycles_per_sec`). They report p50, p95, min and max of the interval, the work p50, p95 and max, and the overruns. An overrun is an interval longer than 1.5 periods. A percentile is the upper edge of a 10 µs interval bin or a 2 µs work bin. Clients report MsgSend round trips the same way. The figures appear in the STATS lines and in `/dev/lwfc/cells`.
+- **A lost cell.** When the roster shows that a cell's process is gone, `lwfc_traffic` feeds `cell_report(UNKNOWN)` for that cell at once. It uses the ordinary input, which is journalled as an I record and replays bit for bit. Vehicles that lease the cell's guarded edge therefore hold at the next tick. The host split-shift test measured 40 ms of simulated time. The respawned cell adopts the current demand from its first report reply.
+
+### Starting the set on the guest
+
+1. Build inside the SDP environment: `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64`. Copy the five ELFs from `build/gcc_ntox86_64/lwfc/` to `/tmp/lwfc-<run>/` with the project's digest round trip. Compare them with `elf_sha256` in `build.json` and make them executable.
+2. Start, in the foreground of the session or with `nohup` (an ignored SIGHUP stays ignored):
+
+   ```sh
+   /tmp/lwfc-<run>/lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run> [--port 47210] [--bind <address>] [-U <uid>:<gid>] [--duration-s <s>]
+   ```
+
+3. Expected lines, in this order for `lwfc_super`. The lines of the other processes interleave.
+
+   ```
+   LWFC1 SUPER <ms> START lwfc_super <pid> run=<run>,sched=RR30,priority_set=1,death_notify=1,death_errno=0,sweep_ms=100,record_inputs=1,sync=w,user=root
+   LWFC1 SUPER <ms> LOCKDOWN lwfc_super <pid> denied_root_abilities=24,result=0,mlockall_rc=0
+   LWFC1 SUPER <ms> SPAWN lwfc_traffic <pid> binary=lwfc_traffic,policy=RR,priority=22,attempt=1,pgroup=own
+   LWFC1 SUPER <ms> SPAWN lwfc_cell.door_f <pid> binary=lwfc_cell,policy=RR,priority=20,attempt=1,pgroup=own
+   LWFC1 SUPER <ms> SPAWN lwfc_cell.lift_w <pid> ...priority=20...
+   LWFC1 SUPER <ms> SPAWN lwfc_cell.conveyor_b <pid> ...priority=18...
+   LWFC1 SUPER <ms> SPAWN lwfc_gw <pid> ...priority=15...
+   LWFC1 SUPER <ms> SPAWN lwfc_statusd <pid> ...priority=10...
+   LWFC1 TRAFFIC <ms> READY lwfc_traffic <pid> sched=RR22,chid=<n>,period_ms=50,journal=/tmp/lwfc-<run>/traffic.journal,recovered_lines=0,recovery=COMPLETE,torn_tail_cut=0,incarnation=1,record_inputs=1,sync=w,mlockall_rc=0,abilities=root_locked,uid=0,parent=<super pid>
+   LWFC1 CELL <ms> READY lwfc_cell.door_f <pid> sched=RR20,chid=<n>,service=lwfc_cell_door_f,period_ms=20,watchdog_ms=250,mlockall_rc=0,abilities=root_locked,uid=0
+   LWFC1 GW <ms> READY lwfc_gw <pid> sched=RR15,udp_port=47210,bind=any,run=<run>,owner_timeout_ms=10,mlockall_rc=0,abilities=root_locked,uid=0
+   LWFC1 STATUSD <ms> READY lwfc_statusd <pid> sched=RR10,paths=/dev/lwfc/{fleet,cells,orders,control},timeout_ms=50,parent_watch=1,mlockall_rc=0,abilities=root_locked,uid=0
+   LWFC1 SUPER <ms> ROSTER lwfc_traffic <pid> generation=<n>,incarnation=1,lost_cells=0
+   LWFC1 TRAFFIC <ms> ROSTER lwfc_traffic <pid> generation=<n>,door_f=<pid>,lift_w=<pid>,conveyor_b=<pid>,gw=<pid>,statusd=<pid>,lost=0
+   LWFC1 CELL <ms> TRAFFIC_BACK lwfc_cell.door_f <pid> traffic_pid=<pid>          (one per cell: the first report was answered)
+   LWFC1 TRAFFIC|CELL|GW <ms> STATS ...                                            (every 10 s)
+   ```
+
+4. Look at it on the guest: `pidin -P lwfc_super` (names, priorities, RECEIVE states), `pidin -p lwfc_traffic abilities`, `ls -l /dev/lwfc /dev/name/local`, `cat /dev/lwfc/fleet /dev/lwfc/cells /dev/lwfc/orders`, `echo ESTOP > /dev/lwfc/control`, `echo RESUME > /dev/lwfc/control`, `slog2info -b lwfc`.
+5. From the host: `python runtime/lwfc/lwfc_probe.py --host <guest address> --port 47210 --run-id <run>`. It should print `PROBE PASS`. The probe is not the plant: the vehicles stand still at home.
+6. Fault drills: `kill -9 <pid>` of a cell, of `lwfc_traffic` or of `lwfc_gw` should print DEATH with `status=signal:9`, then SPAWN after `backoff_ms`. A new `lwfc_traffic` prints READY with `recovered_lines` greater than 0. A new `lwfc_gw` needs a fresh HELLO from the plant, because pairing is per process. `kill -STOP <traffic pid>; sleep 2; kill -CONT <traffic pid>` stalls the traffic manager: the gateway's and the cells' requests time out after 10 ms, and the plant's leases run out. Three kills of one process within 60 s print OUT_OF_SERVICE; `kill -USR1 <super pid>` prints RESET and respawns it. `kill <super pid>` stops the set in reverse order and prints STOP, EXIT and END lines.
