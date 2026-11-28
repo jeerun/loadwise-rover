@@ -7,6 +7,7 @@ import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedRelease} from "./published_release.mjs";
 
 const [python,chrome,entry,override] = process.argv.slice(2);
 const check = ["--check","--check-public"].includes(python);
@@ -17,6 +18,10 @@ const out = override || resolve("results/endurance-review/factory-square/rack-sl
 const json = async file => JSON.parse(await readFile(file,"utf8"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const pageHash = sha(await readFile(app));
+// A stored online receipt describes the published release: check it against that release's record.
+// The pages in this checkout are covered by the offline and loopback-staged receipts.
+const release = python==="--check-public" ? await publishedRelease() : null;
+const appHash = release ? release.application("submission/Fleet-Orders.html") : pageHash;
 const routeReport = await json("results/endurance-v2/square-dispatch/report.json");
 const graphFile="results/endurance-v2/shipping-loaded-turn/loaded-turn.png", graph=await readFile(graphFile);
 const catalogFile="sim/shipping_f_cartons.json", catalog=await json(catalogFile);
@@ -71,13 +76,17 @@ function checkMassPair(label,id){
 
 async function verify(proof) {
   assert.equal(proof.schema,"loadwise-rack-slot-browser/2");
-  assert.equal(proof.page_sha256,pageHash);
+  assert.equal(proof.page_sha256,appHash);
   assert.equal(proof.cargo_manifest_sha256,catalogSha);
   assert.deepEqual(proof.exceptions,[]);
   if(remote) {
-    assert.equal(proof.served.offline,pageHash);
-    assert.equal(proof.served.manifest_fleet,pageHash);
+    assert.equal(proof.served.offline,appHash);
+    assert.equal(proof.served.manifest_fleet,appHash);
     assert.equal(proof.served.wrapper.application_html_sha256,proof.served.manifest_file);
+    if(release){
+      assert.equal(new URL(proof.source).origin,release.origin,"Online receipt from another site");
+      assert.equal(proof.served.manifest_file,release.manifestFile("submission/Fleet-Orders.html"));
+    }
   }
   for (const [name,[width,height]] of Object.entries(sizes)) {
     const v=proof.views[name];
@@ -155,6 +164,7 @@ async function verify(proof) {
 }
 
 if(check) {
+  if(release){release.observedBy(join(out,"browser.json"));await release.drift("submission/Fleet-Orders.html");}
   await verify(await json(join(out,"browser.json")));
   console.log("PASS recorded Shipping F rack actions, re-slot, export and independent route");
 } else {

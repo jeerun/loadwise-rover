@@ -8,6 +8,7 @@ import {gunzipSync} from "node:zlib";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedRelease} from "./published_release.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const [python, chrome, target, destination] = process.argv.slice(2);
@@ -20,6 +21,11 @@ const remote = python === "--check-public" || /^https?:\/\//.test(target || "");
 const directory = destination || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
 const [desk, filmedMap] = await Promise.all([filename, baseline].map(name => readFile(source(name))));
 const deskHash = sha(desk), baselineHash = sha(filmedMap);
+// A stored online receipt describes the published release: check it against that release's record.
+// The pages in this checkout are covered by the offline and loopback-staged receipts.
+const release = python === "--check-public" ? await publishedRelease() : null;
+const appHash = release ? release.application(filename) : deskHash;
+const mapHash = release ? release.application(baseline) : baselineHash;
 // Online maps share the current driver; the original offline pallet map remains the film source.
 const pilotSource = name => readFile(source("operator_ui/static/" + name));
 const recordedPilot = gunzipSync(await pilotSource("square_pilot.34fd60e.js.gz")).toString("utf8");
@@ -249,7 +255,7 @@ function checkHandoffs(trial, mobile) {
 
 function checkLog(log, history, inventory) {
   assert.equal(log.schema,'loadwise-shift-log/1');
-  assert.equal(log.source_map_sha256,baselineHash);
+  assert.equal(log.source_map_sha256,mapHash);
   assert.equal(log.clock,'browser_simulation_seconds');
   assert.deepEqual(log.station_inventory,inventory);
   assert.equal(log.orders.length,history.length);
@@ -269,8 +275,8 @@ function checkLog(log, history, inventory) {
 
 async function verify(record) {
   assert.equal(record.schema, "loadwise-fleet-first-order/1");
-  assert.equal(record.page_sha256, deskHash);
-  assert.equal(record.baseline_sha256, baselineHash);
+  assert.equal(record.page_sha256, appHash);
+  assert.equal(record.baseline_sha256, mapHash);
   assert.deepEqual(record.exceptions, []);
   const intro = record.intro;
   assert.equal(intro.wordmark, "LoadWise Rover");
@@ -294,7 +300,7 @@ async function verify(record) {
   assert.equal(sha(opening), record.images["desktop-intro.jpg"]);
   assert.deepEqual(jpegSize(opening), [1440,900]);
   if (remote) {
-    assert.equal(record.served?.application_html_sha256, deskHash);
+    assert.equal(record.served?.application_html_sha256, appHash);
     assert.equal(record.web_entry.control, "deliverySend");
     assert.ok(record.web_entry.requests > 0);
     assert.deepEqual(record.web_entry.optional_downloads, []);
@@ -307,17 +313,27 @@ async function verify(record) {
       assert.ok(documentRoutes(new URL('Pallet-Fleet.html',transport.requested_url).href).includes(transport.baseline_url));
       assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
       assert.equal(transport.loader.application_html_sha256, transport.manifest_wrapper_sha256);
-      const signed = applyPublishedMapEdits(transport.map_edits_base64), application = await readFile(source(filename));
-      const end = signed.indexOf("</body>"), size = application.length - signed.length;
-      assert.ok(end >= 0 && size > 0);
-      const extension = application.subarray(end,end+size);
+      if (release) assert.equal(transport.manifest_wrapper_sha256, release.manifestFile(filename));
+      const signed = applyPublishedMapEdits(transport.map_edits_base64), end = signed.indexOf("</body>");
+      assert.ok(end >= 0);
+      // A published release is rebuilt from the extension its receipt stored; the checkout's page may be newer.
+      let extension;
+      if (release) {
+        assert.ok(transport.gzip_base64, "A release-bound receipt must store the served extension");
+        extension = gunzipSync(Buffer.from(transport.gzip_base64,"base64"));
+      } else {
+        const application = await readFile(source(filename)), size = application.length - signed.length;
+        assert.ok(size > 0);
+        extension = application.subarray(end,end+size);
+      }
       assert.equal(transport.extension_sha256, sha(extension));
-      assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),deskHash,
-        "The recorded base, hooks and controls must reproduce the entire current map");
+      assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),appHash,
+        release ? "The recorded base, hooks and controls must reproduce the published map"
+          : "The recorded base, hooks and controls must reproduce the entire current map");
       const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
-      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", deskHash)
+      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
         .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded);
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
@@ -431,6 +447,10 @@ async function verify(record) {
 }
 
 if (python?.startsWith("--check")) {
+  if (release) {
+    release.observedBy(path.join(directory, "browser.json"));
+    for (const page of [filename, baseline]) await release.drift(page);
+  }
   await verify(await readJson(path.join(directory, "browser.json")));
   console.log("PASS first-order desktop/phone visits, two recorded QNX routes and one clicked rack address per visit");
   process.exit(0);

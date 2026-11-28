@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 import {observePracticeFrame} from "./practice_shutter.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedRelease} from "./published_release.mjs";
 
 const [python,browser,target,output]=process.argv.slice(2);
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -152,8 +153,19 @@ async function verify(record,expected,edition){
 }
 if(python==="--check"||python==="--check-offline"){
   const editions=python==='--check'?["before","offline","online"]:["before","offline"];
+  // The online edition describes the published release, so it is checked against that release's record.
+  // The offline edition covers the page in this checkout.
+  const release=python==='--check'?await publishedRelease():null;
+  if(release){
+    assert.equal(publicOrigin,release.origin,'Judge site differs from the release record');
+    release.observedBy(join(root,'online','check.json'));
+    await release.drift('submission/Fleet-Orders.html');
+  }
   for(const n of editions){const directory=join(root,n);const record=JSON.parse(await readFile(join(directory,"check.json")));
-    await verify({...record,directory},n==="before"?archivedDigest:pageHash,n);
+    const expected=n==="before"?archivedDigest:n==="online"?release.application('submission/Fleet-Orders.html'):pageHash;
+    await verify({...record,directory},expected,n);
+    if(n==='online')for(const [key,file] of [['entry','submission/Fleet-Orders.html'],['shortcut','submission/Factory-Square.html']])
+      assert.equal(record.network[key].manifest_file,release.manifestFile(file),'Published manifest entry for '+file);
     if(n==='offline')await assert.rejects(()=>verify({...record,directory},pageHash,'online'),/Live public source/);}
   console.log("PASS verified driving views:",editions.join(', '));process.exit(0);
 }

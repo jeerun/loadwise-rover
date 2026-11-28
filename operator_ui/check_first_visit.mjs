@@ -5,6 +5,7 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedRelease} from "./published_release.mjs";
 
 const [python, chrome, entry, customOut] = process.argv.slice(2);
 const check = python === "--check" || python === "--check-public";
@@ -55,21 +56,28 @@ function verifySample(sample, key) {
 
 const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
 const mapHash = sha(await readFile("submission/Fleet-Orders.html"));
+// A stored online receipt describes the published release: check it against that release's record.
+// The pages in this checkout are covered by the offline and loopback-staged receipts.
+const release = python === "--check-public" ? await publishedRelease() : null;
+const expected = release ? {entry:release.application("index.html"), pair:release.application("submission/Twin-Mobile-Pick.html"),
+  map:release.application("submission/Fleet-Orders.html"), landing:release.manifestFile("index.html"),
+  film:release.application(filmFile)} : {entry:entryHash, pair:pairHash, map:mapHash, landing:entryHash, film:null};
 async function verify(r) {
   assert.equal(r.schema, schema);
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
-  assert.equal(r.landing_application_sha256, entryHash);
-  assert.equal(r.paired_application_sha256, pairHash);
-  assert.equal(r.map_application_sha256, mapHash);
-  assert.equal(r.manifest_landing_sha256, entryHash);
-  assert.equal(r.public_pair_identity.application_html_sha256,pairHash);
+  if (release) assert.equal(new URL(r.source).origin, release.origin, "Online receipt from another site");
+  assert.equal(r.landing_application_sha256, expected.entry);
+  assert.equal(r.paired_application_sha256, expected.pair);
+  assert.equal(r.map_application_sha256, expected.map);
+  assert.equal(r.manifest_landing_sha256, expected.landing);
+  assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
   assert.ok(r.tour_bookmark.visible);
   assert.match(r.tour_bookmark.destination,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
   assert.match(r.showroom_url,/\/showroom(?:\.html)?#shipping$/);
   assert.equal(r.film.file, filmFile);
-  assert.equal(r.film.sha256, sha(await readFile(filmFile)));
+  assert.equal(r.film.sha256, expected.film ?? sha(await readFile(filmFile)));
   assert.ok(r.film.duration_s > 0 && r.film.played_s > 0 && r.film.paused);
   assert.equal(r.film.poster, suite + "/native-offset/review.jpg");
   assert.ok(r.film.plays_inline && r.film.controls && r.film.name.trim());
@@ -114,8 +122,12 @@ async function verify(r) {
   }
 }
 if(check){
+  if(release){
+    release.observedBy(join(out,"browser.json"));
+    for(const page of ["index.html","submission/Fleet-Orders.html","submission/Twin-Mobile-Pick.html"])await release.drift(page);
+  }
   await verify(await json(join(out,"browser.json")));
-  console.log("PASS saved map-first dispatch, optional replay, film and screenshots");
+  console.log("PASS saved map-first dispatch, optional replay, film and screenshots"+(release?" (published release "+release.repository_revision.slice(0,12)+")":""));
   process.exit(0);
 }
 assert.ok(python && chrome && /^https?:\/\//.test(entry),"PYTHON CHROME STAGED_LOOPBACK_OR_PUBLIC_ORIGIN [OUT], or --check[-public] [OUT]");

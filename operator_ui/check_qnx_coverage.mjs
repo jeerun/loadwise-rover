@@ -7,6 +7,7 @@ import {pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedRelease} from "./published_release.mjs";
 
 const [python,chrome,url,output]=process.argv.slice(2);
 const checking=python==="--check"||python==="--check-public";
@@ -14,19 +15,27 @@ const remote=python==="--check-public"||url?.startsWith("https://");
 const page="submission/QNX-Coverage.html";
 const target=url||pathToFileURL(resolve(page)).href;
 const pageData=await readFile(page);
-const hasShippingPick=pageData.includes('id="item-shipping-pick"');
-const hasForklift=pageData.includes('id="item-shipping-forklift"');
-const hasMatrix=pageData.includes('id="item-shipping-pallet-matrix"');
-const hasRoller=pageData.includes('id="item-rail-roller-zones"');
-const hasWest=pageData.includes('id="item-west-freight-transfer"');
+const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
+const sourceJSON=async path=>JSON.parse(await readFile(path,"utf8"));
+// A stored online receipt describes the published release. Its edition, page and fleet identities come
+// from that release's record, not from the page in this checkout, which the offline receipt covers.
+const release=python==="--check-public"?await publishedRelease():null;
+const publishedReceipt=release&&resolve("results/endurance-review/factory-square/online",release.publication.qnx_coverage_evidence);
+const published=release&&await sourceJSON(publishedReceipt);
+const section=key=>Boolean(published?.views?.desktop?.[key]);
+const hasShippingPick=release?section("shipping_pick"):pageData.includes('id="item-shipping-pick"');
+const hasForklift=release?section("shipping_forklift"):pageData.includes('id="item-shipping-forklift"');
+const hasMatrix=release?section("pallet_rack"):pageData.includes('id="item-shipping-pallet-matrix"');
+const hasRoller=release?section("roller_zones"):pageData.includes('id="item-rail-roller-zones"');
+const hasWest=release?section("west_transfer"):pageData.includes('id="item-west-freight-transfer"');
 const fleet=hasMatrix?"submission/Pallet-Fleet.html":"submission/Fleet-Dispatch.html";
 const edition=hasWest?"/west-transfer":hasRoller?"/roller-zones":hasMatrix?"/pallet-rack":hasForklift?"/shipping-forklift":hasShippingPick?"/shipping-pick":"";
 const dir=resolve(output||("results/endurance-review/factory-square/"+(remote?"online/":"")+"qnx-coverage"+edition));
-const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
-const pageHash=sha(pageData),fleetHash=sha(await readFile(fleet));
+if(release)assert.equal(join(dir,"browser.json"),publishedReceipt,"The published edition's receipt");
+const pageHash=release?release.application(page):sha(pageData);
+const fleetHash=release?release.application(fleet):sha(await readFile(fleet));
 const labels=[["desktop",1440,900],["phone",390,844]];
 const receiptPath=join(dir,"browser.json");
-const sourceJSON=async path=>JSON.parse(await readFile(path,"utf8"));
 
 async function verify(r){
   assert.equal(r.schema,"loadwise-qnx-coverage-browser/1");
@@ -34,6 +43,7 @@ async function verify(r){
   assert.equal(r.fleet_sha256,fleetHash);
   if(remote){
     assert.match(r.source,/^https:\/\/.+\/submission\/QNX-Coverage\.html$/);
+    if(release)assert.equal(new URL(r.source).origin,release.origin,"Online receipt from another site");
     assert.equal(r.application_html_sha256,pageHash);
     assert.match(r.served_page_sha256,/^[a-f0-9]{64}$/);
   }else assert.equal(r.source,page);
@@ -123,11 +133,16 @@ async function verify(r){
     const values=(row.measurement.replaceAll(",","").match(/\d+(?:\.\d+)?/g)||[]).map(Number);
     for(const v of expected)assert.ok(values.includes(v),id+" is missing measured value "+v);
   }
+  const revised=[];
   for(const [path,digest] of Object.entries(r.sources)){
     assert.ok(!path.includes("..")&&/^(results|docs|runtime|sim|route_net|gazebo_bridge)\//.test(path),path);
     const content=(await readFile(path,"utf8")).replaceAll("\r\n","\n");
+    // The published page cites the sources of its own revision. A source revised since then is reported;
+    // python -m scripts.check_public_release --history compares every citation with that revision.
+    if(release&&sha(content)!==digest){revised.push(path);continue;}
     assert.equal(sha(content),digest,path);
   }
+  if(revised.length)console.log(`NOTE ${revised.length} of ${Object.keys(r.sources).length} sources cited by the published page were revised after it: ${revised.join(", ")}`);
   for(const [label,width] of labels){
     const v=r.views[label];assert.equal(v.width,width);assert.equal(v.fits,true);
     assert.deepEqual(v.opened_groups,r.groups);assert.equal(v.evidence_open,true,label+" evidence disclosure");
@@ -137,6 +152,7 @@ async function verify(r){
   }
 }
 if(checking){
+  if(release){release.observedBy(receiptPath);for(const file of [page,fleet])await release.drift(file);}
   await verify(JSON.parse(await readFile(receiptPath)));
 }else{
   assert.ok(python&&chrome,"Usage: PYTHON CHROME [URL] [OUT], --check or --check-public");

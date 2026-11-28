@@ -1,0 +1,35 @@
+{
+  "schema": "loadwise-public-release/1",
+  "url": "https://loadwise-factory-drive.biggersole5.chatgpt.site",
+  "status": "Stale. These digests are what the online receipts read from the hosted site; the newest of them were recorded on 2026-11-27. The repository pages have changed since then and have not been deployed. The hosted site is to be replaced by the GitHub Pages build of main (.github/workflows/pages.yml).",
+  "publication_record": "publication.json",
+  "publication_note": "publication.json is version 14, released 2026-11-25. Later Sites releases were deployed without a new publication record (docs/STATUS.md names Release 29). The Fleet-Orders, entrance, Twin-Mobile-Pick and Pallet-Fleet digests below are what the receipts in observed_by read from the live /manifest.json and from the served pages, committed on 2026-11-27 in 3029662 and 84ce9fe. The manifest file itself was not archived. The QNX-Coverage receipt that publication.json cites was recorded under version 14 (8cdc15d, 2026-11-25); its page digest equals QNX-Coverage.html at the repository revision below.",
+  "repository_revision": "9211cd06cae1a145fb3c6358729fd6cac4490c95",
+  "repository_revision_basis": "Each application digest equals the SHA-256 of the same path at this commit (git show <revision>:<path>). index.html is operator_ui/static/factory_entry.html with LF line endings. Reproduce with python -m scripts.check_public_release --history in a clone that has this commit.",
+  "applications": {
+    "index.html": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a",
+    "submission/Fleet-Orders.html": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+    "submission/Paired-Pickup.mp4": "9d06ed0418780f584cfb5ddefbc1e3dce9e23d6bf49a23622812bd96bd234da5",
+    "submission/Pallet-Fleet.html": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+    "submission/QNX-Coverage.html": "2e72eca7123603a77fa69df36c59a89676633f3878794bee19338f3ac891abfd",
+    "submission/Twin-Mobile-Pick.html": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126"
+  },
+  "application_sources": {
+    "index.html": "operator_ui/static/factory_entry.html"
+  },
+  "manifest_observed": {
+    "fleet_orders_application_sha256": "a5a9f346e2d2f76b69dcad48aaaa1e42994f3879c5a888ce1c8682d87aaa564a",
+    "files": {
+      "index.html": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a",
+      "submission/Factory-Square.html": "416780cc9f82f01a270a6d56f322d87345a00b471811234a04370163da8c293c",
+      "submission/Fleet-Orders.html": "c6b13e50153fb0833c8a980141c175db94d1c7a7da847fed086c6a0c1769d9e6"
+    }
+  },
+  "observed_by": {
+    "results/endurance-review/twin-mobile-pick/first-visit/online/browser.json": "node operator_ui/check_first_visit.mjs --check-public",
+    "results/endurance-review/factory-square/usability/online/browser.json": "node operator_ui/check_pallet_quick.mjs --check-public",
+    "results/endurance-review/factory-square/rack-slot-orders/online/browser.json": "node operator_ui/check_rack_slot_desk.mjs --check-public",
+    "results/endurance-review/factory-square/practice-visibility/online/check.json": "node operator_ui/check_practice_visibility.mjs --check",
+    "results/endurance-review/factory-square/online/qnx-coverage/pallet-rack/browser.json": "node operator_ui/check_qnx_coverage.mjs --check-public"
+  }
+}
