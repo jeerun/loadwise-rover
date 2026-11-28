@@ -43,6 +43,8 @@ python -m gazebo_bridge.check_square_dispatch --check --negative
 python -m runtime.west_dock_intake --check --negative
 ```
 
+## Explore the factory
+
 **Why lower the forks before turning?** In two independent runs, the same modeled truck carried a 12 kg carton on a 4 kg pallet and requested the same turn at 1.50 s. The QNX guest granted the low-fork run immediately. In the high-fork run, it commanded zero speed while the mast lowered and granted the turn at 13.72 s. The truck finished upright in both runs on the level pad. [Native decisions and Gazebo measurements](results/endurance-v2/shipping-loaded-turn/README.md#when-qnx-granted-the-turn) · [Wheel loads and command timeline](results/endurance-v2/shipping-loaded-turn/loaded-turn.png)
 
 **Run a factory shift.** Choose **Dispatch five jobs**, then select a robot on the map. An amber ring marks it. The strip below the map shows where it is going, how many simulation seconds remain or which vehicle it is waiting for. On arrival, use that same strip to place the load or choose the next destination. **Lift two pallets** starts two forklift orders. A separate Gazebo recording shows the native QNX 8.0 controller raising two independent 33 kg pallets and holding one bay when its load is displaced. [Operate the fleet](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html) · [Inspect the measured lifts](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Twin-Lifts.html)
