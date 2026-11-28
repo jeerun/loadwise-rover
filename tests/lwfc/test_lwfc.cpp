@@ -489,6 +489,27 @@ static void test_recovery() {
     CHECK(applied == 39 && !t.recovery_error().empty(), "recovery stops at a torn record: " << applied << " " << t.recovery_error());
 }
 
+// Regression: the fault-base orders of results/lwfc/shift-f.json with a traffic restart. Without DETOUR_CANCEL a restart
+// between 15.5 s and 28 s left FL1 waiting for CV1, whose eviction detour target (infeed) CV2 had meanwhile taken by
+// returning home (22 of 111 restart times from 5 s to 60 s deadlocked; found by the host stand-in run of traffic-kill).
+static void test_detour_target_taken() {
+    int cancelled = 0;
+    for (Ms restart : {Ms(15500), Ms(18000), Ms(20500), Ms(23000), Ms(25500), Ms(28000)}) {
+        Scenario s;
+        s.name = "detour-target-taken";
+        s.conveyor_cases = {0};
+        s.ops = {{0, "ORDER F01 dispatch shipping case"}, {1000, "ORDER F02 conveyor dispatch case"},
+                 {2000, "ORDER F03 packing shipping pallet"}, {3000, "ORDER F04 storage packing pallet"}};
+        s.restart_at = restart;
+        s.end_ms = 500000;
+        Result r = run(s);
+        CHECK(r.all_done && r.violations == 0, "fault-base orders complete after a restart at " << restart << " ms: " << r.done << "/"
+                                                   << r.orders << " " << r.first_violation);
+        cancelled += count_records(r.journal, "DETOUR_CANCEL");
+    }
+    CHECK(cancelled > 0, "a detour whose target was taken was cancelled at least once");
+}
+
 static void test_replay() {
     for (Ms restart : {Ms(-1), Ms(52000)}) {
         Scenario s = shift_a();
@@ -668,6 +689,7 @@ int main(int argc, char** argv) {
     test_ops_and_forgery();
     test_shift();
     test_recovery();
+    test_detour_target_taken();
     test_replay();
     test_obstruction();
     test_door_fault();

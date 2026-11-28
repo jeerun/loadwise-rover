@@ -707,6 +707,13 @@ private:
         int c = cls(i);
         int holder = conflicting(i, c, stop, true);
         if (holder >= 0) {
+            // A detour whose target has since been taken by a stationary vehicle is abandoned: the vehicle is back
+            // under the normal rules (its order's stop or home, eviction, cycle breaking) in this same tick, instead of
+            // waiting for a vehicle that may never leave (found by the host end-to-end run after a traffic restart).
+            if (v.detour >= 0) {
+                record(now, 'D', {"DETOUR_CANCEL", site::fleet[i].id, site::nodes[v.detour].key, site::fleet[holder].id});
+                v.detour = -1;
+            }
             v.want = {stop};
             wait(v, std::string("ZONE_HELD_BY:") + site::fleet[holder].id, holder);
             return;
