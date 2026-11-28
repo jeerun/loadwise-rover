@@ -149,6 +149,8 @@ LWJ1 <seq> <ms> <W|D|I> <TYPE> [field ...] *<fnv1a32 of the text before " *">
 
 `seq` increases by one per record across restarts. `ms` is the traffic manager's clock.
 
+**Size and recovery time.** The journal is not rotated; it grows for the whole run and a respawned `lwfc_traffic` reads all of it. Measured on the QNX 8.0 VirtualBox guest (development pilots, guest `CLOCK_MONOTONIC`): the 600 s shift-a with input records wrote 59,112 lines and 4,691,973 bytes (about 7.8 kB/s, 28 MB per hour). With that journal in place, `lwfc_traffic` went from SPAWN to READY with all 59,112 lines recovered in 147 ms, and after a `kill -9` from SPAWN to READY with 59,257 lines in 92 ms (DEATH to READY 656 ms including the 0.5 s respawn back-off); the first `fdatasync` of the new incarnation took 52.9 ms. While it recovers, requests to it time out at the clients (10 ms) and the plant's leases run out, which is what a respawn does anyway. The bound we work to: one run of at most 3600 s (`run_shift.py` refuses longer shifts), i.e. about 28 MB of journal on a guest `/tmp` (`/data`) that had 49 MB free; recovery has been measured only up to the 4.7 MB of a 10-minute shift. A longer service life needs a checkpoint and segment rotation, which is not implemented.
+
 | Class | Types | Meaning |
 | --- | --- | --- |
 | W (write-ahead, recovered) | `BOOT <incarnation> <lines_applied>`, `ORDER <id> <from> <to> <load>`, `ASSIGN <id> <veh>`, `HELD <id> <reason>`, `PERMIT <id> <veh> <PICK\|PLACE>`, `PICKED <id> <veh> <station>`, `PLACED <id> <veh> <station>`, `DONE <id>`, `CLOSE <edge>`, `OPEN <edge>`, `ESTOP`, `RESUME`, `LIFT_UP <count>` | Must be durable before the replies they cover are sent |
@@ -205,7 +207,10 @@ Rules every process follows:
 - **IPC.** Requests are the fixed-size structures of `include/lwfc/qnx/msg.hpp`, with types above `_IO_MAX`. A server accepts a request only when the received and the sent lengths equal the structure size, the header is valid and the sender's pid is the one the roster registered for that role. Otherwise it answers `MsgError` with EBADMSG, EPERM, EINVAL or ENOSYS. Only the parent may send the roster. A cell accepts COBS only from the gateway pid that `lwfc_traffic` names. `_IO_CONNECT` from `name_open()` is answered EOK.
 - **Channels.** The server channels are created by the process itself (`ChannelCreate` + `dispatch_create_channel` + `name_attach`) with `_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT`. A `_PULSE_CODE_DISCONNECT` releases the client's server connection with `ConnectDetach(scoid)`. `_NTO_CHF_UNBLOCK` is deliberately not set: a client whose `TimerTimeout` expires while REPLY-blocked is released by the kernel at once, so a stopped server cannot hold a control client past its timeout. This is the same choice `runtime/governord.cpp` makes. The pulse handler still answers `_PULSE_CODE_UNBLOCK`. Timer pulses carry a random cookie, and a pulse with another value is counted and ignored.
 - **Clients.** Every `MsgSend` is preceded by `TimerTimeout` on the SEND and REPLY states. The timeouts are 10 ms for the gateway and the cells, and 50 ms for the supervisor's roster and the resource manager. A connection whose server is gone is reopened by name on the next call.
-- **Privileges.** After setup each process calls `mlockall()`, which the QNX 8.0 library reference documents as a no-op because all memory stays locked. It then locks its abilities. With `-U uid[:gid]` (passed on by `lwfc_super`) it denies and locks every non-root ability except CHANNEL_CONNECT and continues as that user. Without `-U` it stays root, denies and locks every root ability except PROT_EXEC, MAP_FIXED and CHANNEL_CONNECT, and reports `abilities=root_locked`. `lwfc_super` keeps root and denies and locks 24 root abilities it never uses; the change is not inherited by its children. `--no-lockdown` (on `lwfc_super`, passed to every child) turns this off for diagnosis only.
+- **Server authentication.** `/dev/name/local` is open to any local process, so a name proves nothing. `lwfc_super` pins the exact pid it spawned before it sends the roster. Every other client (the cells' reporters, the gateway's owners, the resource manager) accepts a server only when its parent is the client's own parent, i.e. when `lwfc_super` spawned it; the parent is read with `DCMD_PROC_INFO` on `/proc/<pid>/ctl` (same user, so no XPROCESS ability is needed). Anything else is refused with EACCES before a request is sent, noted in slog2 and counted (`untrusted=`). On the guest, a `lwfc_traffic` started by hand while the real one was latched OUT_OF_SERVICE held the name and was refused by all five clients (pilot drill, see `results/lwfc/plan.json` pilots).
+- **Privileges.** After setup each process calls `mlockall()`, which the QNX 8.0 library reference documents as a no-op because all memory stays locked. It then locks its abilities. With `-U uid[:gid]` (passed on by `lwfc_super`) it replaces its supplementary groups with the one group, denies and locks every non-root ability except CHANNEL_CONNECT, PROT_EXEC and MAP_FIXED, and continues as that user (the `-U` path has not been run on the guest). Without `-U` it stays root, denies and locks every root ability except PROT_EXEC, MAP_FIXED and CHANNEL_CONNECT, and reports `abilities=root_locked`. `lwfc_super` keeps root and denies and locks the 23 root abilities it never uses (it keeps SETTYPEID: the System Security Guide says a process without it "may not even spawn a process"); the change is not inherited by its children. Respawns after this lockdown work on the guest (kill -9 drills). `--no-lockdown` (on `lwfc_super`, passed to every child) turns this off for diagnosis only.
+- **Supervisor start.** `lwfc_super` sets SIGCHLD to SIG_DFL without SA_NOCLDWAIT (an ignored SIGCHLD inherited from its parent would keep children from becoming zombies and blind `waitpid()`), refuses a `--port` outside 1..65535 before it spawns anything, and makes the shared stdout non-blocking: a reader that stops draining it cannot block a control loop, a line that does not fit is dropped and counted (`say_dropped=` in STATS, STOP and END lines), and slog2 keeps everything.
+- **Journal durability.** A failed `write()` of the journal, or a failed `fdatasync()` of a batch with a W record, makes `lwfc_traffic` exit (code 4) before it replies; `lwfc_super` respawns it and the new process recovers from what is on disk.
 - **Logs.** Each process registers its own slog2 buffer set `lwfc` with one buffer named after its role (`super`, `traffic`, `door_f`, `lift_w`, `conveyor_b`, `gw`, `statusd`). On the supervisor's stdout, which the children share, each process prints one line per event, written with a single `write()`:
 
   ```
@@ -229,7 +234,7 @@ Rules every process follows:
 2. Start, in the foreground of the session or with `nohup` (an ignored SIGHUP stays ignored):
 
    ```sh
-   /tmp/lwfc-<run>/lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run> [--port 47210] [--bind <address>] [-U <uid>:<gid>] [--duration-s <s>]
+   /tmp/lwfc-<run>/lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run> --run-dir /tmp/lwfc-<run> --port 47210 [--bind <guest address>] [-U <uid>:<gid>] [--duration-s <s>]
    ```
 
 3. Expected lines, in this order for `lwfc_super`. The lines of the other processes interleave.
@@ -291,7 +296,7 @@ python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift re
 - `stop_cont`: suspend and resume.
 - `door-cell-kill`: not applicable to the stand-in.
 
-`--owner-config` is the QNX guest mode. It was written without access to the guest, and its first use will be the orchestrator's first guest run. The steps:
+`--owner-config` is the QNX guest mode. It has been run against the QNX 8.0 guest as development pilots (`--pilot`, see the pilots in `results/lwfc/plan.json`); no registered guest run exists yet. The steps:
 
 1. It reads the guest address, account, port, identity and known_hosts only from the owner configuration, and never logs the address.
 2. It deploys `build/gcc_ntox86_64/lwfc/{lwfc_super,lwfc_traffic,lwfc_cell,lwfc_gw,lwfc_statusd}` into a fresh `/tmp/lwfc-<run>/` under their real names. It copies every file back and compares SHA-256 before anything runs.
@@ -303,13 +308,24 @@ python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift re
 
 Every captured guest text passes through a redaction of IPv4, IPv6 and e-mail addresses.
 
-**Contract the runner assumes from the QNX processes.** Agree on these or change the runner's defaults:
+### Runner and QNX process contract
 
-- `lwfc_super` accepts `--super-args`. The default is `--run-id {run} --dir {dir} --udp-port {port}`, and `lwfc_gw` listens on UDP port 47210 unless `--port` says otherwise.
-- `lwfc_statusd` provides `/dev/lwfc/control`. A write of an accepted line returns success, so the shell's exit status is 0. A rejected line returns an error.
-- `lwfc_traffic` writes its journal with input records (`TrafficConfig::record_inputs`) to a file named `*.journal` in the run directory, on the guest's `CLOCK_MONOTONIC`.
-- The slog2 buffer-set names start with `lwfc`.
-- `lwfc_cell` has the cell name as an argument, for example `lwfc_cell door_f`.
+One contract, kept in `runtime/lwfc/contract.py` and checked by `tests/test_lwfc_contract.py`, which reads the C++ sources and fails when the runner and the processes drift apart (`python -m unittest discover -s tests -p test_lwfc_contract.py`). Before it, the runner started `lwfc_super --dir … --udp-port …`, which `lwfc_super` rejects with exit 2 (QNX and evidence reviews).
+
+| Item | Value |
+| --- | --- |
+| Binaries | `lwfc_super lwfc_traffic lwfc_cell lwfc_gw lwfc_statusd`, deployed under these names into `/tmp/lwfc-<run>/` with a SHA-256 round trip and checked against `elf_sha256` of `build/gcc_ntox86_64/lwfc/build.json` (every binary must be listed) |
+| `lwfc_super` command line | `--run-id {run} --bin-dir {dir} --run-dir {dir} --port {port}` plus `--bind {bind}`; options with a value: `--run-id --bin-dir --run-dir --bind --port -U --sync --duration-s`; flags `--no-record-inputs --no-lockdown`; anything else prints the usage line and exits 2 |
+| Gateway address | `{bind}` is the guest's own address from the owner configuration, so `lwfc_gw` receives only on the host-only interface (`--bind-any` turns this off). The runner records only the template; a literal address in `--super-args` is refused |
+| UDP port | 47210 (`lwfc_super --port`, also `lwfc_gw`'s default); `lwfc_super` refuses a port outside 1..65535 |
+| Journal | `<run-dir>/traffic.journal`, input records on by default, times on the guest's `CLOCK_MONOTONIC`; fetched gzip-compressed as `controller/guest/traffic.journal.gz` |
+| slog2 | one buffer set `lwfc` per process, buffers `super traffic door_f lift_w conveyor_b gw statusd`; the runner keeps the `lwfc*` lines of `slog2info` |
+| `/dev/lwfc` | `fleet`, `cells`, `orders` (0444) and `control` (0200). `echo '<line>' > /dev/lwfc/control`: exit 0 when `lwfc_traffic` accepted the line; the write fails with EINVAL (shell exit 1) for a malformed or rejected line and with EAGAIN when `lwfc_traffic` did not answer within 50 ms |
+| Cells and roles | `lwfc_cell <door_f\|lift_w\|conveyor_b> --run-id …`; roles `lwfc_traffic lwfc_cell.door_f lwfc_cell.lift_w lwfc_cell.conveyor_b lwfc_gw lwfc_statusd` at SCHED_RR 22, 20, 20, 18, 15, 10, `lwfc_super` at 30 |
+| stdout | `LWFC1 <SUPER\|TRAFFIC\|CELL\|GW\|STATUSD> <guest_ms> <EVENT> <name> <pid> <detail>` on `lwfc_super`'s stdout, recorded as `controller/super.ndjson` with host receipt times |
+| Guest | the run is labelled QNX 8.0 only when `uname -s` is QNX and `uname -r` starts with 8.0 |
+
+Pilots: `--pilot` writes a guest development run to `build/lwfc-dev/<run>/` (ignored by git) and removes `/tmp/lwfc-<run>/` from the guest once its files are fetched (also after a failure, after the set is stopped and the journal saved). Registered guest runs go to `results/lwfc/<run>/`.
 
 Each run folder holds:
 

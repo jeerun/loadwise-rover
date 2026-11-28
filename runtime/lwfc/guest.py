@@ -7,8 +7,8 @@ through redact() before it is stored. The SSH options are those of gazebo_bridge
 
 deploy() copies each LWFC binary under its real name into a fresh /tmp/lwfc-<run>/ (umask 077), copies every one
 back and compares SHA-256 digests before anything runs, then makes them executable for the owner only.
-Python 3.12 standard library only. This module was written without access to the guest; its first use is the
-orchestrator's first guest run.
+Python 3.12 standard library only. It has been used against the QNX 8.0 guest for the development pilots listed in
+results/lwfc/plan.json.
 """
 import hashlib
 import ipaddress

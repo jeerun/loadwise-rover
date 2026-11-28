@@ -936,16 +936,18 @@ def check_fault(run):
 
 # ---- replay ------------------------------------------------------------------------------------------------------
 def replay_provenance(run):
-    """The host replay build must compile the same core sources (include/lwfc/*, LF SHA-256) as the controller that
-    wrote the journal: the QNX build receipt recorded in run.json for a guest run, the host build for the stand-in."""
+    """The host replay build must compile the same portable core sources (the files directly in include/lwfc/, LF
+    SHA-256) as the controller that wrote the journal: the QNX build receipt recorded in run.json for a guest run, the
+    host build for the stand-in. include/lwfc/qnx/ (process logic and QNX calls) is not part of the replay build."""
     receipt = HOST_BUILD / "build.json"
     if not receipt.is_file():
         return dict(ok=False, error="build/lwfc-host/build.json is missing")
-    host = {k: v for k, v in json.loads(receipt.read_text(encoding="utf-8")).get("source_sha256_lf", {}).items() if k.startswith("include/lwfc/")}
+    core = lambda k: k.startswith("include/lwfc/") and "/" not in k[len("include/lwfc/"):]
+    host = {k: v for k, v in json.loads(receipt.read_text(encoding="utf-8")).get("source_sha256_lf", {}).items() if core(k)}
     ctl = run.receipt.get("controller") or {}
     if run.receipt["mode"] == "host-stand-in":
         return dict(ok=True, controller="host stand-in built from build/lwfc-host/build.json", core_files=len(host))
-    guest = ctl.get("core_sources_sha256_lf")
+    guest = {k: v for k, v in (ctl.get("core_sources_sha256_lf") or {}).items() if core(k)}
     if not guest:
         return dict(ok=False, error="run.json records no core source digests of the deployed QNX build")
     differ = sorted(k for k in set(host) | set(guest) if host.get(k) != guest.get(k))

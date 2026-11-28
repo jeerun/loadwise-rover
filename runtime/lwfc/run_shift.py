@@ -7,7 +7,9 @@ Two controllers, never confused:
       after a round trip), starts lwfc_super over SSH, runs the host plant against lwfc_gw over UDP on the host-only
       network, writes the shift's operator lines into /dev/lwfc/control from a guest shell, takes /dev/lwfc and
       pidin snapshots, injects process faults by name (kill -9, kill -STOP/-CONT with pids read from pidin), then
-      fetches the guest journal and files and a filtered slog2info dump. Output: results/lwfc/<run>/.
+      fetches the guest journal and files and a filtered slog2info dump. Output: results/lwfc/<run>/ for a registered
+      run; with --pilot (a development run before registration) build/lwfc-dev/<run>/, and the guest folder is
+      removed afterwards. The command line of lwfc_super and the other agreed values: runtime/lwfc/contract.py.
   --stand-in   HOST STAND-IN: the same shift against build/lwfc-host/lwfc_host on loopback (one host process that
       runs the same portable core). Operator lines travel as LWFC1 OP frames; process faults are emulated on the
       stand-in process. Output: build/lwfc-runs/<run>/. Never QNX evidence.
@@ -52,8 +54,14 @@ FAULTS = ROOT / "results/lwfc/faults.json"
 STAND_IN_LABEL = "HOST STAND-IN: decisions by build/lwfc-host/lwfc_host, one host process on the host monotonic clock (NOT QNX)"
 GUEST_LABEL = "QNX %s guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC"
 SLOG2_LINE = re.compile(r"\s%s[A-Za-z0-9_]*\.[0-9]+\s" % contract.SLOG2_BUFFER_SET)
-# The core sources whose LF digests tie a guest build to the host build that replays its journal.
+# The portable core sources whose LF digests tie a guest build to the host build that replays its journal: the files
+# directly in include/lwfc/ (traffic, cells, protocol, journal, admission, site model). include/lwfc/qnx/ holds the QNX
+# process logic, which the host replay build (lwfc_host) does not compile.
 CORE_PREFIX = "include/lwfc/"
+
+
+def core_source(path):
+    return path.startswith(CORE_PREFIX) and "/" not in path[len(CORE_PREFIX):]
 
 
 def utc():
@@ -455,7 +463,7 @@ class GuestController:
             self.remove_remote()
         self.ctl.close()
         self.snap.close()
-        core = {k: v for k, v in self.build.get("source_sha256_lf", {}).items() if k.startswith(CORE_PREFIX)}
+        core = {k: v for k, v in self.build.get("source_sha256_lf", {}).items() if core_source(k)}
         return dict(kind="QNX guest", label=self.label, identity=self.identity, remote_dir=self.remote, binaries=self.binaries,
                     build_receipt=(self.bundle / "build.json").relative_to(ROOT).as_posix(), build_receipt_copy="controller/qnx-build.json",
                     build_receipt_sha256=self.build_sha256, core_sources_sha256_lf=core, super_pid=self.super_pid, super_ssh_exit=code,

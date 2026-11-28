@@ -24,7 +24,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from runtime.lwfc import gen_model  # noqa: E402
+from runtime.lwfc import contract, gen_model  # noqa: E402
 
 OUT = ROOT / "build/lwfc-host"
 STUDY = ROOT / "results/endurance-v2/square-dispatch"
@@ -33,7 +33,7 @@ HEADERS = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "include/lwfc")
 QNX_HEADERS = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "include/lwfc/qnx").glob("*") if p.is_file())
 TEST_SOURCES = ["tests/lwfc/test_lwfc.cpp", "tests/lwfc/plant_sim.hpp", "tests/lwfc/test_lwfc_qnx.cpp", "tests/lwfc/split_core.hpp"]
 HOST_SOURCES = ["runtime/lwfc/lwfc_host.cpp"]
-TOOLS = ["runtime/lwfc/gen_model.py", "runtime/lwfc/build_lwfc.py"]
+TOOLS = ["runtime/lwfc/gen_model.py", "runtime/lwfc/build_lwfc.py", "runtime/lwfc/contract.py"]
 # The QNX process set: binary -> (source, libraries). lwfc_cell is one binary for the three cells (law by argv).
 QNX_PROCESSES = {
     "lwfc_super": ("runtime/lwfc/lwfc_super.cpp", ["-lslog2"]),
@@ -182,8 +182,10 @@ def build_qnx(target):
         source_sha256_lf={name: lf_sha256(ROOT / name) for name in HEADERS + QNX_HEADERS + sources + TOOLS},
         elf_sha256={b: sha256(out / b) for b in QNX_PROCESSES},
         elf_bytes={b: (out / b).stat().st_size for b in QNX_PROCESSES},
-        guest_layout=dict(folder="/tmp/lwfc-<run>/", start="lwfc_super --run-id <run> --bin-dir /tmp/lwfc-<run>",
-                          journal="/tmp/lwfc-<run>/traffic.journal"))
+        guest_layout=dict(folder=contract.REMOTE_DIR.format(run="<run>") + "/",
+                          start="lwfc_super " + (contract.SUPER_ARGS + " " + contract.SUPER_BIND_ARGS).format(
+                              run="<run>", dir=contract.REMOTE_DIR.format(run="<run>"), port=contract.UDP_PORT, bind="<guest address>"),
+                          journal=contract.REMOTE_DIR.format(run="<run>") + "/" + contract.JOURNAL))
     (out / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
     for b in QNX_PROCESSES:
         print("%-14s %s" % (b, receipt["elf_sha256"][b]))
