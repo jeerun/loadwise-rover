@@ -826,6 +826,73 @@ static void test_breach_protects_position() {
     CHECK(done, "after RESUME SC1 re-syncs where it is and the order completes");
 }
 
+// Regression (review of lwfc/integrated, finding 2): a breach INTO a corridor granted earlier. CV1 drives under GO on
+// outbound_approach e_turn ef_gate ship; SC1 is then put, stationary, at a node of that corridor. The breach blocked
+// only new grants, so CV1 kept its GO and drove into SC1 (minimum disc gap -1.46 m). Now, in the observation that
+// records the breach, every lease that conflicts with SC1's observed position is cut before it (or the holder gets
+// STOP when its own position conflicts), and the holder is held until SC1 has re-synced after RESUME.
+static void test_breach_into_lease() {
+    Core core("lwfc-sim", 0, TrafficConfig{});
+    core.start(0);
+    sim::Plant plant(&core);
+    plant.hello(0);
+    const int sc1 = vehicle_index("SC1"), cv1 = vehicle_index("CV1");
+    const Geometry& g = geometry();
+    Ms injected = -1, breached = -1;
+    int target = -1, conflicts = 0;
+    double min_gap = 1e9;
+    bool done = false;
+    std::string cv1_at_breach, first_conflict;
+    for (Ms now = 20; now <= 200000 && !done; now += 20) {
+        const Traffic& t = core.traffic();
+        if (now == 1000) plant.op(now, "ORDER T1 dispatch shipping case");
+        if (injected < 0 && t.permit(cv1).motion == Motion::GO && plant.vehicle(cv1).v > 0.5 && t.vehicle(cv1).zones.size() >= 3) {
+            const auto& z = t.vehicle(cv1).zones;
+            for (std::size_t k = 2; k < z.size() && target < 0; ++k)
+                if (z[k] < N) target = z[k];
+            if (target >= 0) {
+                auto& p = plant.vehicle(sc1);
+                p.node = target;
+                p.next = -1;
+                p.dist = 0;
+                p.v = 0;
+                injected = now;
+            }
+        }
+        if (breached >= 0 && now == breached + 10000) plant.op(now, "RESUME");
+        plant.step(now);
+        const auto& b = t.vehicle(sc1);
+        if (b.breach) {
+            if (breached < 0) { breached = now; cv1_at_breach = t.permit(cv1).reason; }
+            std::vector<int> at = b.edge < 0 ? std::vector<int>{b.node} : std::vector<int>{N + b.edge, b.node, other_end(b.edge, b.node)};
+            for (int u = 0; u < V; ++u) {
+                if (u == sc1 || t.permit(u).motion == Motion::STOP) continue;
+                for (int w : t.vehicle(u).zones)
+                    for (int a : at)
+                        if (g.conflict(site::fleet[u].cls, w, site::fleet[sc1].cls, a)) {
+                            if (!conflicts++) first_conflict = "t=" + std::to_string(now) + " " + site::fleet[u].id + " " +
+                                                               name(t.permit(u).motion) + " leases " + zone_name(w);
+                        }
+            }
+        }
+        const auto &pa = plant.vehicle(cv1), &pb = plant.vehicle(sc1);
+        min_gap = std::min(min_gap, std::hypot(pa.x - pb.x, pa.y - pb.y) - site::disc_radius_m[pa.cls] - site::disc_radius_m[pb.cls]);
+        done = !t.orders().empty() && t.orders()[0].state == OrderState::DONE;
+    }
+    std::cout << "breach-into-lease: SC1 put at " << (target >= 0 ? site::nodes[target].key : "-") << " at " << injected
+              << " ms, breach at " << breached << " ms, CV1 then " << cv1_at_breach << "; min disc gap " << min_gap << " m; INTRUDED "
+              << count_records(plant.journal(), "INTRUDED") << ", INTRUSION_CLEAR " << count_records(plant.journal(), "INTRUSION_CLEAR")
+              << std::endl;
+    CHECK(injected >= 0 && breached >= injected, "SC1 put inside CV1's GO corridor is a lease breach");
+    CHECK(cv1_at_breach == "ZONE_INTRUDED:SC1", "CV1 is held in the same observation that records the breach: " << cv1_at_breach);
+    CHECK(conflicts == 0, "while SC1 is breached only a STOP permit may lease a zone conflicting with its observed position: "
+                              << conflicts << " " << first_conflict);
+    CHECK(min_gap >= -0.1, "the vehicles never overlap: min disc gap " << min_gap);
+    CHECK(count_records(plant.journal(), "INTRUDED") >= 1 && count_records(plant.journal(), "INTRUSION_CLEAR") >= 1,
+          "the intrusion and its end are recorded");
+    CHECK(done, "after RESUME SC1 re-syncs, CV1 is released and the order completes");
+}
+
 // Regression (review of lwfc/integrated, finding 1): random stream 3089 (no conveyor pickups, no restart). Traffic
 // demanded CLOSE after 3 s idle and OPEN again 40 ms later; door_f locked open on the reading taken before the plant
 // executed the CLOSE, CV2 got GO on ef_gate with the door at 0.98 and closing, the door then faulted and the stream
@@ -1052,6 +1119,7 @@ int main(int argc, char** argv) {
     test_livelock_streams();
     test_conveyor_drop();
     test_breach_protects_position();
+    test_breach_into_lease();
     test_door_reversal_stream();
     test_second_sender();
     test_random_streams();

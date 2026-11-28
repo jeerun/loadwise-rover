@@ -98,6 +98,8 @@ public:
         int wait_for = -1;
         std::vector<int> want;   // zones of the route this vehicle is waiting for (eviction avoids them)
         bool reserving = false;  // this tick: refused only by a door or lift interlock; its want is reserved
+        std::uint32_t intruders = 0;  // breached vehicles observed inside this vehicle's lease (bit per vehicle)
+        bool intrusion_stop = false;  // an intruder conflicts with this vehicle's own position: STOP, not HOLD
         Permit permit;
     };
 
@@ -275,12 +277,24 @@ public:
                 (o.step == Step::PLACE && v.permit.task == TaskCmd::PLACE && f.task == TaskState::PLACING))
                 o.started = true;
         }
-        if (v.breach) { protect(v); return; }  // a breached vehicle keeps every zone it has been observed in
+        if (v.breach) {  // a breached vehicle keeps every zone it has been observed in
+            protect(v);
+            if (intrusion(now, f.veh)) refresh_permits(now);
+            return;
+        }
         if (!v.synced) return;
         int zone = f.node < 0 ? -1 : f.edge < 0 ? f.node : N + f.edge;
         auto it = zone < 0 ? v.zones.end() : std::find(v.zones.begin(), v.zones.end(), zone);
-        if (it == v.zones.end()) { breach(now, f.veh, f.node < 0 ? "UNLOCATED" : "OUTSIDE_LEASE"); return; }
-        if (f.edge >= 0 && it != v.zones.begin() && *(it - 1) != f.node) { breach(now, f.veh, "WRONG_DIRECTION"); return; }
+        if (it == v.zones.end()) {
+            breach(now, f.veh, f.node < 0 ? "UNLOCATED" : "OUTSIDE_LEASE");
+            if (intrusion(now, f.veh)) refresh_permits(now);
+            return;
+        }
+        if (f.edge >= 0 && it != v.zones.begin() && *(it - 1) != f.node) {
+            breach(now, f.veh, "WRONG_DIRECTION");
+            if (intrusion(now, f.veh)) refresh_permits(now);
+            return;
+        }
         v.zones.erase(v.zones.begin(), it);  // release every zone behind the reported position
     }
 
@@ -609,7 +623,71 @@ private:
         record(now, 'D', {"RESYNC", site::fleet[veh].id, site::nodes[v.node].key, v.edge >= 0 ? site::edges[v.edge].key : "-",
                           std::to_string(v.route_version)});
         for (int z : v.zones)
-            if (conflicting(veh, cls(veh), z, false) >= 0) { breach(now, veh, "RESYNC_CONFLICT"); return; }
+            if (conflicting(veh, cls(veh), z, false) >= 0) {
+                breach(now, veh, "RESYNC_CONFLICT");
+                intrusion(now, veh);  // the permits follow in this tick's refresh_permits()
+                return;
+            }
+    }
+
+    // A breached vehicle b observed where another vehicle u holds a lease. Grants made after the breach avoid b's
+    // observed zones (protect(), conflicting(), avoiding()); a lease granted before it is cut here, at once: u's
+    // corridor ends at the last node before its first zone that conflicts with b's observed position, as close_edge()
+    // cuts a corridor at a closure, and u is held (HOLD ZONE_INTRUDED:<b>) until every intruder has re-synced. When
+    // b's position conflicts with u's own position (its node, or its edge and the edge's far node), nothing can be cut
+    // and u gets STOP. Before this rule a breach into an active GO corridor did not stop the corridor's holder
+    // (review of lwfc/integrated, finding 2: minimum disc gap -1.46 m). Returns true when a lease or a hold changed.
+    bool intrusion(Ms now, int b) {
+        const Geometry& g = geometry();
+        const std::vector<int> at = occupied(vehicles_[b]);
+        bool changed = false;
+        for (int u = 0; u < V; ++u) {
+            Vehicle& w = vehicles_[u];
+            if (u == b || !w.synced || w.breach || w.zones.empty()) continue;
+            auto hit = [&](int z) {
+                for (int a : at)
+                    if (g.conflict(cls(u), z, cls(b), a)) return true;
+                return false;
+            };
+            std::size_t k = 0;
+            while (k < w.zones.size() && !hit(w.zones[k])) ++k;
+            if (k == w.zones.size()) continue;
+            const std::size_t own = w.zones[0] < N ? 1 : 2;  // its position: the node, or the edge and its far node
+            const bool stop = k < own;
+            const bool known = (w.intruders >> b) & 1u;
+            if (stop && known && w.intrusion_stop) continue;  // already stopped for this intruder; nothing to cut
+            std::string cut = "-";
+            if (!stop) {
+                std::size_t j = k - 1;
+                while (w.zones[j] >= N) --j;  // zones alternate node and edge; zones[own - 1] is a node
+                w.zones.erase(w.zones.begin() + std::ptrdiff_t(j) + 1, w.zones.end());
+                w.end = w.zones[j];
+                cut = site::nodes[w.end].key;
+            }
+            w.intruders |= 1u << b;
+            w.intrusion_stop = w.intrusion_stop || stop;
+            record(now, 'D', {"INTRUDED", site::fleet[u].id, site::fleet[b].id, stop ? "STOP" : "HOLD", cut});
+            changed = true;
+        }
+        return changed;
+    }
+    // An intrusion ends when the intruder is trusted again (re-synced after RESUME, not breached).
+    void clear_intrusions(Ms now) {
+        for (int u = 0; u < V; ++u) {
+            Vehicle& w = vehicles_[u];
+            if (!w.intruders) continue;
+            for (int b = 0; b < V; ++b)
+                if (((w.intruders >> b) & 1u) && vehicles_[b].synced && !vehicles_[b].breach) w.intruders &= ~(1u << b);
+            if (!w.intruders) {
+                w.intrusion_stop = false;
+                record(now, 'D', {"INTRUSION_CLEAR", site::fleet[u].id});
+            }
+        }
+    }
+    int first_intruder(const Vehicle& w) const {
+        for (int b = 0; b < V; ++b)
+            if ((w.intruders >> b) & 1u) return b;
+        return -1;
     }
 
     // ---- steps --------------------------------------------------------------------------------------------------
@@ -655,7 +733,7 @@ private:
             double best_d = 0;
             for (int i = 0; i < V; ++i) {
                 const Vehicle& v = vehicles_[i];
-                if (v.order >= 0 || v.stale || v.breach || !at_rest(v) || !compatible(cls(i), o.from, o.to, o.load)) continue;
+                if (v.order >= 0 || v.stale || v.breach || v.intruders || !at_rest(v) || !compatible(cls(i), o.from, o.to, o.load)) continue;
                 int age = int(std::min<Ms>(now - v.last_obs, 60000));
                 adm::Request r{cls(i), rest_node(v), o.from, door ? 1 : 0, age, closed_};
                 double d = 0;
@@ -714,7 +792,7 @@ private:
         for (int i : priority()) {
             Vehicle& v = vehicles_[i];
             v.want.clear();
-            if (!at_rest(v) || v.stale || v.breach) continue;
+            if (!at_rest(v) || v.stale || v.breach || v.intruders) continue;
             int here = rest_node(v), stop = stop_of(i);
             if (stop == here) { wait(v, handling_here(i) != TaskCmd::NONE ? "HANDLING" : "IDLE", -1); continue; }
             // An idle vehicle returning home yields while its home is the stop of a vehicle with an order (it would
@@ -993,6 +1071,7 @@ private:
 
     void refresh_permits(Ms now) {
         now_ = now;
+        clear_intrusions(now);
         for (int i = 0; i < V; ++i) {
             Vehicle& v = vehicles_[i];
             Permit p;
@@ -1000,6 +1079,9 @@ private:
             else if (v.breach) p = Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, "LEASE_BREACH:" + v.breach_reason, v.route_version, TaskCmd::NONE};
             else if (!v.synced) p = hold_permit(v, v.seen ? "RESYNC" : "UNLOCATED");
             else if (!all_synced_) p = hold_permit(v, "RESYNC");
+            else if (v.intruders)
+                p = Permit{v.intrusion_stop ? Motion::STOP : Motion::HOLD, -1, 0, cfg_.permit_valid_ms,
+                           std::string("ZONE_INTRUDED:") + site::fleet[first_intruder(v)].id, v.route_version, TaskCmd::NONE};
             else if (v.stale) p = hold_permit(v, "STALE_OBS");
             else if (!at_rest(v)) {
                 // Moving, or reported within 0.05 m of the corridor end but still rolling: keep the GO to that node.
