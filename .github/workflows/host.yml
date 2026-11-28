@@ -68,6 +68,7 @@ jobs:
       - name: Build and test the C++ governor, route controller and host runtime
         run: |
           python -m unittest -v scripts.test_check_repo_hygiene
+          python -m unittest -v scripts.test_verify_pages_site
           python scripts/host.py preflight
           make test
           make build/route_governor

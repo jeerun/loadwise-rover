@@ -1,0 +1,96 @@
+name: Public judge site
+# Builds the public site from the package that python -m scripts.stage_judge_site stages, and deploys it
+# to GitHub Pages under the project path (https://<owner>.github.io/loadwise-rover/).
+# Every job is skipped while the repository is private. Nothing here changes a repository setting: Pages
+# must be enabled with "GitHub Actions" as its source before the first deployment can succeed.
+# A manual run on another branch builds and checks the site without deploying it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # Never cancel a deployment that has started; a newer push waits for it.
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    name: stage and check the public site
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stage the public site from this commit
+        run: |
+          python -m scripts.stage_judge_site
+          python -m scripts.stage_judge_site --check
+      - name: Check the staged files and their relative links under the project path
+        run: |
+          python -m unittest -v scripts.test_verify_pages_site
+          python -m scripts.verify_pages_site --dist build/judge-online/dist
+          python -m scripts.verify_pages_site --serve-local --receipt build/judge-online/loopback-verification.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/judge-online/dist
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify:
+    name: verify the deployed site against the staged manifest
+    needs: deploy
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: build/pages-artifact
+      - name: Compare every deployed file with the staged manifest
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          mkdir -p build/judge-online/dist
+          tar -xf build/pages-artifact/artifact.tar -C build/judge-online/dist
+          # The CDN can serve the previous deployment for a short time after deploy-pages returns.
+          for attempt in 1 2 3 4 5; do
+            if python -m scripts.verify_pages_site "$PAGE_URL" --receipt build/pages-verification.json; then exit 0; fi
+            echo "attempt $attempt did not match; retrying in 60 s"
+            sleep 60
+          done
+          exit 1
+      - name: Keep the verification record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-verification-${{ github.run_attempt }}
+          path: build/pages-verification.json
+          if-no-files-found: ignore
+          retention-days: 30
