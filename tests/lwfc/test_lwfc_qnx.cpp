@@ -147,8 +147,31 @@ static void test_gateway() {
     w = gw.accept(0, "LWFC1  VOBS", "p1");
     CHECK(w.action == ipc::Gateway::Action::NONE && gw.drops().at("FRAMING") == 1, "bad framing is dropped");
     hello.site16 = site::site_sha256_16;
-    for (int k = 0; k < 10; ++k) gw.accept(0, frame(hello), "q" + std::to_string(k));
-    CHECK(gw.paired_senders().size() == ipc::Gateway::kMaxPeers && gw.drops().at("PEER_LIMIT") == 3, "at most 8 paired senders");
+    // One plant per run: while p1 is heard from, another sender's HELLO is refused and it never gets a VCMD.
+    for (int k = 0; k < 10; ++k) gw.accept(100 * k, frame(hello), "q" + std::to_string(k));
+    CHECK(gw.paired_senders() == std::vector<std::string>{"p1"} && gw.drops().count("FOREIGN_SENDER") && gw.drops().at("FOREIGN_SENDER") == 10,
+          "a second sender cannot pair while the plant is heard from");
+    vobs.run = "run-a";
+    vobs.seq = 6;
+    w = gw.accept(1000, frame(vobs), "q3");
+    CHECK(w.action == ipc::Gateway::Action::NONE && gw.drops().at("UNPAIRED") == 2, "the refused sender's VOBS is dropped");
+    w = gw.accept(1000, frame(vobs), "p1");
+    CHECK(w.action == ipc::Gateway::Action::VEHICLE, "the paired plant continues");
+    // The plant restarts on a new socket: after 2 s of silence from p1 the new socket pairs; p1 is then foreign.
+    w = gw.accept(2900, frame(hello), "p9");
+    CHECK(w.action == ipc::Gateway::Action::NONE, "takeover refused 1.9 s after the plant was last heard");
+    w = gw.accept(3000, frame(hello), "p9");
+    CHECK(w.action == ipc::Gateway::Action::REPLY && gw.paired_senders() == std::vector<std::string>{"p9"} &&
+              gw.pairing().takeovers() == 1, "a silent plant is replaced after 2 s");
+    w = gw.accept(3000, frame(vobs), "p1");
+    CHECK(w.action == ipc::Gateway::Action::NONE, "the old socket is no longer paired");
+    w = gw.accept(3500, frame(hello), "p1");
+    CHECK(w.action == ipc::Gateway::Action::NONE, "p1 cannot take back the session while p9 is heard from");
+    {  // a fresh gateway paired with p1 for the reply tests below
+        ipc::Gateway g2("run-a", 4242);
+        g2.accept(0, frame(hello), "p1");
+        gw = g2;
+    }
 
     // Owner replies become frames; ROUTE goes out for a new version and again after 1 s.
     vobs.run = "run-a";

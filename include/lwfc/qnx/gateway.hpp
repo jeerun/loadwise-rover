@@ -19,7 +19,6 @@ namespace ipc {
 
 class Gateway {
 public:
-    static constexpr std::size_t kMaxPeers = 8;
     enum class Action { NONE, REPLY, VEHICLE, CELL, OP };
     struct Work {
         Action action = Action::NONE;
@@ -35,21 +34,16 @@ public:
     Gateway(std::string run, long long pid) : run_(std::move(run)), pid_(pid) {}
 
     Work accept(Ms now, std::string_view datagram, const std::string& sender) {
-        (void)now;
         Work w;
         proto::Frame f;
         proto::Error err = proto::parse(datagram, f);
         if (err != proto::Error::NONE) return drop(w, proto::error_name(err));
         if (f.run != run_) return drop(w, "UNKNOWN_RUN");
-        auto it = peers_.find(sender);
         if (f.type == proto::Type::HELLO) {
             if (f.site16 != site::site_sha256_16) return drop(w, "WRONG_SITE");
-            if (it == peers_.end()) {
-                if (peers_.size() >= kMaxPeers) return drop(w, "PEER_LIMIT");
-                it = peers_.emplace(sender, Peer{}).first;
-            }
-            it->second = Peer{};
-            it->second.paired = true;
+            // One plant per run (proto::Pairing): another sender cannot pair while the paired plant is heard from.
+            if (!pairing_.hello(now, sender)) return drop(w, "FOREIGN_SENDER");
+            peer_ = Peer{};
             proto::Frame r;
             r.type = proto::Type::READY;
             r.run = run_;
@@ -59,8 +53,9 @@ public:
             return w;
         }
         if (f.type != proto::Type::VOBS && f.type != proto::Type::COBS && f.type != proto::Type::OP) return drop(w, "WRONG_DIRECTION");
-        if (it == peers_.end() || !it->second.paired) return drop(w, "UNPAIRED");
-        if (!it->second.gate.accept(f.seq)) return drop(w, "SEQUENCE");
+        if (!pairing_.is_paired(sender)) return drop(w, "UNPAIRED");
+        if (!peer_.gate.accept(f.seq)) return drop(w, "SEQUENCE");
+        pairing_.heard(now);
         w.sender = sender;
         w.seq = f.seq;
         if (f.type == proto::Type::VOBS) {
@@ -81,9 +76,8 @@ public:
     // The owner's reply to a VOBS: the ROUTE frame when the version is new to this sender or 1 s old, then the VCMD.
     std::vector<std::string> vehicle_reply(Ms now, const Work& w, const VehObsReply& r) {
         std::vector<std::string> out;
-        auto it = peers_.find(w.sender);
-        if (it == peers_.end() || w.veh < 0 || w.veh >= V) return out;
-        Peer& peer = it->second;
+        if (!pairing_.is_paired(w.sender) || w.veh < 0 || w.veh >= V) return out;
+        Peer& peer = peer_;
         if (r.motion < 0 || r.motion >= Names<Motion>::count || r.task_cmd < 0 || r.task_cmd >= Names<TaskCmd>::count ||
             r.end_node < -1 || r.end_node >= N || r.route_len < 0 || r.route_len > int(kMaxRoute) || !terminated(r.reason)) {
             ++drops_["BAD_OWNER_REPLY"];
@@ -172,12 +166,12 @@ public:
         return proto::format(s);
     }
 
+    // The paired plant (at most one); STATUS goes only to it.
     std::vector<std::string> paired_senders() const {
-        std::vector<std::string> out;
-        for (const auto& kv : peers_)
-            if (kv.second.paired) out.push_back(kv.first);
-        return out;
+        if (pairing_.paired().empty()) return {};
+        return {pairing_.paired()};
     }
+    const proto::Pairing& pairing() const { return pairing_; }
     const std::map<std::string, std::uint64_t>& drops() const { return drops_; }
     std::uint64_t dropped() const {
         std::uint64_t n = 0;
@@ -188,7 +182,6 @@ public:
 
 private:
     struct Peer {
-        bool paired = false;
         proto::SeqGate gate;
         std::array<std::uint32_t, V> route_sent{};
         std::array<Ms, V> route_at{};
@@ -208,7 +201,8 @@ private:
 
     std::string run_;
     long long pid_;
-    std::map<std::string, Peer> peers_;
+    proto::Pairing pairing_;
+    Peer peer_;
     std::map<std::string, std::uint64_t> drops_;
 };
 

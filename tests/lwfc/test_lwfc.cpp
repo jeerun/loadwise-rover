@@ -510,6 +510,32 @@ static void test_detour_target_taken() {
     CHECK(cancelled > 0, "a detour whose target was taken was cancelled at least once");
 }
 
+// Regression (safety finding 3): a second UDP sender that knew the run id paired with HELLO and moved CV1's lease with a
+// false VOBS. Now the HELLO is refused while the paired plant is heard from, and CV1's lease is unchanged.
+static void test_second_sender() {
+    Core core("lwfc-sim", 0);
+    core.start(0);
+    sim::Plant plant(&core);
+    plant.hello(0);
+    int cv1 = vehicle_index("CV1");
+    bool tried = false;
+    for (Ms now = 20; now <= 30000 && !tried; now += 20) {
+        if (now == 1000) plant.op(now, "ORDER T1 dispatch shipping case");
+        plant.step(now);
+        const Traffic& t = core.traffic();
+        if (t.vehicle(cv1).zones.size() > 3 && t.permit(cv1).motion == Motion::GO) {
+            auto before = t.vehicle(cv1).zones;
+            auto ready = core.handle(now, std::string("LWFC1 HELLO lwfc-sim ") + site::site_sha256_16, "intruder");
+            auto r = core.handle(now, "LWFC1 VOBS lwfc-sim 999999 CV1 ship - 0 46.3 1.5 0 0 case MOVING", "intruder");
+            CHECK(ready.empty() && r.empty(), "the second sender gets neither READY nor VCMD");
+            CHECK(t.vehicle(cv1).zones == before && !t.vehicle(cv1).breach, "CV1's lease is unchanged");
+            CHECK(core.drops().count("FOREIGN_SENDER") && core.drops().at("FOREIGN_SENDER") == 1 && core.drops().count("UNPAIRED") && core.drops().at("UNPAIRED") == 1, "drops counted by reason");
+            tried = true;
+        }
+    }
+    CHECK(tried, "the spoof was attempted under a GO");
+}
+
 static void test_replay() {
     for (Ms restart : {Ms(-1), Ms(52000)}) {
         Scenario s = shift_a();
@@ -656,6 +682,10 @@ static void test_ops_and_forgery() {
     CHECK(core.drops().at("UNPAIRED") == 2 && core.drops().at("SEQUENCE") == 1 && core.drops().at("WRONG_SITE") == 1 &&
               core.drops().at("UNKNOWN_RUN") == 1 && core.drops().at("WRONG_DIRECTION") == 1,
           "drops counted by reason");
+    CHECK(send("LWFC1 HELLO run-x 3a60e281ecc19627", "b").empty() && core.drops().count("FOREIGN_SENDER") && core.drops().at("FOREIGN_SENDER") == 1,
+          "a second sender cannot pair while the plant is heard from");
+    CHECK(core.handle(3000, "LWFC1 HELLO run-x 3a60e281ecc19627", "b").size() == 1 && core.pairing().takeovers() == 1,
+          "a plant on a new socket pairs once the old one has been silent for 2 s");
 
     // A plant that moves a vehicle without a permit is stopped with a lease breach.
     Core c2("run-z", 0);
@@ -690,6 +720,7 @@ int main(int argc, char** argv) {
     test_shift();
     test_recovery();
     test_detour_target_taken();
+    test_second_sender();
     test_replay();
     test_obstruction();
     test_door_fault();

@@ -8,15 +8,16 @@
 // under TimerTimeout(10 ms); the owner's reply comes back as ROUTE/VCMD, CCMD or OPACK with the request's seq.
 // The gateway never makes a permit itself: when an owner times out, refuses or is gone, nothing is sent and the
 // plant's lease runs out (the plant brakes). After a timeout the gateway skips that owner for 50 ms so one stalled
-// process cannot hold up the frames of the others. Once a second it asks lwfc_traffic for STATUS and sends it to
-// every paired sender.
+// process cannot hold up the frames of the others. Once a second it asks lwfc_traffic for STATUS and sends it to the
+// paired plant. One plant is paired per run (proto::Pairing): a HELLO from another sender is dropped as FOREIGN_SENDER
+// while the paired plant is heard from, and a plant that comes back on a new socket pairs again after 2 s of silence.
+// Only the paired plant's address is kept.
 //
 // stdout: LWFC1 GW <guest_ms> <READY|OWNER_LOST|OWNER_BACK|STATS|ERROR|STOP> lwfc_gw <pid> <detail>
 // slog2:  buffer set "lwfc", buffer "gw". Peer addresses are never printed or logged.
 #include "lwfc/qnx/gateway.hpp"
 #include "lwfc/qnx/qnx.hpp"
 
-#include <map>
 #include <string>
 
 #include <arpa/inet.h>
@@ -123,7 +124,8 @@ int main(int argc, char** argv) {
     Owner lift(ipc::cell_service_name(kLift), &to_cells, "lwfc_cell.lift_w");
     Owner conveyor(ipc::cell_service_name(kConveyor), &to_cells, "lwfc_cell.conveyor_b");
     Owner* cells[C] = {&door, &lift, &conveyor};
-    std::map<std::string, sockaddr_in> peers;  // addresses of senders the gateway accepted; bounded by its peer limit
+    std::string plant_key;                     // the paired plant's address key and address (one plant per run)
+    sockaddr_in plant_addr{};
     std::uint64_t rx = 0, tx = 0, tx_failed = 0, suppressed = 0;
 
     auto send_to = [&](const std::string& frame, const sockaddr_in& to) {
@@ -192,11 +194,7 @@ int main(int argc, char** argv) {
             m.to_cells = to_cells.summary();
             ipc::StatusReply r{};
             if (ask(traffic, &m, sizeof m, &r, sizeof r)) {
-                std::string frame = gw.status_frame(r);
-                for (const auto& key : gw.paired_senders()) {
-                    auto it = peers.find(key);
-                    if (it != peers.end()) send_to(frame, it->second);
-                }
+                if (!plant_key.empty() && plant_key == gw.pairing().paired()) send_to(gw.status_frame(r), plant_addr);
             }
         }
         if (now >= next_stats) {
@@ -225,7 +223,10 @@ int main(int argc, char** argv) {
             std::string key = std::to_string(ntohl(from.sin_addr.s_addr)) + ":" + std::to_string(ntohs(from.sin_port));
             ipc::Gateway::Work w = gw.accept(qnx::mono_ms(), std::string_view(data, std::size_t(n)), key);
             if (w.action == ipc::Gateway::Action::NONE) continue;
-            peers[key] = from;
+            if (key == gw.pairing().paired()) {
+                plant_key = key;
+                plant_addr = from;
+            }
             switch (w.action) {
             case ipc::Gateway::Action::REPLY:
                 send_to(w.reply, from);

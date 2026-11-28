@@ -35,12 +35,12 @@ public:
         proto::Error err = proto::parse(datagram, f);
         if (err != proto::Error::NONE) return drop(proto::error_name(err));
         if (f.run != run_) return drop("UNKNOWN_RUN");
-        Peer& peer = peers_[sender];
         if (f.type == proto::Type::HELLO) {
             if (f.site16 != site::site_sha256_16) return drop("WRONG_SITE");
-            peer.paired = true;
-            peer.gate = proto::SeqGate{};
-            peer.route_sent.fill(0);
+            // One plant per run (proto::Pairing): a HELLO from another sender is refused while the paired plant is
+            // heard from, so a second sender can never move a lease.
+            if (!pairing_.hello(now, sender)) return drop("FOREIGN_SENDER");
+            peer_ = Peer{};
             proto::Frame r;
             r.type = proto::Type::READY;
             r.run = run_;
@@ -48,8 +48,10 @@ public:
             return {proto::format(r)};
         }
         if (f.type != proto::Type::VOBS && f.type != proto::Type::COBS && f.type != proto::Type::OP) return drop("WRONG_DIRECTION");
-        if (!peer.paired) return drop("UNPAIRED");
+        if (!pairing_.is_paired(sender)) return drop("UNPAIRED");
+        Peer& peer = peer_;
         if (!peer.gate.accept(f.seq)) return drop("SEQUENCE");
+        pairing_.heard(now);
         std::vector<std::string> out;
         proto::Frame r;
         r.run = run_;
@@ -141,16 +143,14 @@ public:
         return n;
     }
     std::vector<std::string> paired_senders() const {
-        std::vector<std::string> out;
-        for (const auto& kv : peers_)
-            if (kv.second.paired) out.push_back(kv.first);
-        return out;
+        if (pairing_.paired().empty()) return {};
+        return {pairing_.paired()};
     }
+    const proto::Pairing& pairing() const { return pairing_; }
     const std::string& run() const { return run_; }
 
 private:
     struct Peer {
-        bool paired = false;
         proto::SeqGate gate;
         std::array<std::uint32_t, V> route_sent{};
         std::array<Ms, V> route_at{};
@@ -173,7 +173,8 @@ private:
     Traffic traffic_;
     std::array<CellLaw, C> cells_;
     int tick_ms_;
-    std::map<std::string, Peer> peers_;
+    proto::Pairing pairing_;
+    Peer peer_;
     std::map<std::string, std::uint64_t> drops_;
     struct Reported {
         CellState state = CellState::UNKNOWN;

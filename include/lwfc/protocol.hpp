@@ -382,5 +382,32 @@ struct SeqGate {
     }
 };
 
+// One plant per run. The first HELLO pairs its sender; a HELLO from another sender is refused (FOREIGN_SENDER) while
+// the paired plant has been heard from within kTakeoverSilenceMs, so a second sender that learnt the run id can never
+// report positions or move leases. A plant that restarts on a new socket pairs again once the old one has been silent
+// that long; by then every lease the old one held has expired at the plant (valid_ms is 300). Times are ms on the
+// controller's clock.
+class Pairing {
+public:
+    static constexpr std::int64_t kTakeoverSilenceMs = 2000;
+    // HELLO from sender at time now: true when the sender is (now) the paired plant.
+    bool hello(std::int64_t now, const std::string& sender) {
+        if (!paired_.empty() && sender != paired_ && now - heard_ < kTakeoverSilenceMs) return false;
+        if (!paired_.empty() && sender != paired_) ++takeovers_;
+        paired_ = sender;
+        heard_ = now;
+        return true;
+    }
+    bool is_paired(const std::string& sender) const { return !paired_.empty() && sender == paired_; }
+    void heard(std::int64_t now) { heard_ = now; }
+    const std::string& paired() const { return paired_; }
+    std::uint64_t takeovers() const { return takeovers_; }
+
+private:
+    std::string paired_;
+    std::int64_t heard_ = 0;
+    std::uint64_t takeovers_ = 0;
+};
+
 } // namespace proto
 } // namespace lwfc
