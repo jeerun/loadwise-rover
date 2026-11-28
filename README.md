@@ -206,10 +206,10 @@ The [four-corner witness deck](hardware/witness-deck/README.md) is a separate pr
 
 ## Start on Windows x64
 
-Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out the judging candidate. The repository's default branch is `main`. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
+Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out `main`, the repository's default branch, which carries the judging candidate. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
 
 ```powershell
-git clone --depth 1 --branch feat/endurance-cargo https://github.com/jeerun/loadwise-rover.git
+git clone --depth 1 --branch main https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
 .\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe runtime/build.py
