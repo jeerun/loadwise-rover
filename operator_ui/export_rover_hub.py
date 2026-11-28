@@ -57,6 +57,7 @@ MORE = (("Takeover-Replay.html", "Control takeover", "six native runs, 20 ms apa
         ("Chicane-Challenge.html", "Chicane challenge", "chase view of the chicane runs under QNX and host control"),
         ("Scout-Factory.html", "Scout with the earlier hands", "host control: pick, carry and place and the first loaded falls, before the hand guides"))
 RECEIPT = ROOT / "results/rover-site/browser.json"
+PAGE_LIMIT = 40 * 1024 * 1024
 
 
 def check(ok, message):
@@ -572,8 +573,9 @@ def isaac_trials(receipts):
     film = receipts.raw(directory + "QNX-Turn.mp4")
     check(capture["mode"] == "RECORDED REPLAY" and capture["physics_steps"] == 0
           and capture["movie_sha256"] == sha(film), "Recorded turn film differs from its receipt")
+    # The page plays the verified recording from its evidence folder rather than a base64 copy.
     return {"rows": rows, "photos": photos, "render": receipts.record("results/replay-cameras/render.json"),
-            "film": "data:video/mp4;base64," + base64.b64encode(film).decode("ascii")}
+            "film": "../" + directory + "QNX-Turn.mp4"}
 
 
 def results():
@@ -641,7 +643,10 @@ def render():
     template = (STATIC / "rover_hub.html").read_text(encoding="utf-8")
     check(sorted(re.findall(r"\{\{([A-Z]+)\}\}", template)) == sorted(values), "Template markers differ from the site parts")
     # One pass over the template: embedded pages are never rescanned for markers.
-    return re.sub(r"\{\{([A-Z]+)\}\}", lambda match: values[match.group(1)], template).encode("utf-8")
+    page = re.sub(r"\{\{([A-Z]+)\}\}", lambda match: values[match.group(1)], template).encode("utf-8")
+    # The recorded films load from results/. Keep the page far below GitHub's 50 MB warning and 100 MiB limit.
+    check(len(page) <= PAGE_LIMIT, f"The single-page site grew to {len(page):,} bytes; link heavy media instead of embedding it")
+    return page
 
 
 def browser_receipt(data):
