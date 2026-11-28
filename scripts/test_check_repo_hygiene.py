@@ -78,17 +78,39 @@ class Hygiene(unittest.TestCase):
     def test_feature_branch_links(self):
         links = [b"git clone --branch feat/demo https://example.invalid/r.git", b"[x](https://example.invalid/r/tree/study/a)",
                  b"<a href=\"https://example.invalid/r/blob/fix/b/README.md\">", b"raw/refs/heads/feat/c/page.html",
-                 b"--branch=study/d"]
+                 b"--branch=study/d",
+                 # Any other branch family is caught as well: integration, release and task branches.
+                 b"[pilots](https://example.invalid/r/tree/lwfc/hardened/results/lwfc)",
+                 b"git clone --branch release/rc1 https://example.invalid/r.git",
+                 b"<a href='https://example.invalid/r/blob/web-land/hardened/docs/STATUS.md'>",
+                 b"https://example.invalid/r/raw/refs/heads/release/rc1/submission/index.html",
+                 b"https://example.invalid/r/commits/ci/land-main", b"[x](https://example.invalid/r/tree/mainline)",
+                 b"https://example.invalid/r/tree/rc1"]
         allowed = [b"git clone --branch main https://example.invalid/r.git", b"https://example.invalid/r/tree/main/docs",
                    b"git switch -c feat/my-task", b"results/leveling-study/plan.json", b"native-check-fix/build.json",
-                   b"https://example.invalid/r/blob/0c75caf/README.md"]
+                   b"https://example.invalid/r/blob/0c75caf/README.md",
+                   b"[main](https://example.invalid/r/tree/main#readme) and [main.](https://example.invalid/r/tree/main).",
+                   b"https://example.invalid/r/raw/refs/heads/main/submission/Drive-3D.html",
+                   b"https://example.invalid/r/tree/0c75caf37252a43aa8eb1e79612915a678dbc9d3/results",
+                   b"https://example.invalid/isaac/tree/v6.2.0/skills and https://example.invalid/dart/blob/v6.19.5/World.cpp",
+                   b"https://example.invalid/three.js/blob/r160/LICENSE https://example.invalid/gz-sim/blob/gz-sim8/Contact.cc",
+                   b"git clone --branch <branch> https://example.invalid/r.git and --branch $REF and --branch \"$REF\""]
         commit(self.repo, {"docs/links.md": b"\n".join(links + allowed) + b"\n", "notes.txt": links[0]}, "links")
         roomy = dict(tracked_limit=10_000, changed_limit=5_000)
         errors, _, summary = hygiene.check(self.repo, **roomy)
-        self.assertEqual(sorted(path for path, _ in errors), [f"docs/links.md:{n}" for n in range(1, 6)])
+        self.assertEqual(sorted(path for path, _ in errors), sorted(f"docs/links.md:{n}" for n in range(1, len(links) + 1)))
         self.assertTrue(any("(--branch feat/demo)" in message for _, message in errors))
+        self.assertTrue(any("(/tree/lwfc/hardened/results/lwfc)" in message for _, message in errors))
+        self.assertTrue(any("(--branch release/rc1)" in message for _, message in errors))
+        self.assertTrue(all("branch other than main" in message for _, message in errors))
         self.assertEqual(summary["pages"], 3)
-        self.assertEqual(len(hygiene.check(self.repo, base=self.base, **roomy)[0]), 5)
+        self.assertEqual(len(hygiene.check(self.repo, base=self.base, **roomy)[0]), len(links))
+
+    def test_link_ref(self):
+        self.assertEqual(hygiene.link_ref("main#readme"), "main")
+        self.assertEqual(hygiene.link_ref("main."), "main")
+        self.assertEqual(hygiene.link_ref("lwfc/hardened/x.md"), "lwfc")
+        self.assertEqual(hygiene.link_ref("v6.2.0/skills"), "v6.2.0")
 
     def test_workstation_paths_in_receipts(self):
         bad = [b'{"url": "file:///C:/Users/someone/repo/submission/page.html"}',

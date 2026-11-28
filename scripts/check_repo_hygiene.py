@@ -3,9 +3,11 @@
 The checks read Git objects, not the working tree:
 - every tracked file in HEAD must be at most 50 MiB (GitHub refuses files over 100 MiB);
 - with --changed-since REV, every file added or changed since REV must be at most 25 MiB;
-- tracked Markdown and HTML must not send readers to feature, study or fix branches
-  (tree/feat/..., blob/..., raw/refs/heads/..., --branch feat/..., and the same for study/ and fix/).
-  Point them at main or a release tag instead;
+- tracked Markdown and HTML must not send readers to a branch other than main: every ref in
+  .../tree/<ref>, .../blob/<ref>, .../raw/<ref>, .../commits/<ref>, refs/heads/<ref> and --branch <ref> must be
+  main, a commit SHA (7 to 40 hex digits), a v-numbered release tag (v1, v6.2.0) or one of the listed third-party
+  upstream refs (UPSTREAM_REFS). Task and integration branches (feat/, fix/, lwfc/, release/, ...) are deleted or
+  moved after landing, so point readers at main, a commit or a tag instead;
 - JSON receipts under results/ (up to 2 MiB each) must not name a workstation path: a file:// URL with a
   drive letter, C:\\Users\\..., /home/<name>/ or /Users/<name>/. Record pages and files relative to the
   checkout instead.
@@ -40,7 +42,12 @@ DESCRIPTION = ("Tracked files above the 25 MiB pull-request limit when the size 
                "exempt only while its path holds this exact Git blob. Split, shrink or move a listed file to retire "
                "its entry. Adding or refreshing an entry needs owner review.")
 LINK_SUFFIXES = {".md", ".markdown", ".html", ".htm"}
-BRANCH_LINK = re.compile(rb"(?:/(?:tree|blob|raw|commits)/|refs/heads/|--branch[= ]+)(?:feat|study|fix)/[^\s\"'<>)\]`]*")
+# A ref-bearing link: the ref starts with a letter or digit, so placeholders such as <branch> or $REF are not refs.
+REF_LINK = re.compile(rb"(?:/(?:tree|blob|raw|commits)/(?:refs/(?:heads|tags)/)?|refs/heads/|--branch[= ]+)"
+                      rb"([A-Za-z0-9][^\s\"'<>)\]`]*)")
+ALLOWED_REF = re.compile(r"main|[0-9a-f]{7,40}|v\d[0-9A-Za-z.+-]*")
+# Release branches and tags of third-party projects that the documentation cites at a fixed upstream revision.
+UPSTREAM_REFS = frozenset({"r160", "gz-sim8", "gz-transport13", "gz-msgs10"})
 RECEIPT_LIMIT = 2 * MIB
 WORKSTATION_PATH = re.compile(rb"file:///[A-Za-z]:[\\/]|[A-Za-z]:(?:\\\\|\\|/)+[Uu]sers(?:\\\\|\\|/)|/home/[A-Za-z0-9_.-]+/|/Users/[A-Za-z0-9_.-]+/")
 
@@ -165,9 +172,17 @@ def annotate(level, path, message):
         print(f"{level}: {path}: {message}")
 
 
+def link_ref(text):
+    """The ref a matched link names: its first path segment, without a fragment, query or closing punctuation."""
+    return re.split(r"[/#?&]", text, maxsplit=1)[0].rstrip(".,;:!")
+
+
 def branch_links(data):
-    """Yield (line number, matched text) for each feature-branch link."""
-    for match in BRANCH_LINK.finditer(data):
+    """Yield (line number, matched text) for each link to a branch other than main."""
+    for match in REF_LINK.finditer(data):
+        ref = link_ref(match.group(1).decode("utf-8", errors="replace"))
+        if ALLOWED_REF.fullmatch(ref) or ref in UPSTREAM_REFS:
+            continue
         line = data.count(b"\n", 0, match.start()) + 1
         yield line, match.group().decode("utf-8", errors="replace")[:120]
 
@@ -214,7 +229,8 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
     for oid, data in contents(repo, sorted(by_oid)):
         for line, text in branch_links(data):
             for path in by_oid[oid]:
-                errors.append((f"{path}:{line}", f"links to a feature branch ({text}); point readers at main or a tag"))
+                errors.append((f"{path}:{line}", f"links to a branch other than main ({text}); point readers at main, "
+                                                 "a commit SHA or a v-numbered tag"))
     by_receipt = {}
     for path, oid in receipts:
         by_receipt.setdefault(oid, []).append(path)
