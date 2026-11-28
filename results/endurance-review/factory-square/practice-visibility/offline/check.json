@@ -2,6 +2,7 @@
   "schema": "loadwise-aisle-body-visibility/1",
   "page_sha256": "94d2393bab75c27ea4f564b87580b89e13f8c00d493b34794c93a368f0fcf725",
   "source": "submission/Fleet-Orders.html",
+  "local_path_redaction": "The four preset_links were recorded as file URLs under the capturing workstation's checkout directory. On 2026-11-27 that directory prefix, which contained a Windows user name, was replaced by %3Ccheckout%3E. All other recorded values are unchanged.",
   "views": {
     "desktop": {
       "viewport": [
@@ -1914,8 +1915,8 @@
         }
       },
       "preset_links": {
-        "onboard-front": "file:///C:/Users/jeeru/QNX%20Hackathon/loadwise-endurance/submission/Fleet-Orders.html?camera=onboard-front#drive",
-        "onboard-rear": "file:///C:/Users/jeeru/QNX%20Hackathon/loadwise-endurance/submission/Fleet-Orders.html?camera=onboard-rear#drive"
+        "onboard-front": "file:///%3Ccheckout%3E/submission/Fleet-Orders.html?camera=onboard-front#drive",
+        "onboard-rear": "file:///%3Ccheckout%3E/submission/Fleet-Orders.html?camera=onboard-rear#drive"
       }
     },
     "phone": {
@@ -3827,8 +3828,8 @@
         }
       },
       "preset_links": {
-        "onboard-front": "file:///C:/Users/jeeru/QNX%20Hackathon/loadwise-endurance/submission/Fleet-Orders.html?camera=onboard-front#drive",
-        "onboard-rear": "file:///C:/Users/jeeru/QNX%20Hackathon/loadwise-endurance/submission/Fleet-Orders.html?camera=onboard-rear#drive"
+        "onboard-front": "file:///%3Ccheckout%3E/submission/Fleet-Orders.html?camera=onboard-front#drive",
+        "onboard-rear": "file:///%3Ccheckout%3E/submission/Fleet-Orders.html?camera=onboard-rear#drive"
       }
     }
   },
