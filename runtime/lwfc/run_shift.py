@@ -246,6 +246,10 @@ class StandIn:
     def control(self, line):
         raise RuntimeError("the host stand-in receives operator lines as OP frames")
 
+    def abort(self):
+        if self.proc is not None and self.proc.poll() is None:
+            self.proc.kill()
+
     def finish(self):
         try:
             code = self.proc.wait(timeout=15)
@@ -369,6 +373,23 @@ class GuestController:
                          continued_ns=self.actions.rel(cont[0]) if cont else None, submit_ns=self.actions.rel(submit))
         else:
             raise ValueError("unknown fault action %r" % action["kind"])
+
+    def abort(self):
+        """After a failure: stop lwfc_super (it owns the other LWFC processes) and close the SSH sessions. The deployed
+        directory stays on the guest for inspection."""
+        try:
+            if self.super_pid and self.ctl:
+                self.ctl.run("kill -TERM %d" % self.super_pid, timeout=5)
+        except Exception:
+            pass
+        for stream in (self.super, self.ctl, self.snap):
+            try:
+                if stream is self.super and stream:
+                    stream.close(timeout=5)
+                elif stream:
+                    stream.close()
+            except Exception:
+                pass
 
     def finish(self):
         self.snapshot("end")
@@ -520,9 +541,13 @@ def run(args):
             receipt["status"] = "completed_without_fault"
     except BaseException as exc:
         receipt["status"] = "failed"
-        receipt["error"] = type(exc).__name__ + (": " + str(exc) if args.stand_in else "")
-        if controller is not None and args.stand_in and getattr(controller, "proc", None) and controller.proc.poll() is None:
-            controller.proc.kill()
+        if args.stand_in:
+            receipt["error"] = type(exc).__name__ + ": " + str(exc)
+        else:
+            from runtime.lwfc.guest import safe_error
+            receipt["error"] = safe_error(exc)
+        if controller is not None:
+            controller.abort()
         raise
     finally:
         receipt["finished_utc"] = utc()
