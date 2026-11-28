@@ -724,9 +724,13 @@ def fleet_still_from(run, t0, vehicles=None):
 
 
 def motion_from(run, t0):
+    """First sample at or after t0 with a vehicle moving under a GO that was received after t0 (a lease granted
+    before t0 that is still running out does not count)."""
     for s in run.samples:
-        if s["t"] >= t0 and s["v"] > 0 and run.go_at(run.m.vehicle_index[s["id"]], s["t"]):
-            return s["t"]
+        if s["t"] >= t0 and s["v"] > 0:
+            go = run.go_at(run.m.vehicle_index[s["id"]], s["t"])
+            if go and go["rx"] > t0:
+                return s["t"]
     return None
 
 
@@ -824,7 +828,7 @@ def check_fault(run):
             res["fleet_stationary_within_ms"] = dict(ok=d is not None and d <= expect["fleet_stationary_within_ms"], measured_ms=d,
                                                      limit_ms=expect["fleet_stationary_within_ms"], moving_at_injection=sorted(set(moving)))
         if "motion_resumes_within_ms" in expect:
-            t = motion_from(run, t_end + STEP_MS)
+            t = motion_from(run, t_end)
             d = None if t is None else t - t_end
             res["motion_resumes_within_ms"] = dict(ok=d is not None and d <= expect["motion_resumes_within_ms"], measured_ms=d,
                                                    limit_ms=expect["motion_resumes_within_ms"])
