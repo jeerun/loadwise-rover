@@ -1,6 +1,6 @@
 # Judge’s guide · Robotics & Medical
 
-LoadWise is a factory controller for QNX 8.0. One page, the factory control room, runs the floor: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html)
+LoadWise is a factory controller for QNX 8.0. One page, the factory control room, puts the whole floor on one screen: five vehicles, the rack, the conveyor, the freight rail and the shipping door. Every route it plays is a recorded decision of a native QNX 8.0 process. Vehicle motion and scheduling run in your browser. The physical outcomes come from recorded Gazebo/DART or host-model trials. [Open the control room offline](../submission/Fleet-Orders.html) · [Open the QNX proof](../submission/QNX-Coverage.html)
 
 ## Five-minute path
 
