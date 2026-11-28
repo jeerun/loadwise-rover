@@ -606,6 +606,9 @@ def expanded_assets(archive,prefix=""):
                       "operator_ui/check_pallet_quick.mjs","scripts/judge_fleet_orders.py",
                       "operator_ui/static/fleet_orders_online.html","operator_ui/static/fleet_orders_intro.html",
                       "operator_ui/static/fleet_brand.css","operator_ui/static/loadwise_ident.html")
+        if b"Fleet-Orders-extension.bin" in archive.read(prefix+"scripts/judge_fleet_orders.py"):
+            # The committed gzip encoding the stage reuses on every Python and zlib build.
+            studio_code+=("operator_ui/static/shared_pages/Fleet-Orders-extension.bin",)
         if b"factory_entry.html" in archive.read(prefix+"scripts/stage_judge_site.py"):
             studio_code+=("operator_ui/static/factory_entry.html",)
         if b"fleet_shift_log.js" in archive.read(prefix+"operator_ui/export_fleet_orders.py"):
@@ -1104,7 +1107,64 @@ def recommended_film(files):
     return "submission/LoadWise-Rack-Dispatch.mp4" if "submission/LoadWise-Rack-Dispatch.mp4" in files else FACTORY_MOVIE
 
 
+def published_releases(archive, folder):
+    """The deployments of the public site that the online receipts observed, oldest first (online/release.json).
+
+    Each online receipt is checked against the release that registers it rather than against this checkout's
+    pages, which the offline and staged receipts cover (results/endurance-review/factory-square/online/README.md).
+    """
+    record = json.loads(archive.read(folder + "online/release.json"))
+    check(record.get("schema") == "loadwise-public-release/2" and record.get("releases"),
+          "Unknown record of the published releases")
+    releases, owner = [], set()
+    for release in record["releases"]:
+        publication = None
+        if release.get("publication_record"):
+            publication = json.loads(archive.read(posixpath.normpath(folder + "online/" + release["publication_record"])))
+        check(re.fullmatch(r"https://[^/?#\s]+(?:/[^?#\s]*)?", release["url"])
+              and (publication is None or (publication["schema"] == "loadwise-publication/1"
+                                           and publication["url"] == release["url"]))
+              and re.fullmatch(r"[0-9a-f]{40}", release["repository_revision"])
+              and release["manifest_observed"]["fleet_orders_application_sha256"]
+              == release["applications"]["submission/Fleet-Orders.html"]
+              and release["observed_by"] and not owner & set(release["observed_by"]),
+              "Inconsistent record of the published release " + str(release.get("id")))
+        owner |= set(release["observed_by"])
+        releases.append(dict(release, publication=publication))
+    return releases
+
+
+def release_site(release, url):
+    """True for the release's site URL and every URL under it, including a project path."""
+    base = release["url"] if release["url"].endswith("/") else release["url"] + "/"
+    return isinstance(url, str) and (url in (base, base[:-1]) or url.startswith(base))
+
+
+def registered_receipts(releases, script):
+    """(receipt, release) for every online receipt that operator_ui/<script> verifies, oldest release first."""
+    return [(receipt, release) for release in releases for receipt, command in release["observed_by"].items()
+            if "operator_ui/" + script in command.split()]
+
+
+def require_current(archive, folder="results/endurance-review/factory-square/"):
+    """Fail unless the newest release serves this kit's pages and staged manifest (the --require-current mode)."""
+    release = published_releases(archive, folder)[-1]
+    sources = release.get("application_sources", {})
+    stale = [page for page, digest in release["applications"].items()
+             if sha(archive.read(sources.get(page, page)).replace(b"\r\n", b"\n") if page == "index.html"
+                    else archive.read(sources.get(page, page))) != digest]
+    staged = {json.loads(archive.read(receipt))["staged_manifest_sha256"] for receipt in (
+        folder + "gallery/browser/browser.json", folder + "driver-gallery/workstation/browser.json")}
+    if release.get("manifest_sha256") not in staged or len(staged) != 1:
+        stale.append("manifest.json")
+    check(not stale, f"The hosted site is stale: release {release['id']} ({release['url']}) does not serve this kit's "
+                     + ", ".join(stale) + ". Deploy this commit and record it (python -m scripts.check_public_release --add-release).")
+
+
 def coverage_receipt_folder(page):
+    # The same edition order as operator_ui/check_qnx_coverage.mjs.
+    if b'id="item-west-freight-transfer"' in page:
+        return "qnx-coverage/west-transfer/"
     if b'id="item-rail-roller-zones"' in page:
         return "qnx-coverage/roller-zones/"
     if b'id="item-shipping-pallet-matrix"' in page:
@@ -1730,12 +1790,25 @@ def driver_gallery_evidence(archive, files, folder, photo):
         check(catalogue["originals"][name] == capture["images"][view] and
               files[path]["sha256"] == manifest["files"][path]["sha256"] == capture["images"][view]["sha256"],
               "Changed separate recorded perspective " + name)
-    driving = json.loads(archive.read(folder + "practice-visibility/online/check.json"))
-    orders = json.loads(archive.read(folder + "usability/online/browser.json"))
-    check(driving["page_sha256"] == orders["page_sha256"] == app_hash and
-          driving["network"]["entry"]["manifest_file"] == orders["served"]["manifest_wrapper_sha256"] ==
-          manifest["files"][app]["sha256"] and driving["source"] == orders["served"]["requested_url"],
-          "Published operator application differs from the photographed edition")
+    # Each online practice and first-order receipt describes the release that registers it (online/release.json),
+    # which this checkout's page may have moved on from; the staged manifest above binds the current application.
+    # A release registers both or neither, and the two visits read the same served map.
+    releases = published_releases(archive, folder)
+    practice = {release["id"]: receipt for receipt, release in registered_receipts(releases, "check_practice_visibility.mjs")}
+    first_orders = {release["id"]: receipt for receipt, release in registered_receipts(releases, "check_pallet_quick.mjs")}
+    check(practice and set(practice) == set(first_orders),
+          "Each published release needs its online practice and first-order receipts")
+    for release in releases:
+        if release["id"] not in practice:
+            continue
+        driving = json.loads(archive.read(practice[release["id"]]))
+        orders = json.loads(archive.read(first_orders[release["id"]]))
+        check(driving["page_sha256"] == orders["page_sha256"] == release["applications"][app] and
+              driving["network"]["entry"]["manifest_file"] == orders["served"]["manifest_wrapper_sha256"] ==
+              release["manifest_observed"]["files"][app] and driving["source"] == orders["served"]["requested_url"]
+              and release_site(release, driving["source"]),
+              f"The online practice and first-order receipts do not match release {release['id']}, which they "
+              "observed (online/release.json)")
     paired = "submission/Twin-Mobile-Pick.html"
     if paired in files:
         base = "results/endurance-review/twin-mobile-pick/native-offset/"
@@ -1827,18 +1900,43 @@ def square_judge_evidence(archive, files, data, photo):
                 coverage="submission/QNX-Coverage.html"
                 coverage_dir=coverage_receipt_folder(archive.read(coverage))
                 local=loaded(folder+coverage_dir+"browser.json")
-                public=loaded(folder+"online/"+coverage_dir+"browser.json")
-                for prefix,receipt in (("",local),("online/",public)):
+                # Each online receipt describes the index edition, page and fleet digests of the release that
+                # registers it (online/release.json); a publication record cites one of its own release's
+                # receipts. The local receipt covers this checkout's index.
+                releases=published_releases(archive,folder)
+                observed=registered_receipts(releases,"check_qnx_coverage.mjs")
+                check(observed and all(posixpath.normpath(folder+"online/"+r["publication"]["qnx_coverage_evidence"])
+                                       in r["observed_by"] for r in releases
+                                       if r["publication"] and "qnx_coverage_evidence" in r["publication"]),
+                      "A publication record cites an online coverage receipt its release does not register")
+                inspections=[(local,folder+coverage_dir,files[coverage]["sha256"],files[fleet_page]["sha256"],None)]
+                for public_receipt,release in observed:
+                    public=json.loads(archive.read(public_receipt))
+                    # The published fleet page, in check_qnx_coverage.mjs's edition order.
+                    published_fleet=("submission/Pallet-Fleet.html" if public["views"]["desktop"].get("pallet_rack")
+                                     else "submission/Fleet-Dispatch.html")
+                    inspections.append((public,posixpath.dirname(public_receipt)+"/",release["applications"][coverage],
+                                        release["applications"][published_fleet],release))
+                for receipt,directory,page_digest,fleet_digest,release in inspections:
                     check(receipt["schema"]=="loadwise-qnx-coverage-browser/1"
-                          and receipt["page_sha256"]==files[coverage]["sha256"]
-                          and receipt["fleet_sha256"]==files[fleet_page]["sha256"]
+                          and receipt["page_sha256"]==page_digest
+                          and receipt["fleet_sha256"]==fleet_digest
                           and set(receipt["views"])=={"desktop","phone"} and all(
                               v["evidence_open"] and v["arrived_from_fleet"] and v["replay_loaded"]
                               and v["fits"] and v["opened_groups"]==receipt["groups"] for v in receipt["views"].values()),
                           "Coverage inspection differs from the map, index or recorded replay")
                     for screen in ("desktop.jpg","phone.jpg"):
-                        check(receipt["images"][screen]==files[folder+prefix+coverage_dir+screen]["sha256"],
-                              "Coverage screen differs: "+screen)
+                        check(receipt["images"][screen]==files[directory+screen]["sha256"],
+                              "Coverage screen differs: "+directory+screen)
+                    if release:
+                        # The published edition's own records were checked against its revision when it was
+                        # recorded (python -m scripts.check_public_release --history repeats that in a full clone).
+                        check(receipt["application_html_sha256"]==release["applications"][coverage]
+                              and release_site(release,receipt["source"])
+                              and all(path in files for path in receipt["sources"])
+                              and {i["id"] for i in receipt["items"]}<={i["id"] for i in local["items"]},
+                              f"Published QNX responsibilities differ from release {release['id']} or are missing locally")
+                        continue
                     if "submission/Shipping-Pick.html" in files:
                         recorded=loaded("results/endurance-v2/shipping-pick/report.json")
                         expected=dict(placed_run=recorded["cases"]["native"]["run_id"],
@@ -1867,9 +1965,6 @@ def square_judge_evidence(archive, files, data, photo):
                         check(any(i["id"]=="shipping-pallet-matrix" for i in receipt["items"])
                               and all(v["pallet_rack"]==expected for v in receipt["views"].values()),
                               "QNX index did not open the registered high-bay transfer")
-                check(public["sources"]==local["sources"] and public["items"]==local["items"]
-                      and public["application_html_sha256"]==files[coverage]["sha256"],
-                      "Published QNX responsibilities differ from the local application")
                 for path,hash_lf in local["sources"].items():
                     check(sha(archive.read(path).replace(b"\r\n",b"\n"))==hash_lf,
                           "Changed QNX responsibility evidence: "+path)
@@ -1913,7 +2008,9 @@ def square_judge_evidence(archive, files, data, photo):
         check(inspection["html_sha256"]==files[JUDGE_PAGE]["sha256"] and inspection["camera_sha256"]==gallery["camera_sha256"]
               and inspection["renditions_sha256"]==files[folder+"gallery/renditions.json"]["sha256"]
               and set(inspection["registrations"])==set(photo["views"])
-              and set(inspection["views"])=={"desktop.jpg","detail.jpg","phone.jpg"}, "Gallery inspection refers to different assets")
+              # check_judge_gallery.mjs has also captured the driver gallery section since b58dd3e.
+              and set(inspection["views"])-{"driver-gallery.jpg"}=={"desktop.jpg","detail.jpg","phone.jpg"},
+              "Gallery inspection refers to different assets")
         for key,view in inspection["registrations"].items():
             check(view["source_sha256"]==photo["views"][key]["sha256"] and view["original"]==photo["dimensions"]
                   and view["zoom_error_device_px"]<1 and view["fit_error_px"]<=1, "Gallery zoom lost source registration: "+key)
@@ -1932,6 +2029,9 @@ def square_judge_evidence(archive, files, data, photo):
         integrated=b'id="dispatchFleet" href="Pallet-Fleet.html"' in landing
         if integrated or b'href="Fleet-Dispatch.html"' in landing:
             fleet_page="submission/Pallet-Fleet.html" if integrated else "submission/Fleet-Dispatch.html"
+            if integrated and inspection.get("fleet_entry")=="orders":
+                # The staged entrance opens the factory order desk, as operator_ui/check_judge_gallery.mjs records.
+                fleet_page="submission/Fleet-Orders.html"
             check(inspection["fleet_href"]==fleet_page
                   and inspection["fleet_operations_sha256"]==files[inspection["fleet_href"]]["sha256"],
                   "Judge entrance opened another fleet application")
@@ -1953,8 +2053,13 @@ def square_judge_evidence(archive, files, data, photo):
         if "drivePhotography" in data["shipping"]:
             publication=loaded(folder+"online/publication.json")
             visit=loaded(folder+"online/practice.json")
+            # The publication record describes one release of the hosted site: exactly one release in
+            # online/release.json names it, on the same site as this anonymous visit. The gallery inspection
+            # above covers the current staged package; the two are not joined through equal manifests.
+            described=[r for r in published_releases(archive,folder) if r.get("publication_record")=="publication.json"]
             check(publication["verified_access"]=="anonymous" and publication["url"]==visit["url"]
-                  and publication["public_manifest_sha256"]==inspection["staged_manifest_sha256"]
+                  and len(described)==1 and described[0]["url"]==publication["url"]
+                  and re.fullmatch(r"[0-9a-f]{64}",publication["public_manifest_sha256"])
                   and visit["application_html_sha256"]==page_sha and visit["gameplay_sha256"]==driving["gameplay"]["sha256"]
                   and visit["public_authority"]=="RECORDED_QNX" and visit["arrival"]["complete"]=="true"
                   and visit["gate_camera"]["subjectSurface"]=="true" and not visit["errors"],
@@ -2897,7 +3002,7 @@ def nested_source(outer):
                 yield source
 
 
-def verify(path):
+def verify(path, current_release=False):
     with zipfile.ZipFile(path) as outer:
         entries = members(outer)
         expanded = expanded_assets(outer)
@@ -3076,6 +3181,8 @@ def verify(path):
         thumb = outer.read(THUMBNAIL)
         check(len(thumb)>=24 and thumb.startswith(b"\x89PNG\r\n\x1a\n") and thumb[12:16]==b"IHDR" and
               all(struct.unpack(">II",thumb[16:24])), "Invalid gallery thumbnail")
+        if current_release:
+            require_current(outer)
         with path.open("rb") as kit:
             return dict(private_source_revision=revision, film_seconds=seconds, recommended_film=manifest["recommended_film"], source_files=len(contents),
                         kit_files=len(entries), bytes=path.stat().st_size, sha256=package_source.stream_sha256(kit))
@@ -3098,7 +3205,7 @@ def embed_source(kit, source_file, date):
     source_file.unlink()
 
 
-def package(destination):
+def package(destination, current_release=False):
     destination = destination.resolve()
     check(destination.suffix.lower()==".zip" and destination.parent.is_dir(), "Choose a new ZIP in an existing directory")
     check(not destination.exists(), "Destination already exists")
@@ -3132,7 +3239,7 @@ def package(destination):
                                 files=files)
                 outer.writestr(kit_member(MANIFEST,date),(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode())
                 outer.comment = revision.encode("ascii")
-        report = verify(kit)
+        report = verify(kit, current_release)
         package_source.publish_verified(kit, destination)
         return report
 
@@ -3141,8 +3248,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("zip",type=Path)
     cli.add_argument("--verify",action="store_true",help="Recheck an existing kit without rebuilding it")
+    cli.add_argument("--require-current",action="store_true",
+                     help="Also fail unless the newest published release serves this kit's pages (use before submission)")
     args = cli.parse_args()
     try:
-        print(json.dumps(verify(args.zip) if args.verify else package(args.zip),indent=2))
+        print(json.dumps(verify(args.zip,args.require_current) if args.verify else package(args.zip,args.require_current),indent=2))
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         sys.exit("Submission kit: "+str(exc))

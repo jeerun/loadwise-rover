@@ -188,7 +188,10 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                     files[roller]=(ROOT/roller).read_bytes()
                     rendered=roller_commands()
                     need(files[roller]==(rendered.encode() if isinstance(rendered,str) else rendered),"Regenerate the native roller replay")
-                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits())
+                # The loader carries a committed gzip encoding of the extension, so every Python and zlib
+                # build stages the same bytes (scripts/judge_fleet_orders.py).
+                files[orders_page]=compact_page(current_practice(files[pallet_fleet]),orders_app,rack_map_edits(),
+                                                register=register_shared_pages)
                 turn_plot="results/endurance-v2/shipping-loaded-turn/loaded-turn.png"
                 if turn_plot.encode() in orders_app:
                     files[turn_plot]=(ROOT/turn_plot).read_bytes()
@@ -586,7 +589,8 @@ if __name__=="__main__":
     parser.add_argument("--preview-optics",type=Path)
     parser.add_argument("--preview-gallery",type=Path)
     parser.add_argument("--register-shared-pages",action="store_true",
-                        help="Refresh the stored transport bytes after changing a secondary simulation")
+                        help="Refresh the stored transport bytes after changing a secondary simulation "
+                             "or the delivery desk (operator_ui/static/shared_pages)")
     opts=parser.parse_args()
     if opts.register_shared_pages and (opts.check or opts.preview_optics or opts.preview_gallery):
         parser.error("Register shared pages from a full stage build")

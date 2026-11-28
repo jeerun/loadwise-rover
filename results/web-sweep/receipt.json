@@ -1,0 +1,2376 @@
+{
+ "schema": "loadwise-web-sweep/1",
+ "scope": "Offline browser sweep of every submission page over file:// with http, https, ws and wss blocked. It exercises browser JavaScript and layout only: no QNX, Gazebo or Isaac code runs, and nothing here measures a vehicle.",
+ "started_utc": "2026-11-28T07:53:45.637Z",
+ "viewports": {
+  "desktop": {
+   "width": 1280,
+   "height": 900,
+   "mobile": false
+  },
+  "phone": {
+   "width": 390,
+   "height": 844,
+   "mobile": true
+  }
+ },
+ "settle": "load event, then at least 2.5 s (desktop) or 2 s (phone) and 1.5 s without network activity, at most 8 s",
+ "pages": {
+  "Aisle-Crossing.html": {
+   "bytes": 1335862,
+   "sha256": "e7cd41aabe59b12ce7fccc432b1b055cbbfb1b19a0318461a0f65f0da3d47d70",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 132,
+     "title": "Aisle crossing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 66,
+     "title": "Aisle crossing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Blind-Corner.html": {
+   "bytes": 875944,
+   "sha256": "02d7ffa72439cb008f3e1eee33a887793d6d7df5b6994029d9b4f7082c158ff4",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 58,
+     "title": "Blind corner challenge · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 45,
+     "title": "Blind corner challenge · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Chicane-Challenge.html": {
+   "bytes": 1769460,
+   "sha256": "d1e61bb3ca8aa181e108d89650670f21963cd4ad383b3db095a7453bc9c3dc0f",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 95,
+     "title": "Chicane Challenge · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 74,
+     "title": "Chicane Challenge · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "Crossing-Timing.html": {
+   "bytes": 2870644,
+   "sha256": "a64e9b7788cc74cb4a8c6e9a92389f8f25a6248bc2e67e5ff0445760728ac685",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 146,
+     "title": "Crossing timing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 117,
+     "title": "Crossing timing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Downhill-Drive.html": {
+   "bytes": 2067805,
+   "sha256": "d124f59957863270e54eb6d27f036691173726abf05f84673d21318b1d5ee5e0",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 94,
+     "title": "Downhill drive · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 89,
+     "title": "Downhill drive · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Drive-3D.html": {
+   "bytes": 2753213,
+   "sha256": "4bb36fca2ce6208012a9ac4225c97861c96e1adbad75268b50c93049a8077fad",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 2598,
+     "title": "Transfer Yard · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 793,
+     "title": "Transfer Yard · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Factory-Photographs.html": {
+   "bytes": 16990,
+   "sha256": "65ae19f9883982a950c0436d45598f37c326b8c792d487048bdd839be753736c",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 54,
+     "title": "Transfer Court · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 26,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 20,
+     "title": "Transfer Court · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 26,
+     "warnings": []
+    }
+   }
+  },
+  "Factory-Square.html": {
+   "bytes": 11680258,
+   "sha256": "4241f42d72e8b8cc6483a167cc2be00e591dbd1295e8a9e73b3513e37948453d",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 330,
+     "title": "Factory floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 296,
+     "title": "Factory floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Fleet-Dispatch.html": {
+   "bytes": 11742894,
+   "sha256": "2ab59deb7b38861f8e0ab21d3f4c442929adb62d2dc6acb4e482cb595365f367",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 324,
+     "title": "Fleet dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 8,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 288,
+     "title": "Fleet dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 8,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Fleet-Orders.html": {
+   "bytes": 12116053,
+   "sha256": "d07bbf6a4e8b100102851eff989f1b5f6748313f5acdaa0b0e729edaaa264e8f",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 367,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 20,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 301,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 20,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Floor-Course.html": {
+   "bytes": 9588746,
+   "sha256": "b491fb0aec4810a9e2f92f93c7267094999745517f32a5cbe35b4b2b55931492",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 226,
+     "title": "Service crossing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 202,
+     "title": "Service crossing · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    }
+   }
+  },
+  "Floor-Trials.html": {
+   "bytes": 2147979,
+   "sha256": "a636d9c93ff5fd3ef87af7f2c9a4cf734fa7f8470e23db62d507cbb43942f957",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 94,
+     "title": "Floor trials — LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 124,
+     "title": "Floor trials — LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Forklift-Replay.html": {
+   "bytes": 930856,
+   "sha256": "c8c92c67400f7ace6e331f53c4461fa610b98eafedb68eb726485b5162f42589",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 51,
+     "title": "Pallet pickup & carry · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 43,
+     "title": "Pallet pickup & carry · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Freight-Loading.html": {
+   "bytes": 874104,
+   "sha256": "833a318a9f252359d99caea0cc07e9e49d5315d7c9a465350cff5b1e3ce03e06",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 51,
+     "title": "West receiving · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 2,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 28,
+     "title": "West receiving · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 2,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Grade-Drive.html": {
+   "bytes": 3317972,
+   "sha256": "ee5eed545d2975655a7c89047668bd68fda066a550186370752ea3ab334b3d0e",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 142,
+     "title": "Climb & descent · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 134,
+     "title": "Climb & descent · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Ground-Freight.html": {
+   "bytes": 5252560,
+   "sha256": "9435f6da90bfa2e97f3b9c3c299a0877827ec2bd32d17901610b5dbcf20e61a2",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 101,
+     "title": "Ground freight · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 82,
+     "title": "Ground freight · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Industrial-Scout.html": {
+   "bytes": 29410539,
+   "sha256": "6458b2c13d65a207a9c6d532e47a052e0b083e96e9b75fb76ee2c0b515194b2a",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 394,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 9,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 354,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 9,
+     "warnings": []
+    }
+   }
+  },
+  "LoadWise-Rover.html": {
+   "bytes": 29296614,
+   "sha256": "dac21d415810592606c2e7c5500b3c85315d2eea832cd5f1cfca7f642cd27822",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 325,
+     "title": "Warehouse floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 7,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 286,
+     "title": "Warehouse floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 7,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Mixed-Floor-3D.html": {
+   "bytes": 21906487,
+   "sha256": "340c5469e863fbb8a47d036d801170360f5b1ea5b7a8b5cc91aac7237f071f08",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 240,
+     "title": "Dispatch floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 214,
+     "title": "Dispatch floor · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Mixed-Floor.html": {
+   "bytes": 10829403,
+   "sha256": "0923a14530131c5098b3c59e8777b26ff81ea56a95b892702857f74f808e3e76",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 350,
+     "title": "Factory vehicles · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 9,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 320,
+     "title": "Factory vehicles · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 9,
+     "warnings": []
+    }
+   }
+  },
+  "Mobile-Battery.html": {
+   "bytes": 6019392,
+   "sha256": "a26168a67490ed84597260c0f36fa4d248b06663f3820ab65ee1d647aecc9852",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 138,
+     "title": "Battery exchange · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 111,
+     "title": "Battery exchange · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Packing-Fleet.html": {
+   "bytes": 5230435,
+   "sha256": "879e420509b99b462cf3290bbd4cc5b5babd442bae2ccdd68da7ec6f09fd795b",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 248,
+     "title": "Packing passage · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 230,
+     "title": "Packing passage · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": []
+    }
+   }
+  },
+  "Pallet-Fleet.html": {
+   "bytes": 11747790,
+   "sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 302,
+     "title": "Fleet dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 8,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 288,
+     "title": "Fleet dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 8,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Pallet-Rack.html": {
+   "bytes": 790841,
+   "sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 64,
+     "title": "Shipping rack · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 28,
+     "title": "Shipping rack · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 4,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "QNX-Coverage.html": {
+   "bytes": 440357,
+   "sha256": "b840c0d065a8aeded1f7c2a310b2643eafbcea5385930ff22fd1dcf7d8743a60",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 45,
+     "title": "What QNX controls · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 28,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 40,
+     "title": "What QNX controls · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 28,
+     "warnings": []
+    }
+   }
+  },
+  "Rack-Decision.html": {
+   "bytes": 1444410,
+   "sha256": "cb4421387ec11dd3e6d3de9606dacc08ceac3f2e17e1f43b5e02628a9380f1d2",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 53,
+     "title": "Rack decision · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 36,
+     "title": "Rack decision · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Recovery.html": {
+   "bytes": 34915481,
+   "sha256": "4e3c09367cd1d4847e2032428832538c0b3a621b7df0e73caab66215fb449016",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 293,
+     "title": "Scout recovery · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 281,
+     "title": "Scout recovery · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Roller-Commands.html": {
+   "bytes": 138414,
+   "sha256": "6028640169f386165c3a30b72576de645d7201b8f9b4c61d84f9981088fc568d",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 28,
+     "title": "RT1 roller commands · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 16,
+     "title": "RT1 roller commands · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-Factory.html": {
+   "bytes": 7465230,
+   "sha256": "58c9c39d27e47cfb936cf9255b9c23922b7cc64142a098316d0597c74080092a",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 271,
+     "title": "Machine aisle · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 154,
+     "title": "Machine aisle · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-Floor.html": {
+   "bytes": 1309606,
+   "sha256": "9ebe28c11b1ebd1f1ecbd2931c86294c71802b38cd622f46d1485982f9cfa00f",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 100,
+     "title": "Scout floor courses · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 86,
+     "title": "Scout floor courses · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-Grip.html": {
+   "bytes": 12238473,
+   "sha256": "444ae921e31ef00329e62daa9b524dd247a241925437a14afdbefffd4ec0df06",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 163,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 144,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-Guided-Grip.html": {
+   "bytes": 8515037,
+   "sha256": "acdb15abeb598d71cc6290b750c8b89d2e5dfeac5509bd1b268da2e0dc893186",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 122,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 125,
+     "title": "Scout pickup · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-QNX.html": {
+   "bytes": 9909564,
+   "sha256": "9bff1cb227bd409007536d67a9a0ea470740c041276592955a12f69cb3c2e8d9",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 178,
+     "title": "Scout on QNX commands · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 180,
+     "title": "Scout on QNX commands · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Scout-Transfer.html": {
+   "bytes": 11656679,
+   "sha256": "7041e86cedb26421c40079aed0e3bf7a682835b42e1c3ed80161e573f351a81f",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 466,
+     "title": "LoadWise Rover · Narrow aisle scout",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 455,
+     "title": "LoadWise Rover · Narrow aisle scout",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "Shipping-F.html": {
+   "bytes": 6527487,
+   "sha256": "7662bf6d8626f0da800d62dcc3ddb636332b65db73c8849b4f4495085c45f9fc",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 145,
+     "title": "Shipping F · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 6,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 122,
+     "title": "Shipping F · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 6,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Shipping-Forklift.html": {
+   "bytes": 2330418,
+   "sha256": "021b92d490543a5448304f891a84380527c3ae73b1127641086367818f206339",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 62,
+     "title": "Forklift dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 48,
+     "title": "Forklift dispatch · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    }
+   }
+  },
+  "Shipping-Pick.html": {
+   "bytes": 590600,
+   "sha256": "a4127784424d84ac015cb7593ba1addd7394b048107354ccd4d480b962baec4f",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 36,
+     "title": "Fixed fork station · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 1,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 31,
+     "title": "Fixed fork station · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 1,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    }
+   }
+  },
+  "Shipping-Rack-Camera.html": {
+   "bytes": 46567,
+   "sha256": "3dda01c4ffe520924b71ea5f16d03efd4acd7e511ee3314cb20c9384e7edc564",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 26,
+     "title": "Shipping F rack camera · LoadWise",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 19,
+     "title": "Shipping F rack camera · LoadWise",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    }
+   }
+  },
+  "Shipping-Turn-Evidence.html": {
+   "bytes": 2518697,
+   "sha256": "13dd426ae9c07e06751e7608ac3cf025015d91111c9959ee32eeb94bb4740a66",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 57,
+     "title": "The loaded turn · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 36,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 49,
+     "title": "The loaded turn · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 36,
+     "warnings": []
+    }
+   }
+  },
+  "Shuttle-Crossing.html": {
+   "bytes": 6237228,
+   "sha256": "52e70aa342adee040ba0fbd378962c031963208dd506f12885c5615b1b41e874",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 103,
+     "title": "Transfer shuttle · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 87,
+     "title": "Transfer shuttle · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Simulation-Desk.html": {
+   "bytes": 510303,
+   "sha256": "e733c9d27caf69ecd90f18c063601eb79f5bd6ae422bc14a468c40c75146c7dc",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 32,
+     "title": "LoadWise Rover · Simulation desk",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 32,
+     "title": "LoadWise Rover · Simulation desk",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "Simulation-Library.html": {
+   "bytes": 19171565,
+   "sha256": "df8e216eceb82a66dc05c3e0f4a038cec635817b9674db9914628a6a3f74468d",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 684,
+     "title": "Vehicle studio · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 2,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 667,
+     "title": "Vehicle studio · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 2,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  "Suspension-Lab.html": {
+   "bytes": 272535,
+   "sha256": "c6ccf840b867851b8010aa98f219eabae562ce02a69db0fa0e046f8e2273abdb",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 20,
+     "title": "Downhill suspension bench · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 20,
+     "title": "Downhill suspension bench · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 0,
+     "warnings": []
+    }
+   }
+  },
+  "Takeover-Replay.html": {
+   "bytes": 4613466,
+   "sha256": "8939c524bae9a5b818a1d1f83da2347aa4b1a82c00423c77c2c94086d4419503",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 64,
+     "title": "Takeover replay · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 55,
+     "title": "Takeover replay · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 3,
+     "warnings": []
+    }
+   }
+  },
+  "Twin-Lifts.html": {
+   "bytes": 593845,
+   "sha256": "36f1da57cbf364f08d610473518c9830e92126e9e41a6d3c8eca9392826a8db5",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 42,
+     "title": "Twin lift test · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 45,
+     "title": "Twin lift test · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "Twin-Mobile-Pick.html": {
+   "bytes": 1505635,
+   "sha256": "5d1066630a8abd8da57c03982f507f0f2cde544870e95bdd565c266908dc4126",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 118,
+     "title": "Two-truck pallet transfer · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 71,
+     "title": "Two-truck pallet transfer · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    }
+   }
+  },
+  "West-Transfer.html": {
+   "bytes": 59575,
+   "sha256": "57f26c29f6cb0932953b8b6950cf2c7421d4f56902716df07e676a280f2dad73",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 18,
+     "title": "West receiving trial · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 16,
+     "title": "West receiving trial · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 1,
+     "warnings": []
+    }
+   }
+  },
+  "index.html": {
+   "bytes": 29975540,
+   "sha256": "2743655db7f0f7369ea431fa83acd60fa4dc58b794e6d6c0be1343215d5dc52b",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 297,
+     "title": "LoadWise Rover — Cargo trials",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 33,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 256,
+     "title": "LoadWise Rover — Cargo trials",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 33,
+     "warnings": []
+    }
+   }
+  }
+ },
+ "routes": [
+  {
+   "address": "Fleet-Orders.html?tour=1",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 369,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 20,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 293,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 20,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  {
+   "address": "Fleet-Orders.html?rack=F-N2-L3-B5",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 384,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 21,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 293,
+     "title": "Factory control room · LoadWise on QNX 8.0",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 21,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  {
+   "address": "QNX-Coverage.html#dispatch",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 45,
+     "title": "What QNX controls · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 28,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 36,
+     "title": "What QNX controls · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 28,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "address": "Twin-Mobile-Pick.html?case=offset",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 70,
+     "title": "Two-truck pallet transfer · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 74,
+     "title": "Two-truck pallet transfer · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 5,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "address": "Pallet-Rack.html?carton=F-N2-L3-B5&view=carry",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 86,
+     "title": "Shipping rack · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1265,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 6,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 54,
+     "title": "Shipping rack · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 0,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 6,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  },
+  {
+   "address": "LoadWise-Rover.html#qnx-results",
+   "views": {
+    "desktop": {
+     "loaded": true,
+     "load_ms": 270,
+     "title": "QNX results · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 1,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 1280,
+     "inner_width": 1280,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 222,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    },
+    "phone": {
+     "loaded": true,
+     "load_ms": 211,
+     "title": "QNX results · LoadWise Rover",
+     "exceptions": [],
+     "console_errors": [],
+     "local_failures": [],
+     "cancelled_local_reads": 1,
+     "missing_local_targets": [],
+     "network_requests": [],
+     "horizontal_overflow_px": 0,
+     "scroll_width": 390,
+     "inner_width": 390,
+     "visible_content": true,
+     "dialogs": [],
+     "local_targets_checked": 222,
+     "warnings": [
+      "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+     ]
+    }
+   }
+  }
+ ],
+ "totals": {
+  "pages": 48,
+  "routes": 6,
+  "loads": 108,
+  "html_bytes": 347559553,
+  "largest_page": {
+   "file": "Recovery.html",
+   "bytes": 34915481
+  },
+  "exceptions": 0,
+  "console_errors": 0,
+  "local_failures": 0,
+  "network_requests": 0,
+  "overflowing_views": 0,
+  "local_targets_checked": 1134
+ },
+ "failures": [],
+ "browser": "Chrome/158.0.8127.38",
+ "webgl_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "finished_utc": "2026-11-28T07:59:10.184Z"
+}

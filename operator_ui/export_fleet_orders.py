@@ -20,6 +20,22 @@ from operator_ui.workcell_photos import read_strip
 SOURCE = ROOT / "submission" / "Pallet-Fleet.html"
 PAGE = ROOT / "submission" / "Fleet-Orders.html"
 STATIC = ROOT / "operator_ui" / "static"
+ROUTES = ROOT / "results" / "endurance-v2" / "square-dispatch"
+
+
+def control_room_facts(data):
+    """Quote the recorded QNX route-admission run that every route on the map comes from."""
+    report = json.loads((ROUTES / "report.json").read_bytes())
+    native = json.loads((ROUTES / "native.json").read_bytes())
+    guest = native["guest_identity"]
+    counts = report["counts"]
+    if (report["mode"] != "QNX" or native["mode"] != "QNX" or report["run_id"] != native["run_id"]
+            or data["dispatch"]["run_id"] != report["run_id"] or native["exit_code"] != 0
+            or counts["ADMIT"] + counts["HOLD"] != native["sample_count"]
+            or len(report["cases"]) != native["sample_count"] or guest["system"] != "QNX"):
+        raise ValueError("The map's routes and the recorded QNX route-admission run disagree")
+    return {"guest": f'{guest["system"]} {guest["release"]} {guest["processor"]}', "route_run": report["run_id"],
+            "requests": native["sample_count"], "admitted": counts["ADMIT"], "held": counts["HOLD"]}
 
 
 def render():
@@ -47,7 +63,7 @@ def render():
     digest = hashlib.sha256(original).hexdigest()
     style = (STATIC / "pallet_orders.css").read_text(encoding="utf-8")
     style += "\n" + (STATIC / "rack_slot_desk.css").read_text(encoding="utf-8")
-    for name in ("factory_controls.css", "factory_shelf_directory.css", "factory_conveyor_control.css"):
+    for name in ("factory_controls.css", "factory_shelf_directory.css", "factory_conveyor_control.css", "fleet_control_room.css"):
         style += "\n" + (STATIC / name).read_text(encoding="utf-8")
     strip = base64.b64encode(read_strip()).decode("ascii")
     style += "\n.workcellSurfaces{--workcell-strip:url(data:image/jpeg;base64," + strip + ")}"
@@ -56,9 +72,11 @@ def render():
     script = "\n".join((STATIC / name).read_text(encoding="utf-8")
                        for name in ("fleet_shift_log.js", "rack_slot_desk.js", "factory_shelf_directory.js",
                                     "factory_berth_release.js", "factory_conveyor_control.js", "factory_rail_control.js",
-                                    "factory_controls.js", "pallet_orders.js"))
+                                    "factory_controls.js", "pallet_orders.js", "fleet_control_room.js"))
+    facts = json.dumps(control_room_facts(data), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     block = (f'<style id="deliveryStyle">{style}\n{brand}</style>\n'
              f'<script id="deliveryCatalog" type="application/json">{payload}</script>\n'
+             f'<script id="controlRoomFacts" type="application/json">{facts}</script>\n'
              f'<script id="deliveryEdition" data-pallet-sha256="{digest}">\n{script}\n</script>\n{ident}\n')
     current = rack_order_edition(current_practice(original))
     return current.replace(b"</body>", block.encode("utf-8") + b"</body>")

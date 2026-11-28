@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath, pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {setTimeout as sleep} from "node:timers/promises";
 import {until, withBrowser} from "./chromium.mjs";
@@ -23,7 +23,9 @@ for (const item of manifest.pages) {
   assert.equal(sha(original), item.sha256, item.file);
   assert.equal(block("hub-page-" + item.view), original.toString("utf8"), "embedded " + item.file);
 }
-for (const item of results.receipts) assert.equal(sha(await readFile(item.path)), item.sha256, item.path);
+// The exporter reads the QNX build manual as it existed at c3d7676 from its preserved, byte-identical copy.
+const recordedPath = file => file === "docs/QNX_RUNTIME.md" ? "docs/QNX_RUNTIME.c3d7676.md" : file;
+for (const item of results.receipts) assert.equal(sha(await readFile(recordedPath(item.path))), item.sha256, item.path);
 const runs = {};
 for (const key of ["early", "late"]) {
   const folder = "results/chicane/qnx-" + key + "-2ms/";
@@ -184,6 +186,16 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await evaluate(`([...document.querySelectorAll(".wh-tools button")].find(b=>b.textContent==="View at 100%").click(),true)`);
     await wait(() => evaluate(`document.querySelector(".wh-zoom").open && document.querySelector(".wh-scroll img").clientWidth===1920`), name + " original pixels");
     await evaluate(`(document.querySelector(".wh-zoom button").click(),true)`);
+    // The low-rack aisle run plays from its evidence folder: the decoded file must be the recorded movie.
+    await tap(top(".wh-play"), "Play low-rack run");
+    await wait(() => evaluate(`(()=>{const v=document.querySelector(".wh-movie");return !v.hidden && v.readyState>=2 && v.videoWidth===1920;})()`), name + " aisle movie decoded");
+    const aisleSource = fileURLToPath(await evaluate(`document.querySelector(".wh-movie").currentSrc`));
+    assert.equal(path.resolve(aisleSource), path.resolve("results/replay-cameras/industrial/Aisle-Run.mp4"));
+    assert.equal(sha(await readFile(aisleSource)), JSON.parse(await readFile("results/replay-cameras/industrial/gallery.json")).movie.sha256);
+    seen.linked_films = {aisle: path.relative(process.cwd(), aisleSource).replaceAll("\\", "/")};
+    await evaluate(`(document.querySelector(".wh-movie").pause(),true)`);
+    await tap(top(".wh-play"), "Return to camera");
+    await wait(() => evaluate(`document.querySelector(".wh-movie").hidden && !document.querySelector(".wh-photo").hidden`), name + " camera after the aisle movie");
     await tap(top('#hub-modes-cargo [data-view="drive"]'), "Manual drive");
     await wait(async () => (await hub())?.ready.drive, name + " drive ready");
     let state = await hub();
@@ -529,6 +541,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     await wait(() => evaluate(`document.getElementById("turn-film").videoWidth === 1920 && Math.abs(document.getElementById("turn-film").duration - 11.96) < .05`), name + " offline film metadata");
     await evaluate(`(document.getElementById("turn-film").currentTime = 3, true)`);
     await wait(() => evaluate(`document.getElementById("turn-film").readyState >= 2 && !document.getElementById("turn-film").seeking`), name + " decoded offline film");
+    // The film plays from its evidence folder: the decoded file must be the one its capture receipt names.
+    const turnSource = fileURLToPath(await evaluate(`document.getElementById("turn-film").currentSrc`));
+    assert.equal(path.resolve(turnSource), path.resolve("results/replay-cameras/motion/QNX-Turn.mp4"));
+    assert.equal(sha(await readFile(turnSource)), JSON.parse(await readFile("results/replay-cameras/motion/receipt.json")).movie_sha256);
+    seen.linked_films.turn = path.relative(process.cwd(), turnSource).replaceAll("\\", "/");
     await shot(name + "-isaac");
     await evaluate(`(document.getElementById("gpu-turn").scrollIntoView({block:"start"}),true)`);
     const focus = results.gpu_turn.frames[results.gpu_turn.focus_index];
@@ -686,6 +703,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, logs}
     "QNX results match the native receipts", "history, direct links, keyboard and touch", "one visible view after repeated switching",
     "physical onboard lift and set-down, native low/high turn and dock results",
     "paired forklift and stationary lift recordings, independent source hashes, and browser telemetry download",
+    "recorded films play from their evidence folders and equal the files their receipts name",
     "desktop and phone layouts without page scrolling", "no console errors", "offline"];
   await writeFile(path.join(out, "browser.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({html_sha256: report.html_sha256, browser: report.browser, viewports: Object.keys(report.viewports), screenshots: Object.keys(report.screenshots_sha256).length}));

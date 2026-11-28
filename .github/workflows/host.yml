@@ -1,15 +1,127 @@
 name: Host verification
-on: [push, pull_request]
+# Pull requests run the fast core job only. Pushes to main, release tags, manual dispatch and the
+# nightly run add the full evidence job; main, tags and dispatch also assemble and verify the kit.
+# A branch that has no pull request can get the full run with "Run workflow" (workflow_dispatch).
+on:
+  push:
+    branches: [main]
+    tags: ["**"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
 permissions:
   contents: read
+concurrency:
+  group: host-${{ github.ref }}-${{ github.event_name == 'schedule' && 'nightly' || 'change' }}
+  cancel-in-progress: true
 jobs:
-  linux:
+  core:
+    name: core (code and QNX evidence)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A pull request checks out its merge commit; depth 2 keeps the base (HEAD^1) for the size guard.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+          # Blobs outside the sparse cone are fetched only when a command needs them.
+          filter: blob:none
+          sparse-checkout: |
+            bench
+            gazebo_bridge
+            include
+            operator_ui
+            route_net
+            runtime
+            scripts
+            sim
+            src
+            tests
+            results/native-recheck-20261124
+            results/qnx_native
+            results/runtime-v1
+            results/qnx-route-observer
+            results/balance-scout
+            results/scout-native/lever-1ms
+            results/scout-interference
+            results/scout-boot
+            results/endurance-v2/freight-berth/native
+            results/endurance-v2/shelf/conveyor
+            results/endurance-review/factory-square/shipping-stock-optics
+            results/endurance-v2/square-dispatch
+            results/endurance-v2/square-layout
+            results/endurance-v2/traffic
+            results/endurance-v2/shipping-door
+            results/endurance-v2/rail-transfer
+            results/endurance-v2/rail-curve
+            results/endurance-v2/ground-freight
+            results/endurance-v2/west-dock-interface
+            results/endurance-v2/west-apron-study
+            results/endurance-v2/west-freight-transfer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sizes and branch links in the files this pull request adds or changes
+        if: github.event_name == 'pull_request'
+        run: python -m scripts.check_repo_hygiene --changed-since HEAD^1
+      - name: Build and test the C++ governor, route controller and host runtime
+        run: |
+          python -m unittest -v scripts.test_check_repo_hygiene
+          python -m unittest -v scripts.test_verify_pages_site
+          python -m unittest -v scripts.test_judge_fleet_orders
+          python -m unittest -v scripts.test_check_public_release
+          python scripts/host.py preflight
+          make test
+          make build/route_governor
+          python -m unittest discover -s sim -p test_route.py -v
+          python runtime/build.py
+          python route_net/udp_smoke.py
+          python runtime/integration.py --scenario mission --out build/ci-docking
+          python runtime/integration.py --out build/ci-faults
+          python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
+          python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
+      - name: Verify the recorded QNX 8.0 guest evidence offline
+        run: |
+          python -m unittest discover -s runtime -p test_target_proof.py -v
+          python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture runtime.test_expiry_latch
+          python results/native-recheck-20261124/verify.py
+          python results/native-recheck-20261124/timing.py
+          python runtime/check_route_observer.py results/qnx-route-observer/trials
+          python -m unittest -v runtime.test_route_observer
+          python runtime/check_scout_interference.py --check
+          python runtime/check_scout_interference.py --inspect block1-governor-stall
+          python runtime/check_scout_boot.py --check
+          python -m runtime.check_factory_traffic --negative --check
+          python -m gazebo_bridge.check_square_dispatch --check --negative
+          python -m runtime.check_shipping_door_qnx --check --negative
+          python -m runtime.check_rail_transfer --check --negative
+          python -m runtime.check_rail_curve --check --negative
+          python -m runtime.check_ground_freight --check --negative
+          python -m runtime.west_dock_intake --check --negative
+          python -m runtime.west_apron_comparison --check --negative
+      - name: Preserve finite-plant diagnostics when a core check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-plant-traces-${{ github.run_attempt }}
+          path: |
+            build/ci-faults/
+            build/ci-docking/
+          if-no-files-found: ignore
+          retention-days: 7
+  evidence:
+    name: evidence (every recorded check)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check sizes and branch links in every tracked file
+        run: python -m scripts.check_repo_hygiene
       - name: Verify the portable factory desk and native recording identities
         run: |
           python -m unittest -v scripts.test_package_source scripts.test_nested_source
@@ -190,6 +302,12 @@ jobs:
           python isaac_bridge/capture_station_transfer.py --verify results/shoulder-transfer/optics
           python isaac_bridge/capture_scout_service_finish.py --verify results/shoulder-transfer/service-finish
           python operator_ui/export_scout_grip.py --industrial --check
+          # Both checks run the host build of each native governor (build/*-host), which a fresh runner lacks.
+          python -m runtime.build_scout_shoulder --mass 1
+          python -m runtime.build_scout_shoulder --mass 2
+          python -m runtime.build_industrial_scout
+          python -m gazebo_bridge.check_scout_shoulder
+          python -m gazebo_bridge.check_scout_industrial_grip
           python operator_ui/export_industrial_floor.py --check
           python operator_ui/export_recovery.py --check
           python -m gazebo_bridge.industrial_steps --review --check
@@ -205,6 +323,25 @@ jobs:
           python isaac_bridge/capture_carrier_nose.py --verify results/endurance-review/working-hero
           node operator_ui/check_working_hall.mjs --check
           node operator_ui/check_pivot_optics.mjs
+      - name: Verify the West apron, parking, setdown, dock-intake and PT1 freight studies
+        run: |
+          python -m sim.shipping_west_route --check --negative
+          python -m sim.west_apron_existing --check
+          python -m sim.west_apron_study --check
+          python -m sim.check_west_apron_edges --check
+          python -m runtime.west_apron_comparison --check --negative
+          python -m sim.west_dock_interface --check --negative
+          python -m gazebo_bridge.west_parking_check --check --negative
+          python -m gazebo_bridge.west_setdown_check --check --negative
+          python -m runtime.west_dock_intake --check --negative
+          python -m runtime.check_west_freight --negative
+          python -m operator_ui.export_west_transfer --check
+      - name: Verify the offline page sweep, the five-minute judge path and the published-release record
+        run: |
+          node operator_ui/check_web_sweep.mjs --check
+          node operator_ui/check_judge_path.mjs --check
+          node operator_ui/check_factory_surface.mjs --check
+          python -m scripts.check_public_release
       - run: python operator_ui/export_sim_library.py --check
       - name: Check portable UHD geometry and staging
         run: |
@@ -344,7 +481,7 @@ jobs:
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Reserve space for the verified source extraction and offline kit
-        if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && runner.environment == 'github-hosted' && runner.os == 'Linux'
         shell: bash
         run: |
           set -euo pipefail
@@ -367,6 +504,8 @@ jobs:
             exit 1
           fi
       - name: Assemble and independently verify the submission kit
+        # Pushes reach this job only for main and tags; the nightly run skips the kit.
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |
           df -B1 . "$RUNNER_TEMP"
           du -sh .git build

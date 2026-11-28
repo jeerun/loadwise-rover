@@ -3,20 +3,26 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,mkdtemp,readFile,rmdir,unlink,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {dirname,join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python,chrome,entry,override] = process.argv.slice(2);
 const check = ["--check","--check-public"].includes(python);
 const remote = python==="--check-public" || /^https:\/\//.test(entry||"");
 const app = resolve("submission/Fleet-Orders.html");
 const url = entry || pathToFileURL(app).href;
-const out = override || resolve("results/endurance-review/factory-square/rack-slot-orders",remote?"online":"offline");
+// --check-public [OUT] checks the receipt in OUT, or every registered online receipt of this check.
+let out = resolve((python==="--check-public" ? chrome : override) || join("results/endurance-review/factory-square/rack-slot-orders",remote?"online":"offline"));
 const json = async file => JSON.parse(await readFile(file,"utf8"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const pageHash = sha(await readFile(app));
+// A stored online receipt describes the published release it observed: check it against that release's
+// record. The pages in this checkout are covered by the offline and loopback-staged receipts.
+const published = python==="--check-public" ? await publishedReleases() : null;
+let release = null, appHash = pageHash;
 const routeReport = await json("results/endurance-v2/square-dispatch/report.json");
 const graphFile="results/endurance-v2/shipping-loaded-turn/loaded-turn.png", graph=await readFile(graphFile);
 const catalogFile="sim/shipping_f_cartons.json", catalog=await json(catalogFile);
@@ -71,13 +77,17 @@ function checkMassPair(label,id){
 
 async function verify(proof) {
   assert.equal(proof.schema,"loadwise-rack-slot-browser/2");
-  assert.equal(proof.page_sha256,pageHash);
+  assert.equal(proof.page_sha256,appHash);
   assert.equal(proof.cargo_manifest_sha256,catalogSha);
   assert.deepEqual(proof.exceptions,[]);
   if(remote) {
-    assert.equal(proof.served.offline,pageHash);
-    assert.equal(proof.served.manifest_fleet,pageHash);
+    assert.equal(proof.served.offline,appHash);
+    assert.equal(proof.served.manifest_fleet,appHash);
     assert.equal(proof.served.wrapper.application_html_sha256,proof.served.manifest_file);
+    if(release){
+      assert.ok(release.contains(proof.source),"Online receipt from another site than release "+release.id);
+      assert.equal(proof.served.manifest_file,release.manifestFile("submission/Fleet-Orders.html"));
+    }
   }
   for (const [name,[width,height]] of Object.entries(sizes)) {
     const v=proof.views[name];
@@ -155,10 +165,22 @@ async function verify(proof) {
 }
 
 if(check) {
-  await verify(await json(join(out,"browser.json")));
-  console.log("PASS recorded Shipping F rack actions, re-slot, export and independent route");
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts=!published?[{receipt:join(out,"browser.json")}]
+    :chrome?[{receipt:join(out,"browser.json"),release:published.releaseOf(join(out,"browser.json"))}]
+    :published.observations("check_rack_slot_desk.mjs");
+  for(const observation of receipts){
+    out=dirname(observation.receipt);
+    if(observation.release){
+      release=observation.release;appHash=release.application("submission/Fleet-Orders.html");
+      await release.drift("submission/Fleet-Orders.html");
+    }
+    await verify(await json(observation.receipt));
+    console.log("PASS recorded Shipping F rack actions, re-slot, export and independent route"+(release?" (release "+release.id+")":""));
+  }
 } else {
-  assert.ok(python&&chrome,"PYTHON CHROME [URL] [OUT] | --check | --check-public");
+  assert.ok(python&&chrome,"PYTHON CHROME [URL] [OUT] | --check | --check-public [OUT]");
+  if(remote)(await publishedReleases()).guardOutput(join(out,"browser.json"));
   await mkdir(out,{recursive:true});
   const proof={schema:"loadwise-rack-slot-browser/2",page_sha256:pageHash,cargo_manifest_sha256:catalogSha,source:remote?url:"submission/Fleet-Orders.html",views:{}};
   await withBrowser(python,chrome,async({cdp,evaluate,info,exceptions})=>{

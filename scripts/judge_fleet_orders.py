@@ -4,13 +4,47 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "operator_ui/static/fleet_orders_online.html"
+# The gzip member of the delivery extension that the public loader carries. zlib, zlib-ng and the zlib
+# builds of different systems encode the same bytes differently, so the stage never compresses: it
+# reuses this committed encoding, as scripts/judge_shared_pages.py does for the secondary pages.
+REGISTERED = ROOT / "operator_ui/static/shared_pages/Fleet-Orders-extension.bin"
+REFRESH = "python -m scripts.stage_judge_site --register-shared-pages"
 
 
-def compact_page(base, application, edits=None):
+def registered_extension(extension):
+    """Return the committed gzip member, only if it inflates to exactly these extension bytes."""
+    if not REGISTERED.is_file():
+        raise ValueError("Register the delivery extension encoding with " + REFRESH)
+    stored = REGISTERED.read_bytes()
+    # One canonical member: no name, comment or extra field, zero time and an unknown-system byte.
+    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    observed = decoder.decompress(stored, len(extension) + 1)
+    if (stored[:4] != b"\x1f\x8b\x08\x00" or stored[4:8] != bytes(4) or stored[9:10] != b"\xff"
+            or not decoder.eof or decoder.unconsumed_tail or decoder.unused_data or observed != extension):
+        raise ValueError("The delivery extension changed; refresh its registered encoding with " + REFRESH)
+    return stored
+
+
+def register_extension(extension):
+    """Commit an encoding once after the extension changes; an encoding of the same bytes is kept."""
+    try:
+        return registered_extension(extension)
+    except ValueError:
+        pass
+    zipped = gzip.compress(extension, compresslevel=9, mtime=0)
+    zipped = zipped[:9] + b"\xff" + zipped[10:]
+    REGISTERED.parent.mkdir(parents=True, exist_ok=True)
+    REGISTERED.write_bytes(zipped)
+    print(f"{REGISTERED.name} {len(zipped)} B {hashlib.sha256(zipped).hexdigest()}")
+    return registered_extension(extension)
+
+
+def compact_page(base, application, edits=None, *, register=False):
     signed_hash = hashlib.sha256(base).hexdigest().encode("ascii")
     for original, replacement in (edits or {}).items():
         before = original.encode()
@@ -26,7 +60,7 @@ def compact_page(base, application, edits=None):
         extension = application[insertion:-len(tail)]
         if not extension:
             raise ValueError("Missing delivery extension")
-        compressed = gzip.compress(extension, compresslevel=9, mtime=0)
+        compressed = (register_extension if register else registered_extension)(extension)
         if len(compressed) > 128 * 1024:
             raise ValueError("Unexpected delivery extension size")
         instruction = b"gz." + base64.b64encode(compressed)

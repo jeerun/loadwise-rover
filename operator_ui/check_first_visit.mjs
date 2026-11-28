@@ -5,12 +5,13 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {join, resolve} from "node:path";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const [python, chrome, entry, customOut] = process.argv.slice(2);
 const check = python === "--check" || python === "--check-public";
 const online = python === "--check-public" || /^https:\/\//.test(entry || "");
 const suite = "results/endurance-review/twin-mobile-pick";
-const out = resolve((check ? chrome : customOut) || join(suite, "first-visit", online ? "online" : "offline"));
+let out = resolve((check ? chrome : customOut) || join(suite, "first-visit", online ? "online" : "offline"));
 const pairFile = "submission/Twin-Mobile-Pick.html";
 const filmFile = "submission/Paired-Pickup.mp4";
 const sizes = [["desktop", 1440, 900], ["phone", 390, 844], ["narrow", 320, 700]];
@@ -55,21 +56,32 @@ function verifySample(sample, key) {
 
 const entryHash = sha((await readFile("operator_ui/static/factory_entry.html","utf8")).replaceAll("\r\n","\n"));
 const mapHash = sha(await readFile("submission/Fleet-Orders.html"));
+// A stored online receipt describes the published release it observed: check it against that release's
+// record. The pages in this checkout are covered by the offline and loopback-staged receipts.
+const published = python === "--check-public" ? await publishedReleases() : null;
+let release = null, expected = {entry:entryHash, pair:pairHash, map:mapHash, landing:entryHash, film:null};
+function observe(observed) {
+  release = observed;
+  expected = {entry:release.application("index.html"), pair:release.application("submission/Twin-Mobile-Pick.html"),
+    map:release.application("submission/Fleet-Orders.html"), landing:release.manifestFile("index.html"),
+    film:release.application(filmFile)};
+}
 async function verify(r) {
   assert.equal(r.schema, schema);
   assert.equal(r.scope.includes("touch emulation"),true);
   assert.equal(r.source.startsWith("https://"), online);
-  assert.equal(r.landing_application_sha256, entryHash);
-  assert.equal(r.paired_application_sha256, pairHash);
-  assert.equal(r.map_application_sha256, mapHash);
-  assert.equal(r.manifest_landing_sha256, entryHash);
-  assert.equal(r.public_pair_identity.application_html_sha256,pairHash);
+  if (release) assert.ok(release.contains(r.source), "Online receipt from another site than release " + release.id);
+  assert.equal(r.landing_application_sha256, expected.entry);
+  assert.equal(r.paired_application_sha256, expected.pair);
+  assert.equal(r.map_application_sha256, expected.map);
+  assert.equal(r.manifest_landing_sha256, expected.landing);
+  assert.equal(r.public_pair_identity.application_html_sha256,expected.pair);
   assert.equal(r.tour_bookmark.request,"?tour=1");
   assert.ok(r.tour_bookmark.visible);
   assert.match(r.tour_bookmark.destination,/\/submission\/Fleet-Orders(?:\.html)?\/?$/i);
   assert.match(r.showroom_url,/\/showroom(?:\.html)?#shipping$/);
   assert.equal(r.film.file, filmFile);
-  assert.equal(r.film.sha256, sha(await readFile(filmFile)));
+  assert.equal(r.film.sha256, expected.film ?? sha(await readFile(filmFile)));
   assert.ok(r.film.duration_s > 0 && r.film.played_s > 0 && r.film.paused);
   assert.equal(r.film.poster, suite + "/native-offset/review.jpg");
   assert.ok(r.film.plays_inline && r.film.controls && r.film.name.trim());
@@ -114,13 +126,28 @@ async function verify(r) {
   }
 }
 if(check){
-  await verify(await json(join(out,"browser.json")));
-  console.log("PASS saved map-first dispatch, optional replay, film and screenshots");
+  if(!published){
+    await verify(await json(join(out,"browser.json")));
+    console.log("PASS saved map-first dispatch, optional replay, film and screenshots");
+    process.exit(0);
+  }
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts=chrome?[{receipt:join(out,"browser.json"),release:published.releaseOf(join(out,"browser.json"))}]
+    :published.observations("check_first_visit.mjs");
+  for(const observation of receipts){
+    out=resolve(observation.receipt,"..");observe(observation.release);
+    for(const page of ["index.html","submission/Fleet-Orders.html","submission/Twin-Mobile-Pick.html"])await release.drift(page);
+    await verify(await json(observation.receipt));
+    console.log("PASS saved map-first dispatch, optional replay, film and screenshots (release "+release.id+", revision "+release.repository_revision.slice(0,12)+")");
+  }
   process.exit(0);
 }
 assert.ok(python && chrome && /^https?:\/\//.test(entry),"PYTHON CHROME STAGED_LOOPBACK_OR_PUBLIC_ORIGIN [OUT], or --check[-public] [OUT]");
 const homepage=new URL(entry);
 if(!online)assert.ok(["localhost","127.0.0.1","[::1]"].includes(homepage.hostname),"Local stage must be served on loopback");
+else (await publishedReleases()).guardOutput(join(out,"browser.json"));
+// The site's own entry, at the server root or under a project path such as /loadwise-rover/.
+const entryPath=new URL(".",homepage).pathname;
 const report={schema,scope:"Scripted first visits to the factory dispatch map. Chrome uses keyboard or touch emulation on a workstation. Timings measure map readiness and navigation, not human comprehension.", source:online?homepage.href:"loopback staged release",map_application_sha256:mapHash,paired_application_sha256:pairHash,views:{},screenshots:{}};
 await mkdir(out,{recursive:true});
 await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info,exceptions,onEvent})=>{
@@ -176,7 +203,7 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
   await cdp("Network.setCacheDisabled", {cacheDisabled:true});
 // Clear the opt-in splash history only at the original entry, before its redirect sets it.
   await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
-    if(location.pathname==="/" || location.pathname==="/index.html"){ try{sessionStorage.clear()}catch{} }
+    if(location.pathname===${JSON.stringify(entryPath)} || location.pathname===${JSON.stringify(entryPath+"index.html")}){ try{sessionStorage.clear()}catch{} }
     window.firstVisitLogoSeen=false;
     window.firstVisitHeroSeen=false;
     new MutationObserver(()=>{
@@ -259,7 +286,8 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       const m=await evaluate("fetch('../manifest.json',{cache:'reload'}).then(r=>r.json())");
       report.map_application_sha256=m.fleet_orders_application_sha256;
       report.manifest_landing_sha256=m.files["index.html"].sha256;
-      const identity=await evaluate("(async()=>{const b=await(await fetch('/',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
+      // The entrance is the site's own index (../ from submission/), so a project path such as /loadwise-rover/ works too.
+  const identity=await evaluate("(async()=>{const b=await(await fetch('../',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
       report.landing_application_sha256=identity.application_html_sha256;
       await tabTo("evidenceMenu",true);
     }

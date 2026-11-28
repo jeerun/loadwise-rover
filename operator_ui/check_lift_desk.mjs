@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {mkdtemp,readFile,unlink,rmdir} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 
 // Exercise the real controls, CSV observations, captured films and browser download offline.
 export async function checkLiftDesk({cdp,evaluate,wait,tap,top,shot,name,records,checkFilms=true}) {
@@ -21,9 +22,19 @@ export async function checkLiftDesk({cdp,evaluate,wait,tap,top,shot,name,records
     const manifest=JSON.parse(await readFile("results/lift-height-review/media.json","utf8"));
     const shot=manifest.clips[clipKey];
     assert.equal(shot.source_run,run);
-    const shown=await evaluate(`(async()=>{const v=document.querySelector(${JSON.stringify(selector)});const buffer=await (await fetch(v.currentSrc)).arrayBuffer();return [...new Uint8Array(await crypto.subtle.digest("SHA-256",buffer))].map(n=>n.toString(16).padStart(2,"0")).join("");})()`);
+    // An offline page plays the film from its evidence folder. A file URL cannot be fetched, so hash the
+    // decoded file itself and require it to be the recorded film the manifest names.
+    const source=await evaluate(`document.querySelector(${JSON.stringify(selector)}).currentSrc`);
+    const recorded=path.resolve("results/lift-height-review/"+shot.video);
+    let shown;
+    if(source.startsWith("file:")){
+      assert.equal(path.resolve(fileURLToPath(source)),recorded,clipKey+" plays its recorded film");
+      shown=createHash("sha256").update(await readFile(fileURLToPath(source))).digest("hex");
+    }else{
+      shown=await evaluate(`(async()=>{const v=document.querySelector(${JSON.stringify(selector)});const buffer=await (await fetch(v.currentSrc)).arrayBuffer();return [...new Uint8Array(await crypto.subtle.digest("SHA-256",buffer))].map(n=>n.toString(16).padStart(2,"0")).join("");})()`);
+    }
     assert.equal(shown,shot.video_sha256);
-    assert.equal(shown,createHash("sha256").update(await readFile("results/lift-height-review/"+shot.video)).digest("hex"));
+    assert.equal(shown,createHash("sha256").update(await readFile(recorded)).digest("hex"));
     return shown;
   };
   const compareCSV=async(folder,at,fields)=>{

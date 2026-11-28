@@ -94,6 +94,8 @@ def build(receipts):
     if (movie["file"] != "Aisle-Run.mp4" or movie["run_id"] != shots["aisle"]["run"]
             or hashlib.sha256(raw).hexdigest() != movie["sha256"] or movie["resolution"] != [1920, 1080]):
         raise ValueError("Industrial movie source mismatch")
-    film = "data:video/mp4;base64," + base64.b64encode(raw).decode("ascii")
+    # The page lives in submission/. It plays the verified recording from its evidence folder
+    # instead of carrying a base64 copy, which kept the single-page site under the hosting limit.
+    film = "../" + BASE + "industrial/Aisle-Run.mp4"
     return {"movie": film, "shots": shots, "tracks": tracks, "speeds": speeds,
             "record": receipts.record(BASE + "industrial/gallery.json")}

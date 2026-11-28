@@ -8,6 +8,7 @@ import {gunzipSync} from "node:zlib";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {until, withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
+import {publishedReleases} from "./published_release.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const [python, chrome, target, destination] = process.argv.slice(2);
@@ -17,9 +18,20 @@ const source = name => path.join(root, name);
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const readJson = async name => JSON.parse(await readFile(name));
 const remote = python === "--check-public" || /^https?:\/\//.test(target || "");
-const directory = destination || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
+// --check-public [OUT] checks the receipt in OUT, or every registered online receipt of this check.
+let directory = (python === "--check-public" ? chrome : destination)
+  || source("results/endurance-review/factory-square/usability" + (remote ? "/online" : ""));
 const [desk, filmedMap] = await Promise.all([filename, baseline].map(name => readFile(source(name))));
 const deskHash = sha(desk), baselineHash = sha(filmedMap);
+// A stored online receipt describes the published release it observed: check it against that release's
+// record. The pages in this checkout are covered by the offline and loopback-staged receipts.
+const published = python === "--check-public" ? await publishedReleases() : null;
+let release = null, appHash = deskHash, mapHash = baselineHash;
+function observe(observed) {
+  release = observed;
+  appHash = release.application(filename);
+  mapHash = release.application(baseline);
+}
 // Online maps share the current driver; the original offline pallet map remains the film source.
 const pilotSource = name => readFile(source("operator_ui/static/" + name));
 const recordedPilot = gunzipSync(await pilotSource("square_pilot.34fd60e.js.gz")).toString("utf8");
@@ -249,7 +261,7 @@ function checkHandoffs(trial, mobile) {
 
 function checkLog(log, history, inventory) {
   assert.equal(log.schema,'loadwise-shift-log/1');
-  assert.equal(log.source_map_sha256,baselineHash);
+  assert.equal(log.source_map_sha256,mapHash);
   assert.equal(log.clock,'browser_simulation_seconds');
   assert.deepEqual(log.station_inventory,inventory);
   assert.equal(log.orders.length,history.length);
@@ -269,8 +281,8 @@ function checkLog(log, history, inventory) {
 
 async function verify(record) {
   assert.equal(record.schema, "loadwise-fleet-first-order/1");
-  assert.equal(record.page_sha256, deskHash);
-  assert.equal(record.baseline_sha256, baselineHash);
+  assert.equal(record.page_sha256, appHash);
+  assert.equal(record.baseline_sha256, mapHash);
   assert.deepEqual(record.exceptions, []);
   const intro = record.intro;
   assert.equal(intro.wordmark, "LoadWise Rover");
@@ -294,7 +306,9 @@ async function verify(record) {
   assert.equal(sha(opening), record.images["desktop-intro.jpg"]);
   assert.deepEqual(jpegSize(opening), [1440,900]);
   if (remote) {
-    assert.equal(record.served?.application_html_sha256, deskHash);
+    assert.equal(record.served?.application_html_sha256, appHash);
+    if (release && record.served.requested_url)
+      assert.ok(release.contains(record.served.requested_url), "Online receipt from another site than release " + release.id);
     assert.equal(record.web_entry.control, "deliverySend");
     assert.ok(record.web_entry.requests > 0);
     assert.deepEqual(record.web_entry.optional_downloads, []);
@@ -307,17 +321,27 @@ async function verify(record) {
       assert.ok(documentRoutes(new URL('Pallet-Fleet.html',transport.requested_url).href).includes(transport.baseline_url));
       assert.equal(transport.baseline.application_html_sha256, publishedBaseHash);
       assert.equal(transport.loader.application_html_sha256, transport.manifest_wrapper_sha256);
-      const signed = applyPublishedMapEdits(transport.map_edits_base64), application = await readFile(source(filename));
-      const end = signed.indexOf("</body>"), size = application.length - signed.length;
-      assert.ok(end >= 0 && size > 0);
-      const extension = application.subarray(end,end+size);
+      if (release) assert.equal(transport.manifest_wrapper_sha256, release.manifestFile(filename));
+      const signed = applyPublishedMapEdits(transport.map_edits_base64), end = signed.indexOf("</body>");
+      assert.ok(end >= 0);
+      // A published release is rebuilt from the extension its receipt stored; the checkout's page may be newer.
+      let extension;
+      if (release) {
+        assert.ok(transport.gzip_base64, "A release-bound receipt must store the served extension");
+        extension = gunzipSync(Buffer.from(transport.gzip_base64,"base64"));
+      } else {
+        const application = await readFile(source(filename)), size = application.length - signed.length;
+        assert.ok(size > 0);
+        extension = application.subarray(end,end+size);
+      }
       assert.equal(transport.extension_sha256, sha(extension));
-      assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),deskHash,
-        "The recorded base, hooks and controls must reproduce the entire current map");
+      assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),appHash,
+        release ? "The recorded base, hooks and controls must reproduce the published map"
+          : "The recorded base, hooks and controls must reproduce the entire current map");
       const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
-      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", deskHash)
+      const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
         .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded);
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
@@ -431,11 +455,24 @@ async function verify(record) {
 }
 
 if (python?.startsWith("--check")) {
-  await verify(await readJson(path.join(directory, "browser.json")));
-  console.log("PASS first-order desktop/phone visits, two recorded QNX routes and one clicked rack address per visit");
+  // Every registered online receipt of this check, each against its own release, or only the one given.
+  const receipts = !published ? [{receipt: path.join(directory, "browser.json")}]
+    : chrome ? [{receipt: path.join(directory, "browser.json"), release: published.releaseOf(path.join(directory, "browser.json"))}]
+    : published.observations("check_pallet_quick.mjs");
+  for (const observation of receipts) {
+    directory = path.dirname(observation.receipt);
+    if (observation.release) {
+      observe(observation.release);
+      for (const page of [filename, baseline]) await release.drift(page);
+    }
+    await verify(await readJson(observation.receipt));
+    console.log("PASS first-order desktop/phone visits, two recorded QNX routes and one clicked rack address per visit"
+      + (release ? ` (release ${release.id})` : ""));
+  }
   process.exit(0);
 }
-assert.ok(python && chrome, "PYTHON CHROME [URL] [OUT] | --check | --check-public");
+assert.ok(python && chrome, "PYTHON CHROME [URL] [OUT] | --check | --check-public [OUT]");
+if (remote) (await publishedReleases()).guardOutput(path.join(directory, "browser.json"));
 await mkdir(directory, {recursive: true});
 const record = {schema: "loadwise-fleet-first-order/1", page_sha256: deskHash, baseline_sha256: baselineHash, views: {}, images: {}};
 await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEvent}) => {
@@ -582,7 +619,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         closed:document.getElementById('deliveryTour').hidden,orders:squareFleetInspection().history.length};})()`);
     // On the public entrance the tour starts directly from the working map.
     if (remote) {
-      await open(new URL("/",url).href,"deliverySend");
+      await open(new URL("../",url).href,"deliverySend");
       await activate("tourStart");
     } else {
       const guided = new URL(url);
@@ -815,7 +852,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     record.intro.reduced_motion = await evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches");
     record.intro.mounts_with_reduced_motion = await evaluate("window.__fleetIntroVisit.mounts");
     if (remote) {
-      await go(new URL("/showroom.html",url).href);
+      // Resolve the site's own entrance from the map page, so a project path (/loadwise-rover/) also works.
+      await go(new URL("../showroom.html",url).href);
       const label = await untilMoment(() => evaluate(`(()=>{const link=document.querySelector('footer a[href="?intro=replay"]');
         if(!link)return null;link.focus();return link.innerText})()`), "gallery replay link");
       await key("Enter", "Enter", 13);

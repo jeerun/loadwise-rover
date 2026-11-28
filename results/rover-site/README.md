@@ -81,6 +81,20 @@ Phone: [Drive](mobile-drive.jpg) · [QNX replay](mobile-replay.jpg) · [Scout fa
 
 The review-desk build was exercised offline in Chrome 157 and Edge 158 on the Windows workstation. Each browser captured 42 views across desktop and phone-size layouts. Both also checked the complete wheel/case framing and room for the Scout player at widths of 320, 768 and 1024 pixels. Clicking each Scout portrait recovered the recorded link poses at observations 151 and 437. [Chrome receipt](browser.json) · [Edge receipt](edge-browser.json) · [Desktop Scout](desktop-scout-studio.jpg) · [Phone Scout](mobile-scout-studio.jpg)
 
-The browser evidence comes from the Windows workstation. A phone-sized browser viewport covers layout and touch input there. Verification on a physical phone, Safari and Firefox remains open. The browser receipt records the exact HTML size. The page embeds the warehouse photographs, native samples and 1080p turn film. Open the HTML directly from disk.
+The browser evidence comes from the Windows workstation. A phone-sized browser viewport covers layout and touch input there. Verification on a physical phone, Safari and Firefox remains open. The browser receipt records the exact HTML size. The page embeds the warehouse photographs and native samples. Open the HTML directly from disk inside a clone or the submission kit, so that `submission/` and `results/` stay side by side.
+
+## Films linked from their evidence folders
+
+Until November 27 the page carried its seven recorded films as base64 text. That made `LoadWise-Rover.html` 99,618,078 bytes, 5.2 MB under GitHub's 100 MiB file limit. The page now plays each film from the folder that holds its receipt, and is 29,296,614 bytes:
+
+| Film | Played from | Bound by |
+| --- | --- | --- |
+| Onboard platform, high and low | `results/lift-height-review/platform.mp4`, `platform-low.mp4` | [media.json](../lift-height-review/media.json) |
+| Forklift missions, low and high | `results/lift-height-review/low.mp4`, `high.mp4` | [media.json](../lift-height-review/media.json) |
+| Forklift station | `results/lift-height-review/fork-cycle.mp4` | [media.json](../lift-height-review/media.json) |
+| Low-rack aisle run | `results/replay-cameras/industrial/Aisle-Run.mp4` | [gallery.json](../replay-cameras/industrial/gallery.json) |
+| Recorded QNX turn | `results/replay-cameras/motion/QNX-Turn.mp4` | [receipt.json](../replay-cameras/motion/receipt.json) |
+
+The exporter still reads every film and refuses to build when a digest differs from its receipt. Posters stay embedded, so each camera shows a frame before its film loads. `export_rover_hub.py` also refuses to write a page larger than 40 MiB. The browser check waits until each film is decoded at 1920 × 1080, resolves the file URL the browser played and compares that file's SHA-256 with the receipt. Chrome 158.0.8127.38 and Edge 158.0.4370.45 ran the check on November 27 on the Windows workstation. Each captured 50 views on the 1280 × 900 and 390 × 844 viewports. Only the Chrome screenshots are stored here, and [edge-browser.json](edge-browser.json) records the Edge screenshot digests. The floor-monitor receipt was regenerated in Chrome for the same page bytes. The loopback server in `operator_ui/server.py` still serves this page with `media-src data:`, so it plays the films only when the page is opened from disk.
 
 **Warehouse and Vehicle Studio.** The landing page embeds the 140-frame aisle movie and four photographs with an original-size viewing control. The ivory instrument panel groups the requested and measured speeds below the larger, orange QNX approval. The reason and command ID identify the intervention even without color. On a phone these readings follow the photograph and camera controls. **Open vehicle studio** opens a sibling HTML file. Keep the two HTML files together when copying the console. [Vehicle Studio](../../submission/Simulation-Library.html) · [Turn photograph and camera](../rack-cassette/README.md) · [Industrial camera sources](../replay-cameras/industrial/README.md) · [Studio browser check](../studio/browser.json)

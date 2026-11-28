@@ -12,6 +12,39 @@ The rack photograph registers 30 carton addresses. Select a box, tap its visible
 
 [**What QNX controls**](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/QNX-Coverage.html) collects the native decisions across the factory, vehicles and operating-system studies. Each entry identifies the decision the guest made, what the host did, and where to inspect the observed result. [Offline edition](submission/QNX-Coverage.html)
 
+## Build and run on QNX 8.0
+
+The native programs are C++17 sources built with the QNX SDP 8.0 `q++` driver for the `gcc_ntox86_64` target and run on a QNX OS 8.0.0 x86_64 guest. The repository contains no SDP files, QNX libraries or built executables. Build output goes to the Git-ignored `build/` folder.
+
+**1. Cross-build.** On Windows with an entitled QNX SDP 8.0 in `%USERPROFILE%\qnx800` and the project environment from `scripts\bootstrap.ps1`, run these commands in `cmd.exe` from the repository root:
+
+```bat
+call "%USERPROFILE%\qnx800\qnxsdp-env.bat"
+q++ -Vgcc_ntox86_64 --version
+.venv\Scripts\python.exe runtime/build.py --qnx-target gcc_ntox86_64
+.venv\Scripts\python.exe runtime/build_scout.py --qnx-target gcc_ntox86_64
+```
+
+`runtime/build.py` writes the LW1 `governord` and LW2 `route_governord` services, the route and protocol checks, and the IPC timeout and receiver-supervision fixtures to `build/gcc_ntox86_64/`. `runtime/build_scout.py` adds the Scout governor, the status resource manager behind `/dev/loadwise/scout` and its probe. It records source and binary SHA-256 digests in `scout-build.json`. On November 27, 2026 these commands completed on the project workstation. `q++` reported GCC 12.2.0, and the outputs were x86-64 ELF executables with the `/usr/lib/ldqnx-64.so.2` interpreter. The factory workcells have their own registered builds and deployments. [Native build and IPC](docs/ENDURANCE_NATIVE.md)
+
+**2. Deploy to a guest.** This step needs the target owner's licensed guest. It is summarized here from the runbooks and was not repeated for this section. Build a VirtualBox image with `mkqnximage --type=vbox --arch=x86_64 ... --build` and pin its SSH host key. Then run `runtime/target_proof.py` with `--bundle build/gcc_ntox86_64`. The runner checks that `uname` reports QNX 8.x on x86_64, copies the executables to a new `/tmp/run-lw-*` directory and compares their SHA-256 digests. It then runs the native checks, the reply-blocked timeout fixture and, with `--dock` and `--faults`, the 1-D docking and fault trials. The recorded guest reported QNX 8.0.0, x86pc, x86_64 on VirtualBox 7.2.22. [Windows VirtualBox target](docs/QNX_VM_WINDOWS.md) · [Native proof runner](docs/TARGET_PROOF.md) · [Guest session runbook](docs/QNX_RUNTIME.md)
+
+**3. Verify without a guest.** These commands need Python 3.11 or newer and a host C++17 compiler. They check the archived guest receipts, journals and recorded decisions offline, some against host builds of the same sources. They do not contact a QNX target. On Windows, `python scripts/host.py test` replaces `make test`. The `core` job of [Host verification](.github/workflows/host.yml) runs these checks and the other offline QNX verifiers on every pull request.
+
+```text
+make test
+python runtime/build.py
+python -m unittest discover -s runtime -p test_target_proof.py -v
+python results/native-recheck-20261124/verify.py
+python runtime/check_route_observer.py results/qnx-route-observer/trials
+python runtime/check_scout_interference.py --check
+python -m runtime.check_factory_traffic --negative --check
+python -m gazebo_bridge.check_square_dispatch --check --negative
+python -m runtime.west_dock_intake --check --negative
+```
+
+## Explore the factory
+
 **Why lower the forks before turning?** In two independent runs, the same modeled truck carried a 12 kg carton on a 4 kg pallet and requested the same turn at 1.50 s. The QNX guest granted the low-fork run immediately. In the high-fork run, it commanded zero speed while the mast lowered and granted the turn at 13.72 s. The truck finished upright in both runs on the level pad. [Native decisions and Gazebo measurements](results/endurance-v2/shipping-loaded-turn/README.md#when-qnx-granted-the-turn) · [Wheel loads and command timeline](results/endurance-v2/shipping-loaded-turn/loaded-turn.png)
 
 **Run a factory shift.** Choose **Dispatch five jobs**, then select a robot on the map. An amber ring marks it. The strip below the map shows where it is going, how many simulation seconds remain or which vehicle it is waiting for. On arrival, use that same strip to place the load or choose the next destination. **Lift two pallets** starts two forklift orders. A separate Gazebo recording shows the native QNX 8.0 controller raising two independent 33 kg pallets and holding one bay when its load is displaced. [Operate the fleet](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Fleet-Dispatch.html) · [Inspect the measured lifts](https://loadwise-factory-drive.biggersole5.chatgpt.site/submission/Twin-Lifts.html)
@@ -206,10 +239,10 @@ The [four-corner witness deck](hardware/witness-deck/README.md) is a separate pr
 
 ## Start on Windows x64
 
-Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out the judging candidate. The repository's default branch is `main`. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
+Use an account with access to the private repository and a local directory outside cloud-sync folders. The command below checks out `main`, the repository's default branch, which carries the judging candidate. The bootstrap builds and runs the C++17 host checks and creates a project-local Python environment. [Detailed setup](docs/SETUP.md) · [Team onboarding](docs/TEAM_ONBOARDING.md)
 
 ```powershell
-git clone --depth 1 --branch feat/endurance-cargo https://github.com/jeerun/loadwise-rover.git
+git clone --depth 1 --branch main https://github.com/jeerun/loadwise-rover.git
 cd loadwise-rover
 .\scripts\bootstrap.ps1
 .\.venv\Scripts\python.exe runtime/build.py
