@@ -137,6 +137,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     const pid_t self = getpid();
+    const qnx::ParentWatch parent;
     const std::string label = std::string("lwfc_cell.") + site::cells[args.cell].name;
     const char* name = label.c_str();
     qnx::stop_on_signals();
@@ -242,6 +243,10 @@ int main(int argc, char** argv) {
                 if (now >= next_stats) {
                     stats_line("STATS");
                     next_stats = now + kStatsEveryMs;
+                }
+                if (parent.gone()) {
+                    qnx::say("CELL", "ORPHANED", name, self, "parent=%d", int(parent.parent()));
+                    qnx::g_stop = 1;
                 }
             } else if (!qnx::kernel_pulse(p, disconnects)) {
                 ++foreign_pulses;

@@ -160,6 +160,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     const pid_t self = getpid();
+    const qnx::ParentWatch parent;
     qnx::stop_on_signals();
     qnx::open_log("traffic");
     qnx::Cycles cycles;
@@ -275,6 +276,10 @@ int main(int argc, char** argv) {
                     next_stats = now + kStatsEveryMs;
                 } else if (period.intervals() % 20 == 0) {
                     svc.set_own_period(period.summary());
+                }
+                if (parent.gone()) {
+                    qnx::say("TRAFFIC", "ORPHANED", kName, self, "parent=%d", int(parent.parent()));
+                    qnx::g_stop = 1;
                 }
             } else if (!qnx::kernel_pulse(p, disconnects)) {
                 ++foreign_pulses;

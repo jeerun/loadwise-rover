@@ -160,6 +160,16 @@ int io_write(resmgr_context_t* ctp, io_write_t* msg, Reader* reader) {
     return _RESMGR_NPARTS(0);
 }
 
+// Once a second (a timer pulse handled by the dispatch layer): end when the supervisor that started us is gone.
+const qnx::ParentWatch* parent_watch = nullptr;
+int on_watch(message_context_t*, int, unsigned, void*) {
+    if (parent_watch != nullptr && parent_watch->gone()) {
+        qnx::say("STATUSD", "ORPHANED", kName, getpid(), "parent=%d", int(parent_watch->parent()));
+        qnx::g_stop = 1;
+    }
+    return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -182,6 +192,8 @@ int main(int argc, char** argv) {
         return 2;
     }
     const pid_t self = getpid();
+    const qnx::ParentWatch parent;
+    parent_watch = &parent;
     qnx::stop_on_signals();
     qnx::open_log("statusd");
     qnx::Cycles cyc;
@@ -216,6 +228,19 @@ int main(int argc, char** argv) {
             return 3;
         }
     }
+    // A 1 s timer pulse on the dispatch channel for the parent watch (attached before the context is allocated).
+    int watch_code = pulse_attach(dpp, MSG_FLAG_ALLOC_PULSE, 0, on_watch, nullptr);
+    int watch_coid = watch_code == -1 ? -1 : message_connect(dpp, MSG_FLAG_SIDE_CHANNEL);
+    timer_t watch_timer{};
+    bool watching = false;
+    if (watch_coid != -1) {
+        sigevent ev{};
+        SIGEV_PULSE_INIT(&ev, watch_coid, qnx::own_priority(), watch_code, 0);
+        itimerspec it{};
+        it.it_value.tv_sec = 1;
+        it.it_interval.tv_sec = 1;
+        watching = timer_create(CLOCK_MONOTONIC, &ev, &watch_timer) == 0 && timer_settime(watch_timer, 0, &it, nullptr) == 0;
+    }
     dispatch_context_t* ctx = dispatch_context_alloc(dpp);
     if (ctx == nullptr) {
         qnx::say("STATUSD", "ERROR", kName, self, "dispatch_context_alloc,errno=%d", errno);
@@ -228,8 +253,8 @@ int main(int argc, char** argv) {
         return 3;
     }
     qnx::say("STATUSD", "READY", kName, self,
-             "sched=%s,paths=/dev/lwfc/{fleet,cells,orders,control},timeout_ms=50,mlockall_rc=%d,abilities=%s,uid=%u",
-             qnx::sched_text().c_str(), mlock_rc, qnx::abilities_name(abilities), unsigned(getuid()));
+             "sched=%s,paths=/dev/lwfc/{fleet,cells,orders,control},timeout_ms=50,parent_watch=%d,mlockall_rc=%d,abilities=%s,uid=%u",
+             qnx::sched_text().c_str(), watching ? 1 : 0, mlock_rc, qnx::abilities_name(abilities), unsigned(getuid()));
     LWFC_NOTE(SLOG2_INFO, "lwfc_statusd %d serves /dev/lwfc as user %u", int(self), unsigned(getuid()));
 
     while (!qnx::g_stop) {

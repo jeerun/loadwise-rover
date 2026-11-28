@@ -77,6 +77,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     const pid_t self = getpid();
+    const qnx::ParentWatch parent;
     qnx::stop_on_signals();
     qnx::open_log("gw");
     qnx::Cycles cycles;
@@ -201,6 +202,10 @@ int main(int argc, char** argv) {
         if (now >= next_stats) {
             stats_line("STATS");
             next_stats = now + kStatsEveryMs;
+        }
+        if (parent.gone()) {
+            qnx::say("GW", "ORPHANED", kName, self, "parent=%d", int(parent.parent()));
+            break;
         }
         pollfd pfd{fd, POLLIN, 0};
         int wait = int(std::max<Ms>(0, std::min<Ms>(next_status - qnx::mono_ms(), kStatusEveryMs)));

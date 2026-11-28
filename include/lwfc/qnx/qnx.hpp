@@ -107,16 +107,31 @@ inline bool open_log(const char* buffer_name) {
 // ---- signals -----------------------------------------------------------------------------------------------------
 inline volatile std::sig_atomic_t g_stop = 0;
 inline void on_stop(int) { g_stop = 1; }
-// SIGTERM, SIGINT and SIGHUP end the process in order (no SA_RESTART, so a blocked kernel call returns EINTR).
+// SIGTERM, SIGINT and SIGHUP end the process in order (no SA_RESTART, so a blocked kernel call returns EINTR). A
+// signal that was ignored when the process started (nohup, a background job) stays ignored.
 inline void stop_on_signals() {
     struct sigaction a{};
     a.sa_handler = on_stop;
     sigemptyset(&a.sa_mask);
-    sigaction(SIGTERM, &a, nullptr);
-    sigaction(SIGINT, &a, nullptr);
-    sigaction(SIGHUP, &a, nullptr);
+    for (int s : {SIGTERM, SIGINT, SIGHUP}) {
+        struct sigaction old{};
+        if (sigaction(s, nullptr, &old) == 0 && old.sa_handler == SIG_IGN && s != SIGTERM) continue;
+        sigaction(s, &a, nullptr);
+    }
     signal(SIGPIPE, SIG_IGN);
 }
+
+// A service process ends when the process that started it is gone, so a supervisor that was killed does not leave
+// an orphaned set holding the names, the UDP port or /dev/lwfc.
+class ParentWatch {
+public:
+    ParentWatch() : parent_(getppid()) {}
+    bool gone() const { return getppid() != parent_; }
+    pid_t parent() const { return parent_; }
+
+private:
+    pid_t parent_;
+};
 
 // ---- scheduling, memory, privileges ------------------------------------------------------------------------------
 inline std::string sched_text() {
