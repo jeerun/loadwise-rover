@@ -302,6 +302,10 @@ jobs:
           python isaac_bridge/capture_station_transfer.py --verify results/shoulder-transfer/optics
           python isaac_bridge/capture_scout_service_finish.py --verify results/shoulder-transfer/service-finish
           python operator_ui/export_scout_grip.py --industrial --check
+          # Both checks run the host build of each native governor (build/*-host), which a fresh runner lacks.
+          python -m runtime.build_scout_shoulder --mass 1
+          python -m runtime.build_scout_shoulder --mass 2
+          python -m runtime.build_industrial_scout
           python -m gazebo_bridge.check_scout_shoulder
           python -m gazebo_bridge.check_scout_industrial_grip
           python operator_ui/export_industrial_floor.py --check
