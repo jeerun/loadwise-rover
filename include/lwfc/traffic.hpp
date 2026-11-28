@@ -97,6 +97,7 @@ public:
         std::string wait_reason = "RESYNC", breach_reason;
         int wait_for = -1;
         std::vector<int> want;   // zones of the route this vehicle is waiting for (eviction avoids them)
+        bool reserving = false;  // this tick: refused only by a door or lift interlock; its want is reserved
         Permit permit;
     };
 
@@ -240,8 +241,10 @@ public:
         record(now, 'W', {"RESUME"});
         estop_ = false;
         ++resets_;
+        // A breached vehicle must re-sync before it is trusted again; until then it keeps the zones it was last
+        // observed in, so nobody is granted a corridor through it while it re-syncs.
         for (auto& v : vehicles_)
-            if (v.breach) { v.breach = false; v.synced = false; v.fresh = 0; v.zones.clear(); }
+            if (v.breach) { v.breach = false; v.synced = false; v.fresh = 0; v.zones = occupied(v); }
         refresh_permits(now);
     }
 
@@ -272,7 +275,8 @@ public:
                 (o.step == Step::PLACE && v.permit.task == TaskCmd::PLACE && f.task == TaskState::PLACING))
                 o.started = true;
         }
-        if (!v.synced || v.breach) return;
+        if (v.breach) { protect(v); return; }  // a breached vehicle keeps every zone it has been observed in
+        if (!v.synced) return;
         int zone = f.node < 0 ? -1 : f.edge < 0 ? f.node : N + f.edge;
         auto it = zone < 0 ? v.zones.end() : std::find(v.zones.begin(), v.zones.end(), zone);
         if (it == v.zones.end()) { breach(now, f.veh, f.node < 0 ? "UNLOCATED" : "OUTSIDE_LEASE"); return; }
@@ -510,7 +514,19 @@ private:
     bool parked(const Vehicle& v) const { return v.synced && v.zones.size() == 1 && v.zones[0] < N; }
     bool at_rest(const Vehicle& v) const { return parked(v) && stopped(v); }
     int rest_node(const Vehicle& v) const { return at_rest(v) ? v.zones[0] : -1; }
-    bool obstacle(const Vehicle& v) const { return parked(v) || v.stale || !v.synced; }
+    bool obstacle(const Vehicle& v) const { return parked(v) || v.stale || !v.synced || v.breach; }
+    // The zones a vehicle occupies by its last observation: its node, or the edge it is on with both end nodes.
+    static std::vector<int> occupied(const Vehicle& v) {
+        if (v.node < 0) return {};
+        if (v.edge < 0) return {v.node};
+        return {N + v.edge, v.node, other_end(v.edge, v.node)};
+    }
+    // Add the observed position to a breached vehicle's zones (the old lease is kept as well), so no corridor is
+    // granted through where the vehicle really is.
+    static void protect(Vehicle& v) {
+        for (int z : occupied(v))
+            if (std::find(v.zones.begin(), v.zones.end(), z) == v.zones.end()) v.zones.push_back(z);
+    }
 
     int stop_of(int veh) const {
         const Vehicle& v = vehicles_[veh];
@@ -567,6 +583,7 @@ private:
         Vehicle& v = vehicles_[veh];
         v.breach = true;
         v.breach_reason = why;
+        protect(v);
         record(now, 'D', {"BREACH", site::fleet[veh].id, why, v.node >= 0 ? site::nodes[v.node].key : "-",
                           v.edge >= 0 ? site::edges[v.edge].key : "-"});
         v.permit = Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, std::string("LEASE_BREACH:") + why, v.route_version, TaskCmd::NONE};
@@ -613,6 +630,7 @@ private:
                 if (done) {
                     record(now, 'W', {"PICKED", o.id, site::fleet[i].id, site::destinations[o.from].key});
                     handled(o, true, o.from);
+                    if (o.load != LoadKind::NONE && o.from == site::cells[kConveyor].station) clear_conveyor_block(now, "PICKED");
                 }
             }
             if (o.step == Step::TO_DROP && here == site::destinations[o.to].node) o.step = Step::PLACE;
@@ -692,19 +710,57 @@ private:
     }
 
     void corridors(Ms now) {
+        for (auto& v : vehicles_) v.reserving = false;  // reservations live for one tick, made in priority order
         for (int i : priority()) {
             Vehicle& v = vehicles_[i];
             v.want.clear();
             if (!at_rest(v) || v.stale || v.breach) continue;
             int here = rest_node(v), stop = stop_of(i);
             if (stop == here) { wait(v, handling_here(i) != TaskCmd::NONE ? "HANDLING" : "IDLE", -1); continue; }
+            // An idle vehicle returning home yields while its home is the stop of a vehicle with an order (it would
+            // otherwise be evicted again as soon as it arrived).
+            if (v.order < 0 && v.detour < 0) {
+                int y = yield_to(i, stop);
+                if (y >= 0) { wait(v, std::string("YIELD:") + site::fleet[y].id, -1); continue; }
+            }
             try_grant(now, i, here, stop);
         }
+    }
+
+    // The vehicle with an order whose stop conflicts with node `stop` for vehicle i, or -1.
+    int yield_to(int i, int stop) const {
+        const Geometry& g = geometry();
+        for (int u = 0; u < V; ++u)
+            if (u != i && vehicles_[u].order >= 0 && g.conflict(cls(i), stop, cls(u), stop_of(u))) return u;
+        return -1;
+    }
+    // A vehicle earlier in this tick's grant order that is waiting only for the door or the lift and whose wanted
+    // corridor conflicts with zone z for vehicle i (class c), or -1.
+    int reserved_by(int i, int c, int z) const {
+        const Geometry& g = geometry();
+        for (int u = 0; u < V; ++u) {
+            if (u == i || !vehicles_[u].reserving) continue;
+            for (int w : vehicles_[u].want)
+                if (g.conflict(c, z, cls(u), w)) return u;
+        }
+        return -1;
     }
 
     void try_grant(Ms now, int i, int here, int stop) {
         Vehicle& v = vehicles_[i];
         int c = cls(i);
+        // The conveyor's customer rule comes before the zone rules: a vehicle that may not use the belt yet does not
+        // evict whoever parks at the conveyor station.
+        if (stop == conveyor_node_ && v.detour < 0 && v.order >= 0) {
+            const Order& o = orders_[v.order];
+            bool handles = o.load != LoadKind::NONE &&
+                           ((o.step == Step::TO_PICKUP && o.from == site::cells[kConveyor].station) ||
+                            (o.step == Step::TO_DROP && o.to == site::cells[kConveyor].station));
+            bool drop = handles && o.step == Step::TO_DROP;
+            if (drop && conv_block_ == ConvBlock::LOADED) { wait(v, "CONVEYOR_LOADED", -1); return; }
+            if (handles && customer_ != i) { wait(v, "CELL_BUSY:conveyor_b", -1); return; }
+            if (drop && !cell_ok(kConveyor, Want::STOP_PLACE, CellState::STOPPED_EMPTY)) { wait(v, "CONVEYOR_NOT_READY", -1); return; }
+        }
         int holder = conflicting(i, c, stop, true);
         if (holder >= 0) {
             // A detour whose target has since been taken by a stationary vehicle is abandoned: the vehicle is back
@@ -739,6 +795,13 @@ private:
             int u = conflicting(i, c, z, false);
             if (u >= 0) { wait(v, std::string("ZONE_HELD_BY:") + site::fleet[u].id, obstacle(vehicles_[u]) ? u : -1); return; }
         }
+        // A corridor reserved this tick by a vehicle that waits only for the door or the lift is not given to a
+        // vehicle later in the grant order (found as an eviction/return livelock in random order streams).
+        for (int z : zones) {
+            if (z == here) continue;
+            int r = reserved_by(i, c, z);
+            if (r >= 0) { wait(v, std::string("RESERVED_BY:") + site::fleet[r].id, -1); return; }
+        }
         bool gate = false, lift = false;
         for (int z : zones)
             if (z >= N) {
@@ -747,20 +810,9 @@ private:
             }
         if (gate) {
             door_wanted_ = true;
-            if (!door_open_ok()) { wait(v, "DOOR_NOT_OPEN", -1); return; }
+            if (!door_open_ok()) { v.reserving = true; wait(v, "DOOR_NOT_OPEN", -1); return; }
         }
-        if (lift && !lift_home_ok()) { wait(v, "LIFT_NOT_HOME", -1); return; }
-        if (stop == conveyor_node_ && v.detour < 0 && v.order >= 0) {
-            const Order& o = orders_[v.order];
-            bool handles = o.load != LoadKind::NONE &&
-                           ((o.step == Step::TO_PICKUP && o.from == site::cells[kConveyor].station) ||
-                            (o.step == Step::TO_DROP && o.to == site::cells[kConveyor].station));
-            if (handles && customer_ != i) { wait(v, "CELL_BUSY:conveyor_b", -1); return; }
-            if (handles && o.step == Step::TO_DROP && !cell_ok(kConveyor, Want::STOP_PLACE, CellState::STOPPED_EMPTY)) {
-                wait(v, "CONVEYOR_NOT_READY", -1);
-                return;
-            }
-        }
+        if (lift && !lift_home_ok()) { v.reserving = true; wait(v, "LIFT_NOT_HOME", -1); return; }
         v.zones = zones;
         v.route.assign(a.path.begin(), a.path.begin() + a.n);
         v.route_version = next_route_version();
@@ -895,11 +947,43 @@ private:
             bool committed = std::find(v.zones.begin(), v.zones.end(), conveyor_node_) != v.zones.end();
             if (!still || !committed) customer_ = -1;
         }
-        for (int pass = 0; pass < 2 && customer_ < 0; ++pass)
+        // A production case waiting at the belt's pick point (LOADED) blocks drops until a pickup has taken it.
+        if (conv_block_ == ConvBlock::LOADED && fresh_cell(kConveyor, now) && cells_[kConveyor].state == CellState::STOPPED_EMPTY)
+            clear_conveyor_block(now, "STOPPED_EMPTY");
+        for (int pass = 0; pass < 2 && customer_ < 0; ++pass) {
+            if (pass == 1 && conv_block_ == ConvBlock::LOADED) break;
             for (std::size_t k = 0; k < orders_.size() && customer_ < 0; ++k)
                 if (orders_[k].state == OrderState::ASSIGNED && conveyor_candidate(orders_[k].veh, pass == 0))
                     customer_ = orders_[k].veh;
-        set_want(now, kConveyor, customer_ < 0 ? Want::RUN : conveyor_candidate(customer_, true) ? Want::STOP_PICK : Want::STOP_PLACE);
+        }
+        Want w = customer_ < 0 ? Want::RUN : conveyor_candidate(customer_, true) ? Want::STOP_PICK : Want::STOP_PLACE;
+        if (w == Want::STOP_PLACE) {
+            // A drop customer that finds the belt stopped and loaded first asks for one index run (a case placed by a
+            // vehicle is carried away by the running belt). If the belt then stops loaded again, the case is a
+            // production case that only a pickup removes: drops wait with CONVEYOR_LOADED and the belt runs.
+            if (conv_block_ == ConvBlock::NONE && cell_ok(kConveyor, Want::STOP_PLACE, CellState::STOPPED_LOADED)) {
+                conv_block_ = ConvBlock::REINDEX;
+                record(now, 'D', {"CONVEYOR", "REINDEX", site::fleet[customer_].id});
+            } else if (conv_block_ == ConvBlock::REINDEX && cell_ok(kConveyor, Want::RUN, CellState::RUNNING)) {
+                conv_block_ = ConvBlock::AFTER_REINDEX;
+            } else if (conv_block_ == ConvBlock::AFTER_REINDEX && cell_ok(kConveyor, Want::STOP_PLACE, CellState::STOPPED_LOADED)) {
+                conv_block_ = ConvBlock::LOADED;
+                record(now, 'D', {"CONVEYOR", "LOADED", site::fleet[customer_].id});
+                customer_ = -1;
+                w = Want::RUN;
+            } else if (conv_block_ == ConvBlock::AFTER_REINDEX && cell_ok(kConveyor, Want::STOP_PLACE, CellState::STOPPED_EMPTY)) {
+                conv_block_ = ConvBlock::NONE;
+            }
+            if (conv_block_ == ConvBlock::REINDEX) w = Want::RUN;
+        } else if (conv_block_ == ConvBlock::REINDEX || conv_block_ == ConvBlock::AFTER_REINDEX) {
+            conv_block_ = ConvBlock::NONE;  // the drop customer has gone
+        }
+        set_want(now, kConveyor, w);
+    }
+
+    void clear_conveyor_block(Ms now, const char* why) {
+        if (conv_block_ == ConvBlock::LOADED) record(now, 'D', {"CONVEYOR", "CLEAR", why});
+        conv_block_ = ConvBlock::NONE;
     }
 
     // ---- permits ------------------------------------------------------------------------------------------------
@@ -959,8 +1043,14 @@ private:
         }
     }
 
+    // Conveyor knowledge for drops: NONE, an index run asked for (REINDEX), the stop after it (AFTER_REINDEX), or a
+    // production case known to wait at the pick point (LOADED). Derived from cell reports; not journalled (after a
+    // restart one index run finds it again, and the replay feeds the same reports).
+    enum class ConvBlock { NONE, REINDEX, AFTER_REINDEX, LOADED };
+
     TrafficConfig cfg_;
     std::array<Vehicle, V> vehicles_{};
+    ConvBlock conv_block_ = ConvBlock::NONE;
     std::vector<Order> orders_;
     std::array<bool, E> closed_{};
     std::array<CellView, C> cells_{};

@@ -8,6 +8,7 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <random>
 #include <set>
 #include <sstream>
 #include <string>
@@ -267,7 +268,6 @@ static void test_cells() {
     hold_sensor(door2, 7000, 7200, Sensor::OPEN);
     CHECK(door2.state() == CellState::OPEN_LOCKED && door2.epoch() == 13, "the respawned door locks open for the adopted epoch");
 
-
     // Conveyor: RUNNING -> STOPPING -> STOPPED_EMPTY -> (pick wanted) re-index -> STOPPING -> STOPPED_LOADED.
     CellLaw conv(kConveyor);
     hold_sensor(conv, 0, 100, Sensor::RUNNING);
@@ -304,6 +304,7 @@ struct Scenario {
     int silent_veh = -1;
     Ms restart_at = -1;                            // traffic manager restarted from its journal
     Ms end_ms = 900000;
+    Ms stall_ms = 180000;                          // no order completed for this long: reported as a deadlock
     bool record_inputs = false;                    // journal I records for the bit-for-bit replay test
     bool tolerate_door_fault = false;              // the scenario injects a door fault under a gate lease
     std::function<void(Ms, Core&, sim::Plant&)> probe;
@@ -311,7 +312,7 @@ struct Scenario {
 
 struct Result {
     bool all_done = false;
-    Ms done_ms = -1;
+    Ms done_ms = -1, max_gap = 0;  // max_gap: the longest time without an order completing (simulated ms)
     int violations = 0, done = 0, orders = 0, door_crossings = 0, conveyor_picks = 0, lift_places = 0, lift_up = 0, hard_stops = 0;
     std::set<int> vehicles_used;
     std::vector<std::string> journal;
@@ -434,8 +435,9 @@ static Result run(const Scenario& sc) {
             res.done_ms = now;
             break;
         }
-        if (now - last_progress > 180000) {
-            violate(now, "no order completed for 180 s (deadlock?)");
+        res.max_gap = std::max(res.max_gap, now - last_progress);
+        if (now - last_progress > sc.stall_ms) {
+            violate(now, "no order completed for " + std::to_string(sc.stall_ms / 1000) + " s (deadlock?)");
             std::cout << t.fleet_text(now) << t.orders_text() << t.cells_text(now);
             break;
         }
@@ -513,11 +515,26 @@ static void test_recovery() {
     CHECK(applied == 39 && !t.recovery_error().empty(), "recovery stops at a torn record: " << applied << " " << t.recovery_error());
 }
 
+static Scenario random_stream(unsigned seed, bool conveyor_pickups, bool restart);
+
 // Regression: the fault-base orders of results/lwfc/shift-f.json with a traffic restart. Without DETOUR_CANCEL a restart
 // between 15.5 s and 28 s left FL1 waiting for CV1, whose eviction detour target (infeed) CV2 had meanwhile taken by
 // returning home (22 of 111 restart times from 5 s to 60 s deadlocked; found by the host stand-in run of traffic-kill).
+// Since idle vehicles yield a home that is another vehicle's stop (test_livelock_streams), CV2 no longer returns into
+// the target and these six restarts complete without reaching DETOUR_CANCEL (a sweep of 111 restart times from 5 s to
+// 60 s: 0 cancels, 0 failures). Random order stream 178 still takes a detour target (one DETOUR_CANCEL among the 360
+// random streams in 7 streams, measured with this core), so it keeps the cancellation itself under test.
 static void test_detour_target_taken() {
     int cancelled = 0;
+    {
+        Scenario s = random_stream(178, false, false);
+        Result r = run(s);
+        report(r, s.name + " (detour target taken)");
+        int c = count_records(r.journal, "DETOUR_CANCEL");
+        CHECK(c > 0 && r.all_done && r.violations == 0, "random stream 178 cancels a taken detour and completes: cancels " << c << ", "
+                                                            << r.done << "/" << r.orders << " " << r.first_violation);
+        cancelled += c;
+    }
     for (Ms restart : {Ms(15500), Ms(18000), Ms(20500), Ms(23000), Ms(25500), Ms(28000)}) {
         Scenario s;
         s.name = "detour-target-taken";
@@ -532,6 +549,206 @@ static void test_detour_target_taken() {
         cancelled += count_records(r.journal, "DETOUR_CANCEL");
     }
     CHECK(cancelled > 0, "a detour whose target was taken was cancelled at least once");
+}
+
+// An order stream at simulated times; one production case is scheduled per "conveyor ... case" pickup, 20 s apart.
+static Scenario stream(const std::string& name, std::vector<std::pair<Ms, std::string>> ops, Ms end_ms = 1500000) {
+    Scenario s;
+    s.name = name;
+    std::stable_sort(ops.begin(), ops.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    int picks = 0;
+    for (const auto& op : ops) {
+        std::istringstream in(op.second);
+        std::string kind, id, from, to, load;
+        in >> kind >> id >> from >> to >> load;
+        picks += kind == "ORDER" && from == "conveyor" && load == "case";
+    }
+    for (int k = 0; k < picks; ++k) s.conveyor_cases.push_back(Ms(k) * 20000);
+    s.ops = std::move(ops);
+    s.end_ms = end_ms;
+    return s;
+}
+
+// Regression (review of lwfc/host, safety finding 2): eviction/return livelocks found in random order streams with no
+// fault. A vehicle waiting for the door lost its stop every cycle to the idle vehicle it had evicted, which returned
+// home in the same tick (seed 53: 27 eviction/return pairs by 1500 s, 6/10 orders). Fixed by the one-tick corridor
+// reservation of a vehicle that waits only for the door or the lift, and by idle vehicles yielding their home while it
+// is another vehicle's stop.
+static void test_livelock_streams() {
+    std::vector<Scenario> cases = {
+        stream("seed-53", {{3000, "ORDER R1 storage shipping case"}, {14000, "ORDER R2 storage shipping case"},
+                           {32000, "ORDER R4 dispatch storage case"}, {45000, "ORDER R7 storage packing case"},
+                           {59000, "ORDER R9 shipping packing case"}, {98000, "ORDER R5 packing shipping none"},
+                           {103000, "ORDER R3 service dispatch none"}, {106000, "ORDER R8 dispatch packing none"},
+                           {113000, "ORDER R6 dispatch shipping case"}, {117000, "ORDER R0 packing service none"}}),
+        stream("seed-169", {{5000, "ORDER R0 shipping packing case"}, {11000, "ORDER R8 dispatch packing case"},
+                            {19000, "ORDER R1 shipping storage case"}, {33000, "ORDER R12 dispatch storage case"},
+                            {44000, "ORDER R4 dispatch packing case"}, {51000, "ORDER R2 storage packing case"},
+                            {54000, "ORDER R9 dispatch service none"}, {57000, "ORDER R6 dispatch storage none"},
+                            {72000, "ORDER R11 dispatch packing none"}, {73000, "ORDER R10 packing shipping pallet"},
+                            {77000, "ORDER R3 packing dispatch none"}, {79000, "ORDER R7 dispatch service none"},
+                            {118000, "ORDER R5 dispatch packing pallet"}}),
+        stream("seed-1028", {{6000, "ORDER R2 storage packing none"}, {11000, "ORDER R0 conveyor dispatch none"},
+                             {44000, "ORDER R8 shipping dispatch pallet"}, {45000, "ORDER R1 storage dispatch pallet"},
+                             {45000, "ORDER R4 dispatch packing pallet"}, {51000, "ORDER R3 packing dispatch case"},
+                             {68000, "ORDER R9 shipping packing pallet"}, {81000, "ORDER R6 dispatch packing pallet"},
+                             {97000, "ORDER R7 shipping storage case"}, {107000, "ORDER R5 conveyor dispatch case"}}),
+        stream("seed-1070", {{26000, "ORDER R1 conveyor packing none"}, {36000, "ORDER R2 storage shipping case"},
+                             {40000, "ORDER R3 conveyor storage case"}, {47000, "ORDER R13 packing storage case"},
+                             {51000, "ORDER R8 shipping storage pallet"}, {56000, "ORDER R7 conveyor packing none"},
+                             {67000, "ORDER R5 conveyor storage none"}, {68000, "ORDER R12 shipping storage none"},
+                             {70000, "ORDER R6 storage packing none"}, {85000, "ORDER R9 dispatch packing none"},
+                             {92000, "ORDER R10 packing storage pallet"}, {92000, "ORDER R11 conveyor dispatch none"},
+                             {109000, "ORDER R0 conveyor dispatch none"}, {110000, "ORDER R4 storage dispatch pallet"}}),
+        stream("seed-1076", {{1000, "ORDER R8 storage dispatch pallet"}, {3000, "ORDER R9 dispatch shipping none"},
+                             {13000, "ORDER R0 dispatch service none"}, {29000, "ORDER R3 service packing none"},
+                             {43000, "ORDER R1 storage shipping pallet"}, {63000, "ORDER R2 storage dispatch case"},
+                             {67000, "ORDER R5 service dispatch none"}, {82000, "ORDER R10 conveyor packing case"},
+                             {98000, "ORDER R4 conveyor packing case"}, {101000, "ORDER R7 storage shipping case"},
+                             {106000, "ORDER R6 conveyor storage none"}}),
+    };
+    for (const auto& s : cases) {
+        Result r = run(s);
+        report(r, s.name);
+        int evictions = count_records(r.journal, "DETOUR");
+        CHECK(r.all_done && r.violations == 0, s.name << ": the order stream completes: " << r.done << "/" << r.orders << " "
+                                                     << r.first_violation);
+        CHECK(evictions <= 2 * r.orders, s.name << ": detours stay bounded: " << evictions);
+    }
+}
+
+// Random order streams (the review's generator: 8-16 orders between 0 and 120 s; mt19937 is specified by the C++
+// standard, so every platform builds the same streams). No fault is injected; every stream must complete.
+static Scenario random_stream(unsigned seed, bool conveyor_pickups, bool restart) {
+    struct Combo { std::string from, to, load; };
+    std::vector<Combo> combos;
+    const char* loads[] = {"case", "pallet", "none"};
+    for (int a = 0; a < S; ++a)
+        for (int b = 0; b < S; ++b) {
+            std::string fa = site::destinations[a].key, tb = site::destinations[b].key;
+            if (a == b || (!conveyor_pickups && fa == "conveyor") || tb == "conveyor") continue;
+            for (const char* l : loads) {
+                LoadKind lk;
+                parse_token(l, lk);
+                bool any = false;
+                for (int c = 0; c < kClasses; ++c) any = any || Traffic::compatible(c, a, b, lk);
+                if (any) combos.push_back({fa, tb, l});
+            }
+        }
+    std::mt19937 rng(seed);
+    Scenario s;
+    s.name = std::string(conveyor_pickups ? "random-conveyor-" : "random-") + (restart ? "restart-" : "") + std::to_string(seed);
+    int orders = 8 + int(rng() % 9), picks = 0;
+    for (int i = 0; i < orders; ++i) {
+        const Combo& c = combos[rng() % combos.size()];
+        Ms at = Ms(rng() % 120) * 1000;
+        picks += c.from == "conveyor" && c.load == "case";
+        s.ops.push_back({at, "ORDER R" + std::to_string(i) + " " + c.from + " " + c.to + " " + c.load});
+    }
+    std::stable_sort(s.ops.begin(), s.ops.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    for (int i = 0; i < picks; ++i) s.conveyor_cases.push_back(Ms(i) * 20000);
+    if (restart) s.restart_at = 5000 + Ms(rng() % 110) * 1000;
+    s.end_ms = 1500000;
+    // Liveness, not throughput: the whole-route corridor rule serialises traffic, and a stream of many shipping orders
+    // can go longer than the registered shift's 180 s without a completion (seeds 36, 37, 43 and 154 of this generator:
+    // 195.8, 180.7, 184.4 and 190.3 s, all completing by 873 s). 300 s without any completion counts as a deadlock.
+    s.stall_ms = 300000;
+    return s;
+}
+
+static void test_random_streams() {
+    struct Kind { unsigned seed0; int n; bool conveyor, restart; };
+    int total = 0, complete = 0;
+    Ms worst_gap = 0;
+    std::string worst;
+    for (const Kind& k : {Kind{1, 200, false, false}, Kind{1001, 100, true, false}, Kind{2001, 60, true, true}}) {
+        for (int j = 0; j < k.n; ++j) {
+            Scenario s = random_stream(k.seed0 + unsigned(j), k.conveyor, k.restart);
+            Result r = run(s);
+            ++total;
+            bool ok = r.all_done && r.violations == 0;
+            complete += ok;
+            if (r.max_gap > worst_gap) { worst_gap = r.max_gap; worst = s.name; }
+            if (!ok) {
+                report(r, s.name);
+                for (const auto& op : s.ops) std::cout << "   op " << op.first << " " << op.second << std::endl;
+            }
+        }
+    }
+    std::cout << "random streams: " << complete << "/" << total << " complete without a violation; longest time without a "
+              << "completion " << worst_gap << " ms (" << worst << ")" << std::endl;
+    CHECK(complete == total, "every random order stream completes without a violation: " << complete << "/" << total);
+}
+
+// Regression (safety finding 4): a drop at conveyor_b while a production case waits at the pick point. The drop used to
+// demand STOP_PLACE forever while the idle carrier at the station was evicted and came back every ~50 s. Now the drop
+// first asks for one index run, then waits with CONVEYOR_LOADED (no eviction) until a pickup has taken the case.
+static void test_conveyor_drop() {
+    int cv1 = vehicle_index("CV1");
+    std::string reason_at_150s;
+    Scenario a = stream("conveyor-drop-loaded", {{0, "ORDER A dispatch conveyor case"}}, 200000);
+    a.conveyor_cases = {0};
+    a.probe = [&](Ms now, Core& core, sim::Plant&) {
+        if (now == 150000) reason_at_150s = core.traffic().permit(cv1).reason;
+    };
+    Result r = run(a);
+    report(r, a.name);
+    CHECK(!r.all_done && r.done == 0, "a drop cannot complete while a production case occupies the belt");
+    CHECK(reason_at_150s == "CONVEYOR_LOADED", "the drop vehicle holds with CONVEYOR_LOADED: " << reason_at_150s);
+    CHECK(count_records(r.journal, "DETOUR") <= 1, "no eviction churn while the belt is loaded: " << count_records(r.journal, "DETOUR"));
+    int loaded = 0;
+    for (const auto& l : r.journal) loaded += l.find(" D CONVEYOR LOADED ") != std::string::npos;
+    CHECK(loaded == 1, "the loaded belt is recorded once: " << loaded);
+
+    Scenario b = stream("conveyor-drop-then-pickup", {{0, "ORDER A dispatch conveyor case"}, {60000, "ORDER B conveyor shipping case"}});
+    b.conveyor_cases = {0};
+    Result q = run(b);
+    report(q, b.name);
+    CHECK(q.all_done && q.violations == 0, "the drop completes after a pickup has taken the production case: " << q.first_violation);
+    CHECK(count_records(q.journal, "DETOUR") <= 4, "evictions stay bounded: " << count_records(q.journal, "DETOUR"));
+
+    Scenario c = stream("conveyor-drop-empty", {{0, "ORDER A dispatch conveyor case"}}, 200000);
+    Result e = run(c);
+    CHECK(e.all_done && e.violations == 0, "a drop on an empty belt completes: " << e.first_violation);
+}
+
+// Regression (safety finding 1): after a lease breach the vehicle's real position was not protected, so another vehicle
+// was granted a corridor through it (minimum disc gap -1.46 m). SC1 is put at e_turn without a permit; CV1's order
+// needs e_turn. CV1 must never lease a zone that conflicts with SC1's observed position until SC1 has re-synced.
+static void test_breach_protects_position() {
+    TrafficConfig cfg;
+    Core core("lwfc-sim", 0, cfg);
+    core.start(0);
+    sim::Plant plant(&core);
+    plant.hello(0);
+    int sc1 = vehicle_index("SC1"), cv1 = vehicle_index("CV1"), e_turn = node_index("e_turn");
+    const Geometry& g = geometry();
+    bool breached = false, conflict = false, done = false;
+    double min_gap = 1e9;
+    for (Ms now = 20; now <= 120000 && !done; now += 20) {
+        if (now == 2000) {
+            auto& p = plant.vehicle(sc1);
+            p.node = e_turn;
+            p.next = -1;
+            p.dist = 0;
+            p.v = 0;
+        }
+        if (now == 3000) plant.op(now, "ORDER T1 dispatch shipping case");
+        if (now == 20000) plant.op(now, "RESUME");
+        plant.step(now);
+        const Traffic& t = core.traffic();
+        breached = breached || t.vehicle(sc1).breach;
+        if (!t.vehicle(sc1).synced || t.vehicle(sc1).breach)
+            for (int w : t.vehicle(cv1).zones)
+                conflict = conflict || g.conflict(site::fleet[cv1].cls, w, site::fleet[sc1].cls, e_turn);
+        const auto &a = plant.vehicle(cv1), &b = plant.vehicle(sc1);
+        min_gap = std::min(min_gap, std::hypot(a.x - b.x, a.y - b.y) - site::disc_radius_m[a.cls] - site::disc_radius_m[b.cls]);
+        done = !t.orders().empty() && t.orders()[0].state == OrderState::DONE;
+    }
+    CHECK(breached, "SC1 moved without a permit is a lease breach");
+    CHECK(!conflict, "no corridor is granted through the position of a breached or re-syncing vehicle");
+    CHECK(min_gap >= -0.1, "the vehicles never overlap: min disc gap " << min_gap);
+    CHECK(done, "after RESUME SC1 re-syncs where it is and the order completes");
 }
 
 // Regression (safety finding 3): a second UDP sender that knew the run id paired with HELLO and moved CV1's lease with a
@@ -744,7 +961,11 @@ int main(int argc, char** argv) {
     test_shift();
     test_recovery();
     test_detour_target_taken();
+    test_livelock_streams();
+    test_conveyor_drop();
+    test_breach_protects_position();
     test_second_sender();
+    test_random_streams();
     test_replay();
     test_obstruction();
     test_door_fault();
