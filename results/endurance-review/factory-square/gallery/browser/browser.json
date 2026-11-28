@@ -16,21 +16,28 @@
   ],
   "views": {
     "desktop.jpg": {
-      "sha256": "98f2c106fa05d71168efb44af38018b81c87a0645fbde3712db9dd0455f2985e",
+      "sha256": "8f5b51494cf94c2a89094cf10ffeeee395e652165738d0f99697f55f69ed85b9",
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    "driver-gallery.jpg": {
+      "sha256": "53b0145ad169b5449a373c8b9dcca5c593bac8e067dce338148218ae7822001a",
       "dimensions": [
         1440,
         900
       ]
     },
     "detail.jpg": {
-      "sha256": "4b53ac84ae88faf6662fbc4082b0fa012121ebe6799a701ea91bbe971441f8c0",
+      "sha256": "1c3af4fe05c61e1cece381b387a65101442bd9b872e8584000b51aaa097f5db3",
       "dimensions": [
         1440,
         900
       ]
     },
     "phone.jpg": {
-      "sha256": "4f0b732723e6dc201f014d1a455e1ed3b7cc6bf3d250df3ed05e5946e44562ca",
+      "sha256": "70e365b2ac003e829a1c3368ec472e551334d176cbb80608122981b5d8af3acd",
       "dimensions": [
         780,
         1688
@@ -89,9 +96,26 @@
       "no_page_overflow": true
     }
   },
-  "staged_index_sha256": "6eaa338cd73225dc44f547cde9de7e058919d4b98c3dfd2f6811101df51b0fe7",
-  "staged_manifest_sha256": "2708861cd6f458498406ca25254f191a0816f1341f0a3c942a6eff051d8118b4",
-  "browser": "Chrome/157.0.8103.80",
+  "fleet_entry": "orders",
+  "staged_gallery_sha256": "0bb9f29be5f56b090f6fb0967f5523497e28de2da858608b3c2726c52c6577b8",
+  "staged_index_sha256": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a",
+  "staged_manifest_sha256": "292623fb79b1a17e24caced61a29dc39f51fc3f6dd43c83252d197aaabf01351",
+  "browser": "Chrome/158.0.8127.38",
+  "landing_actions": {
+    "home": "./index.html",
+    "clip": "results/endurance-review/factory-square/driver-gallery/onboard-drive.mp4",
+    "keyboard": [
+      "skipControls",
+      "pairedOpening",
+      "dispatchFleet"
+    ],
+    "clip_sha256": "ad129d11a794c51fd1c5c7391237c44c23377125f6044b3a7d7712850be69644",
+    "tour": "submission/Fleet-Orders.html?tour=1",
+    "pair": "submission/Twin-Mobile-Pick.html?case=offset",
+    "pair_preview_sha256": "048197bd9df8f3c2bb6e90355363cf82bc2c9803a1635955bd70ff447b68f90d",
+    "rail_optional": true,
+    "all_phone_nav_visible": true
+  },
   "rack_camera": {
     "href": "submission/Shipping-Rack-Camera.html",
     "page_sha256": "3dda01c4ffe520924b71ea5f16d03efd4acd7e511ee3314cb20c9384e7edc564",
@@ -109,9 +133,10 @@
   "pick_href": "submission/Pallet-Rack.html",
   "pick_page_sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718",
   "coverage_href": "submission/QNX-Coverage.html",
-  "coverage_sha256": "2e72eca7123603a77fa69df36c59a89676633f3878794bee19338f3ac891abfd",
-  "drive_href": "submission/Factory-Square.html#drive",
+  "coverage_sha256": "b840c0d065a8aeded1f7c2a310b2643eafbcea5385930ff22fd1dcf7d8743a60",
+  "drive_href": "submission/Factory-Square.html?camera=onboard-front#drive",
   "ground_href": "submission/Ground-Freight.html",
+  "ground_transport_sha256": "980f218ac1c5560a5a65db696e23fa27c10c415eb46da3a16adc9ca0c9a2107a",
   "ground_page_sha256": "9435f6da90bfa2e97f3b9c3c299a0877827ec2bd32d17901610b5dbcf20e61a2",
   "ground_camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e",
   "ground_media": {
@@ -133,14 +158,32 @@
     "seconds": 22.04,
     "source_frame_count": 551
   },
-  "fleet_href": "submission/Pallet-Fleet.html",
-  "fleet_operations_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
+  "fleet_href": "submission/Fleet-Orders.html",
+  "fleet_transport_sha256": "4a487f1a3d413f4619a18ce18f571256b75ba18846c5690160d825e901073aa2",
+  "fleet_operations_sha256": "d07bbf6a4e8b100102851eff989f1b5f6748313f5acdaa0b0e729edaaa264e8f",
   "fleet_snapshots": {
     "desktop.jpg": "9443448e96a5f2bc6b12b95fc85edb6918563a5798cf58d092edc556d8e80e7b",
     "desktop-plan.jpg": "2f5b5873ece195c61fa8f5a0c7a9270ac864e1f610f5fddba3db13ce697154b5"
   },
   "caption_registered": true,
+  "driver_photos": {
+    "exterior": {
+      "href": "results/endurance-review/factory-square/driver-gallery/exterior.jpg",
+      "full_sha256": "b8201412114172c44bbdbc09b0f2c1be75a1013abe6a7fca115e1f2fecbf8255",
+      "preview_sha256": "dead3de00024c45a2fbe1c5ba83d4b14781fe64ab9206a566e16fefeda2a8575"
+    },
+    "front": {
+      "href": "submission/Factory-Square.html?camera=onboard-front#drive",
+      "full_sha256": "cc9036dd63e17888bbc5957d613995c65eaca32a7e14dceae8d50441671868b7",
+      "preview_sha256": "3d7a07c5381e4b5bb94ab864ad0cec8e33f35890e5aea951e50023a035a113bb"
+    },
+    "rear": {
+      "href": "submission/Factory-Square.html?camera=onboard-rear#drive",
+      "full_sha256": "786dc0d97871c9e679e91649df6feab47235baf141aa2d3a810826a5e4d3da5b",
+      "preview_sha256": "9b6917d23681ec7874a43a64f42f001123b99b180a225a6a4fe13ba4af1b324b"
+    }
+  },
   "phone_fleet_links": 2,
   "first_mobile_photo_bytes": 155432,
-  "touch_scroll_css_px": 129
+  "touch_scroll_css_px": 128
 }
