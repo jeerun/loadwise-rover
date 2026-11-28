@@ -16,7 +16,8 @@ function stationCamera(records, movies){
   details.ontoggle=()=>{
     if(!details.open){video.pause();return;}
     if(selected){const clip=movies[selected.key];
-      if(clip&&!video.getAttribute("src"))video.src="data:video/mp4;base64,"+$(clip.element).textContent.trim();
+      // The recorded film plays from its evidence folder (results/endurance-review/handoff-*).
+      if(clip&&!video.getAttribute("src"))video.src=clip.src;
     }
   };
   panel.addEventListener("factory:handoff",e=>{

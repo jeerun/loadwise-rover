@@ -301,7 +301,7 @@ function trafficDesk(records){
   picker.onchange=choose;slider.oninput=()=>{halt();t=+slider.value;showView("");draw();};
   $("trafficPlay").onclick=()=>{if(start!==null){halt();return;}halt();showView("");if(t>=+slider.max)t=0;$("trafficPlay").textContent="Ⅱ Pause";raf=requestAnimationFrame(step);};
   $("bayClip").onclick=async()=>{
-    if(!video.paused){halt();return;}halt();showView("film");if(!video.src)video.src="data:video/mp4;base64,"+$("baySource").textContent.trim();
+    if(!video.paused){halt();return;}halt();showView("film");if(!video.src)video.src=data.bay_camera.src;
     video.currentTime=0;await video.play();
   };
   function filmed(){const sequence=data.bay_camera.sequence;

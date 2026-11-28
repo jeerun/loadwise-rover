@@ -3,9 +3,17 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath, pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {until, withBrowser} from "./chromium.mjs";
+
+// A local file the page loaded, named relative to the checkout (never as a workstation path).
+function checkoutFile(href){
+  assert.ok(href.startsWith("file:"),"Expected a local evidence file: "+href);
+  const relative=path.relative(process.cwd(),fileURLToPath(href)).replaceAll("\\","/");
+  assert.ok(relative&&!relative.startsWith("..")&&!path.isAbsolute(relative),"Film outside the checkout: "+href);
+  return relative;
+}
 
 const [python,chrome,html="submission/index.html",output="results/endurance-review/working-hall/browser"]=process.argv.slice(2);
 if(!chrome&&python!=="--check")throw Error("Supply the project Python and Chromium executables or --check.");
@@ -48,8 +56,8 @@ async function verify(report) {
         [station.station,station.run_id,station.arrival,station.receipt_sha256]);
       const sample=station.samples[handoff.terminal_seq-1];assert.ok(handoff.receiver_contact&&sample[5]);
       assert.equal(sample[1],"COMPLETE");assert.ok(Math.abs(station.complete_s-sample[0])<1e-9);
-      const source=await readFile("results/endurance-review/handoff-"+name+"/handoff.mp4");
-      assert.equal(handoff.movie_sha256,hash(source));
+      const film="results/endurance-review/handoff-"+name+"/handoff.mp4";
+      assert.equal(handoff.movie_file,film);assert.equal(handoff.movie_sha256,hash(await readFile(film)));
     }
   }
   assert.deepEqual(Object.keys(report.screenshots).sort(),["carriers-mobile.jpg","hall.jpg"]);
@@ -106,13 +114,13 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
     const optical=key==="raised"?"handoff-shelf":"handoff-conveyor";
     const media=JSON.parse(await readFile("results/endurance-review/"+optical+"/media.json","utf8"));
     await click(anchor);
-    await until(()=>evaluate("document.querySelector('#stationCamera').open && document.querySelector('#stationMovie').getAttribute('src')?.startsWith('data:video/mp4') && location.hash==='#shelftransfer'"),"destination film ready");
+    await until(()=>evaluate("document.querySelector('#stationCamera').open && !!document.querySelector('#stationMovie').getAttribute('src') && location.hash==='#shelftransfer'"),"destination film ready");
     // 'none' preload is deliberate. Seek in the real media only after simulating the operator pressing play.
     assert.ok(await evaluate("document.querySelector('#stationMovie').paused"));
-    const pageClip=await evaluate(`(async()=>{
-      const p=document.querySelector('#stationMovie'), bytes=Uint8Array.from(atob(p.src.split(',')[1]),c=>c.charCodeAt(0));
-      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
-    })()`);
+    // The page plays the recorded film from its evidence folder: hash the file the browser was given.
+    const movieFile=checkoutFile(await evaluate("document.querySelector('#stationMovie').src"));
+    assert.equal(movieFile,"results/endurance-review/"+optical+"/"+media.movie.file);
+    const pageClip=hash(await readFile(movieFile));
     assert.equal(pageClip,media.movie.sha256);
     await evaluate("document.querySelector('#stationMovie').play()");
     await until(()=>evaluate("document.querySelector('#stationMovie').currentTime>.05"),"decoded receiving footage");
@@ -125,7 +133,7 @@ await withBrowser(python,chrome,async({cdp,evaluate,click,info,exceptions})=>{
     assert.equal(observed.contact,"Contact measured");assert.equal(observed.confirmed,"true");
     assert.match(observed.feedback,key==="raised"?/stored on the receiving shelf/i:/available for downstream pickup/i);
     return {station:trial.station,run_id:trial.run_id,arrival:trial.arrival,receipt:observed.source.receipt_sha256,
-      movie_sha256:pageClip,terminal_seq:observed.source.source_seq,receiver_contact:true};
+      movie_file:movieFile,movie_sha256:pageClip,terminal_seq:observed.source.source_seq,receiver_contact:true};
   }
   for(const [label,width,height] of [["desktop",1440,900],["mobile",390,844]]) {
     await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false});

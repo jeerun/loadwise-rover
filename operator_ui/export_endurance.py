@@ -24,6 +24,15 @@ def encode(raw):
     return base64.b64encode(raw).decode("ascii")
 
 
+def film_src(path):
+    """Address a verified film from submission/index.html: the page plays it from its evidence folder.
+
+    Embedding the films as base64 had grown the page to 50 MB. The files are read and hashed against
+    their media receipts before the page names them, so the page plays exactly the recorded bytes.
+    """
+    return "../" + path.relative_to(ROOT).as_posix()
+
+
 def factory_hdr_loader():
     loader=(ROOT/"operator_ui/vendor/three-r160/RGBELoader.js").read_text("utf8")
     # Bind the release-matched addon to the same Three r160 instance as the
@@ -120,7 +129,7 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         clip = media["movies"][slot]
         trial = next(r for r in catalog["runs"] if r["key"] == corner[side] and r["station"] == "cell-b")
         require(clip["sha256"] == wanted and clip["source"] == trial["run_id"], "Matched film source differs")
-    catalog["corner"] = corner
+    catalog["corner"] = dict(corner, src=film_src(ART/corner["file"]))
     bay = ART/"passing-bay"
     bay_media = json.loads((bay/"media.json").read_bytes())
     recording = next(r for r in catalog["traffic"] if r["key"] == "rolling-pass")
@@ -131,7 +140,8 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         require(hashlib.sha256(raw).hexdigest() == bay_media[kind]["sha256"], "Bay media digest differs")
     for name,digest in bay_media["source_files_sha256"].items():
         require(hashlib.sha256((ROOT/bay_media["source_folder"]/name).read_bytes()).hexdigest() == digest, "Bay film source changed")
-    catalog["bay_camera"] = dict(sequence=bay_media["movie"]["sequence"], run_id=recording["run_id"])
+    catalog["bay_camera"] = dict(sequence=bay_media["movie"]["sequence"], run_id=recording["run_id"],
+                                 src=film_src(bay/"passing-bay.mp4"))
     catalog["working_hall"],working_images=working_hall_cameras(recording)
     require(json.loads(gzip.decompress((STATIC/"factory-station-mesh.json.gz").read_bytes()))["optical_asset_sha256"] ==
             hashlib.sha256(meshes).hexdigest(), "Released mesh and carrier optics differ")
@@ -144,16 +154,18 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         require(receipt["run_id"]==trial["run_id"] and receipt["model_sha256"]==model_sha256(),"Wrong workcell capture")
         for name,sha in receipt["source_sha256"].items():
             require(hashlib.sha256((ROOT/trial["source"]/name).read_bytes()).hexdigest()==sha,"Stale workcell capture")
-        for kind,tag in (("movie",element),("photo",element+"Still")):
+        for kind in ("movie","photo"):
             item=receipt[kind]; raw=(folder/item["file"]).read_bytes()
             require(hashlib.sha256(raw).hexdigest()==item["sha256"],"Changed workcell camera file")
-            optical[tag]=("" if kind=="movie" else "data:image/jpeg;base64,")+encode(raw)
+        # The film plays from its evidence folder; the still stays embedded as the station's poster.
+        optical[element+"Still"]="data:image/jpeg;base64,"+encode((folder/receipt["photo"]["file"]).read_bytes())
         seq=receipt["movie"]["sequence"]
         for i,f in enumerate(seq):
             sample=trial["samples"][f["seq"]-1]
             require(sample[0]==f["time_s"] and sample[1]==f["phase"] and
                     abs(f["time_s"]-seq[0]["time_s"]-i/25)<1e-6,"Camera frame differs from measured station time")
-        station_media[key]=dict(element=element,run_id=trial["run_id"],sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
+        station_media[key]=dict(element=element,run_id=trial["run_id"],src=film_src(folder/receipt["movie"]["file"]),
+                                sequence=[{"seq":f["seq"],"time_s":f["time_s"]} for f in seq])
     catalog["station_cameras"]=station_media
     catalog["factory_studio"], studio_images = factory_cameras(studio_dir,catalog)
     js = [(STATIC / name).read_text("utf-8") for name in ("factory_surface.js","endurance_scene.js","factory_shop_light.js","factory_fittings.js","factory_interior.js","factory_tooling.js","factory_service_aisle.js","factory_scout_mechanism.js","factory_hall.js","factory_annex.js","factory_map.js","factory_station.js","station_camera.js","factory_camera_desk.js","factory_floor_tools.js","factory_control_room.js","carrier_portrait.js","endurance.js")]
@@ -173,7 +185,8 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         optical_maps.append(f'<script type="application/octet-stream" id="{element}">{encode(raw)}</script>')
     js.insert(0,factory_hdr_loader())
     data = json.dumps(catalog, separators=(",", ":"), allow_nan=False).encode()
-    # Embed the verified still and both geometry/data archives. No file:// fetch or remote assets.
+    # Embed the verified stills and both geometry/data archives. No remote assets. The four recorded films
+    # (matched turn, passing bay, shelf and conveyor handoffs) are verified above and play from results/.
     text = (STATIC / "endurance.html").read_text("utf-8")
     values = {
         "/* STYLE */": "\n".join([display_font(), *((STATIC / name).read_text("utf8") for name in ("endurance.css", "factory_control_room.css", "dispatch_console.css"))]),
@@ -186,9 +199,7 @@ def build(studio_dir=ROOT/"results/factory-studio"):
         "<!-- STATIONMESH -->": encode((STATIC/"factory-station-mesh.json.gz").read_bytes()),
         "<!-- MESHES -->": encode(meshes),
         "<!-- THREE -->": encode(gzip.compress((ROOT / "operator_ui/vendor/three-r160/three.min.js").read_bytes(), mtime=0)),
-        "<!-- BAYVIDEO -->": encode(bay_film),
         "<!-- BAYPHOTO -->": "data:image/jpeg;base64,"+encode(bay_photo),
-        "<!-- FILM -->": encode(film),
         "<!-- HERO -->": "data:image/jpeg;base64," + encode(photo),
         "<!-- CARRIER FRONT -->": encode(front_mesh),
         "/* APP */": "\n".join(js),

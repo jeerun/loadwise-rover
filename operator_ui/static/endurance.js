@@ -158,7 +158,7 @@ async function watchCorner(){
   stop();select(primary("raised_offset","adaptive","cell-b"),true);
   const movie=$("cornerFilm");filming=true;opening=false;pairMode="policy";$("pair").value=pairMode;
   $("vehicleView").hidden=true;$("heroImage").hidden=true;$("viewNotice").hidden=true;$("angleBar").hidden=true;
-  if(!movie.src)movie.src="data:video/mp4;base64,"+$("filmSource").textContent.trim();
+  if(!movie.src)movie.src=data.corner.src;
   movie.hidden=false;movie.currentTime=0;time=data.corner.start_s;$("scrub").max=finishTime();
   $("viewLabel").textContent="Payload-aware   |   Nominal · same raised case";update();
   try{await movie.play();playing=true;$("play").textContent="Ⅱ Pause";}

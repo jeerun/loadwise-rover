@@ -384,6 +384,21 @@ class ScoutViewport(ThreadingHTTPServer):
     daemon_threads = False
 
 
+# Evidence folders whose recorded films the loopback pages play (submission/index.html and LoadWise-Rover.html).
+FILM_FOLDERS = ("results/endurance-review/", "results/lift-height-review/", "results/replay-cameras/")
+
+
+def recorded_film(path):
+    """Return the recorded MP4 that a loopback page requests as /results/..., or None."""
+    if not (path.startswith("/results/") and path.endswith(".mp4")) or "\\" in path or "%" in path:
+        return None
+    relative = path[1:]
+    if ".." in relative.split("/") or not relative.startswith(FILM_FOLDERS):
+        return None
+    film = (ROOT / relative).resolve()
+    return film if film.is_file() and film.is_relative_to(RESULTS.resolve()) else None
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, format_string, *args):
         pass
@@ -448,8 +463,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply((directory / name).read_bytes(),
                                   "text/html; charset=utf-8",
                                   csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
-                                      "img-src data:; media-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
+                                      "img-src data:; media-src data: 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" +
                                       ("; connect-src 'self'" if name == "Simulation-Desk.html" else ""))
+            film = recorded_film(url.path)
+            if film:
+                # index.html and LoadWise-Rover.html play their recorded films from results/ (../results/... on disk).
+                return self.reply(film.read_bytes(), "video/mp4")
             rack_files = {"/rack": ("rack.html", "text/html; charset=utf-8"),
                           "/rack.css": ("rack.css", "text/css"),
                           "/rack.js": ("rack.js", "text/javascript"),

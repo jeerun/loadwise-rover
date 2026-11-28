@@ -61,6 +61,7 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     await evaluate("document.getElementById('cornerFilm').pause();stop();document.getElementById('cornerFilm').currentTime=0.8");
     const film=await evaluate("({width:document.getElementById('cornerFilm').videoWidth,left:run.run_id,right:other().run_id,times:data.corner.frames})");
     assert.equal(film.width,1920);assert.equal(film.times,50);assert.notEqual(film.left,film.right);
+    assert.equal(sha(await readFile(fileURLToPath(await evaluate("document.getElementById('cornerFilm').src")))),data.corner.sha256);
     await evaluate("document.getElementById('floor').scrollIntoView()");
     if(data.factory_studio){
       await until(()=>evaluate("document.getElementById('factoryPlate').dataset.ready==='true'"),"static factory camera");
@@ -132,7 +133,10 @@ await withBrowser(python,chrome,async({origin,cdp,evaluate,click,info,exceptions
     assert.equal(ticket.native_command_sequence,handoff.samples[at][8]);assert.equal(ticket.time_sim_s,handoff.samples[at][0]);assert.ok(Math.abs(ticket.time_sim_s-handoff.complete_s)<1e-9);
     assert.deepEqual(ticket.case_position_world_m,handoff.poses[at][1][handoff.links.indexOf("case")].slice(0,3));
     await evaluate("document.getElementById('stationCamera').open=true");
-    await until(()=>evaluate("document.getElementById('stationMovie').getAttribute('src')?.startsWith('data:video/mp4')"),"station film");
+    await until(()=>evaluate("!!document.getElementById('stationMovie').getAttribute('src')"),"station film");
+    // The station film plays from its evidence folder; the browser must be given the recorded bytes.
+    const station=JSON.parse(await readFile("results/endurance-review/handoff-conveyor/media.json","utf8")).movie;
+    assert.equal(sha(await readFile(fileURLToPath(await evaluate("document.getElementById('stationMovie').src")))),station.sha256);
     await evaluate("document.getElementById('stationMovie').play()");
     await until(()=>evaluate("document.getElementById('stationMovie').currentTime>0.08"),"real receiving film decoded");
     await evaluate("document.getElementById('stationMovie').pause();window.factoryHandoffSelect('occupied',true)");
