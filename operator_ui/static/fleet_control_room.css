@@ -1,0 +1,52 @@
+/* Control-room framing: product line, evidence legend, QNX proof and the "What runs where" disclosure. */
+.deliveryEdition #controlRoom{--cr-qnx:#ffb65a;--cr-browser:#7cc4f2;--cr-physics:#97cf8f;position:relative;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 14px;padding:7px 8px 7px 14px;border:1px solid #3a4b55;border-left:3px solid var(--cr-qnx);border-radius:5px;background:#15212a;color:#dfe7e9;font:500 13px/1.35 system-ui,"Segoe UI",sans-serif}
+.deliveryEdition #controlRoom .crProduct{margin:0;color:#f3f5f2;font-weight:560;letter-spacing:.01em}
+.deliveryEdition #controlRoom .crProduct b{font-weight:700}
+.deliveryEdition #controlRoom .crProduct b:last-child{color:var(--cr-qnx)}
+.deliveryEdition #controlRoom .crLegendRow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px}
+.deliveryEdition #controlRoom .crLegend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;color:#b6c6cc}
+.deliveryEdition #controlRoom .crLegend li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.deliveryEdition #controlRoom .crLegend li::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--cr-dot)}
+.deliveryEdition #controlRoom .crLegend b{color:#eef3f3;font-weight:650}
+.deliveryEdition #controlRoom [data-source=qnx]{--cr-dot:var(--cr-qnx)}
+.deliveryEdition #controlRoom [data-source=browser]{--cr-dot:var(--cr-browser)}
+.deliveryEdition #controlRoom [data-source=physics]{--cr-dot:var(--cr-physics)}
+.deliveryEdition #controlRoomProof{margin-left:auto;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:4px;background:var(--cr-qnx);color:#20150c;font-weight:680;text-decoration:none;white-space:nowrap}
+.deliveryEdition #controlRoomProof .crLong{margin-right:.3em}
+.deliveryEdition #controlRoomProof::after{content:"→";margin-left:8px}
+.deliveryEdition #controlRoomProof:hover{background:#ffc98f}
+.deliveryEdition #controlRoomProof:focus-visible,.deliveryEdition #controlRoomDetail>summary:focus-visible{outline:2px solid #ffd29c;outline-offset:3px}
+.deliveryEdition #controlRoomDetail{margin:0;color:#c9d6da}
+.deliveryEdition #controlRoomDetail>summary{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;color:#ffd18c;font-weight:600;list-style:none;text-decoration:underline;text-decoration-color:#8a7356;text-underline-offset:.22em}
+.deliveryEdition #controlRoomDetail>summary::-webkit-details-marker{display:none}
+.deliveryEdition #controlRoomDetail>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.deliveryEdition #controlRoomDetail[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.deliveryEdition #controlRoomDetail .crPanel{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);padding:12px 14px;border:1px solid #586061;border-radius:5px;background:#1a242b;box-shadow:0 14px 30px #07090bb0}
+.deliveryEdition #controlRoomDetail .crColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin:0 0 4px}
+.deliveryEdition #controlRoomDetail .crColumns section{border-top:2px solid var(--cr-dot);padding-top:6px}
+.deliveryEdition #controlRoomDetail h2{margin:0 0 3px;color:#f3f5f2;font:650 13px/1.3 system-ui,"Segoe UI",sans-serif;letter-spacing:0}
+.deliveryEdition #controlRoomDetail p{margin:0;max-width:none;overflow-wrap:anywhere}
+.deliveryEdition #controlRoomDetail .crNotes{margin:10px 0 0;color:#aebfc5}
+.deliveryEdition #controlRoomDetail a{color:#ffd18c;text-underline-offset:.2em}
+@media(min-width:1080px){
+  .deliveryEdition[data-fleet=true] .deliveryCommand:has(#controlRoom){row-gap:18px}
+  .deliveryEdition[data-fleet=true] #controlRoom{grid-column:1/-1;margin:0}
+}
+@media(max-width:900px){.deliveryEdition #controlRoomDetail .crColumns{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .deliveryEdition #controlRoom{margin:0 4px 8px;padding:4px 4px 2px 9px;gap:0 8px;font-size:12px}
+  .deliveryEdition #controlRoom .crProduct{flex:1 1 auto}
+  .deliveryEdition #controlRoom .crLegendRow{flex:1 0 100%;order:3;gap:0 12px}
+  .deliveryEdition #controlRoom .crLegend{display:contents}
+  .deliveryEdition #controlRoom .crLegend li{min-height:20px}
+  .deliveryEdition #controlRoom .crLong{display:none}
+  .deliveryEdition #controlRoomProof{min-height:32px;padding:0 10px}
+  .deliveryEdition #controlRoomDetail>summary{min-height:28px}
+  .deliveryEdition #controlRoomDetail .crPanel{max-height:min(70vh,520px);overflow:auto;padding:10px 12px}
+}
+@media(max-width:370px){
+  .deliveryEdition #controlRoom{font-size:11px}
+  .deliveryEdition #controlRoom .crBrand{display:none}
+  .deliveryEdition #controlRoom .crLegendRow{gap:0 8px}
+  .deliveryEdition #controlRoom .crLegend li{gap:4px}
+}
