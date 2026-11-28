@@ -11,9 +11,9 @@ What exists and what has been run:
 | Traffic manager, cell laws, protocol, journal, replay | `include/lwfc/*.hpp` | Host tests pass on simulated time |
 | Host stand-in | `runtime/lwfc/lwfc_host.cpp` | Built on Windows (llvm-mingw); exercised on loopback by `lwfc_probe.py` and by `tests/test_lwfc_stand_in.py` (commands below) |
 | Request logic of the QNX processes (IPC structures, sender authority, gateway, traffic and cell services, period statistics, respawn policy) | `include/lwfc/qnx/*.hpp` except `qnx.hpp` | Host tests pass, including the registered shift through the split logic, a door cell killed under a gate lease, and a traffic restart (simulated time) |
-| QNX processes `lwfc_super`, `lwfc_traffic`, `lwfc_cell`, `lwfc_gw`, `lwfc_statusd` | `runtime/lwfc/lwfc_*.cpp`, `include/lwfc/qnx/qnx.hpp` | Cross-compiled with the QNX SDP 8.0 `q++` (gcc 12.2.0) with `-Wall -Wextra`, no warnings |
-| Host kinematic plant, shift runner, independent checker | `runtime/lwfc/plant.py`, `run_shift.py`, `guest.py`, `check_lwfc.py` | Run end to end against the host stand-in (see [Host side](#host-side-plant-runner-and-checker)) |
-| Shifts and fault matrix | `results/lwfc/shift-a.json`, `shift-f.json`, `faults.json`, `plan.json` | Written before any registered guest run |
+| QNX processes `lwfc_super`, `lwfc_traffic`, `lwfc_cell`, `lwfc_gw`, `lwfc_statusd` | `runtime/lwfc/lwfc_*.cpp`, `include/lwfc/qnx/qnx.hpp` | Cross-compiled with the QNX SDP 8.0 `q++` (gcc 12.2.0) with `-Wall -Wextra`, no warnings. Run on the QNX 8.0.0 VirtualBox guest as development pilots only (`results/lwfc/plan.json` pilots): bring-up, process drills, the smoke shift, shift-a and every fault case passed the checker there; no registered guest run exists yet |
+| Host kinematic plant, shift runner, independent checker | `runtime/lwfc/plant.py`, `run_shift.py`, `guest.py`, `check_lwfc.py`, `contract.py` | Run end to end against the host stand-in, and against the QNX guest as pilots (see [Host side](#host-side-plant-runner-and-checker)) |
+| Shifts and fault matrix | `results/lwfc/shift-a.json`, `shift-f.json`, `faults.json`, `plan.json` | Draft, not registered (`registered_utc` null); revised once after the first pilots, with the reasons in `faults.json` revisions |
 
 The host stand-in and the in-process simulation are development and CI tools. Their output is never QNX evidence. The cell laws are discrete, factory-level interlocks. They do not replace or change the Gazebo-validated continuous laws in `shipping_door.cpp`, `freight_berth.cpp` or `factory_handoff.cpp`.
 
@@ -93,7 +93,7 @@ These rules apply to every cell:
 - A fault input moves the cell to FAULT.
 - FAULT latches until the demand's `reset` count changes (each RESUME increments it) while the fault input is 0. The law then derives its state again from the sensor.
 - With more than 250 ms between observations (2 missed observations at 100 ms), the law commands HOLD and reports FAULT/`STALE_OBS`. When observations resume, the law derives its state from the sensor again.
-- **Start and respawn mid-travel.** A cell process that starts (or is respawned by `lwfc_super`) while its actuator is moving derives OPENING, CLOSING or MOVING from the sensor. Such a state is never a locked one, so no interlock trusts it. The law commands HOLD until its first demand arrives in a report reply; a lift found MOVING takes the direction of that demand. The travel timeout counts from the adoption of the demand, not from the start of the process, so a respawn alone never latches a FAULT. Before this rule a lift found MOVING latched FAULT `UNKNOWN_TRAVEL` at once, and only RESUME cleared it; the registered `door-cell-kill` case has no RESUME (lwfc/host report). `test_cells` and the split test `split-lift_w-killed-mid-travel` keep the case; the latter fails with the earlier law.
+- **Start and respawn mid-travel.** A cell process that starts (or is respawned by `lwfc_super`) while its actuator is moving derives OPENING, CLOSING or MOVING from the sensor. Such a state is never a locked one, so no interlock trusts it. The law commands HOLD until its first demand arrives in a report reply; a lift found MOVING takes the direction of that demand. The travel timeout counts from the adoption of the demand, not from the start of the process, so a respawn alone never latches a FAULT. Before this rule a lift found MOVING latched FAULT `UNKNOWN_TRAVEL` at once, and only RESUME cleared it; the `door-cell-kill` fault cases have no RESUME (lwfc/host report). `test_cells` and the split test `split-lift_w-killed-mid-travel` keep the case; the latter fails with the earlier law.
 - The manager trusts a reported cell state only when the cell echoes the epoch of the current demand. `KEEP` tells a cell to continue its last adopted demand; the manager sends it after a restart.
 
 ## LWFC1 wire protocol (`include/lwfc/protocol.hpp`)
@@ -262,6 +262,16 @@ Rules every process follows:
 5. From the host: `python runtime/lwfc/lwfc_probe.py --host <guest address> --port 47210 --run-id <run>`. It should print `PROBE PASS`. The probe is not the plant: the vehicles stand still at home.
 6. Fault drills: `kill -9 <pid>` of a cell, of `lwfc_traffic` or of `lwfc_gw` should print DEATH with `status=signal:9`, then SPAWN after `backoff_ms`. A new `lwfc_traffic` prints READY with `recovered_lines` greater than 0. A new `lwfc_gw` needs a fresh HELLO from the plant, because pairing is per process. `kill -STOP <traffic pid>; sleep 2; kill -CONT <traffic pid>` stalls the traffic manager: the gateway's and the cells' requests time out after 10 ms, and the plant's leases run out. Three kills of one process within 60 s print OUT_OF_SERVICE; `kill -USR1 <super pid>` prints RESET and respawns it. `kill <super pid>` stops the set in reverse order and prints STOP, EXIT and END lines.
 
+### Guest pilots: what the QNX 8.0 guest showed
+
+Development pilots on the QNX 8.0.0 VirtualBox guest (2 vCPU, 1 GB), before any registration; outputs stayed in `build/lwfc-dev/` and each is listed in `results/lwfc/plan.json` pilots. Figures below are pilot measurements on that guest, not registered results.
+
+- Bring-up: all six processes print READY with the table's SCHED_RR priorities; `pidin` shows the real names and priorities (the cells' reporter threads in CONDVAR, `lwfc_gw` in SIGWAITINFO inside `poll()`); `/dev/lwfc/{fleet,cells,orders}` read with `cat`; `echo … > /dev/lwfc/control` takes ORDER, ESTOP and RESUME (exit 0) and refuses a bad line (exit 1); `slog2info -b lwfc` lists the seven buffers.
+- Drills: `kill -9` of a cell, `lwfc_traffic` or `lwfc_gw` prints DEATH `status=signal:9` in the same millisecond and SPAWN after the back-off (about 0.58 to 0.60 s DEATH to READY on the guest clock); a new `lwfc_traffic` recovers its journal; `kill -STOP` of `lwfc_traffic` makes the cells and the gateway time out (errno 260, ETIMEDOUT) and `cat /dev/lwfc/fleet` report it unavailable; three deaths in 60 s latch OUT_OF_SERVICE and `kill -USR1` resets it; an impostor `lwfc_traffic` is refused by every client.
+- Found on the guest and fixed: the QNX 8.0 `strtod()` is not correctly rounded (see `proto::detail::decimal`); the replay provenance compared a QNX-only header; three draft fault expectations did not fit the real process isolation (`faults.json` revisions).
+- Seen and left as is: every `lwfc_super` connection to `lwfc_traffic` delivers one `_IO_DEVCTL` (0x106, 16 bytes) that `lwfc_traffic` answers with ENOSYS (its dcmd is now logged in slog2); a respawned `lwfc_traffic` refuses the cells' first reports (EPERM) for the ~100 ms until `lwfc_super`'s roster reaches it.
+- shift-a pilot (600 s): checker PASS; timer periods on the guest: `lwfc_traffic` 50 ms p95 52.65 ms, max 55.6 ms, 0 overruns; cells 20 ms p95 21-22.5 ms, max 30-34 ms, 1 to 3 overruns (> 30 ms) in about 30,000 periods; gateway to `lwfc_traffic` MsgSend p50 34 µs, p95 182 µs, max 4.9 ms; journal `fdatasync` max 10.3 ms.
+
 ## Host side: plant, runner and checker
 
 These are Python 3.12 standard-library programs. The plant is a **host kinematic model**, not physics, and it never decides a route, a permit or a cell command.
@@ -294,7 +304,7 @@ python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift re
 
 - `kill`: TerminateProcess or SIGKILL, then a restart on the same journal after 0.5 s.
 - `stop_cont`: suspend and resume.
-- `door-cell-kill`: not applicable to the stand-in.
+- `door-cell-kill` and `door-cell-kill-gate`: not applicable to the stand-in.
 
 `--owner-config` is the QNX guest mode. It has been run against the QNX 8.0 guest as development pilots (`--pilot`, see the pilots in `results/lwfc/plan.json`); no registered guest run exists yet. The steps:
 
