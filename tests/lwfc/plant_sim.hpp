@@ -2,6 +2,8 @@
 // accel 0.5, decel 1.0, brake 2.0 m/s^2 on an expired lease or STOP, advance only up to the permitted corridor end,
 // report a node within 0.05 m, cargoWork handling durations, door 3.0 s, lift 4.0 s, conveyor stop 1.5 s) but runs
 // on simulated time and talks to lwfc::Core through LWFC1 text frames without sockets. Test-only; never evidence.
+// The controller is a template parameter (any type with handle(), poll() and take_journal() like lwfc::Core), so the
+// same plant also drives the split process logic of the QNX set (tests/lwfc/split_core.hpp); sim::Plant is the Core one.
 #pragma once
 #include <algorithm>
 #include <cmath>
@@ -57,9 +59,10 @@ struct CellPlant {
     int platform = 0, raised_total = 0, consumed = 0;
 };
 
-class Plant {
+template <class Controller>
+class PlantT {
 public:
-    explicit Plant(Core* core, std::string run = "lwfc-sim") : core_(core), run_(std::move(run)) {
+    explicit PlantT(Controller* core, std::string run = "lwfc-sim") : core_(core), run_(std::move(run)) {
         for (int i = 0; i < V; ++i) {
             VehiclePlant& p = veh_[i];
             p.cls = site::fleet[i].cls;
@@ -71,7 +74,7 @@ public:
         cells_[kConveyor].running = true;
     }
 
-    void attach(Core* core) { core_ = core; }
+    void attach(Controller* core) { core_ = core; }
     VehiclePlant& vehicle(int i) { return veh_[i]; }
     CellPlant& cell(int c) { return cells_[c]; }
     std::vector<std::string>& journal() { return journal_; }
@@ -342,7 +345,7 @@ private:
         }
     }
 
-    Core* core_;
+    Controller* core_;
     std::string run_;
     std::uint64_t seq_ = 0, replies_ = 0, bad_replies_ = 0;
     VehiclePlant veh_[V];
@@ -350,6 +353,7 @@ private:
     bool silent_[V] = {};
     std::vector<std::string> journal_, opacks_;
 };
+using Plant = PlantT<Core>;
 
 } // namespace sim
 } // namespace lwfc
