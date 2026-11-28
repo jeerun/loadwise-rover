@@ -2,7 +2,7 @@
   "schema": "loadwise-shift-log/1",
   "source_map_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "clock": "browser_simulation_seconds",
-  "captured_sim_s": 419.2319000000093,
+  "captured_sim_s": 414.38049999996707,
   "orders": [
     {
       "order": 1,
@@ -35,9 +35,9 @@
         "completion_event": "station_arrival"
       },
       "timeline": {
-        "requested_s": 3.647499999999999,
-        "loaded_s": 7.647499999999999,
-        "arrived_s": 43.608583870967735,
+        "requested_s": 2.786899999999998,
+        "loaded_s": 6.7868999999999975,
+        "arrived_s": 42.723983870967736,
         "placement_started_s": null,
         "placed_s": null,
         "cancelled_s": null
@@ -48,7 +48,7 @@
   "station_inventory": [],
   "rack_workcell": {
     "scope": "browser workcell",
-    "time_s": 419.2319000000093,
+    "time_s": 414.38049999996707,
     "revision": 20,
     "vehicle_id": "F-RT",
     "catalog_id": "shipping-f-parts-shift-v1",
@@ -1585,6 +1585,7 @@
         "cargo_size_m": null
       }
     ],
+    "freight_handoffs": [],
     "jobs": [
       {
         "id": "F-RT-1",
@@ -1603,13 +1604,13 @@
         "from": "F-N1-L1-B1",
         "to": "F-STAND-1",
         "status": "completed",
-        "requested_s": 8.006699999999995,
-        "started_s": 8.006699999999995,
-        "picked_s": 39.852609090909084,
-        "completed_s": 57.038990047454526,
+        "requested_s": 6.232499999999997,
+        "started_s": 6.232499999999997,
+        "picked_s": 38.07840909090908,
+        "completed_s": 55.264790047454525,
         "cancelled_s": null,
         "duration_s": 49.03229004745453,
-        "eta_s": 57.038990047454526,
+        "eta_s": 55.264790047454525,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1642,16 +1643,16 @@
         "from": "F-N2-L3-B5",
         "to": "F-STAND-2",
         "status": "completed",
-        "requested_s": 60.36429999999998,
-        "started_s": 60.36429999999998,
-        "picked_s": 133.70566363636362,
-        "completed_s": 176.96897966072726,
+        "requested_s": 57.767700000000396,
+        "started_s": 57.767700000000396,
+        "picked_s": 131.10906363636406,
+        "completed_s": 174.3723796607277,
         "cancelled_s": null,
         "duration_s": 116.60467966072729,
-        "eta_s": 176.96897966072726,
+        "eta_s": 174.3723796607277,
         "phase": "complete",
-        "progress": 0.9999999999999999,
-        "phase_progress": 0.9999999999999772,
+        "progress": 1,
+        "phase_progress": 1,
         "remaining_s": 0,
         "cargo_center_xyz_m": [
           51.47,
@@ -1662,7 +1663,7 @@
           51.47,
           4.5649999999999995
         ],
-        "mast_m": 0.33000000000000285
+        "mast_m": 0.33
       },
       {
         "id": "F-RT-3",
@@ -1681,13 +1682,13 @@
         "from": "F-STAND-1",
         "to": "F-N2-L3-B5",
         "status": "completed",
-        "requested_s": 181.38310000000277,
-        "started_s": 181.38310000000277,
-        "picked_s": 214.36310000000276,
-        "completed_s": 288.4420145983664,
+        "requested_s": 177.6097000000041,
+        "started_s": 177.6097000000041,
+        "picked_s": 210.5897000000041,
+        "completed_s": 284.66861459836775,
         "cancelled_s": null,
         "duration_s": 107.05891459836363,
-        "eta_s": 288.4420145983664,
+        "eta_s": 284.66861459836775,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1720,13 +1721,13 @@
         "from": "F-STAND-2",
         "to": "F-N1-L1-B1",
         "status": "completed",
-        "requested_s": 290.73470000000844,
-        "started_s": 290.73470000000844,
-        "picked_s": 364.07606363637206,
-        "completed_s": 412.68256147891753,
+        "requested_s": 286.95209999999696,
+        "started_s": 286.95209999999696,
+        "picked_s": 360.29346363636057,
+        "completed_s": 408.89996147890605,
         "cancelled_s": null,
         "duration_s": 121.94786147890909,
-        "eta_s": 412.68256147891753,
+        "eta_s": 408.89996147890605,
         "phase": "complete",
         "progress": 1,
         "phase_progress": 1,
@@ -1834,7 +1835,9 @@
       ]
     },
     "conveyor": null,
+    "freight_orders": null,
     "received_orders": [],
-    "shelf_requests": []
+    "shelf_requests": [],
+    "shelf_moves": []
   }
 }
