@@ -499,6 +499,8 @@ def make_hook(controller, shift, fault, actions, workers, steps):
             return k.dir < 0 and 0 < k.pos < 1
         if trig == "moving":
             return plant.veh[plant.m.vehicle_index[when["veh"]]].v >= 0.3
+        if trig == "gate_occupied":
+            return any(plant.physical_zone(p) == plant.m.N + plant.m.gate_edge for p in plant.veh)
         raise ValueError("unknown trigger %r" % trig)
 
     def hook(k, t_ms, loop):

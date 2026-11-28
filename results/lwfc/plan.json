@@ -8,12 +8,12 @@
   "registered_sha256": {
     "results/lwfc/shift-a.json": "3e4e9fa4fba2e9b524b55037068ead5f92bcfd1c415c54bea89c16e6abb9f25b",
     "results/lwfc/shift-f.json": "fc66b8eb913d7e01529314d31e123560f4eff0977ee0b16ca262124803ddf74b",
-    "results/lwfc/faults.json": "717fc4e0812815034a0d33ab6fec57edaf2267c9727fb56f896b04f8516cb9ad"
+    "results/lwfc/faults.json": "e5b1c129cb8a8e290ab3a974cb4257a5ce11fd5c6723d6965f68935af4fffc55"
   },
   "runs": [
     {"id": "shift-a", "command": "python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift results/lwfc/shift-a.json"},
     {"id": "faults", "command": "python runtime/lwfc/run_shift.py --owner-config <operator-local.json> --shift results/lwfc/shift-f.json --fault <case>",
-     "cases": ["door-cell-kill", "traffic-stop", "traffic-kill", "gw-kill", "stale-vobs", "door-obstruction", "forged"]}
+     "cases": ["door-cell-kill", "door-cell-kill-gate", "traffic-stop", "traffic-kill", "gw-kill", "stale-vobs", "door-obstruction", "forged"]}
   ],
   "pass": "A run passes when check_lwfc.py reports PASS: every check in check.json ok and the runner status completed. Expectations are those in the shift file (shift-a) or the fault case plus faults.json common_expect (faults).",
   "per_run_evidence": ["run.json runner receipt (host and guest clocks kept separate)", "shift.json and fault.json copies", "plant.ndjson.gz and frames.ndjson.gz",

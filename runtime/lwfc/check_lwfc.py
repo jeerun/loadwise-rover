@@ -880,6 +880,22 @@ def check_fault(run):
             d = None if t is None else t - t_end
             res["motion_resumes_within_ms"] = dict(ok=d is not None and d <= expect["motion_resumes_within_ms"], measured_ms=d,
                                                    limit_ms=expect["motion_resumes_within_ms"])
+        if "leases_expire_within_ms" in expect:
+            # The host got no reply after the kill: every vehicle's last command must run out within the limit (the
+            # permits check separately verifies the braking law once a command has run out).
+            ready = next((x["rx"] for x in run.readies if x["rx"] > t_start), None)
+            stop = ready if ready is not None else run.end_ms
+            untils, replies = [], 0
+            for i in range(run.V):
+                before = [p for p in run.permits[i] if p["rx"] <= stop]
+                replies += sum(1 for p in before if p["rx"] > t_start + STEP_MS)
+                if before:
+                    untils.append(before[-1]["until"])
+            d = (max(untils) - t_start) if untils else None
+            res["leases_expire_within_ms"] = dict(ok=d is not None and d <= expect["leases_expire_within_ms"] and replies == 0,
+                                                  measured_ms=round(d, 3) if d is not None else None, limit_ms=expect["leases_expire_within_ms"],
+                                                  replies_after_kill_before_ready=replies,
+                                                  fleet_at_rest_ms=(lambda t: None if t is None else round(t - t_start, 3))(fleet_still_from(run, t_start)))
         if "re_paired_within_ms" in expect:
             r = next((x["rx"] for x in run.readies if x["rx"] > t_start), None)
             d = None if r is None else r - t_start
@@ -1117,13 +1133,19 @@ def check_mapping(run):
 # ---- main --------------------------------------------------------------------------------------------------------
 def check(folder, replay=True, write=True):
     run = Run(folder)
+    # A fault run is held to faults.json: its common_expect plus the case's own expect, and the base shift's operator
+    # lines must all be accepted. The base shift's door crossing and conveyor pickup counts depend on routing, which a
+    # fault may legitimately change (a door that is not reporting is planned around; a restart re-syncs and re-plans),
+    # so they are reported in counts and required only where a case names them (first guest pilots, see plan.json).
     expect = dict((run.fault or {}).get("common_expect", {}))
     expect.update(run.shift.get("expect", {}) if not run.fault else {})
     if run.fault:
         base = run.shift.get("expect", {})
-        for key in ("door_f_crossings_min", "conveyor_b_pickups_min", "operator_ops_accepted"):
-            if key in base:
-                expect.setdefault(key, base[key])
+        if "operator_ops_accepted" in base:
+            expect.setdefault("operator_ops_accepted", base["operator_ops_accepted"])
+        for key in ("door_f_crossings_min", "conveyor_b_pickups_min"):
+            if key in (run.fault.get("expect") or {}):
+                expect[key] = run.fault["expect"][key]
     jpath, jlines = run.journal()
     records, bad = parse_journal(jlines) if jlines else ([], None)
     checks = {}
