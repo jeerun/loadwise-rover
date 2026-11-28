@@ -602,7 +602,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
         closed:document.getElementById('deliveryTour').hidden,orders:squareFleetInspection().history.length};})()`);
     // On the public entrance the tour starts directly from the working map.
     if (remote) {
-      await open(new URL("/",url).href,"deliverySend");
+      await open(new URL("../",url).href,"deliverySend");
       await activate("tourStart");
     } else {
       const guided = new URL(url);
@@ -835,7 +835,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions, onEve
     record.intro.reduced_motion = await evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches");
     record.intro.mounts_with_reduced_motion = await evaluate("window.__fleetIntroVisit.mounts");
     if (remote) {
-      await go(new URL("/showroom.html",url).href);
+      // Resolve the site's own entrance from the map page, so a project path (/loadwise-rover/) also works.
+      await go(new URL("../showroom.html",url).href);
       const label = await untilMoment(() => evaluate(`(()=>{const link=document.querySelector('footer a[href="?intro=replay"]');
         if(!link)return null;link.focus();return link.innerText})()`), "gallery replay link");
       await key("Enter", "Enter", 13);

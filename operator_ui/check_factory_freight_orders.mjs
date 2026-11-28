@@ -14,6 +14,8 @@ const out=path.resolve("results/endurance-review/factory-square/freight-orders/w
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const receipt={map_sha256:hash(await readFile(app)),workcell_sha256:hash(await readFile(bundle)),
   machines_sha256:hash(await readFile("submission/factory-rollers.js")),transport,views:{}};
+// A served run names the site path it opened (for example /loadwise-rover/ on GitHub Pages), never a local path.
+if(target)receipt.served_path=url.pathname;
 await mkdir(out,{recursive:true});
 await withBrowser(python,browser,async({cdp,evaluate,exceptions,onEvent,info})=>{
   receipt.browser=info.product;

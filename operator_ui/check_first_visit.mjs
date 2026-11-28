@@ -271,7 +271,8 @@ await withBrowser(python, chrome, async ({cdp:mainCDP,evaluate:mainEvaluate,info
       const m=await evaluate("fetch('../manifest.json',{cache:'reload'}).then(r=>r.json())");
       report.map_application_sha256=m.fleet_orders_application_sha256;
       report.manifest_landing_sha256=m.files["index.html"].sha256;
-      const identity=await evaluate("(async()=>{const b=await(await fetch('/',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
+      // The entrance is the site's own index (../ from submission/), so a project path such as /loadwise-rover/ works too.
+  const identity=await evaluate("(async()=>{const b=await(await fetch('../',{cache:'reload'})).arrayBuffer();return await ("+publicSquareIdentity+")(b)})()");
       report.landing_application_sha256=identity.application_html_sha256;
       await tabTo("evidenceMenu",true);
     }
