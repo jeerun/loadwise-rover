@@ -41,7 +41,11 @@ python runtime/check_scout_interference.py --check
 python -m runtime.check_factory_traffic --negative --check
 python -m gazebo_bridge.check_square_dispatch --check --negative
 python -m runtime.west_dock_intake --check --negative
+python runtime/lwfc/gen_model.py --check
+python runtime/lwfc/build_lwfc.py --host
 ```
+
+**QNX factory control (draft study).** LoadWise Factory Control (LWFC) runs the whole Transfer Court factory from one supervised QNX process set. `lwfc_super` spawns and respawns `lwfc_traffic`, three equipment cells, the UDP gateway and the `/dev/lwfc` resource manager. In the development pilots on the QNX 8.0 guest, it decided traffic and the Shipping F door, West lift and Production B conveyor, while a host kinematic plant moved only under its leases. The plan is not yet registered, so no registered run exists. The last two commands above build the core and run its host tests; they are not QNX evidence. [Study, pilots and planned runs](results/lwfc/README.md)
 
 ## Explore the factory
 
