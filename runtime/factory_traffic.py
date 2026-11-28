@@ -41,7 +41,10 @@ def compile_arbiter(qnx=False):
     hdr.write_text(f'constexpr const char* model_id = "{MODEL_ID}";\nconstexpr const char* model_digest = "{model_sha256()}";\n',
                    encoding="ascii")
     flags=["-Vgcc_ntox86_64","-D_QNX_SOURCE"] if qnx else (["-static"] if os.name=="nt" else [])
-    run([cxx,*flags,"-std=c++17","-O2","-Wall","-Wextra","-I"+str(dest.parent),SOURCE,"-o",dest])
+    # scripts.host.run compiles from the checkout root. Pass checkout-relative paths: the QNX driver
+    # (qcc/q++) splits an absolute -I path at spaces when it forwards it to cc1plus.
+    local=lambda path:path.relative_to(ROOT).as_posix()
+    run([cxx,*flags,"-std=c++17","-O2","-Wall","-Wextra","-I"+local(dest.parent),local(SOURCE),"-o",local(dest)])
     if not qnx:
         run([dest,"--self-test"])
 
