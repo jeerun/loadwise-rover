@@ -199,6 +199,7 @@ int main(int argc, char** argv) {
     qnx::Cycles cyc;
     cycles = &cyc;
     qnx::Client client(ipc::kTrafficName);
+    client.sibling_of(parent.parent());  // only an lwfc_traffic that lwfc_super spawned serves /dev/lwfc
     traffic = &client;
 
     dispatch_t* dpp = dispatch_create();
@@ -270,8 +271,9 @@ int main(int argc, char** argv) {
     for (int k = 0; k < kFiles; ++k) resmgr_detach(dpp, ids[k], 0);
     ipc::IpcSummary s = ipc_stats.summary();
     qnx::say("STATUSD", "STOP", kName, self, "reads=%llu,writes=%llu,lines_accepted=%llu,lines_rejected=%llu,unavailable=%llu,"
-             "to_traffic_p95_us=%u,to_traffic_max_us=%u",
+             "to_traffic_p95_us=%u,to_traffic_max_us=%u,untrusted=%llu,say_dropped=%llu",
              (unsigned long long)reads, (unsigned long long)writes, (unsigned long long)lines_accepted,
-             (unsigned long long)lines_rejected, (unsigned long long)unavailable, s.p95_us, s.max_us);
+             (unsigned long long)lines_rejected, (unsigned long long)unavailable, s.p95_us, s.max_us,
+             (unsigned long long)client.untrusted(), (unsigned long long)qnx::g_say_dropped.load());
     return 0;
 }

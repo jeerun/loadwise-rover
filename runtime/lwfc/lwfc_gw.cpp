@@ -66,7 +66,9 @@ struct Owner {
     const char* label;
     Ms suspended_until = 0;
     bool lost = false;
-    Owner(const std::string& name, ipc::IpcStats* s, const char* l) : client(name), stats(s), label(l) {}
+    Owner(const std::string& name, ipc::IpcStats* s, const char* l, pid_t parent) : client(name), stats(s), label(l) {
+        client.sibling_of(parent);  // only a server that lwfc_super spawned is an owner
+    }
 };
 
 }  // namespace
@@ -119,10 +121,10 @@ int main(int argc, char** argv) {
 
     ipc::Gateway gw(args.run, self);
     ipc::IpcStats to_traffic, to_cells;
-    Owner traffic(ipc::kTrafficName, &to_traffic, "lwfc_traffic");
-    Owner door(ipc::cell_service_name(kDoor), &to_cells, "lwfc_cell.door_f");
-    Owner lift(ipc::cell_service_name(kLift), &to_cells, "lwfc_cell.lift_w");
-    Owner conveyor(ipc::cell_service_name(kConveyor), &to_cells, "lwfc_cell.conveyor_b");
+    Owner traffic(ipc::kTrafficName, &to_traffic, "lwfc_traffic", parent.parent());
+    Owner door(ipc::cell_service_name(kDoor), &to_cells, "lwfc_cell.door_f", parent.parent());
+    Owner lift(ipc::cell_service_name(kLift), &to_cells, "lwfc_cell.lift_w", parent.parent());
+    Owner conveyor(ipc::cell_service_name(kConveyor), &to_cells, "lwfc_cell.conveyor_b", parent.parent());
     Owner* cells[C] = {&door, &lift, &conveyor};
     std::string plant_key;                     // the paired plant's address key and address (one plant per run)
     sockaddr_in plant_addr{};
@@ -159,7 +161,8 @@ int main(int argc, char** argv) {
         }
         if (!o.lost) {
             o.lost = true;
-            qnx::say("GW", "OWNER_LOST", kName, self, "owner=%s,errno=%d", o.label, e);
+            qnx::say("GW", "OWNER_LOST", kName, self, "owner=%s,errno=%d,untrusted=%llu", o.label, e,
+                     (unsigned long long)o.client.untrusted());
             LWFC_NOTE(SLOG2_WARNING, "%s did not answer (errno %d): its frames get no reply until it does", o.label, e);
         }
         return false;
@@ -171,10 +174,11 @@ int main(int argc, char** argv) {
         qnx::say("GW", event, kName, self,
                  "rx=%llu,tx=%llu,tx_failed=%llu,paired=%zu,dropped=%llu,to_traffic_sent=%llu,to_traffic_timeouts=%llu,"
                  "to_traffic_p50_us=%u,to_traffic_p95_us=%u,to_traffic_max_us=%u,to_cells_sent=%llu,to_cells_timeouts=%llu,"
-                 "to_cells_p50_us=%u,to_cells_p95_us=%u,to_cells_max_us=%u%s%s",
+                 "to_cells_p50_us=%u,to_cells_p95_us=%u,to_cells_max_us=%u,takeovers=%llu,say_dropped=%llu%s%s",
                  (unsigned long long)rx, (unsigned long long)tx, (unsigned long long)tx_failed, gw.paired_senders().size(),
                  (unsigned long long)gw.dropped(), (unsigned long long)t.sent, (unsigned long long)t.timeouts, t.p50_us, t.p95_us,
                  t.max_us, (unsigned long long)c.sent, (unsigned long long)c.timeouts, c.p50_us, c.p95_us, c.max_us,
+                 (unsigned long long)gw.pairing().takeovers(), (unsigned long long)qnx::g_say_dropped.load(),
                  reasons.empty() ? "" : ",", reasons.c_str());
     };
 

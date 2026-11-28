@@ -8,6 +8,7 @@
 #error "lwfc/qnx/qnx.hpp is for QNX targets only"
 #endif
 
+#include <atomic>
 #include <cerrno>
 #include <csignal>
 #include <cstdarg>
@@ -17,6 +18,7 @@
 #include <cstring>
 #include <string>
 
+#include <devctl.h>
 #include <fcntl.h>
 #include <sched.h>
 #include <signal.h>
@@ -26,6 +28,7 @@
 #include <sys/dispatch.h>
 #include <sys/mman.h>
 #include <sys/neutrino.h>
+#include <sys/procfs.h>
 #include <sys/procmgr.h>
 #include <sys/siginfo.h>
 #include <sys/slog2.h>
@@ -60,6 +63,14 @@ private:
 // One line per event, written with a single write() so lines of different processes sharing the supervisor's stdout
 // never interleave:  LWFC1 <PROC> <guest_ms> <EVENT> <name> <pid> <detail>
 // detail is one token (key=value pairs joined by commas, or '-').
+// lwfc_super makes the shared stdout non-blocking (nonblocking_stdout), so a reader that stops draining it can never
+// block a control loop in write(): a line that does not fit is dropped and counted in g_say_dropped (reported in the
+// STATS, STOP and END lines); slog2 remains the complete log.
+inline std::atomic<std::uint64_t> g_say_dropped{0};
+inline bool nonblocking_stdout() {
+    int flags = fcntl(STDOUT_FILENO, F_GETFL);
+    return flags != -1 && fcntl(STDOUT_FILENO, F_SETFL, flags | O_NONBLOCK) != -1;
+}
 inline void say(const char* proc, const char* event, const char* name, long long pid, const char* fmt, ...)
     __attribute__((format(printf, 5, 6)));
 inline void say(const char* proc, const char* event, const char* name, long long pid, const char* fmt, ...) {
@@ -76,13 +87,18 @@ inline void say(const char* proc, const char* event, const char* name, long long
     if (len <= 0) return;
     if (len >= int(sizeof line)) len = int(sizeof line) - 1;
     const char* p = line;
+    const int saved = errno;  // callers print errno values after say(); keep them intact
     while (len > 0) {
         ssize_t w = write(STDOUT_FILENO, p, std::size_t(len));
         if (w < 0 && errno == EINTR) continue;
-        if (w <= 0) return;
+        if (w <= 0) {
+            ++g_say_dropped;
+            break;
+        }
         p += w;
         len -= int(w);
     }
+    errno = saved;
 }
 
 // ---- slog2 -------------------------------------------------------------------------------------------------------
@@ -174,14 +190,18 @@ inline bool parse_user(const char* text, User& user) {
 
 // runtime/scout_balance.cpp's pattern: once set up (channel created, name or path attached, socket bound, journal
 // opened), give up root and deny and lock every process-manager ability for the rest of the process's life, except
-// CHANNEL_CONNECT: a client must be able to name_open() a server again after the supervisor respawned it. That ability
-// only matters for channels with a security type ID other than 0, which this set does not use. Without -U the
-// process stays root and this is a no-op.
+// CHANNEL_CONNECT (a client must be able to name_open() a server again after the supervisor respawned it; the ability
+// only matters for channels with a security type ID other than 0, which this set does not use) and PROT_EXEC and
+// MAP_FIXED (the dynamic loader needs them to map a shared library later, as in the root path below). The supplementary
+// groups inherited from the root session are replaced by the one group first. Without -U this is a no-op.
 inline bool drop_root(const User& user) {
     if (user.uid == 0) return true;
     int r = procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_CHANNEL_CONNECT,
+                            PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_PROT_EXEC,
+                            PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_MAP_FIXED,
                             PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_EOL);
-    if (r != EOK || setgid(user.gid) == -1 || setuid(user.uid) == -1) return false;
+    const gid_t groups[1] = {user.gid};
+    if (r != EOK || setgroups(1, groups) == -1 || setgid(user.gid) == -1 || setuid(user.uid) == -1) return false;
     LWFC_NOTE(SLOG2_INFO, "process %d continues as user %u with its abilities locked", int(getpid()), unsigned(user.uid));
     return true;
 }
@@ -268,10 +288,29 @@ inline bool start_timer(int chid, int priority, int code, int cookie, std::uint6
 }
 inline int pulse_cookie() { return int((ClockCycles() ^ std::uint64_t(getpid()) * 2654435761ULL) & 0x3fffffff) | 1; }
 
+// The parent of another process, from DCMD_PROC_INFO on /proc/<pid>/ctl, or -1. The QNX 8.0 /proc documentation:
+// a process with the same user ID and POSIX access gets unrestricted access to these files (no XPROCESS ability).
+inline pid_t parent_of(pid_t pid) {
+    if (pid <= 0) return -1;
+    char path[48];
+    std::snprintf(path, sizeof path, "/proc/%d/ctl", int(pid));
+    int fd = ::open(path, O_RDONLY);
+    if (fd == -1) return -1;
+    procfs_info info{};
+    int r = devctl(fd, DCMD_PROC_INFO, &info, sizeof info, nullptr);
+    ::close(fd);
+    return r == EOK && info.pid == pid ? info.parent : -1;
+}
+
 // ---- client of a named server ------------------------------------------------------------------------------------
 // Every MsgSend is preceded by TimerTimeout on the SEND and REPLY states, so a stopped or busy server costs the
 // caller at most the timeout. A connection whose server is gone (EBADF, ESRCH) is closed and opened again by name on
 // the next call; ConnectServerInfo() records the pid of the process behind the name.
+//
+// The client also authenticates the server: /dev/name/local is open to any local process, so a name alone proves
+// nothing. lwfc_super pins the exact pid it spawned (expect); every other LWFC client accepts only a server that
+// lwfc_super spawned, i.e. whose parent is the client's own parent (sibling_of). Anything else is refused with EACCES
+// before a single request is sent.
 class Client {
 public:
     enum Result { OK = 0 };
@@ -285,7 +324,13 @@ public:
         if (pid != expect_) close();
         expect_ = pid;
     }
+    // Only a server whose parent is this pid is trusted (0: no check).
+    void sibling_of(pid_t parent) {
+        if (parent != parent_) close();
+        parent_ = parent;
+    }
     pid_t server_pid() const { return server_; }
+    std::uint64_t untrusted() const { return untrusted_; }
     bool connected() const { return coid_ != -1; }
     void close() {
         if (coid_ != -1) name_close(coid_);
@@ -306,8 +351,9 @@ public:
             }
             _server_info info{};
             server_ = ConnectServerInfo(0, coid_, &info) == coid_ ? info.pid : 0;
-            if (expect_ != 0 && server_ != expect_) {
+            if ((expect_ != 0 && server_ != expect_) || (parent_ != 0 && (server_ == 0 || parent_of(server_) != parent_))) {
                 close();
+                ++untrusted_;
                 stats.refused();
                 return EACCES;
             }
@@ -338,7 +384,8 @@ public:
 private:
     std::string name_;
     int coid_ = -1;
-    pid_t server_ = 0, expect_ = 0;
+    pid_t server_ = 0, expect_ = 0, parent_ = 0;
+    std::uint64_t untrusted_ = 0;
 };
 
 } // namespace qnx

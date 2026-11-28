@@ -13,12 +13,20 @@
 // * the roster (pid of every role) goes to lwfc_traffic after every spawn and death, by MsgSend under TimerTimeout,
 //   only to the lwfc_traffic process this supervisor spawned (ConnectServerInfo pid check);
 // * after setup it calls mlockall() (documented as a no-op in QNX 8.0, where all memory stays locked) and denies and
-//   locks the 24 root abilities it never uses; it keeps root, spawn, priority, signal and wait. The changes are not
-//   inherited: each child starts with the default abilities and locks its own after its setup (with -U it continues
-//   as that user). --no-lockdown turns the lockdown off here and in every child, for diagnosis only.
+//   locks the 23 root abilities it never uses; it keeps root, spawn, priority, signal, wait and SETTYPEID (the System
+//   Security Guide says a process without SETTYPEID "may not even spawn a process"). The changes are not inherited:
+//   each child starts with the default abilities and locks its own after its setup (with -U it continues as that
+//   user). --no-lockdown turns the lockdown off here and in every child, for diagnosis only;
+// * SIGCHLD is set to SIG_DFL without SA_NOCLDWAIT at start: an ignored SIGCHLD inherited from the parent would stop
+//   children from becoming zombies and waitpid() would never report a death;
+// * the shared stdout is made non-blocking, so a reader that stops draining it cannot block any control loop (a line
+//   that does not fit is dropped and counted; slog2 keeps everything).
 //
 // Binaries are taken from --bin-dir (default: the folder of this executable); the traffic journal lives in --run-dir
 // (default: the bin folder), e.g. /tmp/lwfc-<run>/.
+//
+// The command line is the runner's contract (runtime/lwfc/contract.py, checked by tests/test_lwfc_contract.py):
+// --port must be 1..65535 and is refused here, before anything is spawned, rather than by lwfc_gw after three deaths.
 //
 // stdout, one line per supervision event:
 //   LWFC1 SUPER <guest_ms> <START|LOCKDOWN|SPAWN|SPAWN_FAILED|DEATH|OUT_OF_SERVICE|RESET|ROSTER|STOP|EXIT|END|ERROR> <name> <pid> <detail>
@@ -72,6 +80,8 @@ bool parse_args(int argc, char** argv, Args& a) {
         else return false;
     }
     if (a.port.empty() || a.port.find_first_not_of("0123456789") != std::string::npos || a.port.size() > 5) return false;
+    const long port = std::strtol(a.port.c_str(), nullptr, 10);
+    if (port < 1 || port > 65535) return false;
     return proto::detail::ident(a.run, 64) && a.duration_s >= 0;
 }
 
@@ -131,6 +141,13 @@ int main(int argc, char** argv) {
     ra.sa_handler = on_reset;
     sigemptyset(&ra.sa_mask);
     sigaction(SIGUSR1, &ra, nullptr);
+    // Supervision needs zombies: an inherited SIG_IGN or SA_NOCLDWAIT for SIGCHLD would make waitpid() blind.
+    struct sigaction ca{};
+    ca.sa_handler = SIG_DFL;
+    ca.sa_flags = 0;
+    sigemptyset(&ca.sa_mask);
+    const bool sigchld_ok = sigaction(SIGCHLD, &ca, nullptr) == 0;
+    const bool stdout_nonblocking = qnx::nonblocking_stdout();
     qnx::open_log("super");
     qnx::Cycles cycles;
 
@@ -157,9 +174,10 @@ int main(int argc, char** argv) {
         return 3;
     }
     qnx::say("SUPER", "START", kName, self, "run=%s,sched=%s,priority_set=%d,death_notify=%d,death_errno=%d,sweep_ms=100,"
-             "record_inputs=%d,sync=%s,user=%s",
+             "record_inputs=%d,sync=%s,user=%s,sigchld_default=%d,stdout_nonblocking=%d,port=%s",
              args.run.c_str(), qnx::sched_text().c_str(), prio_ok ? 1 : 0, death_notify ? 1 : 0, death_errno,
-             args.record_inputs ? 1 : 0, args.sync ? "w" : "none", args.user_text.empty() ? "root" : args.user_text.c_str());
+             args.record_inputs ? 1 : 0, args.sync ? "w" : "none", args.user_text.empty() ? "root" : args.user_text.c_str(),
+             sigchld_ok ? 1 : 0, stdout_nonblocking ? 1 : 0, args.port.c_str());
     LWFC_NOTE(SLOG2_INFO, "lwfc_super %d supervises run %s (%s)", int(self), args.run.c_str(), qnx::sched_text().c_str());
 
     const int mlock_rc = qnx::lock_memory();  // a documented no-op in QNX 8.0
@@ -187,10 +205,10 @@ int main(int argc, char** argv) {
                                 PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_SERVER_MONITOR,
                                 PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_HYP,
                                 PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_MAC_POLICY,
-                                PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_SETTYPEID,
                                 PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_PRIVREG,
                                 PROCMGR_AID_EOL);
-        qnx::say("SUPER", "LOCKDOWN", kName, self, "denied_root_abilities=24,result=%d,mlockall_rc=%d", r, mlock_rc);
+        qnx::say("SUPER", "LOCKDOWN", kName, self, "denied_root_abilities=23,kept=spawn,setuid,setgid,priority,signal,"
+                 "settypeid,result=%d,mlockall_rc=%d", r, mlock_rc);
     }
 
     std::vector<Child> children(ipc::kRoles);
@@ -384,9 +402,10 @@ int main(int argc, char** argv) {
     }
     if (death_notify) procmgr_event_notify(0, &death);  // flags 0: disarm
     ipc::IpcSummary rs = roster_stats.summary();
-    qnx::say("SUPER", "END", kName, self, "uptime_ms=%lld,death_notices=%llu,foreign_pulses=%llu,roster_sends=%llu,roster_failures=%llu",
+    qnx::say("SUPER", "END", kName, self, "uptime_ms=%lld,death_notices=%llu,foreign_pulses=%llu,roster_sends=%llu,roster_failures=%llu,"
+             "say_dropped=%llu",
              (long long)(qnx::mono_ms() - t0), (unsigned long long)notices, (unsigned long long)foreign_pulses,
-             (unsigned long long)rs.sent, (unsigned long long)(rs.sent - rs.replied));
+             (unsigned long long)rs.sent, (unsigned long long)(rs.sent - rs.replied), (unsigned long long)qnx::g_say_dropped.load());
     LWFC_NOTE(SLOG2_INFO, "lwfc_super %d stopped the set", int(self));
     return 0;
 }

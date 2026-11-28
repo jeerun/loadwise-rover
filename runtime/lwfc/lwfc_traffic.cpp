@@ -12,8 +12,8 @@
 //
 // Write-ahead journal <run-dir>/traffic.journal (record format: include/lwfc/journal.hpp). Every record the request
 // or tick produced is written with write() before the reply is sent; a batch that holds a W record is also
-// fdatasync()ed first (--sync w, the default). If the journal cannot be written the process exits before replying,
-// and lwfc_super respawns it. At start the journal is recovered with Traffic::start(): orders, assignments, handling
+// fdatasync()ed first (--sync w, the default). If the journal cannot be written, or a required fdatasync() fails, the
+// process exits before replying (exit 4), and lwfc_super respawns it. At start the journal is recovered with Traffic::start(): orders, assignments, handling
 // progress, inventory, closures and ESTOP come back; leases do not (every vehicle holds until it re-syncs). A torn
 // last record is cut off. With input records (the default) the journal replays bit for bit on a host build
 // (lwfc_host --replay). All times are this guest's CLOCK_MONOTONIC in ms.
@@ -98,7 +98,8 @@ public:
         return fd_ != -1;
     }
 
-    // Write every record, then fdatasync when the batch holds a W record. false: the journal is not durable.
+    // Write every record, then fdatasync when the batch holds a W record. false: the journal is not durable (a failed
+    // write or a failed fdatasync); the caller must not reply.
     bool append(const std::vector<std::string>& lines, ipc::JournalStats& st, const qnx::Cycles& cycles) {
         if (lines.empty()) return true;
         std::string out;
@@ -125,7 +126,11 @@ public:
             int r = fdatasync(fd_);
             std::uint64_t us = cycles.ns(ClockCycles() - c0) / 1000;
             if (r == -1) {
-                if (!st.sync_failures++) LWFC_NOTE(SLOG2_WARNING, "fdatasync on the journal failed: errno %d", errno);
+                const int e = errno;
+                ++st.sync_failures;
+                LWFC_NOTE(SLOG2_CRITICAL, "fdatasync on the journal failed: errno %d", e);
+                errno = e;
+                return false;
             } else {
                 ++st.syncs;
                 if (us > st.sync_max_us) st.sync_max_us = us;
@@ -245,11 +250,12 @@ int main(int argc, char** argv) {
         for (const auto& o : svc.traffic().orders()) done += o.state == OrderState::DONE;
         qnx::say("TRAFFIC", event, kName, self,
                  "%s,journal_lines=%llu,journal_syncs=%llu,sync_max_us=%llu,sync_failures=%llu,refused=%llu,disconnects=%llu,"
-                 "foreign_pulses=%llu,orders=%zu,done=%d,estop=%d,all_synced=%d",
+                 "foreign_pulses=%llu,orders=%zu,done=%d,estop=%d,all_synced=%d,journal_bytes=%llu,say_dropped=%llu",
                  period_detail(period.summary()).c_str(), (unsigned long long)jst.lines, (unsigned long long)jst.syncs,
                  (unsigned long long)jst.sync_max_us, (unsigned long long)jst.sync_failures, (unsigned long long)refused,
                  (unsigned long long)disconnects, (unsigned long long)foreign_pulses, svc.traffic().orders().size(), done,
-                 svc.traffic().estopped() ? 1 : 0, svc.traffic().all_synced() ? 1 : 0);
+                 svc.traffic().estopped() ? 1 : 0, svc.traffic().all_synced() ? 1 : 0, (unsigned long long)jst.bytes,
+                 (unsigned long long)qnx::g_say_dropped.load());
     };
 
     alignas(8) unsigned char buf[ipc::kMaxRequest + 64];

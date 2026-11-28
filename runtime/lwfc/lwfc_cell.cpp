@@ -70,12 +70,14 @@ struct Reporter {
     const qnx::Cycles* cycles;
     const char* name;
     pid_t self;
+    pid_t parent;
 };
 
 void* reporter_main(void* arg) {
     Reporter& rp = *static_cast<Reporter*>(arg);
     Shared& s = *rp.shared;
     qnx::Client traffic(ipc::kTrafficName);
+    traffic.sibling_of(rp.parent);  // only an lwfc_traffic that lwfc_super spawned gets reports and gives demands
     ipc::IpcStats stats;
     std::uint64_t sends = 0;
     Ms retry_at = 0;
@@ -109,7 +111,8 @@ void* reporter_main(void* arg) {
         pthread_mutex_unlock(&s.mu);
         if (e && reachable) {
             reachable = false;
-            qnx::say("CELL", "TRAFFIC_LOST", rp.name, rp.self, "errno=%d,traffic_pid=%d,timeout_ms=10", e, int(traffic.server_pid()));
+            qnx::say("CELL", "TRAFFIC_LOST", rp.name, rp.self, "errno=%d,traffic_pid=%d,timeout_ms=10,untrusted=%llu", e,
+                     int(traffic.server_pid()), (unsigned long long)traffic.untrusted());
             LWFC_NOTE(SLOG2_WARNING, "%s: report to lwfc_traffic failed (errno %d); keeping the last adopted demand", rp.name, e);
         } else if (!e && !reachable) {
             reachable = true;
@@ -158,7 +161,7 @@ int main(int argc, char** argv) {
         return 3;
     }
     Shared shared;
-    Reporter rp{&shared, &cycles, name, self};
+    Reporter rp{&shared, &cycles, name, self, parent.parent()};
     pthread_t reporter{};
     if (pthread_create(&reporter, nullptr, reporter_main, &rp) != 0) {
         qnx::say("CELL", "ERROR", name, self, "pthread_create");
@@ -207,11 +210,11 @@ int main(int argc, char** argv) {
         pthread_mutex_unlock(&shared.mu);
         qnx::say("CELL", event, name, self,
                  "%s,state=%s,observations=%llu,refused=%llu,disconnects=%llu,foreign_pulses=%llu,bad_replies=%llu,"
-                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u",
+                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u,say_dropped=%llu",
                  period_detail(period.summary()).c_str(), lwfc::name(svc.law().state()), (unsigned long long)observations,
                  (unsigned long long)refused, (unsigned long long)disconnects, (unsigned long long)foreign_pulses,
                  (unsigned long long)bad_replies, (unsigned long long)i.replied, (unsigned long long)i.timeouts,
-                 (unsigned long long)(i.failed + i.refused), i.p95_us, i.max_us);
+                 (unsigned long long)(i.failed + i.refused), i.p95_us, i.max_us, (unsigned long long)qnx::g_say_dropped.load());
     };
 
     alignas(8) unsigned char buf[ipc::kMaxRequest + 64];
