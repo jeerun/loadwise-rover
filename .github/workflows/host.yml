@@ -1,7 +1,10 @@
 name: Host verification
-# Pull requests run the fast core job only. Pushes to main, release tags, manual dispatch and the
-# nightly run add the full evidence job; main, tags and dispatch also assemble and verify the kit.
-# A branch that has no pull request can get the full run with "Run workflow" (workflow_dispatch).
+# Pull requests run the fast core job. A pull request whose branch starts with release/ (the landing pull
+# request that main is fast-forwarded to) also runs the full evidence job and assembles and verifies the kit on
+# its head commit, so the full run happens before main moves. Pushes to main, release tags, manual dispatch and
+# the nightly run add the evidence job; main, tags and dispatch also assemble and verify the kit. A pushed
+# branch without a pull request gets no run; "Run workflow" (workflow_dispatch) is offered only once this file,
+# with its workflow_dispatch trigger, is on the default branch.
 on:
   push:
     branches: [main]
@@ -72,7 +75,6 @@ jobs:
           python -m unittest -v scripts.test_verify_pages_site
           python -m unittest -v scripts.test_judge_fleet_orders
           python -m unittest -v scripts.test_check_public_release
-          python -m unittest -v scripts.test_recheck_lwfc_pilots
           python scripts/host.py preflight
           make test
           make build/route_governor
@@ -110,6 +112,7 @@ jobs:
           python runtime/lwfc/gen_model.py --check
           python runtime/lwfc/build_lwfc.py --host
           python -m unittest discover -s tests -p "test_lwfc_*.py" -v
+          python -m unittest -v scripts.test_recheck_lwfc_pilots
       - name: Preserve finite-plant diagnostics when a core check fails
         if: failure()
         uses: actions/upload-artifact@v4
@@ -122,11 +125,15 @@ jobs:
           retention-days: 7
   evidence:
     name: evidence (every recorded check)
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'release/')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          # On a release/ pull request, check out the branch head itself rather than the merge preview: it is the
+          # commit main is fast-forwarded to. Every other event checks out its own ref as before.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -281,6 +288,7 @@ jobs:
           python -m scripts.judge_photo_renditions --check
           node operator_ui/check_judge_gallery.mjs --check
           python -m scripts.driver_photographs --check
+          python -m unittest -v scripts.test_stage_privacy
           python -m scripts.stage_judge_site
           python -m scripts.stage_judge_site --check
           node operator_ui/check_judge_gallery.mjs --check --driver-gallery --stage build/judge-online/dist
@@ -507,7 +515,7 @@ jobs:
       - run: python operator_ui/export_rover_hub.py --check
       - run: python scripts/check_demo.py
       - name: Reserve space for the verified source extraction and offline kit
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && runner.environment == 'github-hosted' && runner.os == 'Linux'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && runner.environment == 'github-hosted' && runner.os == 'Linux'
         shell: bash
         run: |
           set -euo pipefail
@@ -530,8 +538,9 @@ jobs:
             exit 1
           fi
       - name: Assemble and independently verify the submission kit
-        # Pushes reach this job only for main and tags; the nightly run skips the kit.
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        # Pushes reach this job only for main and tags, pull requests only for release/ branches; the nightly
+        # run skips the kit.
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
         run: |
           df -B1 . "$RUNNER_TEMP"
           du -sh .git build
