@@ -27,6 +27,7 @@ import argparse
 import bisect
 from datetime import datetime, timezone
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -900,7 +901,7 @@ def host_replay(path, lines):
     out = {k: int(v) for k, v in zip(keys, m.groups()[:7])}
     first = re.search(r"first_mismatch (.*)", r.stdout)
     out.update(result=m.group(8), exit=r.returncode, first_mismatch=first.group(1)[:300] if first else None,
-               executable="build/lwfc-host/" + exe.name, executable_sha256=__import__("hashlib").sha256(exe.read_bytes()).hexdigest())
+               executable="build/lwfc-host/" + exe.name, executable_sha256=hashlib.sha256(exe.read_bytes()).hexdigest())
     out["ok"] = out["result"] == "MATCH" and out["exit"] == 0 and out["inputs"] > 0 and out["compared"] == len(lines)
     return out
 
@@ -987,6 +988,23 @@ def plant_replay(run):
     return dict(ok=first is None, frames_compared=len(recorded_tx), log_records_compared=len(b), first_difference=first)
 
 
+def check_registration(run):
+    """A run of a registered shift (results/lwfc/plan.json) must use the registered bytes of the shift and, for a
+    fault run, of faults.json. Unregistered shifts (test fixtures) are reported as such."""
+    plan_path = ROOT / "results/lwfc/plan.json"
+    registered = json.loads(plan_path.read_text(encoding="utf-8")).get("registered_sha256", {}) if plan_path.is_file() else {}
+    path = run.receipt["shift"]["path"]
+    digest = hashlib.sha256((run.folder / "shift.json").read_bytes()).hexdigest()
+    out = dict(shift=path, shift_sha256=digest, registered=path in registered)
+    if path not in registered:
+        return dict(out, ok=True, note="not a registered shift (test or development fixture)")
+    ok = registered[path] == digest
+    if run.fault:
+        out["faults_sha256"] = run.fault.get("faults_sha256")
+        ok = ok and registered.get("results/lwfc/faults.json") == out["faults_sha256"]
+    return dict(out, ok=ok)
+
+
 # ---- main --------------------------------------------------------------------------------------------------------
 def check(folder, replay=True, write=True):
     run = Run(folder)
@@ -1000,6 +1018,7 @@ def check(folder, replay=True, write=True):
     jpath, jlines = run.journal()
     records, bad = parse_journal(jlines) if jlines else ([], None)
     checks = {}
+    checks["registration"] = check_registration(run)
     checks["leases"] = check_leases(run)
     checks["permits"] = check_permits(run)
     checks["interlocks"] = check_interlocks(run)
