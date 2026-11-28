@@ -1,0 +1,67 @@
+"""The public delivery loader carries one committed gzip encoding, never a build-time compression."""
+import gzip
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+import zlib
+
+from scripts import judge_fleet_orders
+
+
+def canonical(raw, level):
+    zipped = gzip.compress(raw, compresslevel=level, mtime=0)
+    return zipped[:9] + b"\xff" + zipped[10:]
+
+
+class RegisteredExtension(unittest.TestCase):
+    extension = b'<script id="deliveryDesk">' + bytes(range(256)) * 40 + b"</script>\n"
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.stored = Path(folder.name) / "Fleet-Orders-extension.bin"
+        patch = mock.patch.object(judge_fleet_orders, "REGISTERED", self.stored)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_stage_reuses_the_committed_bytes_of_any_encoder(self):
+        # Two different encodings of the same bytes stand in for zlib and zlib-ng.
+        for level in (1, 9):
+            with self.subTest(level=level):
+                self.stored.write_bytes(canonical(self.extension, level))
+                self.assertEqual(judge_fleet_orders.registered_extension(self.extension), self.stored.read_bytes())
+        self.assertNotEqual(canonical(self.extension, 1), canonical(self.extension, 9))
+
+    def test_missing_or_stale_registration_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "register-shared-pages"):
+            judge_fleet_orders.registered_extension(self.extension)
+        self.stored.write_bytes(canonical(self.extension[:-1] + b"X", 9))
+        with self.assertRaisesRegex(ValueError, "changed"):
+            judge_fleet_orders.registered_extension(self.extension)
+
+    def test_noncanonical_members_are_refused(self):
+        member = canonical(self.extension, 9)
+        named = gzip.compress(self.extension, mtime=0)
+        named = named[:3] + b"\x08" + named[4:10] + b"x\0" + named[10:]  # FNAME "x"
+        self.assertEqual(zlib.decompress(named, 16 + zlib.MAX_WBITS), self.extension)
+        for invalid in (member[:-1], member + canonical(b"", 9), member[:9] + b"\x03" + member[10:],
+                        member[:4] + b"\1\0\0\0" + member[8:], named):
+            with self.subTest(length=len(invalid), header=invalid[:10].hex()):
+                self.stored.write_bytes(invalid)
+                with self.assertRaises(ValueError):
+                    judge_fleet_orders.registered_extension(self.extension)
+
+    def test_registration_keeps_an_encoding_of_the_same_bytes(self):
+        kept = canonical(self.extension, 1)
+        self.stored.write_bytes(kept)
+        self.assertEqual(judge_fleet_orders.register_extension(self.extension), kept)
+        self.stored.write_bytes(canonical(b"an earlier desk", 9))
+        with mock.patch("builtins.print"):
+            fresh = judge_fleet_orders.register_extension(self.extension)
+        self.assertEqual(fresh[9], 0xFF)
+        self.assertEqual(gzip.decompress(fresh), self.extension)
+
+
+if __name__ == "__main__":
+    unittest.main()

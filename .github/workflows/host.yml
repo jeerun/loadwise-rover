@@ -69,6 +69,7 @@ jobs:
         run: |
           python -m unittest -v scripts.test_check_repo_hygiene
           python -m unittest -v scripts.test_verify_pages_site
+          python -m unittest -v scripts.test_judge_fleet_orders
           python scripts/host.py preflight
           make test
           make build/route_governor
