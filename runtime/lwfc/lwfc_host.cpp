@@ -118,9 +118,13 @@ int main(int argc, char** argv) {
     std::signal(SIGINT, on_signal);
     std::signal(SIGTERM, on_signal);
 
+    // One host clock for every incarnation that shares a journal: steady_clock milliseconds since its own epoch
+    // (not process-relative), so a restarted stand-in continues the same time base, as CLOCK_MONOTONIC does on QNX.
     using clock = std::chrono::steady_clock;
-    const auto t0 = clock::now();
-    auto now_ms = [&] { return lwfc::Ms(std::chrono::duration_cast<std::chrono::milliseconds>(clock::now() - t0).count()); };
+    auto now_ms = [] {
+        return lwfc::Ms(std::chrono::duration_cast<std::chrono::milliseconds>(clock::now().time_since_epoch()).count());
+    };
+    const lwfc::Ms t0 = now_ms();
 
     lwfc::TrafficConfig cfg;
     cfg.record_inputs = args.record_inputs;
@@ -147,8 +151,8 @@ int main(int argc, char** argv) {
         if (journal) std::fflush(journal);
     };
     std::printf("LWFC HOST STAND-IN (host process on the host monotonic clock; NOT QNX) run=%s udp_port=%d loopback_only=1 "
-                "site=%s pid=%lld journal_lines_recovered=%d%s\n",
-                args.run.c_str(), args.port, lwfc::site::site_sha256_16, process_id(), applied,
+                "site=%s pid=%lld clock=host_steady_ms start_ms=%lld journal_lines_recovered=%d%s\n",
+                args.run.c_str(), args.port, lwfc::site::site_sha256_16, process_id(), static_cast<long long>(t0), applied,
                 core.traffic().recovery_error().empty() ? "" : (" recovery_stopped=" + core.traffic().recovery_error()).c_str());
     std::fflush(stdout);
     persist();
@@ -159,11 +163,11 @@ int main(int argc, char** argv) {
         sendto(sock, frame.data(), static_cast<int>(frame.size()), 0, reinterpret_cast<const sockaddr*>(&to), sizeof to);
     };
     std::uint64_t received = 0, sent = 0;
-    lwfc::Ms next_summary = 10000;
+    lwfc::Ms next_summary = t0 + 10000;
     char buf[2048];
     while (!g_stop) {
         lwfc::Ms now = now_ms();
-        if (args.duration_s > 0 && now >= lwfc::Ms(args.duration_s * 1000)) break;
+        if (args.duration_s > 0 && now - t0 >= lwfc::Ms(args.duration_s * 1000)) break;
         fd_set rd;
         FD_ZERO(&rd);
         FD_SET(sock, &rd);
@@ -194,7 +198,8 @@ int main(int argc, char** argv) {
         if (!args.quiet && now >= next_summary) {
             int done = 0;
             for (const auto& o : core.traffic().orders()) done += o.state == lwfc::OrderState::DONE;
-            std::printf("host-stand-in t_ms=%lld rx=%llu tx=%llu dropped=%llu orders_done=%d/%zu estop=%d\n", static_cast<long long>(now),
+            std::printf("host-stand-in elapsed_ms=%lld rx=%llu tx=%llu dropped=%llu orders_done=%d/%zu estop=%d\n",
+                        static_cast<long long>(now - t0),
                         static_cast<unsigned long long>(received), static_cast<unsigned long long>(sent),
                         static_cast<unsigned long long>(core.dropped()), done, core.traffic().orders().size(),
                         core.traffic().estopped() ? 1 : 0);
@@ -204,8 +209,8 @@ int main(int argc, char** argv) {
     }
     int done = 0;
     for (const auto& o : core.traffic().orders()) done += o.state == lwfc::OrderState::DONE;
-    std::printf("LWFC HOST STAND-IN END run=%s t_ms=%lld rx=%llu tx=%llu dropped=%llu ticks=%llu orders_done=%d/%zu\n",
-                args.run.c_str(), static_cast<long long>(now_ms()), static_cast<unsigned long long>(received),
+    std::printf("LWFC HOST STAND-IN END run=%s elapsed_ms=%lld rx=%llu tx=%llu dropped=%llu ticks=%llu orders_done=%d/%zu\n",
+                args.run.c_str(), static_cast<long long>(now_ms() - t0), static_cast<unsigned long long>(received),
                 static_cast<unsigned long long>(sent), static_cast<unsigned long long>(core.dropped()),
                 static_cast<unsigned long long>(core.traffic().ticks()), done, core.traffic().orders().size());
     for (const auto& kv : core.drops()) std::printf("dropped %s %llu\n", kv.first.c_str(), static_cast<unsigned long long>(kv.second));

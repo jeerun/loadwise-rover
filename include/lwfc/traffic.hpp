@@ -140,8 +140,10 @@ public:
         if (f[0] == "CELL" && f.size() == 4) {
             int c = cell_index(f[1]);
             CellState st;
-            if (c < 0 || !parse_token(f[2], st) || f[3].find_first_not_of("0123456789") != std::string::npos) return false;
-            cell_report(r.ms, c, st, std::uint32_t(std::stoul(f[3])));
+            if (c < 0 || !parse_token(f[2], st) || f[3].empty() || f[3].size() > 10 ||
+                f[3].find_first_not_of("0123456789") != std::string::npos || std::stoull(f[3]) > 0xffffffffULL)
+                return false;
+            cell_report(r.ms, c, st, std::uint32_t(std::stoull(f[3])));
             return true;
         }
         if (f[0] == "OP" && f.size() >= 2) {
@@ -404,7 +406,11 @@ private:
         const auto& f = r.fields;
         const std::string& k = f[0];
         auto order_at = [&](std::size_t i) { return f.size() > i ? find_order(f[i]) : -1; };
-        if (k == "BOOT" && f.size() == 3) { incarnation_ = std::max<std::uint32_t>(incarnation_, std::uint32_t(std::stoul(f[1]))); return true; }
+        if (k == "BOOT" && f.size() == 3) {
+            if (f[1].empty() || f[1].size() > 6 || f[1].find_first_not_of("0123456789") != std::string::npos) return false;
+            incarnation_ = std::max<std::uint32_t>(incarnation_, std::uint32_t(std::stoul(f[1])));
+            return true;
+        }
         if (k == "ORDER" && f.size() == 5) {
             LoadKind load;
             int from = station_index(f[2]), to = station_index(f[3]);
