@@ -3,7 +3,10 @@
 // Usage: test_lwfc <square_dispatch_fixture.txt>   (written by runtime/lwfc/build_lwfc.py)
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <functional>
 #include <iostream>
@@ -65,6 +68,32 @@ static void test_admission(const char* fixture) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Regression (first guest pilot): the QNX 8.0 guest's strtod() is not correctly rounded (8384 of the 60001 inputs
+// 0.000..60.000 one ULP off), so a VOBS parsed to other doubles on the guest than on the host. The LWFC1 decimal parser
+// must give the correctly rounded value on every platform: checked against bit patterns computed off-line (they hold
+// on any IEEE 754 platform) and, on this host whose strtod is correctly rounded, against strtod for a sweep.
+static void test_decimal_parse() {
+    struct Bits { const char* text; std::uint64_t bits; };
+    const Bits known[] = {{"39.611", 0x4043ce353f7ced91ULL}, {"0.0433", 0x3fa62b6ae7d566cfULL}, {"0.009", 0x3f826e978d4fdf3bULL},
+                          {"0.05", 0x3fa999999999999aULL}, {"-1.5", 0xbff8000000000000ULL}, {"123456.123456789", 0x40fe2401f9add374ULL}};
+    for (const Bits& k : known) {
+        double v = 0;
+        std::uint64_t got = 0;
+        bool ok = proto::detail::decimal(k.text, -1e6, 1e6, v);
+        std::memcpy(&got, &v, sizeof got);
+        CHECK(ok && got == k.bits, "decimal " << k.text << " is correctly rounded: 0x" << std::hex << got << std::dec);
+    }
+    int differ = 0;
+    for (int i = 0; i <= 60000; ++i) {
+        char buf[32];
+        std::snprintf(buf, sizeof buf, "%d.%03d", i / 1000, i % 1000);
+        double a = 0, b = std::strtod(buf, nullptr);
+        proto::detail::decimal(buf, 0, 100, a);
+        differ += std::memcmp(&a, &b, sizeof a) != 0;
+    }
+    CHECK(differ == 0, "decimal equals the correctly rounded strtod of this host for 0.000..60.000: " << differ << " differ");
+}
+
 static void test_protocol() {
     using proto::Error;
     using proto::Frame;
@@ -954,6 +983,7 @@ int main(int argc, char** argv) {
         return 2;
     }
     test_admission(argv[1]);
+    test_decimal_parse();
     test_protocol();
     test_journal_format();
     test_cells();

@@ -89,24 +89,33 @@ inline bool uinteger(std::string_view s, std::uint64_t max, std::uint64_t& out) 
     return true;
 }
 // Plain decimal: -?(0|[1-9][0-9]{0,5})(.[0-9]{1,9})? ; no exponent, inf, nan or '+'.
+//
+// The value is computed as the exact quotient N / 10^k of two exactly representable doubles (N has at most 15 digits,
+// below 2^53; k <= 9), which IEEE 754 division rounds once, correctly. It is therefore the correctly rounded value of
+// the decimal on every platform. strtod() is not used: the QNX 8.0 guest's strtod() returns a value one ULP away from
+// the correctly rounded one for 8384 of the 60001 three-decimal inputs 0.000..60.000 (measured with a scratch probe on
+// the guest; e.g. "39.611" -> 39.611000000000004 instead of 39.610999999999997), so the same frame parsed to different
+// doubles on the guest and on the host, and the checker's wire-vs-journal alignment failed.
 inline bool decimal(std::string_view s, double lo, double hi, double& out) {
     std::size_t i = 0;
-    if (i < s.size() && s[i] == '-') ++i;
+    const bool negative = i < s.size() && s[i] == '-';
+    if (negative) ++i;
     std::size_t int_start = i;
-    while (i < s.size() && s[i] >= '0' && s[i] <= '9') ++i;
+    std::int64_t n = 0;
+    while (i < s.size() && s[i] >= '0' && s[i] <= '9') n = n * 10 + (s[i++] - '0');
     std::size_t int_len = i - int_start;
     if (int_len == 0 || int_len > 6 || (int_len > 1 && s[int_start] == '0')) return false;
+    int k = 0;
     if (i < s.size()) {
         if (s[i] != '.') return false;
         std::size_t frac_start = ++i;
-        while (i < s.size() && s[i] >= '0' && s[i] <= '9') ++i;
+        while (i < s.size() && s[i] >= '0' && s[i] <= '9') n = n * 10 + (s[i++] - '0');
         if (i != s.size() || i - frac_start < 1 || i - frac_start > 9) return false;
+        k = int(i - frac_start);
     }
-    char buf[24];
-    if (s.size() >= sizeof buf) return false;
-    s.copy(buf, s.size());
-    buf[s.size()] = 0;
-    double v = std::strtod(buf, nullptr);
+    static constexpr double kPow10[10] = {1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9};
+    double v = double(n) / kPow10[k];  // n < 10^15 < 2^53: exact; one correctly rounded division
+    if (negative) v = -v;
     if (!std::isfinite(v) || v < lo || v > hi) return false;
     out = v;
     return true;
