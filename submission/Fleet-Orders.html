@@ -10407,12 +10407,13 @@ function installFactoryControls({data, launch, shelves, prepareOrder, openRackMa
     const byAddress = new Map(items.map(item => [item.id, item]));
     const groups = new Map();
     for (const item of items) {
-      const title = item.rack_id + " · Shelf " + item.level;
+      const rack = "Rack " + (item.rack || item.rack_id);
+      const title = rack + " · Shelf " + item.level;
       if (!groups.has(title)) {
         const group = document.createElement("optgroup"); group.label = title;
         groups.set(title, group); slots.append(group);
       }
-      groups.get(title).append(new Option(item.rack_id + " / Shelf " + item.level + " / Bay " + item.bay, item.id));
+      groups.get(title).append(new Option(rack + " / Shelf " + item.level + " / Bay " + item.bay, item.id));
     }
     opener.onclick = () => {
       const selected = snapshot().stock.selected;
