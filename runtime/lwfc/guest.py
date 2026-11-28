@@ -18,9 +18,15 @@ from pathlib import Path
 import queue
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import time
+
+_ROOT = Path(__file__).resolve().parents[2]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from runtime.lwfc import contract  # noqa: E402
 
 _ACCOUNT = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,31}")
 _IPV4 = re.compile(r"(?<![0-9.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![0-9.])")
@@ -34,6 +40,11 @@ def redact(text):
     text = _IPV4.sub("<ipv4>", text)
     text = _IPV6.sub("<ipv6>", text)
     return _EMAIL.sub("<email>", text)
+
+
+def has_address(text):
+    """True when the text holds an IPv4/IPv6 or e-mail address (it would have to be redacted before recording)."""
+    return redact(text) != text
 
 
 def sha256(path):
@@ -91,16 +102,19 @@ class Guest:
         self._scp(self.destination + ":" + remote, str(Path(local).resolve()))
 
     def identity(self):
+        """uname of the guest; a run is labelled QNX 8.0 only when the guest says so."""
         out = self.run("uname -s && uname -r && uname -m", timeout=15).stdout.split()
-        if len(out) != 3 or out[0] != "QNX":
+        if len(out) != 3 or out[0] != contract.GUEST_SYSTEM:
             raise ValueError("the configured guest does not identify as QNX")
+        if not (out[1] == contract.GUEST_RELEASE_PREFIX or out[1].startswith(contract.GUEST_RELEASE_PREFIX + ".")):
+            raise ValueError("the configured guest is QNX %s, not QNX %s" % (redact(out[1]), contract.GUEST_RELEASE_PREFIX))
         return dict(system=out[0], release=out[1], machine=out[2])
 
     def deploy(self, bundle, names, run_id):
         """Copy each binary into /tmp/lwfc-<run>/ under its own name, read every one back and compare digests."""
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_id):
             raise ValueError("run id must be lower-case letters, digits and '-'")
-        remote = "/tmp/lwfc-" + run_id
+        remote = contract.REMOTE_DIR.format(run=run_id)
         local = {name: sha256(Path(bundle) / name) for name in names}
         self.run("umask 077 && mkdir " + remote, timeout=15)
         for name in names:

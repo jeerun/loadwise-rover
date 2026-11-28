@@ -237,7 +237,7 @@ class Run:
             if e.get("what") == "forged":
                 if e["why"] == "replayed_seq":
                     self.replayed[e["seq"]] = e["t"]
-                else:
+                elif e.get("seq") is not None:  # the second socket's HELLO carries no sequence number
                     self.forged.add(e["seq"])
         for r in self.frames:
             if r["dir"] != "rx":
@@ -427,7 +427,11 @@ def check_leases(run):
                     if hit is not None:
                         v.add(t, "%s %s conflicts with %s %s" % (run.vid[a], run.m.zone_name(za), run.vid[b], run.m.zone_name(hit)))
                         break
-    return v.result(instants=len(instants), go_not_on_route=off_route)
+    out = v.result(instants=len(instants), go_not_on_route=off_route)
+    # A GO whose corridor cannot be rebuilt from its ROUTE (vehicle off the route, end node behind it, no ROUTE frame)
+    # leaves the lease check unverified at that instant: that fails the check instead of passing as an empty corridor.
+    out["ok"] = out["ok"] and off_route == 0
+    return out
 
 
 def check_permits(run):
@@ -773,16 +777,21 @@ def check_operator(run, expect):
                         replies += 1
                         if p["motion"] != "STOP":
                             v.add(p["rx"], "%s %s after ESTOP was accepted" % (run.vid[i], p["motion"]))
-            stopped = fleet_still_from(run, te["t"])
+            # The limit applies from the moment the runner sent the line (guest shell or OP frame): an upper bound that
+            # includes the transport to the controller. The time from the acknowledgement is reported as well.
+            t_sent = te["sent"] if te.get("sent") is not None else te["t"]
+            stopped = fleet_still_from(run, t_sent)
             limit = expect["estop"]["fleet_stationary_within_ms"]
-            if stopped is None or stopped - te["t"] > limit:
-                v.add(te["t"], "fleet not at rest within %d ms of ESTOP" % limit)
+            if stopped is None or stopped - t_sent > limit:
+                v.add(t_sent, "fleet not at rest within %d ms of sending ESTOP" % limit)
             for i in range(run.V):
                 for e in run.zone_events[i]:
                     if e["t"] > te["t"] and (tr is None or e["t"] < tr["t"]) and run.m.zone_index(e["zone"]) >= run.m.N:
                         v.add(e["t"], "%s entered %s during ESTOP" % (run.vid[i], e["zone"]))
-        out["estop"] = v.result(estop_ms=te["t"] if te else None, resume_ms=tr["t"] if tr else None, replies_checked=replies,
-                                fleet_at_rest_after_ms=round(stopped - te["t"], 3) if te and stopped is not None else None)
+        out["estop"] = v.result(estop_ms=te["t"] if te else None, estop_sent_ms=t_sent if te else None, resume_ms=tr["t"] if tr else None,
+                                replies_checked=replies, anchor="sent",
+                                fleet_at_rest_after_ms=round(stopped - t_sent, 3) if te and stopped is not None else None,
+                                fleet_at_rest_after_ack_ms=round(stopped - te["t"], 3) if te and stopped is not None else None)
         out["estop"]["ok"] = out["estop"]["ok"] and te is not None and tr is not None and replies > 0
     if "forged" in expect:
         out["forged"] = forged_check(run, expect["forged"]["replies"])
@@ -802,6 +811,40 @@ def forged_check(run, allowed):
                 datagrams_on_forged_socket=run.rx_forge, vcmd_after_forgery=len(after))
 
 
+def super_lines(run):
+    """lwfc_super's stdout (shared by the set): (guest_ms, proc, event, name, pid, detail) in arrival order."""
+    path = run.folder / "controller" / "super.ndjson"
+    out = []
+    if not path.is_file():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        t = json.loads(line).get("line") or ""
+        f = t.split(" ")
+        if len(f) == 7 and f[0] == "LWFC1" and f[2].isdigit() and f[5].lstrip("-").isdigit():
+            out.append((int(f[2]), f[1], f[3], f[4], int(f[5]), f[6]))
+    return out
+
+
+def guest_respawn(run, act, pid):
+    """The respawn after a kill, entirely on the guest's CLOCK_MONOTONIC as lwfc_super and the new process printed it:
+    the DEATH line of the killed pid, the next SPAWN of that role, and the new process's READY line."""
+    role = act["process"] + ("." + act["args"] if act.get("args") else "")
+    lines = super_lines(run)
+    death = next((l for l in lines if l[2] == "DEATH" and l[3] == role and l[4] == pid), None)
+    if not death:
+        return dict(clock="guest CLOCK_MONOTONIC", role=role, error="no DEATH line for the killed pid")
+    k = lines.index(death)
+    spawn = next((l for l in lines[k:] if l[2] == "SPAWN" and l[3] == role), None)
+    ready = next((l for l in lines[k:] if spawn and l[2] == "READY" and l[4] == spawn[4]), None)
+    status = dict(kv.split("=", 1) for kv in death[5].split(",") if "=" in kv).get("status")
+    return dict(clock="guest CLOCK_MONOTONIC (differences of lwfc_super/child stdout times; never compared with host time)",
+                role=role, killed_pid=pid, death_status=status, new_pid=spawn[4] if spawn else None,
+                death_to_spawn_ms=spawn[0] - death[0] if spawn else None, death_to_ready_ms=ready[0] - death[0] if ready else None,
+                ready_detail=ready[5][:300] if ready else None)
+
+
 def fault_time(run, kinds=("fault",)):
     for a in run.actions:
         if a["kind"] in kinds and a.get("done_ns") is not None:
@@ -819,14 +862,18 @@ def check_fault(run):
         a = fault_time(run)
         if not a:
             return dict(id=case["id"], ok=False, error="the fault was not injected")
-        t_start = (a.get("stopped_ns") or a.get("sent_ns") or a["done_ns"]) / 1e6
+        # Host-side latencies start when the runner sent the fault command (an upper bound that includes the transport
+        # to the guest shell, or the stand-in's suspend call); the start from the acknowledgement is reported as well.
+        t_start = (a.get("sent_ns") if a.get("sent_ns") is not None else a["done_ns"]) / 1e6
+        t_ack = (a.get("stopped_ns") if a.get("stopped_ns") is not None else a["done_ns"]) / 1e6
         t_end = (a.get("continued_ns") or a["done_ns"]) / 1e6
-        out.update(injected_ms=round(t_start, 3), ended_ms=round(t_end, 3), pid=a.get("pid"))
+        out.update(injected_ms=round(t_start, 3), acknowledged_ms=round(t_ack, 3), ended_ms=round(t_end, 3), pid=a.get("pid"), anchor="sent")
         if "fleet_stationary_within_ms" in expect:
             moving = [s["id"] for s in run.samples if abs(s["t"] - t_start) < OBS_MS and s["v"] > 0]
             t = fleet_still_from(run, t_start)
             d = None if t is None else t - t_start
             res["fleet_stationary_within_ms"] = dict(ok=d is not None and d <= expect["fleet_stationary_within_ms"], measured_ms=d,
+                                                     measured_from_ack_ms=None if t is None else round(t - t_ack, 3),
                                                      limit_ms=expect["fleet_stationary_within_ms"], moving_at_injection=sorted(set(moving)))
         if "motion_resumes_within_ms" in expect:
             t = motion_from(run, t_end)
@@ -845,6 +892,8 @@ def check_fault(run):
             gap = (after[0] - before[-1]) if before and after else None
             res["door_ccmd_resumes_within_ms"] = dict(ok=gap is not None and gap <= expect["door_ccmd_resumes_within_ms"],
                                                       gap_ms=round(gap, 3) if gap is not None else None, limit_ms=expect["door_ccmd_resumes_within_ms"])
+        if act["kind"] == "signal" and run.receipt["mode"] == "qnx-guest":
+            out["guest_clock"] = guest_respawn(run, act, a.get("pid"))
     else:
         kind = act["inject"]["kind"]
         start = next((e for e in run.events if e["what"] == "inject_start" and e["inject"] == kind), None)
@@ -886,6 +935,23 @@ def check_fault(run):
 
 
 # ---- replay ------------------------------------------------------------------------------------------------------
+def replay_provenance(run):
+    """The host replay build must compile the same core sources (include/lwfc/*, LF SHA-256) as the controller that
+    wrote the journal: the QNX build receipt recorded in run.json for a guest run, the host build for the stand-in."""
+    receipt = HOST_BUILD / "build.json"
+    if not receipt.is_file():
+        return dict(ok=False, error="build/lwfc-host/build.json is missing")
+    host = {k: v for k, v in json.loads(receipt.read_text(encoding="utf-8")).get("source_sha256_lf", {}).items() if k.startswith("include/lwfc/")}
+    ctl = run.receipt.get("controller") or {}
+    if run.receipt["mode"] == "host-stand-in":
+        return dict(ok=True, controller="host stand-in built from build/lwfc-host/build.json", core_files=len(host))
+    guest = ctl.get("core_sources_sha256_lf")
+    if not guest:
+        return dict(ok=False, error="run.json records no core source digests of the deployed QNX build")
+    differ = sorted(k for k in set(host) | set(guest) if host.get(k) != guest.get(k))
+    return dict(ok=not differ, controller="QNX build receipt (controller/qnx-build.json)", core_files=len(guest), differing=differ[:20])
+
+
 def host_replay(path, lines):
     exe = HOST_BUILD / ("lwfc_host.exe" if os.name == "nt" else "lwfc_host")
     if not exe.is_file():
@@ -990,19 +1056,60 @@ def plant_replay(run):
 
 def check_registration(run):
     """A run of a registered shift (results/lwfc/plan.json) must use the registered bytes of the shift and, for a
-    fault run, of faults.json. Unregistered shifts (test fixtures) are reported as such."""
+    fault run, of faults.json, and must run for the registered duration. Unregistered shifts (test fixtures) are
+    reported as such. While plan.json has registered_utc null the plan is a draft: a matching run is a pilot."""
     plan_path = ROOT / "results/lwfc/plan.json"
-    registered = json.loads(plan_path.read_text(encoding="utf-8")).get("registered_sha256", {}) if plan_path.is_file() else {}
+    plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.is_file() else {}
+    registered = plan.get("registered_sha256", {})
     path = run.receipt["shift"]["path"]
     digest = hashlib.sha256((run.folder / "shift.json").read_bytes()).hexdigest()
-    out = dict(shift=path, shift_sha256=digest, registered=path in registered)
+    out = dict(shift=path, shift_sha256=digest, registered=path in registered, plan_registered_utc=plan.get("registered_utc"),
+               purpose=run.receipt.get("purpose"))
     if path not in registered:
         return dict(out, ok=True, note="not a registered shift (test or development fixture)")
     ok = registered[path] == digest
     if run.fault:
         out["faults_sha256"] = run.fault.get("faults_sha256")
         ok = ok and registered.get("results/lwfc/faults.json") == out["faults_sha256"]
+    shift = run.receipt["shift"]
+    out.update(duration_s=shift.get("duration_s"), registered_duration_s=shift.get("registered_duration_s"))
+    if shift.get("duration_s") != shift.get("registered_duration_s"):
+        ok = False
+        out["note"] = "shortened run of a registered shift: development only, never a registered result"
+    if plan.get("registered_utc") is None:
+        out.setdefault("note", "plan.json is not registered yet (registered_utc null): this run is a pilot, not registered evidence")
     return dict(out, ok=ok)
+
+
+def check_mapping(run):
+    """The cell and station mapping the controller is compiled with (site_model.inc) against site.json and the
+    hand-written expectation in plan.json (cell_mapping). A generator error would otherwise be shared by the
+    controller and this checker."""
+    m = run.m
+    site = json.loads(SITE.read_text(encoding="utf-8"))
+    plan_path = ROOT / "results/lwfc/plan.json"
+    want = (json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.is_file() else {}).get("cell_mapping")
+    problems = []
+    gates = [e["id"] for e in site["edges"] if e.get("gate")]
+    station_node = {s["id"]: s["node"] for s in site["stations"]}
+    for key, node, _ in m.stations:
+        if station_node.get(key) != m.nodes[node][0]:
+            problems.append("station %s is node %s in site_model.inc, %s in site.json" % (key, m.nodes[node][0], station_node.get(key)))
+    if not want:
+        return dict(ok=False, error="plan.json has no cell_mapping")
+    if gates != [want["door_f"]["edge"]] or m.edges[m.gate_edge][0] != want["door_f"]["edge"]:
+        problems.append("door_f edge: site.json gates %s, plan %s, site_model.inc %s" % (gates, want["door_f"]["edge"], m.edges[m.gate_edge][0]))
+    for cell, node_attr, edge_attr in (("lift_w", "lift_node", "lift_edge"), ("conveyor_b", "conveyor_node", None)):
+        st = want[cell]["station"]
+        if station_node.get(st) != m.nodes[getattr(m, node_attr)][0]:
+            problems.append("%s station %s: site.json node %s, site_model.inc node %s" % (cell, st, station_node.get(st), m.nodes[getattr(m, node_attr)][0]))
+        if edge_attr:
+            edge = want[cell]["approach_edge"]
+            incident = [e["id"] for e in site["edges"] if station_node.get(st) in (e["a"], e["b"])]
+            if incident != [edge] or m.edges[getattr(m, edge_attr)][0] != edge:
+                problems.append("%s approach: site.json %s, plan %s, site_model.inc %s" % (cell, incident, edge, m.edges[getattr(m, edge_attr)][0]))
+    return dict(ok=not problems, problems=problems, door_f=m.edges[m.gate_edge][0], lift_w=[m.nodes[m.lift_node][0], m.edges[m.lift_edge][0]],
+                conveyor_b=m.nodes[m.conveyor_node][0])
 
 
 # ---- main --------------------------------------------------------------------------------------------------------
@@ -1019,6 +1126,7 @@ def check(folder, replay=True, write=True):
     records, bad = parse_journal(jlines) if jlines else ([], None)
     checks = {}
     checks["registration"] = check_registration(run)
+    checks["mapping"] = check_mapping(run)
     checks["leases"] = check_leases(run)
     checks["permits"] = check_permits(run)
     checks["interlocks"] = check_interlocks(run)
@@ -1050,6 +1158,11 @@ def check(folder, replay=True, write=True):
             checks["journal"]["incarnations_min"] = inc_min
         checks["wire_vs_journal"] = wire_vs_journal(run, records)
         checks["replay"] = host_replay(jpath, jlines) if replay else dict(ok=False, skipped=True)
+        prov = replay_provenance(run)
+        checks["replay"]["provenance"] = prov
+        if not prov["ok"]:
+            checks["replay"]["ok"] = False
+            checks["replay"]["result"] = "PROVENANCE_MISMATCH" if prov.get("differing") else "PROVENANCE_UNKNOWN"
     else:
         checks["replay"] = dict(ok=False, error="no traffic journal with input records was found in the run folder")
     checks["plant_replay"] = plant_replay(run) if replay else dict(ok=False, skipped=True)
@@ -1140,10 +1253,17 @@ def negative(folder):
             try:
                 if target == "journal":
                     jp = copy / "controller" / "traffic.journal"
-                    if not jp.is_file():
-                        raise ValueError("only the stand-in journal layout is tampered in this self-test")
-                    lines = jp.read_text(encoding="ascii").splitlines()
-                    jp.write_text("\n".join(mutate(lines)) + "\n", encoding="ascii", newline="\n")
+                    gz = sorted((copy / "controller" / "guest").glob("*.journal.gz"))
+                    if jp.is_file():
+                        lines = jp.read_text(encoding="ascii").splitlines()
+                        jp.write_text("\n".join(mutate(lines)) + "\n", encoding="ascii", newline="\n")
+                    elif gz:
+                        with gzip.open(gz[0], "rt", encoding="ascii", newline="") as f:
+                            lines = f.read().splitlines()
+                        with gzip.open(gz[0], "wt", encoding="ascii", newline="\n") as f:
+                            f.write("\n".join(mutate(lines)) + "\n")
+                    else:
+                        raise ValueError("no journal to tamper with")
                 else:
                     _rewrite_gz(copy / target, mutate)
                 r = check(copy, write=False)

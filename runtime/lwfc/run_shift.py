@@ -38,19 +38,22 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from runtime.lwfc import contract  # noqa: E402
 from runtime.lwfc import model as site_model  # noqa: E402
 from runtime.lwfc.plant import STEP_MS, Loop, Plant, plant_injections, shift_ops  # noqa: E402
 
 SCHEMA = "loadwise-lwfc-run/1"
-QNX_BINARIES = ("lwfc_super", "lwfc_traffic", "lwfc_cell", "lwfc_gw", "lwfc_statusd")
+QNX_BINARIES = contract.QNX_BINARIES
 QNX_BUNDLE = ROOT / "build/gcc_ntox86_64/lwfc"
 HOST_BUILD = ROOT / "build/lwfc-host"
-DEFAULT_SUPER_ARGS = "--run-id {run} --dir {dir} --udp-port {port}"
-DEFAULT_PORT = 47210
+DEFAULT_SUPER_ARGS = contract.SUPER_ARGS
+DEFAULT_PORT = contract.UDP_PORT
 FAULTS = ROOT / "results/lwfc/faults.json"
 STAND_IN_LABEL = "HOST STAND-IN: decisions by build/lwfc-host/lwfc_host, one host process on the host monotonic clock (NOT QNX)"
-GUEST_LABEL = "QNX 8.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC"
-SLOG2_LINE = re.compile(r"\slwfc[A-Za-z0-9_]*\.[0-9]+\s")
+GUEST_LABEL = "QNX %s guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC"
+SLOG2_LINE = re.compile(r"\s%s[A-Za-z0-9_]*\.[0-9]+\s" % contract.SLOG2_BUFFER_SET)
+# The core sources whose LF digests tie a guest build to the host build that replays its journal.
+CORE_PREFIX = "include/lwfc/"
 
 
 def utc():
@@ -270,12 +273,15 @@ class GuestController:
     mode = "qnx-guest"
     ops_on_wire = False
 
-    def __init__(self, owner_config, bundle, out, run_id, port, super_args, actions):
+    def __init__(self, owner_config, bundle, out, run_id, port, super_args, actions, bind=True):
         from runtime.lwfc import guest as guest_mod
         self.gm = guest_mod
         self.guest = guest_mod.Guest(owner_config)
         self.bundle, self.out, self.run_id, self.port, self.actions = Path(bundle), out, run_id, port, actions
-        self.super_args = super_args
+        # The template only: {bind} is filled from the owner configuration at start and never recorded.
+        if self.gm.has_address(super_args):
+            raise ValueError("--super-args must not contain an address; the gateway's bind address comes from the owner configuration")
+        self.super_args = super_args + (" " + contract.SUPER_BIND_ARGS if bind and "{bind}" not in super_args else "")
         self.dir = out / "controller"
         self.dir.mkdir()
         self.address = (self.guest.address, port)
@@ -288,24 +294,29 @@ class GuestController:
             if not (self.bundle / name).is_file():
                 raise SystemExit("run_shift: %s is missing from %s (build the QNX processes first)" % (name, self.bundle))
         receipt = self.bundle / "build.json"
-        self.build = json.loads(receipt.read_text(encoding="utf-8")) if receipt.is_file() else None
-        self.build_sha256 = sha256(receipt) if receipt.is_file() else None
-        if self.build:
-            recorded = self.build.get("output_sha256") or self.build.get("binaries_sha256") or {}
-            for name in QNX_BINARIES:
-                if name in recorded and recorded[name] != self.gm.sha256(self.bundle / name):
-                    raise SystemExit("run_shift: %s differs from its QNX build receipt" % name)
+        if not receipt.is_file():
+            raise SystemExit("run_shift: %s is missing; build with runtime/lwfc/build_lwfc.py --qnx-target" % receipt)
+        self.build = json.loads(receipt.read_text(encoding="utf-8"))
+        self.build_sha256 = sha256(receipt)
+        recorded = self.build.get("elf_sha256")
+        if not isinstance(recorded, dict):
+            raise SystemExit("run_shift: the QNX build receipt has no elf_sha256")
+        for name in QNX_BINARIES:
+            if recorded.get(name) != self.gm.sha256(self.bundle / name):
+                raise SystemExit("run_shift: %s is missing from its QNX build receipt or differs from it" % name)
+        shutil.copyfile(receipt, self.dir / "qnx-build.json")
         self.identity = self.guest.identity()
         self.remote, self.binaries = self.guest.deploy(self.bundle, QNX_BINARIES, self.run_id)
         self.actions.write("deploy", remote_dir=self.remote, binaries=self.binaries, identity=self.identity)
         self.ctl = self.gm.Shell(self.guest)
         self.snap = self.gm.Shell(self.guest)
-        args = self.super_args.format(run=self.run_id, dir=self.remote, port=self.port)
-        if not re.fullmatch(r"[A-Za-z0-9_./{}= -]+", args):
+        template = self.super_args.format(run=self.run_id, dir=self.remote, port=self.port, bind="{bind}")
+        if not re.fullmatch(r"[A-Za-z0-9_./{}= -]+", template):
             raise ValueError("unsupported characters in --super-args")
+        args = template.replace("{bind}", self.guest.address)
         command = "cd %s && echo LWFC_SUPER_PID $$ && exec ./lwfc_super %s" % (self.remote, args)
         self.super = self.gm.Stream(self.guest, command)
-        self.actions.write("super_start", command="./lwfc_super " + args)
+        self.actions.write("super_start", command="./lwfc_super " + template.replace("{bind}", "<guest address from the owner configuration>"))
         ns, line = self.super.next_line(timeout=15)
         m = re.fullmatch(r"LWFC_SUPER_PID ([1-9][0-9]*)", line or "")
         if not m:
@@ -422,9 +433,10 @@ class GuestController:
         self.actions.write("fetch", files=fetched)
         self.ctl.close()
         self.snap.close()
+        core = {k: v for k, v in self.build.get("source_sha256_lf", {}).items() if k.startswith(CORE_PREFIX)}
         return dict(kind="QNX guest", label=self.label, identity=self.identity, remote_dir=self.remote, binaries=self.binaries,
-                    build_receipt=(self.bundle / "build.json").relative_to(ROOT).as_posix() if self.build else None,
-                    build_receipt_sha256=self.build_sha256, super_pid=self.super_pid, super_ssh_exit=code,
+                    build_receipt=(self.bundle / "build.json").relative_to(ROOT).as_posix(), build_receipt_copy="controller/qnx-build.json",
+                    build_receipt_sha256=self.build_sha256, core_sources_sha256_lf=core, super_pid=self.super_pid, super_ssh_exit=code,
                     super_args=self.super_args, udp_port=self.port, guest_files=fetched, address="from the owner configuration (not recorded)")
 
 
@@ -485,10 +497,16 @@ def run(args):
     if fault and args.stand_in and fault["host_stand_in"].startswith("not_applicable"):
         raise SystemExit("run_shift: fault case %s is not applicable to the host stand-in: %s" % (fault["id"], fault["host_stand_in"]))
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dt%H%M%Sz")
-    run_id = args.run_id or "-".join(x for x in ("standin" if args.stand_in else None, shift["id"], fault["id"] if fault else None, stamp) if x)
+    run_id = args.run_id or "-".join(x for x in ("standin" if args.stand_in else None, "pilot" if args.pilot else None, shift["id"],
+                                                 fault["id"] if fault else None, stamp) if x)
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", run_id):
         raise SystemExit("run_shift: run id must be lower-case letters, digits and '-', at most 48 characters")
-    out = Path(args.out) if args.out else (ROOT / "build/lwfc-runs" / run_id if args.stand_in else ROOT / "results/lwfc" / run_id)
+    if args.pilot and args.stand_in:
+        raise SystemExit("run_shift: --pilot is for guest development runs; stand-in runs already go to build/lwfc-runs/")
+    # Registered guest runs go to results/lwfc/<run>/; guest pilots (development runs before registration) and stand-in
+    # runs go to build/ (ignored by git) and are never presented as registered evidence.
+    default_out = ROOT / "build/lwfc-runs" / run_id if args.stand_in else ROOT / "build/lwfc-dev" / run_id if args.pilot else ROOT / "results/lwfc" / run_id
+    out = Path(args.out) if args.out else default_out
     out.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(shift_path, out / "shift.json")
     if fault:
@@ -498,7 +516,9 @@ def run(args):
     actions = Actions(out / "actions.ndjson")
     receipt = dict(schema=SCHEMA, run_id=run_id, status="started", started_utc=utc(),
                    mode="host-stand-in" if args.stand_in else "qnx-guest",
-                   label=STAND_IN_LABEL if args.stand_in else GUEST_LABEL,
+                   label=STAND_IN_LABEL if args.stand_in else GUEST_LABEL % "(release not yet read)",
+                   purpose="host stand-in development run" if args.stand_in else "guest development pilot (not registered evidence)"
+                   if args.pilot else "registered guest run",
                    motion="host kinematic plant (runtime/lwfc/plant.py), real time; not physics",
                    shift=dict(path=Path(shift_path).resolve().relative_to(ROOT).as_posix(), id=shift["id"], sha256=sha256(shift_path),
                               duration_s=duration_s, registered_duration_s=shift["duration_s"]),
@@ -508,7 +528,7 @@ def run(args):
                                simulated="none: the plant runs in real time"),
                    sources_sha256_lf={p: site_model.lf_sha256(ROOT / p) for p in
                                       ("runtime/lwfc/plant.py", "runtime/lwfc/model.py", "runtime/lwfc/run_shift.py", "runtime/lwfc/guest.py",
-                                       "runtime/lwfc/check_lwfc.py", "include/lwfc/site_model.inc")},
+                                       "runtime/lwfc/check_lwfc.py", "runtime/lwfc/contract.py", "include/lwfc/site_model.inc")},
                    site_sha256=model.site_sha256)
     write_json(out / "run.json", receipt)
     port = args.port or (free_udp_port() if args.stand_in else DEFAULT_PORT)
@@ -517,8 +537,10 @@ def run(args):
         if args.stand_in:
             controller = StandIn(out, run_id, port, actions)
         else:
-            controller = GuestController(args.owner_config, args.bundle, out, run_id, port, args.super_args, actions)
+            controller = GuestController(args.owner_config, args.bundle, out, run_id, port, args.super_args, actions, bind=not args.bind_any)
         controller.prepare(duration_s)
+        if not args.stand_in:
+            receipt["label"] = GUEST_LABEL % controller.identity["release"]
         plant = Plant(model, run_id, shift, plant_injections(shift, fault), ops_on_wire=controller.ops_on_wire)
         loop = Loop(plant, controller.address, out)
         if not loop.pair(timeout_s=20):
@@ -574,7 +596,12 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--port", type=int, help="UDP port of lwfc_gw (guest, default %d) or of the stand-in (default: free port)" % DEFAULT_PORT)
     parser.add_argument("--bundle", type=Path, default=QNX_BUNDLE)
-    parser.add_argument("--super-args", default=DEFAULT_SUPER_ARGS, help="lwfc_super arguments; {run} {dir} {port} are substituted")
+    parser.add_argument("--super-args", default=DEFAULT_SUPER_ARGS,
+                        help="lwfc_super arguments; {run} {dir} {port} {bind} are substituted; no literal address")
+    parser.add_argument("--bind-any", action="store_true",
+                        help="let lwfc_gw listen on every interface (default: only the guest address from the owner configuration)")
+    parser.add_argument("--pilot", action="store_true",
+                        help="guest development run before registration: output to build/lwfc-dev/<run>/, labelled as a pilot")
     parser.add_argument("--duration-s", type=float, help="run shorter than registered (development only; recorded in run.json)")
     parser.add_argument("--no-check", action="store_true")
     args = parser.parse_args()
