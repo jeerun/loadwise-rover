@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 if __package__:
     from . import check_repo_hygiene as hygiene
@@ -88,6 +89,24 @@ class Hygiene(unittest.TestCase):
         self.assertTrue(any("(--branch feat/demo)" in message for _, message in errors))
         self.assertEqual(summary["pages"], 3)
         self.assertEqual(len(hygiene.check(self.repo, base=self.base, **roomy)[0]), 5)
+
+    def test_workstation_paths_in_receipts(self):
+        bad = [b'{"url": "file:///C:/Users/someone/repo/submission/page.html"}',
+               b'{"cwd": "C:\\\\Users\\\\someone\\\\repo"}', b'{"log": "/home/someone/repo/build.log"}',
+               b'{"log": "/Users/someone/repo/build.log"}']
+        good = b'{"preset": "submission/Fleet-Orders.html?camera=onboard-front#drive", "site": "https://example.invalid/home"}'
+        files = {f"results/run/bad{i}.json": data + b"\n" for i, data in enumerate(bad)}
+        files.update({"results/run/good.json": good + b"\n", "docs/setup.json": bad[0] + b"\n"})
+        commit(self.repo, files, "receipts")
+        roomy = dict(tracked_limit=10_000, changed_limit=5_000)
+        errors, _, summary = hygiene.check(self.repo, **roomy)
+        self.assertEqual(sorted(path for path, _ in errors), [f"results/run/bad{i}.json:1" for i in range(4)])
+        self.assertTrue(all("workstation path" in message for _, message in errors))
+        self.assertEqual(summary["receipts"], 5)
+        self.assertEqual(len(hygiene.check(self.repo, base=self.base, **roomy)[0]), 4)
+        # Large data files are not read as receipts.
+        with mock.patch.object(hygiene, "RECEIPT_LIMIT", 10):
+            self.assertEqual(hygiene.check(self.repo, **roomy)[0], [])
 
     def test_print_baseline_round_trip(self):
         commit(self.repo, {"data/huge.bin": b"y" * 101}, "grow")

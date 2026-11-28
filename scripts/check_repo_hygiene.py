@@ -5,7 +5,10 @@ The checks read Git objects, not the working tree:
 - with --changed-since REV, every file added or changed since REV must be at most 25 MiB;
 - tracked Markdown and HTML must not send readers to feature, study or fix branches
   (tree/feat/..., blob/..., raw/refs/heads/..., --branch feat/..., and the same for study/ and fix/).
-  Point them at main or a release tag instead.
+  Point them at main or a release tag instead;
+- JSON receipts under results/ (up to 2 MiB each) must not name a workstation path: a file:// URL with a
+  drive letter, C:\\Users\\..., /home/<name>/ or /Users/<name>/. Record pages and files relative to the
+  checkout instead.
 
 Files listed in scripts/size_baseline.json are exempt from the size limits only while their path
 still holds the exact recorded Git blob. They are reported as warnings so the debt stays visible.
@@ -38,6 +41,8 @@ DESCRIPTION = ("Tracked files above the 25 MiB pull-request limit when the size 
                "its entry. Adding or refreshing an entry needs owner review.")
 LINK_SUFFIXES = {".md", ".markdown", ".html", ".htm"}
 BRANCH_LINK = re.compile(rb"(?:/(?:tree|blob|raw|commits)/|refs/heads/|--branch[= ]+)(?:feat|study|fix)/[^\s\"'<>)\]`]*")
+RECEIPT_LIMIT = 2 * MIB
+WORKSTATION_PATH = re.compile(rb"file:///[A-Za-z]:[\\/]|[A-Za-z]:(?:\\\\|\\|/)+[Uu]sers(?:\\\\|\\|/)|/home/[A-Za-z0-9_.-]+/|/Users/[A-Za-z0-9_.-]+/")
 
 
 class HygieneError(RuntimeError):
@@ -167,6 +172,17 @@ def branch_links(data):
         yield line, match.group().decode("utf-8", errors="replace")[:120]
 
 
+def is_receipt(path):
+    return path.startswith("results/") and PurePosixPath(path).suffix.lower() == ".json"
+
+
+def workstation_paths(data):
+    """Yield (line number, matched text) for each workstation path in a receipt."""
+    for match in WORKSTATION_PATH.finditer(data):
+        line = data.count(b"\n", 0, match.start()) + 1
+        yield line, match.group().decode("utf-8", errors="replace")[:60]
+
+
 def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_limit=CHANGED_LIMIT):
     """Return (errors, warnings, summary) for HEAD, or for the files changed since base."""
     entries = sorted(changed(repo, base) if base else tracked(repo))
@@ -177,6 +193,9 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
     needed = sorted({oid for path, oid in entries if path not in exempt} | {oid for _, oid in pages})
     fetched = prefetch(repo, needed)
     size = sizes(repo, needed)
+    # Every non-exempt file is already sized; only small receipts are read (large contact data is not one).
+    receipts = [(path, oid) for path, oid in entries
+                if is_receipt(path) and path not in exempt and size[oid] <= RECEIPT_LIMIT]
     for path, oid in entries:
         if path in exempt:
             size.setdefault(oid, baseline[path]["bytes"])
@@ -196,8 +215,16 @@ def check(repo, base=None, baseline=None, tracked_limit=TRACKED_LIMIT, changed_l
         for line, text in branch_links(data):
             for path in by_oid[oid]:
                 errors.append((f"{path}:{line}", f"links to a feature branch ({text}); point readers at main or a tag"))
+    by_receipt = {}
+    for path, oid in receipts:
+        by_receipt.setdefault(oid, []).append(path)
+    for oid, data in contents(repo, sorted(by_receipt)):
+        for line, text in workstation_paths(data):
+            for path in by_receipt[oid]:
+                errors.append((f"{path}:{line}", f"names a workstation path ({text}); record it relative to the checkout"))
     largest = max(((size[oid], path) for path, oid in entries), default=(0, "-"))
     summary = dict(scope=f"changed since {base}" if base else "HEAD", files=len(entries), pages=len(pages),
+                   receipts=len(receipts),
                    limit_bytes=limit, largest_bytes=largest[0], largest=largest[1], baseline_exempt=len(exempt),
                    prefetched=fetched)
     return errors, warnings, summary
