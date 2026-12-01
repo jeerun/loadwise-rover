@@ -127,6 +127,9 @@ def factory_control(files):
         # The page's lists are static links, so check_links sees each one; the run data and the lists must agree.
         need(('href="../' + path + '"').encode() in raw, "Factory control builds a link the static lists lack: " + path)
         content = (ROOT / path).read_bytes()
+        # A text file checked out with CRLF on one platform and LF on another would stage different bytes.
+        need(path.endswith(".gz") or b"\r" not in content,
+             "Factory control links a text file with CR line endings in this checkout; give it eol=lf: " + path)
         scan_lwfc_file(path, content)
         linked[path] = content
     files[page] = raw
