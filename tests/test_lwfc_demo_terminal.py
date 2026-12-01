@@ -420,6 +420,8 @@ class Refusals(unittest.TestCase):
         self.assertFalse(any(e["kind"] == "stream" for e in stand_in_log(state)), "lwfc_super was started")
         self.assertFalse(r["steps"][0]["ok"])
         self.assertTrue((self.base / "demo/g2-standin/receipt.json").is_file(), "a failed session is kept")
+        last = records(self.base / "demo/g2-standin")[-1]["text"]
+        self.assertIn("; no LWFC process of the session was started; guest folder removed", last)
 
     def test_another_lwfc_process_on_the_guest_refuses_the_session(self):
         bundle, plan, state = fixture(self.base, foreign=True)
@@ -456,6 +458,7 @@ class Refusals(unittest.TestCase):
         self.assertFalse(r["remote_dir_created"])
         texts = [x["text"] for x in records(self.base / "demo/g2-standin")]
         self.assertIn(PIDIN_FAILURE, texts)
+        self.assertIn("; no LWFC process of the session was started; guest folder not created", texts[-1])
 
     def test_pidin_answers_only_with_rows_of_its_listing(self):
         listing = demo_terminal.pidin_listing
@@ -492,6 +495,7 @@ class Refusals(unittest.TestCase):
         sent = [e["command"] for e in stand_in_log(state) if e["kind"] == "shell"]
         self.assertFalse(any(c.startswith("kill") for c in sent), "an ended lwfc_super was signalled: %s" % sent)
         self.assertEqual(r["processes"]["killed"], [])
+        self.assertNotIn("lwfc_super stopped by the cleanup", r["cleanup_notes"], "its stream had ended")
         self.assertTrue(r["remote_dir_created"] and r["remote_dir_removed"])
         self.assertFalse((state / "fs/tmp/lwfc-demo-g2-standin").exists())
         self.assertEqual(next(c for c in r["commands"] if c["via"] == "stream")["exit"], 3)

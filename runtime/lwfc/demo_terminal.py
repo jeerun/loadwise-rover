@@ -1106,6 +1106,7 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
             status = "completed_with_failures"  # lwfc_super was started and pidin never confirmed the stop
         session.note("session %s: %d of %d steps as expected; %s; guest folder %s" % (
             status, sum(1 for s in steps if s["ok"]), len(script["steps"]),
+            "no LWFC process of the session was started" if demo.super is None else
             "every process of the session stopped" if demo.stop_verified else "the stop of the session's processes was NOT confirmed",
             "removed" if after["remote_dir_removed"] else "not created" if not after["remote_dir_created"] else "NOT removed"))
         session.close()
