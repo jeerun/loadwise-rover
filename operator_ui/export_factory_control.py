@@ -16,6 +16,13 @@ it: after the host sent the last observation lwfc_traffic had processed before w
 received the reply to the next observation lwfc_traffic processed (same incarnation). The observation of each journal
 input is identified as runtime/lwfc/check_lwfc.py wire_vs_journal does: by its content, in order, per vehicle.
 
+The source links are the files of this tree. For a registered run the page says they are the tree at the registered
+build (plan.json registered_build.source), and the exporter refuses to say so unless every program and header it links
+equals the SHA-256 (after LF normalisation) in the run's build receipt (controller/qnx-build.json); host scripts are
+compared with run.json sources_sha256_lf and marked when they differ. Each program shows the ELF digest from run.json.
+The raw-file and source lists are written into the page as links, so a static reader (scripts/stage_judge_site.py)
+sees every file the page links.
+
   python -m operator_ui.export_factory_control                     write the page from RUN
   python -m operator_ui.export_factory_control --run <run folder>  write the page from another recorded guest run
   python -m operator_ui.export_factory_control --check [--run ...] fail unless the committed page is current
@@ -23,6 +30,7 @@ input is identified as runtime/lwfc/check_lwfc.py wire_vs_journal does: by its c
 import argparse
 import gzip
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -32,11 +40,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from operator_ui.display_font import display_font  # noqa: E402
+from operator_ui.lwfc_registered import batch_of, batches, summary  # noqa: E402
 from runtime.lwfc.check_lwfc import fmt17, parse_journal  # noqa: E402
 from runtime.lwfc.model import Model, lf_sha256  # noqa: E402
 
-# The recorded run the page replays. Switch to the registered guest run here (or pass --run) once it exists.
-RUN = "results/lwfc/pilots/dev-504ed3"
+# The recorded run the page replays: shift-a of registered batch 2 (results/lwfc/plan.json, registered before it ran).
+RUN = "results/lwfc/shift-a-20261201t124203z"
+REGISTERED = "registered guest run"
+BUILD_RECEIPT = "controller/qnx-build.json"
+PIDIN_INFO = ("controller/pidin-info.txt", "pidin info")
 
 PAGE = ROOT / "submission/Factory-Control.html"
 STATIC = ROOT / "operator_ui/static"
@@ -48,23 +60,24 @@ STEP_MS = 100
 # The runner's snapshot command (runtime/lwfc/run_shift.py, Controller.snapshot); checked against the source below.
 SNAPSHOT_COMMAND = ("cat /dev/lwfc/fleet; echo '# --- cells'; cat /dev/lwfc/cells; echo '# --- orders'; cat /dev/lwfc/orders; "
                     "echo '# --- pidin'; pidin -F '%a %b %N %p %J %B'")
+# (path, what it is, the ELF it builds). The five programs show the SHA-256 of the ELF the run deployed.
 SOURCES = [
-    ("runtime/lwfc/lwfc_super.cpp", "QNX supervisor: posix_spawn at SCHED_RR, death pulses, respawn"),
-    ("runtime/lwfc/lwfc_traffic.cpp", "QNX traffic manager: name_attach channel, 50 ms pulse tick, write-ahead journal"),
-    ("runtime/lwfc/lwfc_cell.cpp", "QNX cell process: door, lift and conveyor laws, 20 ms pulse tick, watchdog"),
-    ("runtime/lwfc/lwfc_gw.cpp", "QNX gateway: the only networked process; MsgSend under TimerTimeout"),
-    ("runtime/lwfc/lwfc_statusd.cpp", "QNX resource manager: /dev/lwfc/fleet, cells, orders, control"),
-    ("include/lwfc/traffic.hpp", "Portable traffic manager: orders, corridors, permits, interlocks"),
-    ("include/lwfc/cells.hpp", "Portable cell laws"),
-    ("include/lwfc/journal.hpp", "Journal record format"),
-    ("include/lwfc/qnx/qnx.hpp", "QNX helpers shared by the five programs"),
-    ("runtime/lwfc/plant.py", "Host kinematic plant (real time, not physics)"),
-    ("runtime/lwfc/run_shift.py", "Host runner: deploys, writes operator lines to /dev/lwfc/control, takes snapshots"),
-    ("runtime/lwfc/check_lwfc.py", "Independent host checker that wrote check.json"),
-    ("runtime/lwfc/README.md", "LWFC design, rules and pilot notes"),
-    ("results/lwfc/plan.json", "Draft plan and pilot index"),
-    ("operator_ui/export_factory_control.py", "Builds this page from the run folder"),
-    ("operator_ui/check_factory_control.mjs", "Browser check of this page against the raw records"),
+    ("runtime/lwfc/lwfc_super.cpp", "QNX supervisor: posix_spawn at SCHED_RR, death pulses, respawn", "lwfc_super"),
+    ("runtime/lwfc/lwfc_traffic.cpp", "QNX traffic manager: name_attach channel, 50 ms pulse tick, write-ahead journal", "lwfc_traffic"),
+    ("runtime/lwfc/lwfc_cell.cpp", "QNX cell process: door, lift and conveyor laws, 20 ms pulse tick, watchdog", "lwfc_cell"),
+    ("runtime/lwfc/lwfc_gw.cpp", "QNX gateway: the only networked process; MsgSend under TimerTimeout", "lwfc_gw"),
+    ("runtime/lwfc/lwfc_statusd.cpp", "QNX resource manager: /dev/lwfc/fleet, cells, orders, control", "lwfc_statusd"),
+    ("include/lwfc/traffic.hpp", "Portable traffic manager: orders, corridors, permits, interlocks", None),
+    ("include/lwfc/cells.hpp", "Portable cell laws", None),
+    ("include/lwfc/journal.hpp", "Journal record format", None),
+    ("include/lwfc/qnx/qnx.hpp", "QNX helpers shared by the five programs", None),
+    ("runtime/lwfc/plant.py", "Host kinematic plant (real time, not physics)", None),
+    ("runtime/lwfc/run_shift.py", "Host runner: deploys, writes operator lines to /dev/lwfc/control, takes snapshots", None),
+    ("runtime/lwfc/check_lwfc.py", "Independent host checker that wrote check.json", None),
+    ("runtime/lwfc/README.md", "LWFC design, rules and pilot notes", None),
+    ("results/lwfc/plan.json", "The plan: registered shifts, fault matrix and the five ELFs", None),
+    ("operator_ui/export_factory_control.py", "Builds this page from the run folder", None),
+    ("operator_ui/check_factory_control.mjs", "Browser check of this page against the raw records", None),
 ]
 SUPER_ALERTS = {"DEATH", "OUT_OF_SERVICE", "RESET", "SPAWN_FAILED", "CELL_LOST", "TRAFFIC_LOST", "OWNER_LOST", "ORPHANED", "ERROR"}
 JOURNAL_ALERTS = {"ESTOP", "RESUME", "BREACH", "INTRUDED", "CYCLE_STUCK"}
@@ -227,6 +240,47 @@ def detail(text):
     return dict(p.split("=", 1) for p in text.split(",") if "=" in p)
 
 
+def source_rows(run, files, registered):
+    """Each linked source with its SHA-256 after LF normalisation, compared with the digest the run recorded for it:
+    the build receipt for the programs and headers, run.json for the host scripts. A registered run's page names the
+    tree at the registered build, so every program and header it links must equal the build receipt."""
+    receipt = json.loads(files[BUILD_RECEIPT]) if BUILD_RECEIPT in files else {}
+    built, hosted = receipt.get("source_sha256_lf", {}), run.get("sources_sha256_lf", {})
+    elfs = {k: v["guest_roundtrip_sha256"] for k, v in run["controller"]["binaries"].items() if v["guest_roundtrip_sha256"] == v["local_sha256"]}
+    rows = []
+    for path, what, elf in SOURCES:
+        need((ROOT / path).is_file(), f"missing source {path}")
+        digest = sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n"))
+        record = "build" if path in built else "run" if path in hosted else None
+        same = None if record is None else digest == (built if record == "build" else hosted)[path]
+        if registered and record == "build":
+            need(same, f"{path} differs from the build receipt of this registered run: link the registered build's copy, not this tree")
+        row = dict(path=path, what=what, sha256_lf=digest, record=record, same=same)
+        if elf:
+            need(record == "build" or not registered, f"{path} is not in the build receipt of the registered run")
+            need(elf in elfs, f"{elf}: the deployed ELF differs after the guest round trip")
+            row.update(elf=elf, elf_sha256=elfs[elf])
+        rows.append(row)
+    return rows
+
+
+def static_lists(payload):
+    """The raw-file and source lists as HTML links, so a static reader of the page sees every file it links."""
+    raw = "".join('<li><a href="../%s"><code>%s</code></a><span class="meta" title="%s"> %s B · sha256 %s…</span></li>'
+                  % (escape(f["path"]), escape(f["name"]), f["sha256"], f"{f['bytes']:,}", f["sha256"][:16]) for f in payload["raw"])
+    status = {"build": "equals the run's build receipt", "run": "equals run.json sources_sha256_lf"}
+    items = []
+    for s in payload["sources"]:
+        note = (" · " + status[s["record"]] if s["same"] else " · differs from the digest the run recorded" if s["record"]
+                else " · not part of the run")
+        elf = ('<span class="sha" title="SHA-256 of the deployed ELF %s, equal on the guest after the round trip: %s"> · ELF %s…</span>'
+               % (s["elf"], s["elf_sha256"], s["elf_sha256"][:12])) if s.get("elf") else ""
+        state = "unrecorded" if s["record"] is None else "equals" if s["same"] else "differs"
+        items.append('<li data-source="%s" data-status="%s"><a href="../%s"><code>%s</code></a><span class="meta" title="SHA-256 (LF) %s"> %s%s</span>%s</li>'
+                     % (escape(s["path"]), state, escape(s["path"]), escape(s["path"]), s["sha256_lf"], escape(s["what"]), note, elf))
+    return raw, "".join(items)
+
+
 def build(folder):
     folder = (ROOT / folder).resolve() if not Path(folder).is_absolute() else Path(folder).resolve()
     run, files = read_run(folder)
@@ -319,24 +373,38 @@ def build(folder):
          and "echo '# --- pidin'; pidin -F '%a %b %N %p %J %B'" in run_shift, "run_shift.py changed its snapshot command")
     need('"kill -%s %d" % ("9" if action["signal"] == "KILL" else action["signal"], pid)' in run_shift
          and '"kill -STOP %d && echo LWFC_STOPPED; sleep %g; kill -CONT %d && echo LWFC_CONTINUED" % (pid, seconds, pid)' in run_shift
-         and "echo '%s' > /dev/lwfc/control" in run_shift, "run_shift.py changed its guest commands")
+         and "echo '%s' > /dev/lwfc/control" in run_shift
+         and 'self.ctl.run("%s", timeout=20)' % PIDIN_INFO[1] in run_shift, "run_shift.py changed its guest commands")
 
     check = json.loads(files["check.json"]) if "check.json" in files else None
     plan = json.loads(PLAN.read_bytes())
     fault = json.loads(files["fault.json"]) if "fault.json" in files else None
     shift = json.loads(files["shift.json"])
     end_ns = max([(columns["n"] - 1) * STEP_MS * 1_000_000] + [r["pos"] for r in rows])
-    links = []
-    for path, what in SOURCES:
-        need((ROOT / path).is_file(), f"missing source {path}")
-        links.append(dict(path=path, what=what))
+    binaries = {k: v["guest_roundtrip_sha256"] for k, v in run["controller"]["binaries"].items() if v["guest_roundtrip_sha256"] == v["local_sha256"]}
+    # A registered run: registered in plan.json before it started, and confirmed so by its own check.json.
+    registration = (check or {}).get("checks", {}).get("registration", {})
+    registered = bool(run.get("purpose") == REGISTERED and plan.get("registered_utc") and registration.get("ok")
+                      and registration.get("started_after_registration") and registration.get("plan_registered_utc") == plan["registered_utc"])
+    build_info = None
+    if registered:
+        registered_build = plan["registered_build"]
+        need(binaries == registered_build["elf_sha256"] and run["controller"]["build_receipt_sha256"] == registered_build["build_receipt_sha256"]
+             == sha256(files[BUILD_RECEIPT]), "the registered run's ELFs or build receipt differ from plan.json registered_build")
+        found = batches()
+        mine = batch_of(run_id, found)
+        need(mine is not None, f"{run_id} is not in a whole registered batch")
+        build_info = dict(source=registered_build["source"], receipt=BUILD_RECEIPT, batch=mine["number"], batches=len(found),
+                          batch_passed=mine["passed"], batch_total=mine["total"], batch_summary=summary(found))
+    load = run.get("host_load")
     raw = [dict(path=rel(folder / name), name=name, bytes=len(data), sha256=sha256(data)) for name, data in sorted(files.items())]
     payload = {
         "schema": SCHEMA,
         "run": dict(folder=rel(folder), id=run_id, mode=run["mode"], label=run["label"], purpose=run.get("purpose"), motion=run["motion"],
                     started_utc=run["started_utc"], finished_utc=run["finished_utc"], identity=run["controller"]["identity"],
-                    binaries={k: v["guest_roundtrip_sha256"] for k, v in run["controller"]["binaries"].items()
-                              if v["guest_roundtrip_sha256"] == v["local_sha256"]},
+                    binaries=binaries, registered=registered, registered_build=build_info,
+                    host_clock=run.get("host_clock"),
+                    host_load=None if not load else {k: load[k] for k in ("p50", "p95", "max", "samples", "quantiles", "source", "file", "note")},
                     shift=dict(id=shift["id"], duration_s=run["shift"]["duration_s"], orders=len([o for o in shift["operator"] if o["line"].startswith("ORDER ")])),
                     fault=dict(id=fault["id"], spec=fault["spec"]) if fault else None, clocks=run["clocks"],
                     plan_registered_utc=plan.get("registered_utc"), journal=journal_name, journal_lines=len(records),
@@ -363,8 +431,10 @@ def build(folder):
         "snapshots": snapshots,
         "snapshot_command": SNAPSHOT_COMMAND,
         "slog2": dict(file="controller/slog2info.txt", text=files["controller/slog2info.txt"].decode("ascii")),
+        "pidin_info": None if PIDIN_INFO[0] not in files else dict(file=PIDIN_INFO[0], command=PIDIN_INFO[1],
+                                                                   text=files[PIDIN_INFO[0]].decode("ascii")),
         "raw": raw,
-        "sources": links,
+        "sources": source_rows(run, files, registered),
     }
     text = json.dumps(payload, separators=(",", ":"), allow_nan=False)
     for pattern in PRIVATE:
@@ -379,12 +449,26 @@ def render(folder=RUN):
     style = display_font() + "\n" + (STATIC / "factory_control.css").read_text(encoding="utf-8")
     script = (STATIC / "factory_control.js").read_text(encoding="utf-8")
     run = payload["run"]
+    raw_list, source_list = static_lists(payload)
+    reg = run["registered_build"]
+    if reg:
+        note = ("The tree at the registered build, %s (plan.json registered_build.source). Every program and header below "
+                "equals its SHA-256 (LF) in the run's build receipt, %s; each host script is compared with run.json; each "
+                "program shows the SHA-256 of the ELF that ran." % (reg["source"], reg["receipt"]))
+    else:
+        note = ("Files of the current tree. Each one the run recorded a digest for says whether it still equals that digest; "
+                "each program shows the SHA-256 of the ELF that ran.")
     replacements = {
         "/*STYLE*/": style,
         "/*SCRIPT*/": script,
         "{{DATA}}": data.replace("<", "\\u003c"),
         "{{RUN_ID}}": run["id"],
         "{{RELEASE}}": "%s %s" % (run["identity"]["system"], run["identity"]["release"]),
+        "{{KIND}}": "registered" if run["registered"] else "development pilot",
+        "{{CLAIM}}": "One %s factory shift, decided on QNX 8.0" % ("registered" if run["registered"] else "recorded"),
+        "{{RAW_FILES}}": raw_list,
+        "{{SOURCE_FILES}}": source_list,
+        "{{SOURCE_NOTE}}": escape(note),
     }
     for key in replacements:
         need(key in html, f"template has no {key}")

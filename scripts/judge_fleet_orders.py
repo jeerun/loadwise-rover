@@ -8,6 +8,12 @@ import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# The loader screen. It says what the product is, labels the three sources and reports the download in bytes against
+# the signed map's length (@BASE_BYTES@). Its script accepts a host that canonicalizes .html URLs (Sites) as well as a
+# static server that serves the original path, and accepts only the one trailing edge detector recognized by
+# operator_ui/public_square_identity.mjs: the resulting map still has to match the original full-document digest.
+# The loader of the November 27 hosted release is kept byte for byte in fleet_orders_online-20261127.html for the
+# receipts of that release (operator_ui/check_pallet_quick.mjs).
 TEMPLATE = ROOT / "operator_ui/static/fleet_orders_online.html"
 # The gzip member of the delivery extension that the public loader carries. zlib, zlib-ng and the zlib
 # builds of different systems encode the same bytes differently, so the stage never compresses: it
@@ -46,6 +52,8 @@ def register_extension(extension):
 
 def compact_page(base, application, edits=None, *, register=False):
     signed_hash = hashlib.sha256(base).hexdigest().encode("ascii")
+    # The loader shows its download progress against the signed map's length, the bytes the browser fetches.
+    signed_bytes = str(len(base)).encode("ascii")
     for original, replacement in (edits or {}).items():
         before = original.encode()
         if base.count(before) != 1:
@@ -75,6 +83,7 @@ def compact_page(base, application, edits=None, *, register=False):
         instruction = b"-"
     values = {
         b"@BASE_SHA@": signed_hash,
+        b"@BASE_BYTES@": signed_bytes,
         b"@MAP_EDITS@": base64.b64encode(json.dumps(list((edits or {}).items()), separators=(",", ":")).encode()),
         b"@APP_SHA@": hashlib.sha256(application).hexdigest().encode("ascii"),
         b"@EXTENSION@": instruction,

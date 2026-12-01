@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factory Control on QNX · LoadWise</title>
-<meta name="description" content="Replay of recorded LWFC run {{RUN_ID}}: five vehicles moved by the host kinematic plant, every decision made by the LWFC processes on {{RELEASE}}.">
+<meta name="description" content="Replay of {{KIND}} LWFC run {{RUN_ID}}: five vehicles moved by the host kinematic plant, every decision made by the LWFC processes on {{RELEASE}}.">
 <style>
 /*STYLE*/
 </style>
@@ -13,11 +13,24 @@
 <a class="skip" href="#feedPanel">Skip to the QNX decisions</a>
 <header class="mast wrap">
   <div class="mastText">
-    <p class="kicker"><span class="brand">LoadWise</span> factory control · recorded run <b id="runId">{{RUN_ID}}</b></p>
-    <h1>The whole factory, controlled through QNX</h1>
-    <p class="lede">In this recorded shift, every vehicle motion and every door, lift and conveyor permission in the Transfer Court was granted by a supervised set of QNX processes. The page replays the shift from its own files: the vehicles as the host plant moved them, and each QNX decision with its process, pid and guest clock.</p>
+    <p class="kicker"><span class="brand">LoadWise</span> factory control · {{KIND}} run <b id="runId">{{RUN_ID}}</b></p>
+    <h1>{{CLAIM}}</h1>
+    <p class="lede">A supervised set of QNX processes on a VirtualBox {{RELEASE}} virtual machine granted every vehicle lease and every door, lift and conveyor permission in the Transfer Court during this shift. A host kinematic plant, not hardware, moved the vehicles and cells only under those grants. The page replays the shift from its own files: each QNX decision with its process, pid and guest clock.</p>
+    <nav class="jump" id="jump" aria-label="Pages and sections">
+      <a id="fcHome" class="home" href="Fleet-Orders.html">Factory control room</a>
+      <a id="fcProof" href="QNX-Coverage.html">QNX proof</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#feedTitle">Decisions</a>
+      <a href="#procTitle">Process set</a>
+      <a href="#termTitle">/dev/lwfc terminal</a>
+      <a href="#checkTitle">Independent check</a>
+      <a href="#rawTitle">Raw files</a>
+    </nav>
   </div>
-  <ul class="badges" id="badges" aria-label="What this recording is"></ul>
+  <details class="about" id="aboutBox" open>
+    <summary class="eyebrow" id="aboutTitle">What this recording is</summary>
+    <ul class="badges" id="badges" aria-labelledby="aboutTitle"></ul>
+  </details>
 </header>
 
 <details class="where wrap" id="whereBox" open>
@@ -28,9 +41,9 @@
 <section class="transport" id="transport" aria-label="Replay controls">
   <div class="wrap transportRow">
     <div class="buttons">
-      <button type="button" id="prevAlert" class="tbtn" aria-label="Previous fault or ESTOP" title="Previous fault or ESTOP (P)">&#9664;&#xFE0E; <span class="tl">Fault/ESTOP</span></button>
+      <button type="button" id="prevAlert" class="tbtn" aria-label="Previous incident" title="Previous incident: the first QNX decision after a host action (P)">&#9664;&#xFE0E; <span class="tl">Previous incident</span></button>
       <button type="button" id="play" class="tbtn play" aria-label="Play">Play</button>
-      <button type="button" id="nextAlert" class="tbtn" aria-label="Next fault or ESTOP" title="Next fault or ESTOP (N)"><span class="tl">Fault/ESTOP</span> &#9654;&#xFE0E;</button>
+      <button type="button" id="nextAlert" class="tbtn" aria-label="Next incident" title="Next incident: the first QNX decision after a host action (N)"><span class="tl">Next incident</span> &#9654;&#xFE0E;</button>
     </div>
     <div class="clock">
       <span class="clockLabel">Plant time · host clock</span>
@@ -104,11 +117,12 @@
       <p class="src qnx">Verbatim from the run folder</p>
     </header>
     <div class="tabs" role="tablist" aria-label="Guest output">
-      <button type="button" role="tab" id="tab-dev" aria-controls="term" aria-selected="true">cat /dev/lwfc/*</button>
-      <button type="button" role="tab" id="tab-pidin" aria-controls="term" aria-selected="false">pidin</button>
-      <button type="button" role="tab" id="tab-slog2" aria-controls="term" aria-selected="false">slog2info</button>
+      <button type="button" role="tab" id="tab-dev" aria-controls="term" aria-selected="true" tabindex="0">cat /dev/lwfc/*</button>
+      <button type="button" role="tab" id="tab-pidin" aria-controls="term" aria-selected="false" tabindex="-1">pidin</button>
+      <button type="button" role="tab" id="tab-info" aria-controls="term" aria-selected="false" tabindex="-1">pidin info</button>
+      <button type="button" role="tab" id="tab-slog2" aria-controls="term" aria-selected="false" tabindex="-1">slog2info</button>
     </div>
-    <div class="term" id="term" role="tabpanel">
+    <div class="term" id="term" role="tabpanel" aria-labelledby="tab-dev">
       <p class="termHead" id="termHead"></p>
       <pre class="prompt" id="termPrompt"></pre>
       <pre class="out" id="termOut" tabindex="0"></pre>
@@ -128,11 +142,12 @@
   </section>
   <section aria-labelledby="rawTitle">
     <h2 id="rawTitle" class="eyebrow">Raw files of this run</h2>
-    <ul class="files" id="rawFiles"></ul>
+    <ul class="files" id="rawFiles">{{RAW_FILES}}</ul>
   </section>
   <section aria-labelledby="srcTitle">
     <h2 id="srcTitle" class="eyebrow">Source</h2>
-    <ul class="files" id="sourceFiles"></ul>
+    <p class="srcNote" id="sourceNote">{{SOURCE_NOTE}}</p>
+    <ul class="files" id="sourceFiles">{{SOURCE_FILES}}</ul>
   </section>
 </footer>
 <script id="runData" type="application/json">{{DATA}}</script>

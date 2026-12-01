@@ -169,32 +169,44 @@
     if (r.t[3] === "START") spawn[r.t[4]] = spawn[r.t[4]] || {policy: "RR", priority: (detail(r.t[6]).sched || "").replace(/^RR/, "")};
   }
   const prio = name => spawn[name] ? "SCHED_" + spawn[name].policy + " " + spawn[name].priority : "";
-  const check = D.check;
+  const check = D.check, REG = D.run.registered_build, LOAD = D.run.host_load, INFO = D.pidin_info;
   const badge = (src, kids) => h("li", {"data-src": src}, kids);
   $("badges").append(
-    badge("qnx", [h("b", {text: "Decisions:"}), " lwfc_traffic and lwfc_cell on " + RELEASE + " (recorded)"]),
+    badge("qnx", [h("b", {text: "Decisions:"}), " lwfc_traffic and lwfc_cell on " + RELEASE + " (recorded), a VirtualBox virtual machine, not hardware"]),
     badge("host", [h("b", {text: "Motion:"}), " host kinematic plant (real time, not physics)"]),
     badge("browser", [h("b", {text: "This page:"}), " replay of the run's files; decides nothing"]),
-    badge("status", [h("b", {text: "Run:"}), " " + (D.run.purpose || D.run.id) + (D.run.plan_registered_utc ? " · plan registered " + D.run.plan_registered_utc
-      : " · plan.json not registered")]),
-    check ? badge(check.verdict === "PASS" ? "pass" : "fail", [h("b", {text: "Host check:"}), " " + check.verdict + " (check.json)"]) : null);
+    badge("status", D.run.registered ? [h("b", {text: "Registered:"}), " plan.json registered " + D.run.plan_registered_utc + ", before this run started at " + D.run.started_utc]
+      : [h("b", {text: "Run:"}), " " + (D.run.purpose || D.run.id) + (D.run.plan_registered_utc ? " · plan registered " + D.run.plan_registered_utc : " · plan.json not registered")]),
+    check ? badge(check.verdict === "PASS" ? "pass" : "fail", [h("b", {text: "Checker:"}), " " + check.verdict + " (check.json)" +
+      (REG ? " · registered batch " + REG.batch + ": " + REG.batch_passed + " of " + REG.batch_total + " PASS" : "")]) : null,
+    LOAD ? badge("host", [h("b", {text: "Host CPU:"}), " p50 " + LOAD.p50 + " %, p95 " + LOAD.p95 + " %, max " + LOAD.max + " % (" + LOAD.samples + " samples)"]) : null);
   $("feedSource").textContent = QNX_LABEL + " · process, pid and guest CLOCK_MONOTONIC on every row";
 
   const link = (path, text) => h("a", {href: "../" + path}, [h("code", {text: text || path})]);
-  const binary = name => D.run.binaries[name] ? h("span", {class: "sha", title: "SHA-256 of the deployed ELF (guest round trip equal)", text: " " + D.run.binaries[name].slice(0, 12) + "…"}) : null;
+  const binary = name => D.run.binaries[name] ? h("span", {class: "sha", title: "SHA-256 of the deployed ELF, equal on the guest after the round trip: " + D.run.binaries[name],
+    text: " · ELF " + D.run.binaries[name].slice(0, 12) + "…"}) : null;
   const program = (name, file, text, roles) => h("li", null, [link(file, name), " ", h("span", {class: "prio", text: roles.map(prio).filter(Boolean).join(", ")}), " · " + text, binary(name)]);
   const card = (src, title, small, items) => h("article", {class: "whereCard", "data-src": src}, [h("h3", null, [title, " ", h("small", {text: small})]), h("ul", null, items)]);
+  // The guest's own report of itself (pidin info, taken by the runner before the shift).
+  const info = INFO ? {processors: (INFO.text.match(/^Processor\d+:/gm) || []).length, counts: /Processes: (\d+), Threads: (\d+)/.exec(INFO.text)} : null;
   $("where").append(
-    card("qnx", RELEASE + " guest", "· " + D.run.identity.machine + " · recorded", [
+    card("qnx", RELEASE + " guest", "· " + D.run.identity.machine + " · VirtualBox virtual machine · recorded", [
       program("lwfc_traffic", "runtime/lwfc/lwfc_traffic.cpp", "orders, corridors, GO/HOLD/STOP permits, interlocks; 50 ms pulse tick; write-ahead journal", ["lwfc_traffic"]),
       program("lwfc_cell", "runtime/lwfc/lwfc_cell.cpp", "door, lift and conveyor laws; 20 ms pulse tick; watchdog", ["lwfc_cell.door_f", "lwfc_cell.lift_w", "lwfc_cell.conveyor_b"]),
       program("lwfc_super", "runtime/lwfc/lwfc_super.cpp", "posix_spawn of the set, process-death pulses, respawn", ["lwfc_super"]),
       program("lwfc_gw", "runtime/lwfc/lwfc_gw.cpp", "the only networked process: LWFC1 over UDP, MsgSend under TimerTimeout", ["lwfc_gw"]),
-      program("lwfc_statusd", "runtime/lwfc/lwfc_statusd.cpp", "resource manager: /dev/lwfc/fleet, cells, orders, control", ["lwfc_statusd"])]),
+      program("lwfc_statusd", "runtime/lwfc/lwfc_statusd.cpp", "resource manager: /dev/lwfc/fleet, cells, orders, control", ["lwfc_statusd"]),
+      info ? h("li", {class: "guestInfo", text: "pidin info on the guest: " + info.processors + " processors" + (info.counts ? ", " + info.counts[1] + " processes, " + info.counts[2] + " threads" : "") +
+        " before the shift (the pidin info tab shows it verbatim)"}) : null,
+      h("li", {class: "srcLine", text: REG ? "Sources: the tree at the registered build, " + REG.source + "; each program's ELF SHA-256 is from run.json."
+        : "Sources: the current tree (see Source below); each program's ELF SHA-256 is from run.json."})]),
     card("host", "Host", "· recorded", [
       h("li", null, [link("runtime/lwfc/plant.py", "plant.py"), " moves the vehicles, door, lift and conveyor only as far as the last QNX command allows; kinematic, real time, not physics"]),
-      h("li", null, [link("runtime/lwfc/run_shift.py", "run_shift.py"), " starts lwfc_super over SSH, writes the operator lines into /dev/lwfc/control, takes the snapshots"]),
-      h("li", null, [link("runtime/lwfc/check_lwfc.py", "check_lwfc.py"), " independent verdict from host records" + (check ? ": " + check.verdict : "")])]),
+      h("li", null, [link("runtime/lwfc/run_shift.py", "run_shift.py"), " starts lwfc_super over SSH, writes the operator lines into /dev/lwfc/control, takes the snapshots" +
+        (D.run.host_clock ? "; its clock: " + D.run.host_clock.implementation + ", " + D.run.host_clock.resolution_s + " s" : "")]),
+      h("li", null, [link("runtime/lwfc/check_lwfc.py", "check_lwfc.py"), " independent verdict from host records" + (check ? ": " + check.verdict : "")]),
+      LOAD ? h("li", {text: "Host CPU load while the shift ran (" + LOAD.file + ", " + LOAD.quantiles + "): p50 " + LOAD.p50 + " %, p95 " + LOAD.p95 + " %, max " + LOAD.max +
+        " % over " + LOAD.samples + " samples; " + LOAD.note}) : h("li", {text: "Host load was not recorded for this run."})]),
     card("browser", "This browser", "· replay", [
       h("li", {text: "Reads the recorded files embedded by export_factory_control.py; decides nothing and moves nothing."}),
       h("li", {text: "Works offline from disk. Times are the plant's host clock; guest times are shown, never converted."})]));
@@ -215,8 +227,11 @@
   }
   checkNotes.append(h("p", {text: (D.run.purpose ? D.run.purpose + ". " : "") + "Run " + D.run.id + ", " + D.run.started_utc + " to " + D.run.finished_utc + " (host UTC), shift " + D.run.shift.id +
     " (" + D.run.shift.duration_s + " s, " + D.run.shift.orders + " orders)" + (D.run.fault ? ", fault case " + D.run.fault.id + ": " + D.run.fault.spec : ", no fault injected") + "."}));
-  for (const f of D.raw) $("rawFiles").append(h("li", null, [link(f.path, f.name), h("span", {class: "meta", text: " " + f.bytes.toLocaleString("en-US") + " B · sha256 " + f.sha256.slice(0, 16) + "…", title: f.sha256})]));
-  for (const f of D.sources) $("sourceFiles").append(h("li", null, [link(f.path), h("span", {class: "meta", text: " " + f.what})]));
+  if (REG) {
+    checkNotes.append(h("p", {text: "Registered: results/lwfc/plan.json was registered at " + D.run.plan_registered_utc + ", before this run started; it binds the shift and fault files and the five ELFs of " +
+        REG.source + ". check.json confirms the shift digest, the start after registration and the registered ELFs. Every registered run, in " + REG.batches + " batches:"}),
+      h("ul", {class: "batches"}, REG.batch_summary.map(text => h("li", {text}))));
+  } else checkNotes.append(h("p", {text: "Not a registered run: a development pilot. Its results are not registered evidence."}));
 
   // ---- map ------------------------------------------------------------------------------------------------------
   const [X0, X1, Y0, Y1] = D.site.bounds_xy_m, PAD = 0.8, S = 20;
@@ -555,6 +570,14 @@
       $("termNote").textContent = "";
       return;
     }
+    if (tab === "info") {
+      $("termHead").textContent = INFO.file + " · taken by the runner on the guest after deployment, before the shift started";
+      $("termPrompt").textContent = "$ " + INFO.command;
+      out.textContent = INFO.text;
+      term.dataset.file = INFO.file;
+      $("termNote").textContent = "The guest's processors, memory and boot time as QNX reports them; the VirtualBox configuration is not visible from inside the guest.";
+      return;
+    }
     const text = snap.text, split = text.indexOf("# --- pidin\n");
     term.dataset.file = snap.file;
     $("termHead").textContent = snap.file + (snap.done_ns === null ? " · taken before the shift started" : " · requested at " + host(snap.sent_ns) + ", returned at " + host(snap.done_ns) + " (host clock)");
@@ -572,13 +595,29 @@
       $("termNote").textContent = pidinAll ? "" : "Header and the lwfc process lines of this snapshot.";
     }
   }
-  for (const [id, name] of [["tab-dev", "dev"], ["tab-pidin", "pidin"], ["tab-slog2", "slog2"]]) {
-    $(id).addEventListener("click", () => {
-      tab = name;
-      for (const b of document.querySelectorAll(".tabs [role=tab]")) b.setAttribute("aria-selected", String(b.id === id));
-      showTerminal(stateAt(now).snapshot);
-    });
+  // Tabs: one tab stop (roving tabindex); arrows, Home and End move between them; the panel names its tab.
+  if (!INFO) $("tab-info").remove();
+  const TABS = [["tab-dev", "dev"], ["tab-pidin", "pidin"], ["tab-info", "info"], ["tab-slog2", "slog2"]].filter(([id]) => $(id));
+  function selectTab(id, focus) {
+    for (const [other, name] of TABS) {
+      const b = $(other), on = other === id;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on) tab = name;
+    }
+    $("term").setAttribute("aria-labelledby", id);
+    if (focus) $(id).focus();
+    showTerminal(stateAt(now).snapshot);
   }
+  TABS.forEach(([id], k) => {
+    $(id).addEventListener("click", () => selectTab(id, false));
+    $(id).addEventListener("keydown", e => {
+      const to = {ArrowRight: (k + 1) % TABS.length, ArrowLeft: (k - 1 + TABS.length) % TABS.length, Home: 0, End: TABS.length - 1}[e.key];
+      if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      selectTab(TABS[to][0], true);
+    });
+  });
   $("pidinAll").addEventListener("click", () => { pidinAll = !pidinAll; shownSnap = null; showTerminal(stateAt(now).snapshot); });
 
   // ---- transport --------------------------------------------------------------------------------------------------
@@ -599,27 +638,52 @@
     requestAnimationFrame(frame);
   }
   function writeHash() { try { history.replaceState(null, "", "#t=" + (now / 1e6).toFixed(1)); } catch (e) { /* file:// may refuse */ } }
+  // Incidents: after each host-side fault, ESTOP or RESUME (an alert row of the runner or the plant), the first QNX-side
+  // row that is itself an alert, else the first QNX-side row, before the next such host action. One press lands on the
+  // QNX reaction with its host row just above it in the feed. The marks keep every alert (alerts).
+  const incidents = [];
+  rows.forEach((r, i) => {
+    if (!r.alert || (r.k !== "H" && r.k !== "P")) return;
+    let first = null, hit = null;
+    for (let j = i + 1; j < rows.length && !hit; j++) {
+      const q = rows[j];
+      if ((q.k === "H" || q.k === "P") && q.alert) break;
+      if (q.k !== "J" && q.k !== "S") continue;
+      first = first || q;
+      if (q.alert) hit = q;
+    }
+    const to = hit || first;
+    if (to && !incidents.includes(to.pos)) incidents.push(to.pos);
+  });
+  incidents.sort((a, b) => a - b);
   $("play").addEventListener("click", () => playing ? (pause(), writeHash()) : play());
-  $("nextAlert").addEventListener("click", () => { const k = upper(alerts, now); if (k < alerts.length) { pause(); seekNs(alerts[k]); writeHash(); } });
-  $("prevAlert").addEventListener("click", () => { let k = upper(alerts, now) - 1; while (k >= 0 && alerts[k] >= now) k--; if (k >= 0) { pause(); seekNs(alerts[k]); writeHash(); } });
+  $("nextAlert").addEventListener("click", () => { const k = upper(incidents, now); if (k < incidents.length) { pause(); seekNs(incidents[k]); writeHash(); } });
+  $("prevAlert").addEventListener("click", () => { let k = upper(incidents, now) - 1; while (k >= 0 && incidents[k] >= now) k--; if (k >= 0) { pause(); seekNs(incidents[k]); writeHash(); } });
   seek.addEventListener("input", () => { seekNs(Number(seek.value) * 1e6); });
   seek.addEventListener("change", writeHash);
   $("rate").addEventListener("change", () => { rate = Number($("rate").value); });
+  // Shortcuts: N and P anywhere but a text field or select; Space and the arrows only from the page itself, the map or
+  // the transport bar, so a summary, link, tab, scroll region or the slider keeps its own keys.
   document.addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input,select,textarea") && e.target !== seek) return;
-    if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); playing ? pause() : play(); }
-    else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && e.target !== seek) { e.preventDefault(); seekNs(now + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 10e9 : 1e9)); }
-    else if (e.key === "n" || e.key === "N") $("nextAlert").click();
-    else if (e.key === "p" || e.key === "P") $("prevAlert").click();
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target instanceof Element ? e.target : document.body;
+    if (t.closest("select, textarea, input:not([type=range]), [contenteditable]")) return;
+    if (e.key === "n" || e.key === "N") return void $("nextAlert").click();
+    if (e.key === "p" || e.key === "P") return void $("prevAlert").click();
+    if (!(t === document.body || t === document.documentElement || t.closest("#mapWrap, #transport"))) return;
+    if (e.key === " " && !t.closest("button")) { e.preventDefault(); playing ? pause() : play(); }
+    else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && t !== seek) { e.preventDefault(); seekNs(now + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 10e9 : 1e9)); }
   });
 
   window.factoryControl = {
     seekNs: ns => { pause(); seekNs(ns); }, seekMs: ms => { pause(); seekNs(ms * 1e6); }, play, pause,
     get now() { return now; }, get playing() { return playing; }, get rate() { return rate; }, endNs: END_NS, alerts: alerts.slice(),
-    sampleIndex: () => sampleIndex(now), currentRow: () => cur, latestDecision: () => curJ, run: D.run.id, folder: D.run.folder,
+    incidents: incidents.slice(), sampleIndex: () => sampleIndex(now), currentRow: () => cur, latestDecision: () => curJ, run: D.run.id, folder: D.run.folder,
   };
-  if (matchMedia("(max-width: 760px)").matches) $("whereBox").open = false;
+  if (matchMedia("(max-width: 760px)").matches) { $("whereBox").open = false; $("aboutBox").open = false; }
+  // #t=<seconds> opens paused at that plant time; #incident opens paused at the first incident of whichever run this is.
   const hash = /^#t=(-?[0-9.]+)$/.exec(location.hash);
   if (hash) seekNs(Number(hash[1]) * 1e6);
+  else if (location.hash === "#incident") seekNs(incidents.length ? incidents[0] : alerts.length ? alerts[0] : 0);
   else { seekNs(0); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play(); }
 })();

@@ -2,8 +2,10 @@
 // equals the run's raw records: every decision row against the traffic journal and the lwfc_super lines (verbatim text,
 // guest ms, process and pid, host placement), and at sampled plant times the five vehicle poses and permits, the cell
 // states, the current decision, the ESTOP state and the guest terminal against plant.ndjson.gz, super.ndjson, the
-// snapshots and slog2info.txt. It also drives the transport controls and fails on console errors, exceptions,
-// network requests, missing local links or horizontal overflow.
+// snapshots, slog2info.txt and pidin-info.txt. It also drives the transport controls (the incident buttons land on the
+// first QNX-side decision after each host action, recomputed here), opens the #t= and #incident deep links, presses
+// keys on a summary, a tab, the terminal and the page itself, compares each linked source with the digest the run
+// recorded for it, and fails on console errors, exceptions, network requests, missing local links or horizontal overflow.
 //
 // The expected values are derived here from the run folder's raw files, independently of the exporter: journal records
 // are parsed and their checksums verified, observations are matched to journal inputs by content, in order, per vehicle
@@ -165,8 +167,31 @@ async function expectations(folder) {
   const endNs = Math.max((n - 1) * 100e6, ...rows.map(r => r.pos));
   const alerts = [...new Set(rows.filter(r => r.alert).map(r => r.pos))].sort((a, b) => a - b);
   const stateLines = supers.filter(s => s.t[3] === "STATE" && s.t[4].startsWith("lwfc_cell."));
-  return {run, files, folder, veh, cell, n, rows, snapshots, endNs, alerts, stateLines, journalName, answered,
-    slog2: files["controller/slog2info.txt"].toString("ascii"), journalLines: journal.length};
+  // Incidents: after each host-side alert row (runner or plant), the first QNX-side row (journal or process line) that
+  // is an alert, else the first QNX-side row, before the next host-side alert row.
+  const incidents = [];
+  rows.forEach((r, i) => {
+    if (!r.alert || (r.k !== "H" && r.k !== "P")) return;
+    let first = null, hit = null;
+    for (let j = i + 1; j < rows.length && !hit; j++) {
+      const q = rows[j];
+      if ((q.k === "H" || q.k === "P") && q.alert) break;
+      if (q.k !== "J" && q.k !== "S") continue;
+      first = first || q;
+      if (q.alert) hit = q;
+    }
+    const to = hit || first;
+    if (to && !incidents.includes(to.pos)) incidents.push(to.pos);
+  });
+  incidents.sort((a, b) => a - b);
+  // The digests the run recorded for its sources: the build receipt (programs, headers) and run.json (host scripts).
+  const build = files["controller/qnx-build.json"] ? JSON.parse(files["controller/qnx-build.json"]) : {};
+  const recorded = {...(run.sources_sha256_lf || {}), ...(build.source_sha256_lf || {})};
+  const extra = ["run.json", "check.json", "fault.json"].filter(name => existsSync(path.join(dir, name)));
+  return {run, files, folder, veh, cell, n, rows, snapshots, endNs, alerts, incidents, stateLines, journalName, answered, recorded,
+    rawFiles: [...Object.keys(run.files_sha256), ...extra].map(name => posix(path.join(folder, name))).sort(),
+    slog2: files["controller/slog2info.txt"].toString("ascii"), journalLines: journal.length,
+    pidinInfo: files["controller/pidin-info.txt"] ? files["controller/pidin-info.txt"].toString("ascii") : null};
 }
 
 // The state the page must show at host time ns.
@@ -222,11 +247,20 @@ async function verify(receipt) {
   assert.equal(receipt.expected.journal_rows, x.rows.filter(r => r.k === "J").length);
   assert.equal(receipt.expected.answered_observations, x.answered);
   assert.deepEqual(receipt.expected.alerts_ns, x.alerts);
+  assert.deepEqual(receipt.expected.incidents_ns, x.incidents);
   assert.deepEqual(receipt.samples_ns, sampleTimes(x));
   assert.deepEqual(Object.keys(receipt.views), Object.keys(profiles));
   for (const [name, view] of Object.entries(receipt.views)) {
     assert.equal(view.rows_compared, x.rows.length, name);
     assert.equal(view.samples_compared, receipt.samples_ns.length, name);
+    assert.deepEqual(view.raw_links, x.rawFiles, name + " raw-file links");
+    // Each linked source says whether it equals the digest the run recorded for it; a registered run's page links only equal ones.
+    assert.ok(view.sources.length > 0 && view.sources.every(s => s.status === (s.recorded === null ? "unrecorded" : s.recorded === s.sha256_lf ? "equals" : "differs")),
+      name + " a linked source misstates its digest");
+    if (x.run.purpose === "registered guest run") assert.ok(view.sources.every(s => s.status !== "differs"), name + " a registered page links a source that differs from its run");
+    assert.deepEqual(view.keyboard, {summary_space_toggled: true, summary_space_played: false, tab_arrow_selected: "tab-pidin", tab_arrow_seeked: false,
+      terminal_arrow_seeked: false, page_arrow_seeked: true, page_space_played: true}, name + " keyboard");
+    assert.equal(view.transport.incident_link_ns, x.incidents.length ? x.incidents[0] : (x.alerts[0] ?? 0), name + " #incident");
     for (const key of ["console_errors", "exceptions", "network_requests", "missing_links"]) assert.deepEqual(view[key], [], name + " " + key);
     assert.equal(view.max_overflow_px, 0, name);
     const shot = await readFile(path.join(out, view.screenshot.file));
@@ -259,7 +293,8 @@ const receipt = {schema, scope: "Offline browser check of submission/Factory-Con
     poses: "the plant sample at floor(t / 100 ms), compared as recorded numbers and as the displayed text (toFixed)",
     map: "glyph transform translate((x - xmin + 0.8 m) * 20, (ymax - y + 0.8 m) * 20) in viewBox units"},
   expected: {rows: x.rows.length, journal_rows: x.rows.filter(r => r.k === "J").length, answered_observations: x.answered, journal_lines: x.journalLines,
-    alerts_ns: x.alerts, end_ns: x.endNs}, samples_ns: samples, views: {}, failures: []};
+    alerts_ns: x.alerts, incidents_ns: x.incidents, end_ns: x.endNs}, samples_ns: samples, views: {}, failures: []};
+const lfSha = async file => sha(Buffer.from((await readFile(path.join(root, file))).toString("binary").replaceAll("\r\n", "\n"), "binary"));
 const fail = (view, what) => { receipt.failures.push(view + ": " + what); console.error("FAIL", view, what); };
 
 await mkdir(out, {recursive: true});
@@ -289,18 +324,39 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     await sleep(400);
     const opened = await evaluate(READ);
     if (opened.now !== deep * 1e6 || opened.playing) fail(name, "the #t=" + deep + " deep link did not open paused there");
+    // The run-independent #incident link opens paused at the first incident.
+    await cdp("Page.navigate", {url: "about:blank"});
+    await sleep(200);
+    await cdp("Page.navigate", {url: url + "#incident"});
+    await until(() => evaluate("Boolean(window.factoryControl) && document.readyState === 'complete'"), "the #incident link", 30000);
+    await sleep(400);
+    const incidentOpen = await evaluate("({now: window.factoryControl.now, playing: window.factoryControl.playing, incidents: window.factoryControl.incidents})");
+    const wantIncident = x.incidents.length ? x.incidents[0] : (x.alerts[0] ?? 0);
+    if (incidentOpen.now !== wantIncident || incidentOpen.playing) fail(name, "the #incident link did not open paused at the first incident");
+    if (JSON.stringify(incidentOpen.incidents) !== JSON.stringify(x.incidents)) fail(name, "the incident list differs from the raw records");
     // Labels and links.
     const page = await evaluate(`({text: document.body.innerText, title: document.title,
+      rawLinks: [...document.querySelectorAll("#rawFiles a")].map(a => a.getAttribute("href")),
+      sources: [...document.querySelectorAll("#sourceFiles li[data-source]")].map(li => ({path: li.dataset.source, status: li.dataset.status, href: li.querySelector("a").getAttribute("href")})),
       links: [...document.querySelectorAll("a[href]")].map(a => a.href).filter(h => h.startsWith("file:")),
       rows: [...document.querySelectorAll("#feed .row")].map(r => ({k: r.dataset.k, i: Number(r.dataset.i), pos: Number(r.dataset.pos), g: r.dataset.g === undefined ? null : Number(r.dataset.g),
         pid: r.dataset.pid === undefined ? null : Number(r.dataset.pid), name: r.dataset.name ?? null, raw: r.querySelector("code.raw").textContent,
         meta: r.querySelector(".meta").textContent, title: r.title, alert: r.classList.contains("alert")})),
       whereCards: document.querySelectorAll("#where .whereCard").length, release: ${JSON.stringify(x.run.controller.identity.release)}})`);
     const qnxLabel = "Decided on QNX " + x.run.controller.identity.release + " (recorded)";
-    for (const label of [qnxLabel, "host kinematic plant", "What runs where", "Plant time", "guest CLOCK_MONOTONIC"]) if (!page.text.toLowerCase().includes(label.toLowerCase())) fail(name, "missing label: " + label);
+    const registered = x.run.purpose === "registered guest run";
+    for (const label of [qnxLabel, "host kinematic plant", "What runs where", "Plant time", "guest CLOCK_MONOTONIC", "VirtualBox", "Factory control room", "QNX proof",
+      ...(registered ? ["registered run", "One registered factory shift"] : [])]) if (!page.text.toLowerCase().includes(label.toLowerCase())) fail(name, "missing label: " + label);
     if (page.whereCards !== 3) fail(name, "the What runs where strip needs three cards");
     view.missing_links = [...new Set(page.links.map(h => fileURLToPath(h.split(/[?#]/)[0])))].filter(f => !existsSync(f)).map(f => posix(path.relative(root, f)));
     view.links_checked = page.links.length;
+    // The raw-file and source lists are static links; each source states whether it equals the run's recorded digest.
+    view.raw_links = page.rawLinks.map(h => h.replace(/^\.\.\//, "")).sort();
+    view.sources = [];
+    for (const s of page.sources) {
+      if (s.href !== "../" + s.path) fail(name, "source link " + s.href + " does not open " + s.path);
+      view.sources.push({path: s.path, status: s.status, sha256_lf: await lfSha(s.path), recorded: x.recorded[s.path] ?? null});
+    }
     // Every row against the raw records.
     if (page.rows.length !== x.rows.length) fail(name, "rows: page " + page.rows.length + ", raw " + x.rows.length);
     x.rows.forEach((want, k) => {
@@ -325,7 +381,7 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
       view.rows_compared++;
     });
     const alertsPage = await evaluate("window.factoryControl.alerts");
-    if (JSON.stringify(alertsPage) !== JSON.stringify(x.alerts)) fail(name, "fault/ESTOP jump list differs");
+    if (JSON.stringify(alertsPage) !== JSON.stringify(x.alerts)) fail(name, "fault/ESTOP mark list differs");
     // Sampled plant times.
     for (const ns of samples) {
       await evaluate("window.factoryControl.seekNs(" + ns + ")");
@@ -370,18 +426,54 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     if (await evaluate(`document.getElementById("termOut").textContent`) !== pidin) fail(name, "pidin listing is not verbatim");
     await evaluate(`document.getElementById("tab-slog2").click()`);
     if (await evaluate(`document.getElementById("termOut").textContent`) !== x.slog2) fail(name, "slog2info is not verbatim");
+    if (x.pidinInfo !== null) {
+      await evaluate(`document.getElementById("tab-info").click()`);
+      if (await evaluate(`document.getElementById("termOut").textContent`) !== x.pidinInfo) fail(name, "pidin info is not verbatim");
+    }
     await evaluate(`document.getElementById("pidinAll").click(); document.getElementById("tab-dev").click()`);
-    view.terminal = {snapshot: snap.file, pidin_lines: pidin.split("\n").length - 1, slog2_bytes: x.slog2.length};
-    // Transport: next/previous fault or ESTOP, the slider, play and pause.
+    view.terminal = {snapshot: snap.file, pidin_lines: pidin.split("\n").length - 1, slog2_bytes: x.slog2.length, pidin_info_bytes: x.pidinInfo === null ? null : x.pidinInfo.length};
+    // Keys: a summary, a tab and the terminal keep Space and the arrows; the page itself seeks and plays.
+    const press = async (key, code, vk) => {
+      await cdp("Input.dispatchKeyEvent", {type: "keyDown", key, code, windowsVirtualKeyCode: vk, ...(key === " " ? {text: " "} : {})});
+      await cdp("Input.dispatchKeyEvent", {type: "keyUp", key, code, windowsVirtualKeyCode: vk});
+      await sleep(120);
+    };
+    const keyAt = ns => evaluate("window.factoryControl.seekNs(" + ns + "); document.activeElement && document.activeElement.blur(); window.factoryControl.now");
+    const keyboard = {};
+    const before = await keyAt(mid);
+    const wasOpen = await evaluate(`(() => { document.getElementById("whereTitle").focus(); return document.getElementById("whereBox").open; })()`);
+    await press(" ", "Space", 32);
+    keyboard.summary_space_toggled = (await evaluate(`document.getElementById("whereBox").open`)) !== wasOpen;
+    keyboard.summary_space_played = await evaluate("window.factoryControl.playing");
+    await evaluate(`window.factoryControl.pause(); document.getElementById("whereBox").open = ${JSON.stringify(wasOpen)}`);
+    await keyAt(mid);
+    await evaluate(`document.getElementById("tab-dev").focus()`);
+    await press("ArrowRight", "ArrowRight", 39);
+    keyboard.tab_arrow_selected = await evaluate(`document.activeElement.getAttribute("aria-selected") === "true" ? document.activeElement.id : null`);
+    keyboard.tab_arrow_seeked = (await evaluate("window.factoryControl.now")) !== before;
+    await evaluate(`document.getElementById("tab-dev").click(); document.getElementById("termOut").focus()`);
+    await press("ArrowRight", "ArrowRight", 39);
+    keyboard.terminal_arrow_seeked = (await evaluate("window.factoryControl.now")) !== before;
+    await keyAt(mid);
+    await press("ArrowRight", "ArrowRight", 39);
+    keyboard.page_arrow_seeked = (await evaluate("window.factoryControl.now")) === before + 1e9;
+    await press(" ", "Space", 32);
+    keyboard.page_space_played = await evaluate("window.factoryControl.playing");
+    await evaluate("window.factoryControl.pause()");
+    view.keyboard = keyboard;
+    for (const [k, v] of Object.entries({summary_space_toggled: true, summary_space_played: false, tab_arrow_selected: "tab-pidin", tab_arrow_seeked: false,
+      terminal_arrow_seeked: false, page_arrow_seeked: true, page_space_played: true})) if (keyboard[k] !== v) fail(name, "keyboard " + k + " = " + keyboard[k]);
+    await evaluate(`document.getElementById("tab-dev").click()`);
+    // Transport: next/previous incident, the slider, play and pause.
     await evaluate("window.factoryControl.seekNs(0)");
     await evaluate(`document.getElementById("nextAlert").click()`);
     const jumped = await evaluate("window.factoryControl.now");
-    if (jumped !== (x.alerts.length ? x.alerts[0] : 0)) fail(name, "next fault/ESTOP went to " + jumped + ", not " + (x.alerts[0] ?? "nowhere"));
+    if (jumped !== (x.incidents.length ? x.incidents[0] : 0)) fail(name, "next incident went to " + jumped + ", not " + (x.incidents[0] ?? "nowhere"));
     await evaluate(`document.getElementById("nextAlert").click()`);
     const jumped2 = await evaluate("window.factoryControl.now");
-    if (x.alerts.length > 1 && jumped2 !== x.alerts[1]) fail(name, "second next fault/ESTOP went to " + jumped2);
+    if (x.incidents.length > 1 && jumped2 !== x.incidents[1]) fail(name, "second next incident went to " + jumped2);
     await evaluate(`document.getElementById("prevAlert").click()`);
-    if (x.alerts.length > 1 && await evaluate("window.factoryControl.now") !== x.alerts[0]) fail(name, "previous fault/ESTOP");
+    if (x.incidents.length > 1 && await evaluate("window.factoryControl.now") !== x.incidents[0]) fail(name, "previous incident");
     const slid = Math.floor(x.endNs * .4 / 100e6) * 100;  // ms, on the slider's 100 ms steps
     await evaluate(`(() => { const s = document.getElementById("seek"); s.value = "${slid}"; s.dispatchEvent(new Event("input", {bubbles: true})); })()`);
     if (await evaluate("window.factoryControl.now") !== slid * 1e6) fail(name, "slider seek");
@@ -393,7 +485,8 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     if (!playing.playing || paused.playing || !(paused.now > slid * 1e6)) fail(name, "play/pause did not advance and stop the replay");
     const want = expectedAt(x, paused.now);
     for (const c of paused.veh) if ([c.x, c.y].join() !== [x.veh[c.id][want.i].x, x.veh[c.id][want.i].y].map(String).join()) fail(name, c.id + " pose after playback");
-    view.transport = {deep_link_ms: deep, first_alert_ns: x.alerts.length ? jumped : null, played_from_ns: slid * 1e6, paused_at_ns: paused.now, rate: 10};
+    view.transport = {deep_link_ms: deep, incident_link_ns: incidentOpen.now, first_incident_ns: x.incidents.length ? jumped : null,
+      played_from_ns: slid * 1e6, paused_at_ns: paused.now, rate: 10};
     // A picture of the first QNX alert (the ESTOP decision in a shift) for reviewers.
     const pictured = (x.rows.find(r => r.k === "J" && r.alert) || {pos: x.alerts.length ? x.alerts[0] : mid}).pos;
     await evaluate("window.factoryControl.seekNs(" + pictured + "); scrollTo(0, document.querySelector('.desk').offsetTop - (" + mobile + " ? 0 : document.getElementById('transport').offsetHeight) - 8)");
