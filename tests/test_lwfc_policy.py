@@ -933,7 +933,11 @@ class Receipt(unittest.TestCase):
         self.assertIn(compile_policy.STATUS, self.readme)
         for phrase in ("Untyped root is outside the policy", "`--secpol=no` image route", "uid 0",
                        "NEW development VM", "owner's approval", "rover-8.0.6-v1", "default-permissive.secpol",
-                       "lwfc-single.secpol", "secpol_posix_spawnattr_settypeid"):
+                       "lwfc-single.secpol", "secpol_posix_spawnattr_settypeid",
+                       # the limits the review of lwfc/policy-floor added: same-uid /proc access, untyped non-root names
+                       # under P1, ability inheritance, the image script, and what the derivation cannot see
+                       "`/proc/<pid>/as` and `ctl`", "any untyped process, root or not", "`PROCMGR_AOP_INHERIT_NO`",
+                       "`opt_secpol`", "### What the derivation cannot see", "`CALLS` and `PATH_LITERALS`"):
             self.assertIn(phrase, self.readme)
 
 
