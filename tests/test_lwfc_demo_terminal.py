@@ -724,7 +724,7 @@ class SshClientMessages(unittest.TestCase):
         self.g = ConfiguredStandIn(self.config, self.state)
         files = demo_terminal.ssh_files(self.g)
         key, pins = files["SSH identity file"], files["known_hosts file"]
-        home = "C:" + "\\Users\\someone\\" + ".ssh\\id_ed25519"   # a home folder, as Windows OpenSSH prints one
+        home = "\\".join(["C:", "Users", "someone", ".ssh", "id_ed25519"])  # a home folder, as Windows OpenSSH prints one
         fingerprint = "SHA256:" + "Q2xhdWRl" * 5 + "MDA"
         self.private = [str(self.config), key, pins, home, fingerprint]
         self.banner = ["@" * 59, "@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @", "@" * 59,
@@ -803,11 +803,13 @@ class SshClientMessages(unittest.TestCase):
         self.assertIn(str(self.config.resolve().parent).casefold().replace("\\", "/"), literal)
 
     def test_private_markers(self):
-        home = "C:" + "\\Users\\someone\\AppData\\Local\\LoadWise"
-        for text in (home, home.replace("\\", "/"), "D:" + "//users//x", "/" + "home/someone/x", "/" + "Users/someone",
-                     "SHA256:" + "AbCd" * 11, "MD5:" + ":".join(["ab"] * 16), "Offending ED25519 key in x:1",
-                     "UserKnownHostsFile=known_hosts", "-----BEGIN " + "OPENSSH PRIVATE KEY-----", "~/.ssh/config",
-                     "WARNING: UNPROTECTED PRIVATE KEY FILE!", '"identity_file": "x"'):
+        # Assembled at run time, so that this file holds no home folder and no key block.
+        home = "\\".join(["C:", "Users", "someone", "AppData", "Local", "LoadWise"])
+        for text in (home, home.replace("\\", "/"), "/".join(["D:", "", "users", "", "x"]), "/" + "home/someone/x",
+                     "/" + "Users/someone", "SHA256:" + "AbCd" * 11, "MD5:" + ":".join(["ab"] * 16),
+                     "Offending ED25519 key in x:1", "UserKnownHostsFile=known_hosts",
+                     "-----BEGIN " + "OPENSSH PRIVATE " + "KEY-----", "~/.ssh/config",
+                     "WARNING: UNPROTECTED PRIVATE " + "KEY FILE!", '"identity_file": "x"'):
             self.assertIsNotNone(demo_terminal.private_marker(text), text)
             self.assertTrue(demo_terminal.clean(text).startswith("<line withheld: it named "), text)
         literal = demo_terminal.private_literals([self.config])
@@ -948,7 +950,8 @@ class PageExport(unittest.TestCase):
             exporter.export(changed, self.base / "x.html")
         with self.assertRaisesRegex(exporter.ExportError, "holds an address"):
             exporter.export(self.tampered("leaked", "guest at " + DOC_ADDRESS), self.base / "y.html")
-        for k, (text, marker) in enumerate((("Offending ED25519 key in " + "C:" + "/Users/someone/pins:1", "a workstation path"),
+        for k, (text, marker) in enumerate((("Offending ED25519 key in " + "/".join(["C:", "Users", "someone", "pins:1"]),
+                                             "a workstation path"),
                                             ("SHA256:" + "Q2xhdWRl" * 5 + "MDA.", "SSH key material"),
                                             ("Add correct host key in D:/keys/known_hosts", "an SSH file"))):
             with self.assertRaisesRegex(exporter.ExportError, "session.jsonl line 1 names " + marker):
