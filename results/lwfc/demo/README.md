@@ -20,23 +20,33 @@ Each folder here holds one demonstration terminal session on a QNX 8.0 guest. Th
   9. `pidin` again;
   10. stop `lwfc_super` and confirm in `pidin` that nothing of the session is left;
   11. the session's slog2 lines and the journal.
-- `g2-policy-dev.json` is for the policy development guest. It adds optional steps: `secpol -Q`, the security type of each process (`pidin -f a_n`), and probes the pushed policy is expected to refuse.
+- `g2-policy-dev.json` adds optional steps: `secpol -Q`, the security type of each process (`pidin -f a_n`), and probes the pushed policy is expected to refuse.
 
-The guest is the one the owner configuration names, which only `runtime/lwfc/guest.py` reads. The tool:
+Both scripts run only on the policy development guest, `lwfc-policy-dev-v1` (hostname `loadwise-lwfc-dev`, built with `mkqnximage --secpol=no`). The guest is the one the owner configuration names, which only `runtime/lwfc/guest.py` reads. Before any guest contact, the tool:
 
-- Before any guest contact, refuses ELFs whose SHA-256 differs from `results/lwfc/plan.json` `registered_build.elf_sha256`, and refuses an existing session folder.
+- refuses an owner configuration that does not lie inside a folder named `lwfc-policy-dev-v1`. This ties `--guest-class policy-development-guest` to the configuration, because the hostname is never read;
+- never touches the guest that holds the native and registered evidence: an owner configuration, SSH identity file or known_hosts file in a folder named `loadwise-rover` or `rover-8.0.6-v1` is refused, as `runtime/scout_image.py` refuses those names;
+- refuses ELFs whose SHA-256 differs from `results/lwfc/plan.json` `registered_build.elf_sha256`, and refuses an existing session folder.
+
+During the session, the tool:
+
 - Checks the guest's identity (QNX 8.0) and refuses to start while another LWFC process runs.
 - Deploys into a fresh `/tmp/lwfc-demo-<session>/` with the digest round trip of `guest.deploy()`.
 - Kills only processes whose pid `lwfc_super`'s own START or SPAWN lines name and `pidin` confirms.
 - Removes the guest folder at the end, also after a failure.
 - Never runs `uname -n`, `ifconfig`, a network listing, `pidin fds` or `run_shift.py`.
 
+`receipt.json` records in `guest_residue` what a session leaves on the guest:
+
+- The five ELFs and the journal are written into `/tmp/lwfc-demo-<session>/`. In images made by `mkqnximage` (default `--union=yes`), `/tmp` links to `/data/var/tmp` on the guest's persistent data partition, which a boot does not clean. The tool removes the folder at the end.
+- slogger2 keeps the `lwfc.<pid>` buffer sets of the session's processes after they exit. The tool removes none.
+
 ## A session folder
 
 | File | Content |
 | --- | --- |
 | `session.jsonl` | One record per line in arrival order: `{host_ns, stream, text, exit}`. `stream` is `note` (the recorder), `cmd` (a command sent to the guest), `out`, `super` (lwfc_super's stdout) or `exit`. |
-| `receipt.json` | Schema `loadwise-lwfc-demo/1`. It records the purpose `demonstration session, not registered` and the declared guest class, never the address or hostname. It also holds the identity, the ELF digests (plan, local, guest read-back), the digests of the script and the tool, the host clock source and resolution, the UTC start and end, and every step and command with its exit code. |
+| `receipt.json` | Schema `loadwise-lwfc-demo/1`. It records the purpose `demonstration session, not registered`, the declared guest class and where it is configured (folder names and yes/no only), never a path, the address or the hostname. It also holds the identity, the ELF digests (plan, local, guest read-back), the digests of the script and the tool, the host clock source and resolution, the UTC start and end, every step and command with its exit code, and the guest residue. |
 | `traffic.journal.gz` | The guest journal of `lwfc_traffic`. |
 | `slog2info.txt` | The slog2 lines of this session's processes only (`run_shift.slog2_for_run`). |
 | `SHA256SUMS` | The digests of the files above. |
@@ -53,7 +63,7 @@ The clocks are kept apart:
 
 ```sh
 python -m runtime.lwfc.demo_terminal --dry-run --bundle <folder of the five ELFs>        # review; contacts no guest
-python -m runtime.lwfc.demo_terminal --owner-config <operator-local.json> --guest-class registered-evidence-guest --bundle <folder>
+python -m runtime.lwfc.demo_terminal --owner-config <lwfc-policy-dev-v1/operator-local.json> --guest-class policy-development-guest --bundle <folder>
 python -m operator_ui.export_lwfc_demo_terminal --session results/lwfc/demo/<session> --out <page.html>
 node operator_ui/check_lwfc_demo_terminal.mjs <chrome> <page.html> results/lwfc/demo/<session>
 node operator_ui/check_lwfc_demo_terminal.mjs --check <page.html> results/lwfc/demo/<session>

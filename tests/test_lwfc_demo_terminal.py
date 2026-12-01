@@ -15,6 +15,7 @@ node 22 or later is on PATH, the browser check.
 
   python -m unittest discover -s tests -p test_lwfc_demo_terminal.py -v
 """
+import ast
 import contextlib
 import copy
 import gzip
@@ -94,12 +95,29 @@ def fixture(base, foreign=False):
     return bundle, plan, state
 
 
-def record(base, bundle, plan, state, script_path=DEFAULT, session_id="g2-standin", guest_class="registered-evidence-guest",
-           corrupt=None):
+def owner_config(base, *folders, identity=None, known_hosts=None):
+    """A stand-in owner configuration in base/<folders>/owner.json: the TEST-NET-1 address and two files that are not
+    keys. Only guest.Guest.__init__ reads it; nothing here contacts anything."""
+    folder = Path(base).joinpath(*folders)
+    folder.mkdir(parents=True, exist_ok=True)
+    identity = Path(identity) if identity else folder / "id_stand_in"
+    known_hosts = Path(known_hosts) if known_hosts else folder / "pins_stand_in"
+    for path in (identity, known_hosts):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("stand-in file, not a key\n", encoding="utf-8")
+    config = folder / "owner.json"
+    config.write_text(json.dumps(dict(guest=DOC_ADDRESS, user="demo", ssh_port=22, identity_file=str(identity),
+                                      known_hosts=str(known_hosts))), encoding="utf-8")
+    return config
+
+
+def record(base, bundle, plan, state, script_path=DEFAULT, session_id="g2-standin", guest_class="policy-development-guest",
+           corrupt=None, g=None, pause_s=0, sleep=None):
     script, raw = demo_terminal.load_script(script_path)
-    return demo_terminal.record(StandInGuest(state, corrupt), script, raw, script_path, bundle=bundle, plan_path=plan,
-                                out_root=Path(base) / "demo", session_id=session_id, guest_class=guest_class, pause_s=0,
-                                stand_in=STAND_IN_LABEL, log=lambda *a: None)
+    return demo_terminal.record(g or StandInGuest(state, corrupt), script, raw, script_path, bundle=bundle, plan_path=plan,
+                                out_root=Path(base) / "demo", session_id=session_id, guest_class=guest_class,
+                                pause_s=pause_s, stand_in=STAND_IN_LABEL, sleep=sleep or (lambda s: None),
+                                log=lambda *a: None)
 
 
 def stand_in_log(state):
@@ -157,8 +175,13 @@ class StandInSession(unittest.TestCase):
         self.assertTrue(all(s["ok"] for s in r["steps"]), [s for s in r["steps"] if not s["ok"]])
         self.assertEqual(r["run_id"], "demo-g2-standin")
         self.assertEqual(r["remote_dir"], "/tmp/lwfc-demo-g2-standin")
-        self.assertEqual(r["guest"]["class"], "registered-evidence-guest")
+        self.assertEqual(r["guest"]["class"], "policy-development-guest")
+        self.assertIsNone(r["guest"]["location"], "a stand-in has no owner configuration")
         self.assertEqual(r["guest"]["identity"], {"system": "QNX", "release": "8.0.0", "machine": "x86pc"})
+        procs = r["processes"]
+        own = sorted({procs["super_pid"]} | {s["pid"] for s in procs["spawned"]})
+        self.assertIn("/tmp/lwfc-demo-g2-standin/, which was removed at the end", r["guest_residue"]["data_partition"])
+        self.assertIn("(pids %s)" % ", ".join(map(str, own)), r["guest_residue"]["slog2_buffer_sets"])
 
     def test_folder_holds_no_run_json_and_matches_its_sha256sums(self):
         names = sorted(p.name for p in self.folder.iterdir())
@@ -417,13 +440,20 @@ class Refusals(unittest.TestCase):
             mutate(script)
             self.assertTrue(demo_terminal.validate_script(script), what)
 
-    def test_the_policy_script_is_only_for_the_policy_guest(self):
+    def test_scripts_run_only_on_the_development_guest(self):
+        for path in (DEFAULT, POLICY):
+            script, _ = demo_terminal.load_script(path)
+            self.assertEqual(script["guest_classes"], ["policy-development-guest"], path.name)
+        script, _ = demo_terminal.load_script(DEFAULT)
+        script["guest_classes"] = ["registered-evidence-guest"]
+        self.assertIn("guest_classes must name classes of policy-development-guest", demo_terminal.validate_script(script))
         bundle, plan, state = fixture(self.base)
-        with self.assertRaises(demo_terminal.Refused) as ctx:
-            record(self.base, bundle, plan, state, script_path=POLICY, session_id="policy-standin",
-                   guest_class="registered-evidence-guest")
-        self.assertIn("policy-development-guest", str(ctx.exception))
+        for path in (DEFAULT, POLICY):
+            with self.assertRaises(demo_terminal.Refused) as ctx:
+                record(self.base, bundle, plan, state, script_path=path, guest_class="registered-evidence-guest")
+            self.assertIn("unknown guest class", str(ctx.exception))
         self.assertEqual(stand_in_log(state), [])
+        self.assertFalse((self.base / "demo").exists())
 
     def test_dry_run_prints_the_commands_and_contacts_nothing(self):
         out = io.StringIO()
@@ -435,6 +465,78 @@ class Refusals(unittest.TestCase):
                        "kill -9 <pid of lwfc_cell.door_f", "kill <pid of lwfc_super", "slog2info", "rm -rf /tmp/lwfc-demo-g2-"):
             self.assertIn(needle, text)
         self.assertFalse(guest.has_address(text))
+
+
+class GuestLocation(unittest.TestCase):
+    """Which guest a session may touch, checked before any guest contact. The owner configurations here are stand-ins
+    in a temporary folder; nothing is contacted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-where-")
+        self.base = Path(self.tmp.name)
+        if demo_terminal.protected_name(self.base):
+            self.skipTest("the temporary folder's own path names the protected guest")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_evidence_guests_folders_are_refused_before_the_file_is_read(self):
+        for k, folder in enumerate(("rover-8.0.6-v1", "Rover-8.0.6-V1", "loadwise-rover")):
+            config = owner_config(self.base, "qnx-vm-%d" % k, folder)
+            config.write_text("not JSON: refused by its path before guest.py reads it", encoding="utf-8")
+            with self.assertRaises(demo_terminal.Refused) as ctx:
+                demo_terminal.DemoGuest(config, "policy-development-guest")
+            self.assertIn("the guest that holds the native and registered evidence", str(ctx.exception))
+
+    def test_ssh_files_of_the_evidence_guest_are_refused(self):
+        evidence = self.base / "qnx-vm" / "rover-8.0.6-v1"
+        for files in (dict(known_hosts=evidence / "pins"), dict(identity=evidence / "id_stand_in")):
+            config = owner_config(self.base, "qnx-vm", "lwfc-policy-dev-v1", **files)
+            with self.assertRaises(demo_terminal.Refused) as ctx:
+                demo_terminal.DemoGuest(config, "policy-development-guest")
+            self.assertIn("native and registered evidence", str(ctx.exception))
+
+    def test_the_class_is_tied_to_the_configuration_folder(self):
+        config = owner_config(self.base, "qnx-vm", "scout-service-v1")
+        with self.assertRaises(demo_terminal.Refused) as ctx:
+            demo_terminal.DemoGuest(config, "policy-development-guest")
+        self.assertIn("inside that guest's folder lwfc-policy-dev-v1", str(ctx.exception))
+        with self.assertRaises(demo_terminal.Refused):
+            demo_terminal.DemoGuest(config, "registered-evidence-guest")
+
+    def test_a_development_guest_configuration_is_accepted_and_recorded(self):
+        config = owner_config(self.base, "qnx-vm", "lwfc-policy-dev-v1", known_hosts=self.base / "pins" / "kh")
+        g = demo_terminal.DemoGuest(config, "policy-development-guest")
+        self.assertEqual(g.location, {"class": "policy-development-guest", "guest_folder": "lwfc-policy-dev-v1",
+                                      "owner_config_in_guest_folder": True, "ssh_key_in_guest_folder": True,
+                                      "host_key_pin_in_guest_folder": False})
+
+    def test_a_session_needs_a_checked_guest(self):
+        bundle, plan, state = fixture(self.base)
+        script, raw = demo_terminal.load_script(DEFAULT)
+        with self.assertRaises(demo_terminal.Refused) as ctx:
+            demo_terminal.record(StandInGuest(state), script, raw, DEFAULT, bundle=bundle, plan_path=plan,
+                                 out_root=self.base / "demo", session_id="g2-unchecked",
+                                 guest_class="policy-development-guest", pause_s=0, log=lambda *a: None)
+        self.assertIn("needs a DemoGuest built from an owner configuration", str(ctx.exception))
+        self.assertEqual(stand_in_log(state), [])
+        self.assertFalse((self.base / "demo").exists())
+
+    def test_main_refuses_the_evidence_guest_first(self):
+        config = owner_config(self.base, "qnx-vm", "rover-8.0.6-v1")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code = demo_terminal.main(["--owner-config", str(config), "--guest-class", "policy-development-guest",
+                                       "--bundle", str(self.base / "absent")])
+        self.assertEqual(code, 2)
+        self.assertIn("native and registered evidence", err.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            demo_terminal.main(["--owner-config", str(config), "--guest-class", "registered-evidence-guest"])
+
+    def test_protected_names_are_those_of_scout_image(self):
+        source = (ROOT / "runtime/scout_image.py").read_text(encoding="utf-8")
+        self.assertEqual(ast.literal_eval(re.search(r"^PROTECTED = (\(.*\))$", source, re.M).group(1)),
+                         demo_terminal.PROTECTED)
 
 
 class PolicyVariant(unittest.TestCase):

@@ -4,8 +4,8 @@
   "session_prefix": "g2",
   "purpose": "demonstration session, not registered",
   "title": "LWFC film, variant G2: one terminal session on a QNX 8.0 guest",
-  "source": "film plan synth.guest_session_plan, G2 steps 1-11; run only by the single guest-session owner with runtime/lwfc/demo_terminal.py",
-  "guest_classes": ["registered-evidence-guest", "policy-development-guest"],
+  "source": "film plan synth.guest_session_plan, G2 steps 1-11; run only by the single guest-session owner with runtime/lwfc/demo_terminal.py, on the policy development guest (the guest that holds the registered evidence is never touched)",
+  "guest_classes": ["policy-development-guest"],
   "pause_s": 2.0,
   "steps": [
     {"id": "1", "kind": "deploy", "title": "deploy the five registered ELFs to /tmp/lwfc-demo-<session>/ and read them back"},

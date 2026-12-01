@@ -5,7 +5,11 @@ results/lwfc/demo/<session>/, never under a registered run name, so the register
 never cited as results or compared with registered runs. No plant connects: lwfc_gw listens only on the guest's
 loopback interface, the vehicles stay at their home nodes and no motion is claimed.
 
-The guest is the one the owner configuration names; that file is read only by runtime/lwfc/guest.py (Guest). The run
+The guest is the one the owner configuration names; that file is read only by runtime/lwfc/guest.py (Guest). A session
+runs only on the policy development guest: the owner configuration must lie inside its folder lwfc-policy-dev-v1, which
+ties --guest-class to the configuration (the hostname is never read). The guest that holds the native and registered
+evidence is never touched: an owner configuration, SSH identity file or known_hosts file in a folder named loadwise-rover
+or rover-8.0.6-v1 is refused before the guest is contacted, as runtime/scout_image.py refuses those names. The run
 reuses guest.py (Guest.identity, Guest.deploy with its digest round trip, Shell's end-marker protocol, Stream,
 redact, has_address, safe_error), contract.py, and run_shift.run_pids / run_shift.slog2_for_run, the runner's own
 slog2 filter (imported, never run). None of those files is changed.
@@ -38,14 +42,16 @@ clocks are never subtracted. UTC is read at the start and at the end, for the da
 Output, in a new folder (an existing one is refused; a retry takes a new session id):
   session.jsonl   one record per line in arrival order: {host_ns, stream, text, exit}. stream is note (this tool),
                   cmd (a command sent to the guest), out (its output), super (lwfc_super's stdout) or exit;
-  receipt.json    schema loadwise-lwfc-demo/1: purpose, guest class (never the address or hostname), identity, ELF
-                  digests (plan, local, guest read-back), script digest, tool digests, host clock source and
-                  resolution, UTC start and end, every step and every command with its exit code;
+  receipt.json    schema loadwise-lwfc-demo/1: purpose, guest class and where it is configured (never a path, the
+                  address or the hostname), identity, ELF digests (plan, local, guest read-back), script digest, tool
+                  digests, host clock source and resolution, UTC start and end, every step and every command with its
+                  exit code, and what the session leaves on the guest;
   traffic.journal.gz, slog2info.txt (this session's lwfc.<pid> lines only), SHA256SUMS.
 Every guest text passes guest.redact() and is checked with guest.has_address() before it is written.
 
   python -m runtime.lwfc.demo_terminal --dry-run [--script runtime/lwfc/demo/g2-default.json] [--bundle <dir>]
-  python -m runtime.lwfc.demo_terminal --owner-config <operator-local.json> --guest-class registered-evidence-guest
+  python -m runtime.lwfc.demo_terminal --owner-config <lwfc-policy-dev-v1/operator-local.json>
+                                       --guest-class policy-development-guest
                                        [--script <json>] [--bundle build/gcc_ntox86_64/lwfc] [--session <id>]
 Only the orchestrator, the single guest-session owner, runs it against a guest. Python 3.12 standard library only.
 """
@@ -79,11 +85,16 @@ DEFAULT_SCRIPT = ROOT / "runtime/lwfc/demo/g2-default.json"
 OUT_ROOT = ROOT / "results/lwfc/demo"
 SESSION_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,42}")
 REMOTE = re.compile(r"/tmp/lwfc-demo-[a-z0-9][a-z0-9-]{0,42}")
+# The guests a session may run on, each with the folder its owner configuration must lie in.
 GUEST_CLASSES = {
-    "registered-evidence-guest": "the QNX 8.0 guest of the 18 registered LWFC runs (an image without a security policy)",
-    "policy-development-guest": "the separate QNX 8.0 development guest built with mkqnximage --secpol=no for the "
-                                "security-policy work",
+    "policy-development-guest": dict(
+        folder="lwfc-policy-dev-v1",
+        description="the separate QNX 8.0 development guest (hostname loadwise-lwfc-dev) built with mkqnximage "
+                    "--secpol=no for the security-policy work"),
 }
+# The guest that holds the native and registered evidence, by hostname and folder name. runtime/scout_image.py PROTECTED
+# refuses the same names. A demonstration session never touches it: booting it writes its disk.
+PROTECTED = ("loadwise-rover", "rover-8.0.6-v1")
 STREAMS = ("note", "cmd", "out", "super", "exit")
 
 # lwfc_super as the registered runner starts it (contract.SUPER_ARGS + SUPER_BIND_ARGS), bound to the guest's
@@ -183,6 +194,55 @@ def super_command(remote, run_id, security_type=None):
     args = SUPER_ARGS.format(run=run_id, dir=remote, port=contract.UDP_PORT, bind=LOOPBACK, duration=SUPER_DURATION_S)
     exe = ("on -T %s ./%s" % (security_type, contract.SUPER)) if security_type else "./" + contract.SUPER
     return "cd %s && echo LWFC_SUPER_PID $$ && exec %s %s" % (remote, exe, args)
+
+
+# ---- which guest ---------------------------------------------------------------------------------------------------
+def protected_name(path):
+    """The name of the protected evidence guest in a path (resolved, any case), or None."""
+    text = str(Path(path).resolve()).casefold()
+    return next((name for name in PROTECTED if name in text), None)
+
+
+def ssh_files(g):
+    """The SSH identity and known_hosts files of a guest.Guest, read from the options its __init__ built."""
+    found = {}
+    for k, option in enumerate(g.options):
+        if option == "-i" and k + 1 < len(g.options):
+            found["SSH identity file"] = g.options[k + 1]
+        m = re.fullmatch(r'UserKnownHostsFile="(.+)"', option)
+        if m:
+            found["known_hosts file"] = m.group(1).replace("%%", "%")
+    if len(found) != 2:
+        raise Refused("guest.py's SSH options do not name the identity and known_hosts files")
+    return found
+
+
+def check_location(owner_config, guest_class, files=None):
+    """Where the session's guest is configured, checked before any guest contact. The owner configuration and the SSH
+    files it names (files, once guest.Guest has read it) must not lie in a folder of the protected evidence guest, and
+    the owner configuration must lie inside the folder of the declared class's guest: that ties --guest-class to the
+    configuration, because the hostname is never read. Returns what the receipt records: names and yes/no, no path."""
+    if guest_class not in GUEST_CLASSES:
+        raise Refused("unknown guest class %r" % guest_class)
+    folder = GUEST_CLASSES[guest_class]["folder"]
+    for what, path in [("owner configuration", owner_config)] + sorted((files or {}).items()):
+        name = protected_name(path)
+        if name:
+            raise Refused("the %s lies in a folder named %s, the guest that holds the native and registered evidence "
+                          "(runtime/scout_image.py protects it too): a demonstration session never touches that guest"
+                          % (what, name))
+
+    def inside(path):
+        return folder.casefold() in [part.casefold() for part in Path(path).resolve().parent.parts]
+
+    if not inside(owner_config):
+        raise Refused("--guest-class %s needs an owner configuration inside that guest's folder %s"
+                      % (guest_class, folder))
+    out = {"class": guest_class, "guest_folder": folder, "owner_config_in_guest_folder": True}
+    if files is not None:
+        out.update(ssh_key_in_guest_folder=inside(files["SSH identity file"]),
+                   host_key_pin_in_guest_folder=inside(files["known_hosts file"]))
+    return out
 
 
 # ---- the script ----------------------------------------------------------------------------------------------------
@@ -417,7 +477,14 @@ class DemoShell(guest.Shell):
 
 class DemoGuest(guest.Guest):
     """guest.Guest (the owner configuration is read by guest.Guest.__init__) whose one-shot SSH commands and scp copies
-    are written into the session. identity() and deploy() are guest.py's own."""
+    are written into the session. identity() and deploy() are guest.py's own. It is built only from an owner
+    configuration that check_location() accepts for guest_class: the path is checked before the file is read, and the
+    SSH files the file names are checked before anything is sent."""
+
+    def __init__(self, owner_config, guest_class):
+        check_location(owner_config, guest_class)
+        guest.Guest.__init__(self, owner_config)
+        self.location = check_location(owner_config, guest_class, ssh_files(self))
 
     def attach(self, session):
         self.session, self.step, self.created = session, None, set()
@@ -745,6 +812,24 @@ class Demo:
                 notes.append("closing the guest shell failed: " + guest.safe_error(exc))
         return dict(remote_dir_created=created, remote_dir_removed=removed, notes=notes)
 
+    def residue(self, after):
+        """What the session leaves on the guest, for the receipt."""
+        if after["remote_dir_created"] is None:
+            files = "not known: the cleanup failed"
+        elif not after["remote_dir_created"]:
+            files = "nothing: the session did not create its folder %s/" % self.remote
+        else:
+            files = ("the five ELFs and the journal were written into %s/, which was %s. In images made by mkqnximage "
+                     "(default --union=yes) /tmp links to /data/var/tmp on the guest's persistent data partition, "
+                     "which a boot does not clean (var/tmp/keep_files)"
+                     % (self.remote, "removed at the end" if after["remote_dir_removed"] else "NOT removed"))
+        pids = sorted(self.own_pids()) if self.super is not None else []
+        slog2 = ("slogger2 keeps the lwfc.<pid> buffer sets of the session's processes (pids %s) after they exit "
+                 "(run_shift.slog2_for_run); this tool removes none" % ", ".join(map(str, pids)) if pids else
+                 "none: no LWFC process of the session started")
+        return dict(data_partition=files, slog2_buffer_sets=slog2,
+                    not_inspected="the guest's own records of the SSH logins, if it keeps any")
+
 
 # ---- the session ---------------------------------------------------------------------------------------------------
 def preflight(script, bundle, plan_path, out_root, session_id, guest_class):
@@ -787,6 +872,10 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
     """Record one demonstration session through g (a DemoGuest). Returns the receipt; raises Refused before any guest
     contact when the script, the ELFs, the clock or the folder are not acceptable."""
     plan, plan_bytes, want, local, out = preflight(script, bundle, plan_path, out_root, session_id, guest_class)
+    location = getattr(g, "location", None)
+    if stand_in is None and (not location or location.get("class") != guest_class):
+        raise Refused("a session on a guest needs a DemoGuest built from an owner configuration in the %s folder"
+                      % GUEST_CLASSES[guest_class]["folder"])
     pause_s = script.get("pause_s", 0) if pause_s is None else float(pause_s)
     if not 0 <= pause_s <= 30:
         raise Refused("pause must be 0..30 s")
@@ -804,8 +893,12 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
         label="demonstration session on a QNX guest, not registered evidence",
         status="started", error=None, started_utc=utc(), finished_utc=None,
         stand_in=stand_in,
-        guest=dict(**{"class": guest_class}, class_description=GUEST_CLASSES[guest_class],
-                   class_source="declared by the session owner with --guest-class; the hostname is not read",
+        guest=dict(**{"class": guest_class}, class_description=GUEST_CLASSES[guest_class]["description"],
+                   class_source="declared with --guest-class and tied to the owner configuration, which must lie in "
+                                "the guest's folder %s; the hostname is not read" % GUEST_CLASSES[guest_class]["folder"],
+                   location=location,
+                   protected="never touched: the guest that holds the native and registered evidence (%s); an owner "
+                             "configuration or SSH file in a folder of that name is refused" % ", ".join(PROTECTED),
                    identity=None, address="from the owner configuration; not recorded",
                    hostname="not read (uname -n is never run)"),
         plant="none: no plant connects. lwfc_gw listens only on the guest's loopback interface, the vehicles stay at "
@@ -899,7 +992,7 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
                            kill_rule="only lwfc_super (pid from its START line) and the children its SPAWN lines name, "
                                      "each confirmed in pidin before kill -9"),
             remote_dir_created=after["remote_dir_created"], remote_dir_removed=after["remote_dir_removed"],
-            cleanup_notes=after["notes"], slog2=demo.slog2, guest_files=demo.guest_files)
+            cleanup_notes=after["notes"], slog2=demo.slog2, guest_files=demo.guest_files, guest_residue=demo.residue(after))
         files = {p.name: guest.sha256(p) for p in sorted(out.iterdir()) if p.is_file()}
         receipt["files_sha256"] = files
         text = json.dumps(receipt, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
@@ -918,6 +1011,9 @@ def dry_run(script, script_raw, script_path, bundle, plan_path):
     run_id, remote = "demo-" + sid, "/tmp/lwfc-demo-" + sid
     out = ["DRY RUN (nothing is sent to any guest) - %s - %s" % (PURPOSE, rel(script_path)),
            "script %s, sha256 %s; for %s" % (script["id"], sha256_bytes(script_raw), ", ".join(script["guest_classes"])),
+           "guest: the owner configuration must lie inside %s; one in a folder named %s (the guest that holds the "
+           "native and registered evidence) is refused, and so are SSH files there"
+           % (" or ".join(GUEST_CLASSES[c]["folder"] for c in script["guest_classes"]), " or ".join(PROTECTED)),
            "session %s: lwfc_super run id %s, guest folder %s/, output results/lwfc/demo/%s/" % (sid, run_id, remote, sid)]
     try:
         want = json.loads(Path(plan_path).read_bytes())["registered_build"]["elf_sha256"]
@@ -961,10 +1057,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--owner-config", type=Path,
-                        help="operator-local JSON naming the QNX guest, read only by runtime/lwfc/guest.py "
-                             "(the orchestrator, the single guest-session owner, runs this)")
+                        help="operator-local JSON naming the QNX guest, read only by runtime/lwfc/guest.py; it must lie "
+                             "inside the guest's folder (the orchestrator, the single guest-session owner, runs this)")
     target.add_argument("--dry-run", action="store_true", help="print the steps and the guest commands; contacts no guest")
-    parser.add_argument("--guest-class", choices=sorted(GUEST_CLASSES), help="which guest the owner configuration names")
+    parser.add_argument("--guest-class", choices=sorted(GUEST_CLASSES),
+                        help="which guest the owner configuration names: " + "; ".join(
+                            "%s (folder %s)" % (c, v["folder"]) for c, v in sorted(GUEST_CLASSES.items())))
     parser.add_argument("--script", type=Path, default=DEFAULT_SCRIPT)
     parser.add_argument("--bundle", type=Path, default=BUNDLE, help="folder with the five registered QNX ELFs")
     parser.add_argument("--session", help="session id (default: <script session_prefix>-<UTC stamp>)")
@@ -979,8 +1077,9 @@ def main(argv=None):
             parser.error("--guest-class is required with --owner-config")
         session_id = args.session or "%s-%s" % (script["session_prefix"], stamp())
         # Checked before the owner configuration is even read: a refused session contacts nothing.
+        check_location(args.owner_config, args.guest_class)
         preflight(script, args.bundle, PLAN, OUT_ROOT, session_id, args.guest_class)
-        g = DemoGuest(args.owner_config)
+        g = DemoGuest(args.owner_config, args.guest_class)
         receipt = record(g, script, raw, args.script, bundle=args.bundle, plan_path=PLAN, out_root=OUT_ROOT,
                          session_id=session_id, guest_class=args.guest_class, pause_s=args.pause_s)
     except Refused as exc:
