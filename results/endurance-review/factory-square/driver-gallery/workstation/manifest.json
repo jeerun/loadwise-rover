@@ -7,9 +7,33 @@
       "bytes": 2440,
       "sha256": "f87664c8b0a875115fd9261dcc413ff7268ba20524b6f1b975f7941e35a4f67a"
     },
+    "include/lwfc/cells.hpp": {
+      "bytes": 21485,
+      "sha256": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2"
+    },
+    "include/lwfc/journal.hpp": {
+      "bytes": 3205,
+      "sha256": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b"
+    },
+    "include/lwfc/qnx/qnx.hpp": {
+      "bytes": 18412,
+      "sha256": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
+    },
+    "include/lwfc/traffic.hpp": {
+      "bytes": 95571,
+      "sha256": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
+    },
     "index.html": {
       "bytes": 1216,
       "sha256": "fabb5ede8891763073ea733b9f8c59a7479a8798db5151808b652b720463653a"
+    },
+    "operator_ui/check_factory_control.mjs": {
+      "bytes": 38415,
+      "sha256": "946e2eda7d137cfc1d37caaf6dd2281621dde0f3053c33134241ed9c272a673c"
+    },
+    "operator_ui/export_factory_control.py": {
+      "bytes": 30162,
+      "sha256": "3ecfb341e07356387449db9aea7c875d7071abe1af4b0026d88d1b788bc32dd4"
     },
     "results/endurance-review/factory-square/drive-plates/dock-depth.png": {
       "bytes": 172386,
@@ -56,24 +80,24 @@
       "sha256": "b8201412114172c44bbdbc09b0f2c1be75a1013abe6a7fca115e1f2fecbf8255"
     },
     "results/endurance-review/factory-square/driver-gallery/front-preview.jpg": {
-      "bytes": 51738,
-      "sha256": "3d7a07c5381e4b5bb94ab864ad0cec8e33f35890e5aea951e50023a035a113bb"
+      "bytes": 51612,
+      "sha256": "c60194b93a99222493b3d15621e62feb238128836f20a479c5a4654511ed543b"
     },
     "results/endurance-review/factory-square/driver-gallery/front.jpg": {
-      "bytes": 470054,
-      "sha256": "cc9036dd63e17888bbc5957d613995c65eaca32a7e14dceae8d50441671868b7"
+      "bytes": 470375,
+      "sha256": "126b4b6175215ba198399eac73989ec196f3adb3e417886fa5d4fced866dcea3"
     },
     "results/endurance-review/factory-square/driver-gallery/onboard-drive.mp4": {
-      "bytes": 3878997,
-      "sha256": "ad129d11a794c51fd1c5c7391237c44c23377125f6044b3a7d7712850be69644"
+      "bytes": 3893435,
+      "sha256": "4d2bd3fa1ed81323560544544a409ef68fcf7306e639b0ff391013b289fb154c"
     },
     "results/endurance-review/factory-square/driver-gallery/rear-preview.jpg": {
-      "bytes": 71061,
-      "sha256": "9b6917d23681ec7874a43a64f42f001123b99b180a225a6a4fe13ba4af1b324b"
+      "bytes": 71057,
+      "sha256": "8e4c33ee7bb99eda802b4aa37ae1983fbf859c1b2bb4eb0aad3ff07acf9733cf"
     },
     "results/endurance-review/factory-square/driver-gallery/rear.jpg": {
-      "bytes": 602627,
-      "sha256": "786dc0d97871c9e679e91649df6feab47235baf141aa2d3a810826a5e4d3da5b"
+      "bytes": 599765,
+      "sha256": "e06de55182c30138a2803b04a121ae2d72b750619970579d02606ef4cb5df3dd"
     },
     "results/endurance-review/factory-square/driver-gallery/reverse-angle.jpg": {
       "bytes": 1915091,
@@ -1099,9 +1123,129 @@
       "bytes": 33994,
       "sha256": "6cd3173aff4ac214985f0f96d4fca96485624b65cbd7c2852f8d1e3c99769fc5"
     },
+    "results/lwfc/plan.json": {
+      "bytes": 23554,
+      "sha256": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779"
+    },
+    "results/lwfc/shift-a-20261201t124203z/actions.ndjson": {
+      "bytes": 6292,
+      "sha256": "1a5dcd9ed28983220457e59604def4a9da949ca0a23d5c6069bf1e7b91eb22c9"
+    },
+    "results/lwfc/shift-a-20261201t124203z/check.json": {
+      "bytes": 10412,
+      "sha256": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz": {
+      "bytes": 856899,
+      "sha256": "d1d500df8a05d318a518cbd3ef4a485004d74deb6cb982e1e94985cb0f71ab2b"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/pidin-info.txt": {
+      "bytes": 211,
+      "sha256": "1572e17beb549498723d1aed87df17a7b11caa1cc18cacaf74f3d090c191e18e"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json": {
+      "bytes": 6057,
+      "sha256": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/slog2info.txt": {
+      "bytes": 12982,
+      "sha256": "806852a14bfb242899b765d178791cd385e68ffb975a9a80e7c919f3bd8af8a8"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-boot.txt": {
+      "bytes": 12097,
+      "sha256": "1bbe1e2604d975878bcdd15ad1213f5125ffa7c06caaf995ad484183da1295dc"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-end.txt": {
+      "bytes": 13040,
+      "sha256": "dc1edd250bb06296e364b4bd56675115672994a28f9b7ca4e7b8b480036d9e49"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t000500.txt": {
+      "bytes": 12198,
+      "sha256": "8ee26559d3eea67c58e53e2afd43449b388d65cceda29f08cbb2b5b43b6b7da2"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t060000.txt": {
+      "bytes": 12990,
+      "sha256": "8c1ffb56e105ae5345280874209b607fea455df251e57f35d00f806a9601164b"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt": {
+      "bytes": 13403,
+      "sha256": "81d0302fc76af260e33ea360ffb72439cebdac795e8ce52d4ce736fa38101bbc"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t300000.txt": {
+      "bytes": 13157,
+      "sha256": "f709a29fdaf895c3fe636882c673f28ddfebe28b8564fb8d87418cb03c70427d"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/snapshot-t595000.txt": {
+      "bytes": 13033,
+      "sha256": "0ca42c60b68faf13be23bdcd1ddfc5992e3784bd08b398211ca1f1963ce52b05"
+    },
+    "results/lwfc/shift-a-20261201t124203z/controller/super.ndjson": {
+      "bytes": 140044,
+      "sha256": "d1418f94177a437dcef77df577672a0b9dea999324c0610cf2943fcf2bce89ce"
+    },
+    "results/lwfc/shift-a-20261201t124203z/frames.ndjson.gz": {
+      "bytes": 1110033,
+      "sha256": "1fd18652bdd72b6d92d7925892a3aa9df6db19319edb1f475446b114c6296b4c"
+    },
+    "results/lwfc/shift-a-20261201t124203z/host-load.ndjson": {
+      "bytes": 20728,
+      "sha256": "cd479a2c22e90038a59d4ba26c1d60f9f1fd86554ef3886bd0425e4e7e0a0d56"
+    },
+    "results/lwfc/shift-a-20261201t124203z/plant.ndjson.gz": {
+      "bytes": 486301,
+      "sha256": "f35a8188894a2ed566bd50f4c66b5863496947ae2fdcb3ee9bb9520f1ee3b5d9"
+    },
+    "results/lwfc/shift-a-20261201t124203z/run.json": {
+      "bytes": 8243,
+      "sha256": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b"
+    },
+    "results/lwfc/shift-a-20261201t124203z/shift.json": {
+      "bytes": 4239,
+      "sha256": "5962d3c9675a4b8dc9ac005c07fc9b2f22ede2b192e02d3eb0f8f9ba9de499ba"
+    },
+    "runtime/lwfc/README.md": {
+      "bytes": 88425,
+      "sha256": "5b429526cc492d406e2d3b2864e07327d10eb4096608bf8e56f59d3a2c985fd9"
+    },
+    "runtime/lwfc/check_lwfc.py": {
+      "bytes": 75335,
+      "sha256": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6"
+    },
+    "runtime/lwfc/lwfc_cell.cpp": {
+      "bytes": 14155,
+      "sha256": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de"
+    },
+    "runtime/lwfc/lwfc_gw.cpp": {
+      "bytes": 12219,
+      "sha256": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81"
+    },
+    "runtime/lwfc/lwfc_statusd.cpp": {
+      "bytes": 13037,
+      "sha256": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
+    },
+    "runtime/lwfc/lwfc_super.cpp": {
+      "bytes": 21413,
+      "sha256": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
+    },
+    "runtime/lwfc/lwfc_traffic.cpp": {
+      "bytes": 19314,
+      "sha256": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
+    },
+    "runtime/lwfc/plant.py": {
+      "bytes": 41305,
+      "sha256": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130"
+    },
+    "runtime/lwfc/run_shift.py": {
+      "bytes": 42055,
+      "sha256": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
+    },
     "showroom.html": {
       "bytes": 47047,
       "sha256": "0bb9f29be5f56b090f6fb0967f5523497e28de2da858608b3c2726c52c6577b8"
+    },
+    "submission/Factory-Control.html": {
+      "bytes": 1713527,
+      "sha256": "66cb7d3228d4a40645c72fc6857aa2caa85fb33ba01e54f34ea7baf82d1dee2f"
     },
     "submission/Factory-Photographs.html": {
       "bytes": 16990,
@@ -1112,12 +1256,12 @@
       "sha256": "416780cc9f82f01a270a6d56f322d87345a00b471811234a04370163da8c293c"
     },
     "submission/Fleet-Dispatch.html": {
-      "bytes": 4660,
-      "sha256": "9c36cbe4d65bb865cc0d496f701d539d918ce7f3104cf3428bc427a445fd113c"
+      "bytes": 5455,
+      "sha256": "fa7dfab11eed0d7fe53c162c938ff6b1491f3fb8209a7c3a85c71ee81dd40f3d"
     },
     "submission/Fleet-Orders.html": {
-      "bytes": 195142,
-      "sha256": "4a487f1a3d413f4619a18ce18f571256b75ba18846c5690160d825e901073aa2"
+      "bytes": 196145,
+      "sha256": "1e18c892ebc31386132ebf471b643ebf1345107a741b82456a7ec8a59b05fdb9"
     },
     "submission/Forklift-Replay.html": {
       "bytes": 6328,
@@ -1164,8 +1308,8 @@
       "sha256": "bc66e75e35bed4db939bef7a8056a61d3bd24c3638490ceae8a1c788390d8718"
     },
     "submission/QNX-Coverage.html": {
-      "bytes": 440357,
-      "sha256": "b840c0d065a8aeded1f7c2a310b2643eafbcea5385930ff22fd1dcf7d8743a60"
+      "bytes": 443758,
+      "sha256": "6d27e4d758aaaaf05bb6a42b4e5a21dc264bde657f051f699faf60bc7b2b9522"
     },
     "submission/Roller-Commands.html": {
       "bytes": 138414,
@@ -1258,10 +1402,10 @@
   "rail_camera_sha256": "36adb8cf0d97c80f9d5237eeb12d89cc3cffbe5350c190c1309bef996cca0696",
   "ground_camera_sha256": "3f0e743c923b47d301b077d935382a02c918ae1dd3328cc644c1b783643ece2e",
   "ground_guide_sha256": "ee989253aa0bf9778042a27c3714cf2b54ce1ee6e51e881081f4986d56cb24ee",
-  "fleet_operations_sha256": "9c36cbe4d65bb865cc0d496f701d539d918ce7f3104cf3428bc427a445fd113c",
+  "fleet_operations_sha256": "fa7dfab11eed0d7fe53c162c938ff6b1491f3fb8209a7c3a85c71ee81dd40f3d",
   "pallet_fleet_sha256": "5f81b6358554a6404dc9218ae35805a5bacf5ccf142411bfb5bce814aaeae554",
   "pallet_rack_camera_sha256": "4eba6dfb196400100ffabaa6d9ac2873d19bff31ab3b64da190a717c3abbb326",
-  "fleet_orders_application_sha256": "d07bbf6a4e8b100102851eff989f1b5f6748313f5acdaa0b0e729edaaa264e8f",
+  "fleet_orders_application_sha256": "0732194bd180c704a5c5f76ed392c6d37500018934a2af34fee32044515a6af9",
   "fleet_dispatch_application_sha256": "2d69b55e2e89324257c4273cb2bb451b6b33b61bdcec07267c99a3466d7a1655",
   "onboard_optics_sha256": "ba1565ee18c75d043e89551b9c9cac14d3fe2659b41eeebe390814b4d95d8220"
 }
