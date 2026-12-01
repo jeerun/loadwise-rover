@@ -1,11 +1,11 @@
 {
  "schema": "loadwise-factory-control-browser/1",
  "scope": "Offline browser check of submission/Factory-Control.html over file:// with http, https, ws and wss blocked. Expected values are derived from the run folder's raw files by this script, independently of the exporter. It exercises browser JavaScript and layout only; no QNX code runs here.",
- "started_utc": "2026-12-01T13:55:58.294Z",
+ "started_utc": "2026-12-01T15:10:35.011Z",
  "page": {
   "path": "submission/Factory-Control.html",
-  "bytes": 1713527,
-  "sha256": "66cb7d3228d4a40645c72fc6857aa2caa85fb33ba01e54f34ea7baf82d1dee2f"
+  "bytes": 1715555,
+  "sha256": "28cb5a4be32241ee4399afaebfaefcf3e11412807e465667f52c387bc37e6d53"
  },
  "run": {
   "folder": "results/lwfc/shift-a-20261201t124203z",
@@ -222,99 +222,120 @@
     {
      "path": "runtime/lwfc/lwfc_super.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88",
      "recorded": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
     },
     {
      "path": "runtime/lwfc/lwfc_traffic.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0",
      "recorded": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
     },
     {
      "path": "runtime/lwfc/lwfc_cell.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de",
      "recorded": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de"
     },
     {
      "path": "runtime/lwfc/lwfc_gw.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81",
      "recorded": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81"
     },
     {
      "path": "runtime/lwfc/lwfc_statusd.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6",
      "recorded": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
     },
     {
      "path": "include/lwfc/traffic.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
      "recorded": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
     },
     {
      "path": "include/lwfc/cells.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
      "recorded": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2"
     },
     {
      "path": "include/lwfc/journal.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
      "recorded": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b"
     },
     {
      "path": "include/lwfc/qnx/qnx.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f",
      "recorded": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
     },
     {
      "path": "runtime/lwfc/plant.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
      "recorded": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130"
     },
     {
      "path": "runtime/lwfc/run_shift.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7",
      "recorded": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
     },
     {
      "path": "runtime/lwfc/check_lwfc.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6",
      "recorded": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6"
     },
     {
      "path": "runtime/lwfc/README.md",
      "status": "unrecorded",
+     "group": "tree",
      "sha256_lf": "5b429526cc492d406e2d3b2864e07327d10eb4096608bf8e56f59d3a2c985fd9",
      "recorded": null
     },
     {
      "path": "results/lwfc/plan.json",
      "status": "unrecorded",
+     "group": "plan",
      "sha256_lf": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779",
      "recorded": null
     },
     {
      "path": "operator_ui/export_factory_control.py",
      "status": "unrecorded",
-     "sha256_lf": "3ecfb341e07356387449db9aea7c875d7071abe1af4b0026d88d1b788bc32dd4",
+     "group": "tree",
+     "sha256_lf": "8388a41ef95c4c06a701866557eaf5a027cf346ec00cb896303f1196a58f8866",
      "recorded": null
     },
     {
      "path": "operator_ui/check_factory_control.mjs",
      "status": "unrecorded",
-     "sha256_lf": "9581bf80d57bfdb19031e1d82c7eaaddda8fda832b70db63dd70d0977613f663",
+     "group": "tree",
+     "sha256_lf": "0aa68bd46987da984d16bb28648b8243e7cb0a94910fe3ad25cd7909ee3a095a",
      "recorded": null
     }
+   ],
+   "source_note": "Programs and headers: identical to the registered build, release/rc2 8a62ad5 (each equals the run's build receipt, controller/qnx-build.json). Host scripts: as run (each equals run.json sources_sha256_lf); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it. plan.json: as registered (its registration time, the shift digest and the five ELF digests are the ones this run's check.json and build receipt confirm). Page tools and notes: this tree, not part of the run. Each program shows the SHA-256 of the ELF that ran (run.json).",
+   "source_lines": [
+    "Sources: programs and headers identical to the registered build, release/rc2 8a62ad5 (by the run's build receipt); each program's ELF SHA-256 is from run.json.",
+    "Sources: as run (run.json); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it."
    ],
    "terminal": {
     "snapshot": "controller/snapshot-t060000.txt",
@@ -336,13 +357,13 @@
     "incident_link_ns": 131101715600,
     "first_incident_ns": 131101715600,
     "played_from_ns": 240000000000,
-    "paused_at_ns": 254974000000,
+    "paused_at_ns": 255081000000,
     "rate": 10
    },
    "screenshot": {
     "file": "factory-control-desktop.jpg",
-    "sha256": "49d5b7d47326d59a5026802f4347d9bab6c98cb5342ed3f97958c0e5040e3171",
-    "bytes": 236007,
+    "sha256": "e932e7a50ee7d8c99aa3daba3140f2a6370dc79a19d16f8185261ba61c3ef036",
+    "bytes": 235745,
     "at_ns": 131101715600
    }
   },
@@ -386,99 +407,120 @@
     {
      "path": "runtime/lwfc/lwfc_super.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88",
      "recorded": "a7d8229f885872708e76f5edeedc044be87d6c9f0a9aaf7a7478418d00666f88"
     },
     {
      "path": "runtime/lwfc/lwfc_traffic.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0",
      "recorded": "eb4fb7efd2c7e8ba51416ae54cfdae4618cf8343121d5dc31bb7e87ce686e9c0"
     },
     {
      "path": "runtime/lwfc/lwfc_cell.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de",
      "recorded": "ffdea446d7c5333b32213b8a1c89fe85161f32cbcfeb10c8bf1e7f4c499ac7de"
     },
     {
      "path": "runtime/lwfc/lwfc_gw.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81",
      "recorded": "88cd775aacfbbf6439748e4eeaa91237b1e7267b87ec6e4207ae58e21f58fb81"
     },
     {
      "path": "runtime/lwfc/lwfc_statusd.cpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6",
      "recorded": "a63e5b57e8fb39ca941772eeb2ce89245cb01effddfb9695b028996511c926f6"
     },
     {
      "path": "include/lwfc/traffic.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
      "recorded": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35"
     },
     {
      "path": "include/lwfc/cells.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
      "recorded": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2"
     },
     {
      "path": "include/lwfc/journal.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
      "recorded": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b"
     },
     {
      "path": "include/lwfc/qnx/qnx.hpp",
      "status": "equals",
+     "group": "build",
      "sha256_lf": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f",
      "recorded": "bbc726918471eab406bc69ad1436e49bab6da8b5526da4f9624153e2a20cdf5f"
     },
     {
      "path": "runtime/lwfc/plant.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
      "recorded": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130"
     },
     {
      "path": "runtime/lwfc/run_shift.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7",
      "recorded": "5143e8be1956b9957aba63104f8c0cb047898bd3d016c095e5b6f96ecfd81fd7"
     },
     {
      "path": "runtime/lwfc/check_lwfc.py",
      "status": "equals",
+     "group": "run",
      "sha256_lf": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6",
      "recorded": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6"
     },
     {
      "path": "runtime/lwfc/README.md",
      "status": "unrecorded",
+     "group": "tree",
      "sha256_lf": "5b429526cc492d406e2d3b2864e07327d10eb4096608bf8e56f59d3a2c985fd9",
      "recorded": null
     },
     {
      "path": "results/lwfc/plan.json",
      "status": "unrecorded",
+     "group": "plan",
      "sha256_lf": "7a47c4cd81de82d42a86fded68a23522467add035d0b3ce069e139666d780779",
      "recorded": null
     },
     {
      "path": "operator_ui/export_factory_control.py",
      "status": "unrecorded",
-     "sha256_lf": "3ecfb341e07356387449db9aea7c875d7071abe1af4b0026d88d1b788bc32dd4",
+     "group": "tree",
+     "sha256_lf": "8388a41ef95c4c06a701866557eaf5a027cf346ec00cb896303f1196a58f8866",
      "recorded": null
     },
     {
      "path": "operator_ui/check_factory_control.mjs",
      "status": "unrecorded",
-     "sha256_lf": "9581bf80d57bfdb19031e1d82c7eaaddda8fda832b70db63dd70d0977613f663",
+     "group": "tree",
+     "sha256_lf": "0aa68bd46987da984d16bb28648b8243e7cb0a94910fe3ad25cd7909ee3a095a",
      "recorded": null
     }
+   ],
+   "source_note": "Programs and headers: identical to the registered build, release/rc2 8a62ad5 (each equals the run's build receipt, controller/qnx-build.json). Host scripts: as run (each equals run.json sources_sha256_lf); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it. plan.json: as registered (its registration time, the shift digest and the five ELF digests are the ones this run's check.json and build receipt confirm). Page tools and notes: this tree, not part of the run. Each program shows the SHA-256 of the ELF that ran (run.json).",
+   "source_lines": [
+    "Sources: programs and headers identical to the registered build, release/rc2 8a62ad5 (by the run's build receipt); each program's ELF SHA-256 is from run.json.",
+    "Sources: as run (run.json); run_shift.py includes 20e7fbd, the runner's host-clock record, committed after registration: registered batch 1 ran the copy before it."
    ],
    "terminal": {
     "snapshot": "controller/snapshot-t060000.txt",
@@ -500,7 +542,7 @@
     "incident_link_ns": 131101715600,
     "first_incident_ns": 131101715600,
     "played_from_ns": 240000000000,
-    "paused_at_ns": 254975000000,
+    "paused_at_ns": 255049000000,
     "rate": 10
    },
    "screenshot": {
@@ -513,5 +555,5 @@
  },
  "failures": [],
  "browser": "Chrome/158.0.8127.38",
- "finished_utc": "2026-12-01T13:56:08.528Z"
+ "finished_utc": "2026-12-01T15:10:45.109Z"
 }
