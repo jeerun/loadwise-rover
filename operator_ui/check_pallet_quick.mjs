@@ -338,11 +338,13 @@ async function verify(record) {
       assert.equal(sha(Buffer.concat([signed.subarray(0,end),extension,signed.subarray(end)])),appHash,
         release ? "The recorded base, hooks and controls must reproduce the published map"
           : "The recorded base, hooks and controls must reproduce the entire current map");
-      const template = (await readFile(source("operator_ui/static/fleet_orders_online.html"), "utf8")).replaceAll("\r\n","\n");
+      // The loader template is versioned: the chatgpt-site release served the loader of November 27, kept byte for byte.
+      const templateFile = release?.id === "chatgpt-site" ? "operator_ui/static/fleet_orders_online-20261127.html" : "operator_ui/static/fleet_orders_online.html";
+      const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
       const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
-        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded);
+        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length));
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
