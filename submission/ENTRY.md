@@ -57,6 +57,7 @@ Across all 18 registered runs, 88 of 88 orders were done. The checker found 0 le
   - the [journal](../results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz) fetched from the guest.
 
   The checker's verdict is in [`check.json`](../results/lwfc/shift-a-20261201t124203z/check.json).
+
 The project's other QNX work, including the motion governor, the two-carrier aisle arbiter and the scout, is in the two collapsed sections at the end of this entry.
 
 ### Host-side tests (host build, simulated time; not QNX evidence)
