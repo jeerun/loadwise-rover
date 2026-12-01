@@ -117,6 +117,7 @@ PROBE_COMMANDS = (re.compile(r"on -T [a-z][a-z0-9_]{0,62} cat /dev/lwfc/(?:fleet
 NEVER = re.compile(r"\buname\s+-\w*[an]|\bhostname\b|\bifconfig\b|\bnetstat\b|\bsockstat\b|\bip\s+addr|\broute\b|\barp\b|"
                    r"\bpidin\b.*\bfds?\b|run_shift|\bssh\b|\bscp\b|\bslay\b|\bkillall\b|\bshutdown\b|\breboot\b|"
                    r"\bsecpolpush\b|\bdhcp")
+REMOVE = "rm -rf %s && echo removed"  # only for the folder this session created
 MARKER = re.compile(r"__LWFC_DONE_([0-9]+) ?(.*)")
 LWFC1 = re.compile(r"LWFC1 (SUPER|TRAFFIC|CELL|GW|STATUSD) ([0-9]+) ([A-Z_]+) (\S+) ([0-9]+)(?: (\S*))?")
 PIDIN_ROW = re.compile(r"\s*([0-9]+)\s+([0-9]+)\s+(\S+)\s+([0-9]+)([a-z])\s+(\S+).*")
@@ -194,6 +195,17 @@ def super_command(remote, run_id, security_type=None):
     args = SUPER_ARGS.format(run=run_id, dir=remote, port=contract.UDP_PORT, bind=LOOPBACK, duration=SUPER_DURATION_S)
     exe = ("on -T %s ./%s" % (security_type, contract.SUPER)) if security_type else "./" + contract.SUPER
     return "cd %s && echo LWFC_SUPER_PID $$ && exec %s %s" % (remote, exe, args)
+
+
+def session_commands(session_id, script):
+    """The run id, the guest folder and every guest command that carries the session id, as this tool and
+    guest.deploy() send them."""
+    run_id = "demo-" + session_id
+    remote = contract.REMOTE_DIR.format(run=run_id)
+    start = next(s for s in script["steps"] if s["kind"] == "start_super")
+    return run_id, remote, ["umask 077 && mkdir " + remote,
+                            "chmod 700 " + " ".join(remote + "/" + n for n in contract.QNX_BINARIES),
+                            super_command(remote, run_id, start.get("type")), "ls -1 " + remote, REMOVE % remote]
 
 
 # ---- which guest ---------------------------------------------------------------------------------------------------
@@ -800,7 +812,7 @@ class Demo:
         removed = False
         if created and REMOTE.fullmatch(self.remote):
             try:
-                r = self.ensure_shell().run("rm -rf %s && echo removed" % self.remote, step="cleanup")
+                r = self.ensure_shell().run(REMOVE % self.remote, step="cleanup")
                 removed = r.get("exit") == 0
             except Exception as exc:
                 notes.append("removing %s failed: %s" % (self.remote, guest.safe_error(exc)))
@@ -843,6 +855,15 @@ def preflight(script, bundle, plan_path, out_root, session_id, guest_class):
         raise Refused("script %s is for %s, not %s" % (script["id"], ", ".join(script["guest_classes"]), guest_class))
     if not SESSION_ID.fullmatch(session_id or ""):
         raise Refused("session id must be lower-case letters, digits and '-' (at most 43)")
+    _, remote, commands = session_commands(session_id, script)
+    if not REMOTE.fullmatch(remote):
+        raise Refused("unexpected guest folder " + remote)
+    for command in commands:
+        try:
+            guard(command)
+        except Refused:
+            raise Refused("session id %r would put a word this tool never sends into a guest command (%s); choose "
+                          "another id" % (session_id, clean(command))) from None
     plan_bytes = Path(plan_path).read_bytes()
     plan = json.loads(plan_bytes)
     want = (plan.get("registered_build") or {}).get("elf_sha256") or {}
@@ -879,10 +900,7 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
     pause_s = script.get("pause_s", 0) if pause_s is None else float(pause_s)
     if not 0 <= pause_s <= 30:
         raise Refused("pause must be 0..30 s")
-    run_id = "demo-" + session_id
-    remote = contract.REMOTE_DIR.format(run=run_id)
-    if not REMOTE.fullmatch(remote):
-        raise Refused("unexpected guest folder " + remote)
+    run_id, remote, _ = session_commands(session_id, script)  # checked by preflight()
     out.mkdir(parents=True)  # never exist_ok: a concurrent session with the same id is refused here
     session = Session(out / "session.jsonl")
     g.attach(session)
@@ -1049,7 +1067,7 @@ def dry_run(script, script_raw, script_path, bundle, plan_path):
             lines = [("shell", "slog2info    (output not shown; this session's lwfc.<pid> lines kept)"),
                      ("shell", "ls -1 " + remote), ("scp", "%s/%s to the host" % (remote, contract.JOURNAL))]
         out += ["    %-6s %s" % (via, text) for via, text in lines]
-    out.append("cleanup: shell  rm -rf %s && echo removed    (only the folder this session created)" % remote)
+    out.append("cleanup: shell  %s    (only the folder this session created)" % (REMOVE % remote))
     return "\n".join(out)
 
 

@@ -348,6 +348,26 @@ class Refusals(unittest.TestCase):
         self.assertEqual(stand_in_log(state), [])
         self.assertFalse((self.base / "demo").exists())
 
+    def test_a_session_id_with_a_word_never_sent_is_refused_before_any_guest_contact(self):
+        bundle, plan, state = fixture(self.base)
+        for sid in ("g2-route", "g2-ssh", "g2-arp-1", "g2-dhcpd", "g2-hostname", "g2-slay", "g2-reboot"):
+            with self.assertRaises(demo_terminal.Refused) as ctx:
+                record(self.base, bundle, plan, state, session_id=sid)
+            self.assertIn("would put a word this tool never sends into a guest command", str(ctx.exception))
+        self.assertEqual(stand_in_log(state), [])
+        self.assertFalse((self.base / "demo").exists())
+
+    def test_guard_refuses_every_word_never_sent(self):
+        for bad in ("uname -n", "uname -a", "uname -sn", "hostname", "ifconfig", "netstat -rn", "sockstat", "ip addr",
+                    "route show", "arp -a", "pidin fds", "pidin -p 1 fd", "python runtime/lwfc/run_shift.py", "ssh x",
+                    "scp a b", "slay lwfc_traffic", "killall lwfc_cell", "shutdown", "reboot", "secpolpush", "dhcpcd",
+                    "echo a\nuname -n", "echo a\runame -n", "echo é"):
+            with self.assertRaises(demo_terminal.Refused, msg=bad):
+                demo_terminal.guard(bad)
+        for good in (demo_terminal.PIDIN, demo_terminal.PIDIN_TYPES, "uname -sr", "kill -9 900123", "slog2info",
+                     demo_terminal.REMOVE % "/tmp/lwfc-demo-g2-x", "on -T lwfc_probe_t cat /dev/lwfc/fleet"):
+            demo_terminal.guard(good)
+
     def test_a_missing_elf_is_refused(self):
         bundle, plan, state = fixture(self.base)
         (bundle / "lwfc_statusd").unlink()
