@@ -81,5 +81,5 @@ the deployed commit checked out, `SITE=https://<owner>.github.io/loadwise-rover/
 
 The record holds one release, `chatgpt-site`, and the hosted site is stale. The newest online receipts were
 recorded on 2026-11-27 and bind Fleet-Orders.html `a5a9f346…`, revision `9211cd06cae1`. The checkout's
-Fleet-Orders.html is the factory control room (`d07bbf6a…`), which no online receipt has observed, so
+Fleet-Orders.html is the factory control room (`d07bbf6a…` on November 28, `0732194b…` since December 1), which no online receipt has observed, so
 `--require-current` fails. No GitHub Pages deployment exists yet.
