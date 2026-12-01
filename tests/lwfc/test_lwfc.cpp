@@ -10,6 +10,7 @@
 #include <fstream>
 #include <functional>
 #include <iostream>
+#include <map>
 #include <memory>
 #include <random>
 #include <set>
@@ -381,20 +382,31 @@ struct Scenario {
     Ms end_ms = 900000;
     Ms stall_ms = 180000;                          // no order completed for this long: reported as a deadlock
     bool record_inputs = false;                    // journal I records for the bit-for-bit replay test
-    bool tolerate_door_fault = false;              // the scenario injects a door fault under a gate lease
+    bool tolerate_cell_faults = false;             // the scenario injects cell faults or cell restarts under a guarded lease
     std::vector<std::pair<std::string, std::string>> start_at;  // vehicle id -> start node (default: its home)
     std::function<void(Ms, Core&, sim::Plant&)> probe;
+    // A breach the scenario caused (it moved a vehicle without a permit): may_breach(vehicle, reason) says whether that
+    // breach of that vehicle is expected. Any other breach is a violation. While a vehicle is breached or re-syncing, a
+    // trusted vehicle may hold a zone conflicting with its zones only under a STOP permit.
+    std::function<bool(int, const std::string&)> may_breach;
+    bool quiet = false;                            // no fleet dump when the scenario ends incomplete
+    int watchdog_ms = -1, livelock_ms = -1;        // >= 0: override the traffic manager's progress watchdog (recovery stress)
 };
 
 struct Result {
-    bool all_done = false;
+    bool all_done = false, stalled = false;
     Ms done_ms = -1, max_gap = 0;  // max_gap: the longest time without an order completing (simulated ms)
+    // max_still: the longest time with an assigned order pending, no ESTOP in force, no vehicle changing its physical
+    // zone in the plant and no pick or place recorded (simulated ms; plant-side measure, independent of the watchdog).
+    Ms max_still = 0;
     int violations = 0, done = 0, orders = 0, door_crossings = 0, conveyor_picks = 0, lift_places = 0, lift_up = 0, hard_stops = 0;
     std::set<int> vehicles_used;
     std::vector<std::string> journal;
     std::string first_violation;
     double min_separation = 1e9;
     std::uint64_t drops = 0;
+    std::vector<int> final_zone;          // plant physical zone of each vehicle at the end
+    std::vector<std::string> final_reason; // permit reason of each vehicle at the end
 };
 
 static int count_records(const std::vector<std::string>& journal, const std::string& type, const std::string& station = "") {
@@ -410,6 +422,8 @@ static Result run(const Scenario& sc) {
     Result res;
     TrafficConfig cfg;
     cfg.record_inputs = sc.record_inputs;
+    if (sc.watchdog_ms >= 0) cfg.watchdog_ms = sc.watchdog_ms;
+    if (sc.livelock_ms >= 0) cfg.livelock_ms = sc.livelock_ms;
     auto core = std::make_unique<Core>("lwfc-sim", 0, cfg);
     core->start(0);
     sim::Plant plant(core.get());
@@ -422,13 +436,15 @@ static Result run(const Scenario& sc) {
         if (guarded(kDoor, e)) gate = e;
     std::vector<int> last_zone(V, -1);
     std::uint64_t last_tick = 0;
-    Ms last_progress = 0;
+    Ms last_progress = 0, last_move = 0;
+    std::size_t journal_seen = 0;
     int last_done = 0;
     auto violate = [&](Ms now, const std::string& what) {
         if (!res.violations) res.first_violation = "t=" + std::to_string(now) + " " + what;
         ++res.violations;
     };
     const Geometry& g = geometry();
+    auto trusted = [](const Traffic::Vehicle& v) { return v.synced && !v.breach; };
     for (Ms now = sim::kStepMs; now <= sc.end_ms; now += sim::kStepMs) {
         if (sc.restart_at >= 0 && now == sc.restart_at) {
             auto lines = plant.journal();
@@ -458,12 +474,27 @@ static Result run(const Scenario& sc) {
         // ---- invariants -------------------------------------------------------------------------------------------
         const Traffic& t = core->traffic();
         for (int i = 0; i < V; ++i)
-            for (int j = i + 1; j < V; ++j)
-                for (int zi : t.vehicle(i).zones)
-                    for (int zj : t.vehicle(j).zones)
+            for (int j = i + 1; j < V; ++j) {
+                const auto &vi = t.vehicle(i), &vj = t.vehicle(j);
+                // Two trusted leases never conflict. Against an untrusted vehicle's zones (an injected breach, or its
+                // re-sync after RESUME) only a STOPped trusted vehicle may hold a conflicting zone.
+                if (!trusted(vi) && !trusted(vj)) continue;
+                if (!trusted(vi) || !trusted(vj)) {
+                    const int u = trusted(vi) ? i : j;
+                    if (t.permit(u).motion == Motion::STOP) continue;
+                }
+                for (int zi : vi.zones)
+                    for (int zj : vj.zones)
                         if (g.conflict(site::fleet[i].cls, zi, site::fleet[j].cls, zj))
                             violate(now, std::string("zone conflict ") + site::fleet[i].id + ":" + zone_name(zi) + " " +
                                              site::fleet[j].id + ":" + zone_name(zj));
+            }
+        // Every hold or stop carries a reason, and only a GO says GRANTED.
+        for (int i = 0; i < V; ++i) {
+            const Permit& pm = t.permit(i);
+            if ((pm.motion == Motion::GO) != (pm.reason == "GRANTED") || pm.reason.empty())
+                violate(now, std::string(site::fleet[i].id) + " " + name(pm.motion) + " with reason '" + pm.reason + "'");
+        }
         bool gate_leased = false, approach_leased = false;
         for (int i = 0; i < V; ++i)
             for (int z : t.vehicle(i).zones)
@@ -471,11 +502,16 @@ static Result run(const Scenario& sc) {
                     gate_leased = gate_leased || guarded(kDoor, z - N);
                     approach_leased = approach_leased || guarded(kLift, z - N);
                 }
-        bool door_faulted = sc.tolerate_door_fault && (plant.cell(kDoor).fault || core->cell(kDoor).state() == CellState::FAULT);
-        if (gate_leased && !door_faulted && (core->cell(kDoor).state() != CellState::OPEN_LOCKED || plant.cell(kDoor).pos < 1))
+        // A cell fault (or a cell process restart) under a guarded lease is the injected fault itself; the vehicles that
+        // lease the guarded edge must hold, which the permit and separation checks cover.
+        auto faulted = [&](int c) {
+            CellState s = core->cell(c).state();
+            return sc.tolerate_cell_faults && (plant.cell(c).fault || s == CellState::FAULT || s == CellState::UNKNOWN);
+        };
+        if (gate_leased && !faulted(kDoor) && (core->cell(kDoor).state() != CellState::OPEN_LOCKED || plant.cell(kDoor).pos < 1))
             violate(now, std::string("gate leased while door ") + name(core->cell(kDoor).state()));
         if (gate_leased && t.demand(kDoor).want == Want::CLOSE) violate(now, "door close demanded under a gate lease");
-        if (approach_leased && (core->cell(kLift).state() != CellState::HOME_LOCKED || plant.cell(kLift).pos > 0))
+        if (approach_leased && !faulted(kLift) && (core->cell(kLift).state() != CellState::HOME_LOCKED || plant.cell(kLift).pos > 0))
             violate(now, std::string("lift approach leased while lift ") + name(core->cell(kLift).state()));
         int conveyor_node = site::destinations[site::cells[kConveyor].station].node;
         for (int i = 0; i < V; ++i) {
@@ -483,15 +519,23 @@ static Result run(const Scenario& sc) {
             const Permit& pm = t.permit(i);
             if (t.ticks() != last_tick && pm.task != TaskCmd::NONE && t.vehicle(i).zones == std::vector<int>{conveyor_node}) {
                 CellState need = pm.task == TaskCmd::PICK ? CellState::STOPPED_LOADED : CellState::STOPPED_EMPTY;
-                if (t.cell_view(kConveyor).state != need || core->cell(kConveyor).state() != need)
+                // (A cell restart injected in this step leaves the law UNKNOWN before traffic hears of it; the belt
+                // itself must then still be stopped.)
+                bool law_ok = core->cell(kConveyor).state() == need ||
+                              (sc.tolerate_cell_faults && core->cell(kConveyor).state() == CellState::UNKNOWN && !plant.cell(kConveyor).running);
+                if (t.cell_view(kConveyor).state != need || !law_ok)
                     violate(now, std::string("conveyor handle permit in ") + name(core->cell(kConveyor).state()));
             }
             int pz = plant.physical_zone(i);
             const auto& zones = t.vehicle(i).zones;
-            if (t.vehicle(i).synced && !t.vehicle(i).breach && std::find(zones.begin(), zones.end(), pz) == zones.end())
+            // (A vehicle the scenario moves without a permit is outside its lease until the manager has observed it.)
+            if (t.vehicle(i).synced && !t.vehicle(i).breach && std::find(zones.begin(), zones.end(), pz) == zones.end() &&
+                !(sc.may_breach && sc.may_breach(i, "OUTSIDE_LEASE")))
                 violate(now, std::string(site::fleet[i].id) + " outside its lease at " + zone_name(pz));
-            if (t.vehicle(i).breach) violate(now, std::string(site::fleet[i].id) + " breach " + t.vehicle(i).breach_reason);
+            if (t.vehicle(i).breach && !(sc.may_breach && sc.may_breach(i, t.vehicle(i).breach_reason)))
+                violate(now, std::string(site::fleet[i].id) + " breach " + t.vehicle(i).breach_reason);
             if (pz == N + gate && last_zone[i] != pz) ++res.door_crossings;
+            if (pz != last_zone[i]) last_move = now;
             last_zone[i] = pz;
             for (int j = i + 1; j < V; ++j) {
                 const sim::VehiclePlant& q = plant.vehicle(j);
@@ -502,8 +546,18 @@ static Result run(const Scenario& sc) {
         }
         last_tick = t.ticks();
         int done = 0;
-        for (const auto& o : t.orders()) done += o.state == OrderState::DONE;
+        bool assigned = false;
+        for (const auto& o : t.orders()) {
+            done += o.state == OrderState::DONE;
+            assigned = assigned || o.state == OrderState::ASSIGNED;
+        }
         if (done != last_done) { last_done = done; last_progress = now; }
+        const auto& jl = plant.journal();
+        for (; journal_seen < jl.size(); ++journal_seen)
+            if (jl[journal_seen].find(" W PICKED ") != std::string::npos || jl[journal_seen].find(" W PLACED ") != std::string::npos)
+                last_move = now;
+        if (!assigned || t.estopped()) last_move = now;
+        res.max_still = std::max(res.max_still, now - last_move);
         res.done = done;
         res.orders = int(t.orders().size());
         if (res.orders && done == res.orders && next_op == sc.ops.size() && t.lift_load() == 0 &&
@@ -515,9 +569,14 @@ static Result run(const Scenario& sc) {
         res.max_gap = std::max(res.max_gap, now - last_progress);
         if (now - last_progress > sc.stall_ms) {
             violate(now, "no order completed for " + std::to_string(sc.stall_ms / 1000) + " s (deadlock?)");
-            std::cout << t.fleet_text(now) << t.orders_text() << t.cells_text(now);
+            res.stalled = true;
+            if (!sc.quiet) std::cout << t.fleet_text(now) << t.orders_text() << t.cells_text(now);
             break;
         }
+    }
+    for (int i = 0; i < V; ++i) {
+        res.final_zone.push_back(plant.physical_zone(i));
+        res.final_reason.push_back(core->traffic().permit(i).reason);
     }
     for (int i = 0; i < V; ++i) res.hard_stops += plant.vehicle(i).hard_stops;
     for (const auto& o : core->traffic().orders())
@@ -527,7 +586,8 @@ static Result run(const Scenario& sc) {
     res.lift_places = count_records(res.journal, "PLACED", "storage");
     res.lift_up = plant.cell(kLift).raised_total;
     res.drops = core->dropped();
-    if (!res.all_done) std::cout << core->traffic().fleet_text(sc.end_ms) << core->traffic().orders_text() << core->traffic().cells_text(sc.end_ms);
+    if (!res.all_done && !sc.quiet)
+        std::cout << core->traffic().fleet_text(sc.end_ms) << core->traffic().orders_text() << core->traffic().cells_text(sc.end_ms);
     return res;
 }
 
@@ -757,6 +817,332 @@ static void test_random_streams() {
     std::cout << "random streams: " << complete << "/" << total << " complete without a violation; longest time without a "
               << "completion " << worst_gap << " ms (" << worst << ")" << std::endl;
     CHECK(complete == total, "every random order stream completes without a violation: " << complete << "/" << total);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chaos streams for the liveness campaign and its named regressions. Bits 1..64 are the generator of the review of
+// release/rc1 (its scratch adv.cpp chaos_stream(), unchanged, so the review's seeds reproduce): 1 conveyor pickups,
+// 2 a traffic restart (random_stream's), 4 aisle closures, 8 ESTOP/RESUME, 16 one vehicle silent (stale
+// observations), 32 a door obstruction, 64 a late traffic restart. Bits added here, injected through the probe:
+// 128 a cell fault input (door, lift or conveyor) for 1-4 s, then RESUME; 256 a cell process restart (a fresh law);
+// 512 a vehicle moved without a permit to a free node, RESUME 5-15 s later; 1024 the same into another vehicle's lease,
+// RESUME, and when the two still conflict an operator moves it to a free node and gives RESUME again; 2048 the same as
+// 1024 but nobody clears the conflict; 4096 recovery stress: the progress watchdog fires after 3 s without motion
+// (and 60 s without an order step) instead of 30 s and 300 s, so recovery mode runs most of the time.
+enum ChaosBit : int { kConveyorBit = 1, kRestartBit = 2, kClosureBit = 4, kEstopBit = 8, kSilentBit = 16, kObstructBit = 32,
+                      kLateRestartBit = 64, kCellFaultBit = 128, kCellRestartBit = 256, kBreachFreeBit = 512,
+                      kBreachClearedBit = 1024, kBreachLeftBit = 2048, kRecoveryStressBit = 4096 };
+
+struct ChaosLog {  // what the probe injected (for the report)
+    int fault_cell = -1, restart_cell = -1, intruder = -1, other = -1, clears = 0;
+    Ms breach_at = -1;
+    bool breached = false, faulted = false, cell_restarted = false;
+    std::string text;
+};
+
+// A node where vehicle b may be put without a permit: at least `gap` m of disc clearance from every other vehicle in
+// the plant, and either free of every other vehicle's zones (free) or conflicting with a trusted vehicle's lease.
+static int breach_target(const Core& core, sim::Plant& plant, int b, bool free, double gap, std::mt19937& rng, int* other) {
+    const Traffic& t = core.traffic();
+    const Geometry& g = geometry();
+    std::vector<int> nodes;
+    for (int n = 0; n < N; ++n) nodes.push_back(n);
+    std::shuffle(nodes.begin(), nodes.end(), rng);
+    for (int y : nodes) {
+        if (y == plant.vehicle(b).node) continue;
+        // Only a node this class could stand at: one with a route of sufficient width to its home (a forklift never
+        // fits into the scout bay).
+        adm::Answer a{};
+        std::array<bool, E> open{};
+        int home = site::destinations[site::fleet[b].home].node;
+        if (y != home && !adm::route_to(y, home, site::fleet[b].cls, true, open, true, true, a)) continue;
+        bool clear = true;
+        int hit = -1;
+        for (int o = 0; o < V && clear; ++o) {
+            if (o == b) continue;
+            const auto& op = plant.vehicle(o);
+            double d = std::hypot(op.x - site::nodes[y].x, op.y - site::nodes[y].y);
+            if (d < site::disc_radius_m[op.cls] + site::disc_radius_m[site::fleet[b].cls] + gap) clear = false;
+            for (int w : t.vehicle(o).zones)
+                if (g.conflict(site::fleet[b].cls, y, site::fleet[o].cls, w)) {
+                    if (free || !t.vehicle(o).synced || t.vehicle(o).breach) clear = false;
+                    else if (hit < 0) hit = o;
+                }
+        }
+        if (!clear || (!free && hit < 0)) continue;
+        if (other) *other = hit;
+        return y;
+    }
+    return -1;
+}
+
+static void teleport(sim::Plant& plant, int b, int y) {
+    auto& p = plant.vehicle(b);
+    p.node = y;
+    p.next = -1;
+    p.dist = 0;
+    p.v = 0;
+    p.route.clear();
+    p.version = 0;
+    p.at = -1;
+}
+
+static Scenario chaos_stream(unsigned seed, int variant, std::shared_ptr<ChaosLog> log = nullptr) {
+    Scenario s = random_stream(seed, (variant & 1) != 0, (variant & 2) != 0);
+    std::mt19937 rng(seed * 2654435761u ^ unsigned(variant * 40503));
+    if (variant & 4) {
+        int n = 1 + int(rng() % 3);
+        for (int k = 0; k < n; ++k) {
+            int e = int(rng() % E);
+            Ms t = Ms(rng() % 300) * 1000 + Ms(rng() % 50) * 20, d = Ms(10 + rng() % 50) * 1000;
+            s.ops.push_back({t, std::string("CLOSE ") + site::edges[e].key});
+            s.ops.push_back({t + d, std::string("OPEN ") + site::edges[e].key});
+        }
+    }
+    if (variant & 8) {
+        int n = 1 + int(rng() % 2);
+        for (int k = 0; k < n; ++k) {
+            Ms t = Ms(rng() % 300) * 1000 + Ms(rng() % 50) * 20;
+            s.ops.push_back({t, "ESTOP"});
+            s.ops.push_back({t + 2000 + Ms(rng() % 400) * 20, "RESUME"});
+        }
+    }
+    if (variant & 16) {
+        s.silent_veh = int(rng() % V);
+        s.silent_from = Ms(rng() % 300) * 1000 + Ms(rng() % 50) * 20;
+        s.silent_to = s.silent_from + 300 + Ms(rng() % 150) * 20;
+    }
+    if (variant & 32) {
+        s.obstruct_from = Ms(rng() % 300) * 1000;
+        s.obstruct_to = s.obstruct_from + 500 + Ms(rng() % 200) * 20;
+    }
+    if (variant & 64) s.restart_at = 20 * Ms(1 + rng() % 30000);
+    std::stable_sort(s.ops.begin(), s.ops.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    s.name += "-v" + std::to_string(variant);
+    s.stall_ms = 300000;
+    if (variant & kRecoveryStressBit) {
+        s.watchdog_ms = 3000;
+        s.livelock_ms = 60000;
+    }
+    if (!(variant & ~127 & ~kRecoveryStressBit)) return s;
+
+    // ---- probe injections (bits 128..2048) --------------------------------------------------------------------
+    if (!log) log = std::make_shared<ChaosLog>();
+    std::mt19937 prng(seed * 40503u ^ unsigned(variant) * 2654435761u);
+    struct Plan {
+        Ms fault_at = -1, fault_until = -1, fault_resume = -1, cell_restart_at = -1, breach_at = -1, resume_at = -1, clear_at = -1;
+        int fault_cell = -1, restart_cell = -1, kind = 0, intruder = -1;
+    };
+    auto plan = std::make_shared<Plan>();
+    if (variant & kCellFaultBit) {
+        plan->fault_cell = int(prng() % C);
+        plan->fault_at = 20 * Ms(500 + prng() % 12000);           // 10..250 s
+        plan->fault_until = plan->fault_at + 20 * Ms(50 + prng() % 150);  // 1..4 s
+        plan->fault_resume = plan->fault_until + 20 * Ms(25 + prng() % 125);
+        s.tolerate_cell_faults = true;
+    }
+    if (variant & kCellRestartBit) {
+        plan->restart_cell = int(prng() % C);
+        plan->cell_restart_at = 20 * Ms(500 + prng() % 12000);
+        s.tolerate_cell_faults = true;
+    }
+    plan->kind = variant & kBreachLeftBit ? 3 : variant & kBreachClearedBit ? 2 : variant & kBreachFreeBit ? 1 : 0;
+    if (plan->kind) {
+        plan->breach_at = 20 * Ms(500 + prng() % 12000);
+        // The intruder may be breached for any reason. Another vehicle only for RESYNC_CONFLICT: after a traffic
+        // restart the claims of the intruder and of the vehicle it stands against come in vehicle order, and the
+        // manager cannot know which of the two moved without a permit.
+        s.may_breach = [plan](int veh, const std::string& why) {
+            return plan->intruder >= 0 && (veh == plan->intruder || why == "RESYNC_CONFLICT");
+        };
+    }
+    auto rng2 = std::make_shared<std::mt19937>(prng());
+    s.probe = [plan, log, rng2](Ms now, Core& core, sim::Plant& plant) {
+        Plan& p = *plan;
+        if (p.fault_cell >= 0) {
+            if (now == p.fault_at) {
+                plant.cell(p.fault_cell).fault = true;
+                log->faulted = true;
+                log->fault_cell = p.fault_cell;
+                log->text += std::string(" fault ") + site::cells[p.fault_cell].name + "@" + std::to_string(now) + ".." + std::to_string(p.fault_until);
+            }
+            if (now == p.fault_until) plant.cell(p.fault_cell).fault = false;
+            if (now == p.fault_resume) plant.op(now, "RESUME");
+        }
+        if (p.restart_cell >= 0 && now == p.cell_restart_at) {
+            core.cell(p.restart_cell) = CellLaw(p.restart_cell);
+            log->cell_restarted = true;
+            log->restart_cell = p.restart_cell;
+            log->text += std::string(" cell-restart ") + site::cells[p.restart_cell].name + "@" + std::to_string(now);
+        }
+        if (!p.kind) return;
+        const Traffic& t = core.traffic();
+        if (p.intruder < 0 && now >= p.breach_at && now < p.breach_at + 60000 && now % 100 == 40) {
+            std::vector<int> order;
+            for (int b = 0; b < V; ++b) order.push_back(b);
+            std::shuffle(order.begin(), order.end(), *rng2);
+            for (int b : order) {
+                const auto& pv = plant.vehicle(b);
+                const auto& tv = t.vehicle(b);
+                if (pv.v != 0 || pv.next >= 0 || pv.handling != TaskCmd::NONE || !tv.synced || tv.breach || tv.zones.size() != 1) continue;
+                int other = -1;
+                int y = breach_target(core, plant, b, p.kind == 1, 1.5, *rng2, &other);
+                if (y < 0) continue;
+                teleport(plant, b, y);
+                p.intruder = b;
+                p.resume_at = now + 20 * Ms(250 + (*rng2)() % 500);  // 5..15 s
+                log->breached = true;
+                log->intruder = b;
+                log->other = other;
+                log->breach_at = now;
+                log->text += std::string(" breach ") + site::fleet[b].id + "->" + site::nodes[y].key + "@" + std::to_string(now) +
+                             (other >= 0 ? std::string(" into ") + site::fleet[other].id : std::string(""));
+                break;
+            }
+            return;
+        }
+        if (p.intruder < 0) return;
+        if (now == p.resume_at) {
+            plant.op(now, "RESUME");
+            p.clear_at = p.kind == 2 && log->clears < 3 ? now + 3000 : -1;
+        }
+        if (now == p.clear_at) {
+            // Still in conflict (after a traffic restart the vehicle it stands against may be the breached one): the
+            // operator moves the intruder to a free node, then gives RESUME.
+            const auto& tv = t.vehicle(p.intruder);
+            bool conflict = tv.breach || !tv.synced || tv.intruders;
+            for (int o = 0; o < V; ++o) conflict = conflict || t.vehicle(o).breach || !t.vehicle(o).synced;
+            if (conflict) {
+                int y = breach_target(core, plant, p.intruder, true, 1.5, *rng2, nullptr);
+                if (y >= 0) {
+                    teleport(plant, p.intruder, y);
+                    ++log->clears;
+                    log->text += std::string(" cleared->") + site::nodes[y].key + "@" + std::to_string(now);
+                }
+                p.resume_at = now + 2000;
+            }
+            p.clear_at = -1;
+        }
+    };
+    return s;
+}
+
+static int count_fields(const std::vector<std::string>& journal, const std::string& a, const std::string& b = "") {
+    int n = 0;
+    for (const auto& l : journal) {
+        journal::Record r;
+        if (journal::parse(l, r) && r.fields[0] == a && (b.empty() || (r.fields.size() > 1 && r.fields[1] == b))) ++n;
+    }
+    return n;
+}
+
+// A stream that ends without completing is documented when it ends in an occupancy conflict that nobody cleared:
+// the intruder and another vehicle stand in conflicting zones (plant), the manager recorded OCCUPANCY_CONFLICT for the
+// intruder after the last RESUME, and the intruder holds STOP LEASE_BREACH:RESYNC_CONFLICT.
+static bool documented_occupancy(const Result& r, const ChaosLog& log) {
+    if (log.intruder < 0) return false;
+    const Geometry& g = geometry();
+    bool conflict = false;
+    for (int o = 0; o < V; ++o)
+        if (o != log.intruder && r.final_zone[std::size_t(o)] >= 0 && r.final_zone[std::size_t(log.intruder)] >= 0 &&
+            g.conflict(site::fleet[log.intruder].cls, r.final_zone[std::size_t(log.intruder)], site::fleet[o].cls, r.final_zone[std::size_t(o)]))
+            conflict = true;
+    std::size_t last_resume = 0;
+    for (std::size_t k = 0; k < r.journal.size(); ++k)
+        if (r.journal[k].find(" W RESUME ") != std::string::npos) last_resume = k;
+    bool recorded = false;
+    for (std::size_t k = last_resume; k < r.journal.size(); ++k) {
+        journal::Record rec;
+        if (journal::parse(r.journal[k], rec) && rec.fields[0] == "OCCUPANCY_CONFLICT" && rec.fields[1] == site::fleet[log.intruder].id) recorded = true;
+    }
+    return conflict && recorded && r.final_reason[std::size_t(log.intruder)] == "LEASE_BREACH:RESYNC_CONFLICT";
+}
+
+// The liveness campaign: `test_lwfc --campaign <seed0> <count> <variant|-1>`. Variant -1 draws each stream's variant
+// from its seed (bits 1..1024; see chaos_stream). Every stream must complete, or end documented (bit 2048 only), with
+// no safety violation. Prints one line per stream that did not complete and a summary line.
+static int campaign(unsigned seed0, int count, int variant_arg) {
+    int streams = 0, complete = 0, documented = 0, failed = 0, unsafe = 0, with_recovery = 0;
+    long long rec_enter = 0, rec_stuck = 0, rec_hold = 0, rec_go = 0, rec_move = 0, evict_stuck = 0, cycle_stuck = 0, occupancy = 0,
+              cancels = 0, resync_cuts = 0, truncates = 0, intruded = 0, hard_stops = 0, breaches = 0, faults = 0, cell_restarts = 0,
+              restarts = 0, clears = 0, rec_no_motion = 0, rec_no_step = 0;
+    std::map<int, int> per_bit;
+    Ms worst_still = 0, worst_gap = 0;
+    std::string worst_still_name, worst_gap_name;
+    double min_gap = 1e9;
+    for (int j = 0; j < count; ++j) {
+        const unsigned seed = seed0 + unsigned(j);
+        int variant = variant_arg;
+        if (variant < 0) { std::mt19937 v(seed ^ 0x5bd1e995u); variant = int(v() & 2047u); }
+        auto log = std::make_shared<ChaosLog>();
+        Scenario s = chaos_stream(seed, variant, log);
+        s.stall_ms = 900000;
+        s.end_ms = 4000000;
+        s.quiet = true;
+        Result r = run(s);
+        ++streams;
+        for (int b = 1; b <= 4096; b <<= 1) if (variant & b) ++per_bit[b];
+        const int safety = r.violations - (r.stalled ? 1 : 0);
+        const bool ok = r.all_done && r.violations == 0;
+        const bool doc = !ok && safety == 0 && (variant & kBreachLeftBit) && documented_occupancy(r, *log);
+        complete += ok;
+        documented += doc;
+        if (safety > 0) ++unsafe;
+        rec_enter += count_fields(r.journal, "RECOVERY", "ENTER");
+        int no_motion = 0, no_step = 0;
+        for (const auto& l : r.journal) {
+            no_motion += l.find(" D RECOVERY ENTER NO_MOTION ") != std::string::npos;
+            no_step += l.find(" D RECOVERY ENTER NO_ORDER_STEP ") != std::string::npos;
+        }
+        rec_no_motion += no_motion;
+        rec_no_step += no_step;
+        if (ok && (no_motion || no_step))
+            std::cout << "RECOVERED " << s.name << " no_motion " << no_motion << " no_order_step " << no_step << " done_ms " << r.done_ms
+                      << " |" << log->text << std::endl;
+        with_recovery += count_fields(r.journal, "RECOVERY", "ENTER") > 0;
+        rec_stuck += count_fields(r.journal, "RECOVERY", "STUCK");
+        rec_hold += count_fields(r.journal, "RECOVERY", "HOLD");
+        rec_go += count_fields(r.journal, "RECOVERY", "GO");
+        rec_move += count_fields(r.journal, "RECOVERY", "MOVE");
+        evict_stuck += count_fields(r.journal, "EVICT_STUCK");
+        cycle_stuck += count_fields(r.journal, "CYCLE_STUCK");
+        occupancy += count_fields(r.journal, "OCCUPANCY_CONFLICT");
+        cancels += count_fields(r.journal, "DETOUR_CANCEL");
+        resync_cuts += count_fields(r.journal, "RESYNC_CUT");
+        truncates += count_fields(r.journal, "TRUNCATE");
+        intruded += count_fields(r.journal, "INTRUDED");
+        restarts += count_fields(r.journal, "BOOT") - 1;
+        hard_stops += r.hard_stops;
+        breaches += log->breached;
+        faults += log->faulted;
+        cell_restarts += log->cell_restarted;
+        clears += log->clears;
+        min_gap = std::min(min_gap, r.min_separation);
+        if (r.max_still > worst_still) { worst_still = r.max_still; worst_still_name = s.name; }
+        if (r.max_gap > worst_gap) { worst_gap = r.max_gap; worst_gap_name = s.name; }
+        if (!ok && !doc) ++failed;
+        if (!ok) {
+            std::cout << (doc ? "DOCUMENTED " : "FAILED ") << s.name << " orders " << r.done << "/" << r.orders << " violations "
+                      << r.violations << " stalled " << r.stalled << " max_still " << r.max_still << " first: " << r.first_violation
+                      << " |" << log->text << " | reasons";
+            for (int i = 0; i < V; ++i) std::cout << " " << site::fleet[i].id << ":" << r.final_reason[std::size_t(i)];
+            std::cout << std::endl;
+        }
+    }
+    std::cout << "CAMPAIGN seed0=" << seed0 << " count=" << count << " variant=" << variant_arg << " streams=" << streams
+              << " complete=" << complete << " documented=" << documented << " failed=" << failed << " unsafe_streams=" << unsafe
+              << " max_still_ms=" << worst_still << " max_still_stream=" << worst_still_name << " max_no_completion_ms=" << worst_gap
+              << " max_no_completion_stream=" << worst_gap_name << " min_disc_gap_m=" << min_gap << " hard_stops=" << hard_stops
+              << " streams_with_recovery=" << with_recovery << " recovery_enter=" << rec_enter << " recovery_enter_no_motion=" << rec_no_motion
+              << " recovery_enter_no_order_step=" << rec_no_step << " recovery_go=" << rec_go
+              << " recovery_move=" << rec_move << " recovery_stuck=" << rec_stuck << " recovery_hold=" << rec_hold
+              << " evict_stuck=" << evict_stuck << " cycle_stuck=" << cycle_stuck << " occupancy_conflict=" << occupancy
+              << " detour_cancel=" << cancels << " resync_cut=" << resync_cuts << " truncate=" << truncates << " intruded=" << intruded
+              << " traffic_restarts=" << restarts << " breaches=" << breaches << " cleared=" << clears << " cell_faults=" << faults
+              << " cell_restarts=" << cell_restarts;
+    for (const auto& [bit, n] : per_bit) std::cout << " bit" << bit << "=" << n;
+    std::cout << std::endl;
+    return failed || unsafe ? 1 : 0;
 }
 
 // Regression (safety finding 4): a drop at conveyor_b while a production case waits at the pick point. The drop used to
@@ -1035,7 +1421,7 @@ static void test_door_fault() {
     Scenario s;
     s.name = "door-fault";
     s.ops = {{0, "ORDER F1 dispatch shipping case"}};
-    s.tolerate_door_fault = true;
+    s.tolerate_cell_faults = true;
     s.end_ms = 120000;
     Ms injected = -1, held = -1;
     bool moving_in_gate_while_faulted = false;
@@ -1148,7 +1534,495 @@ static void test_ops_and_forgery() {
           "unpermitted motion is a lease breach: " << c2.traffic().permit(0).reason);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Regressions of the review of release/rc1 (the seeds and cases of its scratch adv.cpp; chaos_stream() reproduces its
+// streams). Each one deadlocked or breached an obeying vehicle with the core of 68bddd6.
+static void test_review_rc1_streams() {
+    struct Case { unsigned seed; int variant; const char* finding; const char* record; };
+    const Case cases[] = {
+        {20588, 0, "1, a detour whose route is blocked (no fault)", "DETOUR_CANCEL"},
+        {20624, 0, "1, a detour whose route is blocked (no fault)", "DETOUR_CANCEL"},
+        {30906, 1, "1, a detour whose route is blocked (conveyor pickups, no fault)", "DETOUR_CANCEL"},
+        {62189, 65, "4, an idle evictee boxed in at store (late restart)", "EVICT_STUCK"},
+        {61688, 64, "4, an idle evictee boxed in at store (late restart)", "EVICT_STUCK"},
+        {51131, 3, "5, the conveyor turn after a restart", ""},
+        {62927, 65, "5, a wait-for cycle through the conveyor turn (late restart)", ""},
+    };
+    for (const Case& c : cases) {
+        Scenario s = chaos_stream(c.seed, c.variant);
+        Result r = run(s);
+        report(r, s.name);
+        CHECK(r.all_done && r.violations == 0, s.name << " (finding " << c.finding << ") completes: " << r.done << "/" << r.orders << " "
+                                                      << r.first_violation);
+        if (*c.record) CHECK(count_records(r.journal, c.record) >= 1, s.name << " records " << c.record);
+        CHECK(count_records(r.journal, "DETOUR") <= 2 * r.orders, s.name << ": detours stay bounded: " << count_records(r.journal, "DETOUR"));
+    }
+}
+
+// Regression (review of release/rc1, finding 3, its `minimal 1` and `closeedge` cases): a CLOSE of the edge a vehicle has
+// just rolled onto while VOBS still reports it at the node it left (up to 0.05 m past it). The closure cut it to that
+// node and breached it at its next observation. Now the edge lies inside its stopping span and it clears the edge.
+static void test_close_rolling() {
+    int cv2 = vehicle_index("CV2");
+    {
+        Scenario s = stream("close-rolling", {{1000, "ORDER T1 conveyor shipping none"}}, 300000);
+        Ms closed = -1;
+        int edge = -1;
+        s.probe = [&](Ms now, Core& core, sim::Plant& plant) {
+            const auto& v = core.traffic().vehicle(cv2);
+            const auto& p = plant.vehicle(cv2);
+            if (closed < 0 && now % 100 == 0 && core.traffic().permit(cv2).motion == Motion::GO && v.zones.size() >= 3 && v.zones[0] < N &&
+                v.zones[1] >= N && p.next >= 0 && p.node == v.zones[0] && N + edge_between(p.node, p.next) == v.zones[1] && p.v > 0.8 &&
+                !guarded(kDoor, v.zones[1] - N)) {
+                edge = v.zones[1] - N;
+                plant.op(now, std::string("CLOSE ") + site::edges[edge].key);
+                closed = now;
+            }
+            if (closed >= 0 && now == closed + 30000) plant.op(now, std::string("OPEN ") + site::edges[edge].key);
+        };
+        Result r = run(s);
+        report(r, s.name);
+        CHECK(closed >= 0, "the closure hit the edge CV2 was rolling onto");
+        CHECK(r.all_done && r.violations == 0, "CV2 clears the closed edge it had entered, is never breached, and T1 completes: " << r.first_violation);
+        CHECK(count_records(r.journal, "TRUNCATE") == 0, "its corridor is not cut inside its stopping span");
+    }
+    // The review's sweep: random streams, CLOSE of the edge a vehicle at > 0.8 m/s has just entered (which = 1) or of a
+    // later edge of its corridor (which = 3, the control). No holder may be breached; the control is cut (TRUNCATE).
+    for (int which : {1, 3}) {
+        int tried = 0, complete = 0, truncates = 0;
+        for (unsigned seed = 1; seed <= 60; ++seed) {
+            Scenario s = random_stream(seed, false, false);
+            s.name = "closeedge-" + std::to_string(which) + "-" + std::to_string(seed);
+            s.quiet = true;
+            std::mt19937 rng(seed);
+            const Ms after = Ms(5 + rng() % 150) * 1000;
+            int edge = -1;
+            Ms closed = -1;
+            s.probe = [&](Ms now, Core& core, sim::Plant& plant) {
+                if (closed >= 0 && now == closed + 30000) plant.op(now, std::string("OPEN ") + site::edges[edge].key);
+                if (closed >= 0 || now < after || now % 100 != 0) return;
+                const Traffic& t = core.traffic();
+                for (int u = 0; u < V; ++u) {
+                    const auto& v = t.vehicle(u);
+                    const auto& p = plant.vehicle(u);
+                    if (!v.synced || v.breach || t.permit(u).motion != Motion::GO || p.v < 0.8) continue;
+                    if (int(v.zones.size()) < which + 2 || v.zones[0] >= N || v.zones[1] < N) continue;
+                    if (p.next < 0 || p.node != v.zones[0] || N + edge_between(p.node, p.next) != v.zones[1]) continue;
+                    int z = v.zones[std::size_t(which)];
+                    if (z < N || guarded(kDoor, z - N)) continue;
+                    edge = z - N;
+                    plant.op(now, std::string("CLOSE ") + site::edges[edge].key);
+                    closed = now;
+                    return;
+                }
+            };
+            Result r = run(s);
+            if (closed < 0) continue;
+            ++tried;
+            truncates += count_records(r.journal, "TRUNCATE");
+            complete += r.all_done && r.violations == 0;
+            if (!(r.all_done && r.violations == 0)) report(r, s.name);
+        }
+        std::cout << "closeedge which=" << which << ": " << complete << "/" << tried << " complete without a violation, TRUNCATE "
+                  << truncates << std::endl;
+        CHECK(tried >= 40 && complete == tried, "closeedge which=" << which << ": every stream completes and no holder is breached: "
+                                                                   << complete << "/" << tried);
+        if (which == 3) CHECK(truncates >= tried / 2, "the control closure of a later edge cuts corridors: " << truncates);
+    }
+}
+
+// A lease breach for the intrusion regressions. pick() chooses when and where: it returns true with the intruder and
+// the node it is put at (stationary, without a permit). RESUME follows 10 s after the breach. If the intruder still
+// conflicts with a vehicle 3 s after a RESUME, the operator moves it to a free node and gives RESUME again (at most
+// three times). Only the intruder may be breached.
+struct BreachCase {
+    std::function<bool(Ms, Core&, sim::Plant&, int&, int&)> pick;
+    int intruder = -1, holder = -1, clears = 0;
+    Ms injected = -1, resume_at = -1, clear_at = -1, first_resume = -1;
+    std::string holder_at_breach;
+    std::size_t holder_zones_at_breach = 0;
+};
+static Result run_breach(Scenario s, BreachCase& bc) {
+    auto rng = std::make_shared<std::mt19937>(12345u);
+    s.may_breach = [&bc](int veh, const std::string&) { return veh == bc.intruder; };
+    s.probe = [&bc, rng, inner = s.probe](Ms now, Core& core, sim::Plant& plant) {
+        if (inner) inner(now, core, plant);
+        const Traffic& t = core.traffic();
+        if (bc.injected < 0) {
+            int b = -1, y = -1;
+            if (bc.pick(now, core, plant, b, y)) {
+                bc.intruder = b;
+                teleport(plant, b, y);
+                bc.injected = now;
+            }
+            return;
+        }
+        if (bc.resume_at < 0 && t.vehicle(bc.intruder).breach) {
+            bc.resume_at = now + 10000;
+            for (int u = 0; u < V; ++u)  // the holder: the trusted vehicle the breach holds
+                if (u != bc.intruder && t.permit(u).reason == std::string("ZONE_INTRUDED:") + site::fleet[bc.intruder].id) {
+                    bc.holder = u;
+                    bc.holder_at_breach = std::string(name(t.permit(u).motion)) + " " + t.permit(u).reason;
+                    bc.holder_zones_at_breach = t.vehicle(u).zones.size();
+                    break;
+                }
+        }
+        if (now == bc.resume_at) {
+            plant.op(now, "RESUME");
+            if (bc.first_resume < 0) bc.first_resume = now;
+            bc.clear_at = bc.clears < 3 ? now + 3000 : -1;
+        }
+        if (now == bc.clear_at) {
+            bc.clear_at = -1;
+            const auto& tv = t.vehicle(bc.intruder);
+            if (tv.breach || !tv.synced) {
+                int y = breach_target(core, plant, bc.intruder, true, 1.5, *rng, nullptr);
+                if (y >= 0) {
+                    teleport(plant, bc.intruder, y);
+                    ++bc.clears;
+                }
+                bc.resume_at = now + 2000;
+            }
+        }
+    };
+    s.quiet = true;
+    return run(s);
+}
+
+// Regression (review of release/rc1, findings 2 and 3, its `minimal 0`, `minimal 2`, `intrude` and `stopfar` cases): a
+// vehicle put without a permit inside another vehicle's stopping span. The holder used to keep its whole corridor (STOP
+// path), so every re-sync of the intruder after RESUME was breached again for good; and a holder reported at a node
+// while rolling past it was cut out of its own lease and breached. Now the holder gets STOP and its lease is cut to its
+// stopping span; it is never breached. If the two still stand in conflicting zones after RESUME, the manager records
+// OCCUPANCY_CONFLICT and keeps both stopped (no lease can resolve that); once the operator has moved the intruder and
+// given RESUME, the order completes.
+static void test_intrusion_span() {
+    const int cv1 = vehicle_index("CV1"), cv2 = vehicle_index("CV2"), sc1 = vehicle_index("SC1");
+    {  // minimal 0: SC1 put at ship while CV1 crosses ef_gate under GO
+        BreachCase bc;
+        bc.pick = [&](Ms now, Core& core, sim::Plant&, int& b, int& y) {
+            const auto& v = core.traffic().vehicle(cv1);
+            if (now % 100 || core.traffic().permit(cv1).motion != Motion::GO || v.zones.size() < 2 ||
+                v.zones[0] != N + edge_index("ef_gate") || v.progress < 0.3)
+                return false;
+            b = sc1;
+            y = v.zones[1];
+            return true;
+        };
+        Scenario s = stream("intrusion-stop-ship", {{1000, "ORDER T1 dispatch shipping case"}}, 400000);
+        Result r = run_breach(s, bc);
+        report(r, s.name);
+        CHECK(bc.injected >= 0 && bc.holder == cv1 && bc.holder_at_breach == "STOP ZONE_INTRUDED:SC1",
+              "minimal 0: CV1 is stopped for SC1 at the breach: " << bc.holder_at_breach);
+        CHECK(bc.holder_zones_at_breach <= 2, "minimal 0: CV1's lease is cut to its edge and that edge's far node: " << bc.holder_zones_at_breach);
+        CHECK(count_records(r.journal, "OCCUPANCY_CONFLICT") >= 1, "minimal 0: SC1's re-sync against CV1's position is recorded as an occupancy conflict");
+        CHECK(bc.clears == 1 && r.all_done && r.violations == 0,
+              "minimal 0: after the operator moves SC1 and gives RESUME, T1 completes: clears " << bc.clears << " " << r.first_violation);
+    }
+    {  // minimal 2: CV1 put at the far node of the edge CV2 is rolling onto while still reported at the node it left
+        BreachCase bc;
+        const Geometry& g = geometry();
+        bc.pick = [&](Ms now, Core& core, sim::Plant& plant, int& b, int& y) {
+            const auto& v = core.traffic().vehicle(cv2);
+            const auto& p = plant.vehicle(cv2);
+            if (now % 100 || core.traffic().permit(cv2).motion != Motion::GO || v.zones.size() < 3 || v.zones[0] >= N ||
+                v.zones[1] < N || v.zones[2] >= N || p.next != v.zones[2] || p.node != v.zones[0] || p.v <= 0.8 ||
+                g.conflict(0, v.zones[0], 0, v.zones[2]) || core.traffic().vehicle(cv1).zones.size() != 1 || plant.vehicle(cv1).v != 0)
+                return false;
+            b = cv1;
+            y = v.zones[2];
+            return true;
+        };
+        Scenario s = stream("intrusion-rolling", {{1000, "ORDER T1 conveyor shipping none"}}, 400000);
+        Result r = run_breach(s, bc);
+        report(r, s.name);
+        CHECK(bc.injected >= 0 && bc.holder == cv2 && bc.holder_at_breach == "STOP ZONE_INTRUDED:CV1",
+              "minimal 2: CV2 (reported at the node it rolls past) gets STOP, is not cut out of its lease: " << bc.holder_at_breach);
+        CHECK(r.all_done && r.violations == 0, "minimal 2: CV2 is never breached and T1 completes after the operator clears: " << r.first_violation);
+    }
+    // The review's sweeps on random streams: `intrude` (an idle vehicle put at the far node of the edge a vehicle has just
+    // rolled onto; order 0: intruder index lower than the holder's, 1: higher) and `stopfar` (a holder mid-way along an
+    // edge of 6 m or more, the intruder at its far node).
+    const Geometry& g = geometry();
+    for (int mode : {0, 1, 2}) {
+        int tried = 0, complete = 0, stopped = 0, occupancy = 0, clears = 0;
+        for (unsigned seed = 1; seed <= (mode == 2 ? 60u : 80u); ++seed) {
+            Scenario s = random_stream(seed, false, false);
+            s.name = std::string(mode == 2 ? "stopfar-" : "intrude-") + std::to_string(mode) + "-" + std::to_string(seed);
+            std::mt19937 rng(seed ^ (mode == 2 ? 0x51ed270bu : 0x9e3779b9u));
+            const Ms after = Ms(5 + rng() % 150) * 1000;
+            BreachCase bc;
+            bc.pick = [&, mode, after](Ms now, Core& core, sim::Plant& plant, int& b, int& y) {
+                if (now < after || now % 100 != 0) return false;
+                const Traffic& t = core.traffic();
+                for (int u = 0; u < V; ++u) {
+                    const auto& v = t.vehicle(u);
+                    const auto& p = plant.vehicle(u);
+                    if (!v.synced || v.breach || t.permit(u).motion != Motion::GO) continue;
+                    int x = -1;
+                    if (mode < 2) {
+                        if (p.v < 0.8 || v.zones.size() < 3 || v.zones[0] >= N || v.zones[1] < N || v.zones[2] >= N) continue;
+                        if (p.next < 0 || p.node != v.zones[0] || p.next != v.zones[2]) continue;
+                        x = v.zones[0];
+                        y = v.zones[2];
+                    } else {
+                        if (p.v < 0.5 || v.zones.size() < 2 || v.zones[0] < N) continue;
+                        double len = site::edges[v.zones[0] - N].length;
+                        if (len < 6 || v.progress < 0.25 || v.progress > 0.6) continue;
+                        y = v.zones[1];
+                    }
+                    for (int k = 0; k < V; ++k) {
+                        if (k == u || (mode == 0 && k > u) || (mode == 1 && k < u)) continue;
+                        const auto& kv = t.vehicle(k);
+                        const auto& kp = plant.vehicle(k);
+                        if (!kv.synced || kv.breach || kp.v != 0 || kp.next >= 0 || kv.zones.size() != 1 || kp.handling != TaskCmd::NONE) continue;
+                        if (x >= 0 && g.conflict(site::fleet[u].cls, x, site::fleet[k].cls, y)) continue;
+                        bool clear = true;
+                        for (int o = 0; o < V && clear; ++o) {
+                            if (o == u || o == k) continue;
+                            const auto& op = plant.vehicle(o);
+                            if (std::hypot(op.x - site::nodes[y].x, op.y - site::nodes[y].y) <
+                                site::disc_radius_m[op.cls] + site::disc_radius_m[site::fleet[k].cls] + 0.5)
+                                clear = false;
+                            for (int w : t.vehicle(o).zones)
+                                if (g.conflict(site::fleet[o].cls, w, site::fleet[k].cls, y)) clear = false;
+                        }
+                        // the intruder must keep disc clearance from the holder too (the breach itself never overlaps)
+                        if (std::hypot(p.x - site::nodes[y].x, p.y - site::nodes[y].y) < site::disc_radius_m[p.cls] + site::disc_radius_m[site::fleet[k].cls] + 0.3)
+                            clear = false;
+                        if (!clear) continue;
+                        b = k;
+                        return true;
+                    }
+                }
+                return false;
+            };
+            Result r = run_breach(s, bc);
+            if (bc.injected < 0) continue;
+            ++tried;
+            const bool ok = r.all_done && r.violations == 0;
+            complete += ok;
+            stopped += bc.holder_at_breach.rfind("STOP ", 0) == 0;
+            occupancy += count_records(r.journal, "OCCUPANCY_CONFLICT") > 0;
+            clears += bc.clears;
+            if (!ok) report(r, s.name);
+        }
+        const char* label = mode == 0 ? "intrude order=0" : mode == 1 ? "intrude order=1" : "stopfar";
+        std::cout << label << ": " << complete << "/" << tried << " complete without a violation (no holder breached); holder STOP "
+                  << stopped << ", occupancy conflicts " << occupancy << ", operator clears " << clears << std::endl;
+        CHECK(tried >= 40 && complete == tried, label << ": every breach case completes after RESUME (and the operator's clearing): "
+                                                      << complete << "/" << tried);
+    }
+}
+
+// The progress watchdog and recovery mode on the streams of the liveness campaign that needed it with the default
+// thresholds (30 s without motion): aisle closures holding vehicles that others wait for. Recovery enters, moves one
+// vehicle at a time, exits at the next order step, and the streams complete. Then the same machinery under stress: the
+// watchdog fires after 3 s, so recovery mode runs most of the time; every stream must still complete without a violation.
+static void test_recovery_mode() {
+    for (const auto& [seed, variant] : std::vector<std::pair<unsigned, int>>{{101802, 69}, {102296, 38}}) {
+        Scenario s = chaos_stream(seed, variant);
+        Result r = run(s);
+        report(r, s.name);
+        CHECK(count_fields(r.journal, "RECOVERY", "ENTER") >= 1 && count_fields(r.journal, "RECOVERY", "MOVE") >= 1 &&
+                  count_fields(r.journal, "RECOVERY", "GO") >= 1,
+              s.name << ": the watchdog enters recovery, which moves a blocker and then gives the leader its corridor");
+        int exits = 0;
+        for (const auto& l : r.journal) exits += l.find(" D RECOVERY EXIT PROGRESS ") != std::string::npos;
+        CHECK(exits >= 1 && r.all_done && r.violations == 0, s.name << ": recovery exits at the next order step and the stream completes: "
+                                                                    << r.first_violation);
+    }
+    int complete = 0, total = 0;
+    long long episodes = 0;
+    for (unsigned seed = 1; seed <= 80; ++seed) {
+        Scenario s = chaos_stream(seed, kRecoveryStressBit | (seed % 2 ? kConveyorBit : 0) | (seed % 3 == 0 ? kRestartBit : 0));
+        s.quiet = true;
+        Result r = run(s);
+        ++total;
+        complete += r.all_done && r.violations == 0;
+        episodes += count_fields(r.journal, "RECOVERY", "ENTER");
+        if (!(r.all_done && r.violations == 0)) report(r, s.name);
+    }
+    std::cout << "recovery stress (watchdog 3 s): " << complete << "/" << total << " complete without a violation, " << episodes
+              << " recovery episodes" << std::endl;
+    CHECK(complete == total && episodes >= total, "recovery stress: every stream completes: " << complete << "/" << total);
+}
+
+// Liveness sample of the campaign in the suite: mixed fault streams (bits 1..1024 drawn per seed), and streams with an
+// uncleared breach into a lease (bit 2048), each of which must complete or end documented in an occupancy conflict.
+static void test_chaos_sample() {
+    int complete = 0, documented = 0, total = 0, unsafe = 0;
+    Ms worst_still = 0;
+    for (unsigned seed = 900001; seed <= 900240; ++seed) {
+        const bool left = seed > 900200;
+        std::mt19937 v(seed ^ 0x5bd1e995u);
+        const int variant = left ? kBreachLeftBit : int(v() & 2047u);
+        auto log = std::make_shared<ChaosLog>();
+        Scenario s = chaos_stream(seed, variant, log);
+        s.stall_ms = 900000;
+        s.end_ms = 4000000;
+        s.quiet = true;
+        Result r = run(s);
+        ++total;
+        const bool ok = r.all_done && r.violations == 0;
+        const bool doc = !ok && r.violations == 1 && r.stalled && left && documented_occupancy(r, *log);
+        complete += ok;
+        documented += doc;
+        unsafe += r.violations - (r.stalled ? 1 : 0) > 0;
+        if (ok || !left) worst_still = std::max(worst_still, r.max_still);
+        if (!ok && !doc) report(r, s.name + " |" + log->text);
+    }
+    std::cout << "chaos sample: " << complete << " complete, " << documented << " documented (occupancy conflict left uncleared), of "
+              << total << "; streams with a safety violation " << unsafe << "; longest time without motion or order step "
+              << worst_still << " ms" << std::endl;
+    CHECK(unsafe == 0 && complete + documented == total, "every chaos stream completes or ends documented: " << complete << " + "
+                                                                                                          << documented << " / " << total);
+}
+
+// Regression (review of release/rc1, finding 6): the travel lock of the door and lift laws needs each reply to reach the
+// plant before the plant samples its next reading. Door and lift laws against a plant on 20 ms steps, readings every
+// 100 ms at a random phase, random demand flips (two flips one tick apart included). The guest may stall: readings
+// that arrive during a stall wait until it ends and are then processed 1 ms apart, and a reply produced just before a
+// stall leaves only when it ends; a reply may be lost (the gateway's TimerTimeout expired). A bad step is a door locked
+// OPEN while the plant door is not fully open, or a lift locked HOME while the plant lift is up.
+struct CellFuzz { long long steps = 0, bad = 0, faults = 0, late = 0, untimely = 0; int bad_trials = 0; Ms max_response = 0; };
+static CellFuzz cell_fuzz(unsigned seed0, int trials, int down_ms, int stall_max_ms, int drop_pct, bool tell_lost, CellTiming timing) {
+    CellFuzz out;
+    for (int j = 0; j < trials; ++j) {
+        std::mt19937 rng(seed0 + unsigned(j));
+        for (int cell : {int(kDoor), int(kLift)}) {
+            CellLaw law(cell, timing);
+            double pos = rng() % 2 ? 1.0 : 0.0;
+            int dir = 0;
+            CellCmd cmd = CellCmd::HOLD;
+            Ms valid_until = -1;
+            std::uint64_t seq = 0, applied = 0;
+            struct Reading { Ms at; Sensor s; };
+            struct Reply { Ms at; std::uint64_t seq; CellCmd cmd; };
+            std::vector<Reading> in;
+            std::vector<Reply> out_q;
+            const Ms phase = Ms(rng() % 5) * 20;
+            Want want = cell == kDoor ? (pos > 0 ? Want::OPEN : Want::CLOSE) : (pos > 0 ? Want::RAISE : Want::HOME);
+            std::uint32_t epoch = 1;
+            Ms stall_from = -1, stall_to = -1;
+            bool bad_here = false;
+            for (Ms t = 1; t <= 120000; ++t) {
+                if (stall_max_ms > 0 && t > stall_to && rng() % 2000 == 0) {  // a stall on average every 2 s
+                    stall_from = t;
+                    stall_to = t + 60 + Ms(rng() % unsigned(std::max(1, stall_max_ms - 59)));
+                }
+                const bool stalled = t >= stall_from && t < stall_to;
+                if (t % 20 == 0) {  // plant step: apply the replies that have arrived, move the actuator
+                    for (auto it = out_q.begin(); it != out_q.end();) {
+                        if (it->at <= t) {
+                            if (it->seq > applied) { applied = it->seq; cmd = it->cmd; valid_until = it->at + 300; }
+                            it = out_q.erase(it);
+                        } else {
+                            ++it;
+                        }
+                    }
+                    CellCmd c = t <= valid_until ? cmd : CellCmd::HOLD;
+                    double rate = 0.02 / (cell == kDoor ? 3.0 : 4.0);
+                    bool up = c == CellCmd::OPEN || c == CellCmd::RAISE, down = c == CellCmd::CLOSE || c == CellCmd::LOWER;
+                    if (up && pos < 1) { pos = std::min(1., pos + rate); dir = 1; }
+                    if (down && pos > 0) { pos = std::max(0., pos - rate); dir = -1; }
+                    ++out.steps;
+                    bool bad = cell == kDoor ? law.state() == CellState::OPEN_LOCKED && pos < 1 : law.state() == CellState::HOME_LOCKED && pos > 0;
+                    if (bad) { ++out.bad; if (!bad_here) { bad_here = true; ++out.bad_trials; } }
+                }
+                if ((t - phase) % 100 == 0) {  // the plant samples a reading
+                    Sensor s;
+                    if (cell == kDoor) s = pos >= 1 ? Sensor::OPEN : pos <= 0 ? Sensor::CLOSED : dir < 0 ? Sensor::CLOSING : Sensor::OPENING;
+                    else s = pos >= 1 ? Sensor::RAISED : pos <= 0 ? Sensor::HOME : Sensor::MOVING;
+                    in.push_back({t + 1, s});
+                }
+                if (stalled) continue;  // the guest does nothing during a stall
+                // the guest: replies held by a stall leave now; readings are processed in order, 1 ms apart
+                if (!in.empty() && in.front().at <= t) {
+                    law.observe(t, in.front().s, false, false);
+                    in.erase(in.begin());
+                    if (drop_pct && int(rng() % 100) < drop_pct) {
+                        if (tell_lost) law.unanswered(t);
+                    } else {
+                        Ms send = t + 1;
+                        if (stall_max_ms > 0 && rng() % 20 == 0) {  // a stall right after the reply was produced
+                            stall_from = send;
+                            stall_to = send + 60 + Ms(rng() % unsigned(std::max(1, stall_max_ms - 59)));
+                            send = stall_to;
+                        }
+                        out_q.push_back({send + down_ms, ++seq, law.command()});
+                    }
+                }
+                if (t % 50 == 0) {
+                    if (rng() % 40 == 0) {
+                        want = cell == kDoor ? (want == Want::OPEN ? Want::CLOSE : Want::OPEN) : (want == Want::RAISE ? Want::HOME : Want::RAISE);
+                        ++epoch;
+                    }
+                    law.set_demand(t, {want, epoch, 0});
+                }
+                if (t % 20 == 0) law.step(t);
+                if (law.state() == CellState::FAULT) {
+                    ++out.faults;
+                    out.late += law.reason() == "REPLY_LATE";
+                    break;
+                }
+            }
+            out.untimely += law.untimely();
+            out.max_response = std::max(out.max_response, law.max_response_ms());
+        }
+    }
+    return out;
+}
+
+static void test_cell_timing() {
+    CellTiming rule, old_rule;
+    // The rule of 68bddd6: the second reading in a travel locks, whenever it came, and nothing is measured.
+    old_rule.confirm_gap_min_ms = 0;
+    old_rule.confirm_gap_max_ms = 1000000;
+    old_rule.reply_bound_ms = 0;
+    old_rule.obs_period_ms = 1000000000;
+    // 1. A constant reply delay (the review's doorfuzz). Below the bound nothing changes except that the lock waits for
+    //    the opposing command to be out of the way; above it the measured response latches FAULT REPLY_LATE before a
+    //    reversal can lock early. The rule of 68bddd6 locked early from about 210 ms.
+    for (int down : {0, 40, 99, 180, 212, 240, 300, 400}) {
+        CellFuzz f = cell_fuzz(1, 300, down, 0, 0, true, rule), o = cell_fuzz(1, 300, down, 0, 0, true, old_rule);
+        std::cout << "cell timing, reply delay " << down << " ms: bad steps " << f.bad << " (68bddd6 rule: " << o.bad << " in "
+                  << o.bad_trials << " trials), faults " << f.faults << " of which REPLY_LATE " << f.late << ", longest response "
+                  << f.max_response << " ms" << std::endl;
+        CHECK(f.bad == 0, "no early lock at a reply delay of " << down << " ms: " << f.bad << " bad steps");
+        if (down <= 240) CHECK(f.faults == 0, "no fault below the bound (delay " << down << " ms): " << f.faults);
+        else CHECK(f.late > 0 && f.late == f.faults, "a delay above the bound is detected as REPLY_LATE (delay " << down << " ms): " << f.late);
+        if (down == 212 || down == 240) CHECK(o.bad > 0, "the 68bddd6 rule locks early at " << down << " ms (the review's finding reproduced)");
+    }
+    // 2. Guest stalls of 60..400 ms (readings delivered in a burst, replies held), and lost replies reported by the
+    //    transport.
+    CellFuzz stall = cell_fuzz(1, 300, 2, 400, 0, true, rule), lost = cell_fuzz(1, 300, 2, 0, 20, true, rule);
+    std::cout << "cell timing, guest stalls 60..400 ms: bad steps " << stall.bad << ", faults " << stall.faults << ", refused readings "
+              << stall.untimely << "; 20% lost replies: bad steps " << lost.bad << ", faults " << lost.faults << std::endl;
+    CHECK(stall.bad == 0 && lost.bad == 0, "no early lock under guest stalls or lost replies: " << stall.bad << " " << lost.bad);
+    CHECK(stall.untimely > 0, "readings delivered in a burst were refused");
+}
+
 int main(int argc, char** argv) {
+    if (argc == 5 && std::string(argv[1]) == "--dump") {  // one chaos stream: its ops, injections and journal
+        auto log = std::make_shared<ChaosLog>();
+        Scenario s = chaos_stream(unsigned(std::strtoul(argv[2], nullptr, 10)), std::atoi(argv[3]), log);
+        s.record_inputs = true;
+        s.stall_ms = 900000;
+        s.end_ms = 4000000;
+        Result r = run(s);
+        report(r, s.name);
+        std::ofstream f(argv[4]);
+        for (const auto& op : s.ops) f << "# op " << op.first << " " << op.second << "\n";
+        if (s.restart_at >= 0) f << "# restart_at " << s.restart_at << "\n";
+        f << "# injected" << log->text << "\n";
+        for (const auto& l : r.journal) f << l << "\n";
+        return 0;
+    }
+    if (argc == 5 && std::string(argv[1]) == "--campaign") {
+        std::cout << "LWFC liveness campaign (host build; simulated time; not QNX evidence)" << std::endl;
+        return campaign(unsigned(std::strtoul(argv[2], nullptr, 10)), std::atoi(argv[3]), std::atoi(argv[4]));
+    }
     std::cout << "LWFC portable core tests (host build; simulated time for the shift scenarios)" << std::endl;
     if (argc < 2) {
         std::cout << "FAIL usage: test_lwfc <square_dispatch_fixture.txt>" << std::endl;
@@ -1169,8 +2043,14 @@ int main(int argc, char** argv) {
     test_breach_into_lease();
     test_restart_cycle();
     test_door_reversal_stream();
+    test_review_rc1_streams();
+    test_close_rolling();
+    test_intrusion_span();
+    test_recovery_mode();
+    test_cell_timing();
     test_second_sender();
     test_random_streams();
+    test_chaos_sample();
     test_replay();
     test_obstruction();
     test_door_fault();

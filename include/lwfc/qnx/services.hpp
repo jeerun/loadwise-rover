@@ -277,6 +277,9 @@ public:
         return true;
     }
 
+    // The reply to the last observation could not be delivered (MsgReply failed: the gateway's TimerTimeout expired).
+    void unanswered(Ms now) { law_.unanswered(now); }
+
     // The periodic step: adopt the demand of the last report reply, then run the watchdog and travel timeouts.
     void tick(Ms now) {
         if (pending_) {

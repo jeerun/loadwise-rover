@@ -213,11 +213,13 @@ int main(int argc, char** argv) {
         pthread_mutex_unlock(&shared.mu);
         qnx::say("CELL", event, name, self,
                  "%s,state=%s,observations=%llu,refused=%llu,disconnects=%llu,foreign_pulses=%llu,bad_replies=%llu,"
-                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u,untrusted=%llu,say_dropped=%llu",
+                 "reports=%llu,report_timeouts=%llu,report_failures=%llu,report_p95_us=%u,report_max_us=%u,untrusted=%llu,"
+                 "unanswered=%llu,untimely_readings=%llu,say_dropped=%llu",
                  period_detail(period.summary()).c_str(), lwfc::name(svc.law().state()), (unsigned long long)observations,
                  (unsigned long long)refused, (unsigned long long)disconnects, (unsigned long long)foreign_pulses,
                  (unsigned long long)bad_replies, (unsigned long long)i.replied, (unsigned long long)i.timeouts,
                  (unsigned long long)(i.failed + i.refused), i.p95_us, i.max_us, (unsigned long long)untrusted,
+                 (unsigned long long)svc.law().unanswered(), (unsigned long long)svc.law().untimely(),
                  (unsigned long long)qnx::g_say_dropped.load());
     };
 
@@ -279,7 +281,13 @@ int main(int argc, char** argv) {
         pthread_mutex_unlock(&shared.mu);
         if (!ok) { refuse(rcvid, EINVAL, "an invalid observation", info); continue; }
         ++observations;
-        MsgReply(rcvid, EOK, &r, sizeof r);
+        // A failed reply (the gateway's 10 ms TimerTimeout expired, so the kernel released it and this rcvid is gone)
+        // never reached the plant: the law must not count the next reading as one taken under this command.
+        if (MsgReply(rcvid, EOK, &r, sizeof r) == -1) {
+            pthread_mutex_lock(&shared.mu);
+            svc.unanswered(now);
+            pthread_mutex_unlock(&shared.mu);
+        }
         note_state();
     }
     pthread_mutex_lock(&shared.mu);
