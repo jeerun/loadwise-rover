@@ -677,8 +677,9 @@ class Demo:
                               filter="run_shift.slog2_for_run: the lwfc.<pid> buffer sets of lwfc_super and of every pid "
                                      "in its SPAWN lines; every other line of the dump is not kept",
                               file="slog2info.txt")
-            self.session.note("slog2info: %d lines of this session's processes kept in slog2info.txt; %d lwfc lines of "
-                              "other processes and every other buffer set not kept" % (len(kept), other))
+            self.session.note("slog2info: %d line%s of this session's processes kept in slog2info.txt; not kept: %d lwfc "
+                              "line%s of other processes and every other buffer set"
+                              % (len(kept), "" if len(kept) == 1 else "s", other, "" if other == 1 else "s"))
         listing = self.ensure_shell().run("ls -1 %s" % self.remote, step=step_id)
         for name in listing.get("output", "").split():
             if name in contract.QNX_BINARIES or not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", name):
