@@ -1,6 +1,7 @@
-// Walk the five-minute judge path of docs/JUDGES.md on the offline control room and the QNX proof, on a desktop
-// and a phone, pressing the real controls. Every bold label in that section must be a control or heading the
-// walk saw. This exercises browser JavaScript only: the routes it replays are recorded QNX decisions.
+// Walk the five-minute judge path of docs/JUDGES.md on the offline control room, the QNX proof and the replay of the
+// registered LWFC shift, on a desktop and a phone, pressing the real controls. Every bold label in that section must be
+// a control or heading the walk saw. This exercises browser JavaScript only: the routes it replays are recorded QNX
+// decisions, and the factory shift is a recorded QNX guest run.
 //
 //   node operator_ui/check_judge_path.mjs <python> <chrome> [out]    walk the path and write out/judge-path.json
 //   node operator_ui/check_judge_path.mjs --check [out]              verify the saved walk against the pages and the guide
@@ -18,7 +19,8 @@ const checking = first === "--check";
 const out = path.resolve(root, (checking ? second : third) || "results/web-sweep");
 const receiptPath = path.join(out, "judge-path.json");
 const schema = "loadwise-judge-path/1";
-const pages = {orders: "submission/Fleet-Orders.html", proof: "submission/QNX-Coverage.html"};
+const pages = {orders: "submission/Fleet-Orders.html", proof: "submission/QNX-Coverage.html", control: "submission/Factory-Control.html"};
+const controlRun = JSON.parse(/<script id="runData" type="application\/json">([\s\S]*?)<\/script>/.exec(await readFile(path.join(root, pages.control), "utf8"))[1]).run;
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const routes = JSON.parse(await readFile(path.join(root, "results/endurance-v2/square-dispatch/report.json"), "utf8"));
 const matrix = JSON.parse(await readFile(path.join(root, "results/endurance-v2/shipping-pallet-matrix/report.json"), "utf8")).cases["F-N2-L3-B5"];
@@ -49,7 +51,15 @@ async function verify(receipt) {
   for (const view of Object.values(receipt.views)) {
     assert.equal(view.room.title, "Factory control room · LoadWise on QNX 8.0");
     assert.equal(view.room.proof_href, "QNX-Coverage.html");
+    assert.equal(view.room.shift_href, "Factory-Control.html#incident");
     assert.ok(view.room.detail.includes(routes.run_id) && view.room.detail.includes(routes.counts.ADMIT + " admitted"));
+    assert.ok(!view.room.scenarios_under_panel || view.room.panel_on_top, "The open What runs where panel must cover the Fleet scenarios summary");
+    assert.equal(view.room.home_href, "Fleet-Orders.html");
+    assert.deepEqual([view.shift.run, view.shift.registered, view.shift.paused_at_first_incident, view.shift.estop_shown],
+      [controlRun.id, Boolean(controlRun.registered), true, true], "The control room opens the registered shift at its first incident");
+    assert.ok(view.shift.decision.includes(" W ESTOP ") || view.shift.decision.includes(" D PERMIT "), "The first incident shows the QNX decision");
+    assert.ok(view.shift.next_incident > view.shift.first_incident, "Next incident moves to the following incident");
+    assert.ok(view.shift.returned, "The replay leads back to the control room");
     const order = view.order;
     const row = routes.cases.find(c => c.seq === order.seq);
     assert.deepEqual([order.mode, order.run_id, order.decision, order.to], ["RECORDED_QNX", routes.run_id, "ADMIT", "shipping"]);
@@ -122,10 +132,17 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     await press("#controlRoomDetail > summary");
     await until(() => evaluate("document.getElementById('controlRoomDetail').open"), name + " what runs where");
     await collect();
-    view.room = await evaluate(`({title: document.title, product: document.getElementById("controlRoomProduct").innerText,
+    // The open panel must lie above the "Fleet scenarios" summary wherever the two overlap.
+    view.room = await evaluate(`(() => { const s = document.querySelector("#deliveryScenarios > summary").getBoundingClientRect(),
+      p = document.querySelector("#controlRoomDetail .crPanel").getBoundingClientRect(), x = s.left + s.width / 2, y = s.top + s.height / 2;
+      const under = s.width > 0 && x >= p.left && x <= p.right && y >= p.top && y <= p.bottom;
+      return {title: document.title, product: document.getElementById("controlRoomProduct").innerText,
       legend: [...document.querySelectorAll("#controlRoom .crLegend li")].map(li => li.innerText.replace(/\\s+/g, " ").trim()),
       proof_href: document.getElementById("controlRoomProof").getAttribute("href"),
-      detail: document.querySelector("#controlRoomDetail .crPanel").innerText})`);
+      shift_href: document.getElementById("controlRoomShift").getAttribute("href"),
+      home_href: document.querySelector("body > header a.brand").getAttribute("href"),
+      scenarios_under_panel: under, panel_on_top: under ? Boolean(document.elementFromPoint(x, y)?.closest("#controlRoomDetail")) : null,
+      detail: document.querySelector("#controlRoomDetail .crPanel").innerText}; })()`);
     await press("#controlRoomDetail > summary");
     // 2. Send the prepared pallet to Shipping F.
     assert.deepEqual(await evaluate(`[deliveryLoad.selectedOptions[0].text, deliveryTo.selectedOptions[0].text]`), ["Pallet · 33 kg", "Shipping F"]);
@@ -180,6 +197,22 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, exceptions}) => {
     await ready();
     view.returned = (await evaluate("location.pathname")).endsWith("/submission/Fleet-Orders.html");
     view.overflow = view.overflow || await evaluate("document.documentElement.scrollWidth > innerWidth + 1");
+    // 7. The registered LWFC shift opens at its first incident; Next incident moves on; the header link returns.
+    await press("#controlRoomShift");
+    await until(() => evaluate("!!window.factoryControl && document.readyState === 'complete'").catch(() => false), name + " factory shift", 30000);
+    await collect();
+    view.shift = await evaluate(`({run: factoryControl.run, registered: JSON.parse(document.getElementById("runData").textContent).run.registered,
+      first_incident: factoryControl.incidents[0], paused_at_first_incident: !factoryControl.playing && factoryControl.now === factoryControl.incidents[0],
+      estop_shown: !document.getElementById("estopBanner").hidden, decision: document.querySelector("#now code")?.textContent || ""})`);
+    await press("#nextAlert");
+    view.shift.next_incident = await evaluate("factoryControl.now");
+    await press('#jump a[href="#procTitle"]');
+    await press("#tab-pidin");
+    await collect();
+    view.overflow = view.overflow || await evaluate("document.documentElement.scrollWidth > innerWidth + 1");
+    await press("#fcHome");
+    await ready();
+    view.shift.returned = (await evaluate("location.pathname")).endsWith("/submission/Fleet-Orders.html");
     view.exceptions = [...exceptions];
     view.labels_seen = [...labels].filter(Boolean).sort();
     receipt.views[name] = view;

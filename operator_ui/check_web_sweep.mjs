@@ -24,7 +24,8 @@ const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const profiles = {desktop: {width: 1280, height: 900, mobile: false}, phone: {width: 390, height: 844, mobile: true}};
 // Judge-path addresses that select a state on load, in addition to every page's plain address.
 const ROUTES = ["Fleet-Orders.html?tour=1", "Fleet-Orders.html?rack=F-N2-L3-B5", "QNX-Coverage.html#dispatch",
-  "Twin-Mobile-Pick.html?case=offset", "Pallet-Rack.html?carton=F-N2-L3-B5&view=carry", "LoadWise-Rover.html#qnx-results"];
+  "Twin-Mobile-Pick.html?case=offset", "Pallet-Rack.html?carton=F-N2-L3-B5&view=carry", "LoadWise-Rover.html#qnx-results",
+  "Factory-Control.html#incident"];
 
 async function currentPages() {
   const names = (await readdir(submission)).filter(name => name.endsWith(".html")).sort();
