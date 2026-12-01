@@ -1,0 +1,430 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-01T15:17:25Z
++ clang++ --version
++ sed -n 1p
+clang version 23.1.6 (https://github.com/llvm/llvm-project.git 5b10d2d74929eae78912771222c9855af97496f4)
++ python --version
+Python 3.12.10
++ python runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/8a62ad5
++ clang++ -std=c++17 -O2 -Wall -Wextra -ffp-contract=off -Iresults/lwfc/replay-cores/8a62ad5 runtime/lwfc/lwfc_host.cpp -o build/lwfc-host-8a62ad5/lwfc_host.exe -static -lws2_32
+receipt build/lwfc-host-8a62ad5/build.json
++ python -m scripts.recheck_lwfc_pilots --registered --require-all --host-build build/lwfc-host-8a62ad5 shift-a-20261201t120305z shift-f-door-cell-kill-20261201t121312z shift-f-door-cell-kill-gate-20261201t121616z shift-f-traffic-stop-20261201t121921z shift-f-traffic-kill-20261201t122225z shift-f-gw-kill-20261201t122530z shift-f-stale-vobs-20261201t122835z shift-f-door-obstruction-20261201t123139z shift-f-forged-20261201t123444z shift-a-20261201t124203z shift-f-door-cell-kill-20261201t125210z shift-f-door-cell-kill-gate-20261201t125515z shift-f-traffic-stop-20261201t125819z shift-f-traffic-kill-20261201t130124z shift-f-gw-kill-20261201t130428z shift-f-stale-vobs-20261201t130733z shift-f-door-obstruction-20261201t131038z shift-f-forged-20261201t131342z --negative shift-a-20261201t120305z --negative shift-f-traffic-kill-20261201t122225z --negative shift-a-20261201t124203z --negative shift-f-gw-kill-20261201t130428z
+replay build: build/lwfc-host-8a62ad5
+LWFC CHECK PASS run=shift-a-20261201t120305z mode=qnx-guest shift=shift-a fault=None
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":12,"done":12,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  closure           ok   {"violations":0}
+  estop             ok   {"violations":0}
+  expectations      ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":30000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":59237,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 3, conveyor_b pickups 2, lift_w deliveries 2, lift_w raised 2
+RECHECK PASS shift-a-20261201t120305z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:13:11Z", re-check "2026-12-01T15:17:30Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-cell-kill-20261201t121312z mode=qnx-guest shift=shift-f fault=door-cell-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17669,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 0, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-cell-kill-20261201t121312z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:16:16Z", re-check "2026-12-01T15:17:31Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-cell-kill-gate-20261201t121616z mode=qnx-guest shift=shift-f fault=door-cell-kill-gate
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17675,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-cell-kill-gate-20261201t121616z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:19:21Z", re-check "2026-12-01T15:17:31Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-traffic-stop-20261201t121921z mode=qnx-guest shift=shift-f fault=traffic-stop
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8900,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17748,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-traffic-stop-20261201t121921z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:22:25Z", re-check "2026-12-01T15:17:32Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-traffic-kill-20261201t122225z mode=qnx-guest shift=shift-f fault=traffic-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":2}
+  wire_vs_journal   ok   {"compared":8970,"mismatched":0}
+  replay            ok   {"incarnations":2,"compared":17779,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 1, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-traffic-kill-20261201t122225z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:25:30Z", re-check "2026-12-01T15:17:33Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK FAIL run=shift-f-gw-kill-20261201t122530z mode=qnx-guest shift=shift-f fault=gw-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             FAIL {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8975,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17865,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 1, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-gw-kill-20261201t122530z: FAIL as recorded, failing checks.fault, checks.fault.expect.leases_expire_within_ms; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  failing as recorded: checks.fault.expect.leases_expire_within_ms: measured_ms 894.0, limit_ms 500, replies_after_kill_before_ready 5, fleet_at_rest_ms 152985.0
+  differs: checked_utc: recorded "2026-12-01T12:28:35Z", re-check "2026-12-01T15:17:34Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-stale-vobs-20261201t122835z mode=qnx-guest shift=shift-f fault=stale-vobs
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8990,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17795,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-stale-vobs-20261201t122835z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:31:39Z", re-check "2026-12-01T15:17:35Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-obstruction-20261201t123139z mode=qnx-guest shift=shift-f fault=door-obstruction
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17801,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-obstruction-20261201t123139z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:34:44Z", re-check "2026-12-01T15:17:36Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-forged-20261201t123444z mode=qnx-guest shift=shift-f fault=forged
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17741,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-forged-20261201t123444z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:37:48Z", re-check "2026-12-01T15:17:37Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "9f8994123a86506a4855b644f1e22937d2e94113425e800f0af592e6e4d11f25", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-a-20261201t124203z mode=qnx-guest shift=shift-a fault=None
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":12,"done":12,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  closure           ok   {"violations":0}
+  estop             ok   {"violations":0}
+  expectations      ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":30000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":59025,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 3, conveyor_b pickups 2, lift_w deliveries 2, lift_w raised 2
+RECHECK PASS shift-a-20261201t124203z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:52:10Z", re-check "2026-12-01T15:17:39Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-cell-kill-20261201t125210z mode=qnx-guest shift=shift-f fault=door-cell-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17742,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 0, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-cell-kill-20261201t125210z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:55:14Z", re-check "2026-12-01T15:17:40Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-cell-kill-gate-20261201t125515z mode=qnx-guest shift=shift-f fault=door-cell-kill-gate
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17752,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-cell-kill-gate-20261201t125515z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T12:58:19Z", re-check "2026-12-01T15:17:41Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-traffic-stop-20261201t125819z mode=qnx-guest shift=shift-f fault=traffic-stop
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8900,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17644,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-traffic-stop-20261201t125819z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:01:24Z", re-check "2026-12-01T15:17:42Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-traffic-kill-20261201t130124z mode=qnx-guest shift=shift-f fault=traffic-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.2742}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":2}
+  wire_vs_journal   ok   {"compared":8970,"mismatched":0}
+  replay            ok   {"incarnations":2,"compared":17724,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 1, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-traffic-kill-20261201t130124z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:04:28Z", re-check "2026-12-01T15:17:43Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-gw-kill-20261201t130428z mode=qnx-guest shift=shift-f fault=gw-kill
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8970,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17699,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-gw-kill-20261201t130428z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:07:33Z", re-check "2026-12-01T15:17:44Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-stale-vobs-20261201t130733z mode=qnx-guest shift=shift-f fault=stale-vobs
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":8990,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17814,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-stale-vobs-20261201t130733z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:10:37Z", re-check "2026-12-01T15:17:45Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-door-obstruction-20261201t131038z mode=qnx-guest shift=shift-f fault=door-obstruction
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17830,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-door-obstruction-20261201t131038z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:13:42Z", re-check "2026-12-01T15:17:45Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+LWFC CHECK PASS run=shift-f-forged-20261201t131342z mode=qnx-guest shift=shift-f fault=forged
+  QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC
+  registration      ok   {}
+  mapping           ok   {}
+  leases            ok   {"violations":0}
+  permits           ok   {"violations":0}
+  interlocks        ok   {}
+  separation        ok   {"violations":0,"min_gap_m":0.0211}
+  orders            ok   {"orders":4,"done":4,"unresolved":[]}
+  operator_ops_accepted ok   {}
+  expectations      ok   {}
+  fault             ok   {}
+  journal           ok   {"incarnations":1}
+  wire_vs_journal   ok   {"compared":9000,"mismatched":0}
+  replay            ok   {"incarnations":1,"compared":17843,"mismatches":0,"result":"MATCH"}
+  plant_replay      ok   {"first_difference":null}
+  counts: door_f crossings 2, conveyor_b pickups 1, lift_w deliveries 0, lift_w raised 0
+RECHECK PASS shift-f-forged-20261201t131342z: PASS as recorded; registered build, start after registration and provenance ok; 3 fields differ, each explained
+  differs: checked_utc: recorded "2026-12-01T13:16:47Z", re-check "2026-12-01T15:17:46Z"
+  differs: checks.replay.executable: recorded "build/lwfc-host/lwfc_host.exe", re-check "build/lwfc-host-8a62ad5/lwfc_host.exe"
+  differs: checks.replay.executable_sha256: recorded "f64e34305f55c815794b35c8a19e8ab56b83b40d7ab9b80405b4e64e49de12ac", re-check "f686d77b397594e933d556ca7cd5066dcdb21153113d1e3a4d7e153d138c0fde"
+Fields that differ from a recorded check.json, and why they may (no other field may differ):
+  checked_utc: when the checker ran (the checking host's UTC wall clock)
+  checks.replay.executable: where the host replay build is; the recorded checks used build/lwfc-host from --host
+  checks.replay.executable_sha256: the bytes of that host build of the same core sources, which compiler, flags and platform change (the two recorded batches already name two); it must equal the host build receipt's output digest, and the provenance fields, which tie the build to the run's core, must stay equal
+  negative: door interlock from plant facts        rejected ['interlocks', 'plant_replay']
+  negative: a delivery the plant never made        rejected ['interlocks', 'orders', 'expectations', 'plant_replay']
+  negative: a GO the controller never sent         rejected ['leases', 'wire_vs_journal', 'plant_replay']
+  negative: an altered journal decision            rejected ['wire_vs_journal', 'replay']
+  negative: a controller build the plan does not bind rejected ['registration']
+  negative: a run started before the registration  rejected ['registration']
+NEGATIVE PASS shift-a-20261201t120305z: 6 of 6 tampered copies rejected
+  negative: door interlock from plant facts        rejected ['interlocks', 'plant_replay']
+  negative: a delivery the plant never made        rejected ['orders', 'expectations', 'plant_replay']
+  negative: a GO the controller never sent         rejected ['leases', 'wire_vs_journal', 'plant_replay']
+  negative: an altered journal decision            rejected ['wire_vs_journal', 'replay']
+  negative: a controller build the plan does not bind rejected ['registration']
+  negative: a run started before the registration  rejected ['registration']
+NEGATIVE PASS shift-f-traffic-kill-20261201t122225z: 6 of 6 tampered copies rejected
+  negative: door interlock from plant facts        rejected ['interlocks', 'plant_replay']
+  negative: a delivery the plant never made        rejected ['interlocks', 'orders', 'expectations', 'plant_replay']
+  negative: a GO the controller never sent         rejected ['leases', 'wire_vs_journal', 'plant_replay']
+  negative: an altered journal decision            rejected ['wire_vs_journal', 'replay']
+  negative: a controller build the plan does not bind rejected ['registration']
+  negative: a run started before the registration  rejected ['registration']
+NEGATIVE PASS shift-a-20261201t124203z: 6 of 6 tampered copies rejected
+  negative: door interlock from plant facts        rejected ['interlocks', 'plant_replay']
+  negative: a delivery the plant never made        rejected ['orders', 'expectations', 'plant_replay']
+  negative: a GO the controller never sent         rejected ['leases', 'wire_vs_journal', 'plant_replay']
+  negative: an altered journal decision            rejected ['wire_vs_journal', 'replay']
+  negative: a controller build the plan does not bind rejected ['registration']
+  negative: a run started before the registration  rejected ['registration']
+NEGATIVE PASS shift-f-gw-kill-20261201t130428z: 6 of 6 tampered copies rejected
+REQUIRE-ALL PASS: 18 of 18 registered run folders in results/lwfc/ named
+RETAINED PASS: 18 of 18 retained folders unchanged by the re-check
+18 registered runs re-checked, 4 negative sets, 0 failed
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-01T15:18:35Z
