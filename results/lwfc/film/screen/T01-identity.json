@@ -1,0 +1,132 @@
+{
+ "schema": "loadwise-lwfc-film-screen/1",
+ "take": "T01-identity",
+ "cut": "S1",
+ "purpose": "pidin info as the runner took it on the guest before the shift, the head line, the prompt and its first two lines",
+ "page": {
+  "path": "submission/Factory-Control.html",
+  "sha256": "f65e918693de80b5614ffb4a1d88eab3937b021889e499bd2cac497e8ed1170d",
+  "bytes": 1715555,
+  "opened": "file:// with #t=0",
+  "run": "results/lwfc/shift-a-20261201t124203z"
+ },
+ "viewport": {
+  "width": 1536,
+  "height": 4400,
+  "device_scale_factor": 1.25
+ },
+ "browser": "Chrome/158.0.8127.89",
+ "recorder": "operator_ui/capture_lwfc_film.mjs",
+ "recorder_sha256_lf": "8898bb117d62df752370f5374b0d3b4983468e93615d48ac1df5af49b043eb97",
+ "takes": "results/lwfc/film/takes.json",
+ "takes_sha256": "022390643cf444d81f5abaa7a5130487f9b580323294518531d6eee6ad32993f",
+ "inputs": [
+  {
+   "kind": "click",
+   "selector": "#tab-info",
+   "hit": "elementFromPoint at the centre is the element or inside it",
+   "window_scroll_before": [
+    0,
+    0
+   ],
+   "window_scroll_after": [
+    0,
+    0
+   ],
+   "scroll": "scripted scrollIntoView before the click; the page fits the viewport, so the window did not move",
+   "plant_ns": 0,
+   "check": "document.getElementById('term').dataset.tab === 'info'"
+  }
+ ],
+ "scripted": [
+  {
+   "kind": "style",
+   "css": "#termOut { white-space: pre-wrap; overflow-wrap: anywhere; }",
+   "why": "long guest lines wrap instead of being cut at the terminal's edge; the text is unchanged"
+  }
+ ],
+ "segments": [
+  {
+   "name": "still",
+   "frames": 1,
+   "first_frame": 0,
+   "clips": [
+    "term"
+   ],
+   "terminal_map": {
+    "file": "controller/pidin-info.txt",
+    "first": 1,
+    "lines": 5
+   },
+   "hold_ns": 0,
+   "factor": "held"
+  }
+ ],
+ "outputs": {
+  "term": {
+   "file": "results/lwfc/film/screen/T01-identity-term.png",
+   "sha256": "5405071c1ad923b469352d9b3a3acab21f169751209ea70916acf563db4506c8",
+   "bytes": 29996,
+   "frames": 1,
+   "size": [
+    1144,
+    202
+   ],
+   "css": {
+    "x": 916.52,
+    "y": 2164.88,
+    "width": 572,
+    "height": 101
+   },
+   "scale": 2,
+   "at": [
+    56,
+    470
+   ]
+  }
+ },
+ "expected_rows": [],
+ "guard": {
+  "pattern": "VirtualBox|Gazebo|Isaac|Intel|Windows|QueryPerformanceCounter|Codex|Claude|Microsoft|Chrome|YouTube|Devpost",
+  "private_patterns": [
+   "(?<![0-9.])(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?![0-9])",
+   "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+   "[A-Za-z]:[\\\\/]+users[\\\\/]",
+   "\\/home\\/[A-Za-z0-9_.-]+\\/",
+   "\\/Users\\/[A-Za-z0-9_.-]+\\/"
+  ],
+  "checked": "every frame, every clip",
+  "hits": []
+ },
+ "frames": {
+  "count": 1,
+  "columns": [
+   "frame",
+   "plant_ns",
+   "sampleIndex",
+   "currentRow",
+   "latestDecision",
+   "termOut_scrollTop (scripted segments)"
+  ],
+  "log": [
+   [
+    0,
+    0,
+    0,
+    18,
+    -1
+   ]
+  ]
+ },
+ "window_scroll": [
+  0,
+  0
+ ],
+ "console_errors": 0,
+ "exceptions": 0,
+ "network_requests": 0,
+ "marks": {},
+ "seconds_to_record": 0.513,
+ "result": "PASS",
+ "problems": []
+}
