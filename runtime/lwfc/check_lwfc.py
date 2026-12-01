@@ -1098,6 +1098,19 @@ def check_registration(run):
         out["note"] = "shortened run of a shift bound by plan.json: development only, never a registered result"
     if plan.get("registered_utc") is None:
         out.setdefault("note", "plan.json is not registered yet (registered_utc null): this run is a pilot, not registered evidence")
+    elif run.receipt.get("purpose") == "registered guest run":
+        # A registered run must start after the plan was registered (both are host UTC wall-clock times written by the
+        # host) and must run exactly the controller build the plan binds: every ELF's digest before deployment and
+        # after its round trip through the guest.
+        started, registered_at = run.receipt.get("started_utc") or "", plan["registered_utc"]
+        out["started_after_registration"] = bool(started) and started > registered_at
+        ok = ok and out["started_after_registration"]
+        want = (plan.get("registered_build") or {}).get("elf_sha256") or {}
+        got = (run.receipt.get("controller") or {}).get("binaries") or {}
+        differ = sorted(b for b in set(want) | set(got)
+                        if not (want.get(b) and got.get(b, {}).get("local_sha256") == want[b] == got.get(b, {}).get("guest_roundtrip_sha256")))
+        out["registered_build"] = dict(ok=bool(want) and not differ, binaries=len(want), differing=differ)
+        ok = ok and out["registered_build"]["ok"]
     return dict(out, ok=ok)
 
 
@@ -1267,17 +1280,34 @@ def negative(folder):
                 lines[n] = body + " *%08x" % fnv1a(body.encode("ascii"))
                 return lines
         raise ValueError("no GO permit in the journal")
+    def other_build(receipt):
+        b = receipt["controller"]["binaries"]["lwfc_traffic"]
+        b["local_sha256"] = b["guest_roundtrip_sha256"] = "0" * 64
+        return receipt
+
+    def started_before_registration(receipt):
+        receipt["started_utc"] = "2000-01-01T00:00:00Z"
+        return receipt
     cases.append(("door interlock from plant facts", "plant.ndjson.gz", gate_entry_while_closed, "interlocks"))
     cases.append(("a delivery the plant never made", "plant.ndjson.gz", drop_last_place, "orders"))
     cases.append(("a GO the controller never sent", "frames.ndjson.gz", go_further, "wire_vs_journal"))
     cases.append(("an altered journal decision", "journal", journal_decision, "replay"))
+    plan_path = ROOT / "results/lwfc/plan.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8")) if plan_path.is_file() else {}
+    receipt = json.loads((Path(folder) / "run.json").read_text(encoding="utf-8"))
+    if plan.get("registered_utc") and receipt.get("purpose") == "registered guest run":
+        cases.append(("a controller build the plan does not bind", "run.json", other_build, "registration"))
+        cases.append(("a run started before the registration", "run.json", started_before_registration, "registration"))
     results = []
     for title, target, mutate, must_fail in cases:
         with tempfile.TemporaryDirectory(prefix="lwfc-negative-") as tmp:
             copy = Path(tmp) / "run"
             shutil.copytree(folder, copy)
             try:
-                if target == "journal":
+                if target == "run.json":
+                    rj = copy / "run.json"
+                    rj.write_text(json.dumps(mutate(json.loads(rj.read_text(encoding="utf-8"))), indent=2) + "\n", encoding="utf-8", newline="\n")
+                elif target == "journal":
                     jp = copy / "controller" / "traffic.journal"
                     gz = sorted((copy / "controller" / "guest").glob("*.journal.gz"))
                     if jp.is_file():

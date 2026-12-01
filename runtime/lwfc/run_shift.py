@@ -179,6 +179,75 @@ class Worker:
         self.thread.join(timeout)
 
 
+class HostLoad:
+    """The host's total CPU load while the shift runs, once a second, from the operating system's own counter (Windows:
+    typeperf "\\Processor(_Total)\\% Processor Time"; elsewhere /proc/stat), so a run shows whether the host was idle.
+    t_s is host monotonic seconds after the sampler started; it is never compared with guest time. Only the numbers are
+    kept: typeperf's header, which names the computer, is dropped."""
+
+    def __init__(self, path):
+        self.path = path
+        self.samples = []
+        self.source = None
+        self.stop = threading.Event()
+        self.proc = None
+        self.thread = threading.Thread(target=self._run, name="host-load", daemon=True)
+
+    def start(self):
+        self.t0 = time.monotonic()
+        self.thread.start()
+
+    def _add(self, value):
+        self.samples.append((round(time.monotonic() - self.t0, 3), round(value, 2)))
+
+    def _run(self):
+        try:
+            if os.name == "nt":
+                self.source = 'typeperf "\\Processor(_Total)\\% Processor Time" -si 1'
+                self.proc = subprocess.Popen(["typeperf", "\\Processor(_Total)\\% Processor Time", "-si", "1"],
+                                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+                for line in self.proc.stdout:
+                    m = re.fullmatch(r'"[^"]*","([0-9.]+)"', line.strip())
+                    if m:
+                        self._add(float(m.group(1)))
+                    if self.stop.is_set():
+                        break
+            else:
+                self.source = "/proc/stat, total minus idle and iowait"
+
+                def read():
+                    v = [int(x) for x in Path("/proc/stat").read_text().splitlines()[0].split()[1:]]
+                    return sum(v), v[3] + (v[4] if len(v) > 4 else 0)
+                last = read()
+                while not self.stop.wait(1.0):
+                    now = read()
+                    total, idle = now[0] - last[0], now[1] - last[1]
+                    if total > 0:
+                        self._add(100.0 * (total - idle) / total)
+                    last = now
+        except Exception as exc:
+            self.source = (self.source or "host load") + " (failed: %s)" % type(exc).__name__
+
+    def finish(self):
+        self.stop.set()
+        if self.proc:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=5)
+            except Exception:
+                pass
+        self.thread.join(timeout=5)
+        with open(self.path, "w", encoding="utf-8", newline="\n") as f:
+            for t_s, value in self.samples:
+                f.write(json.dumps(dict(t_s=t_s, cpu_percent=value), separators=(",", ":")) + "\n")
+        values = sorted(v for _, v in self.samples)
+        q = lambda p: values[min(len(values) - 1, max(0, -(-len(values) * p // 100) - 1))] if values else None  # nearest rank
+        return dict(source=self.source, file=self.path.name, samples=len(values), p50=q(50), p95=q(95),
+                    max=values[-1] if values else None, quantiles="nearest rank",
+                    note="total CPU of the Windows host (all logical processors) while the shift ran; the guest's "
+                         "virtual CPUs are host threads and count in it")
+
+
 def free_udp_port():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.bind(("127.0.0.1", 0))
@@ -351,6 +420,11 @@ class GuestController:
         self.actions.write("deploy", remote_dir=self.remote, binaries=self.binaries, identity=self.identity)
         self.ctl = self.gm.Shell(self.guest)
         self.snap = self.gm.Shell(self.guest)
+        # The guest's processors, memory and boot time as QNX reports them (the VirtualBox configuration is not visible
+        # from inside; docs/QNX_VM_WINDOWS.md describes it).
+        r = self.ctl.run("pidin info", timeout=20)
+        (self.dir / "pidin-info.txt").write_text(self.gm.redact(r.get("output", "")) + "\n", encoding="utf-8", newline="\n")
+        self._record("pidin_info", r, file="controller/pidin-info.txt")
         template = self.super_args.format(run=self.run_id, dir=self.remote, port=self.port, bind="{bind}")
         if not re.fullmatch(r"[A-Za-z0-9_./{}= -]+", template):
             raise ValueError("unsupported characters in --super-args")
@@ -623,7 +697,12 @@ def run(args):
             if actions.start_ns is None:
                 actions.start_ns = lp.start_ns
             hook(k, t_ms, lp)
-        summary = loop.run(steps, starting_hook)
+        load = HostLoad(out / "host-load.ndjson")
+        load.start()
+        try:
+            summary = loop.run(steps, starting_hook)
+        finally:
+            receipt["host_load"] = load.finish()
         for w in workers.values():
             w.finish(timeout=120)
         receipt["plant"] = summary
