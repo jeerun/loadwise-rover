@@ -48,6 +48,8 @@ mkqnximage rewrites `local/options` and `output/` before it builds. Before it ru
 
 `run`, `stop` and `pin` call `mkqnximage --run=-h`, `--stop` and `--getip`. `pin` pins the image's own host key from `local/misc_files/ssh_host_ed25519_key.pub` as one hashed entry in `identity/known_hosts`, so nothing is trusted on first use. It then writes `%S%\operator-local.json` in the format of [guest.py](../guest.py)'s loader, with two more keys: `hostname` (`loadwise-lwfc-dev`) and `label` (`demonstration, not registered`). `guest.py` ignores those two keys. `pin` loads the file back through `guest.py` before it replaces an earlier one; a file that does not load is removed.
 
+Use that file with [run_shift.py](../run_shift.py) only together with `--pilot`, which writes to `build/lwfc-dev/<run>/` and labels the run a development pilot. Without `--pilot`, `run_shift.py` files the run in `results/lwfc` as a registered guest run, and its guest check tests only `uname -s` and `uname -r`, not the host name. No run on `loadwise-lwfc-dev` is registered evidence. `pin` prints this warning too.
+
 ### Checkpoint A: push a mutable policy at runtime
 
 Compile the policy text on the host inside `qnxsdp-env.bat`, keep the output outside Git, then push it:
@@ -122,7 +124,7 @@ A folder left by an earlier boot is renamed, never overwritten. Fetch these file
 | `image/local/loadwise/build.json`, `build.log` | The mkqnximage command and exit status, the image options, the checks of the generated files, and the compiled policy's digest (host UTC) |
 | `image/local/loadwise/runs.ndjson` | Host UTC time and exit status of every `run` and `stop` |
 | `identity/known_hosts`, `identity/pin.json` | The hashed host entry and the pin receipt |
-| `operator-local.json` | The owner configuration, with `hostname` and `label` beside the keys of `guest.py`. It is the only file that holds the guest's address. Never print it, commit it or copy it into a record. |
+| `operator-local.json` | The owner configuration, with `hostname` and `label` beside the keys of `guest.py`. It is the only file that holds the guest's address. Never print it, commit it or copy it into a record. `run_shift.py` may use it only with `--pilot`. |
 | `push --out` | The push record (schema `loadwise-lwfc-policy-push/1`) |
 
 Every printed line passes the runner's `guest.redact()`. Every record the tool writes, except `operator-local.json`, passes `guest.has_address()`. The inputs in `local/loadwise/` are copied unchanged: the ELFs byte for byte, the policy text with LF line ends. Clocks are kept apart. Receipts use host UTC. Push steps use host monotonic ns of the tool's own process. Guest UTC and guest CLOCK_MONOTONIC stay in the guest's files. No plant runs, and no time from one clock is subtracted from another.

@@ -768,12 +768,15 @@ class Mkqnximage(Case):
 class PinAndOwnerConfiguration(Case):
     def test_owner_configuration_loads_with_guest_py(self):
         self.pinned()
+        # run_shift.py files a run without --pilot as a registered guest run; pin says so when it writes the file.
+        self.assertIn("use operator-local.json with run_shift.py only together with --pilot", self.printed[-1])
+        self.assertIn("results/lwfc as a registered guest run", self.printed[-1])
         owner_path = self.session / "operator-local.json"
         owner = json.loads(owner_path.read_text(encoding="utf-8"))
         self.assertEqual(sorted(owner), sorted(["guest", "user", "ssh_port", "identity_file", "known_hosts", "hostname", "label"]))
         self.assertEqual((owner["hostname"], owner["label"]), ("loadwise-lwfc-dev", "demonstration, not registered"))
         self.assertFalse((self.session / "operator-local.json.new").exists())
-        guest = guest_mod.Guest(owner_path)  # the loader of guest.py, run_shift.py --owner-config and push
+        guest = guest_mod.Guest(owner_path)  # the loader of guest.py, which push uses (and run_shift.py, with --pilot only)
         self.assertEqual(guest.address, ADDRESS)
         self.assertEqual(guest.destination, "root@" + ADDRESS)
         self.assertEqual(guest.port, 22)
@@ -1147,7 +1150,7 @@ class NoAddressAnywhere(Case):
     def test_the_readme_states_the_limits(self):
         text = (ROOT / "runtime/lwfc/image/README.md").read_text(encoding="utf-8")
         for words in ("demonstration, not registered", "--secpol=no", "uid 0", "type 0", "loadwise-lwfc-dev",
-                      "rover-8.0.6-v1", "operator-local.json"):
+                      "rover-8.0.6-v1", "operator-local.json", "only together with `--pilot`"):
             self.assertIn(words, text)
         self.assertFalse(guest_mod.has_address(text))
 

@@ -31,9 +31,11 @@ build runs mkqnximage with --secpol=no only (an image built with --secpol=open h
 the image with --policy-in-image, then checks the generated build files. run, stop and pin call mkqnximage --run=-h,
 --stop and --getip. pin pairs the address with the per-image host key of the image's public
 local/misc_files/ssh_host_ed25519_key.pub as a hashed entry in identity/known_hosts and writes the owner configuration
-DIR/operator-local.json that runtime/lwfc/guest.py and run_shift.py --owner-config read. It names the identity file
-given with --identity, which this program never opens or copies. The owner configuration is the only file that holds the
-guest's address; nothing printed names it. push reads the policy id that secpolcompile wrote into the compiled policy
+DIR/operator-local.json in the format of runtime/lwfc/guest.py's loader. It names the identity file given with
+--identity, which this program never opens or copies. The owner configuration is the only file that holds the guest's
+address; nothing printed names it. run_shift.py --owner-config reads the same format, but it files a run without
+--pilot in results/lwfc as a registered guest run: with this guest's configuration it may run only with --pilot (output
+build/lwfc-dev/<run>/), as pin prints. push reads the policy id that secpolcompile wrote into the compiled policy
 and refuses a declaration (--mutable or --immutable) that its most significant bit contradicts. It then copies the file
 into the guest's /tmp, reads it back, links it to /proc/boot/secpol.bin, pushes it with secpolpush and queries it with
 secpol -Q, which must report exactly that id, recording every command and its redacted output in the file --out names.
@@ -85,6 +87,11 @@ IFS_TOOLS = ("bin/secpol", "bin/secpolpush")
 SDP_TARGET_TOOLS = ("target/qnx/x86_64/bin/secpol", "target/qnx/x86_64/bin/secpolpush")
 BIN_DIR = "/system/bin"  # where system_files.custom installs the five ELFs
 OWNER_CONFIG = "operator-local.json"
+# run_shift.py, which this branch must not change, files every run without --pilot in results/lwfc as a "registered guest
+# run", and its guest check tests uname -s and -r only, not the host name. pin prints this after it writes OWNER_CONFIG.
+RUN_SHIFT_NOTE = ("use %s with run_shift.py only together with --pilot (output build/lwfc-dev/<run>/, a development "
+                  "pilot): without --pilot run_shift.py files the run in results/lwfc as a registered guest run, and no run "
+                  "on %s is registered evidence" % (OWNER_CONFIG, HOSTNAME))
 # What the tool and mkqnximage read and write in the image folder: never a link to another folder or file.
 IMAGE_PATHS = ("local", "output", "local/options", "local/vbox_files", "local/loadwise", "local/snippets", "local/misc_files")
 DEFAULT_SDP_CALL = r'call "%USERPROFILE%\qnx800\qnxsdp-env.bat" >nul'
@@ -719,6 +726,7 @@ def pin(args):
         known_hosts="identity/known_hosts (one hashed host entry)", owner_config=OWNER_CONFIG,
         address="only in %s; never printed or recorded elsewhere" % OWNER_CONFIG))
     say("address found and host key pinned (identity/known_hosts, hashed); owner configuration: %s" % owner_path)
+    say(RUN_SHIFT_NOTE)
     return 0
 
 
