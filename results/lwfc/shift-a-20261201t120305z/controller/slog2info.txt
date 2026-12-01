@@ -1,0 +1,93 @@
+Dec 01 12:03:07.283                   lwfc.1875997                super*     0  lwfc_super 1875997 supervises run shift-a-20261201t120305z (RR30)
+Dec 01 12:03:07.283                   lwfc.1875997                super      0  spawned lwfc_traffic as pid 1884190 at SCHED_RR 22 (attempt 1)
+Dec 01 12:03:07.284                   lwfc.1875997                super      0  spawned lwfc_cell.door_f as pid 1884191 at SCHED_RR 20 (attempt 1)
+Dec 01 12:03:07.285                   lwfc.1875997                super      0  spawned lwfc_cell.lift_w as pid 1884192 at SCHED_RR 20 (attempt 1)
+Dec 01 12:03:07.288                   lwfc.1884191               door_f*     0  process 1884191 stays root with its abilities denied and locked
+Dec 01 12:03:07.288                   lwfc.1884191               door_f      0  lwfc_cell.door_f 1884191 ready (RR20), 20 ms period
+Dec 01 12:03:07.289                   lwfc.1884192               lift_w*     0  process 1884192 stays root with its abilities denied and locked
+Dec 01 12:03:07.289                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w 1884192 ready (RR20), 20 ms period
+Dec 01 12:03:07.294                   lwfc.1884190              traffic*     0  process 1884190 stays root with its abilities denied and locked
+Dec 01 12:03:07.294                   lwfc.1884190              traffic      0  lwfc_traffic 1884190 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 01 12:03:07.295                   lwfc.1875997                super      0  spawned lwfc_cell.conveyor_b as pid 1884193 at SCHED_RR 18 (attempt 1)
+Dec 01 12:03:07.296                   lwfc.1875997                super      0  spawned lwfc_gw as pid 1884194 at SCHED_RR 15 (attempt 1)
+Dec 01 12:03:07.297                   lwfc.1884193           conveyor_b*     0  process 1884193 stays root with its abilities denied and locked
+Dec 01 12:03:07.297                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b 1884193 ready (RR18), 20 ms period
+Dec 01 12:03:07.298                   lwfc.1884194                   gw*     0  process 1884194 stays root with its abilities denied and locked
+Dec 01 12:03:07.298                   lwfc.1884194                   gw      0  lwfc_gw 1884194 ready (RR15) on UDP port 47210, uid 0
+Dec 01 12:03:07.299                   lwfc.1875997                super      0  spawned lwfc_statusd as pid 1884195 at SCHED_RR 10 (attempt 1)
+Dec 01 12:03:07.299                   lwfc.1884190              traffic      0  devctl 0x318 from pid 1875997 answered ENOSYS
+Dec 01 12:03:07.299                   lwfc.1884190              traffic      0  refused a system message: type 0x106, 16 bytes from pid 1875997 (1 refused so far)
+Dec 01 12:03:07.302                   lwfc.1884195              statusd*     0  process 1884195 stays root with its abilities denied and locked
+Dec 01 12:03:07.302                   lwfc.1884195              statusd      0  lwfc_statusd 1884195 serves /dev/lwfc as user 0
+Dec 01 12:03:07.566                   lwfc.1884191               door_f      0  lwfc_cell.door_f: UNKNOWN -> CLOSED (SENSED)
+Dec 01 12:03:07.566                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Dec 01 12:03:07.566                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: UNKNOWN -> RUNNING (SENSED)
+Dec 01 12:03:08.582                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O01 packing shipping pallet' -> ACCEPTED QUEUED
+Dec 01 12:03:08.582                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O01 packing shipping pallet' accepted: QUEUED
+Dec 01 12:03:09.582                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O02 conveyor shipping case' -> ACCEPTED QUEUED
+Dec 01 12:03:09.582                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O02 conveyor shipping case' accepted: QUEUED
+Dec 01 12:03:09.618                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: RUNNING -> STOPPING (DEMAND_STOP)
+Dec 01 12:03:10.580                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O03 dispatch packing case' -> ACCEPTED QUEUED
+Dec 01 12:03:10.580                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O03 dispatch packing case' accepted: QUEUED
+Dec 01 12:03:11.578                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O04 service dispatch none' -> ACCEPTED QUEUED
+Dec 01 12:03:11.578                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O04 service dispatch none' accepted: QUEUED
+Dec 01 12:03:11.674                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPING -> STOPPED_LOADED (STOPPED)
+Dec 01 12:03:13.588                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O05 storage packing pallet' -> ACCEPTED QUEUED
+Dec 01 12:03:13.588                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O05 storage packing pallet' accepted: QUEUED
+Dec 01 12:03:14.988                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPED_LOADED -> RUNNING (INDEX_FOR_PICK)
+Dec 01 12:03:38.615                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O06 shipping storage case' -> ACCEPTED QUEUED
+Dec 01 12:03:38.615                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O06 shipping storage case' accepted: QUEUED
+Dec 01 12:03:48.633                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O07 conveyor dispatch case' -> ACCEPTED QUEUED
+Dec 01 12:03:48.633                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O07 conveyor dispatch case' accepted: QUEUED
+Dec 01 12:04:08.641                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O08 dispatch storage pallet' accepted: QUEUED
+Dec 01 12:04:08.641                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O08 dispatch storage pallet' -> ACCEPTED QUEUED
+Dec 01 12:04:18.651                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O09 dispatch shipping case' accepted: QUEUED
+Dec 01 12:04:18.651                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O09 dispatch shipping case' -> ACCEPTED QUEUED
+Dec 01 12:04:28.672                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'CLOSE outbound_court' -> ACCEPTED CLOSED
+Dec 01 12:04:28.672                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'CLOSE outbound_court' accepted: CLOSED
+Dec 01 12:04:38.684                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O10 storage conveyor case' -> ACCEPTED QUEUED
+Dec 01 12:04:38.684                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O10 storage conveyor case' accepted: QUEUED
+Dec 01 12:04:48.697                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O11 dispatch service none' -> ACCEPTED QUEUED
+Dec 01 12:04:48.697                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O11 dispatch service none' accepted: QUEUED
+Dec 01 12:04:58.702                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ORDER O12 shipping packing pallet' -> ACCEPTED QUEUED
+Dec 01 12:04:58.702                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ORDER O12 shipping packing pallet' accepted: QUEUED
+Dec 01 12:05:10.978                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: RUNNING -> STOPPING (DEMAND_STOP)
+Dec 01 12:05:12.612                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPING -> STOPPED_LOADED (STOPPED)
+Dec 01 12:05:18.726                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'ESTOP' -> ACCEPTED ESTOP
+Dec 01 12:05:18.726                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'ESTOP' accepted: ESTOP
+Dec 01 12:05:23.740                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'RESUME' -> ACCEPTED RESUME
+Dec 01 12:05:23.740                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'RESUME' accepted: RESUME
+Dec 01 12:05:57.859                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPED_LOADED -> RUNNING (INDEX_FOR_PICK)
+Dec 01 12:05:58.729                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: HOME_LOCKED -> MOVING (DEMAND_RAISE)
+Dec 01 12:06:02.780                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: MOVING -> RAISED (RAISED)
+Dec 01 12:06:02.838                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: RAISED -> MOVING (DEMAND_HOME)
+Dec 01 12:06:06.870                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: MOVING -> HOME_LOCKED (HOME)
+Dec 01 12:06:28.804                   lwfc.1884190              traffic      0  operator line from pid 1884195: 'OPEN outbound_court' -> ACCEPTED OPENED
+Dec 01 12:06:28.804                   lwfc.1884195              statusd      0  /dev/lwfc/control: 'OPEN outbound_court' accepted: OPENED
+Dec 01 12:07:14.629                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 12:07:17.652                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 12:07:28.068                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 12:07:31.080                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 12:07:43.128                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 12:07:46.189                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 12:07:54.969                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 12:07:58.001                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 12:08:12.558                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: RUNNING -> STOPPING (DEMAND_STOP)
+Dec 01 12:08:14.230                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPING -> STOPPED_EMPTY (STOPPED)
+Dec 01 12:08:28.948                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPED_EMPTY -> STOPPED_LOADED (LOADED)
+Dec 01 12:08:29.018                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b: STOPPED_LOADED -> RUNNING (DEMAND_RUN)
+Dec 01 12:09:02.128                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 12:09:05.182                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 12:09:13.969                   lwfc.1884191               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 12:09:17.002                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 12:09:36.069                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: HOME_LOCKED -> MOVING (DEMAND_RAISE)
+Dec 01 12:09:40.118                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: MOVING -> RAISED (RAISED)
+Dec 01 12:09:40.169                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: RAISED -> MOVING (DEMAND_HOME)
+Dec 01 12:09:44.222                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w: MOVING -> HOME_LOCKED (HOME)
+Dec 01 12:13:08.460                   lwfc.1884194                   gw      0  lwfc_gw 1884194 stopping after 48009 datagrams
+Dec 01 12:13:08.481                   lwfc.1884193           conveyor_b      0  lwfc_cell.conveyor_b 1884193 stopping
+Dec 01 12:13:08.503                   lwfc.1884192               lift_w      0  lwfc_cell.lift_w 1884192 stopping
+Dec 01 12:13:08.509                   lwfc.1884191               door_f      0  lwfc_cell.door_f: CLOSED -> FAULT (STALE_OBS)
+Dec 01 12:13:08.527                   lwfc.1884191               door_f      0  lwfc_cell.door_f 1884191 stopping
+Dec 01 12:13:08.548                   lwfc.1884190              traffic      0  lwfc_traffic 1884190 stopping after 12025 ticks
+Dec 01 12:13:08.569                   lwfc.1875997                super      0  lwfc_super 1875997 stopped the set

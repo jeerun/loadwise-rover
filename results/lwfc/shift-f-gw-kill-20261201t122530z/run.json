@@ -1,0 +1,173 @@
+{
+  "schema": "loadwise-lwfc-run/1",
+  "run_id": "shift-f-gw-kill-20261201t122530z",
+  "status": "completed",
+  "started_utc": "2026-12-01T12:25:30Z",
+  "mode": "qnx-guest",
+  "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+  "purpose": "registered guest run",
+  "motion": "host kinematic plant (runtime/lwfc/plant.py), real time; not physics",
+  "shift": {
+    "path": "results/lwfc/shift-f.json",
+    "id": "shift-f",
+    "sha256": "82743377e1d346421869de900fae5fa1466d39f649637728f044ce6c75313767",
+    "duration_s": 180,
+    "registered_duration_s": 180
+  },
+  "fault": {
+    "id": "gw-kill",
+    "faults_sha256": "e5b1c129cb8a8e290ab3a974cb4257a5ce11fd5c6723d6965f68935af4fffc55"
+  },
+  "clocks": {
+    "host": "host monotonic clock: plant step k at k*20 ms after the shift start; frame and action times in ns after the same start",
+    "guest": "controller clock (guest CLOCK_MONOTONIC on QNX; host steady clock in the stand-in): STATUS guest_ms, journal ms and lwfc_super output, recorded as received and never subtracted from host times",
+    "simulated": "none: the plant runs in real time"
+  },
+  "sources_sha256_lf": {
+    "runtime/lwfc/plant.py": "6a3ad5da93071980a08e6396f029b6e62ded801a08deb39dbacf98dab0241130",
+    "runtime/lwfc/model.py": "d7445afd7391f79165387bb2cf04cb47eb07a1b7e6b1aaa82744bef5d63770d1",
+    "runtime/lwfc/run_shift.py": "ba2dfae62eeaef3b34b0714145dfd53a77457aaf3e2d1e2a9e160e6bce80f8de",
+    "runtime/lwfc/guest.py": "a141174275caffde1743c2832a4eeeea059346eb1110b953b67f79c588e7d545",
+    "runtime/lwfc/check_lwfc.py": "efb11df2873a698705ce9c78bb81fbaa1e09ef6037b3274c4bc3464b02caaae6",
+    "runtime/lwfc/contract.py": "b069b4829f864d450657acdae891b8d14df6cf03e7bcacbe2ea544cbc0ed2776",
+    "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7"
+  },
+  "site_sha256": "3a60e281ecc19627186243e0c541b55399b75b319a183ea253d34e11e73c6803",
+  "host_load": {
+    "source": "typeperf \"\\Processor(_Total)\\% Processor Time\" -si 1",
+    "file": "host-load.ndjson",
+    "samples": 179,
+    "p50": 3.6,
+    "p95": 13.62,
+    "max": 16.47,
+    "quantiles": "nearest rank",
+    "note": "total CPU of the Windows host (all logical processors) while the shift ran; the guest's virtual CPUs are host threads and count in it"
+  },
+  "plant": {
+    "steps": 9001,
+    "step_lateness_ms": {
+      "n": 9001,
+      "p50": 0.0,
+      "p95": 11.0,
+      "max": 16.0,
+      "quantiles": "nearest rank"
+    },
+    "steps_late_over_20ms": 0,
+    "host_round_trip_ms": {
+      "n": 14357,
+      "p50": 0.0,
+      "p95": 15.0,
+      "max": 16.0,
+      "quantiles": "nearest rank"
+    },
+    "foreign_datagrams": 0,
+    "replies_on_forged_sender": 0,
+    "plant": {
+      "counts": {
+        "rx_CCMD": 5382,
+        "rx_READY": 2,
+        "rx_ROUTE": 528,
+        "rx_STATUS": 179,
+        "rx_VCMD": 8975
+      },
+      "hard_stops": {
+        "CV1": 0,
+        "CV2": 0,
+        "FL1": 0,
+        "FL2": 0,
+        "SC1": 0
+      },
+      "lift_raised_total": 0,
+      "conveyor_cases_arrived": 1,
+      "conveyor_cases_consumed": 0,
+      "forged_seqs": [],
+      "readies": [
+        {
+          "host_ms": 0.0,
+          "controller_pid": 6336546
+        },
+        {
+          "host_ms": 25609.0,
+          "controller_pid": 6414370
+        }
+      ],
+      "opacks": []
+    }
+  },
+  "controller": {
+    "kind": "QNX guest",
+    "label": "QNX 8.0.0 guest: decisions by the deployed LWFC processes on the guest's CLOCK_MONOTONIC",
+    "identity": {
+      "system": "QNX",
+      "release": "8.0.0",
+      "machine": "x86pc"
+    },
+    "remote_dir": "/tmp/lwfc-shift-f-gw-kill-20261201t122530z",
+    "binaries": {
+      "lwfc_super": {
+        "local_sha256": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a",
+        "guest_roundtrip_sha256": "2f550787aed1fd8facbbe96a80aad7e083c7f6f9f552d8599d2668ec3f69029a"
+      },
+      "lwfc_traffic": {
+        "local_sha256": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f",
+        "guest_roundtrip_sha256": "57f3b89df83678ae64e67b6a22c487095ea69c428a4166604bfe4976766af97f"
+      },
+      "lwfc_cell": {
+        "local_sha256": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9",
+        "guest_roundtrip_sha256": "f5438faadb50090a2a5383dc42f44dfb45d75d7a0fd85ac5d36f035ca52788b9"
+      },
+      "lwfc_gw": {
+        "local_sha256": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01",
+        "guest_roundtrip_sha256": "41a4bd6b7ed260382dc4168d70f0c6dab7d6922c1793bfa486a4f8caaef62f01"
+      },
+      "lwfc_statusd": {
+        "local_sha256": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0",
+        "guest_roundtrip_sha256": "3f35cff1eaf3370d815fb7e8ebcb83d4199c088d556baa3d6bbd2e2c58befef0"
+      }
+    },
+    "build_receipt": "build/gcc_ntox86_64/lwfc/build.json",
+    "build_receipt_copy": "controller/qnx-build.json",
+    "build_receipt_sha256": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+    "core_sources_sha256_lf": {
+      "include/lwfc/admission.hpp": "afbe97b32fd01542de89f7437ad7ef26b2c214b76931528a334edf45c8db318b",
+      "include/lwfc/cells.hpp": "3b355c39eb5d5b313d518b63ba8835725d66b7397b126a632a571cd443665fd2",
+      "include/lwfc/core.hpp": "aace42491b38b2225704af95b87da1265d21f8e563a746b1f63f2b4aacbb4148",
+      "include/lwfc/journal.hpp": "28005465607acba60347c0ba228fab666806de068f6926c8922203d1bd9a802b",
+      "include/lwfc/protocol.hpp": "95be15db3eeb7107e3449b7843f7003de9253abe3bed6977f98b4c29462ac8d2",
+      "include/lwfc/replay.hpp": "9a3b4dd407075dd3172ca333d8be61cddcc006a497c3da846ac775ed7c21fbcc",
+      "include/lwfc/site.hpp": "8fdb2575db1d285aad58c15aa25e4660b5e22863d28b61f8122c2b03809be775",
+      "include/lwfc/site_model.inc": "c57e5db9f664021e41de266bf465f0befde1573d39d92f10b936fcf6d0779be7",
+      "include/lwfc/traffic.hpp": "aeba046fcd7c0d1f985d16c500522a9eab27f4fa043953c57d23e11d343c0c35",
+      "include/lwfc/types.hpp": "b3e94dcd439d8a008765f135a437f16fd618e9317bed9cf96bc7fa1e1d493d88"
+    },
+    "super_pid": 6328349,
+    "super_ssh_exit": 0,
+    "super_args": "--run-id {run} --bin-dir {dir} --run-dir {dir} --port {port} --bind {bind}",
+    "udp_port": 47210,
+    "guest_files": {
+      "traffic.journal": {
+        "sha256": "cc2ff35e2054810007ad78a56b69da76b632e173b23e47b84d4d495a5faa7d9f",
+        "stored_as": "traffic.journal.gz"
+      }
+    },
+    "address": "from the owner configuration (not recorded)"
+  },
+  "finished_utc": "2026-12-01T12:28:34Z",
+  "files_sha256": {
+    "actions.ndjson": "f6c6cee4e5682a11edbda7b6b1dda89ffb4180fee2024dec33ca0f2fb13cef16",
+    "controller/guest/traffic.journal.gz": "93e62ca18bd7aeb6e279af32b02ecbef4d31d7c831c98c2b9a82620c7a3e4735",
+    "controller/pidin-info.txt": "1572e17beb549498723d1aed87df17a7b11caa1cc18cacaf74f3d090c191e18e",
+    "controller/qnx-build.json": "1ad01f4581c0f8de10bef7eea518ad7dbbffaf05d57aca55014ddda409cc2206",
+    "controller/slog2info.txt": "5c506f141ebd52acada68906af19791f8cf548f6117ec5faa6c8f88fe4397fd1",
+    "controller/snapshot-boot.txt": "298f48087db32f5ace4ffb9c5d939c80ee8dede3370b1b7430646b232947693b",
+    "controller/snapshot-end.txt": "8c86835572f4bd32dfa3b5dbdbf279e904f6f000ebd77ec7cb4814c33bd53090",
+    "controller/snapshot-t000500.txt": "a410671960e0d1271e2fa3ba52663fdf21e547e7fab1c80ca087069bde86803c",
+    "controller/snapshot-t175000.txt": "bb0b1ab75e7f47de2c12911620018143e656efa888120aebd1fe02a399e86953",
+    "controller/super.ndjson": "ff7fb2073a48003b3594f9e809c14afbb65e438c28b769294c38c320696f5653",
+    "fault.json": "22c4215ee5342d73187de7cf2554f8d0c694a0cd6f3a3026c9c0de8e42709111",
+    "frames.ndjson.gz": "d1cf1f254280f4aaba9883e850ed4a4c3f2d56b4b9d267f9359625a2c8a3fde7",
+    "host-load.ndjson": "a5aef23d971a620f2bab11ea086929251288bf8cc4b93b367538998ba1ef40fe",
+    "plant.ndjson.gz": "ea50b4d7d9d25f2115bab11dffd80f1e4e4f4ce2900910c862fdc4faea623afd",
+    "shift.json": "82743377e1d346421869de900fae5fa1466d39f649637728f044ce6c75313767"
+  }
+}
