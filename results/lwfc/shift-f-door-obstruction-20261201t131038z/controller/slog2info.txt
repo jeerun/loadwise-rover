@@ -1,0 +1,35 @@
+Dec 01 13:10:44.482                  lwfc.15884317                super*     0  lwfc_super 15884317 supervises run shift-f-door-obstruction-20261201t131038z (RR30)
+Dec 01 13:10:44.483                  lwfc.15884317                super      0  spawned lwfc_traffic as pid 15892510 at SCHED_RR 22 (attempt 1)
+Dec 01 13:10:44.484                  lwfc.15884317                super      0  spawned lwfc_cell.door_f as pid 15892511 at SCHED_RR 20 (attempt 1)
+Dec 01 13:10:44.484                  lwfc.15884317                super      0  spawned lwfc_cell.lift_w as pid 15892512 at SCHED_RR 20 (attempt 1)
+Dec 01 13:10:44.488                  lwfc.15892511               door_f*     0  process 15892511 stays root with its abilities denied and locked
+Dec 01 13:10:44.488                  lwfc.15892511               door_f      0  lwfc_cell.door_f 15892511 ready (RR20), 20 ms period
+Dec 01 13:10:44.489                  lwfc.15892512               lift_w*     0  process 15892512 stays root with its abilities denied and locked
+Dec 01 13:10:44.489                  lwfc.15892512               lift_w      0  lwfc_cell.lift_w 15892512 ready (RR20), 20 ms period
+Dec 01 13:10:44.490                  lwfc.15892510              traffic*     0  process 15892510 stays root with its abilities denied and locked
+Dec 01 13:10:44.490                  lwfc.15892510              traffic      0  lwfc_traffic 15892510 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 01 13:10:44.490                  lwfc.15884317                super      0  spawned lwfc_cell.conveyor_b as pid 15892513 at SCHED_RR 18 (attempt 1)
+Dec 01 13:10:44.492                  lwfc.15884317                super      0  spawned lwfc_gw as pid 15892514 at SCHED_RR 15 (attempt 1)
+Dec 01 13:10:44.494                  lwfc.15884317                super      0  spawned lwfc_statusd as pid 15892515 at SCHED_RR 10 (attempt 1)
+Dec 01 13:10:44.494                  lwfc.15892510              traffic      0  devctl 0x318 from pid 15884317 answered ENOSYS
+Dec 01 13:10:44.494                  lwfc.15892510              traffic      0  refused a system message: type 0x106, 16 bytes from pid 15884317 (1 refused so far)
+Dec 01 13:10:44.766                  lwfc.15892511               door_f      0  lwfc_cell.door_f: UNKNOWN -> CLOSED (SENSED)
+Dec 01 13:10:44.766                  lwfc.15892512               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Dec 01 13:10:45.771                  lwfc.15892510              traffic      0  operator line from pid 15892515: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Dec 01 13:10:46.770                  lwfc.15892510              traffic      0  operator line from pid 15892515: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Dec 01 13:10:47.771                  lwfc.15892510              traffic      0  operator line from pid 15892515: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Dec 01 13:10:48.774                  lwfc.15892510              traffic      0  operator line from pid 15892515: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Dec 01 13:10:49.129                  lwfc.15892511               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 13:10:52.174                  lwfc.15892511               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 13:11:02.569                  lwfc.15892511               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 13:11:02.686                  lwfc.15892511               door_f      0  lwfc_cell.door_f: CLOSING -> JAM_HOLD (OBSTRUCTION)
+Dec 01 13:11:07.689                  lwfc.15892511               door_f      0  lwfc_cell.door_f: JAM_HOLD -> CLOSING (JAM_CLEARED)
+Dec 01 13:11:10.696                  lwfc.15892511               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 13:11:23.469                  lwfc.15892511               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 13:11:26.514                  lwfc.15892511               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 13:11:35.329                  lwfc.15892511               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 13:11:38.427                  lwfc.15892511               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 13:13:45.157                  lwfc.15892512               lift_w      0  lwfc_cell.lift_w 15892512 stopping
+Dec 01 13:13:45.182                  lwfc.15892511               door_f      0  lwfc_cell.door_f 15892511 stopping
+Dec 01 13:13:45.209                  lwfc.15892510              traffic      0  lwfc_traffic 15892510 stopping after 3614 ticks
+Dec 01 13:13:45.230                  lwfc.15884317                super      0  lwfc_super 15884317 stopped the set

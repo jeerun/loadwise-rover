@@ -1,0 +1,34 @@
+Dec 01 12:55:20.155                  lwfc.11612189                super*     0  lwfc_super 11612189 supervises run shift-f-door-cell-kill-gate-20261201t125515z (RR30)
+Dec 01 12:55:20.156                  lwfc.11612189                super      0  spawned lwfc_traffic as pid 11620382 at SCHED_RR 22 (attempt 1)
+Dec 01 12:55:20.157                  lwfc.11612189                super      0  spawned lwfc_cell.door_f as pid 11620383 at SCHED_RR 20 (attempt 1)
+Dec 01 12:55:20.157                  lwfc.11612189                super      0  spawned lwfc_cell.lift_w as pid 11620384 at SCHED_RR 20 (attempt 1)
+Dec 01 12:55:20.162                  lwfc.11620384               lift_w*     0  process 11620384 stays root with its abilities denied and locked
+Dec 01 12:55:20.162                  lwfc.11620384               lift_w      0  lwfc_cell.lift_w 11620384 ready (RR20), 20 ms period
+Dec 01 12:55:20.165                  lwfc.11620382              traffic*     0  process 11620382 stays root with its abilities denied and locked
+Dec 01 12:55:20.165                  lwfc.11620382              traffic      0  lwfc_traffic 11620382 ready (RR22): 0 journal lines recovered, incarnation 1
+Dec 01 12:55:20.166                  lwfc.11612189                super      0  spawned lwfc_cell.conveyor_b as pid 11620385 at SCHED_RR 18 (attempt 1)
+Dec 01 12:55:20.166                  lwfc.11612189                super      0  spawned lwfc_gw as pid 11620386 at SCHED_RR 15 (attempt 1)
+Dec 01 12:55:20.170                  lwfc.11612189                super      0  spawned lwfc_statusd as pid 11620387 at SCHED_RR 10 (attempt 1)
+Dec 01 12:55:20.170                  lwfc.11620382              traffic      0  devctl 0x318 from pid 11612189 answered ENOSYS
+Dec 01 12:55:20.170                  lwfc.11620382              traffic      0  refused a system message: type 0x106, 16 bytes from pid 11612189 (1 refused so far)
+Dec 01 12:55:20.439                  lwfc.11620384               lift_w      0  lwfc_cell.lift_w: UNKNOWN -> HOME_LOCKED (SENSED)
+Dec 01 12:55:21.445                  lwfc.11620382              traffic      0  operator line from pid 11620387: 'ORDER F01 dispatch shipping case' -> ACCEPTED QUEUED
+Dec 01 12:55:22.444                  lwfc.11620382              traffic      0  operator line from pid 11620387: 'ORDER F02 conveyor dispatch case' -> ACCEPTED QUEUED
+Dec 01 12:55:23.447                  lwfc.11620382              traffic      0  operator line from pid 11620387: 'ORDER F03 packing shipping pallet' -> ACCEPTED QUEUED
+Dec 01 12:55:24.449                  lwfc.11620382              traffic      0  operator line from pid 11620387: 'ORDER F04 storage packing pallet' -> ACCEPTED QUEUED
+Dec 01 12:55:30.461                  lwfc.11612189                super      0  lwfc_cell.door_f (pid 11620383) ended with signal:9 after 10304 ms
+Dec 01 12:55:30.461                  lwfc.11620382              traffic      0  cell door_f lost its process: its state is UNKNOWN until the new process reports
+Dec 01 12:55:31.058                  lwfc.11612189                super      0  spawned lwfc_cell.door_f as pid 11698207 at SCHED_RR 20 (attempt 2)
+Dec 01 12:55:31.061                  lwfc.11698207               door_f*     0  process 11698207 stays root with its abilities denied and locked
+Dec 01 12:55:31.061                  lwfc.11698207               door_f      0  lwfc_cell.door_f 11698207 ready (RR20), 20 ms period
+Dec 01 12:55:31.153                  lwfc.11698207               door_f      0  lwfc_cell.door_f: UNKNOWN -> OPEN_LOCKED (SENSED)
+Dec 01 12:55:38.842                  lwfc.11698207               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 12:55:41.864                  lwfc.11698207               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 12:55:59.742                  lwfc.11698207               door_f      0  lwfc_cell.door_f: CLOSED -> OPENING (DEMAND_OPEN)
+Dec 01 12:56:02.789                  lwfc.11698207               door_f      0  lwfc_cell.door_f: OPENING -> OPEN_LOCKED (OPEN)
+Dec 01 12:56:11.602                  lwfc.11698207               door_f      0  lwfc_cell.door_f: OPEN_LOCKED -> CLOSING (DEMAND_CLOSE)
+Dec 01 12:56:14.704                  lwfc.11698207               door_f      0  lwfc_cell.door_f: CLOSING -> CLOSED (CLOSED)
+Dec 01 12:58:20.814                  lwfc.11620384               lift_w      0  lwfc_cell.lift_w 11620384 stopping
+Dec 01 12:58:20.841                  lwfc.11698207               door_f      0  lwfc_cell.door_f 11698207 stopping
+Dec 01 12:58:20.866                  lwfc.11620382              traffic      0  lwfc_traffic 11620382 stopping after 3613 ticks
+Dec 01 12:58:20.886                  lwfc.11612189                super      0  lwfc_super 11612189 stopped the set

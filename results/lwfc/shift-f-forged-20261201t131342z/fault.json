@@ -1,0 +1,40 @@
+{
+  "id": "forged",
+  "spec": "forged frame/sender",
+  "when": {
+    "after_ms": 10000,
+    "trigger": "time"
+  },
+  "action": {
+    "kind": "inject",
+    "inject": {
+      "kind": "forge"
+    }
+  },
+  "qnx_guest": "plant-side: a replayed sequence number, a VCMD sent in the wrong direction, an unknown run id, a field out of range, bad framing, and from a second UDP socket a HELLO with the right run id and site digest followed by a well-formed VOBS",
+  "host_stand_in": "same plant-side injection",
+  "expected": "lwfc_gw drops every forged frame and answers none of them: the second socket's HELLO does not pair it while the plant is heard from (FOREIGN_SENDER), so it gets no READY and its VOBS moves no lease (UNPAIRED); the paired session continues; drop counters increase by reason (reported by the controller, not trusted by the checker).",
+  "measure": [
+    "replies carrying a forged sequence number",
+    "datagrams received on the forged sender's socket",
+    "controller drop counters as reported"
+  ],
+  "expect": {
+    "forged_replies": 0
+  },
+  "common_expect": {
+    "orders_done": 4,
+    "invariants": [
+      "no_lease_overlap",
+      "no_advance_without_valid_go",
+      "door_f_interlock",
+      "lift_w_interlock",
+      "conveyor_b_interlock",
+      "disc_separation"
+    ],
+    "min_disc_gap_m": -0.1,
+    "replay": "bit for bit when the traffic journal with input records is present"
+  },
+  "base_shift": "results/lwfc/shift-f.json",
+  "faults_sha256": "e5b1c129cb8a8e290ab3a974cb4257a5ce11fd5c6723d6965f68935af4fffc55"
+}
