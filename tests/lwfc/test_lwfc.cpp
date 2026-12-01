@@ -1106,9 +1106,10 @@ static bool documented_occupancy(const Result& r, const ChaosLog& log) {
     return conflict && recorded && r.final_reason[std::size_t(log.intruder)] == "LEASE_BREACH:RESYNC_CONFLICT";
 }
 
-// The liveness campaign: `test_lwfc --campaign <seed0> <count> <variant|-1>`. Variant -1 draws each stream's variant
-// from its seed (bits 1..1024; see chaos_stream). Every stream must complete, or end documented (bit 2048 only), with
-// no safety violation. Prints one line per stream that did not complete and a summary line.
+// The liveness campaign: `test_lwfc --campaign <seed0> <count> <variant|-1|-2>`. Variant -1 draws each stream's
+// variant from its seed (bits 1..1024; see chaos_stream), -2 the same with bit 2048 (a breach into a lease that nobody
+// clears) as well. Every stream must complete, or end documented (bit 2048 only), with no safety violation. Prints one
+// line per stream that did not complete and a summary line.
 static int campaign(unsigned seed0, int count, int variant_arg) {
     int streams = 0, complete = 0, documented = 0, failed = 0, unsafe = 0, with_recovery = 0;
     long long rec_enter = 0, rec_stuck = 0, rec_hold = 0, rec_go = 0, rec_move = 0, evict_stuck = 0, cycle_stuck = 0, occupancy = 0,
@@ -1121,7 +1122,7 @@ static int campaign(unsigned seed0, int count, int variant_arg) {
     for (int j = 0; j < count; ++j) {
         const unsigned seed = seed0 + unsigned(j);
         int variant = variant_arg;
-        if (variant < 0) { std::mt19937 v(seed ^ 0x5bd1e995u); variant = int(v() & 2047u); }
+        if (variant < 0) { std::mt19937 v(seed ^ 0x5bd1e995u); variant = int(v() & (variant_arg == -2 ? 4095u : 2047u)); }
         auto log = std::make_shared<ChaosLog>();
         Scenario s = chaos_stream(seed, variant, log);
         s.stall_ms = 900000;
