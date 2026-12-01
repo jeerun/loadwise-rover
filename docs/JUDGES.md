@@ -19,7 +19,7 @@ What this path does not show: the browser does not talk to a QNX guest, and no m
 | --- | --- | --- |
 | Routes, holds and the door state they assume | Native QNX 8.0 route-admission process, recorded | [Route journal](../results/endurance-v2/square-dispatch/README.md) |
 | Rack picks, paired forklifts, West transfer, roller zones | A native QNX process per trial, recorded with Gazebo/DART or a host model | [QNX proof](../submission/QNX-Coverage.html) |
-| The registered factory shift: traffic permits, Shipping F door, West lift, Production B conveyor | The LWFC process set on the QNX 8.0 guest, recorded; a host kinematic plant moves under its leases | [Replay](../submission/Factory-Control.html#incident) · [Checker verdict](../results/lwfc/shift-a-20261201t124203z/check.json) |
+| The registered factory shift: traffic permits, Shipping F door, West lift, Production B conveyor | The LWFC process set on the QNX 8.0 guest, recorded; a host kinematic plant moves under its leases | [Replay](../submission/Factory-Control.html#incident) · [Checker verdict](../results/lwfc/shift-a-20261201t124203z/check.json) · [Film of the shift, 2:50](../submission/LoadWise-Factory-Control.mp4) |
 | Assignment, queue, ETAs, vehicle motion | Browser JavaScript, in simulation seconds | [Offline sweep](../results/web-sweep/receipt.json) |
 
 The pages `Pallet-Fleet.html`, `Fleet-Dispatch.html` and `Factory-Square.html` are earlier editions of this map. Recorded films and photographs are bound to their bytes, so they stay unchanged. The control room supersedes them.

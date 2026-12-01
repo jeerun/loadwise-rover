@@ -35,6 +35,18 @@ foreach ($edition in "jury","tour") {
 }
 ```
 
+The 2:50 LWFC film follows one registered QNX shift and has its own producers. It shows recorded guest output only and does not contact a guest. [LoadWise Factory Control](../submission/LoadWise-Factory-Control.mp4) · [Film record](../results/lwfc/film/README.md)
+
+To check it, run `python -m scripts.capture_lwfc_edit --check --ffmpeg $ffmpeg`. Every producer refuses existing outputs, so a remake needs new output names and a new take folder. Never use `operator_ui/capture_dispatch_film.mjs` or `scripts/capture_dispatch_edit.py` for this film: they rewrite the Rack-Dispatch takes and films. Never run `operator_ui/export_factory_control.py` without `--check`: it rewrites `submission/Factory-Control.html`. The recipe used for it:
+
+```powershell
+node operator_ui/capture_lwfc_film.mjs <python> <chrome> $ffmpeg results/lwfc/film/takes.json results/lwfc/film/screen
+.venv/Scripts/python.exe -m scripts.capture_lwfc_edit --prepare --work build/lwfc-edit
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File operator_ui/narrate.ps1 -Capture build/lwfc-edit
+& $kit -m scripts.capture_lwfc_edit --work build/lwfc-edit --ffmpeg $ffmpeg
+.venv/Scripts/python.exe -m scripts.capture_lwfc_edit --check --ffmpeg $ffmpeg
+```
+
 Open the ground delivery and press **See why it brakes**. At 16.72 s QNX requests zero while the vehicle still travels at 0.90 m/s. The same button advances to the stopped vehicle at 17.92 s, renewed motion permission at 19.72 s and the delivered pallet. **2D plan** locates that moment on the factory floor. **Inspect the QNX decision** reveals the original guest reply. For an interactive order, return to the factory control room and press **Send delivery**. [Ground delivery](../submission/Ground-Freight.html) · [Factory control room](../submission/Fleet-Orders.html)
 
 Start in **Transfer Court**. Show the 36 × 36 m plan, select the carrier at Outbound and request Shipping. Compare the direct route with the same job when the door is closed. Then inspect the separate Shipping F replay at the physical gate. Use the archived event time for each workcell. [Square site](../submission/Factory-Square.html) · [Guest requests and route decisions](../results/endurance-v2/square-dispatch/report.json)
