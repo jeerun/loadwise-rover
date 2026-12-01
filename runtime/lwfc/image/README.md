@@ -102,9 +102,9 @@ A folder left by an earlier boot is renamed, never overwritten. Fetch these file
 | `operator-local.json` | The owner configuration. It is the only file that holds the guest's address. Never print it, commit it or copy it into a record. |
 | `push --out` | The push record (schema `loadwise-lwfc-policy-push/1`) |
 
-Every printed line and every file except `operator-local.json` passes `guest.redact()`/`has_address()` of the runner. Clocks are kept apart. Receipts use host UTC. Push steps use host monotonic ns of the tool's own process. Guest UTC and guest CLOCK_MONOTONIC stay in the guest's files. No plant runs, and no time from one clock is subtracted from another.
+Every printed line passes the runner's `guest.redact()`. Every record the tool writes, except `operator-local.json`, passes `guest.has_address()`. The inputs in `local/loadwise/` are copied unchanged: the ELFs byte for byte, the policy text with LF line ends. Clocks are kept apart. Receipts use host UTC. Push steps use host monotonic ns of the tool's own process. Guest UTC and guest CLOCK_MONOTONIC stay in the guest's files. No plant runs, and no time from one clock is subtracted from another.
 
-Never commit the session folder, keys, `operator-local.json` or compiled policies. Ask the owner before committing a compiled policy.
+Never commit the session folder, keys or `operator-local.json`. A compiled policy enters the repository only with the owner's consent.
 
 ## Limits
 
