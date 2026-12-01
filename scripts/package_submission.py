@@ -68,6 +68,11 @@ CORE_EVIDENCE_DIRS = ("results/native-recheck-20261124/", "results/qnx-route-obs
                       "results/onboarding/four-wheel-gate/", "results/studio/",
                       "results/scout-visuals/", "results/vehicle-atlas/", "results/product-studio/", "results/shuttle-crossing/",
                       "results/crossing/sources/")
+# The QNX factory control study (LWFC): the replay page, and the whole study the page, the QNX proof and the entry link
+# (plan, registered runs, pilots, campaign, frozen replay core, sources and tests), about 14 MB.
+FACTORY_CONTROL = "submission/Factory-Control.html"
+FACTORY_CONTROL_RECEIPT = "results/lwfc/web/factory-control.json"
+LWFC_DIRS = ("results/lwfc/", "runtime/lwfc/", "include/lwfc/", "tests/lwfc/")
 EXPANDED = (
     FACTORY_PAGE, FACTORY_MOVIE, "submission/Factory-Transfer.srt",
     "sim/factory_destinations.json", "sim/endurance-v2.json", "docs/ENDURANCE_NATIVE.md",
@@ -390,6 +395,8 @@ def expanded_assets(archive,prefix=""):
           "Unexpected terminal screenshot path")
     cases = studio_cases(archive.read(prefix + STUDIO))
     directories = FIELD_DIRS + CORE_EVIDENCE_DIRS + tuple("results/" + case["directory"] + "/" for case in cases)
+    if prefix+FACTORY_CONTROL in archive.namelist():
+        directories += LWFC_DIRS
     paths = (name[len(prefix):] for name in archive.namelist() if name.startswith(prefix) and not name.endswith("/"))
     field = sorted(name for name in paths if name.startswith(directories)
                    or re.fullmatch(r"operator_ui/static/studio_[a-z0-9_]+\.js", name))
@@ -630,6 +637,14 @@ def expanded_assets(archive,prefix=""):
                           "operator_ui/check_rack_slot_orders.mjs")
             if prefix+"sim/shipping_f_cartons.json" in archive.namelist():
                 studio_code+=("sim/shipping_f_cartons.json",)
+
+    if prefix+FACTORY_CONTROL in archive.namelist():
+        # The LWFC replay and how it is built and checked; the study it links is in LWFC_DIRS.
+        studio_code+=(FACTORY_CONTROL,"operator_ui/export_factory_control.py","operator_ui/static/factory_control.html",
+                      "operator_ui/static/factory_control.css","operator_ui/static/factory_control.js",
+                      "operator_ui/check_factory_control.mjs")
+        if prefix+"operator_ui/lwfc_registered.py" in archive.namelist():
+            studio_code+=("operator_ui/lwfc_registered.py",)
     for film,producer in (("LoadWise-First-Look","scripts/capture_factory_trailer.py"),
                           ("LoadWise-Rack-Dispatch","scripts/capture_dispatch_edit.py"),
                           ("LoadWise-Factory-Tour","scripts/capture_dispatch_edit.py")):
@@ -1101,6 +1116,27 @@ def mixed_floor_evidence(archive, files):
 def factory_entry(files):
     return next(path for path in ("submission/Fleet-Orders.html","submission/Pallet-Fleet.html",JUDGE_PAGE,SQUARE_PAGE,SHIPPING_PAGE,FACTORY_PAGE)
                 if path in files)
+
+
+def factory_control_evidence(archive, files):
+    """The packaged LWFC replay is the page its browser check opened, and every file it links is in the kit."""
+    if FACTORY_CONTROL not in files:
+        return
+    page = archive.read(FACTORY_CONTROL)
+    receipt = json.loads(archive.read(FACTORY_CONTROL_RECEIPT))
+    check(receipt["page"] == {"path": FACTORY_CONTROL, "bytes": files[FACTORY_CONTROL]["bytes"],
+                              "sha256": files[FACTORY_CONTROL]["sha256"]} and receipt["failures"] == [],
+          "Packaged Factory control differs from its browser check")
+    links = {posixpath.normpath(posixpath.join("submission", href.decode()))
+             for href in re.findall(rb'(?:href|src)="([^"#?:]+)(?:[#?][^"]*)?"', page)}
+    missing = sorted(link for link in links if link not in files)
+    check(links and not missing, "Factory control links files the kit lacks: " + ", ".join(missing))
+    data = re.search(rb'<script id="runData" type="application/json">(.*?)</script>', page, re.S)
+    check(data, "Factory control has no run data")
+    payload = json.loads(data[1])
+    for row in payload["raw"]:
+        check(files.get(row["path"], {}).get("sha256") == row["sha256"], "Factory control raw file differs: " + row["path"])
+    check(all(row["path"] in files for row in payload["sources"]), "Factory control source missing from the kit")
 
 
 def recommended_film(files):
@@ -3055,6 +3091,7 @@ def verify(path, current_release=False):
               "Field report film or duration does not match its recording")
         capture_core_film.verify_assets(outer.read, video_duration)
         factory_duration = factory_evidence(outer, files)
+        factory_control_evidence(outer, files)
         mixed_floor_evidence(outer, files)
         mobile_battery_evidence(outer, files)
         shipping_door_evidence(outer, files)
