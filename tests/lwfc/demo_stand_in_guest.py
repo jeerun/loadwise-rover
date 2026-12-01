@@ -328,7 +328,7 @@ def main():
     if m:
         log("stream", COMMAND)
         tokens = m.group(3).split()
-        args = dict(zip(tokens[0::2], tokens[1::2]))
+        args = {tokens[k]: tokens[k + 1] for k in range(0, len(tokens) - 1, 2)}
         return Super(m.group(1), args, m.group(2)).run()
     log("ssh", COMMAND)
     lines, status = one_shot(COMMAND)

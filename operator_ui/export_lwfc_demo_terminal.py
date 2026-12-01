@@ -123,8 +123,8 @@ def ticks(end_ns):
     return out
 
 
-# The single-colon pseudo-element form keeps the page clear of runtime/lwfc/guest.py has_address(), whose IPv6 pattern
-# would read "d::bef" in a double-colon "::before" as an address.
+# Pseudo-elements use the single-colon form: the double-colon form followed by a hex-like name ("before") matches the
+# compressed IPv6 pattern of runtime/lwfc/guest.py has_address(), and the page must pass that check.
 CSS = """
 :root { --bg: #0b0f14; --panel: #111821; --line: #253140; --text: #d6dde6; --dim: #7d8a99; --cmd: #ffffff;
   --prompt: #7ee787; --super: #8ec8ff; --exit: #5f6d7d; --note: #9aa7b6; --accent: #f0b429; }
