@@ -474,7 +474,8 @@ class Refusals(unittest.TestCase):
                                   (dict(exit=1, output=row), 1, False),
                                   (dict(exit=127, output="sh: pidin: not found"), 0, False),
                                   (dict(exit=None, output="", error="timeout"), 0, False),
-                                  (dict(exit=None, output=row, error="shell closed"), 1, False)):
+                                  (dict(exit=None, output=row, error="shell closed"), 1, False),
+                                  (dict(exit=1, output="", error="timeout"), 0, False)):  # an error answers nothing
             got = listing(r)
             self.assertEqual((len(got[0]), got[1]), (rows, answered), r)
         snapshot = ROOT / "results/lwfc/shift-a-20261201t124203z/controller/snapshot-end.txt"
