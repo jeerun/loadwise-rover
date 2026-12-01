@@ -1090,17 +1090,20 @@ static int count_fields(const std::vector<std::string>& journal, const std::stri
 }
 
 // A stream that ends without completing is documented when it ends in an occupancy conflict that nobody cleared: after
-// the last RESUME (or traffic restart) the manager recorded OCCUPANCY_CONFLICT <x> <zone> <y> <zone> for a pair that
-// includes the intruder, x holds STOP LEASE_BREACH:RESYNC_CONFLICT at the end, and x and y stand in conflicting zones
-// in the plant. Either vehicle of the pair may be x: after a traffic restart (leases are not journalled) the two
-// re-sync in vehicle order and the second to claim is breached, whichever moved without a permit (all 130 such
-// streams of the first breach-left campaign, each with a restart after the breach).
+// the last RESUME the manager recorded OCCUPANCY_CONFLICT <x> <zone> <y> <zone> for a pair that includes the intruder,
+// x holds STOP LEASE_BREACH:RESYNC_CONFLICT at the end, and x and y stand in conflicting zones in the plant. Only a
+// RESUME ends a breach: a traffic restart restores it from its W BREACH record (review of lwfc/liveness, finding 1), so
+// a restart after the conflict is no boundary. (Before that fix a restart forgot the breach, the boundary included the
+// last BOOT, and after it the two re-synced in vehicle order and the second to claim was breached, whichever had moved
+// without a permit: all 130 such streams of the first breach-left campaign.) Either vehicle of the pair may be x: a
+// restart can still breach the second claimant of a pair whose conflict the journal does not record (leases are not
+// journalled).
 static bool documented_occupancy(const Result& r, const ChaosLog& log) {
     if (log.intruder < 0) return false;
     const Geometry& g = geometry();
     std::size_t last = 0;
     for (std::size_t k = 0; k < r.journal.size(); ++k)
-        if (r.journal[k].find(" W RESUME ") != std::string::npos || r.journal[k].find(" W BOOT ") != std::string::npos) last = k;
+        if (r.journal[k].find(" W RESUME ") != std::string::npos) last = k;
     for (std::size_t k = last; k < r.journal.size(); ++k) {
         journal::Record rec;
         if (!journal::parse(r.journal[k], rec) || rec.fields[0] != "OCCUPANCY_CONFLICT" || rec.fields.size() != 5) continue;
