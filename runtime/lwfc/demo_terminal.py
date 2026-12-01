@@ -48,7 +48,10 @@ Output, in a new folder (an existing one is refused; a retry takes a new session
                   digests, host clock source and resolution, UTC start and end, every step and every command with its
                   exit code, and what the session leaves on the guest;
   traffic.journal.gz, slog2info.txt (this session's lwfc.<pid> lines only), SHA256SUMS.
-Every guest text passes guest.redact() and is checked with guest.has_address() before it is written.
+Every guest text passes guest.redact() and is checked with guest.has_address() before it is written. A line that
+names a workstation path (a home folder, the owner configuration or an SSH file it names), SSH key material or an SSH
+file of the owner is withheld (private_marker). When the SSH client itself fails (exit 255), only the kind of failure
+is recorded, never its message: OpenSSH names the known_hosts path and the host key's fingerprint.
 
   python -m runtime.lwfc.demo_terminal --dry-run [--script runtime/lwfc/demo/g2-default.json] [--bundle <dir>]
   python -m runtime.lwfc.demo_terminal --owner-config <lwfc-policy-dev-v1/operator-local.json>
@@ -119,6 +122,20 @@ NEVER = re.compile(r"\buname\s+-\w*[an]|\bhostname\b|\bifconfig\b|\bnetstat\b|\b
                    r"\bpidin\b.*\bfds?\b|run_shift|\bssh\b|\bscp\b|\bslay\b|\bkillall\b|\bshutdown\b|\breboot\b|"
                    r"\bsecpolpush\b|\bdhcp")
 REMOVE = "rm -rf %s && echo removed"  # only for the folder this session created
+# Never recorded: workstation home folders (the rule of scripts/stage_judge_site.py HOME_PATH, applied to the lower-cased
+# text with backslashes turned into slashes; that module is not imported because it loads the site's page tools),
+# SSH key material, and the words of OpenSSH's messages about the owner's SSH files.
+HOME_PATH = re.compile(r"(?<![a-z0-9])[a-z]:/+users/+|(?<![a-z0-9_.~-])/+(?:home|users)/+[a-z0-9_.-]+")
+KEY_MATERIAL = re.compile(r"sha256:[a-z0-9+/]{16}|md5(?::[0-9a-f]{2}){8}|private key|-----begin ")
+SSH_FILE = re.compile(r"known_hosts|\.ssh/|authorized_keys|\bid_(?:rsa|dsa|ecdsa|ed25519)|offending |identity_file|"
+                      r"operator-local")
+# OpenSSH exits 255 when the client itself fails. Its message is never recorded, only one of these kinds.
+SSH_FAILED = 255
+SSH_FAILURES = (("host key verification failed", "host-key verification failed"),
+                ("permission denied", "authentication refused"), ("connection timed out", "connection timed out"),
+                ("connection refused", "connection refused"), ("no route to host", "no route to host"),
+                ("bad permissions", "identity-file permissions"), ("connection closed", "connection closed"),
+                ("connection reset", "connection reset"))
 MARKER = re.compile(r"__LWFC_DONE_([0-9]+) ?(.*)")
 LWFC1 = re.compile(r"LWFC1 (SUPER|TRAFFIC|CELL|GW|STATUSD) ([0-9]+) ([A-Z_]+) (\S+) ([0-9]+)(?: (\S*))?")
 PIDIN_ROW = re.compile(r"\s*([0-9]+)\s+([0-9]+)\s+(\S+)\s+([0-9]+)([a-z])\s+(\S+).*")
@@ -157,13 +174,48 @@ def rel(path):
         return "(outside the checkout) " + Path(path).name
 
 
-def clean(text):
-    """Guest text as it may be recorded: redacted by guest.redact(), and withheld if has_address() still finds one."""
+def private_marker(text, private=()):
+    """Why a text may not be recorded, or None: it names a workstation path (a home folder, or one of the session's
+    private paths, given as private_literals() makes them), SSH key material, or an SSH file of the owner."""
+    low = text.casefold().replace("\\", "/")
+    if HOME_PATH.search(low) or any(p in low for p in private):
+        return "a workstation path"
+    if KEY_MATERIAL.search(low):
+        return "SSH key material"
+    if SSH_FILE.search(low):
+        return "an SSH file"
+    return None
+
+
+def private_literals(paths):
+    """The private paths of a session as private_marker() compares them: each file and its folder, resolved, lower-cased
+    and with '/'. A drive or a top folder alone is left out (it would match far too much)."""
+    out = set()
+    for path in paths:
+        path = Path(path).resolve()
+        for p in (path, path.parent):
+            if len(p.parts) >= 3:
+                out.add(str(p).casefold().replace("\\", "/"))
+    return tuple(sorted(out))
+
+
+def ssh_failure(stderr):
+    """The kind of an OpenSSH client failure, read from its message (which is never recorded)."""
+    low = stderr.casefold()
+    return next((kind for needle, kind in SSH_FAILURES if needle in low), "a failure of another kind")
+
+
+def clean(text, private=()):
+    """Text as it may be recorded: redacted by guest.redact(); withheld if has_address() still finds an address, or if
+    private_marker() finds a workstation path, SSH key material or an SSH file."""
     for _ in range(2):
         text = guest.redact(text)
         if not guest.has_address(text):
-            return text
-    return "<line withheld: it still held an address after redaction>"
+            break
+    else:
+        return "<line withheld: it still held an address after redaction>"
+    marker = private_marker(text, private)
+    return "<line withheld: it named %s>" % marker if marker else text
 
 
 def guard(command):
@@ -366,7 +418,7 @@ def load_script(path):
 class Session:
     """session.jsonl, written in arrival order; every record is stamped inside one lock, so host_ns never decreases."""
 
-    def __init__(self, path):
+    def __init__(self, path, private=()):
         self.t0 = time.perf_counter_ns()
         self.file = open(path, "x", encoding="utf-8", newline="\n")
         self.lock = threading.RLock()
@@ -374,12 +426,16 @@ class Session:
         self.last_ns = 0
         self.commands = []
         self.pending = {}
+        self.private = tuple(private)  # private_literals() of the owner configuration and its SSH files
 
     def now(self):
         return time.perf_counter_ns() - self.t0
 
+    def clean(self, text):
+        return clean(text, self.private)
+
     def add(self, stream, text, exit=None):
-        text = clean(text)
+        text = self.clean(text)
         with self.lock:
             ns = self.now()
             if not self.file.closed:
@@ -394,7 +450,7 @@ class Session:
         return self.add("note", "# " + text)
 
     def command(self, via, command, step, optional=False, expect=None, shell_n=None):
-        text = clean(command)
+        text = self.clean(command)
         with self.lock:
             ns = self.add("note", "# host: " + text) if via == "scp" else self.add("cmd", text)
             entry = dict(n=len(self.commands) + 1, step=step, via=via, command=text, sent_ns=ns, done_ns=None,
@@ -422,7 +478,9 @@ class Session:
 class DemoStream(guest.Stream):
     """guest.Stream whose reader stamps each line with the session clock when it arrives and writes it into the session
     under this stream's name (the end markers of a shell become exit records; a quiet command's lines are kept for the
-    caller and not recorded). write(), next_line() and close() are guest.Stream's."""
+    caller and not recorded). write(), next_line() and close() are guest.Stream's. As in guest.Stream, the SSH client's
+    stderr arrives on the same pipe, so every line passes Session.clean(): OpenSSH's messages that name the
+    workstation's paths, the host key or the owner's SSH files are withheld."""
 
     def __init__(self, g, command, session, name, shell=False):
         self.session, self.name, self.shell = session, name, shell
@@ -436,7 +494,7 @@ class DemoStream(guest.Stream):
 
     def _read(self):
         for raw in self.proc.stdout:
-            line = clean(raw.decode("utf-8", "replace").rstrip("\r\n"))
+            line = self.session.clean(raw.decode("utf-8", "replace").rstrip("\r\n"))
             m = MARKER.fullmatch(line) if self.shell else None
             if m:
                 n = int(m.group(1))
@@ -497,7 +555,10 @@ class DemoGuest(guest.Guest):
     def __init__(self, owner_config, guest_class):
         check_location(owner_config, guest_class)
         guest.Guest.__init__(self, owner_config)
-        self.location = check_location(owner_config, guest_class, ssh_files(self))
+        files = ssh_files(self)
+        self.location = check_location(owner_config, guest_class, files)
+        # Never recorded (Session.clean): OpenSSH's own messages can name these files.
+        self.private_paths = private_literals([owner_config, *files.values()])
 
     def attach(self, session):
         self.session, self.step, self.created = session, None, set()
@@ -511,8 +572,16 @@ class DemoGuest(guest.Guest):
             entry["error"] = "timeout"
             self.session.note("no answer within %g s" % timeout)
             raise
-        for line in ((r.stdout or "") + (r.stderr or "")).splitlines():
+        for line in (r.stdout or "").splitlines():
             self.session.add("out", line)
+        if r.returncode == SSH_FAILED:
+            # The SSH client itself failed. Its message can name the workstation's paths, the owner's SSH files and the
+            # host key, so only its kind is recorded.
+            self.session.add("out", "ssh: exit %d, %s (the SSH client's own message is not recorded)"
+                             % (r.returncode, ssh_failure(r.stderr or "")))
+        else:
+            for line in (r.stderr or "").splitlines():  # the guest command's own stderr
+                self.session.add("out", line)
         entry.update(done_ns=self.session.add("exit", "[exit %d]" % r.returncode, exit=r.returncode), exit=r.returncode)
         made = re.fullmatch(r"umask 077 && mkdir (\S+)", command)
         if made and r.returncode == 0:
@@ -841,7 +910,7 @@ class Demo:
                 self.session.note("guest shell closed (exit %s)" % code)
             except Exception as exc:
                 notes.append("closing the guest shell failed: " + guest.safe_error(exc))
-        return dict(remote_dir_created=created, remote_dir_removed=removed, notes=notes)
+        return dict(remote_dir_created=created, remote_dir_removed=removed, notes=[self.session.clean(n) for n in notes])
 
     def residue(self, after):
         """What the session leaves on the guest, for the receipt."""
@@ -921,7 +990,7 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
         raise Refused("pause must be 0..30 s")
     run_id, remote, _ = session_commands(session_id, script)  # checked by preflight()
     out.mkdir(parents=True)  # never exist_ok: a concurrent session with the same id is refused here
-    session = Session(out / "session.jsonl")
+    session = Session(out / "session.jsonl", private=getattr(g, "private_paths", ()))
     g.attach(session)
     clock = time.get_clock_info("perf_counter")
     build_receipt = Path(bundle) / "build.json"
@@ -1002,13 +1071,14 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
     except KeyboardInterrupt:
         status, error = "aborted", "interrupted on the host"
     except Exception as exc:
-        status, error = "failed", guest.safe_error(exc)
+        status, error = "failed", session.clean(guest.safe_error(exc))
     finally:
         g.step = "cleanup"
         try:
             after = demo.cleanup()
         except Exception as exc:  # never lose the record
-            after = dict(remote_dir_created=None, remote_dir_removed=None, notes=["cleanup failed: " + guest.safe_error(exc)])
+            after = dict(remote_dir_created=None, remote_dir_removed=None,
+                         notes=[session.clean("cleanup failed: " + guest.safe_error(exc))])
         if after["remote_dir_created"] and not after["remote_dir_removed"] and status == "completed":
             status = "completed_with_failures"
         if demo.left_after_stop and status == "completed":
@@ -1036,8 +1106,9 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
         files = {p.name: guest.sha256(p) for p in sorted(out.iterdir()) if p.is_file()}
         receipt["files_sha256"] = files
         text = json.dumps(receipt, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
-        if guest.has_address(text):
-            raise RuntimeError("the receipt would hold an address")  # cannot happen: every text went through clean()
+        if guest.has_address(text) or private_marker(text, session.private):
+            # cannot happen: every guest text, error and note went through Session.clean()
+            raise RuntimeError("the receipt would hold an address, a workstation path or SSH key material")
         (out / "receipt.json").write_text(text, encoding="utf-8", newline="\n")
         sums = dict(files, **{"receipt.json": guest.sha256(out / "receipt.json")})
         (out / "SHA256SUMS").write_text("".join("%s  %s\n" % (sums[n], n) for n in sorted(sums)), encoding="utf-8", newline="\n")

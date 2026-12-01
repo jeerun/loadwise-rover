@@ -17,7 +17,8 @@ the whole session. The page makes no network request.
 
 It refuses an existing --out, a folder whose files differ from its SHA256SUMS, a receipt of another schema or purpose,
 a malformed or unordered session.jsonl, and any record that still holds an address (runtime/lwfc/guest.py
-has_address). Equal inputs give equal bytes. Python 3.12 standard library only.
+has_address) or names a workstation path, SSH key material or an SSH file (runtime/lwfc/demo_terminal.py
+private_marker). Equal inputs give equal bytes. Python 3.12 standard library only.
 """
 import argparse
 import hashlib
@@ -30,6 +31,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from runtime.lwfc.demo_terminal import private_marker  # noqa: E402
 from runtime.lwfc.guest import has_address  # noqa: E402
 
 SCHEMA = "loadwise-lwfc-demo/1"
@@ -88,6 +90,9 @@ def load(folder):
             raise ExportError("session.jsonl line %d is malformed or out of order" % (k + 1))
         if has_address(r["text"]):
             raise ExportError("session.jsonl line %d holds an address" % (k + 1))
+        marker = private_marker(r["text"])
+        if marker:
+            raise ExportError("session.jsonl line %d names %s" % (k + 1, marker))
         last = r["host_ns"]
         records.append(r)
     if not records:

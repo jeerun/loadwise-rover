@@ -86,6 +86,15 @@ class LateForeign(StandInGuest):
         return result
 
 
+class ConfiguredStandIn(StandInGuest):
+    """A DemoGuest built from an owner configuration as main() builds it (check_location and guest.Guest.__init__ run
+    unchanged, so its private paths are known), whose ssh() and _scp() still point at the stand-in."""
+
+    def __init__(self, config, state):
+        demo_terminal.DemoGuest.__init__(self, config, "policy-development-guest")
+        self.state, self.corrupt = Path(state), None
+
+
 def fixture(base, foreign=False):
     """Stand-in ELFs, a plan that registers their digests, and a fresh stand-in guest."""
     base = Path(base)
@@ -636,6 +645,117 @@ class GuestLocation(unittest.TestCase):
                          demo_terminal.PROTECTED)
 
 
+class SshClientMessages(unittest.TestCase):
+    """OpenSSH's own messages name the workstation's paths, the owner's SSH files and the host key's fingerprint. They are
+    never recorded. The stand-in plays the SSH client failing; its lines are assembled here at run time."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-ssh-")
+        self.base = Path(self.tmp.name)
+        if demo_terminal.protected_name(self.base):
+            self.skipTest("the temporary folder's own path names the protected guest")
+        self.bundle, self.plan, self.state = fixture(self.base)
+        self.config = owner_config(self.base, "qnx-vm", "lwfc-policy-dev-v1")
+        self.g = ConfiguredStandIn(self.config, self.state)
+        files = demo_terminal.ssh_files(self.g)
+        key, pins = files["SSH identity file"], files["known_hosts file"]
+        home = "C:" + "\\Users\\someone\\" + ".ssh\\id_ed25519"   # a home folder, as Windows OpenSSH prints one
+        fingerprint = "SHA256:" + "Q2xhdWRl" * 5 + "MDA"
+        self.private = [str(self.config), key, pins, home, fingerprint]
+        self.banner = ["@" * 59, "@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @", "@" * 59,
+                       "The fingerprint for the ED25519 key sent by the remote host is", fingerprint + ".",
+                       "Add correct host key in %s to get rid of this message." % pins,
+                       "Offending ED25519 key in %s:1" % pins, 'Load key "%s": bad permissions' % home,
+                       "Permissions for '%s' are too open." % key,
+                       "ED25519 host key for %s has changed and you have requested strict checking." % DOC_ADDRESS,
+                       "Host key verification failed."]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def fail(self, *commands):
+        options = json.loads((self.state / "options.json").read_text(encoding="utf-8"))
+        options["client_failure"] = dict(commands=list(commands), lines=self.banner)
+        (self.state / "options.json").write_text(json.dumps(options), encoding="utf-8")
+
+    def assert_nothing_private(self, folder):
+        for path in folder.iterdir():
+            text = path.read_text(encoding="utf-8")
+            low = text.casefold().replace("\\", "/")
+            for s in self.private:
+                self.assertNotIn(s.casefold().replace("\\", "/"), low, path.name)
+            self.assertFalse(guest.has_address(text), path.name)
+            self.assertIsNone(demo_terminal.private_marker(text), path.name)
+        for r in records(folder):
+            self.assertIsNone(demo_terminal.private_marker(r["text"]), r["text"])
+
+    def test_a_one_shot_client_failure_is_recorded_as_its_kind_only(self):
+        self.fail(demo_terminal.IDENTITY_COMMAND)
+        r = record(self.base, self.bundle, self.plan, self.state, g=self.g)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("exit 255", r["error"])
+        folder = self.base / "demo/g2-standin"
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["SHA256SUMS", "receipt.json", "session.jsonl"])
+        texts = [x["text"] for x in records(folder)]
+        self.assertIn("ssh: exit 255, host-key verification failed (the SSH client's own message is not recorded)", texts)
+        self.assertFalse(any("REMOTE HOST IDENTIFICATION" in t for t in texts))
+        self.assert_nothing_private(folder)
+        page = self.base / "page.html"
+        exporter.export(folder, page)
+        html = page.read_text(encoding="utf-8")
+        self.assertIsNone(demo_terminal.private_marker(html))
+        self.assertFalse(guest.has_address(html))
+
+    def test_client_messages_on_a_stream_are_withheld(self):
+        self.fail("exec /bin/sh")
+        r = record(self.base, self.bundle, self.plan, self.state, g=self.g)
+        self.assertEqual(r["status"], "failed")
+        self.assertFalse(r["remote_dir_created"])
+        folder = self.base / "demo/g2-standin"
+        texts = [x["text"] for x in records(folder) if x["stream"] == "out"]
+        withheld = [t for t in texts if t.startswith("<line withheld: it named ")]
+        self.assertEqual(len(withheld), 5, texts)  # the fingerprint, two lines with the pin file, two with key paths
+        self.assertIn("@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @", texts)
+        self.assertIn("ED25519 host key for <ipv4> has changed and you have requested strict checking.", texts)
+        self.assert_nothing_private(folder)
+
+    def test_private_markers(self):
+        home = "C:" + "\\Users\\someone\\AppData\\Local\\LoadWise"
+        for text in (home, home.replace("\\", "/"), "D:" + "//users//x", "/" + "home/someone/x", "/" + "Users/someone",
+                     "SHA256:" + "AbCd" * 11, "MD5:" + ":".join(["ab"] * 16), "Offending ED25519 key in x:1",
+                     "UserKnownHostsFile=known_hosts", "-----BEGIN " + "OPENSSH PRIVATE KEY-----", "~/.ssh/config",
+                     "WARNING: UNPROTECTED PRIVATE KEY FILE!", '"identity_file": "x"'):
+            self.assertIsNotNone(demo_terminal.private_marker(text), text)
+            self.assertTrue(demo_terminal.clean(text).startswith("<line withheld: it named "), text)
+        literal = demo_terminal.private_literals([self.config])
+        self.assertEqual(demo_terminal.private_marker("Add correct host key in %s to get rid" % self.config, literal),
+                         "a workstation path")
+        for text in (" 9740317   1 lwfc_super          30r RECEIVE        1", "QNX 8.0.0", "uname -sr",
+                     "LWFC1 SUPER 4000123 START lwfc_super 9740317 run=demo-g2-x,sched=RR30,user=root",
+                     "CV1 carrier pack - 0 1 0ms HOLD - NO_OBS 0 NONE - - - pack",
+                     "-r--r--r--  1 root      root              0 Dec 03 10:15 fleet",
+                     "# lwfc_super   sha256 %s  local = guest read-back = plan.json registered_build: yes" % ("ab" * 32),
+                     "ssh: exit 255, host-key verification failed (the SSH client's own message is not recorded)",
+                     "<line withheld: it named an SSH file>", "@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @"):
+            self.assertIsNone(demo_terminal.private_marker(text, literal), text)
+            self.assertEqual(demo_terminal.clean(text, literal), text)
+
+    def test_the_home_path_rule_is_the_judge_sites(self):
+        source = (ROOT / "scripts/stage_judge_site.py").read_text(encoding="utf-8")
+        rule = re.search(r'^HOME_PATH=re\.compile\((r".*")\)$', source, re.M).group(1)
+        self.assertEqual(ast.literal_eval(rule), demo_terminal.HOME_PATH.pattern)
+
+    def test_registered_guest_lines_are_not_withheld(self):
+        controller = ROOT / "results/lwfc/shift-a-20261201t124203z/controller"
+        if not (controller / "super.ndjson").is_file():
+            self.skipTest("the registered run folder is not in this checkout")
+        lines = [json.loads(l)["line"] for l in (controller / "super.ndjson").read_text(encoding="utf-8").splitlines() if l]
+        for name in ("slog2info.txt", "snapshot-end.txt", "pidin-info.txt"):
+            lines += (controller / name).read_text(encoding="utf-8").splitlines()
+        self.assertGreater(len(lines), 1000)
+        self.assertEqual([l for l in lines if demo_terminal.private_marker(l)], [])
+
+
 class PolicyVariant(unittest.TestCase):
     """The policy-guest script on the stand-in: its optional steps are recorded and never decide the status."""
 
@@ -712,6 +832,19 @@ class PageExport(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(out.read_text(encoding="utf-8"), "keep")
 
+    def tampered(self, name, text):
+        """A copy of the session whose first record reads text, with SHA256SUMS made to match again."""
+        folder = self.base / name
+        shutil.copytree(self.folder, folder)
+        lines = (folder / "session.jsonl").read_text(encoding="utf-8").splitlines()
+        lines[0] = json.dumps(dict(json.loads(lines[0]), text=text), separators=(",", ":"))
+        (folder / "session.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        sums = (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+        digest = hashlib.sha256((folder / "session.jsonl").read_bytes()).hexdigest()
+        sums = [("%s  session.jsonl" % digest) if s.endswith("  session.jsonl") else s for s in sums]
+        (folder / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
+        return folder
+
     def test_a_changed_or_unredacted_session_is_refused(self):
         changed = self.base / "changed"
         shutil.copytree(self.folder, changed)
@@ -719,19 +852,14 @@ class PageExport(unittest.TestCase):
             f.write(json.dumps(dict(host_ns=10 ** 15, stream="out", text="added later", exit=None)) + "\n")
         with self.assertRaisesRegex(exporter.ExportError, "differs from SHA256SUMS"):
             exporter.export(changed, self.base / "x.html")
-        leaked = self.base / "leaked"
-        shutil.copytree(self.folder, leaked)
-        lines = (leaked / "session.jsonl").read_text(encoding="utf-8").splitlines()
-        first = json.loads(lines[0])
-        lines[0] = json.dumps(dict(first, text="guest at " + DOC_ADDRESS), separators=(",", ":"))
-        (leaked / "session.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-        sums = (leaked / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
-        digest = hashlib.sha256((leaked / "session.jsonl").read_bytes()).hexdigest()
-        sums = [("%s  session.jsonl" % digest) if s.endswith("  session.jsonl") else s for s in sums]
-        (leaked / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
         with self.assertRaisesRegex(exporter.ExportError, "holds an address"):
-            exporter.export(leaked, self.base / "y.html")
-        self.assertFalse((self.base / "x.html").exists() or (self.base / "y.html").exists())
+            exporter.export(self.tampered("leaked", "guest at " + DOC_ADDRESS), self.base / "y.html")
+        for k, (text, marker) in enumerate((("Offending ED25519 key in " + "C:" + "/Users/someone/pins:1", "a workstation path"),
+                                            ("SHA256:" + "Q2xhdWRl" * 5 + "MDA.", "SSH key material"),
+                                            ("Add correct host key in D:/keys/known_hosts", "an SSH file"))):
+            with self.assertRaisesRegex(exporter.ExportError, "session.jsonl line 1 names " + marker):
+                exporter.export(self.tampered("private-%d" % k, text), self.base / ("z%d.html" % k))
+        self.assertEqual(sorted(p.name for p in self.base.glob("*.html")), [])
 
     @unittest.skipUnless(os.environ.get("LWFC_CHROME") and node22(),
                          "the browser check needs LWFC_CHROME (a Chrome executable) and node 22 or later on PATH")

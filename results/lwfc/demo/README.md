@@ -52,7 +52,7 @@ During the session, the tool:
 | `slog2info.txt` | The slog2 lines of this session's processes only (`run_shift.slog2_for_run`). |
 | `SHA256SUMS` | The digests of the files above. |
 
-Every guest text passes `guest.redact()` and `guest.has_address()` before it is written.
+Every guest text passes `guest.redact()` and `guest.has_address()` before it is written. A line that names a workstation path (a home folder, the owner configuration or an SSH file it names), SSH key material or an SSH file of the owner is withheld. When the SSH client itself fails (exit 255), only the kind of failure is recorded, never OpenSSH's message, which names the known_hosts path and the host key's fingerprint. The exporter refuses a session folder that still holds such a line or an address.
 
 The clocks are kept apart:
 

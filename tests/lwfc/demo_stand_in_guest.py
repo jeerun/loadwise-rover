@@ -15,8 +15,9 @@ The state folder holds the stand-in's file system (fs/), its process table (proc
 commands of each session (log-<pid>.jsonl) and options (options.json): respawn_delay_s, max_life_s, start_fails (the
 supervisor prints an ERROR and exits before it spawns anything), leave_on_stop (a role the supervisor leaves running
 when it stops; a kill of a process whose supervisor has gone takes effect at once), fail_commands (shell commands
-that answer 'not found' with status 127) and fail_after_stop (the same, once a supervisor has stopped: the file
-'stopped'). Python standard library only.
+that answer 'not found' with status 127), fail_after_stop (the same, once a supervisor has stopped: the file
+'stopped') and client_failure ({commands, lines}: for those SSH commands the stand-in plays the SSH client failing,
+with the given lines on stderr and exit 255). Python standard library only.
 """
 import json
 import os
@@ -326,6 +327,15 @@ class Super:
 def main():
     for d in (FS, PROCS, SIGNALS):
         d.mkdir(parents=True, exist_ok=True)
+    failure = OPTIONS.get("client_failure")
+    if failure and COMMAND in failure["commands"]:
+        # The SSH client's own failure, as OpenSSH reports a changed host key under StrictHostKeyChecking=yes: its
+        # message on stderr (lines the test assembles at run time), then exit 255. Nothing reaches the 'guest'.
+        log("client_failure", COMMAND)
+        for line in failure["lines"]:
+            sys.stderr.write(line + "\n")
+        sys.stderr.flush()
+        return 255
     if COMMAND == "exec /bin/sh":
         log("open", COMMAND)
         return shell()
