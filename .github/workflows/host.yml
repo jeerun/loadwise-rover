@@ -358,7 +358,8 @@ jobs:
         env:
           CXX: g++
         run: |
-          # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs (development runs: plan.json is a draft).
+          # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs: development runs made before plan.json was
+          # registered (2026-12-01T12:02:11Z), which remain pilots. The registered runs are re-checked in the next step.
           (cd results/lwfc/pilots && sha256sum --check --quiet SHA256SUMS)
           # The eleven build-D run folders ran the portable core of release/rc1 (68bddd6). A byte-exact copy of it is
           # kept in results/lwfc/replay-cores/68bddd6, and a host replay tool built against that copy replays their
@@ -372,6 +373,35 @@ jobs:
           python -m scripts.recheck_lwfc_pilots --host-build build/lwfc-host-68bddd6 dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a --negative dev-504ed3
           # The strtod rounding count quoted for the first smoke pilot, recounted from its retained journal and wire.
           python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e --expect 215
+      - name: Re-check the 18 registered LWFC guest runs with a host replay build of their frozen core (copies of the recorded runs; no guest)
+        env:
+          CXX: g++
+        run: |
+          # results/lwfc/<run> holds the registered runs of plan.json (registered 2026-12-01T12:02:11Z): shift-a and the
+          # eight fault cases, batch 1 (12:03-12:37Z) then batch 2 (12:42-13:16Z). Their QNX ELFs were built from
+          # release/rc2 8a62ad5. A byte-exact copy of that commit's portable core is kept in
+          # results/lwfc/replay-cores/8a62ad5, so the replay tool built against it replays their journals with the
+          # provenance the checker requires, whatever later changes include/lwfc/.
+          python runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/8a62ad5
+          # Each run is checked on a copy under build/ci-lwfc-registered (check_lwfc.py writes check.json into the
+          # folder it checks; the script fails if a retained file changes). A registered run must reproduce its
+          # retained check.json: the same verdict, the same failing checks and every measured value, so batch-1
+          # gw-kill must FAIL again on leases_expire_within_ms (894 ms, 5 replies) and the other 17 must PASS. Only
+          # checked_utc and the replay build's path and digest may differ (the digest must be the one its build.json
+          # records). It also requires the registration (bound shift and fault digests, start after registered_utc,
+          # the five registered ELF digests), the core digests of the registered build receipt and the run.json file
+          # digests, and --require-all fails if a registered run folder in results/lwfc/ is not named. The negatives
+          # tamper with copies of one shift-a and one fault run of each batch, including a build the plan does not
+          # bind and a start before registration.
+          python -m scripts.recheck_lwfc_pilots --registered --require-all --host-build build/lwfc-host-8a62ad5 \
+            shift-a-20261201t120305z shift-f-door-cell-kill-20261201t121312z shift-f-door-cell-kill-gate-20261201t121616z \
+            shift-f-traffic-stop-20261201t121921z shift-f-traffic-kill-20261201t122225z shift-f-gw-kill-20261201t122530z \
+            shift-f-stale-vobs-20261201t122835z shift-f-door-obstruction-20261201t123139z shift-f-forged-20261201t123444z \
+            shift-a-20261201t124203z shift-f-door-cell-kill-20261201t125210z shift-f-door-cell-kill-gate-20261201t125515z \
+            shift-f-traffic-stop-20261201t125819z shift-f-traffic-kill-20261201t130124z shift-f-gw-kill-20261201t130428z \
+            shift-f-stale-vobs-20261201t130733z shift-f-door-obstruction-20261201t131038z shift-f-forged-20261201t131342z \
+            --negative shift-a-20261201t120305z --negative shift-f-traffic-kill-20261201t122225z \
+            --negative shift-a-20261201t124203z --negative shift-f-gw-kill-20261201t130428z
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
