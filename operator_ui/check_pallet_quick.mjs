@@ -343,8 +343,10 @@ async function verify(record) {
       const template = (await readFile(source(templateFile), "utf8")).replaceAll("\r\n","\n");
       if (transport.gzip_base64) assert.deepEqual(gunzipSync(Buffer.from(transport.gzip_base64,"base64")),extension);
       const encoded = transport.gzip_base64 ? "gz." + transport.gzip_base64 : extension.toString("base64");
+      // The Fleet-Orders loader's link text (scripts/judge_fleet_orders.py ORDERS_MAP_LINK); the November 27 template has none.
       const loader = template.replace("@BASE_SHA@", publishedBaseHash).replace("@APP_SHA@", appHash)
-        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length));
+        .replace("@MAP_EDITS@", transport.map_edits_base64).replace("@EXTENSION@", encoded).replace("@BASE_BYTES@", String(publishedBase.length))
+        .replace("@MAP_LINK@", "Earlier edition of the factory map");
       assert.equal(transport.loader.application_html_sha256, sha(loader), "Loader must match its versioned template");
     } else assert.equal(record.served.transport, "standalone");
   }
