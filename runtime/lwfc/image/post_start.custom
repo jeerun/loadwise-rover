@@ -1,0 +1,27 @@
+# local/snippets/post_start.custom - LoadWise LWFC development guest: demonstration, not registered.
+# Template: runtime/lwfc/lwfc_image.py prepare --autostart fills in the placeholders and writes the result to
+# local/snippets/post_start.custom in the image folder. Without --autostart nothing of this file enters the image.
+#
+# Runs at the end of system startup from post_startup.sh, as root, before anyone logs in:
+#   1. push the security policy that mkqnximage --policy compiled into this image (/proc/boot/secpol.bin);
+#   2. only when the push succeeded, start the five registered LWFC executables under the type @SUPER_TYPE@.
+# The registered lwfc_super spawns its children without a type of their own, so they inherit @SUPER_TYPE@.
+# No address is known at boot, so lwfc_gw listens on every interface (the lwfc_super default) and no plant is paired.
+# The set stops by itself after @DURATION_S@ s (lwfc_super --duration-s), which bounds the journal on /data.
+# Output in @RUN_DIR@: boot.txt, secpolpush.txt, super.out and the traffic journal. The folder of an earlier
+# boot is kept, renamed with the guest UTC time of this boot. Guest times only: never compared with host clocks.
+LWFC_DIR=@RUN_DIR@
+LWFC_BOOT=$(date -u +%Y%m%dt%H%M%Sz)
+if [ -e $LWFC_DIR ]; then mv $LWFC_DIR $LWFC_DIR-before-$LWFC_BOOT; fi
+(umask 077; mkdir -p $LWFC_DIR)
+echo "LWFC development guest boot $LWFC_BOOT (guest UTC): demonstration, not registered" > $LWFC_DIR/boot.txt
+secpolpush > $LWFC_DIR/secpolpush.txt 2>&1
+LWFC_PUSH=$?
+echo "secpolpush exit $LWFC_PUSH" >> $LWFC_DIR/secpolpush.txt
+secpol -Q >> $LWFC_DIR/secpolpush.txt 2>&1
+if [ $LWFC_PUSH -eq 0 ]; then
+    on -T @SUPER_TYPE@ @BIN_DIR@/lwfc_super --run-id @RUN_ID@ --bin-dir @BIN_DIR@ --run-dir $LWFC_DIR --port @PORT@ --duration-s @DURATION_S@ < /dev/null > $LWFC_DIR/super.out 2>&1 &
+    echo "lwfc_super started with on -T @SUPER_TYPE@" >> $LWFC_DIR/boot.txt
+else
+    echo "LWFC set not started: secpolpush exit $LWFC_PUSH" >> $LWFC_DIR/boot.txt
+fi
