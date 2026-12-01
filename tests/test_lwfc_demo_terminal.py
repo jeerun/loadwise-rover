@@ -358,6 +358,15 @@ class Refusals(unittest.TestCase):
         data = json.loads((state / "options.json").read_text(encoding="utf-8"))
         (state / "options.json").write_text(json.dumps(dict(data, **extra)), encoding="utf-8")
 
+    def test_an_unconfirmed_process_check_refuses_the_session(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, fail_commands=[demo_terminal.PIDIN])
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("did not confirm that no LWFC process runs (exit 127)", r["error"])
+        self.assertFalse(any("mkdir" in e["command"] for e in stand_in_log(state)))
+        self.assertFalse(r["remote_dir_created"])
+
     def test_a_supervisor_that_fails_to_start_is_never_signalled(self):
         bundle, plan, state = fixture(self.base)
         self.options(state, start_fails=True)

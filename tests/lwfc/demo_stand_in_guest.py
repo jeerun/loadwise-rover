@@ -13,9 +13,9 @@ not print (both are assembled at run time, so this file holds no literal address
 The state folder holds the stand-in's file system (fs/), its process table (procs/<pid>.json), pending signals
 (signals/<pid>-<signal>.sig), the supervisors that still run (alive-<pid>), its slog2 store (slog2.txt), a log of the
 commands of each session (log-<pid>.jsonl) and options (options.json): respawn_delay_s, max_life_s, start_fails (the
-supervisor prints an ERROR and exits before it spawns anything) and leave_on_stop (a role the supervisor leaves
-running when it stops; a kill of a process whose supervisor has gone takes effect at once). Python standard library
-only.
+supervisor prints an ERROR and exits before it spawns anything), leave_on_stop (a role the supervisor leaves running
+when it stops; a kill of a process whose supervisor has gone takes effect at once) and fail_commands (shell commands
+that answer 'not found' with status 127). Python standard library only.
 """
 import json
 import os
@@ -127,6 +127,8 @@ def pidin_rows(typed=False):
 
 
 def interpret(command):
+    if command in OPTIONS.get("fail_commands", []):
+        return ["sh: %s: not found (stand-in)" % command.split()[-1]], 127
     if command == "uname -sr":
         return ["QNX 8.0.0"], 0
     if command == "pidin -F '%a %b %N %p %J %B' | grep lwfc_":

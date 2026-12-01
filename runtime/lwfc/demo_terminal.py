@@ -568,9 +568,11 @@ class Demo:
         self.ensure_shell()
         r = self.shell.run(PIDIN, step=step["id"], expect="nonzero")
         rows = pidin_rows(r.get("output", ""))
-        if r.get("exit") is None or rows:
+        if rows:
             raise Abort("LWFC processes already run on the guest (%d pidin rows): a demonstration session runs alone"
-                        % len(rows) if rows else "pidin did not answer on the guest")
+                        % len(rows))
+        if r.get("exit") != 1:  # grep's "no line selected"; anything else confirms nothing
+            raise Abort("pidin | grep did not confirm that no LWFC process runs (exit %s)" % r.get("exit"))
         self.session.note("no LWFC process runs on the guest; deploying the five registered ELFs to " + self.remote)
         remote, binaries = self.g.deploy(self.bundle, contract.QNX_BINARIES, self.run_id)
         if remote != self.remote:
@@ -654,7 +656,7 @@ class Demo:
             self.killed.append(dict(role="left after the stop", pid=pid, signal="KILL", exit=k.get("exit"), step=step_id))
         # Cumulative: a later check that finds nothing does not erase processes that needed kill -9.
         self.left_after_stop = sorted(set(self.left_after_stop) | {row["pid"] for row in left})
-        self.stop_verified = r.get("exit") is not None and not left
+        self.stop_verified = r.get("exit") in (0, 1) and not left  # grep: 0 lines selected, 1 none; else no answer
         return r, left
 
     def step_stop_super(self, step):
