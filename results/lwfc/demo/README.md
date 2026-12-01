@@ -35,6 +35,7 @@ During the session, the tool:
 - Kills only processes whose pid `lwfc_super`'s own START or SPAWN lines name and `pidin` confirms.
 - Removes the guest folder at the end, also after a failure.
 - Never runs `uname -n`, `ifconfig`, a network listing, `pidin fds` or `run_shift.py`.
+- Ends `completed` (exit 0) only when every step that is not optional passed, `pidin` answered after the stop and listed none of the session's processes, and the guest folder was removed. Otherwise the status is `completed_with_failures`, `failed` or `aborted`, and the folder is kept as recorded.
 
 `receipt.json` records in `guest_residue` what a session leaves on the guest:
 

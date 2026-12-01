@@ -423,6 +423,23 @@ class Refusals(unittest.TestCase):
         self.assertFalse((state / "fs/tmp/lwfc-demo-g2-standin").exists())
         self.assertEqual(next(c for c in r["commands"] if c["via"] == "stream")["exit"], 3)
 
+    def test_a_stop_that_pidin_never_confirms_is_not_completed(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, fail_after_stop=[demo_terminal.PIDIN])
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "completed_with_failures")
+        self.assertFalse(r["processes"]["stop_confirmed_in_pidin"])
+        stop = next(s for s in r["steps"] if s["id"] == "10")
+        self.assertFalse(stop["ok"])
+        detail = stop["detail"]
+        self.assertEqual((detail["kill_exit"], detail["end_seen"], detail["stop_confirmed_in_pidin"]), (0, True, False))
+        self.assertEqual([c["exit"] for c in r["commands"] if c["command"] == demo_terminal.PIDIN
+                          and c["step"] in ("10", "cleanup")], [127, 127])
+        self.assertTrue(all(s["ok"] for s in r["steps"] if s["id"] != "10"))
+        last = records(self.base / "demo/g2-standin")[-1]["text"]
+        self.assertIn("completed_with_failures", last)
+        self.assertIn("the stop of the session's processes was NOT confirmed", last)
+
     def test_a_child_left_after_the_stop_gets_kill_9_and_is_reported(self):
         bundle, plan, state = fixture(self.base)
         self.options(state, leave_on_stop="lwfc_cell.lift_w")

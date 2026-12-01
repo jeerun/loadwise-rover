@@ -14,8 +14,9 @@ The state folder holds the stand-in's file system (fs/), its process table (proc
 (signals/<pid>-<signal>.sig), the supervisors that still run (alive-<pid>), its slog2 store (slog2.txt), a log of the
 commands of each session (log-<pid>.jsonl) and options (options.json): respawn_delay_s, max_life_s, start_fails (the
 supervisor prints an ERROR and exits before it spawns anything), leave_on_stop (a role the supervisor leaves running
-when it stops; a kill of a process whose supervisor has gone takes effect at once) and fail_commands (shell commands
-that answer 'not found' with status 127). Python standard library only.
+when it stops; a kill of a process whose supervisor has gone takes effect at once), fail_commands (shell commands
+that answer 'not found' with status 127) and fail_after_stop (the same, once a supervisor has stopped: the file
+'stopped'). Python standard library only.
 """
 import json
 import os
@@ -127,7 +128,8 @@ def pidin_rows(typed=False):
 
 
 def interpret(command):
-    if command in OPTIONS.get("fail_commands", []):
+    if command in OPTIONS.get("fail_commands", []) or (command in OPTIONS.get("fail_after_stop", [])
+                                                       and (STATE / "stopped").exists()):
         return ["sh: %s: not found (stand-in)" % command.split()[-1]], 127
     if command == "uname -sr":
         return ["QNX 8.0.0"], 0
@@ -261,6 +263,7 @@ class Super:
         self.line("SUPER", "END", "lwfc_super", self.pid, "uptime_ms=%d,stand_in=1,why=%s" % (int((time.monotonic() - self.t0) * 1000), why))
         self.slog2(self.pid, "super", "lwfc_super %d stopped the set" % self.pid)
         retry(lambda: (PROCS / ("%d.json" % self.pid)).unlink())
+        (STATE / "stopped").write_text(why, encoding="utf-8")
 
     def run(self):
         say("LWFC_SUPER_PID %d" % self.pid)

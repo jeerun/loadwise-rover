@@ -742,9 +742,10 @@ class Demo:
         code, ended = self.stop_super(step["id"], step.get("wait_s", 30))
         r, left = self.verify_stopped(step["id"])
         no_lwfc_line = r.get("exit") == 1 and not pidin_rows(r.get("output", ""))
-        ok = code == 0 and ended and not left
-        return ok, dict(kill_exit=code, end_seen=ended, session_pids_left=sorted({x["pid"] for x in left}),
-                        no_lwfc_line=no_lwfc_line)
+        # The stop counts only when pidin answered and listed none of the session's pids (verify_stopped).
+        ok = code == 0 and ended and self.stop_verified
+        return ok, dict(kill_exit=code, end_seen=ended, stop_confirmed_in_pidin=self.stop_verified,
+                        session_pids_left=sorted({x["pid"] for x in left}), no_lwfc_line=no_lwfc_line)
 
     def fetch(self, step_id, slog2=True):
         if slog2 and self.super_pid:
@@ -994,6 +995,8 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
             status = "completed_with_failures"
         if demo.left_after_stop and status == "completed":
             status = "completed_with_failures"
+        if demo.super_pid and not demo.stop_verified and status == "completed":
+            status = "completed_with_failures"  # lwfc_super was started and pidin never confirmed the stop
         session.note("session %s: %d of %d steps as expected; %s; guest folder %s" % (
             status, sum(1 for s in steps if s["ok"]), len(script["steps"]),
             "every process of the session stopped" if demo.stop_verified else "the stop of the session's processes was NOT confirmed",
