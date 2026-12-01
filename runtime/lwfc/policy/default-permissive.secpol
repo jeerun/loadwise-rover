@@ -1,0 +1,15 @@
+# LWFC security policy add-on P1 (development and fallback). QNX SDP 8.0 security policy language.
+#
+# Status: designed and compiled on the host; never pushed to a guest; enforcement not tested.
+# It is compiled first, before lwfc.secpol or lwfc-single.secpol:
+#     secpolcompile -o <output> default-permissive.secpol lwfc.secpol
+#
+# Untyped processes (type default, type ID 0) may attach any path and make any procmgr link after the push, as in the
+# worked example of the QNX 8.0 secpolmonitor page: secpolmonitor, ln -sP and the path attaches of untyped system
+# services keep working. The cost: an untyped root process can still take a free LWFC name or path, and only the
+# user-space checks of the LWFC processes stop it. Without this add-on (P2) no untyped process can attach a path or
+# make a procmgr link once the policy is pushed. It names no LWFC type and changes no LWFC rule.
+
+type default;
+allow_attach default /...;
+allow_link default /...;
