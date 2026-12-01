@@ -16,12 +16,19 @@ it: after the host sent the last observation lwfc_traffic had processed before w
 received the reply to the next observation lwfc_traffic processed (same incarnation). The observation of each journal
 input is identified as runtime/lwfc/check_lwfc.py wire_vs_journal does: by its content, in order, per vehicle.
 
-The source links are the files of this tree. For a registered run the page says they are the tree at the registered
-build (plan.json registered_build.source), and the exporter refuses to say so unless every program and header it links
-equals the SHA-256 (after LF normalisation) in the run's build receipt (controller/qnx-build.json); host scripts are
-compared with run.json sources_sha256_lf and marked when they differ. Each program shows the ELF digest from run.json.
-The raw-file and source lists are written into the page as links, so a static reader (scripts/stage_judge_site.py)
-sees every file the page links.
+The source links are the files of this tree, in four groups, and the page claims for each group only what is compared
+(SHA-256 after LF normalisation). For a registered run the exporter refuses to build the page unless each claim holds:
+- programs and headers: identical to the registered build (plan.json registered_build.source), because each equals
+  its digest in the run's build receipt (controller/qnx-build.json), whose own digest plan.json registers;
+- host scripts: as run, because each equals run.json sources_sha256_lf. run_shift.py is said to include 20e7fbd, the
+  runner's host-clock record committed after registration, only if this run recorded host_clock, the file has that
+  record and an earlier registered batch, which started after registration too, ran a different copy without it;
+- plan.json: as registered, because its registration time, the shift and fault digests and the five ELF digests are
+  the ones this run's check.json and run.json confirm;
+- page tools and notes: this tree; they are not part of the run.
+Each program shows the ELF digest from run.json. A development pilot's page says only which files still equal the
+digest its run recorded. The raw-file and source lists are written into the page as links, so a static reader
+(scripts/stage_judge_site.py) sees every file the page links.
 
   python -m operator_ui.export_factory_control                     write the page from RUN
   python -m operator_ui.export_factory_control --run <run folder>  write the page from another recorded guest run
@@ -79,6 +86,10 @@ SOURCES = [
     ("operator_ui/export_factory_control.py", "Builds this page from the run folder", None),
     ("operator_ui/check_factory_control.mjs", "Browser check of this page against the raw records", None),
 ]
+PLAN_SOURCE = "results/lwfc/plan.json"
+RUNNER = "runtime/lwfc/run_shift.py"
+# The record that 20e7fbd added to the runner after registration: the runner's host clock in run.json (host_clock).
+HOST_CLOCK_RECORD = "host_clock=host_clock,"
 SUPER_ALERTS = {"DEATH", "OUT_OF_SERVICE", "RESET", "SPAWN_FAILED", "CELL_LOST", "TRAFFIC_LOST", "OWNER_LOST", "ORPHANED", "ERROR"}
 JOURNAL_ALERTS = {"ESTOP", "RESUME", "BREACH", "INTRUDED", "CYCLE_STUCK"}
 PRIVATE = [re.compile(p) for p in (r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
@@ -240,10 +251,47 @@ def detail(text):
     return dict(p.split("=", 1) for p in text.split(",") if "=" in p)
 
 
-def source_rows(run, files, registered):
+def group_of(path, record):
+    """The group a linked source belongs to: build (programs and headers, compared with the run's build receipt), run
+    (host scripts, compared with run.json), plan (plan.json, compared with the registration the run confirms) or tree."""
+    return record or ("plan" if path == PLAN_SOURCE else "tree")
+
+
+def plan_as_registered(plan, run, check):
+    """plan.json holds the registration this run's check.json confirmed: the registration time, the digest of the
+    shift (and of the fault matrix for a fault run) and, as build() already requires, the five ELFs and build receipt."""
+    reg = (check or {}).get("checks", {}).get("registration", {})
+    bound = plan.get("registered_sha256", {})
+    shift = run["shift"]
+    ok = (reg.get("ok") and plan.get("registered_utc") and reg.get("plan_registered_utc") == plan["registered_utc"]
+          and reg.get("bound_by_plan_digest") and reg.get("shift") == shift["path"]
+          and bound.get(shift["path"]) == reg.get("shift_sha256") == shift["sha256"]
+          and (reg.get("registered_build") or {}).get("ok"))
+    if run.get("fault"):
+        ok = ok and bound.get("results/lwfc/faults.json") == reg.get("faults_sha256") == run["fault"]["faults_sha256"]
+    return bool(ok)
+
+
+def runner_after_registration(run, digest):
+    """The number of an earlier registered batch (which also started after registration) that ran a different
+    run_shift.py without the host-clock record, when this run's runner and this tree's file have that record (20e7fbd);
+    else None."""
+    if not run.get("host_clock") or HOST_CLOCK_RECORD not in (ROOT / RUNNER).read_text(encoding="utf-8"):
+        return None
+    for b in batches():
+        if any(r["run"] == run["run_id"] for r in b["runs"]):
+            return None
+        for r in b["runs"]:
+            earlier = json.loads((ROOT / r["folder"] / "run.json").read_bytes())
+            if not earlier.get("host_clock") and earlier.get("sources_sha256_lf", {}).get(RUNNER) not in (None, digest):
+                return b["number"]
+    return None
+
+
+def source_rows(run, files, registered, plan, check):
     """Each linked source with its SHA-256 after LF normalisation, compared with the digest the run recorded for it:
-    the build receipt for the programs and headers, run.json for the host scripts. A registered run's page names the
-    tree at the registered build, so every program and header it links must equal the build receipt."""
+    the build receipt for the programs and headers, run.json for the host scripts. A registered run's page states for
+    each group only what is compared here, and the exporter refuses the page unless every comparison holds."""
     receipt = json.loads(files[BUILD_RECEIPT]) if BUILD_RECEIPT in files else {}
     built, hosted = receipt.get("source_sha256_lf", {}), run.get("sources_sha256_lf", {})
     elfs = {k: v["guest_roundtrip_sha256"] for k, v in run["controller"]["binaries"].items() if v["guest_roundtrip_sha256"] == v["local_sha256"]}
@@ -253,9 +301,17 @@ def source_rows(run, files, registered):
         digest = sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n"))
         record = "build" if path in built else "run" if path in hosted else None
         same = None if record is None else digest == (built if record == "build" else hosted)[path]
+        group = group_of(path, record)
         if registered and record == "build":
             need(same, f"{path} differs from the build receipt of this registered run: link the registered build's copy, not this tree")
-        row = dict(path=path, what=what, sha256_lf=digest, record=record, same=same)
+        if registered and record == "run":
+            need(same, f"{path} differs from run.json of this registered run: the page says its host scripts are as run")
+        if registered and group == "plan":
+            need(plan_as_registered(plan, run, check), "plan.json does not hold the registration this run's check.json confirms")
+        row = dict(path=path, what=what, sha256_lf=digest, record=record, same=same, group=group)
+        earlier = runner_after_registration(run, digest) if registered and path == RUNNER else None
+        if earlier:
+            row["after_registration"] = dict(commit="20e7fbd", earlier_batch=earlier)
         if elf:
             need(record == "build" or not registered, f"{path} is not in the build receipt of the registered run")
             need(elf in elfs, f"{elf}: the deployed ELF differs after the guest round trip")
@@ -264,20 +320,48 @@ def source_rows(run, files, registered):
     return rows
 
 
+def source_claims(rows, source, fault):
+    """What the page says about each group of a registered run's sources, built from the comparisons in source_rows."""
+    m = re.match(r"(\S+) at ([0-9a-f]{7,40})\b", source)
+    need(m, "plan.json registered_build.source does not name a branch and commit: " + source)
+    build = "%s %s" % (m[1], m[2][:7])
+    groups = {r["group"] for r in rows}
+    need(groups <= {"build", "run", "plan", "tree"} and "build" in groups, "a registered page links its programs and headers")
+    runner = next((r for r in rows if r.get("after_registration")), None)
+    later = ("; %s includes %s, the runner's host-clock record, committed after registration: registered batch %d ran "
+             "the copy before it" % (Path(runner["path"]).name, runner["after_registration"]["commit"],
+                                     runner["after_registration"]["earlier_batch"])) if runner else ""
+    programs = "Programs and headers: identical to the registered build, %s (each equals the run's build receipt, %s)." % (build, BUILD_RECEIPT)
+    host = "Host scripts: as run (each equals run.json sources_sha256_lf)%s." % later
+    plan = ("plan.json: as registered (its registration time, the %s and the five ELF digests are the ones this run's "
+            "check.json and build receipt confirm)." % ("shift and fault-matrix digests" if fault else "shift digest"))
+    tree = "Page tools and notes: this tree, not part of the run."
+    note = [programs] + ([host] if "run" in groups else []) + ([plan] if "plan" in groups else []) + \
+           ([tree] if "tree" in groups else []) + ["Each program shows the SHA-256 of the ELF that ran (run.json)."]
+    return dict(note=" ".join(note),
+                qnx_card="Sources: programs and headers identical to the registered build, %s (by the run's build "
+                         "receipt); each program's ELF SHA-256 is from run.json." % build,
+                host_card="Sources: as run (run.json)%s." % later if "run" in groups else None)
+
+
 def static_lists(payload):
     """The raw-file and source lists as HTML links, so a static reader of the page sees every file it links."""
     raw = "".join('<li><a href="../%s"><code>%s</code></a><span class="meta" title="%s"> %s B · sha256 %s…</span></li>'
                   % (escape(f["path"]), escape(f["name"]), f["sha256"], f"{f['bytes']:,}", f["sha256"][:16]) for f in payload["raw"])
     status = {"build": "equals the run's build receipt", "run": "equals run.json sources_sha256_lf"}
+    registered = payload["run"]["registered"]
     items = []
     for s in payload["sources"]:
         note = (" · " + status[s["record"]] if s["same"] else " · differs from the digest the run recorded" if s["record"]
-                else " · not part of the run")
+                else " · as registered: check.json confirms its registration" if registered and s["group"] == "plan"
+                else " · this tree, not part of the run")
+        if s.get("after_registration"):
+            note += " · includes %s, committed after registration" % s["after_registration"]["commit"]
         elf = ('<span class="sha" title="SHA-256 of the deployed ELF %s, equal on the guest after the round trip: %s"> · ELF %s…</span>'
                % (s["elf"], s["elf_sha256"], s["elf_sha256"][:12])) if s.get("elf") else ""
         state = "unrecorded" if s["record"] is None else "equals" if s["same"] else "differs"
-        items.append('<li data-source="%s" data-status="%s"><a href="../%s"><code>%s</code></a><span class="meta" title="SHA-256 (LF) %s"> %s%s</span>%s</li>'
-                     % (escape(s["path"]), state, escape(s["path"]), escape(s["path"]), s["sha256_lf"], escape(s["what"]), note, elf))
+        items.append('<li data-source="%s" data-status="%s" data-group="%s"><a href="../%s"><code>%s</code></a><span class="meta" title="SHA-256 (LF) %s"> %s%s</span>%s</li>'
+                     % (escape(s["path"]), state, s["group"], escape(s["path"]), escape(s["path"]), s["sha256_lf"], escape(s["what"]), note, elf))
     return raw, "".join(items)
 
 
@@ -396,6 +480,9 @@ def build(folder):
         need(mine is not None, f"{run_id} is not in a whole registered batch")
         build_info = dict(source=registered_build["source"], receipt=BUILD_RECEIPT, batch=mine["number"], batches=len(found),
                           batch_passed=mine["passed"], batch_total=mine["total"], batch_summary=summary(found))
+    sources = source_rows(run, files, registered, plan, check)
+    if build_info:
+        build_info["claims"] = source_claims(sources, build_info["source"], bool(run.get("fault")))
     load = run.get("host_load")
     raw = [dict(path=rel(folder / name), name=name, bytes=len(data), sha256=sha256(data)) for name, data in sorted(files.items())]
     payload = {
@@ -434,7 +521,7 @@ def build(folder):
         "pidin_info": None if PIDIN_INFO[0] not in files else dict(file=PIDIN_INFO[0], command=PIDIN_INFO[1],
                                                                    text=files[PIDIN_INFO[0]].decode("ascii")),
         "raw": raw,
-        "sources": source_rows(run, files, registered),
+        "sources": sources,
     }
     text = json.dumps(payload, separators=(",", ":"), allow_nan=False)
     for pattern in PRIVATE:
@@ -452,9 +539,8 @@ def render(folder=RUN):
     raw_list, source_list = static_lists(payload)
     reg = run["registered_build"]
     if reg:
-        note = ("The tree at the registered build, %s (plan.json registered_build.source). Every program and header below "
-                "equals its SHA-256 (LF) in the run's build receipt, %s; each host script is compared with run.json; each "
-                "program shows the SHA-256 of the ELF that ran." % (reg["source"], reg["receipt"]))
+        # Each group's statement, as source_rows compared it (source_claims).
+        note = reg["claims"]["note"]
     else:
         note = ("Files of the current tree. Each one the run recorded a digest for says whether it still equals that digest; "
                 "each program shows the SHA-256 of the ELF that ran.")

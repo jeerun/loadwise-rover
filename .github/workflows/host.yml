@@ -376,6 +376,8 @@ jobs:
         run: |
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
           python -m operator_ui.export_factory_control --check
+          # Its source claims hold only as compared: the exporter refuses a host script, program or plan that differs.
+          python -m unittest -v operator_ui.test_export_factory_control
           node operator_ui/check_factory_control.mjs --check
           node operator_ui/check_web_sweep.mjs --check
           node operator_ui/check_judge_path.mjs --check

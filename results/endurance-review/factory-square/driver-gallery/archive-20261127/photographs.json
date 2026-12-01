@@ -1,0 +1,719 @@
+{
+  "schema": "loadwise-driver-photographs/1",
+  "native_capture": {
+    "schema": "loadwise-recorded-carrier-gallery/1",
+    "source": {
+      "run_id": "shipping-door-ae91b07ad8b214c5",
+      "tick": 528,
+      "time_s": 10.56,
+      "poses_sha256": "e5069af71273fb4ad78071525ca41700a3d1feeb832528798b9d3914e070b7f4",
+      "native_sha256": "1d14fc39942504de0736dd54cfe2bda8a2ae564f52378e5df1b0cb15bb728837",
+      "wire_sha256": "461d6823d8a20a9cdab171ce1f3efcc9feeb7175642619a95cc6cf44338b192e"
+    },
+    "scene_sha256": "9aeeffd91e26e44e1cb07c6f04f9284b4627cbc36fa61227362a3672c712d8df",
+    "source_photo_registration_sha256": "4884dad1585e352048597b7448f87e616ccc69a02e6670081fb1a713832d9886",
+    "source_file_sha256_lf": {
+      "isaac_bridge/capture_driver_gallery.py": "057f1261d982998869b517e62ce5d8d4f7ce3ad318a62311811473a797595388",
+      "isaac_bridge/capture_square_factory.py": "0e1444e992220ea49b25bdfd022089ddbcac80a1cc38c61a61d80c7496f83236",
+      "isaac_bridge/capture_mobile_battery.py": "5cf24d0144240de39dcdb0bfcb9456e08a88d9b31f2a9783df698123246a4a56",
+      "isaac_bridge/factory_studio_finishes.py": "7307d9093a914f2bf19bad986b02360db869d9bcc97fdd8416e7c1eb8857bddb",
+      "operator_ui/static/square_drive_follow.js": "8809e27e1a4bd67382df7b25f4c6a58313d39d25c44c247012b3d4a03f025f8e",
+      "sim/endurance-v2.json": "211af46b61a5ac2a245c0d9905804fa22feb3f491d508c8805a67e18e74d9553"
+    },
+    "source_links": {
+      "base": [
+        42.60278270962083,
+        1.4999999999995208,
+        -3.234972222295231e-09,
+        3.5002680449338827e-15,
+        -7.895251611395636e-11,
+        -8.064486688980793e-15,
+        1
+      ],
+      "knuckle_fl": [
+        42.987782709605035,
+        1.764999999999514,
+        0.09999999682582307,
+        3.500267855901376e-15,
+        -7.895251611395636e-11,
+        2.386191152230394e-12,
+        1
+      ],
+      "wheel_fl": [
+        42.98778270960504,
+        1.764999999999514,
+        0.09999999682582308,
+        1.5290288010934885e-12,
+        -0.6396546544204473,
+        1.8319365142614213e-12,
+        0.7686624246561413
+      ],
+      "knuckle_fr": [
+        42.987782709605035,
+        1.2349999999995138,
+        0.09999999682581936,
+        3.500267855811203e-15,
+        -7.895251611395636e-11,
+        2.387333265511784e-12,
+        1
+      ],
+      "wheel_fr": [
+        42.987782709605035,
+        1.2349999999995138,
+        0.09999999682581936,
+        1.5297593591697737e-12,
+        -0.6396546544204922,
+        1.8328144138255524e-12,
+        0.768662424656104
+      ],
+      "knuckle_rl": [
+        42.21778270960504,
+        1.7649999999995265,
+        0.0999999967042362,
+        3.5002678549180144e-15,
+        -7.895251611395636e-11,
+        2.398646252025594e-12,
+        1
+      ],
+      "wheel_rl": [
+        42.217782709605046,
+        1.7649999999995265,
+        0.0999999967042362,
+        1.5369957636472476e-12,
+        -0.6396546544204473,
+        1.841510281470592e-12,
+        0.7686624246561413
+      ],
+      "knuckle_rr": [
+        42.21778270960504,
+        1.2349999999995263,
+        0.0999999967042325,
+        3.500267856046911e-15,
+        -7.895251611395636e-11,
+        2.3843478248828885e-12,
+        1
+      ],
+      "wheel_rr": [
+        42.21778270960504,
+        1.2349999999995263,
+        0.09999999670423249,
+        1.5278497081763017e-12,
+        -0.6396546544204649,
+        1.830519617792831e-12,
+        0.7686624246561267
+      ]
+    },
+    "geometry_instances": 9663,
+    "triangles": 746857,
+    "archived_maps": {
+      "93d33688edf109dbb0b0": "93d33688edf109dbb0b0a96911b7079e704465861023e884ab308e7811722c94",
+      "69d377cc34135c920405": "69d377cc34135c92040565c5202c7f50c55b18715b6f84b21157a7869f709387",
+      "c2ffbba2a00791a5f356": "c2ffbba2a00791a5f356366df47a108eb2979f9f90375bb1343341097420bdd3",
+      "6ce520021a6eded16a3a": "6ce520021a6eded16a3a8ee259e61eb33930de21c4b877cacc6611ba368f5102",
+      "e281275ce058687c25b6": "e281275ce058687c25b6437bbeaec53a9317b2727fd567d75d77140b8780c1cd"
+    },
+    "workshop_maps": {
+      "timber": {
+        "albedo_decoded_png_sha256": "89a2e2573065498814f54302846d8c8fa2a46b3388b3e70117febe5a842e397f",
+        "roughness_sha256": "4c2dc8ba995893033f0d1fc96846aac370a8893a0e056efa9fc584e7b866b0e6",
+        "normal_sha256": "aa051aeb21fc438c1487512296e359cae0e78b9a115b4ca63252b34c3275e0f7"
+      },
+      "fibre": {
+        "albedo_decoded_png_sha256": "a829129e5347ce49d1b572c3659dc031d540ee1ba3dc93ece88409fd7b841858",
+        "roughness_sha256": "cee603db22b9c444b617d74b2db80159dae046764a8a7b9b4b032c45cf9fe6cd",
+        "normal_sha256": "8259cab7b659890093b3dbbaeb507ca73bb9afa524a4d719ecfa591233c9b655"
+      }
+    },
+    "carrier_coatings": {
+      "GuardianFinish_EnduranceCase": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_EnduranceCaseSeal": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.52,
+          0.52
+        ]
+      },
+      "GuardianFinish_EnduranceFlank": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_EnduranceGraphite": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_EnduranceMachined": {
+        "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_EnduranceRubber": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.52,
+          0.52
+        ]
+      },
+      "GuardianFinish_EnduranceTitanium": {
+        "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_CellBeadBlast": {
+        "sha256": "16b94f15814ea90dd4dcf5830f64ef16c995955f7f3953c22daf5bc40d57b991",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_CellCastEnamel": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_CellCornerRubber": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.52,
+          0.52
+        ]
+      },
+      "GuardianFinish_CellPressedGraphite": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.27,
+          0.27
+        ]
+      },
+      "GuardianFinish_EnduranceTread": {
+        "sha256": "1afcabde4b87a87595779b2cff06e91015e851cc2f522f1d71cc394c69f853ba",
+        "normal_scale": [
+          0.52,
+          0.52
+        ]
+      }
+    },
+    "optical_physics_steps": 0,
+    "renderer": "Isaac Sim 6.2 / RTX PathTracing",
+    "gpu": "NVIDIA GeForce RTX 5080, 596.49",
+    "settings": {
+      "rendermode": "PathTracing",
+      "post/tonemap/op": 4,
+      "post/tonemap/filmIso": 200.0,
+      "post/tonemap/whitepoint": 6000.0,
+      "post/dof/enabled": false,
+      "post/motionblur/enabled": false,
+      "post/aa/op": 0,
+      "pathtracing/totalSpp": 384,
+      "pathtracing/spp": 8,
+      "pathtracing/maxBounces": 7,
+      "pathtracing/optixDenoiser/enabled": true
+    },
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "images": {
+      "front-quarter": {
+        "file": "front-quarter.jpg",
+        "sha256": "926e351825352f9f47f8212e187ee540df04b5bb47125c75eb75436ca73f0a6c",
+        "eye_m": [
+          44.24,
+          0.19,
+          0.56
+        ],
+        "aim_m": [
+          42.59,
+          1.51,
+          0.393
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "focal_mm": 32.0,
+        "average_rgb": [
+          95.01319444444445,
+          98.01152777777777,
+          89.96026234567901
+        ],
+        "elapsed_s": 33.527,
+        "carrier_bounds_uv": [
+          [
+            0.2780660252949335,
+            0.06597843579962354
+          ],
+          [
+            0.7902177437763955,
+            0.966123499274216
+          ]
+        ]
+      },
+      "operator-side": {
+        "file": "operator-side.jpg",
+        "sha256": "b8201412114172c44bbdbc09b0f2c1be75a1013abe6a7fca115e1f2fecbf8255",
+        "eye_m": [
+          44.36,
+          2.86,
+          0.47
+        ],
+        "aim_m": [
+          42.58,
+          1.48,
+          0.407
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "focal_mm": 33.8,
+        "average_rgb": [
+          92.72744598765432,
+          95.741875,
+          88.21299382716049
+        ],
+        "elapsed_s": 38.009,
+        "carrier_bounds_uv": [
+          [
+            0.21711237797704303,
+            0.06105796515938455
+          ],
+          [
+            0.7192855833960451,
+            0.9442583374935309
+          ]
+        ]
+      },
+      "onboard-front": {
+        "file": "onboard-front.jpg",
+        "sha256": "bfef025cb228ea7814f6fcde97a4a86e607909fbe935bdaabddad48c4641c71a",
+        "eye_m": [
+          43.13358270959683,
+          1.5159999999995113,
+          0.15199999684884385
+        ],
+        "aim_m": [
+          44.130500043342344,
+          1.5159999999994958,
+          0.07354090127841717
+        ],
+        "up": [
+          -1.5790503222791271e-10,
+          -7.000536088594343e-15,
+          1.0
+        ],
+        "focal_mm": 16.850829758798994,
+        "average_rgb": [
+          91.78158950617284,
+          96.51264660493827,
+          92.6888811728395
+        ],
+        "elapsed_s": 38.886,
+        "link": "base",
+        "local_eye_m": [
+          0.5307999999999999,
+          0.016,
+          0.152
+        ],
+        "vertical_fov_deg": 62.0,
+        "optical_scope": "Virtual practice camera, desktop lens assumption"
+      }
+    }
+  },
+  "browser": {
+    "revision": "55258fbaaa9e117346ae91cb33111c5c2bfc5eb6",
+    "checkout_base": "55258fbaaa9e117346ae91cb33111c5c2bfc5eb6",
+    "app": "submission/Fleet-Orders.html",
+    "app_sha256": "d07bbf6a4e8b100102851eff989f1b5f6748313f5acdaa0b0e729edaaa264e8f",
+    "view": "Actual WebGL browser practice at a 3840 \u00d7 2160 framebuffer.",
+    "route_run": "square-dispatch-4f26b7cb870805aa",
+    "route_case": "carrier-dispatch-shipping-open",
+    "route_seq": 49,
+    "route_authority": "Recorded QNX route; browser-local vehicle motion",
+    "route_report": "results/endurance-v2/square-dispatch/report.json",
+    "route_report_sha256": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888",
+    "plate_manifest": "results/endurance-review/factory-square/drive-plates/plates.json",
+    "plate_manifest_sha256": "ec1f8f032c5136bc06a5adb86a1f1dc6c91d7864fdb9832668f0ed90d514dbd2",
+    "floor_reference": "The photographic floor camera combines a registered 1920 \u00d7 1080 environment plate with a live 3840 \u00d7 2160 foreground.",
+    "acquisition": "Dispatch E, a stopped gate approach, and Shipping F on the same route. Camera only changes while stationary."
+  },
+  "photos": {
+    "exterior": {
+      "capture": {
+        "file": "operator-side.jpg",
+        "sha256": "b8201412114172c44bbdbc09b0f2c1be75a1013abe6a7fca115e1f2fecbf8255",
+        "eye_m": [
+          44.36,
+          2.86,
+          0.47
+        ],
+        "aim_m": [
+          42.58,
+          1.48,
+          0.407
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "focal_mm": 33.8,
+        "average_rgb": [
+          92.72744598765432,
+          95.741875,
+          88.21299382716049
+        ],
+        "elapsed_s": 38.009,
+        "carrier_bounds_uv": [
+          [
+            0.21711237797704303,
+            0.06105796515938455
+          ],
+          [
+            0.7192855833960451,
+            0.9442583374935309
+          ]
+        ]
+      },
+      "full_sha256": "b8201412114172c44bbdbc09b0f2c1be75a1013abe6a7fca115e1f2fecbf8255",
+      "preview_sha256": "dead3de00024c45a2fbe1c5ba83d4b14781fe64ab9206a566e16fefeda2a8575"
+    },
+    "front": {
+      "capture": {
+        "id": "gate-onboard",
+        "file": "gate-onboard.png",
+        "sha256": "ee6e10de537ab6e5d16bfeab2221c4d33487892dd581bc8f31898261dd80044e",
+        "bytes": 2384499,
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "lens": "onboard-front",
+        "surface": "onboard-front",
+        "pose": {
+          "stickPresent": "true",
+          "stickButtons": "false",
+          "x": "42.587",
+          "y": "1.500",
+          "speed": "0.000",
+          "steering": "0.0000",
+          "heading": "0.0000",
+          "complete": "false",
+          "blocked": "false",
+          "mission": "paused",
+          "route": "carrier-dispatch-shipping-open",
+          "routeSeq": "49",
+          "routeAuthority": "RECORDED_QNX",
+          "routeRun": "square-dispatch-4f26b7cb870805aa",
+          "camera": "onboard-front",
+          "reversing": "false",
+          "cinemaFrames": "442",
+          "onboardOptics": "true",
+          "onboardStations": "gate-front,approach-front,shipping-front",
+          "sceneDepth": "false",
+          "shopLighting": "false",
+          "subjectSurface": "false"
+        },
+        "overlay": "Chrome composited surface with only the driving instruments hidden.",
+        "page_background": "rgb(130, 142, 144)",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "actual_camera": {
+          "eye": [
+            43.117948958420484,
+            1.515999999999999,
+            0.15199999684884385
+          ],
+          "axis": [
+            0.9969173337455172,
+            4.996003610813205e-16,
+            -0.0784590955704272
+          ],
+          "vertical_fov_deg": 62,
+          "base_world": [
+            1,
+            7.21535512926815e-31,
+            1.5790503222791271e-10,
+            0,
+            -1.1054205986198284e-24,
+            1,
+            7.000536091141188e-15,
+            0,
+            -1.5790503222791271e-10,
+            -7.000536091141188e-15,
+            1,
+            0,
+            42.58714895844449,
+            1.5,
+            -3.234972222295231e-09,
+            1
+          ]
+        },
+        "camera_state": {
+          "mode": "onboard-front",
+          "link": "base",
+          "mount_local_m": [
+            0.5307999999999999,
+            0.016,
+            0.152
+          ],
+          "optical_axis_local": [
+            0.996917333733128,
+            0,
+            -0.07845909572784494
+          ],
+          "eye_m": [
+            43.117948958420484,
+            1.515999999999999,
+            0.15199999684884385
+          ],
+          "aim_m": [
+            44.114866292166,
+            1.5159999999999993,
+            0.07354090127841717
+          ],
+          "forward_world": [
+            0.996917333745517,
+            5.492557313210807e-16,
+            -0.07845909557042668
+          ],
+          "vertical_fov_deg": 62,
+          "optics": {
+            "active": true,
+            "stations": "gate-front,approach-front,shipping-front",
+            "weights": [
+              0.8811579875380016,
+              0.0731366066811701,
+              0.04570540578082836
+            ],
+            "frames": 10,
+            "ground": true,
+            "errors": []
+          }
+        },
+        "quality": {
+          "optical_pixel_delta_fraction": 0.9179224537037037,
+          "body_pixels": 0,
+          "central_body_pixels": 0,
+          "stable_redraw_difference_pixels": 0,
+          "changed_outside_body_pixels": 0
+        }
+      },
+      "full_sha256": "cc9036dd63e17888bbc5957d613995c65eaca32a7e14dceae8d50441671868b7",
+      "preview_sha256": "3d7a07c5381e4b5bb94ab864ad0cec8e33f35890e5aea951e50023a035a113bb"
+    },
+    "rear": {
+      "capture": {
+        "id": "gate-onboard-rear",
+        "file": "gate-onboard-rear.png",
+        "sha256": "c9c83ffca4e14607b654f8eecc23614025e895b9272423aede94c777b7de30a8",
+        "bytes": 3062525,
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "lens": "onboard-rear",
+        "surface": "onboard-rear",
+        "pose": {
+          "stickPresent": "true",
+          "stickButtons": "false",
+          "x": "42.587",
+          "y": "1.500",
+          "speed": "0.000",
+          "steering": "0.0000",
+          "heading": "0.0000",
+          "complete": "false",
+          "blocked": "false",
+          "mission": "paused",
+          "route": "carrier-dispatch-shipping-open",
+          "routeSeq": "49",
+          "routeAuthority": "RECORDED_QNX",
+          "routeRun": "square-dispatch-4f26b7cb870805aa",
+          "camera": "onboard-rear",
+          "reversing": "false",
+          "cinemaFrames": "442",
+          "onboardOptics": "true",
+          "onboardStations": "gate-rear,approach-rear,shipping-rear",
+          "sceneDepth": "false",
+          "shopLighting": "false",
+          "subjectSurface": "false"
+        },
+        "overlay": "Chrome composited surface with only the driving instruments hidden.",
+        "page_background": "rgb(130, 142, 144)",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "actual_camera": {
+          "eye": [
+            42.06014895841922,
+            1.499999999999999,
+            0.1599999966818118
+          ],
+          "axis": [
+            -0.9969173337207389,
+            4.440892098500626e-16,
+            -0.07845909588526334
+          ],
+          "vertical_fov_deg": 62,
+          "base_world": [
+            1,
+            7.21535512926815e-31,
+            1.5790503222791271e-10,
+            0,
+            -1.1054205986198284e-24,
+            1,
+            7.000536091141188e-15,
+            0,
+            -1.5790503222791271e-10,
+            -7.000536091141188e-15,
+            1,
+            0,
+            42.58714895844449,
+            1.5,
+            -3.234972222295231e-09,
+            1
+          ]
+        },
+        "camera_state": {
+          "mode": "onboard-rear",
+          "link": "base",
+          "mount_local_m": [
+            -0.527,
+            0,
+            0.16
+          ],
+          "optical_axis_local": [
+            -0.996917333733128,
+            0,
+            -0.07845909572784494
+          ],
+          "eye_m": [
+            42.06014895841922,
+            1.499999999999999,
+            0.1599999966818118
+          ],
+          "aim_m": [
+            41.06323162469848,
+            1.4999999999999993,
+            0.0815409007965486
+          ],
+          "forward_world": [
+            -0.9969173337207389,
+            5.492557313210793e-16,
+            -0.0784590958852632
+          ],
+          "vertical_fov_deg": 62,
+          "optics": {
+            "active": true,
+            "stations": "gate-rear,approach-rear,shipping-rear",
+            "weights": [
+              0.8811579875379345,
+              0.07313660668129049,
+              0.04570540578077499
+            ],
+            "frames": 152,
+            "ground": true,
+            "errors": []
+          }
+        },
+        "quality": {
+          "optical_pixel_delta_fraction": 0.9884201388888889,
+          "body_pixels": 0,
+          "central_body_pixels": 0,
+          "stable_redraw_difference_pixels": 0,
+          "changed_outside_body_pixels": 0
+        }
+      },
+      "full_sha256": "786dc0d97871c9e679e91649df6feab47235baf141aa2d3a810826a5e4d3da5b",
+      "preview_sha256": "9b6917d23681ec7874a43a64f42f001123b99b180a225a6a4fe13ba4af1b324b"
+    }
+  },
+  "originals": {
+    "reverse-angle": {
+      "file": "front-quarter.jpg",
+      "sha256": "926e351825352f9f47f8212e187ee540df04b5bb47125c75eb75436ca73f0a6c",
+      "eye_m": [
+        44.24,
+        0.19,
+        0.56
+      ],
+      "aim_m": [
+        42.59,
+        1.51,
+        0.393
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "focal_mm": 32.0,
+      "average_rgb": [
+        95.01319444444445,
+        98.01152777777777,
+        89.96026234567901
+      ],
+      "elapsed_s": 33.527,
+      "carrier_bounds_uv": [
+        [
+          0.2780660252949335,
+          0.06597843579962354
+        ],
+        [
+          0.7902177437763955,
+          0.966123499274216
+        ]
+      ]
+    },
+    "sensor-rtx": {
+      "file": "onboard-front.jpg",
+      "sha256": "bfef025cb228ea7814f6fcde97a4a86e607909fbe935bdaabddad48c4641c71a",
+      "eye_m": [
+        43.13358270959683,
+        1.5159999999995113,
+        0.15199999684884385
+      ],
+      "aim_m": [
+        44.130500043342344,
+        1.5159999999994958,
+        0.07354090127841717
+      ],
+      "up": [
+        -1.5790503222791271e-10,
+        -7.000536088594343e-15,
+        1.0
+      ],
+      "focal_mm": 16.850829758798994,
+      "average_rgb": [
+        91.78158950617284,
+        96.51264660493827,
+        92.6888811728395
+      ],
+      "elapsed_s": 38.886,
+      "link": "base",
+      "local_eye_m": [
+        0.5307999999999999,
+        0.016,
+        0.152
+      ],
+      "vertical_fov_deg": 62.0,
+      "optical_scope": "Virtual practice camera, desktop lens assumption"
+    }
+  }
+}

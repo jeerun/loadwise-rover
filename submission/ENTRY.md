@@ -37,9 +37,18 @@ Across all 18 registered runs, 88 of 88 orders were done. The checker found 0 le
 
 ### Try it offline
 
+1. Open [Fleet-Orders.html](Fleet-Orders.html), the factory control room. Press **Send delivery**: the fleet assigns a vehicle to the prepared task, a 33 kg pallet for Shipping F, on a route that QNX admitted. The page replays recorded QNX route decisions and schedules vehicle motion in the browser.
+2. **What QNX controls** in its header, or **See the QNX proof** in its strip, opens [QNX-Coverage.html](QNX-Coverage.html). Its first area, **Factory control (LWFC)**, covers the registered shift; the other areas list QNX responsibilities from the earlier studies. Each entry gives its decision and the digests of its records.
+3. In the control room, **Registered QNX shift** (**QNX shift** on a phone), **replay that shift** under **What runs where** and **Evidence → Replay a registered QNX shift (LWFC)** open [Factory-Control.html](Factory-Control.html#incident) at its first incident. It replays registered run `shift-a-20261201t124203z` (batch 2, checker PASS): the Transfer Court map with the plant's recorded poses, and every `lwfc_traffic` journal decision, verbatim, with its pid and guest `CLOCK_MONOTONIC`. It also shows the cell states, the supervisor events and the run's own `/dev/lwfc`, `pidin`, `pidin info` and `slog2info` output. Its Source section says what each group of linked files was compared with: the programs and headers with the run's build receipt, the host scripts with `run.json`, and `plan.json` with the registration that the run's `check.json` and build receipt confirm. The page tools and notes are linked as this tree and are not part of the run. The raw files of every registered run are in [results/lwfc](../results/lwfc/README.md).
+
+<details>
+<summary>Earlier text of steps 1–3 (December 1, before the replay of the registered run was linked from the control room)</summary>
+
 1. Open [Fleet-Orders.html](Fleet-Orders.html), the factory control room. Select a vehicle and dispatch it on the factory map. The page replays recorded QNX route decisions and schedules vehicle motion in the browser.
 2. From there, **What QNX controls** opens [QNX-Coverage.html](QNX-Coverage.html). It lists QNX responsibilities from the earlier studies, each with its decision and the digests of its records. It does not yet cover LWFC, whose evidence is in [Factory-Control.html](Factory-Control.html) (a pilot replay) and [results/lwfc](../results/lwfc/README.md).
 3. Open [Factory-Control.html](Factory-Control.html) for LWFC itself. It shows the Transfer Court map with the plant's recorded poses and every `lwfc_traffic` journal decision, verbatim, with its pid and guest `CLOCK_MONOTONIC`. It also shows the cell states, the supervisor events and the run's own `/dev/lwfc`, `pidin` and `slog2info` output. It replays the development pilot dev-504ed3 of November 28 (build D), not a registered run. The raw files of the registered runs are in [results/lwfc](../results/lwfc/README.md).
+
+</details>
 
 ### Evidence of QNX use: LWFC
 
@@ -63,6 +72,13 @@ The project's other QNX work, including the motion governor, the two-carrier ais
 ### Host-side tests (host build, simulated time; not QNX evidence)
 
 The registered build's core passed 18,322 of 18,322 core checks and 203 of 203 process-logic checks on the Windows host. A liveness campaign of 26,000 simulated order streams had 0 failed and 0 unsafe streams; 681 streams with an uncleared lease breach ended documented. The `release/rc1` core fails 61 of the 18,322 checks. [LWFC design, rules and tests](../runtime/lwfc/README.md)
+
+### Licences and third-party software
+
+- **QNX.** The QNX SDP 8.0 tools (`q++`, gcc 12.2.0) were used under the owner's QNX non-commercial licence, requested through myQNX and deployed to the owner's own account as [docs/SETUP.md](../docs/SETUP.md#native-qnx) describes. The guest is a QNX 8.0.0 virtual machine under Oracle VirtualBox 7.2.22 ([setup](../docs/QNX_VM_WINDOWS.md), [limits](../results/lwfc/README.md#limits-of-a-virtualbox-guest)).
+- **No QNX files are redistributed.** The repository and the kit contain no QNX SDP files and no QNX-built executables. `.gitignore` keeps `build/`, where the QNX builds go, and the SDP folders (`qnxsdp*/`, `qnx800*/`) out of Git. [`scripts/package_submission.py`](../scripts/package_submission.py) builds the kit's source archive from the tracked files and refuses the kit if a member lies in a `qnx800` or `qnxsoftwarecenter` folder, or if a source member has an image, package or binary suffix (`FORBIDDEN_SUFFIXES`, among them `.ifs`, `.qpk`, `.elf`, `.so` and `.exe`) or starts with an ELF or MZ header.
+- **The executables that ran.** The five QNX ELFs are identified by SHA-256 in [`plan.json`](../results/lwfc/plan.json) (`registered_build.elf_sha256`) and in each run's [`controller/qnx-build.json`](../results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json). `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64` builds them from the sources with an entitled SDP.
+- **This project.** [LICENSE](../LICENSE) is the MIT License (copyright 2026 GuardianLab contributors). It covers the project's own code and assets; bundled third-party files keep their own licences. The pages bundle Three.js r160 with its RGBELoader (MIT) and the Barlow Condensed font (SIL Open Font License 1.1), each with its licence ([assets and licences](../docs/ASSETS.md)). They also bundle three CC0 assets from Poly Haven: the Machine Shop 01 light probe by Sergej Majboroda and the Concrete Floor 02 and Plywood textures by Rob Tuytel ([texture licences and digests](../assets/factory-optics/README.md)). The judge site's `NOTICES.txt` credits Three.js and the Poly Haven assets.
 
 <details>
 <summary>Earlier entry text (edition of November 25, current until December 1)</summary>
