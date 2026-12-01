@@ -535,7 +535,7 @@ def build(args):
     if missing:
         refuse("the SDP has no %s (the image search path would leave it out silently); is --sdp right?" % ", ".join(missing))
     arguments = BUILD_OPTIONS + (" --policy=" + IMAGE_POLICY if args.policy_in_image else " --policy=none") + " --noprompt --build"
-    receipt_path = image / "local/loadwise/build.json"
+    receipt_path, log_path = image / "local/loadwise/build.json", image / "local/loadwise/build.log"
     receipt = dict(
         schema="loadwise-lwfc-image-build/1", label=LABEL, purpose=PURPOSE, hostname=HOSTNAME, status="started",
         started_utc=utc(), finished_utc=None, clock="host UTC wall clock of this workstation",
@@ -545,7 +545,9 @@ def build(args):
     if not args.dry_run:
         # mkqnximage rewrites local/options and output/ before it builds. A build that dies (a timeout, Ctrl-C, a closed
         # window) therefore leaves this receipt, never the previous one: built() accepts only a finished, checked build.
+        # The previous build's log goes with its receipt, so that info never shows it under this one.
         write_json(receipt_path, receipt)
+        log_path.unlink(missing_ok=True)
     try:
         result = mkqnximage(args, image, arguments, TIMEOUTS["build"])
     except subprocess.TimeoutExpired as exc:
@@ -553,7 +555,7 @@ def build(args):
     if result is None:
         return 0
     code, text = result
-    write_text(image / "local/loadwise/build.log", guest_mod.redact(text))
+    write_text(log_path, guest_mod.redact(text))
     checks, options = generated_checks(image, prepared, args.policy_in_image) if code == 0 else ({}, image_options(image))
     compiled = image / "output/build/secpol.bin"
     receipt.update(

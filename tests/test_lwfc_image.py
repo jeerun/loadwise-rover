@@ -725,9 +725,11 @@ class Mkqnximage(Case):
             self.main("build")
         receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
         self.assertEqual((receipt["status"], receipt["exit"], receipt["finished_utc"]), ("started", None, None))
+        self.assertFalse((self.image / "local/loadwise/build.log").exists(), "the timed-out build's log went with its receipt")
         self.assertIn("did not finish", self.refused("run"))
         self.assertEqual(self.main("info"), 0)
         self.assertIn("started, mkqnximage --type=vbox", self.printed[-1])
+        self.assertIn("== build log, last 20 lines\n(none)\n", self.printed[-1])
         self.fake.build = real
         self.assertEqual(self.main("build"), 0, self.printed[-1])
         self.assertEqual(self.main("run"), 0)
