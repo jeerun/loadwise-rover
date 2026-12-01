@@ -21,8 +21,23 @@ class Entry:
 
 
 V2 = "endurance-v2/"
+# The registered LWFC run the Factory Control page replays (operator_ui/export_factory_control.py RUN).
+LWFC_RUN = "lwfc/shift-a-20261201t124203z/"
 
 GROUPS = (
+    ("factory-control", "Factory control (LWFC)", (
+        Entry("lwfc-shift", "A registered factory shift on a supervised process set", LWFC_RUN + "check.json",
+              "lwfc_super starts and supervises lwfc_traffic, three lwfc_cell processes, lwfc_gw and lwfc_statusd. "
+              "lwfc_traffic grants every vehicle corridor and GO, HOLD or STOP permit and keeps a write-ahead journal; "
+              "the cells run the Shipping F door, West lift and Production B conveyor interlocks.",
+              "A host kinematic plant moves the five vehicles, the door, the lift and the conveyor only under the QNX "
+              "leases; it is not physics. One VirtualBox QNX 8.0.0 virtual machine, not hardware. The checker uses host "
+              "records and the journal, never the controller's verdicts.",
+              "In registered run {r[run_id]} the independent checker recorded {r[verdict]}: {r[checks][orders][done]} of "
+              "{r[checks][orders][orders]} orders done, minimum disc gap {r[checks][separation][min_gap_m]} m, fleet at rest "
+              "{r[checks][estop][fleet_at_rest_after_ms]} ms after the ESTOP was sent. {batches}",
+              "Factory-Control.html#incident", guide="runtime/lwfc/README.md", extra=LWFC_RUN + "run.json"),
+    )),
     ("dispatch", "Routes and traffic", (
         Entry("factory-routes", "Factory route admission", V2 + "square-dispatch/report.json",
               "Choose a route or hold the vehicle using its width, gate state and available aisles.",
@@ -329,6 +344,15 @@ def build_coverage(root: Path) -> dict:
                 values["matched_replies"] = sum(sum(c["replies"]) for c in conditions)
             if entry.id == "policy-takeover":
                 values["switches"] = {case["directory"]: case for case in record["cases"]}
+            if entry.id == "lwfc-shift":
+                from operator_ui.lwfc_registered import batches, summary
+                found = batches(root)
+                run_json = values["extra"]
+                if not (record["run_id"] == run_json["run_id"] and run_json["purpose"] == "registered guest run"
+                        and record["checks"]["registration"]["ok"] and run_json["controller"]["identity"]["system"] == "QNX"
+                        and any(r["run"] == record["run_id"] for b in found for r in b["runs"])):
+                    raise ValueError("The LWFC entry must cite a registered QNX guest run of a whole batch")
+                values["batches"] = "Every registered run: " + " ".join(summary(found))
             row = {"id": entry.id, "title": entry.title, "decision": entry.decision, "host": entry.host,
                    "measurement": entry.measurement.format(**values), "sources": sources}
             if entry.replay:
