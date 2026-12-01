@@ -365,6 +365,9 @@ jobs:
           python runtime/lwfc/check_lwfc.py build/ci-lwfc/dev-504ed3 --negative
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
+          # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
+          python -m operator_ui.export_factory_control --check
+          node operator_ui/check_factory_control.mjs --check
           node operator_ui/check_web_sweep.mjs --check
           node operator_ui/check_judge_path.mjs --check
           node operator_ui/check_factory_surface.mjs --check
