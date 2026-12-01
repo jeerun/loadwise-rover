@@ -95,8 +95,8 @@ class ConfiguredStandIn(StandInGuest):
         self.state, self.corrupt = Path(state), None
 
 
-def fixture(base, foreign=False):
-    """Stand-in ELFs, a plan that registers their digests, and a fresh stand-in guest."""
+def fixture(base, foreign=False, **options):
+    """Stand-in ELFs, a plan that registers their digests, and a fresh stand-in guest with these options."""
     base = Path(base)
     bundle = base / "bundle"
     bundle.mkdir(parents=True)
@@ -108,7 +108,8 @@ def fixture(base, foreign=False):
     state = base / "guest"
     for d in ("fs/tmp", "procs", "signals"):
         (state / d).mkdir(parents=True)
-    (state / "options.json").write_text(json.dumps({"respawn_delay_s": 0.05, "max_life_s": 60}), encoding="utf-8")
+    (state / "options.json").write_text(json.dumps(dict({"respawn_delay_s": 0.05, "max_life_s": 60}, **options)),
+                                        encoding="utf-8")
     (state / "slog2.txt").write_text(
         "Dec 03 09:00:00.000   lwfc.123   super*   0  lwfc_super 123 supervises run demo-earlier (stand-in)\n"
         "Dec 03 09:00:00.100   slogger2.7   main   0  not an lwfc buffer set\n", encoding="utf-8")
@@ -168,10 +169,13 @@ def node22():
 SESSION = {}
 
 
+ONE_SHOT_NOTE = "stand-in: one-shot answer for demo@" + DOC_ADDRESS  # an address on a one-shot command's stderr
+
+
 def setUpModule():
     tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-")
     base = Path(tmp.name)
-    bundle, plan, state = fixture(base)
+    bundle, plan, state = fixture(base, one_shot_stderr=ONE_SHOT_NOTE)
     receipt = record(base, bundle, plan, state)
     SESSION.update(tmp=tmp, base=base, bundle=bundle, plan=plan, state=state, receipt=receipt,
                    folder=base / "demo" / "g2-standin")
@@ -300,6 +304,7 @@ class StandInSession(unittest.TestCase):
         texts = [r["text"] for r in records(self.folder)]
         self.assertTrue(any("listen=<ipv4>" in t for t in texts), "the stand-in's address-like string was not redacted")
         self.assertTrue(any("--bind <ipv4>" in t for t in texts))
+        self.assertEqual(texts.count("stand-in: one-shot answer for demo@<ipv4>"), 3, "identity, mkdir and chmod")
         self.assertIn("<email>", (self.folder / "slog2info.txt").read_text(encoding="utf-8"))
         for p in self.folder.iterdir():
             data = p.read_bytes()
@@ -508,6 +513,61 @@ class Refusals(unittest.TestCase):
         notes = [x["text"] for x in records(self.base / "demo/g2-standin") if x["stream"] == "note"]
         self.assertIn("# lwfc_super's stream had already ended (after its END line); pid %d is not signalled"
                       % procs["super_pid"], notes)
+
+    def test_an_existing_guest_folder_is_never_removed(self):
+        bundle, plan, state = fixture(self.base)
+        folder = state / "fs/tmp/lwfc-demo-g2-standin"
+        folder.mkdir(parents=True)
+        (folder / "keep").write_text("not this session's\n", encoding="utf-8")
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("umask 077 && mkdir /tmp/lwfc-demo-g2-standin", r["error"])
+        self.assertFalse(r["remote_dir_created"] or r["remote_dir_removed"])
+        self.assertTrue((folder / "keep").is_file(), "a folder this session did not create was removed")
+        self.assertFalse(any(e["command"].startswith("rm ") for e in stand_in_log(state)))
+        self.assertIn("nothing: the session did not create its folder", r["guest_residue"]["data_partition"])
+
+    def test_a_child_that_pidin_does_not_list_is_never_killed(self):
+        bundle, plan, state = fixture(self.base, hide_in_pidin=["lwfc_cell.door_f"])
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "completed_with_failures")
+        step8 = next(s for s in r["steps"] if s["id"] == "8")
+        self.assertFalse(step8["ok"])
+        self.assertIn("is not a lwfc_cell row in pidin; nothing was killed", step8["detail"]["error"])
+        self.assertFalse(any(e["command"].startswith("kill -9") for e in stand_in_log(state)))
+        self.assertEqual([k["role"] for k in r["processes"]["killed"]], ["lwfc_super"])
+
+    def test_a_child_outside_the_runners_pid_filter_is_never_killed(self):
+        bundle, plan, state = fixture(self.base, bare_spawn="lwfc_cell.door_f")
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "completed_with_failures")
+        step8 = next(s for s in r["steps"] if s["id"] == "8")
+        self.assertFalse(step8["ok"])
+        self.assertIn("no pid of lwfc_cell.door_f in lwfc_super's SPAWN lines", step8["detail"]["error"])
+        self.assertFalse(any(e["command"].startswith("kill -9") for e in stand_in_log(state)))
+
+    def test_an_abort_after_the_start_stops_the_supervisor_and_cleans_up(self):
+        bundle, plan, state = fixture(self.base)
+        calls = []
+
+        def interrupt_after_step_3(seconds):  # record()'s pause between steps: Ctrl+C on the host
+            calls.append(seconds)
+            if len(calls) == 3:
+                raise KeyboardInterrupt
+
+        r = record(self.base, bundle, plan, state, pause_s=0.01, sleep=interrupt_after_step_3)
+        self.assertEqual((r["status"], r["error"]), ("aborted", "interrupted on the host"))
+        self.assertEqual([s["id"] for s in r["steps"]], ["1", "2", "3"])
+        procs = r["processes"]
+        self.assertEqual(procs["killed"], [dict(role="lwfc_super", pid=procs["super_pid"], signal="TERM", exit=0,
+                                                step="cleanup")])
+        self.assertTrue(procs["stop_confirmed_in_pidin"])
+        self.assertEqual(procs["session_pids_left_after_stop"], [])
+        self.assertIn("lwfc_super stopped by the cleanup", r["cleanup_notes"])
+        self.assertEqual(list((state / "procs").glob("*.json")), [])
+        self.assertTrue(r["remote_dir_created"] and r["remote_dir_removed"])
+        self.assertFalse((state / "fs/tmp/lwfc-demo-g2-standin").exists())
+        self.assertTrue((self.base / "demo/g2-standin/traffic.journal.gz").is_file())
 
     def test_a_child_left_after_the_stop_gets_kill_9_and_is_reported(self):
         bundle, plan, state = fixture(self.base)
@@ -788,6 +848,17 @@ class PolicyVariant(unittest.TestCase):
         self.assertTrue(any("exec on -T lwfc_super_t ./lwfc_super --run-id demo-policy-standin" in c for c in cmds))
         typed = [x["text"] for x in records(self.folder) if x["stream"] == "out" and " lwfc_super_t " in x["text"]]
         self.assertTrue(typed, "pidin -f a_n rows")
+
+    def test_the_start_pid_is_used_when_on_runs_lwfc_super_as_a_child(self):
+        recs = records(self.folder)
+        marker = next(int(x["text"].split()[1]) for x in recs if x["stream"] == "super"
+                      and x["text"].startswith("LWFC_SUPER_PID "))
+        procs = self.receipt["processes"]
+        self.assertNotEqual(marker, procs["super_pid"])
+        self.assertIn("# the shell's pid %d differs from lwfc_super's START pid %d; the START pid is used"
+                      % (marker, procs["super_pid"]), [x["text"] for x in recs])
+        self.assertIn(dict(role="lwfc_super", pid=procs["super_pid"], signal="TERM", exit=0, step="10"), procs["killed"])
+        self.assertFalse(any(e["command"] == "kill %d" % marker for e in stand_in_log(self.state)))
 
 
 class PageExport(unittest.TestCase):

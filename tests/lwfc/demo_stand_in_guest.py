@@ -16,8 +16,11 @@ commands of each session (log-<pid>.jsonl) and options (options.json): respawn_d
 supervisor prints an ERROR and exits before it spawns anything), leave_on_stop (a role the supervisor leaves running
 when it stops; a kill of a process whose supervisor has gone takes effect at once), fail_commands (shell commands
 that answer 'not found' with status 127), fail_after_stop (the same, once a supervisor has stopped: the file
-'stopped') and client_failure ({commands, lines}: for those SSH commands the stand-in plays the SSH client failing,
-with the given lines on stderr and exit 255). Python standard library only.
+'stopped'), client_failure ({commands, lines}: for those SSH commands the stand-in plays the SSH client failing,
+with the given lines on stderr and exit 255), hide_in_pidin (roles that pidin does not list), bare_spawn (a role whose
+SPAWN line lacks its detail field, so run_shift.run_pids does not count it) and one_shot_stderr (a line on stderr of
+every one-shot command). Under 'on -T <type>' lwfc_super's START pid differs from the shell's LWFC_SUPER_PID, as when
+'on' runs it as a child. Python standard library only.
 """
 import json
 import os
@@ -117,7 +120,7 @@ def fleet():
 def pidin_rows(typed=False):
     rows = []
     for pid, e in sorted(procs().items()):
-        if not e["name"].startswith("lwfc_"):
+        if not e["name"].startswith("lwfc_") or e["role"] in OPTIONS.get("hide_in_pidin", []):
             continue
         if typed:
             rows.append("%d %s %s" % (pid, e.get("type") or "-", e.get("path", e["name"])))
@@ -214,7 +217,10 @@ def shell():
 class Super:
     def __init__(self, folder, args, security_type):
         self.folder, self.args, self.type = folder, args, security_type
-        self.pid = os.getpid()
+        # LWFC_SUPER_PID is the shell's $$, this process. Under 'on -T' the stand-in plays 'on' as a parent that runs
+        # lwfc_super with a pid of its own, so START names another (made-up) pid; on QNX the two may also be equal.
+        self.marker_pid = os.getpid()
+        self.pid = 600000 + self.marker_pid % 99991 if security_type else self.marker_pid
         self.t0 = time.monotonic()
         self.next_pid = 900000 + (self.pid % 9000) * 100
         self.children = {}  # role -> pid
@@ -242,8 +248,11 @@ class Super:
         self.attempts[role] = self.attempts.get(role, 0) + 1
         self.register(pid, role, name, prio)
         self.children[role], self.started[role] = pid, time.monotonic()
-        self.line("SUPER", "SPAWN", role, pid, "binary=%s,policy=RR,priority=%d,attempt=%d,pgroup=own"
-                  % (name, prio, self.attempts[role]))
+        if role == OPTIONS.get("bare_spawn"):  # a SPAWN line without its detail: outside run_shift's pid filter
+            say("LWFC1 SUPER %d SPAWN %s %d" % (self.ms(), role, pid))
+        else:
+            self.line("SUPER", "SPAWN", role, pid, "binary=%s,policy=RR,priority=%d,attempt=%d,pgroup=own"
+                      % (name, prio, self.attempts[role]))
         self.slog2(self.pid, "super", "spawned %s as pid %d at SCHED_RR %d (attempt %d)" % (role, pid, prio, self.attempts[role]))
         if proc == "GW":
             # A real lwfc_gw prints bind=one_interface; the stand-in prints the address to exercise redaction.
@@ -267,7 +276,7 @@ class Super:
         (STATE / "stopped").write_text(why, encoding="utf-8")
 
     def run(self):
-        say("LWFC_SUPER_PID %d" % self.pid)
+        say("LWFC_SUPER_PID %d" % self.marker_pid)
         if OPTIONS.get("start_fails") or not all((guest_path(self.folder) / n).is_file() for n in
                                                  ("lwfc_super", "lwfc_traffic", "lwfc_cell", "lwfc_gw", "lwfc_statusd")):
             self.line("SUPER", "ERROR", "lwfc_super", self.pid, "run_dir_not_writable,stand_in=1")
@@ -347,6 +356,9 @@ def main():
         return Super(m.group(1), args, m.group(2)).run()
     log("ssh", COMMAND)
     lines, status = one_shot(COMMAND)
+    if OPTIONS.get("one_shot_stderr"):  # a line on stderr of every one-shot command (guest.Guest.run captures it)
+        sys.stderr.write(OPTIONS["one_shot_stderr"] + "\n")
+        sys.stderr.flush()
     for text in lines:
         say(text)
     return status
