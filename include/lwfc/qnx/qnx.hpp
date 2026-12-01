@@ -74,7 +74,7 @@ inline bool nonblocking_stdout() {
 inline void say(const char* proc, const char* event, const char* name, long long pid, const char* fmt, ...)
     __attribute__((format(printf, 5, 6)));
 inline void say(const char* proc, const char* event, const char* name, long long pid, const char* fmt, ...) {
-    char detail[400];
+    char detail[512];
     va_list ap;
     va_start(ap, fmt);
     int n = std::vsnprintf(detail, sizeof detail, fmt, ap);
@@ -82,7 +82,7 @@ inline void say(const char* proc, const char* event, const char* name, long long
     if (n <= 0) std::strcpy(detail, "-");
     for (char* p = detail; *p; ++p)
         if (*p == ' ' || *p == '\n' || *p == '\t') *p = '_';
-    char line[600];
+    char line[720];
     int len = std::snprintf(line, sizeof line, "LWFC1 %s %lld %s %s %lld %s\n", proc, (long long)mono_ms(), event, name, pid, detail);
     if (len <= 0) return;
     if (len >= int(sizeof line)) len = int(sizeof line) - 1;

@@ -35,7 +35,8 @@ python runtime/lwfc/gen_model.py --check                      # the generated si
 python runtime/lwfc/build_lwfc.py --host                      # core and process-logic tests, the host stand-in, build/lwfc-host/build.json
 python -m unittest discover -s tests -p "test_lwfc_*.py"      # protocol contract, slog2 filter, a stand-in shift checked end to end
 (cd results/lwfc/pilots && sha256sum --check SHA256SUMS)      # the retained guest outputs are intact
-python -m scripts.recheck_lwfc_pilots dev-504ed3 --negative dev-504ed3   # re-check a copy of a build-D pilot; tampered copies must fail
+python runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/68bddd6   # replay tool for the core the build-D pilots ran
+python -m scripts.recheck_lwfc_pilots --host-build build/lwfc-host-68bddd6 dev-504ed3 --negative dev-504ed3   # re-check a copy; tampered copies must fail
 python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e      # the guest strtod rounding count, from the retained files
 ```
 

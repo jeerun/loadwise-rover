@@ -14,3 +14,5 @@ python -m scripts.recheck_lwfc_pilots --host-build build/lwfc-host-68bddd6 dev-0
 ```
 
 `--replay-core` compiles only `runtime/lwfc/lwfc_host.cpp`, with `-I` on this folder and not on `include/`, so a file missing from the copy fails the compile instead of falling back to the current core. Its `build/lwfc-host-68bddd6/build.json` records the copy's LF digests under their `include/lwfc/` names, which the replay provenance compares with the run's record. `lwfc_host.cpp` itself is the current file; it has not changed since `68bddd6`. Do not edit these copies: a changed byte makes the provenance check fail, which is the point.
+
+To keep another core, create `<commit>/lwfc/` here, extract every file directly in `include/lwfc/` of that commit into it with `git cat-file blob <commit>:include/lwfc/<file>` (not `include/lwfc/qnx/`, which the replay does not compile), compare their LF SHA-256 with the `core_sources_sha256_lf` of the runs that core wrote, and add a row to the table above.
