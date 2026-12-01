@@ -18,6 +18,12 @@ namespace sim {
 
 constexpr int kStepMs = 20;
 constexpr int kObsMs = 100;
+// A vehicle without a valid GO that reaches a node while still moving is stopped there at once by this plant (move(),
+// "coasting without a permit stops before the node"; at the corridor end under GO likewise). A real vehicle would roll
+// on. Each such forced stop is recorded with its speed, so a test can compare it with the room its lease still held
+// (test_lost_vobs_span, after the review of lwfc/liveness, finding 3). Recording only; the plant's motion is unchanged.
+struct ForcedStop { Ms at; int veh; int node; double v; double past; int motion; bool valid; };
+inline std::vector<ForcedStop> g_forced;
 
 struct VehiclePlant {
     int cls = 0;
@@ -265,9 +271,15 @@ private:
                 p.dist = 0;
             }
             double len = site::edges[edge_between(p.node, p.next)].length, left = len - p.dist;
-            if (go && p.next == p.end && move >= left) { p.node = p.next; p.next = -1; p.dist = 0; ++p.at; p.v = 0; break; }
+            if (go && p.next == p.end && move >= left) {
+                if (p.v > 0.1) g_forced.push_back({now, int(&p - veh_), p.next, p.v, move - left, int(Motion::GO), valid});
+                p.node = p.next; p.next = -1; p.dist = 0; ++p.at; p.v = 0; break;
+            }
             if (move < left) { p.dist += move; break; }
-            if (!go) { p.dist = len - 1e-6; p.v = 0; break; }  // coasting without a permit stops before the node
+            if (!go) {  // coasting without a permit stops before the node
+                if (p.v > 0) g_forced.push_back({now, int(&p - veh_), p.next, p.v, move - left, int(p.motion), valid});
+                p.dist = len - 1e-6; p.v = 0; break;
+            }
             move -= left;
             p.node = p.next;
             p.next = -1;

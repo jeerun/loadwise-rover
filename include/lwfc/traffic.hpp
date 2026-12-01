@@ -28,11 +28,25 @@ struct TrafficConfig {
     int resync_obs = 2;                     // fresh observations needed before a vehicle is trusted again
     int door_idle_close_ms = 3000;          // door_f closes after this long without a lease or request
     int cell_report_stale_ms = 250;
+    // Order book: at most max_orders open orders (QUEUED, HELD or ASSIGNED) at a time, and at most max_book orders in
+    // one journal, done ones included (a restart rebuilds the book from every ORDER record). Before, max_orders counted
+    // done orders too, so after 256 orders every ORDER was refused for the rest of the run (review of lwfc/liveness,
+    // finding 5).
     int max_orders = 256;
+    int max_book = 4096;
     bool record_inputs = false;             // write I records so the run can be replayed bit for bit
-    // Stopping span: a permit change reaches the plant with the reply to the vehicle's next VOBS (one 100 ms
-    // observation period) and acts from the next 20 ms plant step; the plant contract's HOLD deceleration is 1.0 m/s^2.
-    int reaction_ms = 150;
+    // Stopping span (span()): a permit change reaches the plant only with the reply to the vehicle's next VOBS that gets
+    // through. Until then the vehicle drives on from its last observed position under the GO lease of the last VCMD it
+    // received: the plant honours a lease for permit_valid_ms from its receipt and acts on its expiry at the next plant
+    // step, and that VCMD answered the VOBS that reported the position (exchange_ms allows for that round trip; the
+    // guest pilots measured p95 about 2 ms and at most 18.9 ms over about 470,000 exchanges). So the span counts
+    // permit_valid_ms + plant_step_ms + exchange_ms of travel, at up to the speed the vehicle can reach meanwhile (the
+    // plant contract's 0.5 m/s^2 GO acceleration, capped at its speed limit), then the HOLD stopping distance at
+    // 1.0 m/s^2. Before, 150 ms was counted, which a decision between two observations or two lost VOBS exceeded (review
+    // of lwfc/liveness, finding 3: an intrusion cut 0.162 m inside the holder's real stopping distance).
+    int plant_step_ms = 20;
+    int exchange_ms = 30;
+    double go_accel_mps2 = 0.5;
     double hold_decel_mps2 = 1.0;
     // Progress watchdog: with an assigned order pending, no vehicle changing zone and no order step for watchdog_ms,
     // or no order step for livelock_ms, the manager enters recovery mode (one vehicle moves at a time).
@@ -143,7 +157,11 @@ public:
         ++incarnation_;
         epoch_counter_ = 0;
         record(now, 'W', {"BOOT", std::to_string(incarnation_), std::to_string(applied)});
-        for (auto& v : vehicles_) v.permit = hold_permit(v, "RESYNC");
+        for (int i = 0; i < V; ++i) {
+            Vehicle& v = vehicles_[i];
+            v.permit = hold_permit(v, "RESYNC");
+            if (v.breach) publish(now, i, breach_permit(v));  // a breach restored from the journal: STOP from the first reply
+        }
         last_motion_ = last_step_ = now;
         return applied;
     }
@@ -212,9 +230,12 @@ public:
         if (!proto::detail::ident(id, 32)) return {false, "BAD_ID"};
         if (from < 0 || from >= S || to < 0 || to >= S) return {false, "UNKNOWN_STATION"};
         if (from == to) return {false, "SAME_STATION"};
-        for (const auto& o : orders_)
+        int open = 0;
+        for (const auto& o : orders_) {
             if (o.id == id) return {false, "DUPLICATE_ID"};
-        if (int(orders_.size()) >= cfg_.max_orders) return {false, "ORDER_BOOK_FULL"};
+            open += o.state != OrderState::DONE;
+        }
+        if (open >= cfg_.max_orders || int(orders_.size()) >= cfg_.max_book) return {false, "ORDER_BOOK_FULL"};
         bool any = false;
         for (int c = 0; c < kClasses; ++c) any = any || compatible(c, from, to, load);
         if (!any) return {false, "INCOMPATIBLE"};
@@ -265,7 +286,10 @@ public:
         record(now, 'W', {"RESUME"});
         estop_ = false;
         ++resets_;
-        last_motion_ = last_step_ = now;  // the watchdog counts only time in which the manager is in charge
+        // The watchdog counts only time in which the manager is in charge. A RESUME is no order step: recovery mode ends
+        // with its own reason (review of lwfc/liveness, finding 6: it was recorded as EXIT PROGRESS).
+        leave_recovery(now, "RESUME");
+        last_motion_ = last_step_ = now;
         // A breached vehicle must re-sync before it is trusted again; until then it keeps the zones it was last
         // observed in, so nobody is granted a corridor through it while it re-syncs.
         for (auto& v : vehicles_)
@@ -344,8 +368,9 @@ public:
             if (v.synced) v.stale = now - v.last_obs > cfg_.obs_stale_ms;
         for (int i = 0; i < V; ++i) {
             Vehicle& v = vehicles_[i];
-            if (!v.synced && !v.breach && v.seen && v.fresh >= cfg_.resync_obs && now - v.last_obs <= cfg_.obs_stale_ms)
-                claim(now, i);
+            if (v.synced || !v.seen || v.fresh < cfg_.resync_obs || now - v.last_obs > cfg_.obs_stale_ms) continue;
+            if (v.breach) locate(now, i);  // a breach restored from the journal: located, still under STOP
+            else claim(now, i);
         }
         all_synced_ = std::all_of(vehicles_.begin(), vehicles_.end(), [](const Vehicle& v) { return v.synced; });
         if (all_synced_) {
@@ -523,7 +548,19 @@ private:
             return true;
         }
         if (k == "ESTOP" && f.size() == 1) { estop_ = true; return true; }
-        if (k == "RESUME" && f.size() == 1) { estop_ = false; ++resets_; return true; }
+        if (k == "BREACH" && f.size() == 3) {
+            int v = vehicle_index(f[1]);
+            if (v < 0 || !breach_reason(f[2])) return false;
+            vehicles_[v].breach = true;
+            vehicles_[v].breach_reason = f[2];
+            return true;
+        }
+        if (k == "RESUME" && f.size() == 1) {
+            estop_ = false;
+            ++resets_;
+            for (auto& v : vehicles_) v.breach = false;  // the vehicles re-sync after the restart in any case
+            return true;
+        }
         if (k == "LIFT_UP" && f.size() == 2) { lift_up_ += lift_load_; lift_load_ = 0; return true; }
         return false;
     }
@@ -559,11 +596,22 @@ private:
     bool door_plannable() const {
         return fresh_cell(kDoor, now_) && cells_[kDoor].state != CellState::FAULT && cells_[kDoor].state != CellState::UNKNOWN;
     }
+    // The lift can still reach HOME_LOCKED without an operator line: a fresh report that is not FAULT (latched until
+    // RESUME) or UNKNOWN.
+    bool lift_plannable() const {
+        return fresh_cell(kLift, now_) && cells_[kLift].state != CellState::FAULT && cells_[kLift].state != CellState::UNKNOWN;
+    }
     int cls(int veh) const { return site::fleet[veh].cls; }
     static bool leases_guarded(const Vehicle& v, int cell) {
         for (int z : v.zones)
             if (z >= N && guarded(cell, z - N)) return true;
         return false;
+    }
+    // The interlock that holds a vehicle inside its corridor (refresh_permits() gives it HOLD with this reason), or "".
+    std::string interlock(const Vehicle& v) const {
+        if (leases_guarded(v, kDoor) && !door_open_ok()) return "DOOR_NOT_OPEN";
+        if (leases_guarded(v, kLift) && !lift_home_ok()) return "LIFT_NOT_HOME";
+        return "";
     }
     int home_node(int veh) const { return site::destinations[site::fleet[veh].home].node; }
     // parked: the lease has shrunk to one node. at_rest: parked and reported stationary, so a new route may start.
@@ -587,15 +635,19 @@ private:
     // Stopping span: how many leading zones of a trusted vehicle's lease it may still enter before a permit change
     // can stop it. That is its position (its node; or its edge and that edge's far node), plus, for a vehicle reported
     // at a node while rolling onto the next edge of its lease (VOBS reports a node up to 0.05 m past it), that edge
-    // and its far node, plus every further edge and node it reaches within its stopping distance: speed x reaction_ms
-    // + speed^2 / (2 x hold_decel). A closure or an intrusion never cuts a lease inside this span (review of
+    // and its far node, plus every further edge and node it reaches within its stopping distance from its last observed
+    // position: it drives on for t = permit_valid + plant_step + exchange (TrafficConfig), reaching at most
+    // s = min(speed limit, speed + go_accel x t), and then needs s^2 / (2 x hold_decel); the span counts
+    // s x t + s^2 / (2 x hold_decel). A closure or an intrusion never cuts a lease inside this span (review of
     // release/rc1, finding 3: a vehicle reported at hi_b while 0.049 m along hi_ej_b at 1.15 m/s was cut to hi_b by a
     // CLOSE and breached at its next observation). For a breached or unsynced vehicle the whole zone set counts.
     std::size_t span(const Vehicle& v) const {
         const std::vector<int>& z = v.zones;
         if (z.empty() || !v.synced || v.breach) return z.size();
-        const double s = std::fabs(v.speed);
-        const double need = s * cfg_.reaction_ms / 1000.0 + s * s / (2.0 * cfg_.hold_decel_mps2);
+        const double t = double(cfg_.permit_valid_ms + cfg_.plant_step_ms + cfg_.exchange_ms) / 1000.0;
+        const double s0 = std::fabs(v.speed), limit = site::fleet[std::size_t(&v - vehicles_.data())].speed;
+        const double s = std::min(std::max(s0, limit), s0 + cfg_.go_accel_mps2 * t);
+        const double need = s * t + s * s / (2.0 * cfg_.hold_decel_mps2);
         std::size_t k;
         double ahead;
         if (z[0] >= N) {
@@ -712,14 +764,39 @@ private:
         return closed;
     }
 
+    static bool breach_reason(const std::string& why) {
+        return why == "UNLOCATED" || why == "OUTSIDE_LEASE" || why == "WRONG_DIRECTION" || why == "RESYNC_CONFLICT";
+    }
+    Permit breach_permit(const Vehicle& v) const {
+        return Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, "LEASE_BREACH:" + v.breach_reason, v.route_version, TaskCmd::NONE};
+    }
+    // A lease breach ends only with an operator RESUME. It is a W record (W BREACH <veh> <why>), so a restarted instance
+    // restores it (apply()) and the vehicle stays under STOP, protected where it is observed, until RESUME. Before, the
+    // breach was a D record only: a traffic restart (lwfc_super respawns lwfc_traffic on its own) forgot it, re-synced
+    // the vehicle and gave it GO and orders without any RESUME (review of lwfc/liveness, finding 1).
     void breach(Ms now, int veh, const char* why) {
         Vehicle& v = vehicles_[veh];
         v.breach = true;
         v.breach_reason = why;
         protect(v);
+        record(now, 'W', {"BREACH", site::fleet[veh].id, why});
         record(now, 'D', {"BREACH", site::fleet[veh].id, why, v.node >= 0 ? site::nodes[v.node].key : "-",
                           v.edge >= 0 ? site::edges[v.edge].key : "-"});
-        v.permit = Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, std::string("LEASE_BREACH:") + why, v.route_version, TaskCmd::NONE};
+        v.permit = breach_permit(v);
+    }
+    // A breach restored from the journal, once the vehicle has been observed at rest like any re-sync: it is located
+    // (D RESYNC_BREACHED <veh> <node> <edge|-> <why>) and counts as re-synced for the fleet, but keeps STOP
+    // LEASE_BREACH:<why> and every zone it has been observed in, and the leases that conflict with its position are cut
+    // or stopped (intrusion()), as for a breach this instance observed itself. Only RESUME ends it.
+    void locate(Ms now, int veh) {
+        Vehicle& v = vehicles_[veh];
+        if (v.node < 0) return;
+        v.synced = true;
+        v.stale = false;
+        protect(v);
+        record(now, 'D', {"RESYNC_BREACHED", site::fleet[veh].id, site::nodes[v.node].key, v.edge >= 0 ? site::edges[v.edge].key : "-",
+                          v.breach_reason});
+        intrusion(now, veh);  // the permits follow in this tick's refresh_permits()
     }
 
     void claim(Ms now, int veh) {
@@ -1056,7 +1133,12 @@ private:
             door_wanted_ = true;
             if (!door_open_ok()) { v.reserving = true; wait(v, "DOOR_NOT_OPEN", -1); return; }
         }
-        if (lift && !lift_home_ok()) { v.reserving = true; wait(v, "LIFT_NOT_HOME", -1); return; }
+        // A corridor is reserved for the lift only while the lift can still come home by itself. A faulted lift is
+        // latched until RESUME, and a reservation for it held every conflicting corridor until then (review of
+        // lwfc/liveness, finding 4: an evicted forklift at store reserved its way out through shelf_dock while lift_w
+        // was FAULT, and an unrelated scout order waited RESERVED_BY until the operator's RESUME). An unplannable door
+        // needs no such rule: the route then avoids the gate (door_plannable()).
+        if (lift && !lift_home_ok()) { v.reserving = lift_plannable(); wait(v, "LIFT_NOT_HOME", -1); return; }
         v.zones = zones;
         v.route.assign(a.path.begin(), a.path.begin() + a.n);
         v.route_version = next_route_version();
@@ -1252,6 +1334,7 @@ private:
         recovery_ = true;
         recovery_since_ = now;
         recovery_steps_ = 0;
+        rec_door_ = 0;
         rec_moves_.fill(0);
         rec_target_.fill(-1);
         rec_note_.clear();
@@ -1261,6 +1344,7 @@ private:
     void leave_recovery(Ms now, const char* why) {
         if (!recovery_) return;
         recovery_ = false;
+        rec_door_ = 0;
         rec_note_.clear();
         record(now, 'D', {"RECOVERY", "EXIT", why, std::to_string(recovery_steps_)});
     }
@@ -1282,14 +1366,19 @@ private:
     }
 
     // Recovery mode: one vehicle moves at a time, so no two corridors can wait for each other and every other vehicle
-    // is a fixed obstacle. While a trusted vehicle holds a corridor (it drives, or the door or the lift holds it in its
-    // corridor) nobody else is given one (HOLD RECOVERY:<that vehicle>). Otherwise the leader is the vehicle of the
+    // is a fixed obstacle. While a trusted vehicle holds a corridor and is not held in it by the door or the lift (it
+    // drives), nobody else is given one (HOLD RECOVERY:<that vehicle>). Otherwise the leader is the vehicle of the
     // first assigned order, in submission order, that can take a step towards its order's stop:
     //  1. no vehicle stands on the route to that stop (the route that respects aisle closures and the door): it gets
-    //     its corridor (D RECOVERY GO <veh> <stop>), or waits for the door or the lift with that reason;
+    //     its corridor (D RECOVERY GO <veh> <stop>);
     //  2. else the first movable vehicle on that route (nearest to the leader first) is sent to the nearest node clear
     //     of the route that is no other vehicle's order stop (D RECOVERY MOVE <veh> <node> <leader>);
     //  3. else the vehicle blocking the way out of one of those vehicles is moved clear of both routes (the leader too).
+    // A step that waits for the door or the lift (its corridor is reserved for them, or a holder is held in its corridor
+    // by them) waits like a handling step: the next leader may take a step meanwhile. Before, recovery held the whole
+    // fleet behind such a leader and left only at an order step, so an order that needed neither cell starved while
+    // the door stayed jammed (review of lwfc/liveness, finding 2). A cell wait involves no other vehicle's corridor, so
+    // no two corridors can still wait for each other.
     // Every grant goes through try_grant() with all its checks; recovery never bypasses a lease or interlock rule. A
     // leader is set aside after recovery_moves steps. When no assigned order can take a step, D RECOVERY STUCK <leader>
     // <reason> (a vehicle blocks the way and cannot be moved) or D RECOVERY HOLD <leader> <reason> (the leaders wait for
@@ -1300,9 +1389,17 @@ private:
             v.reserving = false;
             v.want.clear();
         }
+        // A step that waits for the door keeps asking for it while other vehicles move, until it is granted. Normal mode
+        // asks on every tick through try_grant(); recovery mode plans only one step at a time, so without this the door
+        // closed again 3 s after the waiting leader had last been tried, and was never open when its turn came (found in
+        // recovery-stress stream 27 variant 4099: CV1 moved back and forth for FL2 and CV2 for 350 s while FL1, the
+        // first leader, waited for the door).
+        for (int i = 0; i < V; ++i)  // a vehicle that has left its node (it was granted) or is breached asks no more
+            if (((rec_door_ >> i) & 1u) && (!at_rest(vehicles_[i]) || vehicles_[i].breach)) rec_door_ &= ~(1u << i);
+        if (rec_door_) door_wanted_ = true;
         for (int i = 0; i < V; ++i) {
             const Vehicle& v = vehicles_[i];
-            if (v.synced && !v.breach && !v.stale && !v.intruders && v.zones.size() > 1) {
+            if (v.synced && !v.breach && !v.stale && !v.intruders && v.zones.size() > 1 && interlock(v).empty()) {
                 hold_rest(-1, std::string("RECOVERY:") + id(i));
                 if (v.permit.motion != Motion::GO) note(now, {"RECOVERY", "WAIT", id(i), v.permit.reason});
                 return;
@@ -1315,11 +1412,19 @@ private:
             if (o.state != OrderState::ASSIGNED) continue;
             std::string why;
             const int mover = recovery_step(now, o.veh, why);
-            if (mover >= 0) {
+            if (mover >= 0 && vehicles_[mover].zones.size() > 1) {
                 hold_rest(mover, std::string("RECOVERY:") + id(o.veh));
                 for (const auto& [veh, w] : skipped) if (at_rest(vehicles_[veh])) wait(vehicles_[veh], w, -1);
                 return;
             }
+            // The step was not granted: it waits for the door or the lift (or for a corridor held for them).
+            if (mover == o.veh) why = vehicles_[mover].wait_reason;
+            else if (mover >= 0) {
+                why = std::string("MOVE_WAITS:") + id(mover);
+                skipped.push_back({mover, vehicles_[mover].wait_reason});  // the vehicle to be moved keeps its own reason
+            }
+            rec_door_ &= ~(1u << o.veh);  // the leader's own step is what it waits for now
+            if (mover >= 0 && vehicles_[mover].wait_reason == "DOOR_NOT_OPEN") rec_door_ |= 1u << mover;
             if (first < 0) { first = o.veh; first_why = why; }
             if (stuck < 0 && traffic_reason(why)) { stuck = o.veh; stuck_why = why; }
             skipped.push_back({o.veh, why});
@@ -1330,11 +1435,14 @@ private:
         else note(now, {"RECOVERY", "HOLD", id(first), first_why.empty() ? "-" : first_why});
     }
 
-    // One recovery step for leader L. Returns the vehicle that was given (or waits for) a corridor, or -1 with `why`.
+    // One recovery step for leader L. Returns the vehicle that was given a corridor, or that waits only for the door or
+    // the lift to take its step (recovery() tells the two apart), or -1 with `why`.
     int recovery_step(Ms now, int L, std::string& why) {
         Vehicle& v = vehicles_[L];
         if (!at_rest(v) || v.stale || v.breach || v.intruders) {  // a breached leader is under STOP until RESUME
-            why = v.breach ? "LEASE_BREACH" : v.stale ? "STALE_OBS" : v.intruders ? std::string("ZONE_INTRUDED:") + id(first_intruder(v)) : "SETTLING";
+            const std::string cell = interlock(v);
+            why = v.breach ? "LEASE_BREACH" : v.stale ? "STALE_OBS" : v.intruders ? std::string("ZONE_INTRUDED:") + id(first_intruder(v))
+                : !cell.empty() ? cell : "SETTLING";
             return -1;
         }
         if (rec_moves_[L] >= cfg_.recovery_moves) { why = "RECOVERY_MOVES_SPENT"; return -1; }
@@ -1374,10 +1482,7 @@ private:
                 rec_note_.clear();
                 return L;
             }
-            if (v.reserving) {  // refused only by the door or the lift, which have been asked for
-                note(now, {"RECOVERY", "WAIT", id(L), v.wait_reason});
-                return L;
-            }
+            if (v.reserving) return L;  // refused only by the door or the lift, which have been asked for
             why = v.wait_reason;
             return -1;
         }
@@ -1562,7 +1667,7 @@ private:
             Vehicle& v = vehicles_[i];
             Permit p;
             if (estop_) p = Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, "ESTOP", v.route_version, TaskCmd::NONE};
-            else if (v.breach) p = Permit{Motion::STOP, -1, 0, cfg_.permit_valid_ms, "LEASE_BREACH:" + v.breach_reason, v.route_version, TaskCmd::NONE};
+            else if (v.breach) p = breach_permit(v);
             else if (!v.synced) p = hold_permit(v, v.seen ? "RESYNC" : "UNLOCATED");
             // An intrusion hold stays in force (and names the intruder) while the fleet re-syncs after RESUME: the
             // intruder may still stand inside this vehicle's stopping span.
@@ -1607,12 +1712,16 @@ private:
                     }
                 }
             }
-            if (p != v.permit) {
-                record(now, 'D', {"PERMIT", site::fleet[i].id, name(p.motion), p.end_node >= 0 ? site::nodes[p.end_node].key : "-",
-                                  p.reason, std::to_string(p.route_version), name(p.task)});
-            }
-            v.permit = p;
+            publish(now, i, p);
         }
+    }
+    void publish(Ms now, int i, const Permit& p) {
+        Vehicle& v = vehicles_[i];
+        if (p != v.permit) {
+            record(now, 'D', {"PERMIT", site::fleet[i].id, name(p.motion), p.end_node >= 0 ? site::nodes[p.end_node].key : "-",
+                              p.reason, std::to_string(p.route_version), name(p.task)});
+        }
+        v.permit = p;
     }
 
     // Conveyor knowledge for drops: NONE, an index run asked for (REINDEX), the stop after it (AFTER_REINDEX), or a
@@ -1642,6 +1751,7 @@ private:
     Ms last_motion_ = 0, last_step_ = 0, recovery_since_ = 0;
     bool recovery_ = false;
     int recovery_steps_ = 0;
+    std::uint32_t rec_door_ = 0;  // vehicles whose recovery step waits for the door (bit per vehicle)
     std::array<int, V> rec_moves_{}, rec_target_{};
     std::string rec_note_;
 };

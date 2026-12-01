@@ -46,6 +46,11 @@ template <class C> auto watchdog(C& c, int w, int l, int) -> decltype(c.watchdog
     c.livelock_ms = l;
 }
 template <class C> void watchdog(C&, int, int, long) {}
+template <class C> auto book(C& c, int open, int total, int) -> decltype(c.max_book = total, void()) {
+    c.max_orders = open;
+    c.max_book = total;
+}
+template <class C> void book(C& c, int open, int, long) { c.max_orders = open; }
 template <class T> auto old_rule(T& t, int) -> decltype(t.reply_rule = false, void()) { t.reply_rule = false; }
 template <class T> void old_rule(T&, long) {}
 template <class L> auto unanswered(L& l, Ms t, int) -> decltype(l.unanswered(t), void()) { l.unanswered(t); }
@@ -1941,6 +1946,346 @@ static void test_watchdog_closure() {
     }
 }
 
+// ---- review of lwfc/liveness ------------------------------------------------------------------------------------
+// Regression (finding 1): a lease breach survives a traffic restart. SC1, idle at scout_bay, is moved without a permit at
+// 2 s and breached (STOP LEASE_BREACH:OUTSIDE_LEASE); the traffic manager restarts from its journal at 5 s. Before, the
+// restarted instance had forgotten the breach and gave SC1 GO at 5.1 s without any RESUME (the review's `brmin`). Now the
+// W BREACH record restores it: SC1 is located under STOP (D RESYNC_BREACHED) and gets GO only after a RESUME, here at
+// 20 s. The sweep: random streams in which an idle vehicle is breached at a random time and the manager restarts 5 s
+// later, with no RESUME at all (the review's `brrand`: before, the breached vehicle got GO in 244 of 244 such streams).
+static void test_breach_restart() {
+    const int sc1 = vehicle_index("SC1");
+    for (bool resume : {false, true}) {
+        Scenario s;
+        s.name = resume ? "breach-restart-resume" : "breach-restart";
+        if (resume) s.ops = {{20000, "RESUME"}};
+        s.end_ms = 60000;
+        s.stall_ms = 1000000;
+        s.quiet = true;
+        s.restart_at = 5000;
+        s.may_breach = [sc1](int veh, const std::string&) { return veh == sc1; };
+        auto first_go = std::make_shared<Ms>(-1);
+        auto after_restart = std::make_shared<std::string>();
+        auto put = std::make_shared<int>(-1);
+        s.probe = [=](Ms now, Core& core, sim::Plant& plant) {
+            const Traffic& t = core.traffic();
+            if (now == 2000) {
+                std::mt19937 rng(7);
+                *put = breach_target(core, plant, sc1, true, 1.5, rng, nullptr);
+                if (*put >= 0) teleport(plant, sc1, *put);
+            }
+            if (now == 6000) *after_restart = std::string(name(t.permit(sc1).motion)) + " " + t.permit(sc1).reason;
+            if (now > 2200 && *first_go < 0 && t.permit(sc1).motion == Motion::GO) *first_go = now;
+        };
+        Result r = run(s);
+        report(r, s.name);
+        int w_breach = 0, located = 0;
+        for (const auto& l : r.journal) {
+            w_breach += l.find(" W BREACH SC1 OUTSIDE_LEASE") != std::string::npos;
+            located += l.find(" D RESYNC_BREACHED SC1 ") != std::string::npos;
+        }
+        CHECK(*put >= 0 && w_breach == 1 && located == 1 && *after_restart == "STOP LEASE_BREACH:OUTSIDE_LEASE",
+              s.name << ": the breach is journalled and restored by the restart, SC1 located under STOP: W BREACH " << w_breach
+                     << ", RESYNC_BREACHED " << located << ", permit at 6 s " << *after_restart);
+        CHECK(r.violations == 0, s.name << ": no invariant violation: " << r.first_violation);
+        if (resume) CHECK(*first_go > 20000, s.name << ": SC1 gets GO only after the RESUME at 20 s: " << *first_go << " ms");
+        else CHECK(*first_go < 0, s.name << ": without a RESUME SC1 never gets GO again: first GO at " << *first_go << " ms");
+    }
+    int injected = 0, go = 0, unsafe = 0, stalled = 0;
+    for (unsigned seed = 1; seed <= 80; ++seed) {
+        Scenario s = random_stream(seed, false, false);
+        s.name = "breach-restart-" + std::to_string(seed);
+        std::mt19937 rng(seed * 7919u + 13u);
+        const Ms T = 20000 + Ms(rng() % 100) * 1000;
+        s.restart_at = T + 5000;
+        s.stall_ms = 300000;
+        s.end_ms = 1500000;
+        s.quiet = true;
+        struct St { int b = -1; Ms at = -1; bool go = false; };
+        auto st = std::make_shared<St>();
+        s.may_breach = [st](int veh, const std::string& why) { return veh == st->b || why == "RESYNC_CONFLICT"; };
+        auto rng2 = std::make_shared<std::mt19937>(seed);
+        s.probe = [st, T, rng2](Ms now, Core& core, sim::Plant& plant) {
+            const Traffic& t = core.traffic();
+            if (st->b < 0 && now >= T && now < T + 3000 && now % 100 == 40) {
+                std::vector<int> order;
+                for (int b = 0; b < V; ++b) order.push_back(b);
+                std::shuffle(order.begin(), order.end(), *rng2);
+                for (int b : order) {
+                    const auto& pv = plant.vehicle(b);
+                    const auto& tv = t.vehicle(b);
+                    if (pv.v != 0 || pv.next >= 0 || pv.handling != TaskCmd::NONE || !tv.synced || tv.breach || tv.zones.size() != 1 ||
+                        tv.order >= 0)
+                        continue;
+                    const int y = breach_target(core, plant, b, true, 1.5, *rng2, nullptr);
+                    if (y < 0) continue;
+                    teleport(plant, b, y);
+                    st->b = b;
+                    st->at = now;
+                    break;
+                }
+            }
+            if (st->b >= 0 && now > st->at + 300 && t.permit(st->b).motion == Motion::GO) st->go = true;
+        };
+        Result r = run(s);
+        if (st->b < 0) continue;
+        ++injected;
+        go += st->go;
+        stalled += r.stalled;
+        unsafe += r.violations - (r.stalled ? 1 : 0) > 0;
+    }
+    std::cout << "breach then traffic restart, no RESUME: " << injected << " streams, breached vehicle given GO in " << go
+              << ", stalled waiting for the RESUME " << stalled << ", streams with a safety violation " << unsafe << std::endl;
+    CHECK(injected >= 40 && go == 0 && unsafe == 0,
+          "a restart never lifts a breach: GO in " << go << " of " << injected << " streams, unsafe " << unsafe);
+}
+
+// Regression (findings 2, 4 and 6): recovery mode and corridor reservations next to a cell that cannot serve.
+//  - door jam: A0 (dispatch->shipping) crosses the gate; from the moment door_f closes after it the doorway stays
+//    obstructed (JAM_HOLD, never OPEN_LOCKED). A (dispatch->shipping, 30 s) waits DOOR_NOT_OPEN; B (packing->service, no
+//    load, 70 s) needs neither cell. Before, recovery mode (entered after 30 s without motion) held the whole fleet
+//    behind CV1, and B did not start before the end of the run; with the watchdog disabled B was done at 135.9 s. Now B
+//    is done before the RESUME at 200 s with the watchdog too, and that RESUME ends recovery mode with its own reason
+//    (finding 6: it was recorded as EXIT PROGRESS).
+//  - lift fault: lift_w FAULT from 1 s to 190 s, latched until the RESUME at 200 s. A (dispatch->storage) evicts FL2 from
+//    store, whose way out passes shelf_dock. Before, FL2 reserved that way out and B waited RESERVED_BY:FL2 (or, in
+//    recovery mode, RECOVERY:CV1) until the RESUME: done at 308.9 s. Now a faulted lift gets no reservation.
+static void test_recovery_cell_wait() {
+    for (int which : {0, 1}) {
+        for (bool watchdog : {true, false}) {
+            Scenario s;
+            s.name = std::string(which ? "door-jam" : "lift-fault") + (watchdog ? "" : "-no-watchdog");
+            if (which == 0) s.ops = {{0, "ORDER A dispatch storage case"}, {70000, "ORDER B packing service none"}, {200000, "RESUME"}};
+            else
+                s.ops = {{0, "ORDER A0 dispatch shipping case"}, {30000, "ORDER A dispatch shipping case"},
+                         {70000, "ORDER B packing service none"}, {200000, "RESUME"}};
+            s.end_ms = 400000;
+            s.stall_ms = 10000000;
+            s.quiet = true;
+            s.tolerate_cell_faults = true;
+            if (!watchdog) s.watchdog_ms = s.livelock_ms = 1000000000;
+            auto jam = std::make_shared<bool>(false);
+            auto b_done = std::make_shared<Ms>(-1);
+            s.probe = [which, jam, b_done](Ms now, Core& core, sim::Plant& plant) {
+                if (which == 0) plant.cell(kLift).fault = now >= 1000 && now < 190000;
+                else {
+                    if (!*jam && now >= 1000 && core.cell(kDoor).state() == CellState::CLOSING) *jam = true;
+                    plant.cell(kDoor).obstruction = *jam;  // the jam stays
+                }
+                for (const auto& o : core.traffic().orders())
+                    if (o.id == "B" && o.state == OrderState::DONE && *b_done < 0) *b_done = now;
+            };
+            Result r = run(s);
+            report(r, s.name + " (B done at " + std::to_string(*b_done) + " ms)");
+            CHECK(*b_done >= 0 && *b_done < 200000, s.name << ": order B, which needs neither cell, is done before the RESUME at 200 s: "
+                                                            << *b_done << " ms");
+            CHECK(r.violations == 0, s.name << ": no invariant violation: " << r.first_violation);
+            if (!watchdog) continue;
+            int at_resume = 0, resume_exits = 0;
+            for (const auto& l : r.journal) {
+                journal::Record rec;
+                if (!journal::parse(l, rec) || rec.ms != 200000 || rec.fields[0] != "RECOVERY" || rec.fields[1] != "EXIT") continue;
+                ++at_resume;
+                resume_exits += rec.fields[2] == "RESUME";
+            }
+            CHECK(count_fields(r.journal, "RECOVERY", "ENTER") >= 1 && at_resume >= 1 && resume_exits == at_resume,
+                  s.name << ": recovery mode ran, and the RESUME at 200 s ended it as EXIT RESUME: " << resume_exits << " of " << at_resume);
+        }
+    }
+}
+
+// Regression (finding 5): the order book limits open orders, not every order of a run. With max_orders 4 and max_book
+// 12: a fifth open order is refused ORDER_BOOK_FULL; once orders are done new ones are accepted, up to 12 in the journal;
+// then ORDER is refused although no order is open, and a restart rebuilds the same book. Before, max_orders (256) counted
+// done orders: after 256 orders every ORDER was refused for the rest of the run, which runtime/lwfc/README.md did not say.
+static void test_order_book() {
+    TrafficConfig cfg;
+    compat::book(cfg, 4, 12, 0);
+    auto core = std::make_unique<Core>("lwfc-sim", 0, cfg);
+    core->start(0);
+    sim::Plant plant(core.get());
+    plant.hello(0);
+    auto open = [&] {
+        int n = 0;
+        for (const auto& o : core->traffic().orders()) n += o.state != OrderState::DONE;
+        return n;
+    };
+    int accepted = 0, next = 0;
+    std::string fifth, extra;
+    Ms now = 20;
+    for (; now <= 7200000; now += 20) {
+        plant.step(now);
+        if (now % 1000) continue;
+        if (now == 5000) { fifth = plant.op(now, "ORDER X5 packing dispatch none"); continue; }
+        if (accepted < 12 && (now <= 4000 || (now > 5000 && open() < 4))) {
+            const std::string ack = plant.op(now, "ORDER B" + std::to_string(next) + (next % 2 ? " dispatch packing none" : " packing dispatch none"));
+            ++next;
+            accepted += ack.rfind("ACCEPTED", 0) == 0;
+        }
+        if (accepted == 12 && open() == 0) {
+            extra = plant.op(now, "ORDER EXTRA1 dispatch packing none");
+            break;
+        }
+    }
+    auto full = [](const std::string& ack) { return ack.rfind("REJECTED", 0) == 0 && ack.find("ORDER_BOOK_FULL") != std::string::npos; };
+    CHECK(full(fifth), "a fifth open order is refused: " << fifth);
+    CHECK(accepted == 12 && next == 12 && full(extra), "orders are accepted while fewer than four are open, up to twelve in the book; "
+                                                       "then ORDER is refused: accepted " << accepted << " of " << next << ", " << extra);
+    auto lines = plant.journal();
+    auto again = std::make_unique<Core>("lwfc-sim", 0, cfg);
+    const int applied = again->start(now + 100, &lines);
+    plant.attach(again.get());
+    plant.hello(now + 100);
+    const std::string after = plant.op(now + 200, "ORDER EXTRA2 dispatch packing none");
+    int done = 0;
+    for (const auto& o : again->traffic().orders()) done += o.state == OrderState::DONE;
+    CHECK(applied == int(lines.size()) && done == 12 && int(again->traffic().orders().size()) == 12 && full(after),
+          "a restart rebuilds the same book and keeps refusing: applied " << applied << "/" << lines.size() << ", done " << done << ", " << after);
+}
+
+// Regression (finding 3): the stopping span counts the GO lease the plant still holds. A vehicle H under GO at >= 90 % of
+// its speed misses two VOBS (silent from t0 + 20 ms to t0 + 280 ms, so its next report is at t0 + 300 ms, inside its GO
+// lease). At t0 + 140 ms an idle vehicle is put, without a permit, beyond a node of H's lease that lies past H's old
+// 150 ms span but within its real stopping distance. Before, the intrusion cut H's lease on the HOLD path there, and the
+// plant had to stop H at the cut lease end faster than 1.0 m/s^2 allows (the review's `silent`: 193 of 582 placements,
+// up to 0.162 m beyond the lease; this plant stops such a vehicle at the node, a real one would roll on). Each forced stop
+// of a trusted vehicle is compared with the room its lease still held beyond that node.
+struct LeaseOverrun { int n = 0; double worst = 0; std::string what; };
+static void check_forced(const Core& core, std::size_t& seen, LeaseOverrun& o, std::array<std::vector<int>, V>& prev,
+                         std::array<bool, V>& prev_trusted) {
+    const Traffic& t = core.traffic();
+    for (; seen < sim::g_forced.size(); ++seen) {
+        const sim::ForcedStop& m = sim::g_forced[seen];
+        if (m.v <= 0.05 || !prev_trusted[std::size_t(m.veh)]) continue;  // trusted leases only
+        // The lease the plant moved under in that step is the one in force after the previous step.
+        const auto& z = prev[std::size_t(m.veh)];
+        auto it = std::find(z.begin(), z.end(), m.node);
+        // HOLD decelerates at 1.0 m/s^2; STOP, an expired lease and the hardest GO braking at 2.0 m/s^2.
+        const double a = (m.motion == int(Motion::STOP) || m.motion == int(Motion::GO) || !m.valid) ? 2.0 : 1.0;
+        double room = 0;
+        if (it != z.end())
+            for (auto e = it + 1; e != z.end(); ++e)
+                if (*e >= N) room += site::edges[*e - N].length;
+        const double d = m.v * m.v / (2 * a) - room;
+        if (d <= 0.05) continue;  // it would stop inside its lease (or within the 0.05 m node tolerance)
+        ++o.n;
+        if (d > o.worst) {
+            o.worst = d;
+            o.what = "t=" + std::to_string(m.at) + " " + site::fleet[m.veh].id + " at " + site::nodes[m.node].key + " v=" +
+                     std::to_string(m.v) + ", " + std::to_string(d) + " m beyond its lease";
+        }
+    }
+    for (int i = 0; i < V; ++i) {
+        prev[std::size_t(i)] = t.vehicle(i).zones;
+        prev_trusted[std::size_t(i)] = t.vehicle(i).synced && !t.vehicle(i).breach;
+    }
+}
+static void test_lost_vobs_span() {
+    int placed = 0, overrun_streams = 0, unsafe = 0, stop = 0;
+    LeaseOverrun all;
+    for (unsigned seed = 1; seed <= 150; ++seed) {
+        Scenario s = random_stream(seed, false, false);
+        s.name = "lost-vobs-" + std::to_string(seed);
+        s.stall_ms = 300000;
+        s.end_ms = 600000;
+        s.quiet = true;
+        struct St { int h = -1, b = -1, state = 0; Ms t0 = -1, next_try = 0; };
+        auto st = std::make_shared<St>();
+        s.may_breach = [st](int veh, const std::string& why) { return veh == st->b || why == "RESYNC_CONFLICT"; };
+        std::mt19937 r0(seed);
+        st->next_try = 5000 + Ms(r0() % 60) * 1000;
+        auto o = std::make_shared<LeaseOverrun>();
+        auto seen = std::make_shared<std::size_t>(0);
+        auto prev = std::make_shared<std::array<std::vector<int>, V>>();
+        auto trusted = std::make_shared<std::array<bool, V>>();
+        trusted->fill(false);
+        sim::g_forced.clear();
+        s.probe = [st, o, seen, prev, trusted](Ms now, Core& core, sim::Plant& plant) {
+            check_forced(core, *seen, *o, *prev, *trusted);
+            const Traffic& t = core.traffic();
+            const Geometry& g = geometry();
+            if (st->state == 0 && now >= st->next_try && now % 100 == 0) {
+                for (int h = 0; h < V && st->state == 0; ++h) {
+                    const auto& tv = t.vehicle(h);
+                    if (t.permit(h).motion != Motion::GO || plant.vehicle(h).v < 0.9 * site::fleet[h].speed || tv.zones.size() < 5 ||
+                        tv.zones[0] < N)
+                        continue;
+                    st->h = h;
+                    st->t0 = now;
+                    st->state = 1;
+                    plant.set_silent(h, true);
+                }
+                return;
+            }
+            if (st->state == 1 && now == st->t0 + 140) {
+                const int h = st->h;
+                const auto& tv = t.vehicle(h);
+                const auto& z = tv.zones;
+                const double sp = std::fabs(tv.speed), need150 = sp * 0.150 + sp * sp / 2.0, need350 = sp * 0.350 + sp * sp / 2.0;
+                double ahead = z.empty() || z[0] < N ? 0 : (1.0 - tv.progress) * site::edges[z[0] - N].length;
+                for (std::size_t k = 1; !z.empty() && z[0] >= N && k + 2 < z.size() && st->b < 0; k += 2) {
+                    if (k > 1) ahead += site::edges[z[k - 1] - N].length;
+                    if (ahead <= need150) continue;
+                    if (ahead >= need350) break;
+                    const int far = z[k + 2];
+                    for (int b = 0; b < V && st->b < 0; ++b) {
+                        if (b == h) continue;
+                        const auto& bv = t.vehicle(b);
+                        const auto& bp = plant.vehicle(b);
+                        if (bp.v != 0 || bp.next >= 0 || bp.handling != TaskCmd::NONE || !bv.synced || bv.breach || bv.zones.size() != 1) continue;
+                        adm::Answer a{};
+                        std::array<bool, E> openall{};
+                        const int home = site::destinations[site::fleet[b].home].node;
+                        if (far != home && !adm::route_to(far, home, site::fleet[b].cls, true, openall, true, true, a)) continue;
+                        bool early = false, others = false;
+                        for (std::size_t q = 0; q <= k; ++q) early = early || g.conflict(site::fleet[h].cls, z[q], site::fleet[b].cls, far);
+                        for (int u = 0; u < V; ++u) {
+                            if (u == b) continue;
+                            const auto& up = plant.vehicle(u);
+                            if (std::hypot(up.x - site::nodes[far].x, up.y - site::nodes[far].y) <
+                                site::disc_radius_m[up.cls] + site::disc_radius_m[bp.cls] + 0.3)
+                                others = true;
+                            if (u == h) continue;
+                            for (int w : t.vehicle(u).zones) others = others || g.conflict(site::fleet[u].cls, w, site::fleet[b].cls, far);
+                        }
+                        if (early || others) continue;
+                        teleport(plant, b, far);
+                        st->b = b;
+                    }
+                }
+                if (st->b >= 0) st->state = 2;
+                else {  // no placement: give H its observations back and look again later
+                    plant.set_silent(h, false);
+                    st->state = 0;
+                    st->h = -1;
+                    st->next_try = now + 2000;
+                }
+                return;
+            }
+            if (st->state == 2 && now == st->t0 + 280) {
+                plant.set_silent(st->h, false);  // H reports again at t0 + 300 ms, inside its 300 ms GO lease
+                st->state = 3;
+            }
+        };
+        Result r = run(s);
+        if (st->b < 0) continue;
+        ++placed;
+        unsafe += r.violations - (r.stalled ? 1 : 0) > 0;
+        for (const auto& l : r.journal)
+            if (l.find(" D INTRUDED " + std::string(site::fleet[st->h].id) + " ") != std::string::npos && l.find(" STOP ") != std::string::npos) {
+                ++stop;
+                break;
+            }
+        if (o->n) ++overrun_streams;
+        if (o->worst > all.worst) { all.worst = o->worst; all.what = s.name + ": " + o->what; }
+    }
+    std::cout << "lost VOBS and an intrusion past the old 150 ms span: " << placed << " placements, holder stopped " << stop
+              << ", streams with a forced stop beyond the lease " << overrun_streams << (all.what.empty() ? "" : " (worst " + all.what + ")")
+              << ", streams with a safety violation " << unsafe << std::endl;
+    CHECK(placed >= 100 && overrun_streams == 0 && unsafe == 0,
+          "no lease ends inside the holder's stopping distance: " << overrun_streams << " of " << placed << " streams; " << all.what);
+}
+
 // Liveness sample of the campaign in the suite: mixed fault streams (bits 1..1024 drawn per seed), and streams with an
 // uncleared breach into a lease (bit 2048), each of which must complete or end documented in an occupancy conflict.
 static void test_chaos_sample() {
@@ -2154,6 +2499,10 @@ int main(int argc, char** argv) {
     test_intrusion_span();
     test_recovery_mode();
     test_watchdog_closure();
+    test_breach_restart();
+    test_recovery_cell_wait();
+    test_order_book();
+    test_lost_vobs_span();
     test_cell_timing();
     test_second_sender();
     test_random_streams();
