@@ -1,0 +1,85 @@
+# LWFC film: LoadWise Factory Control on QNX 8.0
+
+[`submission/LoadWise-Factory-Control.mp4`](../../../submission/LoadWise-Factory-Control.mp4) runs 170.0 s (2:50): 1920 x 1080, 25 fps (4,250 frames), H.264 with English narration, selectable English captions ([SRT](../../../submission/LoadWise-Factory-Control.srt)) and 17 chapters. It follows one registered factory shift of LoadWise Factory Control (LWFC). Plain-text orders reach QNX through a resource manager, every move runs on a lease, an ESTOP stops the fleet, and after a `kill -9` of the traffic manager `lwfc_super` respawns it from its journal. The film then shows the security work (marked partial), a startup snippet from a separate image, the independent check with the batch-1 FAIL, the limits and a product line. Its receipt is [`submission/LoadWise-Factory-Control.json`](../../../submission/LoadWise-Factory-Control.json); the cut midpoints are in [`preview.jpg`](preview.jpg).
+
+**What is on screen.** Every QNX frame is recorded output kept in this repository. Nothing ran on the guest for the film (variant G0):
+
+- the registered batch-2 runs [`shift-a-20261201t124203z`](../shift-a-20261201t124203z/), [`shift-f-traffic-kill-20261201t130124z`](../shift-f-traffic-kill-20261201t130124z/) and [`shift-f-forged-20261201t131342z`](../shift-f-forged-20261201t131342z/), replayed by the committed [`Factory-Control.html`](../../../submission/Factory-Control.html) and by a film-source copy of the same page for the traffic-kill run ([`source/`](source/));
+- the first session after boot of the separate scout image of 2026-11-24 ([`results/scout-boot`](../../scout-boot/README.md)).
+
+Each cut carries one tag that says what it is: QNX 8.0.0 guest output (recorded, with the run and batch), a host runner command, the host kinematic plant (with its replay or slow-motion factor), QNX decisions, the independent checker (host), controller-reported tables, a diagram, the separate image, or the limits. The guest is called a virtual machine; no hypervisor, simulator, CPU vendor, browser or AI product is named. Host monotonic time (plant time), guest `CLOCK_MONOTONIC` and guest wall-clock stamps are labelled where they appear and are never subtracted from one another. The batch-1 gw-kill FAIL (894 ms against a 500 ms limit, 5 replies before READY, a tie on the runner's 15.625 ms host-clock tick) is spoken in the independent-check cut and shown there and on the limits card, in the same type size as the passes.
+
+## Files here
+
+| File | What it is |
+| --- | --- |
+| [`takes.json`](takes.json) | The 14 takes T01-T14: page, plant window and step, factor, real inputs, scripted scrolls and highlights, clips with their output scale and position, expected feed rows |
+| [`screen/`](screen/) | The recorded takes (`<take>-<clip>.mp4`, or `.png` for a one-frame clip) and one receipt per take (schema `loadwise-lwfc-film-screen/1`): page digest, inputs, per-frame plant time, sample, current row and latest decision, expected rows found, text guard, console errors, exceptions and network requests (all 0) |
+| [`figures.json`](figures.json) | The 103 figures, claims, code excerpts and references the film shows or speaks, each with its file, locator, clock and expected value |
+| [`reference/`](reference/) | The composited frame at each cut's midpoint, made before the final encode; `--check` compares the film with them (SSIM) |
+| [`preview.jpg`](preview.jpg) | Contact sheet of the 17 cut midpoints |
+| [`source/`](source/) | The film-source page of the traffic-kill run (gzip) with `pages.json` and its two browser-check records (see Deviations, item 1) |
+| `SHA256SUMS` | SHA-256 of every file here except this README; check with `sha256sum --check SHA256SUMS` in this folder |
+
+## How it was made
+
+All of it ran on the Windows host on 2026-12-01. No command contacted the QNX guest. The tools were: Python 3.12 for the page wrapper, the recorder's server and `--check`; a Python with Pillow and NumPy (the workstation's Isaac Python, as in [docs/DEMO.md](../../../docs/DEMO.md)) for the build; Node 24; headless Chrome; ffmpeg 9.1 from the project's pixi environment; the built-in SAPI voice through `operator_ui/narrate.ps1`.
+
+```powershell
+$py = "<Python 3.12>"; $kit = Join-Path $env:USERPROFILE "isaac62/python.bat"; $chrome = "<chrome.exe>"
+$ffmpeg = Join-Path $env:LOCALAPPDATA "LoadWise/gazebo-harmonic/.pixi/envs/default/Library/bin/ffmpeg.exe"
+& $py -m operator_ui.export_lwfc_film_pages --run results/lwfc/shift-f-traffic-kill-20261201t130124z
+node operator_ui/capture_lwfc_film.mjs $py $chrome $ffmpeg results/lwfc/film/takes.json results/lwfc/film/screen
+& $py -m scripts.capture_lwfc_edit --prepare --work build/lwfc-edit
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File operator_ui/narrate.ps1 -Capture build/lwfc-edit
+& $kit -m scripts.capture_lwfc_edit --work build/lwfc-edit --ffmpeg $ffmpeg
+& $py -m scripts.capture_lwfc_edit --check --ffmpeg $ffmpeg
+```
+
+Every producer refuses to replace an existing output; a new version takes a new name. Do not run `operator_ui/capture_dispatch_film.mjs` or `scripts/capture_dispatch_edit.py` for this film: they rewrite the Rack-Dispatch takes and films. Do not run `operator_ui/export_factory_control.py` without `--check`: it rewrites `submission/Factory-Control.html`.
+
+**Recorder.** For every frame it seeks the page with `window.factoryControl.seekNs`, waits two animation frames, checks that the page is at that plant time and captures each clip. A take therefore has exactly one frame per 40 ms of film at its factor, whatever the host load. Clicks and keys are real and hit-tested. The terminal's line wrapping, its scrolls and its line highlights are scripted and recorded as such in each receipt; the highlights use the page's own `.hl` colours, and the text is unchanged. Each terminal take compares the lines it shows with the raw file of the run.
+
+**Edit.** The edit places each take at the position `takes.json` gives it, without rescaling, and draws the band, chips and cards with Pillow. It renders each cut as a lossless segment with its voice and concatenates the segments. The final encode is H.264 at crf 14 (maxrate 3 Mb/s, tune stillimage). The voice is mixed at 1.17 with `sound_bed(170.0)` (seed 5930, 102 BPM), and one measured gain (+0.2 dB) brings the mix to -16 LUFS before a limiter at 0.88. The audio is AAC 144 kb/s, 48 kHz, stereo. The narration reaches the synthesizer as a speech string spelled for it ("Q N X", "Load Wise", "E stop", numbers in words). Captions use the display text, split at sentence ends.
+
+## How it is checked
+
+`python -m scripts.capture_lwfc_edit --check --ffmpeg <ffmpeg>` (Python 3.12, no Pillow) checks the following:
+
+- **Figures.** Every figure is re-read from its file and must equal `figures.json`. Each drawn and spoken number must be licensed by a figure of its element, an identifier (run, file and line, code reference, vehicle, release) or the take's factor. A listed figure must be shown, its clock must match the element's, and the tags must come from the vocabulary. The banned words are checked, and the batch-1 FAIL must appear on the check and limits cards.
+- **Integrity.** The film, captions, takes, receipts, reference frames and preview must match the receipt. The edit and its imports must equal the digests it recorded. Every page filmed must be unchanged.
+- **Container and media.** 1920 x 1080 H.264 yuv420p at 25/1 with 4,250 frames; AAC LC, 48 kHz, stereo; English mov_text equal to the SRT; 17 chapters equal to the cuts; a clean full decode. Loudness must be -16 ± 1.5 LUFS with true peak at most -1 dBTP, there may be no black frames, and SSIM must be at least 0.97 against every reference frame.
+- **Privacy.** The receipt, captions, figure table and take plan may hold no address or workstation path.
+
+For the release build it printed `PASS LoadWise-Factory-Control.mp4 170.0 s, 17 cuts, 103 figures re-read from their files`. The values it recorded:
+
+- 20,525,480 bytes, below the 26,214,400-byte limit of `scripts/check_repo_hygiene.py`;
+- SSIM 0.982 to 0.997;
+- -16.0 LUFS integrated, -1.1 dBTP true peak;
+- spoken pace at most 3.04 tokens per second of voice; every cut's narration starts 0.38 to 0.59 s into the cut and ends at least 1.5 s before the next one.
+
+`scripts/package_submission.py` (`lwfc_film_evidence`) checks the film, its producer, cuts, takes, reference frames and figure table again in the kit.
+
+## Deviations from the film plan, kept visible
+
+1. **The film-source page's browser check.** In a scratch export of the tree, the unchanged `operator_ui/check_factory_control.mjs` checked the traffic-kill page: 214 rows and 75 plant times on desktop and phone; 0 console errors, exceptions and requests. It then failed its own receipt verification, because for a fault run it expects `fault.json` twice in the raw-file list (once from `run.json` `files_sha256`, once more as an existing extra file). That FAIL is kept in [`source/check-traffic-kill/`](source/check-traffic-kill/). A scratch copy with the one-line change in [`check_factory_control.dedup.diff`](source/check-traffic-kill-dedup/check_factory_control.dedup.diff) passed ([`source/check-traffic-kill-dedup/`](source/check-traffic-kill-dedup/)). The committed check is unchanged: `submission/Factory-Control.html` embeds its digest.
+2. **Viewport.** The takes use the page's desktop layout (1536 CSS px wide, device scale 1.25). The viewport is 4,400 CSS px tall rather than 864, so that every clip lies inside it at window scroll 0. A trial with beyond-viewport captures moved the feed's own scroll position past the current row; the tall viewport removed that.
+3. **Clip scales.** The scales were set so that each clip fits the 1920 x 968 picture area at 1:1 next to its chips: 1.8 to 2.0 for the terminal, 0.97 to 1.6 for the map, feed and cards. They replace the plan's nominal 1.25 to 2.5. `takes.json` lists them.
+4. **Encode.** At crf 20 with a 1.0 Mb/s cap the first trial came to 12.2 MB, and the text-dense terminal cuts fell below SSIM 0.97. The film uses crf 14 with a 3 Mb/s cap (20.5 MB). SSIM is measured on the exact frame number, not by seeking.
+5. **Frozen frames.** freezedetect (n = 0.001, d = 2) also reports slowed replays of 100 ms plant samples and small moving glyphs. The check therefore uses the holds the edit composed: the freezedetect spans of the lossless cut segments. A film span outside them fails only when its first and last frames are the same picture (PSNR ≥ 45 dB). Two such spans remain, recorded with their PSNR: 38.28-42.0 s (S4, 39.5 dB) and 161.28-165.76 s (S17, 36.7 dB). In both, vehicles move and the clock advances.
+6. **Loudness.** The limiter runs with auto-level off, so its 0.88 limit holds. One measured gain sets the integrated loudness.
+7. **Living documents.** Claims from `submission/ENTRY.md`, `docs/SOURCES.md`, `results/lwfc/README.md` and `results/scout-boot/README.md` are bound by their text, not their line, so later edits to those files keep `--check` meaningful. The line numbers the film shows (for example `results/lwfc/README.md l.143`) are those of the build commit.
+8. **S7 role labels.** The dated section "QNX references for the LWFC film" in [docs/SOURCES.md](../../../docs/SOURCES.md) records the two QNX 8.0 pages, read in a browser on 2026-12-01. The film therefore uses variant S7-A.
+
+## Owner decisions taken as defaults
+
+The film uses the defaults until the owner says otherwise:
+
+- "virtual machine" on screen, with no hypervisor name;
+- the IFR figure with its docs/SOURCES.md citation on screen;
+- the synthesized voice;
+- the S14 boot insert kept (170 s);
+- the security-policy slot S13-P omitted;
+- no G2 demonstration session; S1 shows the recorded `pidin info`, and a later take T00 can replace it.
+
+The film is linked beside the existing films; it is not the primary "Video for review", and `recommended_film()` in `scripts/package_submission.py` still names Rack-Dispatch. Making it primary changes three places: that function, the "Video for review" paragraph of [submission/ENTRY.md](../../../submission/ENTRY.md), and the film named in [docs/JUDGES.md](../../../docs/JUDGES.md). The YouTube upload of exactly this receipted MP4 (SHA-256 in its receipt) belongs to the owner.
