@@ -5,13 +5,21 @@ Host test, standard library only:
   python -m unittest discover -s tests -p test_lwfc_policy.py -v
 
 The policy was designed and compiled on the host; it was never pushed to a guest, and enforcement was not tested.
-This test checks the policy text, not enforcement. It reads the C++ sources without changing them (include/lwfc/qnx,
-include/lwfc/site*, runtime/lwfc/lwfc_*.cpp): the spawn table, the names given to name_attach() and name_open(), the
-clients that MsgSend through qnx::Client, the /dev/lwfc paths of resmgr_attach(), the channel flags, the scheduling
-priorities and the procmgr_ability() calls. From them it builds the IPC graph, the path attaches and the abilities
-of every process, and it fails when a policy rule has no counterpart in the code or when a connection, attach or
-ability of the code has no rule. The negative cases tamper with in-memory copies of the policy text and require the
-check to name each change.
+This test checks the policy text, not enforcement. It reads the C++ sources without changing them (include/lwfc and
+the set's runtime/lwfc/lwfc_*.cpp): the spawn table, the names given to name_attach() and name_open(), the clients
+that MsgSend through qnx::Client, the /dev/lwfc paths of resmgr_attach(), the channel flags, the scheduling priorities
+and the procmgr_ability() calls. From these call forms it builds the IPC graph, the path attaches and the abilities of
+every process, and it fails when a policy rule has no counterpart in them or when a connection, attach or ability it
+derives from them has no rule.
+
+It cannot derive a use from a call form it does not recognise, so it also pins a reviewed inventory (CALLS and
+PATH_LITERALS): every call in the set's sources of a function that the QNX 8.0 abilities page ties to an ability, of
+an equivalent that page does not name, or of a call that reaches a server by name, path, socket or connection ID, and
+every string literal that names a path, each with the reason the policy needs no further rule for it. A new one fails
+until the policy has been reviewed for it. Outside the check stay a path or name that reaches the code at run time (an
+argument, the environment), a call through a function pointer, and any function the inventory does not list. The
+registered runs' recorded user, priorities and UDP port are checked as well. The negative cases tamper with in-memory
+copies of the policy text and of the sources and require the check to name each change.
 
 Two parts need more than the sources:
   * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
@@ -79,6 +87,218 @@ def derive_name(role):
     return role[len("lwfc_"):].replace(".", "_")
 
 
+# ---- what the derived rules cannot see: the reviewed inventory of calls and path literals ---------------------------
+# The functions that the QNX 8.0 abilities page (System Security Guide) ties to an ability in some use; equivalents it
+# does not name (setpgid, setsid, setprio, setpriority, nice, ThreadCreate, the pthread_attr_ scheduling calls,
+# system, popen, fork, vfork, mount); and the calls by which a process reaches a server by name (name_open), by path
+# (open, stat, mkdir, ...), by socket or by a connection ID (ConnectAttach), or loads code (dlopen).
+SENSITIVE = frozenset("""
+    ChannelCreate ChannelCreate_r ClockAdjust ClockAdjust_r ClockId ClockId_r ClockPeriod ClockPeriod_r ClockTime
+    ClockTime_r ConnectAttach ConnectAttach_r ConnectClientInfoAble ConnectFlags ConnectFlags_r MsgDeliverEvent
+    MsgDeliverEvent_r MsgRegisterEvent MsgRegisterEvent_r SyncCtl SyncCtl_r SyncTypeCreate SyncTypeCreate_r SysSrandom
+    ThreadCreate ThreadCreate_r TimerCreate TimerCreate_r TimerInfo TimerInfo_r TimerSettime TimerSettime_r TimerTimeout
+    TimerTimeout_r TraceEvent access bind chdir chmod chown chroot clock_getcpuclockid clock_gettime clock_settime confstr
+    connect creat devctl devctlv dispatch_create dispatch_create_channel dlopen faccessat fopen fork freopen fstatat
+    getpgid getsid initgroups inotify_qnx_ext ioctl kill killpg lchown link lstat message_connect mkdir mkdirat mkfifo
+    mknod mlock mlockall mount mq_open name_attach name_open nice open open64 openat opendir popen posix_typed_mem_open
+    pthread_attr_setinheritsched pthread_attr_setschedparam pthread_attr_setschedpolicy pthread_mutex_setprioceiling
+    pthread_mutexattr_setprioceiling pthread_mutexattr_setprotocol pthread_setschedparam pthread_setschedprio readlink
+    realpath remove rename renameat resmgr_attach rmdir sched_getparam sched_getscheduler sched_setparam
+    sched_setscheduler sem_open setegid seteuid setgid setgroups setpgid setpgrp setprio setpriority setregid setreuid
+    setrlimit setrlimit64 setsid setsockopt settimeofday setuid shm_ctl shm_ctl_special shm_open sigqueue slog2_register
+    smmu_mapping_add socket sopen stat stat64 statvfs symlink sysctl sysctlbyname sysmgr_reboot system tcsetpgrp
+    timer_create timer_settime timer_timeout truncate umount unlink unlinkat vfork wait wait3 wait4 waitid waitpid
+""".split())
+# Families with many variants: MsgSend*() and MsgSendPulse*(), posix_spawn*() and its attributes, procmgr_*(),
+# pathmgr_*(), secpol_*(), rsrcdbmgr*(), InterruptAttach*(), mmap*(), mprotect(), ThreadCtl*(), SignalKill*(),
+# SchedCtl/SchedGet/SchedSet*(), spawn*() and exec*().
+SENSITIVE_PREFIXES = ("MsgSend", "posix_spawn", "procmgr_", "pathmgr_", "secpol_", "rsrcdbmgr", "InterruptAttach", "mmap",
+                      "mprotect", "ThreadCtl", "SignalKill", "SchedCtl", "SchedGet", "SchedSet", "spawn", "exec")
+# A name right after one of these words is called; right after any other word it is declared or defined, as in
+# "TYPE name(...)", and not counted.
+NOT_A_TYPE = frozenset(("return", "else", "case", "do", "throw", "new", "delete", "sizeof", "decltype", "noexcept", "not",
+                        "and", "or", "co_return", "co_await", "co_yield"))
+# An unqualified, ::-qualified or std::-qualified call. Not a member call (. or ->) and not one in another namespace.
+CALL = re.compile(r"(?<![\w.])(?<!->)(?<!::)((?:::)?(?:\w+::)*)([A-Za-z_]\w*)\s*\(")
+LWFC_PATH = re.compile(r"/dev/(?:lwfc|name)(?:/|$)")
+
+# The reviewed inventory, file by file: every call of a sensitive function, and why the policy needs no rule for it
+# beyond those derived from the code (Code) or why the set does not use it under the registered conditions. A call
+# more or fewer, or a new function, fails the test: review the policy for it first, then this table.
+CALLS = {
+    "include/lwfc/qnx/qnx.hpp": {
+        # qnx::NamedChannel::open: a public channel (public_channel), dispatch over it, and its name (the attach rules)
+        "ChannelCreate": 1, "dispatch_create_channel": 1, "name_attach": 1,
+        # qnx::Client::send: name_open() and MsgSend() under TimerTimeout(), no tolerance flag (the connect rules)
+        "name_open": 1, "MsgSend": 1, "TimerTimeout": 1,
+        # start_timer: ConnectAttach(0, 0, ...) to its own channel and a SIGEV_PULSE timer, flags 0 (no rule)
+        "ConnectAttach": 1, "timer_create": 1, "timer_settime": 1,
+        # mono_ms, sched_text and own_priority: CLOCK_MONOTONIC and the process's own scheduling (pid 0)
+        "clock_gettime": 1, "sched_getscheduler": 1, "sched_getparam": 2,
+        # lock_memory (mem_lock); lock_abilities and drop_root (test_procmgr_ability_calls)
+        "mlockall": 1, "procmgr_ability": 2,
+        # drop_root, with -U only: no registered run used -U, and no type is granted setuid or setgid (README limit 3)
+        "setgroups": 1, "setgid": 1, "setuid": 1,
+        # parent_of: /proc/<pid>/ctl read-only and DCMD_PROC_INFO from procnto (type default); same user ID, no ability
+        "open": 1, "devctl": 1,
+        # open_log: slogger2, an untyped server (type default)
+        "slog2_register": 1,
+    },
+    # the traffic model's own member function wait() (a vehicle holds at its node), not wait(); it reaps nothing
+    "include/lwfc/traffic.hpp": {"wait": 19},
+    # its one UDP socket, bound to --port (contract.UDP_PORT by default; the registered runs' port is checked below)
+    "runtime/lwfc/lwfc_gw.cpp": {"socket": 1, "bind": 1},
+    "runtime/lwfc/lwfc_statusd.cpp": {
+        # the resource manager's public channel and its four /dev/lwfc paths (public_channel, pathspace, attach rules)
+        "dispatch_create": 1, "resmgr_attach": 1,
+        # the parent watch: a side connection to its own channel and a SIGEV_PULSE timer, flags 0 (no rule)
+        "message_connect": 1, "timer_create": 1, "timer_settime": 1,
+    },
+    "runtime/lwfc/lwfc_super.cpp": {
+        # its own binary path, the binaries and the run folder (the file system, type default)
+        "realpath": 1, "access": 2,
+        # its own SCHED_RR kSuperPriority (within the unprivileged range, checked)
+        "sched_setscheduler": 1,
+        # its private channel and a side connection to it (checked)
+        "ChannelCreate": 1, "ConnectAttach": 1,
+        # death notices: a registered SIGEV_PULSE to its own channel, armed and disarmed (README limit 5)
+        "MsgRegisterEvent": 1, "procmgr_event_notify": 2,
+        # LOCKDOWN (test_procmgr_ability_calls)
+        "procmgr_ability": 1,
+        # the spawn table: spawn, pgrp and the table's priorities (checked); the spawn flags are checked below
+        "posix_spawn": 1, "posix_spawnattr_init": 1, "posix_spawnattr_setflags": 1, "posix_spawnattr_setschedpolicy": 1,
+        "posix_spawnattr_setschedparam": 1, "posix_spawnattr_setsigmask": 1, "posix_spawnattr_setsigdefault": 1,
+        "posix_spawnattr_setpgroup": 1, "posix_spawnattr_destroy": 1,
+        # SIGTERM, then SIGKILL, and reaping: its own children, of the same user ID (no signal or wait ability)
+        "kill": 2, "waitpid": 2,
+    },
+    # traffic.journal in the run folder (the file system, type default)
+    "runtime/lwfc/lwfc_traffic.cpp": {"open": 3},
+}
+# Every string literal that starts with "/" or names /dev or /proc, file by file: (the bare paths, the number of the
+# other literals that mention a path, which are log text in the reviewed sources). A bare path is a literal of path
+# characters only.
+PATH_LITERALS = {
+    "include/lwfc/qnx/qnx.hpp": (["/proc/%d/ctl"], 0),  # parent_of
+    # kPaths, the paths of its resmgr_attach(); six lines of log text name /dev/lwfc
+    "runtime/lwfc/lwfc_statusd.cpp": (["/dev/lwfc/cells", "/dev/lwfc/control", "/dev/lwfc/fleet", "/dev/lwfc/orders"], 6),
+    "runtime/lwfc/lwfc_super.cpp": (["/", "/"], 0),  # bin_dir + "/" + binary
+    "runtime/lwfc/lwfc_traffic.cpp": (["/traffic.journal"], 0),  # run_dir + "/traffic.journal"
+}
+# lwfc_super's spawn flags: no POSIX_SPAWN_SETUID, SETGID or type change, which the policy does not grant.
+SPAWN_FLAGS = {"POSIX_SPAWN_SETSCHEDULER", "POSIX_SPAWN_SETSCHEDPARAM", "POSIX_SPAWN_SETSIGMASK", "POSIX_SPAWN_SETSIGDEF",
+               "POSIX_SPAWN_SETPGROUP"}
+
+
+def sensitive(name):
+    return name in SENSITIVE or name.startswith(SENSITIVE_PREFIXES)
+
+
+def cpp_code(text):
+    """C++ text without comments and #include lines: (the code with every string literal replaced by "", the string
+    literals). Adjacent literals are joined, as the compiler joins them."""
+    text = "\n".join("" if line.lstrip().startswith("#include") else line for line in text.splitlines())
+    out, literals, i, n, joinable = [], [], 0, len(text), False
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = n if end == -1 else end
+        elif text.startswith("/*", i):
+            i = text.index("*/", i + 2) + 2
+            out.append(" ")
+        elif c == '"':
+            need(not re.search(r"(?:^|\W)(?:u8|u|U|L)?R$", text[max(0, i - 3):i]), "a raw string literal, which this test cannot read")
+            j, chars = i + 1, []
+            while text[j] != '"':
+                need(text[j] != "\n", "an unterminated string literal")
+                step = 2 if text[j] == "\\" else 1
+                chars.append(text[j:j + step])
+                j += step
+            if joinable:
+                literals[-1] += "".join(chars)
+            else:
+                literals.append("".join(chars))
+                out.append('""')
+            joinable, i = True, j + 1
+        elif c == "'":
+            need(not re.search(r"\w$", text[max(0, i - 1):i]) or re.search(r"(?:^|\W)(?:u8|u|U|L)$", text[max(0, i - 3):i]),
+                 "a digit separator, which this test cannot read")
+            j = i + 1
+            while text[j] != "'":
+                j += 2 if text[j] == "\\" else 1
+            out.append("' '")
+            joinable, i = False, j + 1
+        else:
+            out.append(c)
+            joinable = joinable and c.isspace()
+            i += 1
+    return "".join(out), literals
+
+
+def calls_in(code):
+    """{function: count} of the sensitive functions that code calls. TYPE name( declares or defines name and is no
+    call; a call of a lambda the same code defines (auto name = [...]) is not counted either. C++ file streams count as
+    the function "fstream", since they open a path too."""
+    lambdas = set(re.findall(r"\bauto\s+(\w+)\s*=\s*\[", code))
+    found = collections.Counter()
+    for m in CALL.finditer(code):
+        qualifier, name = m.groups()
+        if qualifier not in ("", "::", "std::", "::std::") or not sensitive(name) or (not qualifier and name in lambdas):
+            continue
+        before = re.search(r"(\w+)\s*$", code[max(0, m.start() - 64):m.start()])
+        if not qualifier and before and before.group(1) not in NOT_A_TYPE:
+            continue
+        found[name] += 1
+    streams = len(re.findall(r"\b(?:std::)?(?:basic_)?[io]?fstream\b", code))
+    if streams:
+        found["fstream"] += streams
+    return dict(found)
+
+
+def path_literals(literals):
+    """(the bare paths, the number of other literals) among the literals that start with / or name /dev or /proc."""
+    named = [s for s in literals if re.search(r"^/|/(?:dev|proc)\b", s)]
+    bare = sorted(s for s in named if re.fullmatch(r"/[\w./%+-]*", s))
+    return bare, len(named) - len(bare)
+
+
+def inventory(sources):
+    """The calls and path literals of {file: C++ text}, in the form of CALLS and PATH_LITERALS."""
+    calls, paths = {}, {}
+    for name, text in sorted(sources.items()):
+        code, literals = cpp_code(text)
+        found = calls_in(code)
+        if found:
+            calls[name] = found
+        bare, others = path_literals(literals)
+        if bare or others:
+            paths[name] = (bare, others)
+    return calls, paths
+
+
+def inventory_problems(sources):
+    """Every difference between {file: C++ text} and the reviewed inventory (empty when every call and path matches)."""
+    calls, paths = inventory(sources)
+    found = []
+    for name in sorted(set(calls) | set(CALLS)):
+        have, want = calls.get(name, {}), CALLS.get(name, {})
+        for function in sorted(set(have) | set(want)):
+            if have.get(function, 0) != want.get(function, 0):
+                found.append("%s calls %s %d time(s), the reviewed inventory lists %d: review the policy for it, then CALLS"
+                             % (name, function, have.get(function, 0), want.get(function, 0)))
+    for name in sorted(set(paths) | set(PATH_LITERALS)):
+        (bare, others), (want_bare, want_others) = paths.get(name, ([], 0)), PATH_LITERALS.get(name, ([], 0))
+        for path in sorted(set(bare) | set(want_bare)):
+            if bare.count(path) != want_bare.count(path):
+                found.append("%s names the path %s %d time(s), the reviewed inventory lists %d: review the policy for it, "
+                             "then PATH_LITERALS" % (name, path, bare.count(path), want_bare.count(path)))
+        if others != want_others:
+            found.append("%s has %d literal(s) that mention a path without being one (log text in the reviewed sources), "
+                         "the reviewed inventory lists %d: review them, then PATH_LITERALS" % (name, others, want_others))
+    return found
+
+
 class Code:
     """The LWFC process set as its unchanged C++ sources describe it."""
 
@@ -113,6 +333,10 @@ class Code:
         self.cell = {role: cell for role, _, cell in self.processes}
         self.cpp = {b: source("runtime/lwfc/%s.cpp" % b) for b in dict.fromkeys(self.binary.values())}
         self.everything = "".join(source("include/lwfc/qnx/%s.hpp" % h) for h in QNX_HEADERS) + "".join(self.cpp.values())
+        # Every C++ file the set's ELFs can be built from: all LWFC headers and the source of each binary of the set.
+        headers = sorted(p for p in (ROOT / "include" / "lwfc").rglob("*") if p.suffix in (".hpp", ".h", ".inc"))
+        self.sources = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in headers}
+        self.sources.update(("runtime/lwfc/%s.cpp" % b, text) for b, text in self.cpp.items())
 
         # Names: lwfc_traffic's constant, and the cell prefix followed by a cell name of the site model.
         self.traffic_name = re.search(r'constexpr const char\* kTrafficName = "(\w+)";', self.msg).group(1)
@@ -230,6 +454,18 @@ def code():
     if not _CODE:
         _CODE.append(Code())
     return _CODE[0]
+
+
+def registered_runs():
+    """[(folder, lwfc_super's stdout lines, run.json)] of every registered run in results/lwfc (in CI's core cone)."""
+    runs = []
+    for path in sorted((ROOT / "results" / "lwfc").glob("*/run.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("purpose") != "registered guest run":
+            continue
+        text = (path.parent / "controller" / "super.ndjson").read_text(encoding="utf-8")
+        runs.append((path.parent, [json.loads(x)["line"] for x in text.splitlines() if x.strip()], record))
+    return runs
 
 
 class Policy:
@@ -410,13 +646,13 @@ class Sources(unittest.TestCase):
         self.assertIn("coid_ = name_open(name_.c_str(), 0);", send)
         self.assertIn("MsgSend(coid_, msg, bytes, reply, reply_bytes)", send)
         # One name_open() and one MsgSend*() call in the whole QNX side of the set: both in qnx::Client::send.
-        self.assertEqual(len(re.findall(r"\bname_open\([^)]", c.everything)), 1)
+        self.assertEqual(len(re.findall(r"\bname_open\w*\([^)]", c.everything)), 1)
         self.assertEqual(re.findall(r"\bMsgSend\w*\(", c.everything), ["MsgSend("])
-        self.assertEqual(len(re.findall(r"\bname_attach\([^)]", c.everything)), 1, "name_attach only in qnx::NamedChannel::open")
+        self.assertEqual(len(re.findall(r"\bname_attach\w*\([^)]", c.everything)), 1, "name_attach only in qnx::NamedChannel::open")
         # Connections to a process's own channel need no rule: the timer side channels and statusd's message_connect.
-        attaches = re.findall(r"\bConnectAttach\(([^)]*)\)", c.everything)
+        attaches = re.findall(r"\bConnectAttach\w*\(([^)]*)\)", c.everything)
         self.assertTrue(attaches and all(a.startswith("0, 0, ") for a in attaches), attaches)
-        self.assertEqual(re.findall(r"\bmessage_connect\(([^)]*)\)", c.everything), ["dpp, MSG_FLAG_SIDE_CHANNEL"])
+        self.assertEqual(re.findall(r"\bmessage_connect\w*\(([^)]*)\)", c.everything), ["dpp, MSG_FLAG_SIDE_CHANNEL"])
         # No procmgr link, so no allow_link rule for an LWFC type.
         self.assertIsNone(re.search(r"\b(?:pathmgr_symlink|pathmgr_link|procmgr_symlink)\(", c.everything))
         # lwfc_super's own channel is private: nothing may connect to it.
@@ -461,20 +697,43 @@ class Sources(unittest.TestCase):
         for role, binary, _ in c.children:
             self.assertIn("qnx::lock_abilities(", c.cpp[binary], role)
 
+    def test_every_sensitive_call_and_path_is_reviewed(self):
+        """The inventory: no call or path literal that the derived rules cannot see, beyond the reviewed ones."""
+        c = code()
+        self.assertEqual(inventory_problems(c.sources), [])
+        # Only lwfc_statusd names an LWFC path, and only the paths it attaches: no process of the set opens an LWFC
+        # path, or an LWFC name by its /dev/name path, from a literal.
+        named = {(f, p) for f, text in c.sources.items() for p in path_literals(cpp_code(text)[1])[0] if LWFC_PATH.match(p)}
+        self.assertEqual(named, {("runtime/lwfc/%s.cpp" % c.binary[r], p) for r, p in c.attaches if not p.startswith(NAME_PREFIX)})
+        flags = re.search(r"posix_spawnattr_setflags\(&attr, ([^;]*)\);", c.cpp[c.super]).group(1)
+        self.assertEqual({f.strip() for f in flags.split("|")}, SPAWN_FLAGS)
+
     def test_every_registered_run_ran_the_set_as_root(self):
         """Why the abilities are granted to root only: no registered run used -U (results/lwfc, in CI's core cone)."""
-        runs = sorted(p.parent for p in (ROOT / "results" / "lwfc").glob("*/run.json")
-                      if json.loads(p.read_text(encoding="utf-8")).get("purpose") == "registered guest run")
+        runs = registered_runs()
         self.assertTrue(runs)
-        for run in runs:
+        for run, lines, record in runs:
             with self.subTest(run=run.name):
-                lines = [json.loads(x)["line"] for x in (run / "controller" / "super.ndjson").read_text(encoding="utf-8").splitlines()
-                         if x.strip()]
                 self.assertEqual({re.search(r"user=(\w+)", x).group(1) for x in lines if " START " in x}, {"root"})
                 ready = [x for x in lines if " READY " in x]
                 self.assertTrue(ready)
                 self.assertEqual({re.search(r"uid=(\d+)", x).group(1) for x in ready}, {"0"})
-                self.assertNotIn("-U", json.loads((run / "run.json").read_text(encoding="utf-8"))["controller"]["super_args"])
+                self.assertNotIn("-U", record["controller"]["super_args"])
+
+    def test_every_registered_run_stayed_in_the_unprivileged_range(self):
+        """The ports and priorities the runs recorded, not only the code's defaults: lwfc_super passes --port to lwfc_gw,
+        so no network/privport and no priority ability was needed in any registered run."""
+        runs = registered_runs()
+        self.assertTrue(runs)
+        for run, lines, _ in runs:
+            with self.subTest(run=run.name):
+                ports = [int(p) for x in lines if " START " in x or " READY " in x for p in re.findall(r"\b(?:udp_)?port=(\d+)", x)]
+                self.assertTrue(ports)
+                self.assertGreaterEqual(min(ports), FIRST_UNPRIVILEGED_PORT, ports)
+                priorities = [int(p) for x in lines if " START " in x or " READY " in x for p in re.findall(r"\bsched=[A-Z]+(\d+)", x)]
+                priorities += [int(p) for x in lines if " SPAWN " in x for p in re.findall(r"\bpriority=(\d+)", x)]
+                self.assertTrue(priorities)
+                self.assertLessEqual(max(priorities), UNPRIVILEGED_PRIORITY_MAX, priorities)
 
 
 class Rules(unittest.TestCase):
@@ -519,7 +778,8 @@ class Rules(unittest.TestCase):
 
 
 class Negative(unittest.TestCase):
-    """Tampered in-memory copies of the policy text: the check must name each change. No file is modified."""
+    """Tampered in-memory copies of the policy text and of the sources: the check must name each change. No file is
+    modified."""
 
     def swap(self, text, old, new):
         self.assertIn(old, text)
@@ -583,6 +843,47 @@ class Negative(unittest.TestCase):
             with self.subTest(extra=extra):
                 with self.assertRaises(ValueError):
                     Policy(t + extra)
+
+    def test_source_changes_are_named(self):
+        """Uses that the derived rules cannot see, added to in-memory copies of the sources: the inventory names each."""
+        c = code()
+        anchor = "    const int mlock_rc = qnx::lock_memory();"
+        gw, cell, traffic, statusd = ("runtime/lwfc/%s.cpp" % b for b in ("lwfc_gw", "lwfc_cell", "lwfc_traffic", "lwfc_statusd"))
+        cases = (
+            # a new connection: lwfc_gw writes ESTOP to lwfc_statusd's control file
+            (gw, '{ int ctl = ::open("/dev/lwfc/control", O_WRONLY); if (ctl != -1) { ::write(ctl, "ESTOP\\n", 6); ::close(ctl); } }',
+             (gw + " calls open 1 time(s)", gw + " names the path /dev/lwfc/control")),
+            # a new connection to lwfc_traffic by the path of its name, once literal and once built from literals
+            (gw, '{ int s = ::open("/dev/name/local/lwfc_traffic", O_RDWR); if (s != -1) ::close(s); }',
+             (gw + " names the path /dev/name/local/lwfc_traffic",)),
+            (gw, 'std::string p = std::string("/dev/name/local/") + "lwfc_" "traffic"; std::FILE* f = std::fopen(p.c_str(), "w");',
+             (gw + " calls fopen 1 time(s)", gw + " names the path /dev/name/local/ ")),
+            # abilities the policy does not grant: io, priority, pgrp, network/privport, spawn
+            (cell, "ThreadCtl(_NTO_TCTL_IO, 0);", (cell + " calls ThreadCtl 1 time(s)",)),
+            (traffic, "{ sched_param sp{}; sp.sched_priority = 70; sched_setscheduler(0, SCHED_RR, &sp); }",
+             (traffic + " calls sched_setscheduler 1 time(s)",)),
+            (gw, "setpgid(0, 0);", (gw + " calls setpgid 1 time(s)",)),
+            (gw, "{ int s2 = socket(AF_INET, SOCK_DGRAM, 0); sockaddr_in a2{}; a2.sin_port = htons(80); "
+                 "bind(s2, reinterpret_cast<sockaddr*>(&a2), sizeof a2); }",
+             (gw + " calls bind 2 time(s)", gw + " calls socket 2 time(s)")),
+            (statusd, 'std::system("echo ESTOP > /dev/lwfc/control");',
+             (statusd + " calls system 1 time(s)", statusd + " has 7 literal(s)")),
+            # a connection by ID to another process, and a file stream
+            (gw, "int coid = ConnectAttach_r(0, 1, 1, 0, 0);", (gw + " calls ConnectAttach_r 1 time(s)",)),
+            (gw, 'std::ofstream out("/tmp/x");', (gw + " calls fstream 1 time(s)", gw + " names the path /tmp/x ")),
+        )
+        for path, inserted, expected in cases:
+            with self.subTest(change=inserted):
+                sources = dict(c.sources)
+                sources[path] = self.swap(sources[path], anchor, "    " + inserted + "\n" + anchor)
+                found = inventory_problems(sources)
+                for text in expected:
+                    self.assertTrue(any(text in f for f in found), (text, found))
+        # A comment, a declaration and a member call are no calls; a string is no path unless it names one.
+        sources = dict(c.sources)
+        sources[gw] = self.swap(sources[gw], anchor, '    // ThreadCtl(_NTO_TCTL_IO, 0); ::open("/dev/lwfc/control")\n'
+                                '    int spawnv(int); parent.open(1); /* kill(1, 9); */ const char* m = "bind(";\n' + anchor)
+        self.assertEqual(inventory_problems(sources), [])
 
 
 @unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
