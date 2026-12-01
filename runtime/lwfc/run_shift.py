@@ -637,6 +637,16 @@ def run(args):
     if fault and Path(shift_path).resolve() != (ROOT / fault["base_shift"]).resolve():
         raise SystemExit("run_shift: fault case %s runs on %s" % (fault["id"], fault["base_shift"]))
     shift = load_shift(shift_path, model)
+    # Every host time of a run (frame receipts, plant steps, leases, fault actions) comes from time.monotonic_ns().
+    # CPython before 3.13 implements it on Windows with GetTickCount64, which advances in 15.625 ms steps: the first
+    # registered batch of 2026-12-01 ran that way, its host times are quantized to those ticks, and its gw-kill verdict
+    # failed on a timestamp tie (results/lwfc/README.md). Guest runs therefore need a clock of 1 ms or better.
+    clock = time.get_clock_info("monotonic")
+    host_clock = dict(implementation=clock.implementation, resolution_s=clock.resolution, python=sys.version.split()[0])
+    if not args.stand_in and clock.resolution > 0.001 and not args.allow_coarse_clock:
+        raise SystemExit("run_shift: the host monotonic clock (%s) advances in %.3f ms steps; guest runs need 1 ms or better "
+                         "(CPython before 3.13 on Windows uses GetTickCount64: run with 3.13 or later)"
+                         % (clock.implementation, clock.resolution * 1000))
     if fault and args.stand_in and fault["host_stand_in"].startswith("not_applicable"):
         raise SystemExit("run_shift: fault case %s is not applicable to the host stand-in: %s" % (fault["id"], fault["host_stand_in"]))
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dt%H%M%Sz")
@@ -663,6 +673,7 @@ def run(args):
                    purpose="host stand-in development run" if args.stand_in else "guest development pilot (not registered evidence)"
                    if args.pilot else "registered guest run",
                    motion="host kinematic plant (runtime/lwfc/plant.py), real time; not physics",
+                   host_clock=host_clock,
                    shift=dict(path=Path(shift_path).resolve().relative_to(ROOT).as_posix(), id=shift["id"], sha256=sha256(shift_path),
                               duration_s=duration_s, registered_duration_s=shift["duration_s"]),
                    fault=dict(id=fault["id"], faults_sha256=fault["faults_sha256"]) if fault else None,
@@ -755,6 +766,9 @@ def main():
     parser.add_argument("--clean-guest", action="store_true", help="remove /tmp/lwfc-<run>/ from the guest after its files are fetched")
     parser.add_argument("--duration-s", type=float, help="run shorter than registered (development only; recorded in run.json)")
     parser.add_argument("--no-check", action="store_true")
+    parser.add_argument("--allow-coarse-clock", action="store_true",
+                        help="run on the guest even if the host monotonic clock is coarser than 1 ms (development only; "
+                             "the clock is recorded in run.json host_clock)")
     args = parser.parse_args()
     try:
         sys.exit(run(args))
