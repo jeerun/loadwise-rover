@@ -9,9 +9,13 @@ owner configuration is read, and the only address is a documentation address (TE
 The tests cover a whole session end to end: the plan's eleven steps, the order and clock of its records, redaction of
 address-like and e-mail-like strings, kills of the session's own processes only, removal of the guest folder, the
 slog2 filter, the journal and the receipt with SHA256SUMS. They also cover the refusals: a wrong ELF digest, a reused
-session folder, a script command outside the reviewed list, another LWFC process on the guest, and a round trip that
-changes an ELF. Further tests run the policy-guest variant, the page exporter and, when LWFC_CHROME names Chrome and
-node 22 or later is on PATH, the browser check.
+session folder, a session id or script command outside the reviewed list, another LWFC process on the guest, a round
+trip that changes an ELF, and an owner configuration of the protected evidence guest or outside the development
+guest's folder. Failure scenarios cover a stop that pidin never confirms, a foreign LWFC process at the stop, a
+supervisor that ended before step 10, an existing guest folder, a child that pidin does not list or that the runner's
+pid filter does not count, Ctrl+C after the start, and the SSH client's own failure messages, which are never
+recorded. Further tests run the policy-guest variant, the page exporter and, when LWFC_CHROME names Chrome and node 22
+or later is on PATH, the browser check.
 
   python -m unittest discover -s tests -p test_lwfc_demo_terminal.py -v
 """

@@ -293,8 +293,8 @@ def check_location(owner_config, guest_class, files=None):
     for what, path in [("owner configuration", owner_config)] + sorted((files or {}).items()):
         name = protected_name(path)
         if name:
-            raise Refused("the %s lies in a folder named %s, the guest that holds the native and registered evidence "
-                          "(runtime/scout_image.py protects it too): a demonstration session never touches that guest"
+            raise Refused("the %s's path names %s, the guest that holds the native and registered evidence "
+                          "(runtime/scout_image.py refuses it too): a demonstration session never touches that guest"
                           % (what, name))
 
     def inside(path):
@@ -924,8 +924,8 @@ class Demo:
                      "which a boot does not clean (var/tmp/keep_files)"
                      % (self.remote, "removed at the end" if after["remote_dir_removed"] else "NOT removed"))
         pids = sorted(self.own_pids()) if self.super is not None else []
-        slog2 = ("slogger2 keeps the lwfc.<pid> buffer sets of the session's processes (pids %s) after they exit "
-                 "(run_shift.slog2_for_run); this tool removes none" % ", ".join(map(str, pids)) if pids else
+        slog2 = ("slogger2 keeps any lwfc.<pid> buffer set that the session's processes (pids %s) opened after they "
+                 "exit (run_shift.slog2_for_run); this tool removes none" % ", ".join(map(str, pids)) if pids else
                  "none: no LWFC process of the session started")
         return dict(data_partition=files, slog2_buffer_sets=slog2,
                     not_inspected="the guest's own records of the SSH logins, if it keeps any")
