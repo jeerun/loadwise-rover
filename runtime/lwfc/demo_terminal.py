@@ -30,9 +30,9 @@ g2-policy-dev.json is the variant for the policy development guest. It adds opti
 listing of security types, and probes that the pushed policy is expected to refuse. Every shell command of a script
 must be one of the reviewed forms below (FIXED_COMMANDS, PROBE_COMMANDS). kill, rm and slog2info are issued only by
 this tool, with pids it read from lwfc_super's own lines. It never runs uname -n, hostname, ifconfig, a network
-listing, pidin fds or run_shift.py. It kills only its own processes (lwfc_super and the children its SPAWN lines name,
-each confirmed in pidin). After a failure, too, it stops what it started, removes the /tmp folder it created and
-closes its SSH sessions.
+listing, pidin fds or run_shift.py. It signals only its own processes: lwfc_super only while its SSH stream is open,
+and a child its SPAWN lines name only once pidin lists it. After a failure, too, it stops what it started, removes the
+/tmp folder it created and closes its SSH sessions.
 
 Clocks are kept apart. host_ns is time.perf_counter_ns() minus its value at the session start: one fine monotonic
 host clock for every record. (guest.Stream stamps with time.monotonic_ns, which CPython before 3.13 implements on
@@ -713,6 +713,17 @@ class Demo:
                         new_pid=self.sup.latest(role) if self.sup.latest(role) != pid else None)
 
     def stop_super(self, step_id, wait_s):
+        """TERM to lwfc_super (the pid of its START line), then wait for its END and the end of its stream. The pid is
+        signalled only while that stream is open: an ended stream means the process is gone, and its pid is never
+        signalled again. Returns (the kill's exit, or None when nothing was sent; END of that pid seen)."""
+        self.sup.pump(lambda s: s.eof, 0)
+        if self.sup.eof:
+            ended = self.sup.end_pid == self.super_pid
+            self.session.note("lwfc_super's stream had already ended (%s); pid %d is not signalled"
+                              % ("after its END line" if ended else "without an END line", self.super_pid))
+            self.close_super()
+            self.stopped = True
+            return None, ended
         r = self.ensure_shell().run("kill %d" % self.super_pid, step=step_id)
         self.killed.append(dict(role=contract.SUPER, pid=self.super_pid, signal="TERM", exit=r.get("exit"), step=step_id))
         ended = self.sup.pump(lambda s: s.eof, wait_s) and self.sup.end_pid == self.super_pid
@@ -795,8 +806,7 @@ class Demo:
         notes = []
         if self.sup is not None:
             self.sup.pump(lambda s: s.eof, 0)
-        # Signal lwfc_super only while its stream is open: an ended stream means the process is gone, and its pid is
-        # never signalled again.
+        # lwfc_super is signalled only while its stream is open (stop_super checks that again).
         if self.super is not None and not self.stopped and self.super_pid and not self.sup.eof:
             notes.append("lwfc_super stopped by the cleanup")
             try:
@@ -1018,8 +1028,9 @@ def record(g, script, script_raw, script_path, *, bundle, plan_path, out_root, s
                            spawned=[dict(role=r, pid=p) for r, p in demo.sup.spawns] if demo.sup else [],
                            killed=demo.killed, session_pids_left_after_stop=demo.left_after_stop,
                            stop_confirmed_in_pidin=demo.stop_verified,
-                           kill_rule="only lwfc_super (pid from its START line) and the children its SPAWN lines name, "
-                                     "each confirmed in pidin before kill -9"),
+                           kill_rule="lwfc_super (pid from its START line) only while its stream is open; a child its "
+                                     "SPAWN lines name only once pidin lists that pid under its name; after the stop, "
+                                     "kill -9 for a pid of the session that pidin still lists; nothing else"),
             remote_dir_created=after["remote_dir_created"], remote_dir_removed=after["remote_dir_removed"],
             cleanup_notes=after["notes"], slog2=demo.slog2, guest_files=demo.guest_files, guest_residue=demo.residue(after))
         files = {p.name: guest.sha256(p) for p in sorted(out.iterdir()) if p.is_file()}
@@ -1072,7 +1083,7 @@ def dry_run(script, script_raw, script_path, bundle, plan_path):
         elif kind == "kill_child":
             lines = [("shell", "kill -9 <pid of %s from lwfc_super's SPAWN line, confirmed in pidin>" % step["role"])]
         elif kind == "stop_super":
-            lines = [("shell", "kill <pid of lwfc_super from its START line>"),
+            lines = [("shell", "kill <pid of lwfc_super from its START line>    (only while its stream is open)"),
                      ("shell", PIDIN + "    (must answer and print no lwfc_ line)")]
         elif kind == "fetch":
             lines = [("shell", "slog2info    (output not shown; this session's lwfc.<pid> lines kept)"),

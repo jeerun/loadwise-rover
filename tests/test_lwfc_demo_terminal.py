@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -467,6 +468,37 @@ class Refusals(unittest.TestCase):
         self.assertFalse(any(e["command"].startswith("kill") and e["command"].endswith(" 777") for e in stand_in_log(state)))
         notes = [x["text"] for x in records(self.base / "demo/g2-standin") if x["stream"] == "note"]
         self.assertTrue(any("did not start (pid 777); they are left alone" in t for t in notes), notes)
+
+    def test_an_ended_supervisor_is_never_signalled_again(self):
+        bundle, plan, state = fixture(self.base)
+        session = self.base / "demo/g2-standin/session.jsonl"
+        calls = []
+
+        def end_it_after_step_9(seconds):  # record()'s pause between steps
+            calls.append(seconds)
+            if len(calls) != 9:
+                return
+            pid = int(sorted(state.glob("alive-*"))[0].name.split("-")[1])
+            (state / "signals" / ("%d-TERM.sig" % pid)).write_text("{}", encoding="utf-8")  # it ends, as at --duration-s
+            deadline = time.monotonic() + 30
+            while "lwfc_super: the SSH stream ended" not in session.read_text(encoding="utf-8"):
+                self.assertLess(time.monotonic(), deadline, "the stand-in supervisor did not end")
+                time.sleep(0.02)
+
+        r = record(self.base, bundle, plan, state, pause_s=0.01, sleep=end_it_after_step_9)
+        procs = r["processes"]
+        door = next(k["pid"] for k in procs["killed"] if k["role"] == "lwfc_cell.door_f")
+        self.assertEqual([e["command"] for e in stand_in_log(state) if e["command"].startswith("kill")],
+                         ["kill -9 %d" % door], "the ended lwfc_super was signalled")
+        self.assertEqual([k["signal"] for k in procs["killed"]], ["KILL"])
+        stop = next(s for s in r["steps"] if s["id"] == "10")
+        self.assertFalse(stop["ok"])
+        self.assertEqual((stop["detail"]["kill_exit"], stop["detail"]["end_seen"]), (None, True))
+        self.assertTrue(procs["stop_confirmed_in_pidin"])
+        self.assertEqual(r["status"], "completed_with_failures")
+        notes = [x["text"] for x in records(self.base / "demo/g2-standin") if x["stream"] == "note"]
+        self.assertIn("# lwfc_super's stream had already ended (after its END line); pid %d is not signalled"
+                      % procs["super_pid"], notes)
 
     def test_a_child_left_after_the_stop_gets_kill_9_and_is_reported(self):
         bundle, plan, state = fixture(self.base)
