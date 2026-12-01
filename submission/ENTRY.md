@@ -1,6 +1,70 @@
 # LoadWise Rover
 
-[Drive the factory online](https://loadwise-factory-drive.biggersole5.chatgpt.site)
+**Tagline.** A supervised set of QNX 8.0 processes runs a simulated factory. It decides every vehicle move and machine command, and the shift still completes when one of its processes is killed, stalled or sent forged frames.
+
+**Category.** Robotics & Medical.
+
+## A supervised QNX 8.0 process set runs the factory
+
+LoadWise Factory Control (LWFC) runs the Transfer Court factory: five vehicles, the Shipping F door, the West lift and the Production B conveyor. Five QNX programs run as seven processes on a QNX 8.0.0 guest. `lwfc_super` (SCHED_RR 30) spawns and supervises:
+
+- `lwfc_traffic` (22), which handles orders, routes, zone leases, interlocks and ESTOP;
+- three `lwfc_cell` interlock processes (20, 20 and 18);
+- the UDP gateway `lwfc_gw` (15);
+- the `/dev/lwfc` resource manager `lwfc_statusd` (10).
+
+The Windows host runs a kinematic plant that moves the vehicles and machines only while the guest's leases last. A separate checker judges each run from records kept on the host and replays the guest's journal bit for bit.
+
+### Registered results, December 1, 2026
+
+The plan, both shifts, the fault matrix and the five QNX executables were registered at 12:02:11 UTC, before the first registered run ([plan](../results/lwfc/plan.json)). **In the headline batch (12:42–13:16 UTC), all 9 registered runs passed.** They were a 600 s shift with 12 of 12 orders and an ESTOP, and eight fault cases that each completed 4 of 4 orders. An earlier registered batch (12:03–12:37 UTC) passed 8 of 9. Its gateway-kill run failed the 500 ms lease-expiry limit, with 894 ms counted, because the runner's 15.625 ms host clock gave the new gateway's first replies the same timestamp as its READY. That FAIL stays recorded, and the repeat used a 100 ns clock. [Full registered report, both batches](../results/lwfc/README.md)
+
+| Event on the QNX guest | Batch 2, measured on the host clock | Limit |
+| --- | --- | --- |
+| ESTOP written into `/dev/lwfc/control` during the 600 s shift | fleet at rest within 699.1 ms; 12 of 12 orders done | 1,500 ms |
+| `kill -9` of the door cell during a crossing request | door commands resumed, longest gap 700.4 ms; respawned, DEATH to READY 586 ms on the guest clock | 3,000 ms |
+| `kill -9` of the door cell with a vehicle on the gate | the crossing completed; longest door command gap 701.5 ms | 3,000 ms |
+| SIGSTOP of `lwfc_traffic` for 2 s | fleet at rest within 686.1 ms; moving again 280.3 ms after SIGCONT | 1,500 ms; 10,000 ms |
+| `kill -9` of `lwfc_traffic` | fleet at rest within 1,088.0 ms; 2,539 journal lines recovered, both incarnations replayed bit for bit; moving again after 1,385.9 ms | 2,500 ms; 15,000 ms |
+| `kill -9` of `lwfc_gw` | every host lease expired 291.6 ms after the kill; re-paired after 610.7 ms | 500 ms; 5,000 ms |
+| one vehicle's observations stop for 1 s | that vehicle at rest within 400 ms; no other vehicle held as stale | 1,000 ms |
+| an obstruction while the door closes | door reopened after 82.1 ms; closed again 3,082.2 ms after it cleared | 400 ms; at least 2,900 ms |
+| 7 forged frames, including a second UDP socket | 0 replies | 0 |
+
+Across all 18 registered runs, 88 of 88 orders were done. The checker found 0 lease, permit, interlock or separation violations, and 402,383 journal lines replayed with 0 mismatches. The host's CPU load, recorded once a second, had a median of 3.08–4.83 %. The guest's `pidin info` reads QNX 8.0.0, 2 processors and 1,023 MB.
+
+**Limits.** The QNX guest is a VirtualBox virtual machine. The vehicles and machines are a host kinematic model, not physics. There is one factory site, and nothing ran on hardware or is certified.
+
+### Try it offline
+
+1. Open [Fleet-Orders.html](Fleet-Orders.html), the factory control room. Select a vehicle and dispatch it on the factory map. The page replays recorded QNX route decisions and schedules vehicle motion in the browser.
+2. From there, **What QNX controls** opens [QNX-Coverage.html](QNX-Coverage.html). It lists every responsibility QNX holds across the recorded studies, with its decision and the digests of its records.
+3. Open [Factory-Control.html](Factory-Control.html) for LWFC itself. It shows the Transfer Court map with the plant's recorded poses and every `lwfc_traffic` journal decision, verbatim, with its pid and guest `CLOCK_MONOTONIC`. It also shows the cell states, the supervisor events and the run's own `/dev/lwfc`, `pidin` and `slog2info` output. It replays the development pilot dev-504ed3 of November 28 (build D), not a registered run. The raw files of the registered runs are in [results/lwfc](../results/lwfc/README.md).
+
+### Evidence of QNX use: LWFC
+
+- **Supervision.** [`runtime/lwfc/lwfc_super.cpp`](../runtime/lwfc/lwfc_super.cpp) starts each process with `posix_spawn` at an explicit SCHED_RR priority. It learns of each death from `procmgr_event_notify(PROCMGR_EVENT_PROCESS_DEATH)`, with an event registered by `MsgRegisterEvent`, and reaps it with `waitpid`. It respawns after 0.5, 1 and 2 s, and latches OUT_OF_SERVICE after 3 deaths in 60 s.
+- **Message passing.** [`lwfc_traffic.cpp`](../runtime/lwfc/lwfc_traffic.cpp) and [`lwfc_cell.cpp`](../runtime/lwfc/lwfc_cell.cpp) attach their names with `name_attach` on `_NTO_CHF_FIXED_PRIORITY` channels and serve requests with `MsgReceive` and `MsgReply`. Every `MsgSend` from [`lwfc_gw.cpp`](../runtime/lwfc/lwfc_gw.cpp), the cells and [`lwfc_statusd.cpp`](../runtime/lwfc/lwfc_statusd.cpp) is bounded by `TimerTimeout`. The services accept requests only from the pids that `lwfc_super`'s roster names.
+- **Timers.** `SIGEV_PULSE` timers on `CLOCK_MONOTONIC` run every 50 ms for traffic and every 20 ms for the cells, with `ClockCycles()` period statistics.
+- **Resource manager.** `lwfc_statusd.cpp` attaches `/dev/lwfc/fleet`, `cells`, `orders` and `control` with `resmgr_attach`. Orders, ESTOP and RESUME are written into `/dev/lwfc/control` from a guest shell.
+- **Logging, privileges and durability.** [`include/lwfc/qnx/qnx.hpp`](../include/lwfc/qnx/qnx.hpp) registers slog2 buffers (`slog2_register`, `slog2f`) and locks abilities with `procmgr_ability`. `lwfc_traffic` writes each journal record before the reply it covers, and calls `fdatasync()` on a batch with a W record first.
+- **Build.** `python runtime/lwfc/build_lwfc.py --qnx-target gcc_ntox86_64` uses the QNX SDP 8.0 `q++` (gcc 12.2.0); it gave no warnings and two identical builds. The registered ELF digests are in [`plan.json`](../results/lwfc/plan.json) and in each run's [`qnx-build.json`](../results/lwfc/shift-a-20261201t124203z/controller/qnx-build.json).
+- **Output on QNX, in every run folder.** From the headline shift-a run:
+  - [`pidin-info.txt`](../results/lwfc/shift-a-20261201t124203z/controller/pidin-info.txt);
+  - [`/dev/lwfc` and `pidin` snapshots](../results/lwfc/shift-a-20261201t124203z/controller/snapshot-t132500.txt), this one taken during the ESTOP;
+  - [`slog2info.txt`](../results/lwfc/shift-a-20261201t124203z/controller/slog2info.txt);
+  - [`super.ndjson`](../results/lwfc/shift-a-20261201t124203z/controller/super.ndjson), with the supervisor's SPAWN, DEATH, READY and STATS lines on the guest clock;
+  - the [journal](../results/lwfc/shift-a-20261201t124203z/controller/guest/traffic.journal.gz) fetched from the guest.
+
+  The checker's verdict is in [`check.json`](../results/lwfc/shift-a-20261201t124203z/check.json).
+- **Host-side tests (host, simulated time, not QNX evidence).** The registered build's core passed 18,322 of 18,322 core checks and 203 of 203 process-logic checks. A liveness campaign of 26,000 simulated order streams had 0 failed and 0 unsafe streams; 681 streams with an uncleared lease breach ended documented. The `release/rc1` core fails 61 of the 18,322 checks. [LWFC design, rules and tests](../runtime/lwfc/README.md)
+
+The project's other QNX work, including the motion governor, the two-carrier aisle arbiter and the scout, is in the two sections below.
+
+<details>
+<summary>Earlier entry text (edition of November 25, current until December 1)</summary>
+
+[Drive the factory online](https://loadwise-factory-drive.biggersole5.chatgpt.site) (the hosted November 27 edition, now stale)
 
 Judges can assign loads to five simulated factory vehicles, choose receiving stations and inspect what each robot does at the handoff. For heavy freight, follow a 120 kg pallet between two side bays on the factory floor. Select the occupied doorway and inspect the QNX decision, the braking response and the resumed delivery. Each workcell identifies its own recording and physical scope. [Interactive judge entry](Factory-Photographs.html) · [Follow the pallet](Ground-Freight.html)
 
@@ -32,6 +96,8 @@ Our C++ motion governor runs on QNX OS 8.0.0 x86-64. It receives a fresh state a
 The starting project contained a portable C++ braking governor and a one-dimensional simulation. During the submission period the team built the native motion service, vehicle and station physics, two-carrier aisle arbiter, fault and recovery experiments, and offline reviewer desk. The three-policy delivery comparison uses known, secured cargo on level ground. The packing experiment tests one registered 12 mm cover and a 60 mm change in floor height. All vehicle outcomes come from simulation. [Current source and evidence](../README.md) · [Original starter contract](../docs/STARTER_CONTRACT.md) · [Native reproduction](../docs/ENDURANCE_NATIVE.md) · [Source and asset licenses](../docs/ASSETS.md)
 
 The team owner supplies the final public repository and YouTube links at release. The current cut, captions, source receipt and second-machine checks are available for review. [Film source receipt](../results/endurance-film/receipt.json) · [Reviewer walkthrough](REVIEW.md)
+
+</details>
 
 <details>
 <summary>Historical submission notes · previous chassis, native diagnostics and GuardianLab evidence</summary>
