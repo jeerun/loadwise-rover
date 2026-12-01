@@ -382,6 +382,10 @@ jobs:
           # release/rc2 8a62ad5. A byte-exact copy of that commit's portable core is kept in
           # results/lwfc/replay-cores/8a62ad5, so the replay tool built against it replays their journals with the
           # provenance the checker requires, whatever later changes include/lwfc/.
+          # registered-runs.sha256 lists every file of the 18 folders, run.json included (no other digest covers it).
+          # It was written on 2026-12-01 after the runs, from the folders as committed in ab3e4a3 (batch 1) and 89d5fc9
+          # (batch 2); those commits, not this list, record when the files were made.
+          (cd results/lwfc && sha256sum --check --quiet registered-runs.sha256)
           python runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/8a62ad5
           # Each run is checked on a copy under build/ci-lwfc-registered (check_lwfc.py writes check.json into the
           # folder it checks; the script fails if a retained file changes). A registered run must reproduce its

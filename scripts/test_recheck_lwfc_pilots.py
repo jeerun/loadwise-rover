@@ -415,6 +415,25 @@ class MainRegistered(unittest.TestCase):
         self.assertIn("NEGATIVE FAIL run-1: 1 of 1 tampered copies rejected; registration cases missing: "
                       + ", ".join(recheck.REGISTRATION_NEGATIVES), out)
 
+    def test_tampered_copy_that_is_not_rejected_fails(self):
+        self.cases[0] = dict(self.cases[0], ok=False, failed_checks=[])
+        code, out = self.main("run-1", "--negative", "run-1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEGATIVE FAIL run-1: 2 of 3 tampered copies rejected", out)
+        self.assertIn("1 negative sets, 1 failed", out)
+
+    def test_negative_set_without_cases_fails(self):
+        self.cases = []
+        code, out = self.main("run-1", "--negative", "run-1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEGATIVE FAIL run-1: 0 of 0 tampered copies rejected", out)
+
+    def test_negative_run_that_was_not_rechecked_fails(self):
+        code, out = self.main("run-1", "--negative", "run-2")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEGATIVE FAIL run-2: re-check it first (name it among the runs)", out)
+        self.assertIn("1 failed", out)
+
     def test_retained_file_changed_during_the_recheck_fails(self):
         """The overwritten check.json then equals the re-check, so the run itself is accepted: only the comparison
         of the retained folder's digests before and after catches it."""
