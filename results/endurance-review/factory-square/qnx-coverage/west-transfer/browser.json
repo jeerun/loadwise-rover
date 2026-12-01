@@ -1,12 +1,12 @@
 {
   "schema": "loadwise-qnx-coverage-browser/1",
   "source": "submission/QNX-Coverage.html",
-  "page_sha256": "b840c0d065a8aeded1f7c2a310b2643eafbcea5385930ff22fd1dcf7d8743a60",
+  "page_sha256": "6d27e4d758aaaaf05bb6a42b4e5a21dc264bde657f051f699faf60bc7b2b9522",
   "fleet_sha256": "8a48f5feae3eabb6baeee75c2d9f847d16e4fad77c4b3b75058b85af930b66c7",
   "images": {
-    "desktop.jpg": "53b21b341e519d895bc7b62f9f93c7dec5753e3e3a94a3518d50f440247e4b89",
+    "desktop.jpg": "579fdd0a8dc0e2965080e453ba1d5067723943c4dcdf22568b123daaa3e021e8",
     "desktop-west-transfer.jpg": "b52a61821f8e79d2f636fe0c7c79920851cae7e32f707394ac1b2d5ccbddd63b",
-    "phone.jpg": "766b25d88ef8037e897b057965b06f78c8fe42fb435d4f9d578b0fe7c54fe521",
+    "phone.jpg": "40752c9e46dcb75c14a5f3ff639e96ac84f06b7940efea801d3b1d55036ebeb9",
     "phone-west-transfer.jpg": "9f8b0800709827465d513fd9f50afad5a677380fafdbb40bb90a1b2d6dceda8c"
   },
   "views": {
@@ -15,6 +15,7 @@
       "height": 900,
       "fits": true,
       "opened_groups": [
+        "factory-control",
         "dispatch",
         "handling",
         "rail",
@@ -24,6 +25,12 @@
       "evidence_open": true,
       "arrived_from_fleet": true,
       "replay_loaded": true,
+      "factory_control": {
+        "href": "Factory-Control.html#incident",
+        "run": "shift-a-20261201t124203z",
+        "paused_at_first_incident": true,
+        "page_sha256": "66cb7d3228d4a40645c72fc6857aa2caa85fb33ba01e54f34ea7baf82d1dee2f"
+      },
       "shipping_pick": {
         "placed_run": "shipping-pick-c417f4a540e510ea",
         "held_run": "shipping-pick-232b1ddf5e46cb05",
@@ -199,6 +206,7 @@
       "height": 844,
       "fits": true,
       "opened_groups": [
+        "factory-control",
         "dispatch",
         "handling",
         "rail",
@@ -208,6 +216,12 @@
       "evidence_open": true,
       "arrived_from_fleet": true,
       "replay_loaded": true,
+      "factory_control": {
+        "href": "Factory-Control.html#incident",
+        "run": "shift-a-20261201t124203z",
+        "paused_at_first_incident": true,
+        "page_sha256": "66cb7d3228d4a40645c72fc6857aa2caa85fb33ba01e54f34ea7baf82d1dee2f"
+      },
       "shipping_pick": {
         "placed_run": "shipping-pick-c417f4a540e510ea",
         "held_run": "shipping-pick-232b1ddf5e46cb05",
@@ -381,6 +395,7 @@
   },
   "browser": "Chrome/158.0.8127.38",
   "groups": [
+    "factory-control",
     "dispatch",
     "handling",
     "rail",
@@ -388,6 +403,16 @@
     "platform"
   ],
   "items": [
+    {
+      "id": "lwfc-shift",
+      "group": "factory-control",
+      "measurement": "In registered run shift-a-20261201t124203z the independent checker recorded PASS: 12 of 12 orders done, minimum disc gap 0.2742 m, fleet at rest 699.092 ms after the ESTOP was sent. Every registered run: Batch 1 (12:03 to 12:37 UTC, runner clock not recorded): 8 of 9 runs PASS; gw-kill FAIL: leases_expire_within_ms measured 894 ms against a 500 ms limit, with 5 replies counted between the kill and the new process's READY (cause: a host-timestamp tie on batch 1's coarse runner clock: replies after the new lwfc_gw's READY carried READY's timestamp). Batch 2 (12:42 to 13:16 UTC, runner clock QueryPerformanceCounter(), 1e-07 s resolution): 9 of 9 runs PASS.",
+      "sources": [
+        "results/lwfc/shift-a-20261201t124203z/check.json",
+        "runtime/lwfc/README.md",
+        "results/lwfc/shift-a-20261201t124203z/run.json"
+      ]
+    },
     {
       "id": "factory-routes",
       "group": "dispatch",
@@ -704,6 +729,9 @@
     }
   ],
   "sources": {
+    "results/lwfc/shift-a-20261201t124203z/check.json": "24f80762604a97e2c695f7dbc4b1773184401506d3138c34f5f17436dd20591e",
+    "runtime/lwfc/README.md": "5b429526cc492d406e2d3b2864e07327d10eb4096608bf8e56f59d3a2c985fd9",
+    "results/lwfc/shift-a-20261201t124203z/run.json": "98c781ee353ae8b0164076f9b6c6d248eabcd47a6e269fa7a5f52f1580380e8b",
     "results/endurance-v2/square-dispatch/report.json": "9dd112c22804819235c79902b4e9786796244881d22688c553b0365767981888",
     "results/endurance-v2/square-dispatch/README.md": "ed356192b6860a434e110b42b9cdad439eda8c6263496ad5683badb3913ad7b5",
     "results/endurance-v2/square-dispatch-live/receipt.json": "eb492233fae339c2683c207018e6f82f68fb4d3ec12c094342acf22748f3e0f6",

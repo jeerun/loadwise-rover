@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
-import {pathToFileURL} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {until,withBrowser} from "./chromium.mjs";
 import {publicSquareIdentity} from "./public_square_identity.mjs";
@@ -269,9 +269,12 @@ if(checking){
         await activate("#item-lwfc-shift a.replay");
         await until(()=>evaluate("!!window.factoryControl&&document.readyState==='complete'").catch(()=>false),"LWFC replay");
         const fc=await evaluate("({run:factoryControl.run,paused_at_first_incident:!factoryControl.playing&&factoryControl.now===factoryControl.incidents[0]})");
-        const {frameTree:{frame}}=await cdp("Page.getResourceTree");
-        const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
-        const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
+        // Chrome keeps no resource content for this document, so read the bytes it opened: the file itself offline,
+        // a fresh fetch of the same address on a served site.
+        const opened=(await evaluate("location.href")).split("#")[0];
+        const bytes=opened.startsWith("file:")?await readFile(fileURLToPath(opened))
+          :Buffer.from(await evaluate("fetch(location.href.split('#')[0],{cache:'no-store'}).then(r=>r.text())"),"utf8");
+        const linked=await publicSquareIdentity(bytes);
         r.views[label].factory_control={href,...fc,page_sha256:linked.application_html_sha256};
       }
       if(hasShippingPick){
@@ -292,9 +295,10 @@ if(checking){
         await cdp("Page.navigate",{url:target});
         await until(()=>evaluate("!!document.querySelector('#item-shipping-forklift a.replay')"),"wheeled forklift responsibility");
         await activate("#item-shipping-forklift a.replay");
+        // While the large page is still being parsed its data block can be incomplete: not ready yet, not a failure.
         await until(()=>evaluate(`(()=>{const source=document.querySelector('#data[type="application/json"]');
           return location.pathname.replace(/\\.html$/, '').endsWith('/Shipping-Forklift') &&
-            source && JSON.parse(source.textContent).schema==='loadwise-mobile-shipping-player/2';})()`),"registered forklift trials");
+            source && JSON.parse(source.textContent).schema==='loadwise-mobile-shipping-player/2';})()`).catch(()=>false),"registered forklift trials");
         const {frameTree:{frame}}=await cdp("Page.getResourceTree");
         const doc=await cdp("Page.getResourceContent",{frameId:frame.id,url:frame.url});
         const linked=await publicSquareIdentity(Buffer.from(doc.content,doc.base64Encoded?"base64":"utf8"));
