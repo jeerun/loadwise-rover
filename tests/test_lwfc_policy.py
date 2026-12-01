@@ -1,0 +1,663 @@
+"""The LWFC security policy floor (runtime/lwfc/policy) against the unchanged sources of the LWFC process set.
+
+Host test, standard library only:
+
+  python -m unittest discover -s tests -p test_lwfc_policy.py -v
+
+The policy was designed and compiled on the host; it was never pushed to a guest, and enforcement was not tested.
+This test checks the policy text, not enforcement. It reads the C++ sources without changing them (include/lwfc/qnx,
+include/lwfc/site*, runtime/lwfc/lwfc_*.cpp): the spawn table, the names given to name_attach() and name_open(), the
+clients that MsgSend through qnx::Client, the /dev/lwfc paths of resmgr_attach(), the channel flags, the scheduling
+priorities and the procmgr_ability() calls. From them it builds the IPC graph, the path attaches and the abilities
+of every process, and it fails when a policy rule has no counterpart in the code or when a connection, attach or
+ability of the code has no rule. The negative cases tamper with in-memory copies of the policy text and require the
+check to name each change.
+
+Two parts need more than the sources:
+  * results/lwfc-policy/ (the compile receipt and the README) is outside the sparse checkout of CI's core job, so
+    those checks are skipped where the folder is absent;
+  * the compile check needs the QNX SDP 8.0 secpolcompile and its licence; it is skipped where the tool is absent
+    (GitHub CI has no SDP) and compiles every variant twice, comparing the outputs with each other and the receipt.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from runtime.lwfc import contract  # noqa: E402
+from runtime.lwfc.policy import compile_policy  # noqa: E402
+
+POLICY = ROOT / "runtime" / "lwfc" / "policy"
+STUDY = ROOT / "results" / "lwfc-policy"
+QNX_HEADERS = ("gateway", "journal_file", "msg", "period", "qnx", "services", "supervision")
+NAME_PREFIX = "/dev/name/local/"  # where name_attach() registers a name (QNX 8.0 name_attach() reference)
+SINGLE_TYPE = "lwfc_t"
+DEFAULT = "default"
+# QNX 8.0 abilities page: priorities above the unprivileged maximum (usually 63, procnto -P) need the priority ability.
+UNPRIVILEGED_PRIORITY_MAX = 63
+# io-sock: binding a port below 1024 needs its network/privport ability.
+FIRST_UNPRIVILEGED_PORT = 1024
+GRAPH_BEGIN = "<!-- ipc-graph:begin -->"
+GRAPH_END = "<!-- ipc-graph:end -->"
+
+
+def source(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def body(text, signature):
+    """The { } block that follows signature."""
+    start = text.index(signature)
+    depth, i = 0, text.index("{", start)
+    for j in range(i, len(text)):
+        depth += {"{": 1, "}": -1}.get(text[j], 0)
+        if depth == 0:
+            return text[i:j + 1]
+    raise ValueError("unbalanced " + signature)
+
+
+def need(condition, message):
+    if not condition:
+        raise AssertionError("the LWFC sources changed in a way this test cannot read: " + message)
+
+
+def role_type(role):
+    """lwfc_cell.door_f -> lwfc_cell_door_f_t (the policy's type for a process role)."""
+    return role.replace(".", "_") + "_t"
+
+
+def derive_name(role):
+    """lwfc_cell.door_f -> cell_door_f (the name lwfc_super would pass to secpol_posix_spawnattr_settypeid())."""
+    need(role.startswith("lwfc_"), "a role name without the lwfc_ prefix: " + role)
+    return role[len("lwfc_"):].replace(".", "_")
+
+
+class Code:
+    """The LWFC process set as its unchanged C++ sources describe it."""
+
+    def __init__(self):
+        self.msg = source("include/lwfc/qnx/msg.hpp")
+        self.qnx = source("include/lwfc/qnx/qnx.hpp")
+        self.services = source("include/lwfc/qnx/services.hpp")
+        self.supervision = source("include/lwfc/qnx/supervision.hpp")
+        site = source("include/lwfc/site.hpp")
+        model = source("include/lwfc/site_model.inc")
+
+        # Roles in the order of the Role enum, and their names.
+        ids = [item.split("=")[0].strip() for item in re.search(r"enum Role : int \{(.*?)\};", self.msg).group(1).split(",")]
+        names = re.findall(r'"([a-z_.]+)"', re.search(r"role_names\[kRoles\] = \{(.*?)\};", self.msg, re.S).group(1))
+        need(ids[-1] == "kRoles" and len(names) == len(ids) - 1, "the Role enum and role_names")
+        self.role_of = dict(zip(ids[:-1], names))
+
+        # The static spawn table of lwfc_super, and lwfc_super itself.
+        table = re.search(r"constexpr Entry table\[ipc::kRoles\] = \{(.*?)\n\};", self.supervision, re.S).group(1)
+        rows = re.findall(r'\{ipc::(kRole\w+), "(\w+)", (?:"(\w+)"|nullptr), (\d+)\}', table)
+        need(rows and len(rows) == table.count("{ipc::"), "a spawn-table row")
+        self.super = re.search(r'const char\* const kName = "(\w+)";', source("runtime/lwfc/lwfc_super.cpp")).group(1)
+        self.priority = {self.super: int(re.search(r"kSuperPriority = (\d+);", self.supervision).group(1))}
+        self.processes = [(self.super, self.super, None)]
+        for rid, binary, cell, priority in rows:
+            role = self.role_of[rid]
+            need(role == binary + ("." + cell if cell else ""), "role %s for %s %s" % (role, binary, cell))
+            self.processes.append((role, binary, cell or None))
+            self.priority[role] = int(priority)
+        self.children = self.processes[1:]
+        self.binary = {role: binary for role, binary, _ in self.processes}
+        self.cell = {role: cell for role, _, cell in self.processes}
+        self.cpp = {b: source("runtime/lwfc/%s.cpp" % b) for b in dict.fromkeys(self.binary.values())}
+        self.everything = "".join(source("include/lwfc/qnx/%s.hpp" % h) for h in QNX_HEADERS) + "".join(self.cpp.values())
+
+        # Names: lwfc_traffic's constant, and the cell prefix followed by a cell name of the site model.
+        self.traffic_name = re.search(r'constexpr const char\* kTrafficName = "(\w+)";', self.msg).group(1)
+        self.cell_prefix = re.search(r'cell_service_name\(int cell\) \{ return std::string\("(\w+)"\) \+ site::cells\[cell\]\.name; \}',
+                                     self.msg).group(1)
+        cells = re.search(r"constexpr Cell cells\[\]=\{\n(.*?)\n\};", model, re.S).group(1)
+        self.site_cells = re.findall(r'^\{"(\w+)",', cells, re.M)
+        enum = re.search(r"enum CellIndex \{(.*?)\};", site).group(1)
+        self.cell_index = {k.strip(): int(v) for k, v in (item.split("=") for item in enum.split(","))}
+        need(NAME_PREFIX in self.msg, "msg.hpp no longer says where name_attach() registers the names")
+        spawn = body(self.cpp[self.super], "auto spawn = [&](Child& c)")
+        need(re.search(r"std::vector<std::string> av = \{path\};\s*if \(e\.cell\) av\.push_back\(e\.cell\);", spawn),
+             "lwfc_super passes the cell of its table row as argv[1]")
+        self._servers()
+        self._clients()
+        self._abilities()
+
+    def name(self, role, expr):
+        """The name a C++ expression in the source of role gives to name_attach() or to a qnx::Client."""
+        text = self.cpp[self.binary[role]]
+        expr = expr.strip()
+        local = re.fullmatch(r"(\w+)\.c_str\(\)", expr)
+        if local:
+            init = re.search(r"const std::string %s = (.+?);" % local.group(1), text)
+            need(init, "the string %s in %s" % (local.group(1), self.binary[role]))
+            expr = init.group(1).strip()
+        if expr == "ipc::kTrafficName":
+            return self.traffic_name
+        cell = re.fullmatch(r"ipc::cell_service_name\((\w+(?:\.\w+)?)\)", expr)
+        if cell and cell.group(1) == "args.cell":
+            # lwfc_cell serves the cell named by its argv[1], which lwfc_super fills from the spawn table.
+            need("a.cell = cell_index(argv[1]);" in text and self.cell[role], "the cell argument of " + role)
+            return self.cell_prefix + self.cell[role]
+        if cell and cell.group(1) in self.cell_index:
+            return self.cell_prefix + self.site_cells[self.cell_index[cell.group(1)]]
+        raise AssertionError("%s: a name this test cannot resolve: %s" % (self.binary[role], expr))
+
+    def _servers(self):
+        named = body(self.qnx, "bool open(const char* name, unsigned flags)")
+        need("chid = ChannelCreate(flags);" in named and "attach = name_attach(dpp, name, 0);" in named, "qnx::NamedChannel::open")
+        server_flags = re.search(r"constexpr unsigned kServerFlags = ([^;]+);", self.qnx).group(1)
+        self.attaches, self.public = set(), set()
+        for role, binary, _ in self.processes:
+            text = self.cpp[binary]
+            for var in re.findall(r"qnx::NamedChannel (\w+);", text):
+                for expr, flags in re.findall(r"\b%s\.open\((.+?), (qnx::kServerFlags)\)" % var, text):
+                    self.attaches.add((role, NAME_PREFIX + self.name(role, expr)))
+                    if "_NTO_CHF_PRIVATE" not in server_flags:
+                        self.public.add(role)
+            for flags in re.findall(r"\bChannelCreate\(([^)]*)\)", text):
+                if "_NTO_CHF_PRIVATE" not in flags:
+                    self.public.add(role)
+            if re.search(r"\bdispatch_create\(\)", text):  # a resource manager's own channel: public
+                self.public.add(role)
+            if re.search(r"\bresmgr_attach\(", text):
+                calls = re.findall(r"\bresmgr_attach\(dpp, &rattr, kPaths\[k\], (_FTYPE_\w+), 0,", text)
+                need(calls == ["_FTYPE_ANY"] and len(re.findall(r"\bresmgr_attach\(", text)) == 1, "resmgr_attach in " + binary)
+                for path in re.findall(r'"([^"]+)"', re.search(r"kPaths\[kFiles\] = \{(.*?)\};", text).group(1)):
+                    self.attaches.add((role, path))
+        self.server_of = {path[len(NAME_PREFIX):]: role for role, path in self.attaches if path.startswith(NAME_PREFIX)}
+
+    def _clients(self):
+        self.edges = set()
+        for role, binary, _ in self.processes:
+            text = self.cpp[binary]
+            clients = re.findall(r"\bqnx::Client \w+\((ipc::\w+(?:\(\w+\))?)\);", text)
+            owners = re.findall(r"\bOwner \w+\((ipc::\w+(?:\(\w+\))?),", text)
+            if owners:
+                need(re.search(r"Owner\(const std::string& name, [^)]*\) : client\(name\)", text) and "qnx::Client client;" in text,
+                     "Owner wraps a qnx::Client in " + binary)
+            members = text.count("qnx::Client client;")
+            pointers = len(re.findall(r"qnx::Client\* \w+ = nullptr;", text))
+            need(text.count("qnx::Client") == len(clients) + members + pointers, "a qnx::Client form in " + binary)
+            for expr in clients + owners:
+                name = self.name(role, expr)
+                need(name in self.server_of, "%s opens %s, which no process attaches" % (role, name))
+                self.edges.add((role, self.server_of[name]))
+
+    def _abilities(self):
+        lock = body(self.qnx, "inline Abilities lock_abilities(const User& user, bool lockdown)")
+        self.kept_by_services = re.findall(r"PROCMGR_ADN_ROOT \| PROCMGR_AOP_ALLOW \| PROCMGR_AID_(\w+)", lock)
+        need("PROCMGR_ADN_ROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | PROCMGR_AID_EOL" in lock, "lock_abilities")
+        need("mlockall(" in self.qnx[self.qnx.index("inline int lock_memory()"):][:120], "lock_memory")
+        sup = self.cpp[self.super]
+        call = re.search(r"int r = procmgr_ability\(0, (.*?)\);", sup, re.S).group(1)
+        self.denied_by_super = re.findall(r"PROCMGR_ADN_ROOT \| PROCMGR_AOP_DENY \| PROCMGR_AOP_LOCK \| PROCMGR_AID_(\w+)", call)
+        need(call.rstrip().endswith("PROCMGR_AID_EOL"), "lwfc_super's LOCKDOWN leaves every other ability as it was")
+        say = re.sub(r'"\s+"', "", re.search(r'qnx::say\("SUPER", "LOCKDOWN".*?\);', sup, re.S).group(0))
+        self.denied_count_printed = int(re.search(r"denied_root_abilities=(\d+)", say).group(1))
+        self.kept_by_super = re.search(r"kept=([a-z_,]+),result=", say).group(1).split(",")
+        loader = {a.lower() for a in self.kept_by_services if a != "CHANNEL_CONNECT"}  # connects are rules, not grants
+        self.abilities = {}
+        for role, binary, _ in self.processes:
+            text = self.cpp[binary]
+            have = set(loader)  # every process is dynamically linked: the loader maps its libraries
+            if "qnx::lock_memory()" in text:
+                have.add("mem_lock")
+            if re.search(r"\bposix_spawn\(", text):
+                have.add("spawn")
+                if "settypeid" in self.kept_by_super and role == self.super:
+                    have.add("settypeid")
+            if "POSIX_SPAWN_SETPGROUP" in text:
+                have.add("pgrp")
+            if role in self.public:
+                have.add("public_channel")
+            if re.search(r"\bresmgr_attach\(", text):
+                have.add("pathspace")
+            self.abilities[role] = have
+
+
+_CODE = []
+
+
+def code():
+    if not _CODE:
+        _CODE.append(Code())
+    return _CODE[0]
+
+
+class Policy:
+    """The statements of QNX 8.0 security policy texts that this floor uses, expanded to plain rules. Any other kind
+    of statement, and any undeclared type, is refused, so a new kind of rule cannot pass unchecked."""
+
+    SET = r"\{[^{}]*\}|\w+"
+    MODIFIERS = {"nonroot", "unlock", "noinherit"}
+
+    def __init__(self, *texts):
+        self.types, self.attributes = {}, set()
+        self.abilities, self.ranges, self.modifiers = {}, {}, {}
+        self.connect, self.attach, self.link, self.derive = set(), set(), set(), set()
+        self.channel_types, self.prefixed = [], []
+        for text in texts:
+            for statement in self.statements(text):
+                self.add(statement)
+
+    @staticmethod
+    def statements(text):
+        parts = re.sub(r"#[^\n]*", "", text).split(";")
+        if parts[-1].strip():
+            raise ValueError("text after the last statement: " + parts[-1].strip()[:40])
+        return [" ".join(p.split()) for p in parts[:-1] if p.strip()]
+
+    def names(self, spec):
+        out = []
+        for item in (spec.strip("{} ").split() if spec.startswith("{") else [spec]):
+            if item in self.attributes:
+                out += [t for t, attrs in self.types.items() if item in attrs]
+            elif item in self.types:
+                out.append(item)
+            else:
+                raise ValueError("undeclared type or attribute: " + item)
+        return out
+
+    def add(self, s):
+        m = re.fullmatch(r"type (\w+)((?: ?, ?\w+)*)", s)
+        if m:
+            attrs = set(re.findall(r"\w+", m.group(2)))
+            if m.group(1) in self.types or attrs - self.attributes:
+                raise ValueError("bad type statement: " + s)
+            self.types[m.group(1)] = attrs
+            return
+        m = re.fullmatch(r"attribute (\w+)", s)
+        if m:
+            self.attributes.add(m.group(1))
+            return
+        m = re.fullmatch(r"allow (%s) ?(%s) ?: ?ability ?(\{[^{}]*\}|[\w:, -]+)" % (self.SET, self.SET), s)
+        if m:
+            if m.group(2) != "self":
+                raise ValueError("an ability rule names self: " + s)
+            for subject in self.names(m.group(1)):
+                self.grant(subject, m.group(3).strip("{} "))
+            return
+        m = re.fullmatch(r"allow (%s) ?(%s) ?: ?channel connect" % (self.SET, self.SET), s)
+        if m:
+            for subject in self.names(m.group(1)):
+                for obj in ([subject] if m.group(2) == "self" else self.names(m.group(2))):
+                    self.connect.add((subject, obj))
+            return
+        m = re.fullmatch(r"(allow_attach|allow_link) (%s) (\{[^{}]*\}|\S+)(?: (\w+))?" % self.SET, s)
+        if m:
+            paths = m.group(3).strip("{} ").split() if m.group(3).startswith("{") else [m.group(3)]
+            if m.group(4):
+                self.channel_types.append(s)
+            for subject in self.names(m.group(2)):
+                for path in paths:
+                    if re.match(r"[\w+*]+:", path):
+                        self.prefixed.append((subject, path))
+                    (self.attach if m.group(1) == "allow_attach" else self.link).add((subject, path))
+            return
+        m = re.fullmatch(r"derive_type (%s) (%s) (\w+)" % (self.SET, self.SET), s)
+        if m:
+            labels = m.group(2).strip("{} ").split() if m.group(2).startswith("{") else [m.group(2)]
+            target = self.names(m.group(3))
+            for subject in self.names(m.group(1)):
+                for label in labels:
+                    self.derive.add((subject, label, target[0]))
+            return
+        raise ValueError("a statement this test does not check: " + s)
+
+    def grant(self, subject, items):
+        self.abilities.setdefault(subject, set())
+        for name, values in re.findall(r"(\w+)(?: ?: ?([\w-]+(?: ?, ?[\w-]+)*))?", items):
+            if name in self.MODIFIERS:
+                self.modifiers.setdefault(subject, set()).add(name)
+                continue
+            self.abilities[subject].add(name)
+            if values:
+                self.ranges.setdefault(subject, {}).setdefault(name, set()).update(v.strip() for v in values.split(","))
+
+
+def policy(name):
+    return Policy((POLICY / name).read_text(encoding="utf-8"))
+
+
+def diff(kind, rules, needed, join=" "):
+    """Rules without a counterpart in the code, then code items without a rule."""
+    show = lambda item: join.join(item) if isinstance(item, tuple) else item  # noqa: E731
+    found = ["%s %s has no counterpart in the code" % (kind, show(x)) for x in sorted(rules - needed)]
+    return found + ["%s %s is used by the code but has no rule" % (kind, show(x)) for x in sorted(needed - rules)]
+
+
+def structural(p):
+    """What no base variant may contain: links, channel types, prefixes, modifiers and rules for type default."""
+    found = ["allow_link %s %s has no counterpart in the code: no LWFC process makes a procmgr link" % x for x in sorted(p.link)]
+    found += ["a channel type on an attach rule has no counterpart in the code: " + s for s in p.channel_types]
+    found += ["a file-type prefix on %s %s: the code attaches with _FTYPE_ANY" % x for x in p.prefixed]
+    found += ["modifier %s on %s: the set runs as root and keeps the policy's abilities locked" % (m, t)
+              for t, mods in sorted(p.modifiers.items()) for m in sorted(mods)]
+    if DEFAULT in p.types:
+        found.append("type default appears in a P2 file; only default-permissive.secpol (P1) has rules for it")
+    return found
+
+
+def per_role_problems(p, c):
+    """Every difference between lwfc.secpol and the code (empty when every rule and every use match)."""
+    found = []
+    want = {role_type(r) for r, _, _ in c.processes}
+    if set(p.types) != want:
+        found.append("types %s differ from the roles of the code %s" % (sorted(p.types), sorted(want)))
+    found += diff("connect rule", p.connect, {(role_type(a), role_type(b)) for a, b in c.edges}, " -> ")
+    found += diff("attach rule", p.attach, {(role_type(r), path) for r, path in c.attaches})
+    found += diff("derive rule", p.derive, {(role_type(c.super), derive_name(r), role_type(r)) for r, _, _ in c.children})
+    for role, _, _ in c.processes:
+        found += diff("ability of " + role_type(role), p.abilities.get(role_type(role), set()), c.abilities[role])
+    want_ranges = {role_type(c.super): {"settypeid": {role_type(r) for r, _, _ in c.children}}}
+    if p.ranges != want_ranges:
+        found.append("ability ranges %s differ from the settypeid range the spawn table needs %s" % (p.ranges, want_ranges))
+    return found + structural(p)
+
+
+def single_problems(p, c):
+    """Every difference between lwfc-single.secpol and the code, with every role mapped to lwfc_t."""
+    found = []
+    if set(p.types) != {SINGLE_TYPE}:
+        found.append("types %s: the single-type variant declares %s only" % (sorted(p.types), SINGLE_TYPE))
+    found += diff("connect rule", p.connect, {(SINGLE_TYPE, SINGLE_TYPE)} if c.edges else set(), " -> ")
+    found += diff("attach rule", p.attach, {(SINGLE_TYPE, path) for _, path in c.attaches})
+    found += diff("derive rule", p.derive, set())
+    found += diff("ability of " + SINGLE_TYPE, p.abilities.get(SINGLE_TYPE, set()), set().union(*c.abilities.values()))
+    if p.ranges != {SINGLE_TYPE: {"settypeid": {SINGLE_TYPE}}}:
+        found.append("ability ranges %s: the children inherit lwfc_t, so settypeid names lwfc_t only" % p.ranges)
+    return found + structural(p)
+
+
+def addon_problems(p):
+    """default-permissive.secpol: type default may attach and link any path, and nothing else."""
+    found = []
+    if set(p.types) != {DEFAULT} or p.attributes:
+        found.append("the add-on declares %s; it names type default only" % sorted(p.types))
+    found += diff("attach rule", p.attach, {(DEFAULT, "/...")})
+    found += diff("link rule", p.link, {(DEFAULT, "/...")})
+    if p.abilities or p.connect or p.derive or p.channel_types or p.modifiers:
+        found.append("the add-on grants more than path attaches and links to type default")
+    return found
+
+
+def graph_block(c):
+    """The README table of the code's IPC graph, attaches and abilities, as this test reads them."""
+    rows = [GRAPH_BEGIN,
+            "| Process (role) | Type in `lwfc.secpol` | Connects to (`qnx::Client`) | Attaches | Abilities the code uses |",
+            "|---|---|---|---|---|"]
+    for role, _, _ in c.processes:
+        to = ", ".join("`%s`" % s for s in sorted(s for a, s in c.edges if a == role)) or "nothing"
+        at = ", ".join("`%s`" % path for path in sorted(path for r, path in c.attaches if r == role)) or "nothing"
+        rows.append("| `%s` | `%s` | %s | %s | %s |" % (role, role_type(role), to, at, ", ".join("`%s`" % a for a in sorted(c.abilities[role]))))
+    return "\n".join(rows + [GRAPH_END])
+
+
+class Sources(unittest.TestCase):
+    """What the code itself establishes before any policy rule is compared with it."""
+
+    def test_every_connection_goes_through_qnx_client(self):
+        c = code()
+        send = body(c.qnx, "int send(const void* msg, std::size_t bytes")
+        self.assertIn("coid_ = name_open(name_.c_str(), 0);", send)
+        self.assertIn("MsgSend(coid_, msg, bytes, reply, reply_bytes)", send)
+        # One name_open() and one MsgSend*() call in the whole QNX side of the set: both in qnx::Client::send.
+        self.assertEqual(len(re.findall(r"\bname_open\([^)]", c.everything)), 1)
+        self.assertEqual(re.findall(r"\bMsgSend\w*\(", c.everything), ["MsgSend("])
+        self.assertEqual(len(re.findall(r"\bname_attach\([^)]", c.everything)), 1, "name_attach only in qnx::NamedChannel::open")
+        # Connections to a process's own channel need no rule: the timer side channels and statusd's message_connect.
+        attaches = re.findall(r"\bConnectAttach\(([^)]*)\)", c.everything)
+        self.assertTrue(attaches and all(a.startswith("0, 0, ") for a in attaches), attaches)
+        self.assertEqual(re.findall(r"\bmessage_connect\(([^)]*)\)", c.everything), ["dpp, MSG_FLAG_SIDE_CHANNEL"])
+        # No procmgr link, so no allow_link rule for an LWFC type.
+        self.assertIsNone(re.search(r"\b(?:pathmgr_symlink|pathmgr_link|procmgr_symlink)\(", c.everything))
+        # lwfc_super's own channel is private: nothing may connect to it.
+        self.assertIn("ChannelCreate(_NTO_CHF_PRIVATE | _NTO_CHF_FIXED_PRIORITY)", c.cpp[c.super])
+
+    def test_clients_agree_with_the_servers_admission(self):
+        """The graph read from the clients equals the one the servers' user-space checks admit."""
+        c = code()
+        may = body(c.services, "bool may_send(std::uint16_t type, int sender, int claimed_cell, int parent) const")
+        senders = set()
+        for ret in re.findall(r"return ([^;]+);", may):
+            if "sender == parent" in ret:  # the roster: lwfc_traffic's parent, lwfc_super
+                senders.add(c.super)
+            senders.update(c.role_of[r] for r in re.findall(r"pid_\[(kRole\w+)\]", ret))
+            if "pid_[cell_role(claimed_cell)]" in ret:
+                senders.update(r for r, _, cell in c.children if cell)
+        traffic = c.server_of[c.traffic_name]
+        self.assertEqual({a for a, b in c.edges if b == traffic}, senders)
+        self.assertIn("if (svc.gw_pid() <= 0 || info.pid != svc.gw_pid())", c.cpp["lwfc_cell"])
+        gateway = c.role_of["kRoleGw"]
+        for role, _, cell in c.children:
+            if cell:
+                self.assertEqual({a for a, b in c.edges if b == role}, {gateway}, role)
+        self.assertEqual({a for a, _ in c.edges} | {b for _, b in c.edges}, {r for r, _, _ in c.processes})
+
+    def test_priorities_and_port_need_no_ability(self):
+        c = code()
+        self.assertLessEqual(max(c.priority.values()), UNPRIVILEGED_PRIORITY_MAX, c.priority)
+        self.assertEqual(c.priority, contract.PRIORITIES)
+        self.assertGreaterEqual(contract.UDP_PORT, FIRST_UNPRIVILEGED_PORT)
+        self.assertIn("int port = %d;" % contract.UDP_PORT, c.cpp["lwfc_gw"])
+
+    def test_procmgr_ability_calls(self):
+        c = code()
+        # Three calls: drop_root and lock_abilities (qnx.hpp) and lwfc_super's LOCKDOWN. A new one needs a policy review.
+        self.assertEqual(len(re.findall(r"\bprocmgr_ability\(0,", c.everything)), 3)
+        self.assertEqual(c.kept_by_services, ["PROT_EXEC", "MAP_FIXED", "CHANNEL_CONNECT"])
+        self.assertEqual(len(c.denied_by_super), c.denied_count_printed)
+        self.assertIn("settypeid", c.kept_by_super)
+        for kept in ("SETTYPEID", "SPAWN", "PGRP", "PROT_EXEC", "MAP_FIXED", "MEM_LOCK"):
+            self.assertNotIn(kept, c.denied_by_super)
+        for role, binary, _ in c.children:
+            self.assertIn("qnx::lock_abilities(", c.cpp[binary], role)
+
+    def test_every_registered_run_ran_the_set_as_root(self):
+        """Why the abilities are granted to root only: no registered run used -U (results/lwfc, in CI's core cone)."""
+        runs = sorted(p.parent for p in (ROOT / "results" / "lwfc").glob("*/run.json")
+                      if json.loads(p.read_text(encoding="utf-8")).get("purpose") == "registered guest run")
+        self.assertTrue(runs)
+        for run in runs:
+            with self.subTest(run=run.name):
+                lines = [json.loads(x)["line"] for x in (run / "controller" / "super.ndjson").read_text(encoding="utf-8").splitlines()
+                         if x.strip()]
+                self.assertEqual({re.search(r"user=(\w+)", x).group(1) for x in lines if " START " in x}, {"root"})
+                ready = [x for x in lines if " READY " in x]
+                self.assertTrue(ready)
+                self.assertEqual({re.search(r"uid=(\d+)", x).group(1) for x in ready}, {"0"})
+                self.assertNotIn("-U", json.loads((run / "run.json").read_text(encoding="utf-8"))["controller"]["super_args"])
+
+
+class Rules(unittest.TestCase):
+    """Each policy file against the code: no rule without a counterpart, no use without a rule."""
+
+    def test_per_role_policy(self):
+        self.assertEqual(per_role_problems(policy(compile_policy.PER_ROLE), code()), [])
+
+    def test_single_type_policy(self):
+        self.assertEqual(single_problems(policy(compile_policy.SINGLE), code()), [])
+
+    def test_permissive_addon(self):
+        self.assertEqual(addon_problems(policy(compile_policy.ADDON)), [])
+
+    def test_the_compiled_combinations_parse(self):
+        texts = {n: (POLICY / n).read_text(encoding="utf-8") for n in compile_policy.SOURCES}
+        for variant_id, sources, _ in compile_policy.VARIANTS:
+            with self.subTest(variant=variant_id):
+                p = Policy(*(texts[n] for n in sources))
+                if compile_policy.ADDON in sources:
+                    self.assertIn(DEFAULT, p.types)
+                    self.assertEqual({(DEFAULT, "/...")}, {x for x in p.attach if x[0] == DEFAULT})
+
+    def test_per_role_collapses_to_the_single_type(self):
+        per_role, single = policy(compile_policy.PER_ROLE), policy(compile_policy.SINGLE)
+        one = lambda pairs: {(SINGLE_TYPE,) + tuple(x[1:]) for x in pairs}  # noqa: E731
+        self.assertEqual({(SINGLE_TYPE, SINGLE_TYPE) for _ in per_role.connect}, single.connect)
+        self.assertEqual(one(per_role.attach), single.attach)
+        self.assertEqual(set().union(*per_role.abilities.values()), single.abilities[SINGLE_TYPE])
+
+    def test_lwfc_super_gets_nothing_its_own_lockdown_denies(self):
+        c = code()
+        granted = {a.upper() for a in policy(compile_policy.PER_ROLE).abilities[role_type(c.super)]}
+        self.assertEqual(granted & set(c.denied_by_super), set())
+        # The single type is the price of the unchanged ELFs: lwfc_super shares lwfc_statusd's pathspace.
+        shared = {a.upper() for a in policy(compile_policy.SINGLE).abilities[SINGLE_TYPE]}
+        self.assertEqual(shared & set(c.denied_by_super), {"PATHSPACE"})
+
+    def test_every_file_states_its_status(self):
+        for name in compile_policy.SOURCES:
+            self.assertIn("Status: " + compile_policy.STATUS + ".", (POLICY / name).read_text(encoding="utf-8"), name)
+
+
+class Negative(unittest.TestCase):
+    """Tampered in-memory copies of the policy text: the check must name each change. No file is modified."""
+
+    def swap(self, text, old, new):
+        self.assertIn(old, text)
+        return text.replace(old, new, 1)
+
+    def test_per_role_changes_are_named(self):
+        t = (POLICY / compile_policy.PER_ROLE).read_text(encoding="utf-8").replace("\r\n", "\n")
+        cases = (
+            (self.swap(t, "allow lwfc_statusd_t lwfc_traffic_t:channel connect;\n", ""),
+             "connect rule lwfc_statusd_t -> lwfc_traffic_t is used by the code but has no rule"),
+            (t + "allow lwfc_gw_t lwfc_statusd_t:channel connect;\n",
+             "connect rule lwfc_gw_t -> lwfc_statusd_t has no counterpart in the code"),
+            (t + "allow lwfc_cell_door_f_t lwfc_cell_lift_w_t:channel connect;\n",
+             "connect rule lwfc_cell_door_f_t -> lwfc_cell_lift_w_t has no counterpart in the code"),
+            (t + "allow_attach lwfc_gw_t /dev/lwfc/control;\n",
+             "attach rule lwfc_gw_t /dev/lwfc/control has no counterpart in the code"),
+            (self.swap(t, "allow_attach lwfc_cell_lift_w_t /dev/name/local/lwfc_cell_lift_w;\n", ""),
+             "attach rule lwfc_cell_lift_w_t /dev/name/local/lwfc_cell_lift_w is used by the code but has no rule"),
+            (self.swap(t, "{ public_channel pathspace }", "{ public_channel }"),
+             "ability of lwfc_statusd_t pathspace is used by the code but has no rule"),
+            (self.swap(t, "{ prot_exec map_fixed mem_lock }", "{ prot_exec map_fixed mem_lock io }"),
+             "ability of lwfc_gw_t io has no counterpart in the code"),
+            (self.swap(t, "derive_type lwfc_super_t gw lwfc_gw_t;", "derive_type lwfc_super_t gw lwfc_statusd_t;"),
+             "derive rule lwfc_super_t gw lwfc_statusd_t has no counterpart in the code"),
+            (self.swap(t, "settypeid: lwfc_traffic_t,", "settypeid: lwfc_super_t, lwfc_traffic_t,"), "ability ranges"),
+            (t + "allow_link lwfc_gw_t /tmp/x;\n", "no LWFC process makes a procmgr link"),
+            (t + "type default;\nallow_attach default /...;\n", "type default appears in a P2 file"),
+            (self.swap(t, "{\n    spawn\n", "{\n    nonroot\n    spawn\n"), "modifier nonroot on lwfc_super_t"),
+            (self.swap(t, "allow_attach lwfc_traffic_t /dev/name/local/lwfc_traffic;", "allow_attach lwfc_traffic_t *:/dev/name/local/lwfc_traffic;"),
+             "a file-type prefix on lwfc_traffic_t"),
+            (t + "type lwfc_spare_t, lwfc_set;\n", "differ from the roles of the code"),
+        )
+        for text, expected in cases:
+            with self.subTest(expected=expected):
+                found = per_role_problems(Policy(text), code())
+                self.assertTrue(any(expected in f for f in found), found)
+
+    def test_single_type_changes_are_named(self):
+        t = (POLICY / compile_policy.SINGLE).read_text(encoding="utf-8").replace("\r\n", "\n")
+        cases = (
+            (self.swap(t, "    pathspace\n", ""), "ability of lwfc_t pathspace is used by the code but has no rule"),
+            (self.swap(t, "    /dev/lwfc/control\n", ""), "attach rule lwfc_t /dev/lwfc/control is used by the code but has no rule"),
+            (self.swap(t, "allow lwfc_t self:channel connect;", "allow lwfc_t self:ability { io };"),
+             "connect rule lwfc_t -> lwfc_t is used by the code but has no rule"),
+            (t + "type lwfc_spare_t;\nderive_type lwfc_t spare lwfc_spare_t;\n", "derive rule lwfc_t spare lwfc_spare_t has no counterpart"),
+        )
+        for text, expected in cases:
+            with self.subTest(expected=expected):
+                found = single_problems(Policy(text), code())
+                self.assertTrue(any(expected in f for f in found), found)
+
+    def test_addon_changes_are_named(self):
+        t = (POLICY / compile_policy.ADDON).read_text(encoding="utf-8")
+        self.assertTrue(addon_problems(Policy(t + "allow default self:ability { io };\n")))
+        self.assertTrue(addon_problems(Policy(self.swap(t, "allow_link default /...;", ""))))
+
+    def test_unknown_statements_and_types_are_refused(self):
+        t = (POLICY / compile_policy.PER_ROLE).read_text(encoding="utf-8")
+        for extra in ("neverallow lwfc_gw_t lwfc_traffic_t:channel connect;\n", "allow ghost_t self:ability { io };\n",
+                      "default_spawn_type lwfc_super_t lwfc_gw_t;\n", "allow lwfc_gw_t lwfc_traffic_t:file read;\n"):
+            with self.subTest(extra=extra):
+                with self.assertRaises(ValueError):
+                    Policy(t + extra)
+
+
+@unittest.skipUnless(STUDY.is_dir(), "results/lwfc-policy is not in this checkout (CI's core job checks out a sparse tree)")
+class Receipt(unittest.TestCase):
+    """results/lwfc-policy: the compile receipt binds the current sources, and the README quotes the receipt and code."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.receipt = json.loads((STUDY / "compile-receipt.json").read_text(encoding="utf-8"))
+        cls.readme = (STUDY / "README.md").read_text(encoding="utf-8")
+
+    def test_receipt_binds_the_current_sources(self):
+        self.assertEqual(self.receipt["schema"], compile_policy.SCHEMA)
+        self.assertEqual(self.receipt["status"], compile_policy.STATUS)
+        self.assertEqual(self.receipt["sources"], compile_policy.source_digests())
+
+    def test_every_variant_compiled_twice_to_identical_bytes(self):
+        variants = self.receipt["variants"]
+        self.assertEqual([v["id"] for v in variants], [v[0] for v in compile_policy.VARIANTS])
+        for v, (variant_id, sources, mutable) in zip(variants, compile_policy.VARIANTS):
+            with self.subTest(variant=variant_id):
+                self.assertEqual(v["sources"], [compile_policy.rel(s) for s in sources])
+                self.assertEqual(v["mutable"], mutable)
+                self.assertEqual(v["argv"], compile_policy.argv(sources, mutable, variant_id + ".bin"))
+                self.assertEqual(len(v["compiles"]), 2)
+                self.assertTrue(v["identical"])
+                for c in v["compiles"]:
+                    self.assertEqual((c["exit"], c["stdout"], c["stderr"]), (0, "", ""))
+                    self.assertEqual((c["bytes"], c["sha256"]), (v["bytes"], v["sha256"]))
+        self.assertEqual(list(STUDY.rglob("*.bin")) + list(POLICY.rglob("*.bin")), [], "no compiled policy is kept")
+
+    def test_tool_and_observations(self):
+        tool = self.receipt["tool"]
+        self.assertTrue(tool["package_size_matches"] and tool["package_sha512_matches"])
+        self.assertRegex(tool["file"], r"^host/[a-z0-9]+/x86_64/usr/bin/secpolcompile(\.exe)?$")
+        obs = self.receipt["observations"]
+        for probe, prefix in (("name-prefix", "name:"), ("name-plus-prefix", "name+:")):
+            self.assertNotEqual(obs[probe]["exit"], 0)
+            self.assertIn("unknown prefix '%s'" % prefix, obs[probe]["stderr"])
+        self.assertTrue(obs["crlf-source"]["same"])
+        self.assertFalse(obs["addon-last"]["same"])
+        self.assertNotRegex(json.dumps(self.receipt), r"[A-Za-z]:\\\\|/home/|/Users/|<tmp>")
+
+    def test_readme_quotes_the_receipt_and_the_code(self):
+        self.assertIn(compile_policy.readme_block(self.receipt), self.readme)
+        self.assertIn(graph_block(code()), self.readme)
+        self.assertIn(compile_policy.STATUS, self.readme)
+        for phrase in ("Untyped root is outside the policy", "`--secpol=no` image route", "uid 0",
+                       "NEW development VM", "owner's approval", "rover-8.0.6-v1", "default-permissive.secpol",
+                       "lwfc-single.secpol", "secpol_posix_spawnattr_settypeid"):
+            self.assertIn(phrase, self.readme)
+
+
+TOOL, FOUND_BY = compile_policy.find_tool()
+
+
+@unittest.skipUnless(TOOL, "secpolcompile of the QNX SDP 8.0 is not installed here (GitHub CI has no SDP)")
+class Compile(unittest.TestCase):
+    """Two fresh compiles of every variant: identical to each other and, with the receipt's tool, to the receipt."""
+
+    def test_fresh_compiles(self):
+        path = STUDY / "compile-receipt.json"
+        receipt = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        same_tool = receipt is not None and receipt["tool"]["sha256"] == hashlib.sha256(TOOL.read_bytes()).hexdigest()
+        recorded = {v["id"]: v for v in receipt["variants"]} if receipt else {}
+        for variant_id, sources, mutable in compile_policy.VARIANTS:
+            with self.subTest(variant=variant_id):
+                try:
+                    entry = compile_policy.compile_twice(TOOL, variant_id, sources, mutable)
+                except compile_policy.LicenceError as error:
+                    self.skipTest(str(error))
+                self.assertTrue(entry["identical"], entry["compiles"])
+                for c in entry["compiles"]:
+                    self.assertEqual((c["exit"], c["stderr"]), (0, ""))
+                if same_tool:
+                    self.assertEqual((entry["bytes"], entry["sha256"]), (recorded[variant_id]["bytes"], recorded[variant_id]["sha256"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
