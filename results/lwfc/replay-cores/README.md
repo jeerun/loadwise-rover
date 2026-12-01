@@ -9,6 +9,8 @@
 
 On 2026-12-01 every file directly in `include/lwfc/` of `release/rc2` at `7ff61cd` still had the same Git blob as at `8a62ad5` (and `include/lwfc/qnx/` the same tree), so `build/lwfc-host` from `--host` replays the registered runs too. The copy keeps them replayable, with their provenance, once the core changes.
 
+[`8a62ad5/recheck-local-2026-12-01.txt`](8a62ad5/recheck-local-2026-12-01.txt) is the transcript (`bash -x`, stdout and stderr) of the `evidence` job's step "Re-check the 18 registered LWFC guest runs …", run as written on the Windows host on 2026-12-01 from 15:17:25 to 15:18:35Z, with `CXX=clang++` of the pinned llvm-mingw toolchain instead of `g++` and CPython 3.12.10. It is host validation, not a GitHub run and not a guest run. All 18 runs reproduced their recorded `check.json`, the 24 tampered copies were rejected, and no retained file changed ([what that means](../README.md#how-it-is-tested)).
+
 Build and use them:
 
 ```sh
