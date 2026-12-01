@@ -37,6 +37,25 @@ static int g_checks = 0, g_failures = 0;
         }                                                                                    \
     } while (0)
 
+// The suite also compiles against the core of release/rc1 (68bddd6), so that its regressions can be shown to fail
+// there (runtime/lwfc/README.md, "Regressions against release/rc1"). That core has no progress watchdog and no reply
+// timing in its cell laws: these shims set or read them when the core under test has them, and do nothing otherwise.
+namespace compat {
+template <class C> auto watchdog(C& c, int w, int l, int) -> decltype(c.watchdog_ms = w, c.livelock_ms = l, void()) {
+    c.watchdog_ms = w;
+    c.livelock_ms = l;
+}
+template <class C> void watchdog(C&, int, int, long) {}
+template <class T> auto old_rule(T& t, int) -> decltype(t.reply_rule = false, void()) { t.reply_rule = false; }
+template <class T> void old_rule(T&, long) {}
+template <class L> auto unanswered(L& l, Ms t, int) -> decltype(l.unanswered(t), void()) { l.unanswered(t); }
+template <class L> void unanswered(L&, Ms, long) {}
+template <class L> auto untimely(const L& l, int) -> decltype(std::uint64_t(l.untimely())) { return l.untimely(); }
+template <class L> std::uint64_t untimely(const L&, long) { return 0; }
+template <class L> auto max_response(const L& l, int) -> decltype(Ms(l.max_response_ms())) { return l.max_response_ms(); }
+template <class L> Ms max_response(const L&, long) { return 0; }
+}  // namespace compat
+
 // ---------------------------------------------------------------------------------------------------------------
 static void test_admission(const char* fixture) {
     std::ifstream in(fixture);
@@ -324,6 +343,19 @@ static void test_cells() {
                                                                                                           << name(door3.state()));
         if (plant_closed) hold_sensor(door3, 600, 3500, Sensor::OPENING);
         Ms open_at = plant_closed ? 3500 : 600;
+        if (!plant_closed) {
+            // Reply timing (review of release/rc1, finding 6): the law cannot know that its CLOSE (the reply at 400 ms)
+            // never reached the plant, and it has not timed a response yet (the CLOSE never showed), so its reply window
+            // is reply_window_initial_ms (2000 ms). Until no CLOSE has been sent for that long an OPEN reading may have
+            // been sampled before that CLOSE arrived, so it does not lock (UNTIMELY_READING). The 68bddd6 law locked on
+            // the reading at 600 ms. (With the plant executing the CLOSE, the CLOSING reading at 500 ms timed it, and the
+            // 500 ms window applies.)
+            hold_sensor(door3, 600, 2400, Sensor::OPEN);
+            CHECK(door3.state() == CellState::OPENING && door3.reason() == "UNTIMELY_READING" && compat::untimely(door3, 0) == 18,
+                  "no lock while a CLOSE sent 200..1900 ms earlier may still be on its way" << how << ": " << name(door3.state()) << " "
+                                                                                           << door3.reason() << " " << compat::untimely(door3, 0));
+            open_at = 2400;
+        }
         hold_sensor(door3, open_at, open_at + 100, Sensor::OPEN);
         CHECK(door3.state() == CellState::OPEN_LOCKED && door3.epoch() == 23, "the door locks open on a reading taken under OPEN" << how);
     }
@@ -341,7 +373,15 @@ static void test_cells() {
           "the HOME reading answered RAISE never locks the lift home: " << name(lift5.state()));
     hold_sensor(lift5, 420, 600, Sensor::MOVING);
     CHECK(lift5.state() == CellState::MOVING, "the lift is still travelling");
-    hold_sensor(lift5, 600, 700, Sensor::HOME);
+    // Reply timing: the HOME readings at 600..800 ms come less than reply_window_ms (500 ms) after the RAISE sent at
+    // 400 ms and do not lock; the one at 900 ms does. The MOVING reading at 500 ms timed the response to that RAISE (a
+    // clean start: no RAISE before it) at 100 ms. The 68bddd6 law locked at 600 ms.
+    hold_sensor(lift5, 600, 900, Sensor::HOME);
+    CHECK(lift5.state() == CellState::MOVING && lift5.reason() == "UNTIMELY_READING" && compat::untimely(lift5, 0) == 3 &&
+              compat::max_response(lift5, 0) == 100,
+          "no lock within 500 ms of the RAISE: " << name(lift5.state()) << " " << lift5.reason() << " " << compat::untimely(lift5, 0)
+                                                 << " " << compat::max_response(lift5, 0));
+    hold_sensor(lift5, 900, 1000, Sensor::HOME);
     CHECK(lift5.state() == CellState::HOME_LOCKED && lift5.epoch() == 33, "the lift locks home on a reading taken under LOWER");
 
     // Conveyor: RUNNING -> STOPPING -> STOPPED_EMPTY -> (pick wanted) re-index -> STOPPING -> STOPPED_LOADED.
@@ -355,9 +395,18 @@ static void test_cells() {
     hold_sensor(conv, 2000, 2200, Sensor::RUNNING);
     CHECK(conv.state() == CellState::STOPPING && conv.command() == CellCmd::STOP, "conveyor stopping");
     hold_sensor(conv, 2200, 3700, Sensor::RUNNING);
-    hold_sensor(conv, 3700, 3800, Sensor::STOPPED_EMPTY);
+    // Reply timing: this law has timed no response yet, so the stop locks only reply_window_initial_ms (2000 ms) after
+    // the last RUN reply (the reading at 1900 ms). The STOPPED_EMPTY readings at 3700 and 3800 ms do not lock (the
+    // 68bddd6 law locked at 3700 ms); the one at 3900 ms does.
+    hold_sensor(conv, 3700, 3900, Sensor::STOPPED_EMPTY);
+    CHECK(conv.state() == CellState::STOPPING && conv.reason() == "UNTIMELY_READING",
+          "no stop lock within 2 s of the last RUN before a timed response: " << name(conv.state()) << " " << conv.reason());
+    // The re-index RUN is answered to the STOPPED_EMPTY reading at 4000 ms; the belt shows RUNNING from 4100 ms, which
+    // times that response (100 ms), so later locks use the 500 ms window.
+    hold_sensor(conv, 3900, 4100, Sensor::STOPPED_EMPTY);
     CHECK(conv.state() == CellState::RUNNING && conv.reason() == "INDEX_FOR_PICK", "an empty stop re-indexes for a pick");
-    hold_sensor(conv, 3800, 6000, Sensor::RUNNING);
+    hold_sensor(conv, 4100, 6000, Sensor::RUNNING);
+    CHECK(compat::max_response(conv, 0) == 100, "the re-index run timed its response: " << compat::max_response(conv, 0));
     hold_sensor(conv, 6000, 7400, Sensor::RUNNING);
     hold_sensor(conv, 7400, 7500, Sensor::STOPPED_LOADED);
     CHECK(conv.state() == CellState::STOPPED_LOADED && conv.command() == CellCmd::STOP, "conveyor stopped loaded");
@@ -422,8 +471,7 @@ static Result run(const Scenario& sc) {
     Result res;
     TrafficConfig cfg;
     cfg.record_inputs = sc.record_inputs;
-    if (sc.watchdog_ms >= 0) cfg.watchdog_ms = sc.watchdog_ms;
-    if (sc.livelock_ms >= 0) cfg.livelock_ms = sc.livelock_ms;
+    if (sc.watchdog_ms >= 0) compat::watchdog(cfg, sc.watchdog_ms, sc.livelock_ms, 0);
     auto core = std::make_unique<Core>("lwfc-sim", 0, cfg);
     core->start(0);
     sim::Plant plant(core.get());
@@ -1942,7 +1990,7 @@ static CellFuzz cell_fuzz(unsigned seed0, int trials, int down_ms, int stall_max
                     law.observe(t, in.front().s, false, false);
                     in.erase(in.begin());
                     if (drop_pct && int(rng() % 100) < drop_pct) {
-                        if (tell_lost) law.unanswered(t);
+                        if (tell_lost) compat::unanswered(law, t, 0);
                     } else {
                         Ms send = t + 1;
                         if (stall_max_ms > 0 && rng() % 20 == 0) {  // a stall right after the reply was produced
@@ -1967,8 +2015,8 @@ static CellFuzz cell_fuzz(unsigned seed0, int trials, int down_ms, int stall_max
                     break;
                 }
             }
-            out.untimely += law.untimely();
-            out.max_response = std::max(out.max_response, law.max_response_ms());
+            out.untimely += compat::untimely(law, 0);
+            out.max_response = std::max(out.max_response, compat::max_response(law, 0));
         }
     }
     return out;
@@ -1977,13 +2025,10 @@ static CellFuzz cell_fuzz(unsigned seed0, int trials, int down_ms, int stall_max
 static void test_cell_timing() {
     CellTiming rule, old_rule;
     // The rule of 68bddd6: the second reading in a travel locks, whenever it came, and nothing is measured.
-    old_rule.confirm_gap_min_ms = 0;
-    old_rule.confirm_gap_max_ms = 1000000;
-    old_rule.reply_bound_ms = 0;
-    old_rule.obs_period_ms = 1000000000;
-    // 1. A constant reply delay (the review's doorfuzz). Below the bound nothing changes except that the lock waits for
-    //    the opposing command to be out of the way; above it the measured response latches FAULT REPLY_LATE before a
-    //    reversal can lock early. The rule of 68bddd6 locked early from about 210 ms.
+    compat::old_rule(old_rule, 0);
+    // 1. A constant reply delay (the review's doorfuzz). Below the bound nothing changes except that a lock after a
+    //    reversal waits until the opposing command is out of the way; above it the timed response latches FAULT
+    //    REPLY_LATE before a reversal can lock early. The rule of 68bddd6 locked early from about 210 ms.
     for (int down : {0, 40, 99, 180, 212, 240, 300, 400}) {
         CellFuzz f = cell_fuzz(1, 300, down, 0, 0, true, rule), o = cell_fuzz(1, 300, down, 0, 0, true, old_rule);
         std::cout << "cell timing, reply delay " << down << " ms: bad steps " << f.bad << " (68bddd6 rule: " << o.bad << " in "
@@ -1993,6 +2038,22 @@ static void test_cell_timing() {
         if (down <= 240) CHECK(f.faults == 0, "no fault below the bound (delay " << down << " ms): " << f.faults);
         else CHECK(f.late > 0 && f.late == f.faults, "a delay above the bound is detected as REPLY_LATE (delay " << down << " ms): " << f.late);
         if (down == 212 || down == 240) CHECK(o.bad > 0, "the 68bddd6 rule locks early at " << down << " ms (the review's finding reproduced)");
+    }
+    // 1b. Far above the bound, up to just below reply_window_initial_ms (2 s): no early lock, and the delay is detected
+    //     (REPLY_LATE; some trials time a travel out first, and a trial whose demand flips faster than the 2 s clean start
+    //     needs may end without a fault, but never with a lock). Above that window the rule is not covered: the count is
+    //     printed so the limit stays visible (runtime/lwfc/README.md).
+    for (int down : {1000, 1900}) {
+        CellFuzz f = cell_fuzz(1, 300, down, 0, 0, true, rule);
+        std::cout << "cell timing, reply delay " << down << " ms: bad steps " << f.bad << ", faults " << f.faults << " of 600 trials, REPLY_LATE "
+                  << f.late << std::endl;
+        CHECK(f.bad == 0 && f.late > 0, "no early lock, and REPLY_LATE detected, at a reply delay of " << down << " ms: " << f.bad
+                                                                                                         << " bad steps, " << f.late << " REPLY_LATE");
+    }
+    {
+        CellFuzz f = cell_fuzz(1, 300, 2500, 0, 0, true, rule);
+        std::cout << "cell timing, reply delay 2500 ms (above reply_window_initial_ms; not covered): bad steps " << f.bad << " in "
+                  << f.bad_trials << " of 600 trials, faults " << f.faults << std::endl;
     }
     // 2. Guest stalls of 60..400 ms (readings delivered in a burst, replies held), and lost replies reported by the
     //    transport.

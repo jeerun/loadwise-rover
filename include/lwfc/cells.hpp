@@ -21,14 +21,16 @@ struct CellTiming {
     int obs_stale_ms = 250;       // more than two missed 100 ms observations: HOLD and report FAULT
     int command_valid_ms = 300;   // CCMD lease duration on the plant's clock
     // Reply timing of the travel lock (see CellLaw::confirmed()). A reading confirms a travel only when it arrived 50..150
-    // ms (half to one and a half observation periods) after the reply to the reading before it was sent, and when no
-    // reply with the opposing command was sent within the quiet window before it: the longest of the last 8 measured
-    // responses (reply to the first reading that shows the commanded motion), at least reply_bound_ms; before the
-    // first measurement of this law reply_initial_ms; for the conveyor (whose motion its sensor does not show at once)
-    // reply_bound_ms. A measured response above reply_ceiling_ms latches FAULT REPLY_LATE. reply_rule false is the rule
-    // of 68bddd6 (the second reading locks, nothing is timed); tests use it as the comparison.
+    // ms (half to one and a half observation periods) after the reply to the reading before it was sent, that reply was
+    // delivered, and no reply with the opposing command was sent within reply_window_ms before it (reply_window_initial_ms
+    // until this law has timed a response, and again after a REPLY_LATE). A measured response (a reply that starts a
+    // visible motion, to the first reading showing it) above reply_ceiling_ms latches FAULT
+    // REPLY_LATE: a response is the reply delay plus at most one 20 ms plant step and one 100 ms observation period, so
+    // 300 ms enforces a reply delay below about two observation periods (a delay above 300 ms faults at the first timed
+    // travel; below about 180 ms none does). reply_rule false is the rule of 68bddd6 (the second reading locks, nothing is
+    // timed); tests use it as the comparison.
     int confirm_gap_min_ms = 50, confirm_gap_max_ms = 150;
-    int reply_bound_ms = 250, reply_initial_ms = 500, reply_ceiling_ms = 1000;
+    int reply_window_ms = 500, reply_window_initial_ms = 2000, reply_ceiling_ms = 300;
     bool reply_rule = true;
 };
 
@@ -77,8 +79,8 @@ public:
         evaluate(now);
         answered_ = true;  // the reply to this reading leaves now (the transport calls unanswered() if it does not)
         answered_at_ = now;
+        start_probe(now);  // before sent_at_ is updated: it looks at the previous reply that carried this command
         sent_at_[std::size_t(cmd_)] = now;
-        start_probe(now);
     }
 
     // The transport could not deliver the reply to the last observation (on QNX: MsgReply failed because the gateway's
@@ -129,58 +131,59 @@ private:
     // command: the cell answers each reading with its command, so the second reading received in the travel is the
     // first one sampled under it. The reading that arrived before a demand reversal, or with it, still shows the old
     // travel (seed 3089: OPEN_LOCKED from the OPEN reading taken while the plant was executing CLOSE, and a GO through a
-    // closing door). That holds only while replies reach the plant in time, so the timing is enforced, not assumed
-    // (review of release/rc1, finding 6: with a reply delay above about two observation periods the door locked open
-    // while closing):
+    // closing door). That holds only while replies reach the plant in time, so the timing is enforced, not assumed (review
+    // of release/rc1, finding 6: with a reply delay above about two observation periods the 68bddd6 law locked the door
+    // open while it was closing, and the lift home while it was rising):
     //  - the confirming reading must have arrived confirm_gap_min_ms..confirm_gap_max_ms after the reply to the reading
     //    before it was sent, and that reply must have been delivered. A sooner reading was queued behind the reply (a
-    //    guest or plant stall delivered readings in a burst); a later one was itself delayed, and the reply may have been;
-    //    after a failed reply the plant never had the command;
+    //    guest stall delivered readings in a burst); a later one was itself delayed; after a failed reply the plant never
+    //    had the command;
     //  - no reply with the opposing command (CLOSE for an open lock, OPEN for a closed one, RAISE for a home lock, LOWER
-    //    for a raised one, RUN for a stopped belt) may have been sent within the quiet window before the confirming
-    //    reading: such a command may still be on its way to the plant and act after the reading was sampled;
-    //  - the quiet window is measured, not assumed: it is the longest of the last 8 measured responses (the time from a
-    //    reply that started a visible motion to the first reading showing it, which is at least the round trip), and
-    //    never shorter than reply_bound_ms; before the first measurement it is reply_initial_ms. So with every round trip
-    //    shorter than the window, the lock is sampled under the travel's command and no opposing command arrives after
-    //    it. A response above reply_ceiling_ms latches FAULT REPLY_LATE.
+    //    for a raised one, RUN for a stopped belt) may have been sent within the reply window before the confirming
+    //    reading arrived: reply_window_ms (500 ms) once this law has timed a response (below), reply_window_initial_ms
+    //    (2000 ms) before that and after a REPLY_LATE. With every round trip (reply delay, one plant step and the way back of the reading) shorter
+    //    than the window, each opposing command reached the plant, and was superseded by the newer replies, before the
+    //    confirming reading was sampled (the plant applies a command only when its seq is newer than the last one it
+    //    applied);
+    //  - the reply delay is measured: the time from a reply that starts a visible motion (door OPEN from CLOSED or
+    //    CLOSING, CLOSE from OPEN or OPENING; lift RAISE from HOME, LOWER from RAISED; conveyor RUN from STOPPED_*) to the
+    //    first reading that shows the motion. It is timed only from a clean start: no reply carried the same command
+    //    within reply_window_initial_ms before, so with any round trip below that no earlier reply can have caused the
+    //    motion and the response is not underestimated. (The first version of this rule timed from the latest change of command and used the measured
+    //    responses as the window: a RAISE sent 400 ms earlier caused the motion, 100 ms was measured, and the lift locked
+    //    home while rising at a reply delay of 400 ms.) A response above reply_ceiling_ms latches FAULT REPLY_LATE, so
+    //    once a response has been timed every accepted round trip is far below reply_window_ms.
     // A refused reading does not lock (reason UNTIMELY_READING, counted); the travel locks on a later reading, or times
-    // out to FAULT. Only a reversal costs time: a door at rest commands its own position, so a full 3 s travel is never
-    // held. Not covered: a delay that grows above the window between two measurements, in the travel of a reversal
+    // out to FAULT. Only a reversal costs time: a door or lift at rest commands its own position, so after a full travel
+    // the opposing command is seconds old. Not covered: a round trip that grows from below reply_ceiling_ms to above
+    // reply_window_ms between two timed travel starts, or any round trip above reply_window_initial_ms
     // (runtime/lwfc/README.md).
     bool confirmed(CellCmd opposing) {
         if (readings_ < 2) return false;
         if (!t_.reply_rule) return true;
-        const bool quiet = last_obs_ - sent_at_[std::size_t(opposing)] >= quiet_window();
-        if (timely_ && quiet) return true;
+        const Ms window = timed_ ? t_.reply_window_ms : t_.reply_window_initial_ms;
+        if (timely_ && last_obs_ - sent_at_[std::size_t(opposing)] >= window) return true;
         if (!untimely_counted_) ++untimely_;
         untimely_counted_ = true;
         reason_ = "UNTIMELY_READING";
         return false;
     }
-    Ms quiet_window() const {
-        if (kind_ == CellKind::CONVEYOR) return t_.reply_bound_ms;
-        if (!n_responses_) return std::max(t_.reply_bound_ms, t_.reply_initial_ms);
-        Ms m = t_.reply_bound_ms;
-        for (std::size_t k = 0; k < std::min<std::size_t>(n_responses_, responses_.size()); ++k) m = std::max(m, responses_[k]);
-        return m;
-    }
-    // Response measurement: a travel command that starts a visible motion (door OPEN from CLOSED or CLOSING, CLOSE from
-    // OPEN or OPENING; lift RAISE from HOME, LOWER from RAISED) is timed from the first reply that carried it to the first
-    // reading that shows the motion.
     static bool shows(CellKind k, CellCmd c, Sensor s) {
         if (k == CellKind::DOOR) return (c == CellCmd::OPEN && s == Sensor::OPENING) || (c == CellCmd::CLOSE && s == Sensor::CLOSING);
         if (k == CellKind::LIFT) return (c == CellCmd::RAISE || c == CellCmd::LOWER) && s == Sensor::MOVING;
-        return false;
+        return c == CellCmd::RUN && s == Sensor::RUNNING;
     }
     void start_probe(Ms now) {
-        if (cmd_ == probe_last_) return;
+        if (cmd_ == probe_last_) return;  // only a change of command starts a probe
         probe_last_ = cmd_;
         const bool starts = (kind_ == CellKind::DOOR && ((cmd_ == CellCmd::OPEN && (sensor_ == Sensor::CLOSED || sensor_ == Sensor::CLOSING)) ||
                                                          (cmd_ == CellCmd::CLOSE && (sensor_ == Sensor::OPEN || sensor_ == Sensor::OPENING)))) ||
                             (kind_ == CellKind::LIFT && ((cmd_ == CellCmd::RAISE && sensor_ == Sensor::HOME) ||
-                                                         (cmd_ == CellCmd::LOWER && sensor_ == Sensor::RAISED)));
-        probe_ = starts ? cmd_ : CellCmd::HOLD;
+                                                         (cmd_ == CellCmd::LOWER && sensor_ == Sensor::RAISED))) ||
+                            (kind_ == CellKind::CONVEYOR && cmd_ == CellCmd::RUN &&
+                             (sensor_ == Sensor::STOPPED_EMPTY || sensor_ == Sensor::STOPPED_LOADED));
+        const bool clean = now - sent_at_[std::size_t(cmd_)] >= t_.reply_window_initial_ms;
+        probe_ = starts && clean ? cmd_ : CellCmd::HOLD;
         probe_from_ = now;
     }
     void measure_response(Ms now) {
@@ -188,8 +191,8 @@ private:
         const Ms response = now - probe_from_;
         probe_ = CellCmd::HOLD;
         max_response_ = std::max(max_response_, response);
-        responses_[n_responses_++ % responses_.size()] = response;
-        if (response > t_.reply_ceiling_ms && state_ != CellState::FAULT) to(now, CellState::FAULT, "REPLY_LATE");
+        timed_ = response <= t_.reply_ceiling_ms;  // after a REPLY_LATE the initial window applies again
+        if (!timed_ && state_ != CellState::FAULT) to(now, CellState::FAULT, "REPLY_LATE");
     }
     void init_from_sensor(Ms now) {
         switch (sensor_) {
@@ -336,12 +339,10 @@ private:
     Ms last_obs_ = 0, since_ = 0, run_since_ = 0, jam_clear_since_ = -1;
     // Reply timing (confirmed()): the reply to the last reading left at answered_at_ unless unanswered() was called;
     // sent_at_ holds when a reply last carried each command; probe_ is the travel command whose response is being timed.
-    bool answered_ = false, timely_ = false, untimely_counted_ = false;
+    bool answered_ = false, timely_ = false, untimely_counted_ = false, timed_ = false;
     Ms answered_at_ = 0, probe_from_ = 0, max_response_ = 0;
     std::array<Ms, std::size_t(Names<CellCmd>::count)> sent_at_ = filled(-1000000000);
     CellCmd probe_ = CellCmd::HOLD, probe_last_ = CellCmd::HOLD;
-    std::array<Ms, 8> responses_{};  // the last 8 measured responses (quiet_window())
-    std::size_t n_responses_ = 0;
     std::uint64_t untimely_ = 0, unanswered_ = 0;
     static std::array<Ms, std::size_t(Names<CellCmd>::count)> filled(Ms v) {
         std::array<Ms, std::size_t(Names<CellCmd>::count)> a{};
