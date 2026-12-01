@@ -16,11 +16,12 @@ commands of each session (log-<pid>.jsonl) and options (options.json): respawn_d
 supervisor prints an ERROR and exits before it spawns anything), leave_on_stop (a role the supervisor leaves running
 when it stops; a kill of a process whose supervisor has gone takes effect at once), fail_commands (shell commands
 that answer 'not found' with status 127), fail_after_stop (the same, once a supervisor has stopped: the file
-'stopped'), client_failure ({commands, lines}: for those SSH commands the stand-in plays the SSH client failing,
-with the given lines on stderr and exit 255), hide_in_pidin (roles that pidin does not list), bare_spawn (a role whose
-SPAWN line lacks its detail field, so run_shift.run_pids does not count it) and one_shot_stderr (a line on stderr of
-every one-shot command). Under 'on -T <type>' lwfc_super's START pid differs from the shell's LWFC_SUPER_PID, as when
-'on' runs it as a child. Python standard library only.
+'stopped'), pidin_message ({line, when}: when is 'always' or 'after_stop'; the step-4 pidin then fails inside its
+pipeline, printing only that line, and grep ends with 1), client_failure ({commands, lines}: for those SSH commands
+the stand-in plays the SSH client failing, with the given lines on stderr and exit 255), hide_in_pidin (roles that
+pidin does not list), bare_spawn (a role whose SPAWN line lacks its detail field, so run_shift.run_pids does not count
+it) and one_shot_stderr (a line on stderr of every one-shot command). Under 'on -T <type>' lwfc_super's START pid
+differs from the shell's LWFC_SUPER_PID, as when 'on' runs it as a child. Python standard library only.
 """
 import json
 import os
@@ -137,6 +138,12 @@ def interpret(command):
         return ["sh: %s: not found (stand-in)" % command.split()[-1]], 127
     if command == "uname -sr":
         return ["QNX 8.0.0"], 0
+    message = OPTIONS.get("pidin_message")
+    if (command == "pidin -F '%a %b %N %p %J %B' | grep lwfc_" and message
+            and (message["when"] == "always" or (STATE / "stopped").exists())):
+        # pidin fails inside the pipeline: its message reaches the output through 2>&1, and grep, which reads nothing,
+        # ends with 1, the status of 'no line selected'.
+        return [message["line"]], 1
     if command == "pidin -F '%a %b %N %p %J %B' | grep lwfc_":
         rows = pidin_rows()
         return rows, 0 if rows else 1

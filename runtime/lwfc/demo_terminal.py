@@ -26,6 +26,8 @@ g2-default.json, is the plan's list (film plan synth.guest_session_plan, steps 1
    9 the step-4 pidin again;  10 kill lwfc_super (pid from its START line): STOP, EXIT and END, then the step-4 pidin
      must answer and print no lwfc_ line (an LWFC process the session did not start is left alone, noted, and fails
      the step);  11 slog2info, filtered to this session's processes, and the journal.
+pidin answers (steps 1 and 10) when grep ends with 0 or 1 and every line printed is a row of the listing: the shell
+sees only grep's status, so a pidin that fails inside the pipeline and prints its message confirms nothing.
 g2-policy-dev.json is the variant for the policy development guest. It adds optional steps: secpol -Q, the pidin
 listing of security types, and probes that the pushed policy is expected to refuse. Every shell command of a script
 must be one of the reviewed forms below (FIXED_COMMANDS, PROBE_COMMANDS). kill, rm and slog2info are issued only by
@@ -242,6 +244,18 @@ def pidin_rows(text):
             rows.append(dict(pid=int(m.group(1)), tid=int(m.group(2)), name=m.group(3), prio=int(m.group(4)),
                              policy=m.group(5), state=m.group(6)))
     return rows
+
+
+def pidin_listing(r):
+    """(LWFC rows, answered) of a PIDIN result (DemoShell.run). pidin answered when grep ended with 0 (lines selected)
+    or 1 (none) and every line printed is a row of the listing. The shell sees only grep's status: a pidin that fails
+    inside the pipeline prints its message through 2>&1 and leaves grep with 1, so such a line confirms nothing."""
+    output = r.get("output") or ""
+    lines = [line for line in output.splitlines() if line.strip()]
+    code = r.get("exit")
+    answered = (not r.get("error") and all(PIDIN_ROW.fullmatch(line) for line in lines)
+                and ((code == 0 and bool(lines)) or (code == 1 and not lines)))
+    return pidin_rows(output), answered
 
 
 def super_command(remote, run_id, security_type=None):
@@ -716,12 +730,13 @@ class Demo:
         self.receipt["guest"]["identity"] = identity
         self.ensure_shell()
         r = self.shell.run(PIDIN, step=step["id"], expect="nonzero")
-        rows = pidin_rows(r.get("output", ""))
+        rows, answered = pidin_listing(r)
         if rows:
             raise Abort("LWFC processes already run on the guest (%d pidin rows): a demonstration session runs alone"
                         % len(rows))
-        if r.get("exit") != 1:  # grep's "no line selected"; anything else confirms nothing
-            raise Abort("pidin | grep did not confirm that no LWFC process runs (exit %s)" % r.get("exit"))
+        if r.get("exit") != 1 or not answered:  # grep's "no line selected", and no other line; else nothing confirmed
+            raise Abort("pidin | grep did not confirm that no LWFC process runs (exit %s%s)" % (
+                r.get("exit"), ", and pidin printed a line that is not a row of its listing" if r.get("exit") == 1 else ""))
         self.session.note("no LWFC process runs on the guest; deploying the five registered ELFs to " + self.remote)
         remote, binaries = self.g.deploy(self.bundle, contract.QNX_BINARIES, self.run_id)
         if remote != self.remote:
@@ -807,31 +822,35 @@ class Demo:
             self.super_entry.update(exit=code, done_ns=ns)
 
     def verify_stopped(self, step_id):
-        """The PIDIN listing after the stop: none of the session's pids may remain (kill -9 for any that do)."""
+        """The PIDIN listing after the stop: none of the session's pids may remain (kill -9 for any that do). The stop
+        is confirmed only when pidin answered (pidin_listing) and listed none of them. Returns (result, LWFC rows,
+        answered, the session's rows left)."""
         r = self.ensure_shell().run(PIDIN, step=step_id, expect="nonzero")
+        rows, answered = pidin_listing(r)
         own = self.own_pids()
-        left = [row for row in pidin_rows(r.get("output", "")) if row["pid"] in own]
+        left = [row for row in rows if row["pid"] in own]
         for pid in sorted({row["pid"] for row in left}):
             k = self.shell.run("kill -9 %d" % pid, step=step_id)
             self.killed.append(dict(role="left after the stop", pid=pid, signal="KILL", exit=k.get("exit"), step=step_id))
         # Cumulative: a later check that finds nothing does not erase processes that needed kill -9.
         self.left_after_stop = sorted(set(self.left_after_stop) | {row["pid"] for row in left})
-        self.stop_verified = r.get("exit") in (0, 1) and not left  # grep: 0 lines selected, 1 none; else no answer
-        return r, left
+        if not answered:
+            self.session.note("pidin did not answer with its listing (exit %s); the stop is not confirmed" % r.get("exit"))
+        self.stop_verified = answered and not left
+        return r, rows, answered, left
 
     def step_stop_super(self, step):
         code, ended = self.stop_super(step["id"], step.get("wait_s", 30))
-        r, left = self.verify_stopped(step["id"])
-        rows = pidin_rows(r.get("output", ""))
+        r, rows, answered, left = self.verify_stopped(step["id"])
         foreign = sorted({row["pid"] for row in rows} - self.own_pids())
         if foreign:
             self.session.note("pidin still lists lwfc_ processes that this session did not start (pid%s %s); they are "
                               "left alone" % ("" if len(foreign) == 1 else "s", ", ".join(map(str, foreign))))
-        no_lwfc_line = r.get("exit") == 1 and not rows
+        no_lwfc_line = r.get("exit") == 1 and answered
         # The plan's criterion: after the stop, the step-4 pidin prints no lwfc_ line. The stop of the session's own
         # processes counts only when pidin answered and listed none of them (verify_stopped).
         ok = code == 0 and ended and self.stop_verified and no_lwfc_line
-        return ok, dict(kill_exit=code, end_seen=ended, stop_confirmed_in_pidin=self.stop_verified,
+        return ok, dict(kill_exit=code, end_seen=ended, pidin_answered=answered, stop_confirmed_in_pidin=self.stop_verified,
                         session_pids_left=sorted({x["pid"] for x in left}), foreign_lwfc_pids=foreign,
                         no_lwfc_line=no_lwfc_line)
 

@@ -11,7 +11,8 @@ address-like and e-mail-like strings, kills of the session's own processes only,
 slog2 filter, the journal and the receipt with SHA256SUMS. They also cover the refusals: a wrong ELF digest, a reused
 session folder, a session id or script command outside the reviewed list, another LWFC process on the guest, a round
 trip that changes an ELF, and an owner configuration of the protected evidence guest or outside the development
-guest's folder. Failure scenarios cover a stop that pidin never confirms, a foreign LWFC process at the stop, a
+guest's folder. Failure scenarios cover a stop that pidin never confirms, a pidin that fails inside its pipeline (before
+the deploy and after the stop: grep's status 1 alone confirms nothing), a foreign LWFC process at the stop, a
 supervisor that ended before step 10, an existing guest folder, a child that pidin does not list or that the runner's
 pid filter does not count, Ctrl+C after the start, and the SSH client's own failure messages, which are never
 recorded. Further tests run the policy-guest variant, the page exporter and, when LWFC_CHROME names Chrome and node 22
@@ -80,6 +81,8 @@ class StandInGuest(demo_terminal.DemoGuest):
 
 # An LWFC process of the stand-in that no session started (no supervisor reports it).
 FOREIGN = dict(role="lwfc_traffic", name="lwfc_traffic", prio=22, owner=1, type=None, path="tmp/lwfc-other/lwfc_traffic")
+# What a pidin that fails inside 'pidin ... | grep lwfc_' leaves in the output (the stand-in's option pidin_message).
+PIDIN_FAILURE = "pidin: cannot read the process table (stand-in)"
 
 
 class LateForeign(StandInGuest):
@@ -294,7 +297,7 @@ class StandInSession(unittest.TestCase):
         self.assertEqual(procs["session_pids_left_after_stop"], [])
         self.assertEqual(list((self.state / "procs").glob("*.json")), [], "a stand-in process is left")
         stop = next(s for s in self.receipt["steps"] if s["id"] == "10")["detail"]
-        self.assertTrue(stop["end_seen"] and stop["no_lwfc_line"])
+        self.assertTrue(stop["end_seen"] and stop["pidin_answered"] and stop["no_lwfc_line"])
 
     def test_guest_folder_removed_and_nothing_forbidden_sent(self):
         self.assertTrue(self.receipt["remote_dir_created"])
@@ -442,6 +445,44 @@ class Refusals(unittest.TestCase):
         self.assertFalse(any("mkdir" in e["command"] for e in stand_in_log(state)))
         self.assertFalse(r["remote_dir_created"])
 
+    def test_a_pidin_that_fails_inside_its_pipeline_confirms_nothing(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, pidin_message=dict(line=PIDIN_FAILURE, when="always"))
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("did not confirm that no LWFC process runs (exit 1, and pidin printed a line that is not a row of "
+                      "its listing)", r["error"])
+        self.assertFalse(any("mkdir" in e["command"] for e in stand_in_log(state)))
+        self.assertFalse(r["remote_dir_created"])
+        texts = [x["text"] for x in records(self.base / "demo/g2-standin")]
+        self.assertIn(PIDIN_FAILURE, texts)
+
+    def test_pidin_answers_only_with_rows_of_its_listing(self):
+        listing = demo_terminal.pidin_listing
+        row = " 9740317   1 lwfc_super          30r RECEIVE        1                           "
+        cell = " 9748511   2 lwfc_cell           20r CONDVAR        (0x2b240347c8)              "
+        other = "    4242   1 test_lwfc_probe     10r RECEIVE        1"
+        for r, rows, answered in ((dict(exit=0, output=row + "\n" + cell), 2, True),
+                                  (dict(exit=1, output=""), 0, True),
+                                  (dict(exit=0, output=other), 0, True),
+                                  (dict(exit=1, output=PIDIN_FAILURE), 0, False),
+                                  (dict(exit=0, output=row + "\n" + PIDIN_FAILURE), 1, False),
+                                  (dict(exit=0, output=""), 0, False),
+                                  (dict(exit=1, output=row), 1, False),
+                                  (dict(exit=127, output="sh: pidin: not found"), 0, False),
+                                  (dict(exit=None, output="", error="timeout"), 0, False),
+                                  (dict(exit=None, output=row, error="shell closed"), 1, False)):
+            got = listing(r)
+            self.assertEqual((len(got[0]), got[1]), (rows, answered), r)
+        snapshot = ROOT / "results/lwfc/shift-a-20261201t124203z/controller/snapshot-end.txt"
+        if snapshot.is_file():  # a registered run's own pidin listing, as 'grep lwfc_' would select it
+            section = snapshot.read_text(encoding="utf-8").split("# --- pidin\n", 1)[1].split("\n# --- ", 1)[0]
+            lines = [line for line in section.splitlines() if "lwfc_" in line]
+            rows, answered = listing(dict(exit=0, output="\n".join(lines)))
+            self.assertTrue(answered)
+            self.assertEqual(len(rows), len(lines))
+            self.assertEqual({row["name"] for row in rows}, {"lwfc_super", "lwfc_traffic", "lwfc_cell", "lwfc_gw", "lwfc_statusd"})
+
     def test_a_supervisor_that_fails_to_start_is_never_signalled(self):
         bundle, plan, state = fixture(self.base)
         self.options(state, start_fails=True)
@@ -464,13 +505,34 @@ class Refusals(unittest.TestCase):
         stop = next(s for s in r["steps"] if s["id"] == "10")
         self.assertFalse(stop["ok"])
         detail = stop["detail"]
-        self.assertEqual((detail["kill_exit"], detail["end_seen"], detail["stop_confirmed_in_pidin"]), (0, True, False))
+        self.assertEqual((detail["kill_exit"], detail["end_seen"], detail["pidin_answered"], detail["stop_confirmed_in_pidin"]),
+                         (0, True, False, False))
         self.assertEqual([c["exit"] for c in r["commands"] if c["command"] == demo_terminal.PIDIN
                           and c["step"] in ("10", "cleanup")], [127, 127])
         self.assertTrue(all(s["ok"] for s in r["steps"] if s["id"] != "10"))
         last = records(self.base / "demo/g2-standin")[-1]["text"]
         self.assertIn("completed_with_failures", last)
         self.assertIn("the stop of the session's processes was NOT confirmed", last)
+
+    def test_a_pidin_message_after_the_stop_is_not_a_confirmation(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, pidin_message=dict(line=PIDIN_FAILURE, when="after_stop"))
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "completed_with_failures")
+        self.assertFalse(r["processes"]["stop_confirmed_in_pidin"])
+        stop = next(s for s in r["steps"] if s["id"] == "10")
+        self.assertFalse(stop["ok"])
+        d = stop["detail"]
+        self.assertEqual((d["kill_exit"], d["end_seen"], d["pidin_answered"], d["stop_confirmed_in_pidin"], d["no_lwfc_line"]),
+                         (0, True, False, False, False))
+        self.assertEqual([c["exit"] for c in r["commands"] if c["command"] == demo_terminal.PIDIN
+                          and c["step"] in ("10", "cleanup")], [1, 1], "grep's 'no line selected' after a failed pidin")
+        self.assertTrue(all(s["ok"] for s in r["steps"] if s["id"] != "10"))
+        self.assertEqual(list((state / "procs").glob("*.json")), [], "the stand-in's processes did stop")
+        texts = [x["text"] for x in records(self.base / "demo/g2-standin")]
+        self.assertEqual(texts.count(PIDIN_FAILURE), 2)
+        self.assertEqual(texts.count("# pidin did not answer with its listing (exit 1); the stop is not confirmed"), 2)
+        self.assertIn("the stop of the session's processes was NOT confirmed", texts[-1])
 
     def test_a_foreign_lwfc_process_at_the_stop_fails_step_10_and_is_left_alone(self):
         bundle, plan, state = fixture(self.base)

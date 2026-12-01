@@ -30,12 +30,13 @@ Both scripts run only on the policy development guest, `lwfc-policy-dev-v1` (hos
 
 During the session, the tool:
 
-- Checks the guest's identity (QNX 8.0) and refuses to start while another LWFC process runs.
+- Checks the guest's identity (QNX 8.0) and refuses to start while another LWFC process runs, or when `pidin` does not answer with its listing.
 - Deploys into a fresh `/tmp/lwfc-demo-<session>/` with the digest round trip of `guest.deploy()`.
 - Signals `lwfc_super` (the pid of its START line) only while its SSH stream is open, and a child only when its pid is in `lwfc_super`'s SPAWN lines and `pidin` lists it under its name. After the stop, a pid of the session that `pidin` still lists gets `kill -9`. No other process is signalled.
 - Removes the guest folder at the end, also after a failure.
 - Never runs `uname -n`, `ifconfig`, a network listing, `pidin fds` or `run_shift.py`.
 - Ends `completed` (exit 0) only when every step that is not optional passed, `pidin` answered after the stop and printed no `lwfc_` line, and the guest folder was removed. An LWFC process that the session did not start is left alone and noted, and it fails step 10. Otherwise the status is `completed_with_failures`, `failed` or `aborted`, and the session folder is kept as recorded.
+- Counts `pidin` as answered only when `grep` ends with 0 or 1 and every line printed is a row of the listing. The shell sees only `grep`'s status, so a `pidin` that fails inside the pipeline prints its message, leaves `grep` with 1 and confirms nothing.
 
 `receipt.json` records in `guest_residue` what a session leaves on the guest:
 
