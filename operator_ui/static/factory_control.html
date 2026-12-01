@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Control on QNX · LoadWise</title>
+<meta name="description" content="Replay of recorded LWFC run {{RUN_ID}}: five vehicles moved by the host kinematic plant, every decision made by the LWFC processes on {{RELEASE}}.">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<a class="skip" href="#feedPanel">Skip to the QNX decisions</a>
+<header class="mast wrap">
+  <div class="mastText">
+    <p class="kicker"><span class="brand">LoadWise</span> factory control · recorded run <b id="runId">{{RUN_ID}}</b></p>
+    <h1>The whole factory, controlled through QNX</h1>
+    <p class="lede">In this recorded shift, every vehicle motion and every door, lift and conveyor permission in the Transfer Court was granted by a supervised set of QNX processes. The page replays the shift from its own files: the vehicles as the host plant moved them, and each QNX decision with its process, pid and guest clock.</p>
+  </div>
+  <ul class="badges" id="badges" aria-label="What this recording is"></ul>
+</header>
+
+<details class="where wrap" id="whereBox" open>
+  <summary class="eyebrow" id="whereTitle">What runs where</summary>
+  <div class="whereGrid" id="where"></div>
+</details>
+
+<section class="transport" id="transport" aria-label="Replay controls">
+  <div class="wrap transportRow">
+    <div class="buttons">
+      <button type="button" id="prevAlert" class="tbtn" aria-label="Previous fault or ESTOP" title="Previous fault or ESTOP (P)">&#9664;&#xFE0E; <span class="tl">Fault/ESTOP</span></button>
+      <button type="button" id="play" class="tbtn play" aria-label="Play">Play</button>
+      <button type="button" id="nextAlert" class="tbtn" aria-label="Next fault or ESTOP" title="Next fault or ESTOP (N)"><span class="tl">Fault/ESTOP</span> &#9654;&#xFE0E;</button>
+    </div>
+    <div class="clock">
+      <span class="clockLabel">Plant time · host clock</span>
+      <output id="clock" for="seek">0.000 s</output>
+    </div>
+    <div class="seekBox">
+      <input type="range" id="seek" min="0" max="600000" step="100" value="0" aria-label="Plant time in milliseconds after the shift start (host monotonic clock)">
+      <div class="marks" id="marks" aria-hidden="true"></div>
+    </div>
+    <label class="rate"><span>Speed</span>
+      <select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="30">30×</option><option value="60">60×</option></select>
+    </label>
+  </div>
+</section>
+
+<main class="desk wrap">
+  <section class="panel mapPanel" aria-labelledby="mapTitle">
+    <header class="panelHead">
+      <h2 id="mapTitle">Transfer Court</h2>
+      <p class="src host">Motion: host kinematic plant · recorded 100 ms samples, not interpolated</p>
+    </header>
+    <div class="estop" id="estopBanner" role="status" hidden></div>
+    <div class="mapWrap" id="mapWrap">
+      <svg id="map" role="img" aria-labelledby="mapTitle mapDesc"><desc id="mapDesc">Plan of the Transfer Court with the five vehicles at the selected plant time, their granted corridors, closed aisles and the three controlled cells.</desc></svg>
+    </div>
+    <ul class="mapLegend" id="mapLegend"></ul>
+  </section>
+
+  <section class="panel feedPanel" id="feedPanel" aria-labelledby="feedTitle">
+    <header class="panelHead">
+      <h2 id="feedTitle">QNX decisions</h2>
+      <p class="src qnx" id="feedSource"></p>
+    </header>
+    <article class="now" id="now" aria-live="off"></article>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <p class="note feedNote">Rows are in the order the host had them (plant time, host clock): a journal record by the reply to the next observation, a process line on arrival. Within that window the guest's own order is its CLOCK_MONOTONIC, shown on every row.</p>
+    <ol class="feed" id="feed"></ol>
+  </section>
+
+  <section class="panel fleetPanel" aria-labelledby="fleetTitle">
+    <header class="panelHead">
+      <h2 id="fleetTitle">Fleet</h2>
+      <p class="src host">Pose and task state: host plant · permit in force: the last QNX command the plant received</p>
+    </header>
+    <div class="fleet" id="fleet"></div>
+  </section>
+
+  <section class="panel cellPanel" aria-labelledby="cellTitle">
+    <header class="panelHead">
+      <h2 id="cellTitle">Cells and orders</h2>
+      <p class="src qnx">Cell state: lwfc_cell on QNX · sensor and position: host plant</p>
+    </header>
+    <div class="cells" id="cells"></div>
+    <p class="note">The cell laws on QNX are discrete, factory-level interlocks. The door, lift and conveyor they command here are kinematic models in the host plant, not the Gazebo-validated continuous trials.</p>
+    <h3 class="sub">Orders <span class="subnote">from the lwfc_traffic journal</span></h3>
+    <div class="tableBox"><table class="orders" id="orders"><thead><tr><th scope="col">Order</th><th scope="col">Route</th><th scope="col">Load</th><th scope="col">Vehicle</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel procPanel" aria-labelledby="procTitle">
+    <header class="panelHead">
+      <h2 id="procTitle">QNX process set</h2>
+      <p class="src qnx">From the lines lwfc_super and its children printed · guest CLOCK_MONOTONIC</p>
+    </header>
+    <div class="tableBox"><table class="procs" id="procs"><thead><tr><th scope="col">Process</th><th scope="col">pid</th><th scope="col">Policy</th><th scope="col">State</th><th scope="col">Last report</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="procNote"></p>
+  </section>
+
+  <section class="panel termPanel" aria-labelledby="termTitle">
+    <header class="panelHead">
+      <h2 id="termTitle">Guest terminal</h2>
+      <p class="src qnx">Verbatim from the run folder</p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Guest output">
+      <button type="button" role="tab" id="tab-dev" aria-controls="term" aria-selected="true">cat /dev/lwfc/*</button>
+      <button type="button" role="tab" id="tab-pidin" aria-controls="term" aria-selected="false">pidin</button>
+      <button type="button" role="tab" id="tab-slog2" aria-controls="term" aria-selected="false">slog2info</button>
+    </div>
+    <div class="term" id="term" role="tabpanel">
+      <p class="termHead" id="termHead"></p>
+      <pre class="prompt" id="termPrompt"></pre>
+      <pre class="out" id="termOut" tabindex="0"></pre>
+      <p class="termFoot"><button type="button" id="pidinAll" class="link" hidden></button><span id="termNote"></span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <section aria-labelledby="clockTitle">
+    <h2 id="clockTitle" class="eyebrow">Clocks</h2>
+    <div id="clockNotes"></div>
+  </section>
+  <section aria-labelledby="checkTitle">
+    <h2 id="checkTitle" class="eyebrow">Independent check</h2>
+    <div id="checkNotes"></div>
+  </section>
+  <section aria-labelledby="rawTitle">
+    <h2 id="rawTitle" class="eyebrow">Raw files of this run</h2>
+    <ul class="files" id="rawFiles"></ul>
+  </section>
+  <section aria-labelledby="srcTitle">
+    <h2 id="srcTitle" class="eyebrow">Source</h2>
+    <ul class="files" id="sourceFiles"></ul>
+  </section>
+</footer>
+<script id="runData" type="application/json">{{DATA}}</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

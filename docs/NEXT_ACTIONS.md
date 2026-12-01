@@ -25,6 +25,7 @@
    - host tests for the breach-hold window (the hold reaches the plant with the holder's next VCMD, within about 100 ms) and for the junction-node fallback of `detour()`;
    - journal rotation (the documented bound is 28 MB/h, for runs of at most 3600 s).
 5. **Experiments.** Except for dev-08da4e, which ran before the decimal-parse fix, the first-round pilot runs ran the portable core in `include/lwfc/` at `007c9bf`. Only a host build of that core can replay their journals. CI checks only their digests.
+6. **Web, after the registered shift-a run.** In `operator_ui/export_factory_control.py`, set `RUN` to the registered run folder (one line), then run `python -m operator_ui.export_factory_control`. Re-record `node operator_ui/check_factory_control.mjs <python> <chrome>` and the offline sweep `node operator_ui/check_web_sweep.mjs <python> <chrome>` by running them. A link from the Fleet-Orders control room ('What runs where' notes or a button beside **See the QNX proof**) changes `Fleet-Orders.html`. Before adding it, plan for these follow-ups: add `Factory-Control.html` to the staged judge site (the stage rejects links to unpublished pages); register the shared pages again with `python -m scripts.stage_judge_site --register-shared-pages --out build/<fresh>`; and re-record every receipt bound to Fleet-Orders, including the online ones after the next Pages deployment.
 
 ## Factory engineering queue
 

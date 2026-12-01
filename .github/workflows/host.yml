@@ -372,6 +372,9 @@ jobs:
           python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e --expect 215
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
         run: |
+          # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
+          python -m operator_ui.export_factory_control --check
+          node operator_ui/check_factory_control.mjs --check
           node operator_ui/check_web_sweep.mjs --check
           node operator_ui/check_judge_path.mjs --check
           node operator_ui/check_factory_surface.mjs --check
