@@ -40,8 +40,17 @@ h1, h2, h3 { margin: 0; }
 .kicker { margin: 0 0 6px; font: 600 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .kicker .brand { color: var(--accent); }
 .kicker b { color: var(--type); }
+#runId { white-space: nowrap; }
 .mast h1 { font: 600 clamp(32px, 3.6vw, 50px)/1 var(--heading); letter-spacing: -.005em; }
 .lede { max-width: 92ch; margin: 8px 0 0; color: #d5dfe1; font-size: 14.5px; line-height: 1.5; }
+/* Pages and sections: the control room, the QNX proof and the deep panels of this page. */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 10px 0 0; font-size: 13px; }
+.jump a { display: inline-flex; align-items: center; min-height: 30px; color: var(--focus); }
+.jump .home::before { content: "←"; margin-right: 6px; text-decoration: none; }
+.jump .sep { width: 1px; height: 16px; background: var(--rule-strong); }
+.panelHead h2, .foot h2 { scroll-margin-top: 76px; }
+.about { min-width: 0; }
+.about > summary { display: none; }
 .badges { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .badges li { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--panel-deep); font-size: 12.5px; color: #dbe4e6; }
 .badges li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--dot, var(--dim)); }
@@ -69,6 +78,7 @@ h1, h2, h3 { margin: 0; }
 .whereCard li code, .whereCard li a code { font: 600 12.5px/1.3 var(--mono); color: var(--type); }
 .whereCard .prio { font: 12px var(--mono); color: var(--qnx); }
 .whereCard .sha { font: 11px var(--mono); color: var(--dim); }
+.whereCard li.srcLine, .whereCard li.guestInfo { grid-column: 1 / -1; color: var(--muted); }
 
 /* Transport */
 .transport { position: sticky; top: 0; z-index: 20; background: rgb(16 23 28 / .96); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); backdrop-filter: blur(4px); }
@@ -211,6 +221,10 @@ td.mono, .procs td:nth-child(2), .procs td:nth-child(3) { font-family: var(--mon
 .files li { overflow-wrap: anywhere; }
 .files code { font: 12px var(--mono); }
 .files .meta { color: var(--dim); font: 11px var(--mono); }
+.files .sha { color: var(--qnx); font: 11px var(--mono); }
+.srcNote { color: var(--muted); font-size: 12.5px; }
+.batches { margin: 0 0 8px; padding-left: 18px; }
+.batches li { margin: 0 0 4px; max-width: 80ch; }
 .checks { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 4px 0 8px; padding: 0; list-style: none; }
 .checks li { padding: 1px 7px; border-radius: 3px; background: var(--control); font: 600 11.5px var(--mono); }
 .checks li.ok { color: var(--granted); }
@@ -226,8 +240,19 @@ td.mono, .procs td:nth-child(2), .procs td:nth-child(3) { font-family: var(--mon
 @media (max-width: 760px) {
   .wrap { padding: 0 12px; }
   body { padding-bottom: 150px; }
-  .mast { padding-top: 14px; }
+  .mast { padding-top: 14px; gap: 6px; }
+  .mast h1 { font-size: 30px; }
   .lede { font-size: 14px; }
+  .jump { gap: 0 12px; }
+  .panelHead h2, .foot h2 { scroll-margin-top: 10px; }
+  /* "What this recording is" folds on a phone (closed on load) and its badges sit in two columns. */
+  .about > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin: 0; cursor: pointer; list-style: none; color: var(--focus); }
+  .about > summary::-webkit-details-marker { display: none; }
+  .about > summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .about[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
+  .badges li { align-items: flex-start; font-size: 12px; line-height: 1.35; padding: 4px 7px; }
+  .badges li::before { margin-top: 4px; }
   .whereCard[data-src=qnx] ul { grid-template-columns: minmax(0, 1fr); }
   #map .vlabel { font-size: 28px; }
   #map .stlabel, #map .blabel, #map .glabel { display: none; }
