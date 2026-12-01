@@ -1333,7 +1333,7 @@ private:
     // One recovery step for leader L. Returns the vehicle that was given (or waits for) a corridor, or -1 with `why`.
     int recovery_step(Ms now, int L, std::string& why) {
         Vehicle& v = vehicles_[L];
-        if (!at_rest(v) || v.stale || v.intruders) {
+        if (!at_rest(v) || v.stale || v.breach || v.intruders) {  // a breached leader is under STOP until RESUME
             why = v.breach ? "LEASE_BREACH" : v.stale ? "STALE_OBS" : v.intruders ? std::string("ZONE_INTRUDED:") + id(first_intruder(v)) : "SETTLING";
             return -1;
         }
