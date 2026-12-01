@@ -418,6 +418,13 @@ class ProtectedGuests(Case):
 
 class Prepare(Case):
     def test_a_bundle_other_than_the_registered_build_is_refused(self):
+        # A plan that registers other ELFs than the contract's five binds nothing here.
+        registered = self.plan.read_text(encoding="utf-8")
+        digests = json.loads(registered)["registered_build"]["elf_sha256"]
+        for other in (dict(digests, lwfc_extra=digests["lwfc_gw"]), {k: v for k, v in digests.items() if k != "lwfc_gw"}):
+            self.plan.write_text(json.dumps(dict(registered_build=dict(elf_sha256=other))), encoding="utf-8")
+            self.assertIn("registers other ELFs", self.refused("prepare", "--public-key", self.public_key))
+        self.plan.write_text(registered, encoding="utf-8")
         (self.bundle / "lwfc_gw").write_bytes(b"a rebuilt lwfc_gw\n")
         message = self.refused("prepare", "--public-key", self.public_key)
         self.assertIn("not the registered build", message)
@@ -479,6 +486,9 @@ class Prepare(Case):
         self.assertIn("LWFC_DIR=/tmp/lwfc-" + auto["run_id"], lines)
         self.assertLess(lines.index("secpolpush > $LWFC_DIR/secpolpush.txt 2>&1"), lines.index(start))
         self.assertLess(lines.index("if [ $LWFC_PUSH -eq 0 ]; then"), lines.index(start), "the set starts only after a push")
+        moved, made = "if [ -e $LWFC_DIR ]; then mv $LWFC_DIR $LWFC_DIR-before-$LWFC_BOOT; fi", "(umask 077; mkdir -p $LWFC_DIR)"
+        self.assertLess(lines.index(moved), lines.index(made), "an earlier boot's folder is renamed, never written into")
+        self.assertLess(lines.index(made), lines.index("secpolpush > $LWFC_DIR/secpolpush.txt 2>&1"))
         self.assertEqual(prepared["snippets"]["post_start.custom"]["image_sha256"], hashlib.sha256(text.encode("ascii")).hexdigest())
         self.assertEqual((self.image / "local/loadwise/policy").read_text(encoding="ascii"), ADDON_POLICY + SINGLE_POLICY)
         self.assertEqual([s["file"] for s in prepared["policy"]["sources"]], [self.addon.name, self.single.name])
@@ -678,7 +688,10 @@ class Mkqnximage(Case):
         self.assertEqual(self.main("build"), 0)
         options = (self.image / "local/options").read_text(encoding="utf-8").replace("OPT_SECPOL='no'", "OPT_SECPOL='open'")
         (self.image / "local/options").write_text(options, encoding="utf-8")
-        self.assertIn("--secpol=open", self.refused("run"))
+        for command in (["run"], ["pin", "--identity", self.identity],
+                        ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable", "--out", self.tmp / "r.json"]):
+            self.assertIn("generated with --secpol=open", self.refused(*command))
+        self.assertTrue(all(command.endswith(" --build") for command in self.fake.commands()))
 
     def test_a_build_that_dies_leaves_no_receipt_in_force(self):
         """mkqnximage rewrites local/options and output/ before it builds: the previous receipt must not outlive it."""
@@ -786,7 +799,9 @@ class PinAndOwnerConfiguration(Case):
         self.assertEqual(base64.b64decode(digest), expected, "OpenSSH's hashed host name for the address")
 
     def test_pin_refusals(self):
-        self.built()
+        self.prepare()
+        self.assertIn("run build first", self.refused("pin", "--identity", self.identity))
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
         public = self.tmp / "keys/operator.pub"
         self.assertIn("not the .pub file", self.refused("pin", "--identity", public))
         self.assertIn("names no file", self.refused("pin", "--identity", self.tmp / "keys/absent"))
@@ -794,6 +809,15 @@ class PinAndOwnerConfiguration(Case):
         for answer in ((1, "Failed to find address\n"), (0, "169.254.3.4\n"), (0, "8.8.8.8\n"), (0, "no address\n")):
             self.fake.getip = answer
             self.assertIn("no private IPv4 address", self.refused("pin", "--identity", self.identity))
+        # Only the image's one ed25519 host key is pinned; without it nothing is asked of mkqnximage.
+        asked = len(self.fake.calls)
+        host_key = self.image / "local/misc_files/ssh_host_ed25519_key.pub"
+        for text in ("ssh-rsa %s\n" % HOST_KEY_BLOB, "ssh-ed25519\n", "ssh-ed25519 not*base64\n"):
+            host_key.write_text(text, encoding="ascii")
+            self.assertIn("is not one ed25519 public key", self.refused("pin", "--identity", self.identity))
+        host_key.unlink()
+        self.assertIn("has no local/misc_files/ssh_host_ed25519_key.pub", self.refused("pin", "--identity", self.identity))
+        self.assertEqual(len(self.fake.calls), asked)
         self.assertFalse((self.session / "operator-local.json").exists())
         self.assertFalse((self.session / "identity/known_hosts").exists())
 
@@ -852,6 +876,7 @@ class PinAndOwnerConfiguration(Case):
 
     def test_guest_address_choice(self):
         self.assertEqual(lwfc_image.guest_address("ping 127.0.0.1\n%s\n" % ADDRESS), ADDRESS)
+        self.assertEqual(lwfc_image.guest_address("10.0.2.15\n192.168.56.101\n"), "192.168.56.101", "the last one printed")
         self.assertIsNone(lwfc_image.guest_address("QNX 8.0.0.20241204 build 8.0.6"))
         self.assertIsNone(lwfc_image.guest_address("0.0.0.0"))
 
@@ -909,12 +934,19 @@ class Push(Case):
 
     def test_push_stops_on_another_guest_or_a_changed_copy(self):
         self.pinned()
-        self.fake.ssh_answers["uname -s && uname -r && uname -m && uname -n"] = [(0, "QNX\n8.0.0\nx86pc\nloadwise-rover\n")]
-        code, record = self.push(out=self.tmp / "records/a.json")
-        self.assertEqual(code, 1)
-        self.assertIn("not loadwise-lwfc-dev", record["result"]["outcome"])
-        self.assertEqual(self.fake.guest_files, {}, "nothing was copied to that guest")
-        self.fake.ssh_answers["uname -s && uname -r && uname -m && uname -n"] = [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]
+        uname = "uname -s && uname -r && uname -m && uname -n"
+        for n, (answer, failure) in enumerate((
+                ("QNX\n8.0.0\nx86pc\nloadwise-rover\n", "the guest is loadwise-rover, not loadwise-lwfc-dev"),
+                ("QNX\n7.1.0\nx86pc\nloadwise-lwfc-dev\n", "the guest does not identify as QNX 8.0"),
+                ("QNX\n8.01\nx86pc\nloadwise-lwfc-dev\n", "the guest does not identify as QNX 8.0"),
+                ("Linux\n8.0.0\nx86_64\nloadwise-lwfc-dev\n", "the guest does not identify as QNX 8.0"),
+                ("QNX\n8.0.0\nx86pc\n", "the guest does not identify as QNX 8.0"))):
+            self.fake.ssh_answers[uname] = [(0, answer)]
+            code, record = self.push(out=self.tmp / ("records/identity-%d.json" % n))
+            self.assertEqual((code, record["result"]["outcome"]), (1, "stopped at identity: " + failure))
+        self.assertEqual(self.fake.guest_files, {}, "nothing was copied to those guests")
+        self.assertEqual(set(self.fake.guest_commands()), {uname})
+        self.fake.ssh_answers[uname] = [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]
         self.fake.corrupt_readback = True
         code, record = self.push(out=self.tmp / "records/b.json")
         self.assertEqual(code, 1)
@@ -978,6 +1010,12 @@ class Push(Case):
         for declare in ([], ["--mutable", "--immutable"]):
             self.assertEqual(self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
                                           "--out", self.tmp / "r.json", *declare), "2")
+        empty, large = self.tmp / "keys/empty.bin", self.tmp / "keys/large.bin"
+        empty.write_bytes(b"")
+        large.write_bytes(compiled_policy(MUTABLE_ID) + bytes(lwfc_image.POLICY_BIN_LIMIT))
+        for policy_bin in (empty, large):
+            self.assertIn("1 byte to 1 MiB", self.refused("push", "--identity", self.identity, "--policy-bin", policy_bin,
+                                                          "--mutable", "--out", self.tmp / "r.json"))
         not_compiled = self.tmp / "keys/not-compiled.bin"
         not_compiled.write_bytes(b"\x01compiled stand-in policy\x00")
         self.assertIn("not a policy compiled", self.refused("push", "--identity", self.identity, "--policy-bin", not_compiled,
@@ -1067,6 +1105,31 @@ class NoAddressAnywhere(Case):
                 self.assertFalse(guest_mod.has_address(text), path)
                 checked += 1
         self.assertGreater(checked, 15)
+
+    def test_a_record_that_names_an_address_is_refused(self):
+        """write_text is the last guard of every record: only the owner configuration may hold an address."""
+        record = self.tmp / "records/record.json"
+        for text in ("guest %s\n" % ADDRESS, "maintainer operator@example.com\n", "link fe80::1\n"):
+            with self.assertRaises(SystemExit) as caught:
+                lwfc_image.write_text(record, text)
+            self.assertEqual(caught.exception.code, "lwfc_image: refusing to write an address into record.json")
+        with self.assertRaises(SystemExit):
+            lwfc_image.write_json(record, dict(guest=ADDRESS))
+        self.assertFalse(record.parent.exists())
+        lwfc_image.write_text(record, json.dumps(dict(guest=ADDRESS)), owner=True)
+        self.assertEqual(json.loads(record.read_text(encoding="utf-8")), dict(guest=ADDRESS))
+
+    def test_info_names_the_access_files_without_their_content(self):
+        self.pinned()
+        self.assertEqual(self.main("info"), 0)
+        printed = self.printed[-1]
+        for what in ("operator public key (in the image)", "pinned host key (hashed entry)",
+                     "owner configuration (holds the address; not printed)"):
+            self.assertIn("present  " + what, printed)
+        identity = str(self.identity.resolve())
+        for content in (OPERATOR_BLOB, HOST_KEY_BLOB, "|1|", '"identity_file"', identity, json.dumps(identity)[1:-1],
+                        Path(identity).as_posix()):
+            self.assertNotIn(content, printed)
 
     def test_the_readme_states_the_limits(self):
         text = (ROOT / "runtime/lwfc/image/README.md").read_text(encoding="utf-8")
