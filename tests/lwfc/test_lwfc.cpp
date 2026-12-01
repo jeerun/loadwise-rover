@@ -1084,26 +1084,29 @@ static int count_fields(const std::vector<std::string>& journal, const std::stri
     return n;
 }
 
-// A stream that ends without completing is documented when it ends in an occupancy conflict that nobody cleared:
-// the intruder and another vehicle stand in conflicting zones (plant), the manager recorded OCCUPANCY_CONFLICT for the
-// intruder after the last RESUME, and the intruder holds STOP LEASE_BREACH:RESYNC_CONFLICT.
+// A stream that ends without completing is documented when it ends in an occupancy conflict that nobody cleared: after
+// the last RESUME (or traffic restart) the manager recorded OCCUPANCY_CONFLICT <x> <zone> <y> <zone> for a pair that
+// includes the intruder, x holds STOP LEASE_BREACH:RESYNC_CONFLICT at the end, and x and y stand in conflicting zones
+// in the plant. Either vehicle of the pair may be x: after a traffic restart (leases are not journalled) the two
+// re-sync in vehicle order and the second to claim is breached, whichever moved without a permit (all 130 such
+// streams of the first breach-left campaign, each with a restart after the breach).
 static bool documented_occupancy(const Result& r, const ChaosLog& log) {
     if (log.intruder < 0) return false;
     const Geometry& g = geometry();
-    bool conflict = false;
-    for (int o = 0; o < V; ++o)
-        if (o != log.intruder && r.final_zone[std::size_t(o)] >= 0 && r.final_zone[std::size_t(log.intruder)] >= 0 &&
-            g.conflict(site::fleet[log.intruder].cls, r.final_zone[std::size_t(log.intruder)], site::fleet[o].cls, r.final_zone[std::size_t(o)]))
-            conflict = true;
-    std::size_t last_resume = 0;
+    std::size_t last = 0;
     for (std::size_t k = 0; k < r.journal.size(); ++k)
-        if (r.journal[k].find(" W RESUME ") != std::string::npos) last_resume = k;
-    bool recorded = false;
-    for (std::size_t k = last_resume; k < r.journal.size(); ++k) {
+        if (r.journal[k].find(" W RESUME ") != std::string::npos || r.journal[k].find(" W BOOT ") != std::string::npos) last = k;
+    for (std::size_t k = last; k < r.journal.size(); ++k) {
         journal::Record rec;
-        if (journal::parse(r.journal[k], rec) && rec.fields[0] == "OCCUPANCY_CONFLICT" && rec.fields[1] == site::fleet[log.intruder].id) recorded = true;
+        if (!journal::parse(r.journal[k], rec) || rec.fields[0] != "OCCUPANCY_CONFLICT" || rec.fields.size() != 5) continue;
+        const int x = vehicle_index(rec.fields[1]), y = vehicle_index(rec.fields[3]);
+        if (x < 0 || y < 0 || (x != log.intruder && y != log.intruder)) continue;
+        const int zx = r.final_zone[std::size_t(x)], zy = r.final_zone[std::size_t(y)];
+        if (zx >= 0 && zy >= 0 && g.conflict(site::fleet[x].cls, zx, site::fleet[y].cls, zy) &&
+            r.final_reason[std::size_t(x)] == "LEASE_BREACH:RESYNC_CONFLICT")
+            return true;
     }
-    return conflict && recorded && r.final_reason[std::size_t(log.intruder)] == "LEASE_BREACH:RESYNC_CONFLICT";
+    return false;
 }
 
 // The liveness campaign: `test_lwfc --campaign <seed0> <count> <variant|-1|-2>`. Variant -1 draws each stream's
@@ -1116,8 +1119,8 @@ static int campaign(unsigned seed0, int count, int variant_arg) {
               cancels = 0, resync_cuts = 0, truncates = 0, intruded = 0, hard_stops = 0, breaches = 0, faults = 0, cell_restarts = 0,
               restarts = 0, clears = 0, rec_no_motion = 0, rec_no_step = 0;
     std::map<int, int> per_bit;
-    Ms worst_still = 0, worst_gap = 0;
-    std::string worst_still_name, worst_gap_name;
+    Ms worst_still = 0, worst_gap = 0, worst_still_done = 0;
+    std::string worst_still_name, worst_gap_name, worst_still_done_name;
     double min_gap = 1e9;
     for (int j = 0; j < count; ++j) {
         const unsigned seed = seed0 + unsigned(j);
@@ -1168,6 +1171,7 @@ static int campaign(unsigned seed0, int count, int variant_arg) {
         clears += log->clears;
         min_gap = std::min(min_gap, r.min_separation);
         if (r.max_still > worst_still) { worst_still = r.max_still; worst_still_name = s.name; }
+        if (ok && r.max_still > worst_still_done) { worst_still_done = r.max_still; worst_still_done_name = s.name; }
         if (r.max_gap > worst_gap) { worst_gap = r.max_gap; worst_gap_name = s.name; }
         if (!ok && !doc) ++failed;
         if (!ok) {
@@ -1180,7 +1184,8 @@ static int campaign(unsigned seed0, int count, int variant_arg) {
     }
     std::cout << "CAMPAIGN seed0=" << seed0 << " count=" << count << " variant=" << variant_arg << " streams=" << streams
               << " complete=" << complete << " documented=" << documented << " failed=" << failed << " unsafe_streams=" << unsafe
-              << " max_still_ms=" << worst_still << " max_still_stream=" << worst_still_name << " max_no_completion_ms=" << worst_gap
+              << " max_still_ms=" << worst_still << " max_still_stream=" << worst_still_name << " max_still_completed_ms=" << worst_still_done
+              << " max_still_completed_stream=" << worst_still_done_name << " max_no_completion_ms=" << worst_gap
               << " max_no_completion_stream=" << worst_gap_name << " min_disc_gap_m=" << min_gap << " hard_stops=" << hard_stops
               << " streams_with_recovery=" << with_recovery << " recovery_enter=" << rec_enter << " recovery_enter_no_motion=" << rec_no_motion
               << " recovery_enter_no_order_step=" << rec_no_step << " recovery_go=" << rec_go
@@ -1897,6 +1902,45 @@ static void test_recovery_mode() {
     CHECK(complete == total && episodes >= total, "recovery stress: every stream completes: " << complete << "/" << total);
 }
 
+// Regression for the progress watchdog: an aisle closed for a long time (here until 1000 s) holds a vehicle whose order
+// needs it, at rest on the only way of another vehicle's order. That vehicle has an order, so it is not evicted, and it
+// waits for nobody, so no wait-for cycle forms: the normal rules wait for the reopening. In random stream 125 with
+// packing_dock closed at 28 s, FL1 (R5 to packing) holds AISLE_CLOSED where FL2 (R3 to storage) must pass. After 30 s
+// without motion recovery mode moves FL1 aside (D RECOVERY MOVE FL1 lo_a FL2), FL2 drives (D RECOVERY GO), the order
+// step ends recovery, and the orders that do not need the aisle complete before it reopens; the rest hold with
+// AISLE_CLOSED, which recovery reports (D RECOVERY HOLD FL1 AISLE_CLOSED). Orders done before the reopening, measured
+// with this core: 8, 4 and 5; with the watchdog disabled, and with the core of release/rc1: 4, 1 and 2.
+static void test_watchdog_closure() {
+    struct Case { unsigned seed; const char* edge; Ms close_at; int done_with_watchdog; };
+    const Case cases[] = {{125, "packing_dock", 28000, 8}, {122, "packing_dock", 70000, 4}, {13, "shelf_dock", 43000, 5}};
+    for (const Case& c : cases) {
+        for (bool watchdog : {true, false}) {
+            Scenario s = random_stream(c.seed, false, false);
+            s.name = std::string("closed-") + c.edge + "-" + std::to_string(c.seed) + (watchdog ? "" : "-no-watchdog");
+            s.ops.push_back({c.close_at, std::string("CLOSE ") + c.edge});
+            s.ops.push_back({1000000, std::string("OPEN ") + c.edge});
+            std::stable_sort(s.ops.begin(), s.ops.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+            s.stall_ms = 2000000;  // the closure itself holds orders for up to 1000 s
+            s.end_ms = 2500000;
+            s.quiet = true;
+            if (!watchdog) s.watchdog_ms = s.livelock_ms = 1000000000;
+            int done_at_reopen = 0;
+            s.probe = [&done_at_reopen](Ms now, Core& core, sim::Plant&) {
+                if (now != 999980) return;
+                for (const auto& o : core.traffic().orders()) done_at_reopen += o.state == OrderState::DONE;
+            };
+            Result r = run(s);
+            report(r, s.name + " (done before the reopening: " + std::to_string(done_at_reopen) + ")");
+            CHECK(r.all_done && r.violations == 0, s.name << " completes after the reopening: " << r.first_violation);
+            if (!watchdog) continue;
+            CHECK(done_at_reopen >= c.done_with_watchdog, s.name << ": the orders that do not need the closed aisle complete before it "
+                                                                 << "reopens: " << done_at_reopen << " < " << c.done_with_watchdog);
+            CHECK(count_fields(r.journal, "RECOVERY", "MOVE") >= 1 && count_fields(r.journal, "RECOVERY", "HOLD") >= 1,
+                  s.name << ": recovery moves the vehicle held by the closure and reports the hold");
+        }
+    }
+}
+
 // Liveness sample of the campaign in the suite: mixed fault streams (bits 1..1024 drawn per seed), and streams with an
 // uncleared breach into a lease (bit 2048), each of which must complete or end documented in an occupancy conflict.
 static void test_chaos_sample() {
@@ -2109,6 +2153,7 @@ int main(int argc, char** argv) {
     test_close_rolling();
     test_intrusion_span();
     test_recovery_mode();
+    test_watchdog_closure();
     test_cell_timing();
     test_second_sender();
     test_random_streams();

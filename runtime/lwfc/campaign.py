@@ -24,7 +24,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 EXE = ROOT / "build/lwfc-host" / ("test_lwfc.exe" if os.name == "nt" else "test_lwfc")
-MAXIMA = ("max_still_ms", "max_no_completion_ms")
+MAXIMA = ("max_still_ms", "max_still_completed_ms", "max_no_completion_ms")
 
 
 def parse(line):
@@ -89,7 +89,8 @@ def main():
     summary["job_exit_codes"] = exits
     summary["wall_s"] = round(time.monotonic() - start, 1)
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
-    keys = ("streams", "complete", "documented", "failed", "unsafe_streams", "max_still_ms", "max_still_stream", "max_no_completion_ms",
+    keys = ("streams", "complete", "documented", "failed", "unsafe_streams", "max_still_ms", "max_still_stream", "max_still_completed_ms",
+            "max_still_completed_stream", "max_no_completion_ms",
             "max_no_completion_stream", "min_disc_gap_m", "streams_with_recovery", "recovery_enter", "evict_stuck", "cycle_stuck",
             "occupancy_conflict", "detour_cancel", "wall_s")
     print("CAMPAIGN " + " ".join("%s=%s" % (k, summary.get(k)) for k in keys))
