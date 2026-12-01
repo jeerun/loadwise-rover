@@ -1,0 +1,11 @@
+--- a/operator_ui/check_factory_control.mjs (unchanged, as committed)
++++ b/operator_ui/check_factory_control.mjs (scratch copy under build/lwfc-film-check only)
+@@ -211,7 +211,7 @@
+         !other.host_clock && copy && copy !== run.sources_sha256_lf?.[runner]) earlierRunners.push(entry.name);
+   }
+   return {run, files, folder, veh, cell, n, rows, snapshots, endNs, alerts, incidents, stateLines, journalName, answered, recorded, groupOf, planRegistered, earlierRunners,
+-    rawFiles: [...Object.keys(run.files_sha256), ...extra].map(name => posix(path.join(folder, name))).sort(),
++    rawFiles: [...new Set([...Object.keys(run.files_sha256), ...extra])].map(name => posix(path.join(folder, name))).sort(),
+     slog2: files["controller/slog2info.txt"].toString("ascii"), journalLines: journal.length,
+     pidinInfo: files["controller/pidin-info.txt"] ? files["controller/pidin-info.txt"].toString("ascii") : null};
+ }
