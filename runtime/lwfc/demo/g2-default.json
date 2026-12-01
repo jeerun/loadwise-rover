@@ -1,0 +1,32 @@
+{
+  "schema": "loadwise-lwfc-demo-script/1",
+  "id": "g2-default",
+  "session_prefix": "g2",
+  "purpose": "demonstration session, not registered",
+  "title": "LWFC film, variant G2: one terminal session on a QNX 8.0 guest",
+  "source": "film plan synth.guest_session_plan, G2 steps 1-11; run only by the single guest-session owner with runtime/lwfc/demo_terminal.py",
+  "guest_classes": ["registered-evidence-guest", "policy-development-guest"],
+  "pause_s": 2.0,
+  "steps": [
+    {"id": "1", "kind": "deploy", "title": "deploy the five registered ELFs to /tmp/lwfc-demo-<session>/ and read them back"},
+    {"id": "2", "kind": "shell", "title": "the guest's system name and release",
+     "commands": [{"command": "uname -sr", "expect": 0}]},
+    {"id": "3", "kind": "start_super", "title": "start lwfc_super with run id demo-<session>: START, LOCKDOWN, SPAWN, READY and ROSTER"},
+    {"id": "4", "kind": "shell", "title": "the LWFC processes in pidin: pid, thread, name, priority, state",
+     "commands": [{"command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_", "expect": 0}]},
+    {"id": "5", "kind": "shell", "title": "the resource manager's files",
+     "commands": [{"command": "ls -l /dev/lwfc", "expect": 0}]},
+    {"id": "6", "kind": "shell", "title": "the fleet table, read through lwfc_statusd",
+     "commands": [{"command": "cat /dev/lwfc/fleet", "expect": 0}]},
+    {"id": "7", "kind": "shell", "title": "ESTOP into the control file, the fleet table, RESUME",
+     "commands": [{"command": "echo ESTOP > /dev/lwfc/control", "expect": 0},
+                  {"command": "cat /dev/lwfc/fleet", "expect": 0},
+                  {"command": "echo RESUME > /dev/lwfc/control", "expect": 0}]},
+    {"id": "8", "kind": "kill_child", "title": "kill -9 the door cell; lwfc_super prints DEATH, SPAWN and READY",
+     "role": "lwfc_cell.door_f", "signal": "9"},
+    {"id": "9", "kind": "shell", "title": "pidin again: the door cell runs with a new pid",
+     "commands": [{"command": "pidin -F '%a %b %N %p %J %B' | grep lwfc_", "expect": 0}]},
+    {"id": "10", "kind": "stop_super", "title": "kill lwfc_super: STOP, EXIT and END; pidin then shows none of the session's processes"},
+    {"id": "11", "kind": "fetch", "title": "fetch the journal and this session's slog2 lines"}
+  ]
+}
