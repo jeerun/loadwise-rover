@@ -102,6 +102,38 @@ def scan_text(raw):
          "Private network address found in public material")
 
 
+def scan_lwfc_file(path, raw):
+    """Privacy scan of a file the LWFC replay links. The runner, its README and the LWFC plan name the owner's local
+    configuration file, operator-local.json, as a command-line placeholder; that file and its contents never enter the
+    repository. Only that name is allowed here: every other marker, home folder and private address is still refused."""
+    data = gzip.decompress(raw) if path.endswith(".gz") else raw
+    scan_text(data.replace(b"operator-local.json", b"operator-local") if path.startswith(("runtime/lwfc/", "results/lwfc/plan.json")) else data)
+
+
+def factory_control(files):
+    """Stage the LWFC replay, built again from its run folder, and every file it links, byte for byte."""
+    from operator_ui.export_factory_control import PAGE, render
+    page = PAGE.relative_to(ROOT).as_posix()
+    raw = PAGE.read_bytes()
+    need(raw == render(), "Factory control differs from its recorded LWFC run: python -m operator_ui.export_factory_control")
+    data = re.search(rb'<script id="runData" type="application/json">(.*?)</script>', raw, re.S)
+    need(data, "Factory control has no run data")
+    payload = json.loads(data[1])
+    linked = {}
+    for row in payload["raw"] + payload["sources"]:
+        path = row["path"]
+        need(re.fullmatch(r"(?:results/lwfc|runtime/lwfc|include/lwfc|operator_ui)/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", path)
+             and ".." not in path, "Unexpected Factory control link: " + path)
+        # The page's lists are static links, so check_links sees each one; the run data and the lists must agree.
+        need(('href="../' + path + '"').encode() in raw, "Factory control builds a link the static lists lack: " + path)
+        content = (ROOT / path).read_bytes()
+        scan_lwfc_file(path, content)
+        linked[path] = content
+    files[page] = raw
+    files.update(linked)
+    return page, linked
+
+
 def inspect_payload(value, links):
     if isinstance(value,dict):
         for k,v in value.items():
@@ -164,6 +196,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     fleet_page="submission/Fleet-Dispatch.html"
     pallet_fleet="submission/Pallet-Fleet.html"
     orders_page="submission/Fleet-Orders.html"
+    control_linked=False
+    control_page,control_media=None,{}
     has_pallet_fleet=b'href="Pallet-Fleet.html"' in files["submission/Factory-Photographs.html"]
     if has_pallet_fleet or b'href="Fleet-Dispatch.html"' in files["submission/Factory-Photographs.html"]:
         files[fleet_page]=(ROOT/fleet_page).read_bytes()
@@ -184,6 +218,8 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
                 from scripts.judge_fleet_orders import compact_page
                 orders_app=(ROOT/orders_page).read_bytes()
                 need(orders_app==render_orders(),"Regenerate the delivery order desk")
+                # The control room links the LWFC replay from its strip, its notes and its Evidence menu.
+                control_linked=b"Factory-Control.html" in orders_app
                 if b"factory-freight.js" in orders_app:
                     from operator_ui.export_freight_orders import ASSET, MACHINES, render as freight_asset, render_machines
                     from operator_ui.export_roller_commands import render as roller_commands
@@ -254,6 +290,9 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
             overview="submission/QNX-Coverage.html"
             files[overview]=(ROOT/overview).read_bytes()
             need(files[overview]==render_coverage(ROOT),"QNX index differs from its archived source records")
+            control_linked=control_linked or b'href="Factory-Control.html' in files[overview]
+        if control_linked:
+            control_page,control_media=factory_control(files)
         if b'href="Shipping-Rack-Camera.html"' in files["submission/Factory-Photographs.html"]:
             from operator_ui.export_rack_camera import assets as rack_assets, render as rack_page
             viewer = "submission/Shipping-Rack-Camera.html"
@@ -524,6 +563,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
     if driving_photos:
         # Full-size images are fetched only on request; keep previews inside the core budget.
         core_bytes -= sum(len(raw) for path, raw in driving_photos.items() if not path.endswith("-preview.jpg"))
+    if control_page:
+        # The LWFC replay opens from its own links; neither the landing nor the map requests it or the run files and
+        # sources it links (each file is the repository's, byte for byte).
+        need(len(files[control_page])<=2*1024*1024 and sum(map(len,control_media.values()))<=4*1024*1024,
+             "Unexpected Factory control payload")
+        core_bytes -= len(files[control_page]) + sum(map(len,control_media.values()))
     # Onboard cameras load their optical samples on approach. The landing never requests this atlas.
     core_bytes -= sum(map(len, optics_assets.values()))
     if ground_camera:
@@ -576,7 +621,12 @@ def stage(out,check,optics=None,gallery=None,*,register_shared_pages=False):
         manifest["onboard_optics_sha256"]=digest(optics_assets["results/endurance-review/factory-square/onboard-optics/optics.json"])
     files["manifest.json"]=(json.dumps(manifest,indent=2)+"\n").encode()
     if turn_evidence:
-        need(sum(map(len, files.values())) < 256*1024*1024 - 1024*1024, "Public build exceeds the expanded hosting budget")
+        # Raised on 2026-12-01 from 256 MiB - 1 MiB (267,386,880 bytes), the budget of the earlier chatgpt.site host,
+        # to 261 MiB - 1 MiB (272,629,760 bytes): the site now also carries Factory-Control.html, the replay of the
+        # registered LWFC shift, and the 35 run files and sources it links, byte for byte (about 5.0 MB). GitHub Pages
+        # publishes sites of up to 1 GB; the cap stays just above this stage so that any further growth is a decision.
+        total = sum(map(len, files.values()))
+        need(total < 261*1024*1024 - 1024*1024, f"Public build exceeds the hosting budget: {total:,} bytes")
     out.mkdir(parents=True,exist_ok=True)
     present={f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
     need(present<=files.keys(),"Output contains off-register files; select a clean staging directory")
