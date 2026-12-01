@@ -528,37 +528,62 @@ def build(args):
     if missing:
         refuse("the SDP has no %s (the image search path would leave it out silently); is --sdp right?" % ", ".join(missing))
     arguments = BUILD_OPTIONS + (" --policy=" + IMAGE_POLICY if args.policy_in_image else " --policy=none") + " --noprompt --build"
-    started = utc()
-    result = mkqnximage(args, image, arguments, TIMEOUTS["build"])
+    receipt_path = image / "local/loadwise/build.json"
+    receipt = dict(
+        schema="loadwise-lwfc-image-build/1", label=LABEL, purpose=PURPOSE, hostname=HOSTNAME, status="started",
+        started_utc=utc(), finished_utc=None, clock="host UTC wall clock of this workstation",
+        command="mkqnximage " + arguments, exit=None, policy_in_image=bool(args.policy_in_image),
+        prepared_sha256=guest_mod.sha256(image / "local/loadwise/prepared.json"), image_options=[], checks={},
+        compiled_policy_sha256=None, log=None)
+    if not args.dry_run:
+        # mkqnximage rewrites local/options and output/ before it builds. A build that dies (a timeout, Ctrl-C, a closed
+        # window) therefore leaves this receipt, never the previous one: built() accepts only a finished, checked build.
+        write_json(receipt_path, receipt)
+    try:
+        result = mkqnximage(args, image, arguments, TIMEOUTS["build"])
+    except subprocess.TimeoutExpired as exc:
+        result = None, process_output(exc) + "(lwfc_image: no exit within %d s)" % TIMEOUTS["build"] + NEWLINE
     if result is None:
         return 0
     code, text = result
     write_text(image / "local/loadwise/build.log", guest_mod.redact(text))
     checks, options = generated_checks(image, prepared, args.policy_in_image) if code == 0 else ({}, image_options(image))
     compiled = image / "output/build/secpol.bin"
-    receipt = dict(
-        schema="loadwise-lwfc-image-build/1", label=LABEL, purpose=PURPOSE, hostname=HOSTNAME, started_utc=started,
-        finished_utc=utc(), clock="host UTC wall clock of this workstation", command="mkqnximage " + arguments, exit=code,
-        policy_in_image=bool(args.policy_in_image), prepared_sha256=guest_mod.sha256(image / "local/loadwise/prepared.json"),
-        image_options=sorted(guest_mod.redact("%s='%s'" % (k, v)) for k, v in options.items() if k[4:] in OPTION_KEYS),
+    receipt.update(
+        status="finished" if code is not None else "timed out after %d s" % TIMEOUTS["build"], finished_utc=utc(),
+        exit=code, image_options=sorted(guest_mod.redact("%s='%s'" % (k, v)) for k, v in options.items() if k[4:] in OPTION_KEYS),
         checks=checks,
         compiled_policy_sha256=guest_mod.sha256(compiled) if args.policy_in_image and compiled.is_file() else None,
         log="local/loadwise/build.log")
-    write_json(image / "local/loadwise/build.json", receipt)
+    write_json(receipt_path, receipt)
     say(tail(text, 12))
-    say("mkqnximage exit %d" % code)
+    say("mkqnximage %s" % ("exit %d" % code if code is not None else receipt["status"]))
     for name, ok in checks.items():
         say("%-4s %s" % ("ok" if ok else "FAIL", name))
     return 0 if code == 0 and checks and all(checks.values()) else 1
 
 
+def process_output(exc):
+    """What a process that timed out wrote (on POSIX, TimeoutExpired carries bytes even in text mode)."""
+    parts = [part.decode("utf-8", "replace") if isinstance(part, bytes) else part or "" for part in (exc.stdout, exc.stderr)]
+    return "".join(parts).replace("\r\n", NEWLINE)
+
+
 def built(image):
-    """The image that boots must be the one the build receipt records, from the current preparation."""
+    """The image that boots must be the one the build receipt records: a finished build of the current preparation
+    whose checks passed. local/options must still hold the host name, --secpol and --policy of that build: mkqnximage
+    rewrites it before it builds, so a build that died, or a manual mkqnximage call, can leave other options."""
     receipt = load(image / "local/loadwise/build.json", "no build receipt: run build first")
     if receipt.get("exit") != 0 or not receipt.get("checks") or not all(receipt["checks"].values()):
-        refuse("the last build or its checks failed (local/loadwise/build.json); build again")
+        refuse("the last build did not finish, or it or its checks failed (local/loadwise/build.json, %s); build again"
+               % receipt.get("status", "exit %s" % receipt.get("exit")))
     if receipt.get("prepared_sha256") != guest_mod.sha256(image / "local/loadwise/prepared.json"):
         refuse("prepare ran after the last build; build again")
+    options, recorded = image_options(image), set(receipt.get("image_options") or [])
+    wanted = dict(OPT_HOSTNAME=HOSTNAME, OPT_SECPOL="no", OPT_POLICY=IMAGE_POLICY if receipt.get("policy_in_image") else "none")
+    changed = [key for key, value in wanted.items() if options.get(key) != value or "%s='%s'" % (key, value) not in recorded]
+    if changed:
+        refuse("local/options (%s) is not what the last build receipt records; build again" % ", ".join(changed))
     return receipt
 
 
@@ -911,8 +936,9 @@ def info(args):
     say("== build receipt")
     if receipt.is_file():
         build = json.loads(receipt.read_bytes())
-        say("%s exit %s, %s to %s, policy in image: %s" % (build["command"], build["exit"], build["started_utc"],
-                                                           build["finished_utc"], build["policy_in_image"]))
+        say("%s, %s exit %s, %s to %s, policy in image: %s" % (
+            build.get("status", "finished"), build["command"], build["exit"], build["started_utc"], build["finished_utc"],
+            build["policy_in_image"]))
         for name, ok in build["checks"].items():
             say("%-4s %s" % ("ok" if ok else "FAIL", name))
         if build.get("compiled_policy_sha256"):

@@ -44,6 +44,8 @@ python runtime/lwfc/lwfc_image.py --session %S% pin --identity %S%\keys\operator
 
 `build` runs exactly `mkqnximage --type=vbox --arch=x86_64 --hostname=loadwise-lwfc-dev --ssh-ident=../identity/operator.pub --sshd-pregen=yes --secpol=no --policy=none --noprompt --build`. With `--policy-in-image` it passes `--policy=local/loadwise/policy` instead. It never passes `--secpol=open` or `--secpol=secure`. It then checks the files mkqnximage generated: `ifs.build`, `system.build`, `post_startup.sh` and `local/options`. If a check fails, the build fails.
 
+mkqnximage rewrites `local/options` and `output/` before it builds. Before it runs, `build` therefore replaces `build.json` with a receipt whose status is `started` and whose exit status is empty. A build that dies (a timeout, Ctrl-C) leaves that receipt, never the previous one; a timeout is recorded as such. `run`, `pin` and `push` accept only a finished build of the current preparation whose checks passed, and only while `local/options` still holds that build's host name, `--secpol` and `--policy`.
+
 `run`, `stop` and `pin` call `mkqnximage --run=-h`, `--stop` and `--getip`. `pin` pins the image's own host key from `local/misc_files/ssh_host_ed25519_key.pub` as one hashed entry in `identity/known_hosts`, so nothing is trusted on first use. It then writes `%S%\operator-local.json` in the format of [guest.py](../guest.py)'s loader, with two more keys: `hostname` (`loadwise-lwfc-dev`) and `label` (`demonstration, not registered`). `guest.py` ignores those two keys. `pin` loads the file back through `guest.py` before it replaces an earlier one; a file that does not load is removed.
 
 ### Checkpoint A: push a mutable policy at runtime

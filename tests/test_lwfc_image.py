@@ -605,6 +605,57 @@ class Mkqnximage(Case):
         (self.image / "local/options").write_text(options, encoding="utf-8")
         self.assertIn("--secpol=open", self.refused("run"))
 
+    def test_a_build_that_dies_leaves_no_receipt_in_force(self):
+        """mkqnximage rewrites local/options and output/ before it builds: the previous receipt must not outlive it."""
+        self.prepare("--policy", self.single)
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+        self.assertEqual(self.main("pin", "--identity", self.identity), 0)
+        real = self.fake.build
+
+        def timing_out(arguments, image):
+            real(arguments, image)
+            raise subprocess.TimeoutExpired("mkqnximage", 1800, output=b"Building disk\nfrom 192.0.2.10\n")
+
+        self.fake.build = timing_out
+        self.assertEqual(self.main("build", "--policy-in-image"), 1)
+        receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
+        self.assertEqual((receipt["status"], receipt["exit"], receipt["checks"]), ("timed out after 1800 s", None, {}))
+        self.assertIn("OPT_POLICY='local/loadwise/policy'", receipt["image_options"])
+        log = (self.image / "local/loadwise/build.log").read_text(encoding="utf-8")
+        self.assertIn("from <ipv4>", log)
+        self.assertIn("no exit within 1800 s", log)
+        for command in (["run"], ["pin", "--identity", self.identity],
+                        ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--mutable", "--out", self.tmp / "r.json"]):
+            self.assertIn("did not finish", self.refused(*command))
+
+        def interrupted(arguments, image):
+            real(arguments, image)
+            raise KeyboardInterrupt  # Ctrl-C, or a closed window, while mkqnximage runs
+
+        self.fake.build = interrupted
+        with self.assertRaises(KeyboardInterrupt):
+            self.main("build")
+        receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
+        self.assertEqual((receipt["status"], receipt["exit"], receipt["finished_utc"]), ("started", None, None))
+        self.assertIn("did not finish", self.refused("run"))
+        self.assertEqual(self.main("info"), 0)
+        self.assertIn("started, mkqnximage --type=vbox", self.printed[-1])
+        self.fake.build = real
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+        self.assertEqual(self.main("run"), 0)
+        self.assertEqual(self.fake.guest_commands(), [])
+
+    def test_options_changed_after_the_build_are_refused(self):
+        self.prepare("--policy", self.single)
+        self.assertEqual(self.main("build"), 0, self.printed[-1])
+        options = self.image / "local/options"
+        text = options.read_text(encoding="utf-8")
+        options.write_text(text.replace("OPT_POLICY='none'", "OPT_POLICY='local/loadwise/policy'"), encoding="utf-8")
+        for command in (["run"], ["pin", "--identity", self.identity]):
+            self.assertIn("local/options (OPT_POLICY) is not what the last build receipt records", self.refused(*command))
+        options.write_text(text, encoding="utf-8")
+        self.assertEqual(self.main("run"), 0)
+
     def test_dry_run_runs_and_writes_nothing(self):
         self.pinned()
         before, calls = self.files(self.tmp), len(self.fake.calls)
