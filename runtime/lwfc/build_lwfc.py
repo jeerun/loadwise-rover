@@ -5,6 +5,10 @@ C++17 compiler (CXX, else the pinned llvm-mingw g++ on Windows, else g++/clang++
 square-dispatch fixture, runs both tests and records build/lwfc-host/build.json. Host builds are development and CI
 evidence only, never QNX evidence.
 
+--replay-core DIR builds build/lwfc-host-<name of DIR>/lwfc_host from runtime/lwfc/lwfc_host.cpp against a frozen copy of
+an earlier portable core (DIR/lwfc/, the files directly in include/lwfc/ of the commit that ran), so check_lwfc.py can
+replay journals that core wrote (results/lwfc/replay-cores/README.md). Only that one tool is built; nothing is tested.
+
 --qnx-target gcc_ntox86_64 cross-compiles lwfc_super, lwfc_traffic, lwfc_cell, lwfc_gw and lwfc_statusd into
 build/gcc_ntox86_64/lwfc/ with q++ from a sourced SDP (run it inside qnxsdp-env.bat / qnxsdp-env.sh), fails on any
 compiler warning, checks that every output is an x86-64 ELF, and records build/gcc_ntox86_64/lwfc/build.json (q++
@@ -134,6 +138,39 @@ def build_host():
         raise SystemExit("build_lwfc: tests failed %s" % failed)
 
 
+def build_replay(core_dir):
+    """lwfc_host against a frozen earlier core: DIR/lwfc/ only (no -Iinclude), so a file missing from the copy fails the
+    compile instead of falling back to the current core. build.json records the copy's LF digests under the
+    include/lwfc/ names that check_lwfc.py's replay provenance compares with a run's recorded core."""
+    cxx = host_compiler()
+    if not cxx:
+        raise SystemExit("build_lwfc: no C++17 compiler; set CXX")
+    core = Path(core_dir).resolve()
+    files = sorted(p for p in (core / "lwfc").glob("*") if p.is_file())
+    if not files:
+        raise SystemExit("build_lwfc: %s/lwfc/ holds no core files" % core_dir)
+    out = ROOT / "build" / ("lwfc-host-" + core.name)
+    out.mkdir(parents=True, exist_ok=True)
+    exe = ".exe" if WIN else ""
+    flags = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-ffp-contract=off", "-I" + core.relative_to(ROOT).as_posix()]
+    link = ["-static"] if WIN else []
+    libs = ["-lws2_32"] if WIN else []
+    binary = out / ("lwfc_host" + exe)
+    r = run([cxx, *flags, HOST_SOURCES[0], "-o", binary.relative_to(ROOT).as_posix(), *link, *libs], cwd=ROOT)
+    if r.returncode:
+        raise SystemExit("build_lwfc: compile failed for %s against %s" % (HOST_SOURCES[0], core_dir))
+    version = subprocess.check_output([cxx, "--version"], text=True).splitlines()[0].strip()
+    sources = {"include/lwfc/" + p.name: lf_sha256(p) for p in files}
+    sources[HOST_SOURCES[0]] = lf_sha256(ROOT / HOST_SOURCES[0])
+    receipt = dict(schema="loadwise-lwfc-host-build/2", target="host-replay", platform=sys.platform,
+                   note="Host replay tool built against a frozen earlier portable core (" + core.relative_to(ROOT).as_posix() +
+                        "/lwfc/), to replay journals that core wrote; not QNX evidence.",
+                   core=core.relative_to(ROOT).as_posix(), compiler=Path(cxx).name, compiler_version=version, flags=flags,
+                   link=link, source_sha256_lf=sources, output_sha256={binary.name: sha256(binary)})
+    (out / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print("receipt", (out / "build.json").relative_to(ROOT).as_posix())
+
+
 def elf_x86_64(path):
     head = Path(path).read_bytes()[:20]
     # ELF magic, 64-bit class, little endian, e_machine 62 (EM_X86_64)
@@ -197,11 +234,15 @@ def main():
     parser.add_argument("--host", action="store_true", help="build and test on this host")
     parser.add_argument("--qnx-target", choices=["gcc_ntox86_64"],
                         help="cross-compile the QNX process set with q++ (inside the SDP environment)")
+    parser.add_argument("--replay-core", metavar="DIR",
+                        help="build only lwfc_host against the frozen core DIR/lwfc/ into build/lwfc-host-<name of DIR>/")
     args = parser.parse_args()
-    if not args.host and not args.qnx_target:
-        parser.error("select --host or --qnx-target")
+    if not args.host and not args.qnx_target and not args.replay_core:
+        parser.error("select --host, --replay-core or --qnx-target")
     if args.host:
         build_host()
+    if args.replay_core:
+        build_replay(args.replay_core)
     if args.qnx_target:
         build_qnx(args.qnx_target)
 

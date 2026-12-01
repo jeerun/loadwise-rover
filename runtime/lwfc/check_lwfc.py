@@ -957,7 +957,7 @@ def replay_provenance(run):
     host build for the stand-in. include/lwfc/qnx/ (process logic and QNX calls) is not part of the replay build."""
     receipt = HOST_BUILD / "build.json"
     if not receipt.is_file():
-        return dict(ok=False, error="build/lwfc-host/build.json is missing")
+        return dict(ok=False, error=receipt.relative_to(ROOT).as_posix() + " is missing")
     core = lambda k: k.startswith("include/lwfc/") and "/" not in k[len("include/lwfc/"):]
     host = {k: v for k, v in json.loads(receipt.read_text(encoding="utf-8")).get("source_sha256_lf", {}).items() if core(k)}
     ctl = run.receipt.get("controller") or {}
@@ -973,7 +973,8 @@ def replay_provenance(run):
 def host_replay(path, lines):
     exe = HOST_BUILD / ("lwfc_host.exe" if os.name == "nt" else "lwfc_host")
     if not exe.is_file():
-        return dict(ok=False, error="build/lwfc-host/lwfc_host is missing; run python runtime/lwfc/build_lwfc.py --host")
+        return dict(ok=False, error=exe.relative_to(ROOT).as_posix() + " is missing; run python runtime/lwfc/build_lwfc.py --host "
+                                    "(or --replay-core for a frozen earlier core)")
     with tempfile.TemporaryDirectory(prefix="lwfc-replay-") as tmp:
         plain = Path(tmp) / "traffic.journal"
         plain.write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
@@ -985,7 +986,7 @@ def host_replay(path, lines):
     out = {k: int(v) for k, v in zip(keys, m.groups()[:7])}
     first = re.search(r"first_mismatch (.*)", r.stdout)
     out.update(result=m.group(8), exit=r.returncode, first_mismatch=first.group(1)[:300] if first else None,
-               executable="build/lwfc-host/" + exe.name, executable_sha256=hashlib.sha256(exe.read_bytes()).hexdigest())
+               executable=exe.relative_to(ROOT).as_posix(), executable_sha256=hashlib.sha256(exe.read_bytes()).hexdigest())
     out["ok"] = out["result"] == "MATCH" and out["exit"] == 0 and out["inputs"] > 0 and out["compared"] == len(lines)
     return out
 

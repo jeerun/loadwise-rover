@@ -2,7 +2,9 @@
 
 Each named run folder under results/lwfc/pilots/ is copied to build/ci-lwfc/<id>/, because check_lwfc.py writes
 check.json into the folder it checks, and runtime/lwfc/check_lwfc.py checks the copy. The retained folders are only
-read. Run `python runtime/lwfc/build_lwfc.py --host` first: the replay uses build/lwfc-host.
+read. The replay needs a host build of the core the pilots ran: by default build/lwfc-host (`python
+runtime/lwfc/build_lwfc.py --host`), or the folder named by --host-build, e.g. build/lwfc-host-68bddd6 from `python
+runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/68bddd6` for the build-D pilots.
 
 A run is accepted when the checker's verdict is PASS. One other outcome is accepted, and it is printed as such: a
 pilot of a superseded draft of its shift. The 2026-11-28 pilots ran shift files whose title and status wording was
@@ -16,7 +18,8 @@ for them. Such a run is accepted only when all of these hold:
 Anything else fails. --negative also tampers with copies of the named runs (check_lwfc.py --negative); every
 tampered copy must fail the check that covers it.
 
-usage: python -m scripts.recheck_lwfc_pilots dev-07494b dev-504ed3 ... [--negative dev-504ed3]
+usage: python -m scripts.recheck_lwfc_pilots [--host-build build/lwfc-host-68bddd6] dev-07494b dev-504ed3 ...
+       [--negative dev-504ed3]
 """
 import argparse
 import hashlib
@@ -92,11 +95,17 @@ def main(argv=None):
     parser.add_argument("runs", nargs="+", help="pilot ids under results/lwfc/pilots/")
     parser.add_argument("--negative", action="append", default=[], metavar="RUN",
                         help="also tamper with copies of this run; each copy must fail (repeatable)")
+    parser.add_argument("--host-build", metavar="DIR",
+                        help="replay with this host build folder (relative to the repository) instead of build/lwfc-host")
     args = parser.parse_args(argv)
     root = ROOT
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     from runtime.lwfc import check_lwfc as checker
+
+    if args.host_build:
+        checker.HOST_BUILD = root / args.host_build
+        print(f"replay build: {args.host_build}")
 
     plan = read_json(root / PLAN)
     out = root / OUT

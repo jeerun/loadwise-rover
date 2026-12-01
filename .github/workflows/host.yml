@@ -360,14 +360,16 @@ jobs:
         run: |
           # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs (development runs: plan.json is a draft).
           (cd results/lwfc/pilots && sha256sum --check --quiet SHA256SUMS)
-          python runtime/lwfc/build_lwfc.py --host
-          # The eleven build-D run folders ran the portable core now in include/lwfc/, so the host build replays their
-          # journals and the checker must pass them again. The first-round runs ran an earlier core: their replay
-          # provenance differs by design (results/lwfc/pilots/README.md), and the drills are not run_shift.py runs.
+          # The eleven build-D run folders ran the portable core of release/rc1 (68bddd6). A byte-exact copy of it is
+          # kept in results/lwfc/replay-cores/68bddd6, and a host replay tool built against that copy replays their
+          # journals, so the checker must pass them again, provenance included (the current include/lwfc/ is a later
+          # core). The first-round runs ran an earlier core: their replay provenance differs by design
+          # (results/lwfc/pilots/README.md), and the drills are not run_shift.py runs.
+          python runtime/lwfc/build_lwfc.py --replay-core results/lwfc/replay-cores/68bddd6
           # The script checks copies under build/ci-lwfc (check_lwfc.py writes check.json into the folder it checks).
           # Besides a checker PASS it accepts only a pilot of a superseded draft shift listed in plan.json whose
           # shift.json differs from the current one in its title and status alone, and it says so for each run.
-          python -m scripts.recheck_lwfc_pilots dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a --negative dev-504ed3
+          python -m scripts.recheck_lwfc_pilots --host-build build/lwfc-host-68bddd6 dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a --negative dev-504ed3
           # The strtod rounding count quoted for the first smoke pilot, recounted from its retained journal and wire.
           python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e --expect 215
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
