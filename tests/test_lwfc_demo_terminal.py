@@ -32,6 +32,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -778,6 +779,24 @@ class SshClientMessages(unittest.TestCase):
         self.assertIn("@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @", texts)
         self.assertIn("ED25519 host key for <ipv4> has changed and you have requested strict checking.", texts)
         self.assert_nothing_private(folder)
+
+    def test_the_owner_paths_are_withheld_by_their_own_literals(self):
+        # Without the home-folder rule (the temporary folder may lie in a home folder, or not), only the private paths
+        # of the owner configuration can withhold 'Permissions for <identity file> are too open.'
+        self.fail("exec /bin/sh")
+        with mock.patch.object(demo_terminal, "HOME_PATH", re.compile(r"(?!)")):
+            r = record(self.base, self.bundle, self.plan, self.state, g=self.g)
+            folder = self.base / "demo/g2-standin"
+            texts = [x["text"] for x in records(folder) if x["stream"] == "out"]
+            self.assertEqual(r["status"], "failed")
+            self.assertEqual(sum(t.startswith("<line withheld: it named ") for t in texts), 5, texts)
+            self.assert_nothing_private(folder)
+        self.assertEqual(demo_terminal.private_marker("Permissions for '/srv/vm/key' are too open.", ("/srv/vm/key",)),
+                         "a workstation path")
+        self.assertIsNone(demo_terminal.private_marker("Permissions for '/srv/vm/key' are too open."))
+        literal = demo_terminal.private_literals([self.config])
+        self.assertIn(str(self.config.resolve()).casefold().replace("\\", "/"), literal)
+        self.assertIn(str(self.config.resolve().parent).casefold().replace("\\", "/"), literal)
 
     def test_private_markers(self):
         home = "C:" + "\\Users\\someone\\AppData\\Local\\LoadWise"
