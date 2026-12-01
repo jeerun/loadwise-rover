@@ -198,7 +198,8 @@
       program("lwfc_statusd", "runtime/lwfc/lwfc_statusd.cpp", "resource manager: /dev/lwfc/fleet, cells, orders, control", ["lwfc_statusd"]),
       info ? h("li", {class: "guestInfo", text: "pidin info on the guest: " + info.processors + " processors" + (info.counts ? ", " + info.counts[1] + " processes, " + info.counts[2] + " threads" : "") +
         " before the shift (the pidin info tab shows it verbatim)"}) : null,
-      h("li", {class: "srcLine", text: REG ? "Sources: the tree at the registered build, " + REG.source + "; each program's ELF SHA-256 is from run.json."
+      // What the exporter compared for this run's sources (operator_ui/export_factory_control.py source_claims).
+      h("li", {class: "srcLine", text: REG ? REG.claims.qnx_card
         : "Sources: the current tree (see Source below); each program's ELF SHA-256 is from run.json."})]),
     card("host", "Host", "· recorded", [
       h("li", null, [link("runtime/lwfc/plant.py", "plant.py"), " moves the vehicles, door, lift and conveyor only as far as the last QNX command allows; kinematic, real time, not physics"]),
@@ -206,7 +207,8 @@
         (D.run.host_clock ? "; its clock: " + D.run.host_clock.implementation + ", " + D.run.host_clock.resolution_s + " s" : "")]),
       h("li", null, [link("runtime/lwfc/check_lwfc.py", "check_lwfc.py"), " independent verdict from host records" + (check ? ": " + check.verdict : "")]),
       LOAD ? h("li", {text: "Host CPU load while the shift ran (" + LOAD.file + ", " + LOAD.quantiles + "): p50 " + LOAD.p50 + " %, p95 " + LOAD.p95 + " %, max " + LOAD.max +
-        " % over " + LOAD.samples + " samples; " + LOAD.note}) : h("li", {text: "Host load was not recorded for this run."})]),
+        " % over " + LOAD.samples + " samples; " + LOAD.note}) : h("li", {text: "Host load was not recorded for this run."}),
+      REG && REG.claims.host_card ? h("li", {class: "srcLine", text: REG.claims.host_card}) : null]),
     card("browser", "This browser", "· replay", [
       h("li", {text: "Reads the recorded files embedded by export_factory_control.py; decides nothing and moves nothing."}),
       h("li", {text: "Works offline from disk. Times are the plant's host clock; guest times are shown, never converted."})]));

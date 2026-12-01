@@ -5,7 +5,9 @@
 // snapshots, slog2info.txt and pidin-info.txt. It also drives the transport controls (the incident buttons land on the
 // first QNX-side decision after each host action, recomputed here), opens the #t= and #incident deep links, presses
 // keys on a summary, a tab, the terminal and the page itself, compares each linked source with the digest the run
-// recorded for it, and fails on console errors, exceptions, network requests, missing local links or horizontal overflow.
+// recorded for it and checks the group claim the Source section makes for it (programs and headers: the build receipt;
+// host scripts: run.json; plan.json: the registration check.json confirms; anything else: this tree), and fails on
+// console errors, exceptions, network requests, missing local links or horizontal overflow.
 //
 // The expected values are derived here from the run folder's raw files, independently of the exporter: journal records
 // are parsed and their checksums verified, observations are matched to journal inputs by content, in order, per vehicle
@@ -17,7 +19,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {existsSync} from "node:fs";
-import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {mkdir, readdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -188,11 +190,48 @@ async function expectations(folder) {
   const build = files["controller/qnx-build.json"] ? JSON.parse(files["controller/qnx-build.json"]) : {};
   const recorded = {...(run.sources_sha256_lf || {}), ...(build.source_sha256_lf || {})};
   const extra = ["run.json", "check.json", "fault.json"].filter(name => existsSync(path.join(dir, name)));
-  return {run, files, folder, veh, cell, n, rows, snapshots, endNs, alerts, incidents, stateLines, journalName, answered, recorded,
+  // The group the Source section must put each linked source in, and what its claims rest on: plan.json holds the
+  // registration this run's check.json confirmed; registered runs that started earlier, after registration, without
+  // the runner's host-clock record (run.json host_clock) ran another run_shift.py.
+  const groupOf = file => build.source_sha256_lf?.[file] !== undefined ? "build" : run.sources_sha256_lf?.[file] !== undefined ? "run"
+    : file === "results/lwfc/plan.json" ? "plan" : "tree";
+  const plan = JSON.parse(await readFile(path.join(root, "results/lwfc/plan.json"), "utf8"));
+  const registration = existsSync(path.join(dir, "check.json")) ? JSON.parse(await readFile(path.join(dir, "check.json"), "utf8")).checks?.registration || {} : {};
+  const bound = plan.registered_sha256 || {};
+  const planRegistered = Boolean(plan.registered_utc && registration.ok && registration.plan_registered_utc === plan.registered_utc &&
+    registration.bound_by_plan_digest && registration.shift === run.shift.path && bound[run.shift.path] === registration.shift_sha256 &&
+    registration.shift_sha256 === run.shift.sha256 && registration.registered_build?.ok &&
+    (!run.fault || (bound["results/lwfc/faults.json"] === registration.faults_sha256 && registration.faults_sha256 === run.fault.faults_sha256)));
+  const runner = "runtime/lwfc/run_shift.py", earlierRunners = [];
+  for (const entry of await readdir(path.join(root, "results/lwfc"), {withFileTypes: true})) {
+    const file = path.join(root, "results/lwfc", entry.name, "run.json");
+    if (!entry.isDirectory() || !existsSync(file)) continue;
+    const other = JSON.parse(await readFile(file, "utf8")), copy = other.sources_sha256_lf?.[runner];
+    if (other.purpose === "registered guest run" && plan.registered_utc && other.started_utc >= plan.registered_utc && other.started_utc < run.started_utc &&
+        !other.host_clock && copy && copy !== run.sources_sha256_lf?.[runner]) earlierRunners.push(entry.name);
+  }
+  return {run, files, folder, veh, cell, n, rows, snapshots, endNs, alerts, incidents, stateLines, journalName, answered, recorded, groupOf, planRegistered, earlierRunners,
     rawFiles: [...Object.keys(run.files_sha256), ...extra].map(name => posix(path.join(folder, name))).sort(),
     slog2: files["controller/slog2info.txt"].toString("ascii"), journalLines: journal.length,
     pidinInfo: files["controller/pidin-info.txt"] ? files["controller/pidin-info.txt"].toString("ascii") : null};
 }
+
+// The Source section's claim for each group of linked sources, checked against what the run's files support.
+const CLAIMS = {build: "Programs and headers: identical to the registered build", run: "Host scripts: as run",
+  plan: "plan.json: as registered", tree: "Page tools and notes: this tree"};
+function claimProblems(x, sources, note, lines) {
+  const problems = [];
+  for (const s of sources) if (s.group !== x.groupOf(s.path)) problems.push(s.path + " is listed as " + s.group + ", not " + x.groupOf(s.path));
+  if (x.run.purpose !== "registered guest run") return problems;
+  const text = note + " " + lines.join(" ");
+  if (/tree at the registered build/i.test(text)) problems.push("a claim still calls every source the tree at the registered build");
+  for (const group of new Set(sources.map(s => s.group))) if (!note.includes(CLAIMS[group])) problems.push("the Source note lacks the " + group + " claim");
+  if (!lines.some(t => t.startsWith("Sources: programs and headers identical to the registered build"))) problems.push("the QNX card's Sources line");
+  if (note.includes(CLAIMS.plan) && !x.planRegistered) problems.push("plan.json is called as registered, but check.json does not confirm that registration");
+  if (/includes 20e7fbd/.test(text) && !(x.run.host_clock && x.earlierRunners.length)) problems.push("run_shift.py is said to postdate registration, but no earlier registered run ran another copy");
+  return problems;
+}
+const unescapeHtml = text => text.replace(/&(amp|lt|gt|quot|#x27);/g, (_, e) => ({amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'"})[e]);
 
 // The state the page must show at host time ns.
 function expectedAt(x, ns) {
@@ -238,7 +277,9 @@ const READ = `(() => {
 
 async function verify(receipt) {
   assert.equal(receipt.schema, schema);
-  const {bytes, folder} = await pageRun();
+  const {bytes, folder, html} = await pageRun();
+  const staticNote = /<p class="srcNote" id="sourceNote">([^<]*)<\/p>/.exec(html);
+  assert.ok(staticNote, "the page has no Source note");
   assert.equal(receipt.page.sha256, sha(bytes), "the page changed after the check: rerun operator_ui/check_factory_control.mjs");
   assert.equal(receipt.run.folder, folder);
   const x = await expectations(folder);
@@ -258,6 +299,9 @@ async function verify(receipt) {
     assert.ok(view.sources.length > 0 && view.sources.every(s => s.status === (s.recorded === null ? "unrecorded" : s.recorded === s.sha256_lf ? "equals" : "differs")),
       name + " a linked source misstates its digest");
     if (x.run.purpose === "registered guest run") assert.ok(view.sources.every(s => s.status !== "differs"), name + " a registered page links a source that differs from its run");
+    // Each source's group, and the claims of the Source note (as the page holds it) and of the Sources lines.
+    assert.equal(view.source_note, unescapeHtml(staticNote[1]), name + " Source note");
+    assert.deepEqual(claimProblems(x, view.sources, view.source_note, view.source_lines), [], name + " source claims");
     assert.deepEqual(view.keyboard, {summary_space_toggled: true, summary_space_played: false, tab_arrow_selected: "tab-pidin", tab_arrow_seeked: false,
       terminal_arrow_seeked: false, page_arrow_seeked: true, page_space_played: true}, name + " keyboard");
     assert.equal(view.transport.incident_link_ns, x.incidents.length ? x.incidents[0] : (x.alerts[0] ?? 0), name + " #incident");
@@ -337,7 +381,9 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     // Labels and links.
     const page = await evaluate(`({text: document.body.innerText, title: document.title,
       rawLinks: [...document.querySelectorAll("#rawFiles a")].map(a => a.getAttribute("href")),
-      sources: [...document.querySelectorAll("#sourceFiles li[data-source]")].map(li => ({path: li.dataset.source, status: li.dataset.status, href: li.querySelector("a").getAttribute("href")})),
+      sources: [...document.querySelectorAll("#sourceFiles li[data-source]")].map(li => ({path: li.dataset.source, status: li.dataset.status, group: li.dataset.group,
+        href: li.querySelector("a").getAttribute("href")})),
+      sourceNote: document.getElementById("sourceNote").textContent, srcLines: [...document.querySelectorAll("#where li.srcLine")].map(li => li.textContent),
       links: [...document.querySelectorAll("a[href]")].map(a => a.href).filter(h => h.startsWith("file:")),
       rows: [...document.querySelectorAll("#feed .row")].map(r => ({k: r.dataset.k, i: Number(r.dataset.i), pos: Number(r.dataset.pos), g: r.dataset.g === undefined ? null : Number(r.dataset.g),
         pid: r.dataset.pid === undefined ? null : Number(r.dataset.pid), name: r.dataset.name ?? null, raw: r.querySelector("code.raw").textContent,
@@ -355,8 +401,11 @@ await withBrowser(python, chrome, async ({cdp, evaluate, info, onEvent}) => {
     view.sources = [];
     for (const s of page.sources) {
       if (s.href !== "../" + s.path) fail(name, "source link " + s.href + " does not open " + s.path);
-      view.sources.push({path: s.path, status: s.status, sha256_lf: await lfSha(s.path), recorded: x.recorded[s.path] ?? null});
+      view.sources.push({path: s.path, status: s.status, group: s.group, sha256_lf: await lfSha(s.path), recorded: x.recorded[s.path] ?? null});
     }
+    view.source_note = page.sourceNote;
+    view.source_lines = page.srcLines;
+    for (const problem of claimProblems(x, view.sources, page.sourceNote, page.srcLines)) fail(name, "source claim: " + problem);
     // Every row against the raw records.
     if (page.rows.length !== x.rows.length) fail(name, "rows: page " + page.rows.length + ", raw " + x.rows.length);
     x.rows.forEach((want, k) => {
