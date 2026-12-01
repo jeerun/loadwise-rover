@@ -1,0 +1,696 @@
+"""runtime/lwfc/lwfc_image.py against a stand-in: a mocked subprocess, a fake mkqnximage and a fake image folder.
+
+Nothing here runs mkqnximage, VirtualBox, ssh or scp, and no QNX guest is contacted: every subprocess call goes to
+FakeSystem, which fails the test on any call it does not expect. The fake mkqnximage writes the files the real one
+generates from the snippets (local/options, output/build/ifs.build, system.build, post_startup.sh, secpol.bin and the
+pre-generated host key), and the fake guest answers the push commands. Checked: the protected guests' folders and host
+names are refused; a bundle whose ELF digests differ from results/lwfc/plan.json is refused; the snippets and
+prepared.json are written as specified; the mkqnximage command lines are exactly the specified ones (never --secpol=open
+or secure); --dry-run runs and writes nothing; the owner configuration loads with runtime/lwfc/guest.py's own Guest; the
+push records every command with redacted output; and no printed or written file names an address except the owner
+configuration. Host test, standard library only:
+
+  python -m unittest discover -s tests -p test_lwfc_image.py -v
+"""
+import base64
+import contextlib
+import hashlib
+import hmac
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from runtime.lwfc import contract  # noqa: E402
+from runtime.lwfc import guest as guest_mod  # noqa: E402
+from runtime.lwfc import lwfc_image  # noqa: E402
+
+ADDRESS = "192.0.2.10"  # a documentation address (RFC 5737), never a real guest
+HOST_KEY_BLOB = base64.b64encode(b"\x00\x00\x00\x0bssh-ed25519\x00\x00\x00\x20" + bytes(range(32))).decode("ascii")
+OPERATOR_BLOB = base64.b64encode(b"\x00\x00\x00\x0bssh-ed25519\x00\x00\x00\x20" + bytes(range(32, 64))).decode("ascii")
+SINGLE_POLICY = "# single type\ntype lwfc_super_t;\nallow lwfc_super_t self:ability { spawn pgrp };\n"
+ADDON_POLICY = "type default;\nallow_attach default /...;\nallow_link default /...;\n"
+DEFAULT_CALL = 'call "%USERPROFILE%\\qnx800\\qnxsdp-env.bat" >nul && mkqnximage '
+BUILD = ("--type=vbox --arch=x86_64 --hostname=loadwise-lwfc-dev --ssh-ident=../identity/operator.pub --sshd-pregen=yes "
+         "--secpol=no")
+
+
+class FakeSystem:
+    """Stands in for subprocess.run: a fake mkqnximage (shell=True), and ssh/scp to a fake guest."""
+
+    def __init__(self):
+        self.calls = []
+        self.guest_files = {}
+        self.ssh_answers = {"uname -s && uname -r && uname -m && uname -n": [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")],
+                            "secpol -Q": [(1, "secpol: no policy is in effect\n"), (0, "0x00000007\n")],
+                            "secpolpush": [(0, "secpolpush: done for root@%s (operator@example.com)\n" % ADDRESS)]}
+        self.link_exit = 0
+        self.timeout_on = None
+        self.corrupt_readback = False
+        self.omit_ifs_tools = False
+        self.getip = (0, ADDRESS + "\n")
+
+    # ---- the entry point the tests patch in
+    def __call__(self, argv, **kw):
+        self.calls.append((argv, kw))
+        if kw.get("shell"):
+            return self.mkqnximage(argv, Path(kw["cwd"]))
+        if isinstance(argv, list) and argv and argv[0] == "ssh":
+            return self.ssh(argv, kw)
+        if isinstance(argv, list) and argv and argv[0] == "scp":
+            return self.scp(argv, kw)
+        raise AssertionError("unexpected subprocess call: %r" % (argv,))
+
+    def commands(self):
+        return [argv for argv, kw in self.calls if kw.get("shell")]
+
+    def guest_commands(self):
+        return [argv[-1] for argv, kw in self.calls if isinstance(argv, list) and argv[0] == "ssh"]
+
+    # ---- mkqnximage
+    def mkqnximage(self, command, image):
+        assert " && mkqnximage " in command, command
+        arguments = command.split(" && mkqnximage ", 1)[1]
+        if arguments.endswith("--build"):
+            return self.build(arguments, image)
+        if arguments == "--run=-h":
+            return subprocess.CompletedProcess(command, 0, "Starting loadwise-lwfc-dev\nguest address %s\n" % ADDRESS, "")
+        if arguments == "--getip":
+            code, text = self.getip
+            return subprocess.CompletedProcess(command, code, text, "")
+        if arguments == "--stop":
+            return subprocess.CompletedProcess(command, 0, "", "")
+        raise AssertionError("unexpected mkqnximage arguments: " + arguments)
+
+    def build(self, arguments, image):
+        options = dict(re.findall(r"--([a-z-]+)=(\S+)", arguments))
+        local, out = image / "local", image / "output/build"
+        out.mkdir(parents=True, exist_ok=True)
+        (local / "misc_files").mkdir(parents=True, exist_ok=True)
+        lines = ["OPT_%s='%s'" % (k.upper().replace("-", "_"), v) for k, v in options.items()] + ["OPT_IP='dhcp'"]
+        (local / "options").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        snippets = local / "snippets"
+
+        def snippet(name):
+            path = snippets / name
+            return path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+
+        ifs = ["[search=...]", "[+optional]", "[-autolink]"]
+        ifs += [line for line in snippet("ifs_files.custom") if not (self.omit_ifs_tools and line.startswith("bin/"))]
+        if options["policy"] != "none":
+            ifs.append("[-optional] secpol.bin=output/build/secpol.bin")
+            (out / "secpol.bin").write_bytes(hashlib.sha256((image / options["policy"]).read_bytes()).digest())
+        (out / "ifs.build").write_text("\n".join(ifs) + "\n", encoding="utf-8")
+        (out / "system.build").write_text("\n".join(["[+optional]"] + snippet("system_files.custom")) + "\n", encoding="utf-8")
+        post = snippet("post_start.custom") or ["# local/snippets/post_start.custom", "# (template of the SDP)"]
+        (out / "post_startup.sh").write_text("\n".join(["#!/bin/sh"] + post + ["exit 0"]) + "\n", encoding="utf-8")
+        (local / "misc_files/ssh_host_ed25519_key.pub").write_text("ssh-ed25519 %s \n" % HOST_KEY_BLOB, encoding="ascii")
+        return subprocess.CompletedProcess(arguments, 0, "Generating output/build/ifs.build\nBuilding disk\n", "")
+
+    # ---- the guest
+    def ssh(self, argv, kw):
+        assert argv[-2] == "root@" + ADDRESS and "StrictHostKeyChecking=yes" in argv, argv
+        command = argv[-1]
+        if self.timeout_on == command:
+            raise subprocess.TimeoutExpired(argv, kw.get("timeout"))
+        if command.startswith("ln -sPf "):
+            code, text = self.link_exit, "" if self.link_exit == 0 else "ln: Operation not permitted\n"
+        else:
+            answers = self.ssh_answers.get(command)
+            assert answers, "unexpected guest command: " + command
+            code, text = answers.pop(0) if len(answers) > 1 else answers[0]
+        return subprocess.CompletedProcess(argv, code, text, "")
+
+    def scp(self, argv, kw):
+        source, destination = argv[-2], argv[-1]
+        prefix = "root@%s:" % ADDRESS
+        if destination.startswith(prefix):
+            self.guest_files[destination[len(prefix):]] = Path(source).read_bytes()
+        elif source.startswith(prefix):
+            data = self.guest_files[source[len(prefix):]]
+            Path(destination).write_bytes(data + b"x" if self.corrupt_readback else data)
+        else:
+            raise AssertionError("scp without the guest: %r" % (argv,))
+        return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+
+def no_popen(*args, **kw):
+    raise AssertionError("no process may be started in this test")
+
+
+class Case(unittest.TestCase):
+    """A temporary workstation: a fake registered bundle and plan, a fake SDP, keys and a session folder."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="lwfc-image-test-")).resolve()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.bundle = self.tmp / "bundle"
+        self.bundle.mkdir()
+        digests = {}
+        for name in contract.QNX_BINARIES:
+            data = ("fake QNX ELF " + name + "\n").encode("ascii")
+            (self.bundle / name).write_bytes(data)
+            digests[name] = hashlib.sha256(data).hexdigest()
+        (self.bundle / "build.json").write_bytes(b"{}\n")
+        self.plan = self.tmp / "plan.json"
+        self.plan.write_text(json.dumps(dict(registered_build=dict(
+            elf_sha256=digests, build_receipt_sha256=hashlib.sha256(b"{}\n").hexdigest()))), encoding="utf-8")
+        self.sdp = self.tmp / "qnx800"
+        for tool in lwfc_image.SDP_TARGET_TOOLS:
+            (self.sdp / tool).parent.mkdir(parents=True, exist_ok=True)
+            (self.sdp / tool).write_bytes(b"fake target tool\n")
+        keys = self.tmp / "keys"
+        keys.mkdir()
+        self.public_key = keys / "operator.pub"
+        self.public_key.write_text("ssh-ed25519 %s operator@example.com\n" % OPERATOR_BLOB, encoding="ascii")
+        self.identity = keys / "operator"
+        self.identity.write_text("stand-in private key; lwfc_image.py must never open it\n", encoding="ascii")
+        self.single = keys / "lwfc-single.secpol"
+        self.single.write_text(SINGLE_POLICY, encoding="ascii")
+        self.addon = keys / "default-permissive.secpol"
+        self.addon.write_text(ADDON_POLICY, encoding="ascii")
+        self.policy_bin = keys / "p1-single-mutable.bin"
+        self.policy_bin.write_bytes(b"\x01compiled stand-in policy\x00")
+        self.session = self.tmp / "qnx-vm" / "lwfc-policy-dev-v1"
+        self.image = self.session / "image"
+        self.fake = FakeSystem()
+        patcher = mock.patch("subprocess.run", self.fake)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        patcher = mock.patch("subprocess.Popen", no_popen)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.printed = []
+
+    def main(self, *argv, session=None, sdp=True):
+        """lwfc_image.main with this case's bundle, plan and SDP; returns the exit code; keeps what was printed."""
+        args = ["--session", str(session or self.session), "--bundle", str(self.bundle), "--plan", str(self.plan)]
+        if sdp:
+            args += ["--sdp", str(self.sdp)]
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                return lwfc_image.main(args + [str(a) for a in argv])
+        finally:
+            self.printed.append(out.getvalue() + err.getvalue())
+
+    def refused(self, *argv, session=None, sdp=True):
+        with self.assertRaises(SystemExit) as caught:
+            self.main(*argv, session=session, sdp=sdp)
+        return str(caught.exception.code)
+
+    def prepare(self, *extra):
+        self.assertEqual(self.main("prepare", "--public-key", self.public_key, *extra), 0)
+        return json.loads((self.image / "local/loadwise/prepared.json").read_text(encoding="utf-8"))
+
+    def built(self, *prepare_extra, policy_in_image=False):
+        self.prepare(*prepare_extra)
+        self.assertEqual(self.main("build", *(["--policy-in-image"] if policy_in_image else [])), 0, self.printed[-1])
+
+    def pinned(self, *prepare_extra, policy_in_image=False):
+        self.built(*prepare_extra, policy_in_image=policy_in_image)
+        self.assertEqual(self.main("pin", "--identity", self.identity), 0, self.printed[-1])
+
+    def files(self, folder):
+        return {p: (p.stat().st_size, p.stat().st_mtime_ns) for p in Path(folder).rglob("*") if p.is_file()}
+
+
+class ProtectedGuests(Case):
+    def test_protected_session_folders_and_names_are_refused(self):
+        for name in ("rover-8.0.6-v1", "ROVER-8.0.6-V1", "scout-service-v1", "loadwise-rover", "loadwise-scout"):
+            for session in (self.tmp / "qnx-vm" / name, self.tmp / "qnx-vm" / name / "image-copy"):
+                message = self.refused("prepare", "--public-key", self.public_key, session=session)
+                self.assertIn("holds evidence", message)
+                self.assertFalse(session.exists())
+                for command in (["build"], ["run"], ["stop"], ["info"], ["pin", "--identity", self.identity],
+                                ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", self.tmp / "r.json"]):
+                    self.assertIn("holds evidence", self.refused(*command, session=session))
+        self.assertEqual(self.fake.calls, [])
+
+    def test_session_inside_the_repository_is_refused(self):
+        self.assertIn("outside the repository", self.refused("info", session=ROOT / "build" / "lwfc-dev-session"))
+
+    def test_inputs_in_a_protected_folder_are_refused(self):
+        evidence = self.tmp / "qnx-vm" / "rover-8.0.6-v1"
+        evidence.mkdir(parents=True)
+        for source in (self.public_key, self.single, self.identity, self.policy_bin):
+            shutil.copy(source, evidence / source.name)
+        self.assertIn("holds evidence", self.refused("prepare", "--public-key", evidence / "operator.pub"))
+        self.assertIn("holds evidence", self.refused("prepare", "--public-key", self.public_key, "--policy", evidence / self.single.name))
+        self.assertIn("holds evidence", self.refused("prepare", "--public-key", self.public_key, "--policy", self.single,
+                                                     self.tmp / "scout-service-v1" / "x.secpol"))
+        self.pinned()
+        self.assertIn("holds evidence", self.refused("pin", "--identity", evidence / "operator"))
+        self.assertIn("holds evidence", self.refused("push", "--identity", self.identity, "--policy-bin",
+                                                     evidence / self.policy_bin.name, "--out", self.tmp / "r.json"))
+        self.assertIn("holds evidence", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                                     "--out", evidence / "r.json"))
+
+    def test_an_image_generated_for_another_guest_is_refused(self):
+        self.prepare()
+        for host in ("loadwise-rover", "loadwise-scout", "some-other-guest"):
+            (self.image / "local/options").write_text("OPT_HOSTNAME='%s'\nOPT_SECPOL='no'\n" % host, encoding="utf-8")
+            for command in (["build"], ["run"], ["stop"], ["info"], ["pin", "--identity", self.identity],
+                            ["prepare", "--public-key", self.public_key]):
+                message = self.refused(*command)
+                self.assertIn("generated for the guest " + host, message)
+                if host != "some-other-guest":
+                    self.assertIn("holds evidence", message)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_constants(self):
+        self.assertNotIn(lwfc_image.HOSTNAME, lwfc_image.PROTECTED_HOSTS)
+        self.assertIn("--secpol=no", lwfc_image.BUILD_OPTIONS)
+        self.assertNotRegex(lwfc_image.BUILD_OPTIONS, r"--secpol=(open|secure|develop)")
+        self.assertEqual(lwfc_image.LABEL, "demonstration, not registered")
+
+
+class Prepare(Case):
+    def test_a_bundle_other_than_the_registered_build_is_refused(self):
+        (self.bundle / "lwfc_gw").write_bytes(b"a rebuilt lwfc_gw\n")
+        message = self.refused("prepare", "--public-key", self.public_key)
+        self.assertIn("not the registered build", message)
+        self.assertIn("lwfc_gw", message)
+        (self.bundle / "lwfc_gw").unlink()
+        self.assertIn("lwfc_gw is missing", self.refused("prepare", "--public-key", self.public_key))
+        self.assertFalse(self.session.exists(), "nothing is written before every check passed")
+
+    def test_the_real_plan_binds_the_five_elfs(self):
+        registered = json.loads((ROOT / "results/lwfc/plan.json").read_text(encoding="utf-8"))["registered_build"]
+        self.assertEqual(sorted(registered["elf_sha256"]), sorted(contract.QNX_BINARIES))
+        self.assertEqual(lwfc_image.PLAN, ROOT / "results/lwfc/plan.json")
+        self.assertEqual(lwfc_image.BUNDLE, ROOT / "build/gcc_ntox86_64/lwfc")
+
+    def test_prepare_writes_the_snippets_copies_and_receipt(self):
+        prepared = self.prepare()
+        plan = json.loads(self.plan.read_text(encoding="utf-8"))["registered_build"]["elf_sha256"]
+        loadwise, snippets = self.image / "local/loadwise", self.image / "local/snippets"
+        for name in contract.QNX_BINARIES:
+            self.assertEqual((loadwise / name).read_bytes(), (self.bundle / name).read_bytes())
+            self.assertEqual(prepared["elf_sha256"][name], plan[name])
+            self.assertEqual(prepared["installed_as"][name], "/system/bin/" + name)
+        for name in ("ifs_files.custom", "system_files.custom"):
+            source = (ROOT / "runtime/lwfc/image" / name).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual((snippets / name).read_bytes(), source)
+            self.assertEqual(prepared["snippets"][name]["image_sha256"], hashlib.sha256(source).hexdigest())
+            self.assertEqual(prepared["snippets"][name]["source"], "runtime/lwfc/image/" + name)
+        self.assertFalse((snippets / "post_start.custom").exists())
+        self.assertNotIn("post_start.custom", prepared["snippets"])
+        ifs = (snippets / "ifs_files.custom").read_text(encoding="ascii").splitlines()
+        self.assertEqual([line for line in ifs if line and not line.startswith("#")], ["bin/secpol", "bin/secpolpush"])
+        system = [line for line in (snippets / "system_files.custom").read_text(encoding="ascii").splitlines()
+                  if line and not line.startswith("#")]
+        self.assertEqual(system, ["[uid=0 gid=0 perms=0500] bin/%s=local/loadwise/%s" % (n, n) for n in contract.QNX_BINARIES])
+        self.assertEqual(prepared["label"], "demonstration, not registered")
+        self.assertEqual(prepared["hostname"], "loadwise-lwfc-dev")
+        self.assertIsNone(prepared["policy"])
+        self.assertIsNone(prepared["autostart"])
+        self.assertTrue(prepared["registered_build"]["build_receipt"]["equal_to_registered"])
+        self.assertEqual(prepared["registered_build"]["plan_sha256"], hashlib.sha256(self.plan.read_bytes()).hexdigest())
+        self.assertEqual(prepared["tool"]["file"], "runtime/lwfc/lwfc_image.py")
+        self.assertEqual(prepared["ifs_additions"]["lines"], ["bin/secpol", "bin/secpolpush"])
+        # The public key enters the image without its comment (often user@host).
+        self.assertEqual((self.session / "identity/operator.pub").read_text(encoding="ascii"), "ssh-ed25519 %s\n" % OPERATOR_BLOB)
+
+    def test_autostart_renders_the_post_start_snippet(self):
+        prepared = self.prepare("--policy", self.addon, self.single, "--autostart")
+        auto = prepared["autostart"]
+        self.assertRegex(auto["run_id"], r"^demo-boot-[0-9]{8}t[0-9]{6}z$")
+        self.assertEqual(auto["super_type"], "lwfc_super_t")
+        self.assertEqual(auto["run_dir"], "/tmp/lwfc-" + auto["run_id"])
+        self.assertEqual(auto["duration_s"], 3600)
+        text = (self.image / "local/snippets/post_start.custom").read_text(encoding="ascii")
+        self.assertNotRegex(text, r"@[A-Z_]+@")
+        lines = [line.strip() for line in text.splitlines()]
+        start = ("on -T lwfc_super_t /system/bin/lwfc_super --run-id %s --bin-dir /system/bin --run-dir $LWFC_DIR "
+                 "--port 47210 --duration-s 3600 < /dev/null > $LWFC_DIR/super.out 2>&1 &" % auto["run_id"])
+        self.assertIn(start, lines)
+        self.assertIn("LWFC_DIR=/tmp/lwfc-" + auto["run_id"], lines)
+        self.assertLess(lines.index("secpolpush > $LWFC_DIR/secpolpush.txt 2>&1"), lines.index(start))
+        self.assertLess(lines.index("if [ $LWFC_PUSH -eq 0 ]; then"), lines.index(start), "the set starts only after a push")
+        self.assertEqual(prepared["snippets"]["post_start.custom"]["image_sha256"], hashlib.sha256(text.encode("ascii")).hexdigest())
+        self.assertEqual((self.image / "local/loadwise/policy").read_text(encoding="ascii"), ADDON_POLICY + SINGLE_POLICY)
+        self.assertEqual([s["file"] for s in prepared["policy"]["sources"]], [self.addon.name, self.single.name])
+        self.assertEqual(prepared["policy"]["declared_types"], ["default", "lwfc_super_t"])
+        self.assertEqual(prepared["warnings"], [])
+        # Prepared again without --autostart: the boot start and the policy text leave the image.
+        prepared = self.prepare()
+        self.assertFalse((self.image / "local/snippets/post_start.custom").exists())
+        self.assertFalse((self.image / "local/loadwise/policy").exists())
+        self.assertIsNone(prepared["autostart"])
+
+    def test_autostart_arguments_are_accepted_by_lwfc_super(self):
+        prepared = self.prepare("--policy", self.single, "--autostart", "--run-id", "demo-boot-a1", "--duration-s", "900")
+        words = prepared["autostart"]["command"].split()
+        self.assertEqual(words[:4], ["on", "-T", "lwfc_super_t", "/system/bin/lwfc_super"])
+        options = words[4:]
+        source = (ROOT / "runtime/lwfc/lwfc_super.cpp").read_text(encoding="utf-8")
+        accepted = set(re.findall(r'k == "(-{1,2}[A-Za-z-]+)" && v', source))
+        self.assertEqual(accepted, set(contract.SUPER_VALUE_OPTIONS))
+        for k in range(0, len(options), 2):
+            self.assertIn(options[k], accepted)
+        values = dict(zip(options[::2], options[1::2]))
+        self.assertEqual(values, {"--run-id": "demo-boot-a1", "--bin-dir": "/system/bin", "--run-dir": "/tmp/lwfc-demo-boot-a1",
+                                  "--port": str(contract.UDP_PORT), "--duration-s": "900"})
+        self.assertRegex(values["--run-id"], r"^[a-z0-9][a-z0-9-]{0,47}$")  # guest.py's run id rule (lwfc_super's is wider)
+
+    def test_autostart_refusals(self):
+        self.assertIn("--policy", self.refused("prepare", "--public-key", self.public_key, "--autostart"))
+        self.assertIn("declares no type lwfc_super_t", self.refused("prepare", "--public-key", self.public_key, "--policy",
+                                                                    self.addon, "--autostart"))
+        self.assertIn("only go with --autostart", self.refused("prepare", "--public-key", self.public_key, "--run-id", "demo-x"))
+        for bad in (["--run-id", "boot-1"], ["--run-id", "demo-UPPER"], ["--run-id", "demo-" + "a" * 44],
+                    ["--duration-s", "10"], ["--duration-s", "86400"], ["--super-type", "default"], ["--super-type", "x;y"]):
+            self.refused("prepare", "--public-key", self.public_key, "--policy", self.single, "--autostart", *bad)
+        self.assertFalse(self.session.exists())
+        typed = self.tmp / "keys/typed.secpol"
+        typed.write_text("type lwfc_t;\n", encoding="ascii")
+        self.assertEqual(self.prepare("--policy", typed, "--autostart", "--super-type", "lwfc_t")["autostart"]["super_type"], "lwfc_t")
+
+    def test_unused_derive_rules_are_flagged(self):
+        per_role = self.tmp / "keys/per-role.secpol"
+        per_role.write_text("type lwfc_super_t;\ntype lwfc_traffic_t;\nderive_type lwfc_super_t traffic lwfc_traffic_t;\n",
+                            encoding="ascii")
+        prepared = self.prepare("--policy", per_role, "--autostart")
+        self.assertEqual(len(prepared["warnings"]), 1)
+        self.assertIn("inherit lwfc_super_t", prepared["warnings"][0])
+        self.assertIn("WARNING", self.printed[-1])
+
+    def test_public_key_is_one_openssh_key(self):
+        bad = self.tmp / "keys/bad.pub"
+        bad.write_text("-----BEGIN OPENSSH PRIVATE KEY-----\n", encoding="ascii")
+        self.assertIn("public key", self.refused("prepare", "--public-key", bad))
+        self.assertIn("--public-key", self.refused("prepare"))
+
+    def test_snippets_survive_the_image_preprocessor(self):
+        """mkqnximage runs every snippet through the C preprocessor (inputs/../preprocess): a line that starts with a
+        directive is interpreted and a macro name is replaced. The snippets use neither; checked on the host with the
+        SDP's ntox86_64-cpp for runtime/lwfc/image/README.md, here as text rules."""
+        directive = re.compile(r"#\s*(ifdef|ifndef|define|else|elif|include|if|endif|undef)\b")
+        macro = re.compile(r"__[A-Za-z0-9_]+__|\bOPT_[A-Z]|\b(START|STARTU|DROPROOT|SUBST|SLMTYPE|SLMUSER)_[A-Z]+\b")
+        for name in ("ifs_files.custom", "system_files.custom", "post_start.custom"):
+            text = (ROOT / "runtime/lwfc/image" / name).read_text(encoding="ascii")
+            self.assertNotIn("\r", text)
+            for line in text.splitlines():
+                self.assertFalse(directive.match(line), name + ": " + line)
+                self.assertNotRegex(line, macro, name)
+                self.assertNotIn("*", line, name)
+            self.assertFalse(guest_mod.has_address(text), name)
+
+
+class Mkqnximage(Case):
+    def test_build_run_stop_and_getip_command_lines(self):
+        home = self.tmp / "home"
+        for tool in lwfc_image.SDP_TARGET_TOOLS:
+            (home / "qnx800" / tool).parent.mkdir(parents=True, exist_ok=True)
+            (home / "qnx800" / tool).write_bytes(b"tool\n")
+        with mock.patch.dict(os.environ, {"USERPROFILE": str(home)}):
+            self.prepare("--policy", self.single)
+            self.assertEqual(self.main("build", sdp=False), 0, self.printed[-1])
+            self.assertEqual(self.main("build", "--policy-in-image", sdp=False), 0, self.printed[-1])
+            self.assertEqual(self.main("run", sdp=False), 0)
+            self.assertEqual(self.main("pin", "--identity", self.identity, sdp=False), 0)
+            self.assertEqual(self.main("stop", sdp=False), 0)
+        self.assertEqual(self.fake.commands(), [
+            DEFAULT_CALL + BUILD + " --policy=none --noprompt --build",
+            DEFAULT_CALL + BUILD + " --policy=local/loadwise/policy --noprompt --build",
+            DEFAULT_CALL + "--run=-h", DEFAULT_CALL + "--getip", DEFAULT_CALL + "--stop"])
+        for argv, kw in self.fake.calls:
+            self.assertTrue(kw["shell"])
+            self.assertEqual(Path(kw["cwd"]), self.image)
+        self.assertIn(DEFAULT_CALL + BUILD + " --policy=none --noprompt --build", self.printed[1], "printed before it runs")
+        sdp_call = 'call "%s" >nul && mkqnximage --stop' % (self.sdp / "qnxsdp-env.bat")
+        self.assertEqual(self.main("stop"), 0)
+        self.assertEqual(self.fake.commands()[-1], sdp_call)
+
+    def test_never_secpol_open_or_secure(self):
+        self.pinned("--policy", self.single, "--autostart", policy_in_image=True)
+        for command in self.fake.commands():
+            self.assertNotRegex(command, r"--secpol=(open|secure|develop)")
+        self.assertIn("--secpol=no", self.fake.commands()[0])
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                lwfc_image.parser().parse_args(["--session", str(self.session), "build", "--secpol", "open"])
+
+    def test_build_checks_what_mkqnximage_generated(self):
+        self.built("--policy", self.single, "--autostart", policy_in_image=True)
+        receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["exit"], 0)
+        self.assertTrue(receipt["checks"] and all(receipt["checks"].values()), receipt["checks"])
+        self.assertEqual(receipt["compiled_policy_sha256"], hashlib.sha256((self.image / "output/build/secpol.bin").read_bytes()).hexdigest())
+        self.assertIn("OPT_SECPOL='no'", receipt["image_options"])
+        self.assertEqual(receipt["label"], "demonstration, not registered")
+        self.fake.omit_ifs_tools = True
+        self.assertEqual(self.main("build", "--policy-in-image"), 1)
+        receipt = json.loads((self.image / "local/loadwise/build.json").read_text(encoding="utf-8"))
+        self.assertFalse(receipt["checks"]["ifs.build adds bin/secpol and bin/secpolpush"])
+        self.assertIn("FAIL", self.printed[-1])
+        self.assertIn("build again", self.refused("run"))
+
+    def test_build_refusals(self):
+        self.assertIn("prepare first", self.refused("build"))
+        self.prepare("--policy", self.single, "--autostart")
+        self.assertIn("--policy-in-image", self.refused("build"))
+        self.prepare()
+        self.assertIn("needs a policy text", self.refused("build", "--policy-in-image"))
+        (self.image / "local/loadwise/lwfc_traffic").write_bytes(b"changed\n")
+        self.assertIn("lwfc_traffic", self.refused("build"))
+        self.prepare()
+        (self.image / "local/snippets/ifs_files.custom").write_text("# emptied\n", encoding="ascii")
+        self.assertIn("ifs_files.custom", self.refused("build"))
+        self.prepare()
+        (self.sdp / lwfc_image.SDP_TARGET_TOOLS[1]).unlink()
+        self.assertIn("secpolpush", self.refused("build"))
+        self.assertEqual(self.fake.calls, [])
+
+    def test_run_needs_the_current_build(self):
+        self.prepare()
+        self.assertIn("run build first", self.refused("run"))
+        self.assertEqual(self.main("build"), 0)
+        self.prepare("--policy", self.single)
+        self.assertIn("prepare ran after the last build", self.refused("run"))
+        self.assertEqual(self.main("build"), 0)
+        options = (self.image / "local/options").read_text(encoding="utf-8").replace("OPT_SECPOL='no'", "OPT_SECPOL='open'")
+        (self.image / "local/options").write_text(options, encoding="utf-8")
+        self.assertIn("--secpol=open", self.refused("run"))
+
+    def test_dry_run_runs_and_writes_nothing(self):
+        self.pinned()
+        before, calls = self.files(self.tmp), len(self.fake.calls)
+        out = self.tmp / "records/push.json"
+        for command in (["build"], ["build", "--policy-in-image"], ["run"], ["stop"], ["pin", "--identity", self.identity],
+                        ["push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", out]):
+            if command == ["build", "--policy-in-image"]:
+                continue  # refused: no policy text in this preparation
+            self.assertEqual(self.main(*command, "--dry-run"), 0, self.printed[-1])
+            self.assertIn("dry run", self.printed[-1])
+        self.assertEqual(len(self.fake.calls), calls)
+        self.assertEqual(self.files(self.tmp), before)
+        self.assertIn("mkqnximage --run=-h", self.printed[-4])
+        push = self.printed[-1]
+        for command in ("uname -s && uname -r && uname -m && uname -n", "ln -sPf /tmp/p1-single-mutable.bin /proc/boot/secpol.bin",
+                        "secpolpush", "secpol -Q", "StrictHostKeyChecking=yes"):
+            self.assertIn(command, push)
+        self.assertNotIn(ADDRESS, push)
+        self.assertIn("root@<ipv4>", push)
+
+
+class PinAndOwnerConfiguration(Case):
+    def test_owner_configuration_loads_with_guest_py(self):
+        self.pinned()
+        owner_path = self.session / "operator-local.json"
+        owner = json.loads(owner_path.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(owner), sorted(["guest", "user", "ssh_port", "identity_file", "known_hosts"]))
+        guest = guest_mod.Guest(owner_path)  # the loader of guest.py, run_shift.py --owner-config and push
+        self.assertEqual(guest.address, ADDRESS)
+        self.assertEqual(guest.destination, "root@" + ADDRESS)
+        self.assertEqual(guest.port, 22)
+        self.assertEqual(guest.options[guest.options.index("-i") + 1], str(self.identity.resolve()))
+        known = (self.session / "identity/known_hosts").resolve()
+        self.assertIn('UserKnownHostsFile="%s"' % known.as_posix(), guest.options)
+        self.assertEqual(Path(owner["identity_file"]), self.identity.resolve())
+        pin = json.loads((self.session / "identity/pin.json").read_text(encoding="utf-8"))
+        self.assertEqual(pin["label"], "demonstration, not registered")
+
+    def test_known_hosts_pins_the_image_key_without_the_address(self):
+        self.pinned()
+        text = (self.session / "identity/known_hosts").read_text(encoding="ascii")
+        self.assertNotIn(ADDRESS, text)
+        self.assertFalse(guest_mod.has_address(text))
+        lines = text.splitlines()
+        self.assertEqual(len(lines), 1)
+        name, algorithm, blob = lines[0].split()
+        self.assertEqual((algorithm, blob), ("ssh-ed25519", HOST_KEY_BLOB))
+        magic, salt, digest = name.split("|")[1:]
+        self.assertEqual(magic, "1")
+        expected = hmac.new(base64.b64decode(salt), ADDRESS.encode("ascii"), hashlib.sha1).digest()
+        self.assertEqual(base64.b64decode(digest), expected, "OpenSSH's hashed host name for the address")
+
+    def test_pin_refusals(self):
+        self.built()
+        public = self.tmp / "keys/operator.pub"
+        self.assertIn("not the .pub file", self.refused("pin", "--identity", public))
+        self.assertIn("names no file", self.refused("pin", "--identity", self.tmp / "keys/absent"))
+        self.assertIn("inside the repository", self.refused("pin", "--identity", ROOT / "README.md"))
+        for answer in ((1, "Failed to find address\n"), (0, "169.254.3.4\n"), (0, "8.8.8.8\n"), (0, "no address\n")):
+            self.fake.getip = answer
+            self.assertIn("no private IPv4 address", self.refused("pin", "--identity", self.identity))
+        self.assertFalse((self.session / "operator-local.json").exists())
+        self.assertFalse((self.session / "identity/known_hosts").exists())
+
+    def test_guest_address_choice(self):
+        self.assertEqual(lwfc_image.guest_address("ping 127.0.0.1\n%s\n" % ADDRESS), ADDRESS)
+        self.assertIsNone(lwfc_image.guest_address("QNX 8.0.0.20241204 build 8.0.6"))
+        self.assertIsNone(lwfc_image.guest_address("0.0.0.0"))
+
+
+class Push(Case):
+    def push(self, *extra, out=None, mutable=True):
+        out = out or self.tmp / "records" / "push.json"
+        code = self.main("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", out,
+                         *(["--mutable"] if mutable else []), *extra)
+        return code, (json.loads(out.read_text(encoding="utf-8")) if out.is_file() else None)
+
+    def test_push_records_every_command(self):
+        self.pinned()
+        code, record = self.push()
+        self.assertEqual(code, 0, self.printed[-1])
+        self.assertEqual([s["step"] for s in record["steps"]],
+                         ["identity", "copy", "read back", "policy before", "link", "push", "policy after"])
+        commands = {s["step"]: s["command"] for s in record["steps"]}
+        self.assertEqual(commands["link"], "ln -sPf /tmp/p1-single-mutable.bin /proc/boot/secpol.bin")
+        self.assertEqual(commands["push"], "secpolpush")
+        self.assertEqual(commands["policy after"], "secpol -Q")
+        self.assertEqual(self.fake.guest_commands(), ["uname -s && uname -r && uname -m && uname -n", "secpol -Q",
+                                                      "ln -sPf /tmp/p1-single-mutable.bin /proc/boot/secpol.bin",
+                                                      "secpolpush", "secpol -Q"])
+        self.assertEqual(self.fake.guest_files["/tmp/p1-single-mutable.bin"], self.policy_bin.read_bytes())
+        self.assertEqual(record["policy"]["roundtrip_sha256"], record["policy"]["sha256"])
+        pushed = next(s for s in record["steps"] if s["step"] == "push")
+        self.assertEqual(pushed["output"], "secpolpush: done for root@<ipv4> (<email>)")
+        self.assertEqual(record["result"], dict(outcome="pushed", policy_id="0x00000007", immutable=False, matches_declaration=True))
+        self.assertEqual(record["label"], "demonstration, not registered")
+        for step in record["steps"]:
+            self.assertLessEqual(step["sent_ns"], step["done_ns"])
+        self.assertIn("host monotonic", record["clock"])
+        text = (self.tmp / "records/push.json").read_text(encoding="utf-8")
+        self.assertFalse(guest_mod.has_address(text))
+        self.assertNotIn(str(self.tmp), text, "no workstation path in the record")
+
+    def test_push_stops_at_the_first_failed_step(self):
+        self.pinned()
+        self.fake.link_exit = 1
+        code, record = self.push()
+        self.assertEqual(code, 1)
+        self.assertNotIn("secpolpush", self.fake.guest_commands())
+        self.assertTrue(record["result"]["outcome"].startswith("stopped at link"))
+        self.assertEqual(record["steps"][-1]["output"], "ln: Operation not permitted")
+
+    def test_push_stops_on_another_guest_or_a_changed_copy(self):
+        self.pinned()
+        self.fake.ssh_answers["uname -s && uname -r && uname -m && uname -n"] = [(0, "QNX\n8.0.0\nx86pc\nloadwise-rover\n")]
+        code, record = self.push(out=self.tmp / "records/a.json")
+        self.assertEqual(code, 1)
+        self.assertIn("not loadwise-lwfc-dev", record["result"]["outcome"])
+        self.assertEqual(self.fake.guest_files, {}, "nothing was copied to that guest")
+        self.fake.ssh_answers["uname -s && uname -r && uname -m && uname -n"] = [(0, "QNX\n8.0.0\nx86pc\nloadwise-lwfc-dev\n")]
+        self.fake.corrupt_readback = True
+        code, record = self.push(out=self.tmp / "records/b.json")
+        self.assertEqual(code, 1)
+        self.assertTrue(record["result"]["outcome"].startswith("stopped at read back"))
+        self.assertNotIn("secpolpush", self.fake.guest_commands())
+
+    def test_push_timeout_and_declared_mutability(self):
+        self.pinned()
+        self.fake.timeout_on = "secpolpush"
+        code, record = self.push(out=self.tmp / "records/a.json")
+        self.assertEqual(code, 1)
+        self.assertEqual(record["steps"][-1]["error"], "no answer within the timeout")
+        self.fake.timeout_on = None
+        self.fake.ssh_answers["secpol -Q"] = [(0, "0x8000000a\n")]
+        code, record = self.push(out=self.tmp / "records/b.json")
+        self.assertEqual(code, 0)
+        self.assertEqual(record["result"]["immutable"], True)
+        self.assertEqual(record["result"]["matches_declaration"], False)
+        self.assertIn("NOT as declared", self.printed[-1])
+        code, record = self.push(out=self.tmp / "records/c.json", mutable=False)
+        self.assertEqual(record["result"]["matches_declaration"], True)
+
+    def test_push_refusals(self):
+        self.assertIn("run pin", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                              "--out", self.tmp / "r.json"))
+        self.pinned()
+        other = self.tmp / "keys/other"
+        other.write_text("another stand-in key\n", encoding="ascii")
+        self.assertIn("differs from the identity", self.refused("push", "--identity", other, "--policy-bin", self.policy_bin,
+                                                                "--out", self.tmp / "r.json"))
+        existing = self.tmp / "exists.json"
+        existing.write_text("{}\n", encoding="utf-8")
+        self.assertIn("exists", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin, "--out", existing))
+        self.assertIn("registered study", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                                       "--out", ROOT / "results/lwfc/push-demo.json"))
+        self.assertFalse((ROOT / "results/lwfc/push-demo.json").exists())
+        odd = self.tmp / "keys/odd name.bin"
+        odd.write_bytes(b"x")
+        self.assertIn("plain file name", self.refused("push", "--identity", self.identity, "--policy-bin", odd,
+                                                      "--out", self.tmp / "r.json"))
+        self.assertEqual(self.fake.guest_commands(), [])
+
+    def test_push_refuses_an_image_with_a_compiled_in_policy(self):
+        self.pinned("--policy", self.single, "--autostart", policy_in_image=True)
+        self.assertIn("compiled in", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
+                                                  "--out", self.tmp / "r.json"))
+
+    def test_policy_id(self):
+        self.assertEqual(lwfc_image.policy_id("0x80000003\n"), 0x80000003)
+        self.assertEqual(lwfc_image.policy_id("policy id: 2147483658\n"), 2147483658)
+        self.assertIsNone(lwfc_image.policy_id("secpol: no policy\n"))
+
+
+class NoAddressAnywhere(Case):
+    def test_nothing_printed_or_written_names_an_address_but_the_owner_configuration(self):
+        # A boot-start image and a runtime-push image, every subcommand, guest output that holds an address.
+        self.pinned("--policy", self.addon, self.single, "--autostart", policy_in_image=True)
+        self.assertEqual(self.main("run"), 0)
+        self.assertEqual(self.main("info"), 0)
+        self.assertEqual(self.main("stop"), 0)
+        self.pinned()
+        code, record = Push.push(self)
+        self.assertEqual(code, 0)
+        printed = "\n".join(self.printed)
+        self.assertIn("present  owner configuration", printed, "info names the file, never its content")
+        self.assertNotIn(ADDRESS, printed)
+        self.assertFalse(guest_mod.has_address(printed), [l for l in printed.splitlines() if guest_mod.has_address(l)])
+        owner = (self.session / "operator-local.json").resolve()
+        checked = 0
+        for path in list(self.session.rglob("*")) + [self.tmp / "records/push.json"]:
+            if not path.is_file():
+                continue
+            text = path.read_bytes().decode("utf-8", "replace")
+            if path.resolve() == owner:
+                self.assertIn(ADDRESS, text)
+            else:
+                self.assertFalse(guest_mod.has_address(text), path)
+                checked += 1
+        self.assertGreater(checked, 15)
+
+    def test_the_readme_states_the_limits(self):
+        text = (ROOT / "runtime/lwfc/image/README.md").read_text(encoding="utf-8")
+        for words in ("demonstration, not registered", "--secpol=no", "uid 0", "type 0", "loadwise-lwfc-dev",
+                      "rover-8.0.6-v1", "operator-local.json"):
+            self.assertIn(words, text)
+        self.assertFalse(guest_mod.has_address(text))
+
+
+if __name__ == "__main__":
+    unittest.main()
