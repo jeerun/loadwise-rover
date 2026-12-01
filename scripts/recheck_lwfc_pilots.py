@@ -279,7 +279,8 @@ def digests(folder):
     return {p.relative_to(folder).as_posix(): sha256(p) for p in sorted(Path(folder).rglob("*")) if p.is_file()}
 
 
-def main(argv=None):
+def main(argv=None, root=None, checker=None):
+    """root and checker exist for the unit tests; by default the repository and runtime/lwfc/check_lwfc.py."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("runs", nargs="+", help="pilot ids under results/lwfc/pilots/, or with --registered run ids under results/lwfc/")
     parser.add_argument("--registered", action="store_true",
@@ -293,10 +294,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.require_all and not args.registered:
         parser.error("--require-all needs --registered")
-    root = ROOT
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
-    from runtime.lwfc import check_lwfc as checker
+    root = ROOT if root is None else Path(root)
+    if checker is None:
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from runtime.lwfc import check_lwfc as checker
 
     if args.host_build:
         checker.HOST_BUILD = root / args.host_build

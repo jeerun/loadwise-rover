@@ -1,9 +1,11 @@
 """The acceptance rules of scripts/recheck_lwfc_pilots.py on constructed checker results (no build, no guest), and
 the retained registered runs and frozen core they rely on."""
 from collections import Counter
+import contextlib
 import copy
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -129,6 +131,55 @@ class Assess(unittest.TestCase):
 
 REGISTERED_UTC = "2026-12-01T12:02:11Z"
 LEASES = "checks.fault.expect.leases_expire_within_ms"
+CORE = {"include/lwfc/core.hpp": "c0" * 32, "include/lwfc/traffic.hpp": "7a" * 32}
+EXE = hashlib.sha256(b"replay tool").hexdigest()
+ELFS = ("lwfc_super", "lwfc_traffic", "lwfc_cell", "lwfc_gw", "lwfc_statusd")
+REGISTRATION_FAILED = "registration: the check failed (shift or fault digest, duration, start or build)"
+
+
+def host_build(folder):
+    """The receipt of a replay build of CORE, as build_lwfc.py --replay-core writes it."""
+    dump(Path(folder) / "build.json", {"source_sha256_lf": dict(CORE, **{"runtime/lwfc/lwfc_host.cpp": "55" * 32}),
+                                       "output_sha256": {"lwfc_host": EXE}})
+
+
+def registered_run(folder, recorded):
+    """A registered run folder as the runner writes it (build receipt, fetched guest journal, slog2 text and run.json
+    with their digests) with its recorded check.json. Returns a plan.json that registers its build."""
+    folder = Path(folder)
+    receipt = dump(folder / "controller/qnx-build.json",
+                   {"source_sha256_lf": dict(CORE, **{"include/lwfc/qnx/qnx.hpp": "99" * 32, "runtime/lwfc/lwfc_gw.cpp": "98" * 32})})
+    journal = b"LWJ1 1 0 W BOOT 1 0 *00000000\n"
+    (folder / "controller/guest").mkdir(parents=True)
+    (folder / "controller/guest/traffic.journal.gz").write_bytes(gzip.compress(journal))
+    (folder / "controller/slog2info.txt").write_bytes(b"lwfc_traffic READY\n")
+    names = ("controller/qnx-build.json", "controller/guest/traffic.journal.gz", "controller/slog2info.txt")
+    dump(folder / "run.json", {"purpose": recheck.PURPOSE, "files_sha256": {n: recheck.sha256(folder / n) for n in names}, "controller": {
+        "guest_files": {"traffic.journal": {"sha256": hashlib.sha256(journal).hexdigest(), "stored_as": "traffic.journal.gz"}}}})
+    dump(folder / "check.json", recorded)
+    return {"registered_utc": REGISTERED_UTC, "registered_build": {"build_receipt_sha256": receipt, "elf_sha256": {b: "e1" * 32 for b in ELFS}}}
+
+
+def recorded_gw_kill():
+    """A recorded check.json shaped like batch-1 gw-kill's: FAIL on the lease-expiry measure alone."""
+    return {
+        "verdict": "FAIL", "run_status": "completed", "checked_utc": "2026-12-01T12:28:35Z",
+        "checks": {
+            "registration": {"purpose": recheck.PURPOSE, "bound_by_plan_digest": True, "plan_registered_utc": REGISTERED_UTC,
+                             "started_after_registration": True, "registered_build": {"ok": True, "binaries": 5, "differing": []}, "ok": True},
+            "fault": {"id": "gw-kill", "expect": {
+                "leases_expire_within_ms": {"ok": False, "measured_ms": 894.0, "limit_ms": 500, "replies_after_kill_before_ready": 5},
+                "re_paired_within_ms": {"ok": True, "measured_ms": 594.0, "limit_ms": 5000}}, "ok": False},
+            "replay": {"result": "MATCH", "executable": "build/lwfc-host/lwfc_host.exe", "executable_sha256": "9f" * 32, "ok": True,
+                       "provenance": {"ok": True, "controller": "QNX build receipt (controller/qnx-build.json)", "core_files": 2, "differing": []}}}}
+
+
+def recheck_of(recorded):
+    """The same check made again: only the checker's run time and the replay build's path and digest differ."""
+    doc = copy.deepcopy(recorded)
+    doc["checked_utc"] = "2026-12-01T15:00:05Z"
+    doc["checks"]["replay"].update(executable="build/lwfc-host-core/lwfc_host", executable_sha256=EXE)
+    return doc
 
 
 class AssessRegistered(unittest.TestCase):
@@ -138,31 +189,10 @@ class AssessRegistered(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         self.retained, self.host = base / "results/lwfc/run-1", base / "build/lwfc-host-core"
-        core = {"include/lwfc/core.hpp": "c0" * 32, "include/lwfc/traffic.hpp": "7a" * 32}
-        receipt = dump(self.retained / "controller/qnx-build.json",
-                       {"source_sha256_lf": dict(core, **{"include/lwfc/qnx/qnx.hpp": "99" * 32, "runtime/lwfc/lwfc_gw.cpp": "98" * 32})})
-        journal = b"LWJ1 1 0 W BOOT 1 0 *00000000\n"
-        (self.retained / "controller/guest").mkdir(parents=True)
-        (self.retained / "controller/guest/traffic.journal.gz").write_bytes(gzip.compress(journal))
-        self.exe = hashlib.sha256(b"replay tool").hexdigest()
-        dump(self.host / "build.json", {"source_sha256_lf": dict(core, **{"runtime/lwfc/lwfc_host.cpp": "55" * 32}),
-                                        "output_sha256": {"lwfc_host": self.exe}})
-        files = {n: recheck.sha256(self.retained / n) for n in ("controller/qnx-build.json", "controller/guest/traffic.journal.gz")}
-        dump(self.retained / "run.json", {"purpose": recheck.PURPOSE, "files_sha256": files, "controller": {
-            "guest_files": {"traffic.journal": {"sha256": hashlib.sha256(journal).hexdigest(), "stored_as": "traffic.journal.gz"}}}})
-        self.plan = {"registered_utc": REGISTERED_UTC, "registered_build": {
-            "build_receipt_sha256": receipt, "elf_sha256": {b: "e1" * 32 for b in ("lwfc_super", "lwfc_traffic", "lwfc_cell", "lwfc_gw", "lwfc_statusd")}}}
-        self.recorded = {
-            "verdict": "FAIL", "run_status": "completed", "checked_utc": "2026-12-01T12:28:35Z",
-            "checks": {
-                "registration": {"purpose": recheck.PURPOSE, "bound_by_plan_digest": True, "plan_registered_utc": REGISTERED_UTC,
-                                 "started_after_registration": True, "registered_build": {"ok": True, "binaries": 5, "differing": []}, "ok": True},
-                "fault": {"id": "gw-kill", "expect": {
-                    "leases_expire_within_ms": {"ok": False, "measured_ms": 894.0, "limit_ms": 500, "replies_after_kill_before_ready": 5},
-                    "re_paired_within_ms": {"ok": True, "measured_ms": 594.0, "limit_ms": 5000}}, "ok": False},
-                "replay": {"result": "MATCH", "executable": "build/lwfc-host/lwfc_host.exe", "executable_sha256": "9f" * 32, "ok": True,
-                           "provenance": {"ok": True, "controller": "QNX build receipt (controller/qnx-build.json)", "core_files": 2, "differing": []}}}}
-        self.record(self.recorded)
+        self.exe = EXE
+        host_build(self.host)
+        self.recorded = recorded_gw_kill()
+        self.plan = registered_run(self.retained, self.recorded)
         self.rechecked = self.recheck_of(self.recorded)
 
     def tearDown(self):
@@ -172,11 +202,7 @@ class AssessRegistered(unittest.TestCase):
         dump(self.retained / "check.json", doc)
 
     def recheck_of(self, recorded):
-        """The same check made again: only the checker's run time and the replay build's path and digest differ."""
-        doc = copy.deepcopy(recorded)
-        doc["checked_utc"] = "2026-12-01T15:00:05Z"
-        doc["checks"]["replay"].update(executable="build/lwfc-host-core/lwfc_host", executable_sha256=self.exe)
-        return doc
+        return recheck_of(recorded)
 
     def passing(self, doc):
         doc = copy.deepcopy(doc)
@@ -293,6 +319,19 @@ class AssessRegistered(unittest.TestCase):
         self.assertIn("controller/guest/traffic.journal.gz does not hold the guest's traffic.journal as run.json records it", problems)
         self.assertIn("controller/extra.txt is not listed in run.json files_sha256", problems)
 
+    def test_recorded_registration_failure_alone_is_rejected(self):
+        """A recorded check that failed registration only on a digest or the duration, with every registration flag the
+        rule reads still true: reproducing it exactly must not make it acceptable."""
+        for change in ({"shift_sha256": "5e" * 32}, {"faults_sha256": "71" * 32}, {"duration_s": 60, "registered_duration_s": 180}):
+            doc = copy.deepcopy(self.recorded)
+            doc["checks"]["registration"].update(change, ok=False)
+            self.record(doc)
+            self.assertEqual(self.rejected(self.recheck_of(doc)), [REGISTRATION_FAILED], change)
+
+    def test_missing_retained_file_is_rejected(self):
+        (self.retained / "controller/slog2info.txt").unlink()
+        self.assertEqual(self.rejected(), ["controller/slog2info.txt is listed in run.json files_sha256 but missing"])
+
     def test_no_retained_check_is_rejected(self):
         (self.retained / "check.json").unlink()
         self.assertEqual(self.rejected(), ["the registered run has no retained check.json"])
@@ -302,6 +341,95 @@ class AssessRegistered(unittest.TestCase):
         self.assertEqual(recheck.differences({"a": 5}, {"a": 5.0}), [("a", "5", "5.0")])
         self.assertEqual(recheck.differences({"a": 1}, {"a": True}), [("a", "1", "true")])
         self.assertEqual(recheck.differences({"a": [1, {"b": None}]}, {"a": [1, {"b": None}]}), [])
+
+
+class MainRegistered(unittest.TestCase):
+    """main() --registered in a temporary repository with a stand-in for runtime/lwfc/check_lwfc.py: the guards that act
+    across runs (--require-all, the registration negatives, retained folders left unchanged, the folder kind)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.lwfc = self.root / recheck.REGISTERED
+        for run in ("run-1", "run-2"):
+            plan = registered_run(self.lwfc / run, recorded_gw_kill())
+        dump(self.root / recheck.PLAN, plan)
+        host_build(self.root / "build/lwfc-host-core")
+        self.cases = [{"case": "an altered journal decision", "ok": True, "failed_checks": ["wire_vs_journal", "replay"]}]
+        self.cases += [{"case": case, "ok": True, "failed_checks": ["registration"]} for case in recheck.REGISTRATION_NEGATIVES]
+        self.writes_retained = False
+        test = self
+
+        class Checker:
+            """The parts of check_lwfc.py that main() uses. check() checks the copy again; with writes_retained it
+            also writes check.json into the retained folder, as checking the retained folder itself would."""
+            HOST_BUILD = None
+
+            @staticmethod
+            def check(folder):
+                doc = recheck_of(recheck.read_json(folder / "check.json"))
+                dump(folder / "check.json", doc)
+                if test.writes_retained:
+                    dump(test.lwfc / folder.name / "check.json", doc)
+                return doc
+
+            @staticmethod
+            def summary_text(result):
+                return f"LWFC CHECK {result['verdict']}"
+
+            @staticmethod
+            def negative(folder):
+                return copy.deepcopy(test.cases)
+
+        self.checker = Checker
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def main(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = recheck.main(["--registered", "--host-build", "build/lwfc-host-core", *args], root=self.root, checker=self.checker)
+        return code, out.getvalue()
+
+    def test_reproduced_runs_pass_every_guard(self):
+        code, out = self.main("--require-all", "run-1", "run-2", "--negative", "run-1")
+        self.assertEqual(code, 0, out)
+        for line in ("RECHECK PASS run-1: FAIL as recorded", "RECHECK PASS run-2: FAIL as recorded",
+                     "NEGATIVE PASS run-1: 3 of 3 tampered copies rejected", "REQUIRE-ALL PASS: 2 of 2 registered run folders",
+                     "RETAINED PASS: 2 of 2 retained folders unchanged", "2 registered runs re-checked, 1 negative sets, 0 failed"):
+            self.assertIn(line, out)
+        self.assertNotEqual((self.root / recheck.OUT_REGISTERED / "run-1/check.json").read_bytes(),
+                            (self.lwfc / "run-1/check.json").read_bytes())  # the copy was checked, not the retained folder
+
+    def test_require_all_rejects_an_unnamed_registered_folder(self):
+        code, out = self.main("--require-all", "run-1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("RECHECK PASS run-1", out)
+        self.assertIn("REQUIRE-ALL FAIL: 1 of 2 registered run folders in results/lwfc/ named; not named: run-2", out)
+
+    def test_negatives_without_the_registration_cases_fail(self):
+        self.cases = self.cases[:1]
+        code, out = self.main("run-1", "--negative", "run-1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NEGATIVE FAIL run-1: 1 of 1 tampered copies rejected; registration cases missing: "
+                      + ", ".join(recheck.REGISTRATION_NEGATIVES), out)
+
+    def test_retained_file_changed_during_the_recheck_fails(self):
+        """The overwritten check.json then equals the re-check, so the run itself is accepted: only the comparison
+        of the retained folder's digests before and after catches it."""
+        self.writes_retained = True
+        code, out = self.main("run-1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("RECHECK PASS run-1: FAIL as recorded", out)
+        self.assertIn("RETAINED FAIL: 0 of 1 retained folders unchanged by the re-check; changed: run-1", out)
+
+    def test_folder_that_is_not_a_registered_run_is_refused(self):
+        receipt = recheck.read_json(self.lwfc / "run-2/run.json")
+        dump(self.lwfc / "run-2/run.json", dict(receipt, purpose="guest development pilot (not registered evidence)"))
+        code, out = self.main("run-1", "run-2")
+        self.assertEqual(code, 1, out)
+        self.assertIn("RECHECK FAIL run-2: not a registered run folder (run.json purpose 'registered guest run')", out)
 
 
 def lf_sha256(path):
