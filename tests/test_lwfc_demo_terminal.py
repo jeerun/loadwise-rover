@@ -1,0 +1,552 @@
+"""Host tests of the LWFC demonstration-session tools, run against a HOST STAND-IN guest. NOT QNX.
+
+runtime/lwfc/demo_terminal.py records one demonstration terminal session on a QNX guest. Here it records against
+tests/lwfc/demo_stand_in_guest.py: a host process per SSH session that imitates the guest shell and lwfc_super's
+stream. The recorder's guest object is a demo_terminal.DemoGuest, so guest.Guest.identity() and guest.Guest.deploy()
+run unchanged, and only its ssh() and _scp() point at the stand-in. Nothing here contacts a guest or a network. No
+owner configuration is read, and the only address is a documentation address (TEST-NET-1) assembled at run time.
+
+The tests cover a whole session end to end: the plan's eleven steps, the order and clock of its records, redaction of
+address-like and e-mail-like strings, kills of the session's own processes only, removal of the guest folder, the
+slog2 filter, the journal and the receipt with SHA256SUMS. They also cover the refusals: a wrong ELF digest, a reused
+session folder, a script command outside the reviewed list, another LWFC process on the guest, and a round trip that
+changes an ELF. Further tests run the policy-guest variant, the page exporter and, when LWFC_CHROME names Chrome and
+node 22 or later is on PATH, the browser check.
+
+  python -m unittest discover -s tests -p test_lwfc_demo_terminal.py -v
+"""
+import contextlib
+import copy
+import gzip
+import hashlib
+import io
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from operator_ui import export_lwfc_demo_terminal as exporter  # noqa: E402
+from runtime.lwfc import contract, demo_terminal, guest  # noqa: E402
+
+STAND_IN = ROOT / "tests/lwfc/demo_stand_in_guest.py"
+STAND_IN_LABEL = ("HOST STAND-IN: tests/lwfc/demo_stand_in_guest.py imitates the guest shell and lwfc_super's stream "
+                  "on the host; not QNX")
+DEFAULT = ROOT / "runtime/lwfc/demo/g2-default.json"
+POLICY = ROOT / "runtime/lwfc/demo/g2-policy-dev.json"
+DOC_ADDRESS = str(ipaddress.ip_address(0xC000020A))  # TEST-NET-1, a documentation address: the stand-in's endpoint
+CHECKER = ROOT / "operator_ui/check_lwfc_demo_terminal.mjs"
+
+
+class StandInGuest(demo_terminal.DemoGuest):
+    """demo_terminal.DemoGuest on the stand-in. Every SSH command runs tests/lwfc/demo_stand_in_guest.py, and every
+    scp copy is a local copy into its file system. corrupt names an ELF whose copy on the 'guest' gains a byte."""
+
+    def __init__(self, state, corrupt=None):
+        self.state = Path(state)
+        self.address, self.port, self.options = DOC_ADDRESS, 22, []
+        self.destination = "demo@" + self.address
+        self.corrupt = corrupt
+
+    def ssh(self, command):
+        return [sys.executable, "-I", str(STAND_IN), str(self.state), command]
+
+    def _scp(self, source, destination, timeout=60):
+        prefix = self.destination + ":"
+        if destination.startswith(prefix):
+            target = self.state / "fs" / destination[len(prefix):].lstrip("/")
+            data = Path(source).read_bytes()
+            target.write_bytes(data + b"\0" if self.corrupt == target.name else data)
+        elif source.startswith(prefix):
+            shutil.copyfile(self.state / "fs" / source[len(prefix):].lstrip("/"), destination)
+        else:
+            raise ValueError("not a stand-in copy")
+
+
+def fixture(base, foreign=False):
+    """Stand-in ELFs, a plan that registers their digests, and a fresh stand-in guest."""
+    base = Path(base)
+    bundle = base / "bundle"
+    bundle.mkdir(parents=True)
+    for name in contract.QNX_BINARIES:
+        (bundle / name).write_bytes(("STAND-IN ELF %s (not a QNX binary)\n" % name).encode("ascii"))
+    plan = base / "plan.json"
+    plan.write_text(json.dumps({"registered_utc": "2026-12-01T12:02:11Z", "registered_build": {
+        "elf_sha256": {n: guest.sha256(bundle / n) for n in contract.QNX_BINARIES}}}), encoding="utf-8")
+    state = base / "guest"
+    for d in ("fs/tmp", "procs", "signals"):
+        (state / d).mkdir(parents=True)
+    (state / "options.json").write_text(json.dumps({"respawn_delay_s": 0.05, "max_life_s": 60}), encoding="utf-8")
+    (state / "slog2.txt").write_text(
+        "Dec 03 09:00:00.000   lwfc.123   super*   0  lwfc_super 123 supervises run demo-earlier (stand-in)\n"
+        "Dec 03 09:00:00.100   slogger2.7   main   0  not an lwfc buffer set\n", encoding="utf-8")
+    if foreign:  # an LWFC process that this session did not start
+        (state / "procs" / "777.json").write_text(json.dumps(dict(role="lwfc_traffic", name="lwfc_traffic", prio=22, owner=1,
+                                                                  type=None, path="tmp/lwfc-other/lwfc_traffic")), encoding="utf-8")
+    return bundle, plan, state
+
+
+def record(base, bundle, plan, state, script_path=DEFAULT, session_id="g2-standin", guest_class="registered-evidence-guest",
+           corrupt=None):
+    script, raw = demo_terminal.load_script(script_path)
+    return demo_terminal.record(StandInGuest(state, corrupt), script, raw, script_path, bundle=bundle, plan_path=plan,
+                                out_root=Path(base) / "demo", session_id=session_id, guest_class=guest_class, pause_s=0,
+                                stand_in=STAND_IN_LABEL, log=lambda *a: None)
+
+
+def stand_in_log(state):
+    out = []
+    for p in sorted(Path(state).glob("log-*.jsonl")):
+        out += [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
+    return out
+
+
+def records(folder):
+    return [json.loads(line) for line in (Path(folder) / "session.jsonl").read_text(encoding="utf-8").splitlines() if line]
+
+
+def node22():
+    node = shutil.which("node")
+    if not node:
+        return None
+    try:
+        version = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = re.fullmatch(r"v([0-9]+)\..*", version)
+    return node if m and int(m.group(1)) >= 22 else None
+
+
+SESSION = {}
+
+
+def setUpModule():
+    tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-")
+    base = Path(tmp.name)
+    bundle, plan, state = fixture(base)
+    receipt = record(base, bundle, plan, state)
+    SESSION.update(tmp=tmp, base=base, bundle=bundle, plan=plan, state=state, receipt=receipt,
+                   folder=base / "demo" / "g2-standin")
+
+
+def tearDownModule():
+    SESSION["tmp"].cleanup()
+
+
+class StandInSession(unittest.TestCase):
+    """One whole default session against the stand-in."""
+
+    def setUp(self):
+        self.receipt, self.folder, self.state = SESSION["receipt"], SESSION["folder"], SESSION["state"]
+
+    def test_completed_with_the_plans_eleven_steps(self):
+        r = self.receipt
+        self.assertEqual(r["status"], "completed", r.get("error"))
+        self.assertEqual(r["schema"], "loadwise-lwfc-demo/1")
+        self.assertEqual(r["purpose"], "demonstration session, not registered")
+        self.assertEqual(r["stand_in"], STAND_IN_LABEL)
+        self.assertEqual([s["id"] for s in r["steps"]], [str(k) for k in range(1, 12)])
+        self.assertTrue(all(s["ok"] for s in r["steps"]), [s for s in r["steps"] if not s["ok"]])
+        self.assertEqual(r["run_id"], "demo-g2-standin")
+        self.assertEqual(r["remote_dir"], "/tmp/lwfc-demo-g2-standin")
+        self.assertEqual(r["guest"]["class"], "registered-evidence-guest")
+        self.assertEqual(r["guest"]["identity"], {"system": "QNX", "release": "8.0.0", "machine": "x86pc"})
+
+    def test_folder_holds_no_run_json_and_matches_its_sha256sums(self):
+        names = sorted(p.name for p in self.folder.iterdir())
+        self.assertEqual(names, ["SHA256SUMS", "receipt.json", "session.jsonl", "slog2info.txt", "traffic.journal.gz"])
+        sums = dict(reversed(line.split("  ")) for line in (self.folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines())
+        self.assertEqual(sorted(sums), [n for n in names if n != "SHA256SUMS"])
+        for name, digest in sums.items():
+            self.assertEqual(hashlib.sha256((self.folder / name).read_bytes()).hexdigest(), digest, name)
+        self.assertEqual(self.receipt["files_sha256"]["session.jsonl"], sums["session.jsonl"])
+
+    def test_records_in_arrival_order_on_one_host_clock(self):
+        recs = records(self.folder)
+        self.assertGreater(len(recs), 60)
+        last = 0
+        for r in recs:
+            self.assertEqual(list(r), ["host_ns", "stream", "text", "exit"])
+            self.assertIsInstance(r["host_ns"], int)
+            self.assertGreaterEqual(r["host_ns"], last)
+            self.assertIn(r["stream"], ("note", "cmd", "out", "super", "exit"))
+            self.assertEqual(r["exit"] is not None, r["stream"] == "exit" and r["text"] != "[exit ?]")
+            last = r["host_ns"]
+        clock = self.receipt["clock"]["host"]
+        self.assertEqual(clock["source"], "time.perf_counter_ns")
+        self.assertLessEqual(clock["resolution_s"], 0.001)
+        self.assertTrue(clock["monotonic"])
+        self.assertEqual(self.receipt["host_span_ns"], recs[-1]["host_ns"])
+        self.assertRegex(self.receipt["started_utc"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        self.assertRegex(self.receipt["finished_utc"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
+    def test_the_terminal_shows_the_plans_commands_in_order(self):
+        recs = records(self.folder)
+        cmds = [r["text"] for r in recs if r["stream"] == "cmd"]
+        procs = self.receipt["processes"]
+        door = next(k for k in procs["killed"] if k["role"] == "lwfc_cell.door_f")["pid"]
+        pidin = demo_terminal.PIDIN
+        remote = "/tmp/lwfc-demo-g2-standin"
+        expected = ["uname -s && uname -r && uname -m", pidin, "umask 077 && mkdir " + remote,
+                    "chmod 700 " + " ".join(remote + "/" + n for n in contract.QNX_BINARIES), "uname -sr",
+                    "cd %s && echo LWFC_SUPER_PID $$ && exec ./lwfc_super --run-id demo-g2-standin --bin-dir %s --run-dir %s "
+                    "--port 47210 --bind <ipv4> --duration-s 900" % (remote, remote, remote),
+                    pidin, "ls -l /dev/lwfc", "cat /dev/lwfc/fleet", "echo ESTOP > /dev/lwfc/control", "cat /dev/lwfc/fleet",
+                    "echo RESUME > /dev/lwfc/control", "kill -9 %d" % door, pidin, "kill %d" % procs["super_pid"], pidin,
+                    "slog2info", "ls -1 " + remote, "rm -rf %s && echo removed" % remote]
+        self.assertEqual(cmds, expected)
+        k = next(i for i, r in enumerate(recs) if r["stream"] == "cmd" and r["text"] == "uname -sr")
+        self.assertEqual((recs[k + 1]["stream"], recs[k + 1]["text"]), ("out", "QNX 8.0.0"))
+        self.assertEqual((recs[k + 2]["stream"], recs[k + 2]["exit"]), ("exit", 0))
+        estop = next(i for i, r in enumerate(recs) if r["text"] == "echo ESTOP > /dev/lwfc/control")
+        fleet = [r["text"] for r in recs[estop:] if r["stream"] == "out" and r["text"].startswith("CV1 ")]
+        self.assertIn("STOP - ESTOP", fleet[0])
+        slog2 = next(i for i, r in enumerate(recs) if r["text"] == "slog2info")
+        self.assertEqual(recs[slog2 + 1]["stream"], "exit", "slog2info's own output is not shown")
+
+    def test_supervisor_lines_and_the_respawn(self):
+        sup = [r["text"] for r in records(self.folder) if r["stream"] == "super"]
+        events = [t.split()[3] + " " + t.split()[4] for t in sup if t.startswith("LWFC1 SUPER")]
+        door = next(k for k in self.receipt["processes"]["killed"] if k["role"] == "lwfc_cell.door_f")["pid"]
+        self.assertEqual(events[:2], ["START lwfc_super", "LOCKDOWN lwfc_super"])
+        self.assertEqual(sum(e.startswith("SPAWN ") for e in events), 7, "six roles and one respawn")
+        self.assertIn("ROSTER lwfc_traffic", events)
+        self.assertEqual(events[-1], "END lwfc_super")
+        death = next(i for i, t in enumerate(sup) if " DEATH lwfc_cell.door_f %d " % door in t)
+        respawn = next(i for i, t in enumerate(sup) if i > death and " SPAWN lwfc_cell.door_f " in t)
+        new = int(sup[respawn].split()[5])
+        self.assertNotEqual(new, door)
+        self.assertTrue(any(" READY lwfc_cell.door_f %d " % new in t for t in sup[respawn:]))
+        detail = next(s for s in self.receipt["steps"] if s["id"] == "8")["detail"]
+        self.assertEqual((detail["pid"], detail["new_pid"], detail["death_seen"]), (door, new, True))
+
+    def test_kills_only_the_sessions_own_processes_and_stops_them_all(self):
+        procs = self.receipt["processes"]
+        own = {procs["super_pid"]} | {s["pid"] for s in procs["spawned"]}
+        self.assertEqual([(k["role"], k["signal"]) for k in procs["killed"]],
+                         [("lwfc_cell.door_f", "KILL"), ("lwfc_super", "TERM")])
+        self.assertTrue(all(k["pid"] in own and k["exit"] == 0 for k in procs["killed"]))
+        kills = [e["command"] for e in stand_in_log(self.state) if e["kind"] == "shell" and e["command"].startswith("kill")]
+        self.assertEqual(sorted(int(c.split()[-1]) for c in kills), sorted(k["pid"] for k in procs["killed"]))
+        self.assertTrue(procs["stop_confirmed_in_pidin"])
+        self.assertEqual(procs["session_pids_left_after_stop"], [])
+        self.assertEqual(list((self.state / "procs").glob("*.json")), [], "a stand-in process is left")
+        stop = next(s for s in self.receipt["steps"] if s["id"] == "10")["detail"]
+        self.assertTrue(stop["end_seen"] and stop["no_lwfc_line"])
+
+    def test_guest_folder_removed_and_nothing_forbidden_sent(self):
+        self.assertTrue(self.receipt["remote_dir_created"])
+        self.assertTrue(self.receipt["remote_dir_removed"])
+        self.assertFalse((self.state / "fs/tmp/lwfc-demo-g2-standin").exists())
+        never = re.compile(r"uname\s+-\w*[an]|hostname|ifconfig|netstat|run_shift|pidin\b.*\bfds?\b|\bslay\b")
+        sent = [e["command"] for e in stand_in_log(self.state)]
+        self.assertTrue(sent)
+        self.assertEqual([c for c in sent if never.search(c)], [])
+
+    def test_every_written_text_is_redacted(self):
+        texts = [r["text"] for r in records(self.folder)]
+        self.assertTrue(any("listen=<ipv4>" in t for t in texts), "the stand-in's address-like string was not redacted")
+        self.assertTrue(any("--bind <ipv4>" in t for t in texts))
+        self.assertIn("<email>", (self.folder / "slog2info.txt").read_text(encoding="utf-8"))
+        for p in self.folder.iterdir():
+            data = p.read_bytes()
+            text = (gzip.decompress(data) if p.suffix == ".gz" else data).decode("utf-8", "replace")
+            self.assertFalse(guest.has_address(text), p.name)
+            for literal in (DOC_ADDRESS, demo_terminal.LOOPBACK, "@example.invalid"):
+                self.assertNotIn(literal, text, p.name)
+        self.assertEqual(self.receipt["guest"]["address"], "from the owner configuration; not recorded")
+
+    def test_slog2_keeps_only_this_sessions_processes(self):
+        lines = (self.folder / "slog2info.txt").read_text(encoding="utf-8").splitlines()
+        own = set(self.receipt["slog2"]["pids"])
+        self.assertTrue(lines)
+        self.assertTrue(all(int(re.search(r"\slwfc\.([0-9]+)\s", l).group(1)) in own for l in lines))
+        self.assertFalse(any("demo-earlier" in l or "slogger2" in l for l in lines))
+        self.assertEqual(self.receipt["slog2"]["dropped_other_lwfc_lines"], 1)
+        self.assertEqual(self.receipt["slog2"]["kept_lines"], len(lines))
+
+    def test_journal_fetched_and_elf_digests_bound_to_the_plan(self):
+        journal = gzip.decompress((self.folder / "traffic.journal.gz").read_bytes())
+        self.assertIn(b"stand-in journal line 1 of run demo-g2-standin", journal)
+        self.assertEqual(self.receipt["guest_files"]["traffic.journal"]["sha256"], hashlib.sha256(journal).hexdigest())
+        elf = self.receipt["elf"]
+        plan = json.loads(SESSION["plan"].read_bytes())["registered_build"]["elf_sha256"]
+        for name in contract.QNX_BINARIES:
+            b = elf["binaries"][name]
+            self.assertEqual((b["plan_sha256"], b["local_sha256"], b["guest_roundtrip_sha256"], b["equal"]),
+                             (plan[name], plan[name], plan[name], True))
+        self.assertEqual(self.receipt["script"]["sha256"], hashlib.sha256(DEFAULT.read_bytes()).hexdigest())
+        self.assertEqual(self.receipt["tool"]["sha256_lf"], demo_terminal.lf_sha256(ROOT / "runtime/lwfc/demo_terminal.py"))
+
+    def test_every_command_has_an_exit_code(self):
+        cmds = self.receipt["commands"]
+        self.assertTrue(cmds)
+        for c in cmds:
+            self.assertIsNone(c["error"], c)
+            self.assertIsInstance(c["exit"], int, c)
+            self.assertIsNotNone(c["done_ns"], c)
+        self.assertEqual({c["via"] for c in cmds}, {"ssh", "shell", "scp", "stream"})
+        self.assertEqual(sum(c["via"] == "scp" for c in cmds), 11, "five copies out, five back, the journal")
+
+    def test_a_session_folder_is_never_reused(self):
+        before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        sent = len(stand_in_log(self.state))
+        with self.assertRaises(demo_terminal.Refused) as ctx:
+            record(SESSION["base"], SESSION["bundle"], SESSION["plan"], self.state)
+        self.assertIn("never reused", str(ctx.exception))
+        self.assertEqual(len(stand_in_log(self.state)), sent, "the refused session contacted the stand-in")
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, before)
+
+
+class Refusals(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-refuse-")
+        self.base = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_wrong_elf_digest_is_refused_before_any_guest_contact(self):
+        bundle, plan, state = fixture(self.base)
+        data = json.loads(plan.read_text(encoding="utf-8"))
+        data["registered_build"]["elf_sha256"]["lwfc_gw"] = "0" * 64
+        plan.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaises(demo_terminal.Refused) as ctx:
+            record(self.base, bundle, plan, state)
+        self.assertIn("lwfc_gw differs from plan.json registered_build.elf_sha256", str(ctx.exception))
+        self.assertEqual(stand_in_log(state), [])
+        self.assertFalse((self.base / "demo").exists())
+
+    def test_a_missing_elf_is_refused(self):
+        bundle, plan, state = fixture(self.base)
+        (bundle / "lwfc_statusd").unlink()
+        with self.assertRaises(demo_terminal.Refused):
+            record(self.base, bundle, plan, state)
+        self.assertEqual(stand_in_log(state), [])
+
+    def test_a_changed_round_trip_fails_the_session_and_removes_the_folder(self):
+        bundle, plan, state = fixture(self.base)
+        r = record(self.base, bundle, plan, state, corrupt="lwfc_gw")
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("round-tripped", r["error"])
+        self.assertTrue(r["remote_dir_created"] and r["remote_dir_removed"])
+        self.assertFalse((state / "fs/tmp/lwfc-demo-g2-standin").exists())
+        self.assertFalse(any(e["kind"] == "stream" for e in stand_in_log(state)), "lwfc_super was started")
+        self.assertFalse(r["steps"][0]["ok"])
+        self.assertTrue((self.base / "demo/g2-standin/receipt.json").is_file(), "a failed session is kept")
+
+    def test_another_lwfc_process_on_the_guest_refuses_the_session(self):
+        bundle, plan, state = fixture(self.base, foreign=True)
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("already run", r["error"])
+        sent = [e["command"] for e in stand_in_log(state)]
+        self.assertFalse(any("mkdir" in c or c.startswith("kill") for c in sent), sent)
+        self.assertTrue((state / "procs/777.json").is_file(), "the other process was touched")
+        self.assertEqual(list((state / "signals").iterdir()), [])
+        self.assertFalse(r["remote_dir_created"])
+
+    def options(self, state, **extra):
+        data = json.loads((state / "options.json").read_text(encoding="utf-8"))
+        (state / "options.json").write_text(json.dumps(dict(data, **extra)), encoding="utf-8")
+
+    def test_a_supervisor_that_fails_to_start_is_never_signalled(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, start_fails=True)
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "failed")
+        self.assertIn("did not report START", r["error"])
+        sent = [e["command"] for e in stand_in_log(state) if e["kind"] == "shell"]
+        self.assertFalse(any(c.startswith("kill") for c in sent), "an ended lwfc_super was signalled: %s" % sent)
+        self.assertEqual(r["processes"]["killed"], [])
+        self.assertTrue(r["remote_dir_created"] and r["remote_dir_removed"])
+        self.assertFalse((state / "fs/tmp/lwfc-demo-g2-standin").exists())
+        self.assertEqual(next(c for c in r["commands"] if c["via"] == "stream")["exit"], 3)
+
+    def test_a_child_left_after_the_stop_gets_kill_9_and_is_reported(self):
+        bundle, plan, state = fixture(self.base)
+        self.options(state, leave_on_stop="lwfc_cell.lift_w")
+        r = record(self.base, bundle, plan, state)
+        self.assertEqual(r["status"], "completed_with_failures")
+        lift = next(s["pid"] for s in r["processes"]["spawned"] if s["role"] == "lwfc_cell.lift_w")
+        self.assertEqual(r["processes"]["session_pids_left_after_stop"], [lift])
+        self.assertIn(dict(role="left after the stop", pid=lift, signal="KILL", exit=0, step="10"), r["processes"]["killed"])
+        stop = next(s for s in r["steps"] if s["id"] == "10")
+        self.assertFalse(stop["ok"])
+        self.assertEqual(stop["detail"]["session_pids_left"], [lift])
+        self.assertTrue(r["processes"]["stop_confirmed_in_pidin"], "the cleanup's second pidin found nothing left")
+        self.assertEqual(list((state / "procs").glob("*.json")), [])
+        self.assertTrue(r["remote_dir_removed"])
+
+    def test_scripts_hold_only_reviewed_commands(self):
+        for path in (DEFAULT, POLICY):
+            script, _ = demo_terminal.load_script(path)
+            self.assertEqual(demo_terminal.validate_script(script), [], path.name)
+        base, _ = demo_terminal.load_script(DEFAULT)
+        for bad in ("uname -n", "uname -a", "ifconfig", "pidin fds", "pidin -p 1 fd", "netstat -an", "hostname",
+                    "python runtime/lwfc/run_shift.py --owner-config x", "cat /etc/passwd", "kill -9 1",
+                    "rm -rf /tmp/lwfc-demo-x", "slay lwfc_traffic", "cat /dev/lwfc/fleet; uname -n",
+                    "on -T lwfc_probe_t sh -c 'echo ESTOP > /dev/lwfc/control'"):
+            script = copy.deepcopy(base)
+            script["steps"][1]["commands"] = [{"command": bad, "expect": 0}]
+            self.assertTrue(demo_terminal.validate_script(script), bad)
+        for mutate, what in ((lambda s: s["steps"].insert(0, s["steps"].pop(2)), "start before deploy"),
+                             (lambda s: s["steps"][0].update(optional=True), "optional deploy"),
+                             (lambda s: s["steps"][7].update(role="lwfc_super"), "kill_child of the supervisor"),
+                             (lambda s: s["steps"][7].update(signal="TERM"), "another signal"),
+                             (lambda s: s["steps"].append(dict(s["steps"][1], id="12")), "a step after fetch"),
+                             (lambda s: s.update(purpose="registered guest run"), "another purpose")):
+            script = copy.deepcopy(base)
+            mutate(script)
+            self.assertTrue(demo_terminal.validate_script(script), what)
+
+    def test_the_policy_script_is_only_for_the_policy_guest(self):
+        bundle, plan, state = fixture(self.base)
+        with self.assertRaises(demo_terminal.Refused) as ctx:
+            record(self.base, bundle, plan, state, script_path=POLICY, session_id="policy-standin",
+                   guest_class="registered-evidence-guest")
+        self.assertIn("policy-development-guest", str(ctx.exception))
+        self.assertEqual(stand_in_log(state), [])
+
+    def test_dry_run_prints_the_commands_and_contacts_nothing(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = demo_terminal.main(["--dry-run", "--bundle", str(self.base / "absent")])
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        for needle in ("DRY RUN", "uname -sr", demo_terminal.PIDIN, "echo ESTOP > /dev/lwfc/control", "--bind <ipv4>",
+                       "kill -9 <pid of lwfc_cell.door_f", "kill <pid of lwfc_super", "slog2info", "rm -rf /tmp/lwfc-demo-g2-"):
+            self.assertIn(needle, text)
+        self.assertFalse(guest.has_address(text))
+
+
+class PolicyVariant(unittest.TestCase):
+    """The policy-guest script on the stand-in: its optional steps are recorded and never decide the status."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-policy-")
+        base = Path(cls.tmp.name)
+        bundle, plan, cls.state = fixture(base)
+        cls.receipt = record(base, bundle, plan, cls.state, script_path=POLICY, session_id="policy-standin",
+                             guest_class="policy-development-guest")
+        cls.folder = base / "demo/policy-standin"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_optional_steps_recorded(self):
+        r = self.receipt
+        self.assertEqual(r["status"], "completed", r.get("error"))
+        steps = {s["id"]: s for s in r["steps"]}
+        self.assertEqual(sorted(k for k, s in steps.items() if s["optional"]), ["2a", "4a", "6a", "6b", "6c", "9a"])
+        secpol = steps["2a"]["detail"]["commands"][0]
+        self.assertEqual((secpol["command"], secpol["exit"], secpol["expectation_met"]), ("secpol -Q", 127, True))
+        probe = steps["6a"]["detail"]["commands"][0]
+        self.assertEqual((probe["exit"], probe["expectation_met"]), (1, True))
+        self.assertEqual(steps["6b"]["detail"]["commands"][0]["exit"], 0)
+        self.assertTrue(all(s["ok"] for s in steps.values()))
+        self.assertEqual(r["processes"]["security_type"], "lwfc_super_t")
+        cmds = [x["text"] for x in records(self.folder) if x["stream"] == "cmd"]
+        self.assertTrue(any("exec on -T lwfc_super_t ./lwfc_super --run-id demo-policy-standin" in c for c in cmds))
+        typed = [x["text"] for x in records(self.folder) if x["stream"] == "out" and " lwfc_super_t " in x["text"]]
+        self.assertTrue(typed, "pidin -f a_n rows")
+
+
+class PageExport(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="lwfc-demo-page-")
+        self.base = Path(self.tmp.name)
+        self.folder = SESSION["folder"]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_page_is_self_contained_labelled_and_deterministic(self):
+        a, b = self.base / "a/demo-terminal.html", self.base / "b/demo-terminal.html"
+        result = exporter.export(self.folder, a)
+        exporter.export(self.folder, b)
+        page = a.read_text(encoding="utf-8")
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        self.assertEqual(result["records"], len(records(self.folder)))
+        date = SESSION["receipt"]["started_utc"][:10]
+        self.assertIn("HOST STAND-IN, NOT QNX · demonstration session g2-standin · recorded %s · not registered" % date, page)
+        self.assertNotRegex(page, r"(?i)(src|href)\s*=\s*[\"']?(https?:|//)")
+        self.assertIn("window.demoTerminal = window.lwfcTerminal = api", page)
+        data = json.loads(re.search(r'<script id="sessionData" type="application/json">(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(data["session_jsonl_sha256"], hashlib.sha256((self.folder / "session.jsonl").read_bytes()).hexdigest())
+        self.assertEqual([r[2] for r in data["records"]], [r["text"] for r in records(self.folder)])
+        self.assertFalse(guest.has_address(page))
+
+    def test_header_names_qnx_only_for_a_qnx_receipt(self):
+        receipt = dict(SESSION["receipt"], stand_in=None)
+        self.assertTrue(exporter.header_text(receipt).startswith("QNX 8.0 guest · demonstration session g2-standin · recorded "))
+        self.assertTrue(exporter.header_text(receipt).endswith(" · not registered"))
+        failed = dict(receipt, status="failed")
+        self.assertTrue(exporter.header_text(failed).endswith(" · not registered · session failed"))
+        unknown = dict(receipt, guest=dict(receipt["guest"], identity=None))
+        self.assertTrue(exporter.header_text(unknown).startswith("QNX guest (identity not confirmed)"))
+
+    def test_existing_page_is_never_overwritten(self):
+        out = self.base / "page.html"
+        out.write_text("keep", encoding="utf-8")
+        with contextlib.redirect_stderr(io.StringIO()):
+            code = exporter.main(["--session", str(self.folder), "--out", str(out)])
+        self.assertEqual(code, 2)
+        self.assertEqual(out.read_text(encoding="utf-8"), "keep")
+
+    def test_a_changed_or_unredacted_session_is_refused(self):
+        changed = self.base / "changed"
+        shutil.copytree(self.folder, changed)
+        with open(changed / "session.jsonl", "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(dict(host_ns=10 ** 15, stream="out", text="added later", exit=None)) + "\n")
+        with self.assertRaisesRegex(exporter.ExportError, "differs from SHA256SUMS"):
+            exporter.export(changed, self.base / "x.html")
+        leaked = self.base / "leaked"
+        shutil.copytree(self.folder, leaked)
+        lines = (leaked / "session.jsonl").read_text(encoding="utf-8").splitlines()
+        first = json.loads(lines[0])
+        lines[0] = json.dumps(dict(first, text="guest at " + DOC_ADDRESS), separators=(",", ":"))
+        (leaked / "session.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        sums = (leaked / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+        digest = hashlib.sha256((leaked / "session.jsonl").read_bytes()).hexdigest()
+        sums = [("%s  session.jsonl" % digest) if s.endswith("  session.jsonl") else s for s in sums]
+        (leaked / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
+        with self.assertRaisesRegex(exporter.ExportError, "holds an address"):
+            exporter.export(leaked, self.base / "y.html")
+        self.assertFalse((self.base / "x.html").exists() or (self.base / "y.html").exists())
+
+    @unittest.skipUnless(os.environ.get("LWFC_CHROME") and node22(),
+                         "the browser check needs LWFC_CHROME (a Chrome executable) and node 22 or later on PATH")
+    def test_browser_check_on_the_stand_in_session(self):
+        page = self.base / "demo-terminal-g2-standin.html"
+        exporter.export(self.folder, page)
+        node, chrome = node22(), os.environ["LWFC_CHROME"]
+        run = subprocess.run([node, str(CHECKER), chrome, str(page), str(self.folder)], cwd=ROOT, capture_output=True,
+                             text=True, timeout=600)
+        self.assertEqual(run.returncode, 0, run.stdout[-3000:] + run.stderr[-3000:])
+        receipt = json.loads((self.base / "demo-terminal-g2-standin.check.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["verdict"], "PASS")
+        self.assertEqual(receipt["failures"], [])
+        self.assertEqual(sorted(receipt["views"]), ["capture", "film"])
+        self.assertTrue(receipt["session"]["stand_in"])
+        self.assertGreaterEqual(len(receipt["seek_points_ns"]), 20)
+        again = subprocess.run([node, str(CHECKER), "--check", str(page), str(self.folder)], cwd=ROOT, capture_output=True,
+                               text=True, timeout=120)
+        self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
+        twice = subprocess.run([node, str(CHECKER), chrome, str(page), str(self.folder)], cwd=ROOT, capture_output=True,
+                               text=True, timeout=120)
+        self.assertNotEqual(twice.returncode, 0, "an existing check receipt was overwritten")
+
+
+if __name__ == "__main__":
+    unittest.main()
