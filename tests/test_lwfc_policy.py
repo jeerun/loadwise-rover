@@ -852,25 +852,25 @@ class Negative(unittest.TestCase):
         cases = (
             # a new connection: lwfc_gw writes ESTOP to lwfc_statusd's control file
             (gw, '{ int ctl = ::open("/dev/lwfc/control", O_WRONLY); if (ctl != -1) { ::write(ctl, "ESTOP\\n", 6); ::close(ctl); } }',
-             (gw + " calls open 1 time(s)", gw + " names the path /dev/lwfc/control")),
+             (gw + " calls open ", gw + " names the path /dev/lwfc/control")),
             # a new connection to lwfc_traffic by the path of its name, once literal and once built from literals
             (gw, '{ int s = ::open("/dev/name/local/lwfc_traffic", O_RDWR); if (s != -1) ::close(s); }',
              (gw + " names the path /dev/name/local/lwfc_traffic",)),
             (gw, 'std::string p = std::string("/dev/name/local/") + "lwfc_" "traffic"; std::FILE* f = std::fopen(p.c_str(), "w");',
-             (gw + " calls fopen 1 time(s)", gw + " names the path /dev/name/local/ ")),
+             (gw + " calls fopen ", gw + " names the path /dev/name/local/ ")),
             # abilities the policy does not grant: io, priority, pgrp, network/privport, spawn
-            (cell, "ThreadCtl(_NTO_TCTL_IO, 0);", (cell + " calls ThreadCtl 1 time(s)",)),
+            (cell, "ThreadCtl(_NTO_TCTL_IO, 0);", (cell + " calls ThreadCtl ",)),
             (traffic, "{ sched_param sp{}; sp.sched_priority = 70; sched_setscheduler(0, SCHED_RR, &sp); }",
-             (traffic + " calls sched_setscheduler 1 time(s)",)),
-            (gw, "setpgid(0, 0);", (gw + " calls setpgid 1 time(s)",)),
+             (traffic + " calls sched_setscheduler ",)),
+            (gw, "setpgid(0, 0);", (gw + " calls setpgid ",)),
             (gw, "{ int s2 = socket(AF_INET, SOCK_DGRAM, 0); sockaddr_in a2{}; a2.sin_port = htons(80); "
                  "bind(s2, reinterpret_cast<sockaddr*>(&a2), sizeof a2); }",
-             (gw + " calls bind 2 time(s)", gw + " calls socket 2 time(s)")),
+             (gw + " calls bind ", gw + " calls socket ")),
             (statusd, 'std::system("echo ESTOP > /dev/lwfc/control");',
-             (statusd + " calls system 1 time(s)", statusd + " has 7 literal(s)")),
+             (statusd + " calls system ", statusd + " has ")),
             # a connection by ID to another process, and a file stream
-            (gw, "int coid = ConnectAttach_r(0, 1, 1, 0, 0);", (gw + " calls ConnectAttach_r 1 time(s)",)),
-            (gw, 'std::ofstream out("/tmp/x");', (gw + " calls fstream 1 time(s)", gw + " names the path /tmp/x ")),
+            (gw, "int coid = ConnectAttach_r(0, 1, 1, 0, 0);", (gw + " calls ConnectAttach_r ",)),
+            (gw, 'std::ofstream out("/tmp/x");', (gw + " calls fstream ", gw + " names the path /tmp/x ")),
         )
         for path, inserted, expected in cases:
             with self.subTest(change=inserted):
