@@ -1040,9 +1040,22 @@ class Push(Case):
         existing.write_text("{}\n", encoding="utf-8")
         self.assertIn("exists", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
                                              "--mutable", "--out", existing))
+        # The guard against a stand-in for results/lwfc in this test's folder: if it regressed, a full push would write
+        # its record there, never into the checkout.
+        study = self.tmp / "checkout/results/lwfc"
+        study.mkdir(parents=True)
+        with mock.patch.object(lwfc_image, "REGISTERED_STUDY", study):
+            for out in (study / "push-demo.json", study / "a/push-demo.json"):
+                self.assertIn("registered study", self.refused("push", "--identity", self.identity, "--policy-bin",
+                                                               self.policy_bin, "--mutable", "--out", out))
+        self.assertEqual(list(study.iterdir()), [])
+        # The real folder only with --dry-run, which writes nothing even if the guard regressed.
+        real = ROOT / "results/lwfc/push-demo.json"
+        self.assertEqual(lwfc_image.REGISTERED_STUDY, ROOT / "results/lwfc")
+        self.assertFalse(real.exists())
         self.assertIn("registered study", self.refused("push", "--identity", self.identity, "--policy-bin", self.policy_bin,
-                                                       "--mutable", "--out", ROOT / "results/lwfc/push-demo.json"))
-        self.assertFalse((ROOT / "results/lwfc/push-demo.json").exists())
+                                                       "--mutable", "--out", real, "--dry-run"))
+        self.assertFalse(real.exists())
         odd = self.tmp / "keys/odd name.bin"
         odd.write_bytes(b"x")
         self.assertIn("plain file name", self.refused("push", "--identity", self.identity, "--policy-bin", odd,
