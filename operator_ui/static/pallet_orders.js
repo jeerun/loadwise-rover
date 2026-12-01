@@ -60,7 +60,9 @@
     for (const [id, href, title] of [
       ["mapPickupReplay", "Twin-Mobile-Pick.html?case=offset", "Compare two forklift pickups"],
       ["mapPickupFilm", "Paired-Pickup.mp4", "Watch the pickup film · 20 s"],
-      ["mapShowroom", showroom, "Factory showroom"]
+      ["mapShowroom", showroom, "Factory showroom"],
+      ["mapFactoryShift", "Factory-Control.html#incident", "Replay a registered QNX shift (LWFC)"],
+      ["mapMixedFloor", "Mixed-Floor.html", "Mixed-floor workcell"]
     ]) {
       const link = document.createElement("a");
       link.id = id;
