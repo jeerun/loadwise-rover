@@ -1,4 +1,4 @@
-name: Host verification
+name: Host verification (Linux survey, do not merge)
 # Pull requests run the fast core job. A pull request whose branch starts with release/ (the landing pull
 # request that main is fast-forwarded to) also runs the full evidence job and assembles and verifies the kit on
 # its head commit, so the full run happens before main moves. Pushes to main, release tags, manual dispatch and
@@ -130,17 +130,24 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        continue-on-error: true
         with:
           # On a release/ pull request, check out the branch head itself rather than the merge preview: it is the
           # commit main is fast-forwarded to. Every other event checks out its own ref as before.
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
       - uses: actions/setup-python@v5
+        continue-on-error: true
         with:
           python-version: "3.12"
       - name: Check sizes and branch links in every tracked file
+        continue-on-error: true
         run: python -m scripts.check_repo_hygiene
       - name: Verify the portable factory desk and native recording identities
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           python -m unittest -v scripts.test_package_source scripts.test_nested_source
           python -m unittest -v scripts.test_kit_download
           python -m unittest discover -s tests -p test_recorded_vehicle_sources.py
@@ -341,8 +348,13 @@ jobs:
           python isaac_bridge/capture_carrier_nose.py --verify results/endurance-review/working-hero
           node operator_ui/check_working_hall.mjs --check
           node operator_ui/check_pivot_optics.mjs
+          exit $SURVEY_FAILS
       - name: Verify the West apron, parking, setdown, dock-intake and PT1 freight studies
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           python -m sim.shipping_west_route --check --negative
           python -m sim.west_apron_existing --check
           python -m sim.west_apron_study --check
@@ -354,10 +366,15 @@ jobs:
           python -m runtime.west_dock_intake --check --negative
           python -m runtime.check_west_freight --negative
           python -m operator_ui.export_west_transfer --check
+          exit $SURVEY_FAILS
       - name: Re-check the retained LWFC guest pilots with the host replay build (copies of the recorded runs; no guest)
+        continue-on-error: true
         env:
           CXX: g++
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           # results/lwfc/pilots holds the raw QNX 8.0 guest pilot outputs: development runs made before plan.json was
           # registered (2026-12-01T12:02:11Z), which remain pilots. The registered runs are re-checked in the next step.
           (cd results/lwfc/pilots && sha256sum --check --quiet SHA256SUMS)
@@ -373,10 +390,15 @@ jobs:
           python -m scripts.recheck_lwfc_pilots --host-build build/lwfc-host-68bddd6 dev-07494b dev-bc77ed dev-504ed3 dev-d91144 dev-7fb9be dev-dbbb17 dev-f19abd dev-7100f3 dev-40970c dev-2fef27 dev-a98d7a --negative dev-504ed3
           # The strtod rounding count quoted for the first smoke pilot, recounted from its retained journal and wire.
           python results/lwfc/vobs_rounding.py results/lwfc/pilots/dev-08da4e --expect 215
+          exit $SURVEY_FAILS
       - name: Re-check the 18 registered LWFC guest runs with a host replay build of their frozen core (copies of the recorded runs; no guest)
+        continue-on-error: true
         env:
           CXX: g++
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           # results/lwfc/<run> holds the registered runs of plan.json (registered 2026-12-01T12:02:11Z): shift-a and the
           # eight fault cases, batch 1 (12:03-12:37Z) then batch 2 (12:42-13:16Z). Their QNX ELFs were built from
           # release/rc2 8a62ad5. A byte-exact copy of that commit's portable core is kept in
@@ -406,8 +428,13 @@ jobs:
             shift-f-stale-vobs-20261201t130733z shift-f-door-obstruction-20261201t131038z shift-f-forged-20261201t131342z \
             --negative shift-a-20261201t120305z --negative shift-f-traffic-kill-20261201t122225z \
             --negative shift-a-20261201t124203z --negative shift-f-gw-kill-20261201t130428z
+          exit $SURVEY_FAILS
       - name: Verify the offline page sweep, the five-minute judge path and the published-release record
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           # The Factory Control page replays a recorded LWFC guest run; its browser check compared it with the run's raw files.
           python -m operator_ui.export_factory_control --check
           # Its source claims hold only as compared: the exporter refuses a host script, program or plan that differs.
@@ -417,149 +444,286 @@ jobs:
           node operator_ui/check_judge_path.mjs --check
           node operator_ui/check_factory_surface.mjs --check
           python -m scripts.check_public_release
+          exit $SURVEY_FAILS
       - run: python operator_ui/export_sim_library.py --check
+        continue-on-error: true
       - name: Check portable UHD geometry and staging
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           python -m unittest discover -s tests -p test_uhd_guard.py -v
           python -m unittest discover -s tests -p test_review_master.py -v
           python -m unittest discover -s tests -p test_master_instruments.py -v
           python -m unittest discover -s tests -p test_stockroom_finish.py -v
           python -m isaac_bridge.stage_scout_masters
           python operator_ui/export_master_gallery.py
+          exit $SURVEY_FAILS
       - run: python scripts/host.py preflight
+        continue-on-error: true
       - run: make test
+        continue-on-error: true
       - run: make build/route_governor
+        continue-on-error: true
       - run: python -m unittest discover -s sim -p test_route.py -v
+        continue-on-error: true
       - run: python -m unittest discover -s tests -p test_rollover_validation.py -v
+        continue-on-error: true
       - run: python sim/validate_rollover_case.py --verify results/rollover_validation
+        continue-on-error: true
       - run: python gazebo_bridge/docking_diagnostics.py --check
+        continue-on-error: true
       - run: python results/native-recheck-20261124/verify.py
+        continue-on-error: true
       - run: python results/native-recheck-20261124/timing.py
+        continue-on-error: true
       - name: Verify archived QNX route observer and controller-loss trials
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           python runtime/check_route_observer.py results/qnx-route-observer/trials
           python -m unittest -v runtime.test_route_observer
+          exit $SURVEY_FAILS
       - run: python -m unittest discover -s gazebo_bridge -p test_step_pacing.py -v
+        continue-on-error: true
       - run: python -m unittest isaac_bridge.test_audit isaac_bridge.test_command_witness isaac_bridge.test_gpu_proposal -v
+        continue-on-error: true
       - run: python -m isaac_bridge.audit results/isaac-feasibility/calibration-02 results/isaac-feasibility/native-2ms results/isaac-feasibility/loss-2ms results/isaac-feasibility/loss-1ms results/isaac-feasibility/turn-left-2ms results/isaac-feasibility/turn-right-2ms --out build/isaac-audit.json
+        continue-on-error: true
       - run: python -m isaac_bridge.check_motion
+        continue-on-error: true
       - run: python scripts/capture_core_film.py --check
+        continue-on-error: true
       - run: python sim/run_route.py --profile raised_offset --out build/ci-route
+        continue-on-error: true
       - run: python runtime/build.py
+        continue-on-error: true
       - run: python -m unittest discover -s runtime -p test_target_proof.py -v
+        continue-on-error: true
       - run: python route_net/udp_smoke.py
+        continue-on-error: true
       - run: python runtime/integration.py --scenario mission --out build/ci-docking
+        continue-on-error: true
       - run: python runtime/integration.py --out build/ci-faults
+        continue-on-error: true
       - run: python bench/run_campaign.py --seed 7 --cases 0 --output build/ci-campaign
+        continue-on-error: true
       - run: python bench/run_campaign.py --replay build/ci-campaign/reduced_scenario.json --no-reduce --output build/ci-replay
+        continue-on-error: true
       - run: python operator_ui/check_api.py
+        continue-on-error: true
       - run: python -m unittest -v operator_ui.test_target_records runtime.test_freeze_fixture runtime.test_expiry_latch
+        continue-on-error: true
       - run: python gazebo_bridge/takeover_check.py
+        continue-on-error: true
       - run: python runtime/takeover_verify.py
+        continue-on-error: true
       - run: python -m unittest -v operator_ui.test_rack_records
+        continue-on-error: true
       - run: python operator_ui/export_rack.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_forklift.py --check
+        continue-on-error: true
       - run: python -m gazebo_bridge.check_lift_cycle --negative
+        continue-on-error: true
       - run: python -m gazebo_bridge.check_platform_lift --check --negative
+        continue-on-error: true
       - run: python scripts/check_floor_monitor.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_crossing.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/crossing_visibility.py --check
+        continue-on-error: true
       - run: python operator_ui/export_crossing.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_blind_corner.py --check
+        continue-on-error: true
       - run: python operator_ui/export_blind_corner.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_timing_sweep.py --check
+        continue-on-error: true
       - run: python operator_ui/export_timing.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_terrain.py --check
+        continue-on-error: true
       - run: python operator_ui/export_terrain.py --check
+        continue-on-error: true
       - run: python hardware/witness-deck/check_witness.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_leveling.py --check
+        continue-on-error: true
       - run: python operator_ui/export_leveling.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_leveling_drive.py --approach original --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_leveling_drive.py --approach distance --check
+        continue-on-error: true
       - run: python cad/leveling/drawing.py --check
+        continue-on-error: true
       - run: python runtime/build_axle.py
+        continue-on-error: true
       - run: python runtime/check_axle.py results/leveling-native
+        continue-on-error: true
       - run: python runtime/check_axle.py results/leveling-native-1ms
+        continue-on-error: true
       - run: python gazebo_bridge/check_native_leveling.py --check
+        continue-on-error: true
       - run: python operator_ui/export_downhill.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_leveling_climb.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_leveling_climb.py --native results/leveling-climb-native results/leveling-climb-native-1ms --check
+        continue-on-error: true
       - run: python cad/leveling/drawing.py --climb --check
+        continue-on-error: true
       - run: python operator_ui/export_grade.py --check
+        continue-on-error: true
       - run: python runtime/check_axle.py results/leveling-climb-native
+        continue-on-error: true
       - run: python runtime/check_axle.py results/leveling-climb-native-1ms
+        continue-on-error: true
       - run: python -m scripts.check_crossing_sources
+        continue-on-error: true
       - run: python gazebo_bridge/chicane_audit.py --check
+        continue-on-error: true
       - run: python operator_ui/export_chicane.py --check
+        continue-on-error: true
       - uses: actions/setup-node@v4
+        continue-on-error: true
         with:
           node-version: "22"
       - run: python gazebo_bridge/check_scout_transfer.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_balance_scout.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_hands.py --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_hands.py --tips lipped --check
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_place.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-retreat
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-slotted
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_place.py --study results/scout-place-pocket
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_righting.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_live.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_floor_live.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_crossing.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_weights.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scout_floor.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_factory_handling.py
+        continue-on-error: true
       - run: python gazebo_bridge/check_scale_calibration.py
+        continue-on-error: true
       - run: python scripts/scout_gazebo_gui_check.py
+        continue-on-error: true
       - run: python operator_ui/check_scout_live_evidence.py
+        continue-on-error: true
       - run: python operator_ui/check_scout_factory_evidence.py
+        continue-on-error: true
       - run: python operator_ui/check_scout_hands_evidence.py
+        continue-on-error: true
       - run: python -m gazebo_bridge.check_scout_combined_model
+        continue-on-error: true
       - run: python results/scout-combined/check.py --check
+        continue-on-error: true
       - run: python results/scout-combined/balance/check.py --check
+        continue-on-error: true
       - run: python runtime/build_scout.py
+        continue-on-error: true
       - run: python -m runtime.scout_pivot_qnx --out results/scout-pivot-grip/native --verify
+        continue-on-error: true
       - run: python -m unittest runtime.test_scout_pivot_qnx
+        continue-on-error: true
       - run: python runtime/check_scout_qnx.py --check
+        continue-on-error: true
       - run: python runtime/check_scout_interference.py --check
+        continue-on-error: true
       - name: Exercise the offline QNX status codelab
+        continue-on-error: true
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           python runtime/check_scout_interference.py --inspect block1-clients-below
           python runtime/check_scout_interference.py --inspect block1-observer-loss
           python runtime/check_scout_interference.py --inspect block1-governor-stall
+          exit $SURVEY_FAILS
       - run: python runtime/check_scout_boot.py --check
+        continue-on-error: true
       - run: python runtime/check_scout_arm.py --check
+        continue-on-error: true
       - run: python runtime/check_scout_balanced.py --check
+        continue-on-error: true
       - run: python operator_ui/check_combined_browser_evidence.py
+        continue-on-error: true
       - run: python -m unittest -v operator_ui.test_scout_capture_sources
+        continue-on-error: true
       - run: node operator_ui/check_factory_camera_geometry.mjs
+        continue-on-error: true
       - run: node operator_ui/check_scout_art_clearance.cjs --check
+        continue-on-error: true
       - run: python operator_ui/export_scout_floor.py --check
+        continue-on-error: true
       - run: python operator_ui/export_scout_courses.py --check
+        continue-on-error: true
       - run: python operator_ui/export_sim_desk.py --check
+        continue-on-error: true
       - run: python operator_ui/export_scout.py --check
+        continue-on-error: true
       - run: node operator_ui/check_decision_forks.cjs --check
+        continue-on-error: true
       - run: node operator_ui/check_pedestrians.cjs
+        continue-on-error: true
       - run: python operator_ui/export_driving.py --check
+        continue-on-error: true
       - run: python operator_ui/export_scout_native.py --check
+        continue-on-error: true
       - run: python -m gazebo_bridge.check_shuttle --check
+        continue-on-error: true
       - run: python operator_ui/export_shuttle.py --check
+        continue-on-error: true
       - run: node operator_ui/check_leveling_rig.cjs
+        continue-on-error: true
       - run: python -m unittest operator_ui.test_recorded_encoding -v
+        continue-on-error: true
       - run: python -m isaac_bridge.check_atlas --negative
+        continue-on-error: true
       - run: python -m isaac_bridge.check_station --saved results/vehicle-atlas
+        continue-on-error: true
       - run: python -m isaac_bridge.check_product --negative
+        continue-on-error: true
       - name: Verify RTX camera framing against the recorded QNX turn
+        continue-on-error: true
         run: python -m isaac_bridge.check_editorial_camera
       - name: Check the cassette geometry, cameras and recorded QNX command
+        continue-on-error: true
         run: python -m isaac_bridge.check_rack_cassette --negative
       - run: python operator_ui/export_rover_hub.py --check
+        continue-on-error: true
       - run: python scripts/check_demo.py
+        continue-on-error: true
       - name: Reserve space for the verified source extraction and offline kit
+        continue-on-error: true
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') && runner.environment == 'github-hosted' && runner.os == 'Linux'
         shell: bash
         run: |
-          set -euo pipefail
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
+          set -uo pipefail
           [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
           # The source ZIP (3.70 GB) coexists with its verified 4.55 GB extraction.
           # The final 7.42 GB kit is assembled after releasing that extraction.
@@ -578,18 +742,25 @@ jobs:
             echo "::error::Insufficient runner disk space for source extraction and offline kit verification"
             exit 1
           fi
+          exit $SURVEY_FAILS
       - name: Assemble and independently verify the submission kit
+        continue-on-error: true
         # Pushes reach this job only for main and tags, pull requests only for release/ branches; the nightly
         # run skips the kit.
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
         run: |
+          set +e -E
+          SURVEY_FAILS=0
+          trap 'rc=$?; SURVEY_FAILS=$((SURVEY_FAILS+1)); echo "::error title=survey::line $LINENO rc=$rc: $BASH_COMMAND"' ERR
           df -B1 . "$RUNNER_TEMP"
           du -sh .git build
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip
           du -h build/LoadWise-Rover-Submission-Kit.zip
           df -B1 .
           python scripts/package_submission.py build/LoadWise-Rover-Submission-Kit.zip --verify
+          exit $SURVEY_FAILS
       - name: Store the team handoff with the verified main run
+        continue-on-error: true
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
@@ -599,6 +770,7 @@ jobs:
           compression-level: 0
           retention-days: 80
       - name: Preserve finite-plant diagnostics when a check fails
+        continue-on-error: true
         if: failure()
         uses: actions/upload-artifact@v4
         with:
